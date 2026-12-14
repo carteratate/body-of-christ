@@ -43644,5 +43644,3628 @@
   "find": "Aug. marked reverence. ",
   "replace": "marked reverence.\n\n",
   "why": "p. 370: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "continues": true,
+  "why": "p. 370: its first paragraph runs on from 0504's Augustine quotation (\"confirms the passage in / Luke\": no indent in print)."
+ },
+ {
+  "passage": "0505",
+  "find": "ii\"' Luke,",
+  "replace": "Luke,",
+  "why": "p. 370: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "Ixxix. of QYiQ",
+  "replace": "of one",
+  "why": "p. 370: margin reference, doubled name or note mark removed; OCR 'QYiQ' read as printed 'one'. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "tliis act there-Luke „. '..,.,.\n\n7,38. lore",
+  "replace": "this act therefore",
+  "why": "p. 370: paragraph wrongly broken (no indent or name in print); joined; OCR 'tliis' read as printed 'this'; OCR 'there-Luke „. '..,.,. 7,38. lo' read as printed 'therefore'. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "lormer occasion. 1 hat",
+  "replace": "former occasion. That",
+  "why": "p. 370: OCR 'lormer' read as printed 'former'; OCR '1 hat' read as printed 'That'. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "at\n\nBethany",
+  "replace": "at Bethany",
+  "why": "p. 370: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": " -^\"?- the",
+  "replace": " the",
+  "why": "p. 370: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "Gospels. Ato. ",
+  "replace": "Gospels.\n\nAug. ",
+  "why": "p. 370: new quotation split into its own paragraph before 'Aug.'; OCR 'Ato.' read as printed 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "\n\nerb. • /■ • i i i /• i Dom.",
+  "replace": "",
+  "why": "p. 370: paragraph wrongly broken (no indent or name in print); joined; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "wasting tever was",
+  "replace": "wasting fever was",
+  "why": "p. 370: OCR 'tever' read as printed 'fever'. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "oi the!\"•",
+  "replace": "of the",
+  "why": "p. 370: OCR 'oi the!\"•' read as printed 'of the'. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "at\n\nhis",
+  "replace": "at his",
+  "why": "p. 370: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "They\n\nsent",
+  "replace": "They sent",
+  "why": "p. 370: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "Jesus: There/ore his",
+  "replace": "Jesus: Therefore his",
+  "why": "p. 370: OCR 'There/ore' read as printed 'Therefore'. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": " Tr^lis. Lord,",
+  "replace": " Lord,",
+  "why": "p. 370: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "ir horn",
+  "replace": "whom",
+  "why": "p. 370: OCR 'ir horn' read as printed 'whom'. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": " Aug, They did *^-",
+  "replace": "\n\nAug. They did",
+  "why": "p. 370: new quotation split into its own paragraph before 'Aug.'; OCR 'Aug,' read as printed 'Aug.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "the\n\nword",
+  "replace": "the word",
+  "why": "p. 370: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0505",
+  "find": "only. Behold, lie\n\n",
+  "replace": "only, Behold, he ",
+  "why": "p. 370: paragraph wrongly broken (no indent or name in print); joined; OCR 'only.' read as printed 'only,'; OCR 'lie' read as printed 'he'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "continues": true,
+  "why": "p. 370: its first paragraph runs on from 0505's Augustine quotation (\"It is enough that / Thou know it\": no indent in print)."
+ },
+ {
+  "passage": "0506",
+  "find": " Chrys. whom",
+  "replace": " whom",
+  "why": "p. 370: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "lovest. Chkys. ",
+  "replace": "lovest.\n\nChrys. ",
+  "why": "p. 370: new quotation split into its own paragraph before 'Chrys.'; OCR 'Chkys.' read as printed 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "1. P'ty",
+  "replace": "pity",
+  "why": "p. 370: OCR '1. P'ty' read as printed 'pity'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "words, Wliom as",
+  "replace": "words, Whom as",
+  "why": "p. 370: OCR 'Wliom' read as printed 'Whom'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "home. TnEOPriYL. ",
+  "replace": "home.\n\nTheophyl. ",
+  "why": "p. 370: new quotation split into its own paragraph before 'Theophyl.'; OCR 'TnEOPriYL.' read as printed 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "words. Behold, lie wltom Tliou Invest",
+  "replace": "words, Behold, he whom Thou lovest",
+  "why": "p. 370: OCR 'words.' read as printed 'words,'; OCR 'lie wltom Tliou Invest' read as printed 'he whom Thou lovest'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": " Aug. whom",
+  "replace": " whom",
+  "why": "p. 370: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": " Aug. When, 'Jesus heard that. He said.",
+  "replace": "\n\nAug. When Jesus heard that, He said,",
+  "why": "p. 370: new quotation split into its own paragraph before 'Aug.'; OCR 'When, 'Jesus' read as printed 'When Jesus'; OCR 'that.' read as printed 'that,'; OCR 'said.' read as printed 'said,'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "our Ijord calls",
+  "replace": "our Lord calls",
+  "why": "p. 370: OCR 'Ijord' read as printed 'Lord'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "what God.? Hear",
+  "replace": "what God? Hear",
+  "why": "p. 370: OCR 'God.?' read as printed 'God?'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "what follows. That",
+  "replace": "what follows, That",
+  "why": "p. 370: OCR 'follows.' read as printed 'follows,'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "there-Chrys. %i i- ^- ^W ^^^^^ sickness. ",
+  "replace": "thereby, i. e. by that sickness.\n\n",
+  "why": "p. 370: verse/lemma paragraph split as printed; OCR 'there-Chrys. %i i- ^- ^W ^^^^^' read as printed 'thereby, i. e. by that'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "not H.\"\"^- ",
+  "replace": "not ",
+  "why": "p. 370: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "natural\n\ncauses,",
+  "replace": "natural causes,",
+  "why": "p. 370: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "Noiv Jesus loied",
+  "replace": "Now Jesus loved",
+  "why": "p. 371: OCR 'Noiv' read as printed 'Now'; OCR 'loied' read as printed 'loved'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "artd Lazarus. ",
+  "replace": "and Lazarus.\n\n",
+  "why": "p. 371: verse/lemma paragraph split as printed; OCR 'artd' read as printed 'and'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "sick. Chrys.",
+  "replace": "sick.\n\nChrys.",
+  "why": "p. 371: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "ever tails upon",
+  "replace": "ever falls upon",
+  "why": "p. 371: OCR 'tails' read as printed 'falls'. Checked against the page image."
+ },
+ {
+  "passage": "0506",
+  "find": "into Judsea again.",
+  "replace": "into Judæa again.",
+  "why": "p. 371: OCR 'Judsea' read as printed 'Judæa'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "liffht in him.\n\n'O'",
+  "replace": "light in him.",
+  "why": "p. 371: paragraph wrongly broken (no indent or name in print); joined; OCR 'liffht' read as printed 'light'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "re-\n\ncovery",
+  "replace": "recovery",
+  "why": "p. 371: paragraph wrongly broken (no indent or name in print); joined; OCR 're- covery' read as printed 'recovery'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "lie was sick. He ahode",
+  "replace": "he was sick, He abode",
+  "why": "p. 371: OCR 'lie' read as printed 'he'; OCR 'sick.' read as printed 'sick,'; OCR 'ahode' read as printed 'abode'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "the -place where",
+  "replace": "the place where",
+  "why": "p. 371: OCR '-place' read as printed 'place'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "was. Chrys.",
+  "replace": "was.\n\nChrys.",
+  "why": "p. 371: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "death Chrys. ",
+  "replace": "death ",
+  "why": "p. 371: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "none doubt, that",
+  "replace": "none doubt that",
+  "why": "p. 371: OCR 'doubt,' read as printed 'doubt'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "raised.\n\nTlien after",
+  "replace": "raised.\n\nThen after",
+  "why": "p. 371: OCR 'Tlien' read as printed 'Then'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "disciples. Let ns",
+  "replace": "disciples, Let us",
+  "why": "p. 371: OCR 'disciples.' read as printed 'disciples,'; OCR 'ns' read as printed 'us'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "Judcea again. ",
+  "replace": "Judæa again.\n\n",
+  "why": "p. 371: verse/lemma paragraph split as printed; OCR 'Judcea' read as printed 'Judæa'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "being ^ ",
+  "replace": "being ",
+  "why": "p. 371: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "He leftTr.xlis. indeed",
+  "replace": "He left indeed",
+  "why": "p. 371: OCR 'leftTr.xlis.' read as printed 'left'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "power. Chrys.",
+  "replace": "power.\n\nChrys.",
+  "why": "p. 371: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "where chrys. ",
+  "replace": "where ",
+  "why": "p. 371: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "prepare H°in. ",
+  "replace": "prepare ",
+  "why": "p. 371: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "the Jetvs sought",
+  "replace": "the Jews sought",
+  "why": "p. 371: OCR 'Jetvs' read as printed 'Jews'. Checked against the page image."
+ },
+ {
+  "passage": "0507",
+  "find": "\n\n2 B 2",
+  "replace": "",
+  "why": "p. 371: paragraph wrongly broken (no indent or name in print); joined; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "continues": true,
+  "why": "p. 372: its first paragraph runs on from 0507's Chrysostom quotation (\"They feared both / for Him\": no indent in print)."
+ },
+ {
+  "passage": "0508",
+  "find": "for Iheinselves; for",
+  "replace": "for themselves; for",
+  "why": "p. 372: OCR 'Iheinselves;' read as printed 'themselves;'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "coii-,^\"S- firmed in faith. ",
+  "replace": "confirmed in faith.\n\n",
+  "why": "p. 372: verse/lemma paragraph split as printed; OCR 'coii-,^\"S- firmed' read as printed 'confirmed'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "men jiresumed to",
+  "replace": "men presumed to",
+  "why": "p. 372: OCR 'jiresumed' read as printed 'presumed'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "advice 8.' ",
+  "replace": "advice ",
+  "why": "p. 372: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "Master, onr Lord",
+  "replace": "Master, our Lord",
+  "why": "p. 372: OCR 'onr' read as printed 'our'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "vol itvelve",
+  "replace": "not twelve",
+  "why": "p. 372: OCR 'vol itvelve' read as printed 'not twelve'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "the dayf He",
+  "replace": "the day? He",
+  "why": "p. 372: OCR 'dayf' read as printed 'day?'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "of Jndas, and",
+  "replace": "of Judas, and",
+  "why": "p. 372: OCR 'Jndas,' read as printed 'Judas,'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "any fnan walk",
+  "replace": "any man walk",
+  "why": "p. 372: OCR 'fnan' read as printed 'man'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "he stumhletli not,",
+  "replace": "he stumbleth not,",
+  "why": "p. 372: OCR 'stumhletli' read as printed 'stumbleth'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "man tcalk in",
+  "replace": "man walk in",
+  "why": "p. 372: OCR 'tcalk' read as printed 'walk'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "he stumhleth, because",
+  "replace": "he stumbleth, because",
+  "why": "p. 372: OCR 'stumhleth,' read as printed 'stumbleth,'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": " Chrys. light",
+  "replace": " light",
+  "why": "p. 372: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "him. Chhys. ",
+  "replace": "him.\n\nChrys. ",
+  "why": "p. 372: new quotation split into its own paragraph before 'Chrys.'; OCR 'Chhys.' read as printed 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "to say. The",
+  "replace": "to say, The",
+  "why": "p. 372: OCR 'say.' read as printed 'say,'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "no lxii?l. ",
+  "replace": "no ",
+  "why": "p. 372: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "Me. Theophyl.",
+  "replace": "Me.\n\nTheophyl.",
+  "why": "p. 372: new quotation split into its own paragraph before 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "sense, uhile it",
+  "replace": "sense, while it",
+  "why": "p. 372: OCR 'uhile' read as printed 'while'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "difficulties.\n\nIL These",
+  "replace": "difficulties.\n\n11. These",
+  "why": "p. 372: OCR 'IL' read as printed '11.'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "that lie saith",
+  "replace": "that he saith",
+  "why": "p. 372: OCR 'lie' read as printed 'he'. Checked against the page image."
+ },
+ {
+  "passage": "0508",
+  "find": "his disciples. Lord,",
+  "replace": "his disciples, Lord,",
+  "why": "p. 372: OCR 'disciples.' read as printed 'disciples,'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "TT IT 1 11 ",
+  "replace": "",
+  "why": "p. 373: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "by telhng them",
+  "replace": "by telling them",
+  "why": "p. 373: OCR 'telhng' read as printed 'telling'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "they wereixii. not",
+  "replace": "they were not",
+  "why": "p. 373: OCR 'wereixii.' read as printed 'were'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "things saifh He:",
+  "replace": "things saith He:",
+  "why": "p. 373: OCR 'saifh' read as printed 'saith'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "snith unto iliem,",
+  "replace": "saith unto them,",
+  "why": "p. 373: OCR 'snith' read as printed 'saith'; OCR 'iliem,' read as printed 'them,'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "sleepeth; hut I",
+  "replace": "sleepeth; but I",
+  "why": "p. 373: OCR 'hut' read as printed 'but'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "go. Aug.",
+  "replace": "go.\n\nAug.",
+  "why": "p. 373: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "really true,^ug. that",
+  "replace": "really true that",
+  "why": "p. 373: OCR 'true,^ug.' read as printed 'true'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "men c. ",
+  "replace": "men ",
+  "why": "p. 373: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "calls hiin then",
+  "replace": "calls him then",
+  "why": "p. 373: OCR 'hiin' read as printed 'him'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "saith. But 1",
+  "replace": "saith, But I",
+  "why": "p. 373: OCR 'saith.' read as printed 'saith,'; OCR '1' read as printed 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "their resm-rection which",
+  "replace": "their resurrection which",
+  "why": "p. 373: OCR 'resm-rection' read as printed 'resurrection'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "it luatters to",
+  "replace": "it matters to",
+  "why": "p. 373: OCR 'luatters' read as printed 'matters'. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "account \\",
+  "replace": "account.",
+  "why": "p. 373: OCR 'account \\' read as printed 'account.'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "to Juda;a: Then",
+  "replace": "to Judæa: Then",
+  "why": "p. 373: OCR 'Juda;a:' read as printed 'Judæa:'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "he sleep,\\^\\^^ he",
+  "replace": "he sleep, he",
+  "why": "p. 373: OCR 'sleep,\\^\\^^' read as printed 'sleep,'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "do ivell. Sleep",
+  "replace": "do well. Sleep",
+  "why": "p. 373: OCR 'ivell.' read as printed 'well.'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "him. Aug.",
+  "replace": "him.\n\nAug.",
+  "why": "p. 373: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "Aug. Howheii",
+  "replace": "Howbeit",
+  "why": "p. 373: OCR 'Aug. Howheii' read as printed 'Howbeit'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "death; hut they",
+  "replace": "death; but they",
+  "why": "p. 373: OCR 'hut' read as printed 'but'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "thought that^^^^-^^^^- He",
+  "replace": "thought that He",
+  "why": "p. 373: OCR 'that^^^^-^^^^-' read as printed 'that'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "sleep. Chrys.",
+  "replace": "sleep.\n\nChrys.",
+  "why": "p. 373: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "known thatHom^^ our",
+  "replace": "known that our",
+  "why": "p. 373: OCR 'thatHom^^' read as printed 'that'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": " often, Aug.",
+  "replace": " often.\n\nAug.",
+  "why": "p. 373: new quotation split into its own paragraph before 'Aug.'; OCR 'often,' read as printed 'often.'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "dead. Chrys.",
+  "replace": "dead.\n\nChrys.",
+  "why": "p. 373: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "here, / go",
+  "replace": "here, I go",
+  "why": "p. 373: OCR '/' read as printed 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "L may auake",
+  "replace": "I may awake",
+  "why": "p. 373: OCR 'L' read as printed 'I'; OCR 'auake' read as printed 'awake'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "anticipate thej^.°|\"2. miracle",
+  "replace": "anticipate the miracle",
+  "why": "p. 373: OCR 'thej^.°|\"2.' read as printed 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "sick-iiess, nol",
+  "replace": "sickness, not",
+  "why": "p. 373: OCR 'sick-iiess, nol' read as printed 'sickness, not'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "flown.?\n\nAnd J",
+  "replace": "flown?\n\nAnd I",
+  "why": "p. 374: OCR 'flown.?' read as printed 'flown?'; OCR 'J' read as printed 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "fiake^ thai",
+  "replace": "sakes that",
+  "why": "p. 374: OCR 'fiake^ thai' read as printed 'sakes that'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "was nol there,",
+  "replace": "was not there,",
+  "why": "p. 374: OCR 'nol' read as printed 'not'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "might bcdieve; i.",
+  "replace": "might believe; i.",
+  "why": "p. 374: OCR 'bcdieve;' read as printed 'believe;'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "disciples already-believed in",
+  "replace": "disciples already believed in",
+  "why": "p. 374: OCR 'already-believed' read as printed 'already believed'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "believe more; deeply,",
+  "replace": "believe more deeply,",
+  "why": "p. 374: OCR 'more;' read as printed 'more'. Checked against the page image."
+ },
+ {
+  "passage": "0510",
+  "find": "finnly. Thkophyl.",
+  "replace": "firmly.\n\nTheophyl.",
+  "why": "p. 374: new quotation split into its own paragraph before 'Theophyl.'; OCR 'finnly. Thkophyl.' read as printed 'firmly. Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "continues": true,
+  "why": "p. 374: starts mid-word, continuing 0510's Theophylact quotation (\"I re- / joice\"; no indent in print)."
+ },
+ {
+  "passage": "0511",
+  "find": "joice. He",
+  "replace": "joice, He",
+  "why": "p. 374: OCR 'joice.' read as printed 'joice,'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "Chrys. and your fiith",
+  "replace": "and your faith",
+  "why": "p. 374: margin reference, doubled name or note mark removed; OCR 'fiith' read as printed 'faith'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": " CiiKYS. The disciples 2.",
+  "replace": "\n\nChrys. The disciples",
+  "why": "p. 374: new quotation split into its own paragraph before 'Chrys.'; OCR 'CiiKYS.' read as printed 'Chrys.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "called Didynius, unto",
+  "replace": "called Didymus, unto",
+  "why": "p. 374: OCR 'Didynius,' read as printed 'Didymus,'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "his fellow-disciples. Let",
+  "replace": "his fellow-disciples, Let",
+  "why": "p. 374: OCR 'fellow-disciples.' read as printed 'fellow-disciples,'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "with hint. But",
+  "replace": "with him. But",
+  "why": "p. 374: OCR 'hint.' read as printed 'him.'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "who dai-ed not",
+  "replace": "who dared not",
+  "why": "p. 374: OCR 'dai-ed' read as printed 'dared'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "indomitable. Bede.",
+  "replace": "indomitable.\n\nBede.",
+  "why": "p. 374: new quotation split into its own paragraph before 'Bede.'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "what he.said; unmindful,",
+  "replace": "what he said; unmindful,",
+  "why": "p. 374: OCR 'he.said;' read as printed 'he said;'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "when Jestis came,",
+  "replace": "when Jesus came,",
+  "why": "p. 374: OCR 'Jestis' read as printed 'Jesus'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "1 8.",
+  "replace": "18.",
+  "why": "p. 374: OCR '1 8.' read as printed '18.'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "unto her. Thy",
+  "replace": "unto her, Thy",
+  "why": "p. 375: OCR 'her.' read as printed 'her,'. Checked against the page image."
+ },
+ {
+  "passage": "0511",
+  "find": "her, T am",
+  "replace": "her, I am",
+  "why": "p. 375: OCR 'T' read as printed 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0512",
+  "find": "27. yiie saith",
+  "replace": "27. She saith",
+  "why": "p. 375: OCR 'yiie' read as printed 'She'. Checked against the page image."
+ },
+ {
+  "passage": "0512",
+  "find": "unto him. Yea,",
+  "replace": "unto him, Yea,",
+  "why": "p. 375: OCR 'him.' read as printed 'him,'. Checked against the page image."
+ },
+ {
+  "passage": "0512",
+  "find": "Jesus came. He",
+  "replace": "Jesus came, He",
+  "why": "p. 375: OCR 'came.' read as printed 'came,'. Checked against the page image."
+ },
+ {
+  "passage": "0512",
+  "find": "already. Chrys.",
+  "replace": "already.\n\nChrys.",
+  "why": "p. 375: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0512",
+  "find": "day. Aug.",
+  "replace": "day.\n\nAug.",
+  "why": "p. 375: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0512",
+  "find": "despised — a",
+  "replace": "despised—a",
+  "why": "p. 375: OCR 'despised — a' read as printed 'despised—a'. Checked against the page image."
+ },
+ {
+  "passage": "0512",
+  "find": "it — a",
+  "replace": "it—a",
+  "why": "p. 375: OCR 'it — a' read as printed 'it—a'. Checked against the page image."
+ },
+ {
+  "passage": "0512",
+  "find": "these. Alcuin, ",
+  "replace": "these.\n\nAlcuin. ",
+  "why": "p. 375: new quotation split into its own paragraph before 'Alcuin.'; OCR 'Alcuin,' read as printed 'Alcuin.'. Checked against the page image."
+ },
+ {
+  "passage": "0512",
+  "find": "off. Chrys.",
+  "replace": "off.\n\nChrys.",
+  "why": "p. 375: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0512",
+  "find": "many q/'i^jj the",
+  "replace": "many of the",
+  "why": "p. 375: OCR 'q/'i^jj' read as printed 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "continues": true,
+  "why": "p. 375: starts mid-word, continuing 0512's Chrysostom quotation (\"to comfort them con- / cerning\"; no indent in print)."
+ },
+ {
+  "passage": "0513",
+  "find": "extreme aflHction of",
+  "replace": "extreme affliction of",
+  "why": "p. 376: OCR 'aflHction' read as printed 'affliction'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "do au'ay with",
+  "replace": "do away with",
+  "why": "p. 376: OCR 'au'ay' read as printed 'away'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "Lazarus. Bedi:. ",
+  "replace": "Lazarus.\n\nBede. ",
+  "why": "p. 376: new quotation split into its own paragraph before 'Bede.'; OCR 'Bedi:.' read as printed 'Bede.'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "Then Martha^ as",
+  "replace": "Then Martha, as",
+  "why": "p. 376: OCR 'Martha^' read as printed 'Martha,'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "as sJie heard",
+  "replace": "as she heard",
+  "why": "p. 376: OCR 'sJie' read as printed 'she'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "teas coming, v:ent",
+  "replace": "was coming, went",
+  "why": "p. 376: OCR 'teas' read as printed 'was'; OCR 'v:ent' read as printed 'went'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "but 3Iary sat",
+  "replace": "but Mary sat",
+  "why": "p. 376: OCR '3Iary' read as printed 'Mary'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "house. Chrys. Chrys.",
+  "replace": "house.\n\nChrys.",
+  "why": "p. 376: new quotation split into its own paragraph before 'Chrys.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "because 2! ",
+  "replace": "because ",
+  "why": "p. 376: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "ivent her toaij,",
+  "replace": "went her way,",
+  "why": "p. 376: OCR 'ivent' read as printed 'went'; OCR 'toaij,' read as printed 'way,'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "Mary. Theophyl.",
+  "replace": "Mary.\n\nTheophyl.",
+  "why": "p. 376: new quotation split into its own paragraph before 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "saith Blariha unto",
+  "replace": "saith Martha unto",
+  "why": "p. 376: OCR 'Blariha' read as printed 'Martha'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": " ciiry?. here,",
+  "replace": " here,",
+  "why": "p. 376: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "died. Chrys.",
+  "replace": "died.\n\nChrys.",
+  "why": "p. 376: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "in lx,°™3. ",
+  "replace": "in ",
+  "why": "p. 376: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "not\n\nspeak",
+  "replace": "not speak",
+  "why": "p. 376: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "God: 7/' Thou",
+  "replace": "God: If Thou",
+  "why": "p. 376: OCR '7/'' read as printed 'If'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "my\n\nbrother",
+  "replace": "my brother",
+  "why": "p. 376: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "died. Theophyl.",
+  "replace": "died.\n\nTheophyl.",
+  "why": "p. 376: new quotation split into its own paragraph before 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "present. Chrys. Chrys.",
+  "replace": "present.\n\nChrys.",
+  "why": "p. 376: new quotation split into its own paragraph before 'Chrys.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": " 3. His",
+  "replace": " His",
+  "why": "p. 376: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "I knoiv that",
+  "replace": "I know that",
+  "why": "p. 376: OCR 'knoiv' read as printed 'know'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "\n\nivhat soever Thou uilt",
+  "replace": " whatsoever Thou wilt",
+  "why": "p. 376: paragraph wrongly broken (no indent or name in print); joined; OCR 'ivhat soever' read as printed 'whatsoever'; OCR 'uilt' read as printed 'wilt'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "Thee. Aug. She ",
+  "replace": "Thee. She ",
+  "why": "p. 376: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": " Aug. She Tr.xlix …' D\n\n13.",
+  "replace": "\n\nAug. She",
+  "why": "p. 376: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "\n\ncould she knov/",
+  "replace": " could she know",
+  "why": "p. 376: paragraph wrongly broken (no indent or name in print); joined; OCR 'knov/' read as printed 'know'. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "life\n\nagain;",
+  "replace": "life again;",
+  "why": "p. 376: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0513",
+  "find": "says, 1 know",
+  "replace": "says, I know",
+  "why": "p. 376: OCR '1' read as printed 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "continues": true,
+  "why": "p. 376: its first paragraph runs on from 0513's Augustine quotation (\"if Thou wilt; / but what Thou wilt do\": no indent in print)."
+ },
+ {
+  "passage": "0514",
+  "find": " Ch-ys. presumption",
+  "replace": " presumption",
+  "why": "p. 376: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "determine. Chrys.",
+  "replace": "determine.\n\nChrys.",
+  "why": "p. 376: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "lxii!\"3. ^ei'",
+  "replace": "her",
+  "why": "p. 376: OCR 'lxii!\"3. ^ei'' read as printed 'her'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "unto her. Thy",
+  "replace": "unto her, Thy",
+  "why": "p. 376: OCR 'her.' read as printed 'her,'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "say,\n\nI",
+  "replace": "say, I",
+  "why": "p. 376: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "other\n\nhand",
+  "replace": "other hand",
+  "why": "p. 376: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": " A\"g- but",
+  "replace": " but",
+  "why": "p. 376: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "aqain. Aug. 14.",
+  "replace": "again.\n\nAug.",
+  "why": "p. 376: new quotation split into its own paragraph before 'Aug.'; OCR 'aqain.' read as printed 'again.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "know\n\nthat",
+  "replace": "know that",
+  "why": "p. 376: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "doubtful. Chrys.",
+  "replace": "doubtful.\n\nChrys.",
+  "why": "p. 376: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": " Alcuin. 1",
+  "replace": "\n\nAlcuin. I",
+  "why": "p. 377: new quotation split into its own paragraph before 'Alcuin.'; OCR '1' read as printed 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "now. Chrys.",
+  "replace": "now.\n\nChrys.",
+  "why": "p. 377: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "that helie\\:eth in",
+  "replace": "that believeth in",
+  "why": "p. 377: OCR 'helie\\:eth' read as printed 'believeth'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "were dead,^^^' yet",
+  "replace": "were dead, yet",
+  "why": "p. 377: OCR 'dead,^^^'' read as printed 'dead,'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "which bolh she",
+  "replace": "which both she",
+  "why": "p. 377: OCR 'bolh' read as printed 'both'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "share. Aug.",
+  "replace": "share.\n\nAug.",
+  "why": "p. 377: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "that helieveih in",
+  "replace": "that believeth in",
+  "why": "p. 377: OCR 'helieveih' read as printed 'believeth'. Checked against the page image."
+ },
+ {
+  "passage": "0514",
+  "find": "flesh rise|g'^^'^\" again,",
+  "replace": "flesh rise again,",
+  "why": "p. 377: OCR 'rise|g'^^'^\"' read as printed 'rise'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "tvhosoever livelh,",
+  "replace": "whosoever liveth,",
+  "why": "p. 377: OCR 'tvhosoever livelh,' read as printed 'whosoever liveth,'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "and helieveili in",
+  "replace": "and believeth in",
+  "why": "p. 377: OCR 'helieveili' read as printed 'believeth'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "eternally. Alcuin.",
+  "replace": "eternally.\n\nAlcuin.",
+  "why": "p. 377: new quotation split into its own paragraph before 'Alcuin.'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "She saithunio Him,",
+  "replace": "She saith unto Him,",
+  "why": "p. 377: OCR 'saithunio' read as printed 'saith unto'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "God, ivhich should",
+  "replace": "God, which should",
+  "why": "p. 377: OCR 'ivhich' read as printed 'which'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "world. Chrys.",
+  "replace": "world.\n\nChrys.",
+  "why": "p. 377: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "she sawj^l]™^ that",
+  "replace": "she saw that",
+  "why": "p. 377: OCR 'sawj^l]™^' read as printed 'saw'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "ansvvers another. ",
+  "replace": "answers another.\n\n",
+  "why": "p. 377: verse/lemma paragraph split as printed; OCR 'ansvvers' read as printed 'answers'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "I beheved that",
+  "replace": "I believed that",
+  "why": "p. 377: OCR 'beheved' read as printed 'believed'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "life '';",
+  "replace": "life;",
+  "why": "p. 377: OCR 'life '';' read as printed 'life;'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "secretly, saying. The",
+  "replace": "secretly, saying, The",
+  "why": "p. 377: OCR 'saying.' read as printed 'saying,'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "heard tliat, she",
+  "replace": "heard that, she",
+  "why": "p. 377: OCR 'tliat,' read as printed 'that,'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "place wliere Martha",
+  "replace": "place where Martha",
+  "why": "p. 378: OCR 'wliere' read as printed 'where'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "come where. Jesus",
+  "replace": "come where Jesus",
+  "why": "p. 378: OCR 'where.' read as printed 'where'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "unto him. Lord,",
+  "replace": "unto him, Lord,",
+  "why": "p. 378: OCR 'him.' read as printed 'him,'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": " Chkys. Christ's",
+  "replace": " Christ's",
+  "why": "p. 378: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "the eflect of",
+  "replace": "the effect of",
+  "why": "p. 378: OCR 'eflect' read as printed 'effect'. Checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "3. grief",
+  "replace": "grief.",
+  "why": "p. 378: OCR '3. grief' read as printed 'grief.'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "continues": true,
+  "why": "p. 378: its first paragraph runs on from 0515's Chrysostom quotation (\"she had no time to / think of her afflictions\": no indent in print)."
+ },
+ {
+  "passage": "0516",
+  "find": "afflictions: A?id when",
+  "replace": "afflictions: And when",
+  "why": "p. 378: OCR 'A?id' read as printed 'And'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "ivent ^^E\\",
+  "replace": "went",
+  "why": "p. 378: OCR 'ivent ^^E\\' read as printed 'went'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "called Blary her",
+  "replace": "called Mary her",
+  "why": "p. 378: OCR 'Blary' read as printed 'Mary'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": " Aug. Silently \\ 16,!•",
+  "replace": "\n\nAug. Silently, i.",
+  "why": "p. 378: new quotation split into its own paragraph before 'Aug.'; OCR 'Silently \\ 16,!•' read as printed 'Silently, i.'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "xe^^^at 2VJe",
+  "replace": "The",
+  "why": "p. 378: OCR 'xe^^^at 2VJe' read as printed 'The'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "callethfor thee. ",
+  "replace": "calleth for thee.\n\n",
+  "why": "p. 378: verse/lemma paragraph split as printed; OCR 'callethfor' read as printed 'calleth for'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "calls V. ",
+  "replace": "calls ",
+  "why": "p. 378: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "Horn! Christ was coining.",
+  "replace": "Christ was coming.",
+  "why": "p. 378: margin reference, doubled name or note mark removed; OCR 'coining.' read as printed 'coming.'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "have Jxii. ",
+  "replace": "have ",
+  "why": "p. 378: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "miracle. Aug.",
+  "replace": "miracle.\n\nAug.",
+  "why": "p. 378: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "\n\nocc,,.__, i-i ■ t ^\n\nAug.",
+  "replace": "",
+  "why": "p. 378: paragraph wrongly broken (no indent or name in print); joined; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "the Ji.vangelist has",
+  "replace": "the Evangelist has",
+  "why": "p. 378: OCR 'Ji.vangelist' read as printed 'Evangelist'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "or Tr.xhx.jjQvi', the",
+  "replace": "or how, the",
+  "why": "p. 378: OCR 'Tr.xhx.jjQvi',' read as printed 'how,'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "it\n\nto",
+  "replace": "it to",
+  "why": "p. 378: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": " Theophyl. Perhaps\n\n",
+  "replace": "\n\nTheophyl. Perhaps ",
+  "why": "p. 378: spacing corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "it\n\nwere",
+  "replace": "it were",
+  "why": "p. 378: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": " Chrys. out",
+  "replace": " out",
+  "why": "p. 378: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "meet Him. Chrys. While",
+  "replace": "meet Him.\n\nChrys. While",
+  "why": "p. 378: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "Ixiii.*]. ber",
+  "replace": "her",
+  "why": "p. 378: OCR 'Ixiii.*]. ber' read as printed 'her'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "her,\n\nbut,",
+  "replace": "her, but,",
+  "why": "p. 378: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "letting lier grief",
+  "replace": "letting her grief",
+  "why": "p. 378: OCR 'lier' read as printed 'her'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "meet\n\nHim;",
+  "replace": "meet Him;",
+  "why": "p. 378: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "Aug. unto Him. ",
+  "replace": "unto Him.\n\n",
+  "why": "p. 378: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "arrival occ. ",
+  "replace": "arrival ",
+  "why": "p. 378: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "Jesus ivas not",
+  "replace": "Jesus was not",
+  "why": "p. 378: OCR 'ivas' read as printed 'was'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "ivas in that Chrys.",
+  "replace": "was in that",
+  "why": "p. 378: OCR 'ivas' read as printed 'was'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "Him. Chrys.",
+  "replace": "Him.\n\nChrys.",
+  "why": "p. 378: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "slowly. Hem. 1 TT • 1\n\n1.",
+  "replace": "slowly,",
+  "why": "p. 378: paragraph wrongly broken (no indent or name in print); joined; OCR 'slowly. Hem. 1 TT • 1 1.' read as printed 'slowly,'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "said, aroi^e quickly,",
+  "replace": "said, arose quickly,",
+  "why": "p. 378: OCR 'aroi^e' read as printed 'arose'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "followed her^ saying,",
+  "replace": "followed her, saying,",
+  "why": "p. 379: OCR 'her^' read as printed 'her,'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "there. Aug.",
+  "replace": "there.\n\nAug.",
+  "why": "p. 379: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0516",
+  "find": "and Avitness of",
+  "replace": "and witness of",
+  "why": "p. 379: OCR 'Avitness' read as printed 'witness'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "Then, xvhen",
+  "replace": "Then when",
+  "why": "p. 379: OCR 'Then, xvhen' read as printed 'Then when'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "doicnal His feet. Chuys.",
+  "replace": "down at His feet.\n\nChrys.",
+  "why": "p. 379: new quotation split into its own paragraph before 'Chrys.'; OCR 'doicnal' read as printed 'down at'; OCR 'Chuys.' read as printed 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "and ofi^iii. the",
+  "replace": "and of the",
+  "why": "p. 379: OCR 'ofi^iii.' read as printed 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "honour. Theophyl.",
+  "replace": "honour.\n\nTheophyl.",
+  "why": "p. 379: new quotation split into its own paragraph before 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "her fiiith seems",
+  "replace": "her faith seems",
+  "why": "p. 379: OCR 'fiiith' read as printed 'faith'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "im-\n\nperfect:",
+  "replace": "imperfect:",
+  "why": "p. 379: paragraph wrongly broken (no indent or name in print); joined; OCR 'im- perfect:' read as printed 'imperfect:'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "been Iiere, my",
+  "replace": "been here, my",
+  "why": "p. 379: OCR 'Iiere,' read as printed 'here,'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "died. Alcuin.",
+  "replace": "died.\n\nAlcuin.",
+  "why": "p. 379: new quotation split into its own paragraph before 'Alcuin.'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "to say. Lord,",
+  "replace": "to say, Lord,",
+  "why": "p. 379: OCR 'say.' read as printed 'say,'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "abode. Aug.",
+  "replace": "abode.\n\nAug.",
+  "why": "p. 379: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "upon earth.? lo,",
+  "replace": "upon earth? lo,",
+  "why": "p. 379: OCR 'earth.?' read as printed 'earth?'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "beloved. Bede.",
+  "replace": "beloved.\n\nBede.",
+  "why": "p. 379: new quotation split into its own paragraph before 'Bede.'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "aoain groanino-",
+  "replace": "again groaning",
+  "why": "p. 379: OCR 'aoain groanino-' read as printed 'again groaning'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "he ]iath been",
+  "replace": "he hath been",
+  "why": "p. 380: OCR ']iath' read as printed 'hath'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "saitli unto lier,",
+  "replace": "saith unto her,",
+  "why": "p. 380: OCR 'saitli' read as printed 'saith'; OCR 'lier,' read as printed 'her,'. Checked against the page image."
+ },
+ {
+  "passage": "0517",
+  "find": "wonldest beheve,",
+  "replace": "wouldest believe,",
+  "why": "p. 380: OCR 'wonldest beheve,' read as printed 'wouldest believe,'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "\n\nChrys, Chrys.",
+  "replace": "\n\nChrys.",
+  "why": "p. 380: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "answer Alary, as",
+  "replace": "answer Mary, as",
+  "why": "p. 380: OCR 'Alary,' read as printed 'Mary,'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "her weeping^ and",
+  "replace": "her weeping, and",
+  "why": "p. 380: OCR 'weeping^' read as printed 'weeping,'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "with her. He",
+  "replace": "with her, He",
+  "why": "p. 380: OCR 'her.' read as printed 'her,'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "Aug. was troubled. ",
+  "replace": "was troubled.\n\n",
+  "why": "p. 380: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "r.xix. jj.^^P Qj^^.jg{^ ^yjjjj",
+  "replace": "Him? Christ was",
+  "why": "p. 380: OCR 'r.xix. jj.^^P Qj^^.jg{^ ^yjjjj' read as printed 'Him? Christ was'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "He Inmgered, because",
+  "replace": "He hungered, because",
+  "why": "p. 380: OCR 'Inmgered,' read as printed 'hungered,'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "Word look up",
+  "replace": "Word took up",
+  "why": "p. 380: OCR 'look' read as printed 'took'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "and titted it",
+  "replace": "and fitted it",
+  "why": "p. 380: OCR 'titted' read as printed 'fitted'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "ac-\n\ncording",
+  "replace": "according",
+  "why": "p. 380: paragraph wrongly broken (no indent or name in print); joined; OCR 'ac- cording' read as printed 'according'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "troubled, Theophyl. To pi'ove",
+  "replace": "troubled.\n\nTheophyl. To prove",
+  "why": "p. 380: new quotation split into its own paragraph before 'Theophyl.'; OCR 'troubled,' read as printed 'troubled.'; OCR 'pi'ove' read as printed 'prove'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "com-\n\nmands,",
+  "replace": "commands,",
+  "why": "p. 380: paragraph wrongly broken (no indent or name in print); joined; OCR 'com- mands,' read as printed 'commands,'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "\n\nwomanly.\n\nAug. ",
+  "replace": " womanly.\n\n",
+  "why": "p. 380: paragraph wrongly broken (no indent or name in print); joined; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": " Dom!'^ but",
+  "replace": " but",
+  "why": "p. 380: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": " peo])le. Chrys.",
+  "replace": " people.\n\nChrys.",
+  "why": "p. 380: new quotation split into its own paragraph before 'Chrys.'; OCR 'peo])le.' read as printed 'people.'. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "did S;l''- ",
+  "replace": "did ",
+  "why": "p. 380: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": " Horn.' ask",
+  "replace": " ask",
+  "why": "p. 380: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "sus]iicions. Aug. The\n\n1.",
+  "replace": "suspicions.\n\nAug. The",
+  "why": "p. 380: OCR 'sus]iicions.' read as printed 'suspicions.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "That\n\n83. ",
+  "replace": "That ",
+  "why": "p. 380: paragraph wrongly broken (no indent or name in print); joined; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0518",
+  "find": "mi\"Txv. ^^S^^ ^^ ^^^",
+  "replace": "sign of its",
+  "why": "p. 380: OCR 'mi\"Txv. ^^S^^ ^^ ^^^' read as printed 'sign of its'. Checked against the page image."
+ },
+ {
+  "passage": "0519",
+  "continues": true,
+  "why": "p. 380: its first paragraph runs on from 0518's Augustine quotation (\"the question: He / being as it were\": no indent in print)."
+ },
+ {
+  "passage": "0519",
+  "find": "saying, / know",
+  "replace": "saying, I know",
+  "why": "p. 381: OCR '/' read as printed 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0519",
+  "find": "keep- Matt. ing",
+  "replace": "keeping",
+  "why": "p. 381: OCR 'keep- Matt. ing' read as printed 'keeping'. Checked against the page image."
+ },
+ {
+  "passage": "0519",
+  "find": "unto Him^ Lord,",
+  "replace": "unto Him, Lord,",
+  "why": "p. 381: OCR 'Him^' read as printed 'Him,'. Checked against the page image."
+ },
+ {
+  "passage": "0519",
+  "find": " Chrvs. He Chrys.",
+  "replace": "\n\nChrys. He",
+  "why": "p. 381: new quotation split into its own paragraph before 'Chrys.'; OCR 'Chrvs.' read as printed 'Chrys.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0519",
+  "find": "seemed asixiii.i, if",
+  "replace": "seemed as if",
+  "why": "p. 381: OCR 'asixiii.i,' read as printed 'as'. Checked against the page image."
+ },
+ {
+  "passage": "0519",
+  "find": "see. Aug.",
+  "replace": "see.\n\nAug.",
+  "why": "p. 381: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0519",
+  "find": " Aug. pities,",
+  "replace": " pities,",
+  "why": "p. 381: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0519",
+  "find": "Look ujjon my",
+  "replace": "Look upon my",
+  "why": "p. 381: OCR 'ujjon' read as printed 'upon'. Checked against the page image."
+ },
+ {
+  "passage": "0519",
+  "find": "misery, andr,^^ forgive",
+  "replace": "misery, and forgive",
+  "why": "p. 381: OCR 'andr,^^' read as printed 'and'. Checked against the page image."
+ },
+ {
+  "passage": "0519",
+  "find": "sin. Ps.",
+  "replace": "sin.",
+  "why": "p. 381: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "wept. Alcuin.",
+  "replace": "wept.\n\nAlcuin.",
+  "why": "p. 381: new quotation split into its own paragraph before 'Alcuin.'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "divine. Aug.",
+  "replace": "divine.\n\nAug.",
+  "why": "p. 381: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "did Aug. ",
+  "replace": "did ",
+  "why": "p. 381: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "weep? Bede.",
+  "replace": "weep?\n\nBede.",
+  "why": "p. 381: new quotation split into its own paragraph before 'Bede.'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "cus- no'n^cc.' tomary",
+  "replace": "customary",
+  "why": "p. 381: OCR 'cus- no'n^cc.' tomary' read as printed 'customary'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "weeping: T/ien said",
+  "replace": "weeping: Then said",
+  "why": "p. 381: OCR 'T/ien' read as printed 'Then'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "him. Aug.",
+  "replace": "him.\n\nAug.",
+  "why": "p. 381: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "Lord ca7ne not",
+  "replace": "Lord came not",
+  "why": "p. 381: OCR 'ca7ne' read as printed 'came'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "repentance, ^l'^^^'",
+  "replace": "repentance.",
+  "why": "p. 381: OCR 'repentance, ^l'^^^'' read as printed 'repentance.'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "said, Coiddnot this",
+  "replace": "said, Could not this",
+  "why": "p. 381: OCR 'Coiddnot' read as printed 'Could not'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "death. Chrys.",
+  "replace": "death.\n\nChrys.",
+  "why": "p. 381: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "evidenced Hisjxiihi. power,",
+  "replace": "evidenced His power,",
+  "why": "p. 381: OCR 'Hisjxiihi.' read as printed 'His'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "the matter, Jesus",
+  "replace": "the matter. Jesus",
+  "why": "p. 381: OCR 'matter,' read as printed 'matter.'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "affections. Aug.",
+  "replace": "affections.\n\nAug.",
+  "why": "p. 381: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "this said,^^'^'''^* who",
+  "replace": "this said, who",
+  "why": "p. 381: OCR 'said,^^'^'''^*' read as printed 'said,'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "habit. // was",
+  "replace": "habit. It was",
+  "why": "p. 381: OCR '//' read as printed 'It'. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "man. Bede.\n\nA",
+  "replace": "man.\n\nBede. A",
+  "why": "p. 381: spacing corrected to the print. Checked against the page image."
+ },
+ {
+  "passage": "0520",
+  "find": "hollow iu a",
+  "replace": "hollow in a",
+  "why": "p. 382: OCR 'iu' read as printed 'in'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "continues": true,
+  "why": "p. 382: its first paragraph runs on from 0520's Bede quotation (\"It is called a monument, / because it reminds us\": no indent in print)."
+ },
+ {
+  "passage": "0521",
+  "find": "Chrys. Jesus Said,",
+  "replace": "Jesus said,",
+  "why": "p. 382: margin reference, doubled name or note mark removed; OCR 'Said,' read as printed 'said,'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "stone. Chrys.",
+  "replace": "stone.\n\nChrys.",
+  "why": "p. 382: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "why i^°\"o ",
+  "replace": "why ",
+  "why": "p. 382: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "stone } Could 2.,",
+  "replace": "stone? Could",
+  "why": "p. 382: OCR 'stone }' read as printed 'stone?'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "the\n\nblind",
+  "replace": "the blind",
+  "why": "p. 382: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": " Aug. grave,",
+  "replace": " grave,",
+  "why": "p. 382: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": " Aug. Take 22. y6",
+  "replace": "\n\nAug. Take ye",
+  "why": "p. 382: new quotation split into its own paragraph before 'Aug.'; OCR '22. y6' read as printed 'ye'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "stone; mystically. Take",
+  "replace": "stone; mystically, Take",
+  "why": "p. 382: OCR 'mystically.' read as printed 'mystically,'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": " Aug, law,",
+  "replace": " law,",
+  "why": "p. 382: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "grace. Aug.",
+  "replace": "grace.\n\nAug.",
+  "why": "p. 382: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "who Ouse^st ",
+  "replace": "who ",
+  "why": "p. 382: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "Gentile\n\n61. ",
+  "replace": "Gentile ",
+  "why": "p. 382: paragraph wrongly broken (no indent or name in print); joined; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "of coiTupt life,",
+  "replace": "of corrupt life,",
+  "why": "p. 382: OCR 'coiTupt' read as printed 'corrupt'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "Aug. believers. ",
+  "replace": "believers.\n\n",
+  "why": "p. 382: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "Lazarus, ■Qq^^' ",
+  "replace": "Lazarus, ",
+  "why": "p. 382: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "not\n\nfully",
+  "replace": "not fully",
+  "why": "p. 382: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "brother; 3Iartha, the",
+  "replace": "brother; Martha, the",
+  "why": "p. 382: OCR '3Iartha,' read as printed 'Martha,'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "was dead^ saith",
+  "replace": "was dead, saith",
+  "why": "p. 382: OCR 'dead^' read as printed 'dead,'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "Him., Lord^",
+  "replace": "Him, Lord,",
+  "why": "p. 382: OCR 'Him., Lord^' read as printed 'Him, Lord,'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "days. Tiie-OPHYL. ",
+  "replace": "days.\n\nTheophyl. ",
+  "why": "p. 382: new quotation split into its own paragraph before 'Theophyl.'; OCR 'Tiie-OPHYL.' read as printed 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "it\n\nimpossible",
+  "replace": "it impossible",
+  "why": "p. 382: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "Bede. after death. ",
+  "replace": "after death.\n\n",
+  "why": "p. 382: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "(Nic.) of wonder. ",
+  "replace": "of wonder.\n\n",
+  "why": "p. 382: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "the Chrys. ",
+  "replace": "the ",
+  "why": "p. 382: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "the lxiii.2. ",
+  "replace": "the ",
+  "why": "p. 382: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": "Lazarus\n\ncome",
+  "replace": "Lazarus come",
+  "why": "p. 382: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0521",
+  "find": " The-\n\nOPHYL.",
+  "replace": "\n\nTheophyl.",
+  "why": "p. 382: OCR 'The- OPHYL.' read as printed 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "continues": true,
+  "why": "p. 382: its first paragraph runs on from 0521's Theophylact quotation (\"what He had told her / before\": no indent in print)."
+ },
+ {
+  "passage": "0522",
+  "find": "unto her. Said",
+  "replace": "unto her, Said",
+  "why": "p. 382: OCR 'her.' read as printed 'her,'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "thou uouldest believe,",
+  "replace": "thou wouldest believe,",
+  "why": "p. 382: OCR 'uouldest' read as printed 'wouldest'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "shouldest Chrys. ",
+  "replace": "shouldest ",
+  "why": "p. 382: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "God? Chrys.",
+  "replace": "God?\n\nChrys.",
+  "why": "p. 382: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "ixiii. He said above.",
+  "replace": "He said above,",
+  "why": "p. 382: margin reference, doubled name or note mark removed; OCR 'above.' read as printed 'above,'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "not rebiike her",
+  "replace": "not rebuke her",
+  "why": "p. 382: OCR 'rebiike' read as printed 'rebuke'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "Tliou shalt Aug.",
+  "replace": "Thou shalt",
+  "why": "p. 382: OCR 'Tliou' read as printed 'Thou'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "God. Aug.",
+  "replace": "God.\n\nAug.",
+  "why": "p. 382: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "God, 'that he",
+  "replace": "God, that he",
+  "why": "p. 382: OCR ''that' read as printed 'that'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "stone. Origkn. ",
+  "replace": "stone.\n\nOrigen. ",
+  "why": "p. 383: new quotation split into its own paragraph before 'Origen.'; OCR 'Origkn.' read as printed 'Origen.'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "delay inorig, taking",
+  "replace": "delay in taking",
+  "why": "p. 383: OCR 'inorig,' read as printed 'in'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "J™j^\" ssiid,",
+  "replace": "said,",
+  "why": "p. 383: OCR 'J™j^\" ssiid,' read as printed 'said,'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "he slinketh, for",
+  "replace": "he stinketh, for",
+  "why": "p. 383: OCR 'slinketh,' read as printed 'stinketh,'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "he ha/h been",
+  "replace": "he hath been",
+  "why": "p. 383: OCR 'ha/h' read as printed 'hath'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "the stoi/e. Some",
+  "replace": "the stone. Some",
+  "why": "p. 383: OCR 'stoi/e.' read as printed 'stone.'. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "him.\n\nHis ",
+  "replace": "him.\n\n46. But some of them went their ways to the Pharisees, and told them what things Jesus had done.\n\nAlcuin. Christ, as man, being inferior to the Father, prays to Him for Lazarus's resurrection; and declares that He is heard: And Jesus lifted up His eyes, and said, Father, I thank Thee that Thou hast heard Me.\n\nOrigen. He lifted up His eyes; mystically, He lifted up the human mind by prayer to the Father above. We should pray after Christ's pattern, Lift up the eyes of our heart, and raise them above present things in memory, in thought, in intention. If to them who pray worthily after this fashion is given the promise in Isaiah, Thou shalt cry, and He shall say, Here I am; what answer, think we, our Lord and Saviour would receive? He was about to pray for the resurrection of Lazarus. He was heard by the Father before He prayed; His ",
+  "why": "p. 383: new quotation split into its own paragraph before 'Alcuin.', 'Origen.'; text lost by the OCR restored from the image. Checked against the page image."
+ },
+ {
+  "passage": "0522",
+  "find": "mad \\",
+  "replace": "made.",
+  "why": "p. 384: OCR 'mad \\' read as printed 'made.'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "continues": true,
+  "why": "p. 384: its first paragraph runs on from 0522's Origen quotation (\"And therefore He / begins with giving thanks\": no indent in print)."
+ },
+ {
+  "passage": "0523",
+  "find": "thanks; / thank",
+  "replace": "thanks; I thank",
+  "why": "p. 384: OCR '/' read as printed 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "Chry». hast heard 3Ie. ",
+  "replace": "hast heard Me.\n\n",
+  "why": "p. 384: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed; OCR '3Ie.' read as printed 'Me.'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": " jjj°™2 between",
+  "replace": " between",
+  "why": "p. 384: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "and Thoe. Thou",
+  "replace": "and Thee. Thou",
+  "why": "p. 384: OCR 'Thoe.' read as printed 'Thee.'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "equals. Tiiat the",
+  "replace": "equals. That the",
+  "why": "p. 384: OCR 'Tiiat' read as printed 'That'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "follow, Aitd I",
+  "replace": "follow, And I",
+  "why": "p. 384: OCR 'Aitd' read as printed 'And'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "heardest 3Ie always:",
+  "replace": "heardest Me always:",
+  "why": "p. 384: OCR '3Ie' read as printed 'Me'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": " Hilar, abound",
+  "replace": " abound",
+  "why": "p. 384: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "discourses. Hilary.",
+  "replace": "discourses.\n\nHilary.",
+  "why": "p. 384: new quotation split into its own paragraph before 'Hilary.'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "instruction. Chrys. Chrys.",
+  "replace": "instruction.\n\nChrys.",
+  "why": "p. 384: new quotation split into its own paragraph before 'Chrys.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "say, Tliat they",
+  "replace": "say, That they",
+  "why": "p. 384: OCR 'Tliat' read as printed 'That'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "lxiv?2. i^fsrior",
+  "replace": "inferior",
+  "why": "p. 384: OCR 'lxiv?2. i^fsrior' read as printed 'inferior'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "not, Jiast sent",
+  "replace": "not, hast sent",
+  "why": "p. 384: OCR 'Jiast' read as printed 'hast'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "weak,\n\nacknowledging",
+  "replace": "weak, acknowledging",
+  "why": "p. 384: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "sent 3Ie in",
+  "replace": "sent Me in",
+  "why": "p. 384: OCR '3Ie' read as printed 'Me'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": " Aug. accordance",
+  "replace": " accordance",
+  "why": "p. 384: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "will. Aug.",
+  "replace": "will.\n\nAug.",
+  "why": "p. 384: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "grave ^^^\" which",
+  "replace": "grave in which",
+  "why": "p. 384: OCR '^^^\"' read as printed 'in'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "Lazarus sle})t, as",
+  "replace": "Lazarus slept, as",
+  "why": "p. 384: OCR 'sle})t,' read as printed 'slept,'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "and Serm. ",
+  "replace": "and ",
+  "why": "p. 384: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "\n\nA}id ivhen",
+  "replace": " And when",
+  "why": "p. 384: paragraph wrongly broken (no indent or name in print); joined; OCR 'A}id ivhen' read as printed 'And when'. Checked against the page image."
+ },
+ {
+  "passage": "0523",
+  "find": "thus spoken. He",
+  "replace": "thus spoken, He",
+  "why": "p. 384: OCR 'spoken.' read as printed 'spoken,'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "continues": true,
+  "why": "p. 384: its first paragraph runs on from 0523's Augustine quotation (\"He cried with a loud voice, / Lazarus, come forth\": no indent in print)."
+ },
+ {
+  "passage": "0524",
+  "find": "ma}' Chrys.",
+  "replace": "may",
+  "why": "p. 384: OCR 'ma}' Chrys.' read as printed 'may'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "dead. Chrys, ",
+  "replace": "dead.\n\nChrys. ",
+  "why": "p. 384: new quotation split into its own paragraph before 'Chrys.'; OCR 'Chrys,' read as printed 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "lxiv\"2 '^\"^' ^^^'^^ f^^'t^h",
+  "replace": "but, Come forth,",
+  "why": "p. 384: OCR 'lxiv\"2 '^\"^' ^^^'^^ f^^'t^h' read as printed 'but, Come forth,'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "in M}-^ Father's",
+  "replace": "in My Father's",
+  "why": "p. 384: OCR 'M}-^' read as printed 'My'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "throwing off\" the",
+  "replace": "throwing off the",
+  "why": "p. 384: OCR 'off\"' read as printed 'off'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "power. Theophyl.",
+  "replace": "power.\n\nTheophyl.",
+  "why": "p. 384: new quotation split into its own paragraph before 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "And fie that",
+  "replace": "And he that",
+  "why": "p. 385: OCR 'fie' read as printed 'he'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "foot uilh grave",
+  "replace": "foot with grave",
+  "why": "p. 385: OCR 'uilh' read as printed 'with'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "face nas bound",
+  "replace": "face was bound",
+  "why": "p. 385: OCR 'nas' read as printed 'was'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "trith a naj)kin.",
+  "replace": "with a napkin.",
+  "why": "p. 385: OCR 'trith' read as printed 'with'; OCR 'naj)kin.' read as printed 'napkin.'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "live. Origen.",
+  "replace": "live.\n\nOrigen.",
+  "why": "p. 385: new quotation split into its own paragraph before 'Origen.'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "joint work.of Father",
+  "replace": "joint work of Father",
+  "why": "p. 385: OCR 'work.of' read as printed 'work of'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "and quickeneih them,",
+  "replace": "and quickeneth them,",
+  "why": "p. 385: OCR 'quickeneih' read as printed 'quickeneth'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "ichom He nill. ",
+  "replace": "whom He will.\n\n",
+  "why": "p. 385: verse/lemma paragraph split as printed; OCR 'ichom' read as printed 'whom'; OCR 'nill.' read as printed 'will.'. Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "Loose hint, that",
+  "replace": "Loose him, that",
+  "why": "p. 385: OCR 'hint,' read as printed 'him,'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "continues": true,
+  "why": "p. 385: starts mid-word, continuing 0524's Chrysostom quotation (\"His humi- / lity\"; no indent in print)."
+ },
+ {
+  "passage": "0525",
+  "find": "display. Origen.",
+  "replace": "display.\n\nOrigen.",
+  "why": "p. 385: new quotation split into its own paragraph before 'Origen.'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "what tilings Jesus",
+  "replace": "what things Jesus",
+  "why": "p. 385: OCR 'tilings' read as printed 'things'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "oppo-\n\nnents",
+  "replace": "opponents",
+  "why": "p. 385: paragraph wrongly broken (no indent or name in print); joined; OCR 'oppo- nents' read as printed 'opponents'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "Phari-\n\nsees:",
+  "replace": "Pharisees:",
+  "why": "p. 385: paragraph wrongly broken (no indent or name in print); joined; OCR 'Phari- sees:' read as printed 'Pharisees:'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "them zvent to",
+  "replace": "them went to",
+  "why": "p. 385: OCR 'zvent' read as printed 'went'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "done. Aug.",
+  "replace": "done.\n\nAug.",
+  "why": "p. 385: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "according toAug.iib. the",
+  "replace": "according to the",
+  "why": "p. 385: OCR 'toAug.iib.' read as printed 'to'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "\n\n2 c\n\n",
+  "replace": " ",
+  "why": "p. 385: paragraph wrongly broken (no indent or name in print); joined; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "as\n\nwell.",
+  "replace": "as well.",
+  "why": "p. 386: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": " ^\"g- in",
+  "replace": " in",
+  "why": "p. 386: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "facts. Aug.",
+  "replace": "facts.\n\nAug.",
+  "why": "p. 386: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": " Tr.super … Joan.",
+  "replace": "",
+  "why": "p. 386: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "xlix. 3. ^i^gg j^qj. gyffgi- it tQ (Jig",
+  "replace": "does not suffer it to die",
+  "why": "p. 386: OCR 'xlix. 3. ^i^gg j^qj. gyffgi-' read as printed 'does not suffer'; OCR 'tQ (Jig' read as printed 'to die'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "miraculous\n\nresurrections",
+  "replace": "miraculous resurrections",
+  "why": "p. 386: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "resur-Greg.iv. rcction",
+  "replace": "resurrection",
+  "why": "p. 386: OCR 'resur-Greg.iv. rcction' read as printed 'resurrection'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "soul. Greg.",
+  "replace": "soul.\n\nGreg.",
+  "why": "p. 386: new quotation split into its own paragraph before 'Greg.'. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": " c. xxix.",
+  "replace": "",
+  "why": "p. 386: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0525",
+  "find": "his\n\ngrave.",
+  "replace": "his grave.",
+  "why": "p. 386: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "continues": true,
+  "why": "p. 386: its first paragraph runs on from 0525's Gregory quotation (\"the sinner lying in / sin\": no indent in print)."
+ },
+ {
+  "passage": "0526",
+  "find": "noto-Aug. riously wicked. ",
+  "replace": "notoriously wicked.\n\n",
+  "why": "p. 386: verse/lemma paragraph split as printed; OCR 'noto-Aug. riously' read as printed 'notoriously'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "3. ' 'thought",
+  "replace": "thought",
+  "why": "p. 386: OCR '3. ' 'thought' read as printed 'thought'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "actually\n\ndo",
+  "replace": "actually do",
+  "why": "p. 386: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "Greg, the gate. ",
+  "replace": "the gate.\n\n",
+  "why": "p. 386: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "grave,\n\nwith",
+  "replace": "grave, with",
+  "why": "p. 386: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "down\n\nby",
+  "replace": "down by",
+  "why": "p. 386: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "Divine gi-ace has",
+  "replace": "Divine grace has",
+  "why": "p. 386: OCR 'gi-ace' read as printed 'grace'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "unto Aug.lib.such, and",
+  "replace": "unto such, and",
+  "why": "p. 386: OCR 'Aug.lib.such,' read as printed 'such,'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "them. Aug.",
+  "replace": "them.\n\nAug.",
+  "why": "p. 386: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "Qufpst i\" ^^^®",
+  "replace": "in the",
+  "why": "p. 386: OCR 'Qufpst i\" ^^^®' read as printed 'in the'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": " Aug. And q, ixv.",
+  "replace": "\n\nAug. And",
+  "why": "p. 386: new quotation split into its own paragraph before 'Aug.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "in Joan. He vvould",
+  "replace": "He would",
+  "why": "p. 386: margin reference, doubled name or note mark removed; OCR 'vvould' read as printed 'would'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "Tr.xiix. -^gil i^. it sai(] Qf",
+  "replace": "Well is it said of",
+  "why": "p. 386: OCR 'Tr.xiix. -^gil i^.' read as printed 'Well is'; OCR 'sai(] Qf' read as printed 'said of'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "stinkefh. He ' pessi-mam",
+  "replace": "stinketh. He",
+  "why": "p. 386: OCR 'stinkefh.' read as printed 'stinketh.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": " Aueins -^UG.",
+  "replace": "\n\nAug.",
+  "why": "p. 386: new quotation split into its own paragraph before 'Aug.'; OCR 'Aueins -^UG.' read as printed 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "she sa}-. He",
+  "replace": "she say, He",
+  "why": "p. 386: OCR 'sa}-.' read as printed 'say,'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "days. Ixxxiii. ",
+  "replace": "days. ",
+  "why": "p. 386: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "q. 65. ",
+  "replace": "",
+  "why": "p. 386: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "lusts. Aug.",
+  "replace": "lusts.\n\nAug.",
+  "why": "p. 386: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "Aug. went,",
+  "replace": "wept,",
+  "why": "p. 386: OCR 'Aug. went,' read as printed 'wept,'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "arise. Tract. in Joan, wlio is bowcd",
+  "replace": "arise, who is bowed",
+  "why": "p. 386: OCR 'arise. Tract. in Joan, wlio' read as printed 'arise, who'; OCR 'bowcd' read as printed 'bowed'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "xhx. i^'troubleth",
+  "replace": "troubleth",
+  "why": "p. 386: OCR 'xhx. i^'troubleth' read as printed 'troubleth'. Checked against the page image."
+ },
+ {
+  "passage": "0526",
+  "find": "thou shouldcst be",
+  "replace": "thou shouldest be",
+  "why": "p. 386: OCR 'shouldcst' read as printed 'shouldest'. Checked against the page image."
+ },
+ {
+  "passage": "0527",
+  "continues": true,
+  "why": "p. 386: its first paragraph runs on from 0526's Augustine quotation (\"thou shouldest be / troubled\": no indent in print)."
+ },
+ {
+  "passage": "0527",
+  "find": "Greg, rising again. ",
+  "replace": "rising again.\n\n",
+  "why": "p. 386: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0527",
+  "find": "forth^i. e. to Moral,",
+  "replace": "forth, i. e. to",
+  "why": "p. 386: OCR 'forth^i.' read as printed 'forth, i.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0527",
+  "find": "with-\n\nout",
+  "replace": "without",
+  "why": "p. 386: paragraph wrongly broken (no indent or name in print); joined; OCR 'with- out' read as printed 'without'. Checked against the page image."
+ },
+ {
+  "passage": "0528",
+  "continues": true,
+  "why": "p. 386: its first paragraph runs on from 0527's Gregory quotation (\"he that lies buried in a / guilty conscience\": no indent in print)."
+ },
+ {
+  "passage": "0528",
+  "find": "confession. Aug.",
+  "replace": "confession.\n\nAug.",
+  "why": "p. 386: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0528",
+  "find": "face. Aug.",
+  "replace": "face.\n\nAug.",
+  "why": "p. 387: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0528",
+  "find": "shew thyself.? But",
+  "replace": "shew thyself? But",
+  "why": "p. 387: OCR 'thyself.?' read as printed 'thyself?'. Checked against the page image."
+ },
+ {
+  "passage": "0528",
+  "find": "His ministers. Loose",
+  "replace": "His ministers, Loose",
+  "why": "p. 387: OCR 'ministers.' read as printed 'ministers,'. Checked against the page image."
+ },
+ {
+  "passage": "0528",
+  "find": "let Mm go,",
+  "replace": "let him go,",
+  "why": "p. 387: OCR 'Mm' read as printed 'him'. Checked against the page image."
+ },
+ {
+  "passage": "0528",
+  "find": "shall hind on",
+  "replace": "shall bind on",
+  "why": "p. 387: OCR 'hind' read as printed 'bind'. Checked against the page image."
+ },
+ {
+  "passage": "0528",
+  "find": "heaven. Alcuin.",
+  "replace": "heaven.\n\nAlcuin.",
+  "why": "p. 387: new quotation split into its own paragraph before 'Alcuin.'. Checked against the page image."
+ },
+ {
+  "passage": "0528",
+  "find": "absolved. Bede.",
+  "replace": "absolved.\n\nBede.",
+  "why": "p. 387: new quotation split into its own paragraph before 'Bede.'. Checked against the page image."
+ },
+ {
+  "passage": "0528",
+  "find": "Phari-\n\nsees",
+  "replace": "Pharisees",
+  "why": "p. 387: paragraph wrongly broken (no indent or name in print); joined; OCR 'Phari- sees' read as printed 'Pharisees'. Checked against the page image."
+ },
+ {
+  "passage": "0528",
+  "find": "and said. What",
+  "replace": "and said, What",
+  "why": "p. 387: OCR 'said.' read as printed 'said,'. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "we let. him",
+  "replace": "we let him",
+  "why": "p. 387: OCR 'let.' read as printed 'let'. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "all,\n\n.50. Nor",
+  "replace": "all,\n\n50. Nor",
+  "why": "p. 387: OCR '.50.' read as printed '50.'. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "\n\n2 0 2",
+  "replace": "",
+  "why": "p. 387: paragraph wrongly broken (no indent or name in print); joined; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "Aug. cind Pliarisees",
+  "replace": "and Pharisees",
+  "why": "p. 388: OCR 'Aug. cind Pliarisees' read as printed 'and Pharisees'. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "and said. What",
+  "replace": "and said, What",
+  "why": "p. 388: OCR 'said.' read as printed 'said,'. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": " Aug. Tr.xlix. j3^(. jjjgy jj^^j jjQ",
+  "replace": "\n\nAug. But they had no",
+  "why": "p. 388: new quotation split into its own paragraph before 'Aug.'; OCR 'Tr.xlix. j3^(. jjjgy jj^^j jjQ' read as printed 'But they had no'. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "men\n\nonly",
+  "replace": "men only",
+  "why": "p. 388: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "how\n\nthemselves",
+  "replace": "how themselves",
+  "why": "p. 388: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "ice? for Chrys.",
+  "replace": "we? for",
+  "why": "p. 388: OCR 'ice?' read as printed 'we?'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "miracles. Chiiys. ",
+  "replace": "miracles.\n\nChrys. ",
+  "why": "p. 388: new quotation split into its own paragraph before 'Chrys.'; OCR 'Chiiys.' read as printed 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "whose ^^^' ",
+  "replace": "whose ",
+  "why": "p. 388: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "3. a man. ",
+  "replace": "a man.\n\n",
+  "why": "p. 388: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "auda-t.xxviii. city",
+  "replace": "audacity",
+  "why": "p. 388: OCR 'auda-t.xxviii. city' read as printed 'audacity'. Checked against the page image."
+ },
+ {
+  "passage": "0529",
+  "find": "testified 1^- ",
+  "replace": "testified ",
+  "why": "p. 388: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0530",
+  "continues": true,
+  "why": "p. 388: its first paragraph runs on from 0529's Origen quotation (\"thought that they / could contend\": no indent in print)."
+ },
+ {
+  "passage": "0530",
+  "find": "that Pie who",
+  "replace": "that He who",
+  "why": "p. 388: OCR 'Pie' read as printed 'He'. Checked against the page image."
+ },
+ {
+  "passage": "0530",
+  "find": "Chrys. nation. ",
+  "replace": "nation.\n\n",
+  "why": "p. 388: verse/lemma paragraph split as printed; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0530",
+  "find": "'xiv™3 ^^y",
+  "replace": "they",
+  "why": "p. 388: OCR ''xiv™3 ^^y' read as printed 'they'. Checked against the page image."
+ },
+ {
+  "passage": "0530",
+  "find": "will\n\nsuspect",
+  "replace": "will suspect",
+  "why": "p. 388: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0530",
+  "find": "His train.? Did",
+  "replace": "His train? Did",
+  "why": "p. 389: OCR 'train.?' read as printed 'train?'. Checked against the page image."
+ },
+ {
+  "passage": "0530",
+  "find": "that tliey might",
+  "replace": "that they might",
+  "why": "p. 389: OCR 'tliey' read as printed 'they'. Checked against the page image."
+ },
+ {
+  "passage": "0530",
+  "find": "danger. Aug.",
+  "replace": "danger.\n\nAug.",
+  "why": "p. 389: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0530",
+  "find": "they were/^ug. afraid",
+  "replace": "they were afraid",
+  "why": "p. 389: OCR 'were/^ug.' read as printed 'were'. Checked against the page image."
+ },
+ {
+  "passage": "0530",
+  "find": "other. Okigen. ",
+  "replace": "other.\n\nOrigen. ",
+  "why": "p. 389: new quotation split into its own paragraph before 'Origen.'; OCR 'Okigen.' read as printed 'Origen.'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "continues": true,
+  "why": "p. 389: starts mid-word, continuing 0530's Origen quotation (\"be- / cause\"; no indent in print)."
+ },
+ {
+  "passage": "0531",
+  "find": "Gentiles. Thenonocc. Romans",
+  "replace": "Gentiles. The Romans",
+  "why": "p. 389: OCR 'Thenonocc.' read as printed 'The'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "people. Chrys.",
+  "replace": "people.\n\nChrys.",
+  "why": "p. 389: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "and asked. What",
+  "replace": "and asked, What",
+  "why": "p. 389: OCR 'asked.' read as printed 'asked,'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "Caia-\\^^^' pitas, who was^",
+  "replace": "Caiaphas, who was",
+  "why": "p. 389: OCR 'Caia-\\^^^' pitas,' read as printed 'Caiaphas,'; OCR 'was^' read as printed 'was'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "ijear, Aug. How is'",
+  "replace": "year.\n\nAug. How is",
+  "why": "p. 389: new quotation split into its own paragraph before 'Aug.'; OCR 'ijear,' read as printed 'year.'; OCR 'is'' read as printed 'is'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "office. Alcuin.",
+  "replace": "office.\n\nAlcuin.",
+  "why": "p. 389: new quotation split into its own paragraph before 'Alcuin.'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "Caiaphas Josephiis relates,",
+  "replace": "Caiaphas Josephus relates,",
+  "why": "p. 389: OCR 'Josephiis' read as printed 'Josephus'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "sum, Origen. Orig. \"The",
+  "replace": "sum.\n\nOrigen. The",
+  "why": "p. 389: new quotation split into its own paragraph before 'Origen.'; OCR 'sum,' read as printed 'sum.'; OCR 'Orig. \"The' read as printed 'The'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "ihe^^ Hiyh",
+  "replace": "the High",
+  "why": "p. 389: OCR 'ihe^^ Hiyh' read as printed 'the High'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "of tliat same",
+  "replace": "of that same",
+  "why": "p. 389: OCR 'tliat' read as printed 'that'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "unto them. Ye",
+  "replace": "unto them, Ye",
+  "why": "p. 389: OCR 'them.' read as printed 'them,'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "i.e. l:e sitnon",
+  "replace": "i. e. Ye sit",
+  "why": "p. 389: OCR 'i.e. l:e sitnon' read as printed 'i. e. Ye sit'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "state. Theophyl.",
+  "replace": "state.\n\nTheophyl.",
+  "why": "p. 390: new quotation split into its own paragraph before 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "And thin spake",
+  "replace": "And this spake",
+  "why": "p. 390: OCR 'thin' read as printed 'this'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "himself:\n\nhut ",
+  "replace": "himself: but ",
+  "why": "p. 390: paragraph wrongly broken (no indent or name in print); joined; OCR 'hut' read as printed 'but'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "Orig. shotdd",
+  "replace": "should",
+  "why": "p. 390: OCR 'Orig. shotdd' read as printed 'should'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "nation. Origen.",
+  "replace": "nation.\n\nOrigen.",
+  "why": "p. 390: new quotation split into its own paragraph before 'Origen.'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": "x^iii. prophesielh",
+  "replace": "prophesieth",
+  "why": "p. 390: OCR 'x^iii. prophesielh' read as printed 'prophesieth'. Checked against the page image."
+ },
+ {
+  "passage": "0531",
+  "find": " 12. action",
+  "replace": " action",
+  "why": "p. 390: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0532",
+  "continues": true,
+  "why": "p. 390: its first paragraph runs on from 0531's Origen quotation (\"does one for vainglory. / Caiaphas prophesied\": no indent in print)."
+ },
+ {
+  "passage": "0532",
+  "find": "witness 4, ",
+  "replace": "witness ",
+  "why": "p. 390: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0532",
+  "find": "but 14. ",
+  "replace": "but ",
+  "why": "p. 390: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0532",
+  "find": " 2, that",
+  "replace": " that",
+  "why": "p. 390: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0532",
+  "find": "Tim -^f^'ould",
+  "replace": "should",
+  "why": "p. 390: OCR 'Tim -^f^'ould' read as printed 'should'. Checked against the page image."
+ },
+ {
+  "passage": "0532",
+  "find": "of 10. ",
+  "replace": "of ",
+  "why": "p. 390: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0532",
+  "find": "the speech. Ye",
+  "replace": "the speech, Ye",
+  "why": "p. 390: OCR 'speech.' read as printed 'speech,'. Checked against the page image."
+ },
+ {
+  "passage": "0532",
+  "find": "And again. That",
+  "replace": "And again, That",
+  "why": "p. 390: OCR 'again.' read as printed 'again,'. Checked against the page image."
+ },
+ {
+  "passage": "0532",
+  "find": "the jjeople. It",
+  "replace": "the people. It",
+  "why": "p. 390: OCR 'jjeople.' read as printed 'people.'. Checked against the page image."
+ },
+ {
+  "passage": "0532",
+  "find": "He diedybr the",
+  "replace": "He died for the",
+  "why": "p. 390: OCR 'diedybr' read as printed 'died for'. Checked against the page image."
+ },
+ {
+  "passage": "0532",
+  "find": "the 15. ",
+  "replace": "the ",
+  "why": "p. 390: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "continues": true,
+  "why": "p. 390: starts mid-word, continuing 0532's Origen quotation (\"from them- / selves\"; no indent in print)."
+ },
+ {
+  "passage": "0533",
+  "find": "there-\n\nfore",
+  "replace": "therefore",
+  "why": "p. 390: paragraph wrongly broken (no indent or name in print); joined; OCR 'there- fore' read as printed 'therefore'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "affirm. Aug.",
+  "replace": "affirm.\n\nAug.",
+  "why": "p. 391: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "bad nien may",
+  "replace": "bad men may",
+  "why": "p. 391: OCR 'nien' read as printed 'men'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "Priest. Chrys.",
+  "replace": "Priest.\n\nChrys.",
+  "why": "p. 391: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "from aixv™, wicked",
+  "replace": "from a wicked",
+  "why": "p. 391: OCR 'aixv™,' read as printed 'a'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "uncon-\n\nsciously",
+  "replace": "unconsciously",
+  "why": "p. 391: paragraph wrongly broken (no indent or name in print); joined; OCR 'uncon- sciously' read as printed 'unconsciously'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "heart. Aug.",
+  "replace": "heart.\n\nAug.",
+  "why": "p. 391: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "of w^hich our",
+  "replace": "of which our",
+  "why": "p. 391: OCR 'w^hich' read as printed 'which'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "therefore adds. And",
+  "replace": "therefore adds, And",
+  "why": "p. 391: OCR 'adds.' read as printed 'adds,'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "abroad; i.e. those",
+  "replace": "abroad; i. e. those",
+  "why": "p. 391: OCR 'i.e.' read as printed 'i. e.'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "pre-\n\ndestined",
+  "replace": "predestined",
+  "why": "p. 391: paragraph wrongly broken (no indent or name in print); joined; OCR 'pre- destined' read as printed 'predestined'. Checked against the page image."
+ },
+ {
+  "passage": "0533",
+  "find": "God. Greu. ",
+  "replace": "God.\n\nGreg. ",
+  "why": "p. 391: new quotation split into its own paragraph before 'Greg.'; OCR 'Greu.' read as printed 'Greg.'. Checked against the page image."
+ },
+ {
+  "passage": "0534",
+  "continues": true,
+  "why": "p. 391: starts mid-word, continuing 0533's Gregory quotation (\"thinking to ex- / tinguish\"; no indent in print)."
+ },
+ {
+  "passage": "0534",
+  "find": "mercy. Origen.",
+  "replace": "mercy.\n\nOrigen.",
+  "why": "p. 391: new quotation split into its own paragraph before 'Origen.'. Checked against the page image."
+ },
+ {
+  "passage": "0534",
+  "find": "day fortli^^^^^y^^ they",
+  "replace": "day forth they",
+  "why": "p. 391: OCR 'fortli^^^^^y^^' read as printed 'forth'. Checked against the page image."
+ },
+ {
+  "passage": "0534",
+  "find": "Was this^. then",
+  "replace": "Was this then",
+  "why": "p. 391: OCR 'this^.' read as printed 'this'. Checked against the page image."
+ },
+ {
+  "passage": "0534",
+  "find": "them-\n\nselves,",
+  "replace": "themselves,",
+  "why": "p. 391: paragraph wrongly broken (no indent or name in print); joined; OCR 'them- selves,' read as printed 'themselves,'. Checked against the page image."
+ },
+ {
+  "passage": "0534",
+  "find": "death. Chrys.",
+  "replace": "death.\n\nChrys.",
+  "why": "p. 391: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0534",
+  "find": "Him; nowChiys, their",
+  "replace": "Him; now their",
+  "why": "p. 391: OCR 'nowChiys,' read as printed 'now'. Checked against the page image."
+ },
+ {
+  "passage": "0534",
+  "find": "confirmed. ixv. ",
+  "replace": "confirmed.\n\n54. Jesus therefore walked no more openly among ",
+  "why": "p. 391: verse/lemma paragraph split as printed; OCR 'ixv.' read as printed '54. Jesus therefore walked no '. Checked against the page image."
+ },
+ {
+  "passage": "0534",
+  "find": "con-\n\ntinued",
+  "replace": "continued",
+  "why": "p. 392: paragraph wrongly broken (no indent or name in print); joined; OCR 'con- tinued' read as printed 'continued'. Checked against the page image."
+ },
+ {
+  "passage": "0534",
+  "find": "What tliink ye,",
+  "replace": "What think ye,",
+  "why": "p. 392: OCR 'tliink' read as printed 'think'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "Orjg. Origen.",
+  "replace": "Origen.",
+  "why": "p. 392: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "resohilion of ihe",
+  "replace": "resolution of the",
+  "why": "p. 392: OCR 'resohilion' read as printed 'resolution'; OCR 'ihe' read as printed 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "and \"'Pharisees, Jesus",
+  "replace": "and Pharisees, Jesus",
+  "why": "p. 392: OCR '\"'Pharisees,' read as printed 'Pharisees,'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "Jesus iJierefore walked",
+  "replace": "Jesus therefore walked",
+  "why": "p. 392: OCR 'iJierefore' read as printed 'therefore'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "amon'j the Jens;",
+  "replace": "among the Jews;",
+  "why": "p. 392: OCR 'amon'j' read as printed 'among'; OCR 'Jens;' read as printed 'Jews;'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "went thenee into",
+  "replace": "went thence into",
+  "why": "p. 392: OCR 'thenee' read as printed 'thence'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "Aug. to the ivilderness,",
+  "replace": "to the wilderness,",
+  "why": "p. 392: margin reference, doubled name or note mark removed; OCR 'ivilderness,' read as printed 'wilderness,'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "Ephrahn. Aug. 'Not",
+  "replace": "Ephraim.\n\nAug. Not",
+  "why": "p. 392: new quotation split into its own paragraph before 'Aug.'; OCR 'Ephrahn.' read as printed 'Ephraim.'; OCR ''Not' read as printed 'Not'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "Him; lor, had",
+  "replace": "Him; for, had",
+  "why": "p. 392: OCR 'lor,' read as printed 'for,'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "… their presence. Okigen.",
+  "replace": "their presence.\n\nOrigen.",
+  "why": "p. 392: new quotation split into its own paragraph before 'Origen.'; margin reference, doubled name or note mark removed; OCR 'Okigen.' read as printed 'Origen.'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "vvlien struggles 18.",
+  "replace": "when struggles",
+  "why": "p. 392: OCR 'vvlien' read as printed 'when'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "death lor the",
+  "replace": "death for the",
+  "why": "p. 392: OCR 'lor' read as printed 'for'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "less praisevvorthy now",
+  "replace": "less praiseworthy now",
+  "why": "p. 392: OCR 'praisevvorthy' read as printed 'praiseworthy'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "oppor-\n\ntunity,",
+  "replace": "opportunity,",
+  "why": "p. 392: paragraph wrongly broken (no indent or name in print); joined; OCR 'oppor- tunity,' read as printed 'opportunity,'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "his ofience. But",
+  "replace": "his offence. But",
+  "why": "p. 392: OCR 'ofience.' read as printed 'offence.'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": " Horn! Him:",
+  "replace": " Him:",
+  "why": "p. 392: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "tvith His disciples. CuitYS.",
+  "replace": "with His disciples.\n\nChrys.",
+  "why": "p. 392: new quotation split into its own paragraph before 'Chrys.'; OCR 'tvith' read as printed 'with'; OCR 'CuitYS.' read as printed 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0535",
+  "find": "the cliscij)les to",
+  "replace": "the disciples to",
+  "why": "p. 393: OCR 'cliscij)les' read as printed 'disciples'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "continues": true,
+  "why": "p. 393: starts mid-word, continuing 0535's Chrysostom quotation (\"Yet they con- / tinued\"; no indent in print)."
+ },
+ {
+  "passage": "0536",
+  "find": "arefhet/ ivJiich have Luke22,",
+  "replace": "are they which have",
+  "why": "p. 393: OCR 'arefhet/ ivJiich' read as printed 'are they which'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "temptations. Origen.",
+  "replace": "temptations.\n\nOrigen.",
+  "why": "p. 393: new quotation split into its own paragraph before 'Origen.'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "the Jens, when",
+  "replace": "the Jews, when",
+  "why": "p. 393: OCR 'Jens,' read as printed 'Jews,'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "Word of*-^\"^\"'- God",
+  "replace": "Word of God",
+  "why": "p. 393: OCR 'of*-^\"^\"'-' read as printed 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "Jesus ivent thence.",
+  "replace": "Jesus went thence.",
+  "why": "p. 393: OCR 'ivent' read as printed 'went'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "Isaiah says. More",
+  "replace": "Isaiah says, More",
+  "why": "p. 393: OCR 'says.' read as printed 'says,'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "country — the whole world — near",
+  "replace": "country—the whole world—near",
+  "why": "p. 393: OCR 'country — the' read as printed 'country—the'; OCR 'world — near' read as printed 'world—near'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "deserted Church', to",
+  "replace": "deserted Church, to",
+  "why": "p. 393: OCR 'Church',' read as printed 'Church,'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "to''\"^'^\"' this day. ",
+  "replace": "to this day.\n\n",
+  "why": "p. 393: verse/lemma paragraph split as printed; OCR 'to''\"^'^\"'' read as printed 'to'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "came fi'om heaven",
+  "replace": "came from heaven",
+  "why": "p. 393: OCR 'fi'om' read as printed 'from'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "wished £««a.«. ",
+  "replace": "wished ",
+  "why": "p. 393: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": " ^\"^ at",
+  "replace": " at",
+  "why": "p. 393: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "passover tvas nigh",
+  "replace": "passover was nigh",
+  "why": "p. 393: OCR 'tvas' read as printed 'was'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "hand. That^r. passover",
+  "replace": "hand. That passover",
+  "why": "p. 393: OCR 'That^r.' read as printed 'That'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "go ujd to",
+  "replace": "go up to",
+  "why": "p. 393: OCR 'ujd' read as printed 'up'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "Christ. Theophyl.",
+  "replace": "Christ.\n\nTheophyl.",
+  "why": "p. 393: new quotation split into its own paragraph before 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0536",
+  "find": "and sjjake among",
+  "replace": "and spake among",
+  "why": "p. 393: OCR 'sjjake' read as printed 'spake'. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "continues": true,
+  "why": "p. 393: starts mid-word, continuing 0536's Theophylact quotation (\"spake among them- / selves\"; no indent in print)."
+ },
+ {
+  "passage": "0537",
+  "find": "the temple. What",
+  "replace": "the temple, What",
+  "why": "p. 393: OCR 'temple.' read as printed 'temple,'. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": "feast? Chrys.",
+  "replace": "feast?\n\nChrys.",
+  "why": "p. 393: new quotation split into its own paragraph before 'Chrys.'. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": "for Chrys. ",
+  "replace": "for ",
+  "why": "p. 393: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": "of,^°\"^'\n\nJxv. His death. ",
+  "replace": "of His death.\n\n",
+  "why": "p. 393: OCR 'of,^°\"^' Jxv.' read as printed 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": "notOng.\n\nt.xxviii.",
+  "replace": "not",
+  "why": "p. 393: paragraph wrongly broken (no indent or name in print); joined; OCR 'notOng. t.xxviii.' read as printed 'not'. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": "death. Alcuin.",
+  "replace": "death.\n\nAlcuin.",
+  "why": "p. 394: new quotation split into its own paragraph before 'Alcuin.'. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": "presence. Thbophyl. ",
+  "replace": "presence.\n\nTheophyl. ",
+  "why": "p. 394: new quotation split into its own paragraph before 'Theophyl.'; OCR 'Thbophyl.' read as printed 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": " Orig. they",
+  "replace": " they",
+  "why": "p. 394: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": "Him. Origen.",
+  "replace": "Him.\n\nOrigen.",
+  "why": "p. 394: new quotation split into its own paragraph before 'Origen.'. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": "Mys-\n\ntically,",
+  "replace": "Mystically,",
+  "why": "p. 394: paragraph wrongly broken (no indent or name in print); joined; OCR 'Mys- tically,' read as printed 'Mystically,'. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": " Aug. and",
+  "replace": " and",
+  "why": "p. 394: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": "men. Aug.",
+  "replace": "men.\n\nAug.",
+  "why": "p. 394: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0537",
+  "find": "made liim a",
+  "replace": "made him a",
+  "why": "p. 395: OCR 'liim' read as printed 'him'. Checked against the page image."
+ },
+ {
+  "passage": "0538",
+  "find": "resurrec-\n\ntion",
+  "replace": "resurrection",
+  "why": "p. 396: paragraph wrongly broken (no indent or name in print); joined; OCR 'resurrec- tion' read as printed 'resurrection'. Checked against the page image."
+ },
+ {
+  "passage": "0538",
+  "find": "dead. Theophyl.",
+  "replace": "dead.\n\nTheophyl.",
+  "why": "p. 396: new quotation split into its own paragraph before 'Theophyl.'. Checked against the page image."
+ },
+ {
+  "passage": "0538",
+  "find": "commence-\n\nment",
+  "replace": "commencement",
+  "why": "p. 396: paragraph wrongly broken (no indent or name in print); joined; OCR 'commence- ment' read as printed 'commencement'. Checked against the page image."
+ },
+ {
+  "passage": "0538",
+  "find": "entertainment Avas in",
+  "replace": "entertainment was in",
+  "why": "p. 396: OCR 'Avas' read as printed 'was'. Checked against the page image."
+ },
+ {
+  "passage": "0538",
+  "find": "upon herself The",
+  "replace": "upon herself. The",
+  "why": "p. 396: OCR 'herself' read as printed 'herself.'. Checked against the page image."
+ },
+ {
+  "passage": "0538",
+  "find": " Aug. that",
+  "replace": " that",
+  "why": "p. 396: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0538",
+  "find": "Him. Aug.",
+  "replace": "Him.\n\nAug.",
+  "why": "p. 396: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "continues": true,
+  "why": "p. 396: starts mid-sentence, continuing 0538's Augustine quotation (\"He lived, talked, / feasted\")."
+ },
+ {
+  "passage": "0539",
+  "find": "' feasted;",
+  "replace": "feasted;",
+  "why": "p. 396: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "Chrys. confouuded, ",
+  "replace": "confounded.\n\n",
+  "why": "p. 396: verse/lemma paragraph split as printed; OCR 'Chrys. confouuded,' read as printed 'confounded.'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": " Horn. -,,, ii 1 • T -1 Ixv.",
+  "replace": "",
+  "why": "p. 396: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "Lord,\n\ntreating",
+  "replace": "Lord, treating",
+  "why": "p. 396: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "Mary\n\na",
+  "replace": "Mary a",
+  "why": "p. 396: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "^^s- Jesus, and iviped",
+  "replace": "Jesus, and wiped",
+  "why": "p. 396: margin reference, doubled name or note mark removed; OCR 'iviped' read as printed 'wiped'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "hair. Aug.",
+  "replace": "hair.\n\nAug.",
+  "why": "p. 396: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": " 6 …",
+  "replace": "",
+  "why": "p. 396: margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "came. Alcuin.",
+  "replace": "came.\n\nAlcuin.",
+  "why": "p. 396: new quotation split into its own paragraph before 'Alcuin.'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "ointment. Aug. Aug.",
+  "replace": "ointment.\n\nAug.",
+  "why": "p. 396: new quotation split into its own paragraph before 'Aug.'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "Evang. wot",
+  "replace": "not",
+  "why": "p. 396: OCR 'Evang. wot' read as printed 'not'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "the\n\nhead,",
+  "replace": "the head,",
+  "why": "p. 396: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "was\n\npoured",
+  "replace": "was poured",
+  "why": "p. 396: paragraph wrongly broken (no indent or name in print); joined. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "feet.'' Matthew and 26,",
+  "replace": "feet? Matthew and",
+  "why": "p. 396: OCR 'feet.''' read as printed 'feet?'; margin reference, doubled name or note mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "Marki4 ^^",
+  "replace": "the",
+  "why": "p. 396: OCR 'Marki4 ^^' read as printed 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "•^- narration %",
+  "replace": "narration,",
+  "why": "p. 396: OCR '•^- narration %' read as printed 'narration,'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "ointment. Aug.",
+  "replace": "ointment.\n\nAug.",
+  "why": "p. 396: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "we ore the",
+  "replace": "we are the",
+  "why": "p. 397: OCR 'ore' read as printed 'are'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "savour cff death",
+  "replace": "savour of death",
+  "why": "p. 397: OCR 'cff' read as printed 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "savour of^ life",
+  "replace": "savour of life",
+  "why": "p. 397: OCR 'of^' read as printed 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "life. Aug.",
+  "replace": "life.\n\nAug.",
+  "why": "p. 397: new quotation split into its own paragraph before 'Aug.'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "wasde tiot this oi7itment",
+  "replace": "was not this ointment",
+  "why": "p. 397: OCR 'wasde tiot' read as printed 'was not'; OCR 'oi7itment' read as printed 'ointment'. Checked against the page image."
+ },
+ {
+  "passage": "0539",
+  "find": "who munnured at",
+  "replace": "who murmured at",
+  "why": "p. 397: OCR 'munnured' read as printed 'murmured'. Checked against the page image."
+ },
+ {
+  "passage": "0540",
+  "continues": true,
+  "why": "p. 397: starts mid-word, continuing 0539's Augustine quotation (\"were per- / suaded\"; no indent in print)."
+ },
+ {
+  "passage": "0540",
+  "find": "poor, hut because",
+  "replace": "poor, but because",
+  "why": "p. 397: OCR 'hut' read as printed 'but'. Checked against the page image."
+ },
+ {
+  "passage": "0540",
+  "find": "therein. Alcuin.",
+  "replace": "therein.\n\nAlcuin.",
+  "why": "p. 397: new quotation split into its own paragraph before 'Alcuin.'. Checked against the page image."
+ },
+ {
+  "passage": "0540",
+  "find": " as a thief",
+  "replace": " as a thief.",
+  "why": "p. 397: OCR 'thief' read as printed 'thief.'. Checked against the page image."
  }
 ]
