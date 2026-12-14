@@ -3121,7 +3121,7 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
             # chapter it stands in.
             q = npnf202.PARTS[eid]
             works.append(Work(work_key=eid, ordinal=len(works) + 1, title=q.title,
-                              author=q.writer))
+                              author=q.writer, notes=q.note))
             chapters.append((None, elem, ChapterPlan(
                 label=_clip(q.title), work_key=eid, work_label=head.number,
                 any_length=True, headings=marks)))
