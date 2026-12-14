@@ -205,3 +205,5 @@ def test_the_divine_trinity_builds_whole():
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor
         assert p.chapter_label and p.reference.startswith(TRINITY.title), p.anchor
+    pinned = json.loads((CALLS / f"{TRINITY.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(TRINITY) == pinned
