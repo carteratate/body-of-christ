@@ -96,7 +96,11 @@ TRINITY = Volume("preuss-pohle-2-trinity", "divinetrinitydog00pohluoft", "divine
                          "additional references", copyright=1911,
                          nihil_obstat="10 Nov. 1911", imprimatur="13 Nov. 1911"))
 
-VOLUMES = (GOD, TRINITY)
+AUTHOR = Volume("preuss-pohle-3-author-of-nature", "GodTheAuthorOfNature",
+                "god-author-nature-supernatural", "God the Author of Nature and the Supernatural",
+                POHLE, 1916, "Dogmatic Theology, vol. III")
+
+VOLUMES = (GOD, TRINITY, AUTHOR)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
@@ -144,9 +148,11 @@ _NUMBERED_BOOK = re.compile(
 _AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|[-–=×]\s?\d|times\b)")
 _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
-# Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600".
+# Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600",
+# and a council's "Canon 3".
 _BEFORE = frozenset(
-    "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent., figure number".split())
+    "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent., figure number "
+    "Canon".split())
 # A note's number never reaches this; a figure past it is a year, a page or a count.
 _LARGEST_CALL = 299
 

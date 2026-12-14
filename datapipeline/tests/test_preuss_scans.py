@@ -65,10 +65,12 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     # A section sign before its figure is the text's, not a note's mark.
     ("which we have adopted in §2, we", "which we have adopted in §2, we"),
     ("a word § and its note", "a word and its note"),
+    ("A. D. 529. Canon 15 says:", "A. D. 529. Canon 15 says:"),   # a council's canon
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept
 TRINITY = P.TRINITY
+AUTHOR = P.AUTHOR
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -275,3 +277,56 @@ def test_the_two_tables_of_notions_stay_with_their_explanation():
             "Filius: a) non generat; b) sed generatur; c) non spiratur; d) sed spirat.\n\n"
             "Spiritus S.: a) non generatur; b) non generat; c) non spirat; d) sed spiratur."
             "\n\nb) Only such negative marks are really and properly Notions") in first
+
+
+def test_god_the_author_of_nature_builds_whole():
+    doc = _frozen(AUTHOR)
+    assert doc.id == "b0f117c0-2938-5bbd-902e-2920b2f3647d"
+    assert len(doc.passages) == 166
+    assert doc.metadata["source_key"] == \
+        "theologians/GodTheAuthorOfNature/god-author-nature-supernatural"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(AUTHOR.work) if e["kind"] == "section"]
+    assert chapters == [f"{AUTHOR.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Introduction; Part I with its three chapters (16 sections with their articles)
+    # and Part II with its three (28).
+    assert groups == {"introduction": 1, "part-1": 16, "part-2": 28}
+    # The second edition the scan prints (St. Louis, 1916; copyright 1912).
+    assert doc.year == 1916 and doc.metadata["genre"] == "treatise"
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{AUTHOR.slug}/part-1"] == "Part I: Creation Considered as a Divine Act"
+    assert labels[f"{AUTHOR.slug}/part-2/chapter-2/section-3/article-1"] == \
+        "Part II, Chapter II, Section 3, Article 1: The Sin of Adam Considered as the First " \
+        "Sin, and Its Effects on Our Proto-Parents"
+    assert labels[f"{AUTHOR.slug}/part-2/chapter-3"] == "Part II, Chapter III: Christian Angelology"
+    first = {}
+    for p in doc.passages:
+        first.setdefault(p.chapter_key, p)
+    # Part I's first chapter is a group: its headings open its first section.
+    opening = first[f"{AUTHOR.slug}/part-1/chapter-1/section-1"]
+    assert opening.content.startswith(
+        "Chapter I\n\nThe Beginning of the World, or Creation as a Production out of "
+        "Nothing\n\nSection 1\n\nThe Dogma\n\n")
+    assert [(m["role"], m.get("level")) for m in opening.metadata["headings"]] == [
+        ("heading", 2), ("heading", 2), ("heading", 3), ("heading", 3)]
+    assert first[f"{AUTHOR.slug}/introduction"].content.startswith(
+        "Introduction\n\nIn two previous volumes we considered God")
+    # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Stentrup, Das Dogma" not in text
+    # A council's canons keep their numbers; the Hebrew verb the OCR dropped is restored.
+    assert "Canon 3 anathematizes" in text and "Canon 15 says" in text
+    assert "such verbs as עָשָׂה and יָצַר, which" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(AUTHOR.title), p.anchor
+    pinned = json.loads((CALLS / f"{AUTHOR.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(AUTHOR) == pinned

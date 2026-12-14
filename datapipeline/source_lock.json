@@ -10203,6 +10203,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/GodTheAuthorOfNature/GodTheAuthorOfNature_djvu.xml",
+  "sha256": "62a554b9d986f561b90622e6dabdf3d4c5b83ebf2ba043e93fa74c2db904da83",
+  "bytes": 6261143,
+  "url": "https://archive.org/download/GodTheAuthorOfNature/GodTheAuthorOfNature_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/PassionDeathOfJesusChristV5/PassionDeathOfJesusChristV5_djvu.xml",
   "sha256": "8ed1aa70d10039d368c7657213422d688d1bca4a18ae7c99dfb6481dcaa7b3e0",
   "bytes": 13395544,
