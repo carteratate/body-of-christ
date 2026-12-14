@@ -774,7 +774,10 @@ _TRANSLATIONS = {
     "Art and Book Company edition (1901)": "Art and Book Company edition (1901)",
 }
 _TAILS = re.compile(r"(?:\.\s+(?:Sourced via|Text:).*|;.*|,\s*(?:abridged|extract)\s*)$")
-_SENTENCE = re.compile(r"^(Translated by|Translation|Official English|From Hefele)")
+# "Authorized English version by Arthur Preuss (1911)": the Pohle-Preuss and Koch-Preuss
+# volumes, adapted as well as translated (5.6c).
+_SENTENCE = re.compile(r"^(Translated by|Translation|Official English|From Hefele|"
+                       r"Authorized English version)")
 _SERIES = ("Ante-Nicene Fathers", "Nicene and Post-Nicene Fathers")
 # Translators that are a community, read with "the": "the Benedictines of Stanbrook" (5.6b).
 _BODIES = ("Fathers of ", "Benedictines of ")

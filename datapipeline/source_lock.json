@@ -10258,6 +10258,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/V01GodHisKnowability/V01GodHisKnowability_djvu.xml",
+  "sha256": "044916ef5746f68a7d14bccfddfc7b98cc3e0f776e53112d1b2e01a533fde001",
+  "bytes": 7560716,
+  "url": "https://archive.org/download/V01GodHisKnowability/V01GodHisKnowability_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-08",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/alfonsusworks17liguuoft/alfonsusworks17liguuoft_djvu.xml",
   "sha256": "691baa090bcfe172e852b7e8579c0d0de63fa4f614aaf4a313b8e2c7f614a38b",
   "bytes": 13338098,

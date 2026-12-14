@@ -17,7 +17,7 @@ the text and the outline together and refuses a heading out of place. Pohle divi
 volume into Parts, Chapters, Sections and Articles; a heading with text under it before the
 next heading is a section, the reader's unit, and one whose first line under it is another
 heading is a group. `draft_outline` writes a first outline from the frozen text by those
-rules (`scripts/preuss_outline.py`); the committed outline is checked by hand.
+rules; the committed outline is checked by hand.
 """
 from __future__ import annotations
 
@@ -73,10 +73,13 @@ VOLUMES = (GOD,)
 
 # A "Readings" list opens with its word, the general list of a chapter with "General".
 _READINGS = re.compile(r"^(?:GENERAL |SPECIAL )?READINGS?\s*[:.;]?\s*[—-]", re.IGNORECASE)
+# Openings the OCR garbled past the rule, each read against its page image. The lists are
+# left out, so the proofread left their text as read: vol. I, p. 143's "READINGS".
+_READINGS_MISREAD = ("RiAbiKGS: —",)
 
 
 def is_readings(text: str) -> bool:
-    return bool(_READINGS.match(text))
+    return bool(_READINGS.match(text)) or text.startswith(_READINGS_MISREAD)
 
 
 def kept_paragraphs(data: dict) -> list[_Para]:
@@ -126,7 +129,7 @@ def _title_case(text: str) -> str:
 
 
 def draft_outline(data: dict, front: list[tuple[str, str]] = ()) -> list[dict]:
-    """A first outline of a volume (`scripts/preuss_outline.py`). A numeral line ("ARTICLE
+    """A first outline of a volume. A numeral line ("ARTICLE
     2") and the paragraphs in capitals after it are one heading; `front` names the
     volume's other headings in capitals, each as (its paragraph, its section key), which
     open a section of their own (the General Introduction, Prefatory Remarks). A heading
