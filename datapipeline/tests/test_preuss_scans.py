@@ -53,6 +53,7 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept
+TRINITY = P.TRINITY
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -154,3 +155,55 @@ def test_god_his_knowability_builds_whole():
     # references (pinned, so a change to the rule, or a new volume, shows both lists).
     pinned = json.loads((CALLS / f"{GOD.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(GOD) == pinned
+
+
+def test_the_divine_trinity_builds_whole():
+    doc = _frozen(TRINITY)
+    assert doc.id == "32aec1c2-37a6-55a1-8a66-9b6c50cde27f"
+    assert len(doc.passages) == 146
+    assert doc.metadata["source_key"] == \
+        "theologians/divinetrinitydog00pohluoft/divine-trinity"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(TRINITY.work) if e["kind"] == "section"]
+    assert chapters == [f"{TRINITY.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Introductory Remarks; Part I with its four chapters (28 sections with their
+    # articles) and Part II with its three (5).
+    assert groups == {"introductory-remarks": 1, "part-1": 28, "part-2": 5}
+    assert doc.year == 1912 and doc.metadata["genre"] == "treatise"
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{TRINITY.slug}/part-1"] == \
+        "Part I: The Holy Trinity in Unity, or the Threefold Personality of God"
+    assert labels[f"{TRINITY.slug}/part-1/chapter-2/section-1/article-2"] == \
+        "Part I, Chapter II, Section 1, Article 2: The Modalism of Sabellius"
+    assert labels[f"{TRINITY.slug}/part-2/chapter-3"] == \
+        "Part II, Chapter III: The Unity of Mutual Inexistence, or Perichoresis"
+    first = {}
+    for p in doc.passages:
+        first.setdefault(p.chapter_key, p)
+    # Part II's first chapter is a group: its headings open its first section.
+    opening = first[f"{TRINITY.slug}/part-2/chapter-1/section-1"]
+    assert opening.content.startswith(
+        "Chapter I\n\nOneness of Nature, or the Consubstantiality of the Three Divine "
+        "Persons\n\nSection 1\n\nTritheism and the Church\n\n")
+    assert [(m["role"], m.get("level")) for m in opening.metadata["headings"]] == [
+        ("heading", 2), ("heading", 2), ("heading", 3), ("heading", 3)]
+    # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Drach, De Harmonie" not in text
+    # The book's title over the Introductory Remarks is left out.
+    assert first[f"{TRINITY.slug}/introductory-remarks"].content.startswith(
+        "Introductory Remarks\n\n1. It belongs to the first treatise")
+    assert "THE DIVINE TRINITY" not in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(TRINITY.title), p.anchor
+    pinned = json.loads((CALLS / f"{TRINITY.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(TRINITY) == pinned

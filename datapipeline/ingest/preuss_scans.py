@@ -71,7 +71,10 @@ GOD = Volume("preuss-pohle-1-god", "V01GodHisKnowability", "god-knowability-esse
              "God: His Knowability, Essence, and Attributes", POHLE, 1911,
              "Dogmatic Theology, vol. I")
 
-VOLUMES = (GOD,)
+TRINITY = Volume("preuss-pohle-2-trinity", "divinetrinitydog00pohluoft", "divine-trinity",
+                 "The Divine Trinity", POHLE, 1912, "Dogmatic Theology, vol. II")
+
+VOLUMES = (GOD, TRINITY)
 
 # A "Readings" list opens with its word, the general list of a chapter with "General".
 _READINGS = re.compile(r"^(?:GENERAL |SPECIAL )?READINGS?\s*[:.;]?\s*[—-]", re.IGNORECASE)
