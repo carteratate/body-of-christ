@@ -10469,5 +10469,26 @@
   "find": "truth [t. e. f justice]",
   "replace": "truth [i. e., justice]",
   "why": "p. 468: OCR 't. e. f' for 'i. e.,'. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "himself\" 13.but He",
+  "replace": "himself\" 13 but He",
+  "why": "The OCR set the note call 13 close to the stop of the next word's line; the call stands before \"but\" (the build takes it off)."
+ },
+ {
+  "passage": "0091",
+  "continues": true,
+  "why": "The sentence runs on from the page before (with the | sharp weapons): one paragraph."
+ },
+ {
+  "passage": "0348",
+  "continues": true,
+  "why": "The sentence runs on from the page before (nulla inest ei | necessitas): one paragraph."
+ },
+ {
+  "passage": "0364",
+  "continues": true,
+  "why": "The sentence runs on from the page before (Here | we take justice): one paragraph."
  }
 ]

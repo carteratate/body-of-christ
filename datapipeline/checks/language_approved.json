@@ -5735,9 +5735,9 @@
   "collection": "medieval",
   "title": "God: His Knowability, Essence, and Attributes",
   "language": "la",
-  "words": 5,
-  "starts": "deus quod habet hoc est",
-  "sha1": "6ae938fc0a8e0fc08b892ffe70ca78d7027bedd4"
+  "words": 7,
+  "starts": "augustinian axiom deus quod habet hoc",
+  "sha1": "63e2ab88ce9785ad32ece6198366c7b1cc21ce31"
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
@@ -5895,9 +5895,9 @@
   "collection": "medieval",
   "title": "God: His Knowability, Essence, and Attributes",
   "language": "la",
-  "words": 9,
-  "starts": "est autem deus verax omnis autem",
-  "sha1": "1a2b2ad2e90179e45d3a33c181eabbade7af2a9a"
+  "words": 10,
+  "starts": "romans est autem deus verax omnis",
+  "sha1": "32a2ee3282ae3e2cbd2d1ed6cb2f4e35edfbb30f"
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
@@ -7421,7 +7421,7 @@
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
-  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p11",
+  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p10",
   "collection": "medieval",
   "title": "God: His Knowability, Essence, and Attributes",
   "language": "la",
@@ -7431,7 +7431,7 @@
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
-  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p11",
+  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p10",
   "collection": "medieval",
   "title": "God: His Knowability, Essence, and Attributes",
   "language": "la",
@@ -7441,7 +7441,7 @@
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
-  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p11",
+  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p10",
   "collection": "medieval",
   "title": "God: His Knowability, Essence, and Attributes",
   "language": "la",
@@ -7451,7 +7451,7 @@
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
-  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p11",
+  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p10",
   "collection": "medieval",
   "title": "God: His Knowability, Essence, and Attributes",
   "language": "la",
@@ -7461,7 +7461,7 @@
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
-  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p15",
+  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p14",
   "collection": "medieval",
   "title": "God: His Knowability, Essence, and Attributes",
   "language": "la",
@@ -7471,7 +7471,7 @@
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
-  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p15",
+  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p14",
   "collection": "medieval",
   "title": "God: His Knowability, Essence, and Attributes",
   "language": "la",
@@ -7481,7 +7481,7 @@
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
-  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p8",
+  "anchor": "god-knowability-essence-attributes/part-3/chapter-4/section-3/article-1/from-p7",
   "collection": "medieval",
   "title": "God: His Knowability, Essence, and Attributes",
   "language": "la",

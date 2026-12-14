@@ -30,7 +30,9 @@ from dataclasses import dataclass
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from ingest.alphonsus_scans import _BOOKS, _MARKERS, _ROMAN as _CHAPTER  # noqa: E402
 from ingest.alphonsus_scans import _pieces, _Para, read_paragraphs, sections  # noqa: E402
+from ingest.teresa_scans import strip_marks  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
@@ -83,6 +85,50 @@ def kept_paragraphs(data: dict) -> list[_Para]:
     """The volume's paragraphs as `alphonsus_scans.read_paragraphs` reads them (a paragraph
     cut by a page joined whole), less the Readings lists."""
     return [p for p in read_paragraphs(data) if not is_readings(p.text)]
+
+
+# --- Note calls ----------------------------------------------------------------------
+# Pohle numbers his notes by chapter, up to three figures, and Preuss's added notes take a
+# letter ("33a"). A call is set close after a word or its punctuation ("world.33a").
+_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])(?<!\d[,.])\d{1,3}[a-d]?(?=[\s.,;:!?'’\")\]—]|$)")
+# ... or, as the OCR read it, set off by a space ("Nyssa 12a repeats"), before a space, a
+# dash or a bracket. A figure in a reference stays (`_keeps`); each volume's test pins every
+# spaced figure this weighs, both those it takes off and those it keeps.
+_SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]]) \d{1,3}[a-d]?(?=[ —)]|$)")
+# Pohle cites Scripture by Roman chapter and figure verse ("Rom. I, 18 sqq.", "1 Cor. II,
+# 7"), and the councils and the schoolmen by their own markers ("prop. 23", "qu. 2").
+_NUMBERED_BOOK = re.compile(
+    r" (?:Cor|Tim|Thess|Kings|Pet|Mach|John|Par|Paral|Esdr|Sam|Chron|Reg)\b")
+_AFTER = re.compile(r" (?:sqq?\b|f\.|ff\.)")
+_PREUSS_MARKERS = _MARKERS | frozenset("prop qu disp sess can tr ed th vol cfr".split())
+
+
+def _keeps(text: str, at: int) -> bool:
+    """Whether the spaced figure at `at` is a number the text means: a verse after a
+    chapter's numeral and comma ("XIII, 1"), one before "sq." or "sqq.", a book's number
+    ("1 Cor."), or a figure after a book, a reference's marker or another figure."""
+    end = re.match(r" \d{1,3}[a-d]?", text[at:]).end() + at
+    after = text[end:]
+    if _NUMBERED_BOOK.match(after) or _AFTER.match(after):
+        return True
+    before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
+    word = before[-1]
+    if re.fullmatch(r"\d+,", word):
+        return True
+    if word.endswith(",") and (bare := word[:-1]) and _CHAPTER.match(bare):
+        return True       # "XIII, 1", "(I, 20)": a chapter's numeral, I included
+    if word.endswith(".") and (bare := word[:-1]):
+        if bare in _BOOKS and len(before) > 1 and before[-2] == "St.":
+            return False
+        return ((bare != "I" and bool(_CHAPTER.match(bare))) or bare in _BOOKS
+                or bare.lower() in _PREUSS_MARKERS)
+    return False
+
+
+def strip_calls(text: str) -> str:
+    text = _CALL.sub("", text)
+    text = _SPACED_CALL.sub(lambda m: m.group() if _keeps(text, m.start()) else "", text)
+    return strip_marks(re.sub(r"[ ]{2,}", " ", text))
 
 
 def load_outline(work: str) -> list[dict]:
@@ -191,7 +237,8 @@ def build_document(volume: Volume, data: dict | None = None,
     outline = outline if outline is not None else load_outline(volume.work)
     did = resolve_document_id(SOURCE, source_key(volume), (SOURCE, volume.slug))
     passages: list[Passage] = []
-    for section in sections(volume, data, outline, paras=kept_paragraphs(data)):
+    for section in sections(volume, data, outline, paras=kept_paragraphs(data),
+                            calls=strip_calls):
         chapter_key = make_anchor(volume.slug, *section.key.split("/"))
         heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
         pieces = _pieces(section.paragraphs, frozenset(section.heads))

@@ -1,14 +1,45 @@
 """The Pohle-Preuss and Koch-Preuss volumes from scanned editions (5.6c): the adapter,
 `ingest/preuss_scans.py`, and each volume's outline. The volume tests read the frozen text
 and skip without it."""
+import json
+from pathlib import Path
+
 import pytest
 
 from headings import problems
 from ingest import preuss_scans as P
-from ocr.fixes import TEXTS_DIR
+from ocr.fixes import TEXTS_DIR, read_text
 from ocr.label import is_scanned
 
 GOD = P.GOD
+CALLS = Path(__file__).parent / "fixtures" / "preuss_spaced_calls"
+
+
+def _spaced_figures(volume) -> dict[str, list[str]]:
+    """Every figure set off by a space that the call rule weighs in a volume, with its
+    context: those it takes off as note calls and those it keeps as numbers the text means."""
+    out: dict[str, list[str]] = {"removed": [], "kept": []}
+    for p in read_text(volume.work)["passages"]:
+        text = P._CALL.sub("", p["text"])
+        for m in P._SPACED_CALL.finditer(text):
+            kind = "kept" if P._keeps(text, m.start()) else "removed"
+            out[kind].append(f"{p['id']}: {text[max(0, m.start() - 30):m.end() + 12]}")
+    return out
+
+
+@pytest.mark.parametrize("text, kept", [
+    ("1 Cor. II, 7 sqq.", "1 Cor. II, 7 sqq."),           # a book's number, a verse
+    ("as in 1 Cor. XV, 44 (", "as in 1 Cor. XV, 44 ("),
+    ("Wisdom XIII, 1 sqq.", "Wisdom XIII, 1 sqq."),
+    ("(John I, 14)", "(John I, 14)"),                     # the chapter numeral I
+    ("(prop. 23)", "(prop. 23)"),
+    ("some 2,500 times", "some 2,500 times"),
+    ("face to face.24c Now", "face to face. Now"),        # Preuss's lettered call
+    ("Gregory of Nyssa 12a already", "Gregory of Nyssa already"),
+    ("everything.\" 158 And", "everything.\" And"),          # three figures
+])
+def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
+    assert P.strip_calls(text) == kept
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -106,3 +137,7 @@ def test_god_his_knowability_builds_whole():
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor
         assert p.chapter_label and p.reference.startswith(GOD.title), p.anchor
+    # The figures set off by a space, each read: those taken off as calls and those kept as
+    # references (pinned, so a change to the rule, or a new volume, shows both lists).
+    pinned = json.loads((CALLS / f"{GOD.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(GOD) == pinned
