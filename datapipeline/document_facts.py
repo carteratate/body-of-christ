@@ -390,6 +390,10 @@ FATHERS_DATES = {
     # heading). Quasten dates no discourse; his preaching there ran from 386 to 398.
     _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": (
         386, "at Antioch, between 386 and 398", "II (Spanish), John Chrysostom, p. 502"),
+    # 5.6a: Salvian's On the Government of God (Sanford, 1930). Quasten: an allusion to the
+    # battle of Toulouse puts it after 440 (Pellegrino: 439 to 451; Griffe: about 445).
+    _CF + "ongovernmentofgo00salv-on-the-government-of-god": (
+        440, "after 440", "III (Spanish), Salvian of Marseilles, p. 648"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -483,6 +487,7 @@ FATHERS_GENRES = {
                                        "npnf204/xi.ii",
                                        "commentaryongosp01cyri-commentary-on-john")},
     _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
+    _CF + "ongovernmentofgo00salv-on-the-government-of-god": "treatise",
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},
