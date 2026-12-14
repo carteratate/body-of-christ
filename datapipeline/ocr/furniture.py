@@ -384,6 +384,10 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
     of the measure of gaps and line spacing: Chrystal sets his notes almost the size of
     his text, and a note carried over from the page before opens with no marker."""
     layout = layout or SingleColumn()
+    # A layout that measures the whole scan first (`notes-in-two-columns`) does so here.
+    fit = getattr(layout, "fit", None)
+    if fit is not None:
+        layout = fit(pages)
     result = CleanResult()
     ordered = [layout.reading_order(p) for p in pages]
     # The long s is a letter form of s, not a letter: a printing set before about 1800

@@ -1580,14 +1580,16 @@ def test_notes_in_two_columns_leave_tall_marks_beside_the_notes_out_of_them():
 
 def _scanned_page(key):
     """A whole page of a Pohle-Preuss or Koch-Preuss scan as the djvu text layer gives it,
-    each line with its words' edges (tests/fixtures/ocr/notes_in_two_columns_pages.json)."""
+    each line as its words, each word with its own box: text, left, right, top, bottom
+    (tests/fixtures/ocr/notes_in_two_columns_pages.json)."""
     path = Path(__file__).parent / "fixtures" / "ocr" / "notes_in_two_columns_pages.json"
     page = json.loads(path.read_text(encoding="utf-8"))[key]
-    lines = [Line(" ".join(w for w, _, _ in ln["words"]), ln["words"][0][1], ln["top"],
-                  ln["words"][-1][2], ln["bottom"],
-                  edges=tuple((a, b) for _, a, b in ln["words"]),
-                  spans=tuple((ln["top"], ln["bottom"]) for _ in ln["words"]))
-             for ln in page["lines"]]
+    lines = []
+    for ln in page["lines"]:
+        ws = ln["words"]
+        lines.append(Line(" ".join(w[0] for w in ws), min(w[1] for w in ws), min(w[3] for w in ws),
+                          max(w[2] for w in ws), max(w[4] for w in ws),
+                          edges=tuple((w[1], w[2]) for w in ws), spans=tuple((w[3], w[4]) for w in ws)))
     return Page(0, page["width"], page["height"], lines)
 
 
@@ -1629,3 +1631,98 @@ def test_notes_in_two_columns_cut_where_the_right_column_runs_flush_left():
         "G. B. Tepe, Institutiones Theol.,",
         "Vol. Ill, pp. 599 sqq.", "70 Sanctitas accidentalis.",
         "71 Cfr., e. g., Fr. Henno, Theol.", "Dogmat., disp. 14, qu. i, art. i sq."]
+
+
+# The scans' own measures, as `NotesInTwoColumns.fit` takes them from every page of each
+# scan: note pitch, the right note column's start, text pitch.
+_KOCH_I = (51.5, 0.51, 83.5)
+_HANDBOOK = (38.0, 0.52, 64.0)
+_CHRISTOLOGY = (50.0, 0.52, 78.0)
+
+
+def test_notes_in_two_columns_read_a_page_mostly_of_notes_by_the_scans_measure():
+    """Koch I, leaf 291: notes fill two thirds of the page, so most of its lines are note
+    type. Measured by the scan, the text still ends at "3. THE GIFTS OF THE HOLY GHOST",
+    and the notes under it are read left column then right, none of them among the text."""
+    from ocr.layout import NotesInTwoColumns
+
+    page = _scanned_page("moraltheology01kochuoft:291")
+    order = NotesInTwoColumns(*_KOCH_I).reading_order(page)
+    texts = [ln.text for ln in order]
+    k = texts.index("3. THE GIFTS OF THE HOLY GHOST. — The so-")
+    notes = order[k + 1:]
+    sides = ["L" if ln.x1 < 1100 else "R" for ln in notes]
+    assert sides == sorted(sides)                     # every left line before every right
+    assert sides.count("L") == 32 and sides.count("R") == 32
+    for column in ("L", "R"):
+        tops = [ln.top for ln, s in zip(notes, sides) if s == column]
+        assert tops == sorted(tops)
+    assert texts[k + 1] == "quod pertinet ad spem; et quantum"
+    assert texts[-1] == "anathema sit.\" — Cfr. Prop. damn, ab"
+
+
+def test_notes_in_two_columns_keep_a_column_s_last_line_in_its_column():
+    """Handbook, leaf 116: under a "Readings" paragraph, which is read whole as text, a
+    left note column's last line has a neighbour above it only and stands a little wider
+    set than the notes; it is still read at the end of its column, before the right one."""
+    from ocr.layout import NotesInTwoColumns
+
+    page = _scanned_page("handbookofmoralt0004koch:116")
+    texts = [ln.text for ln in NotesInTwoColumns(*_HANDBOOK).reading_order(page)]
+    k = texts.index("rant, quibus habebat evenire male,")
+    assert texts[k + 1] == "quibus bene, et per prophetiam dice-"
+    assert texts[-1] == "XXXVIII, 378)."
+    readings = [t for t in texts if t.startswith("Reapincs")]
+    assert readings == ["Reapincs.—Bl. Albertus Magnus, Tract. de Forma Orandi,"]
+    assert texts[texts.index(readings[0]) + 1].startswith("ed. A. Wimmer, Ratisbon 1902.")
+
+
+def test_notes_in_two_columns_leave_a_readings_paragraph_without_notes_whole():
+    """Christology, leaf 50: a "General Readings" paragraph in medium type fills the page's
+    foot with no notes under it. Some of its rows have a word starting where a right note
+    column would start; none is cut, and the page is read as printed."""
+    from ocr.layout import NotesInTwoColumns
+
+    page = _scanned_page("christology00pohluoft:50")
+    order = NotesInTwoColumns(*_CHRISTOLOGY).reading_order(page)
+    assert [ln.text for ln in order] == [ln.text for ln in sorted(page.lines, key=lambda ln: (ln.top, ln.x0))]
+
+
+def test_notes_in_two_columns_take_a_note_line_with_a_tall_word_by_its_pitch():
+    """A Greek word, a quotation mark or a loose box can make one word of a note line
+    stand far taller than the rest (God the Author of Nature, leaf 148); the line is told
+    by where its words stand, not by its box, and stays in its column."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    for k, ln in enumerate(page.lines):
+        if ln.text == left[1]:
+            n = len(ln.text.split())
+            edges = tuple((ln.x0 + 120 * i, ln.x0 + 120 * i + 100) for i in range(n))
+            spans = ((ln.top - 70, ln.bottom),) + ((ln.top, ln.bottom),) * (n - 1)
+            page.lines[k] = Line(ln.text, ln.x0, ln.top - 70, ln.x1, ln.bottom,
+                                 edges=edges, spans=spans)
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[8:] == left + right
+
+
+def test_notes_in_two_columns_measure_the_scan():
+    """`fit` measures the notes' pitch, the text's and where the right note column
+    starts from all the pages it is given, and the clean-up fits the layout to the work's
+    pages before reading them."""
+    from ocr.layout import NotesInTwoColumns
+
+    pages = [_scanned_page(f"moraltheology01kochuoft:{leaf}") for leaf in (21, 270, 291)]
+    fitted = NotesInTwoColumns().fit(pages)
+    assert 50 <= fitted.note_pitch <= 60 and fitted.text_pitch >= 80
+    assert 0.5 <= fitted.right_start <= 0.53
+
+    seen = []
+
+    class Spy(NotesInTwoColumns):
+        def fit(self, pages):
+            seen.append(len(pages))
+            return super().fit(pages)
+
+    clean_pages(pages, Spy())
+    assert seen == [3]
