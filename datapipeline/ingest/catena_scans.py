@@ -68,8 +68,9 @@ class Work:
     source_line: str
     # The names this volume prints beyond Matthew's and Mark's, or reads otherwise.
     names: dict[str, str]
-    # Unnamed quotations the margin credits: (OCR passage, opening words) -> author.
-    margin_authors: dict[tuple[str, str], str] = field(default_factory=dict)
+    # Unnamed quotations the margin credits: (OCR passage, opening words) -> author; None is
+    # a paragraph neither text nor margin names, credited to Aquinas, as the work's own words.
+    margin_authors: dict[tuple[str, str], str | None] = field(default_factory=dict)
     excluded: frozenset[str] = catena.EXCLUDED
     # Words the printer broke at a real hyphen across two passages, kept hyphenated.
     hyphenated: frozenset[str] = frozenset()
@@ -146,6 +147,9 @@ JOHN = Work(
         "Ex Gestis Conc. Eph": "Council of Ephesus",
         "Theophyl": catena.THEOPHYLACT, "Orig": catena.ORIGEN,
     },
+    # p. 580, after John 19:16-18, a paragraph with no name in the text or the margin
+    # (provisional, for Carter: it reads as Augustine's).
+    margin_authors={("0784", "On Pilate giving sentence, the soldiers"): None},
     hyphenated=frozenset({"vain-glory"}),
     repeats_verses=True,
 )
@@ -380,13 +384,14 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             trace.append((para, text, "heading"))
             continue
         named = label(text, author, w)
-        margin = next((who for (source, start), who in w.margin_authors.items()
-                       if para.source == source and text.startswith(start)), None)
-        if last_verse and not named and not margin:
+        credited = [who for (source, start), who in w.margin_authors.items()
+                     if para.source == source and text.startswith(start)]
+        margin = credited[0] if credited else None
+        if last_verse and not named and not credited:
             raise ValueError(f"{w.title}, chapter {chapter}: no author after the verses: "
                              f"{text[:60]!r}")
         last_verse = False
-        if margin:
+        if credited:
             named = (margin, 0)
         if named:
             author, text = named[0], text[named[1]:]
