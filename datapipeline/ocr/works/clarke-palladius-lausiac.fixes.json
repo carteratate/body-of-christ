@@ -6,6 +6,12 @@
   "why": "p. 43 prints 'under control.', with a full stop. Checked against the page image."
  },
  {
+  "passage": "0008",
+  "find": "those- in need",
+  "replace": "those in need",
+  "why": "p. 43 prints \"those in need\"; the transcription's hyphen is a slip"
+ },
+ {
   "passage": "0011",
   "find": "young rnan and",
   "replace": "young man and",
@@ -22,6 +28,12 @@
   "find": "Mariaseventy",
   "replace": "Maria seventy",
   "why": "p. 57 prints \"Maria seventy\", two words."
+ },
+ {
+  "passage": "0019",
+  "find": "Sarapion,and",
+  "replace": "Sarapion, and",
+  "why": "p. 57: the space was lost with a note call"
  },
  {
   "passage": "0022",
@@ -48,6 +60,18 @@
   "why": "p. 85 prints \"he was fighting\"."
  },
  {
+  "passage": "0063",
+  "find": "ostentation,which",
+  "replace": "ostentation, which",
+  "why": "p. 108: the space was lost with a note call"
+ },
+ {
+  "passage": "0066",
+  "find": "where-ever .it finds",
+  "replace": "wherever it finds",
+  "why": "p. 111 prints \"where-ever it\", broken at the line's end; the transcription's stray point is a slip"
+ },
+ {
   "passage": "0067",
   "find": "cavean angel",
   "replace": "cave an angel",
@@ -64,6 +88,12 @@
   "find": "CHAPTER XXXVIII. -- EVAGRIUS PONTICUS",
   "replace": "CHAPTER XXXVIII. -- EVAGRIUS",
   "why": "p. 132 heads the chapter \"EVAGRIUS\" only."
+ },
+ {
+  "passage": "0087",
+  "find": "ways,vain-glory",
+  "replace": "ways, vain-glory",
+  "why": "p. 135: the space was lost with a note call"
  },
  {
   "passage": "0091",
@@ -100,6 +130,12 @@
   "find": "CHAPTER LII. -- SABAS\n\nCHAPTER LIII",
   "replace": "CHAPTER LII. -- SABAS\n\n[A MAN named Sabas, a layman, a native of Jericho, became so enamoured of the monks that he went the round of the cells and the desert at nights and at each habitation put outside a bushel of dates, and a sufficiency of vegetables, because the ascetics of the Jordan do not eat bread. One day a lion met him and, taking him by surprise, chased him for a mile and then turned back, took his ass and went off.]\n\nCHAPTER LIII",
   "why": "p. 157 prints Chapter LII's bracketed body; the transcription lost it. Footnote calls left out."
+ },
+ {
+  "passage": "0107",
+  "find": "edu-ation",
+  "replace": "education",
+  "why": "p. 158 prints \"edu-ation\" across a line break, a misprint for \"education\"; corrected (provisional)"
  },
  {
   "passage": "0111",

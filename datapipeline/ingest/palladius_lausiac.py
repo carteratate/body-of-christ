@@ -11,7 +11,7 @@ headings ("CHAPTER I. — ISIDORE", "PROLOGUE") are carried by the labels ("Chap
 Isidore") and left out of the text. The paragraphs Clarke prints in brackets, after
 Butler, as later additions to Palladius's book stay, brackets and all. Clarke's
 introduction, his notes and their calls, and the section numbers Pearse types in brackets
-("[2]", the print's margin numbers) are left out (rule G). The printed dash, which Pearse
+("[2]", which Clarke prints inline, after Butler) are left out (rule G). The printed dash, which Pearse
 types as hyphens ("----", " - "), is set as one ("—"). Paragraphs pack into passages up to `MAX_CHARS`, as
 Cyril's do.
 """
@@ -43,7 +43,7 @@ CHAPTERS = 71
 _LETTER = "COPY OF A LETTER WRITTEN BY PALLADIUS THE BISHOP TO LAUSUS THE CHAMBERLAIN."
 _PROLOGUE = "PROLOGUE"
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\. -- (.+)$")
-_SECTION_NUMBER = re.compile(r"\[\d+\]\s*")      # Pearse's margin numbers
+_SECTION_NUMBER = re.compile(r"\s*\[\d+\]\s*")   # Clarke's inline section numbers
 _DASH = re.compile(r"\s*-{2,}\s*|\s+-\s+")      # "----" and " - " for the printed dash
 _SMALL = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "the", "to", "with", "who",
           "is"}
@@ -70,7 +70,7 @@ def _name(heading: str) -> str:
 
 
 def _clean(paragraph: str) -> str:
-    text = _SECTION_NUMBER.sub("", paragraph).replace("[ ", "[")
+    text = _SECTION_NUMBER.sub(" ", paragraph).strip().replace("[ ", "[")
     return clean_text(_DASH.sub("—", text))
 
 

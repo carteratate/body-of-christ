@@ -313,5 +313,11 @@
   "typed": "we",
   "ocr": "x e",
   "why": "p. 174 prints \"we found\"."
+ },
+ {
+  "passage": "0066",
+  "typed": "wherever",
+  "ocr": "where ever",
+  "why": "p. 111 prints \"where-ever\" broken at the line's end; joined."
  }
 ]

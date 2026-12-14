@@ -1,11 +1,11 @@
 {
  "work": "clarke-palladius-lausiac",
- "title": "The Lausiac History of Palladius, translated by W. K. Lowther Clarke, Translations of Christian Literature, Series I (London: S.P.C.K.; New York: Macmillan, 1918), pp. 35–181",
+ "title": "The Lausiac History of Palladius, translated by W. K. Lowther Clarke, Translations of Christian Literature, Series I (London: S.P.C.K.; New York: Macmillan, 1918), pp. 35–180",
  "scan": "lausiachistoryof00palluoft",
  "djvu_xml": "church-fathers/lausiachistoryof00palluoft/lausiachistoryof00palluoft_djvu.xml",
  "pages": [
   "35",
-  "181"
+  "180"
  ],
  "leaf_pages": {
   "38": "35",
@@ -153,8 +153,7 @@
   "180": "177",
   "181": "178",
   "182": "179",
-  "183": "180",
-  "184": "181"
+  "183": "180"
  },
  "layout": "single-column",
  "baseline": {
