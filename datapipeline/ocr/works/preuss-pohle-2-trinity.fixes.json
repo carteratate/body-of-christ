@@ -14804,5 +14804,17 @@
   "find": "\n\nOn the practical and devotional value",
   "replace": " On the practical and devotional value",
   "why": "p. 290: the small-type paragraph is the last item of the Readings list (same type, same list), so it goes with the list and is left out with it."
+ },
+ {
+  "passage": "0039",
+  "find": "have just\n\nspoken",
+  "replace": "have just spoken",
+  "why": "The sentence runs on across the page break: one paragraph (checked against the page images by the reviewer)."
+ },
+ {
+  "passage": "0218",
+  "find": "For wherever\n\nseveral",
+  "replace": "For wherever several",
+  "why": "The sentence runs on across the page break: one paragraph (checked against the page images by the reviewer)."
  }
 ]
