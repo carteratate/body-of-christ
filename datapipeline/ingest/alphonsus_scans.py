@@ -350,11 +350,14 @@ class _Section:
 
 
 def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
-             trace: list[tuple[_Para, str, str]] | None = None) -> list[_Section]:
+             trace: list[tuple[_Para, str, str]] | None = None,
+             paras: list[_Para] | None = None) -> list[_Section]:
     """The volume's sections in order. `trace`, where given, gets each paragraph as the
-    build sets it: (the paragraph read, its text, its role: text, heading or dropped)."""
+    build sets it: (the paragraph read, its text, its role: text, heading or dropped).
+    `paras`, where given, are the paragraphs read from `data` with some left out (the
+    Preuss volumes' "Readings" lists, `preuss_scans`)."""
     outline = outline if outline is not None else load_outline(volume.work)
-    paras = read_paragraphs(data)
+    paras = paras if paras is not None else read_paragraphs(data)
     trace = trace if trace is not None else []
     out: list[_Section] = []
     held: list[tuple[_Para, str, int]] = []   # a group's headings, for its first section

@@ -1,0 +1,227 @@
+"""Joseph Pohle's Dogmatic Theology (twelve volumes) and Antony Koch's Handbook of Moral
+Theology (five), in Arthur Preuss's authorized English versions (St. Louis: B. Herder, 1911
+to 1928), read from their scans (corpus-cleanup 5.6c): one document and one PR per volume.
+
+Each volume is read from 1.2f's frozen OCR text, `ocr/texts/<work>.json`, which its config
+(`ocr/works/<work>.json`) cleans from the volume's Internet Archive scan with the
+`notes-in-two-columns` layout, and its tracked fixes settle against the page images. Left
+out (rule G): the contents, the index, every page-foot note, the figures and marks that
+call them (taken off here), and Preuss's "Readings" lists (Carter, 9 Dec 2026), the
+bibliographies he sets in small type at the end of a chapter, section or article, which
+are left out here by their opening word. Every passage carries the scanned-text label
+(`ocr.label`).
+
+A volume's headings come from its outline, `ingest/preuss_outline/<work>.json`, read as
+`alphonsus_scans` reads its outlines (`drop`, `group`, `section`, `head`): the build walks
+the text and the outline together and refuses a heading out of place. Pohle divides a
+volume into Parts, Chapters, Sections and Articles; a heading with text under it before the
+next heading is a section, the reader's unit, and one whose first line under it is another
+heading is a group. `draft_outline` writes a first outline from the frozen text by those
+rules (`scripts/preuss_outline.py`); the committed outline is checked by hand.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from dataclasses import dataclass
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from headings import mark, paragraphs, with_headings  # noqa: E402
+from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from ingest.alphonsus_scans import _pieces, _Para, read_paragraphs, sections  # noqa: E402
+from ingest.pieces import piece_reference  # noqa: E402
+from ingest.thml_doc import _clip as clip_label  # noqa: E402
+from model import Document, Passage  # noqa: E402
+from normalize.text import clean_text  # noqa: E402
+from ocr.fixes import read_text  # noqa: E402
+from ocr.label import label_passage  # noqa: E402
+from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
+
+# Registered under `medieval` until 5.1b.4 renames it; published as `theologians`.
+SOURCE = "medieval"
+POHLE = "Joseph Pohle, adapted by Arthur Preuss"
+KOCH = "Antony Koch, adapted by Arthur Preuss"
+OUTLINE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "preuss_outline")
+
+
+@dataclass(frozen=True)
+class Volume:
+    work: str            # the OCR work (`ocr/works/<work>.json`) and its outline's name
+    scan: str            # the Internet Archive item
+    slug: str            # the source key's last part and the anchors' first
+    title: str
+    author: str
+    year: int            # the year of the English edition the scan prints
+    series: str          # "Dogmatic Theology, vol. I"
+    genre: str = "treatise"
+
+    @property
+    def source(self) -> str:
+        author = self.author.split(",")[0]
+        return (f"{self.title}, by {author}, authorized English version by Arthur Preuss, "
+                f"{self.series} (St. Louis: B. Herder, {self.year}), Internet Archive scan, "
+                "OCR checked against the page images (1.2f)")
+
+
+GOD = Volume("preuss-pohle-1-god", "V01GodHisKnowability", "god-knowability-essence-attributes",
+             "God: His Knowability, Essence, and Attributes", POHLE, 1911,
+             "Dogmatic Theology, vol. I")
+
+VOLUMES = (GOD,)
+
+# A "Readings" list opens with its word, the general list of a chapter with "General".
+_READINGS = re.compile(r"^(?:GENERAL |SPECIAL )?READINGS?\s*[:.;]?\s*[—-]", re.IGNORECASE)
+
+
+def is_readings(text: str) -> bool:
+    return bool(_READINGS.match(text))
+
+
+def kept_paragraphs(data: dict) -> list[_Para]:
+    """The volume's paragraphs as `alphonsus_scans.read_paragraphs` reads them (a paragraph
+    cut by a page joined whole), less the Readings lists."""
+    return [p for p in read_paragraphs(data) if not is_readings(p.text)]
+
+
+def load_outline(work: str) -> list[dict]:
+    with open(os.path.join(OUTLINE_DIR, f"{work}.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+# --- A first outline from the frozen text -----------------------------------------------
+
+_LEVELS = {"PART": 1, "CHAPTER": 2, "SECTION": 3, "ARTICLE": 4}
+_NUMERAL = re.compile(r"^(PART|CHAPTER|SECTION|ARTICLE) ([IVXL]+|\d+)$")
+_ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
+
+
+def _number(numeral: str) -> int:
+    if numeral.isdigit():
+        return int(numeral)
+    values = [_ROMAN[c] for c in numeral]
+    return sum(-v if i + 1 < len(values) and v < values[i + 1] else v
+               for i, v in enumerate(values))
+
+
+def _capitals(text: str) -> bool:
+    letters = [c for c in text if c.isalpha()]
+    return bool(letters) and all(c.isupper() for c in letters) and len(text) < 200
+
+
+def _title_case(text: str) -> str:
+    """A heading set in capitals, as a label reads it ("THE IDEA OF GOD NOT INBORN" →
+    "The Idea of God Not Inborn")."""
+    small = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on",
+             "or", "the", "to", "with", "its", "his", "her", "their"}
+    words = text.lower().split(" ")
+    out = []
+    for i, w in enumerate(words):
+        if i and w in small:
+            out.append(w)
+        else:
+            out.append(re.sub(r"[a-z]", lambda m: m.group().upper(), w, count=1))
+    return " ".join(out)
+
+
+def draft_outline(data: dict, front: list[tuple[str, str]] = ()) -> list[dict]:
+    """A first outline of a volume (`scripts/preuss_outline.py`). A numeral line ("ARTICLE
+    2") and the paragraphs in capitals after it are one heading; `front` names the
+    volume's other headings in capitals, each as (its paragraph, its section key), which
+    open a section of their own (the General Introduction, Prefatory Remarks). A heading
+    with text under it is a section, one followed by another heading a group. Other
+    paragraphs in capitals stay text: check them."""
+    paras = [p.text for p in kept_paragraphs(data)]
+    front_keys = dict(front)
+    entries: list[dict] = []
+    path: dict[int, str] = {}
+    k = 0
+    while k < len(paras):
+        text = paras[k]
+        m = _NUMERAL.match(text)
+        if m or text in front_keys:
+            title = []
+            j = k + 1
+            while m and j < len(paras) and _capitals(paras[j]) and not _NUMERAL.match(paras[j]):
+                title.append(paras[j])
+                j += 1
+            if m:
+                kind, numeral = m.groups()
+                level = _LEVELS[kind]
+                for deeper in [lv for lv in path if lv >= level]:
+                    del path[deeper]
+                path[level] = f"{kind.lower()}-{_number(numeral)}"
+                key = "/".join(path[lv] for lv in sorted(path))
+                name = f"{kind.title()} {numeral}"
+                show = [name, *(_title_case(t) for t in title)]
+                printed = [text, *title]
+            else:
+                level, key = 1, front_keys[text]
+                path.clear()
+                name = _title_case(text)
+                show, printed = [name], [text]
+            nxt = paras[j] if j < len(paras) else ""
+            heading_next = bool(_NUMERAL.match(nxt))
+            parent = max((e for e in entries if key.startswith(e["key"] + "/")),
+                         key=lambda e: len(e["key"]), default=None)
+            short = f"{parent['short']}, {name}" if parent else name
+            label = f"{short}: {show[1]}" if len(show) > 1 else short
+            entries.append({"kind": "group" if heading_next else "section", "level": min(level, 3),
+                            "key": key, "label": label, "short": short,
+                            "paras": printed, "show": show})
+            k = j
+            continue
+        k += 1
+    for e in entries:
+        if e["kind"] == "group":
+            del e["label"], e["short"]
+    return entries
+
+
+# --- The build ---------------------------------------------------------------------------
+
+def source_key(volume: Volume) -> str:
+    return f"theologians/{volume.scan}/{volume.slug}"
+
+
+def build_document(volume: Volume, data: dict | None = None,
+                   outline: list[dict] | None = None) -> Document:
+    data = data if data is not None else read_text(volume.work)
+    outline = outline if outline is not None else load_outline(volume.work)
+    did = resolve_document_id(SOURCE, source_key(volume), (SOURCE, volume.slug))
+    passages: list[Passage] = []
+    for section in sections(volume, data, outline, paras=kept_paragraphs(data)):
+        chapter_key = make_anchor(volume.slug, *section.key.split("/"))
+        heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
+        pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        label = clip_label(section.label)
+        seen: dict[int, int] = {}
+        for n, (first, body) in enumerate(pieces, 1):
+            seen[first] = seen.get(first, 0) + 1
+            anchor = chapter_key if n == 1 else (
+                f"{chapter_key}{PIECE_MARK}p{first + 1}"
+                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+            content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
+            marks = [mark(a, b, level=heads[content[a:b]])
+                     for a, b in paragraphs(content) if content[a:b] in heads]
+            passage = Passage(
+                content=content,
+                reference=piece_reference(f"{volume.title}, {section.short}",
+                                          None, None, n, len(pieces)),
+                anchor=anchor, chapter_key=chapter_key, chapter_label=label,
+                position=len(passages), unit_label=None,
+                metadata=with_headings({"pages": section.pages}, marks))
+            passages.append(label_passage(passage, data["metadata"]["scan_id"]))
+    return Document(
+        id=did, collection=SOURCE, title=volume.title, author=volume.author, year=volume.year,
+        metadata={"source": volume.source, "source_key": source_key(volume),
+                  # The scan lies in `sources/theologians/`, beside this source key's folder.
+                  "source_file": f"../theologians/{volume.scan}/",
+                  "url": f"https://archive.org/details/{volume.scan}",
+                  "genre": volume.genre, "anchor_scheme": ANCHOR_SCHEME},
+        passages=passages)
+
+
+def build_documents() -> list[Document]:
+    return [build_document(v) for v in VOLUMES]
