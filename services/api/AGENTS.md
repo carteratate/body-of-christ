@@ -71,8 +71,9 @@ every other code 422 (the guest route answers 422 for all).
 
 `delivery_outcome` (`complete | underfilled | minimum_floor`) is sent in every `done` event,
 but persisted in `searches.filters` only when quota is 10. On a restore its absence means "not
-applicable" for a standard search, and "not recorded" for an older focused search (the web's
-`historicalOutcomeUnknown`); neither is a failure.
+applicable" for a standard search, and "not recorded" for a focused one (an older search, or
+a guest search claimed into an account; the web's `historicalOutcomeUnknown`); neither is a
+failure.
 
 ## Logging
 
