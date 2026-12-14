@@ -152,9 +152,26 @@ def _body_height(lines: list[Line], width: int) -> float:
     return statistics.median(full) if full else 1.0
 
 
-def _pitch(lines: list[Line]) -> float | None:
+def _pitch(lines: list[Line], by_rows: bool = False) -> float | None:
+    """The median step from a line's top to the next's, in reading order; `by_rows`, from
+    one printed row to the next down the page, each row once (notes read column by column
+    would otherwise count each row of notes twice), where there are `MIN_ROWS` rows."""
+    if by_rows:
+        rows: list[Line] = []
+        for ln in sorted(lines, key=lambda ln: ln.top):
+            if not rows or ln.top - rows[-1].top > ROW_SHARE * min(ln.height, rows[-1].height):
+                rows.append(ln)
+        # A block of a row or three (a short note or two) has too few steps for its gap
+        # from the text above not to count: it is measured in reading order.
+        if len(rows) >= MIN_ROWS:
+            lines = rows
     steps = [b.top - a.top for a, b in zip(lines, lines[1:]) if b.top > a.top]
     return statistics.median(steps) if steps else None
+
+
+# Two lines whose tops stand closer than this share of the lower line's height are one row.
+ROW_SHARE = 0.5
+MIN_ROWS = 4
 
 
 class _Head:
@@ -252,10 +269,13 @@ def _usual_gap(lines: list[Line]) -> float:
 
 
 def _split_notes(lines: list[Line], page: Page, after_note: bool,
-                 note_start: re.Pattern | None = None) -> tuple[list[Line], list[Line]]:
+                 note_start: re.Pattern | None = None,
+                 by_rows: bool = False) -> tuple[list[Line], list[Line]]:
     """(body, notes): the block at the foot of the page that opens with a note marker
     after a gap and is set tighter than the body, or that continues a note from the
-    previous page. `note_start` is a work's own marker, beside the usual ones."""
+    previous page. `note_start` is a work's own marker, beside the usual ones. `by_rows`
+    measures how tight a block is set by its printed rows (`_pitch`), for a layout that
+    reads the notes column by column."""
     if len(lines) < 2:
         return lines, []
     height = _body_height(lines, page.width)
@@ -269,7 +289,7 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
             continue
         gap = line.top - prev.bottom
         block, body = lines[i:], lines[:i]
-        block_pitch, body_pitch = _pitch(block), _pitch(body)
+        block_pitch, body_pitch = _pitch(block, by_rows), _pitch(body, by_rows)
         tighter = (block_pitch is not None and body_pitch is not None
                    and block_pitch < NOTE_PITCH * body_pitch)
         if len(block) == 1:
@@ -446,7 +466,8 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
             body, notes = lines[:k], lines[k:]
         else:
             body, notes = _split_notes(lines, page, after_note,
-                                       re.compile(note_start) if note_start else None)
+                                       re.compile(note_start) if note_start else None,
+                                       by_rows=getattr(layout, "notes_in_columns", False))
         if notes:
             result.notes.append(Note(page.leaf, page.number, "\n".join(ln.text for ln in notes)))
         after_note = bool(notes)

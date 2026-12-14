@@ -1726,3 +1726,50 @@ def test_notes_in_two_columns_measure_the_scan():
 
     clean_pages(pages, Spy())
     assert seen == [3]
+
+
+_SOTERIOLOGY = (54.0, 0.52, 83.0)
+
+
+def test_notes_in_two_columns_leave_text_above_a_page_of_notes_in_the_text():
+    """Soteriology, leaf 27: nine lines of text ("2. NECESSITY OF THE REDEMPTION. —") above
+    a foot of notes. Read column by column each row of notes comes twice, and the clean-up
+    measured the block from "2." as set tighter than the text and filed it as notes: it
+    measures by printed rows under this layout."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("soteriology00pohluoft:27")], NotesInTwoColumns(*_SOTERIOLOGY))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert "2. NECESSITY OF THE REDEMPTION." in body
+    assert body.endswith("This proposition is un tenable.22")
+    (note,) = result.notes
+    assert note.text.startswith("19 Pohle-Preuss, Christology")
+    assert "NECESSITY" not in note.text
+
+
+def test_notes_in_two_columns_keep_the_end_of_a_readings_list_in_the_text():
+    """Christology, leaf 157: the "Readings" list's last two lines, full of descenders
+    ("pp. 91 sqq.,") and above a gap, stay at its end; the notes below are set solid."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("christology00pohluoft:157")], NotesInTwoColumns(*_CHRISTOLOGY))
+    assert result.paragraphs[-1].text.endswith(
+        "Scannell, A Manual of Catholic Theology, Vol. II, pp. 91 sqq., 2nd ed., London 1901.")
+    (note,) = result.notes
+    assert note.text.split("\n") == ["109 V. supra, p. 122 sqq.", "110 Cfr. L. Janssens, De Deo-",
+                                     "Homine, Vol. I, pp. 147 sqq.;", "Franzelin, De Verbo Incarnate,",
+                                     "thes. 36."]
+
+
+def test_a_block_s_pitch_by_printed_rows_counts_each_row_once():
+    from ocr.furniture import _pitch
+
+    def line(top, x0):
+        return Line("words here", x0, top, x0 + 100, top + 40)
+
+    # Three lines of text, then two columns of three notes each, read column by column.
+    text = [line(t, 0) for t in (0, 80, 160)]
+    left, right = [line(t, 0) for t in (260, 310, 360)], [line(t + 1, 500) for t in (260, 310, 360)]
+    block = text + left + right
+    assert _pitch(block) == 50          # each row of notes counted twice outweighs the text
+    assert _pitch(block, by_rows=True) == 80

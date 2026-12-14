@@ -361,6 +361,9 @@ class NotesInTwoColumns:
     then the right's, each by printed row (`_rows`); every other line keeps its place. A
     page without them is read as `single-column`."""
     name = "notes-in-two-columns"
+    # The clean-up then measures how tight the foot is set by printed rows
+    # (`furniture._split_notes`): read column by column, each row of notes counts twice.
+    notes_in_columns = True
 
     NARROW = 0.62
     GUTTER = 0.03
@@ -368,6 +371,7 @@ class NotesInTwoColumns:
     BELOW_TEXT = 0.8
     SHARED = 0.6
     INDENT = 1.5
+    SOLID = 1.6
 
     def __init__(self, note_pitch: float | None = None, right_start: float | None = None,
                  text_pitch: float | None = None):
@@ -442,7 +446,8 @@ class NotesInTwoColumns:
                      and ln.x1 - ln.x0 >= self.NARROW * block), default=0)
         foot = [ln for ln in lines if ln.top >= floor - 1 and id(ln) in pitch
                 and pitch[id(ln)] <= below and ln.x0 >= left - gutter and ln.x1 <= right + gutter]
-        foot, split = self._split_rows(foot, left, middle, block, gutter)
+        foot = self._solid(foot, fitted.note_pitch, small, pitch)
+        foot, split = fitted._split_rows(foot, left, middle, block, gutter)
         centre = lambda ln: (ln.x0 + ln.x1) / 2  # noqa: E731
         right_col = [ln for ln in foot if centre(ln) > middle + gutter]
         left_col = [ln for ln in foot if centre(ln) < middle - gutter]
@@ -459,6 +464,24 @@ class NotesInTwoColumns:
         before = [ln for ln in rest if id(ln) not in ids and ln.top < top]
         after = [ln for ln in rest if id(ln) not in ids and ln.top >= top]
         return before + _rows(left_col) + _rows(right_col) + after
+
+    def _solid(self, foot: list[Line], note_pitch: float, small: float,
+               pitch: dict[int, float]) -> list[Line]:
+        """The notes are set solid: the foot is the run of rows up from its lowest note line
+        with no gap wider than `SOLID` note lines between one row and the next. A line above
+        a wider gap (the last lines of a "Readings" list, a paragraph's last line) is text."""
+        notes = [ln for ln in foot if pitch[id(ln)] <= small]
+        if not notes:
+            return foot
+        lowest = max(_baseline(ln) for ln in notes)
+        kept, edge = [], lowest
+        for ln in sorted(foot, key=_baseline, reverse=True):
+            if _baseline(ln) > lowest or edge - _baseline(ln) <= self.SOLID * note_pitch:
+                kept.append(ln)
+                edge = min(edge, _baseline(ln))
+            else:
+                break
+        return [ln for ln in foot if ln in kept]
 
     def _split_rows(self, foot: list[Line], left: float, middle: float, block: float,
                     gutter: float) -> tuple[list[Line], set[int]]:
