@@ -1734,8 +1734,8 @@ _SOTERIOLOGY = (54.0, 0.52, 83.0)
 def test_notes_in_two_columns_leave_text_above_a_page_of_notes_in_the_text():
     """Soteriology, leaf 27: nine lines of text ("2. NECESSITY OF THE REDEMPTION. —") above
     a foot of notes. Read column by column each row of notes comes twice, and the clean-up
-    measured the block from "2." as set tighter than the text and filed it as notes: it
-    measures by printed rows under this layout."""
+    measured the block from "2." as set tighter than the text and filed it as notes: under
+    this layout the notes open only at a line the layout read as a note."""
     from ocr.layout import NotesInTwoColumns
 
     result = clean_pages([_scanned_page("soteriology00pohluoft:27")], NotesInTwoColumns(*_SOTERIOLOGY))
@@ -1761,15 +1761,16 @@ def test_notes_in_two_columns_keep_the_end_of_a_readings_list_in_the_text():
                                      "thes. 36."]
 
 
-def test_a_block_s_pitch_by_printed_rows_counts_each_row_once():
-    from ocr.furniture import _pitch
 
-    def line(top, x0):
-        return Line("words here", x0, top, x0 + 100, top + 40)
+def test_notes_in_two_columns_open_at_a_first_row_of_notes_read_across_the_columns():
+    """Christology, leaf 84: the OCR read the first row of notes as one line across both
+    columns ("2 Cfr. Pohle-Preuss, The Divine Verbum possum ..."), set a little wider than
+    the notes, so the layout did not take it; the notes open there, at the marked line
+    just above the layout's first note line, and none of their lines stays in the text."""
+    from ocr.layout import NotesInTwoColumns
 
-    # Three lines of text, then two columns of three notes each, read column by column.
-    text = [line(t, 0) for t in (0, 80, 160)]
-    left, right = [line(t, 0) for t in (260, 310, 360)], [line(t + 1, 500) for t in (260, 310, 360)]
-    block = text + left + right
-    assert _pitch(block) == 50          # each row of notes counted twice outweighs the text
-    assert _pitch(block, by_rows=True) == 80
+    result = clean_pages([_scanned_page("christology00pohluoft:84")], NotesInTwoColumns(*_CHRISTOLOGY))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert body.rstrip().endswith('He is God." 6')
+    assert "Bardenhewer" not in body and "anathema" not in body
+    assert result.notes[0].text.startswith("2 Cfr. Pohle-Preuss, The Divine")

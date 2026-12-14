@@ -152,26 +152,9 @@ def _body_height(lines: list[Line], width: int) -> float:
     return statistics.median(full) if full else 1.0
 
 
-def _pitch(lines: list[Line], by_rows: bool = False) -> float | None:
-    """The median step from a line's top to the next's, in reading order; `by_rows`, from
-    one printed row to the next down the page, each row once (notes read column by column
-    would otherwise count each row of notes twice), where there are `MIN_ROWS` rows."""
-    if by_rows:
-        rows: list[Line] = []
-        for ln in sorted(lines, key=lambda ln: ln.top):
-            if not rows or ln.top - rows[-1].top > ROW_SHARE * min(ln.height, rows[-1].height):
-                rows.append(ln)
-        # A block of a row or three (a short note or two) has too few steps for its gap
-        # from the text above not to count: it is measured in reading order.
-        if len(rows) >= MIN_ROWS:
-            lines = rows
+def _pitch(lines: list[Line]) -> float | None:
     steps = [b.top - a.top for a, b in zip(lines, lines[1:]) if b.top > a.top]
     return statistics.median(steps) if steps else None
-
-
-# Two lines whose tops stand closer than this share of the lower line's height are one row.
-ROW_SHARE = 0.5
-MIN_ROWS = 4
 
 
 class _Head:
@@ -268,14 +251,25 @@ def _usual_gap(lines: list[Line]) -> float:
     return statistics.median([max(0, b.top - a.bottom) for a, b in zip(lines, lines[1:])] or [0])
 
 
+def _marked(line: Line, note_start: re.Pattern | None) -> bool:
+    return bool(_NOTE_START.match(line.text) or (note_start and note_start.match(line.text)))
+
+
+# Pixels by which a line's top may differ from the top of the note line it is in the
+# clean-up (a line cut in two, a row read from its other column).
+ROW_SLACK = 2
+
+
 def _split_notes(lines: list[Line], page: Page, after_note: bool,
                  note_start: re.Pattern | None = None,
-                 by_rows: bool = False) -> tuple[list[Line], list[Line]]:
+                 note_tops: frozenset[int] | None = None) -> tuple[list[Line], list[Line]]:
     """(body, notes): the block at the foot of the page that opens with a note marker
     after a gap and is set tighter than the body, or that continues a note from the
-    previous page. `note_start` is a work's own marker, beside the usual ones. `by_rows`
-    measures how tight a block is set by its printed rows (`_pitch`), for a layout that
-    reads the notes column by column."""
+    previous page. `note_start` is a work's own marker, beside the usual ones.
+    `note_tops`, from a layout that found the page's notes by their type
+    (`notes-in-two-columns`), are the tops of the lines it read as notes: the block opens
+    after a gap at one of them (or at a marked line just above one), never at a paragraph
+    of text above them, however tight a foot of notes makes the block look."""
     if len(lines) < 2:
         return lines, []
     height = _body_height(lines, page.width)
@@ -287,9 +281,22 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
         line, prev = lines[i], lines[i - 1]
         if line.top < floor:
             continue
+        if note_tops is not None:
+            # The layout found the notes by their type: they open after a gap at one of
+            # its note lines, marked or not (a note carried over can fill half the page),
+            # or at a marked line just above one that the layout did not take (a first
+            # row of notes the OCR read across both columns, set a little wide).
+            if any(abs(line.top - t) <= ROW_SLACK for t in note_tops):
+                if line.top - prev.bottom > NOTE_GAP * height:
+                    return lines[:i], lines[i:]
+                if (i > 1 and prev.top >= floor and _marked(prev, note_start)
+                        and not _HEADING.match(prev.text)
+                        and prev.top - lines[i - 2].bottom > NOTE_GAP * height):
+                    return lines[:i - 1], lines[i - 1:]
+            continue
         gap = line.top - prev.bottom
         block, body = lines[i:], lines[:i]
-        block_pitch, body_pitch = _pitch(block, by_rows), _pitch(body, by_rows)
+        block_pitch, body_pitch = _pitch(block), _pitch(body)
         tighter = (block_pitch is not None and body_pitch is not None
                    and block_pitch < NOTE_PITCH * body_pitch)
         if len(block) == 1:
@@ -298,7 +305,7 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
         # foot of the page and start at the left margin, not a centred heading.
         carried = (after_note and line.top > page.height * (1 - CARRIED_NOTE_BAND)
                    and line.x0 - min(ln.x0 for ln in body[-3:]) < INDENT * page.width)
-        marked = _NOTE_START.match(line.text) or (note_start and note_start.match(line.text))
+        marked = _marked(line, note_start)
         opens = (bool(marked) or carried) and not _HEADING.match(line.text)
         if opens and gap > NOTE_GAP * height and tighter:
             return body, block
@@ -410,6 +417,9 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
         layout = fit(pages)
     result = CleanResult()
     ordered = [layout.reading_order(p) for p in pages]
+    # A layout that finds the page's notes by their type says which lines it read as notes.
+    note_lines = getattr(layout, "note_tops", None)
+    note_tops = [note_lines(p) if note_lines else None for p in pages]
     # The long s is a letter form of s, not a letter: a printing set before about 1800
     # (Diu Satis, 1.3d) is read with it written out, as the ligatures are.
     ordered = [[replace(ln, text=ln.text.replace("ſ", "s"), source=ln.reading)
@@ -467,7 +477,7 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
         else:
             body, notes = _split_notes(lines, page, after_note,
                                        re.compile(note_start) if note_start else None,
-                                       by_rows=getattr(layout, "notes_in_columns", False))
+                                       note_tops[i])
         if notes:
             result.notes.append(Note(page.leaf, page.number, "\n".join(ln.text for ln in notes)))
         after_note = bool(notes)

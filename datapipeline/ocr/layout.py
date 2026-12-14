@@ -361,9 +361,6 @@ class NotesInTwoColumns:
     then the right's, each by printed row (`_rows`); every other line keeps its place. A
     page without them is read as `single-column`."""
     name = "notes-in-two-columns"
-    # The clean-up then measures how tight the foot is set by printed rows
-    # (`furniture._split_notes`): read column by column, each row of notes counts twice.
-    notes_in_columns = True
 
     NARROW = 0.62
     GUTTER = 0.03
@@ -423,16 +420,24 @@ class NotesInTwoColumns:
         return NotesInTwoColumns(note_pitch, right_start, text)
 
     def reading_order(self, page: Page) -> list[Line]:
+        return self._arrange(page)[0]
+
+    def note_tops(self, page: Page) -> frozenset[int] | None:
+        """The tops of the lines read as the page's notes, where it has two columns of
+        them; the clean-up opens the notes only at one of these (`furniture._split_notes`)."""
+        return self._arrange(page)[1]
+
+    def _arrange(self, page: Page) -> tuple[list[Line], frozenset[int] | None]:
         lines = sorted(page.lines, key=lambda ln: (ln.top, ln.x0))
         if len(lines) < 3:
-            return lines
+            return lines, None
         left, right = _block(lines)
         middle, block = (left + right) / 2, right - left
         gutter = self.GUTTER * block
         pitch = _pitches(lines)
         fitted = self if self.note_pitch else self.fit([page])
         if fitted.note_pitch is None or fitted.text_pitch is None:
-            return lines
+            return lines, None
         small = self.NOTE_PITCH * fitted.note_pitch
         # Below the text a line is a note unless it is set as widely as the text (a
         # paragraph's last line): the last line of a note column has a neighbour on one
@@ -453,7 +458,7 @@ class NotesInTwoColumns:
         left_col = [ln for ln in foot if centre(ln) < middle - gutter]
         if not any(lft.top < rgt.bottom and rgt.top < lft.bottom
                    for rgt in right_col for lft in left_col):
-            return lines
+            return lines, None
         half = statistics.median(ln.height for ln in right_col) / 2
         top = min(ln.top for ln in right_col) - half
         left_col = [ln for ln in left_col if ln.top >= top]
@@ -463,25 +468,30 @@ class NotesInTwoColumns:
                       + [ln for ln in foot if id(ln) not in kept], key=lambda ln: (ln.top, ln.x0))
         before = [ln for ln in rest if id(ln) not in ids and ln.top < top]
         after = [ln for ln in rest if id(ln) not in ids and ln.top >= top]
-        return before + _rows(left_col) + _rows(right_col) + after
+        return (before + _rows(left_col) + _rows(right_col) + after,
+                frozenset(ln.top for ln in foot))
 
     def _solid(self, foot: list[Line], note_pitch: float, small: float,
                pitch: dict[int, float]) -> list[Line]:
         """The notes are set solid: the foot is the run of rows up from its lowest note line
-        with no gap wider than `SOLID` note lines between one row and the next. A line above
-        a wider gap (the last lines of a "Readings" list, a paragraph's last line) is text."""
+        with no gap wider than `SOLID` note lines between one row and the next. A line set
+        wider than the notes above a wider gap (the last lines of a "Readings" list, a
+        paragraph's last line) is text."""
         notes = [ln for ln in foot if pitch[id(ln)] <= small]
         if not notes:
             return foot
         lowest = max(_baseline(ln) for ln in notes)
-        kept, edge = [], lowest
+        kept, edge = set(), lowest
         for ln in sorted(foot, key=_baseline, reverse=True):
-            if _baseline(ln) > lowest or edge - _baseline(ln) <= self.SOLID * note_pitch:
-                kept.append(ln)
+            # A gap inside the notes (a line the OCR dropped) is passed over: only a line
+            # set wider than the notes ends the foot above a gap.
+            if (_baseline(ln) > lowest or edge - _baseline(ln) <= self.SOLID * note_pitch
+                    or pitch[id(ln)] <= small):
+                kept.add(id(ln))
                 edge = min(edge, _baseline(ln))
             else:
                 break
-        return [ln for ln in foot if ln in kept]
+        return [ln for ln in foot if id(ln) in kept]
 
     def _split_rows(self, foot: list[Line], left: float, middle: float, block: float,
                     gutter: float) -> tuple[list[Line], set[int]]:
