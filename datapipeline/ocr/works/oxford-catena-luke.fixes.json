@@ -44119,5 +44119,11 @@
   "find": "promise of the Spirit. Theor-HYL. Whom",
   "replace": "promise of the Spirit.\n\nTheophyl. Whom",
   "why": "p. 795: name printed across a line end (\"THEO-/PHYL.\") written whole; new quotation opens with the name in the text line; split into its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0794",
+  "find": "shall lose\n\nit; and whosoever",
+  "replace": "shall lose it; and whosoever",
+  "why": "p. 593: verse 33 runs on over its line end (\"shall lose / it;\"), one verse, not two paragraphs. Checked against the page image."
  }
 ]
