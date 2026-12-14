@@ -1774,3 +1774,77 @@ def test_notes_in_two_columns_open_at_a_first_row_of_notes_read_across_the_colum
     assert body.rstrip().endswith('He is God." 6')
     assert "Bardenhewer" not in body and "anathema" not in body
     assert result.notes[0].text.startswith("2 Cfr. Pohle-Preuss, The Divine")
+
+
+_TRINITY = (52.0, 0.52, 84.0)
+_KOCH_III = (43.0, 0.52, 70.0)
+
+
+def test_notes_in_two_columns_open_at_an_unmarked_first_row_read_across_the_columns():
+    """Koch I, leaf 141: the first row of notes, read across both columns, continues a
+    note from the page before ("norantia invincibilis, cfr. K. Wer- | 1a 2ae, qu. 94"),
+    so it has no marker; it runs across the page after a gap, and the notes open there,
+    not in the text."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("moraltheology01kochuoft:141")], NotesInTwoColumns(*_KOCH_I))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert body.endswith("to disobey that voice.10")
+    assert "norantia" not in body and "Suarez" not in body
+    assert result.notes[0].text.startswith("norantia invincibilis")
+
+
+def test_notes_in_two_columns_pass_over_an_edge_mark_in_the_gap_above_the_notes():
+    """Trinity, leaf 127: a speck at the right edge, read as "2", sits in the gap between
+    the text and the notes; it does not close the gap, and it goes with the notes."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("divinetrinitydog00pohluoft:127")], NotesInTwoColumns(*_TRINITY))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert body.endswith("tore the mask from his")
+    assert "Blunt" not in body
+    assert result.notes
+
+
+def test_notes_in_two_columns_read_the_columns_whole_where_the_ocr_dropped_a_row():
+    """Koch III, leaf 98: the OCR dropped one row of the notes in both columns; the gap
+    it leaves does not cut the foot short, so the notes are read left column, then
+    right, not interleaved."""
+    from ocr.layout import NotesInTwoColumns
+
+    page = _scanned_page("moraltheology03kochuoft:98")
+    order = [ln.text for ln in NotesInTwoColumns(*_KOCH_III).reading_order(page)]
+    left_end = order.index(next(t for t in order if t.startswith("ne ab alio corrumpatur")))
+    right_start = order.index(next(t for t in order if t.startswith("debet committere")))
+    assert left_end < right_start
+    assert order.index(next(t for t in order if t.startswith("eoque modo defunctae"))) < left_end
+
+
+_KOCH_V = (38.5, 0.51, 62.0)
+
+
+def test_notes_in_two_columns_leave_a_paragraph_opening_above_the_notes_in_the_text():
+    """Koch V, leaf 331: a new paragraph's first line ("It is the duty of the State,"
+    says Fr. Cuthbert,) sits after a gap just above the notes and runs across the page,
+    as a first row of notes read across both columns would; set in the body's type, it
+    stays in the text."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("bwb_C0-BOH-771_5:331")], NotesInTwoColumns(*_KOCH_V))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert "says Fr. Cuthbert," in body
+    assert result.notes[0].text.startswith("7 Cfr. V. Cathrein")
+
+
+def test_notes_in_two_columns_keep_text_in_the_body_type_out_of_a_carried_note():
+    """Trinity, leaves 164 and 165: a note runs on from leaf 164, and leaf 165's text ends
+    with a run-in head and three lines in the body's type ("the Fathers chose to refute
+    ..."), close to the foot; they are text, not the carried note, which this layout sets
+    in smaller type."""
+    from ocr.layout import NotesInTwoColumns
+
+    pages = [_scanned_page("divinetrinitydog00pohluoft:164"), _scanned_page("divinetrinitydog00pohluoft:165")]
+    result = clean_pages(pages, NotesInTwoColumns(*_TRINITY))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert "the Fathers chose to refute" in body
+    assert all("the Fathers chose" not in n.text for n in result.notes)

@@ -251,6 +251,14 @@ def _usual_gap(lines: list[Line]) -> float:
     return statistics.median([max(0, b.top - a.bottom) for a, b in zip(lines, lines[1:])] or [0])
 
 
+def _above(lines: list[Line], i: int) -> int:
+    """The line above `lines[i]`, passing over marks of a character or two."""
+    k = i - 1
+    while k > 0 and len(lines[k].text.strip()) <= 2:
+        k -= 1
+    return k
+
+
 def _marked(line: Line, note_start: re.Pattern | None) -> bool:
     return bool(_NOTE_START.match(line.text) or (note_start and note_start.match(line.text)))
 
@@ -258,18 +266,29 @@ def _marked(line: Line, note_start: re.Pattern | None) -> bool:
 # Pixels by which a line's top may differ from the top of the note line it is in the
 # clean-up (a line cut in two, a row read from its other column).
 ROW_SLACK = 2
+# Of the page's width: a first row of notes read across both columns runs this wide.
+WIDE_ROW = 0.6
+# An unmarked first row of notes is set in the notes' type: its height at most this
+# times theirs (a line of text in the body's type opens a paragraph instead).
+NOTE_TYPE = 1.25
+# Where the layout sets notes in smaller type (`small_notes`), a note carried over from
+# the previous page is in it: its lines at most this times the body's height.
+SMALL_NOTE = 0.8
 
 
 def _split_notes(lines: list[Line], page: Page, after_note: bool,
                  note_start: re.Pattern | None = None,
-                 note_tops: frozenset[int] | None = None) -> tuple[list[Line], list[Line]]:
+                 note_tops: frozenset[int] | None = None,
+                 small_notes: bool = False) -> tuple[list[Line], list[Line]]:
     """(body, notes): the block at the foot of the page that opens with a note marker
     after a gap and is set tighter than the body, or that continues a note from the
     previous page. `note_start` is a work's own marker, beside the usual ones.
     `note_tops`, from a layout that found the page's notes by their type
     (`notes-in-two-columns`), are the tops of the lines it read as notes: the block opens
-    after a gap at one of them (or at a marked line just above one), never at a paragraph
-    of text above them, however tight a foot of notes makes the block look."""
+    at one of them (or at the first row of notes just above one), never at a paragraph of
+    text above them, however tight a foot of notes makes the block look. With
+    `small_notes` (such a layout), a note carried over from the previous page must be set
+    in smaller type than the body."""
     if len(lines) < 2:
         return lines, []
     height = _body_height(lines, page.width)
@@ -282,17 +301,25 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
         if line.top < floor:
             continue
         if note_tops is not None:
-            # The layout found the notes by their type: they open after a gap at one of
-            # its note lines, marked or not (a note carried over can fill half the page),
-            # or at a marked line just above one that the layout did not take (a first
-            # row of notes the OCR read across both columns, set a little wide).
+            # The layout found the notes by their type: they open at one of its note lines
+            # that opens with a marker, or after a gap at one of them, marked or not (a note carried over can fill half the page),
+            # or at the line just above one that the layout did not take: a first row of
+            # notes the OCR read across both columns, set a little wide, which opens with
+            # a marker, or, in the notes' type, continues a note or runs across the page. A mark of a character
+            # or two in the gap (an edge mark) does not close it, and goes with the notes.
             if any(abs(line.top - t) <= ROW_SLACK for t in note_tops):
-                if line.top - prev.bottom > NOTE_GAP * height:
-                    return lines[:i], lines[i:]
-                if (i > 1 and prev.top >= floor and _marked(prev, note_start)
-                        and not _HEADING.match(prev.text)
-                        and prev.top - lines[i - 2].bottom > NOTE_GAP * height):
-                    return lines[:i - 1], lines[i - 1:]
+                k = _above(lines, i)
+                if line.top - lines[k].bottom > NOTE_GAP * height or _marked(line, note_start):
+                    return lines[:k + 1], lines[k + 1:]
+                j = _above(lines, k)
+                notes = [ln for ln in lines if any(abs(ln.top - t) <= ROW_SLACK for t in note_tops)]
+                note_type = statistics.median(ln.bottom - ln.top for ln in notes)
+                if (k > 0 and lines[k].top >= floor and not _HEADING.match(lines[k].text)
+                        and (_marked(lines[k], note_start)
+                             or ((after_note or lines[k].x1 - lines[k].x0 > WIDE_ROW * page.width)
+                                 and lines[k].bottom - lines[k].top <= NOTE_TYPE * note_type))
+                        and lines[k].top - lines[j].bottom > NOTE_GAP * height):
+                    return lines[:j + 1], lines[j + 1:]
             continue
         gap = line.top - prev.bottom
         block, body = lines[i:], lines[:i]
@@ -304,7 +331,9 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
         # A note carried over from the previous page has no marker; it must then be the
         # foot of the page and start at the left margin, not a centred heading.
         carried = (after_note and line.top > page.height * (1 - CARRIED_NOTE_BAND)
-                   and line.x0 - min(ln.x0 for ln in body[-3:]) < INDENT * page.width)
+                   and line.x0 - min(ln.x0 for ln in body[-3:]) < INDENT * page.width
+                   and (not small_notes or line.bottom - line.top
+                        <= SMALL_NOTE * statistics.median(ln.bottom - ln.top for ln in body)))
         marked = _marked(line, note_start)
         opens = (bool(marked) or carried) and not _HEADING.match(line.text)
         if opens and gap > NOTE_GAP * height and tighter:
@@ -477,7 +506,7 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
         else:
             body, notes = _split_notes(lines, page, after_note,
                                        re.compile(note_start) if note_start else None,
-                                       note_tops[i])
+                                       note_tops[i], note_lines is not None)
         if notes:
             result.notes.append(Note(page.leaf, page.number, "\n".join(ln.text for ln in notes)))
         after_note = bool(notes)
