@@ -252,9 +252,11 @@ def _usual_gap(lines: list[Line]) -> float:
 
 
 def _above(lines: list[Line], i: int) -> int:
-    """The line above `lines[i]`, passing over marks of a character or two."""
+    """The line above `lines[i]`, passing over specks: marks of a character or two, except
+    a figure level with the line above it (a note call the OCR split from its line)."""
     k = i - 1
-    while k > 0 and len(lines[k].text.strip()) <= 2:
+    while (k > 0 and len(lines[k].text.strip()) <= 2
+           and not (any(c.isdigit() for c in lines[k].text) and lines[k].top < lines[k - 1].bottom)):
         k -= 1
     return k
 
@@ -273,7 +275,7 @@ WIDE_ROW = 0.6
 NOTE_TYPE = 1.25
 # Where the layout sets notes in smaller type (`small_notes`), a note carried over from
 # the previous page is in it: its lines at most this times the body's height.
-SMALL_NOTE = 0.8
+SMALL_NOTE = 0.85
 
 
 def _split_notes(lines: list[Line], page: Page, after_note: bool,
@@ -301,16 +303,15 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
         if line.top < floor:
             continue
         if note_tops is not None:
-            # The layout found the notes by their type: they open at one of its note lines
-            # that opens with a marker, or after a gap at one of them, marked or not (a note carried over can fill half the page),
-            # or at the line just above one that the layout did not take: a first row of
-            # notes the OCR read across both columns, set a little wide, which opens with
-            # a marker, or, in the notes' type, continues a note or runs across the page. A mark of a character
-            # or two in the gap (an edge mark) does not close it, and goes with the notes.
+            # The layout found the notes by their type. They open at the line just above
+            # one of its note lines that it did not take, after a gap: a first row of notes
+            # the OCR read across both columns, set a little wide, which opens with a
+            # marker or, in the notes' type, continues a note or runs across the page.
+            # Failing that, at the note line itself, if it opens with a marker or follows a
+            # gap (a note carried over can fill half the page). A speck in the gap does not
+            # close it, and goes with the notes (`_above`).
             if any(abs(line.top - t) <= ROW_SLACK for t in note_tops):
                 k = _above(lines, i)
-                if line.top - lines[k].bottom > NOTE_GAP * height or _marked(line, note_start):
-                    return lines[:k + 1], lines[k + 1:]
                 j = _above(lines, k)
                 notes = [ln for ln in lines if any(abs(ln.top - t) <= ROW_SLACK for t in note_tops)]
                 note_type = statistics.median(ln.bottom - ln.top for ln in notes)
@@ -320,6 +321,8 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
                                  and lines[k].bottom - lines[k].top <= NOTE_TYPE * note_type))
                         and lines[k].top - lines[j].bottom > NOTE_GAP * height):
                     return lines[:j + 1], lines[j + 1:]
+                if line.top - lines[k].bottom > NOTE_GAP * height or _marked(line, note_start):
+                    return lines[:k + 1], lines[k + 1:]
             continue
         gap = line.top - prev.bottom
         block, body = lines[i:], lines[:i]

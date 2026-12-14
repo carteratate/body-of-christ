@@ -428,16 +428,6 @@ class NotesInTwoColumns:
         return self._arrange(page)[1]
 
     def _arrange(self, page: Page) -> tuple[list[Line], frozenset[int] | None]:
-        # The clean-up asks for a page's reading order and then its note lines: arrange
-        # it once.
-        last = getattr(self, "_last", None)
-        if last is not None and last[0] is page:
-            return last[1]
-        result = self._arrange_page(page)
-        object.__setattr__(self, "_last", (page, result))
-        return result
-
-    def _arrange_page(self, page: Page) -> tuple[list[Line], frozenset[int] | None]:
         lines = sorted(page.lines, key=lambda ln: (ln.top, ln.x0))
         if len(lines) < 3:
             return lines, None

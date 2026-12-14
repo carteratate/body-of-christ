@@ -1848,3 +1848,17 @@ def test_notes_in_two_columns_keep_text_in_the_body_type_out_of_a_carried_note()
     body = "\n\n".join(p.text for p in result.paragraphs)
     assert "the Fathers chose to refute" in body
     assert all("the Fathers chose" not in n.text for n in result.notes)
+
+
+def test_notes_in_two_columns_open_at_a_marked_first_row_above_a_marked_note_line():
+    """God the Author of Nature, leaf 63: the first row of notes, read across both columns
+    ("4 Cfr. Theophil., Ad Autol., II, | 6 Cfr. also Prov. VIII, 22 sqq.;"), sits above
+    the layout's first note line, which also opens with a marker ("5 Cfr. Tertull."); the
+    notes open at the row, not at the line below it."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("GodTheAuthorOfNature:63")], NotesInTwoColumns(63.5, 0.52, 101.0))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert "Because man" in body
+    assert "Theophil" not in body
+    assert result.notes[0].text.startswith("4 Cfr. Theophil")
