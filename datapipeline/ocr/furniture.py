@@ -416,7 +416,10 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
                     # read them, run on with no gap from the list's opener (or from a
                     # paragraph of the list above, across the page).
                     m = k + 1
-                    while m > 1 and column(lines[m - 1]):
+                    # Up through lines set as close as notes' lines (not across the space
+                    # between the text and the notes).
+                    while (m > 1 and column(lines[m - 1])
+                           and lines[m].top - lines[m - 1].bottom <= note_type):
                         m -= 1
                     if (_numbered(lines[m - 1], note_start)
                             and lines[m - 1].bottom - lines[m - 1].top <= NOTE_TYPE * note_type):
@@ -432,7 +435,7 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
                     # that line's middle (no left column does), is that paragraph's last
                     # line (a list of readings run over from the page before).
                     above = lines[m - 1]
-                    last = (i == m and above.x1 - above.x0 > ONE_COLUMN * page.width
+                    last = (i == m and m > 0 and above.x1 - above.x0 > ONE_COLUMN * page.width
                             and lines[m].top - above.bottom <= NOTE_GAP * height
                             and lines[m].x1 > (above.x0 + above.x1) / 2)
                     if not last and not any(_READINGS.match(ln.text) for ln in lines[head:i + 1]):
