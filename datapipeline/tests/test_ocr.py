@@ -1851,14 +1851,36 @@ def test_notes_in_two_columns_keep_text_in_the_body_type_out_of_a_carried_note()
 
 
 def test_notes_in_two_columns_open_at_a_marked_first_row_above_a_marked_note_line():
-    """God the Author of Nature, leaf 63: the first row of notes, read across both columns
+    """God the Author of Nature, leaves 63 and 64: on leaf 63 the first row of notes, read across both columns
     ("4 Cfr. Theophil., Ad Autol., II, | 6 Cfr. also Prov. VIII, 22 sqq.;"), sits above
     the layout's first note line, which also opens with a marker ("5 Cfr. Tertull."); the
     notes open at the row, not at the line below it."""
     from ocr.layout import NotesInTwoColumns
 
-    result = clean_pages([_scanned_page("GodTheAuthorOfNature:63")], NotesInTwoColumns(63.5, 0.52, 101.0))
+    pages = [_scanned_page("GodTheAuthorOfNature:63"), _scanned_page("GodTheAuthorOfNature:64")]
+    result = clean_pages(pages, NotesInTwoColumns(63.5, 0.52, 101.0))
     body = "\n\n".join(p.text for p in result.paragraphs)
     assert "Because man" in body
     assert "Theophil" not in body
     assert result.notes[0].text.startswith("4 Cfr. Theophil")
+
+
+def test_notes_in_two_columns_leave_a_paragraphs_last_line_in_the_text_after_a_note():
+    """Koch V, leaves 17 and 18: a note runs on from leaf 17, and leaf 18's text ends with
+    a paragraph's short last line ("ism.") just above the notes; it is text, not a first
+    row of notes."""
+    from ocr.layout import NotesInTwoColumns
+
+    pages = [_scanned_page("bwb_C0-BOH-771_5:17"), _scanned_page("bwb_C0-BOH-771_5:18")]
+    result = clean_pages(pages, NotesInTwoColumns(*_KOCH_V))
+    assert all(not n.text.startswith("ism.") for n in result.notes)
+
+
+def test_notes_in_two_columns_leave_an_enumerated_line_of_text_above_the_notes():
+    """Christology, leaves 264 and 265: the line above leaf 265's notes opens with an
+    enumerator ("*) The Hypostatic Union is the principle and"); it is text."""
+    from ocr.layout import NotesInTwoColumns
+
+    pages = [_scanned_page("christology00pohluoft:264"), _scanned_page("christology00pohluoft:265")]
+    result = clean_pages(pages, NotesInTwoColumns(*_CHRISTOLOGY))
+    assert all("The Hypostatic Union is the principle" not in n.text for n in result.notes)

@@ -265,17 +265,56 @@ def _marked(line: Line, note_start: re.Pattern | None) -> bool:
     return bool(_NOTE_START.match(line.text) or (note_start and note_start.match(line.text)))
 
 
+# Of the page's width: a note line starting right of this is in the right column.
+RIGHT_COLUMN = 0.4
+# A row read across both columns of notes has a gap at the right column's edge at least
+# this many times its usual gap between words (a justified line of text has none).
+GUTTER_GAP = 2.5
+# Of the page's width: how far left of the right column's edge that gap may end (a note
+# in the right column may open indented, or the column's lines start a little apart).
+GUTTER_SLACK = 0.03
+# Of the page's width: a row read across both columns runs this wide.
+WIDE_ROW = 0.6
+# An enumerator or a dash opening a line of the text ("8)", "*)", "a)", "2.", "—The").
+_ENUMERATOR = re.compile(r"^\W?(?:\w{1,2}|\*)\)|^\d{1,2}\.\s|^[—-]")
+# A note's number (its 1 often read "i" or "l") and the capital or quotation mark that
+# opens it.
+_NUMBERED = re.compile(r"^(?:\d{1,3}|[il]\d?)\s?[A-Z“\"‘']")
+
+
+def _across_columns(line: Line, right: int, width: int) -> bool:
+    """Whether `line` is a row of notes the OCR read across both columns: between two of its
+    words, one ending left of `right` (the right column's edge) and the next starting at
+    it, is a gap far wider than its others."""
+    edges = sorted(line.edges)
+    gaps = [b[0] - a[1] for a, b in zip(edges, edges[1:])]
+    if len(gaps) < 3 or max(gaps) <= 0:
+        # No word boxes (some scans' text layers give a line's words one box): a row read
+        # across both columns runs nearly the page's width and opens with a note's number.
+        return line.x1 - line.x0 > WIDE_ROW * width and bool(_NUMBERED.match(line.text))
+    usual = statistics.median(gaps)
+    return any(a[1] < right <= b[0] + GUTTER_SLACK * width and g >= GUTTER_GAP * max(usual, 1)
+               for a, b, g in zip(edges, edges[1:], gaps))
+
+
+def _numbered(line: Line, note_start: re.Pattern | None) -> bool:
+    """Whether `line` opens with a note's number, the way a note opens: the figures (or the
+    work's own reading of them, `note_start`) and a capital or a quotation mark, not an
+    enumerator of the text ("8)", "2.") or the figures of a reference ("49 sqq.")."""
+    return bool(_NUMBERED.match(line.text) or (note_start and note_start.match(line.text)))
+
+
 # Pixels by which a line's top may differ from the top of the note line it is in the
 # clean-up (a line cut in two, a row read from its other column).
 ROW_SLACK = 2
-# Of the page's width: a first row of notes read across both columns runs this wide.
-WIDE_ROW = 0.6
 # An unmarked first row of notes is set in the notes' type: its height at most this
 # times theirs (a line of text in the body's type opens a paragraph instead).
 NOTE_TYPE = 1.25
 # Where the layout sets notes in smaller type (`small_notes`), a note carried over from
-# the previous page is in it: its lines at most this times the body's height.
+# the previous page is in it: its first line at most this times the body's height.
 SMALL_NOTE = 0.85
+# Or this, where that line is the page's last: a line alone is less sure.
+ONE_SMALL_LINE = 0.8
 
 
 def _split_notes(lines: list[Line], page: Page, after_note: bool,
@@ -305,9 +344,11 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
         if note_tops is not None:
             # The layout found the notes by their type. They open at the line just above
             # one of its note lines that it did not take, after a gap: a first row of notes
-            # the OCR read across both columns, set a little wide, which opens with a
-            # marker or, in the notes' type, continues a note or runs across the page.
-            # Failing that, at the note line itself, if it opens with a marker or follows a
+            # that opens with a note's number (`_numbered`; the OCR may have read it across
+            # both columns, a little tall), or that the OCR read across both columns, in the
+            # notes' type, its words parted at the right column's edge by the gutter
+            # (`_across_columns`) or running nearly the page's width (`WIDE_ROW`) where it
+            # continues a note or opens with a mark, not an enumerator. Failing that, at the note line itself, if it opens with a marker or follows a
             # gap (a note carried over can fill half the page). A speck in the gap does not
             # close it, and goes with the notes (`_above`).
             if any(abs(line.top - t) <= ROW_SLACK for t in note_tops):
@@ -315,10 +356,14 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
                 j = _above(lines, k)
                 notes = [ln for ln in lines if any(abs(ln.top - t) <= ROW_SLACK for t in note_tops)]
                 note_type = statistics.median(ln.bottom - ln.top for ln in notes)
+                right = [ln.x0 for ln in notes if ln.x0 > RIGHT_COLUMN * page.width] or [page.width]
                 if (k > 0 and lines[k].top >= floor and not _HEADING.match(lines[k].text)
-                        and (_marked(lines[k], note_start)
-                             or ((after_note or lines[k].x1 - lines[k].x0 > WIDE_ROW * page.width)
-                                 and lines[k].bottom - lines[k].top <= NOTE_TYPE * note_type))
+                        and (_numbered(lines[k], note_start)
+                             or (lines[k].bottom - lines[k].top <= NOTE_TYPE * note_type
+                                 and (_across_columns(lines[k], min(right), page.width)
+                                      or (lines[k].x1 - lines[k].x0 > WIDE_ROW * page.width
+                                          and (after_note or _marked(lines[k], note_start))
+                                          and not _ENUMERATOR.match(lines[k].text)))))
                         and lines[k].top - lines[j].bottom > NOTE_GAP * height):
                     return lines[:j + 1], lines[j + 1:]
                 if line.top - lines[k].bottom > NOTE_GAP * height or _marked(line, note_start):
@@ -336,7 +381,8 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
         carried = (after_note and line.top > page.height * (1 - CARRIED_NOTE_BAND)
                    and line.x0 - min(ln.x0 for ln in body[-3:]) < INDENT * page.width
                    and (not small_notes or line.bottom - line.top
-                        <= SMALL_NOTE * statistics.median(ln.bottom - ln.top for ln in body)))
+                        <= (SMALL_NOTE if i < len(lines) - 1 else ONE_SMALL_LINE)
+                        * statistics.median(ln.bottom - ln.top for ln in body)))
         marked = _marked(line, note_start)
         opens = (bool(marked) or carried) and not _HEADING.match(line.text)
         if opens and gap > NOTE_GAP * height and tighter:
