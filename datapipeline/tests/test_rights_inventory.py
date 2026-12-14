@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "de88ea0ccea9f590a68a67dd88cfe344"   # 1091: 5.6c adds the Catena Aurea on Luke (Oxford, 1843 and 1865) to master's 1090
+LIVE_DOCUMENT_IDS_MD5 = "a2ca4997354a38434ff22532a7896092"   # 1092: 5.6c adds the Catena Aurea on John (Oxford, 1845) to 1091 with Luke
 
 
 def test_every_entry_has_required_fields_and_known_status():

@@ -655,5 +655,6 @@
   "minimum": 5,
   "maximum": 20,
   "unit": "work"
- }
+ },
+ "reader_view": "ingest.catena_scans:reader_view"
 }
