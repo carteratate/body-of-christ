@@ -774,7 +774,9 @@ _TRANSLATIONS = {
     "Art and Book Company edition (1901)": "Art and Book Company edition (1901)",
 }
 _TAILS = re.compile(r"(?:\.\s+(?:Sourced via|Text:).*|;.*|,\s*(?:abridged|extract)\s*)$")
-_SENTENCE = re.compile(r"^(Translated by|Translation|Official English|From Hefele)")
+# The Catena Aurea's scanned Oxford volumes name no single translator: the credit names the
+# series and its editor (5.6c).
+_SENTENCE = re.compile(r"^(Translated by|Translation|Official English|From Hefele|Oxford translation, edited by)")
 _SERIES = ("Ante-Nicene Fathers", "Nicene and Post-Nicene Fathers")
 # Translators that are a community, read with "the": "the Benedictines of Stanbrook" (5.6b).
 _BODIES = ("Fathers of ", "Benedictines of ")
