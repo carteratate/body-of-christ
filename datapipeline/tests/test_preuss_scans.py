@@ -296,8 +296,9 @@ def test_god_the_author_of_nature_builds_whole():
     # The Introduction; Part I with its three chapters (16 sections with their articles)
     # and Part II with its three (28).
     assert groups == {"introduction": 1, "part-1": 16, "part-2": 28}
-    # The second edition the scan prints (St. Louis, 1916; copyright 1912).
-    assert doc.year == 1916 and doc.metadata["genre"] == "treatise"
+    # Dated by its first publication (copyright 1912); the credit names the second edition
+    # the scan prints (St. Louis, 1916), the one transcribed.
+    assert doc.year == 1912 and doc.metadata["genre"] == "treatise"
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{AUTHOR.slug}/part-1"] == "Part I: Creation Considered as a Divine Act"
