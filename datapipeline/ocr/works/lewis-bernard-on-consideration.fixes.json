@@ -1,0 +1,2802 @@
+[
+ {
+  "passage": "0033",
+  "find": "self- know\n\nledge. Firstly, What the 'Pope is",
+  "replace": "self-knowledge. Firstly, What the Pope is",
+  "why": "p. 43: chapter title split across two paragraphs and hyphenated word broken; 'Pope' misread as \"'Pope\". Joined as one paragraph per print."
+ },
+ {
+  "passage": "0033",
+  "find": "If, for example. it be asked",
+  "replace": "If, for example, it be asked",
+  "why": "p. 43: comma read as full stop."
+ },
+ {
+  "passage": "0033",
+  "find": "inves tigation",
+  "replace": "investigation",
+  "why": "p. 43: line-end hyphenation joined."
+ },
+ {
+  "passage": "0033",
+  "find": "considera tion",
+  "replace": "consideration",
+  "why": "p. 44: line-end hyphenation joined."
+ },
+ {
+  "passage": "0033",
+  "find": "Who the Tope is",
+  "replace": "Who the Pope is",
+  "why": "p. 44: chapter title 'Pope' misread as 'Tope'."
+ },
+ {
+  "passage": "0034",
+  "find": "notice 'who you are",
+  "replace": "notice who you are",
+  "why": "p. 44: 'who' is italic in print; the OCR added a stray quotation mark."
+ },
+ {
+  "passage": "0034",
+  "find": "better-pass",
+  "replace": "better pass",
+  "why": "p. 44: stray hyphen; print reads 'better pass'."
+ },
+ {
+  "passage": "0034",
+  "find": "judge ments",
+  "replace": "judgements",
+  "why": "p. 44: line-end hyphenation joined."
+ },
+ {
+  "passage": "0034",
+  "find": "Who am ],",
+  "replace": "Who am I,",
+  "why": "p. 44: 'I' misread as ']'."
+ },
+ {
+  "passage": "0034",
+  "find": "dignitaries r He",
+  "replace": "dignitaries ? He",
+  "why": "p. 44: question mark misread as 'r'."
+ },
+ {
+  "passage": "0034",
+  "find": "complain, • Thou",
+  "replace": "complain, ' Thou",
+  "why": "p. 45: opening quotation mark misread as a bullet."
+ },
+ {
+  "passage": "0036",
+  "find": "super vision",
+  "replace": "supervision",
+  "why": "p. 46: line-end hyphenation joined."
+ },
+ {
+  "passage": "0036",
+  "find": "watch man",
+  "replace": "watchman",
+  "why": "p. 46: line-end hyphenation joined."
+ },
+ {
+  "passage": "0036",
+  "find": "And case is out",
+  "replace": "And ease is out",
+  "why": "p. 47: 'ease' misread as 'case'."
+ },
+ {
+  "passage": "0036",
+  "find": "ajx>stle",
+  "replace": "apostle",
+  "why": "p. 47: 'apostle' garbled."
+ },
+ {
+  "passage": "0036",
+  "find": "' Such as I have/ he says, 4 give I thce.'1",
+  "replace": "' Such as I have,' he says, ' give I thee.'1",
+  "why": "p. 47: quotation marks garbled and 'thee' misread as 'thce'."
+ },
+ {
+  "passage": "0036",
+  "find": "-Sil\\er and gold I have-not.'2",
+  "replace": "' Silver and gold I have not.'2",
+  "why": "p. 47: opening quotation mark and 'Silver' garbled; stray hyphen before 'not'."
+ },
+ {
+  "passage": "0036",
+  "find": "In them^-Kes as regards",
+  "replace": "In themselves, as regards",
+  "why": "p. 47: 'themselves,' garbled."
+ },
+ {
+  "passage": "0036",
+  "find": "nor b^d;",
+  "replace": "nor bad;",
+  "why": "p. 47: 'bad' garbled by a speck."
+ },
+ {
+  "passage": "0036",
+  "find": "the pose is bad",
+  "replace": "the abuse is bad",
+  "why": "p. 47: 'abuse' misread as 'pose'."
+ },
+ {
+  "passage": "0036",
+  "find": "example- to the Hock.'",
+  "replace": "examples to the flock.'",
+  "why": "p. 47: 'examples' and 'flock' garbled."
+ },
+ {
+  "passage": "0036",
+  "find": "Gentiles hau lordship",
+  "replace": "Gentiles have lordship",
+  "why": "p. 47: 'have' misread as 'hau'."
+ },
+ {
+  "passage": "0036",
+  "find": "He adds, - But ye",
+  "replace": "He adds, ' But ye",
+  "why": "p. 47: opening quotation mark misread as a hyphen."
+ },
+ {
+  "passage": "0037",
+  "find": "i. Go then",
+  "replace": "11. Go then",
+  "why": "p. 47: paragraph number '11.' misread as 'i.'."
+ },
+ {
+  "passage": "0037",
+  "find": "cries aloud. * Thy",
+  "replace": "cries aloud, ' Thy",
+  "why": "p. 48: comma read as full stop and opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0039",
+  "find": "medita tion",
+  "replace": "meditation",
+  "why": "p. 49: line-end hyphenation joined."
+ },
+ {
+  "passage": "0039",
+  "find": "\n\n1 i Cor. xv. io. 2 Gen. xxiv. 63.",
+  "replace": "",
+  "why": "p. 49: page-foot note references leaked into the text; removed."
+ },
+ {
+  "passage": "0040",
+  "continues": true,
+  "why": "p. 50: 'at hand' continues 0039's paragraph mid-sentence ('the time for acting is / at hand'); no indent in print."
+ },
+ {
+  "passage": "0040",
+  "find": "ST. BERNARD at hand.",
+  "replace": "at hand.",
+  "why": "p. 49: signature line 'ST. BERNARD' (with signature D) leaked into the text; removed."
+ },
+ {
+  "passage": "0041",
+  "find": "Who the Tope is — (continued}",
+  "replace": "Who the Pope is — (continued)",
+  "why": "p. 51: chapter title 'Pope' misread as 'Tope' and closing parenthesis as '}'."
+ },
+ {
+  "passage": "0042",
+  "continues": true,
+  "why": "p. 52: continues 0041's paragraph mid-sentence ('naked on the / pinnacle of power'); no indent in print."
+ },
+ {
+  "passage": "0042",
+  "find": "i Hcb. xi. 33. pinnacle",
+  "replace": "pinnacle",
+  "why": "p. 51: page-foot note reference 'Heb. xi. 33.' leaked into the start of the text; removed."
+ },
+ {
+  "passage": "0042",
+  "find": "nothing by myself V You",
+  "replace": "nothing by myself '.* You",
+  "why": "p. 52: closing quotation mark and note call garbled into 'V'; restored the mark, note call written as '*'."
+ },
+ {
+  "passage": "0042",
+  "find": "opinion: l Nebuchadnezzar",
+  "replace": "opinion:* Nebuchadnezzar",
+  "why": "p. 53: note call misread as 'l'; written as '*'."
+ },
+ {
+  "passage": "0042",
+  "find": "title of * supreme '",
+  "replace": "title of ' supreme '",
+  "why": "p. 53: opening quotation mark misread as '*'."
+ },
+ {
+  "passage": "0042",
+  "find": "predecessor, k Not as",
+  "replace": "predecessor, ' Not as",
+  "why": "p. 53: opening quotation mark misread as 'k'."
+ },
+ {
+  "passage": "0042",
+  "find": "seeks to escape'.",
+  "replace": "seeks to escape.",
+  "why": "p. 53: stray mark; print reads 'to escape.'."
+ },
+ {
+  "passage": "0042",
+  "find": "say • My sorrow is ever in my sight '.ft 1 must now",
+  "replace": "say ' My sorrow is ever in my sight '.* I must now",
+  "why": "p. 53: opening quotation mark misread as a bullet; note call garbled ('ft', written as '*'); 'I' misread as '1'."
+ },
+ {
+  "passage": "0044",
+  "find": "investigate 'what you",
+  "replace": "investigate what you",
+  "why": "p. 54: 'what' is italic in print; stray quotation mark from the OCR removed."
+ },
+ {
+  "passage": "0044",
+  "find": "Melchise-dech",
+  "replace": "Melchisedech",
+  "why": "p. 54: line-end hyphen left in 'Melchisedech'; joined."
+ },
+ {
+  "passage": "0044",
+  "find": "other door keepers",
+  "replace": "other door-keepers",
+  "why": "p. 54: word broken at a line end ('door-/keepers'); joined, keeping the hyphen as a compound."
+ },
+ {
+  "passage": "0044",
+  "find": "feed my sheep.'! What",
+  "replace": "feed my sheep.'* What",
+  "why": "p. 54: note call misread as '!'; written as '*'."
+ },
+ {
+  "passage": "0044",
+  "find": "written, * My dove",
+  "replace": "written, ' My dove",
+  "why": "p. 55: opening quotation mark misread as '*'."
+ },
+ {
+  "passage": "0045",
+  "find": "1 6. So then",
+  "replace": "16. So then",
+  "why": "p. 55: paragraph number '16.' split by a space."
+ },
+ {
+  "passage": "0045",
+  "find": "pastorate of the Hocks",
+  "replace": "pastorate of the flocks",
+  "why": "p. 55: 'flocks' misread as 'Hocks'."
+ },
+ {
+  "passage": "0045",
+  "find": "your pre rogative",
+  "replace": "your prerogative",
+  "why": "p. 55: line-end hyphenation joined."
+ },
+ {
+  "passage": "0045",
+  "find": "he was en trusted",
+  "replace": "he was entrusted",
+  "why": "p. 55: line-end hyphenation joined."
+ },
+ {
+  "passage": "0045",
+  "find": "the \"many waters ' are ' many peoples V So",
+  "replace": "the ' many waters ' are ' many peoples '.* So",
+  "why": "p. 56: opening mark read as '\"' and closing mark with note call garbled into 'V'; note call written as '*'."
+ },
+ {
+  "passage": "0045",
+  "find": "Sf. Bernard invites the Tope to consider\n\nhe is ty nature",
+  "replace": "St. Bernard invites the Pope to consider what he is by nature",
+  "why": "p. 56: chapter title split in two, 'what' lost at the line end, and 'St.', 'Pope', 'by' misread; re-transcribed as one paragraph."
+ },
+ {
+  "passage": "0046",
+  "find": "say 'were? You",
+  "replace": "say were ? You",
+  "why": "p. 56: 'were' is italic in print; stray quotation mark from the OCR removed."
+ },
+ {
+  "passage": "0047",
+  "find": "8. Nor should",
+  "replace": "18. Nor should",
+  "why": "p. 57: paragraph number '18.' lost its first figure."
+ },
+ {
+  "passage": "0048",
+  "find": "W 'hat manner of man the Tope is",
+  "replace": "What manner of man the Pope is",
+  "why": "p. 58: chapter title garbled ('W 'hat', 'Tope')."
+ },
+ {
+  "passage": "0049",
+  "find": "con sideration",
+  "replace": "consideration",
+  "why": "p. 58: line-end hyphenation joined."
+ },
+ {
+  "passage": "0049",
+  "find": "it surfers you",
+  "replace": "it suffers you",
+  "why": "p. 58: 'suffers' misread as 'surfers'."
+ },
+ {
+  "passage": "0049",
+  "find": "virtue, livery abiding",
+  "replace": "virtue. Every abiding",
+  "why": "p. 59: full stop read as comma and 'Every' misread as 'livery'."
+ },
+ {
+  "passage": "0049",
+  "find": "modera tion is only",
+  "replace": "moderation is only",
+  "why": "p. 59: line-end hyphenation joined."
+ },
+ {
+  "passage": "0049",
+  "find": "bounds; • breadth",
+  "replace": "bounds; ' breadth",
+  "why": "p. 59: opening quotation mark misread as a bullet."
+ },
+ {
+  "passage": "0049",
+  "find": "by k breadth",
+  "replace": "by ' breadth",
+  "why": "p. 59: opening quotation mark misread as 'k'."
+ },
+ {
+  "passage": "0049",
+  "find": "sujx?rfluous",
+  "replace": "superfluous",
+  "why": "p. 59: 'superfluous' garbled."
+ },
+ {
+  "passage": "0049",
+  "find": "must of net be",
+  "replace": "must of necessity be",
+  "why": "p. 59: 'necessity' misread as 'net'."
+ },
+ {
+  "passage": "0049",
+  "find": "written, k Before a fall the heart is lifted up.M And",
+  "replace": "written, ' Before a fall the heart is lifted up.'* And",
+  "why": "p. 59: opening quotation mark read as 'k'; closing mark and note call garbled into 'M' (note call written as '*')."
+ },
+ {
+  "passage": "0049",
+  "find": "depres sion",
+  "replace": "depression",
+  "why": "p. 59: line-end hyphenation joined."
+ },
+ {
+  "passage": "0049",
+  "find": "more over",
+  "replace": "moreover",
+  "why": "p. 60: line-end hyphenation joined."
+ },
+ {
+  "passage": "0051",
+  "find": "under standing",
+  "replace": "understanding",
+  "why": "p. 60: line-end hyphenation joined."
+ },
+ {
+  "passage": "0051",
+  "find": "magnani mous",
+  "replace": "magnanimous",
+  "why": "p. 61: line-end hyphenation joined."
+ },
+ {
+  "passage": "0051",
+  "find": "pos sible",
+  "replace": "possible",
+  "why": "p. 61: line-end hyphenation joined."
+ },
+ {
+  "passage": "0051",
+  "find": "stand points",
+  "replace": "standpoints",
+  "why": "p. 61: line-end hyphenation ('stand-/points') joined."
+ },
+ {
+  "passage": "0051",
+  "find": "en feebled",
+  "replace": "enfeebled",
+  "why": "p. 61: line-end hyphenation joined."
+ },
+ {
+  "passage": "0052",
+  "find": "prosperity and\n\nadversity",
+  "replace": "prosperity and adversity",
+  "why": "p. 62: chapter title split over two paragraphs; joined as one."
+ },
+ {
+  "passage": "0052",
+  "find": "conversation\n\nto be shunned",
+  "replace": "conversation to be shunned",
+  "why": "p. 63: chapter title split over two paragraphs; joined as one."
+ },
+ {
+  "passage": "0053",
+  "find": "accord ingly",
+  "replace": "accordingly",
+  "why": "p. 63: line-end hyphenation joined."
+ },
+ {
+  "passage": "0053",
+  "find": "the step- mother",
+  "replace": "the step-mother",
+  "why": "p. 63: stray space in 'step-mother' (hyphen printed mid-line, kept)."
+ },
+ {
+  "passage": "0053",
+  "find": "mouth '; a certainly",
+  "replace": "mouth '; * certainly",
+  "why": "p. 63: note call 2 misread as 'a'; written as '*'."
+ },
+ {
+  "passage": "0053",
+  "find": "abomin able",
+  "replace": "abominable",
+  "why": "p. 64: line-end hyphenation joined."
+ },
+ {
+  "passage": "0053",
+  "find": "dam nable",
+  "replace": "damnable",
+  "why": "p. 64: line-end hyphenation joined."
+ },
+ {
+  "passage": "0053",
+  "find": "The Tope warned against accepting the person\n\nof any",
+  "replace": "The Pope warned against accepting the person of any",
+  "why": "p. 64: chapter title split over two paragraphs and 'Pope' misread as 'Tope'; joined as one."
+ },
+ {
+  "passage": "0054",
+  "find": "the better.\n\nST. BERNARD",
+  "replace": "the better.",
+  "why": "p. 65: signature line 'ST. BERNARD' (signature E) leaked into the text; removed."
+ },
+ {
+  "passage": "0055",
+  "find": "[' In the third Book",
+  "replace": "BOOK III\n\n[' In the third Book",
+  "why": "p. 66: the heading 'BOOK III' above the bracketed summary was lost; restored as its own paragraph."
+ },
+ {
+  "passage": "0055",
+  "find": "He recom mends",
+  "replace": "He recommends",
+  "why": "p. 66: line-end hyphenation joined."
+ },
+ {
+  "passage": "0055",
+  "find": "qualifica tions",
+  "replace": "qualifications",
+  "why": "p. 66: line-end hyphenation joined."
+ },
+ {
+  "passage": "0055",
+  "find": "(Du Pin).\n\nAppeals.",
+  "replace": "(Du Pin). Appeals.",
+  "why": "p. 66: the bracketed Book summary must be one paragraph (it opens with '[' here and closes with ']' on p. 68); joined."
+ },
+ {
+  "passage": "0055",
+  "find": "every eccle-.siastical",
+  "replace": "every ecclesiastical",
+  "why": "p. 66: line-end hyphenation with a stray full stop; joined."
+ },
+ {
+  "passage": "0055",
+  "find": "Charle magne",
+  "replace": "Charlemagne",
+  "why": "p. 66: line-end hyphenation joined."
+ },
+ {
+  "passage": "0055",
+  "find": "(Diet, of Christ. Antiq.)",
+  "replace": "(Dict. of Christ. Antiq.)",
+  "why": "p. 66: 'Dict.' misread as 'Diet,'."
+ },
+ {
+  "passage": "0055",
+  "find": "179, 1 80, refer",
+  "replace": "179, 180, refer",
+  "why": "p. 66: stray space in '180'."
+ },
+ {
+  "passage": "0056",
+  "continues": true,
+  "why": "p. 67: the bracketed Book III summary (opened in 0055) must be one paragraph to its closing ']' on p. 68; joined."
+ },
+ {
+  "passage": "0056",
+  "find": "(Diet, of Christ. Slntifj.)",
+  "replace": "(Dict. of Christ. Antiq.)",
+  "why": "p. 67: 'Dict.' and 'Antiq.' garbled."
+ },
+ {
+  "passage": "0056",
+  "find": "juris diction",
+  "replace": "jurisdiction",
+  "why": "p. 67: line-end hyphenation joined."
+ },
+ {
+  "passage": "0056",
+  "find": "condemn;t in",
+  "replace": "condemn it in",
+  "why": "p. 67: 'it' garbled into ';t'."
+ },
+ {
+  "passage": "0056",
+  "find": "p. 202).\n\nMonastic life.",
+  "replace": "p. 202). Monastic life.",
+  "why": "p. 67: the bracketed Book summary must be one paragraph; joined."
+ },
+ {
+  "passage": "0056",
+  "find": "profitably con sulted",
+  "replace": "profitably consulted",
+  "why": "p. 67: line-end hyphenation joined."
+ },
+ {
+  "passage": "0057",
+  "continues": true,
+  "why": "p. 67: 'His successor at Citeaux' runs on in the same printed line after 'Champagne.' (no indent), within the bracketed summary."
+ },
+ {
+  "passage": "0057",
+  "find": "His successor at Citeaux",
+  "replace": "' His successor at Citeaux",
+  "why": "p. 67: opening quotation mark of the Robertson quotation (closed at 'cloister '') lost; restored."
+ },
+ {
+  "passage": "0058",
+  "continues": true,
+  "why": "p. 68: 'Council of Rheims' is printed as its own indented paragraph, but it is the last part of the bracketed Book III summary, which must be one paragraph to its closing ']'; joined."
+ },
+ {
+  "passage": "0058",
+  "find": "(Fleury,^fj/. Ecc.,",
+  "replace": "(Fleury, Hist. Ecc.,",
+  "why": "p. 68: 'Hist.' garbled."
+ },
+ {
+  "passage": "0058",
+  "find": "The Tope should aim not at subjecting all men\n\nto himself^ but at bringing them into the\n\nbosom of the Church",
+  "replace": "The Pope should aim not at subjecting all men to himself, but at bringing them into the bosom of the Church",
+  "why": "p. 69: chapter title split over three paragraphs; 'Pope' misread as 'Tope' and comma as '^'; joined as one."
+ },
+ {
+  "passage": "0059",
+  "find": "i. The end of",
+  "replace": "1. The end of",
+  "why": "p. 69: paragraph number '1.' misread as 'i.'."
+ },
+ {
+  "passage": "0059",
+  "find": "the world '! was",
+  "replace": "the world '* was",
+  "why": "p. 69: note call misread as '!'; written as '*'."
+ },
+ {
+  "passage": "0059",
+  "find": "beyond measure: l they",
+  "replace": "beyond measure:* they",
+  "why": "p. 70: note call misread as 'l'; written as '*'."
+ },
+ {
+  "passage": "0060",
+  "find": "others; ' take precedence",
+  "replace": "others;* take precedence",
+  "why": "p. 71: note call 1 misread as a quotation mark (the quotation opens at 'whom'); written as '*'."
+ },
+ {
+  "passage": "0060",
+  "find": "is super fluous",
+  "replace": "is superfluous",
+  "why": "p. 71: line-end hyphenation joined."
+ },
+ {
+  "passage": "0063",
+  "find": "male dictions",
+  "replace": "maledictions",
+  "why": "p. 74: line-end hyphenation joined."
+ },
+ {
+  "passage": "0063",
+  "find": "our selves",
+  "replace": "ourselves",
+  "why": "p. 74: line-end hyphenation joined."
+ },
+ {
+  "passage": "0063",
+  "find": "excru ciating",
+  "replace": "excruciating",
+  "why": "p. 74: line-end hyphenation joined."
+ },
+ {
+  "passage": "0063",
+  "find": "cuts m/o, but",
+  "replace": "cuts into, but",
+  "why": "p. 75: italic 'into' garbled as 'm/o'."
+ },
+ {
+  "passage": "0063",
+  "find": "disquieting mis chief",
+  "replace": "disquieting mischief",
+  "why": "p. 75: line-end hyphenation joined."
+ },
+ {
+  "passage": "0063",
+  "find": "seating itsdf on",
+  "replace": "seating itself on",
+  "why": "p. 75: 'itself' misread as 'itsdf'."
+ },
+ {
+  "passage": "0063",
+  "find": "iniquitously ambi tion",
+  "replace": "iniquitously ambition",
+  "why": "p. 75: line-end hyphenation joined."
+ },
+ {
+  "passage": "0063",
+  "find": "Neverthe less",
+  "replace": "Nevertheless",
+  "why": "p. 75: line-end hyphenation joined."
+ },
+ {
+  "passage": "0001",
+  "find": "1 AM thinking",
+  "replace": "I am thinking",
+  "why": "p. 11: Prologue's first word in capitals, OCR '1 AM'; written 'I am'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "con descension",
+  "replace": "condescension",
+  "why": "p. 11: 'condescension' broken at a line end; joined."
+ },
+ {
+  "passage": "0001",
+  "find": "I will love you now 1 2 Prologue\n\no",
+  "replace": "I will love you now",
+  "why": "p. 11/12: stray note figures, running head 'Prologue' and debris 'o' at the page break removed."
+ },
+ {
+  "passage": "0002",
+  "continues": true,
+  "why": "p. 12: 'that you are the father...' runs on from 0001's last line on p. 11 (no indent in print)."
+ },
+ {
+  "passage": "0002",
+  "find": "love.\n\n[Sx. BERNARD shows",
+  "replace": "love.\n\nBOOK I\n\n[St. Bernard shows",
+  "why": "p. 13: heading 'BOOK I' missing, restored; the summary opens with 'St. Bernard' in small capitals, OCR 'Sx. BERNARD', written in normal case."
+ },
+ {
+  "passage": "0002",
+  "find": "decid ing",
+  "replace": "deciding",
+  "why": "p. 13: 'deciding' broken at a line end; joined."
+ },
+ {
+  "passage": "0002",
+  "find": "im mersed",
+  "replace": "immersed",
+  "why": "p. 13: 'immersed' broken at a line end; joined."
+ },
+ {
+  "passage": "0002",
+  "find": "Ezekicl",
+  "replace": "Ezekiel",
+  "why": "p. 13: OCR 'Ezekicl' for 'Ezekiel'."
+ },
+ {
+  "passage": "0002",
+  "find": "S/. Reward sympathizes ivtt/j the \"Pope in his\n\nmany cares",
+  "replace": "St. Bernard sympathizes with the Pope in his many cares",
+  "why": "p. 13: Chapter I title garbled ('S/. Reward ... ivtt/j the \"Pope') and split over two lines; corrected and joined as one paragraph."
+ },
+ {
+  "passage": "0003",
+  "find": "i. Well, then",
+  "replace": "1. Well, then",
+  "why": "p. 13: section number '1.' read as 'i.'."
+ },
+ {
+  "passage": "0003",
+  "find": "to the birth/ saith",
+  "replace": "to the birth,' saith",
+  "why": "p. 14: closing quote and comma read as '/'."
+ },
+ {
+  "passage": "0005",
+  "find": "sur rounded",
+  "replace": "surrounded",
+  "why": "p. 16: 'surrounded' broken at a line end; joined."
+ },
+ {
+  "passage": "0005",
+  "find": "accord ing",
+  "replace": "according",
+  "why": "p. 16: 'according' broken at a line end; joined."
+ },
+ {
+  "passage": "0006",
+  "find": "occurs thus: \"Can that which is unsavoury be eaten without salt? or is there any taste in the white of an egg? The things that my soul refused to touch are as my sorrowful meat \": a mixt rendering from the different Latin copies; and at the same time offering no meaning whatever.' Good's Translation of the Book of Job, Notes, p. 70. Good renders — ' A thing loathful to the taste of my soul, this alas! is my sorrowful meat.' The R. V., Margin, has, ' What things my soul refused to touch these are as my loathsome meat,' a heart of flesh.",
+  "replace": "a heart of flesh.",
+  "why": "p. 16: the end of the page-foot note on Job vi. 7 leaked into the text; removed."
+ },
+ {
+  "passage": "0006",
+  "continues": true,
+  "why": "p. 17: 'a heart of flesh' runs on from 0005's last line on p. 16 ('and gave him'); no indent in print."
+ },
+ {
+  "passage": "0007",
+  "find": "The rulers of the Church, ought not to he for ever\n\nhearing and deciding lawsuits 4. Tell me",
+  "replace": "The rulers of the Church ought not to be for ever hearing and deciding lawsuits\n\n4. Tell me",
+  "why": "p. 17: Chapter III title had a speck read as a comma and 'he' for 'be', split over two lines, and section 4 run into it; title joined as one paragraph and section 4 set as its own paragraph."
+ },
+ {
+  "passage": "0007",
+  "find": "morn ing",
+  "replace": "morning",
+  "why": "p. 17: 'morning' broken at a line end; joined."
+ },
+ {
+  "passage": "0007",
+  "find": "The nights are\n\n1 Ezek. xxxvi. 26. a Exod. xviii. 18.",
+  "replace": "The nights are",
+  "why": "p. 17: page-foot note references (Ezek. xxxvi. 26; Exod. xviii. 18) leaked into the text; removed."
+ },
+ {
+  "passage": "0008",
+  "find": "ST. BERNARD not free.",
+  "replace": "not free.",
+  "why": "p. 17/18: signature line 'ST. BERNARD' at the foot of p. 17 leaked; removed."
+ },
+ {
+  "passage": "0008",
+  "continues": true,
+  "why": "p. 18: 'not free' runs on from 0007's 'The nights are' at the foot of p. 17 (no indent)."
+ },
+ {
+  "passage": "0009",
+  "find": "What service is worthy ', what unworthy ^ of the",
+  "replace": "What service is worthy, what unworthy, of the servants of God",
+  "why": "p. 19: Chapter IV title: commas garbled as \"'\" and '^', and its last words 'servants of God' had slipped into 0010; restored as one paragraph."
+ },
+ {
+  "passage": "0010",
+  "find": "servants of God by this service make himself",
+  "replace": "5. And you must not confront me with the Apostle's saying, 'Though I were free from all I made myself the bondservant of all.'3 That is far from being your case. Did he by this service make himself",
+  "why": "p. 19: the whole of section 5's opening on p. 19 ('5. And you must not confront me ... Did he') was lost; restored from the image (bond-/servant at the line end joined as 'bondservant', as printed on p. 20); 'servants of God' belongs to the Chapter IV title (0009)."
+ },
+ {
+  "passage": "0010",
+  "find": "acquisi tion",
+  "replace": "acquisition",
+  "why": "p. 20: 'acquisition' broken at a line end; joined."
+ },
+ {
+  "passage": "0010",
+  "find": "servants of men/ 1",
+  "replace": "servants of men.' 1",
+  "why": "p. 20: closing \".'\" read as '/'."
+ },
+ {
+  "passage": "0010",
+  "find": "the law? 1 know",
+  "replace": "the law? I know",
+  "why": "p. 20: 'I' read as '1'."
+ },
+ {
+  "passage": "0010",
+  "find": "prophet, « The wicked",
+  "replace": "prophet, ' The wicked",
+  "why": "p. 21: opening quote read as '«'."
+ },
+ {
+  "passage": "0010",
+  "find": "Thy law.' l Go",
+  "replace": "Thy law.' * Go",
+  "why": "p. 21: note-call '1' read as 'l'; written '*' for code to strip."
+ },
+ {
+  "passage": "0010",
+  "find": "docs it make",
+  "replace": "does it make",
+  "why": "p. 21: 'does' read as 'docs'."
+ },
+ {
+  "passage": "0011",
+  "find": "The 'Pope should not be so absorbed in other men s\n\naffairs as to neglect himself",
+  "replace": "The Pope should not be so absorbed in other men's affairs as to neglect himself",
+  "why": "p. 21: Chapter V title: \"'Pope\" (swash P) and \"men s\" misread, split over two lines; corrected and joined."
+ },
+ {
+  "passage": "0012",
+  "find": "shall become wise'.'- Action",
+  "replace": "shall become wise.' * Action",
+  "why": "p. 21: \"wise.'2\" garbled as \"wise'.'-\"; quote restored, note-call written '*'."
+ },
+ {
+  "passage": "0012",
+  "find": "own self? a Wherefore",
+  "replace": "own self? * Wherefore",
+  "why": "p. 22: note-call '2' read as 'a'; written '*'."
+ },
+ {
+  "passage": "0012",
+  "find": "' More, then/ you reply",
+  "replace": "' More, then,' you reply",
+  "why": "p. 23: \",'\" read as '/'."
+ },
+ {
+  "passage": "0012",
+  "find": "timid outline l of",
+  "replace": "timid outline * of",
+  "why": "p. 23: note-call '1' read as 'l'; written '*'."
+ },
+ {
+  "passage": "0013",
+  "find": "The administration of justice concerns temporal\n\ngovernors rather than bishops",
+  "replace": "The administration of justice concerns temporal governors rather than bishops",
+  "why": "p. 23: Chapter VI title split over two lines; joined."
+ },
+ {
+  "passage": "0014",
+  "find": "And he adds, * I say",
+  "replace": "And he adds, ' I say",
+  "why": "p. 23: opening quote read as '*'."
+ },
+ {
+  "passage": "0014",
+  "find": "this life.' l But",
+  "replace": "this life.' * But",
+  "why": "p. 24: note-call '1' read as 'l'; written '*'."
+ },
+ {
+  "passage": "0015",
+  "find": "Nothing more deserving of consideration than\n\npiety and things eternal",
+  "replace": "Nothing more deserving of consideration than piety and things eternal",
+  "why": "p. 25: Chapter VII title split over two lines; joined."
+ },
+ {
+  "passage": "0016",
+  "find": "the days are evil,\" it",
+  "replace": "the days are evil,* it",
+  "why": "p. 25: note-call '3' after 'evil,' read as '\"'; written '*'."
+ },
+ {
+  "passage": "0016",
+  "find": "righteous ness",
+  "replace": "righteousness",
+  "why": "p. 26: 'righteousness' broken at a line end; joined."
+ },
+ {
+  "passage": "0016",
+  "find": "neces sity",
+  "replace": "necessity",
+  "why": "p. 26: 'necessity' broken at a line end; joined."
+ },
+ {
+  "passage": "0016",
+  "find": "stu diously",
+  "replace": "studiously",
+  "why": "p. 26: 'studiously' broken at a line end; joined."
+ },
+ {
+  "passage": "0016",
+  "find": "worship of God V I do",
+  "replace": "worship of God '.* I do",
+  "why": "p. 26: \"God '.1\" read as 'God V'; closing quote and full stop restored, note-call written '*'."
+ },
+ {
+  "passage": "0016",
+  "find": "delibera tions",
+  "replace": "deliberations",
+  "why": "p. 26: 'deliberations' broken at a line end; joined."
+ },
+ {
+  "passage": "0016",
+  "find": "experi ence",
+  "replace": "experience",
+  "why": "p. 26: 'experience' broken at a line end; joined."
+ },
+ {
+  "passage": "0016",
+  "find": "con sideration that brings",
+  "replace": "consideration that brings",
+  "why": "p. 27: 'consideration' broken at a line end; joined."
+ },
+ {
+  "passage": "0016",
+  "find": "considera tion which in",
+  "replace": "consideration which in",
+  "why": "p. 27: 'consideration' broken at a line end; joined."
+ },
+ {
+  "passage": "0017",
+  "find": "apj>ears",
+  "replace": "appears",
+  "why": "p. 27: 'appears' garbled as 'apj>ears'."
+ },
+ {
+  "passage": "0017",
+  "find": "this \\iew",
+  "replace": "this view",
+  "why": "p. 27: 'view' garbled as '\\iew'."
+ },
+ {
+  "passage": "0017",
+  "find": "when he adds * in the gratification",
+  "replace": "when he adds ' in the gratification",
+  "why": "p. 28: opening quote read as '*'."
+ },
+ {
+  "passage": "0017",
+  "find": "writer who^tells us that it neither cuts off what jsjaeccssary, nor goes beyond it. This agrees with the philosopher's maxim,; Moderation",
+  "replace": "writer who tells us that it neither cuts off what is necessary, nor goes beyond it. This agrees with the philosopher's maxim, ' Moderation",
+  "why": "p. 28: pen underlining garbled 'who tells' and 'what is necessary'; the opening quote before 'Moderation' read as ';'. Re-read from the image."
+ },
+ {
+  "passage": "0018",
+  "find": "the two former virtues. Prudence and Fortitude",
+  "replace": "the two former virtues, Prudence and Fortitude",
+  "why": "p. 28: comma after 'virtues' read as a full stop."
+ },
+ {
+  "passage": "0018",
+  "find": "refuses any thing necessary",
+  "replace": "refuses anything necessary",
+  "why": "p. 28: 'anything' broken at a line end ('any-/thing'); joined."
+ },
+ {
+  "passage": "0019",
+  "find": "ii. Tell me, pray",
+  "replace": "11. Tell me, pray",
+  "why": "p. 29: section number '11.' read as 'ii.'."
+ },
+ {
+  "passage": "0020",
+  "find": "The recent practice of the Pope to be gradually\n\ncorrected, the old imitated",
+  "replace": "The recent practice of the Pope to be gradually corrected, the old imitated",
+  "why": "p. 31: Chapter IX title split over two lines; joined."
+ },
+ {
+  "passage": "0020",
+  "find": "inas much",
+  "replace": "inasmuch",
+  "why": "p. 31: 'inasmuch' broken at a line end; joined."
+ },
+ {
+  "passage": "0020",
+  "find": "mod erate",
+  "replace": "moderate",
+  "why": "p. 31: 'moderate' broken at a line end; joined."
+ },
+ {
+  "passage": "0020",
+  "find": "oc casion",
+  "replace": "occasion",
+  "why": "p. 31: 'occasion' broken at a line end; joined."
+ },
+ {
+  "passage": "0020",
+  "find": "The shameless trickery of advocates, judges,\n\nand procurators",
+  "replace": "The shameless trickery of advocates, judges, and procurators",
+  "why": "p. 32: Chapter X title split over two lines; joined."
+ },
+ {
+  "passage": "0022",
+  "find": "no resemblance to the ' defenders ' of the earlier ages. They defended the bishops and clergy against their rude and lawless neighbours, acted as secular judge», led the contingents to the army furnished by church estates, &c. Charlemagne made the appointment of such a champion for every church compulsory. Tire champion was usually a powerful layman, and his reward was the use of land belonging to the church and adjacent to his own. The ' advocates ' gradually became tyrants instead of protectors, neglected their duty, usurped the right of nominating to the church or abbey, made the office hereditary, and treated the property of the Church as if it were their own. The monasteries were especially oppressed by their ' defenders ', who often paid largely to the sovereign for the privilege of defending them. Councils in Kngland restricted these usurpations as early as the Council of Beccanceld (A. 0.696) and Clovesho, most prob ably Clifl-at-Hoe near Rochester (A.D. 803). In St. Bernard's time (A.D. 1148) the Council of Rhcims dealt with the subject in its <ixth Canon. Robertson, Ch. ///»/., Diet, of Christ. Antiq., &c.",
+  "replace": "",
+  "why": "p. 33: the whole passage is the end of the page-foot note 2 on 'advocates' (from 'no resemblance to the defenders' to 'Robertson, Ch. Hist., Dict. of Christ. Antiq., &c.'), leaked into the text; removed. Section 13 runs on from 0021 ('men whose sins') to 0023 ('clearly go before to judgement')."
+ },
+ {
+  "passage": "0023",
+  "find": "IT. II kNAkl) clearly go before",
+  "replace": "clearly go before",
+  "why": "p. 33/34: signature 'ST. BERNARD' at the foot of p. 33, garbled, leaked; removed."
+ },
+ {
+  "passage": "0023",
+  "continues": true,
+  "why": "p. 34: 'clearly go before to judgement' runs on from 0021's 'men whose sins' at the foot of p. 33 (no indent; 0022 is the leaked note)."
+ },
+ {
+  "passage": "0025",
+  "find": "[Eugenius had delegated",
+  "replace": "BOOK II\n\n[Eugenius had delegated",
+  "why": "p. 36: heading 'BOOK II' missing; restored."
+ },
+ {
+  "passage": "0025",
+  "find": "* Soon ', says",
+  "replace": "' Soon ', says",
+  "why": "p. 36: opening quote read as '*'."
+ },
+ {
+  "passage": "0025",
+  "find": "attempts to justify himself.\n\nHe next points out",
+  "replace": "attempts to justify himself. He next points out",
+  "why": "p. 36: the Book II summary is printed in two paragraphs; joined into one so the bracketed summary is one paragraph from '[' to ']', as the brief requires."
+ },
+ {
+  "passage": "0025",
+  "find": "yourself* things beneath you",
+  "replace": "yourself, things beneath you",
+  "why": "p. 36: comma read as '*'."
+ },
+ {
+  "passage": "0025",
+  "find": "profession, -what he is",
+  "replace": "profession, what he is",
+  "why": "p. 36: stray '-' before italic 'what'; removed."
+ },
+ {
+  "passage": "0025",
+  "find": "Secondly. Eugenius",
+  "replace": "Secondly, Eugenius",
+  "why": "p. 36: comma read as a full stop."
+ },
+ {
+  "passage": "0026",
+  "find": "St. Bernard apologizes for the failure of the\n\nSecond Crusade",
+  "replace": "St. Bernard apologizes for the failure of the Second Crusade",
+  "why": "p. 37: Book II Chapter I title split over two lines; joined."
+ },
+ {
+  "passage": "0027",
+  "find": "I. I remember",
+  "replace": "1. I remember",
+  "why": "p. 37: section number '1.' read as 'I.'."
+ },
+ {
+  "passage": "0028",
+  "find": "comforted myself.'\" I speak",
+  "replace": "comforted myself.'* I speak",
+  "why": "p. 38: note-call '3' read as '\"'; written '*'."
+ },
+ {
+  "passage": "0028",
+  "find": "promises of God: No,",
+  "replace": "promises of God? No,",
+  "why": "p. 39: question mark read as a colon."
+ },
+ {
+  "passage": "0031",
+  "find": "- a shield.",
+  "replace": "me as a shield.",
+  "why": "p. 41: first line 'me as a shield' lost its first words ('me as' read as '-'); restored."
+ },
+ {
+  "passage": "0031",
+  "continues": true,
+  "why": "p. 41: 'me as a shield' runs on from 0030's 'condescends to use' at the foot of p. 40 (no indent)."
+ },
+ {
+  "passage": "0031",
+  "find": "glorying thus,; For thy sake",
+  "replace": "glorying thus, ' For thy sake",
+  "why": "p. 41: opening quote read as ';'."
+ },
+ {
+  "passage": "0031",
+  "find": "who says, • the reproaches",
+  "replace": "who says, ' the reproaches",
+  "why": "p. 41: opening quote read as '•'."
+ },
+ {
+  "passage": "0031",
+  "find": "Consideration fourfold — (/) The Tope himself,\n\n(2) things below him, (3) things around him,\n\n(4) things above him",
+  "replace": "Consideration fourfold — (1) The Pope himself, (2) things below him, (3) things around him, (4) things above him",
+  "why": "p. 42: Chapter III title: '(1)' read as '(/)', 'Pope' (swash P) as 'Tope', and split over three lines; corrected and joined."
+ },
+ {
+  "passage": "0032",
+  "find": "In saying * contrary '",
+  "replace": "In saying ' contrary '",
+  "why": "p. 43: opening quote read as '*'."
+ },
+ {
+  "passage": "0066",
+  "find": "or will really not hear, the murmurs",
+  "replace": "or will really not heed, the murmurs",
+  "why": "p. 77: 'hear' misread; print has 'heed'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "ii. Let me tell",
+  "replace": "11. Let me tell",
+  "why": "p. 80: paragraph number '11.' misread as 'ii.'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Mean while",
+  "replace": "Meanwhile",
+  "why": "p. 80: 'Mean-while' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "no usurer of the privilege",
+  "replace": "no usurper of the privilege",
+  "why": "p. 81: 'usurper' misread as 'usurer'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "condescension it is in\n\nST. BERNARD you to thus",
+  "replace": "condescension it is in you to thus",
+  "why": "p. 81-82: signature 'ST. BERNARD' (with 'F') leaked and split the paragraph across the page break; removed and joined (no indent on p. 82). Checked against the page images."
+ },
+ {
+  "passage": "0071",
+  "find": "Chunk rulers are for",
+  "replace": "Church rulers are for",
+  "why": "p. 82: chapter III title reads 'Church rulers', not 'Chunk'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "benefactors.' * That, how ever, relates",
+  "replace": "benefactors.' * That, however, relates",
+  "why": "p. 82: 'how-ever' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "was told, * The same robe",
+  "replace": "was told, ' The same robe",
+  "why": "p. 83: opening quotation mark read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "perish with thee '?! The only",
+  "replace": "perish with thee '? * The only",
+  "why": "p. 83: note-call '1' after '?' garbled into '!'; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "1 Acts viii. 10. more mighty",
+  "replace": "more mighty",
+  "why": "p. 83: leaked page-foot note 'Acts viii. 20.' at passage head; removed. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "so that he mighty not be called",
+  "replace": "so that he might not be called",
+  "why": "p. 84: misprint 'mighty' for 'might' (wrong letter added by the typesetter); corrected. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "to be respected.\n\nThe abuse of privileges",
+  "replace": "to be respected. The abuse of privileges",
+  "why": "p. 84: chapter IV title printed on two lines is one title; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "i 4. There is something",
+  "replace": "14. There is something",
+  "why": "p. 84: paragraph number '14.' misread as 'i 4.'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "aim at per fection",
+  "replace": "aim at perfection",
+  "why": "p. 85: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "your reputa tion",
+  "replace": "your reputation",
+  "why": "p. 85: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "different circum stances",
+  "replace": "different circumstances",
+  "why": "p. 85: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "appearance of evil.' l Let",
+  "replace": "appearance of evil.' * Let",
+  "why": "p. 85: note-call '1' read as 'l'; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "let him follow me/ 2",
+  "replace": "let him follow me.' 2",
+  "why": "p. 85: closing \".'\" read as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "in faith, beau teous",
+  "replace": "in faith, beauteous",
+  "why": "p. 85: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "I beseech you. be clothed",
+  "replace": "I beseech you, be clothed",
+  "why": "p. 85: comma read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "clothe her house hold.",
+  "replace": "clothe her household.",
+  "why": "p. 85: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "do you not yet per ceive",
+  "replace": "do you not yet perceive",
+  "why": "p. 85: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "predecessors says. ' Honour",
+  "replace": "predecessors says, ' Honour",
+  "why": "p. 86: comma read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "1 6. And please",
+  "replace": "16. And please",
+  "why": "p. 87: paragraph number '16.' misread as '1 6.'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "at your hand.' l For 2 if",
+  "replace": "at your hand.' * For 2 if",
+  "why": "p. 88: note-call '1' read as 'l'; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "taken possession/ 3",
+  "replace": "taken possession.' 3",
+  "why": "p. 88: closing \".'\" read as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "7. Would you, in fact",
+  "replace": "17. Would you, in fact",
+  "why": "p. 88: paragraph number '17.' lost its '1'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "remove the land marks",
+  "replace": "remove the landmarks",
+  "why": "p. 89: 'land-marks' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "He says, \" There is no power",
+  "replace": "He says, ' There is no power",
+  "why": "p. 89: opening single quotation mark read as '\"'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "ordinance of God,' a even",
+  "replace": "ordinance of God,' * even",
+  "why": "p. 89: note-call '2' read as 'a'; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "He does not say * to the higher power",
+  "replace": "He does not say ' to the higher power",
+  "why": "p. 89: opening quotation mark read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "body of Christ V And yet",
+  "replace": "body of Christ '.* And yet",
+  "why": "p. 89: closing \"'.\" and note-call 5 garbled into 'V'; mark written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "most admir ably",
+  "replace": "most admirably",
+  "why": "p. 89: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "representing it as k from Him",
+  "replace": "representing it as ' from Him",
+  "why": "p. 89: opening quotation mark read as 'k'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "itself in love V And",
+  "replace": "itself in love '.* And",
+  "why": "p. 90: closing \"'.\" and note-call 1 garbled into 'V'; mark written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "1 8. He understood",
+  "replace": "18. He understood",
+  "why": "p. 90: paragraph number '18.' misread as '1 8.'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "primates or patri archs",
+  "replace": "primates or patriarchs",
+  "why": "p. 90: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "estate. T am not",
+  "replace": "estate. I am not",
+  "why": "p. 90: 'I' misread as 'T'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "commendation. k Advantage",
+  "replace": "commendation. ' Advantage",
+  "why": "p. 91: opening quotation mark read as 'k'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "to the commu nity",
+  "replace": "to the community",
+  "why": "p. 91: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "faithful steward ship",
+  "replace": "faithful stewardship",
+  "why": "p. 91: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "with the apos tolic see",
+  "replace": "with the apostolic see",
+  "why": "p. 91: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "the Apostolic\n\ndecrees and ancient ordinances throughout the\n\nworld",
+  "replace": "the Apostolic decrees and ancient ordinances throughout the world",
+  "why": "p. 91: chapter V title printed over three lines is one title; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "survey the condi tion",
+  "replace": "survey the condition",
+  "why": "p. 91: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "the prints to God",
+  "replace": "the priests to God",
+  "why": "p. 91: 'priests' misread as 'prints'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "To omit count less",
+  "replace": "To omit countless",
+  "why": "p. 92: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "You are de ceived",
+  "replace": "You are deceived",
+  "why": "p. 92: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "same be de prived",
+  "replace": "same be deprived",
+  "why": "p. 92: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "the punish ment appointed",
+  "replace": "the punishment appointed",
+  "why": "p. 92: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "Morever, if archdeacons",
+  "replace": "Moreover, if archdeacons",
+  "why": "p. 93: misprint 'Morever' (letter dropped by the typesetter) corrected to 'Moreover'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "the afore named orders",
+  "replace": "the aforenamed orders",
+  "why": "p. 93: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "but distin guished",
+  "replace": "but distinguished",
+  "why": "p. 93: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "regard his character? * This is how",
+  "replace": "regard his character?' This is how",
+  "why": "p. 93: closing quotation mark read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "[ In the fourth book",
+  "replace": "BOOK IV\n\n[In the fourth book",
+  "why": "p. 95: the 'BOOK IV' heading was lost; restored as its own paragraph before the bracketed summary. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "consideration 'what is around him",
+  "replace": "consideration what is around him",
+  "why": "p. 95: no quotation mark in print ('what is around' is in italics). Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "(b] the people",
+  "replace": "(b) the people",
+  "why": "p. 95: ')' read as ']'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "Head of the Church.\n\nThe People of Rome. i The root",
+  "replace": "Head of the Church. The People of Rome. ' The root",
+  "why": "p. 95: the summary's indented sections are part of the one bracketed summary (Book IV opener), joined into one paragraph; opening quotation mark read as 'i'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "to pro hibit the use of private arms in the metropolis/ Gibbon",
+  "replace": "to prohibit the use of private arms in the metropolis.' Gibbon",
+  "why": "p. 95: line-end hyphenation joined; closing \".'\" read as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "ch. Ixix.",
+  "replace": "ch. lxix.",
+  "why": "p. 95: 'lxix' misread as 'Ixix'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "continues": true,
+  "why": "p. 95: 'Legates.' is an indented section of Book IV's bracketed summary, which must be one paragraph from '[' to ']'; joined to 0082."
+ },
+ {
+  "passage": "0083",
+  "find": "Legates. * In addition",
+  "replace": "Legates. ' In addition",
+  "why": "p. 95: opening quotation mark read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "papal legates/ Gregory",
+  "replace": "papal legates.' Gregory",
+  "why": "p. 95: closing \".'\" read as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Robert son, Ch. Hist.",
+  "replace": "Robertson, Ch. Hist.",
+  "why": "p. 96: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "continues": true,
+  "why": "p. 96: 'Election of Pope.' is an indented section of Book IV's bracketed summary, which must be one paragraph from '[' to ']'; joined to 0083."
+ },
+ {
+  "passage": "0084",
+  "find": "of his successors 'who shall personally have obtained this privilege from the apostolic see.''",
+  "replace": "of his successors who shall personally have obtained this privilege from the apostolic see.'",
+  "why": "p. 96: stray quotation marks (italics in print, quoted once); only the closing mark is printed. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "and * our beloved son Henry",
+  "replace": "and ' our beloved son Henry",
+  "why": "p. 96: opening quotation mark read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "i. If I knew better",
+  "replace": "1. If I knew better",
+  "why": "p. 96: paragraph number '1.' misread as 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "1 Cant. v. 2, 3.\n\nhi. BLRNARU\n\nCHAPTER II",
+  "replace": "CHAPTER II",
+  "why": "p. 97: leaked page-foot note 'Cant. v. 2, 3.' and garbled signature 'ST. BERNARD' (G) removed. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "The care and\n\nwatchfulness of shepherds",
+  "replace": "The care and watchfulness of shepherds",
+  "why": "p. 98: chapter II title printed on two lines is one title; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "your presence re flects",
+  "replace": "your presence reflects",
+  "why": "p. 98: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "than the wanton ness",
+  "replace": "than the wantonness",
+  "why": "p. 98: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "the words, * Take care of him",
+  "replace": "the words, ' Take care of him",
+  "why": "p. 98: opening quotation mark read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "or 4 heal ' him",
+  "replace": "or ' heal ' him",
+  "why": "p. 98: opening quotation mark read as '4'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "cure his patient/ But",
+  "replace": "cure his patient.' But",
+  "why": "p. 98: closing \".'\" read as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "Paul says, * I laboured more than they all/ * He does not say, < I did more good than all,' or ' I bore more fruit than all/ for he",
+  "replace": "Paul says, ' I laboured more than they all.' * He does not say, ' I did more good than all,' or ' I bore more fruit than all,' for he",
+  "why": "pp. 98-99: quotation marks read as '*', '/' and '<'; restored as printed (the note-call after 'all' kept as '*'). Checked against the page images."
+ },
+ {
+  "passage": "0087",
+  "find": "more abundant.' a So, pray",
+  "replace": "more abundant.' * So, pray",
+  "why": "p. 99: note-call '2' read as 'a'; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "continues": true,
+  "why": "p. 99-100: 'with truth deny' continues paragraph 3 from 0088's 'Can any one' (no indent on p. 100)."
+ },
+ {
+  "passage": "0089",
+  "find": "1 i Cor. iii. 8. 2 a Cor. xi. 23. 3 Wisd. of Sol. x. 17. with truth deny",
+  "replace": "with truth deny",
+  "why": "p. 99: leaked page-foot notes (1 Cor. iii. 8; 2 Cor. xi. 23; Wisd. of Sol. x. 17) removed from the passage head. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "They are lavish promisors",
+  "replace": "They are lavish promisers",
+  "why": "p. 101: print reads 'promisers'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "The susten ance",
+  "replace": "The sustenance",
+  "why": "p. 102: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Paul thus sport him self?",
+  "replace": "Paul thus sport himself?",
+  "why": "p. 102: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "becoming ': * it does not suit",
+  "replace": "becoming ': ' it does not suit",
+  "why": "p. 102: opening quotation mark read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "the impor tant part",
+  "replace": "the important part",
+  "why": "p. 102: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "counted sim plicity",
+  "replace": "counted simplicity",
+  "why": "p. 102: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "extravagance in\n\ndress, &c.",
+  "replace": "extravagance in dress, &c.",
+  "why": "p. 103: chapter III title printed on two lines is one title; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "timidity. 1 am jealous",
+  "replace": "timidity. I am jealous",
+  "why": "p. 103: 'I' misread as '1'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "At least cither deny",
+  "replace": "At least either deny",
+  "why": "p. 103: 'either' misread as 'cither'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "or showjthat you are",
+  "replace": "or show that you are",
+  "why": "p. 103: speck read as 'j' between words. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "can be ascer tained, i araded himself",
+  "replace": "can be ascertained, paraded himself",
+  "why": "p. 103: line-end hyphenation joined; 'paraded' misread as 'i araded'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "but Constantinc's.",
+  "replace": "but Constantine's.",
+  "why": "p. 103: 'Constantine's' misread. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "work of an evan gelist",
+  "replace": "work of an evangelist",
+  "why": "p. 104: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "sinners? * Declare unto",
+  "replace": "sinners? ' Declare unto",
+  "why": "p. 105: opening quotation mark read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "shall be impossible.\" If they",
+  "replace": "shall be impossible.* If they",
+  "why": "p. 105: note-call '5' read as '\"'; written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "that I have not done/ this is",
+  "replace": "that I have not done,' this is",
+  "why": "p. 105: \",'\" read as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "coadjutors at the\n\nLater an",
+  "replace": "coadjutors at the Lateran",
+  "why": "p. 106: chapter IV title printed on two lines is one title; joined, and 'Lateran' repaired. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "colleagues s and",
+  "replace": "colleagues * and",
+  "why": "p. 106: note-call 3 garbled to 's'; written as '*'."
+ },
+ {
+  "passage": "0097",
+  "find": "differ ently",
+  "replace": "differently",
+  "why": "p. 106: 'differently' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "indi vidual",
+  "replace": "individual",
+  "why": "p. 106: 'individual' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "righteous ness",
+  "replace": "righteousness",
+  "why": "p. 106: 'righteousness' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "aggra vate",
+  "replace": "aggravate",
+  "why": "p. 107: 'aggravate' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "young men; ' old",
+  "replace": "young men;* old",
+  "why": "p. 107: note-call 1 after 'men;' misread as a quotation mark; written as '*'."
+ },
+ {
+  "passage": "0097",
+  "find": "De liberation",
+  "replace": "Deliberation",
+  "why": "p. 107: 'Deliberation' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "de serving",
+  "replace": "deserving",
+  "why": "p. 107: 'deserving' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "even a«-k* for",
+  "replace": "even asks for",
+  "why": "p. 107: 'asks' garbled by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "1 1. So, then",
+  "replace": "11. So, then",
+  "why": "p. 108: paragraph number '11.' misread as '1 1.'."
+ },
+ {
+  "passage": "0099",
+  "find": "Accord ingly",
+  "replace": "Accordingly",
+  "why": "p. 109: 'Accordingly' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "repent.' l And",
+  "replace": "repent.' 1 And",
+  "why": "p. 109: note-call 1 read as 'l'."
+ },
+ {
+  "passage": "0100",
+  "find": "who obsi-ru1 not",
+  "replace": "who observe not",
+  "why": "p. 109: 'observe' garbled by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "neces sities",
+  "replace": "necessities",
+  "why": "p. 109: 'necessities' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "men upright in I 10",
+  "replace": "men upright in",
+  "why": "p. 110: page number '110' leaked onto the end of the passage; removed."
+ },
+ {
+  "passage": "0101",
+  "continues": true,
+  "why": "p. 110: 'judgement, prudent in counsel' continues 0100's last sentence ('men upright in') with no indent."
+ },
+ {
+  "passage": "0102",
+  "find": "The Pope should refuse bribes. Martin and\n\nGaufrid. The arrogance of the Pope's attendants in Dacia, but",
+  "replace": "The Pope should refuse bribes. Martin and Gaufrid. The arrogance of the Pope's attendants\n\n13. I think it worth while to here plunge into the story of our dear brother Martin, whose memory is sweet to me. You have heard the story, but may not perhaps remember it. He was a Cardinal Presbyter,1 and for some time was Legate in Dacia, but",
+  "why": "p. 111: chapter title split over two paragraphs and run into the text; joined, and the lost opening of paragraph 13 (the last four lines of p. 111) restored. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "continues": true,
+  "why": "p. 113: 'in Aquitania' continues 0102's paragraph 14 ('conducted an embassy') with no indent."
+ },
+ {
+  "passage": "0103",
+  "find": "churches, where baptism might be administered, which were therefore called Ecclesiae vel Tituli Carditiales. Stillingfleet",
+  "replace": "Stillingfleet",
+  "why": "p. 112: page-foot note on 'Cardinal Presbyter' (continued from p. 111) leaked into the text; removing it (part 1)."
+ },
+ {
+  "passage": "0103",
+  "find": "Stillingfleet was of opinion that they were the chief Presbyters ' in large and populous cities … chosen out from the rest, to be as the Bishop's Council ', and were therefore called Cardinales Presbyteri. See Bingham, Antiq. I, p. 276. 'As the name of \"pope\" or \" papa\" was originally common to all bishops, so the chief presbyters and deacons of any church to which a cure of souls was attached were apt to have the term \"Cardinal \" applied to them by way of distinction long before it was applied to the presbyters and deacons of the parish churches of Rome in particular' (Diet. Christ, Antiq., s. v. 'Cardinal '). There were twenty-eight chief parish churches in the city. in Aquitania.",
+  "replace": "in Aquitania.",
+  "why": "p. 112: rest of the leaked page-foot note removed; the passage now opens with the text's 'in Aquitania.'."
+ },
+ {
+  "passage": "0103",
+  "find": "said he, * accept",
+  "replace": "said he, ' accept",
+  "why": "p. 113: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0103",
+  "find": "the legate, 4 We have",
+  "replace": "the legate, ' We have",
+  "why": "p. 113: opening quotation mark read as '4'."
+ },
+ {
+  "passage": "0103",
+  "find": "to all: * Witness",
+  "replace": "to all: ' Witness",
+  "why": "p. 113: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0104",
+  "find": "to yourself, * Do you",
+  "replace": "to yourself, ' Do you",
+  "why": "p. 113: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0104",
+  "find": "to behold\n\n1 Gen. xiv. 23. 2 1 Sam. xii. 3.\n\nST. BERNARD the Church",
+  "replace": "to behold the Church",
+  "why": "pp. 113-114: page-foot note references and the signature 'ST. BERNARD' leaked into the paragraph; removed and the paragraph rejoined across the page break."
+ },
+ {
+  "passage": "0104",
+  "find": "holi ness",
+  "replace": "holiness",
+  "why": "p. 114: 'holiness' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "what soever things are honourable",
+  "replace": "whatsoever things are honourable",
+  "why": "p. 114: 'whatsoever' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "1 6. So far",
+  "replace": "16. So far",
+  "why": "p. 114: paragraph number '16.' misread as '1 6.'."
+ },
+ {
+  "passage": "0105",
+  "find": "con trary",
+  "replace": "contrary",
+  "why": "p. 114: 'contrary' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "absurd. * We ',",
+  "replace": "absurd. ' We ',",
+  "why": "p. 114: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0105",
+  "find": "read that * there arose",
+  "replace": "read that ' there arose",
+  "why": "p. 115: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0105",
+  "find": "the greatest V You",
+  "replace": "the greatest '.1 You",
+  "why": "p. 115: closing mark, full stop and note-call 1 garbled to 'V'."
+ },
+ {
+  "passage": "0105",
+  "find": "// is not becoming in the Pope to be absorbed in the management of his household to the neglect of weightier matters. He should have a\n\nsteward",
+  "replace": "It is not becoming in the Pope to be absorbed in the management of his household to the neglect of weightier matters. He should have a steward",
+  "why": "p. 115: chapter VI title: 'It' misread as '//', and its last word split into its own paragraph; joined."
+ },
+ {
+  "passage": "0106",
+  "find": "7. We are now tired",
+  "replace": "17. We are now tired",
+  "why": "p. 115: paragraph number '17.' lost its first figure."
+ },
+ {
+  "passage": "0106",
+  "find": "house hold",
+  "replace": "household",
+  "why": "p. 115: 'household' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "occu pations",
+  "replace": "occupations",
+  "why": "p. 116: 'occupations' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "8. Be quite sure",
+  "replace": "18. Be quite sure",
+  "why": "p. 116: paragraph number '18.' lost its first figure."
+ },
+ {
+  "passage": "0107",
+  "find": "con sideration",
+  "replace": "consideration",
+  "why": "p. 117: 'consideration' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "sup ported",
+  "replace": "supported",
+  "why": "p. 117: 'supported' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "Re member",
+  "replace": "Remember",
+  "why": "p. 118: 'Remember' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "belong ings",
+  "replace": "belongings",
+  "why": "p. 118: 'belongings' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "pro perty",
+  "replace": "property",
+  "why": "p. 118: 'property' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "com mand",
+  "replace": "command",
+  "why": "p. 118: 'command' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "defrauded? ' l You",
+  "replace": "defrauded? ' 1 You",
+  "why": "p. 119: note-call 1 read as 'l'."
+ },
+ {
+  "passage": "0109",
+  "find": "con science",
+  "replace": "conscience",
+  "why": "p. 119: 'conscience' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "exj ect",
+  "replace": "expect",
+  "why": "p. 119: 'expect' misread as 'exj ect'. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "2 1. There are",
+  "replace": "21. There are",
+  "why": "p. 119: paragraph number '21.' misread as '2 1.'."
+ },
+ {
+  "passage": "0110",
+  "find": "ex perience",
+  "replace": "experience",
+  "why": "p. 120: 'experience' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "ten dency",
+  "replace": "tendency",
+  "why": "p. 120: 'tendency' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "of the house hold are",
+  "replace": "of the household are",
+  "why": "p. 120: 'household' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "toward them.' z",
+  "replace": "toward them.' 2",
+  "why": "p. 120: note-call 2 read as 'z'."
+ },
+ {
+  "passage": "0111",
+  "find": "your apostleship: What",
+  "replace": "your apostleship? What",
+  "why": "p. 121: question mark misread as a colon."
+ },
+ {
+  "passage": "0113",
+  "find": "[IN this book",
+  "replace": "BOOK V\n\n[In this book",
+  "why": "p. 124: the heading 'BOOK V' lost by the OCR, restored as its own paragraph; the summary's first word, set in small capitals, written in normal case."
+ },
+ {
+  "passage": "0113",
+  "find": "as such.\n\nThe Schoolmen.",
+  "replace": "as such. The Schoolmen.",
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph."
+ },
+ {
+  "passage": "0113",
+  "find": "sixteenth century.\n\nIn a movement",
+  "replace": "sixteenth century. In a movement",
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph."
+ },
+ {
+  "passage": "0113",
+  "find": "Abbot of Bee, and from",
+  "replace": "Abbot of Bec, and from",
+  "why": "p. 124: 'Bec' misread as 'Bee'."
+ },
+ {
+  "passage": "0113",
+  "find": "Abbot of Bee and Abp.",
+  "replace": "Abbot of Bec and Abp.",
+  "why": "p. 124: 'Bec' misread as 'Bee'."
+ },
+ {
+  "passage": "0114",
+  "continues": true,
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph. This passage runs on inside it."
+ },
+ {
+  "passage": "0114",
+  "find": "repre sent",
+  "replace": "represent",
+  "why": "p. 124: 'represent' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "often described\n\nBOO( r 125-\n\nwearisome",
+  "replace": "often described wearisome",
+  "why": "p. 125: the running head 'Book V 125', garbled, leaked between pages; removed and the text rejoined."
+ },
+ {
+  "passage": "0114",
+  "find": "culs-dc-sac",
+  "replace": "culs-de-sac",
+  "why": "p. 125: 'culs-de-sac' misread."
+ },
+ {
+  "passage": "0114",
+  "find": "the better future.\n\nNor would",
+  "replace": "the better future. Nor would",
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph."
+ },
+ {
+  "passage": "0114",
+  "find": "claims. * Realism '",
+  "replace": "claims. ' Realism '",
+  "why": "p. 125: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0114",
+  "find": "liven Abelard",
+  "replace": "Even Abelard",
+  "why": "p. 125: 'Even' misread as 'liven'."
+ },
+ {
+  "passage": "0114",
+  "find": "speak gently of him! — is",
+  "replace": "speak gently of him* — is",
+  "why": "p. 125: note-call 1 after 'him' misread as '!' (print: 'of him 1—is'); written as '*'."
+ },
+ {
+  "passage": "0115",
+  "continues": true,
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph. The passage's text ('respect. There were doubtless faults') continues 0114's last sentence ('entitled to our gratitude and')."
+ },
+ {
+  "passage": "0115",
+  "find": "1 ' How holily, how devotedly,",
+  "replace": "' How holily, how devotedly,",
+  "why": "p. 125: page-foot note 1 (on Abelard's death) leaked into the text; removing it (part 1)."
+ },
+ {
+  "passage": "0115",
+  "find": "' How holily, how devotedly, in what a Catholic spirit he first made confession of his faith, then of his sins; with what an affection of heart he received the food for his journey, the pledge of eternal life, the Body of the Redeemer; how faithfully he commended his body and soul to Him; our brothers are witness, and the whole society of that monastery. Thus Master Peter (Abelard) finished his days, and lie who was known through out the world for an unparalleled master of science, persevering in the learning of Him who said \" Learn of me for I am meek and lowly of heart \", passed, as we have a right to believe, into His presence.' Let ten from Cluni, where Abelard was staying just before his death, and where respect.",
+  "replace": "respect.",
+  "why": "p. 125: the rest of the leaked page-foot note 1 removed (it ends on p. 126, in 0117)."
+ },
+ {
+  "passage": "0115",
+  "find": "the frst '",
+  "replace": "the first '",
+  "why": "p. 126: 'first' misread as 'frst'."
+ },
+ {
+  "passage": "0116",
+  "continues": true,
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph. This passage runs on inside it."
+ },
+ {
+  "passage": "0116",
+  "find": "formality J,",
+  "replace": "formality ',",
+  "why": "p. 126: closing quotation mark read as 'J'."
+ },
+ {
+  "passage": "0116",
+  "find": "power ful",
+  "replace": "powerful",
+  "why": "p. 126: 'powerful' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "under lying",
+  "replace": "underlying",
+  "why": "p. 126: 'underlying' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "thought '?\n\nSt. Bernard was",
+  "replace": "thought '? St. Bernard was",
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph."
+ },
+ {
+  "passage": "0116",
+  "find": "how ever",
+  "replace": "however",
+  "why": "p. 126: 'however' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "continues": true,
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph. The passage's text ('which he used it') continues 0116's last sentence ('the skill with')."
+ },
+ {
+  "passage": "0117",
+  "find": "he was first buried by the monks. His remains were afterwards removed to the oratory of the Paraclete which he founded. Heloise was prioress of the latter. which he used it",
+  "replace": "which he used it",
+  "why": "p. 126: the end of page-foot note 1 (on Abelard's burial) leaked into the text; removed."
+ },
+ {
+  "passage": "0118",
+  "continues": true,
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph. This passage runs on inside it."
+ },
+ {
+  "passage": "0118",
+  "find": "more * fossil folios '",
+  "replace": "more ' fossil folios '",
+  "why": "p. 127: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0118",
+  "find": "medita tions",
+  "replace": "meditations",
+  "why": "p. 127: 'meditations' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "com prehend. I believe",
+  "replace": "comprehend. I believe",
+  "why": "p. 127: 'comprehend' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "Righteous ness",
+  "replace": "Righteousness",
+  "why": "p. 127: 'Righteousness' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "were in different",
+  "replace": "were indifferent",
+  "why": "p. 127: 'indifferent' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "The ex planations",
+  "replace": "The explanations",
+  "why": "p. 127: 'explanations' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "substi tutes",
+  "replace": "substitutes",
+  "why": "p. 127: 'substitutes' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "charnel-house/ Hence St. Bernard's portrait of Alx-lard",
+  "replace": "charnel-house.' Hence St. Bernard's portrait of Abelard",
+  "why": "p. 127: full stop and closing mark read as '/', and 'Abelard' garbled. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "os suum ft scrutatur aha Dei*",
+  "replace": "os suum et scrutatur alta Dei*",
+  "why": "p. 127: Latin 'et' and 'alta' misread ('ft', 'aha')."
+ },
+ {
+  "passage": "0119",
+  "continues": true,
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph. This passage ('Mysticism.') runs on inside it; the print sets it as a new indented paragraph of the summary."
+ },
+ {
+  "passage": "0120",
+  "continues": true,
+  "why": "pp. 124-129: Book V's bracketed summary is printed as one bracket that opens '[In this book' (p. 124) and closes only at 'we are not concerned.]' (p. 129); the translator's essays 'The Schoolmen.' and 'Mysticism.' are printed inside it, in the summary's type, not as page-foot notes. Joined into the one bracketed paragraph. The passage's text ('A. D. 1173)') continues 0119's last sentence ('disciple of this last (d.')."
+ },
+ {
+  "passage": "0120",
+  "find": "Ueberweg, Hist, of Philosophy, vol. i; Morison, Life and Times of $t. Bernard; Church, Life of St. Anselm, &c., &c.\n\nBooh\n\n129\n\nA. D. 1173)",
+  "replace": "A. D. 1173)",
+  "why": "pp. 128-129: the end of page-foot note 1 (Maurice's reading list) and the running head 'Book V 129' leaked into the text; removed."
+ },
+ {
+  "passage": "0120",
+  "find": "sub ordinating",
+  "replace": "subordinating",
+  "why": "p. 129: 'subordinating' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "human wisdom // ' divine",
+  "replace": "human wisdom is ' divine",
+  "why": "p. 129: italic 'is' misread as '//'."
+ },
+ {
+  "passage": "0120",
+  "find": "' angeli cal '",
+  "replace": "' angelical '",
+  "why": "p. 129: 'angelical' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "Bona ventura",
+  "replace": "Bonaventura",
+  "why": "p. 129: 'Bonaventura' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "the * spirit '",
+  "replace": "the ' spirit '",
+  "why": "p. 129: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0120",
+  "find": "The things ' above 3 us, namely y God and things\n\nT)ivine, to which we rise by means of the\n\nCreatures",
+  "replace": "The things ' above ' us, namely, God and things Divine, to which we rise by means of the Creatures",
+  "why": "p. 129: chapter I title split over three paragraphs and garbled ('above 3', 'namely y', 'T)ivine'); joined and corrected."
+ },
+ {
+  "passage": "0120",
+  "find": "i. The former books",
+  "replace": "1. The former books",
+  "why": "p. 129: paragraph number '1.' misread as 'i.'."
+ },
+ {
+  "passage": "0120",
+  "find": "title * On Consideration '",
+  "replace": "title ' On Consideration '",
+  "why": "p. 129: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0120",
+  "find": "our topic— -do",
+  "replace": "our topic—do",
+  "why": "p. 129: dash doubled by the OCR ('— -'); one em dash in print."
+ },
+ {
+  "passage": "0121",
+  "continues": true,
+  "why": "p. 130: 'my dear Eugenius' continues 0120's paragraph 1 ('And I would have you,') with no indent."
+ },
+ {
+  "passage": "0121",
+  "find": "ST. BERNARD my dear Eugenius",
+  "replace": "my dear Eugenius",
+  "why": "p. 129: the signature 'ST. BERNARD' at the foot of p. 129 leaked into the text; removed."
+ },
+ {
+  "passage": "0122",
+  "find": "demanding them, not\n\nthem.",
+  "replace": "demanding them, not begging for them.",
+  "why": "p. 131: the paragraph's last line 'begging for them.' lost its first two words and was split off; restored and joined."
+ },
+ {
+  "passage": "0123",
+  "find": "accustomed him self",
+  "replace": "accustomed himself",
+  "why": "p. 132: 'himself' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "flights l to",
+  "replace": "flights 1 to",
+  "why": "p. 132: note-call 1 read as 'l'."
+ },
+ {
+  "passage": "0123",
+  "find": "for he him self",
+  "replace": "for he himself",
+  "why": "p. 132: 'himself' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "Considera tion",
+  "replace": "Consideration",
+  "why": "p. 133: 'Consideration' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "It is * estimative '",
+  "replace": "It is ' estimative '",
+  "why": "p. 133: opening quotation mark read as '*'."
+ },
+ {
+  "passage": "0124",
+  "find": "the second scents,\"1 the",
+  "replace": "the second scents,* the",
+  "why": "p. 133: note-call 3 garbled to '\"1'; written as '*'."
+ },
+ {
+  "passage": "0125",
+  "find": "look for any thing above",
+  "replace": "look for anything above",
+  "why": "p. 134: 'anything' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "the Gospels,\" \" There shall",
+  "replace": "the Gospels,* ' There shall",
+  "why": "p. 137: note-call 5 and the opening quotation mark garbled to '\" \"'; mark written as '*', quotation mark restored as printed."
+ },
+ {
+  "passage": "0128",
+  "find": "city of God,' l of",
+  "replace": "city of God,' 1 of",
+  "why": "p. 139: note-call 1 read as 'l'."
+ },
+ {
+  "passage": "0129",
+  "find": "and see 4 beneath the altar '",
+  "replace": "and see ' beneath the altar '",
+  "why": "p. 139: opening quotation mark misread as '4'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "with the prophet, * One thing",
+  "replace": "with the prophet, ' One thing",
+  "why": "p. 139: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "His temple '? l What",
+  "replace": "His temple '? * What",
+  "why": "p. 140: garbled note-call mark 'l' written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "what is * the will of God",
+  "replace": "what is ' the will of God",
+  "why": "p. 140: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "such a presence ! where",
+  "replace": "such a presence * where",
+  "why": "p. 141: note-call 1 misread as '!' (no exclamation mark in print); written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "1 1. All these gifts",
+  "replace": "11. All these gifts",
+  "why": "p. 141: paragraph number '11.' misread as '1 1.'. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "1 2. But if you say",
+  "replace": "12. But if you say",
+  "why": "p. 142: paragraph number '12.' misread as '1 2.'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "1 Ps. Ixxvii. 14. 2 Ps. cxxxvi. 4. not deny it.",
+  "replace": "not deny it.",
+  "why": "p. 142-143: leaked page-foot note references removed. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "continues": true,
+  "why": "p. 143: 'not deny it' runs on from 0133's paragraph 12 ('I do' at the foot of p. 142); no indent in print."
+ },
+ {
+  "passage": "0134",
+  "find": "spake in me.' l And",
+  "replace": "spake in me.' * And",
+  "why": "p. 143: garbled note-call mark 'l' written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "you know, * He that is joined",
+  "replace": "you know, ' He that is joined",
+  "why": "p. 143: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "the mani festation",
+  "replace": "the manifestation",
+  "why": "p. 143: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "alto gether shuns our human forms l and",
+  "replace": "altogether shuns our human forms * and",
+  "why": "p. 144: line-end hyphenation joined; garbled note-call 'l' written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "than your thoughts/ 2 We",
+  "replace": "than your thoughts.' 2 We",
+  "why": "p. 144: closing \".'\" misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "sits in judge ment",
+  "replace": "sits in judgement",
+  "why": "p. 144: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "Self- existence",
+  "replace": "Self-existence",
+  "why": "p. 144: stray space in the chapter title's hyphenated word. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "all things V ' From whom '",
+  "replace": "all things '.1 ' From whom '",
+  "why": "p. 146: closing mark, full stop and note-call misread as 'V'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "maker. * In whom '",
+  "replace": "maker. ' In whom '",
+  "why": "p. 146: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "incomprehensible; l but",
+  "replace": "incomprehensible; * but",
+  "why": "p. 147: garbled note-call mark 'l' written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "The 'Divine Trinity in Unity but constitutes His being?",
+  "replace": "The Divine Trinity in Unity\n\n15. What is God? The best object of thought.3 If you approve, you ought not to countenance the belief that there is something which is the essence of Godhead, and yet is not God.4 If there were, it would doubtless be better than God. Must it not of necessity be better than God if it is not God, but constitutes His being?",
+  "why": "p. 147-148: stray quote removed from the chapter title, and the lost opening of paragraph 15 (the last five lines of p. 147) restored; the title is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "for * thou shalt worship",
+  "replace": "for ' thou shalt worship",
+  "why": "p. 148: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "1 6. It is not difficult for me to frame a better idea of God simplicity of nature",
+  "replace": "16. It is not difficult for me to frame a better idea of God than this of yours. ' What is your view? ' you say. I regard God as absolute simplicity.2 A sound judgement prefers simplicity of nature",
+  "why": "p. 148-149: paragraph number '16.' misread as '1 6.', and the lost last two lines of p. 148 restored. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "say they, 4 that the many",
+  "replace": "say they, ' that the many",
+  "why": "p. 149: opening quotation mark misread as '4'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "absolute sim plicity",
+  "replace": "absolute simplicity",
+  "why": "p. 149: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "a God of a * simple '",
+  "replace": "a God of a ' simple '",
+  "why": "p. 149: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "not com posed",
+  "replace": "not composed",
+  "why": "p. 149: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "of many * forms '",
+  "replace": "of many ' forms '",
+  "why": "p. 149: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "conceive of * form '",
+  "replace": "conceive of ' form '",
+  "why": "p. 150: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "this eleva tion",
+  "replace": "this elevation",
+  "why": "p. 150: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "their several ' properties' '. The unity and\n\nsimplicity of the Essence",
+  "replace": "their several ' properties '. The unity and simplicity of the Essence",
+  "why": "p. 152: stray quotation mark removed from the chapter title and its last line joined. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "in the Godhead, and\n\ntheir several",
+  "replace": "in the Godhead, and their several",
+  "why": "p. 152: chapter title split over paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "1 8. The Catholic Faith",
+  "replace": "18. The Catholic Faith",
+  "why": "p. 152: paragraph number '18.' misread as '1 8.'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "are iden tical",
+  "replace": "are identical",
+  "why": "p. 152: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "undivided considera tion",
+  "replace": "undivided consideration",
+  "why": "p. 153: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "call * collective '",
+  "replace": "call ' collective '",
+  "why": "p. 153: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "There is a * constitutive '",
+  "replace": "There is a ' constitutive '",
+  "why": "p. 153: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "but one llesh",
+  "replace": "but one flesh",
+  "why": "p. 153: 'flesh' misread as 'llesh'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "There is a * potential '",
+  "replace": "There is a ' potential '",
+  "why": "p. 153: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "the soul, ck-aung to God",
+  "replace": "the soul, cleaving to God",
+  "why": "p. 153: 'cleaving' garbled as 'ck-aung'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "three Persons and one\n\nNature: so in Christ",
+  "replace": "three Persons and one Nature: so in Christ",
+  "why": "p. 154: chapter title split over paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "Catholic Faith l declare",
+  "replace": "Catholic Faith * declare",
+  "why": "p. 155: garbled note-call mark 'l' written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "cannot, with out sheer",
+  "replace": "cannot, without sheer",
+  "why": "p. 155: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "with all\n\n1 So Hooker on the Communicatio idiomatum, Ecc. Pol., Bk v. liii. its vital energy",
+  "replace": "with all its vital energy",
+  "why": "p. 155-156: leaked page-foot note (Hooker) removed; paragraph 21 runs on across the page break. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "divine predestina tion",
+  "replace": "divine predestination",
+  "why": "p. 156: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "The Parable of the three Measures of Meal body and soul, yet",
+  "replace": "The Parable of the three Measures of Meal\n\n22. We remember the three measures in the Gospel, which were mixed and leavened to make one loaf.3 If any one were to apply the parable to the mystery of the Incarnation I should think he was not far wrong in so doing. How well the woman leavened them! And so, in the parallel, without dividing the body and soul, the Word was distinct from the body and soul, yet",
+  "why": "p. 156-157: chapter title run into the text, and the lost opening of paragraph 22 (the last six lines of p. 156) restored. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "and the righteous\n\njudge of the wicked",
+  "replace": "and the righteous judge of the wicked",
+  "why": "p. 159: chapter title split over paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "the per verse than",
+  "replace": "the perverse than",
+  "why": "p. 159: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "Any ]>erversity",
+  "replace": "Any perversity",
+  "why": "p. 159: 'perversity' garbled. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "He says, * to kick",
+  "replace": "He says, ' to kick",
+  "why": "p. 160: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "dieth not ' l — the memory",
+  "replace": "dieth not ' * — the memory",
+  "why": "p. 161: garbled note-call mark 'l' written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "the mountains, * Fall on us",
+  "replace": "the mountains, ' Fall on us",
+  "why": "p. 161: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "the lot of bad men",
+  "replace": "the lot of all bad men",
+  "why": "p. 162: lost word 'all' restored. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "of unveiled truth?",
+  "replace": "of unveiled truth!",
+  "why": "p. 162: '!' misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "the length a) id\n\nbreadth, and height",
+  "replace": "the length and breadth, and height",
+  "why": "p. 163: 'and' garbled in the chapter title, and its two lines joined. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "profess 'to believe",
+  "replace": "profess to believe",
+  "why": "p. 163: a speck read as a quotation mark; removed. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "our compre hension",
+  "replace": "our comprehension",
+  "why": "p. 163: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "it \\ -esents itself",
+  "replace": "it presents itself",
+  "why": "p. 163: 'presents' garbled (damaged type). Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "But when we shall see\n\n1 Jcr. xvii. 1 8.",
+  "replace": "But when we shall see",
+  "why": "p. 163: leaked page-foot note reference removed. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "I. 2 face to face, \\ve shall",
+  "replace": "face to face, we shall",
+  "why": "p. 164: leaked note debris removed and 'we' restored. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "continues": true,
+  "why": "p. 164: 'face to face' runs on from 0152's 'But when we shall see' (no indent in print)."
+ },
+ {
+  "passage": "0153",
+  "find": "our in tellect",
+  "replace": "our intellect",
+  "why": "p. 164: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "will I seek/ 2",
+  "replace": "will I seek.' 2",
+  "why": "p. 164: closing \".'\" misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "eagerness 1 ook for",
+  "replace": "eagerness look for",
+  "why": "p. 164: 'look' misread as '1 ook'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "doeth it not/7",
+  "replace": "doeth it not,'7",
+  "why": "p. 164: closing \",'\" misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "ye may comprehend/ *",
+  "replace": "ye may comprehend.' *",
+  "why": "p. 165: closing \".'\" misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "In fact, * He maketh",
+  "replace": "In fact, ' He maketh",
+  "why": "p. 165: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "speak of * knowing",
+  "replace": "speak of ' knowing",
+  "why": "p. 165: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "be thus * measured '",
+  "replace": "be thus ' measured '",
+  "why": "p. 165: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "this k depth '",
+  "replace": "this ' depth '",
+  "why": "p. 166: opening quotation mark misread as 'k'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "finding out! ' ] We",
+  "replace": "finding out! ' * We",
+  "why": "p. 166: garbled note-call mark ']' written as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "unity with God; may",
+  "replace": "unity with God, may",
+  "why": "p. 166: comma misread as semicolon. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "MS hat it is to 'comprehend* God",
+  "replace": "What it is to 'comprehend' God",
+  "why": "p. 166: chapter title 'What' misread as 'MS hat' and closing quotation mark as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "is the * height '",
+  "replace": "is the ' height '",
+  "why": "p. 167: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "form of con templation",
+  "replace": "form of contemplation",
+  "why": "p. 168: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "with the 4 length '",
+  "replace": "with the ' length '",
+  "why": "p. 169: opening quotation mark misread as '4'. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "with the * height '",
+  "replace": "with the ' height '",
+  "why": "p. 169: opening quotation mark misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "the satisfy ing",
+  "replace": "the satisfying",
+  "why": "p. 169: line-end hyphenation joined. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "12. Now, then, let us pass from these spirit",
+  "replace": "13. Now, then, let us pass from these spirit",
+  "why": "p. 144: the section is printed '12.' a second time (12 is on p. 142, the next is 14): a typesetting slip, corrected (Carter, 7 Dec 2026: correct clear slips)."
+ },
+ {
+  "passage": "0073",
+  "continues": true,
+  "why": "p. 83: once the leaked note at its head is removed, this passage opens mid-sentence ('more mighty to receive than to give'), carrying on 0072's last paragraph (the build's sweep for paragraphs opening in lower case)."
+ }
+]

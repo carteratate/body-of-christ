@@ -1,0 +1,779 @@
+[
+ {
+  "passage": "lii-end-01",
+  "continues": true,
+  "why": "p. 324: 'It suffers us not to fall' runs on from 'white as snow.' in the same paragraph; no indent"
+ },
+ {
+  "passage": "lii-end-01",
+  "find": "the cloth-\n\ning us",
+  "replace": "the clothing us",
+  "why": "pp. 324-325 print 'cloth-/ing' across columns; line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-01",
+  "find": "carpen-\n\nter,",
+  "replace": "carpenter,",
+  "why": "p. 325: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-01",
+  "find": "to pre-\n\npare",
+  "replace": "to prepare",
+  "why": "p. 325: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-01",
+  "find": "leathern har-\n\nness;",
+  "replace": "leathern harness;",
+  "why": "p. 325: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-01",
+  "find": "it pro-\n\nduces",
+  "replace": "it produces",
+  "why": "p. 325: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-01",
+  "find": "set before it; I and if",
+  "replace": "set before it; and if",
+  "why": "p. 325 prints 'it; and if'; stray 'I' from column rule"
+ },
+ {
+  "passage": "lii-end-01",
+  "find": "stretch forth 1 the hand",
+  "replace": "stretch forth the hand",
+  "why": "p. 325 prints 'stretch forth the hand'; stray '1'"
+ },
+ {
+  "passage": "lii-end-01",
+  "find": "only is re-\n\nquired.",
+  "replace": "only is required.",
+  "why": "p. 325: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-01",
+  "find": "the widow,^ and",
+  "replace": "the widow, and",
+  "why": "p. 325: note call 3 removed"
+ },
+ {
+  "passage": "lii-end-01",
+  "find": "exceedingly poor,\n\nand of them that\n\nbee\n\nif thou cast",
+  "replace": "exceedingly poor, and of them that beg, if thou cast",
+  "why": "p. 325 prints 'poor, and of them that beg, if thou cast in'; OCR split lines and read 'bee'"
+ },
+ {
+  "passage": "lii-end-02",
+  "find": "to per-\n\nfection, how they may esc;ipe",
+  "replace": "to perfection, how they may escape",
+  "why": "p. 325 prints 'per-/fection, how they may escape'"
+ },
+ {
+  "passage": "lii-end-02",
+  "find": "wheat only, but 1 concerning",
+  "replace": "wheat only, but concerning",
+  "why": "p. 325: stray '1'"
+ },
+ {
+  "passage": "lii-end-02",
+  "find": "become Uke j God",
+  "replace": "become like God",
+  "why": "p. 325/326 prints 'become like God'"
+ },
+ {
+  "passage": "lii-end-02",
+  "find": "whatsoever. |",
+  "replace": "whatsoever.",
+  "why": "p. 326: stray column rule '|'"
+ },
+ {
+  "passage": "lii-end-02",
+  "find": "any other art,; it builds",
+  "replace": "any other art, it builds",
+  "why": "p. 326 prints 'art, it builds'"
+ },
+ {
+  "passage": "lii-end-02",
+  "find": "it stores, up treasures",
+  "replace": "it stores up treasures",
+  "why": "p. 326 prints 'it stores up'"
+ },
+ {
+  "passage": "lii-end-02",
+  "find": "and pre- '■ vail over",
+  "replace": "and prevail over",
+  "why": "p. 326 prints 'pre-/vail'; stray marks"
+ },
+ {
+  "passage": "lii-end-02",
+  "find": "like God. j",
+  "replace": "like God.",
+  "why": "p. 326: stray 'j'"
+ },
+ {
+  "passage": "lii-end-03",
+  "find": "it hath | accomplished",
+  "replace": "it hath accomplished",
+  "why": "p. 326: stray '|'"
+ },
+ {
+  "passage": "lii-end-03",
+  "find": "judgment sent of Christ",
+  "replace": "judgment seat of Christ",
+  "why": "p. 326 prints 'seat'"
+ },
+ {
+  "passage": "lii-end-03",
+  "find": "but per-\n\nsuading",
+  "replace": "but persuading",
+  "why": "p. 326: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-03",
+  "find": "shall be clean '' '",
+  "replace": "shall be clean\"",
+  "why": "p. 326 prints 'be clean \"' with note call 1, no period"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "for inileetl even Ijcfore this, it iiad continued",
+  "replace": "for indeed even before this, it had continued",
+  "why": "p. 326 prints 'for indeed even before this, it had continued'"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "men couM not",
+  "replace": "men could not",
+  "why": "p. 326 prints 'could'"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "were l)Iocked up",
+  "replace": "were blocked up",
+  "why": "p. 326 prints 'blocked'"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "Therefore (iod iiath not",
+  "replace": "Therefore God hath not",
+  "why": "p. 326 prints 'Therefore God hath not'"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "thereof He\n\nhath implanted",
+  "replace": "thereof He hath implanted",
+  "why": "pp. 324-325: one printed paragraph; OCR split it at a line end (column break)"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "pity chil-\n\ndren,",
+  "replace": "pity children,",
+  "why": "p. 325: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "perfectly performed. He commanded",
+  "replace": "perfectly performed, He commanded",
+  "why": "p. 325 prints 'performed, He commanded'"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "to contri-\n\nbute much",
+  "replace": "to contribute much",
+  "why": "p. 325: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "this is man, \" For a man",
+  "replace": "this is man. \" For a man",
+  "why": "p. 325 prints 'this is man. \"For a man'"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "precious thing;'' * so that",
+  "replace": "precious thing;'' so that",
+  "why": "p. 325: note call 2 removed"
+ },
+ {
+  "passage": "lii-end-04",
+  "find": "your Father.'' ^",
+  "replace": "your Father.''",
+  "why": "p. 325: note call 3 removed"
+ },
+ {
+  "passage": "lii-end-05",
+  "find": "to de-\n\nfraud",
+  "replace": "to defraud",
+  "why": "p. 325: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-05",
+  "find": "injured siiould be",
+  "replace": "injured should be",
+  "why": "p. 325 prints 'should'"
+ },
+ {
+  "passage": "lii-end-05",
+  "find": "smites and I heals, but he tiuU heals such ns have",
+  "replace": "smites and heals, but he that heals such as have",
+  "why": "p. 325 prints 'smites and heals, but he that heals such as have'"
+ },
+ {
+  "passage": "lii-end-05",
+  "find": "or rather tlo not",
+  "replace": "or rather do not",
+  "why": "p. 325 prints 'do'"
+ },
+ {
+  "passage": "lii-end-05",
+  "find": "the coiuluct of",
+  "replace": "the conduct of",
+  "why": "p. 325 prints 'conduct'"
+ },
+ {
+  "passage": "lii-end-05",
+  "find": "raise up them tlKtt ' are cast down\n\nI I'fir neitlier is it jmssible",
+  "replace": "raise up them that are cast down.\n\nFor neither is it possible",
+  "why": "p. 325 prints 'them that are cast down.' then a new paragraph 'For neither is it possible'"
+ },
+ {
+  "passage": "lii-end-05",
+  "find": "comes of \"thine unjust",
+  "replace": "comes of thine unjust",
+  "why": "p. 326 prints 'of thine unjust'; the mark before 'thine' is a blemish, not a quote"
+ },
+ {
+  "passage": "lii-end-05",
+  "find": "give fourfold ' what",
+  "replace": "give fourfold what",
+  "why": "p. 326: note call 1 removed"
+ },
+ {
+  "passage": "lii-end-05",
+  "find": "the ex-\n\ntortioner",
+  "replace": "the extortioner",
+  "why": "p. 326: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-06",
+  "find": "There-\n\nfore saith Zacchffius,",
+  "replace": "Therefore saith Zacchæus,",
+  "why": "p. 326 prints 'There-/fore saith Zacchæus,'"
+ },
+ {
+  "passage": "lii-end-06",
+  "find": "to the poor.\" ^ And",
+  "replace": "to the poor.\" And",
+  "why": "p. 326: note call 2 removed"
+ },
+ {
+  "passage": "lii-end-06",
+  "find": "give four-\n\nfold,",
+  "replace": "give fourfold,",
+  "why": "p. 326: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-06",
+  "find": "the in-\n\nsult",
+  "replace": "the insult",
+  "why": "p. 326: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-06",
+  "find": "hast taken\n\nby violence",
+  "replace": "hast taken by violence",
+  "why": "p. 326: one printed paragraph; OCR split it at a line end (column break)"
+ },
+ {
+  "passage": "lii-end-06",
+  "find": "the poor.\"^",
+  "replace": "the poor.\"",
+  "why": "p. 326: note call 3 removed"
+ },
+ {
+  "passage": "lii-end-06",
+  "find": "our con-\n\nscience,",
+  "replace": "our conscience,",
+  "why": "p. 326: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-06",
+  "find": "than mur-\n\nder,",
+  "replace": "than murder,",
+  "why": "p. 326: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-06",
+  "find": "more for-\n\nward",
+  "replace": "more forward",
+  "why": "p. 326: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-07",
+  "find": "world with-\n\nout end.",
+  "replace": "world without end.",
+  "why": "p. 326 prints 'with-/out'; line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "continues": true,
+  "why": "p. 355: 'both attacks them' runs on mid-sentence from 'to bring a reproach upon nature,'; no break"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "find": "of it; — away with the thought; — but",
+  "replace": "of it;—away with the thought;—but",
+  "why": "p. 355 prints 'it;—away with the thought;—but' with closed dashes"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "find": "on na-\n\nture. And an erroneous opinion hath gotten gro'jnd",
+  "replace": "on nature. And an erroneous opinion hath gotten ground",
+  "why": "p. 355 prints 'na-/ture' and 'ground'"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "find": "the devil.'' ^ To me",
+  "replace": "the devil.'' To me",
+  "why": "p. 355: note call 3 removed"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "find": "seem to l^e in",
+  "replace": "seem to be in",
+  "why": "p. 355 prints 'be'"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "find": "unclean spirits.* Wherefore",
+  "replace": "unclean spirits. Wherefore",
+  "why": "p. 355: note call 4 removed"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "find": "it were supertluous",
+  "replace": "it were superfluous",
+  "why": "p. 355 prints 'superfluous'"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "find": "grain of mus-\n\ntard seed, ye shall say unto this mountain. Remove,",
+  "replace": "grain of mustard seed, ye shall say unto this mountain, Remove,",
+  "why": "p. 355 prints 'mus-/tard' and 'this mountain, Remove'"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "find": "unto you.\"s Now",
+  "replace": "unto you.\" Now",
+  "why": "p. 355: note call 5 removed"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "find": "make this ruiswer, that they tlid far",
+  "replace": "make this answer, that they did far",
+  "why": "p. 355 prints 'answer, that they did'"
+ },
+ {
+  "passage": "lvii-middle-01",
+  "find": "necessity cnlled for it.'\"' Whureby we sec tliat tiicse aisc) would have done tlie same",
+  "replace": "necessity called for it.\" Whereby we see that these also would have done the same",
+  "why": "p. 355 prints 'called for it.\"6 Whereby we see that these also would have done the same'"
+ },
+ {
+  "passage": "lvii-middle-02",
+  "find": "the leaven.' And",
+  "replace": "the leaven. And",
+  "why": "p. 355: note call 7 removed"
+ },
+ {
+  "passage": "lvii-middle-02",
+  "find": "which re-\n\nlated",
+  "replace": "which related",
+  "why": "p. 355: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-middle-02",
+  "find": "great things. He mentioned",
+  "replace": "great things, He mentioned",
+  "why": "p. 355 prints 'great things, He mentioned'"
+ },
+ {
+  "passage": "lvii-middle-02",
+  "find": "went on be-\n\nyond",
+  "replace": "went on beyond",
+  "why": "p. 355: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-middle-02",
+  "find": "at tlieir self-denial",
+  "replace": "at their self-denial",
+  "why": "p. 355 prints 'their'"
+ },
+ {
+  "passage": "lvii-middle-03",
+  "find": "prayer and fasting; \" \" meaning",
+  "replace": "prayer and fasting; \" meaning",
+  "why": "p. 355: note call 8 removed"
+ },
+ {
+  "passage": "lvii-middle-03",
+  "find": "not tiiat of lunatics",
+  "replace": "not that of lunatics",
+  "why": "p. 355 prints 'that'"
+ },
+ {
+  "passage": "lvii-middle-03",
+  "find": "the foimdation of His iloctrine al)Out fasting",
+  "replace": "the foundation of His doctrine about fasting",
+  "why": "p. 355 prints 'foundation of His doctrine about fasting'"
+ },
+ {
+  "passage": "lvii-middle-03",
+  "find": "some even witliout",
+  "replace": "some even without",
+  "why": "p. 355 prints 'without'"
+ },
+ {
+  "passage": "lvii-middle-03",
+  "find": "of them tliat rebuke",
+  "replace": "of them that rebuke",
+  "why": "p. 355 prints 'that'"
+ },
+ {
+  "passage": "lvii-middle-03",
+  "find": "for the |)atient",
+  "replace": "for the patient",
+  "why": "p. 355 prints 'patient'"
+ },
+ {
+  "passage": "lvii-middle-03",
+  "find": "such mad-\n\nness: this",
+  "replace": "such madness: this",
+  "why": "p. 355: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-middle-03",
+  "find": "for him tiiat is",
+  "replace": "for him that is",
+  "why": "p. 355 prints 'that'"
+ },
+ {
+  "passage": "lvii-middle-03",
+  "find": "Because, to-\n\ngether",
+  "replace": "Because, together",
+  "why": "p. 356: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-middle-03",
+  "find": "that is pray-\n\ning",
+  "replace": "that is praying",
+  "why": "p. 356: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-middle-04",
+  "find": "if a woman ' had",
+  "replace": "if a woman had",
+  "why": "p. 356: note call 1 removed"
+ },
+ {
+  "passage": "lvii-middle-04",
+  "find": "of the l)elly.",
+  "replace": "of the belly.",
+  "why": "p. 356 prints 'belly'"
+ },
+ {
+  "passage": "lvii-middle-04",
+  "find": "to plnck down",
+  "replace": "to pluck down",
+  "why": "p. 356 prints 'pluck'"
+ },
+ {
+  "passage": "lvii-middle-04",
+  "find": "to idolatry;^ hereby",
+  "replace": "to idolatry; hereby",
+  "why": "p. 356: note call 2 removed"
+ },
+ {
+  "passage": "lvii-middle-04",
+  "find": "in ban-quetings they waxed wanton. '^3 Hereby",
+  "replace": "in banquetings they waxed wanton.'' Hereby",
+  "why": "p. 356 prints 'ban-/quetings' and 'wanton.\"3'; note call removed"
+ },
+ {
+  "passage": "lvii-middle-04",
+  "find": "and de-\n\nlivered",
+  "replace": "and delivered",
+  "why": "p. 356: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-middle-05",
+  "find": "lost to shame,\n\nand raves.",
+  "replace": "lost to shame, and raves.",
+  "why": "p. 356: one printed paragraph; OCR split it at a line end (column break)"
+ },
+ {
+  "passage": "lvii-middle-05",
+  "find": "our aver-\n\nsion",
+  "replace": "our aversion",
+  "why": "p. 356: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-middle-05",
+  "find": "stiff and toVpid,",
+  "replace": "stiff and torpid,",
+  "why": "p. 356 prints 'torpid'"
+ },
+ {
+  "passage": "lvii-end-01",
+  "continues": true,
+  "why": "p. 357: 'is evident from thence' runs on mid-sentence from 'dogs and asses,'; no break"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "from thence: tliat these",
+  "replace": "from thence: that these",
+  "why": "p. 357 prints 'that'"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "beyond tlieir measure",
+  "replace": "beyond their measure",
+  "why": "p. 357 prints 'their'"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "\" Lest I stiould hurt them,\" thou wilt reply. lUit ui)()n thyself tliou bcstowcst not so nuicli as this forethought. Thus tliou accountest tiiyself\n\n",
+  "replace": "\" Lest I should hurt them,\" thou wilt reply. But upon thyself thou bestowest not so much as this forethought. Thus thou accountest thyself ",
+  "why": "p. 357 prints 'should hurt them,\" thou wilt reply. But upon thyself thou bestowest not so much as this forethought. Thus thou accountest thyself'"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "« I's. civ. 15.\n\n» I.iKhlfoot, Karmony, A. r>., 41. I. I. p.;{]t, necmil to nhow from 'raliimclic wrilrrs, tliat iinoiiitinK wiis re>;iiljirly iinrd iiiiumjj the Jnws, cither ii\"t:i rriiircly ur u» u i harm, in rcim|i|iiiiitH of ihc hrao rspri iaily; und he UHrs the fact lu cxpluiii S(. Inmrn v. 15.\n\nviler even",
+  "replace": "viler even",
+  "why": "p. 357: footnotes 1 (Ps. civ. 15) and 2 (Lightfoot) leaked into the text; removed, and 'thyself viler' rejoined across the column break"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "permittest thy-\n\nself",
+  "replace": "permittest thyself",
+  "why": "p. 357: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "of drunken-\n\nness,",
+  "replace": "of drunkenness,",
+  "why": "p. 357: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "mischievous conse-\n\nquences",
+  "replace": "mischievous consequences",
+  "why": "p. 357: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "of intoxi-\n\ncation",
+  "replace": "of intoxication",
+  "why": "p. 357: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "lies para-\n\nlyzed, like the hull of a vessel after a ship-\n\nwreck,",
+  "replace": "lies paralyzed, like the hull of a vessel after a shipwreck,",
+  "why": "p. 357: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "mad, imagin-\n\ning",
+  "replace": "mad, imagining",
+  "why": "p. 357: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "cups and gob-\n\nlets.",
+  "replace": "cups and goblets.",
+  "why": "p. 357: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "so likewise hare too.",
+  "replace": "so likewise here too.",
+  "why": "p. 357 prints 'here'"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "or mod-\n\nesty, or understanding, or meekness, or hu-\n\nmility,",
+  "replace": "or modesty, or understanding, or meekness, or humility,",
+  "why": "p. 357: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-end-01",
+  "find": "sea of inicjuity.",
+  "replace": "sea of iniquity.",
+  "why": "p. 357 prints 'iniquity'"
+ },
+ {
+  "passage": "lvii-end-02",
+  "find": "place of weak hit takes",
+  "replace": "place of wealth it takes",
+  "why": "p. 357 prints 'wealt hit', the printer's slip for 'wealth it' (set right; the OCR had 'weak hit')"
+ },
+ {
+  "passage": "lvii-end-02",
+  "find": "with tlie mariners",
+  "replace": "with the mariners",
+  "why": "p. 357 prints 'the'"
+ },
+ {
+  "passage": "lvii-end-02",
+  "find": "shall in-\n\nherit the kingdom of God.''^ And",
+  "replace": "shall inherit the kingdom of God.'' And",
+  "why": "p. 357 prints 'in-/herit' and 'God.\"5'; note call removed"
+ },
+ {
+  "passage": "lvii-end-02",
+  "find": "^Vhy, with",
+  "replace": "Why, with",
+  "why": "p. 357 prints 'Why'"
+ },
+ {
+  "passage": "lvii-end-02",
+  "find": "continually under-\n\ngoing unreasonable",
+  "replace": "continually undergoing unreasonable",
+  "why": "p. 357: line-end hyphenation in print"
+ },
+ {
+  "passage": "lvii-end-02",
+  "find": "ridicule, refiroach.",
+  "replace": "ridicule, reproach.",
+  "why": "p. 357 prints 'reproach'"
+ },
+ {
+  "passage": "lvii-end-02",
+  "find": "that |)ierce tliemselves through with so many evils? Tliere is none-.",
+  "replace": "that pierce themselves through with so many evils? There is none.",
+  "why": "p. 357 prints 'that pierce themselves through with so many evils? There is none.'"
+ },
+ {
+  "passage": "lvii-end-02",
+  "find": "Let us tly then from that |iest,",
+  "replace": "Let us fly then from that pest,",
+  "why": "p. 357 prints 'fly' and 'pest'"
+ },
+ {
+  "passage": "lvii-end-02",
+  "find": "by tlie grace",
+  "replace": "by the grace",
+  "why": "p. 357 prints 'the'"
+ },
+ {
+  "passage": "lvii-end-02",
+  "find": "Jesus Glirist, to whom l)e ghuy and miglit with llie Father",
+  "replace": "Jesus Christ, to whom be glory and might with the Father",
+  "why": "p. 357 prints 'Christ, to whom be glory and might with the Father'"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "continues": true,
+  "why": "p. 474: 'Do thou also say' runs on from 'with regard to His manhood.'; no indent"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "find": "as Thou wilt.\"^",
+  "replace": "as Thou wilt.\"",
+  "why": "p. 474: note call 2 removed"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "find": "For in-\n\ndeed He",
+  "replace": "For indeed He",
+  "why": "p. 474: line-end hyphenation in print"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "find": "unto death.\" ^ And",
+  "replace": "unto death.\" And",
+  "why": "p. 474: note call 3 removed"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "find": "while tread-\n\ning",
+  "replace": "while treading",
+  "why": "p. 474: line-end hyphenation in print"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "find": "possible, not to\n\nsee Him only",
+  "replace": "possible, not to see Him only",
+  "why": "p. 474: one printed paragraph; OCR split it at a line end (column break)"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "find": "not pro-\n\nphesied",
+  "replace": "not prophesied",
+  "why": "p. 474: line-end hyphenation in print"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "find": "know you not.''^",
+  "replace": "know you not.''",
+  "why": "p. 474: note call 4 removed"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "find": "was ex-\n\nceeding",
+  "replace": "was exceeding",
+  "why": "p. 474: line-end hyphenation in print"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "find": "face of the earth \"^),",
+  "replace": "face of the earth \"),",
+  "why": "p. 474: note call 5 removed"
+ },
+ {
+  "passage": "lxxviii-end-01",
+  "find": "unto his friend.\"*",
+  "replace": "unto his friend.\"",
+  "why": "p. 474: note call 6 removed"
+ },
+ {
+  "passage": "lxxviii-end-02",
+  "find": "\"Peace, be still, ^' ' and",
+  "replace": "\"Peace, be still,\" and",
+  "why": "p. 474 prints '\"Peace, be still,\"7 and'; note call removed"
+ },
+ {
+  "passage": "lxxviii-end-02",
+  "find": "the Father, to-\n\ngether",
+  "replace": "the Father, together",
+  "why": "p. 474: line-end hyphenation in print"
+ },
+ {
+  "passage": "lii-end-06",
+  "continues": true,
+  "why": "p. 326: the passage opens inside the paragraph before it, the word broken at the line's end (atone-/ment)"
+ },
+ {
+  "passage": "lii-end-07",
+  "continues": true,
+  "why": "p. 326: the passage opens inside the paragraph before it, the word broken at the line's end (undimin-/ished)"
+ },
+ {
+  "passage": "lvii-middle-04",
+  "continues": true,
+  "why": "p. 356: the passage opens inside the paragraph before it, the word broken at the line's end (can-/not)"
+ },
+ {
+  "passage": "lvii-middle-05",
+  "continues": true,
+  "why": "p. 356: the passage opens inside the paragraph before it, the word broken at the line's end (in-/tercourse)"
+ },
+ {
+  "passage": "lvii-end-02",
+  "continues": true,
+  "why": "p. 357: the passage opens inside the paragraph before it, the word broken at the line's end (cast-/ing)"
+ }
+]

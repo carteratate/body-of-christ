@@ -1,0 +1,1447 @@
+[
+ {
+  "passage": "0033",
+  "find": "in appearance like the sun",
+  "replace": "in appearance like unto the sun",
+  "why": "p. 36: 'unto' lost; print reads 'like unto the sun'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Google\n\n5. After this",
+  "replace": "5. After this",
+  "why": "p. 37: 'Google' is debris from the Digitized-by-Google stamp; removed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "feared to lose 5 they",
+  "replace": "feared to lose; they",
+  "why": "p. 38: semicolon read as '5'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "so soon as t ^ e e ^ man Q f tnat re medy made",
+  "replace": "so soon as the sick man tasted of that remedy made",
+  "why": "p. 40: line garbled by the side note 'A sick man healed'; re-transcribed: 'the sick man tasted of that remedy'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "called \" King of Verse, and he",
+  "replace": "called \" King of Verse,\" and he",
+  "why": "p. 40: closing double quotation mark lost after 'King of Verse,'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Brethren at Aries on",
+  "replace": "Brethren at Arles on",
+  "why": "p. 42: 'Arles' misread as 'Aries'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "1 1. Now as the Order",
+  "replace": "11. Now as the Order",
+  "why": "p. 43: section number '11.' split by a space. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "AND OF HOW ALL\n\nCREATED THINGS",
+  "replace": "AND OF HOW ALL CREATED THINGS",
+  "why": "p. 45: the chapter title is one heading printed over two lines; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "I. When therefore",
+  "replace": "1. When therefore",
+  "why": "p. 45: section number '1.' read as 'I.'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "as he coulfl, in",
+  "replace": "as he could, in",
+  "why": "p. 49: 'could' misread as 'coulfl'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "with devout SU pp]i ca ti 0 n, after",
+  "replace": "with devout supplication, after",
+  "why": "p. 50: 'supplication' garbled by the side note; re-transcribed. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "I beseech the great\n\nLord, Who",
+  "replace": "I beseech the great Lord, Who",
+  "why": "pp. 52-53: one paragraph runs across the page break (no indent at 'Lord'); blank line removed. Checked against the page images."
+ },
+ {
+  "passage": "0053",
+  "continues": true,
+  "why": "p. 55: its first paragraph runs on from 0052's last ('12. On another time, while the man of God,' at the foot of p. 54); no indent at the top of p. 55."
+ },
+ {
+  "passage": "0053",
+  "find": "SHEWN UNTO\n\nHIM AT WILL",
+  "replace": "SHEWN UNTO HIM AT WILL",
+  "why": "p. 56: the chapter title is one heading printed over three lines; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "I. Humility, the",
+  "replace": "1. Humility, the",
+  "why": "p. 56: section number '1.' read as 'I.'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "His Father 's bosom",
+  "replace": "His Father's bosom",
+  "why": "p. 56: stray space in \"Father's\". Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "W herefore Francis",
+  "replace": "Wherefore Francis",
+  "why": "p. 56: stray space in 'Wherefore'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "praise im-pelleth",
+  "replace": "praise impelleth",
+  "why": "pp. 56-57: 'impelleth' broken at a line end; joined. Checked against the page images."
+ },
+ {
+  "passage": "0055",
+  "find": "and the season\n\nwas bitterly cold",
+  "replace": "and the season was bitterly cold",
+  "why": "pp. 57-58: one paragraph runs across the page break (no indent at 'was'); blank line removed. Checked against the page images."
+ },
+ {
+  "passage": "0057",
+  "find": "I would as needfully obey",
+  "replace": "I would as heedfully obey",
+  "why": "p. 59: 'heedfully' misread as 'needfully'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "saying: *' Thou mislikest",
+  "replace": "saying: \" Thou mislikest",
+  "why": "p. 60: opening double quotation mark read as \"*'\". Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "rise unto ruler-ship in",
+  "replace": "rise unto rulership in",
+  "why": "p. 61: 'rulership' broken at a line end; joined. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "iS, Now since",
+  "replace": "6. Now since",
+  "why": "p. 61: section number '6.' misread as 'iS,'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "Consider needfully the care",
+  "replace": "Consider heedfully the care",
+  "why": "p. 63: 'heedfully' misread as 'needfully'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "i. The grace of God our„*»Saviour hath in these latter days appeared in His servant Francis unto all such as be truly humble, -'and lovers °f^Q%£^ holy Poverty, who, adoring the overflowing mercy of God seen in him, are taught by his <ens&mple to utterly deny ungodliness and worldly lusts and to live after the manner of Christ, thirsting with 'Unwearied desire for the blessed hope. Fox God Most High regarded him, as one that truly » was poor and of a contrite spirit, with so great cpji* descension of His favour as that not only did Hp raise him up in his need from the dust of his worldly way of life, but also made him a true professor, leader, and herald of Gospel perfection. Thus He gave him for a light unto believers, that by bearing witness of the light he might prepare for the Lord the way of light and peace in the hearts of the faithful. For Francis, even as the morning star in the midst of a cloud, shining with the bright beams of his life and teaching, by his dazzling radiance led into the light them that sat in darkness and in the shadow of death, and, like unto the rainbow giving light in the bright clouds, set forth in himself the seal of the Lord's covenant. He preached the gospel of peace and salvation unto men, himself an Angel of the true peace, ordained of God to follow in the likeness of the Forerunner, that, preparing in the desert the way of sublimest Poverty,, he might preach repentance by his ensample and*, words alike. For, firstly, he was endowed with/jthl* 'gifts of heavenly grace; next, enriched by # the merits of triumphant virtue; filled with the spirit* of prophecy and appointed unto angelic mntist/ies; thereafter, wholly set on fire by the kindling of the Seraph, and, like the prophet, bofhe* aloft in a chariot of fire; wherefore it is l^a&nably proven, and clearly apparent from the* Jpiness of his whole life, that he came in the spirtt/and power of Elias.",
+  "replace": "PROLOGUE\n\n1. The grace of God our Saviour hath in these latter days appeared in His servant Francis unto all such as be truly humble, and lovers of holy Poverty, who, adoring the overflowing mercy of God seen in him, are taught by his ensample to utterly deny ungodliness and worldly lusts and to live after the manner of Christ, thirsting with unwearied desire for the blessed hope. For God Most High regarded him, as one that truly was poor and of a contrite spirit, with so great condescension of His favour as that not only did He raise him up in his need from the dust of his worldly way of life, but also made him a true professor, leader, and herald of Gospel perfection. Thus He gave him for a light unto believers, that by bearing witness of the light he might prepare for the Lord the way of light and peace in the hearts of the faithful. For Francis, even as the morning star in the midst of a cloud, shining with the bright beams of his life and teaching, by his dazzling radiance led into the light them that sat in darkness and in the shadow of death, and, like unto the rainbow giving light in the bright clouds, set forth in himself the seal of the Lord's covenant. He preached the gospel of peace and salvation unto men, himself an Angel of the true peace, ordained of God to follow in the likeness of the Forerunner, that, preparing in the desert the way of sublimest Poverty, he might preach repentance by his ensample and words alike. For, firstly, he was endowed with the gifts of heavenly grace; next, enriched by the merits of triumphant virtue; filled with the spirit of prophecy and appointed unto angelic ministries; thereafter, wholly set on fire by the kindling of the Seraph, and, like the prophet, borne aloft in a chariot of fire; wherefore it is reasonably proven, and clearly apparent from the witness of his whole life, that he came in the spirit and power of Elias.",
+  "why": "pp. 1-2: head 'PROLOGUE' (p. 1) restored as its own paragraph; section number 'i.' read for '1.'; paragraph badly garbled by specks and show-through ('our„*»Saviour', 'cpji* descension', 'mntist/ies', 'bofhe*', 'l^a&nably', 'Jpiness', 'spirtt/and' etc.); re-transcribed whole from the page images."
+ },
+ {
+  "passage": "0002",
+  "find": "unmeetly ser forth",
+  "replace": "unmeetly set forth",
+  "why": "p. 2: 'ser' for 'set'."
+ },
+ {
+  "passage": "0002",
+  "find": "friend of the*.* Bridegroom, the Apostle and Evangelist Jojjn/ under",
+  "replace": "friend of the Bridegroom, the Apostle and Evangelist John, under",
+  "why": "p. 2: specks ('the*.*', 'Jojjn/'); print 'the Bridegroom', 'John,'."
+ },
+ {
+  "passage": "0002",
+  "find": "ascending 'room the 8unrising and bearing the seal of the •-•fctving God. For",
+  "replace": "ascending from the sunrising and bearing the seal of the Living God. For",
+  "why": "p. 2: specks garbled 'from the sunrising' and 'Living'."
+ },
+ {
+  "passage": "0004",
+  "find": "Rule already sanctioned. The fifth,",
+  "replace": "Rule already sanctioned.\n\nThe fifth,",
+  "why": "p. 5: 'The fifth' starts a new indented line in print (p. 4 ends with 'The fourth' paragraph)."
+ },
+ {
+  "passage": "0004",
+  "find": "afforded him comfort. The sixth, of his humility and obedience, and\n\nthe divine condescensions",
+  "replace": "afforded him comfort.\n\nThe sixth, of his humility and obedience, and of the divine condescensions",
+  "why": "p. 5: 'The sixth' is its own indented line; the paragraph was split mid-sentence and 'of' was lost ('and of the divine condescensions shewn unto him at will')."
+ },
+ {
+  "passage": "0005",
+  "find": "prophecy. The twelfth,",
+  "replace": "prophecy.\n\nThe twelfth,",
+  "why": "p. 5: 'The twelfth' is its own indented line in print."
+ },
+ {
+  "passage": "0005",
+  "find": "stigmata. The fourteenth,",
+  "replace": "stigmata.\n\nThe fourteenth,",
+  "why": "p. 5: 'The fourteenth' is its own indented line in print."
+ },
+ {
+  "passage": "0005",
+  "find": "blessed departure. Google HERE BEGINNETH THE LIFE OF\n\nTHE BLESSED FRANCIS",
+  "replace": "blessed departure.\n\nHERE BEGINNETH THE LIFE OF THE BLESSED FRANCIS",
+  "why": "p. 5/7: 'Google' stamp debris removed; the Life's opening line (p. 7, two printed lines) made one paragraph after the Prologue's last paragraph."
+ },
+ {
+  "passage": "0006",
+  "find": "I. There was a man",
+  "replace": "1. There was a man",
+  "why": "p. 7: section number '1.' read as 'I.'."
+ },
+ {
+  "passage": "0009",
+  "find": "while he was rising over the plain",
+  "replace": "while he was riding over the plain",
+  "why": "p. 11: 'rising' for 'riding'."
+ },
+ {
+  "passage": "0010",
+  "find": "in tne iik ene88 of One Crucified",
+  "replace": "in the likeness of One Crucified",
+  "why": "p. 12: garbled 'the likeness'."
+ },
+ {
+  "passage": "0010",
+  "find": "and Mow Me.",
+  "replace": "and follow Me.",
+  "why": "p. 12: 'Mow' for 'follow'."
+ },
+ {
+  "passage": "0011",
+  "find": "OF HIS PERFECT CONVERSION UNTO GOD, AND OF\n\nTHE REPAIRING OF THE THREE CHURCHES",
+  "replace": "OF HIS PERFECT CONVERSION UNTO GOD, AND OF THE REPAIRING OF THE THREE CHURCHES",
+  "why": "p. 14: Chapter II title is one head printed on two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0012",
+  "find": "I. Forasmuch as",
+  "replace": "1. Forasmuch as",
+  "why": "p. 14: section number '1.' read as 'I.'."
+ },
+ {
+  "passage": "0014",
+  "find": "mud of the street and stones",
+  "replace": "mud of the streets and stones",
+  "why": "p. 16: print reads 'streets'."
+ },
+ {
+  "passage": "0016",
+  "find": "saying unto his father: 11 Hitherto",
+  "replace": "saying unto his father: \"Hitherto",
+  "why": "p. 17: opening quotation mark read as '11'."
+ },
+ {
+  "passage": "0016",
+  "find": "Which art in heaven/ with Whom",
+  "replace": "Which art in heaven,' with Whom",
+  "why": "p. 17: comma and closing single mark read as '/'."
+ },
+ {
+  "passage": "0016",
+  "find": "man as ^ e was> coverec ^ ^im tne c ^ oa ^ wherewith",
+  "replace": "man as he was, covered him with the cloak wherewith",
+  "why": "p. 18: first line garbled; print 'man as he was, covered him with the cloak'."
+ },
+ {
+  "passage": "0018",
+  "find": "kiss his feet. l 0> a8 m hj 8 wondrous goodness the servant of t ^ ie ^ e Pf rs » F ran cis, touched",
+  "replace": "kiss his feet. Lo, as in his wondrous goodness the servant of the lepers, Francis, touched",
+  "why": "p. 20: garbled lines; print 'Lo, as in his wondrous goodness the servant of the lepers, Francis, touched' (the model hint 'servant of the Pope' is wrong)."
+ },
+ {
+  "passage": "0018",
+  "find": "the humility of\" Christ",
+  "replace": "the humility of Christ",
+  "why": "p. 20: stray quotation mark (speck) after 'of'."
+ },
+ {
+  "passage": "0019",
+  "find": "but also prefigure in mystic wise",
+  "replace": "but he did also prefigure in mystic wise",
+  "why": "p. 22: 'he did' lost at the page's first line ('but / he did also prefigure')."
+ },
+ {
+  "passage": "0020",
+  "find": "Google\n\nCHAPTER III",
+  "replace": "CHAPTER III",
+  "why": "p. 22: 'Google' stamp debris removed before the chapter head."
+ },
+ {
+  "passage": "0020",
+  "find": "OF THE FOUNDING OF HIS RELIGION, AND SANCTION\n\nOF THE RULE",
+  "replace": "OF THE FOUNDING OF HIS RELIGION, AND SANCTION OF THE RULE",
+  "why": "p. 23: Chapter III title is one head printed on two lines; joined."
+ },
+ {
+  "passage": "0020",
+  "find": "I. Now Francis",
+  "replace": "1. Now Francis",
+  "why": "p. 23: section number '1.' read as 'I.'."
+ },
+ {
+  "passage": "0020",
+  "find": "Apostolic godliness,",
+  "replace": "Apostolic godliness.",
+  "why": "p. 24: print ends the paragraph with a full stop, not a comma."
+ },
+ {
+  "passage": "0021",
+  "find": "2> p rom t j me forward",
+  "replace": "2. From this time forward",
+  "why": "p. 24: garbled opening; print '2. From this time forward' (the model hint 'that time' is wrong)."
+ },
+ {
+  "passage": "0028",
+  "find": "Roman Curia,* and",
+  "replace": "Roman Curia, and",
+  "why": "p. 29: footnote call mark '*' removed (the footnote says a paragraph in some editions is not Bonaventure's)."
+ },
+ {
+  "passage": "0030",
+  "find": "OF THE ADVANCEMENT OF THE ORDER UNDER HIS HAND, AND OF THE CONFIRMATION OF THE\n\nRULE ALREADY SANCTIONED",
+  "replace": "OF THE ADVANCEMENT OF THE ORDER UNDER HIS HAND, AND OF THE CONFIRMATION OF THE RULE ALREADY SANCTIONED",
+  "why": "p. 33: Chapter IV title is one head printed on three lines; joined."
+ },
+ {
+  "passage": "0030",
+  "find": "I. Thenceforward",
+  "replace": "1. Thenceforward",
+  "why": "p. 33: section number '1.' read as 'I.'."
+ },
+ {
+  "passage": "0032",
+  "find": "and: * We adore Thee",
+  "replace": "and: 'We adore Thee",
+  "why": "p. 35: opening single quotation mark read as '*'."
+ },
+ {
+  "passage": "0097",
+  "find": "say: ** Though",
+  "replace": "say: \"Though",
+  "why": "p. 97: opening quotation mark read as '**'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "neigh-hours",
+  "replace": "neighbours",
+  "why": "p. 98: 'neighbours' broken at a line end and misread 'hours'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "mine own self nau g ht \"",
+  "replace": "mine own self naught.\"",
+  "why": "p. 98: 'naught.\"' garbled. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "fulfil his desire, Then",
+  "replace": "fulfil his desire. Then",
+  "why": "p. 100: full stop after 'desire' read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "his life m tne wag needf^ f or t h e family",
+  "replace": "his life in the body was still needful for the family",
+  "why": "p. 100: line garbled by the side note; 'in the body was still needful for the' restored. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "IUuminato",
+  "replace": "Illuminato",
+  "why": "p. 100: 'Illuminato' misread. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "8. Then, taking the Brother that was his companion, Illuminato by name, a man verily of illumination and virtue, they started on their way. And, meeting two 'lamhs, the holy man was gladdened at the sight; and* said unto his companion: \" Put thy trust, 'Brother, in the Lord, for in us that saying of the Oospel is fulfilled: Behold, I send you forth as sheep in the midst of wolves.\" When they had gone. Ob, further, the bands of the Saracens met them, u «#nji\\they, like wolves making haste to fall upon sheep, ^brutally seized the. servants of God, and cruelly and despitefully dragged them along, casting abuse at them, vexing them with stripes and binding them in fetters. Thus in manifold wise *t#:- mented and beaten down, they were brougiit before the Soldan, the divine counsel so disposing as the holy man had desired. When that prince demanded of them from whom, and for what purpose, and after what manner they had been sent, and how they had come thither, the servant of Christ, Francis, made answer with undaunted heart that he had been sent not by man, but by God Most High, that he might shew unto him and his people the way of salvation, and might preach the Gospel of truth. With such firmness of mind, with such courage of soul, and with such fervour of spirit he preached unto the Soldan aforesaid God Three and One and the Saviour of all, Jesus Christ, that in him was manifestly and truly fulfilled that saying of the Gospel: \" I will give you a mouth and wisdom, which all your adversaries shall not be able to gainsay nor resist.\" For, as the Soldan beheld the marvellous fervour of spirit and valour of the man of God, he heard him gladly and did right earnestly invite him to tarry with him. Then thp servant of Christ, taught by the heaventy-jsoulisel, said: u If thou, together with thy people,\" wilt be converted unto Christ, for the lqj&e *of Him I will right gladly tarry among you.**J*Aut if thou art hesitating whether to give-Vp* the law of Mahomet for the faith of Ch/ist* do thou command that a great fire be kjnyQetf and I will enter the fire with thy priests,* that even thus thou mayest learn which \"faith is the surer, and holier, and most worthy of being held. Unto whom the Soldan made t 4nswer: \" I do not believe that any of my •'priests would be ready to expose himself unto the fifh in defence of his faith, or to undergo any sort 'of torture.\" For he had seen that, so soon as mention of this was made, one of his priests, an aged man an( l one m authority, had fled from his presence. Unto whom the holy man replied: M If thou wilt promise me, on behalf of thyself and thy people, that thou wilt embrace the faith of Christ, if I come forth from the fire unscathed, I will enter the fire alone; if I am burned, let it be set down unto my sins, but if the divine might protect me, ye shall know that Christ, the power of God and the wisdom of God, is the true God and the Lord and Saviour of all.\" Howbeit, the Soldan replied that he dare not accede unto this proposition, for that he feared a revolt of his people. But he offered him many costly gifts, all of which the man of God, hungering, not for worldly goods, but for the salvation of souls, contemned like mire. The Soldan, perceiving the holy man to be so absolute a despiser of worldly things, was moved with amazement and conceived",
+  "replace": "8. Then, taking the Brother that was his companion, Illuminato by name, a man verily of illumination and virtue, they started on their way. And, meeting two lambs, the holy man was gladdened at the sight; and said unto his companion: \" Put thy trust, Brother, in the Lord, for in us that saying of the Gospel is fulfilled: Behold, I send you forth as sheep in the midst of wolves.\" When they had gone on further, the bands of the Saracens met them, and they, like wolves making haste to fall upon sheep, brutally seized the servants of God, and cruelly and despitefully dragged them along, casting abuse at them, vexing them with stripes and binding them in fetters. Thus in manifold wise tormented and beaten down, they were brought before the Soldan, the divine counsel so disposing as the holy man had desired. When that prince demanded of them from whom, and for what purpose, and after what manner they had been sent, and how they had come thither, the servant of Christ, Francis, made answer with undaunted heart that he had been sent not by man, but by God Most High, that he might shew unto him and his people the way of salvation, and might preach the Gospel of truth. With such firmness of mind, with such courage of soul, and with such fervour of spirit he preached unto the Soldan aforesaid God Three and One and the Saviour of all, Jesus Christ, that in him was manifestly and truly fulfilled that saying of the Gospel: \" I will give you a mouth and wisdom, which all your adversaries shall not be able to gainsay nor resist.\" For, as the Soldan beheld the marvellous fervour of spirit and valour of the man of God, he heard him gladly and did right earnestly invite him to tarry with him. Then the servant of Christ, taught by the heavenly counsel, said: \" If thou, together with thy people, wilt be converted unto Christ, for the love of Him I will right gladly tarry among you. But if thou art hesitating whether to give up the law of Mahomet for the faith of Christ, do thou command that a great fire be kindled and I will enter the fire with thy priests, that even thus thou mayest learn which faith is the surer, and holier, and most worthy of being held. Unto whom the Soldan made answer: \" I do not believe that any of my priests would be ready to expose himself unto the fire in defence of his faith, or to undergo any sort of torture.\" For he had seen that, so soon as mention of this was made, one of his priests, an aged man and one in authority, had fled from his presence. Unto whom the holy man replied: \" If thou wilt promise me, on behalf of thyself and thy people, that thou wilt embrace the faith of Christ, if I come forth from the fire unscathed, I will enter the fire alone; if I am burned, let it be set down unto my sins, but if the divine might protect me, ye shall know that Christ, the power of God and the wisdom of God, is the true God and the Lord and Saviour of all.\" Howbeit, the Soldan replied that he dare not accede unto this proposition, for that he feared a revolt of his people. But he offered him many costly gifts, all of which the man of God, hungering, not for worldly goods, but for the salvation of souls, contemned like mire. The Soldan, perceiving the holy man to be so absolute a despiser of worldly things, was moved with amazement and conceived",
+  "why": "pp. 100-102: paragraph badly garbled by specks and marginal stamp (lambs, Gospel, tormented, heavenly counsel, love, give up, kindled, fire, etc.); re-transcribed whole from the images. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "continues": true,
+  "why": "p. 103: 'a greater devotion for him' runs on from 0101's last paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "i, Francis, the servant of Christ, feeling him- 8e if j n tne \\ X y^y t0 be absent",
+  "replace": "1. Francis, the servant of Christ, feeling himself in the body to be absent",
+  "why": "p. 104: section number '1.' read as 'i,'; 'himself in the body' garbled by the side note. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "depart *from the gain",
+  "replace": "depart from the gain",
+  "why": "p. 107: speck before 'from' read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "ne 0U S nt t0 8a Y ' T* 1 * 8 comfort, O Lord, Thou na8t 8ent ^ rom neaven unto me",
+  "replace": "he ought to say 'This comfort, O Lord, Thou hast sent from heaven unto me",
+  "why": "p. 108: lines garbled by the side note; 'he ought to say 'This comfort, O Lord, Thou hast sent from heaven' restored. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "continues": true,
+  "why": "p. 108-109: 'sweet conference over' runs on from 0108's last paragraph mid-sentence (no indent). Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "continues": true,
+  "why": "p. 110: its first paragraph runs on from 0109's last ('his mind was led astray', no indent). Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "°^ em P t y fantasies. When anything of the ^ e happened",
+  "replace": "astray of empty fantasies. When anything of the like happened",
+  "why": "p. 110: lines garbled by the side note; 'astray of empty' and 'like' restored. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "uttered s>i written",
+  "replace": "uttered or written",
+  "why": "p. 110: 'or' garbled by a speck. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "and the\n\nA hay that was kept back from the manger by the blessing folk proved a marvellous remedy for sick beasts, herefrom an( j a p ro phylactic against",
+  "replace": "and the hay that was kept back from the manger by the folk proved a marvellous remedy for sick beasts, and a prophylactic against",
+  "why": "pp. 111-112: the paragraph runs on across the page break (no indent); the side note 'A blessing therefrom' leaked in ('A', 'blessing', 'herefrom'); 'and a prophylactic' garbled. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "continues": true,
+  "why": "p. 112: 'God magnifying by all means His servant' runs on from 0111's last paragraph (no indent). Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "His servant, and\n\nmaking manifest",
+  "replace": "His servant, and making manifest",
+  "why": "p. 112: one printed paragraph split by a blank line. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "THE SCRIPTURES, AND\n\nOF HIS SPIRIT",
+  "replace": "THE SCRIPTURES, AND OF HIS SPIRIT",
+  "why": "p. 113: chapter XI title printed over two lines; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "I. Unto such",
+  "replace": "1. Unto such",
+  "why": "p. 113: section number '1.' read as 'I.'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "c * oers °^ t ^ ie worc ^ wnen tne Y nave done may set forth",
+  "replace": "doers of the word, and, when they have done it, may set forth",
+  "why": "p. 114: line garbled by the side note; 'doers of the word, and, when they have done it,' restored. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "prophet's reward 99;",
+  "replace": "prophet's reward\";",
+  "why": "p. 117: closing quotation mark read as '99'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "that wretched man was overtaken",
+  "replace": "that wretched man alone was overtaken",
+  "why": "p. 118: the word 'alone' was lost. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "And of now, look you",
+  "replace": "And now, look you",
+  "why": "p. 120: 'of' leaked from the side note 'and of men's hearts'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "Thereat th e Brother",
+  "replace": "Thereat the Brother",
+  "why": "p. 120: 'the' split by uneven type. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "beca me ever",
+  "replace": "became ever",
+  "why": "p. 120: 'became' split by uneven type. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "Holy S pirit",
+  "replace": "Holy Spirit",
+  "why": "p. 120: 'Spirit' split by uneven type. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "1 1. Thus,",
+  "replace": "11. Thus,",
+  "why": "p. 122: section number '11.' read as '1 1.'. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "1 2. Again,",
+  "replace": "12. Again,",
+  "why": "p. 123: section number '12.' read as '1 2.'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "3. Once two Brethren",
+  "replace": "13. Once two Brethren",
+  "why": "p. 123: section number '13.' read as '3.'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "Chapter of Aries",
+  "replace": "Chapter of Arles",
+  "why": "p. 124: 'Arles' misread as 'Aries'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "working of ^ e ^ vmc P° wer > * 8 dearly apparent",
+  "replace": "working of the divine power, is clearly apparent",
+  "why": "p. 124: line garbled by the side note; 'the divine power, is clearly' restored. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "HIS PREACHING, AND OF\n\nHIS GIFT OF HEALING",
+  "replace": "HIS PREACHING, AND OF HIS GIFT OF HEALING",
+  "why": "p. 125: chapter XII title printed over two lines; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "i. The truly faithful",
+  "replace": "1. The truly faithful",
+  "why": "p. 125: section number '1.' read as 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "much Condescension",
+  "replace": "much condescension",
+  "why": "p. 126: 'condescension' (broken 'con-descension' at the page turn) wrongly capitalised. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "yourselves.\".While",
+  "replace": "yourselves.\" While",
+  "why": "p. 128: speck before 'While' read as '.'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "1 1. The holy",
+  "replace": "11. The holy",
+  "why": "p. 66: section number '11.' read as '1 1.'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "AND OF THE WONDROUS\n\nSUPPLYING",
+  "replace": "AND OF THE WONDROUS SUPPLYING",
+  "why": "p. 68: Chapter VII title printed over two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0066",
+  "find": "i. Among",
+  "replace": "1. Among",
+  "why": "p. 68: first section number '1.' read as 'i.'; first word in small capitals put in normal case."
+ },
+ {
+  "passage": "0066",
+  "find": "he merited as by",
+  "replace": "he merited to abound, as by",
+  "why": "p. 68: words 'to abound,' at a line start lost; restored from the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "his companion. « This",
+  "replace": "his companion: \" This",
+  "why": "p. 74: colon and opening double mark misread as '. «'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "10 * It chanced",
+  "replace": "10. It chanced",
+  "why": "p. 76: section number '10.' read as '10 *'."
+ },
+ {
+  "passage": "0076",
+  "find": "SaiDt: \" Lo! ( 8aith he )> 1 8haU & of thirst, if I be not at once refreshed by the help of some draught! 99 Without",
+  "replace": "Saint: \" Lo! (saith he), I shall die of thirst, if I be not at once refreshed by the help of some draught! \" Without",
+  "why": "p. 78: garbled line ('SaiDt', '8aith he )>', '1 8haU &', closing mark read '99') re-transcribed from the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "SEEMED\n\nTO BE MADE",
+  "replace": "SEEMED TO BE MADE",
+  "why": "p. 80: Chapter VIII title printed over three lines; joined into one paragraph."
+ },
+ {
+  "passage": "0077",
+  "find": "I. That true godliness",
+  "replace": "1. That true godliness",
+  "why": "p. 80: first section number '1.' read as 'I.'; first word in small capitals put in normal case."
+ },
+ {
+  "passage": "0078",
+  "continues": true,
+  "why": "p. 80: its first paragraph is 0077's section 1 running on mid-sentence ('had so filled / the heart of Francis'); no indent in print."
+ },
+ {
+  "passage": "0078",
+  "find": "^ eart °^ ^ ranc * 8 anc * entere d mt0 n * 8 inmost",
+  "replace": "the heart of Francis and entered into his inmost",
+  "why": "p. 80: garbled opening words re-transcribed from the page image: 'the heart of Francis and entered into his inmost'."
+ },
+ {
+  "passage": "0084",
+  "find": "refrain him from profiting for another",
+  "replace": "refrain him from providing for another",
+  "why": "p. 84: 'pro-/viding' (broken at a line end, debris on the letters) read as 'profiting'; the print has 'providing'."
+ },
+ {
+  "passage": "0084",
+  "find": "brother and sister forasmuch",
+  "replace": "brother and sister, forasmuch",
+  "why": "p. 85: comma after italic 'sister' lost."
+ },
+ {
+  "passage": "0085",
+  "find": "San Vereeondo",
+  "replace": "San Verecondo",
+  "why": "p. 85: 'Verecondo' misread as 'Vereeondo'."
+ },
+ {
+  "passage": "0085",
+  "find": "a very fierce tow,",
+  "replace": "a very fierce sow,",
+  "why": "p. 85: 'sow' misread as 'tow'."
+ },
+ {
+  "passage": "0085",
+  "find": "moumec [ over fa e j am b m ^e presence",
+  "replace": "mourned over the dead lamb in the presence",
+  "why": "p. 86: garbled line re-transcribed from the page image: 'mourned over the dead lamb in the presence'."
+ },
+ {
+  "passage": "0087",
+  "find": "w ^ en 8et down f ree on ^ e ground",
+  "replace": "when set down free on the ground",
+  "why": "p. 88: garbled line re-transcribed from the page image (margin bracket debris)."
+ },
+ {
+  "passage": "0087",
+  "find": "his woot, by. the name of br other ^ and put",
+  "replace": "his wont, by the name of brother, and put",
+  "why": "p. 89: 'wont' misread 'woot', stray full stop after 'by', and italic 'brother,' broken and its comma read '^'."
+ },
+ {
+  "passage": "0089",
+  "find": "and chirped and right often",
+  "replace": "and chirped; and right often",
+  "why": "p. 89: semicolon after 'chirped' lost."
+ },
+ {
+  "passage": "0092",
+  "find": "1 1. At one time",
+  "replace": "11. At one time",
+  "why": "p. 91: section number '11.' read as '1 1.'."
+ },
+ {
+  "passage": "0092",
+  "find": "^ ut men a j SOj anc [ every year",
+  "replace": "but men also, and every year",
+  "why": "p. 92: garbled line start re-transcribed from the page image: 'but men also, and every year'."
+ },
+ {
+  "passage": "0093",
+  "find": "YEARNING FOR\n\nMARTYRDOM",
+  "replace": "YEARNING FOR MARTYRDOM",
+  "why": "p. 94: Chapter IX title printed over two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0093",
+  "find": "I- Of the ardent love",
+  "replace": "1. Of the ardent love",
+  "why": "p. 94: first section number '1.' read as 'I-'; first word in small capitals put in normal case."
+ },
+ {
+  "passage": "0093",
+  "find": "avail to te u p jje see med utterly",
+  "replace": "avail to tell? He seemed utterly",
+  "why": "p. 94: garbled words re-transcribed from the page image: 'tell? He seemed'."
+ },
+ {
+  "passage": "0096",
+  "find": "3\" ^ e l° ve( * 311 unspeakable",
+  "replace": "3. He loved with an unspeakable",
+  "why": "p. 96: section number and opening words garbled; re-transcribed from the page image: '3. He loved with an unspeakable'."
+ },
+ {
+  "passage": "0096",
+  "find": "Feast of the Assumption* He",
+  "replace": "Feast of the Assumption. He",
+  "why": "p. 96: full stop read as '*'."
+ },
+ {
+  "passage": "0129",
+  "find": "fell stfent",
+  "replace": "fell silent",
+  "why": "p. 129: OCR 'stfent' for 'silent'."
+ },
+ {
+  "passage": "0129",
+  "find": "with amazement* and",
+  "replace": "with amazement, and",
+  "why": "p. 129: comma read as '*'."
+ },
+ {
+  "passage": "0129",
+  "find": "the teachirig of",
+  "replace": "the teaching of",
+  "why": "p. 129: OCR 'teachirig'."
+ },
+ {
+  "passage": "0129",
+  "find": "in amazement! forthwith ser he* free again, and heard her twittering ho more.",
+  "replace": "in amazement, forthwith set her free again, and heard her twittering no more.",
+  "why": "p. 129: last line garbled ('amazement!', 'ser he*', 'ho'); re-read from the page."
+ },
+ {
+  "passage": "0130",
+  "find": "at Gaeta,",
+  "replace": "at Gaëta,",
+  "why": "p. 130: printed 'Gaëta' with diaeresis."
+ },
+ {
+  "passage": "0132",
+  "find": "unto others* he",
+  "replace": "unto others, he",
+  "why": "p. 131: comma read as '*'."
+ },
+ {
+  "passage": "0132",
+  "find": "Francis, the Divers herald",
+  "replace": "Francis, the herald",
+  "why": "p. 132: side-note word 'Divers' (note 'Divers miracles') leaked in; removed."
+ },
+ {
+  "passage": "0132",
+  "find": "heal les the sick",
+  "replace": "heal the sick",
+  "why": "p. 132: side-note debris 'les' (from 'miracles') leaked in; removed."
+ },
+ {
+  "passage": "0132",
+  "find": "streng- \\ thened, and the boy, made whole and strong, » rose up at once, walking and leaping and praising 1 God.",
+  "replace": "strengthened, and the boy, made whole and strong, rose up at once, walking and leaping and praising God.",
+  "why": "p. 132: 'streng-thened' broken at a line end joined; margin specks '\\', '»', '1' removed."
+ },
+ {
+  "passage": "0134",
+  "find": "In Citta di Castello,",
+  "replace": "In Città di Castello,",
+  "why": "p. 133: printed 'Città' with grave accent."
+ },
+ {
+  "passage": "0134",
+  "find": "II. One of the Brethren",
+  "replace": "11. One of the Brethren",
+  "why": "p. 134: section number '11.' read as 'II.'."
+ },
+ {
+  "passage": "0135",
+  "find": "all danger was\n\nHIS GIFT OF HEALING 135\n\nbanished,",
+  "replace": "all danger was banished,",
+  "why": "pp. 134-135: running head 'HIS GIFT OF HEALING 135' left in, splitting one paragraph across the page break (no indent at top of p. 135); removed and joined."
+ },
+ {
+  "passage": "0135",
+  "find": "A certain man of Citta della Pieve,",
+  "replace": "A certain man of Città della Pieve,",
+  "why": "p. 135: printed 'Città' with grave accent."
+ },
+ {
+  "passage": "0136",
+  "find": "that Francis the\n\nWlfr herald of Christ was worthy of reverence in his nesscp ministry, was of authority in his teaching, and ito him wa8 t0 ^ marvelled a ^ m n j 8 saintliness, and that\n\nthrough these virtues",
+  "replace": "that Francis the herald of Christ was worthy of reverence in his ministry, was of authority in his teaching, and was to be marvelled at in his saintliness, and that through these virtues",
+  "why": "pp. 135-136: one paragraph split twice; the top of p. 136 was garbled by side-note 'Witnesses unto him' debris ('Wlfr', 'nesscp', 'ito him', 'wa8 t0 ^ ...'); re-transcribed from the page and joined."
+ },
+ {
+  "passage": "0136",
+  "find": "messenger of God.\n\nGoogle\n\nCHAPTER XIII",
+  "replace": "messenger of God.\n\nCHAPTER XIII",
+  "why": "p. 136: 'Google' stamp removed."
+ },
+ {
+  "passage": "0137",
+  "find": "J, It was the custom",
+  "replace": "1. It was the custom",
+  "why": "p. 137: section number '1.' read as 'J,'."
+ },
+ {
+  "passage": "0137",
+  "find": "in good, tut rather,",
+  "replace": "in good, but rather,",
+  "why": "p. 137: OCR 'tut' for 'but'."
+ },
+ {
+  "passage": "0137",
+  "find": "of his. neighbours",
+  "replace": "of his neighbours",
+  "why": "p. 137: stray full stop (speck) removed."
+ },
+ {
+  "passage": "0137",
+  "find": "Where* fore,",
+  "replace": "Wherefore,",
+  "why": "p. 137: 'Where-fore' broken at a line end, hyphen read as '*'; joined."
+ },
+ {
+  "passage": "0137",
+  "find": "salvation of others* he",
+  "replace": "salvation of others, he",
+  "why": "p. 137: comma read as '*'."
+ },
+ {
+  "passage": "0137",
+  "find": "Mount Alverna* When,",
+  "replace": "Mount Alverna. When,",
+  "why": "p. 137: full stop read as '*'."
+ },
+ {
+  "passage": "0138",
+  "find": "by the divine Oracle it",
+  "replace": "by the divine oracle it",
+  "why": "p. 138: printed lower-case 'oracle'."
+ },
+ {
+  "passage": "0141",
+  "find": "engraven^ not",
+  "replace": "engraven, not",
+  "why": "p. 141: comma read as '^'."
+ },
+ {
+  "passage": "0141",
+  "find": "Howfeeit,",
+  "replace": "Howbeit,",
+  "why": "p. 141: OCR 'Howfeeit'."
+ },
+ {
+  "passage": "0141",
+  "find": "for His gldry* the Lord",
+  "replace": "for His glory, the Lord",
+  "why": "p. 141: 'glory' misread and its comma read as '*'."
+ },
+ {
+  "passage": "0141",
+  "find": "those seals- upon",
+  "replace": "those seals upon",
+  "why": "p. 141: speck read as '-'."
+ },
+ {
+  "passage": "0141",
+  "find": "well-knoWn",
+  "replace": "well-known",
+  "why": "p. 141: OCR capital 'W'."
+ },
+ {
+  "passage": "0142",
+  "find": "* Isa. xxiv. 16 (matf. A.V. ). prevailed",
+  "replace": "prevailed",
+  "why": "p. 141: the foot of the page's note ('Isa. xxiv. 16 (marg. A.V.)') had been put at the head of the passage; removed."
+ },
+ {
+  "passage": "0142",
+  "continues": true,
+  "why": "p. 142: 'prevailed a very grievous plague' continues the sentence that ends 0141 ('there had'); no indent in print."
+ },
+ {
+  "passage": "0142",
+  "find": "unto the pastures 1 Thus",
+  "replace": "unto the pastures! Thus",
+  "why": "p. 142: exclamation mark read as '1'."
+ },
+ {
+  "passage": "0143",
+  "find": "the rocks and Snow than",
+  "replace": "the rocks and snow than",
+  "why": "p. 143: printed lower-case 'snow'."
+ },
+ {
+  "passage": "0144",
+  "find": "the stigmata io his hands and feet, although he almost always kept his hands coveted, an< * ^\" om *^ at *^ me ^ olt k wore s* 0 ^ 8 00 his feet* For,",
+  "replace": "the stigmata in his hands and feet, although he almost always kept his hands covered, and from that time forth wore sandals on his feet. For,",
+  "why": "p. 144: first three lines garbled by side-note 'Testimonies to the Stigmata' debris ('io', 'coveted', 'an< * ^ om ...'); re-transcribed from the page."
+ },
+ {
+  "passage": "0144",
+  "find": "those sacred stigmata; At the time",
+  "replace": "those sacred stigmata. At the time",
+  "why": "p. 144: full stop (with a speck) read as ';'; the next sentence opens with a capital."
+ },
+ {
+  "passage": "0145",
+  "find": "he so needfully concealed",
+  "replace": "he so heedfully concealed",
+  "why": "p. 144: printed 'heedfully'."
+ },
+ {
+  "passage": "0146",
+  "find": "in thee, anc * ^ e t ^ im 8 8 wrou g nt through thee",
+  "replace": "in thee, and the things wrought through thee",
+  "why": "p. 146: line garbled by side-note 'Fulfilment of the Visions' debris; re-read as 'and the things wrought through thee'."
+ },
+ {
+  "passage": "0148",
+  "continues": true,
+  "why": "p. 146: 0148 continues 0147's sentence ('the exalted likeness' / 'of the Seraph'); no indent in print."
+ },
+ {
+  "passage": "0148",
+  "find": "Seraph, and the lowly Image",
+  "replace": "of the Seraph, and the lowly Image",
+  "why": "p. 146: last line's 'of the' (partly under a blot, '...the' visible) lost; restored."
+ },
+ {
+  "passage": "0149",
+  "find": "as that when the\n\nstrove to attain",
+  "replace": "as that when the spirit strove to attain",
+  "why": "p. 148: last line's first word 'spirit' (partly under a blot, '...irit' visible) lost, and the paragraph split by a blank line; restored and joined."
+ },
+ {
+  "passage": "0153",
+  "find": "that were m ^ e P^ ce ca ^ e< ^ 111110 an ^9 ",
+  "replace": "that were in the place be called unto him and, ",
+  "why": "p. 152: line garbled by side-note 'He exhorteth and blesseth the Brethren' debris; re-read as 'in the place be called unto him and,' (comma after 'and', as printed)."
+ },
+ {
+  "passage": "0153",
+  "find": "He added moreover: M Be strong,",
+  "replace": "He added moreover: \" Be strong,",
+  "why": "p. 152: opening quotation mark read as 'M'."
+ },
+ {
+  "passage": "0153",
+  "find": "I for my paft make",
+  "replace": "I for my part make",
+  "why": "p. 152: OCR 'paft' for 'part'."
+ },
+ {
+  "passage": "0155",
+  "find": "OF HIS CANONISATION, AND THE TRANSLATION\n\nOF HIS BODY",
+  "replace": "OF HIS CANONISATION, AND THE TRANSLATION OF HIS BODY",
+  "why": "p. 155: chapter title printed over two lines split into two paragraphs; joined into one."
+ },
+ {
+  "passage": "0156",
+  "find": "they at once 8 P ran 8 111110 tne other, like nerves that be j ome <i ",
+  "replace": "they at once sprang back unto the other, like nerves that be joined ",
+  "why": "p. 156: two lines garbled by side-note 'Marvellous appearance of the body' debris; re-read as 'sprang back unto the other, like nerves that be joined'."
+ },
+ {
+  "passage": "0156",
+  "find": "mystery of manfs redemption",
+  "replace": "mystery of man's redemption",
+  "why": "p. 156: apostrophe read as 'f'."
+ },
+ {
+  "passage": "0160",
+  "find": "Supreme Pontiff the lord Gregory",
+  "replace": "Supreme Pontiff, the lord Gregory",
+  "why": "p. 159: comma after 'Pontiff' lost."
+ },
+ {
+  "passage": "0161",
+  "find": "a Sunday, ^ tn \" tes exceeding solemn, that lt w °nld take long",
+  "replace": "a Sunday, and with rites exceeding solemn, that it would take long",
+  "why": "p. 160: side-note debris garbled 'and with rites' and 'it would'; restored from the page."
+ },
+ {
+  "passage": "0162",
+  "find": "HERE ENDETH THE LIFE OF THE\n\nBLESSED FRANCIS HERE BEGINNETH THE NARRATION OF CERTAIN MIRACLES WROUGHT\n\nAFTER HIS DEATH\n\nI. First* concerning the powers of the sacred\n\nStigmata.\n\nI. To the honour",
+  "replace": "HERE ENDETH THE LIFE OF THE BLESSED FRANCIS\n\nHERE BEGINNETH THE NARRATION OF CERTAIN MIRACLES WROUGHT AFTER HIS DEATH\n\nI. First, concerning the powers of the sacred Stigmata.\n\n1. To the honour",
+  "why": "pp. 161, 163: closing line of the Life (two lines, p. 161) and the Miracles' opening line (three lines, p. 163) each one paragraph; chapter head 'I. First, concerning ... Stigmata.' joined into one paragraph, comma misread '*'; section '1.' misread 'I.'."
+ },
+ {
+  "passage": "0165",
+  "find": "seemed unto him-ge |£- tQ Q ^jp t ^ e m j re ^ t0 uch j^g hands",
+  "replace": "seemed unto himself to wipe off the mire and to touch with his hands",
+  "why": "p. 166: line garbled by side-note debris; re-read from the page ('himself to wipe off the mire and to touch with his')."
+ },
+ {
+  "passage": "0167",
+  "find": "oft Called upon",
+  "replace": "oft called upon",
+  "why": "p. 168: 'called' lower case in print."
+ },
+ {
+  "passage": "0169",
+  "find": "i. In the town of Monte Marano, near Bene-vento",
+  "replace": "1. In the town of Monte Marano, near Benevento",
+  "why": "p. 171: section '1.' misread 'i.'; 'Benevento' broken at a line end, joined."
+ },
+ {
+  "passage": "0169",
+  "find": "for that I never made confession",
+  "replace": "for that I had never made confession",
+  "why": "p. 172: 'had' lost from the text."
+ },
+ {
+  "passage": "0174",
+  "find": "they cleared awa y ^ rom one P^ ace another the beams",
+  "replace": "they cleared away from one place and another the beams",
+  "why": "p. 176: line garbled by side-note debris; restored 'away from one place and another'."
+ },
+ {
+  "passage": "0175",
+  "find": "Pope Gregory* — at the time",
+  "replace": "Pope Gregory, — at the time",
+  "why": "p. 177: comma misread '*'."
+ },
+ {
+  "passage": "0175",
+  "find": "III. Of them that he delivered from the\n\nperil of death",
+  "replace": "III. Of them that he delivered from the peril of death",
+  "why": "p. 177: chapter head printed over two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0176",
+  "find": "hospi-talky, and from her veneration and love for the Blessed Francis* One night, the warder of the ca8t j e> w ho slept",
+  "replace": "hospitality, and from her veneration and love for the Blessed Francis. One night, the warder of the castle, who slept",
+  "why": "pp. 177-178: 'hospitality' broken at the page end and misread; full stop misread '*'; 'castle, who' garbled by side-note debris."
+ },
+ {
+  "passage": "0176",
+  "find": "palace roof, * and thence",
+  "replace": "palace roof, and thence",
+  "why": "p. 178: speck '*' removed."
+ },
+ {
+  "passage": "0176",
+  "find": "At die sound",
+  "replace": "At the sound",
+  "why": "p. 178: 'the' misread 'die'."
+ },
+ {
+  "passage": "0176",
+  "find": "continued failing of",
+  "replace": "continued falling of",
+  "why": "p. 178: 'falling' misread 'failing'."
+ },
+ {
+  "passage": "0176",
+  "find": "they had Cut him",
+  "replace": "they had cut him",
+  "why": "p. 178: 'cut' lower case in print."
+ },
+ {
+  "passage": "0176",
+  "find": "he had Jain on",
+  "replace": "he had lain on",
+  "why": "p. 178: 'lain' misread 'Jain'."
+ },
+ {
+  "passage": "0176",
+  "find": "whirlpool was -flowing",
+  "replace": "whirlpool was flowing",
+  "why": "p. 178: stray hyphen before 'flowing'."
+ },
+ {
+  "passage": "0176",
+  "find": "he fell sud-",
+  "replace": "he fell suddenly,",
+  "why": "pp. 178-179: 'sud-denly,' completed: 'denly,' (last line of p. 178) is lost from 0177's start; the sentence runs on into 0177."
+ },
+ {
+  "passage": "0177",
+  "continues": true,
+  "why": "p. 179: 0177 begins mid-sentence ('and was entangled'), continuing 0176's last paragraph; no indent in print."
+ },
+ {
+  "passage": "0177",
+  "find": "flood of waterV And lo!",
+  "replace": "flood of water. And lo!",
+  "why": "p. 179: full stop misread 'V'."
+ },
+ {
+  "passage": "0178",
+  "find": "aid mc!",
+  "replace": "aid me!",
+  "why": "p. 180: 'me' misread 'mc'."
+ },
+ {
+  "passage": "0178",
+  "find": "seeking him with 8 k° uta > and tears",
+  "replace": "seeking him with shouts, and tears",
+  "why": "p. 180: 'shouts,' garbled by side-note debris."
+ },
+ {
+  "passage": "0178",
+  "find": "protection of (the Blessed",
+  "replace": "protection of the Blessed",
+  "why": "p. 180: speck '(' removed."
+ },
+ {
+  "passage": "0181",
+  "find": "Blessed Francis t £ a t was then about to be consecrated. Now a ^° ut ^ 0Tt J men",
+  "replace": "Blessed Francis that was then about to be consecrated. Now about forty men",
+  "why": "p. 182: 'that' and 'about forty' garbled by side-note debris."
+ },
+ {
+  "passage": "0181",
+  "find": "quarried from the Mountain",
+  "replace": "quarried from the mountain",
+  "why": "p. 181: 'mountain' lower case in print."
+ },
+ {
+  "passage": "0181",
+  "find": "coming unto iiis aid",
+  "replace": "coming unto his aid",
+  "why": "p. 182: 'his' misread 'iiis'."
+ },
+ {
+  "passage": "0181",
+  "find": "A citizen of Gaeta,",
+  "replace": "A citizen of Gaëta,",
+  "why": "p. 182: printed 'Gaëta' with diaeresis."
+ },
+ {
+  "passage": "0182",
+  "continues": true,
+  "why": "p. 183: 0182 begins mid-sentence ('the Blessed Francis'), continuing 0181's last paragraph ('a certain church of'); no indent in print."
+ },
+ {
+  "passage": "0182",
+  "find": "oogle the Blessed Francis, when a beam, that had not been firmly fixed* fell",
+  "replace": "the Blessed Francis, when a beam, that had not been firmly fixed, fell",
+  "why": "p. 183: 'Google' stamp debris removed; comma misread '*'."
+ },
+ {
+  "passage": "0182",
+  "find": "coming upon bim,",
+  "replace": "coming upon him,",
+  "why": "p. 183: 'him' misread 'bim'."
+ },
+ {
+  "passage": "0182",
+  "find": "wounds, and - bade",
+  "replace": "wounds, and bade",
+  "why": "p. 183: stray '-' removed."
+ },
+ {
+  "passage": "0182",
+  "find": "wrote by.the Saint",
+  "replace": "wrote by the Saint",
+  "why": "p. 183: stray full stop removed ('wrote' is as printed)."
+ },
+ {
+  "passage": "0182",
+  "find": "blessed Father. - 9. A man",
+  "replace": "blessed Father.\n\n9. A man",
+  "why": "p. 183: section 9 is its own printed paragraph; stray '-' removed."
+ },
+ {
+  "passage": "0182",
+  "find": "enemies. ' They, with brutal ferocity* inflicted",
+  "replace": "enemies. They, with brutal ferocity, inflicted",
+  "why": "p. 183: speck removed; comma misread '*'."
+ },
+ {
+  "passage": "0182",
+  "find": "TOCCOur >ne! Saint Francis, aid me!''",
+  "replace": "succour me! Saint Francis, aid me!\"",
+  "why": "p. 184: 'succour me' garbled; closing double mark misread as two single marks."
+ },
+ {
+  "passage": "0182",
+  "find": "that be even felt",
+  "replace": "that he even felt",
+  "why": "p. 184: 'he' misread 'be'."
+ },
+ {
+  "passage": "0182",
+  "find": "■confirmed his words",
+  "replace": "confirmed his words",
+  "why": "p. 184: speck removed."
+ },
+ {
+  "passage": "0183",
+  "find": "as is the custom* and",
+  "replace": "as is the custom, and",
+  "why": "p. 184: comma misread '*'."
+ },
+ {
+  "passage": "0183",
+  "find": "deepest humility $ lying",
+  "replace": "deepest humility; lying",
+  "why": "p. 184: semicolon misread '$'."
+ },
+ {
+  "passage": "0183",
+  "find": "merited byJiis sighs and groaning* to have Saint Francis as his advocate with Christ, Then",
+  "replace": "merited by his sighs and groanings to have Saint Francis as his advocate with Christ. Then",
+  "why": "p. 185: 'by his' run together and misread; 'groanings' final s misread '*'; full stop after 'Christ' misread as comma."
+ },
+ {
+  "passage": "0183",
+  "find": "1 1. A like miracle",
+  "replace": "11. A like miracle",
+  "why": "p. 185: section number '11.' misread '1 1.'."
+ },
+ {
+  "passage": "0186",
+  "find": "a very «harp attack",
+  "replace": "a very sharp attack",
+  "why": "p. 186: 'sharp' misread '«harp'."
+ },
+ {
+  "passage": "0186",
+  "find": "was tor* mented",
+  "replace": "was tormented",
+  "why": "p. 187: 'tor-mented' broken at a line end; joined."
+ },
+ {
+  "passage": "0186",
+  "find": "with a Joud voice.:",
+  "replace": "with a loud voice:",
+  "why": "p. 187: 'loud' misread 'Joud'; stray full stop removed."
+ },
+ {
+  "passage": "0186",
+  "find": "pour out a -cup",
+  "replace": "pour out a cup",
+  "why": "p. 187: stray hyphen removed."
+ },
+ {
+  "passage": "0186",
+  "find": "O wonder \\ They found",
+  "replace": "O wonder! They found",
+  "why": "p. 187: exclamation mark misread '\\'."
+ },
+ {
+  "passage": "0186",
+  "find": "afore ■left empty",
+  "replace": "afore left empty",
+  "why": "p. 187: speck removed."
+ },
+ {
+  "passage": "0186",
+  "find": "on his face,' and adored",
+  "replace": "on his face, and adored",
+  "why": "p. 187: speck removed."
+ },
+ {
+  "passage": "0187",
+  "find": "disembark after them; But",
+  "replace": "disembark after them. But",
+  "why": "p. 187: full stop misread as semicolon."
+ },
+ {
+  "passage": "0188",
+  "find": "5.. Some sailors",
+  "replace": "5. Some sailors",
+  "why": "p. 188: doubled full stop."
+ },
+ {
+  "passage": "0188",
+  "find": "unto' him, now",
+  "replace": "unto him, now",
+  "why": "p. 189: speck removed."
+ },
+ {
+  "passage": "0188",
+  "find": "power oyer the waves",
+  "replace": "power over the waves",
+  "why": "p. 189: 'over' misread 'oyer'."
+ },
+ {
+  "passage": "0188",
+  "find": "V. Of them tktf be set free from bonds\n\nand imprisonment",
+  "replace": "V. Of them that he set free from bonds and imprisonment",
+  "why": "p. 189: chapter head printed over two lines, joined; 'that he' misread 'tktf be'."
+ },
+ {
+  "passage": "0189",
+  "find": "happening of the m * rac ^ e > kindled",
+  "replace": "happening of the miracle, kindled",
+  "why": "p. 190: 'miracle,' garbled by side-note debris."
+ },
+ {
+  "passage": "0189",
+  "find": "the devout lady.:",
+  "replace": "the devout lady.",
+  "why": "p. 190: speck removed."
+ },
+ {
+  "passage": "0191",
+  "continues": true,
+  "why": "p. 191: 0191 begins mid-word ('owed'), continuing 0190's 'hon-' (honoured); no indent."
+ },
+ {
+  "passage": "0193",
+  "find": "by the Podesta of the district",
+  "replace": "by the Podestà of the district",
+  "why": "p. 192: 'Podestà' printed with grave accent."
+ },
+ {
+  "passage": "0193",
+  "find": "Now while the Podesta was",
+  "replace": "Now while the Podestà was",
+  "why": "p. 193: 'Podestà' printed with grave accent."
+ },
+ {
+  "passage": "0193",
+  "find": "VI. Of them that were delivered from the\n\nperils of childbirth",
+  "replace": "VI. Of them that were delivered from the perils of childbirth",
+  "why": "p. 193: chapter head printed over two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0194",
+  "continues": true,
+  "why": "p. 194: its first paragraph runs on from 0193's ('with a watchful / beneficence'; no indent in print)."
+ },
+ {
+  "passage": "0194",
+  "find": "o beneficence. Now,",
+  "replace": "beneficence. Now,",
+  "why": "p. 193: leading 'o' is the signature mark 'O' at the foot of p. 193; removed."
+ },
+ {
+  "passage": "0195",
+  "find": "were but vain, Thus a very",
+  "replace": "were but vain. Thus a very",
+  "why": "p. 194: the stop before 'Thus' prints as a comma (broken or wrong sort); a clear slip before a new sentence, made a full stop."
+ },
+ {
+  "passage": "0198",
+  "find": "VII. Of the blind that received sight. In the Convent",
+  "replace": "VII. Of the blind that received sight\n\n1. In the Convent",
+  "why": "p. 198: chapter head run into section 1, and its number '1.' lost; separated."
+ },
+ {
+  "passage": "0199",
+  "continues": true,
+  "why": "p. 198: its first paragraph runs on from 0198's ('Robert, that / had been blind'; no indent)."
+ },
+ {
+  "passage": "0199",
+  "find": "blind for many years,",
+  "replace": "had been blind for many years,",
+  "why": "p. 198: 'had been' lost (side note 'Cure of a blind Brother' sits beside the line); restored."
+ },
+ {
+  "passage": "0201",
+  "find": "was called Illuminate Afterward,",
+  "replace": "was called Illuminato. Afterward,",
+  "why": "p. 200: OCR 'Illuminate' for 'Illuminato.'."
+ },
+ {
+  "passage": "0201",
+  "find": "son of the true light, At length,",
+  "replace": "son of the true light. At length,",
+  "why": "p. 201: full stop misread as a comma."
+ },
+ {
+  "passage": "0202",
+  "find": "VIII. Of them that were delivered from\n\ndivers diseases",
+  "replace": "VIII. Of them that were delivered from divers diseases",
+  "why": "p. 202: chapter head printed over two lines; joined into one paragraph."
+ },
+ {
+  "passage": "0203",
+  "find": "At Citta della Pieve",
+  "replace": "At Città della Pieve",
+  "why": "p. 202: 'Città' printed with grave accent."
+ },
+ {
+  "passage": "0203",
+  "find": "inspired of the Holy Spirit,\n\nFrancis was translated unto the place\n\nwhere the precious",
+  "replace": "inspired of the Holy Spirit, spite of his youth and infirmity, he entered the Order of Saint Francis out of devotion, disclosing unto none the infirmity wherefrom he suffered. Now it came to pass, that when the body of the Blessed Francis was translated unto the place where the precious",
+  "why": "pp. 202-203: four lines lost at the foot of p. 202 ('spite of his youth ... the body of the Blessed') and the paragraph broken; restored from the page and joined."
+ },
+ {
+  "passage": "0204",
+  "find": "alms unto them ^ f or the j ove 0 f an j Q f t ^ e Saint.",
+  "replace": "alms unto them that asked for the love of God and of the Saint.",
+  "why": "p. 204: garbled first lines; print reads 'unto them / that asked for the love of God and of the Saint.' (the model's hint dropped 'that asked' and 'God and of')."
+ },
+ {
+  "passage": "0209",
+  "find": "through the merits\n\nncis.\n\ngitized by G00gk",
+  "replace": "through the merits of Saint Francis.",
+  "why": "p. 208: last line 'of Saint Francis.' garbled (shadow on the scan) and Google stamp debris; restored."
+ },
+ {
+  "passage": "0210",
+  "find": "and restored his speech\n\nThenceforward he",
+  "replace": "and restored his speech. Thenceforward he",
+  "why": "pp. 209-210: one paragraph across the page break (p. 210 opens flush, no indent); joined. The print has no stop after 'speech' at the foot of p. 209, a clear slip before the capital; full stop added."
+ },
+ {
+  "passage": "0211",
+  "find": "i. In the town of Gagliano",
+  "replace": "1. In the town of Gagliano",
+  "why": "p. 210: section number '1.' misread as 'i.'."
+ },
+ {
+  "passage": "0214",
+  "find": "as its need demanded 5 wherefore",
+  "replace": "as its need demanded; wherefore",
+  "why": "p. 212: semicolon misread as '5'."
+ },
+ {
+  "passage": "0215",
+  "find": "the woman had needfully told them",
+  "replace": "the woman had heedfully told them",
+  "why": "p. 214: print reads 'heedfully'."
+ },
+ {
+  "passage": "0216",
+  "find": "this suffering.,, Stirred",
+  "replace": "this suffering.\" Stirred",
+  "why": "p. 214: closing quotation mark misread as ',,'."
+ },
+ {
+  "passage": "0216",
+  "find": "in the shape of a T, 1 and at once",
+  "replace": "in the shape of a T, and at once",
+  "why": "p. 215: footnote call '1' removed."
+ },
+ {
+  "passage": "0217",
+  "find": "save in the\n\n1 Tau, cf. p. 41, note. Cross of our Lord",
+  "replace": "save in the Cross of our Lord",
+  "why": "pp. 215-216: footnote '1 Tau, cf. p. 41, note.' removed and the paragraph rejoined across the page break."
+ },
+ {
+  "passage": "0218",
+  "find": "HERE ENDETH THE NARRATION OF THE\n\nMIRACLES SHEWN AFTER THE PASSING\n\nAWAY OF THE BLESSED FRANCIS.",
+  "replace": "HERE ENDETH THE NARRATION OF THE MIRACLES SHEWN AFTER THE PASSING AWAY OF THE BLESSED FRANCIS.",
+  "why": "p. 216: closing head printed over three lines; joined into one paragraph."
+ },
+ {
+  "passage": "0207",
+  "find": "his Feast, and\n\nthat failed in reverence toward the Saint",
+  "replace": "his Feast, and that failed in reverence toward the Saint",
+  "why": "p. 206: the Miracles' Chapter IX head ('IX. Of them that did not observe his Feast, and that failed in reverence toward the Saint') is one heading over two lines; the OCR's paragraph break inside it is joined."
+ },
+ {
+  "passage": "0191",
+  "find": "owed Saint Francis with supreme veneration",
+  "replace": "oured Saint Francis with supreme veneration",
+  "why": "p. 191: the rest of 'hon-oured', broken over the page, was read 'owed' (the build joined 'honowed'); corrected from the page image (fresh Opus review)."
+ }
+]

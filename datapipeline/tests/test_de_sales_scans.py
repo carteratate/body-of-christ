@@ -98,3 +98,63 @@ def test_the_catholic_controversy_builds_from_its_checked_text():
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
         assert not any(mark in p.content for mark in ("^", "|", "'''", "*", "†", "‡")), p.anchor
+
+
+def test_a_letter_is_a_section_without_the_translators_apparatus():
+    LT = D.LETTERS
+    data = {"work": LT.work, "metadata": {"scan_id": "scan"}, "passages": [
+        {"id": "0001", "pages": ["1"], "text": "\n\n".join([
+            "BOOK I.", "Letters Previous to the Founding of the Visitation.",
+            "[The Order was founded at Annecy. Tr.]",
+            "LETTER I.", "TO THE FILLES-DIEU AT PARIS.",
+            "[These were Benedictine nuns", "of the order of Fontevrault.]",
+            "Exhortation and instruction on reforming their practice of poverty.",
+            "From Sales, 22d November 1602.",
+            "MY VERY REVEREND LADIES AND DEAR SISTERS — I have conceived so great a confidence.",
+            "LETTER II.", "FROM MOTHER DE CHANTAL TO THE SAINT.", "Answer to the preceding.",
+            "MY ONLY FATHER — Her own words.",
+            "LETTER III.", "TO MADAME ROSE BOURGEOIS, ABBESS OF PUITS D'ORBE.", "Same Subject.",
+            "ANNECY, 9th August 1619.", "YES, my daughter, I say it.",
+            "VIII.", "ON THE VOCATION TO A RELIGIOUS LIFE.", "A good vocation is a firm will.",
+            "LETTER X.", "Sacred challenge to my dear daughters. Francis, Bishop of Geneva.",
+            "The life of man upon earth is a continual war."])}]}
+    dropped = []
+    sections = D.sections(LT, data, dropped=dropped)
+    assert [(s.key, s.label) for s in sections] == [
+        ("book-1/letter-1", "Book I, Letter I: To the Filles-Dieu at Paris"),
+        ("book-1/letter-3", "Book I, Letter III: To Madame Rose Bourgeois, Abbess of Puits d'Orbe"),
+        ("book-1/letter-8", "Book I, VIII: On the Vocation to a Religious Life"),
+        ("book-1/letter-10", "Book I, Letter X: Sacred challenge to my dear daughters")]
+    first, third, eighth, tenth = sections
+    # A letter with no address opens on the Saint's own superscription, which stays.
+    assert tenth.paragraphs[1:] == ["Sacred challenge to my dear daughters. Francis, Bishop of Geneva.",
+                                    "The life of man upon earth is a continual war."]
+    # The Book's and the letter's headings, the date line and the Saint's text stay.
+    assert first.paragraphs[:4] == ["BOOK I.", "Letters Previous to the Founding of the Visitation.",
+                                    "LETTER I.", "TO THE FILLES-DIEU AT PARIS."]
+    assert first.paragraphs[4:] == [
+        "From Sales, 22d November 1602.",
+        "MY VERY REVEREND LADIES AND DEAR SISTERS — I have conceived so great a confidence."]
+    # A date line's place and an opening word set in small capitals are written plainly.
+    assert third.paragraphs[2:] == ["Annecy, 9th August 1619.", "Yes, my daughter, I say it."]
+    # An instruction headed by its subject has no summary to leave out.
+    assert eighth.paragraphs[2:] == ["A good vocation is a firm will."]
+    # Left out: the Book's introduction, the notes, the summaries, and the letter to the Saint.
+    left = [p.text for p in dropped]
+    assert "[The Order was founded at Annecy. Tr.]" in left and "of the order of Fontevrault.]" in left
+    assert "Same Subject." in left and "MY ONLY FATHER — Her own words." in left
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{D.LETTERS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_the_letters_build_from_their_checked_text():
+    doc = D.build_document(D.LETTERS)
+    assert doc.date_display == "1602 to 1622" and len({p.chapter_key for p in doc.passages}) == 178
+    assert len({p.anchor for p in doc.passages}) == len(doc.passages)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[0] == "Book I, Letter I: To the Filles-Dieu at Paris"
+    assert labels[-1] == "Book VI, Letter XXVIII: To a Bernardine Sister, His Cousin"
+    assert not any("FROM MOTHER" in p.content for p in doc.passages)
+    for p in doc.passages:
+        assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
+        assert not any(mark in p.content for mark in ("^", "|", "'''", "*", "†", "‡")), p.anchor

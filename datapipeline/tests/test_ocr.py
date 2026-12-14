@@ -1168,6 +1168,32 @@ def test_two_column_reads_the_head_then_left_then_right_by_row():
         + ["- anew right column line 6 of text"]
 
 
+def test_two_column_notes_leaves_out_the_head_and_each_columns_notes():
+    from ocr.layout import TwoColumnNotes
+
+    # NPNF1-10's page: a head of three parts, two columns, each with its notes at its foot.
+    lines = [Line("326", 145, 222, 200, 279), Line("THE WORKS OF ST. CHRYSOSTOM.", 706, 224, 1700, 264),
+             Line("[Homily LIII.", 1982, 232, 2200, 275)]
+    for k in range(8):
+        lines.append(Line(f"left column line {k} of the running text", 140, 340 + 53 * k, 1200, 390 + 53 * k))
+        lines.append(Line(f"right column line {k} of the running text", 1230, 340 + 53 * k, 2290, 390 + 53 * k))
+    # The paragraph's short last line, nearly as small as a note, with no gap above it.
+    lines.append(Line("whole.", 140, 340 + 53 * 8, 300, 378 + 53 * 8))
+    # The notes, after a gap and in smaller type; a speck among the right column's.
+    lines += [Line("1 Exod. xxii. 1.", 198, 900, 440, 927), Line("2 Luke xix. 8. [The future", 197, 935, 1199, 971),
+              Line("<", 2200, 880, 2210, 897), Line("3 Ecclus. xxxiv. 20.", 1285, 900, 1594, 927)]
+    # A homily's heading across the page and its reference, set off and small, stay.
+    lines += [Line("HOMILY LIII.", 951, 1100, 1500, 1153), Line("Matt. XV.", 997, 1250, 1292, 1289),
+              Line("32.", 1332, 1255, 1391, 1291),
+              Line("But Jesus called His disciples unto Him, and said, I have compassion", 203, 1400, 2290, 1460)]
+    kept = [ln.text for ln in TwoColumnNotes().reading_order(Page(0, 2470, 3749, lines))]
+    assert kept[0] == "left column line 0 of the running text" and "whole." in kept
+    assert not any(t.startswith(("326", "THE WORKS", "[Homily", "1 Exod", "2 Luke", "3 Ecclus", "<"))
+                   for t in kept)
+    assert kept[-4:] == ["HOMILY LIII.", "Matt. XV.", "32.",
+                         "But Jesus called His disciples unto Him, and said, I have compassion"]
+
+
 def test_three_column_reads_each_column_in_turn():
     from ocr.layout import ThreeColumn
 

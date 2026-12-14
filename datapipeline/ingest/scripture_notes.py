@@ -83,10 +83,16 @@ _VULGATE_REFERENCE = re.compile(rf"^\[?{_V_LEAD}{_V_BOOK},?\s{_V_CHAPTER_VERSES}
 _EDITION_BOOKS = {
     "gwynn": "Mat|Hebr|Ez|Jos|Kin|Maccab|Isai|Zach|Am|Psa",
     "fremantle": "Joh|Nu|Philip|Phi|Th|Psa|Chr|Jud|Am|Jerem|Ph|Ecc",
+    # Gibson's NPNF2-11 (Cassian) abbreviates as Fremantle does, and gives a psalm's
+    # Hebrew number after the Vulgate's ("Ps. cxviii. (cxix.) 83"), read with its verses.
+    "gibson": "Joh|Nu|Philip|Phi|Th|Psa|Chr|Jud|Am|Jerem|Ph|Ecc",
 }
+# Editions that print a psalm's second number in parentheses before its verses.
+_DOUBLE_NUMBERS = frozenset({"gibson"})
 
 
-def _edition_reference(books: str) -> re.Pattern:
+def _edition_reference(books: str, double: bool = False,
+                       abbreviated_alone: bool = False) -> re.Pattern:
     # "S. Matt." as well as "St. Matt."; verses parted by full stops ("Eph. ii. 4. 5.") and
     # a following "sq." or "sqq." ("2 Kings xxiii. 29 sq."); and references joined by a
     # full stop, ", and" or a bare space before the next book ("Matt. xvii. 19, and xxi.
@@ -102,16 +108,26 @@ def _edition_reference(books: str) -> re.Pattern:
               r"(?:\s?,?\s?sqq?\.)?")
     # Chapters listed whole ("1 Sam. xxiii, xxiv.").
     # A one-chapter book cited by verse alone ("Philem. 12.", "Jude 5.").
-    chapter = (rf"(?:{_ROMAN}(?:,\s?{_ROMAN})+\.|{_ROMAN}\.(?:\s?{verses})?|\d+:{verses}"
+    second = rf"(?:\s?\({_ROMAN}\.?\))?" if double else ""
+    chapter = (rf"(?:{_ROMAN}(?:,\s?{_ROMAN})+\.|{_ROMAN}\.{second}(?:\s?{verses})?|\d+:{verses}"
                r"|\d+(?:\s?[-–]\s?\d+)?(?=\.?$|\s?[;,:]))")
     one = rf"(?:{later}\s{chapter}|{chapter}|ver\.\s{_VERSES}){tag}"
-    # A book named without a chapter ("1 Esdr.").
-    return re.compile(rf"^\[?{lead}(?:{book}(?=\.?$)|{book}\s{chapter}{tag}"
-                      rf"(?:(?:\s?(?:;|,\s?and|,|:|and|\.)\s?|\s(?=(?:[1-4]\s?)?(?:S\.\s|St\.\s)?[A-Z]))"
-                      rf"{lead}{one})*)")
+    # A book named without a chapter ("1 Esdr.", "Deut."): an abbreviation, not a book's
+    # name written out, which is a translator's gloss ("Chronicles." for Paraleipomena).
+    # (Gwynn's forms, read for NPNF2-09 too; Fremantle's keep a name written out.)
+    short = (r"(?=(?:(?:[1-4]|I{1,3})\s?)?(?:St\.\s|S\.\s)?[A-Z][a-z]{0,5}\.?$)"
+             if abbreviated_alone else "")
+    alone = rf"{short}{book}(?=\.?$)"
+    # "see c. 64" after a reference points to a chapter of the work itself, not Scripture.
+    further = (r"(?:\s?(?:;|,\s?and|,|:|and|\.)\s?|\s(?=(?:[1-4]\s?)?(?:S\.\s|St\.\s)?[A-Z]))"
+               r"(?![Ss]ee\sc\.\s?\d)")
+    return re.compile(rf"^\[?{lead}(?:{alone}|{book}\s{chapter}{tag}"
+                      rf"(?:{further}{lead}{one})*)")
 
 
-_EDITION_REFERENCES = {k: _edition_reference(v) for k, v in _EDITION_BOOKS.items()}
+_EDITION_REFERENCES = {k: _edition_reference(v, double=k in _DOUBLE_NUMBERS,
+                                             abbreviated_alone=k == "gwynn")
+                       for k, v in _EDITION_BOOKS.items()}
 
 
 def scripture_reference(note: str, vulgate: bool | str = False) -> str | None:

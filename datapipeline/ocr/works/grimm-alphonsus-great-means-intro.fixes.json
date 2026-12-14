@@ -1,0 +1,61 @@
+[
+ {
+  "passage": "0001",
+  "find": "40 L[ntroduction.\n\nshould insist",
+  "replace": "should insist",
+  "why": "p. 20: running head and page number ('20 Introduction.') leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "continues": true,
+  "why": "p. 20: 'should insist upon' continues p. 19's sentence ending 'spiritual books' in the main work (no indent in print)."
+ },
+ {
+  "passage": "0001",
+  "find": "avoid- ‘ ing",
+  "replace": "avoiding",
+  "why": "p. 20: line-end hyphen and a speck left 'avoid- ‘ ing'; the word is 'avoiding'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "Ask and ye shall recetve..",
+  "replace": "Ask and ye shall receive.1",
+  "why": "p. 20: italic 'receive' misread 'recetve'; note call misread as a second stop, print 'receive.¹'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "Provi- — dence",
+  "replace": "Providence",
+  "why": "p. 20: line-end hyphen and a stray dash left 'Provi- — dence'; the word is 'Providence'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "DEFINITION OF PRAYER,",
+  "replace": "DEFINITION OF PRAYER.",
+  "why": "p. 21: heading ends with a full stop in print, not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "J beseech",
+  "replace": "I beseech",
+  "why": "p. 21: italic 'I' misread 'J'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "the soul to God.” Petition",
+  "replace": "the soul to God.2 Petition",
+  "why": "p. 21: note call ² misread as a closing quotation mark; print 'God.²'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "as when we Say,",
+  "replace": "as when we say,",
+  "why": "p. 21: OCR capital 'Say'; print 'say'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "shanks-yiving",
+  "replace": "thanksgiving",
+  "why": "p. 21: italic 'thanks-|giving' misread 'shanks-yiving' at the line end; joined as 'thanksgiving', the form the page prints inside a line ('thanksgivings', l. 2 of the paragraph). Checked against the page image."
+ }
+]

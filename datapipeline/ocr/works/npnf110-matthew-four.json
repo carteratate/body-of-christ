@@ -1,0 +1,108 @@
+{
+ "work": "npnf110-matthew-four",
+ "title": "Chrysostom, Homilies on the Gospel of Saint Matthew, LIII, LIV, LVIII and LXXIX, in A Select Library of the Nicene and Post-Nicene Fathers, First Series, vol. X, ed. Philip Schaff (New York: The Christian Literature Company, 1888), pp. 326–338, 358–363, 474–479",
+ "scan": "selectlibraryofn10auguuoft",
+ "djvu_xml": "church-fathers/selectlibraryofn10auguuoft/selectlibraryofn10auguuoft_djvu.xml",
+ "pages": [
+  "326",
+  "479"
+ ],
+ "only_pages": [
+  "326",
+  "327",
+  "328",
+  "329",
+  "330",
+  "331",
+  "332",
+  "333",
+  "334",
+  "335",
+  "336",
+  "337",
+  "338",
+  "358",
+  "359",
+  "360",
+  "361",
+  "362",
+  "363",
+  "474",
+  "475",
+  "476",
+  "477",
+  "478",
+  "479"
+ ],
+ "leaf_pages": {
+  "353": "326",
+  "354": "327",
+  "355": "328",
+  "356": "329",
+  "357": "330",
+  "358": "331",
+  "359": "332",
+  "360": "333",
+  "361": "334",
+  "362": "335",
+  "363": "336",
+  "364": "337",
+  "365": "338",
+  "385": "358",
+  "386": "359",
+  "387": "360",
+  "388": "361",
+  "389": "362",
+  "390": "363",
+  "501": "474",
+  "502": "475",
+  "503": "476",
+  "504": "477",
+  "505": "478",
+  "506": "479"
+ },
+ "layout": "two-column-notes",
+ "baseline": {
+  "path": "church-fathers/npnf110.xml",
+  "start": "^Then ?; when\\? When Peter said",
+  "end": "^Homily LVI\\.",
+  "strip": "\\[R\\.\\s?V\\.[^\\]]*\\]"
+ },
+ "units": "bounded",
+ "unit_bounds": [
+  {
+   "id": "homily-53",
+   "first": "^HOMILY\\s+LIII\\b",
+   "last": "Amen\\.\\W*$",
+   "keep_quotes": true
+  },
+  {
+   "id": "homily-54",
+   "first": "^HOMILY\\s+LIV\\b",
+   "last": "Amen\\.\\W*$",
+   "keep_quotes": true
+  },
+  {
+   "id": "homily-58",
+   "first": "^HOMILY\\s+LVIII\\b",
+   "last": "Holy Spirit, world without end\\. Amen\\.",
+   "keep_quotes": true,
+   "end": "Holy Spirit, world without end\\. Amen\\."
+  },
+  {
+   "id": "homily-79",
+   "first": "^HOMILY\\s+LXXIX\\b",
+   "last": "Amen\\.\\W*$",
+   "keep_quotes": true
+  }
+ ],
+ "check_note": "Four homilies CCEL's transcription of this volume lacks. Left out on purpose: the running heads and page numbers, the footnotes and their calls, and the end of the homily before each (on the same page). Set differently from the print, with no word changed: quotation marks are straight where the print has curly ones. Words in square brackets inside a sentence are the translator's or the editor's and stay as printed.",
+ "model": "claude-sonnet-5-5",
+ "ceiling_usd": 2.0,
+ "sample": {
+  "fraction": 1.0,
+  "minimum": 20,
+  "maximum": 20,
+  "unit": "work"
+ }
+}
