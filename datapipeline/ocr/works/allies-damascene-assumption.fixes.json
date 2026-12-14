@@ -1,0 +1,150 @@
+[
+ {
+  "passage": "0001",
+  "find": "royal * David.",
+  "replace": "royal David.",
+  "why": "p. 147: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "holy, f David",
+  "replace": "holy, David",
+  "why": "p. 147: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "circumscription * to",
+  "replace": "circumscription to",
+  "why": "p. 148: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "holy (6e6(j>povo<!) Anne",
+  "replace": "holy Anne",
+  "why": "p. 156: the Greek word the translator gives in brackets (θεόφρονος), its bracket misread; left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "soul.^ I",
+  "replace": "soul. I",
+  "why": "p. 161: the call mark of a note at the foot of the page (the note is left out). Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "T(f yap deig \\6yq> €v rrj yaffrpi ffov (ncrjvJxravTi avdpuireia 0i5(ris rbv\n\naprov, rrjv eavTTJs airap-^v e/c r&v G&V ayvwv cuyudrwp\n\n) oTrTijj/ji.evr)v TTUJS Kai dpTOTTOiov/j.evr)v inro rov deiov etc. wrestling",
+  "replace": "wrestling",
+  "why": "p. 161: a note at the foot of the page in Greek, read into the text after the page break; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "continues": true,
+  "why": "p. 162: the sentence runs on from the passage before; no new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": " (<j>0opa rrjv a<j)0ap(riav xaP&rai)> and",
+  "replace": " and",
+  "why": "p. 163: the Greek the translator gives in brackets, its brackets misread; left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": ": * Who",
+  "replace": ": 'Who",
+  "why": "p. 165: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "poverty,*",
+  "replace": "poverty,",
+  "why": "p. 172: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "said: * Unless",
+  "replace": "said: 'Unless",
+  "why": "p. 176: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": ": * Wherever",
+  "replace": ": 'Wherever",
+  "why": "p. 177: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "Truth, * there",
+  "replace": "Truth, 'there",
+  "why": "p. 181: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "exclaim, * Thou",
+  "replace": "exclaim, 'Thou",
+  "why": "p. 183: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "' *",
+  "replace": "'",
+  "why": "p. 184: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "* Thou hast fulfilled",
+  "replace": "'Thou hast fulfilled",
+  "why": "p. 184: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "embrace * the",
+  "replace": "embrace the",
+  "why": "p. 185: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "said, * Into",
+  "replace": "said, 'Into",
+  "why": "p. 185: an opening quotation mark read as '*'; checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "hand.*",
+  "replace": "hand.",
+  "why": "p. 186: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Kal 7)v ifteiv idp&ras /ecu daKpva rots xevfj-affiv a/m,i\\<*)fj.€va. body was laid",
+  "replace": "body was laid",
+  "why": "p. 190: a note at the foot of the page in Greek, read into the text after the page break; it is left out (rule E). Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "continues": true,
+  "why": "p. 191: the sentence runs on from p. 190 ('And thus the immaculate body was laid in the tomb'); no new paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "wedded life*?",
+  "replace": "wedded life?",
+  "why": "p. 193: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Why*",
+  "replace": "Why",
+  "why": "p. 196: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "fountain.*",
+  "replace": "fountain.",
+  "why": "p. 197: the call mark of a note at the foot of the page (the note is left out); checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "; * earth",
+  "replace": "; 'earth",
+  "why": "p. 204: an opening quotation mark read as '*'; checked against the page image."
+ }
+]
