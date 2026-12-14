@@ -1,0 +1,68 @@
+# services/api: backend rules
+
+Repo-wide invariants are in the root `CLAUDE.md`. This file covers what bites inside
+`services/api`. The modules named here carry the full contract in their docstrings: read them
+before changing the behaviour.
+
+## Reading schema that may not be applied yet
+
+The API deploys before and after a migration is applied, so a read of a new column or table
+must work without it. Corpus-cleanup objects go through `app/corpus_schema.py`
+(`current()`, `run_with_fallback`); a search without the new object must send the SQL it sent
+before. `CORPUS_READ_SCHEMA=staging` makes an in-process run read the staging schema; the
+server refuses to start with anything but `public`.
+
+## Corpus reads
+
+- Search skips a passage that is not `searchable`, retired, or in a retired document: SQL
+  filters on the columns, Qdrant on the payload's `searchable`, and only once the read
+  collection has that boolean index (`qdrant_client.searchable_indexed`), because strict
+  mode refuses a filter on an unindexed field.
+- The reader answers an excerpt-only document with 403 `reader_restricted`
+  (`app/reader_access.py`), a removed one with 410 and a tombstone, and a moved one with 404
+  and a redirect (`app/corpus_lifecycle.py`). Saved searches, bookmarks and reading progress
+  keep pointing at retired rows and show the tombstone or redirect.
+- An excerpt-only passage's `source_credit` is the rights holder's required line; for the
+  Catechism it is the USCCB notice, verbatim.
+
+## Search pipeline
+
+- **A search without scopes must send master's exact Qdrant filter and SQL**
+  (`tests/test_collection_scope.py`). Scopes exclude the complement of what was selected
+  (`rag/collection_scope.py`), so a document without a genre or issuer is searched under
+  every selection.
+- The work filter (scopes by document ID) is on only for collections in
+  `DOCUMENTS_BY_COLLECTION` (`constants.py`) and the web's `SCOPED_COLLECTIONS`
+  (`apps/web/src/lib/collection-scopes.ts`); another collection turns it on with an entry in
+  both.
+- `GENRES_BY_COLLECTION` is a copy of `datapipeline/registry/genres.py`, kept equal by a test.
+- Production's seat rule, keyword-match mode, RRF `k`, Qdrant oversampling and models are
+  per-pipeline settings on `RetrievalConfig` and `RerankConfig` (`rag/pipelines/`), so an
+  evaluation arm can pin one. Defaults live in `config.py`.
+
+## Evaluation
+
+Compare pipelines with `scripts/run_eval_suite.py` (in-process, writes nothing to the
+database). It retrieves once per query, replays each named pipeline over the same candidates
+(`rag/compare/shared_runner.py`), and has `rag/compare/judge.py` score them. A new model or
+setting to test is one new registry entry pinning it.
+
+**`shared_runner.py` caches candidate pools by retrieval shape.** Every per-pipeline retrieval
+setting (RRF `k`, keyword mode, oversampling and rescore, the HyDE models and sample) must be
+part of that key: leave one out and two arms that differ only in it silently share a pool.
+`hyde_cohere_luna_seats10t80_ftsminmatch_hydesample` is production with its own HyDE draw, the
+noise floor any HyDE change must clear. Record cost against the model actually called.
+
+## Focused search details
+
+What a focused plan changes is derived in `rag/search_plan.py`: one collection, a terminal
+candidate budget of 25, and 4 passages per source instead of 2, where a source is the reader
+chapter for the chapter-keyed collections (`rag/dedup.py`, `source_key`). `rag/steps/dedup.py`
+carries that cap and is imported in `runner.py`'s parenthesized import block.
+
+`SearchPlanError.code` is stable and routes translate it: `no_valid_collections` is 400,
+every other code 422 (the guest route answers 422 for all).
+
+`delivery_outcome` (`complete | underfilled | minimum_floor`) is set only for focused searches
+and persisted in `searches.filters` only when quota is 10. Treat its absence as "not
+applicable", not as a failure.

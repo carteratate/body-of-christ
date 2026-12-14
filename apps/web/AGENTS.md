@@ -1,7 +1,7 @@
 # apps/web — frontend rules
 
-Repo-wide invariants live in `/CLAUDE.md` at the root. Read it. This file covers only
-what bites you inside `apps/web`, and points at the root sections that own each rule.
+Repo-wide invariants live in `/CLAUDE.md` at the root. This file covers what bites you
+inside `apps/web`.
 
 ## Networking
 
@@ -11,7 +11,7 @@ what bites you inside `apps/web`, and points at the root sections that own each 
   relative `/v1/...` paths into the proxy. Do not "fix" it to read an env var.
 - **`NEXT_PUBLIC_API_URL` does not route anything.** It is read only by
   `next.config.ts`, for the CSP `connect-src` header.
-- No database SDK in the frontend, ever. (Root §1, §16)
+- No database SDK in the frontend, ever. (Root §1)
 
 ## The three modules that own behavior
 
@@ -25,7 +25,54 @@ concern, and duplicating it in a component is the usual way this codebase regres
 | Draft quota/collection rules, and genre/issuer (5.1a) and work selections | `src/lib/search-draft.ts` | Re-derive focused eligibility from a raw quota int. |
 | Collection keys, old and new (5.1b) | `src/lib/collections.ts` (`canonicalCollectionKey`, `getCollectionMeta`), `src/lib/collection-scopes.ts` (`canonicalSearchFilters`) | Send an old key (`encyclicals`, `canon-law`, `medieval`) to the API, which ignores it since 5.1b.4 (a search of only old keys is a 400). A key read from the browser's own storage can still be old: translate it first. |
 
-(Root §12, §14, §18)
+`src/lib/collection-scopes.json`, the genres, issuers and works each narrowable collection
+offers, is generated from `datapipeline/registry/works.json` by its test.
+
+## Search runtime (`src/lib/search-experience/`)
+
+`createSearchExperience()` in `runtime.ts` is the one owner of the search and restore
+lifecycle, exposed as `read`, `subscribe` and `send`. Everything external is an injected port
+(wiring in `useSearchPageExperience.ts`). `SearchPage.tsx` renders snapshots and forwards
+commands; draft controls, result filtering and DOM measurement stay in the page, and Next
+routing and React stay outside the runtime.
+
+- `LoadingAnimation` owns visual timing and emits semantic milestones (`filters-ready`,
+  ready-to-reveal, fade-complete). Passages stay buffered until ready-to-reveal. Add no
+  page-side timer.
+- **The signed-in runtime outlives the page.** `AppShell` holds it in
+  `searchExperienceSlot`, so leaving `/search` does not abort a search or its explanations.
+  `SearchPage` reattaches on mount and sends `resume-presentation`. New Search resets it
+  through `AppShell.newSearch`; sign-out and `AppShell` unmount dispose it. The guest runtime
+  lives and dies with the page.
+- **`/search?restore=<id>` names what the page holds** (`routeSearchId` in `view.ts`). The
+  page rewrites it once a live search is saved and drops it while a new one runs, keeping
+  Next's history state (`__NA`) so Next does not sync it: a synced write dispatches a router
+  restore that cancels any navigation in flight. `useSearchParams` therefore misses these
+  writes; compare against `location`, and don't read `?restore=` as "came from History". A
+  `restore` of the search the runtime already holds is a no-op.
+
+## Search stream (`src/lib/search-stream.ts`)
+
+- Only an explicit `no_candidates` outcome means an empty corpus result. An error is not a
+  no-results screen.
+- Explanations (`explanation_delta`) arrive after `done`; that is normal.
+- `onDone`'s `persisted: false` means the results are usable but not saved to history.
+  `deliveryOutcome` is set only for focused searches; `undefined` means "not applicable".
+- Pass an `AbortController.signal` and abort on unmount.
+
+## AppContext
+
+`AppShell` provides it (`useAppContext()`); **every authenticated page must be wrapped in
+`AppShell`**, and `GuestShell` supplies the guest equivalent.
+
+- **`clearPendingSearch(expectedId)` is generation-guarded:** it no-ops when the id does not
+  match the current pending entry, so a stale aborted run cannot clear its replacement's
+  row. Always pass the owning entry's id.
+- `activeSearchId` (History's "Current" marker) is derived (`currentSearchId` in
+  `search-experience/view.ts`), never set by hand.
+- Preference auto-save on toggle, quota or translation change is a debounced
+  `PUT /v1/preferences` in `SearchPage.tsx` and `CollectionToggles.tsx`, not in `AppShell`.
+
 
 ## Shells and routes
 
@@ -36,7 +83,7 @@ it silently renders in the guest shell.**
 
 Authenticated pages live at the bare path; the guest mirror is a sibling under
 `/guest/` or `/search/guest`. They share components via an `isGuest` prop rather than
-forking — update both together. (Root §10, §11, §13)
+forking — update both together.
 
 ## Navigation feedback
 
@@ -57,7 +104,21 @@ namespace (`bg-brand-surface`, `text-brand-muted`, …) and `var(--color-collect
 for collection accents.
 
 **No hardcoded hex in components.** Two themes are selected by `data-theme` on `<html>`
-— any new color must be added to **both** theme blocks. (Root §9)
+— any new color must be added to **both** theme blocks.
+
+`brand-muted` (secondary text) must read at WCAG 4.5:1 on every collection card tint
+(`rgba(<collection>, 0.32)` over `brand-bg`) and on `brand-bg` and `brand-surface` in both
+themes (`src/app/globals.contrast.test.ts` checks it).
+
+The heading font is `font-brand` (Judson, set in capitals): use the class, never an inline
+`fontFamily`. Cinzel was removed and must not come back.
+
+## CSP (`next.config.ts`)
+
+- `script-src` and `default-src` are omitted on purpose: Next.js hydration needs
+  `unsafe-inline` until nonce-based CSP lands. **Never add `unsafe-eval`.**
+- `connect-src` must keep PostHog's US hosts (`us.i.posthog.com`, `us-assets.i.posthog.com`);
+  allowing only the legacy `app.posthog.com` blocks every event.
 
 ## Before you commit
 
@@ -68,9 +129,10 @@ npm run build
 ```
 
 Test the search runtime through its `read`/`subscribe`/`send` interface with scripted
-in-memory adapters. Do not assert on private reducer state.
+in-memory adapters, never private reducer state. Test `src/lib/search-draft.ts`'s transition
+rules directly.
 
 ## Not product surface
 
 `src/app/chat/` only redirects old links to `/search`, and `src/app/onboarding-preview/`
-is a development-only preview that 404s in production. (Root §10)
+is a development-only preview that 404s in production.
