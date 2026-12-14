@@ -30,6 +30,7 @@ import json
 import os
 import re
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -227,10 +228,11 @@ def _close_marks(text: str, quote: str) -> str:
     return "".join(out)
 
 
-def _text(para: str) -> str:
-    """A paragraph as the reader shows it: note calls off, dashes and quotation marks
-    closed up, and a printed row of dots kept as an ellipsis."""
-    text = re.sub(r"[ ]*\.{4,}[ ]*", " … ", strip_calls(para))
+def _text(para: str, calls: Callable[[str], str] | None = None) -> str:
+    """A paragraph as the reader shows it: note calls off (`calls`, by default this
+    adapter's rule), dashes and quotation marks closed up, and a printed row of dots kept as
+    an ellipsis."""
+    text = re.sub(r"[ ]*\.{4,}[ ]*", " … ", (calls or strip_calls)(para))
     # "etc." before a printed row of spaced dots keeps its stop ("etc. . . . Arise").
     text = re.sub(r"\b(etc|&c)\.\s*(?:\.\s*){3,}", r"\1. … ", text)
     # Two single quotation marks the print sets for a double one ("''Listen").
@@ -350,11 +352,16 @@ class _Section:
 
 
 def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
-             trace: list[tuple[_Para, str, str]] | None = None) -> list[_Section]:
+             trace: list[tuple[_Para, str, str]] | None = None,
+             paras: list[_Para] | None = None,
+             calls: Callable[[str], str] | None = None) -> list[_Section]:
     """The volume's sections in order. `trace`, where given, gets each paragraph as the
-    build sets it: (the paragraph read, its text, its role: text, heading or dropped)."""
+    build sets it: (the paragraph read, its text, its role: text, heading or dropped).
+    `paras`, where given, are the paragraphs read from `data` with some left out (the
+    Preuss volumes' "Readings" lists, `preuss_scans`); `calls`, a rule taking note calls
+    off in place of this adapter's (`_text`)."""
     outline = outline if outline is not None else load_outline(volume.work)
-    paras = read_paragraphs(data)
+    paras = paras if paras is not None else read_paragraphs(data)
     trace = trace if trace is not None else []
     out: list[_Section] = []
     held: list[tuple[_Para, str, int]] = []   # a group's headings, for its first section
@@ -405,7 +412,7 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
         if not out or held:
             raise ValueError(f"{volume.title}: text outside a section, or a heading out of "
                              f"place: {paras[k].text[:80]!r} (next heading {printed!r})")
-        text = _text(paras[k].text)
+        text = _text(paras[k].text, calls)
         out[-1].add(paras[k], text)
         trace.append((paras[k], text, "text"))
         k += 1
