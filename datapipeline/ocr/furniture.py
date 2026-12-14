@@ -317,6 +317,8 @@ ROW_SLACK = 2
 # An unmarked first row of notes is set in the notes' type: its height at most this
 # times theirs (a line of text in the body's type opens a paragraph instead).
 NOTE_TYPE = 1.25
+# ... or, for a line the layout itself read as a note, this many.
+NOTE_LINE_TYPE = 1.5
 # Where the layout sets notes in smaller type (`small_notes`), a note carried over from
 # the previous page is in it: its first line at most this times the body's height.
 SMALL_NOTE = 0.85
@@ -356,9 +358,10 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
             # notes' type, its words parted at the right column's edge by the gutter
             # (`_across_columns`) or running nearly the page's width (`WIDE_ROW`) where it
             # continues a note or opens with a mark, not an enumerator. Failing that, at
-            # the note line itself, if it opens with a marker, follows a gap (a note carried
-            # over can fill half the page) or is one column wide (`ONE_COLUMN`). A speck in
-            # the gap does not close it, and goes with the notes (`_above`).
+            # the note line itself, if it opens with a marker or follows a gap (a note
+            # carried over can fill half the page), or at the top of the run of one-column
+            # lines in the notes' type it ends (`ONE_COLUMN`). A speck in the gap does not
+            # close it, and goes with the notes (`_above`).
             if any(abs(line.top - t) <= ROW_SLACK for t in note_tops):
                 notes = [ln for ln in lines if any(abs(ln.top - t) <= ROW_SLACK for t in note_tops)]
                 note_type = statistics.median(ln.bottom - ln.top for ln in notes)
@@ -394,9 +397,46 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
                 for r in dict.fromkeys(rows):
                     if first_row(r):
                         return lines[:_above(lines, r) + 1], lines[_above(lines, r) + 1:]
-                if (line.top - lines[k].bottom > NOTE_GAP * height or _marked(line, note_start)
-                        or line.x1 - line.x0 < ONE_COLUMN * page.width):
+                if line.top - lines[k].bottom > NOTE_GAP * height or _marked(line, note_start):
                     return lines[:k + 1], lines[k + 1:]
+
+                def column(ln: Line) -> bool:
+                    # A line the layout read as a note may be a little taller (Greek, a
+                    # garbled call); a line of the text in the body's type is not.
+                    loose = any(abs(ln.top - t) <= ROW_SLACK for t in note_tops)
+                    return (ln.x1 - ln.x0 < ONE_COLUMN * page.width
+                            and ln.bottom - ln.top
+                            <= (NOTE_LINE_TYPE if loose else NOTE_TYPE) * note_type)
+
+                if column(line):
+                    # A note carried over can fill a whole column, its head above the
+                    # notes' region: the notes open at the top of its run of one-column
+                    # lines in the notes' type (or at a numbered first row just above),
+                    # unless it ends a list of readings: its lines, however tall the OCR
+                    # read them, run on with no gap from the list's opener (or from a
+                    # paragraph of the list above, across the page).
+                    m = k + 1
+                    while m > 1 and column(lines[m - 1]):
+                        m -= 1
+                    if (_numbered(lines[m - 1], note_start)
+                            and lines[m - 1].bottom - lines[m - 1].top <= NOTE_TYPE * note_type):
+                        m -= 1
+                    head = m
+                    while head > 0:
+                        space = lines[head].top - lines[head - 1].bottom
+                        wide = lines[head].x1 - lines[head].x0 > ONE_COLUMN * page.width
+                        if space > (2 if wide else 1) * NOTE_GAP * height:
+                            break
+                        head -= 1
+                    # One such line straight under a line across the page, and running past
+                    # that line's middle (no left column does), is that paragraph's last
+                    # line (a list of readings run over from the page before).
+                    above = lines[m - 1]
+                    last = (i == m and above.x1 - above.x0 > ONE_COLUMN * page.width
+                            and lines[m].top - above.bottom <= NOTE_GAP * height
+                            and lines[m].x1 > (above.x0 + above.x1) / 2)
+                    if not last and not any(_READINGS.match(ln.text) for ln in lines[head:i + 1]):
+                        return lines[:m], lines[m:]
             continue
         gap = line.top - prev.bottom
         block, body = lines[i:], lines[:i]
