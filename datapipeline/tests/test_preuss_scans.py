@@ -42,6 +42,12 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("thes. 6 and 7, Romae", "thes. 6 and 7, Romae"),
     ("Edinburgh, 5 vols.", "Edinburgh, 5 vols."),
     ("attended by 380 bishops", "attended by 380 bishops"),
+    ("occurs 150 times in Genesis", "occurs 150 times in Genesis"),
+    ("as, e. g., 2 × 2 = 4", "as, e. g., 2 × 2 = 4"),
+    ("The figure 1 is consequently", "The figure 1 is consequently"),
+    ("I am Who am.”1 And", "I am Who am.” And"),             # curly quotes
+    ("died!” 12 The assembled", "died!” The assembled"),
+    ("(A. D. 675.11) and A. D. 380,29 then", "(A. D. 675.) and A. D. 380, then"),
     ("(+ after 394). In", "(+ after 394). In"),
     ("textum 1 Ioa. V, 7", "textum 1 Ioa. V, 7"),
 ])

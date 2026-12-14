@@ -89,22 +89,25 @@ def kept_paragraphs(data: dict) -> list[_Para]:
 
 # --- Note calls ----------------------------------------------------------------------
 # Pohle numbers his notes by chapter, up to three figures, and Preuss's added notes take a
-# letter ("33a"). A call is set close after a word or its punctuation ("world.33a").
-_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])(?<!\d[,.])\d{1,3}[a-d]?(?=[\s.,;:!?'’\")\]—]|$)")
+# letter ("33a"). A call is set close after a word or its punctuation ("world.33a",
+# "am.”1"), or after a year's or a verse's figure and its stop ("A. D. 675.11"), but not
+# inside a number ("2,500").
+_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’”\")\]])(?!(?<=\d,)\d{3}(?!\d))(?<!\d\.\d)"
+                   r"\d{1,3}[a-d]?(?=[\s.,;:!?'’”\")\]—]|$)")
 # ... or, as the OCR read it, set off by a space ("Nyssa 12a repeats"), before a space, a
 # dash or a bracket. A figure in a reference stays (`_keeps`); each volume's test pins every
 # spaced figure this weighs, both those it takes off and those it keeps.
-_SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]]) \d{1,3}[a-d]?(?=[ —)]|$)")
+_SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’”\")\]]) \d{1,3}[a-d]?(?=[ —)]|$)")
 # Pohle cites Scripture by Roman chapter and figure verse ("Rom. I, 18 sqq.", "1 Cor. II,
 # 7"), and the councils and the schoolmen by their own markers ("prop. 23", "qu. 2").
 _NUMBERED_BOOK = re.compile(
     r" (?:Cor|Tim|Thess|Kings|Pet|Mach|John|Ioa|Io|Par|Paral|Esdr|Sam|Chron|Reg)\b")
-_AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|[-–=]\s?\d)")
+_AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|[-–=×]\s?\d|times\b)")
 _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
 # Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600".
 _BEFORE = frozenset(
-    "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent.,".split())
+    "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent., figure number".split())
 # A note's number never reaches this; a figure past it is a year, a page or a count.
 _LARGEST_CALL = 299
 
