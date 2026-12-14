@@ -58,6 +58,12 @@ class Volume:
     year: int            # the year of the English edition the scan prints
     series: str          # "Dogmatic Theology, vol. I"
     genre: str = "treatise"
+    first_published: int | None = None   # the document's date when the scanned edition is a
+    #                                      later one (Carter, 14 Dec 2026); else `year`
+
+    @property
+    def date(self) -> int:
+        return self.first_published or self.year
 
     @property
     def source(self) -> str:
@@ -74,7 +80,12 @@ GOD = Volume("preuss-pohle-1-god", "V01GodHisKnowability", "god-knowability-esse
 TRINITY = Volume("preuss-pohle-2-trinity", "divinetrinitydog00pohluoft", "divine-trinity",
                  "The Divine Trinity", POHLE, 1912, "Dogmatic Theology, vol. II")
 
-VOLUMES = (GOD, TRINITY)
+AUTHOR = Volume("preuss-pohle-3-author-of-nature", "GodTheAuthorOfNature",
+                "god-author-nature-supernatural", "God the Author of Nature and the Supernatural",
+                POHLE, 1916, "Dogmatic Theology, vol. III",
+                first_published=1912)
+
+VOLUMES = (GOD, TRINITY, AUTHOR)
 
 # A "Readings" list opens with its word, the general list of a chapter with "General".
 _READINGS = re.compile(r"^(?:GENERAL |SPECIAL )?READINGS?\s*[:.;]?\s*[—-]", re.IGNORECASE)
@@ -108,9 +119,11 @@ _NUMBERED_BOOK = re.compile(
 _AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|[-–=×]\s?\d|times\b)")
 _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
-# Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600".
+# Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600",
+# and a council's "Canon 3".
 _BEFORE = frozenset(
-    "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent., figure number".split())
+    "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent., figure number "
+    "Canon".split())
 # A note's number never reaches this; a figure past it is a year, a page or a count.
 _LARGEST_CALL = 299
 
@@ -278,7 +291,7 @@ def build_document(volume: Volume, data: dict | None = None,
                 metadata=with_headings({"pages": section.pages}, marks))
             passages.append(label_passage(passage, data["metadata"]["scan_id"]))
     return Document(
-        id=did, collection=SOURCE, title=volume.title, author=volume.author, year=volume.year,
+        id=did, collection=SOURCE, title=volume.title, author=volume.author, year=volume.date,
         metadata={"source": volume.source, "source_key": source_key(volume),
                   # The scan lies in `sources/theologians/`, beside this source key's folder.
                   "source_file": f"../theologians/{volume.scan}/",
