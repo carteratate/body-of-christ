@@ -41,6 +41,9 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("When (about 360) Macedonius", "When (about 360) Macedonius"),
     ("thes. 6 and 7, Romae", "thes. 6 and 7, Romae"),
     ("Edinburgh, 5 vols.", "Edinburgh, 5 vols."),
+    ("attended by 380 bishops", "attended by 380 bishops"),
+    ("(+ after 394). In", "(+ after 394). In"),
+    ("textum 1 Ioa. V, 7", "textum 1 Ioa. V, 7"),
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept

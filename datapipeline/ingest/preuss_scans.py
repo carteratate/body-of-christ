@@ -98,19 +98,25 @@ _SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]]) \d{1,3}[a-d]?(?=[ —)]
 # Pohle cites Scripture by Roman chapter and figure verse ("Rom. I, 18 sqq.", "1 Cor. II,
 # 7"), and the councils and the schoolmen by their own markers ("prop. 23", "qu. 2").
 _NUMBERED_BOOK = re.compile(
-    r" (?:Cor|Tim|Thess|Kings|Pet|Mach|John|Par|Paral|Esdr|Sam|Chron|Reg)\b")
-_AFTER = re.compile(r" (?:sqq?\b|f\.|ff\.|vols?\b|and \d|or \d|[-–]\d)")
+    r" (?:Cor|Tim|Thess|Kings|Pet|Mach|John|Ioa|Io|Par|Paral|Esdr|Sam|Chron|Reg)\b")
+_AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|[-–=]\s?\d)")
 _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
 # Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600".
-_BEFORE = frozenset("A.D. about born circa c. ca. + † verse year died".split())
+_BEFORE = frozenset(
+    "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent.,".split())
+# A note's number never reaches this; a figure past it is a year, a page or a count.
+_LARGEST_CALL = 299
 
 
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: a verse after a
     chapter's numeral and comma ("XIII, 1"), one before "sq." or "sqq.", a book's number
     ("1 Cor."), or a figure after a book, a reference's marker or another figure."""
-    end = re.match(r" \d{1,3}[a-d]?", text[at:]).end() + at
+    figure = re.match(r" (\d{1,3})[a-d]?", text[at:])
+    if int(figure.group(1)) > _LARGEST_CALL:
+        return True
+    end = figure.end() + at
     after = text[end:]
     if _NUMBERED_BOOK.match(after) or _AFTER.match(after):
         return True
