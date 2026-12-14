@@ -165,7 +165,7 @@ supabase/migrations/ SQL migrations only (0001–0034 committed). Additive, RLS
 datapipeline/        Standalone corpus publication tools (run locally/CI, not deployed)
   ingest/            Per-collection source adapters
   publication.py     Canonical collection-publication runner
-  run_collection.py  Dry-run build and checks (writes nothing)
+  run_collection.py  Dry-run build and checks (writes to neither store)
   publish.py         Publication: stage, report, apply, rollback
   scripts/           Narrow repair tools (dry-run by default)
   stages/            SQLite-cached V5 experiment, separate from the above
