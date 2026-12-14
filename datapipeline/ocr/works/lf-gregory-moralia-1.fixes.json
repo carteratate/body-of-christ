@@ -1924,5 +1924,53 @@
   "find": "bore for long in her inner parts",
   "replace": "bore for long in her inmost parts",
   "why": "p. 620 prints 'which she bore for long in her inmost parts'; the transcription had 'inner'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "the person smitten",
+  "replace": "the person is smitten",
+  "why": "p. 24: the print has \"the person is smitten\" (Sol review round 2; read on a crop of the page image)"
+ },
+ {
+  "passage": "0160",
+  "find": "His servants there from",
+  "replace": "His servants therefrom",
+  "why": "p. 134: one word in the print (Sol review round 2; read on a crop of the page image)"
+ },
+ {
+  "passage": "0359",
+  "find": "they forth with cool",
+  "replace": "they forthwith cool",
+  "why": "p. 306: one word in the print (Sol review round 2; read on a crop of the page image)"
+ },
+ {
+  "passage": "0362",
+  "find": "in such away",
+  "replace": "in such a way",
+  "why": "p. 309: two words in the print (Sol review round 2; read on a crop of the page image)"
+ },
+ {
+  "passage": "0426",
+  "find": "the bold of the chaff",
+  "replace": "the hold of the chaff",
+  "why": "p. 362: the print has \"hold\" (Sol review rounds 1 and 2; read on a crop of the page image)"
+ },
+ {
+  "passage": "0498",
+  "find": "we do anything in this world",
+  "replace": "we do any thing in this world",
+  "why": "p. 427: two words in the print, set close (\"any thingin\") (Sol review round 2; read on a crop of the page image)"
+ },
+ {
+  "passage": "0525",
+  "find": "were afore time strong",
+  "replace": "were aforetime strong",
+  "why": "p. 450: one word in the print (Sol review round 2; read on a crop of the page image)"
+ },
+ {
+  "passage": "0527",
+  "find": "V er. 17.",
+  "replace": "Ver. 17.",
+  "why": "p. 453: \"Ver.\" (Sol review round 2; read on a crop of the page image)"
  }
 ]

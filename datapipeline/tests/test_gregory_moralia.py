@@ -102,3 +102,11 @@ def test_a_printed_rule_is_no_paragraph():
     paras.insert(3, "______________________________________")
     out = gm.sections(_text(*paras))
     assert out[0][2] == ["To the Most Devout Brother.", "1. The epistle's first section."]
+
+
+def test_a_passage_carries_the_pages_of_its_own_paragraphs():
+    pieces = [(0, "a\n\nb"), (2, "c (part)"), (2, "c (rest)"), (3, "d")]
+    assert [gm._last_paragraph(pieces, n, 4) for n in range(1, 5)] == [1, 2, 2, 3]
+    out = gm.sections(_text(*_volume()))
+    assert out[0][3] == ["2", "3"]          # one page per paragraph, not per section
+    assert len(out[2][3]) == len(out[2][2])

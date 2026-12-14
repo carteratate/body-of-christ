@@ -75,7 +75,8 @@ def source_key() -> str:
 
 
 def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], list[str]]]:
-    """(key, label, paragraphs, pages) of the Epistle, the Preface and each book."""
+    """(key, label, paragraphs, pages) of the Epistle, the Preface and each book; `pages`
+    holds the page each paragraph opens on, one per paragraph."""
     out: list[tuple[str, str, list[str], list[str]]] = []
     skip_summary = False
     prefaced: set[str] = set()      # books that open with a preface of their own (IV)
@@ -105,8 +106,7 @@ def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], li
             prefaced.add(out[-1][0])
             continue
         out[-1][2].append(text)
-        if para.page not in out[-1][3]:
-            out[-1][3].append(para.page)
+        out[-1][3].append(para.page)
     books = tuple(int(k.split("-")[1]) for k, *_ in out if k.startswith("book-"))
     if books != BOOKS[work]:
         raise ValueError(f"{work}: books {books}, not {BOOKS[work]}")
@@ -115,6 +115,14 @@ def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], li
                 and not _FIRST_SECTION.match(paras[0])):
             raise ValueError(f"{work}: {label} opens {paras[0][:40]!r}, not its section 1")
     return out
+
+
+def _last_paragraph(pieces: list[tuple[int, str]], n: int, count: int) -> int:
+    """The last paragraph piece `n` (from 1) holds: the one before the next piece's first,
+    or its own first where the next piece goes on inside it. Its pages are the pages its
+    paragraphs open on."""
+    following = pieces[n][0] if n < len(pieces) else count
+    return following - 1 if following > pieces[n - 1][0] else pieces[n - 1][0]
 
 
 def build_document() -> Document:
@@ -127,6 +135,7 @@ def build_document() -> Document:
             pieces = _pieces(paras, ())
             seen: dict[int, int] = {}
             for n, (first, body) in enumerate(pieces, 1):
+                last = _last_paragraph(pieces, n, len(paras))
                 seen[first] = seen.get(first, 0) + 1
                 anchor = chapter_key if n == 1 else (
                     f"{chapter_key}{PIECE_MARK}p{first + 1}"
@@ -136,7 +145,8 @@ def build_document() -> Document:
                     content=content,
                     reference=piece_reference(f"{TITLE}, {label}", None, None, n, len(pieces)),
                     anchor=anchor, chapter_key=chapter_key, chapter_label=label,
-                    position=len(passages), unit_label=None, metadata={"pages": pages})
+                    position=len(passages), unit_label=None,
+                    metadata={"pages": list(dict.fromkeys(pages[first:last + 1]))})
                 passages.append(label_passage(passage, data["metadata"]["scan_id"]))
     return Document(
         id=did, collection=SOURCE, title=TITLE, author=AUTHOR, year=YEAR,
