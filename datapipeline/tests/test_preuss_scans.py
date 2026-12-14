@@ -37,6 +37,10 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("face to face.24c Now", "face to face. Now"),        # Preuss's lettered call
     ("Gregory of Nyssa 12a already", "Gregory of Nyssa already"),
     ("everything.\" 158 And", "everything.\" And"),          # three figures
+    ("Novatian (A.D. 250), who", "Novatian (A.D. 250), who"),  # dates and counts
+    ("When (about 360) Macedonius", "When (about 360) Macedonius"),
+    ("thes. 6 and 7, Romae", "thes. 6 and 7, Romae"),
+    ("Edinburgh, 5 vols.", "Edinburgh, 5 vols."),
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept

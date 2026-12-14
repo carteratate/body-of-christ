@@ -99,8 +99,11 @@ _SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]]) \d{1,3}[a-d]?(?=[ —)]
 # 7"), and the councils and the schoolmen by their own markers ("prop. 23", "qu. 2").
 _NUMBERED_BOOK = re.compile(
     r" (?:Cor|Tim|Thess|Kings|Pet|Mach|John|Par|Paral|Esdr|Sam|Chron|Reg)\b")
-_AFTER = re.compile(r" (?:sqq?\b|f\.|ff\.)")
-_PREUSS_MARKERS = _MARKERS | frozenset("prop qu disp sess can tr ed th vol cfr".split())
+_AFTER = re.compile(r" (?:sqq?\b|f\.|ff\.|vols?\b|and \d|or \d|[-–]\d)")
+_PREUSS_MARKERS = _MARKERS | frozenset(
+    "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
+# Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600".
+_BEFORE = frozenset("A.D. about born circa c. ca. + † verse year died".split())
 
 
 def _keeps(text: str, at: int) -> bool:
@@ -113,8 +116,10 @@ def _keeps(text: str, at: int) -> bool:
         return True
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
-    if re.fullmatch(r"\d+,", word):
+    if re.fullmatch(r"\d+,", word) or word in _BEFORE:
         return True
+    if word in ("and", "or", "to") and len(before) > 1 and re.fullmatch(r"\d+", before[-2]):
+        return True       # "thes. 6 and 7"
     if word.endswith(",") and (bare := word[:-1]) and _CHAPTER.match(bare):
         return True       # "XIII, 1", "(I, 20)": a chapter's numeral, I included
     if word.endswith(".") and (bare := word[:-1]):
