@@ -216,6 +216,12 @@
   "why": "p. 7: OCR garbled 'worship', dropped the line 'Trinity in Unity,” we may consider the Blessed' and split the paragraph; 'Umitate' for 'Unitate'. Checked against the page image."
  },
  {
+  "passage": "0006",
+  "find": "\n\nThe teaching of the Fathers can be studied",
+  "replace": " The teaching of the Fathers can be studied",
+  "why": "Joined because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
+ },
+ {
   "passage": "0007",
   "find": "THE HOLY TRINITY IN UNITY,\n\nOR THE THREEFOLD PER-SONALITY OF GOD*",
   "replace": "THE HOLY TRINITY IN UNITY, OR THE THREEFOLD PERSONALITY OF GOD1",
@@ -238,6 +244,11 @@
   "find": "PROVED FROM\n\nSACRED SCRIPTURE",
   "replace": "PROVED FROM SACRED SCRIPTURE",
   "why": "p. 10: the chapter title is one heading over two lines. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "continues": true,
+  "why": "p. 9: 'In addition to the various manuals ...' carries on the Readings list ending 0006, because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
  },
  {
   "passage": "0008",
@@ -5500,6 +5511,18 @@
   "why": "p. 95: foot-notes 144-150 and scan noise run in after the Readings removed. Checked against the page image."
  },
  {
+  "passage": "0086",
+  "find": "\n\n$ Mundi per Iesum",
+  "replace": " $ Mundi per Iesum",
+  "why": "Joined because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
+ },
+ {
+  "passage": "0086",
+  "find": "\n\n, Romae 1893; G. B. Tepe",
+  "replace": " , Romae 1893; G. B. Tepe",
+  "why": "Joined because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
+ },
+ {
   "passage": "0087",
   "continues": true,
   "why": "p. 96: 'und Christus, Paderborn 1905' continues 0086's Readings paragraph (no indent in print)."
@@ -5551,6 +5574,12 @@
   "find": "Third Person i the Godhead. | | A. The Personality of the Holy Ghost",
   "replace": "Third Person in the Godhead.\n\nA. The Personality of the Holy Ghost",
   "why": "p. 96/97: line-end letter lost; stray marks; the p. 97 heading is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "\n\nan nenenaget",
+  "replace": " an nenenaget",
+  "why": "Joined because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
  },
  {
   "passage": "0088",
@@ -7305,6 +7334,12 @@
   "why": "pp. 114-115: OCR 'suc- _ cessive' for 'successive' (misread, junk, leaked note or broken word/paragraph fixed to the print). Checked against the page image."
  },
  {
+  "passage": "0103",
+  "find": "_ Reapincs: —",
+  "replace": "READINGS: —",
+  "why": "p. 114: the Readings list's opening word, garbled by the OCR; the list is left out of the build (Carter, 9 Dec 2026)."
+ },
+ {
   "passage": "0104",
   "find": "THE Heresy oF MoNARCHIANISM.—This",
   "replace": "The Heresy of Monarchianism.—This",
@@ -8756,6 +8791,12 @@
   "why": "p. 132: heading title 'THE POSITIVE TRADITION OF THE FIRST FOUR CENTURIES' runs over two lines; joined into one paragraph. Checked against the page image."
  },
  {
+  "passage": "0116",
+  "find": "\n\nOn modern Antitrinitarianism",
+  "replace": " On modern Antitrinitarianism",
+  "why": "Joined because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
+ },
+ {
   "passage": "0117",
   "find": " — partly",
   "replace": " partly",
@@ -8838,6 +8879,12 @@
   "find": "PRAYERS\n\nOF",
   "replace": "PRAYERS OF",
   "why": "p. 133: heading title runs over three lines; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Genera Reapincs: —",
+  "replace": "GENERAL READINGS: —",
+  "why": "p. 132: the general Readings list's opening words, garbled by the OCR; the list is left out of the build (Carter, 9 Dec 2026)."
  },
  {
   "passage": "0118",
@@ -9221,6 +9268,12 @@
   "passage": "0122",
   "continues": true,
   "why": "p. 139: 'self to Christ' continues the sentence of 0121 (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "\n\nOn the acts of the martyrs",
+  "replace": " On the acts of the martyrs",
+  "why": "Joined because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
  },
  {
   "passage": "0123",
@@ -10275,6 +10328,12 @@
   "find": "can be dem-— Ξ\n\n2 Agee ὰ onstrated",
   "replace": "can be demonstrated",
   "why": "p. 162: scan noise removed; 'demonstrated' joined. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "\n\nOn the apologetical aspects",
+  "replace": " On the apologetical aspects",
+  "why": "Joined because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
  },
  {
   "passage": "0140",
@@ -11396,6 +11455,12 @@
   "why": "p. 192: stray dashes at line ends. Checked against the page image."
  },
  {
+  "passage": "0161",
+  "find": "\n\nOf the Scholastics, cfr.",
+  "replace": " Of the Scholastics, cfr.",
+  "why": "Joined because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
+ },
+ {
   "passage": "0162",
   "find": "problems, wiz.: (1)",
   "replace": "problems, viz.: (1)",
@@ -12281,6 +12346,18 @@
   "find": "Reapincs:—",
   "replace": "READINGS: —",
   "why": "the Readings list's opening word, garbled by the OCR; the list is left out of the build (Carter, 9 Dec 2026)."
+ },
+ {
+  "passage": "0184",
+  "find": "\n\nderborn 1888; *Scheeben",
+  "replace": " derborn 1888; *Scheeben",
+  "why": "Joined because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
+ },
+ {
+  "passage": "0184",
+  "find": "\n\n§§ 116-127",
+  "replace": " §§ 116-127",
+  "why": "Joined because these paragraphs are the rest of the Readings list above them (the list's later paragraphs, in its small type up to the next heading); joined to it, they are left out with it (Carter, 9 Dec 2026)."
  },
  {
   "passage": "0186",
