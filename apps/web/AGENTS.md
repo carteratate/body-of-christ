@@ -55,7 +55,8 @@ routing and React stay outside the runtime.
 
 - Only an explicit `no_candidates` outcome means an empty corpus result. An error is not a
   no-results screen.
-- Explanations (`explanation_delta`) arrive after `done`; that is normal.
+- Explanations (`explanation_delta`) arrive after `done` for a signed-in search and before
+  it for a guest one, after `results_ready` (root §5); both are normal.
 - `onDone`'s `persisted: false` means the results are usable but not saved to history.
   `deliveryOutcome` is set only for focused searches; `undefined` means "not applicable".
 - Pass an `AbortController.signal` and abort when the owning runtime is disposed: page

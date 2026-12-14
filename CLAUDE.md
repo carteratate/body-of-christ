@@ -86,10 +86,8 @@ response shapes stable: the web and saved searches depend on them.
 
 SQL migrations ONLY. Schema changes must be additive. RLS on all user-owned tables.
 
-CI enforces it with `scripts/check_migrations.py`, whose docstring gives the exact rules: a
-destructive statement needs a `-- non-additive: <what breaks, who approved it>` line, an
-edit to a migration already on `master` needs `-- migration-edit-approved: <reason>`, and a
-new file may not reuse a number.
+CI enforces it with `scripts/check_migrations.py`; its docstring gives the exact rules,
+including the approval marker lines and the `staging` schema's exemption.
 
 **Migration numbers:** two identity collisions exist, `0026_compare_runs_pricing` /
 `0026_guest_onboarding_continuity` and `0027_reading_progress` /
@@ -199,9 +197,9 @@ collection and never changes focused eligibility.
 ## Active work: corpus cleanup
 
 Phase 5 of the corpus cleanup is under way; the publish thread runs batches one at a time.
-Each live step needs its lock-file PR and Carter's approval when it runs, except what the
-Decision log's standing entry "Publishing: windows, lock PRs and batches" already approves
-(read it before a publish step). Start from the
+Each live step needs its lock-file PR. It also needs Carter's approval when it runs, except
+what the Decision log's standing entry "Publishing: windows, lock PRs and batches" already
+approves (read it before a publish step). Start from the
 "Start here" section of `docs/2026-09-28-corpus-cleanup-plan.md`; its Decision log is
 settled, and work specifications are in `docs/corpus-cleanup/`.
 
