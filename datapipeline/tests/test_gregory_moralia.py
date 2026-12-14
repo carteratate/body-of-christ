@@ -80,6 +80,10 @@ def test_the_work_builds():
     # Lectionary Central's margin items are gone; the one bracket left is the print's own
     # (Book IV, p. 213: "[Now the 'rising of the dawn' ...").
     assert text.count("[") == 1 and "[Now the ‘rising of the dawn’" in text
+    # Each passage carries the pages its own paragraphs open on, not its whole book's.
+    book_1 = [p for p in doc.passages if p.chapter_key.endswith("/book-1")]
+    assert book_1[0].metadata["pages"] == ["32"] and book_1[-1].metadata["pages"] == ["65", "66"]
+    assert max(len(p.metadata["pages"]) for p in doc.passages) <= 3
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{gm.WORK}.json").exists(),
