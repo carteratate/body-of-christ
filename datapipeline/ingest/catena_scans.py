@@ -96,7 +96,7 @@ AUTHORS: dict[str, str] = {**{k: v for k, v in catena.AUTHORS.items()
 # (869-870), is left out with the Catena's other excluded authors (provisional, for Carter).
 PHOTIUS = "Photius"
 # On p. 514, after Ambrose, a paragraph whose margin reads "Greg. Hom. 36." (Gregory's
-# homily on the great supper): Gregory's, and the one after it with him.
+# homily on the great supper): Gregory's.
 _MARGIN_AUTHORS = {("0037", "When the angel saw that she was troubled"): PHOTIUS,
                    ("0693", "Because then the proud refuse to come"): "Gregory the Great"}
 EXCLUDED = catena.EXCLUDED | {PHOTIUS}
@@ -118,7 +118,7 @@ _COMMENTARY = re.compile(r"^COMMENTARY ON THE GOSPEL ACCORDING TO ST\. LUKE\.?$"
 _CHAPTER = re.compile(r"^CHAP\. ([IVXL]+)\.?$")
 
 # Words the printer broke at a real hyphen across two passages, kept hyphenated.
-_HYPHENATED = frozenset({"faint-hearted", "first-born", "mouth-piece"})
+_HYPHENATED = frozenset({"faint-hearted", "first-born", "mouth-piece", "new-born"})
 
 
 @dataclass
@@ -127,6 +127,10 @@ class _Para:
     pages: list[str]
     source: str
     also: list[str] = field(default_factory=list)
+    # Its place among the paragraphs that open in `source` (1, 2, …), after the inner-name
+    # cuts: with `source`, it names the passage's anchor, so an attribution ruling that
+    # regroups paragraphs leaves the other anchors as they are.
+    n: int = 0
 
     def from_passage(self, passage_id: str) -> bool:
         return passage_id == self.source or passage_id in self.also
@@ -163,6 +167,9 @@ def read_paragraphs(data: dict) -> list[_Para]:
             split.append(_Para(part, para.pages, para.source, para.also) if k else para)
             if k == 0:
                 para.text = part
+    counts: dict[str, int] = {}
+    for para in split:
+        counts[para.source] = para.n = counts.get(para.source, 0) + 1
     return split
 
 
@@ -221,7 +228,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
     numbers: list[str] = []
     current: Group | None = None
     last_verse = False
-    chapter = 0
+    chapter = chapter_verse = 0
     for para in read_paragraphs(data):
         text = _close_up(para.text)
         if _PREFACE.match(text) and not out:
@@ -238,6 +245,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             chapter += 1
             out.append(Section(f"chapter-{chapter}", f"Chapter {chapter}"))
             author, lemma, numbers, current, last_verse = None, [], [], None, False
+            chapter_verse = 0
             trace.append((para, para.text, "dropped"))
             continue
         if not out:
@@ -246,10 +254,12 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             if not last_verse:
                 lemma, numbers = [], []
             last_verse = True
-            if numbers and int(m.group(1)) <= int(numbers[-1]):
+            if numbers and int(m.group(1)) <= int(numbers[-1]) or (
+                    int(m.group(1)) < chapter_verse):
                 raise ValueError(f"{TITLE}, chapter {chapter}: verse {m.group(1)} after "
-                                 f"{numbers[-1]}: {text[:60]!r}")
+                                 f"{numbers[-1] if numbers else chapter_verse}: {text[:60]!r}")
             numbers += [m.group(1)] + ([m.group(2)] if m.group(2) else [])
+            chapter_verse = int(numbers[-1])
             lemma.append((para, text))
             trace.append((para, text, "heading"))
             current = None
@@ -308,9 +318,14 @@ def build_document(data: dict | None = None) -> Document:
             cite = ", ".join(x for x in (base, group.verse, group.author) if x)
             seen[cite] = seen.get(cite, 0) + 1
             cite += f" ({seen[cite]})" if seen[cite] > 1 else ""
-            unit = chapter_key if g == 1 else make_anchor(SLUG, section.key, f"q{g}")
+            first = (group.lemma + group.paras)[0][0]
+            unit = (chapter_key if g == 1
+                    else make_anchor(SLUG, section.key, f"{first.source}-{first.n}"))
             for k, content in enumerate(pieces, 1):
-                anchor = unit if k == 1 else f"{unit}{PIECE_MARK}p{k}"
+                # A later piece is named by the first of the group's paragraphs it holds.
+                opening = content.split("\n\n", 1)[0]
+                at = next(i for i, t in enumerate(body, 1) if t.startswith(opening))
+                anchor = unit if k == 1 else f"{unit}{PIECE_MARK}p{at}"
                 marks = [mark(a, b, level=1) for a, b in paragraphs(content)
                          if content[a:b] in heads]
                 passage = Passage(
