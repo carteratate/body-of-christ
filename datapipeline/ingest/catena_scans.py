@@ -149,7 +149,11 @@ JOHN = Work(
     },
     # p. 580, after John 19:16-18, a paragraph with no name in the text or the margin
     # (provisional, for Carter: it reads as Augustine's).
-    margin_authors={("0784", "On Pilate giving sentence, the soldiers"): None},
+    # p. 623, a lemma ("He saith to him again the second time …") that runs on into
+    # commentary with no name, the margin citing Augustine's Tractates ("Tract. cxxii."):
+    # Augustine's (provisional).
+    margin_authors={("0784", "On Pilate giving sentence, the soldiers"): None,
+                    ("0841", "He saith to him again the second time"): "Augustine"},
     hyphenated=frozenset({"vain-glory"}),
     repeats_verses=True,
 )
@@ -354,6 +358,8 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
         # on them: a lemma heading, which moves no verse number.
         if (w.repeats_verses and chapter and (not m or int(m.group(1)) <= chapter_verse)
                 and not label(text, author, w)
+                and not any(para.source == source and text.startswith(start)
+                            for source, start in w.margin_authors)
                 and _repeats(_words(text[m.end():] if m else text), printed)):
             if not last_verse:
                 lemma = []
