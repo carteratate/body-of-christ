@@ -3,26 +3,38 @@
   "reason": "Live writes only for a collection and release listed below, added in a reviewed PR. See docs/2026-09-28-corpus-cleanup-plan.md, D2 and D7.",
   "approved_applies": [
     {
-      "collection": "theologians",
-      "release": "batch-12-2026-12",
+      "collection": "church-fathers",
+      "release": "batch-14-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 12 (Carter, 8 Dec 2026): 5.6c's #623 (Bernard's On Consideration, Lewis 1908) and #626 (Bernard's Concerning Grace and Free Will, Williams 1920) (Theology & Spirituality); these were the PRs in progress when the lock PR started at the 00:30 UTC deadline. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 14 (Carter, 9-10 Dec 2026): #619 (Basil's mislabelled Letters 348, 342 and 347), #620 (Vincent of Lérins and John Cassian, NPNF2-11), #627 (Sulpicius Severus, NPNF2-11), #628 (Aristides and the Scillitan martyrs, ANF IX), #632 (Tertullian, ANF III), #643 (Bede's Ecclesiastical History), #644 (NPNF2-03's Jerome, Gennadius and Anastasius), #652 (Rufinus's works before 401, on Quasten's dates) and #638 (John Damascene in Allies's translation; Carter confirmed 'about 727' and the Isaiah commentary as disputed) (Church Fathers); #648 and #649 (Alphonsus's The Incarnation and The Great Means) and #647 (Montfort's True Devotion; Carter approved its four Latin runs as printed) (Theology & Spirituality). The councils build, which shares changed code, builds identically to batch 13's commit. Merged one at a time and staged together as one release from master. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
       "approved_by": "Carter",
-      "pr": 642
+      "pr": 654
+    },
+    {
+      "collection": "theologians",
+      "release": "batch-14-2026-12",
+      "steps": [
+        "stage",
+        "apply",
+        "rollback"
+      ],
+      "reason": "Batch 14 (Carter, 9-10 Dec 2026): #619 (Basil's mislabelled Letters 348, 342 and 347), #620 (Vincent of Lérins and John Cassian, NPNF2-11), #627 (Sulpicius Severus, NPNF2-11), #628 (Aristides and the Scillitan martyrs, ANF IX), #632 (Tertullian, ANF III), #643 (Bede's Ecclesiastical History), #644 (NPNF2-03's Jerome, Gennadius and Anastasius), #652 (Rufinus's works before 401, on Quasten's dates) and #638 (John Damascene in Allies's translation; Carter confirmed 'about 727' and the Isaiah commentary as disputed) (Church Fathers); #648 and #649 (Alphonsus's The Incarnation and The Great Means) and #647 (Montfort's True Devotion; Carter approved its four Latin runs as printed) (Theology & Spirituality). The councils build, which shares changed code, builds identically to batch 13's commit. Merged one at a time and staged together as one release from master. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "approved_by": "Carter",
+      "pr": 654
     },
     {
       "collection": "all",
-      "release": "batch-12-2026-12",
+      "release": "batch-14-2026-12",
       "steps": [
         "apply"
       ],
-      "reason": "Only to delete the Qdrant collection batch 12's publish replaces, chunks-batch-11-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 11's entries are removed here: its smoke checks passed and chunks-batch-10-2026-12 was deleted on 8 Dec 2026 (#205). Batch 12 (Carter, 8 Dec 2026): 5.6c's #623 (Bernard's On Consideration, Lewis 1908) and #626 (Bernard's Concerning Grace and Free Will, Williams 1920) (Theology & Spirituality); these were the PRs in progress when the lock PR started at the 00:30 UTC deadline. Merged one at a time and staged together as one release from master once all have merged. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Only to delete the Qdrant collection batch 14's publish replaces, chunks-batch-13-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 13's entries are removed here: its smoke checks passed and chunks-batch-12-2026-12 was deleted on 10 Dec 2026 (#205).",
       "approved_by": "Carter",
-      "pr": 642
+      "pr": 654
     }
   ]
 }
