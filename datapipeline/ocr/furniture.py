@@ -265,6 +265,9 @@ def _marked(line: Line, note_start: re.Pattern | None) -> bool:
     return bool(_NOTE_START.match(line.text) or (note_start and note_start.match(line.text)))
 
 
+# Of the page's width: a line narrower than this is one column of notes, never a line of
+# the text, which runs the page's width.
+ONE_COLUMN = 0.5
 # Of the page's width: a note line starting right of this is in the right column.
 RIGHT_COLUMN = 0.4
 # A row read across both columns of notes has a gap at the right column's edge at least
@@ -274,9 +277,13 @@ GUTTER_GAP = 2.5
 # in the right column may open indented, or the column's lines start a little apart).
 GUTTER_SLACK = 0.03
 # Of the page's width: a row read across both columns runs this wide.
-WIDE_ROW = 0.6
-# An enumerator or a dash opening a line of the text ("8)", "*)", "a)", "2.", "—The").
-_ENUMERATOR = re.compile(r"^\W?(?:\w{1,2}|\*)\)|^\d{1,2}\.\s|^[—-]")
+WIDE_ROW = 0.54
+# The opening of a list of readings, set in small type across the page (as the OCR reads
+# it: "READINGS : —", "Reaprnes.—").
+_READINGS = re.compile(r"^\W{0,2}(?:general |special )?re\w{3,7}\s?[:;.]?\s?[—-]", re.IGNORECASE)
+# An enumerator or a dash opening a line of the text ("8)", "*)", "a)", "2.", "—The"; not
+# a note's number the OCR read as a dash, "-'> Mahaffy").
+_ENUMERATOR = re.compile(r"^\W?(?:\w{1,2}|\*)\)|^\d{1,2}\.\s|^[—-]\s?[A-Z][a-z]")
 # A note's number (its 1 often read "i" or "l") and the capital or quotation mark that
 # opens it.
 _NUMBERED = re.compile(r"^(?:\d{1,3}|[il]\d?)\s?[A-Z“\"‘']")
@@ -348,25 +355,47 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
             # both columns, a little tall), or that the OCR read across both columns, in the
             # notes' type, its words parted at the right column's edge by the gutter
             # (`_across_columns`) or running nearly the page's width (`WIDE_ROW`) where it
-            # continues a note or opens with a mark, not an enumerator. Failing that, at the note line itself, if it opens with a marker or follows a
-            # gap (a note carried over can fill half the page). A speck in the gap does not
-            # close it, and goes with the notes (`_above`).
+            # continues a note or opens with a mark, not an enumerator. Failing that, at
+            # the note line itself, if it opens with a marker, follows a gap (a note carried
+            # over can fill half the page) or is one column wide (`ONE_COLUMN`). A speck in
+            # the gap does not close it, and goes with the notes (`_above`).
             if any(abs(line.top - t) <= ROW_SLACK for t in note_tops):
-                k = _above(lines, i)
-                j = _above(lines, k)
                 notes = [ln for ln in lines if any(abs(ln.top - t) <= ROW_SLACK for t in note_tops)]
                 note_type = statistics.median(ln.bottom - ln.top for ln in notes)
                 right = [ln.x0 for ln in notes if ln.x0 > RIGHT_COLUMN * page.width] or [page.width]
-                if (k > 0 and lines[k].top >= floor and not _HEADING.match(lines[k].text)
-                        and (_numbered(lines[k], note_start)
-                             or (lines[k].bottom - lines[k].top <= NOTE_TYPE * note_type
-                                 and (_across_columns(lines[k], min(right), page.width)
-                                      or (lines[k].x1 - lines[k].x0 > WIDE_ROW * page.width
-                                          and (after_note or _marked(lines[k], note_start))
-                                          and not _ENUMERATOR.match(lines[k].text)))))
-                        and lines[k].top - lines[j].bottom > NOTE_GAP * height):
-                    return lines[:j + 1], lines[j + 1:]
-                if line.top - lines[k].bottom > NOTE_GAP * height or _marked(line, note_start):
+
+                def first_row(r: int) -> bool:
+                    row = lines[r]
+                    return (r > 0 and row.top >= floor and not _HEADING.match(row.text)
+                            and (_numbered(row, note_start)
+                                 or (row.bottom - row.top <= NOTE_TYPE * note_type
+                                     and (_across_columns(row, min(right), page.width)
+                                          or (row.x1 - row.x0 > WIDE_ROW * page.width
+                                              and not _ENUMERATOR.match(row.text)))))
+                            and row.top - lines[_above(lines, r)].bottom > NOTE_GAP * height)
+
+                k = _above(lines, i)
+                # Rows of notes the OCR read across both columns may run to several lines,
+                # each in the notes' type and close under the one before: the first of them
+                # opens the notes.
+                top = k
+                while (top > 1 and lines[top - 1].top >= floor
+                       and lines[top - 1].bottom - lines[top - 1].top <= NOTE_TYPE * note_type
+                       and lines[top].top - lines[top - 1].bottom <= NOTE_GAP * height):
+                    top -= 1
+                # A list of readings, in small type across the page, is text: rows in its
+                # block (its paragraphs, above the notes' region too) open nothing.
+                head = top
+                while (head > 0
+                       and lines[head - 1].bottom - lines[head - 1].top <= NOTE_TYPE * note_type
+                       and lines[head].top - lines[head - 1].bottom <= 2 * NOTE_GAP * height):
+                    head -= 1
+                rows = () if any(_READINGS.match(ln.text) for ln in lines[head:k + 1]) else (top, k)
+                for r in dict.fromkeys(rows):
+                    if first_row(r):
+                        return lines[:_above(lines, r) + 1], lines[_above(lines, r) + 1:]
+                if (line.top - lines[k].bottom > NOTE_GAP * height or _marked(line, note_start)
+                        or line.x1 - line.x0 < ONE_COLUMN * page.width):
                     return lines[:k + 1], lines[k + 1:]
             continue
         gap = line.top - prev.bottom
