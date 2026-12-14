@@ -4,10 +4,11 @@ Repo-wide invariants are in the root `CLAUDE.md`. This file covers what bites in
 `services/api`. The modules named here carry the full contract in their docstrings: read them
 before changing the behaviour.
 
-## Reading schema that may not be applied yet
+## Schema that may not be applied yet
 
-The API deploys before and after a migration is applied, so a read of a new column or table
-must work without it. Corpus-cleanup objects go through `app/corpus_schema.py`
+The API deploys before and after a migration is applied, so a read or write of a new column
+or table must keep today's behaviour without it (`routes/preferences.py` retries its `PUT`
+without `result_card_style`, for example). Corpus-cleanup objects go through `app/corpus_schema.py`
 (`current()`, `run_with_fallback`); a search without the new object must send the SQL it sent
 before. `CORPUS_READ_SCHEMA=staging` makes an in-process run read the staging schema; the
 server refuses to start with anything but `public`.
@@ -65,6 +66,13 @@ carries that cap and is imported in `runner.py`'s parenthesized import block.
 `SearchPlanError.code` is stable and routes translate it: `no_valid_collections` is 400,
 every other code 422 (the guest route answers 422 for all).
 
-`delivery_outcome` (`complete | underfilled | minimum_floor`) is set only for focused searches
-and persisted in `searches.filters` only when quota is 10. Treat its absence as "not
-applicable", not as a failure.
+`delivery_outcome` (`complete | underfilled | minimum_floor`) is sent in every `done` event,
+but persisted in `searches.filters` only when quota is 10, so a restored standard search has
+none. Treat its absence as "not applicable", not as a failure.
+
+## Logging
+
+The app configures stdout JSON logging when it is imported (root §7). Production's
+single-process `uvicorn` command is what keeps every line there: with `--workers` or
+`--reload`, uvicorn's supervisor never imports the app and logs to stderr, which Railway
+labels an error.

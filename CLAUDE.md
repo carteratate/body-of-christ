@@ -6,8 +6,8 @@
 > Each deploy target has its own rules: **`apps/web/AGENTS.md`** (frontend runtime, styling,
 > CSP), **`services/api/AGENTS.md`** (search pipeline, focused search, corpus reads) and
 > **`datapipeline/AGENTS.md`** (builds, publishing, corpus data). Claude Code loads one through
-> the folder's `CLAUDE.md` when it opens a file there; other agents do not load them on their
-> own. **Open the area's file before reviewing or changing code in it.**
+> the folder's `CLAUDE.md` only once it reads a file there. **Open each relevant file before
+> reviewing or changing code, or running commands, in that area**, including cross-area work.
 
 This repository (body-of-christ) is a Catholic theology RAG search application. The
 user-facing product name is **TheoCorpus**.
@@ -96,8 +96,8 @@ ledger before renaming any of them. `0035` is reserved for the unmerged studies 
 (branch `draft/studies-schema`) and `0039` is unused; number new migrations after the
 highest on master.
 
-**The API deploys before a migration is applied.** Code that reads a new column or table must
-work without it (see `services/api/AGENTS.md`).
+**The API deploys before a migration is applied.** API reads and writes that use a new
+column or table must keep today's behaviour without it (see `services/api/AGENTS.md`).
 
 **Vectors:** Qdrant owns all vector search. `chunks.content_embedding` and
 `chunks.annotation_embedding` are NULL in every row and unused; leave the columns alone
@@ -124,7 +124,8 @@ held for permission (only English is Carlen's 1981 translation) are retired, not
 path filters out passages that are not `searchable`, retired, or in a retired document.
 
 **Any write that changes chunks' structure** (a migration, a repair, a restore) must call
-`refresh_document_outline` for each document it touches; see `datapipeline/AGENTS.md`.
+`refresh_document_outline` for each document it touches and keep its `document_contents`
+tree current; see `datapipeline/AGENTS.md`.
 
 ---
 
@@ -189,8 +190,10 @@ collection and never changes focused eligibility.
 - A collection in `UNRELEASED_COLLECTIONS` is accepted by the API and labelled wherever a
   stored result names it, but not offered until its documents are published.
 - **To add one:** update `constants.py`, sync `collections.ts`, add a
-  `--color-collection-*` token in `globals.css` (both themes), and add a migration extending
-  the `documents_collection_check` constraint.
+  `--color-collection-*` token in `globals.css` (both themes), register its build in
+  `datapipeline/publication.py` (`SOURCE_ADAPTERS`, which `publish.py` offers), and add a
+  migration extending `documents_collection_check` on `public.documents` and, when it exists,
+  `staging.documents` (as 0049 does).
 
 ---
 

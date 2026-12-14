@@ -12,7 +12,8 @@ the plan's Decision log entry "Publishing: windows, lock PRs and batches" alread
   defects and the embedding overlap stay keyed by source (`collection_keys.source_of`).
 - **A writer that rewrites chunks must keep the reader whole:** call
   `refresh_document_outline` afterwards and write the document's contents tree with its
-  chunks, or `/toc` falls back to the flat chapter list. Row triggers on `chunks` reset the
+  chunks. `/toc` drops a tree whose chapters or anchors no longer exist in reading order, but
+  a stale tree whose targets survive still shows its old labels. Row triggers on `chunks` reset the
   outline, so a skipped refresh only makes the reader slower, unless the write bypasses
   triggers (`session_replication_role = replica`, a restore): then the outline goes stale.
 - **`registry/works.json` feeds the API and the web.** A change to a collection's works can

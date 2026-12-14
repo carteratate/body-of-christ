@@ -23,7 +23,7 @@ concern, and duplicating it in a component is the usual way this codebase regres
 | SSE decoding | `src/lib/search-stream.ts` | Add a second decoder, or parse events in a component. Add a new event field here **once**. |
 | Search + restore lifecycle | `src/lib/search-experience/` | Put AbortControllers, run generations, stream buffers, terminal flags, or animation timers in `SearchPage.tsx`. |
 | Draft quota/collection rules, and genre/issuer (5.1a) and work selections | `src/lib/search-draft.ts` | Re-derive focused eligibility from a raw quota int. |
-| Collection keys, old and new (5.1b) | `src/lib/collections.ts` (`canonicalCollectionKey`, `getCollectionMeta`), `src/lib/collection-scopes.ts` (`canonicalSearchFilters`) | Send an old key (`encyclicals`, `canon-law`, `medieval`) to the API, which ignores it since 5.1b.4 (a search of only old keys is a 400). A key read from the browser's own storage can still be old: translate it first. |
+| Collection keys, old and new (5.1b) | `src/lib/collections.ts` (`canonicalCollectionKey`, `getCollectionMeta`), `src/lib/collection-scopes.ts` (`canonicalSearchFilters`) | Send an old key (`encyclicals`, `canon-law`, `medieval`) to the API, which ignores it since 5.1b.4. A key read from the browser's own storage can still be old: translate it first. |
 
 `src/lib/collection-scopes.json`, the genres, issuers and works each narrowable collection
 offers, is generated from `datapipeline/registry/works.json` by its test.
@@ -58,7 +58,8 @@ routing and React stay outside the runtime.
 - Explanations (`explanation_delta`) arrive after `done` for a signed-in search and before
   it for a guest one, after `results_ready` (root §5); both are normal.
 - `onDone`'s `persisted: false` means the results are usable but not saved to history.
-  `deliveryOutcome` is set only for focused searches; `undefined` means "not applicable".
+  `deliveryOutcome` matters only for focused searches (a restored standard search has none);
+  `undefined` means "not applicable".
 - Pass an `AbortController.signal` and abort when the owning runtime is disposed: page
   unmount for the guest runtime, `AppShell` (sign-out, unmount, New Search) for the signed-in
   one.
@@ -73,8 +74,6 @@ routing and React stay outside the runtime.
   row. Always pass the owning entry's id.
 - `activeSearchId` (History's "Current" marker) is derived (`currentSearchId` in
   `search-experience/view.ts`), never set by hand.
-- Preference auto-save on toggle, quota or translation change is a debounced
-  `PUT /v1/preferences` in `SearchPage.tsx` and `CollectionToggles.tsx`, not in `AppShell`.
 
 
 ## Shells and routes
