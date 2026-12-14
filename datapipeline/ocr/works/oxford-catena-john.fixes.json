@@ -74082,5 +74082,11 @@
   "find": "unto them. Bring",
   "replace": "unto them, Bring",
   "why": "p. 615: OCR 'them.' read as printed 'them,'. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "Chrys The likeness",
+  "replace": "Chrys. The likeness",
+  "why": "p. 194: the stop after the name is missing in print (a typesetting slip); the name opens Chrysostom's quotation, as the margin's 'Chrys.' confirms"
  }
 ]
