@@ -483,6 +483,7 @@ FATHERS_GENRES = {
                                        "npnf204/xi.ii",
                                        "commentaryongosp01cyri-commentary-on-john")},
     _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
+    _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},

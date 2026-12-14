@@ -1,0 +1,1448 @@
+[
+ {
+  "passage": "0002",
+  "find": "I. WHEN I knew",
+  "replace": "1. WHEN I knew",
+  "why": "p. 1 prints section number '1.'; the transcription had 'I.'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "never so fol1ows",
+  "replace": "never so follows",
+  "why": "p. 7 prints 'follows'; the transcription had 'fol1ows' (OCR 'follows'). Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "world..",
+  "replace": "world.",
+  "why": "p. 7 prints 'world.' (a note call follows); the transcription doubled the stop, checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "my youth. And yet",
+  "replace": "my youth? And yet",
+  "why": "p. 8 prints 'youth?', checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "our instruction;",
+  "replace": "our instruction,",
+  "why": "p. 14 prints 'instruction,', checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "we.understand",
+  "replace": "we understand",
+  "why": "p. 15 prints 'we understand' (line break); the transcription had a stray stop, checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "none like him in all the earth",
+  "replace": "none like him in the earth",
+  "why": "p. 20 prints 'none like him in the earth'; the transcription had 'in all the earth'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Has not Thou made",
+  "replace": "Hast not Thou made",
+  "why": "p. 20 prints 'Hast not Thou'; the transcription had 'Has' (OCR 'Hast'). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "urged, them to the harshest upbraiding. One friend too was more cruel",
+  "replace": "urged them to the harshest upbraiding. One friend too, who was more cruel",
+  "why": "p. 21 prints 'urged them' and 'One friend too, who was more cruel'; the transcription had 'urged, them' and dropped ', who'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "citizens within;",
+  "replace": "citizens within.",
+  "why": "p. 22 prints 'within.', checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "the Church, whosoever",
+  "replace": "the Church; whosoever",
+  "why": "p. 26 prints 'Church;', checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "Bride-. groom",
+  "replace": "Bridegroom",
+  "why": "p. 26 prints 'Bride-' at the line end, 'groom' on the next; the transcription had 'Bride-. groom', checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "gainsayer of His troth",
+  "replace": "gainsayer of His truth",
+  "why": "p. 27 prints 'truth'; the transcription had 'troth' (OCR 'truth'). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "holy man I desire",
+  "replace": "holy man; I desire",
+  "why": "p. 27 prints 'man;', checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "contemplation of light objects",
+  "replace": "contemplation of right objects",
+  "why": "p. 28 prints 'right objects'; the transcription had 'light' (OCR 'right'). Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "one,that",
+  "replace": "one that",
+  "why": "p. 33 prints 'one' at the line end, 'that' on the next; no comma, checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "sumptuously every lay,",
+  "replace": "sumptuously every day,",
+  "why": "p. 37 prints 'every / day'; the transcription had 'lay' (OCR 'day'). Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "perfect and upright, In uprightness",
+  "replace": "perfect and upright. In uprightness",
+  "why": "p. 39 prints 'upright. In upright-ness'; the transcription had a comma. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "strictness of Justice",
+  "replace": "strictness of justice",
+  "why": "p. 39 prints 'justice' in lower case; the transcription had 'Justice'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "too,that",
+  "replace": "too that",
+  "why": "p. 40 prints 'hence too that', no comma, checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "the order or rulers",
+  "replace": "the order of rulers",
+  "why": "p. 41 prints 'order of rulers'; the transcription had 'or' (OCR 'of'). Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "manners of 1ife",
+  "replace": "manners of life",
+  "why": "p. 41 prints 'life'; the transcription had '1ife' (OCR 'life'). Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "upon the mind's pack",
+  "replace": "upon the mind's back",
+  "why": "p. 43 prints 'back'; the transcription had 'pack' (OCR 'back'). Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "every labourer is forth",
+  "replace": "every labourer is set forth",
+  "why": "p. 43 prints 'labourer is set forth'; the transcription dropped 'set'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "we in this, way",
+  "replace": "we in this way",
+  "why": "p. 43 prints 'we in / this way'; the transcription had a stray comma. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "the flesh if asses",
+  "replace": "the flesh of asses",
+  "why": "p. 44 prints 'the flesh of asses'; the transcription had 'if' (OCR 'of'). Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "all the men if the East",
+  "replace": "all the men of the East",
+  "why": "p. 46 prints 'the men of the East'; the transcription had 'if' (OCR 'of'). Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "dried up with thirst. Isa. 5, 13] For it belongs",
+  "replace": "dried up with thirst. For it belongs",
+  "why": "p. 47 prints no reference in the text (Is. 5, 13 stands in the margin); the transcription had 'Isa. 5, 13]'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "in that be certainly abides",
+  "replace": "in that he certainly abides",
+  "why": "p. 50 prints 'he certainly abides'; the transcription had 'be'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "they beget much in the mind",
+  "replace": "they beget mirth in the mind",
+  "why": "p. 57 prints 'beget mirth in the mind'; the transcription had 'much' (OCR 'mirth'). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "house:,",
+  "replace": "house,",
+  "why": "p. 59 prints 'house,', checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "they hid it snare",
+  "replace": "they hid a snare",
+  "why": "p. 62 prints 'they hid a snare'; the transcription had 'it' (OCR 'a'). Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "Slay us not for we have",
+  "replace": "Slay us not, for we have",
+  "why": "p. 63 prints 'Slay us not, for we'; the transcription dropped the comma. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "nor intercepts us",
+  "replace": "nor intercept us",
+  "why": "p. 63 prints 'nor intercept us'; the transcription had 'intercepts' (OCR 'intercept'). Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "continued with life in My temptations",
+  "replace": "continued with Me in My temptations",
+  "why": "p. 65 prints 'continued with Me in My temptations'; the transcription had 'life' (OCR 'Me'). Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "to the devil, ill another",
+  "replace": "to the devil, in another",
+  "why": "p. 73 prints 'in another'; the transcription had 'ill' (OCR 'in'). Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "the devil speaks to God, For God's",
+  "replace": "the devil speaks to God. For God's",
+  "why": "p. 76 prints 'speaks to God. For'; the transcription had a comma. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "speaking to God, God speaks",
+  "replace": "speaking to God. God speaks",
+  "why": "p. 76 prints 'speaking to God. God speaks'; the transcription had a comma. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "dare not tempt them, Thus",
+  "replace": "dare not tempt them. Thus",
+  "why": "p. 76 prints 'tempt them. Thus'; the transcription had a comma. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "Whence camnest thou",
+  "replace": "Whence comest thou",
+  "why": "p. 76 prints 'Whence comest thou'; the transcription had 'camnest' (OCR 'comest'). Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "touch all that he hath and he will curse",
+  "replace": "touch all that he hath, and he will curse",
+  "why": "p. 77 prints 'all that he / hath, and he will curse'; the transcription dropped the comma. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "Ver. 8. Have thou considered",
+  "replace": "Ver. 8. Hast thou considered",
+  "why": "p. 77 prints 'Hast thou considered'; the transcription had 'Have' (OCR 'Hast'). Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "God, dea1 with this life",
+  "replace": "God, deal with this life",
+  "why": "p. 79 prints 'deal'; the transcription had 'dea1' (OCR 'deal')."
+ },
+ {
+  "passage": "0092",
+  "find": "he;stood",
+  "replace": "he ‘stood",
+  "why": "p. 82 prints 'he ‘stood' (the quotation closes at 'presence,’'); the transcription had 'he;stood', checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "smitten the comers of the house",
+  "replace": "smitten the corners of the house",
+  "why": "p. 85 prints 'the corners of / the house'; the transcription had 'comers'."
+ },
+ {
+  "passage": "0101",
+  "find": "Naked came lout of my mother's womb",
+  "replace": "Naked came I out of my mother's womb",
+  "why": "p. 89 prints 'Naked came I out of my mother's'; the transcription had 'lout'."
+ },
+ {
+  "passage": "0103",
+  "find": "all that he felt alight with",
+  "replace": "all that he felt aright with",
+  "why": "p. 90 prints 'all that he felt aright'; the transcription had 'alight'."
+ },
+ {
+  "passage": "0105",
+  "find": "ALLEGORICAL INTERPRETATION 34. It is first",
+  "replace": "34. It is first",
+  "why": "p. 91 prints no heading before '34. It is first to be made out' (only the margin cue 'Alleg.'); the site's sense heading was left in, so it is removed as the brief says."
+ },
+ {
+  "passage": "0108",
+  "find": "Gilead;",
+  "replace": "Gilead?",
+  "why": "p. 94 prints 'Gilead?', checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "better,’",
+  "replace": "better.’",
+  "why": "p. 99 prints 'better.’', checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "the flame of envy hath come down",
+  "replace": "the flame of envy has come down",
+  "why": "p. 102 prints 'the flame of envy has come down'; the transcription had 'hath'."
+ },
+ {
+  "passage": "0123",
+  "find": "wilderness.,",
+  "replace": "wilderness,",
+  "why": "p. 104 prints 'wilderness,', checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "righteousness, but all those who acknowledged",
+  "replace": "righteousness, but on those who acknowledged",
+  "why": "p. 107 prints 'but on those who acknowledged the dark-/ness of their sins'; the transcription had 'all'."
+ },
+ {
+  "passage": "0128",
+  "find": "Synagogue, He",
+  "replace": "Synagogue He",
+  "why": "p. 108 prints 'Synagogue' with its note call and no comma before 'He', checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "womb,’ But",
+  "replace": "womb.’ But",
+  "why": "p. 109 prints 'womb.’', checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "wisdom;",
+  "replace": "wisdom,",
+  "why": "p. 113 prints 'wisdom,', checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "tempter;",
+  "replace": "tempter,",
+  "why": "p. 114 prints 'tempter,', checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "a thread of scarlet; and thy speech is comely",
+  "replace": "a thread of scarlet, and thy speech is comely",
+  "why": "p. 123 prints 'thread of / scarlet, and thy speech is comely'; the transcription had a semicolon after 'scarlet'."
+ },
+ {
+  "passage": "0147",
+  "find": "and thus upon healing of evil tidings",
+  "replace": "and thus upon hearing of evil tidings",
+  "why": "p. 125 prints 'and thus upon hearing of evil tidings'; the transcription had 'healing'."
+ },
+ {
+  "passage": "0174",
+  "find": "not rightly, thou has sinned",
+  "replace": "not rightly, thou hast sinned",
+  "why": "p. 145 prints 'thou hast sinned'; the transcription had 'has'."
+ },
+ {
+  "passage": "0176",
+  "find": "between them, forasmuch us both",
+  "replace": "between them, forasmuch as both",
+  "why": "p. 147 prints 'forasmuch as both the Lord'; the transcription had 'us'."
+ },
+ {
+  "passage": "0177",
+  "find": "Thou moved at Me against him?",
+  "replace": "Thou movedst Me against him?",
+  "why": "p. 147 prints 'Thou / movedst Me against him?'; the transcription had 'moved at'."
+ },
+ {
+  "passage": "0185",
+  "find": "for He declared, Likewise I say",
+  "replace": "for He declares, Likewise I say",
+  "why": "p. 154 prints 'for He declares, Likewise I say unto you'; the transcription had 'declared'."
+ },
+ {
+  "passage": "0190",
+  "find": "which he underwent external1y, in these words",
+  "replace": "which he underwent externally, in these words",
+  "why": "p. 157 prints 'which he underwent ex-/ternally'; the transcription had 'external1y'."
+ },
+ {
+  "passage": "0190",
+  "find": "in perils,in the wilderness",
+  "replace": "in perils in the wilderness",
+  "why": "p. 157 prints 'in perils in the wilderness'; the transcription had no space after the comma-like slip ('perils,in'), which the print does not have."
+ },
+ {
+  "passage": "0193",
+  "find": "said above Eliphaz",
+  "replace": "said above, Eliphaz",
+  "why": "p. 160 prints 'above,', checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "Naama, ‘come1iness.’",
+  "replace": "Naama, ‘comeliness.’",
+  "why": "p. 161 prints 'Naama, ‘comeliness.’'; the transcription had 'come1iness' (a digit one for l)."
+ },
+ {
+  "passage": "0194",
+  "find": "Naama in",
+  "replace": "Naama, in",
+  "why": "p. 161 prints 'Naama,', checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "is disc1osed",
+  "replace": "is disclosed",
+  "why": "p. 162 prints 'disclosed'; the transcription had 'disc1osed' (digit one; OCR 'disclosed')."
+ },
+ {
+  "passage": "0211",
+  "find": "Ver. 18. So they",
+  "replace": "Ver. 13. So they",
+  "why": "p. 175 prints 'Ver. 13.'; the transcription had 'Ver. 18.' (OCR 'Z'). Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "the house if mourning",
+  "replace": "the house of mourning",
+  "why": "p. 177 prints 'the house of mourning'; the transcription had 'if' (OCR 'of'). Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "shall be much be required",
+  "replace": "shall be much required",
+  "why": "p. 180 prints 'of him shall be much required'; the transcription doubled 'be'. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "who ‘bring tidings",
+  "replace": "who ‘brings tidings",
+  "why": "p. 182 prints 'who ‘brings tidings'; the transcription had 'bring' (OCR 'brings'). Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "his day, And Job",
+  "replace": "his day. And Job",
+  "why": "p. 183 prints 'day.', checked against the page image."
+ },
+ {
+  "passage": "0217",
+  "find": "it is acded,",
+  "replace": "it is added,",
+  "why": "p. 184 prints 'added'; the transcription had 'acded' (OCR 'added')."
+ },
+ {
+  "passage": "0222",
+  "find": "perish wherein he was born",
+  "replace": "perish wherein I was born",
+  "why": "p. 188 prints 'Let the day perish wherein I was born'; the transcription had 'he' (OCR 'n herein I'). Checked against the page image."
+ },
+ {
+  "passage": "0230",
+  "find": "perverse ways;",
+  "replace": "perverse ways,",
+  "why": "p. 193 prints 'ways,', checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "perverse 11.ation",
+  "replace": "perverse nation",
+  "why": "p. 195 prints 'perverse nation'; the transcription had '11.ation' (OCR 'nation'). Checked against the page image."
+ },
+ {
+  "passage": "0252",
+  "find": "Let that light be solitary",
+  "replace": "Let that night be solitary",
+  "why": "p. 209 prints 'Let that night be solitary'; the transcription had 'light' (OCR 'night'). Checked against the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "an undisturbed light,",
+  "replace": "an undisturbed right,",
+  "why": "p. 210 prints 'with an undisturbed right'; the transcription had 'light' (OCR 'right'). Checked against the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "in fear; and",
+  "replace": "in fear, and",
+  "why": "p. 210 prints 'fear,', checked against the page image."
+ },
+ {
+  "passage": "0258",
+  "find": "under the curse. But the rising of the dawn, is",
+  "replace": "under the curse. [Now the ‘rising of the dawn’ is the brightness of inward truth, which ought to be ever new to us. And this the night assuredly seeth not, because our infirmity, blind by reason of sin, and still placed in the corruptible flesh, mounts not up to that light wherewith our fellowcitizens above are already irradiated. For the rising of this dawn is in the interior, where the brightness of the Divine Nature is manifested ever new to the spirits of the Angels, and where that bliss of light is as it were ever dawning, which is never brought to an end.] But the rising of the dawn, is",
+  "why": "p. 213 prints the bracketed passage '[Now the ‘rising of the dawn’ ... never brought to an end.]' (running onto p. 214), which the transcription left out (OCR 'Now'); added without its note call. Checked against the page images."
+ },
+ {
+  "passage": "0258",
+  "find": "neither hath entered into",
+  "replace": "neither have entered into",
+  "why": "p. 214 prints 'neither have entered into the heart of man'; the transcription had 'hath' (OCR 'have'). Checked against the page image."
+ },
+ {
+  "passage": "0261",
+  "find": "his sin, if be may go",
+  "replace": "his sin, if he may go",
+  "why": "p. 216 prints 'if he may go unpunished'; the transcription had 'be'. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "thereof saying",
+  "replace": "thereof, saying",
+  "why": "p. 221 prints 'thereof,', checked against the page image."
+ },
+ {
+  "passage": "0268",
+  "find": "bosom. Another",
+  "replace": "bosom, Another",
+  "why": "p. 224 prints 'bosom,' (a comma, before capital 'Another'), checked against the page image."
+ },
+ {
+  "passage": "0271",
+  "find": "for himself, For he says",
+  "replace": "for himself. For he says",
+  "why": "p. 227 prints 'for himself. For he says'; the transcription had a comma. Checked against the page image."
+ },
+ {
+  "passage": "0271",
+  "find": "far off and",
+  "replace": "far off, and",
+  "why": "p. 227 prints 'off,', checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "he spake;",
+  "replace": "he spake?",
+  "why": "p. 233 prints 'spake?', checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "it is wel1 said",
+  "replace": "it is well said",
+  "why": "p. 236 prints 'well'; the transcription had 'wel1' (digit one; OCR 'well')."
+ },
+ {
+  "passage": "0284",
+  "find": "very doubtfu1,",
+  "replace": "very doubtful,",
+  "why": "p. 241 prints 'doubtful'; the transcription had 'doubtfu1' (digit one; OCR 'doubtful')."
+ },
+ {
+  "passage": "0303",
+  "find": "myself because",
+  "replace": "myself, because",
+  "why": "p. 257 prints 'myself,', checked against the page image."
+ },
+ {
+  "passage": "0307",
+  "find": "remember that",
+  "replace": "remember, that",
+  "why": "p. 260 prints 'remember,', checked against the page image."
+ },
+ {
+  "passage": "0310",
+  "find": "being collected by the preaching",
+  "replace": "being corrected by the preaching",
+  "why": "p. 262 prints 'being corrected by the preaching and admonitions of Holy Church'; the transcription had 'collected'."
+ },
+ {
+  "passage": "0311",
+  "find": "It has been a1ready declared",
+  "replace": "It has been already declared",
+  "why": "p. 263 prints 'already'; the transcription had 'a1ready' (digit one; OCR 'already')."
+ },
+ {
+  "passage": "0313",
+  "find": "faintest:",
+  "replace": "faintest;",
+  "why": "p. 265 prints 'faintest;', checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "when they ate punished for this forwardness.",
+  "replace": "when they are punished for this frowardness.",
+  "why": "p. 268 prints 'when they are punished for this frowardness'; the transcription had 'ate' and 'forwardness'."
+ },
+ {
+  "passage": "0318",
+  "find": "may be more lightly taken in this sense",
+  "replace": "may be more rightly taken in this sense",
+  "why": "p. 269 prints 'it may be more rightly taken in this sense'; the transcription had 'lightly'."
+ },
+ {
+  "passage": "0322",
+  "find": "Now it is lightly called",
+  "replace": "Now it is rightly called",
+  "why": "p. 272 prints 'Now it is rightly called ‘an ant and lion;’'; the transcription had 'lightly'."
+ },
+ {
+  "passage": "0324",
+  "find": "the teeth if the young lions",
+  "replace": "the teeth of the young lions",
+  "why": "p. 273 prints 'and the teeth of the young lions are broken'; the transcription had 'if'."
+ },
+ {
+  "passage": "0328",
+  "find": "the tenor of a vision of the night",
+  "replace": "the terror of a vision of the night",
+  "why": "p. 276 prints 'in ‘the terror of a vision of the night,’'; the transcription had 'tenor'."
+ },
+ {
+  "passage": "0337",
+  "find": "All my hones shall say",
+  "replace": "All my bones shall say",
+  "why": "p. 285 prints 'All my bones shall say, Lord, who is like unto Thee?'; the transcription had 'hones'."
+ },
+ {
+  "passage": "0337",
+  "find": "As though be were to say, ‘I remember that I have done light things",
+  "replace": "As though he were to say, ‘I remember that I have done right things",
+  "why": "p. 286 prints 'As though he were to say, ‘I remember that I have done right things'; the transcription had 'be' and 'light'."
+ },
+ {
+  "passage": "0337",
+  "find": "myself: Yet",
+  "replace": "myself. Yet",
+  "why": "p. 286 prints 'myself.', checked against the page image."
+ },
+ {
+  "passage": "0341",
+  "find": "visible things;",
+  "replace": "visible things,",
+  "why": "p. 288 prints 'things,', checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "Unchangeableness.",
+  "replace": "Unchangeableness,",
+  "why": "p. 289 prints 'Unchangeableness,', checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "through Whom all thing's pass away",
+  "replace": "through Whom all things pass away",
+  "why": "p. 290 prints 'through Whom all things pass away'; the transcription had 'thing's'."
+ },
+ {
+  "passage": "0346",
+  "find": "heard the voice as of a light breath; but",
+  "replace": "heard a voice as of a light breath; but",
+  "why": "p. 293 prints 'And I heard a voice as of a light breath; but as at the time'; the transcription had 'the voice'."
+ },
+ {
+  "passage": "0348",
+  "find": "whose foundation, is earthly",
+  "replace": "whose foundation is earthly",
+  "why": "p. 296 prints 'whose foundation is earthly' with no comma; the transcription had 'foundation, is' (extra slip in the sentence of the 'houses of clay' place)."
+ },
+ {
+  "passage": "0367",
+  "find": "a great many in a moral sense. SAVING the historical verity",
+  "replace": "a great many in a moral sense.\n\nSAVING the historical verity",
+  "why": "p. 312 sets the book's summary apart under its title and opens the first section, 'SAVING the historical verity', on a line of its own, with no number (the margin has 'i.'); the transcription ran the two together. Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "my step, had",
+  "replace": "my steps had",
+  "why": "p. 316 prints 'my steps had well nigh slipped'; the transcription had 'my step,' (OCR 'steps'). Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "envious at the sinner,",
+  "replace": "envious at the sinners,",
+  "why": "p. 316 prints 'envious at the sinners'; the transcription had 'sinner' (OCR 'sinners'). Checked against the page image."
+ },
+ {
+  "passage": "0375",
+  "find": "Ye which leave followed",
+  "replace": "Ye which have followed",
+  "why": "p. 318 prints 'Ye which have followed Me'; the transcription had 'leave' (OCR 'have'). Checked against the page image."
+ },
+ {
+  "passage": "0375",
+  "find": "fruit if her hands",
+  "replace": "fruit of her hands",
+  "why": "p. 318 prints 'Give her of the fruit of her hands'; the transcription had 'if' (OCR 'of'). Checked against the page image."
+ },
+ {
+  "passage": "0375",
+  "find": "refuses to be straightened,",
+  "replace": "refuses to be straitened,",
+  "why": "p. 319 prints 'refuses to be straitened'; the transcription had 'straightened' (OCR 'straitened'). Checked against the page image."
+ },
+ {
+  "passage": "0375",
+  "find": "‘delivered,’ For",
+  "replace": "‘delivered.’ For",
+  "why": "p. 319 prints '‘delivered.’', checked against the page image."
+ },
+ {
+  "passage": "0384",
+  "find": "And it is lightly added,",
+  "replace": "And it is rightly added,",
+  "why": "p. 325 prints 'And it is rightly added'; the transcription had 'lightly' (OCR 'rightly'). Checked against the page image."
+ },
+ {
+  "passage": "0390",
+  "find": "happen to him. Prov. 12, 21] For because",
+  "replace": "happen to him. For because",
+  "why": "p. 329 prints 'happen to him. For because'; the transcription left the margin reference 'Prov. 12, 21]' in the text."
+ },
+ {
+  "passage": "0394",
+  "find": "subjecled to slavery",
+  "replace": "subjected to slavery",
+  "why": "p. 334 prints 'subjected'; the transcription had 'subjecled' (OCR 'subjected')."
+ },
+ {
+  "passage": "0394",
+  "find": "transaction;",
+  "replace": "transaction,",
+  "why": "p. 334 prints 'transaction,', checked against the page image."
+ },
+ {
+  "passage": "0397",
+  "find": "underwent death;",
+  "replace": "underwent death,",
+  "why": "p. 336 prints 'death,', checked against the page image."
+ },
+ {
+  "passage": "0397",
+  "find": "upon Him;",
+  "replace": "upon Him,",
+  "why": "p. 336 prints 'Him,', checked against the page image."
+ },
+ {
+  "passage": "0400",
+  "find": "Crucify Him. Luke 23, 21; John 19, 6] But",
+  "replace": "Crucify Him. But",
+  "why": "p. 338 prints 'Crucify Him, Crucify Him. But'; the transcription left the margin reference 'Luke 23, 21; John 19, 6]' in the text."
+ },
+ {
+  "passage": "0400",
+  "find": "Hebrews;",
+  "replace": "Hebrews.",
+  "why": "p. 338 prints 'Hebrews.', checked against the page image."
+ },
+ {
+  "passage": "0405",
+  "find": "being afflicted;",
+  "replace": "being afflicted,",
+  "why": "p. 342 prints 'afflicted,', checked against the page image."
+ },
+ {
+  "passage": "0406",
+  "find": "fault and",
+  "replace": "fault, and",
+  "why": "p. 343 prints 'fault,', checked against the page image."
+ },
+ {
+  "passage": "0409",
+  "find": "hearing the word of the Lord",
+  "replace": "hearing the words of the Lord",
+  "why": "p. 346 prints 'a famine of hearing the words of the Lord'; the transcription had 'word' (OCR 'words'). Checked against the page image."
+ },
+ {
+  "passage": "0418",
+  "find": "by word of mouth reach the life",
+  "replace": "by word of mouth teach the life",
+  "why": "p. 353 prints 'by word of mouth teach the life'; the transcription had 'reach' (OCR 'teach'). Checked against the page image."
+ },
+ {
+  "passage": "0421",
+  "find": "into the pit of misbelieve.",
+  "replace": "into the pit of misbelief.",
+  "why": "p. 357 prints 'the pit of misbelief'; the transcription had 'misbelieve' (OCR 'misbelief'). Checked against the page image."
+ },
+ {
+  "passage": "0426",
+  "find": "subjoins; Ver.21. Lo this",
+  "replace": "subjoins; Ver. 27. Lo this",
+  "why": "p. 363 prints 'Ver. 27. Lo this, as we have searched it'; the transcription had 'Ver.21.' (OCR '27'). Checked against the page image."
+ },
+ {
+  "passage": "0428",
+  "find": "whereby I have deserted wrath",
+  "replace": "whereby I have deserved wrath",
+  "why": "p. 365 prints 'whereby I have deserved wrath'; the transcription had 'deserted'. Checked against the page image."
+ },
+ {
+  "passage": "0431",
+  "find": "quits its hardness or heart",
+  "replace": "quits its hardness of heart",
+  "why": "p. 368 prints 'quits its hardness of heart'; the transcription had 'or' (OCR 'of'). Checked against the page image."
+ },
+ {
+  "passage": "0436",
+  "find": "void of mystica1 senses",
+  "replace": "void of mystical senses",
+  "why": "p. 371 prints 'mystical'; the transcription had 'mystica1' (digit one; OCR 'mystical')."
+ },
+ {
+  "passage": "0438",
+  "find": "the likeness or its Maker",
+  "replace": "the likeness of its Maker",
+  "why": "p. 373 prints 'pant after the likeness of its Maker'; the transcription had 'or' (OCR 'of'). Checked against the page image."
+ },
+ {
+  "passage": "0439",
+  "find": "he shall be sated,",
+  "replace": "he shall be saved,",
+  "why": "p. 374 prints 'he shall be saved'; the transcription had 'sated' (OCR 'saved'). Checked against the page image."
+ },
+ {
+  "passage": "0439",
+  "find": "which we have began with well",
+  "replace": "which we have begun with well",
+  "why": "p. 374 prints 'which we have begun with well'; the transcription had 'began' (OCR 'begun'). Checked against the page image."
+ },
+ {
+  "passage": "0447",
+  "find": "mighty to drink urine,",
+  "replace": "mighty to drink wine,",
+  "why": "p. 380 prints 'mighty to drink wine'; the transcription had 'urine' (OCR 'wine'). Checked against the page image."
+ },
+ {
+  "passage": "0449",
+  "find": "hardened that",
+  "replace": "hardened, that",
+  "why": "p. 382 prints 'hardened,', checked against the page image."
+ },
+ {
+  "passage": "0451",
+  "find": "charity viz.",
+  "replace": "charity, viz.",
+  "why": "p. 383 prints 'charity,', checked against the page image."
+ },
+ {
+  "passage": "0452",
+  "find": "doing good;",
+  "replace": "doing good,",
+  "why": "p. 384 prints 'good,', checked against the page image."
+ },
+ {
+  "passage": "0454",
+  "find": "an ending;",
+  "replace": "an ending,",
+  "why": "p. 386 prints 'ending,', checked against the page image."
+ },
+ {
+  "passage": "0460",
+  "find": "the mind discerns light ways",
+  "replace": "the mind discerns right ways",
+  "why": "p. 393 prints 'the mind discerns right ways'; the transcription had 'light' (OCR 'right'). Checked against the page image."
+ },
+ {
+  "passage": "0460",
+  "find": "befals Zedekjah in",
+  "replace": "befals Zedekiah in",
+  "why": "p. 394 prints 'Zedekiah'; the transcription had 'Zedekjah' (OCR 'Zedekiah')."
+ },
+ {
+  "passage": "0461",
+  "find": "For everyone ‘takes",
+  "replace": "For every one ‘takes",
+  "why": "p. 395 prints 'every one' as two words, checked against the page image."
+ },
+ {
+  "passage": "0464",
+  "find": "that fol1ow after",
+  "replace": "that follow after",
+  "why": "p. 397 prints 'follow'; the transcription had 'fol1ow' (digit one; OCR 'follow')."
+ },
+ {
+  "passage": "0464",
+  "find": "I recognize you not",
+  "replace": "I recognise you not",
+  "why": "p. 398 prints 'I recognise you not'; the transcription had 'recognize' (OCR 'recognise'). Checked against the page image."
+ },
+ {
+  "passage": "0467",
+  "find": "luke-warmness",
+  "replace": "lukewarmness",
+  "why": "p. 400 prints 'lukewarmness' unhyphenated, mid-line, checked against the page image."
+ },
+ {
+  "passage": "0468",
+  "find": "45. And it is well said",
+  "replace": "40. And it is well said",
+  "why": "p. 400 prints the section number '40.' (the book's own numbering, after 44); the transcription had '45.' (OCR '40'). Checked against the page image."
+ },
+ {
+  "passage": "0471",
+  "find": "ye are come, to see my stroke",
+  "replace": "ye are come, ye see my stroke",
+  "why": "p. 403 prints 'For now ye are come, ye see my stroke'; the transcription had 'to' (OCR 'ye'). Checked against the page image."
+ },
+ {
+  "passage": "0474",
+  "find": "forsaken we",
+  "replace": "forsaken, we",
+  "why": "p. 405 prints 'forsaken,', checked against the page image."
+ },
+ {
+  "passage": "0476",
+  "find": "And the Man if God said",
+  "replace": "And the Man of God said",
+  "why": "p. 408 prints 'And the Man of God said'; the transcription had 'if' (OCR 'of')."
+ },
+ {
+  "passage": "0476",
+  "find": "God worshipped",
+  "replace": "God, worshipped",
+  "why": "p. 408 prints 'God,', checked against the page image."
+ },
+ {
+  "passage": "0477",
+  "find": "But whenever uplightness uplifts",
+  "replace": "But whenever uprightness uplifts",
+  "why": "p. 408 prints 'uprightness'; the transcription had 'uplightness' (OCR 'uprightness')."
+ },
+ {
+  "passage": "0477",
+  "find": "of truth; when",
+  "replace": "of truth, when",
+  "why": "p. 409 prints 'truth,', checked against the page image."
+ },
+ {
+  "passage": "0478",
+  "find": "according to the older of the old Translation",
+  "replace": "according to the order of the old Translation",
+  "why": "p. 409 prints 'according to the order of the old Translation'; the transcription had 'older' (OCR 'order'). Checked against the page image."
+ },
+ {
+  "passage": "0481",
+  "find": "talk is",
+  "replace": "talk, is",
+  "why": "p. 412 prints 'talk,', checked against the page image."
+ },
+ {
+  "passage": "0482",
+  "find": "the Prophet would newer say",
+  "replace": "the Prophet would never say",
+  "why": "p. 412 prints 'never'; the transcription had 'newer' (OCR 'never')."
+ },
+ {
+  "passage": "0499",
+  "find": "to come; Ye",
+  "replace": "to come, Ye",
+  "why": "p. 427 prints 'come,', checked against the page image."
+ },
+ {
+  "passage": "0503",
+  "find": "not night;",
+  "replace": "not night,",
+  "why": "p. 431 prints 'night,', checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "the present 1ife,",
+  "replace": "the present life,",
+  "why": "p. 435 prints 'life'; the transcription had '1ife' (digit one; OCR 'life')."
+ },
+ {
+  "passage": "0514",
+  "find": "the.sun",
+  "replace": "the sun",
+  "why": "p. 439 prints 'the sun'; the transcription had a stray stop, checked against the page image."
+ },
+ {
+  "passage": "0515",
+  "find": "and vanisheth alway, so",
+  "replace": "and vanisheth away, so",
+  "why": "p. 440 prints 'As the cloud is consumed, and vanisheth away'; the transcription had 'alway' (OCR 'away'). Checked against the page image."
+ },
+ {
+  "passage": "0524",
+  "find": "cases they",
+  "replace": "cases, they",
+  "why": "p. 449 prints 'cases,', checked against the page image."
+ },
+ {
+  "passage": "0527",
+  "find": "But he lightly considers",
+  "replace": "But he rightly considers",
+  "why": "p. 453 prints 'rightly'; the transcription had 'lightly' (OCR 'rightly'). Checked against the page image."
+ },
+ {
+  "passage": "0543",
+  "find": "added,.",
+  "replace": "added,",
+  "why": "p. 467 prints 'added,', checked against the page image."
+ },
+ {
+  "passage": "0558",
+  "find": "And his produce I issueth",
+  "replace": "And his produce issueth",
+  "why": "p. 478 prints 'And his produce issueth'; the transcription's 'I' was the note call. Checked against the page image."
+ },
+ {
+  "passage": "0560",
+  "find": "externa1 offices",
+  "replace": "external offices",
+  "why": "p. 479 prints 'external'; the transcription had 'externa1' (the note call joined to the word). Checked against the page image."
+ },
+ {
+  "passage": "0561",
+  "find": "unto you, ye",
+  "replace": "unto you: ye",
+  "why": "p. 481 prints 'you:', checked against the page image."
+ },
+ {
+  "passage": "0564",
+  "find": "along a way until robbers",
+  "replace": "along a way with robbers",
+  "why": "p. 484 prints 'with robbers lying in wait'; the transcription had 'until' (OCR 'with'). Checked against the page image."
+ },
+ {
+  "passage": "0564",
+  "find": "of necessity bide the",
+  "replace": "of necessity hide the",
+  "why": "p. 484 prints 'hide the treasures'; the transcription had 'bide' (OCR 'hide'). Checked against the page image."
+ },
+ {
+  "passage": "0564",
+  "find": "turn,white;",
+  "replace": "turn white;",
+  "why": "p. 484 prints 'turn white;', checked against the page image."
+ },
+ {
+  "passage": "0569",
+  "find": "being wellminded toward",
+  "replace": "being well-minded toward",
+  "why": "p. 488 prints 'well-' at a line's end and 'minded' on the next, the compound hyphenated like 'evil-minded' beside it; the transcription had 'wellminded' (OCR 'well minded'). Checked against the page image."
+ },
+ {
+  "passage": "0571",
+  "find": "His Eject people",
+  "replace": "His Elect people",
+  "why": "p. 489 prints 'Elect'; the transcription had 'Eject' (OCR 'Elect'). Checked against the page image."
+ },
+ {
+  "passage": "0576",
+  "find": "the holy man lightly subjoins; Ver. 8. If",
+  "replace": "the holy man rightly subjoins; Ver. 3. If",
+  "why": "p. 495 prints 'rightly subjoins; Ver. 3.'; the transcription had 'lightly' and 'Ver. 8.' (OCR 'rightly', '3'). Checked against the page image."
+ },
+ {
+  "passage": "0579",
+  "find": "directs the eye of the mind",
+  "replace": "directs the eyes of the mind",
+  "why": "p. 497 prints 'the eyes of the mind'; the transcription had 'eye' (OCR 'eyes'). Checked against the page image."
+ },
+ {
+  "passage": "0580",
+  "find": "to you but",
+  "replace": "to you: but",
+  "why": "p. 498 prints 'you:', checked against the page image."
+ },
+ {
+  "passage": "0580",
+  "find": "from you and",
+  "replace": "from you, and",
+  "why": "p. 498 prints 'you,', checked against the page image."
+ },
+ {
+  "passage": "0580",
+  "find": "her place and",
+  "replace": "her place, and",
+  "why": "p. 498 prints 'place,', checked against the page image."
+ },
+ {
+  "passage": "0581",
+  "find": "stubborness",
+  "replace": "stubbornness",
+  "why": "p. 498 prints 'stubbornness'; the transcription had 'stubborness'. Checked against the page image."
+ },
+ {
+  "passage": "0584",
+  "find": "upon the wave of the sea.",
+  "replace": "upon the waves of the sea.",
+  "why": "p. 501 prints 'the waves of the sea'; the transcription had 'wave' (OCR 'waves'). Checked against the page image."
+ },
+ {
+  "passage": "0589",
+  "find": "who; when",
+  "replace": "who, when",
+  "why": "p. 505 prints 'who,', checked against the page image."
+ },
+ {
+  "passage": "0592",
+  "find": "the visible world is great",
+  "replace": "the visible work is great",
+  "why": "p. 508 prints 'the visible work is great'; the transcription had 'world' (OCR 'work'). Checked against the page image."
+ },
+ {
+  "passage": "0592",
+  "find": "saying, Ver.l0. Which",
+  "replace": "saying, Ver. 10. Which",
+  "why": "p. 508 prints 'Ver. 10.'; the transcription had 'Ver.l0.' (a letter l for the 1, no space). Checked against the page image."
+ },
+ {
+  "passage": "0592",
+  "find": "art fair:",
+  "replace": "art fair;",
+  "why": "p. 508 prints 'fair;', checked against the page image."
+ },
+ {
+  "passage": "0598",
+  "find": "despitifully",
+  "replace": "despitefully",
+  "why": "p. 514 prints 'despitefully'; the transcription had 'despitifully' (OCR 'despitefully'). Checked against the page image."
+ },
+ {
+  "passage": "0598",
+  "find": "use you and",
+  "replace": "use you, and",
+  "why": "p. 514 prints 'you,', checked against the page image."
+ },
+ {
+  "passage": "0598",
+  "find": "His economy;",
+  "replace": "His economy,",
+  "why": "p. 514 prints 'economy,', checked against the page image."
+ },
+ {
+  "passage": "0599",
+  "find": "laou’",
+  "replace": "laou,’",
+  "why": "p. 515 prints 'laou,’', checked against the page image."
+ },
+ {
+  "passage": "0606",
+  "find": "of his own is mined by",
+  "replace": "of his own is ruined by",
+  "why": "p. 519 prints 'ruined'; the transcription had 'mined' (OCR 'ruined'). Checked against the page image."
+ },
+ {
+  "passage": "0606",
+  "find": "own act;",
+  "replace": "own act,",
+  "why": "p. 518 prints 'act,', checked against the page image."
+ },
+ {
+  "passage": "0608",
+  "find": "justify myself;",
+  "replace": "justify myself,",
+  "why": "p. 520 prints 'myself,', checked against the page image."
+ },
+ {
+  "passage": "0615",
+  "find": "the coming or our Redeemer",
+  "replace": "the coming of our Redeemer",
+  "why": "p. 525 prints 'the coming of our Redeemer'; the transcription had 'or'. Checked against the page image."
+ },
+ {
+  "passage": "0623",
+  "find": "transgressing the limit of",
+  "replace": "transgressing the limits of",
+  "why": "p. 532 prints 'the limits of our frail nature'; the transcription had 'limit'. Checked against the page image."
+ },
+ {
+  "passage": "0625",
+  "find": "58. For there are two particulars",
+  "replace": "53. For there are two particulars",
+  "why": "p. 534 prints section '53.'; the transcription had '58.'. Checked against the page image."
+ },
+ {
+  "passage": "0627",
+  "find": "5. For if we be examined",
+  "replace": "55. For if we be examined",
+  "why": "p. 536 prints section '55.'; the transcription had '5.' (margin numeral xxxv. left out). Checked against the page image."
+ },
+ {
+  "passage": "0627",
+  "find": "punishment. ‘Therefore the holy",
+  "replace": "punishment. Therefore the holy",
+  "why": "p. 536 prints 'Therefore the holy man' with no quotation mark; the transcription had a stray one. Checked against the page image."
+ },
+ {
+  "passage": "0628",
+  "find": "O God, Thou shalt not despise",
+  "replace": "O God, Thou wilt not despise",
+  "why": "p. 537 prints 'Thou wilt not despise'; the transcription had 'shalt'. Checked against the page image."
+ },
+ {
+  "passage": "0632",
+  "find": "as a leaf;",
+  "replace": "as a leaf,",
+  "why": "p. 540 prints 'leaf,', checked against the page image."
+ },
+ {
+  "passage": "0635",
+  "find": "breathing several times",
+  "replace": "breathing seven times",
+  "why": "p. 542 prints 'breathing seven times'; the transcription had 'several'. Checked against the page image."
+ },
+ {
+  "passage": "0635",
+  "find": "dead body several times",
+  "replace": "dead body seven times",
+  "why": "p. 543 prints 'breathes upon the dead body seven times' (the sevenfold grace follows); the transcription had 'several'. Checked against the page image."
+ },
+ {
+  "passage": "0636",
+  "find": "imitation are",
+  "replace": "imitation, are",
+  "why": "p. 543 prints 'imitation,', checked against the page image."
+ },
+ {
+  "passage": "0638",
+  "find": "of security;",
+  "replace": "of security,",
+  "why": "p. 545 prints 'security,', checked against the page image."
+ },
+ {
+  "passage": "0641",
+  "find": "‘Thou That",
+  "replace": "‘Thou, That",
+  "why": "p. 546 prints '‘Thou, That', checked against the page image."
+ },
+ {
+  "passage": "0643",
+  "find": "seeth? Are Thy days as the days of man? Are Thy",
+  "replace": "seeth? Are my days as the days of man? Are Thy",
+  "why": "p. 548 prints 'Are my days as the days of man?' in this repeat of the verse; the transcription had 'Thy'. Book's reading kept. Checked against the page image."
+ },
+ {
+  "passage": "0644",
+  "find": "me,altogether",
+  "replace": "me altogether",
+  "why": "p. 548 prints 'me' at the line end, 'altogether' on the next; no comma, checked against the page image."
+ },
+ {
+  "passage": "0650",
+  "find": "but Thou That",
+  "replace": "but Thou, That",
+  "why": "p. 554 prints 'Thou,', checked against the page image."
+ },
+ {
+  "passage": "0651",
+  "find": "grown over;",
+  "replace": "grown over,",
+  "why": "p. 554 prints 'over,', checked against the page image."
+ },
+ {
+  "passage": "0653",
+  "find": "our hidden desire we",
+  "replace": "our hidden desires we",
+  "why": "p. 556 prints 'in our hidden desires we are kindled'; the transcription had 'desire'. Checked against the page image."
+ },
+ {
+  "passage": "0655",
+  "find": "the pit;",
+  "replace": "the pit,",
+  "why": "p. 558 prints 'pit,', checked against the page image."
+ },
+ {
+  "passage": "0657",
+  "find": "torture me marvelously. For by",
+  "replace": "torture me marvellously. For by",
+  "why": "p. 560 prints 'marvellously'; the transcription had 'marvelously'. Checked against the page image."
+ },
+ {
+  "passage": "0659",
+  "find": "It goes on, Ver. 19. Where",
+  "replace": "It goes on, Ver. 18. Where",
+  "why": "p. 563 prints 'Ver. 18. Wherefore then hast Thou brought me forth'; the transcription had 'Ver. 19.'. Checked against the page image."
+ },
+ {
+  "passage": "0665",
+  "find": "instruments if unrighteousness",
+  "replace": "instruments of unrighteousness",
+  "why": "p. 567 prints 'instruments of unrighteousness'; the transcription had 'if'. Checked against the page image."
+ },
+ {
+  "passage": "0665",
+  "find": "undergo the torrents of eternal",
+  "replace": "undergo the torments of eternal",
+  "why": "p. 567 prints 'the torments of eternal condemnation'; the transcription had 'torrents'. Checked against the page image."
+ },
+ {
+  "passage": "0666",
+  "find": "one class;",
+  "replace": "one class,",
+  "why": "p. 568 prints 'class,', checked against the page image."
+ },
+ {
+  "passage": "0667",
+  "find": "death he adds",
+  "replace": "death, he adds",
+  "why": "p. 568 prints 'death,', checked against the page image."
+ },
+ {
+  "passage": "0668",
+  "find": "punishments doth torture",
+  "replace": "punishments both torture",
+  "why": "p. 569 prints 'these punishments both torture'; the transcription had 'doth'. Checked against the page image."
+ },
+ {
+  "passage": "0669",
+  "find": "pain might",
+  "replace": "pain, might",
+  "why": "p. 570 prints 'pain,', checked against the page image."
+ },
+ {
+  "passage": "0674",
+  "find": "the incumbrand of the mind",
+  "replace": "the incumbrance of the mind",
+  "why": "p. 574 prints 'incumbrance'; the transcription had 'incumbrand'. Checked against the page image."
+ },
+ {
+  "passage": "0677",
+  "find": "charity so",
+  "replace": "charity, so",
+  "why": "p. 577 prints 'charity,', checked against the page image."
+ },
+ {
+  "passage": "0678",
+  "find": "itself it invents",
+  "replace": "itself, it invents",
+  "why": "p. 578 prints 'itself,', checked against the page image."
+ },
+ {
+  "passage": "0681",
+  "find": "and so fulfill the law of Christ",
+  "replace": "and so fulfil ye the law of Christ",
+  "why": "p. 580 prints 'and so fulfil ye the law of Christ'; the transcription had 'fulfill' and dropped 'ye'. Checked against the page image."
+ },
+ {
+  "passage": "0683",
+  "find": "enemy she both",
+  "replace": "enemy. She both",
+  "why": "p. 584 prints 'enemy. She', checked against the page image."
+ },
+ {
+  "passage": "0684",
+  "find": "is kind, envieth",
+  "replace": "is kind; envieth",
+  "why": "p. 585 prints 'kind;', checked against the page image."
+ },
+ {
+  "passage": "0684",
+  "find": "not itself; is",
+  "replace": "not itself, is",
+  "why": "p. 585 prints 'itself,', checked against the page image."
+ },
+ {
+  "passage": "0689",
+  "find": "heaven what",
+  "replace": "heaven, what",
+  "why": "p. 591 prints 'heaven,', checked against the page image."
+ },
+ {
+  "passage": "0690",
+  "find": "man's contemptations",
+  "replace": "man's contemplations",
+  "why": "p. 591 (running to p. 592) prints 'con-templations'; the transcription had 'contemptations'. Checked against the page image."
+ },
+ {
+  "passage": "0694",
+  "find": "by no means lightly called",
+  "replace": "by no means rightly called",
+  "why": "p. 594 prints 'by no means rightly called iniquity too'; the transcription had 'lightly'. Checked against the page image."
+ },
+ {
+  "passage": "0699",
+  "find": "26. Every sin is either",
+  "replace": "29. Every sin is either",
+  "why": "p. 598 numbers this section '29.', the print's own slip (its sections run 25, 29, 27, 28); the text follows the print, as at 0468's '40.'. Checked against the page image."
+ },
+ {
+  "passage": "0701",
+  "find": "overjoyed that it was washed",
+  "replace": "overjoyed that it has washed",
+  "why": "p. 600 prints 'it is overjoyed that it has washed away by tears'; the transcription had 'was'. Checked against the page image."
+ },
+ {
+  "passage": "0701",
+  "find": "repeat a word of thy prayer",
+  "replace": "repeat a word in thy prayer",
+  "why": "p. 600 prints 'Do not repeat a word in thy prayer'; the transcription had 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0703",
+  "find": "even at such time as",
+  "replace": "even at such times as",
+  "why": "p. 600 prints 'even at such times as we are disengaged from prayer'; the transcription had 'time'. Checked against the page image."
+ },
+ {
+  "passage": "0709",
+  "find": "faith Henceforth",
+  "replace": "faith. Henceforth",
+  "why": "p. 607 prints 'faith.', checked against the page image."
+ },
+ {
+  "passage": "0712",
+  "find": "the eyes if the wicked",
+  "replace": "the eyes of the wicked",
+  "why": "p. 609 prints 'But the eyes of the wicked shall fail'; the transcription had 'if'. Checked against the page image."
+ },
+ {
+  "passage": "0712",
+  "find": "added; But",
+  "replace": "added, But",
+  "why": "p. 608 prints 'added,', checked against the page image."
+ },
+ {
+  "passage": "0715",
+  "find": "those that are more light than they are",
+  "replace": "those that are more right than they are",
+  "why": "p. 611 prints 'even to those that are more right than they are'; the transcription had 'light'. Checked against the page image."
+ },
+ {
+  "passage": "0716",
+  "find": "singurality",
+  "replace": "singularity",
+  "why": "p. 612 prints 'as if for singularity in greatness'; the transcription had 'singurality'. Checked against the page image."
+ },
+ {
+  "passage": "0718",
+  "find": "god either",
+  "replace": "god, either",
+  "why": "p. 613 prints 'god,', checked against the page image."
+ },
+ {
+  "passage": "0720",
+  "find": "no affection to the eternal land",
+  "replace": "no affection for the eternal land",
+  "why": "p. 615 prints 'have no affection for the eternal land'; the transcription had 'to'. Checked against the page image."
+ },
+ {
+  "passage": "0722",
+  "find": "gloriousness of luster",
+  "replace": "gloriousness of lustre",
+  "why": "p. 617 prints 'no gloriousness of lustre' (the book's spelling, as in 'full of lustre' above); the transcription had 'luster'. Checked against the page image."
+ },
+ {
+  "passage": "0723",
+  "find": "Regeneration when",
+  "replace": "Regeneration, when",
+  "why": "p. 618 prints 'Regene-ration,', checked against the page image."
+ },
+ {
+  "passage": "0725",
+  "find": "bore for long in her inner parts",
+  "replace": "bore for long in her inmost parts",
+  "why": "p. 620 prints 'which she bore for long in her inmost parts'; the transcription had 'inner'. Checked against the page image."
+ }
+]

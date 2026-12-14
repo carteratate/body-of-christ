@@ -7749,6 +7749,35 @@
   "card_translator": "Nicene and Post-Nicene Fathers, Series II"
  },
  {
+  "work_id": "church-fathers/moralsonbookofj01greg-morals-on-the-book-of-job",
+  "document_id": "61c78e9f-3edf-5205-98e8-d9a688349496",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/moralsonbookofj01greg/morals-on-the-book-of-job",
+  "title": "Morals on the Book of Job",
+  "author": "Gregory the Great",
+  "frozen_on": "2026-12-14",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": []
+ },
+ {
   "work_id": "church-fathers/npnf101/vii.1",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
   "collection": "church-fathers",
