@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from card_notes import card_translator
 from ingest import gregory_moralia as gm
 from ocr.fixes import TEXTS_DIR, read_text
 
@@ -88,8 +89,6 @@ def test_the_work_builds():
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{gm.WORK}.json").exists(),
                     reason="frozen OCR text not present")
-@pytest.mark.xfail(strict=True, reason="the sample waits for Carter's check (ocr serve "
-                   "lf-gregory-moralia-1); drop this mark when the text is refrozen at pass")
 def test_the_text_passed_its_gate():
     assert read_text(gm.WORK)["gate"] == "pass"
 
@@ -114,3 +113,9 @@ def test_a_passage_carries_the_pages_of_its_own_paragraphs():
     out = gm.sections(_text(*_volume()))
     assert out[0][3] == ["2", "3"]          # one page per paragraph, not per section
     assert len(out[2][3]) == len(out[2][2])
+
+
+def test_the_card_names_a_translation_credited_to_its_series():
+    # The Library of the Fathers names no translator of the Morals.
+    credit = "Translated in the Library of the Fathers (Oxford, 1844–1850)"
+    assert card_translator(credit, None) == credit
