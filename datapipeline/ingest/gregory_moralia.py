@@ -41,16 +41,19 @@ TITLE = "Morals on the Book of Job"
 AUTHOR = "Gregory the Great"
 YEAR = None    # as for his other works: a Doctor, whom rule A passes whatever the date
 # The books each volume holds; the build refuses a text that differs.
-BOOKS = {"lf-gregory-moralia-1": tuple(range(1, 11))}
+BOOKS = {"lf-gregory-moralia-1": tuple(range(1, 11)),
+         "lf-gregory-moralia-2": tuple(range(11, 23))}
 _ROMAN = re.compile(r"^BOOK ([IVXL]+)\.$")
 _EPISTLE = re.compile(r"^THE EPISTLE,")
 _PREFACE = re.compile(r"^THE PREFACE,")
 _INNER_PREFACE = "THE PREFACE."
 _SECTION = re.compile(r"^\d+\.")
 _FIRST_SECTION = re.compile(r"^1\.")
-# Books whose first section the print leaves unnumbered (VI: "SAVING the historical verity",
-# p. 312, with only the margin's "i.").
-_UNNUMBERED = {"book-6"}
+# Books whose opening paragraph the print leaves unnumbered: VI ("SAVING the historical
+# verity", vol. I p. 312, with only the margin's "i."), XVII (vol. II p. 278, the margin's
+# "i.") and XVIII (p. 317), each followed by "2.", and XII (p. 45) and XV (p. 172), each
+# followed by "1.".
+_UNNUMBERED = {"book-6", "book-12", "book-15", "book-17", "book-18"}
 
 
 def _roman(s: str) -> int:
