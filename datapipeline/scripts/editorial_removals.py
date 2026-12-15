@@ -64,7 +64,7 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf109.xml": "5.6a",
               "npnf207.xml": "5.6a", "npnf208.xml": "5.6a",
               "npnf210.xml": "5.6a", "npnf212.xml": "5.6a", "npnf213.xml": "5.6a", "npnf206.xml": "5.6a", "npnf205.xml": "5.6a",
               "npnf209.xml": "5.6a", "npnf211.xml": "5.6a", "dionysius-works.xml": "5.6a",
-              "bede-history.xml": "5.6a",
+              "bede-history.xml": "5.6a", "irenaeus-demonstr.xml": "5.6a",
               "npnf203.xml": "5.6a",
               "anf09.xml": "1-clement"}
 # Works whose item is not their file's, by source key: NPNF2-04's On the Incarnation is
@@ -116,6 +116,9 @@ EXCERPT = 120
 # Sentences the judgment scan flags that were read and are not about who wrote a work
 # (sha1 of the sentence -> why). Filled from the review of the flagged list.
 NOT_JUDGMENTS: dict[str, str] = {
+    # 5.6a, Irenaeus's Demonstration: Robinson's Additional Note, on a parallel in a fragment
+    # attributed to Victorinus of Pettau, not on who wrote the Demonstration.
+    "dbd1257dbfa8": "Robinson's Additional Note, Demonstration: Victorinus's fragment, a parallel",
     # 5.6a, Bede: Sellar's note on Pelagius, on his character, not on who wrote the History.
     "31d68c72aa90": "Sellar's note, Bede I.10: a good and holy man, Jerome's abusive language",
     # 5.6a, NPNF1-04: the editors' chapter titles (the label carries them), on doctrine.

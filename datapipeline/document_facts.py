@@ -370,6 +370,11 @@ FATHERS_DATES = {
     _CF + "npnf209/iii.iv": (743, "c. 743 to 754", "Schaff-Herzog, John of Damascus"),
     # Bede finished the History in 731, as he says in its last chapter (V 24).
     _CF + "bede-history/v": (731, "731", "Bede, Ecclesiastical History V 24"),
+    # Written after Against Heresies, as it says (c. 99): Robinson's dating. Quasten (vol.
+    # I, Spanish, pp. 292-293) gives no year.
+    _CF + "irenaeus-demonstr/iv": (180, "about 180", "J. A. Robinson, The Demonstration "
+                                                     "of the Apostolic Preaching (1920), "
+                                                     "Introduction, I"),
     # NPNF2-05 (5.6a part 2): Quasten vol. III, read in the Spanish edition (Patrología II,
     # BAC 1978), else the volume's own table of dates.
     _CF + "npnf205/viii.i": (380, "c. 380 to 383", "II (Spanish), Gregory of Nyssa, p. 286"),
@@ -517,6 +522,7 @@ FATHERS_GENRES = {
     _CF + "npnf209/ii.vi.ii": "commentary",
     _CF + "npnf209/iii.iv": "treatise",
     _CF + "bede-history/v": "other",
+    _CF + "irenaeus-demonstr/iv": "treatise",
     _CF + "npnf203/v.iii": "other", _CF + "npnf203/v.iv": "other",
     _CF + "npnf203/vi.x": "letter", _CF + "npnf203/vi.xii": "treatise",
     **{_CF + f"npnf203/{d}": "treatise" for d in ("vi.vi", "vi.ix", "vi.xiii")},
@@ -613,6 +619,7 @@ TRANSLATION = {
     "church-fathers/npnf213.xml": "James Barmby (1898)",
     "church-fathers/dionysius-works.xml": "John Parker (1897 and 1899)",
     "church-fathers/bede-history.xml": "A. M. Sellar, revising J. A. Giles (1907)",
+    "church-fathers/irenaeus-demonstr.xml": "J. Armitage Robinson, from the Armenian (1920)",
     "church-fathers/confessions.xml": "E. B. Pusey (1838)",
     "medieval/consolation-of-philosophy.xml": "W. V. Cooper (1902)",
     "medieval/imitation-of-christ.xml": "Aloysius Croft and Harold Bolton (1940)",
