@@ -66,7 +66,7 @@ function PasswordResetSkeleton() {
 }
 
 function LandingPageSkeleton() {
-  return <div className="flex min-h-full flex-col items-center justify-center bg-brand-bg px-6 py-16" aria-busy="true" aria-live="polite"><div className="w-full max-w-2xl animate-pulse"><h1 className="mb-10 text-center text-5xl font-semibold text-brand-accent sm:text-7xl">TheoCorpus</h1><div className="mb-12 space-y-3"><Pulse className="h-5 w-full" /><Pulse className="h-5 w-full" /><Pulse className="h-5 w-5/6" /></div><Pulse className="mx-auto h-12 w-40 rounded-lg" /></div></div>;
+  return <div className="flex min-h-full flex-col items-center justify-center bg-brand-bg px-6 py-16" aria-busy="true" aria-live="polite"><div className="w-full max-w-2xl animate-pulse"><h1 className="mb-6 text-center text-5xl font-semibold text-brand-accent sm:text-7xl">TheoCorpus</h1><Pulse className="mx-auto mb-8 h-8 w-3/4 sm:w-1/2" /><div className="mb-12 space-y-3"><Pulse className="h-5 w-full" /><Pulse className="h-5 w-full" /><Pulse className="h-5 w-5/6" /></div><Pulse className="mx-auto h-12 w-40 rounded-lg" /></div></div>;
 }
 
 export function DestinationPageSkeleton() {
