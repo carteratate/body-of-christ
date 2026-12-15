@@ -66,7 +66,8 @@ function PasswordResetSkeleton() {
 }
 
 function LandingPageSkeleton() {
-  return <div className="flex min-h-full flex-col items-center justify-center bg-brand-bg px-6 py-16" aria-busy="true" aria-live="polite"><div className="w-full max-w-2xl animate-pulse"><h1 className="mb-6 text-center text-5xl font-semibold text-brand-accent sm:text-7xl">TheoCorpus</h1><Pulse className="mx-auto mb-8 h-8 w-3/4 sm:w-1/2" /><div className="mb-12 space-y-3"><Pulse className="h-5 w-full" /><Pulse className="h-5 w-full" /><Pulse className="h-5 w-5/6" /></div><Pulse className="mx-auto h-12 w-40 rounded-lg" /></div></div>;
+  // Mirrors LandingPage's layout so the page does not shift when it loads.
+  return <div className="flex min-h-full flex-col items-center bg-brand-bg px-6 pt-8 pb-6 sm:pt-16" aria-busy="true" aria-live="polite"><div className="flex w-full max-w-2xl flex-1 animate-pulse flex-col justify-center"><Pulse className="mx-auto mb-4 h-24 w-24 rounded-lg sm:mb-6 sm:h-32 sm:w-32" /><h1 className="font-brand mb-4 text-center font-semibold leading-tight text-brand-accent sm:mb-6" style={{ fontSize: "clamp(2.5rem, 8vw, 5rem)" }}>TheoCorpus</h1><div className="mb-6 space-y-3 sm:mb-8"><Pulse className="mx-auto h-7 w-4/5 sm:h-9 sm:w-1/2" /><Pulse className="mx-auto h-7 w-3/4 sm:h-9 sm:w-3/5" /></div><div className="mb-8 space-y-2.5 sm:mb-12"><Pulse className="h-4 w-full" /><Pulse className="h-4 w-full" /><Pulse className="h-4 w-full" /><Pulse className="h-4 w-full" /><Pulse className="h-4 w-full sm:hidden" /><Pulse className="h-4 w-2/3" /></div><Pulse className="mx-auto h-13 w-48 rounded-lg" /></div><div className="mt-10 h-4 sm:mt-16" /></div>;
 }
 
 export function DestinationPageSkeleton() {
