@@ -73,3 +73,10 @@ def test_the_work_builds():
                     reason="frozen OCR text not present")
 def test_the_text_passed_its_gate():
     assert read_text(sg.WORK)["gate"] == "pass"
+
+
+def test_the_note_has_card_wording():
+    # A stage refuses a document whose note has no card wording (batch 15, 15 Dec 2026).
+    import card_notes
+    assert card_notes.fact_notes(sg.NOTE) == (
+        card_notes.overview("The surviving text breaks off in Book VIII.", "incomplete"),)
