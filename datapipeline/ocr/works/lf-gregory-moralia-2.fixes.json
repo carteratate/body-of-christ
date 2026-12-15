@@ -1,0 +1,284 @@
+[
+ {
+  "passage": "0005",
+  "find": "the fouls of the air",
+  "replace": "the fowls of the air",
+  "why": "p. 4 prints 'the fowls of the air'; the transcription had 'fouls'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Ver.l0.",
+  "replace": "Ver. 10.",
+  "why": "p. 5 prints 'Ver. 10.'; the transcription had 'Ver.l0.'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "it is lightly said in the subsequent",
+  "replace": "it is rightly said in the subsequent",
+  "why": "p. 12 prints 'it is rightly said'; the transcription had 'lightly'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "a temporary reward",
+  "replace": "a temporal reward",
+  "why": "p. 14 prints 'a temporal reward'; the transcription had 'temporary'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "it is lightly subjoined",
+  "replace": "it is rightly subjoined",
+  "why": "p. 19 prints 'it is rightly subjoined'; the transcription had 'lightly'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "it is lightly added, And bringeth",
+  "replace": "it is rightly added, And bringeth",
+  "why": "p. 20 prints 'it is rightly added'; the transcription had 'lightly'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "For it is light that they",
+  "replace": "For it is right that they",
+  "why": "p. 23 prints 'it is right that'; the transcription had 'light'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "further adds lightly",
+  "replace": "further adds rightly",
+  "why": "p. 24 prints 'further adds rightly'; the transcription had 'lightly'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "it is lightly added, Ver. 10",
+  "replace": "it is rightly added, Ver. 10",
+  "why": "p. 25 prints 'it is rightly added'; the transcription had 'lightly'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "with selfchastisement",
+  "replace": "with self-chastisement",
+  "why": "p. 29 prints 'self-chastisement'; the transcription had 'selfchastisement'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "the inquities of my youth",
+  "replace": "the iniquities of my youth",
+  "why": "p. 32 prints 'iniquities'; the transcription had 'inquities'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "I shall, be found just",
+  "replace": "I shall be found just",
+  "why": "p. 33 prints 'I shall be found just' with no comma; the transcription had 'I shall, be found'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "holy man lightly adds",
+  "replace": "holy man rightly adds",
+  "why": "p. 41 prints 'rightly adds'; the transcription had 'lightly'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "like a ‘flower’ we wither",
+  "replace": "like a flower we wither",
+  "why": "p. 42 prints 'like a flower we wither' without quotation marks (the call mark is a footnote's); the transcription had quotes. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "he lightly exclaims",
+  "replace": "he rightly exclaims",
+  "why": "p. 43 prints 'he rightly exclaims'; the transcription had 'lightly'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "He seeth also as a shadow",
+  "replace": "He fleeth also as a shadow",
+  "why": "p. 45 prints 'He fleeth also as a shadow'; the transcription had 'seeth'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "that the might pass",
+  "replace": "that he might pass",
+  "why": "p. 61 prints 'that he might pass'; the transcription had 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "hast taken, prayer",
+  "replace": "hast taken prayer",
+  "why": "p. 64 prints 'hast taken prayer' with no comma; the transcription had one. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "confession; that say that",
+  "replace": "confession; they say that",
+  "why": "p. 65 prints 'they say that'; the transcription had 'that say that'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "fault of utterances",
+  "replace": "fault of utterance",
+  "why": "p. 65 prints 'fault of utterance'; the transcription had 'utterances'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "But sometime they",
+  "replace": "But sometimes they",
+  "why": "p. 65 prints 'But sometimes they'; the transcription had 'sometime'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Job, where he put",
+  "replace": "Job, when he put",
+  "why": "p. 67 prints 'when he put forward'; the transcription had 'where'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "pit of self exalting, account",
+  "replace": "pit of self-exalting, and account",
+  "why": "p. 69 prints 'self-exalting, and account'; the transcription had 'self exalting, account'. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "how certain his happiness",
+  "replace": "how uncertain his happiness",
+  "why": "p. 71 prints 'how uncertain his happiness'; the transcription had 'certain'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "look to themselves, are made",
+  "replace": "look to themselves, and are made",
+  "why": "p. 75 prints 'and are made'; the transcription dropped 'and'. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "the best of the mind",
+  "replace": "the bent of the mind",
+  "why": "p. 76 prints 'the bent of the mind'; the transcription had 'best'. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "take root downwardly",
+  "replace": "take root downwards",
+  "why": "p. 79 prints 'take root downwards'; the transcription had 'downwardly'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "concerning the conduct",
+  "replace": "concerning thy conduct",
+  "why": "p. 89 prints 'concerning thy conduct'; the transcription had 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "instructed to holdup",
+  "replace": "instructed to hold up",
+  "why": "p. 90 prints 'hold up' as two words; the transcription had 'holdup'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "general wellbeing",
+  "replace": "general well-being",
+  "why": "p. 90 prints 'well-being'; the transcription had 'wellbeing'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "such fault, as",
+  "replace": "such faults, as",
+  "why": "p. 90 prints 'such faults, as'; the transcription had 'fault'. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "torment her even worse",
+  "replace": "torment her ever worse",
+  "why": "p. 94 prints 'torment her ever worse and worse'; the transcription had 'even'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "and stealing, adultery",
+  "replace": "and stealing, and adultery",
+  "why": "p. 99 prints 'and stealing, and adultery'; the transcription dropped 'and'. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "posts or governorships",
+  "replace": "posts of governorships",
+  "why": "p. 100 prints 'posts of governorships'; the transcription had 'or'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "‘My spirit is wasted to thinness,’ by",
+  "replace": "‘The spirit is wasted to thinness,’ by",
+  "why": "p. 105 prints '‘The spirit is wasted to thinness,’ by'; the transcription had 'My'. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "all the desire of the present",
+  "replace": "all the desires of the present",
+  "why": "p. 105 prints 'all the desires'; the transcription had 'desire'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "the uptight man",
+  "replace": "the upright man",
+  "why": "p. 109 prints 'the upright man'; the transcription had 'uptight'. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "And any members",
+  "replace": "And my members",
+  "why": "p. 110 prints 'And my members' (the verse runs over from p. 109); the transcription had 'any'. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "by light of their own",
+  "replace": "by right of their own",
+  "why": "p. 114 prints 'by right of their own deeds'; the transcription had 'light'. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "which came at the beginning of the world",
+  "replace": "which came at the end of the world",
+  "why": "p. 115 prints 'which came at the end of the world'; the transcription had 'beginning'. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "lets himself down, into",
+  "replace": "lets himself down into",
+  "why": "p. 124 prints 'lets himself down into' with no comma; the transcription had one. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "the 1ine into",
+  "replace": "the line into",
+  "why": "p. 127 prints 'line'; the transcription had '1ine'. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "pronouncing prophesies",
+  "replace": "pronouncing prophecies",
+  "why": "p. 127 prints 'prophecies'; the transcription had 'prophesies'. Checked against the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "rich people, which might",
+  "replace": "rich people, who might",
+  "why": "p. 128 prints 'rich people, who might'; the transcription had 'which'. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "Let not sin there reign",
+  "replace": "Let not sin therefore reign",
+  "why": "p. 129 prints 'Let not sin there-fore reign' across the line; the transcription had 'there'. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "Since be does not say",
+  "replace": "Since he does not say",
+  "why": "p. 129 prints 'Since he does not say'; the transcription had 'be'. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "when the man, who in this life",
+  "replace": "when the bad man, who in this life",
+  "why": "p. 129 prints 'when the bad man, who'; the transcription dropped 'bad'. Checked against the page image."
+ }
+]
