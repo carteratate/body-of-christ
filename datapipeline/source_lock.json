@@ -3085,6 +3085,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/ongovernmentofgo00salv/ongovernmentofgo00salv_djvu.xml",
+  "sha256": "b114d994c22097eccf12827ccdb3e218bcbc435ceb8631aac441cfe0c9ffe6f9",
+  "bytes": 7160310,
+  "url": "https://archive.org/download/ongovernmentofgo00salv/ongovernmentofgo00salv_djvu.xml",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Salvian, On the Government of God, Sanford 1930): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/pearse-chrysostom/chrysostom_four_discourses_01_discourse1.htm",
   "sha256": "0d8f36f6353f4c6766ecf369bb738e950ec6bb62ed6b51787be9966261fcc19b",
   "bytes": 69667,
@@ -3390,6 +3401,94 @@
   "hashed_on": "2026-12-06",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_01_book1.htm",
+  "sha256": "aebf5bf2e7767ba365499f45a897e9ab7177cb0a6753d9dc87d382f4a1e4a857",
+  "bytes": 69666,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_01_book1.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_02_book2.htm",
+  "sha256": "f70a87f5758c5186763213478396f395db99d8e61c88903741f98cc542bc40be",
+  "bytes": 28463,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_02_book2.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_03_book3.htm",
+  "sha256": "9846bd9190ef780f58d2f438d3911bfee4bddf19d8dc3eb7e5eec3b0a03e53e0",
+  "bytes": 52526,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_03_book3.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_04_book4.htm",
+  "sha256": "0dfc9680c0cb598c0328952dc2bc28a4c1c63fb709cfef1f3a2676f3b036c903",
+  "bytes": 89191,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_04_book4.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_05_book5.htm",
+  "sha256": "9fe8ef237f365f7517fba5a49143fb4193c218b393ccf93de2528bc1ad0e0ee8",
+  "bytes": 62178,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_05_book5.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_06_book6.htm",
+  "sha256": "58f540c44cfbe25332840b44b5ad58bd1ccb7bb7f659b11d502a390c7fdfa1cf",
+  "bytes": 80705,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_06_book6.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_07_book7.htm",
+  "sha256": "7085e8504df8d487010198e7670a81b2b54cf9be65b40129978923ed885285ed",
+  "bytes": 86346,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_07_book7.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_08_book8.htm",
+  "sha256": "e318275279746f34aafd61215a7c6dae5f4535101acfd658860c1230bcf35900",
+  "bytes": 21420,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_08_book8.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
  },
  {
   "collection": "church-fathers",

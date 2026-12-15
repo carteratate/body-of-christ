@@ -49935,6 +49935,48 @@
   "card_translator": "Nicene and Post-Nicene Fathers, Series I"
  },
  {
+  "work_id": "church-fathers/ongovernmentofgo00salv-on-the-government-of-god",
+  "document_id": "66111561-a95b-519d-92c3-9d921bf56800",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/ongovernmentofgo00salv/on-the-government-of-god",
+  "title": "On the Government of God",
+  "author": "Salvian of Marseilles",
+  "frozen_on": "2026-12-14",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 440,
+  "date_display": "after 440",
+  "translation": "",
+  "source_credit": "Translated by Eva M. Sanford (1930)",
+  "attribution_note": null,
+  "notes": "The surviving text breaks off in Book VIII.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by Eva M. Sanford (1930)"
+ },
+ {
   "work_id": "church-fathers/second-century/ii.ii",
   "document_id": "7f6bc9ae-3566-5deb-8dbe-895238288fda",
   "collection": "church-fathers",
