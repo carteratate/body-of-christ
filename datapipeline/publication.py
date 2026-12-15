@@ -62,12 +62,15 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
                                         single=True)
                           + _build_from("roman_catechism", "build_document", single=True)),
     # The Fathers from CCEL, then 5.6c's scanned works (Cyril on S. John, Cyril vol. 47) and
-    # 5.6a's (John Damascene in Allies's translation).
+    # 5.6a's (John Damascene in Allies's translation), then Boethius's Theological
+    # Tractates (Stewart and Rand, Project Gutenberg's text).
     "church-fathers": lambda: (_build_from("church_fathers", "build_all")
                                + _build_from("cyril_scans", "build_documents")
                                + _build_from("cyril_vol47", "build_documents")
                                + _build_from("chrysostom_lazarus", "build_documents")
                                + _build_from("damascene_allies", "build_documents")
+                               + _build_from("boethius_tractates", "build_documents")
+                               + _build_from("salvian_government", "build_documents")
                                + _build_from("palladius_lausiac", "build_documents")),
     # Universal law outside the Code: Universi Dominici Gregis and its history (5.4), then
     # the popes' laws since 1947 (papal coverage plan, phase 3).
@@ -77,8 +80,8 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
     "encyclicals": lambda: _build_from("encyclicals", "build_documents"),
     # The medieval works, then 5.6b's theologians and spiritual writers, then 5.6c's
     # scanned John of the Cross, Teresa, Francis de Sales, Bernard, Bonaventure, Bellarmine,
-    # Alphonsus, Louis of Granada and Montfort, under the source key in `ingest.keys`;
-    # published as `theologians` below.
+    # Alphonsus, Louis of Granada, Montfort and the Catena Aurea on Luke, under the source
+    # key in `ingest.keys`; published as `theologians` below.
     THEOLOGIANS: lambda: (_build_from("medieval", "build_documents")
                           + _build_from("theologians", "build_documents")
                           + _build_from("john_of_the_cross", "build_documents")
@@ -91,7 +94,8 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
                           + _build_from("alphonsus_scans", "build_documents")
                           + _build_from("granada_scans", "build_documents")
                           + _build_from("liguori_scans", "build_documents")
-                          + _build_from("montfort_scans", "build_documents")),
+                          + _build_from("montfort_scans", "build_documents")
+                          + _build_from("catena_scans", "build_documents")),
     "papal-documents": lambda: _build_from("papal_documents", "build_documents"),
     # The Dicastery for the Doctrine of the Faith's documents (5.3a).
     "roman-curia": lambda: _build_from("roman_curia", "build_documents"),

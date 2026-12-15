@@ -2707,6 +2707,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/boethius-tractates-pg13316.txt",
+  "sha256": "44074578f5ef881b766bf835ba6e5bf4805020c83a79806564ffdbc7bd85f018",
+  "bytes": 665773,
+  "url": "https://www.gutenberg.org/ebooks/13316.txt.utf-8",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Project Gutenberg's text of Boethius's Theological Tractates and Consolation (Loeb, 1918; eBook #13316), public domain; ingest/boethius_tractates.py reads from it the English of the five tractates"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/city-of-god.xml",
   "sha256": "b8ca21dfa7d553681651f85197064b0fe52ae6c17e5e17252df9301536a4ae2a",
   "bytes": 4137798,
@@ -2814,6 +2825,16 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/irenaeus-demonstr.xml",
+  "sha256": "a7c68c11dba49374d06672a5d90d2d8dcaaf10188f27c679b4327b44d133cde5",
+  "bytes": 452582,
+  "url": "https://ccel.org/ccel/irenaeus/demonstr.xml",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/lausiachistoryof00palluoft/lausiachistoryof00palluoft_djvu.xml",
   "sha256": "7d90e2e18bb1459a44bc50f65e1533708c6430c77c02cee8b9903787903da868",
   "bytes": 4616570,
@@ -2826,11 +2847,11 @@
  {
   "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "e4395fa505771dbd5205563283422d422771c2ddcdb73f1d85c14b53fde2cf1f",
-  "bytes": 9745,
+  "sha256": "4bdc317a0199875a25e50e3c8f015055db09cdc7646a0810f57767f640c6518f",
+  "bytes": 10039,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-12-07",
+  "hashed_on": "2026-12-14",
   "role": "adapter-auxiliary"
  },
  {
@@ -3072,6 +3093,17 @@
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
   "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/ongovernmentofgo00salv/ongovernmentofgo00salv_djvu.xml",
+  "sha256": "b114d994c22097eccf12827ccdb3e218bcbc435ceb8631aac441cfe0c9ffe6f9",
+  "bytes": 7160310,
+  "url": "https://archive.org/download/ongovernmentofgo00salv/ongovernmentofgo00salv_djvu.xml",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Salvian, On the Government of God, Sanford 1930): the OCR the typed transcription is checked against (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",
@@ -3391,6 +3423,94 @@
   "hashed_on": "2026-12-14",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Lowther Clarke's Lausiac History (1918): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_01_book1.htm",
+  "sha256": "aebf5bf2e7767ba365499f45a897e9ab7177cb0a6753d9dc87d382f4a1e4a857",
+  "bytes": 69666,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_01_book1.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_02_book2.htm",
+  "sha256": "f70a87f5758c5186763213478396f395db99d8e61c88903741f98cc542bc40be",
+  "bytes": 28463,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_02_book2.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_03_book3.htm",
+  "sha256": "9846bd9190ef780f58d2f438d3911bfee4bddf19d8dc3eb7e5eec3b0a03e53e0",
+  "bytes": 52526,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_03_book3.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_04_book4.htm",
+  "sha256": "0dfc9680c0cb598c0328952dc2bc28a4c1c63fb709cfef1f3a2676f3b036c903",
+  "bytes": 89191,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_04_book4.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_05_book5.htm",
+  "sha256": "9fe8ef237f365f7517fba5a49143fb4193c218b393ccf93de2528bc1ad0e0ee8",
+  "bytes": 62178,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_05_book5.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_06_book6.htm",
+  "sha256": "58f540c44cfbe25332840b44b5ad58bd1ccb7bb7f659b11d502a390c7fdfa1cf",
+  "bytes": 80705,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_06_book6.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_07_book7.htm",
+  "sha256": "7085e8504df8d487010198e7670a81b2b54cf9be65b40129978923ed885285ed",
+  "bytes": 86346,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_07_book7.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_08_book8.htm",
+  "sha256": "e318275279746f34aafd61215a7c6dae5f4535101acfd658860c1230bcf35900",
+  "bytes": 21420,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_08_book8.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
@@ -10556,6 +10676,28 @@
   "url": "https://archive.org/download/bwb_W9-CTR-079/bwb_W9-CTR-079_page_numbers.json",
   "acquired": "2026-12-08",
   "hashed_on": "2026-12-09",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme03thom/catenaaureacomme03thom_djvu.xml",
+  "sha256": "5e7904eac04d4d52529fe4749c60efb01218ef7c8ab538d734fb8118a0e0a801",
+  "bytes": 25339786,
+  "url": "https://archive.org/download/catenaaureacomme03thom/catenaaureacomme03thom_djvu.xml",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-13",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme03thom/catenaaureacomme03thom_page_numbers.json",
+  "sha256": "26f1afabc40e372260d20fec70da7da08407b9a3248a2d182ff1a6153948cfd6",
+  "bytes": 142103,
+  "url": "https://archive.org/download/catenaaureacomme03thom/catenaaureacomme03thom_page_numbers.json",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-13",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },

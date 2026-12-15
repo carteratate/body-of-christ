@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "682faf64594d7e9aaedceb81cc195636"   # 1091: 5.6a adds Palladius's Lausiac History (Clarke, 1918) to master's 1090
+LIVE_DOCUMENT_IDS_MD5 = "38c5cbd54be5050529028a2ba2bd52d1"   # 1099: master's 1,092, Boethius (#661), Salvian (#656) and Palladius
 
 
 def test_every_entry_has_required_fields_and_known_status():

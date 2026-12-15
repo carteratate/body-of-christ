@@ -433,6 +433,12 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Catechism cites them as Cyril's.": (caution(
         "authorship", "Some manuscripts give these lectures to Cyril's successor, John of "
                       "Jerusalem; the Catechism cites them as Cyril's."),),
+    # 5.6a: Boethius's De fide catholica. The header names Boethius.
+    "Its attribution to Boethius is disputed: the best manuscripts give it no title or "
+    "author, though they hold it among his theological works.": (caution(
+        "authorship", "Its attribution is disputed: the best manuscripts give it no title "
+                      "or author, though they hold it among this writer's theological "
+                      "works."),),
     # 5.6a: Gregory the Great's Register (Barmby's notes). The header names Recared.
     "Its genuineness is doubted: it may be a forgery based on Gregory's letter to Recared.": (
         caution("authorship", "Its genuineness is doubted: it may be a forgery based on "
@@ -774,7 +780,9 @@ _TRANSLATIONS = {
     "Art and Book Company edition (1901)": "Art and Book Company edition (1901)",
 }
 _TAILS = re.compile(r"(?:\.\s+(?:Sourced via|Text:).*|;.*|,\s*(?:abridged|extract)\s*)$")
-_SENTENCE = re.compile(r"^(Translated by|Translation|Official English|From Hefele)")
+# The Catena Aurea's scanned Oxford volumes name no single translator: the credit names the
+# series and its editor (5.6c).
+_SENTENCE = re.compile(r"^(Translated by|Translation|Official English|From Hefele|Oxford translation, edited by)")
 _SERIES = ("Ante-Nicene Fathers", "Nicene and Post-Nicene Fathers")
 # Translators that are a community, read with "the": "the Benedictines of Stanbrook" (5.6b).
 _BODIES = ("Fathers of ", "Benedictines of ")
