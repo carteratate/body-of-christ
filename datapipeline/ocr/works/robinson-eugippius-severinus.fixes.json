@@ -1,0 +1,282 @@
+[
+ {
+  "passage": "0001",
+  "find": "LETTER OF EUGIPPIUS TO\n\nPASCHASIUS",
+  "replace": "LETTER OF EUGIPPIUS TO PASCHASIUS",
+  "why": "p. 15: the heading runs over two lines in print; joined into one heading paragraph (book notes). Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "consulship of Impor-tunus",
+  "replace": "consulship of Importunus",
+  "why": "p. 15: 'Impor-tunus' is broken at a line end in print ('Impor-' / 'tunus'); the name is Importunus. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "held by the kirlg of the Rugii",
+  "replace": "held by the king of the Rugii",
+  "why": "p. 21: OCR 'kirlg' for 'king' (a damaged 'n' in print). Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "of his kingship that was to",
+  "replace": "of his kingship that was to come.",
+  "why": "p. 21: the last line of chapter VII's summary, 'come.', was filed as a note; restored to the text. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "That Gil?uldus, king",
+  "replace": "That Gibuldus, king",
+  "why": "p. 23: OCR 'Gil?uldus' for 'Gibuldus' (a damaged 'b' in print). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "XL VI. Of the faith",
+  "replace": "XLVI. Of the faith",
+  "why": "p. 27: OCR split the numeral 'XLVI.' into 'XL VI.'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "THE\n\nLIFE OF SAINT SEVERINUS",
+  "replace": "THE LIFE OF SAINT SEVERINUS",
+  "why": "p. 29: the title runs over two lines in print; joined into one heading paragraph (book notes). Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "\" Pray for thyself/' she said",
+  "replace": "\" Pray for thyself,\" she said",
+  "why": "p. 47: OCR \"/'\" for the comma and closing quotation mark after 'thyself'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "at the weekly-market of the barbarians",
+  "replace": "at the weekly market of the barbarians",
+  "why": "p. 49: 'weekly' ends a line and 'market' opens the next with no hyphen in print; the book prints 'weekly market' inside a line on p. 44. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "with weeping/ and a little after, sanctify a fast/ he saith, 1 call a solemn",
+  "replace": "with weeping,' and a little after, 'sanctify a fast,' he saith, 'call a solemn",
+  "why": "pp. 55–56 print \"with weep- ing,' and a little after, 'sanctify a fast,' he saith, 'call a solemn assembly\"; the OCR read the quotation marks as '/' and '1' and lost one. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "enkindhng tapers",
+  "replace": "enkindling tapers",
+  "why": "p. 54: OCR 'enkindhng' for 'enkindling'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "Saint Severinus, saying r\" That",
+  "replace": "Saint Severinus, saying: \" That",
+  "why": "p. 55: OCR 'r' for the colon after 'saying'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "\" Have ye not read/' he said",
+  "replace": "\" Have ye not read,\" he said",
+  "why": "p. 55: OCR \"/'\" for the comma and closing quotation mark after 'read'. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "gather the congregation/ and the rest",
+  "replace": "gather the congregation,' and the rest",
+  "why": "p. 56: OCR '/' for the comma and closing single quotation mark after 'congregation' (the note call after it is left out). Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "unworthy. 0 that I may",
+  "replace": "unworthy. O that I may",
+  "why": "p. 59 prints 'O that I may'; the OCR read 'O' as '0'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "lay half -dead, and the b urial",
+  "replace": "lay half-dead, and the burial",
+  "why": "p. 59: OCR split 'half-dead' (one word inside the line in print) and 'burial'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "prayed witji many tears",
+  "replace": "prayed with many tears",
+  "why": "p. 62: OCR 'witji' for 'with'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "appointed thatSeverinus should",
+  "replace": "appointed that Severinus should",
+  "why": "p. 68: OCR ran 'that' and 'Severinus' together (tight spacing in print, two words). Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "thou op-posest the desire",
+  "replace": "thou opposest the desire",
+  "why": "p. 70: 'op-|posest' is a line-end hyphenation of 'opposest'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "assume the preeminence of",
+  "replace": "assume the preëminence of",
+  "why": "p. 70: print has 'preëminence' with a diaeresis; OCR dropped it. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "mortals' toil passe th away",
+  "replace": "mortals' toil passeth away",
+  "why": "p. 71: OCR split 'passeth'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "astonished bystanders, Blessed be",
+  "replace": "astonished bystanders, \" Blessed be",
+  "why": "p. 73: OCR dropped the opening quotation mark before 'Blessed'. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "like a fountain! M So, its",
+  "replace": "like a fountain! \" So, its",
+  "why": "p. 80: OCR read the closing quotation mark as 'M'. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "that the f oemen in",
+  "replace": "that the foemen in",
+  "why": "p. 83: OCR split 'foemen'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "how greatly it pronteth victors",
+  "replace": "how greatly it profiteth victors",
+  "why": "p. 85: OCR 'pronteth' for 'profiteth' (fi ligature misread). Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "They replied, \" Odoacer.' ' \" Odoacer,\"",
+  "replace": "They replied, \" Odoacer.\" \" Odoacer,\"",
+  "why": "p. 87: OCR read the closing quotation mark after 'Odoacer.' as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "found to be the 9 o\n\nauthor of forged",
+  "replace": "found to be the author of forged",
+  "why": "pp. 89–90: 'the' ends p. 89 and 'author' opens p. 90; '9 o' is p. 90's number, misread, and the break is the page's, not a paragraph's. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "forty days ago and straightway",
+  "replace": "forty days ago\"; and straightway",
+  "why": "p. 92: OCR dropped the closing quotation mark and semicolon after 'ago'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "request to you: God will surely",
+  "replace": "request to you: ' God will surely",
+  "why": "p. 96: OCR dropped the opening single quotation mark before 'God will surely visit you' (the close after 'hence.' is in the text). Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "Saint Valentine, 1 formerly",
+  "replace": "Saint Valentine, formerly",
+  "why": "p. 97 prints 'Saint Valentine,¹ formerly'; the '1' is the note call, set off by the line end, which the clean-up left. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "the wrath of God I \"",
+  "replace": "the wrath of God! \"",
+  "why": "p. 98: OCR read the exclamation mark after 'God' as 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "which I do not desire.' ' Then",
+  "replace": "which I do not desire.\" Then",
+  "why": "p. 98: OCR split the closing double quotation mark into \".' '\"; print has a single closing double quote. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "deny you his consolation.' '",
+  "replace": "deny you his consolation.\"",
+  "why": "p. 99: OCR split the closing double quotation mark into \".' '\"; print has a single closing double quote. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "sons in Christ/' he said",
+  "replace": "sons in Christ,\" he said",
+  "why": "p. 99: OCR read the comma and closing quotation mark after 'Christ' as \"/'\". Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "and said, Gather yourselves together '",
+  "replace": "and said, ' Gather yourselves together '",
+  "why": "p. 99: OCR dropped the opening single quotation mark before 'Gather'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "and which IOO",
+  "replace": "and which",
+  "why": "p. 100: 'IOO' is the next page's number '100' leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "continues": true,
+  "why": "p. 100: 'I will say.' continues the sentence that ends 0057 ('and which'), no indent in print."
+ },
+ {
+  "passage": "0058",
+  "find": "which are sanctified. To him",
+  "replace": "which are sanctified.' To him",
+  "why": "p. 102: OCR dropped the closing single quotation mark after 'sanctified.' (the quotation opens at 'And now I commend'). Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "brother Onoiilfus;",
+  "replace": "brother Onoülfus;",
+  "why": "p. 104: OCR misread 'Onoülfus' (diaeresis) as 'Onoiilfus'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "Onoulfus, however",
+  "replace": "Onoülfus, however",
+  "why": "p. 104: print has 'Onoülfus' with a diaeresis; OCR dropped it. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "behold afar no\n\noff the multitude",
+  "replace": "behold afar off the multitude",
+  "why": "p. 109-110: 'no' is the page number '110' leaked between pages, which also split the paragraph; the sentence runs on. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "thanks to God.. Marinus too",
+  "replace": "thanks to God.\n\nMarinus too",
+  "why": "p. 110: OCR read a speck as a second full stop and ran two paragraphs together; 'Marinus too' opens an indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "dwells with them. And\n\nPASCHASIUS\n\n112",
+  "replace": "dwells with them. And",
+  "why": "p. 112's running head 'PASCHASIUS' and its number, which recur on too few pages for the clean-up; the sentence runs on into the next passage. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "LETTER OF PASCHASIUS TO\n\nEUGIPPIUS",
+  "replace": "LETTER OF PASCHASIUS TO EUGIPPIUS",
+  "why": "p. 111: the heading runs over two lines in print; joined into one heading paragraph (book notes). Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "continues": true,
+  "why": "p. 112: 'so as thou hast told' continues the sentence that ends 0064 ('And'), no indent in print."
+ },
+ {
+  "passage": "0065",
+  "find": "faithful Mat-tathias",
+  "replace": "faithful Mattathias",
+  "why": "p. 112: 'Mat-|tathias' is a line-end hyphenation of the name 'Mattathias'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "is enlarged thereby. I",
+  "replace": "is enlarged thereby.",
+  "why": "p. 113: the trailing 'I' is the note call ³ after 'thereby.' misread; note calls are removed in this book. Checked against the page image."
+ }
+]

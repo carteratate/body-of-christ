@@ -93,7 +93,7 @@ class Removal:
     leaf: int
     page: str | None
     kind: str        # running_head | page_number | signature | catchword | speck |
-                     # margin_number | note_call (`pdf.py`) | rule | watermark | edge_strip |
+                     # margin_number | note_call (`pdf.py`, `strip_superscript_calls`) | rule | watermark | edge_strip |
                      # side_note
     text: str
     # A side note's place (`strip_side_notes`): its top and bottom in image pixels, and
@@ -200,6 +200,11 @@ def _low_head(line: Line, page: Page, heads: _Head) -> bool:
                                           and heads.repeated(line.text))
 
 
+# A page number as the OCR may read it: figures, with "i", "l", "o", "O" or "S" for some, and
+# a space inside.
+_READ_NUMBER = re.compile(r"^(?=.*\d)[\dilOoS]{1,3}(?: [\dilOoS]{1,2})?$|^[ilo]?[\dilOoS]{1,3}$")
+
+
 def _top_furniture(lines: list[Line], page: Page, heads: _Head) -> list[Removal]:
     """Take the running head, a page number set apart from it, and any mark above it off
     the top of `lines`."""
@@ -222,6 +227,14 @@ def _top_furniture(lines: list[Line], page: Page, heads: _Head) -> list[Removal]
             take(kind)
     elif _low_head(lines[0], page, heads):
         take("running_head")
+    elif (page.number and _READ_NUMBER.match(lines[0].text.strip()) and len(lines) > 1
+          and lines[0].top < HEAD_BAND * page.height and heads.repeated(lines[1].text)
+          and lines[1].top < HEAD_BAND * page.height):
+        # The page's number set apart from its head and read a little above it, often
+        # misread ("i6", "4 6", "io8": Robinson's Eugippius).
+        take("page_number")
+        take("running_head")
+        return out
     else:
         return out
     if out and out[-1].kind == "running_head" and lines and _PAGE_NUMBER.match(lines[0].text) \
@@ -637,6 +650,43 @@ def strip_edge(page: Page, fraction: float,
 SIDE_NOTE_FULL_LINES = 3
 
 
+# A note call printed as a superior figure: a word of figures this much shorter than the
+# line's other words and raised this far above their baseline (`superscript_calls`).
+CALL_HEIGHT = 0.75
+CALL_RAISE = 0.2
+_CALL_FIGURES = re.compile(r"^\d{1,2}$")
+
+
+def strip_superscript_calls(page: Page) -> tuple[list[Line], list[Removal]]:
+    """Take the note calls out of the page's lines where the OCR read a superior figure
+    as a word of its own ("Huns, 1 confusion"): figures only, set smaller than the line's
+    other words and raised above their baseline. A line's first word is kept, since a note
+    at the foot of the page opens with its figure (Robinson's Eugippius, 1914)."""
+    lines, removed = [], []
+    for line in page.lines:
+        parts = line.text.split(" ")
+        if not line.spans or len(parts) != len(line.spans) or len(parts) < 2:
+            lines.append(line)
+            continue
+        heights = sorted(b - t for t, b in line.spans)
+        bottoms = sorted(b for _, b in line.spans)
+        height, base = heights[len(heights) // 2], bottoms[len(bottoms) // 2]
+        keep = [k for k, (word, (top, bottom)) in enumerate(zip(parts, line.spans))
+                if k == 0 or not (_CALL_FIGURES.match(word)
+                                  and bottom - top < CALL_HEIGHT * height
+                                  and base - bottom > CALL_RAISE * height)]
+        if len(keep) == len(parts):
+            lines.append(line)
+            continue
+        for k in sorted(set(range(len(parts))) - set(keep)):
+            removed.append(Removal(page.leaf, page.number, "note_call",
+                                   f"{parts[k - 1]}|{parts[k]}"))
+        lines.append(replace(line, text=" ".join(parts[k] for k in keep),
+                             edges=tuple(line.edges[k] for k in keep) if line.edges else (),
+                             spans=tuple(line.spans[k] for k in keep)))
+    return lines, removed
+
+
 def strip_side_notes(page: Page) -> tuple[list[Line], list[Removal]]:
     """The page's lines without the words standing wholly outside its text block: the
     notes an editor set in the outer margin beside the text ("Example of Samson", Lewis's
@@ -780,6 +830,10 @@ def clean_work(workdir, sources=None, force: bool = False,
     if config.edge_strip:
         for page in pages:
             page.lines, removed = strip_edge(page, config.edge_strip, config.edge_strip_words)
+            strips += removed
+    if config.superscript_calls:
+        for page in pages:
+            page.lines, removed = strip_superscript_calls(page)
             strips += removed
     if config.side_notes:
         for page in pages:

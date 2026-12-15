@@ -119,6 +119,41 @@ def test_running_head_found_by_repetition_without_page_number():
     assert any("THE NINTH GENERAL COUNCIL" in p.text for p in result.paragraphs)
 
 
+def test_a_page_number_read_above_its_running_head_goes_with_it():
+    # Robinson's Eugippius: the even page's number sits a little higher than its head, and
+    # the OCR misreads some of them ("i6"); both go when a recurring head is below.
+    def page(leaf, number, read, number_top=410):
+        lines = sorted([Line(read, 150, number_top, 230, number_top + 60),
+                        Line("EUGIPPIUS", 900, 415, 1200, 465)], key=lambda ln: ln.top) + [
+            Line(f"Body line {k} of the page with ordinary words in it", 150, 560 + 90 * k,
+                 1850, 620 + 90 * k) for k in range(5)]
+        return Page(leaf, 2000, 3800, lines, number=number)
+    # Most pages set the head a little higher, which is how it is known to recur.
+    pages = [page(0, "16", "i6"), page(1, "18", "18", 420), page(2, "20", "20", 420),
+             page(3, "22", "22", 420)]
+    result = clean_pages(pages)
+    assert [(r.kind, r.text) for r in result.removals if r.leaf == 0] == [
+        ("page_number", "i6"), ("running_head", "EUGIPPIUS")]
+    assert not any("EUGIPPIUS" in p.text or "i6" in p.text for p in result.paragraphs)
+
+
+def test_superscript_calls_go_but_not_a_lines_first_word():
+    from ocr.furniture import strip_superscript_calls
+    words = ["the", "Huns,", "1", "confusion"]
+    spans = ((2525, 2579), (2526, 2580), (2528, 2558), (2525, 2578))
+    body = Line(" ".join(words), 600, 2525, 1600, 2580, spans=spans,
+                edges=((600, 700), (720, 900), (905, 920), (940, 1600)))
+    note = Line("1 Georg Kaufmann says", 700, 2750, 1300, 2804,
+                spans=((2751, 2777), (2750, 2803), (2751, 2793), (2765, 2804)))
+    year = Line("In 453 there", 600, 2600, 1200, 2655,
+                spans=((2600, 2654), (2601, 2655), (2600, 2655)))
+    lines, removed = strip_superscript_calls(Page(43, 2000, 3800, [body, note, year], number="36"))
+    assert [ln.text for ln in lines] == ["the Huns, confusion", "1 Georg Kaufmann says",
+                                         "In 453 there"]
+    assert lines[0].spans == (spans[0], spans[1], spans[3])
+    assert [(r.kind, r.text) for r in removed] == [("note_call", "Huns,|1")]
+
+
 def test_specks_signatures_and_catchwords_removed():
     body = [Line(f"Ordinary words on line {k} of this page run on", 150, 300 + 75 * k, 1850, 360 + 75 * k)
             for k in range(4)]

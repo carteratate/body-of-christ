@@ -6535,6 +6535,24 @@
   "planned_for": null
  },
  {
+  "work": "The Life of Saint Severinus",
+  "author": "Eugippius",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/saintseverinus00eugiuoft/",
+  "document_id": "64bb0187-b135-560c-8f9b-8d1b7efbc2a4",
+  "edition": "Eugippius, The Life of Saint Severinus, translated into English for the first time, with notes, by George W. Robinson (Cambridge, Mass.: Harvard University Press, 1914; Harvard Translations); Internet Archive scan saintseverinus00eugiuoft, cleaned under 1.2f and proofread against the page images",
+  "translator": "George W. Robinson",
+  "first_published": 1914,
+  "source_url": "https://archive.org/details/saintseverinus00eugiuoft",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by George W. Robinson (1914)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "A Plea for the Christians",
   "author": "Athenagoras",
   "collection": "church-fathers",

@@ -3415,6 +3415,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/saintseverinus00eugiuoft/saintseverinus00eugiuoft_djvu.xml",
+  "sha256": "eb20ce2b1dc4a8497ff5d4a5215e38a4adb3d2203f66df1a3aba95c1442a19d1",
+  "bytes": 1880651,
+  "url": "https://archive.org/download/saintseverinus00eugiuoft/saintseverinus00eugiuoft_djvu.xml",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Eugippius, Robinson 1914; the Archive has no page map for it, so the work names each leaf's page): the OCR the text is cleaned and proofread from (ocr/)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/third-century-2.xml",
   "sha256": "a0623805b4c825198bf4542a4976c58f755808a531fb72b7cb481633ebb59744",
   "bytes": 5795506,
