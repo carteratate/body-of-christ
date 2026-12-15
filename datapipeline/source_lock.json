@@ -10549,6 +10549,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/catenaaureacomme03thom/catenaaureacomme03thom_djvu.xml",
+  "sha256": "5e7904eac04d4d52529fe4749c60efb01218ef7c8ab538d734fb8118a0e0a801",
+  "bytes": 25339786,
+  "url": "https://archive.org/download/catenaaureacomme03thom/catenaaureacomme03thom_djvu.xml",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-13",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme03thom/catenaaureacomme03thom_page_numbers.json",
+  "sha256": "26f1afabc40e372260d20fec70da7da08407b9a3248a2d182ff1a6153948cfd6",
+  "bytes": 142103,
+  "url": "https://archive.org/download/catenaaureacomme03thom/catenaaureacomme03thom_page_numbers.json",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-13",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/catherine_g-life.xml",
   "sha256": "ee24a3b62a758a4769000b3c3eafd7f132d9bdba964bfdc74deb59ed22b53be4",
   "bytes": 482030,
