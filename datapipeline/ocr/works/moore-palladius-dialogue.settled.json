@@ -137,18 +137,24 @@
   "passage": "0057",
   "typed": "Praenetum",
   "ocr": "Prenetum",
-  "why": "p. 71 prints Prænetum; the ligature typed as ae (the proofreader's fix)."
+  "why": "p. 73 prints Prænetum; the ligature typed as ae (the proofreader's fix)."
  },
  {
   "passage": "0061",
   "typed": "manœuvres",
   "ocr": "manceuvres",
-  "why": "p. 77 prints counter-manœuvres; OCR misread of œ (the proofreader's fix)."
+  "why": "p. 78 prints counter-manœuvres; OCR misread of œ (the proofreader's fix)."
  },
  {
   "passage": "0166",
   "typed": "I",
   "ocr": "J",
-  "why": "p. 185 prints \"I have set\"; the OCR reads the I as J (the proofreader's fix)."
+  "why": "p. 186 prints \"I have set\"; the OCR reads the I as J (the proofreader's fix)."
+ },
+ {
+  "passage": "0180",
+  "typed": "resourceless",
+  "ocr": "resource less",
+  "why": "p. 198 prints \"resource-\" at a line's end and \"less\" on the next: the hyphen breaks the line (Sol review round 1; read on a crop of the page image; provisional)."
  }
 ]

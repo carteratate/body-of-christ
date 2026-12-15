@@ -364,5 +364,41 @@
   "find": "defiling the cars",
   "replace": "defiling the ears",
   "why": "p. 194 prints 'ears'; the transcription had 'cars'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "Deacon. Your opening",
+  "replace": "Deac. Your opening",
+  "why": "p. 1: the print abbreviates the speakers throughout (\"Deac.\") (Sol review round 1; read on a crop of the page image)"
+ },
+ {
+  "passage": "0001",
+  "find": "Bishop. The gifts which",
+  "replace": "Bish. The gifts which",
+  "why": "p. 1: the print abbreviates the speakers throughout (\"Bish.\") (Sol review round 1; read on a crop of the page image)"
+ },
+ {
+  "passage": "0069",
+  "find": "brazen-laced",
+  "replace": "brazen-faced",
+  "why": "p. 85: the print has \"brazen-faced\" (Sol review round 1; read on a crop of the page image)"
+ },
+ {
+  "passage": "0114",
+  "find": "ought-est",
+  "replace": "oughtest",
+  "why": "p. 135: the hyphen breaks the line (Sol review round 1; read on a crop of the page image)"
+ },
+ {
+  "passage": "0172",
+  "find": "remem-berest",
+  "replace": "rememberest",
+  "why": "p. 191: the hyphen breaks the line (Sol review round 1; read on a crop of the page image)"
+ },
+ {
+  "passage": "0180",
+  "find": "resource-less",
+  "replace": "resourceless",
+  "why": "p. 198: the hyphen breaks the line (Sol review round 1; read on a crop of the page image; provisional)"
  }
 ]

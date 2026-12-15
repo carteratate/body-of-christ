@@ -47,6 +47,27 @@ def test_dashes_and_spaced_possessives_are_cleaned():
         "Chrysostom's friends—and—the 'word' so"
 
 
+def test_sub_headings_are_told_from_speech_and_narrative():
+    for heading in ("An Illustration from the New Testament", '"Leave the Church"',
+                    "Theodorus desires the Truth, and Nothing but the Truth",
+                    "Chrysostom as Deacon and Priest."):
+        assert pd._is_heading(heading), heading
+    for line in ("Deac. For example, father?", "Bish. How?", "Episc. That is so.",
+                 "And Theodorus said----", "The speaker answered:",
+                 "That is very clear, said Theodorus."):
+        assert not pd._is_heading(line), line
+
+
+def test_a_paragraph_runs_to_where_the_next_opens():
+    # An empty paragraph is skipped; a passage without paragraph pages runs over its own.
+    data = {"passages": [{"id": "0001", "pages": ["7", "8", "9"],
+                          "paragraph_pages": ["7", "x", "9"], "text": "a\n\n\n\nb"},
+                         {"id": "0002", "pages": ["9", "10"], "text": "c"}]}
+    assert pd.paragraph_pages(data) == [["7", "8", "9"], ["9"], ["9", "10"]]
+    pieces = [(0, "a"), (1, "b (part)"), (1, "b (rest)"), (2, "c")]
+    assert [pd._last_paragraph(pieces, n, 3) for n in range(1, 5)] == [0, 1, 1, 2]
+
+
 @pytest.mark.skipif(not (TEXTS_DIR / f"{pd.WORK}.json").exists(),
                     reason="frozen OCR text not present")
 def test_the_work_builds():
@@ -57,6 +78,11 @@ def test_the_work_builds():
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
     text = "\n\n".join(p.content for p in doc.passages)
     assert "--" not in text and "CHAPTER" not in text
+    # A sub-heading goes with the paragraph under it, never at a passage's end.
+    assert not [p.anchor for p in doc.passages if pd._is_heading(p.content.split("\n\n")[-1])]
+    # A passage's pages are those its own paragraphs run over.
+    pages = {p.anchor: p.metadata["pages"] for p in doc.passages}
+    assert pages["dialogue-on-the-life-of-chrysostom/chapter-1/from-p25"] == ["7", "8", "9"]
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{pd.WORK}.json").exists(),
