@@ -2707,6 +2707,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/boethius-tractates-pg13316.txt",
+  "sha256": "44074578f5ef881b766bf835ba6e5bf4805020c83a79806564ffdbc7bd85f018",
+  "bytes": 665773,
+  "url": "https://www.gutenberg.org/ebooks/13316.txt.utf-8",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Project Gutenberg's text of Boethius's Theological Tractates and Consolation (Loeb, 1918; eBook #13316), public domain; ingest/boethius_tractates.py reads from it the English of the five tractates"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/city-of-god.xml",
   "sha256": "b8ca21dfa7d553681651f85197064b0fe52ae6c17e5e17252df9301536a4ae2a",
   "bytes": 4137798,
@@ -2814,13 +2825,177 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/irenaeus-demonstr.xml",
+  "sha256": "a7c68c11dba49374d06672a5d90d2d8dcaaf10188f27c679b4327b44d133cde5",
+  "bytes": 452582,
+  "url": "https://ccel.org/ccel/irenaeus/demonstr.xml",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lausiachistoryof00palluoft/lausiachistoryof00palluoft_djvu.xml",
+  "sha256": "7d90e2e18bb1459a44bc50f65e1533708c6430c77c02cee8b9903787903da868",
+  "bytes": 4616570,
+  "url": "https://archive.org/download/lausiachistoryof00palluoft/lausiachistoryof00palluoft_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Palladius, The Lausiac History, Lowther Clarke 1918): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book01.html",
+  "sha256": "377c07f1a17a76ed03d5af8cc12d8df097e438ca4109d88837802d095387ec04",
+  "bytes": 123688,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book01.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book02.html",
+  "sha256": "39ce5cc214a7780fa95b619a434e06b5aa2e2e0fd7faf7fa6e8c2e159e00f82a",
+  "bytes": 207723,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book02.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book03.html",
+  "sha256": "c95c0cec2eec9eb54b2dbad0000c504985acd6f7c93d9518fac29732b95faaf0",
+  "bytes": 171527,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book03.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book04.html",
+  "sha256": "fc09721feb2cc0e5c5e115bd4340f0db35d87b74e8d923a08a42cc7fa6c116c3",
+  "bytes": 214048,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book04.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book05.html",
+  "sha256": "2d6e0e41ec2cf969cd6d7b40a1a40f1450417747c6c0ebc01484979af1f79947",
+  "bytes": 243495,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book05.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book06.html",
+  "sha256": "f3407011dfa3f5b65343679815c3fd6213ef2b411fb6f7a2bf5a60461650cd09",
+  "bytes": 150658,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book06.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book07.html",
+  "sha256": "5e2794ff6c8e5e3c6b3f542fd4a3ad8b5ab8d29b14be27b13170aabc9d276cad",
+  "bytes": 167184,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book07.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book08.html",
+  "sha256": "355f7124a2d75b77a8ffd0762acb4492bf462de1ddf4a1799738d8b08ac690b0",
+  "bytes": 261718,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book08.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book09.html",
+  "sha256": "b7d924ebd50bf4c70c893602228a0a1d06fa1204e70e505822fba5bfc32d98f5",
+  "bytes": 275205,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book09.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Book10.html",
+  "sha256": "dbf32ebe849cb2da629a113c6a67b34d45ebf8b1854cf3922eb029c8ec63b970",
+  "bytes": 156619,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Book10.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Epistle.html",
+  "sha256": "016a403cdd51df333425b0e4f9fdc886bb93d4e9589bf6710abdda04c0b98096",
+  "bytes": 34110,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Epistle.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/lectionary-moralia/Preface.html",
+  "sha256": "6df772f398800ed0bf92e4cae6b6c2882d8da7c42f558e353172123a05f25f5a",
+  "bytes": 56417,
+  "url": "https://www.lectionarycentral.com/GregoryMoralia/Preface.html",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Lectionary Central's transcription of Gregory's Morals on the Book of Job (Library of the Fathers, 1844), vol. I: the typed text (ocr/lectionary.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "4248fe4d911f8170ee47eed833023e37c06a396f870573ba48635685f4d3de1a",
-  "bytes": 10005,
+  "sha256": "7a4d9bbd2b61f857138924d6a5e5651d826bca2e820c4d3151d4e19697691949",
+  "bytes": 10299,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-12-10",
+  "hashed_on": "2026-12-15",
   "role": "adapter-auxiliary"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/moralsonbookofj01greg/moralsonbookofj01greg_djvu.xml",
+  "sha256": "8a4411459641e3a83c03011054c175bb109d02701c14ad3a02ca728f05783072",
+  "bytes": 21674228,
+  "url": "https://archive.org/download/moralsonbookofj01greg/moralsonbookofj01greg_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Gregory the Great, Morals on the Book of Job, Library of the Fathers vol. 18, 1844): the OCR the typed transcription is checked against (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",
@@ -2950,6 +3125,10 @@
   "url": "https://ccel.org/ccel/s/schaff/npnf202.xml",
   "acquired": "2026-12-09",
   "hashed_on": "2026-12-09",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/npnf203.xml",
   "sha256": "f2683481bded09cf90369589dd40330e231c83e6dbd4cb1aec730c9b90f9ec3a",
   "bytes": 4264937,
@@ -3067,6 +3246,17 @@
   "acquired": "unknown-before-2026-09-29",
   "hashed_on": "2026-10-04",
   "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/ongovernmentofgo00salv/ongovernmentofgo00salv_djvu.xml",
+  "sha256": "b114d994c22097eccf12827ccdb3e218bcbc435ceb8631aac441cfe0c9ffe6f9",
+  "bytes": 7160310,
+  "url": "https://archive.org/download/ongovernmentofgo00salv/ongovernmentofgo00salv_djvu.xml",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Salvian, On the Government of God, Sanford 1930): the OCR the typed transcription is checked against (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",
@@ -3375,6 +3565,105 @@
   "hashed_on": "2026-12-06",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-palladius/palladius_lausiac_02_text.htm",
+  "sha256": "0b32073a2e019b17ec4c90a1d728e8e28f012f012cbc290b16dd52001cdd59c6",
+  "bytes": 324851,
+  "url": "https://www.tertullian.org/fathers/palladius_lausiac_02_text.htm",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Lowther Clarke's Lausiac History (1918): the typed text (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_01_book1.htm",
+  "sha256": "aebf5bf2e7767ba365499f45a897e9ab7177cb0a6753d9dc87d382f4a1e4a857",
+  "bytes": 69666,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_01_book1.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_02_book2.htm",
+  "sha256": "f70a87f5758c5186763213478396f395db99d8e61c88903741f98cc542bc40be",
+  "bytes": 28463,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_02_book2.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_03_book3.htm",
+  "sha256": "9846bd9190ef780f58d2f438d3911bfee4bddf19d8dc3eb7e5eec3b0a03e53e0",
+  "bytes": 52526,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_03_book3.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_04_book4.htm",
+  "sha256": "0dfc9680c0cb598c0328952dc2bc28a4c1c63fb709cfef1f3a2676f3b036c903",
+  "bytes": 89191,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_04_book4.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_05_book5.htm",
+  "sha256": "9fe8ef237f365f7517fba5a49143fb4193c218b393ccf93de2528bc1ad0e0ee8",
+  "bytes": 62178,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_05_book5.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_06_book6.htm",
+  "sha256": "58f540c44cfbe25332840b44b5ad58bd1ccb7bb7f659b11d502a390c7fdfa1cf",
+  "bytes": 80705,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_06_book6.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_07_book7.htm",
+  "sha256": "7085e8504df8d487010198e7670a81b2b54cf9be65b40129978923ed885285ed",
+  "bytes": 86346,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_07_book7.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-salvian/salvian_gov_08_book8.htm",
+  "sha256": "e318275279746f34aafd61215a7c6dae5f4535101acfd658860c1230bcf35900",
+  "bytes": 21420,
+  "url": "https://www.tertullian.org/fathers/salvian_gov_08_book8.htm",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Salvian's On the Government of God (Sanford, 1930), public domain; the text of ocr/texts/sanford-salvian-government.json, checked against the scan"
  },
  {
   "collection": "church-fathers",
@@ -10540,6 +10829,28 @@
   "url": "https://archive.org/download/bwb_W9-CTR-079/bwb_W9-CTR-079_page_numbers.json",
   "acquired": "2026-12-08",
   "hashed_on": "2026-12-09",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme03thom/catenaaureacomme03thom_djvu.xml",
+  "sha256": "5e7904eac04d4d52529fe4749c60efb01218ef7c8ab538d734fb8118a0e0a801",
+  "bytes": 25339786,
+  "url": "https://archive.org/download/catenaaureacomme03thom/catenaaureacomme03thom_djvu.xml",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-13",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme03thom/catenaaureacomme03thom_page_numbers.json",
+  "sha256": "26f1afabc40e372260d20fec70da7da08407b9a3248a2d182ff1a6153948cfd6",
+  "bytes": 142103,
+  "url": "https://archive.org/download/catenaaureacomme03thom/catenaaureacomme03thom_page_numbers.json",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-13",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },

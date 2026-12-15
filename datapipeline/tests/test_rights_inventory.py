@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "ce0613f241dc278dd9630fc0cad276ac"   # 1092: 5.6a adds the histories of Socrates and Sozomen (NPNF2-02) to master's 1090
+LIVE_DOCUMENT_IDS_MD5 = "a964c81e3bce28d0fb383e0cc653eff8"   # 1102: master's 1,092, #661, #656, #663, #664 and Socrates's and Sozomen's histories
 
 
 def test_every_entry_has_required_fields_and_known_status():
