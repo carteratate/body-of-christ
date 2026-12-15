@@ -71,8 +71,5 @@ def test_the_work_builds():
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{pl.WORK}.json").exists(),
                     reason="frozen OCR text not present")
-@pytest.mark.xfail(strict=True, reason="the sample waits for Carter's check (ocr serve "
-                   "clarke-palladius-lausiac); drop this mark when the text is refrozen "
-                   "at pass")
 def test_the_text_passed_its_gate():
     assert read_text(pl.WORK)["gate"] == "pass"
