@@ -2707,6 +2707,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/boethius-tractates-pg13316.txt",
+  "sha256": "44074578f5ef881b766bf835ba6e5bf4805020c83a79806564ffdbc7bd85f018",
+  "bytes": 665773,
+  "url": "https://www.gutenberg.org/ebooks/13316.txt.utf-8",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Project Gutenberg's text of Boethius's Theological Tractates and Consolation (Loeb, 1918; eBook #13316), public domain; ingest/boethius_tractates.py reads from it the English of the five tractates"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/city-of-god.xml",
   "sha256": "b8ca21dfa7d553681651f85197064b0fe52ae6c17e5e17252df9301536a4ae2a",
   "bytes": 4137798,
