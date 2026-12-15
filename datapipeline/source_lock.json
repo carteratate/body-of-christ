@@ -2835,6 +2835,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/lausiachistoryof00palluoft/lausiachistoryof00palluoft_djvu.xml",
+  "sha256": "7d90e2e18bb1459a44bc50f65e1533708c6430c77c02cee8b9903787903da868",
+  "bytes": 4616570,
+  "url": "https://archive.org/download/lausiachistoryof00palluoft/lausiachistoryof00palluoft_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "a 5.6a scan (Palladius, The Lausiac History, Lowther Clarke 1918): the OCR the typed transcription is checked against (ocr/typed.py)"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
   "sha256": "4bdc317a0199875a25e50e3c8f015055db09cdc7646a0810f57767f640c6518f",
   "bytes": 10039,
@@ -3401,6 +3412,17 @@
   "hashed_on": "2026-12-06",
   "role": "vendored-unregistered",
   "note": "Roger Pearse's transcription of Cyril, LFC 47, public domain; the text of ocr/texts/lof-cyril-47-*.json, checked against the scan"
+ },
+ {
+  "collection": "church-fathers",
+  "path": "church-fathers/pearse-palladius/palladius_lausiac_02_text.htm",
+  "sha256": "0b32073a2e019b17ec4c90a1d728e8e28f012f012cbc290b16dd52001cdd59c6",
+  "bytes": 324851,
+  "url": "https://www.tertullian.org/fathers/palladius_lausiac_02_text.htm",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Roger Pearse's transcription of Lowther Clarke's Lausiac History (1918): the typed text (ocr/typed.py)"
  },
  {
   "collection": "church-fathers",

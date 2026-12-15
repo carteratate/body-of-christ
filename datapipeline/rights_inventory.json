@@ -3442,6 +3442,24 @@
   "planned_for": null
  },
  {
+  "work": "The Lausiac History",
+  "author": "Palladius",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/lausiachistoryof00palluoft/",
+  "document_id": "96ef4a78-4ac3-5e21-9225-691ac889dfdf",
+  "edition": "The Lausiac History of Palladius, translated by W. K. Lowther Clarke, Translations of Christian Literature, Series I: Greek Texts (London: S.P.C.K.; New York: Macmillan, 1918); Internet Archive scan lausiachistoryof00palluoft. Text from Roger Pearse's transcription (tertullian.org, public domain), checked word by word against the scan",
+  "translator": "W. K. Lowther Clarke",
+  "first_published": 1918,
+  "source_url": "https://archive.org/details/lausiachistoryof00palluoft",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by W. K. Lowther Clarke (1918)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "Letters of Augustine",
   "author": "Augustine",
   "collection": "church-fathers",

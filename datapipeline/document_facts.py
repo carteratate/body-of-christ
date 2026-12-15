@@ -408,6 +408,9 @@ FATHERS_DATES = {
     # battle of Toulouse puts it after 440 (Pellegrino: 439 to 451; Griffe: about 445).
     _CF + "ongovernmentofgo00salv-on-the-government-of-god": (
         440, "after 440", "III (Spanish), Salvian of Marseilles, p. 648"),
+    # 5.6a: Palladius's Lausiac History (Clarke, 1918), written in 419-420.
+    _CF + "lausiachistoryof00palluoft-the-lausiac-history": (
+        420, "419 to 420", "II (Spanish), Palladius, p. 194"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -502,6 +505,7 @@ FATHERS_GENRES = {
                                        "commentaryongosp01cyri-commentary-on-john")},
     _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
     _CF + "ongovernmentofgo00salv-on-the-government-of-god": "treatise",
+    _CF + "lausiachistoryof00palluoft-the-lausiac-history": "other",   # 5.6a
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},
