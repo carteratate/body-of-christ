@@ -173,7 +173,9 @@ def test_no_label_cut_mid_word():
         src = _SRC if d.collection == "medieval" else _CF_SRC
         for p in d.passages:
             f = (p.metadata or {}).get("source_file")
-            if f is None:       # a scanned work (5.6c), whose labels no ThML div gives
+            # A scanned work (5.6c) or a Project Gutenberg text (Boethius's tractates), whose
+            # labels no ThML div gives.
+            if f is None or not f.endswith(".xml"):
                 continue
             if f not in titles:
                 titles[f] = {e.get("id"): " ".join((e.get("title") or "").split())

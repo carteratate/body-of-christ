@@ -33,7 +33,7 @@ from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
-from ingest import anf03, bede, npnf110, npnf202, npnf203, npnf204, npnf205, npnf206, npnf209, npnf211, stromata_chadwick
+from ingest import anf03, bede, irenaeus, npnf110, npnf202, npnf203, npnf204, npnf205, npnf206, npnf209, npnf211, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
 
@@ -393,6 +393,13 @@ NPNF_WORKS = {
     # expansion sweep's section 5): the five books (`v`), each chapter a div; the editor's
     # preface, introduction and life of Bede are outside it. CCEL's copy does not print
     # Bede's own preface, the dedication to King Ceolwulf.
+    # Irenaeus's Demonstration of the Apostolic Preaching in J. Armitage Robinson's
+    # translation from the Armenian (SPCK, 1920; 5.6a, from the expansion sweep's section
+    # 5): the text (`iv`), one chapter of his hundred numbered sections; Robinson's preface
+    # and introduction and the indexes are outside it.
+    "irenaeus-demonstr.xml": (NpnfWork("iv", "Irenaeus",
+                                       "The Demonstration of the Apostolic Preaching",
+                                       style="irenaeus"),),
     "bede-history.xml": (NpnfWork("v", "Bede", "The Ecclesiastical History of the English Nation",
                                   style="bede"),),
     # NPNF2-03 (5.6a, from the expansion sweep's section 5): Jerome's and Gennadius's Lives
@@ -815,7 +822,10 @@ _NPNF_TAILS = {("npnf207.xml", "ii.xiii"): "ii.xiii-p86",
                ("npnf114.xml", "v.xxxviii"): "v.xxxviii-p76",
                # The Continuation of Bede after the History's closing prayer, with the
                # editor's note over it: annals by a later hand.
-               ("bede-history.xml", "v.v.xxiii"): "v.v.xxiii-p88"}
+               ("bede-history.xml", "v.v.xxiii"): "v.v.xxiii-p88",
+               # Robinson's "Additional Note" after the Demonstration's last section, on
+               # the Patrologia Orientalis edition of 1919, and his note on p. 78 (rule G).
+               ("irenaeus-demonstr.xml", "iv"): "iv-p106"}
 
 # ------------------------------------------------------------------ 1.8c: names
 
@@ -1915,6 +1925,13 @@ _BEDE_CHAPTER = re.compile(r"^CHAP\.\s*([IVXLC ]+)\.\s*(.*)$")
 _BEDE_DATE = re.compile(r"\s*\[[^\]]*\]\s*$")
 
 
+def _irenaeus_head(filename, elem, parent_map=None) -> _Head:
+    """The Demonstration's one chapter: the title Robinson sets over the text in two `h2`
+    lines ("THE DEMONSTRATION OF THE" / "APOSTOLIC PREACHING"), dropped (the label says it)."""
+    lines = [b for b in direct_blocks(elem) if b.tag == "h2"]
+    return _Head(None, "The Demonstration of the Apostolic Preaching", lines)
+
+
 def _bede_head(filename, elem, parent_map=None) -> _Head:
     """A chapter of Bede's History: its number and title from the `h3` ("CHAP. III. How
     Claudius…"; the div's title is clipped), without the date the editor adds in brackets
@@ -3010,7 +3027,7 @@ def _jerome_head(filename, elem, parent_map=None) -> _Head:
 _HEADS = {"cassian": _cassian_head, "nyssa": _nyssa_head, "hilary": _hilary_head, "jerome": _jerome_head, "ephrem": _ephrem_head, "athanasius": _athanasius_head, "basil": _basil_head, "lectures": _lecture_head, "orations": _oration_head,
           "letters207": _letter207_head, "ambrose": _ambrose_head, "leo": _leo_head,
           "pastoral": _pastoral_head, "register": _register_head,
-          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head, "anf09": _anf09_head, "anf03": _anf03_head, "bede": _bede_head, "npnf203": _npnf203_head, "npnf202": _npnf202_head,
+          "chrysostom": _chrysostom_head, "dionysius": _dionysius_head, "anf09": _anf09_head, "anf03": _anf03_head, "bede": _bede_head, "irenaeus": _irenaeus_head, "npnf203": _npnf203_head, "npnf202": _npnf202_head,
           "homilies": _homily_head, "augustine-letters": _augustine_letter_head,
           "augustine-treatise": _augustine_treatise_head,
           "augustine-sermons": _augustine_sermon_head,
@@ -3059,7 +3076,7 @@ def _npnf_document(filename, w: NpnfWork, work, parent_map):
     quotes = [q for q in kept_quotes(filename) if q.div in divs]
     editor.quotes = {q.anchor: q for q in quotes}
     order = {e.get("id"): k for k, e in enumerate(work.iter()) if e.get("id")}
-    if w.style in ("athanasius", "nyssa", "npnf203") and any(c.tag in ("p", "verse")
+    if w.style in ("athanasius", "nyssa", "npnf203", "irenaeus") and any(c.tag in ("p", "verse")
                                                             for c in work):
         # NPNF2-04, NPNF2-05 and NPNF2-03 print some works as one div: its own text is the
         # first chapter.
@@ -3599,6 +3616,8 @@ def _npnf_documents(filename, root, parent_map) -> list[Document]:
         npnf110.prepare(root, parent_map)
     if filename == npnf211.FILE:
         npnf211.prepare(root, parent_map)
+    if filename == irenaeus.FILE:
+        irenaeus.prepare(root, parent_map)
     divs = {e.get("id"): e for e in root.iter() if e.get("id")}
     listed = {(paragraph, printed) for (f, paragraph), entries in _LISTED_NOTES.items()
               if f == filename for printed, _ in entries}
