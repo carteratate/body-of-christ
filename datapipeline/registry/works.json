@@ -7959,6 +7959,48 @@
   "card_translator": "Nicene and Post-Nicene Fathers, Series II"
  },
  {
+  "work_id": "church-fathers/irenaeus-demonstr/iv",
+  "document_id": "1ddc7965-772c-5f83-86a6-065700b5587c",
+  "collection": "church-fathers",
+  "source_key": "church-fathers/irenaeus-demonstr.xml#iv",
+  "title": "The Demonstration of the Apostolic Preaching",
+  "author": "Irenaeus",
+  "frozen_on": "2026-12-14",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": true,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": "include",
+   "decision_basis": "Irenaeus of Lyons is a Doctor of the Church (Pope Francis, 21 January 2022): limit 2 passes his works whatever their date (docs/research/R1-rule-a-dating.md, table: Irenaeus, born; Doctor 2022)."
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 180,
+  "date_display": "about 180",
+  "translation": "J. Armitage Robinson, from the Armenian (1920)",
+  "source_credit": "Sourced via CCEL.org",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by J. Armitage Robinson, from the Armenian (1920)"
+ },
+ {
   "work_id": "church-fathers/npnf101/vii.1",
   "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
   "collection": "church-fathers",

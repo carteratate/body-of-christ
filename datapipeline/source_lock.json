@@ -2825,12 +2825,22 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/irenaeus-demonstr.xml",
+  "sha256": "a7c68c11dba49374d06672a5d90d2d8dcaaf10188f27c679b4327b44d133cde5",
+  "bytes": 452582,
+  "url": "https://ccel.org/ccel/irenaeus/demonstr.xml",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "e4395fa505771dbd5205563283422d422771c2ddcdb73f1d85c14b53fde2cf1f",
-  "bytes": 9745,
+  "sha256": "4bdc317a0199875a25e50e3c8f015055db09cdc7646a0810f57767f640c6518f",
+  "bytes": 10039,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-12-07",
+  "hashed_on": "2026-12-14",
   "role": "adapter-auxiliary"
  },
  {

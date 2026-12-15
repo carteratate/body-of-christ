@@ -87,8 +87,10 @@ ITEM = "5.6a"
 # ANF III's Tertullian (5.6a) took rm-21701 to rm-21799.
 # Bede's Ecclesiastical History (5.6a) took rm-21801 to rm-21899.
 # NPNF2-03's Jerome, Gennadius and Anastasius (5.6a) took rm-21901 to rm-21910.
-# NPNF2-03's Rufinus (5.6a) takes rm-21911 to rm-21950.
-IDS = ((21911, 21950),)
+# NPNF2-03's Rufinus (5.6a) took rm-21911 to rm-21930; NPNF2-03's Theodoret takes rm-21931 on.
+# Irenaeus's Demonstration (Robinson, 1920; 5.6a, the sweep's section 5) takes rm-23001
+# to rm-23099 (NPNF2-02, #653, holds rm-22001 to rm-22999).
+IDS = ((23001, 23099),)
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -148,6 +150,7 @@ R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
 R1_AUGUSTINE_104 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-04)")
 R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-09)")
 R1_BEDE = R1_ADDENDUM.replace("(Basil)", "(Bede)")
+R1_IRENAEUS = "docs/research/R1-rule-a-dating.md, table: Irenaeus, born; Doctor 2022"
 R1_NPNF203 = R1_ADDENDUM.replace("(Basil)", "(Jerome, Gennadius and Anastasius, NPNF2-03)")
 R1_NYSSA = R1_ADDENDUM.replace("(Basil)", "(Gregory of Nyssa, NPNF2-05)")
 T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorpus gives among "
@@ -230,6 +233,8 @@ EXCLUDED = {
     "dionysius-works.xml": {},
     # Bede, a Doctor: nothing leaves under rule A.
     "bede-history.xml": {},
+    # Irenaeus, a Doctor (Francis, 2022): nothing leaves under rule A.
+    "irenaeus-demonstr.xml": {},
     # NPNF2-03: nothing read here leaves under rule A; Theodoret and Rufinus are not read.
     "npnf203.xml": {},
     "npnf208.xml": {
@@ -451,6 +456,11 @@ RULE_A = {
         **_DOCTOR_RULE_A,
         "decision_basis": "Bede is a Doctor of the Church: limit 2 passes his works whatever "
                           f"their date ({R1_BEDE})."},
+    "church-fathers/irenaeus-demonstr/iv": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Irenaeus of Lyons is a Doctor of the Church (Pope Francis, 21 "
+                          "January 2022): limit 2 passes his works whatever their date "
+                          f"({R1_IRENAEUS})."},
     **{f"church-fathers/npnf203/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works "

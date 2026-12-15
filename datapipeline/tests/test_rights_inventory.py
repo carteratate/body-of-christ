@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "d10d905c55735a8e712152a093cffe26"   # 1095: 5.6a adds Boethius's five Theological Tractates (Stewart and Rand, 1918) to master's 1090
+LIVE_DOCUMENT_IDS_MD5 = "d27ac28c6385ff77d24e70161635348a"   # 1091: master's 1,091 plus Boethius's five tractates
 
 
 def test_every_entry_has_required_fields_and_known_status():
