@@ -96,7 +96,9 @@ EDITOR_BLOCKS = frozenset({"vi.x-p4",
 # Head lines: a work's number, title and rule lines, a "Preface." or "Chapter I." line.
 LINE_CLASSES = frozenset({"c27", "c45", "c23", "c46", "c65", "c8", "c2",
                           # Over Rufinus's works: title, "otherwise", rule and date lines.
-                          "c49", "c68", "c41", "c56", "c69"})
+                          "c49", "c68", "c41", "c56", "c69",
+                          # Theodoret's Letter CXXX alone sets its number line in c61.
+                          "c61"})
 # Over Theodoret's first letter, only there: the collection's title lines and the letter's
 # number line (c48 is also the class of Rufinus's salutation to Apronianus, which is text).
 _LETTER_LINE_CLASSES = frozenset({"c34", "c48"})

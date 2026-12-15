@@ -858,3 +858,11 @@ def test_without_a_live_redirect_the_old_document_is_the_live_one():
     _, b, redirects = _moved_passage_stage()
     assert [(r["old_document_id"], r["old_anchor"]) for r in redirects] == [
         (b["document_id"], "a/1")]
+
+
+def test_every_work_inside_a_document_has_a_title():
+    # staging.document_works.title is NOT NULL: an untitled work stops a stage partway
+    # (batch 15, 15 Dec 2026: Theodoret's Letter CXXX, whose number line the adapter missed).
+    untitled = [(entry["title"], w["work_key"]) for entry in registry.load_registry()
+                for w in entry.get("works") or [] if not w.get("title")]
+    assert untitled == []
