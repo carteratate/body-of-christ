@@ -20525,6 +20525,63 @@
   "added_on": "2026-12-04"
  },
  {
+  "id": "rm-23003",
+  "scope": "class",
+  "collection": "church-fathers",
+  "document_id": "1ddc7965-772c-5f83-86a6-065700b5587c",
+  "anchor": null,
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "Translator and editor footnotes (ThML <note>) printed inline in the passages; only their count is kept, as editor_note_count.",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "rule": "common._p_text_without_notes",
+   "count": 246
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-14"
+ },
+ {
+  "id": "rm-23001",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "1ddc7965-772c-5f83-86a6-065700b5587c",
+  "anchor": "iv/from-p104",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c12e17ceaba7cc55ef9e1e9f43c24d5939f42bcd",
+   "excerpt": "ADDITIONAL NOTE.—A new installment has now appeared of the Patrologia Orientalis (XII. 5: Paris, 1919), containing a re…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-14"
+ },
+ {
+  "id": "rm-23002",
+  "scope": "span",
+  "collection": "church-fathers",
+  "document_id": "1ddc7965-772c-5f83-86a6-065700b5587c",
+  "anchor": "iv/from-p104",
+  "passage_id": null,
+  "reason": "rule-g-editorial",
+  "detail": "The editor's note above or after the text (an introduction, a date, an analysis), not the author's (5.6a)",
+  "tombstone": null,
+  "church_act": null,
+  "span": {
+   "sha1": "c42d0ccaa788c58177911a4bd1d0ecc72e070645",
+   "excerpt": "On p. 78, n. 5. Compare the fragment attributed to Victorinus of Pettau, printed by Routh, Rell. III, 458: “Summum ergo…"
+  },
+  "judgment": null,
+  "added_by": "5.6a",
+  "added_on": "2026-12-14"
+ },
+ {
   "id": "rm-14025",
   "scope": "class",
   "collection": "church-fathers",

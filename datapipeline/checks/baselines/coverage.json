@@ -3464,6 +3464,11 @@
    "covered_chars": 597483,
    "pct": 98.18
   },
+  "church-fathers/irenaeus-demonstr.xml": {
+   "body_chars": 101053,
+   "covered_chars": 93668,
+   "pct": 92.69
+  },
   "church-fathers/anf03.xml": {
    "body_chars": 838240,
    "covered_chars": 838240,
