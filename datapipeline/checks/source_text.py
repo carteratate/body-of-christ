@@ -300,6 +300,7 @@ VOLUME_SCOPE = {f"../{theologians.SOURCE_DIR}/anselm-devotions.xml": theologians
                 "anf03.xml": tuple(div for div, _, _ in anf03.WORKS),
                 "dionysius-works.xml": ("i.ii", "i.iii", "i.iv", "iii.ii", "iii.iii"),
                 "bede-history.xml": ("v",),
+                "irenaeus-demonstr.xml": ("iv",),
                 "npnf203.xml": ("v.iii", "v.iv", "vi.x", "vi.xii",
                                 "vi.v", "vi.vi", "vi.vii", "vi.viii", "vi.ix", "vi.xiii", "vi.xv")}
 

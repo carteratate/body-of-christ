@@ -346,6 +346,15 @@ FATHERS_DATES = {
         730, "726 to 730", "not in Quasten; Leo III's iconoclast measures, 726 to 730"),
     _CF + "stjohndamasceneo00alliuoft-three-sermons-on-the-assumption": (
         727, "about 727", "not in Quasten; Allies, preface, p. xi"),
+    # Boethius's Theological Tractates (5.6a): Quasten, Patrología IV (BAC 2000), p. 257.
+    # Against Eutyches and Nestorius answers the question Pope Symmachus's Roman synod of
+    # 512 took up; the first three belong to the Theopaschite controversy, shortly before
+    # 523; De fide catholica, whose attribution is disputed, is not dated.
+    **{f"{_CF}boethius-tractates-pg13316-txt/{slug}": (
+        None, "shortly before 523", "Quasten, Patrología IV (BAC 2000), p. 257")
+       for slug in ("trinity", "father-son-spirit", "how-substances-are-good")},
+    _CF + "boethius-tractates-pg13316-txt/eutyches-nestorius": (
+        512, "about 512", "Quasten, Patrología IV (BAC 2000), p. 257"),
     # NPNF2-09 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
     # BAC 1981): De Trinitate written in exile (356 to 360), De Synodis early in 359, the
     # Homilies on the Psalms after his return. John of Damascus's Exposition, the third part
@@ -370,6 +379,11 @@ FATHERS_DATES = {
     _CF + "npnf209/iii.iv": (743, "c. 743 to 754", "Schaff-Herzog, John of Damascus"),
     # Bede finished the History in 731, as he says in its last chapter (V 24).
     _CF + "bede-history/v": (731, "731", "Bede, Ecclesiastical History V 24"),
+    # Written after Against Heresies, as it says (c. 99): Robinson's dating. Quasten (vol.
+    # I, Spanish, pp. 292-293) gives no year.
+    _CF + "irenaeus-demonstr/iv": (180, "about 180", "J. A. Robinson, The Demonstration "
+                                                     "of the Apostolic Preaching (1920), "
+                                                     "Introduction, I"),
     # NPNF2-05 (5.6a part 2): Quasten vol. III, read in the Spanish edition (Patrología II,
     # BAC 1978), else the volume's own table of dates.
     _CF + "npnf205/viii.i": (380, "c. 380 to 383", "II (Spanish), Gregory of Nyssa, p. 286"),
@@ -493,6 +507,9 @@ FATHERS_GENRES = {
                  "that-christ-is-one", "against-diodore-and-theodore")},
     _CF + "stjohndamasceneo00alliuoft-apologia-against-those-who-decry-holy-images": "treatise",
     _CF + "stjohndamasceneo00alliuoft-three-sermons-on-the-assumption": "sermon",
+    **{f"{_CF}boethius-tractates-pg13316-txt/{slug}": "treatise"
+       for slug in ("trinity", "father-son-spirit", "how-substances-are-good",
+                    "catholic-faith", "eutyches-nestorius")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v", "npnf106/vii",
@@ -522,6 +539,7 @@ FATHERS_GENRES = {
     _CF + "npnf209/ii.vi.ii": "commentary",
     _CF + "npnf209/iii.iv": "treatise",
     _CF + "bede-history/v": "other",
+    _CF + "irenaeus-demonstr/iv": "treatise",
     _CF + "npnf203/v.iii": "other", _CF + "npnf203/v.iv": "other",
     _CF + "npnf203/vi.x": "letter", _CF + "npnf203/vi.xii": "treatise",
     **{_CF + f"npnf203/{d}": "treatise" for d in ("vi.vi", "vi.ix", "vi.xiii")},
@@ -618,6 +636,7 @@ TRANSLATION = {
     "church-fathers/npnf213.xml": "James Barmby (1898)",
     "church-fathers/dionysius-works.xml": "John Parker (1897 and 1899)",
     "church-fathers/bede-history.xml": "A. M. Sellar, revising J. A. Giles (1907)",
+    "church-fathers/irenaeus-demonstr.xml": "J. Armitage Robinson, from the Armenian (1920)",
     "church-fathers/confessions.xml": "E. B. Pusey (1838)",
     "medieval/consolation-of-philosophy.xml": "W. V. Cooper (1902)",
     "medieval/imitation-of-christ.xml": "Aloysius Croft and Harold Bolton (1940)",

@@ -2707,6 +2707,17 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/boethius-tractates-pg13316.txt",
+  "sha256": "44074578f5ef881b766bf835ba6e5bf4805020c83a79806564ffdbc7bd85f018",
+  "bytes": 665773,
+  "url": "https://www.gutenberg.org/ebooks/13316.txt.utf-8",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "vendored-unregistered",
+  "note": "Project Gutenberg's text of Boethius's Theological Tractates and Consolation (Loeb, 1918; eBook #13316), public domain; ingest/boethius_tractates.py reads from it the English of the five tractates"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/city-of-god.xml",
   "sha256": "b8ca21dfa7d553681651f85197064b0fe52ae6c17e5e17252df9301536a4ae2a",
   "bytes": 4137798,
@@ -2814,12 +2825,22 @@
  },
  {
   "collection": "church-fathers",
+  "path": "church-fathers/irenaeus-demonstr.xml",
+  "sha256": "a7c68c11dba49374d06672a5d90d2d8dcaaf10188f27c679b4327b44d133cde5",
+  "bytes": 452582,
+  "url": "https://ccel.org/ccel/irenaeus/demonstr.xml",
+  "acquired": "2026-12-14",
+  "hashed_on": "2026-12-14",
+  "role": "adapter-input"
+ },
+ {
+  "collection": "church-fathers",
   "path": "church-fathers/manifest.json",
-  "sha256": "e4395fa505771dbd5205563283422d422771c2ddcdb73f1d85c14b53fde2cf1f",
-  "bytes": 9745,
+  "sha256": "4bdc317a0199875a25e50e3c8f015055db09cdc7646a0810f57767f640c6518f",
+  "bytes": 10039,
   "url": null,
   "acquired": "unknown-before-2026-11-13",
-  "hashed_on": "2026-12-07",
+  "hashed_on": "2026-12-14",
   "role": "adapter-auxiliary"
  },
  {
@@ -10633,6 +10654,28 @@
   "url": "https://archive.org/download/bwb_W9-CTR-079/bwb_W9-CTR-079_page_numbers.json",
   "acquired": "2026-12-08",
   "hashed_on": "2026-12-09",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme03thom/catenaaureacomme03thom_djvu.xml",
+  "sha256": "5e7904eac04d4d52529fe4749c60efb01218ef7c8ab538d734fb8118a0e0a801",
+  "bytes": 25339786,
+  "url": "https://archive.org/download/catenaaureacomme03thom/catenaaureacomme03thom_djvu.xml",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-13",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/catenaaureacomme03thom/catenaaureacomme03thom_page_numbers.json",
+  "sha256": "26f1afabc40e372260d20fec70da7da08407b9a3248a2d182ff1a6153948cfd6",
+  "bytes": 142103,
+  "url": "https://archive.org/download/catenaaureacomme03thom/catenaaureacomme03thom_page_numbers.json",
+  "acquired": "2026-12-09",
+  "hashed_on": "2026-12-13",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },
