@@ -14,12 +14,14 @@ import {
  * "rejected": the passage states a position its own document rejects — a condemned
  * proposition, an opponent's speech, a Summa objection (corpus cleanup 2.4d). The UI
  * shows its `unit_label` above the text so it is never read as the document's teaching.
+ * "condemned": a document by a writer the Church condemned, which a history quotes as a
+ * record rather than to refute it (Arius's letter in Socrates; 5.6a).
  */
-export type PassageVoice = "rejected";
+export type PassageVoice = "rejected" | "condemned";
 
 /** The voice a payload names, or null for anything else (the API sends only these). */
 export function passageVoice(value: unknown): PassageVoice | null {
-  return value === "rejected" ? value : null;
+  return value === "rejected" || value === "condemned" ? value : null;
 }
 
 /** "ocr": the passage's text came from a scanned edition (corpus cleanup 1.2f). */

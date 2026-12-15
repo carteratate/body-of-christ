@@ -273,7 +273,9 @@ def test_voice_values_validate():
         passages=[row(w["document_id"], "ii.i", voice="rejected")])) == []
     assert registry.validate(valid_registry(
         passages=[row(w["document_id"], "ii.i", voice="objection")]))
-    assert registry.VOICES == ("rejected",)
+    assert registry.validate(valid_registry(
+        passages=[row(w["document_id"], "ii.i", voice="condemned")])) == []
+    assert registry.VOICES == ("rejected", "condemned")
 
 
 def test_registry_voice_override_wins():

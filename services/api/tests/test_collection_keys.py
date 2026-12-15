@@ -274,3 +274,28 @@ def test_0049_adds_roman_curia_live_and_staged():
                     input=f"INSERT INTO {table} (id, collection, title) "
                           f"VALUES (gen_random_uuid(), '{key}', 'x');")
                 assert "documents_collection_check" in failed.stderr, (table, key)
+
+
+# --- Migration 0050 (5.6a): the condemned voice -------------------------------------
+
+CONDEMNED_VOICE = "0050_condemned_voice.sql"
+
+
+def test_0050_allows_the_condemned_voice_live_and_staged():
+    with local_cluster("tc-0050-") as cluster:
+        cluster.sql(PRODUCTION_SCHEMA)
+        cluster.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name,
+                        "0046_collection_keys.sql", NARROW, WIDEN)
+        cluster.sql("SELECT create_corpus_staging()")
+        cluster.migrate(CONDEMNED_VOICE)
+        cluster.sql("INSERT INTO documents (id, collection, title) VALUES "
+                    "('00000000-0000-0000-0000-000000000001', 'church-fathers', 'd')")
+        for table in ("chunks", "staging.chunks"):
+            for i, voice in enumerate(("NULL", "'rejected'", "'condemned'")):
+                cluster.sql(f"INSERT INTO {table} (document_id, position, voice) VALUES "
+                            f"('00000000-0000-0000-0000-000000000001', {i}, {voice})")
+            failed = subprocess.run(
+                cluster.psql_args(), capture_output=True, text=True, timeout=30,
+                input=f"INSERT INTO {table} (document_id, position, voice) VALUES "
+                      "('00000000-0000-0000-0000-000000000001', 9, 'heretic');")
+            assert "chunks_voice_check" in failed.stderr, table

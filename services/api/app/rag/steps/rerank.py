@@ -42,7 +42,11 @@ logger = logging.getLogger(__name__)
 #   prompt gains one instruction when any card does. Byte-identical without one, and
 #   no live passage has the field before the Phase 4 apply, so v2 and v3 scores agree
 #   until then; afterwards they are not comparable.
-LLM_RERANK_CONTRACT_VERSION = "structured-positional-v3-rejected-voice"
+#   v3 -> v4 (2026-12-09): CONDEMNED VOICE (5.6a). A card whose passage has
+#   `voice = "condemned"` carries a "Condemned writer's document (...)" line, and the
+#   system prompt gains its instruction when any card does. Byte-identical without one,
+#   so v3 and v4 agree until the first condemned passage is published.
+LLM_RERANK_CONTRACT_VERSION = "structured-positional-v4-condemned-voice"
 
 # Cohere has no prompt, but `rerank_docs.cohere_document` now injects the unit label
 # into the document text, so its INPUT changed on the same date. A `cohere_only`
@@ -51,7 +55,8 @@ LLM_RERANK_CONTRACT_VERSION = "structured-positional-v3-rejected-voice"
 # comparison. The two versions are tracked separately because the changes are
 # independent — a future prompt-only edit must not imply Cohere's input moved.
 # v3 (2026-11-12): the rejected-voice line joins the document, as on the listwise card.
-COHERE_RERANK_CONTRACT_VERSION = "cohere-doc-v3-rejected-voice"
+# v4 (2026-12-09): the condemned-voice line joins the document likewise (5.6a).
+COHERE_RERANK_CONTRACT_VERSION = "cohere-doc-v4-condemned-voice"
 
 
 def contract_version(config: "RerankConfig") -> str | None:

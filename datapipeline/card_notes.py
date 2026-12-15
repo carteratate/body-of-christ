@@ -361,6 +361,9 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Quoted and defended by Hilary; not a creed the Church adopted.": (
         caution("authority", "Quoted and defended by Hilary; not a creed the Church "
                              "adopted."),),
+    # NPNF2-02: the creeds of Antioch (341) Socrates quotes (Carter, 13 Dec 2026).
+    "Quoted by Socrates; not a creed the Church adopted.": (
+        caution("authority", "Quoted by Socrates; not a creed the Church adopted."),),
     "Not by Justin Martyr.": (),
     "Not by Justin Martyr. Riedweg (1994) proposes Marcellus of Ancyra, with a question "
     "mark.": (caution("authorship", "Riedweg (1994) proposes Marcellus of Ancyra as the "
