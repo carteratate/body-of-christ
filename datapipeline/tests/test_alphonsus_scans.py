@@ -222,6 +222,34 @@ def test_the_incarnation_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_the_passion_builds_whole():
+    vol = A.PASSION
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    assert len(chapters) == 90
+    groups = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Invocation, the address to the reader and the Introduction; the Reflections'
+    # sixteen chapters, the Simple Exposition's introduction and sixteen chapters, the
+    # Considerations' introduction and eleven chapters; the week's seven meditations, the
+    # Eight, the Fifteen and the three on Paradise; the five exercises, the Way of the Cross,
+    # and the two hymns with the Cantata.
+    assert groups == {
+        "invocation": 1, "to-the-reader": 1, "introduction": 1, "reflections": 16,
+        "exposition": 17, "considerations": 12, "week": 7, "eight": 8, "fifteen": 15,
+        "paradise": 3, "exercises": 5, "way-of-the-cross": 1, "hymns": 3}
+    assert doc.year == 1761 and doc.metadata["genre"] == "treatise"
+    # The editor's note on the Cantata and its Italian text are left out (rules G and E).
+    assert not any("Redentore" in p.content for p in doc.passages)
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_volume_splices_a_part_at_its_marker_and_appends_the_rest():
     import dataclasses
 
@@ -294,3 +322,19 @@ def test_a_section_the_print_gives_no_heading_takes_the_one_supplied():
         ("first", ["First", "On."], {0: 1}, ["5"])]
     with pytest.raises(ValueError, match="prints nothing"):
         A.sections(WAY, A.read_volume(WAY, texts), [{"kind": "head", "paras": []}])
+
+
+def test_a_heading_printed_twice_in_a_section_takes_each_level_in_reading_order():
+    texts = {WAY.work: {"metadata": {"scan_id": "main"}, "passages": [
+        {"id": "0001", "pages": ["5"], "text": "I.\n\nPRAYERS.\n\nAntiphona\n\nI.\n\nOn."}]}}
+    outline = [
+        {"kind": "section", "key": "part-1", "label": "Part I", "paras": ["I.", "PRAYERS."],
+         "level": 1, "show": ["I.", "Prayers"]},
+        {"kind": "head", "paras": ["Antiphona"], "level": 2, "show": ["Antiphona"]},
+        {"kind": "head", "paras": ["I."], "level": 3, "show": ["I."]}]
+    doc = A.build_document(WAY, A.read_volume(WAY, texts), outline)
+    (passage,) = doc.passages
+    marks = passage.metadata["headings"]
+    shown = [(passage.content[m["at"]:m["end"]], m["level"]) for m in marks]
+    assert shown == [("I.", 1), ("Prayers", 1), ("Antiphona", 2), ("I.", 3)]
+    assert problems(passage.content, marks) == []

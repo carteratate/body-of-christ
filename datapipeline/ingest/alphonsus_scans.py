@@ -93,7 +93,7 @@ INCARNATION = _vol("grimm-alphonsus-incarnation", "thecompleteascet04liguuoft", 
                    "The Incarnation, Birth and Infancy of Jesus Christ", 1758, "treatise",
                    "IV", 1887)
 PASSION = _vol("grimm-alphonsus-passion", "PassionDeathOfJesusChristV5", "passion",
-               "The Passion and the Death of Jesus Christ", 1761, "treatise", "V", 1886)
+               "The Passion and the Death of Jesus Christ", 1761, "treatise", "V", 1887)
 HOLY_EUCHARIST = _vol("grimm-alphonsus-holy-eucharist", "alphonsusworks06alfouoft",
                       "holy-eucharist", "The Holy Eucharist", 1745, "treatise", "VI", 1887)
 VICTORIES = _vol("grimm-alphonsus-victories-martyrs", "victoriesmartyrs09liguuoft",
@@ -128,10 +128,10 @@ LETTERS = tuple(
         (5, "thecompleteascet22liguuoft",
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
-STAGED = (PASSION, HOLY_EUCHARIST, VICTORIES, TRUE_SPOUSE, DIGNITY,
+STAGED = (HOLY_EUCHARIST, VICTORIES, TRUE_SPOUSE, DIGNITY,
           HOLY_MASS, PREACHING, MISCELLANY, *LETTERS)
 
-VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION)
+VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION)
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").
@@ -162,7 +162,7 @@ def _keeps(text: str, at: int) -> bool:
     a book or a reference's marker with its stop, or after another figure and a comma."""
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
-    if re.fullmatch(r"\d+,", word):
+    if re.fullmatch(r"\d+,", word) :
         return True
     if word.endswith(".") and (bare := word[:-1]):
         # A saint's name ending a sentence ("says St. John. 3 And") is no citation.
@@ -445,6 +445,11 @@ def source_key(volume: Volume) -> str:
     return f"theologians/{volume.scan}/{volume.slug}"
 
 
+def _next_level(levels: list[int]) -> int:
+    """The level of a heading text's next occurrence (the last one repeats)."""
+    return levels.pop(0) if len(levels) > 1 else levels[0]
+
+
 def build_document(volume: Volume, data: dict | None = None,
                    outline: list[dict] | None = None) -> Document:
     data = data if data is not None else read_volume(volume)
@@ -452,7 +457,11 @@ def build_document(volume: Volume, data: dict | None = None,
     passages: list[Passage] = []
     for section in sections(volume, data, outline):
         chapter_key = make_anchor(volume.slug, *section.key.split("/"))
-        heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
+        # A heading's level by its text, in reading order: the same text can head at two
+        # levels in one section (vol. XIII: a part's "I." and its prayers' "I.").
+        heads: dict[str, list[int]] = {}
+        for j in sorted(section.heads):
+            heads.setdefault(clean_text(section.paragraphs[j]), []).append(section.heads[j])
         pieces = _pieces(section.paragraphs, frozenset(section.heads))
         label = clip_label(section.label)
         seen: dict[int, int] = {}
@@ -462,7 +471,7 @@ def build_document(volume: Volume, data: dict | None = None,
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
-            marks = [mark(a, b, level=heads[content[a:b]])
+            marks = [mark(a, b, level=_next_level(heads[content[a:b]]))
                      for a, b in paragraphs(content) if content[a:b] in heads]
             passage = Passage(
                 content=content,

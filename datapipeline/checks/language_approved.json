@@ -4250,6 +4250,46 @@
   "sha1": "596223ae2cf916fc3543712a39bba24c00322b85"
  },
  {
+  "document_id": "9d751546-86ea-5ac6-94d1-4765dcd92cb2",
+  "anchor": "passion/considerations/chapter-5",
+  "collection": "medieval",
+  "title": "The Passion and the Death of Jesus Christ",
+  "language": "la",
+  "words": 10,
+  "starts": "pater dimitte illis non enim sciunt",
+  "sha1": "627e5839087a2e0dfa926bb20322fabdf91a29d4"
+ },
+ {
+  "document_id": "9d751546-86ea-5ac6-94d1-4765dcd92cb2",
+  "anchor": "passion/exercises/steps",
+  "collection": "medieval",
+  "title": "The Passion and the Death of Jesus Christ",
+  "language": "la",
+  "words": 19,
+  "starts": "poenis inferni et perducere digneris quo",
+  "sha1": "b0e75afc700e1065ba7f2a78788252e672f275d9"
+ },
+ {
+  "document_id": "9d751546-86ea-5ac6-94d1-4765dcd92cb2",
+  "anchor": "passion/exercises/steps",
+  "collection": "medieval",
+  "title": "The Passion and the Death of Jesus Christ",
+  "language": "la",
+  "words": 25,
+  "starts": "sepulcro reposite miserere nobis v vere",
+  "sha1": "bf37ad1676ff2ca79fa8621862f01edc12e656ad"
+ },
+ {
+  "document_id": "9d751546-86ea-5ac6-94d1-4765dcd92cb2",
+  "anchor": "passion/exercises/steps",
+  "collection": "medieval",
+  "title": "The Passion and the Death of Jesus Christ",
+  "language": "la",
+  "words": 33,
+  "starts": "discipulis derelicte miserere nobis iii jesu",
+  "sha1": "fd6da7f8a32db07b3b0d1b699bf35a0effc9cfcd"
+ },
+ {
   "document_id": "9e93f3ef-cd33-598f-9aac-f2a5886d3e21",
   "anchor": "iv.iii.xxviii/from-p2-2",
   "collection": "church-fathers",
