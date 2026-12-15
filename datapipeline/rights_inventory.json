@@ -3460,6 +3460,24 @@
   "planned_for": null
  },
  {
+  "work": "Morals on the Book of Job",
+  "author": "Gregory the Great",
+  "collection": "church-fathers",
+  "source_path": "church-fathers/moralsonbookofj01greg/",
+  "document_id": "61c78e9f-3edf-5205-98e8-d9a688349496",
+  "edition": "Morals on the Book of Job, by S. Gregory the Great, translated with notes and indices, A Library of Fathers of the Holy Catholic Church 18, 21, 23 and 31 (Oxford: John Henry Parker, 1844–1850); vol. I (Books I–X), Internet Archive scan moralsonbookofj01greg. Text from Lectionary Central's transcription (lectionarycentral.com), checked word by word against the scan",
+  "translator": null,
+  "first_published": 1844,
+  "source_url": "https://archive.org/details/moralsonbookofj01greg",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated in the Library of the Fathers (Oxford, 1844–1850)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "Letters of Augustine",
   "author": "Augustine",
   "collection": "church-fathers",

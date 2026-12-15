@@ -71,7 +71,8 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
                                + _build_from("damascene_allies", "build_documents")
                                + _build_from("boethius_tractates", "build_documents")
                                + _build_from("salvian_government", "build_documents")
-                               + _build_from("palladius_lausiac", "build_documents")),
+                               + _build_from("palladius_lausiac", "build_documents")
+                               + _build_from("gregory_moralia", "build_documents")),
     # Universal law outside the Code: Universi Dominici Gregis and its history (5.4), then
     # the popes' laws since 1947 (papal coverage plan, phase 3).
     "church-law": lambda: (_build_from("universal_law", "build_documents")

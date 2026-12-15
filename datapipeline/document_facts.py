@@ -506,6 +506,7 @@ FATHERS_GENRES = {
     _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
     _CF + "ongovernmentofgo00salv-on-the-government-of-god": "treatise",
     _CF + "lausiachistoryof00palluoft-the-lausiac-history": "other",   # 5.6a
+    _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},
