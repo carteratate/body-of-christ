@@ -364,6 +364,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     # NPNF2-02: the creeds of Antioch (341) Socrates quotes (Carter, 13 Dec 2026).
     "Quoted by Socrates; not a creed the Church adopted.": (
         caution("authority", "Quoted by Socrates; not a creed the Church adopted."),),
+    # 5.6a: Salvian's On the Government of God (`ingest.salvian_government.NOTE`): the
+    # whole work is cut short, so the overview says so once.
+    "The surviving text breaks off in Book VIII.": (
+        overview("The surviving text breaks off in Book VIII.", "incomplete"),),
     "Not by Justin Martyr.": (),
     "Not by Justin Martyr. Riedweg (1994) proposes Marcellus of Ancyra, with a question "
     "mark.": (caution("authorship", "Riedweg (1994) proposes Marcellus of Ancyra as the "
