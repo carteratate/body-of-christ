@@ -3596,6 +3596,76 @@
  },
  {
   "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.i.v",
+  "last_anchor": "iv.viii.i.v",
+  "label": "Letter of Arius to Eusebius of Nicomedia",
+  "basis": "Theodoret records it as history; its writer (Arius) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.i.vi",
+  "last_anchor": "iv.viii.i.vi/from-p6",
+  "label": "Letter of Eusebius of Nicomedia to Paulinus of Tyre",
+  "basis": "Theodoret records it as history; its writer (Eusebius of Nicomedia) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.i.xii/q-p3",
+  "last_anchor": "iv.viii.i.xii/q-p3/from-iv.viii.i.xii-p19",
+  "label": "Letter of Eusebius of Caesarea to His Church on the Council of Nicaea",
+  "basis": "Theodoret records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.i.xiii/q-p5",
+  "last_anchor": "iv.viii.i.xiii/q-p5",
+  "label": "Extract from the Life of Constantine by Eusebius of Caesarea on the Council of Nicaea",
+  "basis": "Theodoret records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.i.xiii/q-p7",
+  "last_anchor": "iv.viii.i.xiii/q-p7",
+  "label": "Extract from the Life of Constantine by Eusebius of Caesarea on the Return of the Bishops",
+  "basis": "Theodoret records it as history; its writer (Eusebius of Caesarea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.ii.xvi/q-p6",
+  "last_anchor": "iv.viii.ii.xvi/q-p6",
+  "label": "Creed of the Synod of Nike in Thrace",
+  "basis": "Theodoret records it as history; its writer (Council of Nike (359)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "9fb1001e-d7d0-5f8a-a7a6-9217175c43c0",
+  "title": "The Ecclesiastical History of Theodoret",
+  "first_anchor": "iv.viii.ii.xxiv/q-p3",
+  "last_anchor": "iv.viii.ii.xxiv/q-p3",
+  "label": "Synodal Letter of the Council of Constantinople (360) to George of Alexandria against Aetius",
+  "basis": "Theodoret records it as history; its writer (Council of Constantinople (360)) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
   "document_id": "a583f32c-a687-58c4-82b5-9184366eb61c",
   "title": "On the Soul and Its Origin",
   "first_anchor": "xvii.iv.vi/from-p2b",
@@ -4214,6 +4284,316 @@
   "last_anchor": "v.CXXIV/after-p50/from-v.CXXIV-p59",
   "label": "Origen's teaching, which Jerome condemns",
   "basis": "Origen's teaching, condemned by name at the Second Council of Constantinople (553), which Jerome quotes in order to condemn it."
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/q-p611",
+  "last_anchor": "iv.ix.ii/q-p611",
+  "label": "Apollinaris of Laodicea, Summary",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/after-p612",
+  "last_anchor": "iv.ix.ii/after-p612",
+  "label": "Apollinaris of Laodicea, Summary (2)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/after-p614",
+  "last_anchor": "iv.ix.ii/after-p614",
+  "label": "Apollinaris of Laodicea, Summary (3)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/q-p617b",
+  "last_anchor": "iv.ix.ii/q-p617b",
+  "label": "Apollinaris of Laodicea, Summary (4)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/q-p619b",
+  "last_anchor": "iv.ix.ii/q-p619b",
+  "label": "Apollinaris of Laodicea, Little Work on the Faith",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.ii/q-p619bzb",
+  "last_anchor": "iv.ix.ii/q-p619bzb",
+  "label": "Apollinaris of Laodicea, Testimony",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/q-p966",
+  "last_anchor": "iv.ix.iii/q-p966",
+  "label": "Apollinaris of Laodicea, Summary (5)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p968",
+  "last_anchor": "iv.ix.iii/after-p968",
+  "label": "Apollinaris of Laodicea, Summary (6)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p970",
+  "last_anchor": "iv.ix.iii/after-p970",
+  "label": "Apollinaris of Laodicea, Testimony (2)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p972",
+  "last_anchor": "iv.ix.iii/after-p972",
+  "label": "Apollinaris of Laodicea, Testimony (3)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p974",
+  "last_anchor": "iv.ix.iii/after-p974",
+  "label": "Apollinaris of Laodicea, Testimony (4)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p976",
+  "last_anchor": "iv.ix.iii/after-p976",
+  "label": "Apollinaris of Laodicea, Testimony (5)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p978",
+  "last_anchor": "iv.ix.iii/after-p978",
+  "label": "Apollinaris of Laodicea, Testimony (6)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p980",
+  "last_anchor": "iv.ix.iii/after-p980",
+  "label": "Apollinaris of Laodicea, Testimony (7)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p983",
+  "last_anchor": "iv.ix.iii/after-p983",
+  "label": "Apollinaris of Laodicea, Testimony (8)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p985",
+  "last_anchor": "iv.ix.iii/after-p985",
+  "label": "Apollinaris of Laodicea, Testimony (9)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p987",
+  "last_anchor": "iv.ix.iii/after-p987",
+  "label": "Apollinaris of Laodicea, Testimony (10)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p989",
+  "last_anchor": "iv.ix.iii/after-p989",
+  "label": "Apollinaris of Laodicea, Testimony (11)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p991",
+  "last_anchor": "iv.ix.iii/after-p991",
+  "label": "Apollinaris of Laodicea, Little Book on the Incarnation",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p993",
+  "last_anchor": "iv.ix.iii/after-p993",
+  "label": "Apollinaris of Laodicea, Little Book on the Incarnation (2)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p998",
+  "last_anchor": "iv.ix.iii/after-p998",
+  "label": "Apollinaris of Laodicea, Little Book on the Incarnation (3)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p1002",
+  "last_anchor": "iv.ix.iii/after-p1002",
+  "label": "Apollinaris of Laodicea, Little Book on the Incarnation (4)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iii/after-p1005",
+  "last_anchor": "iv.ix.iii/after-p1005",
+  "label": "Apollinaris of Laodicea, Little Book on the Incarnation (5)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/q-p787",
+  "last_anchor": "iv.ix.iv/q-p787",
+  "label": "Apollinaris of Laodicea, Summary (7)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p789",
+  "last_anchor": "iv.ix.iv/after-p789",
+  "label": "Apollinaris of Laodicea, Summary (8)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p791",
+  "last_anchor": "iv.ix.iv/after-p791",
+  "label": "Apollinaris of Laodicea, Summary (9)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p793",
+  "last_anchor": "iv.ix.iv/after-p793",
+  "label": "Apollinaris of Laodicea, Testimony (12)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p795",
+  "last_anchor": "iv.ix.iv/after-p795",
+  "label": "Apollinaris of Laodicea, Testimony (13)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p797",
+  "last_anchor": "iv.ix.iv/after-p797",
+  "label": "Apollinaris of Laodicea, Testimony (14)",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p799",
+  "last_anchor": "iv.ix.iv/after-p799",
+  "label": "Apollinaris of Laodicea, Tract concerning the Faith",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
+ },
+ {
+  "collection": "church-fathers",
+  "document_id": "e633cefa-3f4a-5035-8000-c67fa5724056",
+  "title": "Eranistes",
+  "first_anchor": "iv.ix.iv/after-p801",
+  "last_anchor": "iv.ix.iv/after-p801",
+  "label": "Apollinaris of Laodicea, Tract on the Incarnation",
+  "basis": "Theodoret cites it in the Eranistes as a witness his opponent's side concedes, not to refute it; its writer (Apollinaris of Laodicea) is one rule A leaves out (Carter, 9 Dec 2026: the condemned voice).",
+  "voice": "condemned"
  },
  {
   "collection": "church-fathers",
