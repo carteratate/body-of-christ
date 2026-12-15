@@ -46718,7 +46718,7 @@
   "church_act": null,
   "span": {
    "rule": "ingest.editorial.classify_lines (heading)",
-   "count": 150
+   "count": 151
   },
   "judgment": null,
   "added_by": "5.6a",
@@ -46737,7 +46737,7 @@
   "church_act": null,
   "span": {
    "rule": "common._p_text_without_notes",
-   "count": 445
+   "count": 444
   },
   "judgment": null,
   "added_by": "5.6a",
