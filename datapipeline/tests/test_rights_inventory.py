@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "7b3024ee6b8721ca037c0b5b9229d7f3"   # 1091: 5.6a adds Gregory's Morals on the Book of Job (Library of the Fathers, 1844) to master's 1090
+LIVE_DOCUMENT_IDS_MD5 = "879a3b83c77fffd1e1f214c745f224fa"   # 1100: master's 1,092, Boethius (#661), Salvian (#656), Palladius (#663) and Moralia vol. I
 
 
 def test_every_entry_has_required_fields_and_known_status():
