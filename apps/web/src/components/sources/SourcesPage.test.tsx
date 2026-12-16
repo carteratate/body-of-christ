@@ -417,6 +417,18 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
     expect(screen.getByRole("link", { name: /Libertas/ }).getAttribute("href")).toBe("https://www.vatican.va/libertas.html");
   });
 
+  it("never opens on the signed-in Library's saved search", async () => {
+    sessionStorage.setItem("theocorpus-library-search", JSON.stringify({ query: "augustine", collection: "all" }));
+    state.token = null as unknown as string;
+    state.sources = library;
+    state.guestGate = { requestSignup: vi.fn() };
+    render(<SourcesPage isGuest />);
+
+    await screen.findByRole("button", { name: /Rerum Novarum/ });
+    expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
+    sessionStorage.clear();
+  });
+
   it("shows no Continue Reading and asks for no reading places without an account", async () => {
     state.token = null as unknown as string;
     state.sources = library;

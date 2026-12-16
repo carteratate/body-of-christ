@@ -26,12 +26,13 @@ const PROGRESS_COLLAPSED = 2;
 
 // The Library's search and collection, kept for the tab so they are still there on
 // returning from a document.
-const SEARCH_STATE_KEY = "theocorpus-library-search";
+// The guest Library keeps its own, so signing out never shows the account's search.
+const searchStateKey = (isGuest: boolean) => isGuest ? "theocorpus-guest-library-search" : "theocorpus-library-search";
 
-function readSearchState(): { query: string; collection: string } | null {
+function readSearchState(isGuest: boolean): { query: string; collection: string } | null {
   if (typeof window === "undefined") return null;
   try {
-    const parsed: unknown = JSON.parse(sessionStorage.getItem(SEARCH_STATE_KEY) ?? "null");
+    const parsed: unknown = JSON.parse(sessionStorage.getItem(searchStateKey(isGuest)) ?? "null");
     if (!parsed || typeof parsed !== "object") return null;
     const { query, collection } = parsed as Record<string, unknown>;
     return typeof query === "string" && typeof collection === "string" ? { query, collection } : null;
@@ -434,9 +435,9 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
   const loading = sourcesLoading || !sourcesReady;
   // The page renders only in the browser (its shell waits for the account), so the
   // saved search can be read while the state is created.
-  const [query, setQuery] = useState(() => readSearchState()?.query ?? "");
+  const [query, setQuery] = useState(() => readSearchState(isGuest)?.query ?? "");
   const [collection, setCollection] = useState(() => {
-    const saved = readSearchState()?.collection;
+    const saved = readSearchState(isGuest)?.collection;
     return saved && COLLECTIONS.some((c) => c.key === saved) ? saved : "all";
   });
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -509,12 +510,12 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
 
   useEffect(() => {
     try {
-      if (query || collection !== "all") sessionStorage.setItem(SEARCH_STATE_KEY, JSON.stringify({ query, collection }));
-      else sessionStorage.removeItem(SEARCH_STATE_KEY);
+      if (query || collection !== "all") sessionStorage.setItem(searchStateKey(isGuest), JSON.stringify({ query, collection }));
+      else sessionStorage.removeItem(searchStateKey(isGuest));
     } catch {
       // Storage unavailable: the search still works, it just is not kept.
     }
-  }, [collection, query]);
+  }, [collection, isGuest, query]);
 
   const searchIndex = useMemo(() => buildLibraryIndex(libraryOrder(sources)), [sources]);
   const filteredSources = useMemo(() => (
