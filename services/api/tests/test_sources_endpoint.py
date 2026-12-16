@@ -35,7 +35,7 @@ def test_sources_returns_real_document_ids():
 # ── The public Library (pre-outreach sprint, workstream 2) ──────────────────────────
 
 _FULL_METADATA = {
-    "council": "Second Vatican Council", "council_number": 21, "year": 1964,
+    "council": "Second Vatican Council", "council_number": 21, "document_type": "constitution", "year": 1964,
     "pope": "Pope Paul VI", "genre": "dogmatic-constitution", "form": None,
     "issuer": "ddf", "issuer_label": "Dicastery", "testament": "NT",
     # Internal keys the public contract leaves out:
@@ -86,6 +86,7 @@ def test_public_library_sends_only_the_public_metadata():
     assert set(lg.metadata) <= sources.PUBLIC_METADATA_KEYS
     assert lg.metadata["council"] == "Second Vatican Council"
     assert lg.metadata["council_number"] == 21
+    assert lg.metadata["document_type"] == "constitution"
     for internal in ("source_file", "source_key", "card_notes", "url", "source_url",
                      "held_texts", "held_text_url", "gutenberg_ebook", "excluded_paragraphs"):
         assert internal not in lg.metadata

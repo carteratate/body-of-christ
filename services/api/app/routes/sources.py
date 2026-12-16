@@ -97,7 +97,7 @@ async def get_sources(user: AuthUser = Depends(get_current_user)) -> SourcesResp
 # versions, URLs, held-text lists) are left out. Reading a document is unchanged: the
 # reader routes still require an account or a guest's own result.
 PUBLIC_METADATA_KEYS = frozenset({
-    "council", "council_number", "year", "pope", "genre", "form", "issuer", "issuer_label", "testament",
+    "council", "council_number", "document_type", "year", "pope", "genre", "form", "issuer", "issuer_label", "testament",
 })
 
 # Excerpt-only documents are read at most this often for the public list, so anonymous
