@@ -72,7 +72,7 @@ function LandingPageSkeleton() {
 
 export function DestinationPageSkeleton() {
   const pathname = usePathname();
-  if (pathname.startsWith("/sources")) return <LibrarySkeleton />;
+  if (pathname.startsWith("/sources") || pathname === "/guest/sources") return <LibrarySkeleton />;
   if (pathname.startsWith("/bookmarks")) return <SavedPassagesSkeleton />;
   if (pathname.startsWith("/history")) return <HistorySkeleton />;
   if (pathname.startsWith("/reader")) return <Suspense fallback={<ReaderOverviewSkeleton />}><ReaderPageSkeleton /></Suspense>;

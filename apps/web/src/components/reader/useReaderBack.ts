@@ -27,7 +27,10 @@ export function useReaderBack({ isGuest, origin, returnKey, preview }: {
 }) {
   const router = useRouter();
   const { pending, push } = usePendingNavigation();
-  const fallback = isGuest ? (preview ? "/search/guest?preview=1" : "/search/guest") : FALLBACK[origin];
+  // A guest returns to guest search, or to the public Library they came from.
+  const fallback = isGuest
+    ? (origin === "library" ? "/guest/sources" : preview ? "/search/guest?preview=1" : "/search/guest")
+    : FALLBACK[origin];
 
   useEffect(() => {
     if (isGuest || !hasReaderReturnMarker(returnKey, origin)) router.prefetch(fallback);

@@ -14,27 +14,27 @@ interface GuestSignupModalProps {
 const COPY = {
   limit: {
     title: "You’ve used your trial searches",
-    body: "Create a free account to continue searching and access your two trial searches, saved passages, private notes, and the full TheoCorpus Library. Your account is completely free.",
+    body: "Create a free account to continue searching and keep your trial searches, saved passages, and private notes. Your account is completely free.",
   },
   library: {
-    title: "Explore the full Library",
-    body: "Create a free account to browse the complete TheoCorpus Library and keep your searches, saved passages, and private notes together. Your account is completely free.",
+    title: "Read this document",
+    body: "Create a free account to read this document and the Library’s other full-text documents, and to keep your searches, saved passages, and private notes together. Your account is completely free.",
   },
   saved: {
     title: "Keep your saved passages",
-    body: "This passage is saved for your trial. Create a free account to access all your saved passages, add private notes, and browse the full TheoCorpus Library.",
+    body: "This passage is saved for your trial. Create a free account to access all your saved passages, add private notes, and read the Library’s full-text documents.",
   },
   history: {
     title: "Keep your search history",
-    body: "Create a free account to access your trial searches, return to the sources you found, and browse the full TheoCorpus Library.",
+    body: "Create a free account to access your trial searches, return to the sources you found, and read the Library’s full-text documents.",
   },
   notes: {
     title: "Add private notes",
-    body: "Create a free account to keep your saved passages, add private notes alongside them, and browse the full TheoCorpus Library.",
+    body: "Create a free account to keep your saved passages, add private notes alongside them, and read the Library’s full-text documents.",
   },
   feature: {
     title: "Continue with TheoCorpus",
-    body: "Create a free account to keep your searches, saved passages, and notes together and access the full TheoCorpus Library. Your account is completely free.",
+    body: "Create a free account to keep your searches, saved passages, and notes together and read the Library’s full-text documents. Your account is completely free.",
   },
 } as const;
 

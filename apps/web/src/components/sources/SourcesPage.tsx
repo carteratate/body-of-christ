@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { ExternalLink, Search, X } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppShell";
+import { useGuestGate } from "@/components/layout/guestGate";
+import { readGuestSearch } from "@/lib/search-experience/useSearchPageExperience";
 import { LibrarySkeleton } from "@/components/common/PageSkeletons";
 import { listReadingProgress, type ReadingProgress, type SourceDocument } from "@/lib/api";
 import { canonicalDocuments, COLLECTIONS, getCollectionMeta } from "@/lib/collections";
@@ -42,6 +44,9 @@ function readSearchState(): { query: string; collection: string } | null {
 interface DocOpener {
   href: (docId: string) => string;
   onNavigate: () => void;
+  /** For a guest: the documents they cannot open yet, which ask them to sign up instead. */
+  locked?: (docId: string) => boolean;
+  onLocked?: () => void;
 }
 
 // Opens a document: in the reader, or, for an excerpt-only document (issue #265), at
@@ -61,6 +66,13 @@ function DocLink({ doc, opener, className, children }: {
          title="The full text isn't available on TheoCorpus. Read it at the source.">
         {children}
       </a>
+    );
+  }
+  if (opener.locked?.(doc.id)) {
+    return (
+      <button type="button" onClick={opener.onLocked} className={`${className} w-full text-left`}>
+        {children}
+      </button>
     );
   }
   return (
@@ -404,10 +416,19 @@ function CollectionSection({ collectionKey, docs, opener }: { collectionKey: str
   return <GenericSection collectionKey={collectionKey} docs={docs} opener={opener} />;
 }
 
-export function SourcesPage() {
+/** The documents a guest's current results came from: the ones the guest reader opens. */
+function guestDocumentIds(): Set<string> {
+  const passages = readGuestSearch()?.continuity.passages ?? [];
+  return new Set(passages.map((passage) => passage.source.document_id));
+}
+
+export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
   const {
     token, sources: storedSources, sourcesLoading, sourcesReady, sourcesError, reloadSources,
   } = useAppContext();
+  const guestGate = useGuestGate();
+  // Read once, on the client: the guest's results don't change while the Library is open.
+  const [guestDocs] = useState<Set<string>>(() => (isGuest && typeof window !== "undefined" ? guestDocumentIds() : new Set()));
   // Old stored keys read as new ones, so the papal documents form one section (5.1b.2).
   const sources = useMemo(() => canonicalDocuments(storedSources), [storedSources]);
   const loading = sourcesLoading || !sourcesReady;
@@ -431,10 +452,18 @@ export function SourcesPage() {
   // same-tab navigation; a new tab takes the reader's deep-link fallback.
   const { returnKey, markReturn } = useReaderReturnKey("library");
   const libraryHref = useCallback(
-    (docId: string, chapter?: string) => readerHref({ docId, origin: "library", returnKey, chapter }),
-    [returnKey],
+    (docId: string, chapter?: string) => readerHref({ docId, origin: "library", returnKey, chapter, guest: isGuest }),
+    [isGuest, returnKey],
   );
-  const opener = useMemo<DocOpener>(() => ({ href: (docId) => libraryHref(docId), onNavigate: markReturn }), [libraryHref, markReturn]);
+  const opener = useMemo<DocOpener>(() => ({
+    href: (docId) => libraryHref(docId),
+    onNavigate: markReturn,
+    // A guest reads only the documents their own search found; the rest ask them to sign up.
+    ...(isGuest ? {
+      locked: (docId: string) => !guestDocs.has(docId),
+      onLocked: () => guestGate?.requestSignup("library"),
+    } : {}),
+  }), [guestDocs, guestGate, isGuest, libraryHref, markReturn]);
 
   const fetchProgress = useCallback((signal?: AbortSignal) => {
     if (!token) return Promise.resolve();
@@ -521,6 +550,15 @@ export function SourcesPage() {
         {(loading || sourcesError || totalPassages === 0) && (
           <p className="text-brand-muted text-sm mb-6">All documents included in the search corpus.</p>
         )}
+        {isGuest && (
+          <p className="-mt-4 mb-6 text-sm text-brand-muted">
+            Open the documents your search found, or{" "}
+            <button type="button" onClick={() => guestGate?.requestSignup("library")} className="font-medium text-brand-accent hover:underline">
+              create a free account
+            </button>{" "}
+            to read the rest.
+          </p>
+        )}
 
         {!loading && !sourcesError && totalPassages > 0 && (
           <div className="mb-7 space-y-3">
@@ -559,7 +597,7 @@ export function SourcesPage() {
           </div>
         )}
 
-        {!loading && !sourcesError && !filteredMode && (visibleProgressLoading || visibleProgress.length > 0 || visibleProgressError) && (
+        {!loading && !sourcesError && !filteredMode && token && (visibleProgressLoading || visibleProgress.length > 0 || visibleProgressError) && (
           <section className="mb-8" aria-labelledby="continue-reading-heading">
             <div className="mb-3 flex items-center gap-2">
               <h2 id="continue-reading-heading" className="text-base font-semibold text-brand-primary">Continue Reading</h2>

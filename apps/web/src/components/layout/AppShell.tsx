@@ -459,7 +459,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           setReady(true);
         });
       } else {
-        window.location.replace("/login");
+        // The Library is public: a visitor without a session browses it as a guest.
+        window.location.replace(window.location.pathname === "/sources" ? "/guest/sources" : "/login");
       }
     }).catch(() => {
       setAuthResolutionError(true);

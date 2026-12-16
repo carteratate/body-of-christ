@@ -66,12 +66,12 @@ export default async function middleware(request: NextRequest) {
     return supabaseResponse;
   }
 
-  if (pathname === "/guest/about" || pathname === "/guest/about/sources" || pathname === "/guest/feedback") {
+  if (pathname === "/guest/about" || pathname === "/guest/about/sources" || pathname === "/guest/feedback" || pathname === "/guest/sources") {
     if (auth === "signed-in") return redirect(pathname.replace("/guest", ""));
     return supabaseResponse;
   }
 
-  if (auth === "signed-out" && (pathname === "/about" || pathname === "/about/sources" || pathname === "/feedback")) {
+  if (auth === "signed-out" && (pathname === "/about" || pathname === "/about/sources" || pathname === "/feedback" || pathname === "/sources")) {
     return redirect(`/guest${pathname}`);
   }
 
@@ -103,6 +103,7 @@ export const config = {
     "/feedback/:path*",
     "/about/:path*",
     "/guest/:path*",
+    "/sources",
     "/bookmarks/:path*",
     "/reader/:path*",
     "/login",

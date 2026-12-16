@@ -6,6 +6,7 @@ import { DestinationPageSkeleton } from "./PageSkeletons";
 
 const PAGE_NAMES: Array<[string, string]> = [
   ["/guest/feedback", "Feedback"],
+  ["/guest/sources", "Library"],
   ["/guest/about/sources", "Sources"],
   ["/guest/about", "About TheoCorpus"],
   ["/sources", "Library"],

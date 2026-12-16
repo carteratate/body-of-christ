@@ -8,6 +8,7 @@ import { trackNavigationSelected } from "@/lib/analytics";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
 import { useAppContext } from "./AppShell";
 import { useGuestGate } from "./guestGate";
+import { GUEST_LIBRARY_PATH } from "@/lib/guest-library";
 import { GUEST_SEARCH_LIMIT } from "@/lib/trial";
 import { NavPendingBar, usePendingNavigation } from "@/components/common/NavPending";
 import { useIntentPrefetch } from "@/lib/useIntentPrefetch";
@@ -86,21 +87,19 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
   function handleNavClick(event: React.MouseEvent<HTMLAnchorElement>) {
     if (guestGate) {
       const destination = new URL(event.currentTarget.href).pathname;
-      // Guest About and Feedback are real links (their hrefs already point at the
-      // guest pages, so the prefetch matches); every other link is locked.
-      if (destination === "/guest/about" || destination === "/guest/feedback") {
+      // Guest Library, About and Feedback are real links (their hrefs already point
+      // at the guest pages, so the prefetch matches); every other link is locked.
+      if (destination === GUEST_LIBRARY_PATH || destination === "/guest/about" || destination === "/guest/feedback") {
         onCloseMobile();
         return;
       }
       event.preventDefault();
       guestGate.requestSignup(
-        destination === "/sources"
-          ? "library"
-          : destination === "/bookmarks"
-            ? "saved"
-            : destination === "/history"
-              ? "history"
-              : "feature",
+        destination === "/bookmarks"
+          ? "saved"
+          : destination === "/history"
+            ? "history"
+            : "feature",
       );
       return;
     }
@@ -114,7 +113,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
   }
 
   const primary = [
-    { href: "/sources", label: "Library", icon: <Library size={17} /> },
+    { href: guestGate ? GUEST_LIBRARY_PATH : "/sources", label: "Library", icon: <Library size={17} /> },
     { href: "/bookmarks", label: "Saved Passages", icon: <Bookmark size={17} /> },
     { href: "/history", label: "Search History", icon: <History size={17} /> },
   ];
@@ -162,7 +161,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
                   || (item.href === "/sources" && pathname.startsWith("/reader/"))
                 }
                 onClick={handleNavClick}
-                prefetch={guestGate ? false : undefined}
+                prefetch={guestGate && item.href !== GUEST_LIBRARY_PATH ? false : undefined}
               />
             ))}
           </div>
