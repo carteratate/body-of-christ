@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { claimGuestSession, getBookmarks, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
+import { noteSignedInUser, trackGuestClaim } from "@/lib/analytics";
 import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-style";
 import { MobileTopBar } from "./MobileTopBar";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
@@ -151,6 +152,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileNavTriggerId, setMobileNavTriggerId] = useState("mobile-nav-trigger");
   const [bookmarkIds, setBookmarkIds] = useState<Record<string, string>>({});
   const [guestTransferStatus, setGuestTransferStatus] = useState<"idle" | "transferring" | "failed" | "auth-required" | "auth-renewal-failed" | "ownership-conflict">("idle");
+  // A claim that ends short of success, once per attempt (success is counted where it happens).
+  useEffect(() => {
+    if (guestTransferStatus === "failed") trackGuestClaim("failed");
+    else if (guestTransferStatus === "auth-required") trackGuestClaim("auth_required");
+    else if (guestTransferStatus === "ownership-conflict") trackGuestClaim("ownership_conflict");
+  }, [guestTransferStatus]);
   const guestTransferPromiseRef = useRef<Promise<boolean> | null>(null);
   const guestTransferAbortRef = useRef<AbortController | null>(null);
   const searchHistoryRequestGeneration = useRef(0);
@@ -315,6 +322,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           setPreferences(claim.preferences);
           clearGuestSession();
           setGuestTransferStatus("idle");
+          trackGuestClaim("succeeded");
           return true;
         } catch (error) {
           if (!stillOwnsTransfer()) return false;
@@ -415,6 +423,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     getSessionWithTimeout(supabase).then(({ data, error }) => {
       if (error) throw error;
       const initialUserId = data.session?.user.id ?? null;
+      noteSignedInUser(data.session?.user);
       authUserIdRef.current = initialUserId;
       setUserId(initialUserId);
       const t = data.session?.access_token ?? null;

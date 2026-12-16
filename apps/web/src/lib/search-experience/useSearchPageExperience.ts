@@ -12,7 +12,6 @@ import {
   type SearchOutcome,
   type SearchResultsResponse,
 } from "@/lib/api";
-import { trackErrorOccurred, trackSearchPerformed } from "@/lib/analytics";
 import {
   canonicalSearchFilters, parseScopeSelections, type ScopeSelection,
 } from "@/lib/collection-scopes";
@@ -25,10 +24,10 @@ import {
   parseCollectionOutcomes,
 } from "@/lib/search-stream";
 import { getGuestSessionToken, GUEST_SEARCH_LIMIT } from "@/lib/trial";
+import { observeSearchAnalytics } from "./analytics";
 import { classifySearchErrorCode } from "./failure";
 import { createSearchExperience } from "./runtime";
 import type {
-  AuthenticatedSearchExperiencePorts,
   GuestContinuitySnapshot,
   Passage,
   SearchExperience,
@@ -273,25 +272,6 @@ function classifySavedSearchFailure(error: unknown) {
   } as const;
 }
 
-const searchAnalytics: NonNullable<AuthenticatedSearchExperiencePorts["analytics"]> = {
-  searchCompleted({ request, resultCount }) {
-    trackSearchPerformed({
-      queryLength: request.query.length,
-      collectionsUsed: [...request.collections],
-      quotaPerSource: request.quota,
-      resultCount,
-      translation: request.translation,
-    });
-  },
-  searchFailed({ code }) {
-    if (code === "rate_limit") return;
-    const errorType = code === "auth_error" || code === "network_error"
-      ? code
-      : "server_error";
-    trackErrorOccurred({ page: "search", errorType });
-  },
-};
-
 function adaptTransportCallbacks(callbacks: SearchTransportCallbacks) {
   return {
     onStatus: callbacks.onStatus,
@@ -420,7 +400,6 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
           clear: clearGuestSearch,
         },
         time: { now: Date.now },
-        analytics: searchAnalytics,
       });
     }
 
@@ -495,9 +474,13 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
         refresh: () => current.pendingHistory.refresh(),
       },
       ids: { pendingEntry: () => crypto.randomUUID() },
-      analytics: searchAnalytics,
     });
   })();
+
+  observeSearchAnalytics(experience, {
+    audience: options.isGuest ? "guest" : "signed_in",
+    guestSearchNumber: () => (current.guestGate ? current.guestGate.searchCount + 1 : null),
+  });
 
   if (!options.isGuest) {
     // History's "Current" marker is derived from the snapshot, never set by hand,

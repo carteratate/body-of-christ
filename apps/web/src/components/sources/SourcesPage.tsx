@@ -18,6 +18,7 @@ import { parseOverviewNotes } from "@/lib/card-notes";
 import { certaintyTag, formatAttribution, formatDate, formatTranslation } from "@/lib/attribution";
 import { heldCountLabel } from "@/lib/held-texts";
 import { buildLibraryIndex, searchLibrary } from "@/lib/library-search";
+import { useLibrarySearchAnalytics } from "@/lib/useLibrarySearchAnalytics";
 
 // Continue Reading lists the most recent reading places the API returns, the first
 // two until the person asks for the rest.
@@ -523,6 +524,7 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
       ? searchLibrary(searchIndex, query, collection)
       : sources.filter((source) => collection === "all" || source.collection === collection)
   ), [collection, query, searchIndex, sources]);
+  useLibrarySearchAnalytics(query, filteredSources.length);
   const clearSearch = () => {
     setQuery("");
     searchInputRef.current?.focus();

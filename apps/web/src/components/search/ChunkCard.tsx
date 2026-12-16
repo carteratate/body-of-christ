@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { Bookmark, Copy, ThumbsUp, ThumbsDown, ChevronDown, ChevronUp } from "lucide-react";
 import ReactDOM from "react-dom";
 import { IntentLink, ThemedTooltip, Toast, useToast } from "@/components/common";
@@ -13,9 +13,11 @@ import {
 } from "@/lib/api";
 import { passageTextLabels } from "@/lib/search-stream";
 import {
-  trackBookmarkCreated,
-  trackBookmarkDeleted,
   trackDocumentOpened,
+  trackPassageCopied,
+  trackPassageExpanded,
+  trackPassageSaved,
+  trackPassageUnsaved,
 } from "@/lib/analytics";
 import { AttachedPassage } from "./AttachedPassage";
 import { RelevanceExplanation } from "./RelevanceExplanation";
@@ -266,6 +268,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const guestGate = useGuestGate();
 
   const [isExpanded, setIsExpanded] = useState(false);
+  const expandTracked = useRef(false);
 
   // ── Bookmark state ────────────────────────────────────────────────────────
   const bookmarkId = bookmarkIds[chunk_id] ?? null;
@@ -276,6 +279,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
     if (isGuest) {
       const saved = guestGate?.toggleSavedChunk(chunk_id) ?? false;
       if (saved) {
+        trackPassageSaved({ collection, rank: index + 1, isGuest: true });
         showToast("Saved for this trial");
         guestGate?.requestSignup("saved");
       }
@@ -288,12 +292,12 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
       if (isBookmarked && bookmarkId) {
         setBookmarkForChunk(chunk_id, null);
         await removeBookmark(token, bookmarkId);
-        trackBookmarkDeleted({ collection });
+        trackPassageUnsaved({ collection, isGuest: false });
       } else {
         setBookmarkForChunk(chunk_id, "pending");
         const res = await addBookmark(token, chunk_id);
         setBookmarkForChunk(chunk_id, res.id);
-        trackBookmarkCreated({ collection, rankPositionWhenSaved: index });
+        trackPassageSaved({ collection, rank: index + 1, isGuest: false });
         showToast("Saved to your passages");
       }
     } catch {
@@ -326,7 +330,10 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
     // "Theology & Spirituality").
     const text = `${body} — ${cited} (${collectionMeta?.label ?? collection})${notes}${credited}`;
     navigator.clipboard.writeText(text)
-      .then(() => showToast("Copied"))
+      .then(() => {
+        trackPassageCopied({ collection, isGuest });
+        showToast("Copied");
+      })
       .catch(() => showToast("Copy failed", "error"));
   }
 
@@ -356,7 +363,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   });
   function handleOpenContextClick() {
     onDismissOpenContextHint?.();
-    trackDocumentOpened({ documentId: document_id, collection, source: "chunk_card" });
+    trackDocumentOpened({ collection, source: "chunk_card", isGuest });
   }
 
   // ── Feedback state ────────────────────────────────────────────────────────
@@ -413,7 +420,14 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
         <button
           type="button"
           onClick={() => {
-            if (!isExpanded) onExpand?.();
+            if (!isExpanded) {
+              onExpand?.();
+              // Once per card: re-opening the same passage is not new engagement.
+              if (!expandTracked.current) {
+                expandTracked.current = true;
+                trackPassageExpanded({ collection, rank: index + 1, isGuest });
+              }
+            }
             setIsExpanded((value) => !value);
           }}
           aria-label={isExpanded ? `Collapse result: ${accessibleSummary}` : `Expand result: ${accessibleSummary}`}
@@ -501,7 +515,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
               : null}
           />
 
-          <RelevanceExplanation explanation={result.explanation} chunkId={chunk_id} rgb={rgb} />
+          <RelevanceExplanation explanation={result.explanation} chunkId={chunk_id} rgb={rgb} isGuest={isGuest} />
 
           {/* Action row */}
           <div className="flex items-center justify-between mt-3 gap-2 max-md:flex-wrap">
@@ -544,7 +558,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
                     Open in Context
                   </IntentLink>
                 )}
-                {sourceHref && <SourceLink href={sourceHref} />}
+                {sourceHref && <SourceLink href={sourceHref} surface="result_card" />}
               </div>
             </div>
           </div>
