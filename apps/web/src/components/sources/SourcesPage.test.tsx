@@ -304,15 +304,52 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
   });
 
   it("keeps the text search's flat list, limited to the chosen collection", async () => {
-    // "um" matches Rerum Novarum (encyclicals) as well as two Vatican II documents.
+    // "Vatican II" reads the council field; the chosen collection still limits the list.
     await choose("councils");
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "um" } });
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "vatican ii" } });
 
-    expect(screen.getByText("2 documents")).toBeTruthy();
+    expect(screen.getByText("3 documents")).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Second Vatican Council/ })).toBeNull();
     expect(screen.queryByText(/councils ·/)).toBeNull();
     expect(screen.getAllByRole("link").map((a) => a.textContent?.split(/\d/)[0].trim()))
-      .toEqual(["Sacrosanctum Concilium", "Lumen Gentium"]);
+      .toEqual(VAT2);
+
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "rerum novarum" } });
+    expect(screen.getByText(/No documents match .rerum novarum. in Councils\./)).toBeTruthy();
+  });
+
+  it("ranks the best match first and forgives spelling", async () => {
+    render(<SourcesPage />);
+    const search = await screen.findByRole("searchbox");
+    fireEvent.change(search, { target: { value: "aquinas summa" } });
+    expect(screen.getAllByRole("link").map((a) => a.textContent)).toEqual([expect.stringContaining("Summa Theologiae")]);
+    fireEvent.change(search, { target: { value: "luman gentium" } });
+    expect(screen.getAllByRole("link").map((a) => a.textContent?.split(/\d/)[0].trim())).toEqual(["Lumen Gentium"]);
+  });
+
+  it("clears the search with its button or Escape", async () => {
+    render(<SourcesPage />);
+    const search = await screen.findByRole("searchbox");
+    expect(screen.queryByRole("button", { name: "Clear search" })).toBeNull();
+    fireEvent.change(search, { target: { value: "trent" } });
+    fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect((search as HTMLInputElement).value).toBe("");
+    expect(document.activeElement).toBe(search);
+    fireEvent.change(search, { target: { value: "trent" } });
+    fireEvent.keyDown(search, { key: "Escape" });
+    expect((search as HTMLInputElement).value).toBe("");
+  });
+
+  it("keeps the search and collection for the tab, as on returning from a document", async () => {
+    const first = render(<SourcesPage />);
+    fireEvent.change(await screen.findByRole("combobox"), { target: { value: "councils" } });
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "trent" } });
+    first.unmount();
+
+    render(<SourcesPage />);
+    expect(((await screen.findByRole("searchbox")) as HTMLInputElement).value).toBe("trent");
+    expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("councils");
+    expect(screen.getAllByRole("link").map((a) => a.textContent?.split(/\d/)[0].trim())).toEqual(["Council of Trent"]);
   });
 });
 
