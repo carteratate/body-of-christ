@@ -553,10 +553,10 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
         {isGuest && (
           <p className="-mt-4 mb-6 text-sm text-brand-muted">
             Open the documents your search found, or{" "}
-            <button type="button" onClick={() => guestGate?.requestSignup("library")} className="font-medium text-brand-accent hover:underline">
+            <button type="button" onClick={() => guestGate?.requestSignup("feature")} className="font-medium text-brand-accent hover:underline">
               create a free account
             </button>{" "}
-            to read the rest.
+            to read the Library’s full-text documents.
           </p>
         )}
 

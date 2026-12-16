@@ -903,8 +903,10 @@ export async function getPublicLibrary(): Promise<SourceDocument[]> {
     })();
   }
   try {
-    publicLibraryCache = await publicLibraryRequest;
-    return publicLibraryCache;
+    const sources = await publicLibraryRequest;
+    // An empty list is not kept, so the Library's "Try again" asks again.
+    if (sources.length > 0) publicLibraryCache = sources;
+    return sources;
   } finally {
     publicLibraryRequest = null;
   }

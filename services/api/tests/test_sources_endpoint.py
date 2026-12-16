@@ -1,5 +1,9 @@
 import asyncio
+import dataclasses
 from unittest.mock import patch
+
+import pytest
+from fastapi import HTTPException
 
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS
 from app.models.auth import AuthUser
@@ -58,12 +62,36 @@ def _rows():
     ]
 
 
+@pytest.fixture(autouse=True)
+def _current_corpus_schema(monkeypatch):
+    """A database with 0042, as production is: the catalogue reads with the retirement
+    filter. (conftest answers LEGACY by default.)"""
+    from app import corpus_schema
+    monkeypatch.setattr(corpus_schema, "_cached", dataclasses.replace(corpus_schema.LEGACY, retired=True))
+    monkeypatch.setattr(corpus_schema, "_cached_at", float("inf"))
+    monkeypatch.setattr(sources, "_sources_cache_filtered", False)
+
+
 def _fresh_public(pool):
     return (
         patch("app.routes.sources.get_pool", return_value=pool),
         patch.object(sources, "_sources_cache", None),
         patch.object(sources, "_public_excerpt_ids", None),
     )
+
+
+def test_public_library_does_not_serve_a_cached_list_read_without_the_filter(monkeypatch):
+    from app import corpus_schema
+    pool = FakePool()
+    pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}], _rows(), [{"id": "d-ccc"}]]
+    a, b, c = _fresh_public(pool)
+    with a, b, c, patch.object(sources, "_sources_cache_filtered", False):
+        monkeypatch.setattr(corpus_schema, "_cached", corpus_schema.LEGACY)
+        asyncio.run(get_sources(user=AuthUser(user_id="u", email=None)))  # cached, unfiltered
+        monkeypatch.setattr(corpus_schema, "_cached", dataclasses.replace(corpus_schema.LEGACY, retired=True))
+        resp = asyncio.run(sources.get_public_library())
+    assert resp.sources
+    assert "retired_at IS NULL" in pool.conn.fetch.await_args_list[2].args[0]
 
 
 def test_public_library_needs_no_account():
@@ -99,7 +127,7 @@ def test_public_library_sends_only_the_public_metadata():
     # The serialized response has exactly the public fields.
     assert set(resp.model_dump()["sources"][0]) == {
         "id", "collection", "title", "author", "year", "translation", "metadata",
-        "chunk_count", "reader_access", "source_url", "held_count", "overview_notes",
+        "chunk_count", "reader_access", "source_url", "held_count",
     }
     # The same query as the signed-in list, so retired documents stay out of both.
     assert pool.conn.fetch.await_args_list[0].args[0].startswith(sources._SOURCES_SQL.split("{")[0])
@@ -128,3 +156,49 @@ def test_signed_in_library_still_reads_reader_access_every_time():
     assert {s.id for s in resp.sources if s.reader_access == "excerpt"} == {"d-ccc", "d-lg"}
     # And the signed-in list keeps its full metadata.
     assert "source_file" in next(s for s in resp.sources if s.id == "d-lg").metadata
+
+
+def test_public_library_refuses_a_catalogue_read_without_the_retirement_filter(monkeypatch):
+    # A failed schema probe reads as before 0042, without the filter: the public list
+    # answers 503 rather than show retired documents, and nothing is cached.
+    from app import corpus_schema
+    monkeypatch.setattr(corpus_schema, "_cached", corpus_schema.LEGACY)
+    pool = FakePool()
+    pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
+    a, b, c = _fresh_public(pool)
+    with a, b, c:
+        with pytest.raises(HTTPException) as err:
+            asyncio.run(sources.get_public_library())
+    assert err.value.status_code == 503
+    assert "retired_at" not in pool.conn.fetch.await_args_list[0].args[0]
+
+
+def test_public_library_reads_with_the_retirement_filter():
+    pool = FakePool()
+    pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
+    a, b, c = _fresh_public(pool)
+    with a, b, c:
+        asyncio.run(sources.get_public_library())
+    assert "retired_at IS NULL" in pool.conn.fetch.await_args_list[0].args[0]
+
+
+def test_public_library_refuses_when_reader_access_cannot_be_read():
+    # Excerpt-only documents would read as full text and offer a signup they can't keep.
+    pool = FakePool()
+    pool.conn.fetch.side_effect = [_rows(), RuntimeError("db down")]
+    a, b, c = _fresh_public(pool)
+    with a, b, c:
+        with pytest.raises(HTTPException) as err:
+            asyncio.run(sources.get_public_library())
+    assert err.value.status_code == 503
+
+
+def test_public_library_refuses_a_database_without_reader_access():
+    import asyncpg
+    pool = FakePool()
+    pool.conn.fetch.side_effect = [_rows(), asyncpg.UndefinedColumnError("reader_access")]
+    a, b, c = _fresh_public(pool)
+    with a, b, c:
+        with pytest.raises(HTTPException) as err:
+            asyncio.run(sources.get_public_library())
+    assert err.value.status_code == 503

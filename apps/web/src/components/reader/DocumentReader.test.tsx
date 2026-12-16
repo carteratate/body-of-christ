@@ -849,6 +849,19 @@ describe("DocumentReader overview", () => {
     expect(navigation.push).not.toHaveBeenCalled();
   });
 
+  it("returns a guest to the public Library by history when they came from it", async () => {
+    trial.guestToken = "guest-1";
+    const returnKey = newReaderReturnKey();
+    markReaderReturn(returnKey, "library");
+    navigation.params = new Map([["from", "library"], ["chapter", "chapter-a"], ["returnKey", returnKey!]]);
+    render(<DocumentReader docId="doc-a" isGuest />);
+
+    await screen.findByText("doc-a chapter-a");
+    fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
+    expect(navigation.back).toHaveBeenCalledTimes(1);
+    expect(navigation.push).not.toHaveBeenCalled();
+  });
+
   it("replaces the overview entry when opening a chapter with a return marker", async () => {
     const returnKey = newReaderReturnKey();
     markReaderReturn(returnKey, "library");

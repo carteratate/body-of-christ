@@ -426,7 +426,10 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
     await screen.findByRole("button", { name: /Rerum Novarum/ });
     expect(screen.queryByText("Continue Reading")).toBeNull();
     expect(state.listReadingProgress).not.toHaveBeenCalled();
+    // The banner promises full-text documents only (excerpt-only ones stay closed), and
+    // opens the general prompt, not "Read this document".
+    expect(screen.getByText(/to read the Library’s full-text documents/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "create a free account" }));
-    expect(state.guestGate.requestSignup).toHaveBeenCalledWith("library");
+    expect(state.guestGate.requestSignup).toHaveBeenCalledWith("feature");
   });
 });
