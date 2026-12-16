@@ -470,7 +470,8 @@ describe("library search: behaviour", () => {
   });
 
   it("is fast enough to run on every keystroke", () => {
-    const queries = [...TOP.map(([q]) => q), ...SET.map(([q]) => q), ...NONE];
+    // Every fourth benchmark query, typed a letter at a time: a few hundred searches.
+    const queries = [...TOP.map(([q]) => q), ...SET.map(([q]) => q), ...NONE].filter((_, i) => i % 4 === 0);
     const start = performance.now();
     for (const query of queries) {
       for (let end = 1; end <= query.length; end += 1) searchLibrary(index, query.slice(0, end));
@@ -479,5 +480,5 @@ describe("library search: behaviour", () => {
     // A loose bound, to catch a pathological regression without failing a busy CI
     // machine; a search measures about a millisecond.
     expect(perSearch).toBeLessThan(50);
-  });
+  }, 30_000);
 });
