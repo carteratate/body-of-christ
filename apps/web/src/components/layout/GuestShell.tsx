@@ -7,9 +7,11 @@ import { AppContext, type AppContextValue } from "./AppShell";
 import { Sidebar } from "./Sidebar";
 import { MobileTopBar } from "./MobileTopBar";
 import { GuestGateContext, type GuestGate } from "./guestGate";
+import { GUEST_LIBRARY_PATH } from "@/lib/guest-library";
 import { GuestSignupModal } from "@/components/common";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
 import { getGuestSavedChunkIds, getGuestSearchCount, markGuestSearchCompleted, toggleGuestSavedChunk } from "@/lib/trial";
+import { getPublicLibrary, type SourceDocument } from "@/lib/api";
 
 export function GuestShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -22,6 +24,23 @@ export function GuestShell({ children }: { children: React.ReactNode }) {
   const [signupReason, setSignupReason] = useState<"limit" | "library" | "saved" | "history" | "notes" | "feature">("feature");
   const [searchCount, setSearchCount] = useState(0);
   const [savedChunkIds, setSavedChunkIds] = useState<string[]>([]);
+  // The public catalogue, loaded only when the Library is opened: the search page
+  // never needs it.
+  const [sources, setSources] = useState<SourceDocument[]>([]);
+  const [sourcesStatus, setSourcesStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const onLibrary = pathname === GUEST_LIBRARY_PATH;
+  const loadSources = useCallback(() => {
+    setSourcesStatus("loading");
+    getPublicLibrary()
+      .then((items) => {
+        setSources(items);
+        setSourcesStatus("ready");
+      })
+      .catch(() => setSourcesStatus("error"));
+  }, []);
+  useEffect(() => {
+    if (onLibrary && sourcesStatus === "idle") queueMicrotask(loadSources);
+  }, [loadSources, onLibrary, sourcesStatus]);
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -105,11 +124,11 @@ export function GuestShell({ children }: { children: React.ReactNode }) {
     setActiveSearchId,
     searchKey,
     newSearch,
-    sources: [],
-    sourcesLoading: false,
-    sourcesReady: true,
-    sourcesError: false,
-    reloadSources: () => {},
+    sources,
+    sourcesLoading: sourcesStatus === "loading" || (onLibrary && sourcesStatus === "idle"),
+    sourcesReady: sourcesStatus === "ready" || sourcesStatus === "error" || !onLibrary,
+    sourcesError: sourcesStatus === "error",
+    reloadSources: loadSources,
     corpusPassages: null,
     bookmarkIds: {},
     setBookmarkForChunk: () => {},

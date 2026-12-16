@@ -379,7 +379,7 @@ describe("library search: behaviour", () => {
       .filter((doc) => searchLibrary(index, doc.title)[0]?.title !== doc.title)
       .map((doc) => doc.title);
     expect(misses).toEqual([]);
-  });
+  }, 30_000); // 1,016 searches: about 2 s alone, longer on a busy machine
 
   it("keeps spaced letters apart when joining them finds nothing", () => {
     expect(titles("Pius X E Supremi")[0]).toBe("E Supremi");

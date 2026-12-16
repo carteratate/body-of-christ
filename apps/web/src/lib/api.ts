@@ -884,6 +884,34 @@ async function fetchSources(token: string): Promise<SourceDocument[]> {
   return data.sources;
 }
 
+let publicLibraryCache: SourceDocument[] | null = null;
+let publicLibraryRequest: Promise<SourceDocument[]> | null = null;
+
+/**
+ * The Library's catalogue for a visitor without an account (`GET /v1/library`, a
+ * narrower contract than /v1/sources). Fetched once a page load, and only by the
+ * guest Library page.
+ */
+export async function getPublicLibrary(): Promise<SourceDocument[]> {
+  if (publicLibraryCache) return publicLibraryCache;
+  if (!publicLibraryRequest) {
+    publicLibraryRequest = (async () => {
+      const res = await fetch(`${API_URL}/v1/library`);
+      if (!res.ok) throw new Error(`API error ${res.status}`);
+      const data = await res.json() as { sources: SourceDocument[] };
+      return data.sources;
+    })();
+  }
+  try {
+    const sources = await publicLibraryRequest;
+    // An empty list is not kept, so the Library's "Try again" asks again.
+    if (sources.length > 0) publicLibraryCache = sources;
+    return sources;
+  } finally {
+    publicLibraryRequest = null;
+  }
+}
+
 // ── V2 Evaluate (Custom Source Scores) ────────────────────────────────────
 
 export class EvaluateRateLimitError extends Error {

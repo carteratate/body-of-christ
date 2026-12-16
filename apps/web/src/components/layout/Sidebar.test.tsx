@@ -311,7 +311,6 @@ describe("Sidebar mobile accessibility", () => {
     render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
 
     const locked: [string, string][] = [
-      ["Library", "library"],
       ["Saved Passages", "saved"],
       ["Search History", "history"],
       ["Source Guide", "feature"],
@@ -325,6 +324,22 @@ describe("Sidebar mobile accessibility", () => {
       expect(event.defaultPrevented, name).toBe(true);
       expect(requestSignup).toHaveBeenLastCalledWith(reason);
     }
+  });
+
+  it("opens the public Library for a guest, without the signup gate", async () => {
+    mockMatchMedia(false);
+    const requestSignup = vi.fn();
+    navigationState.guestGate = { requestSignup, searchCount: 0 };
+    vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: null } as unknown as ReturnType<typeof useAppContext>);
+    render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
+
+    const link = screen.getByRole("link", { name: "Library" });
+    expect(link.getAttribute("href")).toBe("/guest/sources");
+    expect(link.dataset.prefetch).toBe("default");
+    const event = new MouseEvent("click", { bubbles: true, cancelable: true });
+    link.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(false);
+    expect(requestSignup).not.toHaveBeenCalled();
   });
 
   it("keeps default prefetch and the signed-in hrefs for signed-in users", async () => {

@@ -12,6 +12,7 @@ const state = vi.hoisted(() => ({
   token: "user-a",
   listReadingProgress: vi.fn(),
   sources: [] as SourceDocument[],
+  guestGate: null as null | { requestSignup: ReturnType<typeof vi.fn> },
 }));
 
 vi.mock("next/link", () => import("@/test/next-link-mock"));
@@ -26,6 +27,7 @@ vi.mock("@/components/layout/AppShell", () => ({
     reloadSources: vi.fn(),
   }),
 }));
+vi.mock("@/components/layout/guestGate", () => ({ useGuestGate: () => state.guestGate }));
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   listReadingProgress: state.listReadingProgress,
@@ -35,6 +37,7 @@ beforeEach(() => {
   state.token = "user-a";
   state.listReadingProgress.mockReset();
   state.sources = [];
+  state.guestGate = null;
 });
 
 afterEach(() => {
@@ -376,5 +379,69 @@ describe("SourcesPage held texts (corpus cleanup 4.3)", () => {
     expect(levate.textContent).toContain("· Unofficial· 1 text read online");
     expect(levate.getAttribute("href")).toMatch(/^\/reader\/levate\?/);
     expect(screen.getAllByTestId("held-count")).toHaveLength(2);
+  });
+});
+
+
+describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
+  const library = [
+    { id: "doc-found", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "papal", translation: null, chunk_count: 50, metadata: {}, reader_access: "full" },
+    { id: "doc-other", title: "Quadragesimo Anno", author: "Pope Pius XI", year: 1931, collection: "papal", translation: null, chunk_count: 60, metadata: {}, reader_access: "full" },
+    { id: "doc-excerpt", title: "Libertas", author: "Pope Leo XIII", year: 1888, collection: "papal", translation: null, chunk_count: 40, metadata: {},
+      reader_access: "excerpt", source_url: "https://www.vatican.va/libertas.html" },
+  ] as unknown as SourceDocument[];
+
+  function saveGuestResults(documentIds: string[]) {
+    sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
+      savedAt: Date.now(), query: "just wage", searchId: null, collections: ["papal"], translation: "vatican",
+      quota: 3, visibleCollections: ["papal"], outcome: "success", collectionOutcomes: {},
+      passages: documentIds.map((id, i) => ({ chunk_id: `c${i}`, content: "", score: 1, source: { collection: "papal", document_id: id, document_title: "", author: null } })),
+    }));
+  }
+
+  it("opens the documents the guest's search found in the guest reader, and asks to sign up for the rest", async () => {
+    state.token = null as unknown as string;
+    state.sources = library;
+    state.guestGate = { requestSignup: vi.fn() };
+    saveGuestResults(["doc-found"]);
+    render(<SourcesPage isGuest />);
+
+    const found = await screen.findByRole("link", { name: /Rerum Novarum/ });
+    expect(found.getAttribute("href")).toMatch(/^\/reader\/guest\/doc-found\?from=library&/);
+
+    const other = screen.getByRole("button", { name: /Quadragesimo Anno/ });
+    fireEvent.click(other);
+    expect(state.guestGate.requestSignup).toHaveBeenCalledWith("library");
+
+    // An excerpt-only document still links to its source, for anyone.
+    expect(screen.getByRole("link", { name: /Libertas/ }).getAttribute("href")).toBe("https://www.vatican.va/libertas.html");
+  });
+
+  it("never opens on the signed-in Library's saved search", async () => {
+    sessionStorage.setItem("theocorpus-library-search", JSON.stringify({ query: "augustine", collection: "all" }));
+    state.token = null as unknown as string;
+    state.sources = library;
+    state.guestGate = { requestSignup: vi.fn() };
+    render(<SourcesPage isGuest />);
+
+    await screen.findByRole("button", { name: /Rerum Novarum/ });
+    expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
+    sessionStorage.clear();
+  });
+
+  it("shows no Continue Reading and asks for no reading places without an account", async () => {
+    state.token = null as unknown as string;
+    state.sources = library;
+    state.guestGate = { requestSignup: vi.fn() };
+    render(<SourcesPage isGuest />);
+
+    await screen.findByRole("button", { name: /Rerum Novarum/ });
+    expect(screen.queryByText("Continue Reading")).toBeNull();
+    expect(state.listReadingProgress).not.toHaveBeenCalled();
+    // The banner promises full-text documents only (excerpt-only ones stay closed), and
+    // opens the general prompt, not "Read this document".
+    expect(screen.getByText(/to read the Library’s full-text documents/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "create a free account" }));
+    expect(state.guestGate.requestSignup).toHaveBeenCalledWith("feature");
   });
 });

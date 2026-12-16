@@ -18,6 +18,7 @@ router = APIRouter()
 
 _sources_cache: "SourcesResponse | None" = None
 _sources_cache_ts: float = 0.0
+_sources_cache_filtered: bool = False  # read with the retirement filter (0042)
 _SOURCES_TTL: float = 3600.0
 
 # chunk_count is precomputed at publication (migration 0037). COALESCE counts chunks
@@ -86,29 +87,124 @@ async def get_sources(user: AuthUser = Depends(get_current_user)) -> SourcesResp
     The document list is cached in-memory for 1 hour since the corpus changes only
     at ingestion time; reader access is read fresh on every request.
     """
+    return await _library()
+
+
+# ── The public Library (pre-outreach sprint, workstream 2) ──────────────────────────
+# What a signed-out visitor may see of the catalogue: the same documents as /sources,
+# with a deliberately narrow contract. No account is involved, nothing is written, and
+# no field carries user data. `metadata` keeps only the keys the Library page reads to
+# group and label documents; internal ones (source files and keys, card notes and
+# versions, URLs, held-text lists) are left out. Reading a document is unchanged: the
+# reader routes still require an account or a guest's own result.
+PUBLIC_METADATA_KEYS = frozenset({
+    "council", "council_number", "document_type", "year", "pope", "genre", "issuer_label",
+})
+
+# Excerpt-only documents are read at most this often for the public list, so anonymous
+# traffic does not reach the database on every request.
+_PUBLIC_EXCERPT_TTL: float = 60.0
+_public_excerpt_ids: "set[str] | None" = None
+_public_excerpt_ts: float = 0.0
+
+
+class PublicLibraryDocument(BaseModel):
+    id: str
+    collection: str
+    title: str
+    author: Optional[str] = None
+    year: Optional[int] = None
+    translation: Optional[str] = None
+    metadata: Optional[dict] = None
+    chunk_count: int
+    reader_access: Literal["full", "excerpt"] = "full"
+    source_url: Optional[str] = None
+    held_count: int = 0
+
+
+class PublicLibraryResponse(BaseModel):
+    sources: list[PublicLibraryDocument]
+
+
+def _public_metadata(metadata: Optional[dict]) -> Optional[dict]:
+    if not metadata:
+        return None
+    kept = {k: v for k, v in metadata.items() if k in PUBLIC_METADATA_KEYS}
+    return kept or None
+
+
+@router.get("/library", response_model=PublicLibraryResponse)
+async def get_public_library() -> PublicLibraryResponse:
+    """The Library's catalogue for visitors without an account (see above)."""
+    library = await _library(excerpt_ttl=_PUBLIC_EXCERPT_TTL, public=True)
+    return PublicLibraryResponse(sources=[
+        PublicLibraryDocument(
+            id=s.id, collection=s.collection, title=s.title, author=s.author, year=s.year,
+            translation=s.translation, metadata=_public_metadata(s.metadata),
+            chunk_count=s.chunk_count, reader_access=s.reader_access, source_url=s.source_url,
+            held_count=s.held_count,
+        )
+        for s in library.sources
+    ])
+
+
+def _recent_excerpt_ids(ttl: float) -> "set[str] | None":
+    if ttl and _public_excerpt_ids is not None and (time.monotonic() - _public_excerpt_ts) < ttl:
+        return _public_excerpt_ids
+    return None
+
+
+async def _excerpt_ids(conn, ttl: float, public: bool = False) -> set[str]:
+    global _public_excerpt_ids, _public_excerpt_ts
+    recent = _recent_excerpt_ids(ttl)
+    if recent is not None:
+        return recent
+    try:
+        ids = {r["id"] for r in await conn.fetch(_EXCERPT_SQL)}
+    except asyncpg.UndefinedColumnError:
+        if public:  # the public list never guesses reader access
+            raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+        ids = set()  # 0041 not applied: every document reads as full
+    if ttl:
+        _public_excerpt_ids, _public_excerpt_ts = ids, time.monotonic()
+    return ids
+
+
+async def _library(excerpt_ttl: float = 0.0, public: bool = False) -> SourcesResponse:
+    """Every visible document, with reader access applied. `excerpt_ttl` > 0 reuses a
+    recent read of the excerpt-only documents; 0 reads it now. `public` refuses (503)
+    rather than guess: no list read without the retirement filter, and no reader access
+    assumed when its read fails."""
     corpus = _cached_corpus()
+    if public and not _sources_cache_filtered:
+        corpus = None
+    recent = _recent_excerpt_ids(excerpt_ttl)
+    if corpus is not None and recent is not None:
+        return _with_access(corpus, recent)
     pool = get_pool()
     if not pool:
-        if corpus is not None:
+        if corpus is not None and not public:
             return corpus
         raise HTTPException(status_code=503, detail="Service temporarily unavailable")
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             if corpus is None:
-                corpus = await _load_corpus(conn)
-            try:
-                excerpt_ids = {r["id"] for r in await conn.fetch(_EXCERPT_SQL)}
-            except asyncpg.UndefinedColumnError:
-                excerpt_ids = set()  # 0041 not applied: every document reads as full
+                corpus = await _load_corpus(conn, require_retired=public)
+            excerpt_ids = await _excerpt_ids(conn, excerpt_ttl, public)
+    except HTTPException:
+        raise
     except Exception as exc:
-        if corpus is None:
+        if corpus is None or public:
             logger.error("get_sources query failed (%s)", exc.__class__.__name__)
             raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
         # The cached list still serves; the reader route enforces access on its own.
         logger.warning("reader access read failed (%s); serving the cached Library",
                        exc.__class__.__name__)
         excerpt_ids = set()
+    return _with_access(corpus, excerpt_ids)
 
+
+def _with_access(corpus: SourcesResponse, excerpt_ids: set[str]) -> SourcesResponse:
     if not excerpt_ids:
         return corpus
     return SourcesResponse(sources=[
@@ -127,8 +223,8 @@ def _cached_corpus() -> SourcesResponse | None:
     return None
 
 
-async def _load_corpus(conn) -> SourcesResponse:
-    global _sources_cache, _sources_cache_ts
+async def _load_corpus(conn, require_retired: bool = False) -> SourcesResponse:
+    global _sources_cache, _sources_cache_ts, _sources_cache_filtered
 
     async def load(schema: corpus_schema.CorpusSchema):
         try:
@@ -138,7 +234,19 @@ async def _load_corpus(conn) -> SourcesResponse:
                 raise
             return await conn.fetch(_visible(_PRE_OUTLINE_SOURCES_SQL, schema))
 
-    rows = await corpus_schema.run_with_fallback(load, conn)
+    used: list[corpus_schema.CorpusSchema] = []
+
+    async def load_noting(schema: corpus_schema.CorpusSchema):
+        used.append(schema)
+        return await load(schema)
+
+    rows = await corpus_schema.run_with_fallback(load_noting, conn)
+    # Read without the retirement filter (a failed schema probe, or a database before
+    # 0042): never sent to the public Library, which reads again instead of the cache.
+    filtered = used[-1].retired
+    if require_retired and not filtered:
+        logger.warning("public Library refused: the catalogue was read without the retirement filter")
+        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
     sources = [
         SourceDocument(
             id=r["id"], collection=r["collection"], title=r["title"],
@@ -150,5 +258,6 @@ async def _load_corpus(conn) -> SourcesResponse:
     ]
     response = SourcesResponse(sources=sources)
     _sources_cache = response
+    _sources_cache_filtered = filtered
     _sources_cache_ts = time.monotonic()
     return response

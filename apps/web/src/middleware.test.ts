@@ -89,6 +89,16 @@ describe("middleware session check", () => {
     expect(location(await run("/guest/about"))).toBeNull();
   });
 
+  it("sends a visitor with no session to the public Library, and a signed-in user to theirs", async () => {
+    supabaseState.getClaims.mockResolvedValue(signedOut());
+    expect(location(await run("/sources"))).toBe("/guest/sources");
+    expect(location(await run("/guest/sources"))).toBeNull();
+    supabaseState.getClaims.mockResolvedValue(signedIn());
+    expect(location(await run("/sources"))).toBeNull();
+    expect(location(await run("/guest/sources"))).toBe("/sources");
+    expect(config.matcher).toContain("/sources");
+  });
+
   it("sends a signed-in user away from login, signup and guest pages", async () => {
     supabaseState.getClaims.mockResolvedValue(signedIn());
     expect(location(await run("/login"))).toBe("/search");
@@ -161,6 +171,8 @@ describe("middleware refreshed cookies", () => {
     ["/about", "/guest/about", signedOut()],
     ["/guest/about/sources", "/about/sources", signedIn()],
     ["/about/sources", "/guest/about/sources", signedOut()],
+    ["/sources", "/guest/sources", signedOut()],
+    ["/guest/sources", "/sources", signedIn()],
     ["/history", "/login", signedOut()],
   ])("carries rotated cookies onto the redirect from %s", async (path, destination, result) => {
     supabaseState.getClaims.mockImplementation(refreshingThen(result));
