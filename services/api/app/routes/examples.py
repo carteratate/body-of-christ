@@ -5,8 +5,7 @@ reads only the passages `curated_examples.json` lists, by chunk ID, and returns 
 the shape a restored search's results take (`search.saved_source`), without scores or
 explanations. A passage is dropped when it is gone, retired, unsearchable, in a retired
 document, in another document than the definition says, or when its reference or text
-no longer match what was approved; a moved passage is followed only where the
-definition allows it, and only within its document. With fewer than two passages left
+no longer match what was approved; a moved passage is dropped, not followed. With fewer than two passages left
 the example is a 404, and the web falls back to the plain guest search.
 """
 from __future__ import annotations
@@ -41,7 +40,6 @@ _cache: dict[str, tuple[float, "ExampleResponse | None"]] = {}
 class ExampleResponse(BaseModel):
     slug: str
     question: str
-    label: str
     results: list[ChunkResult]
     # The passage the page opens with, when the definition names one still shown.
     expanded_chunk_id: str | None = None
@@ -133,7 +131,7 @@ async def _build(example: curated_examples.Example) -> ExampleResponse | None:
             "headings": marks.get(chunk_id, []),
         }))
     return ExampleResponse(slug=example.slug, question=example.question,
-                           label=example.label, results=results,
+                           results=results,
                            expanded_chunk_id=expanded)
 
 

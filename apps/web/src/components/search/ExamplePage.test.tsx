@@ -57,7 +57,6 @@ function passage(n: number, collection: string, reference: string, content: stri
 const EXAMPLE: CuratedExample = {
   slug: "why-pray",
   question: "Why do I need to pray if God already knows what I need?",
-  label: "Example",
   results: [
     passage(1, "bible", "Matthew 5:38–48", "Love your enemies, and pray for those who persecute you."),
     passage(2, "church-fathers", "Homily VIII", "Shew mercy then, as men of merciful hearts."),
@@ -86,7 +85,6 @@ describe("ExamplePage", () => {
     render(<ExamplePage />);
 
     expect(await screen.findByRole("heading", { name: EXAMPLE.question })).toBeTruthy();
-    expect(screen.getByText(/not a live search result/)).toBeTruthy();
     // Matthew opens with the page; the other two are closed cards.
     expect(screen.getByText(/pray for those who persecute you/)).toBeTruthy();
     expect(screen.queryByText(/Shew mercy then/)).toBeNull();

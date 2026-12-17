@@ -29,7 +29,7 @@ import { ReaderChrome, type ReaderFontSize, type ReaderSpacing } from "./ReaderC
 import { saveFeedbackContext } from "@/lib/feedbackContext";
 import { ReaderChapterSkeleton, ReaderOverviewSkeleton, ReaderPageSkeleton } from "@/components/common/PageSkeletons";
 import { DocumentOverview } from "./DocumentOverview";
-import { isReaderReturnKey, movedReaderHref, type ReaderOrigin } from "@/lib/readerNavigation";
+import { isReaderReturnKey, movedReaderHref, parseReaderOrigin, READER_BACK_TARGET } from "@/lib/readerNavigation";
 import { NavPendingBar } from "@/components/common/NavPending";
 import { useReaderBack } from "./useReaderBack";
 import { getGuestSessionToken } from "@/lib/trial";
@@ -37,7 +37,6 @@ import { ReaderMobileStatusHeader } from "./ReaderMobileStatusHeader";
 import { ReaderRestrictedNotice } from "./ReaderRestrictedNotice";
 import { ReaderRemovedNotice } from "./ReaderRemovedNotice";
 
-const ORIGINS = new Set(["search", "saved", "library", "history", "example"]);
 
 function whenIdle(callback: () => void): () => void {
   if (typeof window.requestIdleCallback === "function") {
@@ -72,18 +71,10 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
   const initialAnchor = params.get("anchor");
   const initialChapter = params.get("chapter");
   const originParam = params.get("from");
-  const origin = (originParam && ORIGINS.has(originParam) ? originParam : "library") as ReaderOrigin;
+  const origin = parseReaderOrigin(originParam);
   const returnKey = params.get("returnKey");
   const [showBackGuide, setShowBackGuide] = useState(isGuest && params.get("guideBack") === "1");
-  const backLabel = origin === "saved"
-    ? "Back to Saved Passages"
-    : origin === "history"
-      ? "Back to Search History"
-      : origin === "search"
-        ? "Back to Search"
-        : origin === "example"
-          ? "Back to Example"
-          : "Back to Library";
+  const backLabel = `Back to ${READER_BACK_TARGET[origin]}`;
 
   const [doc, setDoc] = useState<DocumentInfo | null>(null);
   const [toc, setToc] = useState<TocEntry[] | null>(null);

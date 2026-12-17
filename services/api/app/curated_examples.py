@@ -1,7 +1,7 @@
 """Curated example searches for first-time visitors (pre-outreach sprint WS5).
 
 `curated_examples.json` beside this file is the one definition: each example's slug,
-question and label, and its passages in order, named by chunk ID and document ID with
+question, and its passages in order, named by chunk ID and document ID with
 the reference and a SHA-256 of the text Carter approved. No passage text is stored
 here: `GET /v1/examples/{slug}` (`routes/examples.py`) reads it from the corpus, so a
 card always shows the exact stored wording, and drops a passage whose live row no
@@ -42,7 +42,6 @@ class ExamplePassage:
 class Example:
     slug: str
     question: str
-    label: str
     passages: tuple[ExamplePassage, ...]
 
 
@@ -66,7 +65,7 @@ def parse(raw: dict) -> dict[str, Example]:
             raise DefinitionError(f"bad slug: {slug!r}")
         if slug in examples:
             raise DefinitionError(f"duplicate slug: {slug}")
-        question, label = item.get("question"), item.get("label", "Example")
+        question = item.get("question")
         if not isinstance(question, str) or not question.strip():
             raise DefinitionError(f"{slug}: question is required")
         passages = []
@@ -93,7 +92,7 @@ def parse(raw: dict) -> dict[str, Example]:
             raise DefinitionError(f"{slug}: a passage is listed twice")
         if sum(p.expanded for p in passages) > 1:
             raise DefinitionError(f"{slug}: at most one passage starts expanded")
-        examples[slug] = Example(slug, question.strip(), label, tuple(passages))
+        examples[slug] = Example(slug, question.strip(), tuple(passages))
     return examples
 
 

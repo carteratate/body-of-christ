@@ -1,6 +1,21 @@
 /** Where the reader was opened from; `example` is the first-visit example (WS5). */
 export type ReaderOrigin = "search" | "saved" | "library" | "history" | "example";
 
+/** What the reader's Back names for each origin ("Back to …"). One table for the
+ *  chapter view and the overview, so an origin cannot be known to one and not the other. */
+export const READER_BACK_TARGET: Record<ReaderOrigin, string> = {
+  search: "Search",
+  saved: "Saved Passages",
+  library: "Library",
+  history: "Search History",
+  example: "Example",
+};
+
+/** The reader's `from` param as an origin; anything else is the Library. */
+export function parseReaderOrigin(param: string | null): ReaderOrigin {
+  return param !== null && Object.hasOwn(READER_BACK_TARGET, param) ? param as ReaderOrigin : "library";
+}
+
 const STORAGE_PREFIX = "theocorpus-reader-return:";
 const MAX_AGE_MS = 2 * 60 * 60 * 1000;
 const KEY_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

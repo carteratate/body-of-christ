@@ -136,6 +136,9 @@ async def require_document_access(
         await verify_supabase_jwt(credentials.credentials)
         return
     if await _curated_example_document(doc_id):
+        # Read by the reader's redirects: this visitor may follow one only into another
+        # document the examples name (`_follow_location`).
+        request.state.example_documents = curated_examples.document_ids()
         return
     guest_token = request.headers.get("x-theocorpus-guest-token")
     if not guest_token or not 32 <= len(guest_token) <= 128:
@@ -520,7 +523,8 @@ async def _anchor_chapter(conn, doc_uuid: uuid.UUID, anchor: str,
 
 
 async def _follow_location(conn, doc_row, doc_uuid: uuid.UUID, *, anchor: str | None,
-                           chapter: str | None, schema: CorpusSchema):
+                           chapter: str | None, schema: CorpusSchema,
+                           example_documents: frozenset[str] | None = None):
     """An anchor or chapter the document no longer shows: the location its redirect
     names, as (document row, document id, chapter_key, anchor, redirected_from), or
     None when nothing explains it. A removed passage raises 410 with its tombstone."""
@@ -533,6 +537,9 @@ async def _follow_location(conn, doc_row, doc_uuid: uuid.UUID, *, anchor: str | 
     target = resolution.redirect
     target_uuid = uuid.UUID(target.document_id)
     if target_uuid != doc_uuid:
+        # A visitor let in by the curated example exception reaches no other document.
+        if example_documents is not None and str(target_uuid) not in example_documents:
+            raise HTTPException(status_code=404, detail="Chapter not found")
         doc_row = await _fetch_document(conn, target_uuid, schema)
         _require_full_reader(doc_row)
     chapter_key = target.chapter_key
@@ -549,6 +556,7 @@ async def get_document_reader(
     anchor: str | None = Query(default=None, description="Deep-link passage anchor"),
     chapter: str | None = Query(default=None, description="chapter_key to load directly"),
     user: AuthUser | None = Depends(require_document_access),
+    request: Request = None,  # type: ignore[assignment]
 ) -> ReaderChapter:
     """Return one chapter section of clean passages, with prev/next chapter keys.
 
@@ -557,6 +565,7 @@ async def get_document_reader(
     a removed passage, including one carrying 2.2w's `#retired-<release>` suffix, is
     410 with the passage's tombstone."""
     doc_uuid = _parse_doc_id(doc_id)
+    example_documents = getattr(request.state, "example_documents", None) if request else None
     pool = _require_pool()
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
@@ -572,7 +581,8 @@ async def get_document_reader(
                     chapter_key = await _anchor_chapter(conn, doc_uuid, anchor, schema)
                     if chapter_key is None:
                         followed = await _follow_location(
-                            conn, doc_row, doc_uuid, anchor=anchor, chapter=None, schema=schema)
+                            conn, doc_row, doc_uuid, anchor=anchor, chapter=None, schema=schema,
+                            example_documents=example_documents)
                         if followed is not None:
                             (doc_row, target_uuid, chapter_key, highlight,
                              redirected_from) = followed
@@ -587,7 +597,8 @@ async def get_document_reader(
                 passage_rows = await conn.fetch(_passages_sql(schema), target_uuid, chapter_key)
                 if not passage_rows and chapter is not None and redirected_from is None:
                     followed = await _follow_location(
-                        conn, doc_row, doc_uuid, anchor=None, chapter=chapter, schema=schema)
+                        conn, doc_row, doc_uuid, anchor=None, chapter=chapter, schema=schema,
+                        example_documents=example_documents)
                     if followed is not None and followed[2] is not None:
                         (doc_row, target_uuid, chapter_key, _,
                          redirected_from) = followed

@@ -36,7 +36,7 @@ def _example(**overrides) -> curated_examples.Example:
         curated_examples.ExamplePassage(IDS[1], DOC_B, "church-fathers", "Hom. 8", _sha(TEXT[IDS[1]])),
         curated_examples.ExamplePassage(IDS[2], DOC_B, "summa", "q. 25 a. 8", _sha(TEXT[IDS[2]])),
     ]
-    return curated_examples.Example("test-example", "What does it mean?", "Example",
+    return curated_examples.Example("test-example", "What does it mean?",
                                     tuple(overrides.get("passages", passages)))
 
 

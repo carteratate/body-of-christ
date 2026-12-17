@@ -1049,7 +1049,6 @@ export async function streamExplanations(
 export interface CuratedExample {
   slug: string;
   question: string;
-  label: string;
   results: ChunkResult[];
   /** The passage the page opens with, if any. */
   expanded_chunk_id: string | null;

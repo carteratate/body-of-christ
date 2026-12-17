@@ -131,14 +131,14 @@ or deleting a migration already on `master` fails unless the file says
 - `reading_progress` — per-document reader position (0027)
 - `product_feedback` — in-app feedback, including anonymous (0028–0030)
 - **Curated examples** (pre-outreach WS5; no migration). `services/api/app/curated_examples.json`
-  is the one definition: each example's slug, question and label, and its passages in order by
+  is the one definition: each example's slug and question, and its passages in order by
   chunk ID and document ID, with the `reference` and the `content_sha256` of the text Carter
   approved (required), and which passage starts `expanded`. **No passage text is stored**:
   `GET /v1/examples/{slug}` (`routes/examples.py`) reads only the listed IDs and serializes them
   as history restore does (`search.saved_source`), without scores or explanations. It drops a
   passage that is missing, retired, unsearchable, in a retired document, in another document, or
   whose reference or text hash differs; a moved one is dropped, not followed. The page is
-  rendered on the server with its passages (`app/guest/example/page.tsx`, refreshed every five
+  rendered on the server with its passages (`app/guest/example/page.tsx`; the API caches it five
   minutes), and the reader's Back returns to it (`from=example`). Fewer than two left is a 404 and the web page says so beside its "Try Your
   Own Search" action. **The one guest reader exception** reads the same file:
   `documents._curated_example_document` lets anyone open a document an example names while its

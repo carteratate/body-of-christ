@@ -107,10 +107,6 @@ function ExamplePageInner({ slug, initialExample }: { slug: ExampleSlug; initial
 function ExampleResults({ example }: { example: CuratedExample }) {
   return (
     <>
-      <p className="mb-3 text-center text-xs leading-relaxed text-brand-muted">
-        <span className="font-semibold uppercase tracking-[0.08em]">{example.label}</span>
-        {" · "}Chosen by TheoCorpus, not a live search result. Each passage is the text of its original source.
-      </p>
       {/* The searched question, where the search page shows a submitted one. */}
       <div className="mb-4 flex justify-end">
         <h1 className="max-w-[70%] rounded-2xl bg-brand-surface px-4 py-2.5 text-sm font-normal text-brand-primary max-md:max-w-[85%]">

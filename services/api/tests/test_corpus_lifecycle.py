@@ -529,6 +529,34 @@ async def test_reader_follows_anchor_and_chapter_redirect_chains(db, cluster):
         cluster.sql("DELETE FROM corpus_redirects WHERE old_anchor IN ('oldest/anchor', 'oldestch')")
 
 
+async def test_an_example_visitor_follows_no_redirect_out_of_the_example(db, cluster):
+    """A visitor let in by the curated example exception (no account, no guest session)
+    may not follow a redirect into a document the examples do not name (WS5)."""
+    from types import SimpleNamespace
+    cluster.sql(f"""
+        INSERT INTO corpus_redirects (entity, old_id, old_document_id, old_anchor, new_id,
+                                      new_document_id, new_anchor, kind, publish_id)
+        VALUES ('anchor', NULL, '{LIVE}', 'gone/anchor', NULL, '{COUNCIL}', 'can/1',
+                'moved', 'rel-1');
+    """)
+    try:
+        signed_in = await get_document_reader(LIVE, anchor="gone/anchor", chapter=None,
+                                              user=_user())
+        assert signed_in.document.id == COUNCIL
+        example = SimpleNamespace(state=SimpleNamespace(example_documents=frozenset({LIVE})))
+        with pytest.raises(HTTPException) as raised:
+            await get_document_reader(LIVE, anchor="gone/anchor", chapter=None, user=None,
+                                      request=example)
+        assert raised.value.status_code == 404
+        both = SimpleNamespace(state=SimpleNamespace(
+            example_documents=frozenset({LIVE, COUNCIL})))
+        followed = await get_document_reader(LIVE, anchor="gone/anchor", chapter=None,
+                                             user=None, request=both)
+        assert followed.document.id == COUNCIL
+    finally:
+        cluster.sql("DELETE FROM corpus_redirects WHERE old_anchor = 'gone/anchor'")
+
+
 async def test_guest_reaches_the_end_of_a_redirect_chain(db, cluster):
     # P_OLD_DOC -> P_NEW (LIVE) -> P_COUNCIL (COUNCIL): two hops from what the guest saw.
     cluster.sql(f"""
