@@ -230,7 +230,8 @@ def _require_pool() -> asyncpg.Pool:
 
 
 async def _fetch_document(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
-                          schema: CorpusSchema = corpus_schema.LEGACY) -> asyncpg.Record:
+                          schema: CorpusSchema = corpus_schema.LEGACY, *,
+                          example_documents: frozenset[str] | None = None) -> asyncpg.Record:
     """The document row, or the reader's answer for one that is gone: 410 with its
     tombstone when it was removed, 404 with its redirect when it moved (2.4a), and
     today's 404 otherwise."""
@@ -256,6 +257,12 @@ async def _fetch_document(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
                 raise
     if doc_row is None or doc_row.get("retired"):
         resolution = await corpus_lifecycle.resolve_document(conn, doc_uuid, schema)
+        if (resolution is not None and example_documents is not None
+                and resolution.status == "moved"
+                and resolution.redirect.document_id not in example_documents):
+            # A visitor let in by the curated example exception is not sent on to a
+            # document the examples do not name (see `_follow_location`).
+            raise HTTPException(status_code=404, detail="Document not found")
         if resolution is not None:
             raise CorpusLifecycleError(resolution)
         if doc_row is not None:
@@ -463,16 +470,19 @@ def _contents_tree(doc_uuid: uuid.UUID, rows: list, chapter_keys: list[str],
 async def get_document_toc(
     doc_id: str,
     user: AuthUser | None = Depends(require_document_access),
+    request: Request = None,  # type: ignore[assignment]
 ) -> TocResponse:
     """Ordered chapter list for the reader's pickers + Contents drawer, the document's
     contents tree when it has a current one, and its held texts (4.3) when their list
     is current."""
     doc_uuid = _parse_doc_id(doc_id)
+    example_documents = getattr(request.state, "example_documents", None) if request else None
     pool = _require_pool()
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):
-                doc_row = await _fetch_document(conn, doc_uuid, schema)
+                doc_row = await _fetch_document(conn, doc_uuid, schema,
+                                                example_documents=example_documents)
                 _require_full_reader(doc_row)
                 toc_sql = (_OUTLINE_TOC_SQL if doc_row["outline_ready"]
                            else _with_visible(_LEGACY_TOC_SQL, schema))
@@ -570,7 +580,8 @@ async def get_document_reader(
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):
-                doc_row = await _fetch_document(conn, doc_uuid, schema)
+                doc_row = await _fetch_document(conn, doc_uuid, schema,
+                                                example_documents=example_documents)
                 _require_full_reader(
                     doc_row, await _restricted_passage(conn, doc_row, anchor, schema, chapter))
                 target_uuid, highlight, redirected_from = doc_uuid, anchor, None

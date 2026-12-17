@@ -557,6 +557,27 @@ async def test_an_example_visitor_follows_no_redirect_out_of_the_example(db, clu
         cluster.sql("DELETE FROM corpus_redirects WHERE old_anchor = 'gone/anchor'")
 
 
+async def test_an_example_visitor_is_not_sent_to_a_moved_documents_new_home(db):
+    """OLD moved whole to LIVE. A visitor admitted by the example exception for OLD gets a
+    plain 404 unless the examples also name LIVE; everyone else gets the redirect (WS5)."""
+    from types import SimpleNamespace
+
+    def visitor(*docs):
+        return SimpleNamespace(state=SimpleNamespace(example_documents=frozenset(docs)))
+
+    for call in (lambda r: get_document_toc(OLD, user=None, request=r),
+                 lambda r: get_document_reader(OLD, anchor=None, chapter=None, user=None,
+                                               request=r)):
+        with pytest.raises(HTTPException) as raised:
+            await call(visitor(OLD))
+        assert not isinstance(raised.value, CorpusLifecycleError)
+        assert raised.value.status_code == 404
+        with pytest.raises(CorpusLifecycleError):
+            await call(visitor(OLD, LIVE))
+        with pytest.raises(CorpusLifecycleError):
+            await call(None)
+
+
 async def test_guest_reaches_the_end_of_a_redirect_chain(db, cluster):
     # P_OLD_DOC -> P_NEW (LIVE) -> P_COUNCIL (COUNCIL): two hops from what the guest saw.
     cluster.sql(f"""
