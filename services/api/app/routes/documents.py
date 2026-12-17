@@ -258,7 +258,7 @@ async def _fetch_document(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
     if doc_row is None or doc_row.get("retired"):
         resolution = await corpus_lifecycle.resolve_document(conn, doc_uuid, schema)
         if (resolution is not None and example_documents is not None
-                and resolution.status == "moved"
+                and resolution.status == "moved" and resolution.redirect is not None
                 and resolution.redirect.document_id not in example_documents):
             # A visitor let in by the curated example exception is not sent on to a
             # document the examples do not name (see `_follow_location`).
@@ -550,7 +550,8 @@ async def _follow_location(conn, doc_row, doc_uuid: uuid.UUID, *, anchor: str | 
         # A visitor let in by the curated example exception reaches no other document.
         if example_documents is not None and str(target_uuid) not in example_documents:
             raise HTTPException(status_code=404, detail="Chapter not found")
-        doc_row = await _fetch_document(conn, target_uuid, schema)
+        doc_row = await _fetch_document(conn, target_uuid, schema,
+                                        example_documents=example_documents)
         _require_full_reader(doc_row)
     chapter_key = target.chapter_key
     if chapter_key is None and target.anchor:
