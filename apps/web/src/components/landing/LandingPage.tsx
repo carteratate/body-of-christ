@@ -15,7 +15,7 @@ export function LandingPage({ href = "/search/guest", exampleHref = EXAMPLE_HREF
           TheoCorpus
         </h1>
         <p className="text-brand-primary text-lg leading-relaxed text-center text-pretty mb-8 sm:mb-12">
-          TheoCorpus uses AI to help connect you with how the saints, theologians, and teachers of the Church have approached many of the same questions you ask today. Explore passages you might otherwise never have encountered, read them in context, and reflect on them for yourself.
+          TheoCorpus uses AI to help connect you with how the saints, theologians, and teachers of the Church have approached many of the same questions you ask today. Explore passages you might otherwise have never encountered, read them in context, and reflect on them for yourself.
         </p>
         <div className="flex flex-col items-center gap-3">
           {/* Prefetched whole: the example's passages come with the page, so the tap opens it
