@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -148,7 +149,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
             onClick={handleNewSearch}
             {...newSearchIntent}
             aria-busy={newSearchNavigation.pending || undefined}
-            className="relative flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-brand-accent px-3 py-2 font-brand text-lg font-semibold text-brand-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            className={`relative flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-brand-accent px-3 py-2 font-brand text-lg font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${GOLD_LIFT}`}
           >
             <Search size={18} aria-hidden="true" />
             <span className="brand-caps-trim">New Search</span>

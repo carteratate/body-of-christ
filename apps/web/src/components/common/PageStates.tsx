@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { DestinationPageSkeleton } from "./PageSkeletons";
@@ -56,7 +57,7 @@ export function PageErrorState({ reset }: { reset: () => void }) {
           <button
             type="button"
             onClick={reset}
-            className="rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            className={`rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}
           >
             Try again
           </button>

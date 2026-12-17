@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useState } from "react";
 import ReactDOM from "react-dom";
 import { trackRateLimitHit } from "@/lib/analytics";
@@ -74,7 +75,7 @@ export function RateLimitModal({ limitType, retryAfter, onDismiss, isGuest = fal
         )}
 
         <button
-          className="w-full bg-brand-accent text-brand-bg font-semibold py-2 px-4 rounded hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          className={`w-full bg-brand-accent text-brand-bg font-semibold py-2 px-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}
           onClick={onDismiss}
         >
           OK

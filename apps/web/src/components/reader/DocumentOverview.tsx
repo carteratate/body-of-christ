@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ChevronLeft, Search } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -322,14 +323,14 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {progress && (
-                <button type="button" onClick={() => openChapter(progress.chapter_key)} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
+                <button type="button" onClick={() => openChapter(progress.chapter_key)} className={`inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${GOLD_LIFT}`}>
                   <BookOpen size={17} aria-hidden="true" /> Continue at {progress.chapter_label}
                 </button>
               )}
               {/* With saved progress, "Continue at" is the only action: the contents below
                   already lead back to the beginning. */}
               {!progress && (
-                <button type="button" onClick={() => openChapter(chapters[0].chapter_key)} className="min-h-11 rounded-md bg-brand-accent px-4 py-2 text-sm font-medium text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                <button type="button" onClick={() => openChapter(chapters[0].chapter_key)} className={`min-h-11 rounded-md bg-brand-accent px-4 py-2 text-sm font-medium text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}>
                   Start reading
                 </button>
               )}

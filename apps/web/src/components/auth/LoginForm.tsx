@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -268,7 +269,7 @@ export function LoginForm({ initialMode = "sign-in" }: { initialMode?: "sign-in"
       <button
         type="submit"
         disabled={loading || passwordMismatch}
-        className="w-full rounded-md bg-brand-accent py-2 text-sm font-semibold text-brand-bg transition-opacity hover:opacity-90 disabled:opacity-50"
+        className={`w-full rounded-md bg-brand-accent py-2 text-sm font-semibold text-brand-bg disabled:opacity-50 ${GOLD_LIFT}`}
       >
         {loading
           ? "Please wait…"

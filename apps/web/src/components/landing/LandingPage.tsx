@@ -1,3 +1,4 @@
+import { GOLD_LIFT } from "@/lib/lift";
 import Link from "next/link";
 import { BrandLogo } from "@/components/common/BrandLogo";
 
@@ -13,7 +14,7 @@ export function LandingPage({ href = "/search/guest" }: { href?: string }) {
           TheoCorpus uses AI to help you discover how the saints, theologians, and teachers of the Church have approached many of the same questions you ask today. Explore passages you might otherwise never have encountered, read them in context, and reflect on them for yourself.
         </p>
         <div className="flex justify-center">
-          <Link href={href} className="font-brand inline-flex min-h-13 items-center justify-center bg-brand-accent text-brand-bg rounded-lg px-10 text-lg font-semibold hover:opacity-90 transition-opacity">
+          <Link href={href} className={`font-brand inline-flex min-h-13 items-center justify-center bg-brand-accent text-brand-bg rounded-lg px-10 text-lg font-semibold ${GOLD_LIFT}`}>
             <span className="brand-caps-trim">Get Started</span>
           </Link>
         </div>
