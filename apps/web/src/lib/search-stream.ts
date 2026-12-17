@@ -174,7 +174,9 @@ export interface SearchStreamCallbacks {
   ) => void;
   onRateLimit: (retryAfter: number | null, limitType: "per_minute" | "daily") => void;
   onStatus?: (phase: "searching" | "ranking", collections?: string[]) => void;
-  onResultsReady?: (resultCount: number) => void;
+  /** Guest only. `trialSearchesUsed` is the session's searches the API has counted,
+   *  this one included (absent from an older API). */
+  onResultsReady?: (resultCount: number, trialSearchesUsed?: number) => void;
 }
 
 export class SearchStreamProtocolError extends Error {
@@ -407,7 +409,13 @@ export async function consumeSearchStream(
       return;
     }
     if (type === "results_ready") {
-      callbacks.onResultsReady?.(nonnegativeInteger(event.result_count));
+      const used = event.trial_searches_used;
+      const resultCount = nonnegativeInteger(event.result_count);
+      if (typeof used === "number" && Number.isInteger(used) && used >= 0) {
+        callbacks.onResultsReady?.(resultCount, used);
+      } else {
+        callbacks.onResultsReady?.(resultCount);
+      }
       return;
     }
     if (type === "done") {

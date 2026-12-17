@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNod
 import { ExternalLink, Search, X } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppShell";
 import { useGuestGate } from "@/components/layout/guestGate";
-import { readGuestSearch } from "@/lib/search-experience/useSearchPageExperience";
+import { guestSearchDocumentIds, subscribeGuestSearches } from "@/lib/search-experience/useSearchPageExperience";
 import { LibrarySkeleton } from "@/components/common/PageSkeletons";
 import { listReadingProgress, type ReadingProgress, type SourceDocument } from "@/lib/api";
 import { canonicalDocuments, COLLECTIONS, getCollectionMeta } from "@/lib/collections";
@@ -418,19 +418,18 @@ function CollectionSection({ collectionKey, docs, opener }: { collectionKey: str
   return <GenericSection collectionKey={collectionKey} docs={docs} opener={opener} />;
 }
 
-/** The documents a guest's current results came from: the ones the guest reader opens. */
-function guestDocumentIds(): Set<string> {
-  const passages = readGuestSearch()?.continuity.passages ?? [];
-  return new Set(passages.map((passage) => passage.source.document_id));
-}
-
 export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
   const {
     token, sources: storedSources, sourcesLoading, sourcesReady, sourcesError, reloadSources,
   } = useAppContext();
   const guestGate = useGuestGate();
-  // Read once, on the client: the guest's results don't change while the Library is open.
-  const [guestDocs] = useState<Set<string>>(() => (isGuest && typeof window !== "undefined" ? guestDocumentIds() : new Set()));
+  // The documents the guest's searches found, read again when a search completes in
+  // another tab (or the session moves into an account).
+  const [guestDocs, setGuestDocs] = useState<Set<string>>(() => (isGuest && typeof window !== "undefined" ? guestSearchDocumentIds() : new Set()));
+  useEffect(() => {
+    if (!isGuest) return;
+    return subscribeGuestSearches(() => setGuestDocs(guestSearchDocumentIds()));
+  }, [isGuest]);
   // Old stored keys read as new ones, so the papal documents form one section (5.1b.2).
   const sources = useMemo(() => canonicalDocuments(storedSources), [storedSources]);
   const loading = sourcesLoading || !sourcesReady;

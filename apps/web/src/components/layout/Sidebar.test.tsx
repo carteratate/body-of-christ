@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { useState } from "react";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HistorySearchRow } from "@/components/history";
@@ -9,7 +9,18 @@ import { Sidebar } from "./Sidebar";
 import { useAppContext } from "./AppShell";
 import { GUEST_SEARCH_LIMIT } from "@/lib/trial";
 
-const navigationState = vi.hoisted(() => ({ pathname: "/search", params: "", push: vi.fn(), prefetch: vi.fn(), guestGate: null as null | { requestSignup: ReturnType<typeof vi.fn>; searchCount: number } }));
+const navigationState = vi.hoisted(() => ({ pathname: "/search", params: "", push: vi.fn(), prefetch: vi.fn(), guestGate: null as null | GuestGateMock }));
+
+interface GuestGateMock {
+  requestSignup: ReturnType<typeof vi.fn>;
+  searchCount: number;
+  pastSearches: { key: string; query: string; startedAt: number }[];
+  openPastSearch: ReturnType<typeof vi.fn>;
+}
+
+function guestGate(fields: Pick<GuestGateMock, "requestSignup" | "searchCount"> & Partial<GuestGateMock>): GuestGateMock {
+  return { pastSearches: [], openPastSearch: vi.fn(), ...fields };
+}
 
 vi.mock("next/link", () => ({
   default: ({ children, href, prefetch, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { prefetch?: boolean | null }) => (
@@ -278,7 +289,7 @@ describe("Sidebar mobile accessibility", () => {
   it("lets guests open About and Feedback without showing the signup gate", async () => {
     mockMatchMedia(false);
     const requestSignup = vi.fn();
-    navigationState.guestGate = { requestSignup, searchCount: 0 };
+    navigationState.guestGate = guestGate({ requestSignup, searchCount: 0 });
     vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: null } as unknown as ReturnType<typeof useAppContext>);
     render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
 
@@ -306,7 +317,7 @@ describe("Sidebar mobile accessibility", () => {
   it("does not prefetch the links a guest cannot open, and gates them", async () => {
     mockMatchMedia(false);
     const requestSignup = vi.fn();
-    navigationState.guestGate = { requestSignup, searchCount: 0 };
+    navigationState.guestGate = guestGate({ requestSignup, searchCount: 0 });
     vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: null } as unknown as ReturnType<typeof useAppContext>);
     render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
 
@@ -329,7 +340,7 @@ describe("Sidebar mobile accessibility", () => {
   it("opens the public Library for a guest, without the signup gate", async () => {
     mockMatchMedia(false);
     const requestSignup = vi.fn();
-    navigationState.guestGate = { requestSignup, searchCount: 0 };
+    navigationState.guestGate = guestGate({ requestSignup, searchCount: 0 });
     vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: null } as unknown as ReturnType<typeof useAppContext>);
     render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
 
@@ -433,7 +444,7 @@ describe("Sidebar New Search", () => {
   it("prefetches the guest search page for a guest under the limit, keeping preview", async () => {
     mockMatchMedia(false);
     navigationState.params = "preview=1";
-    navigationState.guestGate = { requestSignup: vi.fn(), searchCount: 0 };
+    navigationState.guestGate = guestGate({ requestSignup: vi.fn(), searchCount: 0 });
     vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: null } as unknown as ReturnType<typeof useAppContext>);
     render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
 
@@ -445,7 +456,7 @@ describe("Sidebar New Search", () => {
   it("gates a guest at the limit without prefetching or navigating", async () => {
     mockMatchMedia(false);
     const requestSignup = vi.fn();
-    navigationState.guestGate = { requestSignup, searchCount: GUEST_SEARCH_LIMIT };
+    navigationState.guestGate = guestGate({ requestSignup, searchCount: GUEST_SEARCH_LIMIT });
     vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: null } as unknown as ReturnType<typeof useAppContext>);
     render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
 
@@ -456,5 +467,41 @@ describe("Sidebar New Search", () => {
     expect(navigationState.prefetch).not.toHaveBeenCalled();
     expect(navigationState.push).not.toHaveBeenCalled();
   });
-});
 
+  it("lists a guest's earlier searches under Search History and opens one from anywhere", async () => {
+    mockMatchMedia(false);
+    navigationState.pathname = "/guest/sources";
+    const onCloseMobile = vi.fn();
+    const gate = guestGate({
+      requestSignup: vi.fn(),
+      searchCount: 2,
+      pastSearches: [
+        { key: "a", query: "first question", startedAt: 1 },
+        { key: "b", query: "second question", startedAt: 2 },
+      ],
+    });
+    navigationState.guestGate = gate;
+    vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: null } as unknown as ReturnType<typeof useAppContext>);
+    render(<Sidebar isMobileOpen={false} onCloseMobile={onCloseMobile} />);
+
+    // The count lives above the search bar only.
+    expect(screen.queryByText(/trial searches left/i)).toBeNull();
+    const list = screen.getByRole("list", { name: "Your trial searches" });
+    expect(list.parentElement?.querySelector('a[href="/history"]')).toBeTruthy();
+    const items = within(list).getAllByRole("button");
+    // Newest first.
+    expect(items.map((item) => item.textContent)).toEqual(["second question", "first question"]);
+    await userEvent.click(items[1]);
+    expect(gate.openPastSearch).toHaveBeenCalledWith("a");
+    expect(navigationState.push).toHaveBeenCalledWith("/search/guest");
+    expect(gate.requestSignup).not.toHaveBeenCalled();
+    expect(onCloseMobile).toHaveBeenCalled();
+  });
+
+  it("shows no trial searches to a signed-in reader", () => {
+    mockMatchMedia(false);
+    vi.mocked(useAppContext).mockReturnValue({ newSearch: vi.fn(), token: "t" } as unknown as ReturnType<typeof useAppContext>);
+    render(<Sidebar isMobileOpen={false} onCloseMobile={vi.fn()} />);
+    expect(screen.queryByRole("list", { name: "Your trial searches" })).toBeNull();
+  });
+});

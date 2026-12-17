@@ -336,11 +336,14 @@ export async function streamGuestSearch(
   if (!res.ok) {
     if (res.status === 429) {
       const body = await res.json().catch(() => ({})) as { detail?: string };
+      // Only trial_exhausted is final for the session. A network's daily cap
+      // (guest_ip_limit) and a search still running that may be refunded
+      // (trial_pending) pass, so they are rate limits, not the end of the trial.
       if ((body.detail ?? "") === "trial_exhausted") {
         callbacks.onError("trial_exhausted");
         return;
       }
-      callbacks.onRateLimit(null, "per_minute");
+      callbacks.onRateLimit(null, body.detail === "guest_ip_limit" ? "daily" : "per_minute");
       return;
     }
     reportSearchHttpFailure(res.status, callbacks);

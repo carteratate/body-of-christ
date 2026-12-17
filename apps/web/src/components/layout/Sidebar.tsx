@@ -84,6 +84,13 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
     onCloseMobile();
   }
 
+  function handleOpenPastSearch(key: string) {
+    if (!guestGate) return;
+    guestGate.openPastSearch(key);
+    if (pathname !== "/search/guest") newSearchNavigation.push(searchHref);
+    onCloseMobile();
+  }
+
   function handleNavClick(event: React.MouseEvent<HTMLAnchorElement>) {
     if (guestGate) {
       const destination = new URL(event.currentTarget.href).pathname;
@@ -153,16 +160,35 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
           <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-widest text-brand-muted">Explore</p>
           <div className="space-y-1">
             {primary.map((item) => (
-              <NavLink
-                key={item.href}
-                {...item}
-                active={
-                  pathname === item.href
-                  || (item.href === "/sources" && pathname.startsWith("/reader/"))
-                }
-                onClick={handleNavClick}
-                prefetch={guestGate && item.href !== GUEST_LIBRARY_PATH ? false : undefined}
-              />
+              <div key={item.href}>
+                <NavLink
+                  {...item}
+                  active={
+                    pathname === item.href
+                    || (item.href === "/sources" && pathname.startsWith("/reader/"))
+                  }
+                  onClick={handleNavClick}
+                  prefetch={guestGate && item.href !== GUEST_LIBRARY_PATH ? false : undefined}
+                />
+                {/* A guest's earlier trial searches sit under Search History: reopening
+                    one spends nothing. */}
+                {item.href === "/history" && guestGate && guestGate.pastSearches.length > 0 && (
+                  <ul className="mt-1 space-y-1 pl-6" aria-label="Your trial searches">
+                    {[...guestGate.pastSearches].reverse().map((search) => (
+                      <li key={search.key}>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenPastSearch(search.key)}
+                          title={search.query}
+                          className="flex min-h-10 w-full items-center rounded-md px-3 py-2 text-left text-sm text-brand-muted transition-colors hover:bg-brand-bg hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                        >
+                          <span className="truncate">{search.query}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             ))}
           </div>
 
