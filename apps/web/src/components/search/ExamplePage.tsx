@@ -9,7 +9,7 @@ import { GOLD_LIFT } from "@/lib/lift";
 import { ChunkCard } from "./ChunkCard";
 
 /** The example the landing page's "Try an Example" opens. */
-export const DEFAULT_EXAMPLE_SLUG: ExampleSlug = "love-your-enemies";
+export const DEFAULT_EXAMPLE_SLUG: ExampleSlug = "why-pray";
 
 const OWN_SEARCH_HREF = "/search/guest";
 

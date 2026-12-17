@@ -52,7 +52,7 @@ const SEARCH_NUMBER = count(1000);
 const SIGNUP_REASON = oneOf(["limit", "library", "saved", "history", "notes", "feature"]);
 // The curated examples' slugs (services/api/app/curated_examples.json; a test keeps
 // them equal). A slug names a fixed question, never anything a visitor typed.
-export const EXAMPLE_SLUGS = ["love-your-enemies"] as const;
+export const EXAMPLE_SLUGS = ["why-pray"] as const;
 const EXAMPLE_SLUG = oneOf(EXAMPLE_SLUGS);
 
 /** Every event the app sends, with the only properties it may carry. */

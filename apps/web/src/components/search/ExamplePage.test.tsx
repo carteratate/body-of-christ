@@ -55,8 +55,8 @@ function passage(n: number, collection: string, reference: string, content: stri
 }
 
 const EXAMPLE: CuratedExample = {
-  slug: "love-your-enemies",
-  question: "What does it mean to love your enemies?",
+  slug: "why-pray",
+  question: "Why do I need to pray if God already knows what I need?",
   label: "Example",
   results: [
     passage(1, "bible", "Matthew 5:38–48", "Love your enemies, and pray for those who persecute you."),
@@ -94,8 +94,8 @@ describe("ExamplePage", () => {
     // No relevance score and no AI explanation on an example.
     expect(screen.queryByText(/%/)).toBeNull();
     expect(screen.queryByText(/why this is relevant/i)).toBeNull();
-    expect(mocks.getCuratedExample).toHaveBeenCalledWith("love-your-enemies", expect.any(AbortSignal));
-    expect(mocks.trackExampleViewed).toHaveBeenCalledWith({ slug: "love-your-enemies", available: true, passageCount: 3 });
+    expect(mocks.getCuratedExample).toHaveBeenCalledWith("why-pray", expect.any(AbortSignal));
+    expect(mocks.trackExampleViewed).toHaveBeenCalledWith({ slug: "why-pray", available: true, passageCount: 3 });
 
     await userEvent.click(screen.getAllByRole("button", { expanded: false })[0]);
     expect(screen.getByText(/Shew mercy then/)).toBeTruthy();
@@ -116,7 +116,7 @@ describe("ExamplePage", () => {
     const action = await screen.findByRole("link", { name: "Try Your Own Search" });
     expect(action.getAttribute("href")).toBe("/search/guest");
     await userEvent.click(action);
-    expect(mocks.trackExampleSearchStarted).toHaveBeenCalledWith("love-your-enemies");
+    expect(mocks.trackExampleSearchStarted).toHaveBeenCalledWith("why-pray");
   });
 
   it("asks for an account instead of saving an example's passage for a trial", async () => {
@@ -136,7 +136,7 @@ describe("ExamplePage", () => {
       render(<ExamplePage />);
       expect(await screen.findByText("This example is not available right now.")).toBeTruthy();
       expect(screen.getByRole("link", { name: "Try Your Own Search" }).getAttribute("href")).toBe("/search/guest");
-      expect(mocks.trackExampleViewed).toHaveBeenCalledWith({ slug: "love-your-enemies", available: false, passageCount: 0 });
+      expect(mocks.trackExampleViewed).toHaveBeenCalledWith({ slug: "why-pray", available: false, passageCount: 0 });
     },
   );
 });
