@@ -145,7 +145,9 @@ export function confirmedSignupMethod(
     : null;
 }
 
-/** Whether a guest claim moved any trial work. A repeat claim (a second tab) moves none. */
+/** Whether a guest claim moved the trial into the account. A repeat claim (a second tab)
+ *  imports no searches. Saved passages are not counted: the API reports the ids the client
+ *  sent, not the ones it inserted, and every saved passage came from a trial search. */
 export function claimMovedWork(claim: { searches_imported?: number | null; passages_saved?: number | null }): boolean {
-  return (claim.searches_imported ?? 0) > 0 || (claim.passages_saved ?? 0) > 0;
+  return (claim.searches_imported ?? 0) > 0;
 }

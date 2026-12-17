@@ -221,7 +221,7 @@ describe("signup_completed", () => {
 describe("guest claims", () => {
   it("count as a success only when they moved trial work", () => {
     expect(claimMovedWork({ searches_imported: 2, passages_saved: 0 })).toBe(true);
-    expect(claimMovedWork({ searches_imported: 0, passages_saved: 1 })).toBe(true);
+    expect(claimMovedWork({ searches_imported: 0, passages_saved: 1 })).toBe(false);
     expect(claimMovedWork({ searches_imported: 0, passages_saved: 0 })).toBe(false);
     expect(claimMovedWork({})).toBe(false);
   });
