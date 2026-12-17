@@ -7,6 +7,13 @@
       "label": "Example",
       "passages": [
         {
+          "chunk_id": "5dbb9e91-45f5-518f-a2b9-b5e1333f9ffa",
+          "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
+          "collection": "bible",
+          "reference": "Matthew 6:5–15",
+          "content_sha256": "caf4e3779480288299dd56b4a2520fb77c05dd7312b9093e8da5f5a945f17408"
+        },
+        {
           "chunk_id": "5cd56005-c38d-5b34-a7a7-5c20d67720f2",
           "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
           "collection": "summa",
@@ -20,13 +27,6 @@
           "collection": "church-fathers",
           "reference": "Letters of Augustine, Letter CXXX · To Proba (part 9 of 17)",
           "content_sha256": "20c5a5dd341bfff0e686781e779ca632a63137c35dcf20ec2167d0a46374eda6"
-        },
-        {
-          "chunk_id": "5dbb9e91-45f5-518f-a2b9-b5e1333f9ffa",
-          "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
-          "collection": "bible",
-          "reference": "Matthew 6:5–15",
-          "content_sha256": "caf4e3779480288299dd56b4a2520fb77c05dd7312b9093e8da5f5a945f17408"
         }
       ]
     }
