@@ -18,8 +18,8 @@ vi.mock("@supabase/ssr", () => ({
 
 import { GET } from "./route";
 
-function callback(query: string) {
-  return GET(new NextRequest(`http://localhost:3000/auth/callback?${query}`));
+function callback(query: string, cookie?: string) {
+  return GET(new NextRequest(`http://localhost:3000/auth/callback?${query}`, cookie ? { headers: { cookie } } : undefined));
 }
 
 beforeEach(() => {
@@ -80,6 +80,19 @@ describe("GET /auth/callback", () => {
     } }, error: null });
     const google = await callback("code=abc&next=/search&flow=google");
     expect(google.cookies.get("tc_signup_completed")?.value).toBe("google");
+  });
+
+  it("counts a signup once per account in this browser, even signing straight back in", async () => {
+    exchangeCodeForSession.mockResolvedValue({ data: { user: {
+      id: "u5", created_at: at(-2000), email_confirmed_at: at(-2000), last_sign_in_at: at(-1500),
+    } }, error: null });
+    const first = await callback("code=abc&next=/search&flow=google");
+    const seen = first.cookies.get("tc_signup_seen")?.value;
+    expect(first.cookies.get("tc_signup_completed")?.value).toBe("google");
+    expect(seen).toMatch(/^[0-9a-f]{32}$/);
+    expect(seen).not.toContain("u5");
+    const again = await callback("code=abc&next=/search&flow=google", `tc_signup_seen=${seen}`);
+    expect(again.cookies.get("tc_signup_completed")).toBeUndefined();
   });
 
   it("does not count a returning sign-in, even minutes after signing up", async () => {
