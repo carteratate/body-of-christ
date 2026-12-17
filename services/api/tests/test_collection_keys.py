@@ -299,3 +299,9 @@ def test_0050_allows_the_condemned_voice_live_and_staged():
                 input=f"INSERT INTO {table} (document_id, position, voice) VALUES "
                       "('00000000-0000-0000-0000-000000000001', 9, 'heretic');")
             assert "chunks_voice_check" in failed.stderr, table
+
+
+def test_a_new_account_searches_every_collection():
+    from app.rag.constants import VALID_COLLECTIONS
+    assert sorted(DEFAULT_COLLECTIONS) == sorted(VALID_COLLECTIONS)
+    assert len(DEFAULT_COLLECTIONS) == len(set(DEFAULT_COLLECTIONS))
