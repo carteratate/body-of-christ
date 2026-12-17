@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { markReaderReturn, newReaderReturnKey, type ReaderOrigin } from "./readerNavigation";
 
 /**
@@ -15,13 +15,10 @@ import { markReaderReturn, newReaderReturnKey, type ReaderOrigin } from "./reade
  * hydrates: the server and the browser would each make a different one, and the
  * browser would keep the server's href while marking its own key.
  */
-const noSubscribe = () => () => {};
-
 export function useReaderReturnKey(origin: ReaderOrigin) {
-  const [key, setReturnKey] = useState(newReaderReturnKey);
-  // False only while hydrating server HTML; a client-rendered link has its key at once.
-  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false);
-  const returnKey = hydrated ? key : null;
+  const [returnKey, setReturnKey] = useState<string | null>(null);
+  // Made in the browser after mount, so server HTML and hydration agree on the href.
+  useEffect(() => { queueMicrotask(() => setReturnKey(newReaderReturnKey())); }, []);
   const markReturn = useCallback(() => {
     markReaderReturn(returnKey, origin);
     // After the click, not during it: a synchronous update would re-render every

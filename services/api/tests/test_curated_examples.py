@@ -244,3 +244,13 @@ async def test_a_document_no_example_names_is_still_refused():
 async def test_an_excerpt_only_example_document_is_still_refused():
     assert await _access(DOC_A, reader_access="excerpt", guest_token="g" * 40) == 403
     assert await _access(DOC_A, reader_access="excerpt") == 401
+
+
+async def test_the_example_reader_refuses_when_retirement_cannot_be_checked():
+    # A failed schema probe answers LEGACY: an example visitor's read is a 503, not text
+    # that might have been withdrawn.
+    import app.routes.documents as documents
+    with pytest.raises(HTTPException) as raised:
+        await documents._fetch_document(MagicMock(), uuid.UUID(DOC_A), corpus_schema.LEGACY,
+                                        example_documents=frozenset({DOC_A}))
+    assert raised.value.status_code == 503

@@ -235,6 +235,10 @@ async def _fetch_document(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
     """The document row, or the reader's answer for one that is gone: 410 with its
     tombstone when it was removed, 404 with its redirect when it moved (2.4a), and
     today's 404 otherwise."""
+    if example_documents is not None and not schema.lifecycle:
+        # The example exception reads without an account; without the retirement columns
+        # (a failed schema probe answers LEGACY) it could serve withdrawn text.
+        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
     # Fall back one migration at a time, and only for the column actually missing:
     # a missing outline must never also switch off the reader_access check. A missing
     # 0042 column reaches `run_with_fallback`, which retries the request without 0042.

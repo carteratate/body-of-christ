@@ -360,6 +360,8 @@ describe("BookmarkCard open in context", () => {
   it("links to the reader with a stable href and marks a same-tab return", async () => {
     const { rerender } = renderCard();
     const link = screen.getByRole("link", { name: "Open passage in context" }) as HTMLAnchorElement;
+    // The return key is made after mount (useReaderReturnKey), so wait for it.
+    await waitFor(() => expect(link.getAttribute("href")).toContain("returnKey="));
     const href = link.getAttribute("href")!;
     expect(href).toMatch(/^\/reader\/11111111-1111-4111-8111-111111111111\?from=saved&returnKey=[0-9a-f-]{36}&anchor=ccc-1000$/);
     rerender(<BookmarkCard bookmark={bookmark} token="token" onRemove={vi.fn().mockResolvedValue(undefined)} onNoteUpdated={vi.fn()} showToast={vi.fn()} />);
@@ -638,10 +640,11 @@ describe("BookmarkCard rejected voice (corpus cleanup 2.4d)", () => {
     );
   });
 
-  it("renders exactly as today without the field", () => {
+  it("renders exactly as today without the field", async () => {
     // Recorded from master's BookmarkCard, before 2.4d.
     vi.spyOn(crypto, "randomUUID").mockReturnValue("11111111-1111-4111-8111-111111111111");
     const { container } = renderBookmark({ voice: undefined });
+    await waitFor(() => expect(container.innerHTML).toContain("returnKey="));
     expect(container.innerHTML.replace(/_r_[0-9a-z]+_|«r[0-9a-z]+»|:r[0-9a-z]+:/g, "«id»"))
       .toMatchSnapshot();
   });

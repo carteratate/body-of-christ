@@ -47,11 +47,9 @@ class ExampleResponse(BaseModel):
 
 def _passage_sql(schema: corpus_schema.CorpusSchema) -> str:
     """The listed passages, with whether each is current and searchable (0042)."""
-    current = (",\n           c.retired_at IS NULL AND d.retired_at IS NULL AS current"
-               if schema.lifecycle else "")
-    searchable = ",\n           c.searchable" if schema.searchable else ""
     return f"""
-    SELECT {_RESTORE_COLUMNS}{current}{searchable}
+    SELECT {_RESTORE_COLUMNS},
+           c.retired_at IS NULL AND d.retired_at IS NULL AS current, c.searchable
     FROM chunks c JOIN documents d ON d.id = c.document_id
     WHERE c.id = ANY($1::uuid[])
 """
@@ -62,9 +60,7 @@ def _sha256(text: str) -> str:
 
 
 def _is_current(row) -> bool:
-    keys = row.keys()
-    return ("current" not in keys or row["current"]) and (
-        "searchable" not in keys or row["searchable"])
+    return bool(row["current"]) and bool(row["searchable"])
 
 
 def _approved(passage: curated_examples.ExamplePassage, row) -> bool:
