@@ -2,6 +2,16 @@
 
 import posthog from "posthog-js";
 import { ALL_COLLECTION_KEYS, canonicalCollectionKey } from "@/lib/collections";
+import {
+  analyticsPath,
+  campaignSlug,
+  readLinkMarkers,
+  SIGNUP_COOKIE,
+  type LinkMarkers,
+  type SignupMethod,
+} from "@/lib/analytics-rules";
+
+export { analyticsPath, campaignSlug, readLinkMarkers } from "@/lib/analytics-rules";
 
 /**
  * Product analytics: the one module that talks to PostHog.
@@ -80,7 +90,7 @@ export const EVENTS = {
   // Account conversion.
   signup_prompt_shown: { reason: SIGNUP_REASON },
   signup_prompt_clicked: { reason: SIGNUP_REASON },
-  signup_completed: { method: oneOf(["email", "google", "other"]) },
+  signup_completed: { method: oneOf(["email", "google"]) },
   guest_claim_succeeded: {},
   guest_claim_failed: { reason: oneOf(["auth_required", "ownership_conflict", "failed"]) },
 
@@ -164,125 +174,100 @@ export function sanitizeEventProperties(event: string, properties: Record<string
   return sanitized;
 }
 
-// ── What PostHog adds on its own ──────────────────────────────────────────────
+// ── The outgoing allowlist ───────────────────────────────────────────────────
 
-const UUID_SEGMENT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const NUMERIC_SEGMENT = /^\d+$/;
+// The SDK fields an anonymous event needs for ingestion and for web-analytics reports.
+// Everything else PostHog adds (referrer URLs, titles, search-engine keywords, ad and
+// campaign parameters, timezone, the raw user agent, person properties) is dropped.
+const SDK_PROPERTIES = new Set([
+  "token", "distinct_id", "$device_id", "$session_id", "$window_id", "$pageview_id",
+  "$insert_id", "$time", "$lib", "$lib_version", "$is_identified", "$process_person_profile",
+  "$browser", "$browser_version", "$os", "$os_version", "$device_type",
+  "$screen_height", "$screen_width", "$viewport_height", "$viewport_width",
+  "$host", "$referring_domain", "$session_entry_referring_domain",
+]);
+// Paths, reduced to route templates (`analyticsPath`).
+const PATH_PROPERTIES = new Set(["$current_url", "$pathname", "$session_entry_pathname"]);
 
-/** A URL's path with its IDs replaced, so a pageview never records which document was read. */
-export function analyticsPath(url: string): string | null {
-  try {
-    const base = typeof window === "undefined" ? "https://theo-corpus.com" : window.location.origin;
-    const { pathname } = new URL(url, base);
-    return pathname
-      .split("/")
-      .map((segment) => (UUID_SEGMENT.test(segment) || NUMERIC_SEGMENT.test(segment) ? "[id]" : segment))
-      .join("/");
-  } catch {
-    return null;
-  }
+function allowedEvent(event: string) {
+  return event === "$pageview" || Object.hasOwn(EVENTS, event);
 }
 
-// Any URL or path PostHog records ($current_url, $pathname, $session_entry_url,
-// $initial_current_url, ...) is reduced to an ID-free path. Full referrer URLs
-// ($referrer, $initial_referrer, $session_entry_referrer) can carry another site's
-// query string and are dropped; only the referring host (*_referring_domain) is kept,
-// as the answer to "where do visitors come from". A page title can name the document
-// being read.
-const URL_PROPERTY = /(^\$?|_)(url|pathname)$/i;
-const REFERRER_PROPERTY = /referrer$/i;
-const DROPPED_PROPERTIES = ["title", "$title", "$initial_title"];
-// Ad-click and campaign parameters PostHog would otherwise copy from the URL. The
-// only campaign kept is our own allowlisted `campaign` super property.
-const CAMPAIGN_PROPERTY = /^(\$initial_|\$session_entry_)?(utm_|gclid|gad_source|gclsrc|dclid|gbraid|wbraid|fbclid|msclkid|twclid|li_fat_id|mc_cid|igshid|ttclid|rdt_cid|epik|qclid|sccid|irclid|_kx)/i;
-
-/** Strips what PostHog adds itself: URLs become an ID-free path; referrer URLs, titles and ad parameters go. */
-export function sanitizeAnalyticsProperties(properties: Record<string, unknown>): Record<string, unknown> {
-  const sanitized = { ...properties };
-  for (const key of Object.keys(sanitized)) {
-    if (REFERRER_PROPERTY.test(key) || CAMPAIGN_PROPERTY.test(key) || DROPPED_PROPERTIES.includes(key)) {
-      delete sanitized[key];
-    } else if (URL_PROPERTY.test(key)) {
-      const value = sanitized[key];
-      const path = typeof value === "string" ? analyticsPath(value) : null;
-      if (path === null) delete sanitized[key];
-      else sanitized[key] = path;
+/** One outgoing property bag, reduced to what the allowlist names. */
+export function allowlistProperties(event: string, properties: Record<string, unknown>): Record<string, unknown> {
+  const declared = Object.hasOwn(EVENTS, event)
+    ? sanitizeEventProperties(event, properties) ?? {}
+    : {};
+  const kept: Record<string, unknown> = { ...declared };
+  for (const [key, value] of Object.entries(properties)) {
+    if (SDK_PROPERTIES.has(key)) {
+      if (["string", "number", "boolean"].includes(typeof value)) kept[key] = value;
+    } else if (PATH_PROPERTIES.has(key)) {
+      if (typeof value === "string") kept[key] = analyticsPath(value);
+    } else if (key === "internal" && typeof value === "boolean") {
+      // Ours, on every event: see `applyLinkMarkers`.
+      kept.internal = value;
+    } else if (key === "campaign" && typeof value === "string" && campaignSlug(value) === value) {
+      kept.campaign = value;
     }
   }
-  return sanitized;
+  return kept;
 }
 
 type CaptureResultLike = {
+  event?: string;
   properties?: Record<string, unknown>;
-  $set?: Record<string, unknown>;
-  $set_once?: Record<string, unknown>;
+  $set?: unknown;
+  $set_once?: unknown;
 };
 
-/** PostHog's last hook before an event leaves: applies the sanitizer to every property bag. */
-export function beforeSend<T extends CaptureResultLike | null>(result: T): T {
+/**
+ * PostHog's last hook before an event leaves. Only declared events and `$pageview`
+ * pass, carrying only allowlisted properties; no person properties at all.
+ */
+export function beforeSend<T extends CaptureResultLike | null>(result: T): T | null {
   if (!result) return result;
-  if (result.properties) result.properties = sanitizeAnalyticsProperties(result.properties);
-  if (result.$set) result.$set = sanitizeAnalyticsProperties(result.$set);
-  if (result.$set_once) result.$set_once = sanitizeAnalyticsProperties(result.$set_once);
+  const event = result.event ?? "";
+  if (!allowedEvent(event)) return null;
+  result.properties = allowlistProperties(event, result.properties ?? {});
+  delete result.$set;
+  delete result.$set_once;
   return result;
 }
 
-// ── Link markers: internal traffic and campaigns ──────────────────────────────
-
-// Campaign slugs: lowercase letters, digits and hyphens, at most 40 characters, with at
-// least one letter (so a bare number, which could be a phone or account number, never
-// passes). Carter picks the actual slugs later; the pattern is the allowlist.
-const CAMPAIGN_SLUG = /^(?=.*[a-z])[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
-
-export function campaignSlug(value: string | null): string | null {
-  if (value === null) return null;
-  const slug = value.trim().toLowerCase();
-  return CAMPAIGN_SLUG.test(slug) ? slug : null;
-}
-
-export interface LinkMarkers {
-  /** true for `?internal=1`, false for `?internal=0`, null when absent. */
-  readonly internal: boolean | null;
-  /** The allowlisted value of `ref`, else of `utm_campaign`. */
-  readonly campaign: string | null;
-  /** The search string without `internal`, `ref` and `utm_*`. */
-  readonly remainingSearch: string;
-  readonly changed: boolean;
-}
-
-export function readLinkMarkers(search: string): LinkMarkers {
-  const params = new URLSearchParams(search);
-  const internalValue = params.get("internal");
-  const internal = internalValue === "1" ? true : internalValue === "0" ? false : null;
-  const campaign = campaignSlug(params.get("ref")) ?? campaignSlug(params.get("utm_campaign"));
-  let changed = false;
-  for (const key of [...new Set(params.keys())]) {
-    if (key === "internal" || key === "ref" || key.toLowerCase().startsWith("utm_")) {
-      params.delete(key);
-      changed = true;
-    }
-  }
-  const remaining = params.toString();
-  return { internal, campaign, remainingSearch: remaining ? `?${remaining}` : "", changed };
-}
+// ── Link markers and new accounts ─────────────────────────────────────────────
 
 /**
  * `?internal=1` marks this browser internal for good (a persisted super property,
  * `internal: true`, on every later event); `?internal=0` clears it. Every other browser
  * carries `internal: false`. The first accepted campaign is kept for the browser
  * (`campaign`, register_once). Attribution is passive: read from the link only, never
- * asked for. The markers then leave the address bar.
+ * asked for. The markers leave the address bar before PostHog starts, so no event,
+ * not even PostHog's own session-entry fields, sees them.
  */
-function applyLinkMarkers() {
+function consumeLinkMarkers(): LinkMarkers {
   const markers = readLinkMarkers(window.location.search);
-  if (markers.internal !== null) posthog.register({ internal: markers.internal });
-  posthog.register_once({ internal: false });
-  if (markers.campaign) posthog.register_once({ campaign: markers.campaign });
   if (markers.changed) {
     const { pathname, hash } = window.location;
     // Keeps Next's history state, so the router does not treat it as a navigation.
     window.history.replaceState(window.history.state, "", `${pathname}${markers.remainingSearch}${hash}`);
   }
+  return markers;
+}
+
+function applyLinkMarkers(markers: LinkMarkers) {
+  if (markers.internal !== null) posthog.register({ internal: markers.internal });
+  posthog.register_once({ internal: false });
+  if (markers.campaign) posthog.register_once({ campaign: markers.campaign });
+}
+
+/** The method the auth callback left for a just-confirmed new account, consumed once. */
+function consumeSignupCookie(): SignupMethod | null {
+  const match = document.cookie.split("; ").find((part) => part.startsWith(`${SIGNUP_COOKIE}=`));
+  if (!match) return null;
+  document.cookie = `${SIGNUP_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`;
+  const value = match.slice(SIGNUP_COOKIE.length + 1);
+  return value === "email" || value === "google" ? value : null;
 }
 
 // ── PostHog setup and capture ─────────────────────────────────────────────────
@@ -295,30 +280,39 @@ export function analyticsKey(): string | null {
 
 let initialized = false;
 
+/** The PostHog configuration: every automatic capture off, the allowlist last. */
+export function analyticsConfig() {
+  return {
+    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com",
+    person_profiles: "identified_only",
+    capture_pageview: false,
+    capture_pageleave: false,
+    autocapture: false,
+    rageclick: false,
+    capture_dead_clicks: false,
+    capture_heatmaps: false,
+    capture_exceptions: false,
+    capture_performance: false,
+    disable_session_recording: true,
+    disable_surveys: true,
+    save_campaign_params: false,
+    save_referrer: true,
+    before_send: beforeSend,
+  } as const;
+}
+
 /** Starts PostHog once, if a key is configured. Safe to call any number of times. */
 export function initAnalytics(): boolean {
   if (initialized) return true;
   const key = analyticsKey();
   if (!key) return false;
   try {
-    posthog.init(key, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com",
-      person_profiles: "identified_only",
-      capture_pageview: false,
-      capture_pageleave: false,
-      autocapture: false,
-      rageclick: false,
-      capture_dead_clicks: false,
-      capture_heatmaps: false,
-      capture_exceptions: false,
-      capture_performance: false,
-      disable_session_recording: true,
-      disable_surveys: true,
-      save_campaign_params: false,
-      before_send: beforeSend,
-    });
+    const markers = consumeLinkMarkers();
+    const signup = consumeSignupCookie();
+    posthog.init(key, analyticsConfig());
     initialized = true;
-    applyLinkMarkers();
+    applyLinkMarkers(markers);
+    if (signup) capture("signup_completed", { method: signup });
   } catch {
     // Analytics must never break the page.
   }
@@ -341,8 +335,7 @@ export function capture<E extends AnalyticsEvent>(event: E, properties?: EventPr
 export function capturePageview(pathname: string): void {
   try {
     if (!initAnalytics()) return;
-    const path = analyticsPath(pathname);
-    if (path !== null) posthog.capture("$pageview", { $current_url: path });
+    posthog.capture("$pageview", { $current_url: analyticsPath(pathname) });
   } catch {
     // Analytics must never break the page.
   }
@@ -468,32 +461,9 @@ export function trackSignupPromptClicked(reason: SignupReason) {
   capture("signup_prompt_clicked", { reason });
 }
 
-const SIGNUP_RECENT_MS = 30 * 60 * 1000;
-const SIGNUP_SENT_PREFIX = "tc_analytics_signup_sent:";
-
-/**
- * Counts a new account the first time this browser sees it signed in, if it was
- * created in the last half hour: one `signup_completed` per account, by email (after
- * the confirmation link) or by Google. The account's ID is only a local once-key in
- * this browser's storage; it is never sent.
- */
-export function noteSignedInUser(user: {
-  id: string;
-  created_at?: string;
-  app_metadata?: { provider?: string };
-} | null | undefined, now = Date.now()) {
-  try {
-    if (!user?.created_at || !analyticsKey()) return;
-    const created = Date.parse(user.created_at);
-    if (!Number.isFinite(created) || now - created > SIGNUP_RECENT_MS || created - now > 60_000) return;
-    const onceKey = `${SIGNUP_SENT_PREFIX}${user.id}`;
-    if (window.localStorage.getItem(onceKey)) return;
-    window.localStorage.setItem(onceKey, "1");
-    const provider = user.app_metadata?.provider;
-    capture("signup_completed", { method: provider === "email" || provider === "google" ? provider : "other" });
-  } catch {
-    // Analytics must never break the page.
-  }
+/** A signup that signed in at once (an email signup with confirmation off). */
+export function trackSignupCompleted(method: SignupMethod) {
+  capture("signup_completed", { method });
 }
 
 export function trackGuestClaim(result: "succeeded" | "auth_required" | "ownership_conflict" | "failed") {

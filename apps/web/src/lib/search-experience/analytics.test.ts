@@ -139,4 +139,54 @@ describe("search funnel events", () => {
     experience.emit(active(2));
     expect(events()).toEqual(["search_started", "search_started"]);
   });
+  it("reveals before the stream is done, as a guest's results_ready allows", () => {
+    const experience = fakeExperience(idle());
+    observeSearchAnalytics(experience, { audience: "guest", guestSearchNumber: () => 1 });
+    experience.emit(active(1));
+    const ranked = { status: "ranked-ready", resultCount: 3, completionFailure: null } as const;
+    experience.emit(active(1, {
+      transport: ranked,
+      presentation: { status: "revealed", filtersReady: true },
+      passages: new Array(3).fill({}) as never,
+    }));
+    experience.emit(active(1, {
+      transport: { ...complete, resultCount: 3 },
+      presentation: { status: "revealed", filtersReady: true },
+      passages: new Array(3).fill({}) as never,
+    }));
+    expect(events()).toEqual(["search_started", "search_results_revealed", "search_completed"]);
+  });
+
+  it("does not report a reveal when no passages are shown", () => {
+    const experience = fakeExperience(idle());
+    observeSearchAnalytics(experience, { audience: "guest" });
+    experience.emit(active(1));
+    experience.emit(active(1, {
+      transport: { ...complete, resultCount: 0, outcome: "no_candidates" },
+      presentation: { status: "revealed", filtersReady: true },
+    }));
+    expect(events()).toEqual(["search_started", "search_completed"]);
+  });
+
+  it("ends a search the server refused for the used-up trial with one failure", () => {
+    const experience = fakeExperience(idle());
+    const observer = observeSearchAnalytics(experience, { audience: "guest", guestSearchNumber: () => 3 });
+    experience.emit(active(1, { transport: { status: "searching", phase: "searching" } }));
+    observer.trialExhausted();
+    experience.emit(idle(2));
+    observer.trialExhausted();
+    expect(events()).toEqual(["search_started", "search_failed"]);
+    expect(capture).toHaveBeenLastCalledWith("search_failed", {
+      audience: "guest", error_type: "trial_exhausted", after_results: false, guest_search_number: 3,
+    });
+  });
+
+  it("does not report a failure when the trial is already used up before a search starts", () => {
+    const experience = fakeExperience(idle());
+    const observer = observeSearchAnalytics(experience, { audience: "guest" });
+    experience.emit(active(1));
+    experience.emit(active(1, { transport: complete }));
+    observer.trialExhausted();
+    expect(events()).toEqual(["search_started", "search_completed"]);
+  });
 });

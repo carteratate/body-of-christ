@@ -24,7 +24,7 @@ import {
   parseCollectionOutcomes,
 } from "@/lib/search-stream";
 import { getGuestSessionToken, GUEST_SEARCH_LIMIT } from "@/lib/trial";
-import { observeSearchAnalytics } from "./analytics";
+import { observeSearchAnalytics, type SearchAnalyticsObserver } from "./analytics";
 import { classifySearchErrorCode } from "./failure";
 import { createSearchExperience } from "./runtime";
 import type {
@@ -368,6 +368,7 @@ export function disposeSearchExperienceSlot(slot: SearchExperienceSlot) {
 function createSearchPageExperience(options: SearchPageExperienceOptions): SearchPageExperienceBinding {
   let current = options;
   let visible: { readonly runId: number; readonly collections: readonly string[] } | null = null;
+  let searchAnalytics: SearchAnalyticsObserver | null = null;
   const experience = (() => {
     if (options.isGuest) {
       return createSearchExperience({
@@ -384,7 +385,11 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
         },
         guestAccess: {
           canSearch: () => (current.guestGate?.searchCount ?? 0) < GUEST_SEARCH_LIMIT,
-          requestSignup: (reason) => current.guestGate?.requestSignup(reason),
+          requestSignup(reason) {
+            // A search the server refused for the used-up trial ends here.
+            searchAnalytics?.trialExhausted();
+            current.guestGate?.requestSignup(reason);
+          },
           recordCompletedSearch(resultCount) {
             const gate = current.guestGate;
             const completedNumber = (gate?.searchCount ?? 0) + 1;
@@ -477,7 +482,7 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
     });
   })();
 
-  observeSearchAnalytics(experience, {
+  searchAnalytics = observeSearchAnalytics(experience, {
     audience: options.isGuest ? "guest" : "signed_in",
     guestSearchNumber: () => (current.guestGate ? current.guestGate.searchCount + 1 : null),
   });

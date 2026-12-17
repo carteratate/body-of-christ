@@ -6,11 +6,11 @@ import {
   EVENTS,
   campaignSlug,
   capture,
+  analyticsPath,
+  beforeSend,
   initAnalytics,
-  noteSignedInUser,
   readLinkMarkers,
   resetAnalyticsForTests,
-  sanitizeAnalyticsProperties,
   sanitizeEventProperties,
 } from "./analytics";
 
@@ -97,33 +97,55 @@ describe("capture", () => {
   });
 });
 
-describe("what PostHog adds itself", () => {
-  it("reduces URLs to an ID-free path and drops referrer URLs, titles and ad parameters", () => {
-    expect(sanitizeAnalyticsProperties({
-      $current_url: "https://theo-corpus.com/reader/3f2b8c1e-1d2a-4c5b-9e8f-0a1b2c3d4e5f?anchor=x",
-      $pathname: "/reader/3f2b8c1e-1d2a-4c5b-9e8f-0a1b2c3d4e5f",
-      $referrer: "https://example.com/?secret=value",
-      $initial_referrer: "https://example.com/?secret=value",
-      $session_entry_referrer: "https://example.com/?secret=value",
-      $session_entry_url: "https://theo-corpus.com/search?restore=3f2b8c1e-1d2a-4c5b-9e8f-0a1b2c3d4e5f",
-      $session_entry_utm_source: "x",
-      $referring_domain: "example.com",
-      $session_entry_referring_domain: "example.com",
-      title: "Summa Theologiae — TheoCorpus",
-      utm_source: "newsletter",
-      $initial_utm_campaign: "x",
-      gclid: "abc",
-      internal: true,
-      campaign: "fr-mike",
-    })).toEqual({
-      $current_url: "/reader/[id]",
-      $pathname: "/reader/[id]",
-      $session_entry_url: "/search",
-      $referring_domain: "example.com",
-      $session_entry_referring_domain: "example.com",
-      internal: true,
-      campaign: "fr-mike",
+describe("the outgoing allowlist", () => {
+  it("passes declared events and pageviews, and drops every other event", () => {
+    expect(beforeSend({ event: "$autocapture", properties: {} })).toBeNull();
+    expect(beforeSend({ event: "$pageleave", properties: {} })).toBeNull();
+    expect(beforeSend({ event: "$pageview", properties: {} })).not.toBeNull();
+    expect(beforeSend({ event: "passage_copied", properties: {} })).not.toBeNull();
+  });
+
+  it("keeps only named SDK fields, route templates, our super properties and the event's own", () => {
+    const result = beforeSend({
+      event: "passage_copied",
+      properties: {
+        token: "phc_x", distinct_id: "anon", $browser: "Chrome",
+        $current_url: "https://theo-corpus.com/reader/3f2b8c1e-1d2a-4c5b-9e8f-0a1b2c3d4e5f?anchor=x",
+        $session_entry_pathname: "/reader/guest/sample%40example.test",
+        $session_entry_url: "https://theo-corpus.com/?q=private",
+        $referrer: "https://example.com/?secret=value",
+        $referring_domain: "example.com",
+        ph_keyword: "private words", $session_entry_ph_keyword: "private words",
+        $session_entry_oppref: "x", $session_entry_bfcid: "y", gclid: "z", utm_source: "news",
+        title: "Summa Theologiae", $timezone: "America/New_York", $raw_user_agent: "UA",
+        internal: true, campaign: "fr-mike",
+        audience: "guest", collection: "bible", text: "In the beginning",
+      },
+      $set_once: { $initial_referrer: "https://example.com/?secret=value" },
     });
+    expect(result).toEqual({
+      event: "passage_copied",
+      properties: {
+        token: "phc_x", distinct_id: "anon", $browser: "Chrome",
+        $current_url: "/reader/[id]",
+        $session_entry_pathname: "/reader/guest/[id]",
+        $referring_domain: "example.com",
+        internal: true, campaign: "fr-mike",
+        audience: "guest", collection: "bible",
+      },
+    });
+  });
+});
+
+describe("paths", () => {
+  it("reports route templates only", () => {
+    expect(analyticsPath("/search/guest")).toBe("/search/guest");
+    expect(analyticsPath("https://theo-corpus.com/guest/sources/?q=x")).toBe("/guest/sources");
+    expect(analyticsPath("/reader/3f2b8c1e-1d2a-4c5b-9e8f-0a1b2c3d4e5f")).toBe("/reader/[id]");
+    expect(analyticsPath("/reader/guest/sample%40example.test")).toBe("/reader/guest/[id]");
+    expect(analyticsPath("/someone%40example.com")).toBe("/other");
+    expect(analyticsPath("/search/is-despair-a-sin")).toBe("/other");
+    expect(analyticsPath("/reader/guest")).toBe("/other");
   });
 });
 
@@ -152,7 +174,11 @@ describe("link markers", () => {
 
   it("marks the browser internal, keeps the first campaign, and cleans the address bar", () => {
     window.history.replaceState(null, "", "/search/guest?internal=1&ref=fr-mike&x=1#top");
+    let searchAtInit = "";
+    posthog.init.mockImplementationOnce(() => { searchAtInit = window.location.search; });
     initAnalytics();
+    // Gone before PostHog starts, so not even its session-entry fields see them.
+    expect(searchAtInit).toBe("?x=1");
     expect(posthog.register).toHaveBeenCalledWith({ internal: true });
     expect(posthog.register_once).toHaveBeenCalledWith({ internal: false });
     expect(posthog.register_once).toHaveBeenCalledWith({ campaign: "fr-mike" });
@@ -168,18 +194,20 @@ describe("link markers", () => {
 });
 
 describe("signup_completed", () => {
-  const now = Date.parse("2026-12-16T12:00:00Z");
-
-  it("counts a new account once per browser", () => {
-    const user = { id: "u1", created_at: "2026-12-16T11:55:00Z", app_metadata: { provider: "google" } };
-    noteSignedInUser(user, now);
-    noteSignedInUser(user, now);
-    expect(posthog.capture).toHaveBeenCalledTimes(1);
+  it("is sent once from the auth callback's cookie, which is then deleted", () => {
+    document.cookie = "tc_signup_completed=google; path=/";
+    initAnalytics();
     expect(posthog.capture).toHaveBeenCalledWith("signup_completed", { method: "google" });
+    expect(document.cookie).not.toContain("tc_signup_completed");
+    resetAnalyticsForTests();
+    vi.clearAllMocks();
+    initAnalytics();
+    expect(posthog.capture).not.toHaveBeenCalled();
   });
 
-  it("does not count an older account signing in", () => {
-    noteSignedInUser({ id: "u2", created_at: "2026-12-01T00:00:00Z", app_metadata: { provider: "email" } }, now);
+  it("ignores a cookie value outside the closed set", () => {
+    document.cookie = "tc_signup_completed=someone%40example.com; path=/";
+    initAnalytics();
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 });

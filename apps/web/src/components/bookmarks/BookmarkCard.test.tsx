@@ -16,7 +16,6 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   updateBookmarkNote: mocks.updateBookmarkNote,
 }));
 vi.mock("@/lib/analytics", () => ({
-  trackPassageUnsaved: vi.fn(),
   trackDocumentOpened: vi.fn(),
 }));
 

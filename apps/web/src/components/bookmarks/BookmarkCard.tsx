@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Bookmark as BookmarkIcon, BookOpen, Copy, ExternalLink, Pencil, Plus } from "lucide-react";
 import { updateBookmarkNote, type Bookmark } from "@/lib/api";
 import { passageTextLabels } from "@/lib/search-stream";
-import { trackDocumentOpened, trackPassageUnsaved } from "@/lib/analytics";
+import { trackDocumentOpened } from "@/lib/analytics";
 import { getCollectionMeta } from "@/lib/collections";
 import { stripVerseMarkers } from "@/lib/verse-markers";
 import { contentWithMarkers, footnotesCopyText, parseFootnotes } from "@/lib/footnotes";
@@ -92,7 +92,6 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
   async function handleRemove() {
     if (!token || removing) return;
     setRemoving(true);
-    trackPassageUnsaved({ collection, isGuest: false });
     await onRemove(bookmark);
     setRemoving(false);
   }

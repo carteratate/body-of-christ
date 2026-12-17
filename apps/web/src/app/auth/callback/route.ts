@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { confirmedSignupMethod, SIGNUP_COOKIE } from "@/lib/analytics-rules";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
@@ -28,8 +29,14 @@ export async function GET(request: NextRequest) {
       },
     );
 
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
+      // A just-confirmed new account: the browser counts it once (lib/analytics.ts).
+      // Only the method goes in the cookie, never the account.
+      const signup = confirmedSignupMethod(data?.user, searchParams.get("flow"));
+      if (signup) {
+        supabaseResponse.cookies.set(SIGNUP_COOKIE, signup, { path: "/", maxAge: 600, sameSite: "lax", httpOnly: false });
+      }
       return supabaseResponse;
     }
   }

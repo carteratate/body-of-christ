@@ -282,6 +282,8 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
         trackPassageSaved({ collection, rank: index + 1, isGuest: true });
         showToast("Saved for this trial");
         guestGate?.requestSignup("saved");
+      } else {
+        trackPassageUnsaved({ collection, isGuest: true });
       }
       return;
     }

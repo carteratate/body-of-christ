@@ -4,10 +4,14 @@ import type { SearchExperience, SearchExperienceSnapshot, SearchRequest } from "
 /**
  * Turns the runtime's snapshots into the search funnel's events, once per run:
  * `search_started` when a submitted search begins, `search_completed` or
- * `search_failed` when it ends, and `search_results_revealed` when its passages are
- * shown. It watches snapshots rather than commands, so a restored search (History,
+ * `search_failed` when its stream ends, and `search_results_revealed` when passages
+ * are shown. A guest's passages can be shown before the stream ends (`results_ready`
+ * comes before `done`), so the reveal is the first-use milestone, not completion.
+ *
+ * It watches snapshots rather than commands, so a restored search (History,
  * `?restore=`, a guest's reloaded results) or a page returning to a held run is never
  * counted as a new search: only a run first seen while preparing or searching is.
+ * Only the current run's derived facts are kept, never its request.
  */
 export interface SearchAnalyticsOptions {
   readonly audience: AnalyticsAudience;
@@ -16,85 +20,104 @@ export interface SearchAnalyticsOptions {
   readonly now?: () => number;
 }
 
-interface TrackedRun {
+export interface SearchAnalyticsObserver {
+  /** The server refused a guest search because the trial is used up. */
+  readonly trialExhausted: () => void;
+  readonly stop: () => void;
+}
+
+interface CurrentRun {
+  readonly runId: number;
   readonly startedAt: number;
   readonly guestSearchNumber: number | undefined;
-  readonly request: SearchRequest;
+  readonly quota: 3 | 4 | 5 | 10;
+  readonly focused: boolean;
+  readonly collectionCount: number;
   ended: boolean;
   revealed: boolean;
 }
 
+type ErrorType = "rate_limit" | "auth_error" | "network_error" | "server_error" | "other";
 const ERROR_TYPES = new Set(["rate_limit", "auth_error", "network_error", "server_error"]);
 
-function errorType(code: string | null) {
-  return (code && ERROR_TYPES.has(code) ? code : "other") as "rate_limit" | "auth_error" | "network_error" | "server_error" | "other";
-}
-
-function requestFacts(request: SearchRequest) {
-  return {
-    quota: request.quota as 3 | 4 | 5 | 10,
-    focused: request.quota === 10,
-    collection_count: request.collections.length,
-  };
+function errorType(code: string | null): ErrorType {
+  return (code && ERROR_TYPES.has(code) ? code : "other") as ErrorType;
 }
 
 export function observeSearchAnalytics(
   experience: Pick<SearchExperience, "read" | "subscribe">,
   options: SearchAnalyticsOptions,
-): () => void {
+): SearchAnalyticsObserver {
   const now = options.now ?? Date.now;
-  const runs = new Map<number, TrackedRun | null>();
   const audience = options.audience;
-  // Whatever the runtime holds when we start watching was begun before: not counted.
-  runs.set(experience.read().runId, null);
+  // Run IDs only grow. Whatever the runtime holds when we start watching was begun
+  // before: not counted.
+  let highestSeen = experience.read().runId;
+  let current: CurrentRun | null = null;
+
+  const start = (runId: number, request: SearchRequest): CurrentRun => {
+    const run: CurrentRun = {
+      runId,
+      startedAt: now(),
+      guestSearchNumber: audience === "guest" ? options.guestSearchNumber?.() ?? undefined : undefined,
+      quota: request.quota as CurrentRun["quota"],
+      focused: request.quota === 10,
+      collectionCount: request.collections.length,
+      ended: false,
+      revealed: false,
+    };
+    capture("search_started", {
+      audience,
+      quota: run.quota,
+      focused: run.focused,
+      collection_count: run.collectionCount,
+      collections: request.collections,
+      narrowed: Object.keys(request.scopes ?? {}).length > 0,
+      guest_search_number: run.guestSearchNumber,
+    });
+    return run;
+  };
+
+  const fail = (run: CurrentRun, type: ErrorType | "trial_exhausted", afterResults: boolean) => {
+    run.ended = true;
+    capture("search_failed", {
+      audience,
+      error_type: type,
+      after_results: afterResults,
+      guest_search_number: run.guestSearchNumber,
+    });
+  };
 
   const observe = (snapshot: SearchExperienceSnapshot) => {
+    if (snapshot.runId > highestSeen) {
+      highestSeen = snapshot.runId;
+      current = snapshot.status === "active-search"
+        && (snapshot.transport.status === "preparing" || snapshot.transport.status === "searching")
+        ? start(snapshot.runId, snapshot.request)
+        : null;
+    }
+    const run = current;
+    if (!run || run.runId !== snapshot.runId) return;
+
     if (snapshot.status === "active-search") {
-      let run = runs.get(snapshot.runId);
-      if (run === undefined) {
-        const fresh = snapshot.transport.status === "preparing" || snapshot.transport.status === "searching";
-        run = fresh
-          ? {
-              startedAt: now(),
-              guestSearchNumber: audience === "guest" ? options.guestSearchNumber?.() ?? undefined : undefined,
-              request: snapshot.request,
-              ended: false,
-              revealed: false,
-            }
-          : null;
-        runs.set(snapshot.runId, run);
-        if (run) {
-          capture("search_started", {
-            audience,
-            ...requestFacts(run.request),
-            collections: run.request.collections,
-            narrowed: Object.keys(run.request.scopes ?? {}).length > 0,
-            guest_search_number: run.guestSearchNumber,
-          });
-        }
-      }
-      if (!run) return;
       const transport = snapshot.transport;
       if (!run.ended && transport.status === "complete") {
         run.ended = true;
         capture("search_completed", {
           audience,
-          ...requestFacts(run.request),
+          quota: run.quota,
+          focused: run.focused,
+          collection_count: run.collectionCount,
           outcome: transport.outcome,
           result_count: transport.resultCount,
           wait_ms: now() - run.startedAt,
           guest_search_number: run.guestSearchNumber,
         });
       } else if (!run.ended && transport.status === "ranked-ready" && transport.completionFailure) {
-        run.ended = true;
-        capture("search_failed", {
-          audience,
-          error_type: errorType(transport.completionFailure.code),
-          after_results: true,
-          guest_search_number: run.guestSearchNumber,
-        });
+        fail(run, errorType(transport.completionFailure.code), true);
       }
-      if (!run.revealed && snapshot.presentation.status === "revealed") {
+      // Only when passages are on screen: an empty search reveals nothing.
+      if (!run.revealed && snapshot.presentation.status === "revealed" && snapshot.passages.length > 0) {
         run.revealed = true;
         capture("search_results_revealed", {
           audience,
@@ -105,24 +128,28 @@ export function observeSearchAnalytics(
       }
       return;
     }
-    if (snapshot.status === "failure" && snapshot.failure.kind === "search") {
-      const run = runs.get(snapshot.runId);
-      if (!run || run.ended) return;
-      run.ended = true;
-      capture("search_failed", {
-        audience,
-        error_type: errorType(snapshot.failure.code),
-        after_results: false,
-        guest_search_number: run.guestSearchNumber,
-      });
+    if (snapshot.status === "failure" && snapshot.failure.kind === "search" && !run.ended) {
+      fail(run, errorType(snapshot.failure.code), false);
     }
   };
 
-  return experience.subscribe(() => {
+  const stop = experience.subscribe(() => {
     try {
       observe(experience.read());
     } catch {
       // Analytics must never break a search.
     }
   });
+
+  return {
+    trialExhausted() {
+      try {
+        const run = current;
+        if (run && !run.ended && run.runId === experience.read().runId) fail(run, "trial_exhausted", false);
+      } catch {
+        // Analytics must never break a search.
+      }
+    },
+    stop,
+  };
 }
