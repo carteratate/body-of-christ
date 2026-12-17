@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect } from "react";
 import ReactDOM from "react-dom";
 import { useRouter } from "next/navigation";
@@ -69,7 +70,7 @@ export function GuestSignupModal({ isOpen, onDismiss, reason = "feature" }: Gues
         <IntentLink
           href="/signup"
           onClick={() => trackSignupPromptClicked(reason)}
-          className="block w-full text-center bg-brand-accent text-brand-bg font-semibold py-2 px-4 rounded hover:opacity-90 transition-opacity mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          className={`block w-full text-center bg-brand-accent text-brand-bg font-semibold py-2 px-4 rounded mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}
         >
           Create free account
         </IntentLink>
