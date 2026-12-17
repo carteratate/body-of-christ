@@ -35,20 +35,22 @@ export function useReaderBack({ isGuest, origin, returnKey, preview }: {
       : preview ? "/search/guest?preview=1" : "/search/guest")
     : FALLBACK[origin];
 
+  // A guest returns by history only to the public Library or the example they came from.
+  const guestPushes = isGuest && origin !== "library" && origin !== "example";
+
   useEffect(() => {
-    if ((isGuest && origin !== "library") || !hasReaderReturnMarker(returnKey, origin)) router.prefetch(fallback);
-  }, [fallback, isGuest, origin, returnKey, router]);
+    if (guestPushes || !hasReaderReturnMarker(returnKey, origin)) router.prefetch(fallback);
+  }, [fallback, guestPushes, origin, returnKey, router]);
 
   const goBack = useCallback(() => {
-    // A guest returns by history only to the public Library page they came from.
-    if (isGuest && origin !== "library") {
+    if (guestPushes) {
       consumeReaderReturnKey(returnKey, origin);
       push(fallback);
       return;
     }
     if (consumeReaderReturnKey(returnKey, origin)) router.back();
     else push(fallback);
-  }, [fallback, isGuest, origin, push, returnKey, router]);
+  }, [fallback, guestPushes, origin, push, returnKey, router]);
 
   return { goBack, pending };
 }

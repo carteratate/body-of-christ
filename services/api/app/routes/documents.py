@@ -389,14 +389,17 @@ async def _neighbor_keys(
 async def get_document(
     doc_id: str,
     user: AuthUser | None = Depends(require_document_access),
+    request: Request = None,  # type: ignore[assignment]
 ) -> DocumentResponse:
     """Return metadata for a single document."""
     doc_uuid = _parse_doc_id(doc_id)
+    example_documents = getattr(request.state, "example_documents", None) if request else None
     pool = _require_pool()
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):
-                doc_row = await _fetch_document(conn, doc_uuid, schema)
+                doc_row = await _fetch_document(conn, doc_uuid, schema,
+                                                example_documents=example_documents)
                 return doc_row, await _fetch_works(conn, doc_uuid, schema)
 
             doc_row, works = await corpus_schema.run_with_fallback(load, conn)

@@ -565,7 +565,8 @@ async def test_an_example_visitor_is_not_sent_to_a_moved_documents_new_home(db):
     def visitor(*docs):
         return SimpleNamespace(state=SimpleNamespace(example_documents=frozenset(docs)))
 
-    for call in (lambda r: get_document_toc(OLD, user=None, request=r),
+    for call in (lambda r: get_document(OLD, user=None, request=r),
+                 lambda r: get_document_toc(OLD, user=None, request=r),
                  lambda r: get_document_reader(OLD, anchor=None, chapter=None, user=None,
                                                request=r)):
         with pytest.raises(HTTPException) as raised:

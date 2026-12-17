@@ -80,6 +80,10 @@ async def _load_rows(pool, example: curated_examples.Example):
     longer the approved text. A moved passage is dropped too, not followed: what shows
     is only what was approved."""
     async def load(schema: corpus_schema.CorpusSchema):
+        # Without the retirement and searchability columns (a failed schema probe answers
+        # LEGACY) nothing could be dropped: fail, so a 503 is answered and nothing cached.
+        if not (schema.lifecycle and schema.searchable):
+            raise RuntimeError("curated example: passage visibility cannot be checked")
         return await pool.fetch(_passage_sql(schema),
                                 [uuid.UUID(p.chunk_id) for p in example.passages])
 

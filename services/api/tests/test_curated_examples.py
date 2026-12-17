@@ -177,6 +177,20 @@ async def test_a_retired_passage_is_dropped_not_followed():
     assert pool.fetch.await_count == 1
 
 
+async def test_without_visibility_checks_the_example_is_unavailable_and_not_cached():
+    route._cache.clear()
+    pool = MagicMock(fetch=AsyncMock(return_value=[_row(i) for i in IDS]))
+    with (
+        patch.object(curated_examples, "get", return_value=_example()),
+        patch.object(route, "get_pool", return_value=pool),
+        patch.object(corpus_schema, "current", AsyncMock(return_value=corpus_schema.LEGACY)),
+    ):
+        with pytest.raises(HTTPException) as raised:
+            await route.get_example("test-example")
+    assert raised.value.status_code == 503
+    assert pool.fetch.await_count == 0 and "test-example" not in route._cache
+
+
 async def test_the_response_is_cached():
     route._cache.clear()
     pool = MagicMock(fetch=AsyncMock(return_value=[_row(i) for i in IDS]))
