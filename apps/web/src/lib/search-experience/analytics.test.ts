@@ -157,6 +157,20 @@ describe("search funnel events", () => {
     expect(events()).toEqual(["search_started", "search_results_revealed", "search_completed"]);
   });
 
+  it("counts the reveal once, when the fade starts showing passages", () => {
+    let clock = 0;
+    const experience = fakeExperience(idle());
+    observeSearchAnalytics(experience, { audience: "guest", now: () => clock });
+    experience.emit(active(1));
+    clock = 4_000;
+    const shown = { passages: new Array(2).fill({}) as never, transport: { ...complete, resultCount: 2 } };
+    experience.emit(active(1, { ...shown, presentation: { status: "fading", filtersReady: true } }));
+    clock = 5_500;
+    experience.emit(active(1, { ...shown, presentation: { status: "revealed", filtersReady: true } }));
+    expect(events()).toEqual(["search_started", "search_completed", "search_results_revealed"]);
+    expect(capture).toHaveBeenLastCalledWith("search_results_revealed", expect.objectContaining({ wait_ms: 4_000 }));
+  });
+
   it("does not report a reveal when no passages are shown", () => {
     const experience = fakeExperience(idle());
     observeSearchAnalytics(experience, { audience: "guest" });

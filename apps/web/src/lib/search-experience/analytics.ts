@@ -116,8 +116,9 @@ export function observeSearchAnalytics(
       } else if (!run.ended && transport.status === "ranked-ready" && transport.completionFailure) {
         fail(run, errorType(transport.completionFailure.code), true);
       }
-      // Only when passages are on screen: an empty search reveals nothing.
-      if (!run.revealed && snapshot.presentation.status === "revealed" && snapshot.passages.length > 0) {
+      // At the first presentation of passages: they are on screen and clickable from
+      // the start of the fade. An empty search reveals nothing.
+      if (!run.revealed && snapshot.presentation.status !== "animating" && snapshot.passages.length > 0) {
         run.revealed = true;
         capture("search_results_revealed", {
           audience,

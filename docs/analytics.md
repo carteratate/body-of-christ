@@ -11,6 +11,10 @@ snapshots.
 - No `identify`, ever. Events stay on PostHog's anonymous browser ID. Signups and guest
   claims are events on that ID, so "retention" means "this browser came back".
 - PostHog's first-party cookie stays; no consent banner. The privacy page discloses it.
+  It holds the anonymous IDs and no URL: referrer and campaign storage are off, and
+  `guardPersistedState` rewrites the session's stored entry URL and referrer to a route
+  template and an origin, stops the SDK storing a search engine's keywords, and removes
+  `$initial_person_info` left by older builds.
 - Never sent: query text, passage or document text, notes, document IDs, emails, user
   IDs, tokens, query strings, full referrer URLs, page titles. Every property is a value
   from a closed set, a flag or a bounded count.
@@ -30,7 +34,7 @@ snapshots.
 | Property | Values | Set by |
 |---|---|---|
 | `internal` | `true` / `false` | `?internal=1` marks the browser internal for good, `?internal=0` clears it; every other browser is `false` |
-| `campaign` | slug | the first allowlisted `?ref=` (else `utm_campaign`) this browser arrived with: lowercase letters, digits and hyphens, at least one letter, at most 40 characters |
+| `campaign` | slug | the first allowlisted `?ref=` (else `utm_campaign`) this browser arrived with: lowercase letters, digits and hyphens, at least one letter, at most 40 characters; anything ID-like is refused (a UUID, 8+ hex characters with a digit, 5+ digits in a row; a year like `parish-2026` is fine) |
 
 Both parameters (and every `utm_*`) are removed from the address bar on arrival,
 before PostHog starts. The middleware carries them, validated, through its redirects
@@ -47,7 +51,7 @@ Audience is `guest` or `signed_in`.
 | `search_started` | audience, collections, collection_count, quota, focused, narrowed, guest_search_number | a submitted search begins (never a restore, a reload of guest results, or a return to a held search) |
 | `search_completed` | audience, outcome, result_count, quota, focused, collection_count, wait_ms, guest_search_number | the stream finished |
 | `search_failed` | audience, error_type, after_results, guest_search_number | it failed (once per search), including a guest search the server refused for the used-up trial (`trial_exhausted`) |
-| `search_results_revealed` | audience, result_count, wait_ms, guest_search_number | passages shown after the animation; only when there are passages. A guest's can come before `search_completed` |
+| `search_results_revealed` | audience, result_count, wait_ms, guest_search_number | passages first shown (the fade's start), once per run; only when there are passages. A guest's can come before `search_completed` |
 | `suggested_query_clicked` | audience, suggestion_index | a suggestion chip (its position, not its words) |
 | `passage_expanded` | audience, collection, rank | a result card opened, once per card |
 | `explanation_opened` | audience | "Why this is relevant" opened, once per opened card |
@@ -58,7 +62,7 @@ Audience is `guest` or `signed_in`.
 | `library_searched` | audience, has_results | once per Library visit, after typing settles |
 | `signup_prompt_shown` / `signup_prompt_clicked` | reason | the guest signup dialog |
 | `signup_completed` | method | the auth callback saw a new account's first sign-in (`last_sign_in_at` within a minute of the email confirmation, or of `created_at` for Google; a later sign-in never counts) and left the method in a short-lived cookie; or an email signup signed in at once |
-| `guest_claim_succeeded` / `guest_claim_failed` | reason (failed) | guest work moved into the account |
+| `guest_claim_succeeded` / `guest_claim_failed` | reason (failed) | the claim moved trial work into the account (a repeat claim that moved nothing is not counted) |
 | `collection_toggled`, `quota_changed`, `navigation_selected`, `history_restored`, `search_deleted`, `feedback_submitted`, `rate_limit_hit`, `error_occurred` | closed sets | as named |
 
 ## Funnels and reports to build in PostHog

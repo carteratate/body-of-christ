@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { beforeSend, resetAnalyticsForTests } from "@/lib/analytics";
 import { PostHogProvider } from "./PostHogProvider";
 
-const posthog = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn(), register: vi.fn(), register_once: vi.fn() }));
+const posthog = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn(), register: vi.fn(), register_once: vi.fn(), onSessionId: vi.fn() }));
 const route = vi.hoisted(() => ({ pathname: "/search" }));
 vi.mock("posthog-js", () => ({ default: posthog }));
 vi.mock("posthog-js/react", () => ({ PostHogProvider: ({ children }: { children: React.ReactNode }) => children }));

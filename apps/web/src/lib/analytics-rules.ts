@@ -36,10 +36,23 @@ export function analyticsPath(url: string): string {
 // passes). Carter picks the actual slugs later; the pattern is the allowlist.
 const CAMPAIGN_SLUG = /^(?=.*[a-z])[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
 
+// Values that look like an identifier rather than a campaign name are refused, so a
+// document or account ID pasted into `?ref=` never becomes a property on every event:
+// a UUID, an 8+ character run of hex letters and digits that contains a digit, or 5+
+// digits in a row (a 4-digit year, as in `parish-2026`, is fine).
+const UUID = /[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/;
+const HEX_ID = /[0-9a-f]{8,}/g;
+const LONG_NUMBER = /\d{5,}/;
+
+function looksLikeId(slug: string): boolean {
+  if (UUID.test(slug) || LONG_NUMBER.test(slug)) return true;
+  return (slug.match(HEX_ID) ?? []).some((run) => /\d/.test(run));
+}
+
 export function campaignSlug(value: string | null): string | null {
   if (value === null) return null;
   const slug = value.trim().toLowerCase();
-  return CAMPAIGN_SLUG.test(slug) ? slug : null;
+  return CAMPAIGN_SLUG.test(slug) && !looksLikeId(slug) ? slug : null;
 }
 
 export interface LinkMarkers {
@@ -130,4 +143,9 @@ export function confirmedSignupMethod(
     && firstSignInAfter(user.email_confirmed_at)
     ? "email"
     : null;
+}
+
+/** Whether a guest claim moved any trial work. A repeat claim (a second tab) moves none. */
+export function claimMovedWork(claim: { searches_imported?: number | null; passages_saved?: number | null }): boolean {
+  return (claim.searches_imported ?? 0) > 0 || (claim.passages_saved ?? 0) > 0;
 }

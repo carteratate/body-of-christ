@@ -13,8 +13,9 @@ import {
   resetAnalyticsForTests,
   sanitizeEventProperties,
 } from "./analytics";
+import { claimMovedWork } from "./analytics-rules";
 
-const posthog = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn(), register: vi.fn(), register_once: vi.fn() }));
+const posthog = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn(), register: vi.fn(), register_once: vi.fn(), onSessionId: vi.fn() }));
 vi.mock("posthog-js", () => ({ default: posthog }));
 
 beforeEach(() => {
@@ -154,6 +155,11 @@ describe("link markers", () => {
     expect(campaignSlug("fr-mike")).toBe("fr-mike");
     expect(campaignSlug(" Fr-Mike ")).toBe("fr-mike");
     expect(campaignSlug("spring2027")).toBe("spring2027");
+    expect(campaignSlug("parish-2026")).toBe("parish-2026");
+    // Identifiers are refused: a document UUID, a hex ID, a long number.
+    for (const id of ["3f2b8c1e-1d2a-4c5b-9e8f-0a1b2c3d4e5f", "3f2b8c1e1d2a4c5b9e8f0a1b2c3d4e5f", "user-9f8e7d6c5b", "deadbeef42", "ref-123456"]) {
+      expect(campaignSlug(id), id).toBeNull();
+    }
     for (const bad of ["someone@example.com", "5551234567", "two words", "-x", "x-", "a".repeat(41), "", "ref/../x", "café"]) {
       expect(campaignSlug(bad), bad).toBeNull();
     }
@@ -209,5 +215,14 @@ describe("signup_completed", () => {
     document.cookie = "tc_signup_completed=someone%40example.com; path=/";
     initAnalytics();
     expect(posthog.capture).not.toHaveBeenCalled();
+  });
+});
+
+describe("guest claims", () => {
+  it("count as a success only when they moved trial work", () => {
+    expect(claimMovedWork({ searches_imported: 2, passages_saved: 0 })).toBe(true);
+    expect(claimMovedWork({ searches_imported: 0, passages_saved: 1 })).toBe(true);
+    expect(claimMovedWork({ searches_imported: 0, passages_saved: 0 })).toBe(false);
+    expect(claimMovedWork({})).toBe(false);
   });
 });

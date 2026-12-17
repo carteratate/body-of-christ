@@ -28,7 +28,7 @@ const requests = vi.hoisted(() => {
 });
 
 import posthog from "posthog-js";
-import { analyticsConfig, beforeSend } from "./analytics";
+import { analyticsConfig, beforeSend, guardPersistedState } from "./analytics";
 
 const LEAKS = ["private", "despair", "sample", "%40", "@example", "oppref", "bfcid", "gclid", "news", "anchor", "In the beginning", "google.com/search"];
 
@@ -40,6 +40,18 @@ describe("what the real posthog-js sends", () => {
     Object.defineProperty(document, "referrer", { value: "https://www.google.com/search?q=is+despair+a+sin", configurable: true });
     window.history.replaceState(null, "", "/reader/guest/sample%40example.test?ph_keyword=private+words&oppref=x&bfcid=y&gclid=z&utm_source=news&anchor=p1");
 
+    // State an older build left behind: the full landing URL and referrer, stored.
+    const stale = JSON.stringify({
+      distinct_id: "keep-me",
+      $device_id: "keep-me",
+      $initial_person_info: {
+        r: "https://www.google.com/search?q=is+despair+a+sin",
+        u: "https://theo-corpus.com/reader/guest/sample%40example.test?ph_keyword=private+words",
+      },
+    });
+    window.localStorage.setItem("ph_phc_test_posthog", stale);
+    document.cookie = `ph_phc_test_posthog=${encodeURIComponent(stale)}; path=/`;
+
     const captured: { event: string; properties: Record<string, unknown>; $set?: unknown; $set_once?: unknown }[] = [];
     const instance = posthog.init("phc_test", {
       ...analyticsConfig(),
@@ -49,6 +61,7 @@ describe("what the real posthog-js sends", () => {
         return result;
       }],
     }, "sdk-test")!;
+    guardPersistedState(instance);
 
     instance.register({ internal: false, campaign: "fr-mike" });
     instance.capture("$pageview", { $current_url: "/reader/guest/[id]" });
@@ -75,6 +88,19 @@ describe("what the real posthog-js sends", () => {
       expect(event.$set_once).toBeUndefined();
     }
     expect(captured[0].properties).toMatchObject({ $current_url: "/reader/guest/[id]", internal: false, campaign: "fr-mike" });
+
+    // The referring host still reaches events, as the session's entry referrer.
+    expect(captured[0].properties.$session_entry_referring_domain).toBe("www.google.com");
+
+    // What the SDK keeps in this browser: the anonymous ID survives, no URL does.
+    expect(instance.get_distinct_id()).toBe("keep-me");
+    const stored = [
+      decodeURIComponent(document.cookie),
+      ...Object.keys(window.localStorage).map((key) => `${key}=${window.localStorage.getItem(key)}`),
+      ...Object.keys(window.sessionStorage).map((key) => `${key}=${window.sessionStorage.getItem(key)}`),
+    ].join("\n");
+    expect(stored).toContain("ph_phc_test_posthog");
+    for (const leak of LEAKS) expect(stored, `stored: ${leak}`).not.toContain(leak);
 
     // Every request on the wire, whatever made it.
     expect(requests.length).toBeGreaterThan(0);

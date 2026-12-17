@@ -295,13 +295,94 @@ export function analyticsConfig() {
     capture_performance: false,
     disable_session_recording: true,
     disable_surveys: true,
+    // Neither is stored, so no `$initial_person_info` (full landing URL and referrer)
+    // is written to the cookie. The referring host still reaches events through the
+    // session-entry fields, which `guardPersistedState` reduces to a host and a path.
     save_campaign_params: false,
-    save_referrer: true,
+    save_referrer: false,
     // No feature flags. The /flags request is not an event, so `beforeSend` never sees
     // it, and it would carry the full landing URL and referrer as person properties.
     advanced_disable_flags: true,
     before_send: beforeSend,
   } as const;
+}
+
+// What PostHog keeps in its first-party cookie and localStorage. Older builds (with
+// save_referrer on) stored the full landing URL and referrer under these keys.
+// It also stores the search terms of a search-engine referrer (`ph_keyword`) in
+// sessionStorage on every capture, whatever the configuration says.
+const STORED_URL_KEYS = ["$initial_person_info", "$initial_referrer_info", "$initial_campaign_params", "ph_keyword", "$search_engine"];
+const URL_WRITERS = ["update_search_keyword", "update_campaign_params", "update_referrer_info"];
+const SESSION_PROPS_KEY = "$client_session_props";
+
+interface StoredState {
+  props: Record<string, unknown>;
+  [writer: string]: unknown;
+  register: (props: Record<string, unknown>) => void;
+  unregister: (key: string) => void;
+}
+
+function referrerOrigin(referrer: unknown): unknown {
+  if (typeof referrer !== "string" || !/^https?:/i.test(referrer)) return referrer;
+  try {
+    return new URL(referrer).origin;
+  } catch {
+    return "$direct";
+  }
+}
+
+/** Rewrites the stored state so it holds no full URL or referrer. Keeps the anonymous IDs. */
+function scrubStoredState(state: StoredState | undefined) {
+  if (!state) return;
+  for (const key of STORED_URL_KEYS) {
+    if (Object.hasOwn(state.props, key)) state.unregister(key);
+  }
+  const session = state.props[SESSION_PROPS_KEY] as { props?: Record<string, unknown> } | undefined;
+  const entry = session?.props;
+  if (entry && ("r" in entry || "u" in entry)) {
+    const origin = typeof window === "undefined" ? "" : window.location.origin;
+    const scrubbed = {
+      r: referrerOrigin(entry.r),
+      u: typeof entry.u === "string" ? `${origin}${analyticsPath(entry.u)}` : undefined,
+    };
+    if (scrubbed.r !== entry.r || scrubbed.u !== entry.u) {
+      state.register({ [SESSION_PROPS_KEY]: { ...session, props: scrubbed } });
+    }
+  }
+}
+
+/**
+ * PostHog stores each session's entry URL and referrer (`$client_session_props`) in its
+ * cookie and localStorage, outside `before_send`, and has no option to stop it. They are
+ * rewritten to the referrer's origin and the route template now, and again whenever a
+ * new session starts. Stale `$initial_*` keys from older builds are removed.
+ */
+export function guardPersistedState(instance: typeof posthog) {
+  const internals = instance as unknown as { persistence?: StoredState; sessionPersistence?: StoredState };
+  // Stop the writers that copy the referrer's search terms and URL into storage.
+  for (const state of [internals.persistence, internals.sessionPersistence]) {
+    for (const writer of URL_WRITERS) {
+      try {
+        if (state && typeof state[writer] === "function") state[writer] = () => {};
+      } catch {
+        // Analytics must never break the page.
+      }
+    }
+  }
+  const scrub = () => {
+    try {
+      scrubStoredState(internals.persistence);
+      scrubStoredState(internals.sessionPersistence);
+    } catch {
+      // Analytics must never break the page.
+    }
+  };
+  scrub();
+  try {
+    instance.onSessionId(() => scrub());
+  } catch {
+    // Analytics must never break the page.
+  }
 }
 
 /** Starts PostHog once, if a key is configured. Safe to call any number of times. */
@@ -314,6 +395,7 @@ export function initAnalytics(): boolean {
     const signup = consumeSignupCookie();
     posthog.init(key, analyticsConfig());
     initialized = true;
+    guardPersistedState(posthog);
     applyLinkMarkers(markers);
     if (signup) capture("signup_completed", { method: signup });
   } catch {

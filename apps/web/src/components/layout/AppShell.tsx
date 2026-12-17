@@ -8,6 +8,7 @@ import { claimGuestSession, getBookmarks, getPreferences, getSearchHistoryPage, 
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
 import { trackGuestClaim } from "@/lib/analytics";
+import { claimMovedWork } from "@/lib/analytics-rules";
 import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-style";
 import { MobileTopBar } from "./MobileTopBar";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
@@ -322,7 +323,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           setPreferences(claim.preferences);
           clearGuestSession();
           setGuestTransferStatus("idle");
-          trackGuestClaim("succeeded");
+          // Only a claim that moved trial work; a repeat (a second tab) moves none.
+          if (claimMovedWork(claim)) trackGuestClaim("succeeded");
           return true;
         } catch (error) {
           if (!stillOwnsTransfer()) return false;

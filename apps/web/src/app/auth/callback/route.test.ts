@@ -109,4 +109,17 @@ describe("GET /auth/callback", () => {
     expect((await callback("code=abc&next=/search&flow=google")).cookies.get("tc_signup_completed")).toBeUndefined();
     expect((await callback("code=abc&next=/search")).cookies.get("tc_signup_completed")).toBeUndefined();
   });
+
+  it("still signs in when the signup count fails", async () => {
+    const digest = vi.spyOn(crypto.subtle, "digest").mockRejectedValue(new Error("no crypto"));
+    exchangeCodeForSession.mockImplementation(async () => {
+      mocks.cookies?.setAll([{ name: "sb-test-auth-token", value: "session", options: { path: "/" } }]);
+      return { data: { user: { id: "u9", created_at: new Date().toISOString(), last_sign_in_at: new Date().toISOString() } }, error: null };
+    });
+    const response = await callback("code=abc&next=/search&flow=google");
+    expect(response.headers.get("location")).toBe("http://localhost:3000/search");
+    expect(response.cookies.get("sb-test-auth-token")?.value).toBe("session");
+    expect(response.cookies.get("tc_signup_completed")).toBeUndefined();
+    digest.mockRestore();
+  });
 });
