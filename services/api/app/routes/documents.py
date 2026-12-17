@@ -6,7 +6,7 @@ import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from app import card_notes, corpus_lifecycle, corpus_schema, headings, held_texts
+from app import card_notes, corpus_lifecycle, corpus_schema, curated_examples, headings, held_texts
 from app.auth.verify import verify_supabase_jwt
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.models.auth import AuthUser
@@ -130,9 +130,12 @@ async def require_document_access(
     request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
 ) -> None:
-    """Allow authenticated readers or a guest who retrieved this document."""
+    """Allow authenticated readers, a guest who retrieved this document, or anyone for
+    a full-text document a curated example names (`_curated_example_document`)."""
     if credentials is not None:
         await verify_supabase_jwt(credentials.credentials)
+        return
+    if await _curated_example_document(doc_id):
         return
     guest_token = request.headers.get("x-theocorpus-guest-token")
     if not guest_token or not 32 <= len(guest_token) <= 128:
@@ -151,6 +154,30 @@ async def require_document_access(
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
     if not allowed:
         raise HTTPException(status_code=403, detail="Document is not part of this guest session")
+
+
+async def _curated_example_document(doc_id: str) -> bool:
+    """The one reader exception for visitors without an account (pre-outreach WS5): a
+    document named in `curated_examples.json`, while its `reader_access` is `full`. An
+    excerpt-only one, and every other document, take the guest session check."""
+    try:
+        doc_uuid = uuid.UUID(doc_id)
+    except ValueError:
+        return False
+    if str(doc_uuid) not in curated_examples.document_ids():
+        return False
+    pool = _require_pool()
+    try:
+        async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
+            try:
+                access = await conn.fetchval(
+                    "SELECT reader_access FROM documents WHERE id = $1", doc_uuid)
+            except asyncpg.UndefinedColumnError:
+                access = "full"   # a database without 0041 reads every document as full
+    except Exception as exc:
+        logger.error("curated example access check failed (%s)", exc.__class__.__name__)
+        raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
+    return access == "full"
 
 
 _GUEST_SESSION = """FROM guest_trials gt

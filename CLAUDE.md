@@ -130,6 +130,23 @@ or deleting a migration already on `master` fails unless the file says
   `routes/guest_search.py` and the guest reader path in `routes/documents.py`.
 - `reading_progress` — per-document reader position (0027)
 - `product_feedback` — in-app feedback, including anonymous (0028–0030)
+- **Curated examples** (pre-outreach WS5; no migration). `services/api/app/curated_examples.json`
+  is the one definition: each example's slug, question and label, and its passages in order by
+  chunk ID and document ID, with the `reference` and the `content_sha256` of the text Carter
+  approved, which passage starts `expanded`, and `follow_moves`. **No passage text is stored**:
+  `GET /v1/examples/{slug}` (`routes/examples.py`) reads only the listed IDs and serializes them
+  as history restore does (`search.saved_source`), without scores or explanations. It drops a
+  passage that is missing, retired, unsearchable, in a retired document, in another document, or
+  whose reference or text hash differs; a moved one is followed only with `follow_moves` and only
+  inside its document. Fewer than two left is a 404 and the web page says so beside its "Try Your
+  Own Search" action. **The one guest reader exception** reads the same file:
+  `documents._curated_example_document` lets anyone open a document an example names while its
+  `reader_access` is `full` (excerpt-only ones still refuse). Swapping the example is a data-only
+  change to the JSON (plus `EXAMPLE_SLUGS` in `lib/analytics.ts` for a new slug; a test keeps them
+  equal). **After a republish that touches an example's documents**, check its passages still
+  match (any row not `t` drops that passage):
+  `SELECT c.id, c.reference, c.retired_at IS NULL AND d.retired_at IS NULL AND c.searchable AS ok, encode(sha256(convert_to(c.content,'UTF8')),'hex') FROM chunks c JOIN documents d ON d.id=c.document_id WHERE c.id IN (<the definition's chunk_ids>);`
+  and compare reference and hash with the JSON; a changed passage needs Carter's review again.
 - `user_preferences.last_standard_quota` — remembers the pre-focused quota (0034); see §18
 - `user_preferences.result_card_style` — Settings' "Result card style" (0047): `tint`
   (today's look, the default) or `plain`, a result card drawn like a saved passage.
@@ -526,7 +543,8 @@ Authenticated pages live at the bare path; the guest mirror is a sibling under `
 
 | Route | Notes |
 |---|---|
-| `/` | Redirects to /search when authed; otherwise renders `LandingPage` |
+| `/` | Redirects to /search when authed; otherwise renders `LandingPage` ("Try an Example", then "Try your own search") |
+| `/guest/example` | The curated example search (`ExamplePage`), guest shell; signed-in visitors go to /search. No guest session, no trial search, no history |
 | `/search`, `/search/guest` | Main search interface — both render `SearchPage` |
 | `/reader/[docId]`, `/reader/guest/[docId]` | Document reader (chapter-based) |
 | `/history` | Search history |
@@ -546,6 +564,7 @@ Authenticated pages live at the bare path; the guest mirror is a sibling under `
 | Method | Path | Notes |
 |---|---|---|
 | GET | `/me` | Current user |
+| GET | `/examples/{slug}` | A curated example: public, no guest token; passages from `curated_examples.json` only, cached 5 min; 404 when fewer than two remain (§4) |
 | POST | `/search` | SSE stream; 5/min, 30/day. Quota 10 is focused — see §18. Optional `filters.scopes: {collection: {genres?, issuers?, documents?}}` narrows a papal collection by genre and issuer, or the Catechism by work (§5); `invalid_genre`/`invalid_issuer`/`invalid_document` are 422 with `detail.code` |
 | POST | `/search/guest` | SSE stream; guest session token, trial-limited; same optional `filters.scopes` |
 | POST | `/guest/claim` | Transfer guest work into a new account |

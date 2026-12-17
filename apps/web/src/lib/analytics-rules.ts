@@ -9,7 +9,7 @@
 // into an address bar (an email, a search) can reach analytics through a URL.
 const KNOWN_PATHS = new Set([
   "/", "/about", "/about/sources", "/auth/callback", "/bookmarks", "/chat", "/discover",
-  "/feedback", "/guest/about", "/guest/about/sources", "/guest/feedback", "/guest/sources",
+  "/feedback", "/guest/about", "/guest/about/sources", "/guest/example", "/guest/feedback", "/guest/sources",
   "/history", "/login", "/onboarding-preview", "/privacy", "/search", "/search/guest",
   "/settings", "/signup", "/sources", "/update-password",
 ]);

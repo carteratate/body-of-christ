@@ -50,6 +50,10 @@ const RANK = count(100);
 const DURATION_MS = count(10 * 60 * 1000);
 const SEARCH_NUMBER = count(1000);
 const SIGNUP_REASON = oneOf(["limit", "library", "saved", "history", "notes", "feature"]);
+// The curated examples' slugs (services/api/app/curated_examples.json; a test keeps
+// them equal). A slug names a fixed question, never anything a visitor typed.
+export const EXAMPLE_SLUGS = ["love-your-enemies"] as const;
+const EXAMPLE_SLUG = oneOf(EXAMPLE_SLUGS);
 
 /** Every event the app sends, with the only properties it may carry. */
 export const EVENTS = {
@@ -73,15 +77,21 @@ export const EVENTS = {
   },
   suggested_query_clicked: { audience: AUDIENCE, suggestion_index: count(100) },
 
-  // Passage engagement.
-  passage_expanded: { audience: AUDIENCE, collection, rank: RANK },
+  // Passage engagement. `example` marks a card of a curated example, not a search.
+  passage_expanded: { audience: AUDIENCE, collection, rank: RANK, example: flag },
   explanation_opened: { audience: AUDIENCE },
-  passage_copied: { audience: AUDIENCE, collection },
+  passage_copied: { audience: AUDIENCE, collection, example: flag },
   passage_saved: { audience: AUDIENCE, collection, rank: RANK },
   passage_unsaved: { audience: AUDIENCE, collection },
   document_opened: {
     audience: AUDIENCE, collection, surface: oneOf(["chunk_card", "saved", "reader_nav", "library"]),
+    example: flag,
   },
+
+  // Curated examples (pre-outreach WS5): the page, never a search. `available` is
+  // false when the API had no example to show and the page offered a search instead.
+  example_viewed: { slug: EXAMPLE_SLUG, available: flag, passage_count: count(10) },
+  example_search_started: { slug: EXAMPLE_SLUG },
   external_source_opened: { audience: AUDIENCE, surface: oneOf(["result_card", "reader_notice"]) },
 
   // Library.
@@ -441,8 +451,12 @@ export function trackDocumentOpened(params: {
   collection: string;
   source: "chunk_card" | "reader_nav" | "saved" | "library";
   isGuest?: boolean;
+  example?: boolean;
 }) {
-  capture("document_opened", { audience: audienceOf(params.isGuest ?? false), collection: params.collection, surface: params.source });
+  capture("document_opened", {
+    audience: audienceOf(params.isGuest ?? false), collection: params.collection, surface: params.source,
+    ...(params.example ? { example: true } : {}),
+  });
 }
 
 export function trackPassageSaved(params: { collection: string; rank: number; isGuest: boolean }) {
@@ -453,12 +467,32 @@ export function trackPassageUnsaved(params: { collection: string; isGuest: boole
   capture("passage_unsaved", { audience: audienceOf(params.isGuest), collection: params.collection });
 }
 
-export function trackPassageExpanded(params: { collection: string; rank: number; isGuest: boolean }) {
-  capture("passage_expanded", { audience: audienceOf(params.isGuest), collection: params.collection, rank: params.rank });
+export function trackPassageExpanded(params: { collection: string; rank: number; isGuest: boolean; example?: boolean }) {
+  capture("passage_expanded", {
+    audience: audienceOf(params.isGuest), collection: params.collection, rank: params.rank,
+    ...(params.example ? { example: true } : {}),
+  });
 }
 
-export function trackPassageCopied(params: { collection: string; isGuest: boolean }) {
-  capture("passage_copied", { audience: audienceOf(params.isGuest), collection: params.collection });
+export function trackPassageCopied(params: { collection: string; isGuest: boolean; example?: boolean }) {
+  capture("passage_copied", {
+    audience: audienceOf(params.isGuest), collection: params.collection,
+    ...(params.example ? { example: true } : {}),
+  });
+}
+
+export type ExampleSlug = (typeof EXAMPLE_SLUGS)[number];
+
+export function isExampleSlug(slug: string): slug is ExampleSlug {
+  return (EXAMPLE_SLUGS as readonly string[]).includes(slug);
+}
+
+export function trackExampleViewed(params: { slug: ExampleSlug; available: boolean; passageCount: number }) {
+  capture("example_viewed", { slug: params.slug, available: params.available, passage_count: params.passageCount });
+}
+
+export function trackExampleSearchStarted(slug: ExampleSlug) {
+  capture("example_search_started", { slug });
 }
 
 export function trackExplanationOpened(params: { isGuest: boolean }) {

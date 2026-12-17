@@ -74,6 +74,12 @@ export default async function middleware(request: NextRequest) {
     return supabaseResponse;
   }
 
+  // The curated example (WS5) is for visitors without an account: a signed-in one is
+  // already past the landing page, so the app's own search is where they belong.
+  if (pathname === "/guest/example") {
+    return auth === "signed-in" ? redirect("/search") : supabaseResponse;
+  }
+
   if (pathname === "/guest/about" || pathname === "/guest/about/sources" || pathname === "/guest/feedback" || pathname === "/guest/sources") {
     if (auth === "signed-in") return redirect(pathname.replace("/guest", ""));
     return supabaseResponse;

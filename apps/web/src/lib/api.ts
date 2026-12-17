@@ -1040,3 +1040,26 @@ export async function streamExplanations(
     callbacks.onError("Explanation stream interrupted");
   }
 }
+
+// ── Curated examples (pre-outreach WS5) ───────────────────────────────────
+
+/** A curated example search: a question and the passages chosen for it, read live
+ *  from the corpus by the API (`GET /v1/examples/{slug}`). No scores and no
+ *  explanations: it is not a retrieval result. Public; needs no guest session. */
+export interface CuratedExample {
+  slug: string;
+  question: string;
+  label: string;
+  results: ChunkResult[];
+  /** The passage the page opens with, if any. */
+  expanded_chunk_id: string | null;
+}
+
+/** The example, or null when the API has none to show under this slug (404): the page
+ *  then offers the visitor's own search instead. Other failures throw. */
+export async function getCuratedExample(slug: string, signal?: AbortSignal): Promise<CuratedExample | null> {
+  const res = await fetch(`${API_URL}/v1/examples/${encodeURIComponent(slug)}`, { signal });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`API error ${res.status}`);
+  return await res.json() as CuratedExample;
+}

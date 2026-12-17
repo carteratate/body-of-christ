@@ -113,6 +113,12 @@ interface ChunkCardProps {
   onExpand?: () => void;
   showOpenContextHint?: boolean;
   onDismissOpenContextHint?: () => void;
+  /** Opened when first drawn (a curated example's chosen passage). */
+  defaultExpanded?: boolean;
+  /** A card of a curated example (pre-outreach WS5), not a search result: saving asks
+   *  for an account instead of keeping the passage for a trial, and its analytics say
+   *  so. */
+  example?: boolean;
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -217,7 +223,7 @@ function RemovedChunkCard({ result, tombstone, isGuest = false }: {
   );
 }
 
-function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onExpand, showOpenContextHint = false, onDismissOpenContextHint }: ChunkCardProps) {
+function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onExpand, showOpenContextHint = false, onDismissOpenContextHint, defaultExpanded = false, example = false }: ChunkCardProps) {
   const searchParams = useSearchParams();
   const cardStyle = useResultCardStyle();
   const { chunk_id, content, source } = result;
@@ -267,7 +273,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const { bookmarkIds, setBookmarkForChunk } = useAppContext();
   const guestGate = useGuestGate();
 
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const expandTracked = useRef(false);
 
   // ── Bookmark state ────────────────────────────────────────────────────────
@@ -276,6 +282,12 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const [bookmarkPending, setBookmarkPending] = useState(false);
 
   async function handleBookmark() {
+    // An example's passages belong to no trial, so a guest's save could not move into
+    // an account (the claim keeps only the trial's own results): ask for one instead.
+    if (example && isGuest) {
+      guestGate?.requestSignup("feature");
+      return;
+    }
     if (isGuest) {
       const saved = guestGate?.toggleSavedChunk(chunk_id) ?? false;
       if (saved) {
@@ -333,7 +345,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
     const text = `${body} — ${cited} (${collectionMeta?.label ?? collection})${notes}${credited}`;
     navigator.clipboard.writeText(text)
       .then(() => {
-        trackPassageCopied({ collection, isGuest });
+        trackPassageCopied({ collection, isGuest, example });
         showToast("Copied");
       })
       .catch(() => showToast("Copy failed", "error"));
@@ -365,7 +377,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   });
   function handleOpenContextClick() {
     onDismissOpenContextHint?.();
-    trackDocumentOpened({ collection, source: "chunk_card", isGuest });
+    trackDocumentOpened({ collection, source: "chunk_card", isGuest, example });
   }
 
   // ── Feedback state ────────────────────────────────────────────────────────
@@ -427,7 +439,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
               // Once per card: re-opening the same passage is not new engagement.
               if (!expandTracked.current) {
                 expandTracked.current = true;
-                trackPassageExpanded({ collection, rank: index + 1, isGuest });
+                trackPassageExpanded({ collection, rank: index + 1, isGuest, example });
               }
             }
             setIsExpanded((value) => !value);

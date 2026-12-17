@@ -1,0 +1,34 @@
+{
+  "_comment": "Curated example searches (pre-outreach sprint WS5). Read by app/curated_examples.py; see CLAUDE.md section 4. Passage text is never stored here: GET /v1/examples/{slug} reads it from the corpus by chunk id. `reference` and `content_sha256` must match the live row or the passage is dropped (a republish that changes them needs the example reviewed again). Guests may open the reader for these documents only (routes/documents.py).",
+  "examples": [
+    {
+      "slug": "love-your-enemies",
+      "question": "What does it mean to love your enemies?",
+      "label": "Example",
+      "passages": [
+        {
+          "chunk_id": "79c56a33-7dd6-5337-8d8a-8183ac7574f0",
+          "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
+          "collection": "bible",
+          "reference": "Matthew 5:38–48",
+          "content_sha256": "f5d58334d701640de639c621caf6dd7b3ee54abe635ccf52cfa159a3d10bcbb6",
+          "expanded": true
+        },
+        {
+          "chunk_id": "410837af-4de5-5930-8c87-f1553b317248",
+          "document_id": "eebb4b1e-2d95-5f73-848f-1051c182ba11",
+          "collection": "church-fathers",
+          "reference": "Ten Homilies on the First Epistle of John, Homily VIII · 1 John IV. 12–16 (part 9 of 12)",
+          "content_sha256": "e065a2fd4bfbc7bba4cf81ecd74a7494a41612ef2645d4c57f27977ab88d4ab9"
+        },
+        {
+          "chunk_id": "7f8bd097-6664-540f-a576-7a4c144d2251",
+          "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
+          "collection": "summa",
+          "reference": "Summa Theologiae II-II, q. 25, a. 8, co.: Whether charity requires that we should love our enemies?",
+          "content_sha256": "004bab7ea69bd18c06735430e33abf75c11d6537e3e4d42d02eaf3a664e4b228"
+        }
+      ]
+    }
+  ]
+}

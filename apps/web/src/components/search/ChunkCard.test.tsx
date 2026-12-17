@@ -540,7 +540,7 @@ describe("ChunkCard Open in Context link", () => {
 
     await userEvent.click(link);
     expect(hasReaderReturnMarker(key, "search")).toBe(true);
-    expect(trackDocumentOpened).toHaveBeenCalledWith({ collection: "bible", source: "chunk_card", isGuest: false });
+    expect(trackDocumentOpened).toHaveBeenCalledWith({ collection: "bible", source: "chunk_card", isGuest: false, example: false });
   });
 
   it("leaves a cmd/ctrl-click to the browser without a return marker", async () => {

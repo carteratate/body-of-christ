@@ -53,11 +53,13 @@ Audience is `guest` or `signed_in`.
 | `search_failed` | audience, error_type, after_results, guest_search_number | it failed (once per search), including a guest search the server refused for the used-up trial (`trial_exhausted`) |
 | `search_results_revealed` | audience, result_count, wait_ms, guest_search_number | passages first shown (the fade's start), once per run; only when there are passages. A guest's can come before `search_completed` |
 | `suggested_query_clicked` | audience, suggestion_index | a suggestion chip (its position, not its words) |
-| `passage_expanded` | audience, collection, rank | a result card opened, once per card |
+| `passage_expanded` | audience, collection, rank, example | a result card opened, once per card; `example: true` on a curated example's card |
 | `explanation_opened` | audience | "Why this is relevant" opened, once per opened card |
-| `passage_copied` | audience, collection | copy succeeded |
+| `passage_copied` | audience, collection, example | copy succeeded |
 | `passage_saved` / `passage_unsaved` | audience, collection, rank | bookmark (signed in, after the API succeeds) or trial save (guest) |
-| `document_opened` | audience, collection, surface | Open in Context, or a saved passage's link |
+| `document_opened` | audience, collection, surface, example | Open in Context, or a saved passage's link |
+| `example_viewed` | slug, available, passage_count | the curated example page loaded (`available: false` when the API had none to show) |
+| `example_search_started` | slug | "Try Your Own Search" on the example page |
 | `external_source_opened` | audience, surface | "Read the full text at the source" |
 | `library_searched` | audience, has_results | once per Library visit, after typing settles |
 | `signup_prompt_shown` / `signup_prompt_clicked` | reason | the guest signup dialog |
@@ -85,6 +87,8 @@ Filter every insight on `internal = false`.
 - **Library:** browsers with `$pageview` on `/sources` or `/guest/sources`, and
   `library_searched` by `has_results`.
 - **Retention:** PostHog retention on `$pageview`, day 1, 7 and 30.
-- **Curated example:** not built yet. When it is, it needs its own events
-  (`example_viewed`, and the step from it to a first own search) and must not send
-  `search_started`.
+- **Curated example:** `$pageview` path `/` → `example_viewed` (`available = true`) →
+  `example_search_started` → `search_started` (guest, `guest_search_number = 1`). The
+  example sends no `search_*` event; its card engagement carries `example: true`, so
+  exclude `example = true` to keep the passage-engagement funnel to real searches.
+  The slug is from a closed list (`EXAMPLE_SLUGS`), never question text.
