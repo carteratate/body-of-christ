@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           ← TheoCorpus
         </Link>
         <h1 className="mb-1 mt-4 text-2xl font-semibold text-brand-primary">Privacy Policy</h1>
-        <p className="mb-8 text-sm text-brand-muted">Effective September 27, 2026</p>
+        <p className="mb-8 text-sm text-brand-muted">Effective December 16, 2026</p>
 
         <div className="mb-10 rounded-xl border border-brand-surface bg-brand-surface p-5">
           <p className="mb-3 text-sm font-semibold text-brand-primary">The short version</p>
@@ -54,7 +54,8 @@ export default function PrivacyPage() {
         <Section title="Analytics">
           <p>
             We count things like how many searches run each day. Those counts aren&apos;t tied to your account, and
-            they never include the words you typed. We don&apos;t record your screen.
+            they never include the words you typed. We don&apos;t record your screen. If a link brought you here, we
+            note the site it was on and any campaign tag in it.
           </p>
         </Section>
 

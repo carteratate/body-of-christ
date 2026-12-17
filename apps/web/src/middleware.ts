@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { authStateFromClaims, redirectWithSession, type AuthState } from "@/lib/supabase/middleware";
+import { carriedLinkMarkers } from "@/lib/analytics-rules";
 
 export default async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -41,7 +42,14 @@ export default async function middleware(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl;
-  const redirect = (path: string) => redirectWithSession(new URL(path, request.url), supabaseResponse);
+  // An analytics link's markers (`?internal=`, a valid `?ref=`) survive the redirect,
+  // validated, so a signed-in visit to "/?internal=1" still marks the browser.
+  const markers = carriedLinkMarkers(request.nextUrl.search);
+  const redirect = (path: string) => {
+    const target = new URL(path, request.url);
+    for (const [key, value] of markers) target.searchParams.set(key, value);
+    return redirectWithSession(target, supabaseResponse);
+  };
 
   // Returning users go straight to the app.
   if (pathname === "/") {

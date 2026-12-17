@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Bookmark as BookmarkIcon, BookOpen, Copy, ExternalLink, Pencil, Plus } from "lucide-react";
 import { updateBookmarkNote, type Bookmark } from "@/lib/api";
 import { passageTextLabels } from "@/lib/search-stream";
-import { trackBookmarkDeleted, trackDocumentOpened } from "@/lib/analytics";
+import { trackDocumentOpened } from "@/lib/analytics";
 import { getCollectionMeta } from "@/lib/collections";
 import { stripVerseMarkers } from "@/lib/verse-markers";
 import { contentWithMarkers, footnotesCopyText, parseFootnotes } from "@/lib/footnotes";
@@ -92,7 +92,6 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
   async function handleRemove() {
     if (!token || removing) return;
     setRemoving(true);
-    trackBookmarkDeleted({ collection });
     await onRemove(bookmark);
     setRemoving(false);
   }
@@ -200,7 +199,7 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
             <ThemedTooltip label="Open the passage in context to read the surrounding text.">
               <IntentLink
                 href={contextHref}
-                onClick={() => trackDocumentOpened({ documentId: source.document_id, collection, source: "saved" })}
+                onClick={() => trackDocumentOpened({ collection, source: "saved" })}
                 onNavigate={markReturn}
                 aria-label="Open passage in context"
                 className="inline-flex p-1.5 rounded text-sm text-brand-muted transition-colors hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"

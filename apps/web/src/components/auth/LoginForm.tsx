@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { trackSignupCompleted } from "@/lib/analytics";
 
 type AuthMode = "sign-in" | "sign-up" | "forgot-password";
 
@@ -128,6 +129,9 @@ export function LoginForm({ initialMode = "sign-in" }: { initialMode?: "sign-in"
           setError("We couldn't create your account. Check your details and try again.");
         } else if (!data.session) {
           setMessage("Check your email to confirm your account.");
+        } else {
+          // Signed in at once (no confirmation step), so no callback will count it.
+          trackSignupCompleted("email");
         }
       } else {
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(

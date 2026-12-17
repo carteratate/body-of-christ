@@ -16,7 +16,6 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   updateBookmarkNote: mocks.updateBookmarkNote,
 }));
 vi.mock("@/lib/analytics", () => ({
-  trackBookmarkDeleted: vi.fn(),
   trackDocumentOpened: vi.fn(),
 }));
 
@@ -371,7 +370,7 @@ describe("BookmarkCard open in context", () => {
     await userEvent.click(link);
     expect(navigations).toEqual([href]);
     expect(hasReaderReturnMarker(key, "saved")).toBe(true);
-    expect(trackDocumentOpened).toHaveBeenCalledWith({ documentId: bookmark.chunk.source.document_id, collection: "catechism", source: "saved" });
+    expect(trackDocumentOpened).toHaveBeenCalledWith({ collection: "catechism", source: "saved" });
   });
 
   it("leaves a cmd-click to the browser without a return marker", () => {

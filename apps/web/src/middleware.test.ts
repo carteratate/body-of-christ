@@ -99,6 +99,16 @@ describe("middleware session check", () => {
     expect(config.matcher).toContain("/sources");
   });
 
+  it("carries an analytics link's validated markers through a redirect, and nothing else", async () => {
+    supabaseState.getClaims.mockResolvedValue(signedIn());
+    expect(location(await run("/?internal=1&ref=Fr-Mike&utm_source=news&q=private"))).toBe("/search?internal=1&ref=fr-mike");
+    expect(location(await run("/?internal=0"))).toBe("/search?internal=0");
+    expect(location(await run("/?utm_campaign=advent-push"))).toBe("/search?ref=advent-push");
+    expect(location(await run("/?ref=someone%40example.com&internal=yes"))).toBe("/search");
+    supabaseState.getClaims.mockResolvedValue(signedOut());
+    expect(location(await run("/search?internal=1"))).toBe("/login?internal=1");
+  });
+
   it("sends a signed-in user away from login, signup and guest pages", async () => {
     supabaseState.getClaims.mockResolvedValue(signedIn());
     expect(location(await run("/login"))).toBe("/search");

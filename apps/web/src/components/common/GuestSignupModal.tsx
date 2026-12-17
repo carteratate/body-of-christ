@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import ReactDOM from "react-dom";
 import { useRouter } from "next/navigation";
 import { IntentLink } from "./NavPending";
+import { trackSignupPromptClicked, trackSignupPromptShown } from "@/lib/analytics";
 
 interface GuestSignupModalProps {
   isOpen: boolean;
@@ -44,6 +45,10 @@ export function GuestSignupModal({ isOpen, onDismiss, reason = "feature" }: Gues
   useEffect(() => {
     if (isOpen) router.prefetch("/signup");
   }, [isOpen, router]);
+  // Once per opening, with what asked for it.
+  useEffect(() => {
+    if (isOpen) trackSignupPromptShown(reason);
+  }, [isOpen, reason]);
 
   if (!isOpen) return null;
 
@@ -63,6 +68,7 @@ export function GuestSignupModal({ isOpen, onDismiss, reason = "feature" }: Gues
         </p>
         <IntentLink
           href="/signup"
+          onClick={() => trackSignupPromptClicked(reason)}
           className="block w-full text-center bg-brand-accent text-brand-bg font-semibold py-2 px-4 rounded hover:opacity-90 transition-opacity mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
         >
           Create free account

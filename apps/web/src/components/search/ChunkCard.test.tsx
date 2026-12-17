@@ -23,8 +23,9 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   submitLabel: mocks.submitLabel,
 }));
 vi.mock("@/lib/analytics", () => ({
-  trackBookmarkCreated: vi.fn(), trackBookmarkDeleted: vi.fn(),
-  trackDocumentOpened: vi.fn(),
+  trackDocumentOpened: vi.fn(), trackPassageCopied: vi.fn(), trackPassageExpanded: vi.fn(),
+  trackPassageSaved: vi.fn(), trackPassageUnsaved: vi.fn(), trackExplanationOpened: vi.fn(),
+  trackExternalSourceOpened: vi.fn(),
 }));
 
 beforeEach(() => mocks.submitLabel.mockResolvedValue({ label_id: "label" }));
@@ -539,7 +540,7 @@ describe("ChunkCard Open in Context link", () => {
 
     await userEvent.click(link);
     expect(hasReaderReturnMarker(key, "search")).toBe(true);
-    expect(trackDocumentOpened).toHaveBeenCalledWith({ documentId: RESULT.source.document_id, collection: "bible", source: "chunk_card" });
+    expect(trackDocumentOpened).toHaveBeenCalledWith({ collection: "bible", source: "chunk_card", isGuest: false });
   });
 
   it("leaves a cmd/ctrl-click to the browser without a return marker", async () => {

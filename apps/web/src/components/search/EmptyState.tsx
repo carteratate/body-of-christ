@@ -82,7 +82,10 @@ export function EmptyState({ onSelectQuery }: EmptyStateProps) {
   );
 
   function handleChipClick(query: string) {
-    trackSuggestedQueryClicked({ queryText: query });
+    trackSuggestedQueryClicked({
+      suggestionIndex: (SUGGESTED_QUERIES as readonly string[]).indexOf(query),
+      isGuest: guestGate !== null,
+    });
     onSelectQuery(query);
   }
 

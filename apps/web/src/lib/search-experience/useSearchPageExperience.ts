@@ -12,7 +12,6 @@ import {
   type SearchOutcome,
   type SearchResultsResponse,
 } from "@/lib/api";
-import { trackErrorOccurred, trackSearchPerformed } from "@/lib/analytics";
 import {
   canonicalSearchFilters, parseScopeSelections, type ScopeSelection,
 } from "@/lib/collection-scopes";
@@ -25,10 +24,10 @@ import {
   parseCollectionOutcomes,
 } from "@/lib/search-stream";
 import { getGuestSessionToken, GUEST_SEARCH_LIMIT } from "@/lib/trial";
+import { observeSearchAnalytics, type SearchAnalyticsObserver } from "./analytics";
 import { classifySearchErrorCode } from "./failure";
 import { createSearchExperience } from "./runtime";
 import type {
-  AuthenticatedSearchExperiencePorts,
   GuestContinuitySnapshot,
   Passage,
   SearchExperience,
@@ -273,25 +272,6 @@ function classifySavedSearchFailure(error: unknown) {
   } as const;
 }
 
-const searchAnalytics: NonNullable<AuthenticatedSearchExperiencePorts["analytics"]> = {
-  searchCompleted({ request, resultCount }) {
-    trackSearchPerformed({
-      queryLength: request.query.length,
-      collectionsUsed: [...request.collections],
-      quotaPerSource: request.quota,
-      resultCount,
-      translation: request.translation,
-    });
-  },
-  searchFailed({ code }) {
-    if (code === "rate_limit") return;
-    const errorType = code === "auth_error" || code === "network_error"
-      ? code
-      : "server_error";
-    trackErrorOccurred({ page: "search", errorType });
-  },
-};
-
 function adaptTransportCallbacks(callbacks: SearchTransportCallbacks) {
   return {
     onStatus: callbacks.onStatus,
@@ -388,6 +368,7 @@ export function disposeSearchExperienceSlot(slot: SearchExperienceSlot) {
 function createSearchPageExperience(options: SearchPageExperienceOptions): SearchPageExperienceBinding {
   let current = options;
   let visible: { readonly runId: number; readonly collections: readonly string[] } | null = null;
+  let searchAnalytics: SearchAnalyticsObserver | null = null;
   const experience = (() => {
     if (options.isGuest) {
       return createSearchExperience({
@@ -404,7 +385,11 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
         },
         guestAccess: {
           canSearch: () => (current.guestGate?.searchCount ?? 0) < GUEST_SEARCH_LIMIT,
-          requestSignup: (reason) => current.guestGate?.requestSignup(reason),
+          requestSignup(reason) {
+            // The observer counts this only when the server refused the run in flight.
+            searchAnalytics?.trialExhausted();
+            current.guestGate?.requestSignup(reason);
+          },
           recordCompletedSearch(resultCount) {
             const gate = current.guestGate;
             const completedNumber = (gate?.searchCount ?? 0) + 1;
@@ -420,7 +405,6 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
           clear: clearGuestSearch,
         },
         time: { now: Date.now },
-        analytics: searchAnalytics,
       });
     }
 
@@ -495,9 +479,13 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
         refresh: () => current.pendingHistory.refresh(),
       },
       ids: { pendingEntry: () => crypto.randomUUID() },
-      analytics: searchAnalytics,
     });
   })();
+
+  searchAnalytics = observeSearchAnalytics(experience, {
+    audience: options.isGuest ? "guest" : "signed_in",
+    guestSearchNumber: () => (current.guestGate ? current.guestGate.searchCount + 1 : null),
+  });
 
   if (!options.isGuest) {
     // History's "Current" marker is derived from the snapshot, never set by hand,
