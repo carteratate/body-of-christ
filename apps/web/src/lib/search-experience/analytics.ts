@@ -21,7 +21,7 @@ export interface SearchAnalyticsOptions {
 }
 
 export interface SearchAnalyticsObserver {
-  /** The server refused a guest search because the trial is used up. */
+  /** A guest search may have been refused for the used-up trial; see the method. */
   readonly trialExhausted: () => void;
   readonly stop: () => void;
 }
@@ -144,8 +144,14 @@ export function observeSearchAnalytics(
   return {
     trialExhausted() {
       try {
+        // Only the server's rejection: it arrives while the run is still preparing or
+        // searching. A submit the browser blocks itself comes after the last permitted
+        // search has its results, and that search is not a failure.
         const run = current;
-        if (run && !run.ended && run.runId === experience.read().runId) fail(run, "trial_exhausted", false);
+        const snapshot = experience.read();
+        const awaitingServer = snapshot.status === "active-search"
+          && (snapshot.transport.status === "preparing" || snapshot.transport.status === "searching");
+        if (run && !run.ended && run.runId === snapshot.runId && awaitingServer) fail(run, "trial_exhausted", false);
       } catch {
         // Analytics must never break a search.
       }

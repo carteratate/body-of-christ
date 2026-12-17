@@ -90,21 +90,41 @@ export function carriedLinkMarkers(search: string): [string, string][] {
 export const SIGNUP_COOKIE = "tc_signup_completed";
 export type SignupMethod = "email" | "google";
 
-const NEW_ACCOUNT_WINDOW_MS = 10 * 60 * 1000;
+const CONFIRMATION_WINDOW_MS = 10 * 60 * 1000;
+const FIRST_SIGN_IN_MS = 60 * 1000;
 
-/** Which new-account signup, if any, a callback's freshly exchanged session confirms. */
+function time(stamp: string | null | undefined): number {
+  return stamp ? Date.parse(stamp) : NaN;
+}
+
+/**
+ * Which new-account signup, if any, a callback's freshly exchanged session confirms.
+ * Each sign-in moves `last_sign_in_at` forward, so it sits next to the moment the
+ * account was made only on the account's first sign-in: `created_at` for Google, the
+ * confirmation (`email_confirmed_at`) for email. A returning sign-in, however soon
+ * after signing up, is never counted again.
+ */
 export function confirmedSignupMethod(
-  user: { created_at?: string | null; email_confirmed_at?: string | null } | null | undefined,
+  user: {
+    created_at?: string | null;
+    email_confirmed_at?: string | null;
+    last_sign_in_at?: string | null;
+  } | null | undefined,
   flow: string | null,
   now = Date.now(),
 ): SignupMethod | null {
   if (!user) return null;
-  const recent = (stamp: string | null | undefined) => {
-    const time = stamp ? Date.parse(stamp) : NaN;
-    return Number.isFinite(time) && Math.abs(now - time) <= NEW_ACCOUNT_WINDOW_MS;
+  const lastSignIn = time(user.last_sign_in_at);
+  const firstSignInAfter = (stamp: string | null | undefined) => {
+    const made = time(stamp);
+    return Number.isFinite(made) && Number.isFinite(lastSignIn)
+      && lastSignIn >= made - 1000 && lastSignIn - made <= FIRST_SIGN_IN_MS;
   };
-  // Google: the account was created by this sign-in. The callback runs seconds later.
-  if (flow === "google") return recent(user.created_at) ? "google" : null;
-  // Email: the confirmation link the user just followed confirmed the address.
-  return recent(user.email_confirmed_at) ? "email" : null;
+  if (flow === "google") return firstSignInAfter(user.created_at) ? "google" : null;
+  // Email: the confirmation link just followed confirmed the address and signed in.
+  const confirmed = time(user.email_confirmed_at);
+  return Number.isFinite(confirmed) && Math.abs(now - confirmed) <= CONFIRMATION_WINDOW_MS
+    && firstSignInAfter(user.email_confirmed_at)
+    ? "email"
+    : null;
 }

@@ -20,7 +20,9 @@ snapshots.
   referring host). No person properties. Paths are route templates: a known page's
   path, `/reader/[id]` or `/reader/guest/[id]`, else `/other`.
 - Off in code and in the project: autocapture, session replay, heatmaps, dead clicks,
-  exceptions, web vitals, page-leave, surveys, PostHog's own campaign parameters.
+  exceptions, web vitals, page-leave, surveys, PostHog's own campaign parameters, and
+  feature flags (the `/flags` request is not an event, so it would bypass the allowlist
+  and carry the full landing URL and referrer).
 - Attribution is passive. Nothing on the site asks how a visitor found TheoCorpus.
 
 ## Super properties (on every event)
@@ -55,7 +57,7 @@ Audience is `guest` or `signed_in`.
 | `external_source_opened` | audience, surface | "Read the full text at the source" |
 | `library_searched` | audience, has_results | once per Library visit, after typing settles |
 | `signup_prompt_shown` / `signup_prompt_clicked` | reason | the guest signup dialog |
-| `signup_completed` | method | the auth callback confirmed a new account (an email confirmation link, or a Google sign-in that created it) and left the method in a short-lived cookie; or an email signup signed in at once |
+| `signup_completed` | method | the auth callback saw a new account's first sign-in (`last_sign_in_at` within a minute of the email confirmation, or of `created_at` for Google; a later sign-in never counts) and left the method in a short-lived cookie; or an email signup signed in at once |
 | `guest_claim_succeeded` / `guest_claim_failed` | reason (failed) | guest work moved into the account |
 | `collection_toggled`, `quota_changed`, `navigation_selected`, `history_restored`, `search_deleted`, `feedback_submitted`, `rate_limit_hit`, `error_occurred` | closed sets | as named |
 

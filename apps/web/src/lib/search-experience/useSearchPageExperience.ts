@@ -386,7 +386,7 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
         guestAccess: {
           canSearch: () => (current.guestGate?.searchCount ?? 0) < GUEST_SEARCH_LIMIT,
           requestSignup(reason) {
-            // A search the server refused for the used-up trial ends here.
+            // The observer counts this only when the server refused the run in flight.
             searchAnalytics?.trialExhausted();
             current.guestGate?.requestSignup(reason);
           },

@@ -181,6 +181,25 @@ describe("search funnel events", () => {
     });
   });
 
+  it("does not fail a search still streaming explanations when a later submit is blocked locally", () => {
+    const experience = fakeExperience(idle());
+    const observer = observeSearchAnalytics(experience, { audience: "guest", guestSearchNumber: () => 3 });
+    experience.emit(active(1));
+    const ranked = active(1, {
+      transport: { status: "ranked-ready", resultCount: 3, completionFailure: null },
+      presentation: { status: "revealed", filtersReady: true },
+      passages: new Array(3).fill({}) as never,
+    });
+    experience.emit(ranked);
+    observer.trialExhausted();
+    experience.emit(active(1, {
+      transport: { ...complete, resultCount: 3 },
+      presentation: { status: "revealed", filtersReady: true },
+      passages: new Array(3).fill({}) as never,
+    }));
+    expect(events()).toEqual(["search_started", "search_results_revealed", "search_completed"]);
+  });
+
   it("does not report a failure when the trial is already used up before a search starts", () => {
     const experience = fakeExperience(idle());
     const observer = observeSearchAnalytics(experience, { audience: "guest" });

@@ -66,19 +66,33 @@ describe("GET /auth/callback", () => {
     expect(response.headers.get("location")).toBe("http://localhost:3000/login?error=oauth");
   });
 
-  it("leaves the signup method for analytics when it confirms a new account, and nothing else", async () => {
-    const now = new Date().toISOString();
-    exchangeCodeForSession.mockResolvedValue({ data: { user: { id: "u1", email: "a@b.c", email_confirmed_at: now, created_at: "2026-12-01T00:00:00Z" } }, error: null });
+  const at = (offsetMs: number) => new Date(Date.now() + offsetMs).toISOString();
+
+  it("leaves the signup method for analytics on a new account's first sign-in, and nothing else", async () => {
+    exchangeCodeForSession.mockResolvedValue({ data: { user: {
+      id: "u1", created_at: "2026-12-01T00:00:00Z", email_confirmed_at: at(-3000), last_sign_in_at: at(-1000),
+    } }, error: null });
     const email = await callback("code=abc&next=/search");
     expect(email.cookies.get("tc_signup_completed")?.value).toBe("email");
 
-    exchangeCodeForSession.mockResolvedValue({ data: { user: { id: "u2", created_at: now, email_confirmed_at: now } }, error: null });
+    exchangeCodeForSession.mockResolvedValue({ data: { user: {
+      id: "u2", created_at: at(-2000), email_confirmed_at: at(-2000), last_sign_in_at: at(-1500),
+    } }, error: null });
     const google = await callback("code=abc&next=/search&flow=google");
     expect(google.cookies.get("tc_signup_completed")?.value).toBe("google");
   });
 
-  it("does not count a returning account", async () => {
-    exchangeCodeForSession.mockResolvedValue({ data: { user: { id: "u3", created_at: "2026-01-01T00:00:00Z", email_confirmed_at: "2026-01-01T00:00:00Z" } }, error: null });
+  it("does not count a returning sign-in, even minutes after signing up", async () => {
+    // Signed up with Google five minutes ago, signed out, signed back in now.
+    exchangeCodeForSession.mockResolvedValue({ data: { user: {
+      id: "u3", created_at: at(-5 * 60_000), email_confirmed_at: at(-5 * 60_000), last_sign_in_at: at(0),
+    } }, error: null });
+    expect((await callback("code=abc&next=/search&flow=google")).cookies.get("tc_signup_completed")).toBeUndefined();
+    expect((await callback("code=abc&next=/search")).cookies.get("tc_signup_completed")).toBeUndefined();
+
+    exchangeCodeForSession.mockResolvedValue({ data: { user: {
+      id: "u4", created_at: "2026-01-01T00:00:00Z", email_confirmed_at: "2026-01-01T00:00:00Z", last_sign_in_at: at(0),
+    } }, error: null });
     expect((await callback("code=abc&next=/search&flow=google")).cookies.get("tc_signup_completed")).toBeUndefined();
     expect((await callback("code=abc&next=/search")).cookies.get("tc_signup_completed")).toBeUndefined();
   });

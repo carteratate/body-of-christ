@@ -297,6 +297,9 @@ export function analyticsConfig() {
     disable_surveys: true,
     save_campaign_params: false,
     save_referrer: true,
+    // No feature flags. The /flags request is not an event, so `beforeSend` never sees
+    // it, and it would carry the full landing URL and referrer as person properties.
+    advanced_disable_flags: true,
     before_send: beforeSend,
   } as const;
 }
