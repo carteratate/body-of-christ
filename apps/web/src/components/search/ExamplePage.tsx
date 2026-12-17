@@ -5,6 +5,7 @@ import { IntentLink } from "@/components/common";
 import { ExamplePageSkeleton } from "@/components/common/PageSkeletons";
 import { getCuratedExample, type CuratedExample } from "@/lib/api";
 import { trackExampleSearchStarted, trackExampleViewed, type ExampleSlug } from "@/lib/analytics";
+import { GOLD_LIFT } from "@/lib/lift";
 import { ChunkCard } from "./ChunkCard";
 
 /** The example the landing page's "Try an Example" opens. */
@@ -83,7 +84,7 @@ function ExamplePageInner({ slug }: { slug: ExampleSlug }) {
           <IntentLink
             href={OWN_SEARCH_HREF}
             onClick={() => trackExampleSearchStarted(slug)}
-            className="font-brand inline-flex min-h-12 w-full max-w-sm items-center justify-center rounded-lg bg-brand-accent px-8 text-lg font-semibold text-brand-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg"
+            className={`font-brand inline-flex min-h-12 w-full max-w-sm items-center justify-center rounded-lg bg-brand-accent px-8 text-lg font-semibold text-brand-bg ${GOLD_LIFT} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg`}
           >
             <span className="brand-caps-trim">Try Your Own Search</span>
           </IntentLink>
