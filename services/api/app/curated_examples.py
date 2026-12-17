@@ -34,11 +34,8 @@ class ExamplePassage:
     document_id: str
     collection: str
     reference: str
-    content_sha256: str | None = None
+    content_sha256: str
     expanded: bool = False
-    # A passage that moved (a `corpus_redirects` row) is shown at its new place only
-    # when this is set, and only within the same document.
-    follow_moves: bool = False
 
 
 @dataclass(frozen=True)
@@ -82,14 +79,13 @@ def parse(raw: dict) -> dict[str, Example]:
             if not isinstance(reference, str) or not reference:
                 raise DefinitionError(f"{where}: reference is required")
             sha = p.get("content_sha256")
-            if sha is not None and not (isinstance(sha, str) and _SHA256.match(sha)):
+            if not (isinstance(sha, str) and _SHA256.match(sha)):
                 raise DefinitionError(f"{where}: content_sha256 must be 64 hex digits")
             passages.append(ExamplePassage(
                 chunk_id=_uuid(p.get("chunk_id"), where),
                 document_id=_uuid(p.get("document_id"), where),
                 collection=collection, reference=reference, content_sha256=sha,
                 expanded=bool(p.get("expanded", False)),
-                follow_moves=bool(p.get("follow_moves", False)),
             ))
         if len(passages) < 2:
             raise DefinitionError(f"{slug}: needs at least two passages")

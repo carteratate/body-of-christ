@@ -1,4 +1,5 @@
-export type ReaderOrigin = "search" | "saved" | "library" | "history";
+/** Where the reader was opened from; `example` is the first-visit example (WS5). */
+export type ReaderOrigin = "search" | "saved" | "library" | "history" | "example";
 
 const STORAGE_PREFIX = "theocorpus-reader-return:";
 const MAX_AGE_MS = 2 * 60 * 60 * 1000;

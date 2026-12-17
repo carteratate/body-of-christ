@@ -928,6 +928,17 @@ describe("DocumentReader back navigation", () => {
     fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
     expect(navigation.push).toHaveBeenCalledWith("/search/guest?preview=1");
   });
+
+  it("returns a guest who opened it from the example to the example", async () => {
+    appContext.token = null;
+    trial.guestToken = "guest-token";
+    navigation.params = new Map([["from", "example"], ["chapter", "chapter-a"]]);
+    render(<DocumentReader docId="doc-a" isGuest />);
+    await screen.findByText("doc-a chapter-a");
+    expect(navigation.prefetch).toHaveBeenCalledWith("/guest/example");
+    fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
+    expect(navigation.push).toHaveBeenCalledWith("/guest/example");
+  });
 });
 
 describe("DocumentReader excerpt-only documents (issue #265)", () => {

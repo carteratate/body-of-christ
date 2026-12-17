@@ -102,6 +102,22 @@ describe("ExamplePage", () => {
     expect(mocks.trackPassageExpanded).toHaveBeenCalledWith(expect.objectContaining({ example: true, isGuest: true }));
   });
 
+  it("shows a server-rendered example at once, without loading it again", () => {
+    render(<ExamplePage initialExample={EXAMPLE} />);
+    expect(screen.getByRole("heading", { name: EXAMPLE.question })).toBeTruthy();
+    expect(screen.getByText(/pray for those who persecute you/)).toBeTruthy();
+    expect(mocks.getCuratedExample).not.toHaveBeenCalled();
+    expect(mocks.trackExampleViewed).toHaveBeenCalledTimes(1);
+    expect(mocks.trackExampleViewed).toHaveBeenCalledWith({ slug: "why-pray", available: true, passageCount: 3 });
+  });
+
+  it("opens a passage in the reader so that Back returns to the example", () => {
+    render(<ExamplePage initialExample={EXAMPLE} />);
+    const href = screen.getByRole("link", { name: "Open in Context" }).getAttribute("href")!;
+    expect(href.startsWith("/reader/guest/00000000-0000-0000-0000-000000000101?")).toBe(true);
+    expect(new URL(href, "http://x").searchParams.get("from")).toBe("example");
+  });
+
   it("starts no guest session and keeps nothing in the browser", async () => {
     mocks.getCuratedExample.mockResolvedValue(EXAMPLE);
     render(<ExamplePage />);

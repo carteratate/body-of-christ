@@ -16,12 +16,11 @@ import hashlib
 import logging
 import time
 import uuid
-from typing import Any
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from app import corpus_lifecycle, corpus_schema, curated_examples
+from app import corpus_schema, curated_examples
 from app.db import get_pool
 from app.footnotes import fetch_footnotes, has_footnotes
 from app.headings import fetch_headings
@@ -75,50 +74,31 @@ def _approved(passage: curated_examples.ExamplePassage, row) -> bool:
         return False
     if row["reference"] != passage.reference:
         return False
-    return passage.content_sha256 is None or _sha256(row["content"]) == passage.content_sha256
+    return _sha256(row["content"]) == passage.content_sha256
 
 
 async def _load_rows(pool, example: curated_examples.Example):
-    """Each listed passage's row to show, or None to drop it."""
+    """Each listed passage's row, dropping one that is gone, retired, unsearchable or no
+    longer the approved text. A moved passage is dropped too, not followed: what shows
+    is only what was approved."""
     async def load(schema: corpus_schema.CorpusSchema):
-        rows = await pool.fetch(_passage_sql(schema),
+        return await pool.fetch(_passage_sql(schema),
                                 [uuid.UUID(p.chunk_id) for p in example.passages])
-        by_id = {str(r["chunk_id"]): r for r in rows}
-        movable = [p.chunk_id for p in example.passages
-                   if p.follow_moves and p.chunk_id in by_id
-                   and "current" in by_id[p.chunk_id].keys()
-                   and not by_id[p.chunk_id]["current"]]
-        moved: dict[str, Any] = {}
-        if movable:
-            resolutions = await corpus_lifecycle.resolve_passages(pool, movable, schema)
-            targets = {i: r.redirect.chunk_id for i, r in resolutions.items()
-                       if r.status == "moved" and r.redirect and r.redirect.chunk_id}
-            if targets:
-                found = await pool.fetch(_passage_sql(schema),
-                                         [uuid.UUID(t) for t in targets.values()])
-                target_rows = {str(r["chunk_id"]): r for r in found}
-                moved = {i: target_rows.get(t) for i, t in targets.items()}
-        return by_id, moved
 
-    by_id, moved = await corpus_schema.run_with_fallback(load, pool)
+    by_id = {str(r["chunk_id"]): r for r in await corpus_schema.run_with_fallback(load, pool)}
     shown = []
     for p in example.passages:
         row = by_id.get(p.chunk_id)
-        if row is not None and not _is_current(row):
-            target = moved.get(p.chunk_id)
-            # A move is followed only inside the document the definition names: the
-            # guest reader exception covers that document and no other.
-            row = (target if target is not None and _is_current(target)
-                   and str(target["document_id"]) == p.document_id else None)
-        elif row is not None and not _approved(p, row):
-            logger.warning("curated example %s: passage %s no longer matches its "
-                           "definition; dropped", example.slug, p.chunk_id)
+        if row is not None and not (_is_current(row) and _approved(p, row)):
+            logger.warning("curated example %s: passage %s is retired, unsearchable or no "
+                           "longer matches its definition; dropped", example.slug, p.chunk_id)
             row = None
-        if row is None:
+        elif row is None:
             logger.warning("curated example %s: passage %s is not shown", example.slug,
                            p.chunk_id)
-        shown.append((p, row))
-    return [(p, row) for p, row in shown if row is not None]
+        if row is not None:
+            shown.append((p, row))
+    return shown
 
 
 async def _build(example: curated_examples.Example) -> ExampleResponse | None:

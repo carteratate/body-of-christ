@@ -54,10 +54,10 @@ def _row(chunk_id, *, document_id=None, reference=None, current=True, searchable
     }
 
 
-async def _get(rows, example=None, resolutions=None, targets=()):
+async def _get(rows, example=None):
     """GET the example with the given passage rows; returns (status or response, pool)."""
     route._cache.clear()
-    pool = MagicMock(fetch=AsyncMock(side_effect=[rows, list(targets)]))
+    pool = MagicMock(fetch=AsyncMock(return_value=rows))
     with (
         patch.object(curated_examples, "get", return_value=example or _example()),
         patch.object(route, "get_pool", return_value=pool),
@@ -67,8 +67,6 @@ async def _get(rows, example=None, resolutions=None, targets=()):
         patch.object(route, "fetch_footnotes", AsyncMock(return_value={})),
         patch.object(route, "fetch_headings", AsyncMock(return_value={})),
         patch.object(route.document_facts, "fetch_best_effort", AsyncMock(return_value=({}, None))),
-        patch.object(route.corpus_lifecycle, "resolve_passages",
-                     AsyncMock(return_value=resolutions or {})),
     ):
         try:
             return await route.get_example("test-example"), pool
@@ -95,12 +93,13 @@ def test_the_checked_in_definition_parses_and_names_full_examples():
     {"collection": "encyclicals"},
     {"chunk_id": "not-a-uuid"},
     {"content_sha256": "abc"},
+    {"content_sha256": None},
     {"expanded_twice": True},
     {"one_passage": True},
 ])
 def test_a_malformed_definition_is_refused(broken):
     passage = {"chunk_id": IDS[0], "document_id": DOC_A, "collection": "bible",
-               "reference": "Matt 5", "expanded": True}
+               "reference": "Matt 5", "content_sha256": _sha("x"), "expanded": True}
     second = {**passage, "chunk_id": IDS[1], "expanded": bool(broken.get("expanded_twice"))}
     for key in ("collection", "chunk_id", "content_sha256"):
         if key in broken:
@@ -109,6 +108,14 @@ def test_a_malformed_definition_is_refused(broken):
                "passages": [passage] if broken.get("one_passage") else [passage, second]}
     with pytest.raises(curated_examples.DefinitionError):
         curated_examples.parse({"examples": [example]})
+
+
+def test_the_malformed_cases_start_from_a_valid_definition():
+    passage = {"chunk_id": IDS[0], "document_id": DOC_A, "collection": "bible",
+               "reference": "Matt 5", "content_sha256": _sha("x"), "expanded": True}
+    example = {"slug": "ok", "question": "Q?",
+               "passages": [passage, {**passage, "chunk_id": IDS[1], "expanded": False}]}
+    assert len(curated_examples.parse({"examples": [example]})["ok"].passages) == 2
 
 
 # --- GET /v1/examples/{slug} --------------------------------------------------------------
@@ -162,31 +169,12 @@ async def test_fewer_than_two_passages_left_is_404():
     assert status == 404
 
 
-def _moved_to(target_id, document_id=DOC_B):
-    from app.corpus_lifecycle import Resolution
-    from app.models.corpus import Redirect
-    return Resolution("moved", redirect=Redirect(kind="renumbered", document_id=document_id,
-                                                 anchor="x", chunk_id=target_id))
-
-
-async def test_a_moved_passage_is_dropped_unless_the_definition_follows_it():
-    target = "22222222-0000-0000-0000-000000000002"
+async def test_a_retired_passage_is_dropped_not_followed():
+    # Only the approved text shows: a passage that moved is not followed to its new place.
     rows = [_row(IDS[0]), _row(IDS[1], current=False), _row(IDS[2])]
-    response, _ = await _get(rows, resolutions={IDS[1]: _moved_to(target)})
+    response, pool = await _get(rows)
     assert [r.chunk_id for r in response.results] == [IDS[0], IDS[2]]
-
-    follows = list(_example().passages)
-    follows[1] = curated_examples.ExamplePassage(IDS[1], DOC_B, "church-fathers", "Hom. 8",
-                                                 follow_moves=True)
-    response, _ = await _get(rows, example=_example(passages=follows),
-                             resolutions={IDS[1]: _moved_to(target)},
-                             targets=[_row(target, document_id=DOC_B)])
-    assert [r.chunk_id for r in response.results] == [IDS[0], target, IDS[2]]
-    # Never into another document: the reader exception covers only the one named.
-    response, _ = await _get(rows, example=_example(passages=follows),
-                             resolutions={IDS[1]: _moved_to(target, OTHER_DOC)},
-                             targets=[_row(target, document_id=OTHER_DOC)])
-    assert [r.chunk_id for r in response.results] == [IDS[0], IDS[2]]
+    assert pool.fetch.await_count == 1
 
 
 async def test_the_response_is_cached():

@@ -5,11 +5,10 @@ import { IntentLink } from "@/components/common";
 import { ExamplePageSkeleton } from "@/components/common/PageSkeletons";
 import { getCuratedExample, type CuratedExample } from "@/lib/api";
 import { trackExampleSearchStarted, trackExampleViewed, type ExampleSlug } from "@/lib/analytics";
+import { DEFAULT_EXAMPLE_SLUG } from "@/lib/curated-example-slug";
 import { GOLD_LIFT } from "@/lib/lift";
 import { ChunkCard } from "./ChunkCard";
 
-/** The example the landing page's "Try an Example" opens. */
-export const DEFAULT_EXAMPLE_SLUG: ExampleSlug = "why-pray";
 
 const OWN_SEARCH_HREF = "/search/guest";
 
@@ -22,23 +21,34 @@ type LoadState =
  * A curated example search (pre-outreach WS5, 5C): a fixed question and the passages
  * TheoCorpus chose for it, drawn with the search page's own result cards. Not a search:
  * it makes no guest session or trial, spends no trial search, and writes no history.
- * The passages come live from the corpus (`GET /v1/examples/{slug}`); they carry no
+ * The passages come live from the corpus (`GET /v1/examples/{slug}`), fetched on the
+ * server so the page arrives with them (`app/guest/example/page.tsx`); they carry no
  * scores and no AI explanations. The visitor's own search is one tap away at the
  * bottom, where the search page keeps its search bar.
  */
-export function ExamplePage({ slug = DEFAULT_EXAMPLE_SLUG }: { slug?: ExampleSlug }) {
+export function ExamplePage({ slug = DEFAULT_EXAMPLE_SLUG, initialExample = null }: {
+  slug?: ExampleSlug;
+  /** The example as the server rendered it; null makes the page load it here. */
+  initialExample?: CuratedExample | null;
+}) {
   return (
     <Suspense fallback={<ExamplePageSkeleton />}>
-      <ExamplePageInner slug={slug} />
+      <ExamplePageInner slug={slug} initialExample={initialExample} />
     </Suspense>
   );
 }
 
-function ExamplePageInner({ slug }: { slug: ExampleSlug }) {
-  const [state, setState] = useState<LoadState>({ status: "loading" });
+function ExamplePageInner({ slug, initialExample }: { slug: ExampleSlug; initialExample: CuratedExample | null }) {
+  const [state, setState] = useState<LoadState>(
+    initialExample ? { status: "ready", example: initialExample } : { status: "loading" });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    // Rendered with its passages: count the view once, nothing to load.
+    if (initialExample && attempt === 0) {
+      trackExampleViewed({ slug, available: true, passageCount: initialExample.results.length });
+      return;
+    }
     const controller = new AbortController();
     getCuratedExample(slug, controller.signal)
       .then((example) => {
@@ -57,7 +67,7 @@ function ExamplePageInner({ slug }: { slug: ExampleSlug }) {
         trackExampleViewed({ slug, available: false, passageCount: 0 });
       });
     return () => controller.abort();
-  }, [slug, attempt]);
+  }, [slug, attempt, initialExample]);
 
   if (state.status === "loading") return <ExamplePageSkeleton />;
 

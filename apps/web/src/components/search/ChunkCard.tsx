@@ -356,7 +356,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   // navigations, so it is exactly the URL a hover prefetch warmed. The marker is
   // written only for a same-tab navigation (see useReaderReturnKey); a new tab
   // takes the reader's deep-link fallback.
-  const { returnKey, markReturn } = useReaderReturnKey("search");
+  const { returnKey, markReturn } = useReaderReturnKey(example ? "example" : "search");
   // An excerpt-only document has no reader; the card links to its source (#265).
   const excerptOnly = isExcerptOnly(source);
   const sourceHref = excerptSourceUrl(source);
@@ -367,7 +367,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const canOpenContext = UUID_RE.test(document_id) && !excerptOnly;
   const contextHref = readerHref({
     docId: document_id,
-    origin: "search",
+    origin: example ? "example" : "search",
     returnKey,
     anchor: source.anchor,
     chapter: source.chapter_key,

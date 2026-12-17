@@ -10,6 +10,8 @@ const FALLBACK: Record<ReaderOrigin, string> = {
   history: "/history",
   search: "/search",
   library: "/sources",
+  // Signed-in visitors never see the example (middleware sends them to /search).
+  example: "/search",
 };
 
 /**
@@ -27,9 +29,10 @@ export function useReaderBack({ isGuest, origin, returnKey, preview }: {
 }) {
   const router = useRouter();
   const { pending, push } = usePendingNavigation();
-  // A guest returns to guest search, or to the public Library they came from.
+  // A guest returns to guest search, or to the public Library or the example they came from.
   const fallback = isGuest
-    ? (origin === "library" ? "/guest/sources" : preview ? "/search/guest?preview=1" : "/search/guest")
+    ? (origin === "library" ? "/guest/sources" : origin === "example" ? "/guest/example"
+      : preview ? "/search/guest?preview=1" : "/search/guest")
     : FALLBACK[origin];
 
   useEffect(() => {

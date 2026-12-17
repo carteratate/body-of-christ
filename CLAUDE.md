@@ -133,12 +133,13 @@ or deleting a migration already on `master` fails unless the file says
 - **Curated examples** (pre-outreach WS5; no migration). `services/api/app/curated_examples.json`
   is the one definition: each example's slug, question and label, and its passages in order by
   chunk ID and document ID, with the `reference` and the `content_sha256` of the text Carter
-  approved, which passage starts `expanded`, and `follow_moves`. **No passage text is stored**:
+  approved (required), and which passage starts `expanded`. **No passage text is stored**:
   `GET /v1/examples/{slug}` (`routes/examples.py`) reads only the listed IDs and serializes them
   as history restore does (`search.saved_source`), without scores or explanations. It drops a
   passage that is missing, retired, unsearchable, in a retired document, in another document, or
-  whose reference or text hash differs; a moved one is followed only with `follow_moves` and only
-  inside its document. Fewer than two left is a 404 and the web page says so beside its "Try Your
+  whose reference or text hash differs; a moved one is dropped, not followed. The page is
+  rendered on the server with its passages (`app/guest/example/page.tsx`, refreshed every five
+  minutes), and the reader's Back returns to it (`from=example`). Fewer than two left is a 404 and the web page says so beside its "Try Your
   Own Search" action. **The one guest reader exception** reads the same file:
   `documents._curated_example_document` lets anyone open a document an example names while its
   `reader_access` is `full` (excerpt-only ones still refuse). Swapping the example is a data-only

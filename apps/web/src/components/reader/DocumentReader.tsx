@@ -37,7 +37,7 @@ import { ReaderMobileStatusHeader } from "./ReaderMobileStatusHeader";
 import { ReaderRestrictedNotice } from "./ReaderRestrictedNotice";
 import { ReaderRemovedNotice } from "./ReaderRemovedNotice";
 
-const ORIGINS = new Set(["search", "saved", "library", "history"]);
+const ORIGINS = new Set(["search", "saved", "library", "history", "example"]);
 
 function whenIdle(callback: () => void): () => void {
   if (typeof window.requestIdleCallback === "function") {
@@ -81,7 +81,9 @@ function Inner({ docId, isGuest = false }: { docId: string; isGuest?: boolean })
       ? "Back to Search History"
       : origin === "search"
         ? "Back to Search"
-        : "Back to Library";
+        : origin === "example"
+          ? "Back to Example"
+          : "Back to Library";
 
   const [doc, setDoc] = useState<DocumentInfo | null>(null);
   const [toc, setToc] = useState<TocEntry[] | null>(null);

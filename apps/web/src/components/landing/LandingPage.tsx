@@ -18,7 +18,10 @@ export function LandingPage({ href = "/search/guest", exampleHref = EXAMPLE_HREF
           TheoCorpus uses AI to help you discover how the saints, theologians, and teachers of the Church have approached many of the same questions you ask today. Explore passages you might otherwise never have encountered, read them in context, and reflect on them for yourself.
         </p>
         <div className="flex flex-col items-center gap-3">
-          <Link href={exampleHref} className={`font-brand inline-flex min-h-13 items-center justify-center bg-brand-accent text-brand-bg rounded-lg px-10 text-lg font-semibold ${GOLD_LIFT} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg`}>
+          {/* Prefetched whole: the example's passages come with the page, so the tap opens it
+              at once instead of waiting on the server (the page is dynamic, and a default
+              prefetch stops at its loading screen). */}
+          <Link href={exampleHref} prefetch className={`font-brand inline-flex min-h-13 items-center justify-center bg-brand-accent text-brand-bg rounded-lg px-10 text-lg font-semibold ${GOLD_LIFT} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg`}>
             <span className="brand-caps-trim">Try an Example</span>
           </Link>
           <Link href={href} className="inline-flex min-h-11 items-center justify-center rounded-md bg-transparent px-3 text-base text-brand-muted transition-colors hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
