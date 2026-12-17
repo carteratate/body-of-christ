@@ -61,7 +61,7 @@ Audience is `guest` or `signed_in`.
 | `external_source_opened` | audience, surface | "Read the full text at the source" |
 | `library_searched` | audience, has_results | once per Library visit, after typing settles |
 | `signup_prompt_shown` / `signup_prompt_clicked` | reason | the guest signup dialog |
-| `signup_completed` | method | the auth callback saw a new account's first sign-in (`last_sign_in_at` within a minute of the email confirmation, or of `created_at` for Google; a later sign-in never counts) and left the method in a short-lived cookie; or an email signup signed in at once |
+| `signup_completed` | method | the auth callback saw a new account's first sign-in (`last_sign_in_at` within a minute of the email confirmation, or of `created_at` for Google; a later sign-in never counts; signing out and back in within that minute can count twice) and left the method in a short-lived cookie; or an email signup signed in at once |
 | `guest_claim_succeeded` / `guest_claim_failed` | reason (failed) | the claim moved trial work into the account (a repeat claim that moved nothing is not counted) |
 | `collection_toggled`, `quota_changed`, `navigation_selected`, `history_restored`, `search_deleted`, `feedback_submitted`, `rate_limit_hit`, `error_occurred` | closed sets | as named |
 

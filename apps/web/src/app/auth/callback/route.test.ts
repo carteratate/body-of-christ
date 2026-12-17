@@ -18,8 +18,8 @@ vi.mock("@supabase/ssr", () => ({
 
 import { GET } from "./route";
 
-function callback(query: string, cookie?: string) {
-  return GET(new NextRequest(`http://localhost:3000/auth/callback?${query}`, cookie ? { headers: { cookie } } : undefined));
+function callback(query: string) {
+  return GET(new NextRequest(`http://localhost:3000/auth/callback?${query}`));
 }
 
 beforeEach(() => {
@@ -82,19 +82,6 @@ describe("GET /auth/callback", () => {
     expect(google.cookies.get("tc_signup_completed")?.value).toBe("google");
   });
 
-  it("counts a signup once per account in this browser, even signing straight back in", async () => {
-    exchangeCodeForSession.mockResolvedValue({ data: { user: {
-      id: "u5", created_at: at(-2000), email_confirmed_at: at(-2000), last_sign_in_at: at(-1500),
-    } }, error: null });
-    const first = await callback("code=abc&next=/search&flow=google");
-    const seen = first.cookies.get("tc_signup_seen")?.value;
-    expect(first.cookies.get("tc_signup_completed")?.value).toBe("google");
-    expect(seen).toMatch(/^[0-9a-f]{32}$/);
-    expect(seen).not.toContain("u5");
-    const again = await callback("code=abc&next=/search&flow=google", `tc_signup_seen=${seen}`);
-    expect(again.cookies.get("tc_signup_completed")).toBeUndefined();
-  });
-
   it("does not count a returning sign-in, even minutes after signing up", async () => {
     // Signed up with Google five minutes ago, signed out, signed back in now.
     exchangeCodeForSession.mockResolvedValue({ data: { user: {
@@ -111,15 +98,15 @@ describe("GET /auth/callback", () => {
   });
 
   it("still signs in when the signup count fails", async () => {
-    const digest = vi.spyOn(crypto.subtle, "digest").mockRejectedValue(new Error("no crypto"));
+    // A user record the signup check cannot read.
+    const user = { id: "u9", get created_at(): string { throw new Error("unreadable"); } };
     exchangeCodeForSession.mockImplementation(async () => {
       mocks.cookies?.setAll([{ name: "sb-test-auth-token", value: "session", options: { path: "/" } }]);
-      return { data: { user: { id: "u9", created_at: new Date().toISOString(), last_sign_in_at: new Date().toISOString() } }, error: null };
+      return { data: { user }, error: null };
     });
     const response = await callback("code=abc&next=/search&flow=google");
     expect(response.headers.get("location")).toBe("http://localhost:3000/search");
     expect(response.cookies.get("sb-test-auth-token")?.value).toBe("session");
     expect(response.cookies.get("tc_signup_completed")).toBeUndefined();
-    digest.mockRestore();
   });
 });

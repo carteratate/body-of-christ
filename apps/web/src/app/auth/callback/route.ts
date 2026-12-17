@@ -1,11 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { confirmedSignupMethod, SIGNUP_COOKIE, SIGNUP_SEEN_COOKIE } from "@/lib/analytics-rules";
-
-async function accountHash(id: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`theocorpus-signup:${id}`));
-  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
-}
+import { confirmedSignupMethod, SIGNUP_COOKIE } from "@/lib/analytics-rules";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
@@ -41,14 +36,8 @@ export async function GET(request: NextRequest) {
       // here may keep the session from being returned.
       try {
         const signup = confirmedSignupMethod(data?.user, searchParams.get("flow"));
-        if (signup && data?.user?.id) {
-          // Once per account in this browser: a second sign-in inside the first-sign-in
-          // window (signing out and straight back in) is not a second signup.
-          const seen = await accountHash(data.user.id);
-          if (request.cookies.get(SIGNUP_SEEN_COOKIE)?.value !== seen) {
-            supabaseResponse.cookies.set(SIGNUP_COOKIE, signup, { path: "/", maxAge: 600, sameSite: "lax", httpOnly: false });
-            supabaseResponse.cookies.set(SIGNUP_SEEN_COOKIE, seen, { path: "/auth", maxAge: 60 * 60 * 24 * 365, sameSite: "lax", httpOnly: true, secure: origin.startsWith("https:") });
-          }
+        if (signup) {
+          supabaseResponse.cookies.set(SIGNUP_COOKIE, signup, { path: "/", maxAge: 600, sameSite: "lax", httpOnly: false });
         }
       } catch {
         // Analytics only.

@@ -101,9 +101,6 @@ export function carriedLinkMarkers(search: string): [string, string][] {
  * Its value is the method only; the browser sends `signup_completed` and deletes it.
  */
 export const SIGNUP_COOKIE = "tc_signup_completed";
-/** This browser's record of the account whose signup it counted: a one-way hash of the
- *  account id, read only by the auth callback and never sent to analytics. */
-export const SIGNUP_SEEN_COOKIE = "tc_signup_seen";
 export type SignupMethod = "email" | "google";
 
 const CONFIRMATION_WINDOW_MS = 10 * 60 * 1000;
