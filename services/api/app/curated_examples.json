@@ -11,8 +11,7 @@
           "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
           "collection": "bible",
           "reference": "Matthew 5:38–48",
-          "content_sha256": "f5d58334d701640de639c621caf6dd7b3ee54abe635ccf52cfa159a3d10bcbb6",
-          "expanded": true
+          "content_sha256": "f5d58334d701640de639c621caf6dd7b3ee54abe635ccf52cfa159a3d10bcbb6"
         },
         {
           "chunk_id": "410837af-4de5-5930-8c87-f1553b317248",
@@ -26,7 +25,8 @@
           "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
           "collection": "summa",
           "reference": "Summa Theologiae II-II, q. 25, a. 8, co.: Whether charity requires that we should love our enemies?",
-          "content_sha256": "004bab7ea69bd18c06735430e33abf75c11d6537e3e4d42d02eaf3a664e4b228"
+          "content_sha256": "004bab7ea69bd18c06735430e33abf75c11d6537e3e4d42d02eaf3a664e4b228",
+          "expanded": true
         }
       ]
     }

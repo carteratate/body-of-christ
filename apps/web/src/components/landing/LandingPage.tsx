@@ -21,7 +21,7 @@ export function LandingPage({ href = "/search/guest", exampleHref = EXAMPLE_HREF
           <Link href={exampleHref} className={`font-brand inline-flex min-h-13 items-center justify-center bg-brand-accent text-brand-bg rounded-lg px-10 text-lg font-semibold ${GOLD_LIFT} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg`}>
             <span className="brand-caps-trim">Try an Example</span>
           </Link>
-          <Link href={href} className="inline-flex min-h-11 items-center justify-center rounded-md bg-transparent px-3 text-base text-brand-muted underline-offset-4 transition-colors hover:text-brand-accent hover:underline focus-visible:text-brand-accent focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+          <Link href={href} className="inline-flex min-h-11 items-center justify-center rounded-md bg-transparent px-3 text-base text-brand-muted transition-colors hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
             Try your own search
           </Link>
         </div>
