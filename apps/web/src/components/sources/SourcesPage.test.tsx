@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { SourcesPage } from "./SourcesPage";
 import { navigations } from "@/test/next-link-mock";
 import { hasReaderReturnMarker } from "@/lib/readerNavigation";
 import type { SourceDocument } from "@/lib/api";
+import { peekGuestSessionTag } from "@/lib/trial";
 
 const state = vi.hoisted(() => ({
   token: "user-a",
@@ -44,6 +45,7 @@ afterEach(() => {
   cleanup();
   navigations.length = 0;
   sessionStorage.clear();
+  localStorage.clear();
 });
 
 describe("SourcesPage Continue Reading", () => {
@@ -391,6 +393,8 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
       reader_access: "excerpt", source_url: "https://www.vatican.va/libertas.html" },
   ] as unknown as SourceDocument[];
 
+  beforeEach(() => localStorage.setItem("tc_guest_session", "guest-session-token-with-at-least-32-chars"));
+
   function saveGuestResults(documentIds: string[]) {
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
       savedAt: Date.now(), query: "just wage", searchId: null, collections: ["papal"], translation: "vatican",
@@ -427,6 +431,36 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
     await screen.findByRole("button", { name: /Rerum Novarum/ });
     expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
     sessionStorage.clear();
+  });
+
+  it("opens the documents of every guest search kept in this browser, and of one completed in another tab", async () => {
+    state.token = null as unknown as string;
+    state.sources = library;
+    state.guestGate = { requestSignup: vi.fn() };
+    saveGuestResults(["doc-found"]);
+    const kept = (key: string, documentId: string) => JSON.stringify({
+      session: peekGuestSessionTag(), key, startedAt: Date.now() - 60_000, savedAt: Date.now() - 60_000,
+      query: key, searchId: null, collections: ["papal"], translation: "vatican",
+      quota: 3, visibleCollections: ["papal"], outcome: "success", collectionOutcomes: {},
+      passages: [{ chunk_id: `c-${key}`, content: "", score: 1, source: { collection: "papal", document_id: documentId, document_title: "", author: null } }],
+    });
+    localStorage.setItem("theocorpus-guest-search:earlier", kept("earlier", "doc-other"));
+    render(<SourcesPage isGuest />);
+    expect((await screen.findByRole("link", { name: /Rerum Novarum/ })).getAttribute("href"))
+      .toMatch(/^\/reader\/guest\/doc-found\?/);
+    expect(screen.getByRole("link", { name: /Quadragesimo Anno/ }).getAttribute("href"))
+      .toMatch(/^\/reader\/guest\/doc-other\?/);
+
+    // Another tab completes a search: its storage event unlocks that search's documents.
+    const other = { ...library[1], id: "doc-third", title: "Mater et Magistra" } as SourceDocument;
+    state.sources = [...library, other];
+    cleanup();
+    render(<SourcesPage isGuest />);
+    expect(await screen.findByRole("button", { name: /Mater et Magistra/ })).toBeTruthy();
+    localStorage.setItem("theocorpus-guest-search:third", kept("third", "doc-third"));
+    act(() => { window.dispatchEvent(new StorageEvent("storage", { key: "theocorpus-guest-search:third" })); });
+    expect((await screen.findByRole("link", { name: /Mater et Magistra/ })).getAttribute("href"))
+      .toMatch(/^\/reader\/guest\/doc-third\?/);
   });
 
   it("shows no Continue Reading and asks for no reading places without an account", async () => {

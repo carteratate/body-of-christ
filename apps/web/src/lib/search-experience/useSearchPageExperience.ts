@@ -23,7 +23,9 @@ import {
   isSearchOutcome,
   parseCollectionOutcomes,
 } from "@/lib/search-stream";
-import { getGuestSessionToken, GUEST_SEARCH_LIMIT } from "@/lib/trial";
+import {
+  getGuestSessionToken, GUEST_SEARCH_LIMIT, GUEST_SEARCH_PREFIX, peekGuestSessionTag,
+} from "@/lib/trial";
 import { observeSearchAnalytics, type SearchAnalyticsObserver } from "./analytics";
 import { classifySearchErrorCode } from "./failure";
 import { createSearchExperience } from "./runtime";
@@ -39,8 +41,21 @@ import { currentSearchId, searchExperienceView } from "./view";
 
 const GUEST_CONTINUITY_KEY = "theocorpus-guest-current-results";
 const GUEST_CONTINUITY_MAX_AGE_MS = 2 * 60 * 60 * 1000;
+/** The API keeps a guest's searches, and opens their documents, for 30 days. */
+const GUEST_SEARCHES_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+/** Every trial search fits (the API allows three a session), with a little room. */
+const GUEST_SEARCHES_KEPT = 5;
+/** Sent on this window when a guest search is added to the list. Other tabs hear of it
+ *  through the `storage` event. */
+export const GUEST_SEARCHES_CHANGED = "theocorpus-guest-searches-changed";
 
 interface GuestContinuityStorage {
+  /** The guest session the search belongs to (`peekGuestSessionTag`), so a claimed or
+   *  replaced session's searches are never shown or written back. Absent in a tab's
+   *  copy saved before guests had three searches. */
+  session?: string;
+  key?: string;
+  startedAt?: number;
   savedAt: number;
   query: string;
   passages: Passage[];
@@ -60,14 +75,41 @@ export interface RestoredGuestSearch {
   readonly visibleCollections: readonly string[];
 }
 
+/** Whether a stored search belongs to this browser's current guest session. A copy from
+ *  before the tag existed is taken as the current session's while there is one. */
+function ofCurrentSession(stored: { session?: unknown }, session: string | null): boolean {
+  return session !== null && (stored.session === undefined || stored.session === session);
+}
+
+/** The guest search this tab last showed, kept for two hours (and never past the 30
+ *  days the API keeps it). A copy from another guest session is discarded. */
 export function readGuestSearch(): RestoredGuestSearch | null {
   try {
-    const value = JSON.parse(sessionStorage.getItem(GUEST_CONTINUITY_KEY) ?? "null") as Record<string, unknown> | null;
+    const raw = JSON.parse(sessionStorage.getItem(GUEST_CONTINUITY_KEY) ?? "null") as
+      { session?: unknown } | null;
+    if (raw === null) return null;
+    if (!ofCurrentSession(raw, peekGuestSessionTag())) {
+      clearGuestSearch();
+      return null;
+    }
+    return parseGuestSearch(raw, GUEST_CONTINUITY_MAX_AGE_MS);
+  } catch {
+    return null;
+  }
+}
+
+/** A stored guest search, or null when it is malformed, was submitted more than 30 days
+ *  ago, or (with `maxSavedAgeMs`) was last saved longer ago than that. */
+function parseGuestSearch(raw: unknown, maxSavedAgeMs?: number): RestoredGuestSearch | null {
+  try {
+    const value = raw as Record<string, unknown> | null;
     const passages = Array.isArray(value?.passages)
       ? value.passages
       : Array.isArray(value?.results) ? value.results : null;
-    if (!value || typeof value.savedAt !== "number"
-      || Date.now() - value.savedAt > GUEST_CONTINUITY_MAX_AGE_MS) return null;
+    if (!value || typeof value.savedAt !== "number") return null;
+    const startedAt = typeof value.startedAt === "number" ? value.startedAt : value.savedAt;
+    if (Date.now() - startedAt > GUEST_SEARCHES_MAX_AGE_MS) return null;
+    if (maxSavedAgeMs !== undefined && Date.now() - value.savedAt > maxSavedAgeMs) return null;
     if (typeof value.query !== "string" || !passages
       || !Array.isArray(value.collections)) return null;
     if (typeof value.translation !== "string" || typeof value.quota !== "number"
@@ -83,8 +125,14 @@ export function readGuestSearch(): RestoredGuestSearch | null {
         .filter((c) => ALL_COLLECTION_KEYS.includes(c));
     const scopes = parseScopeSelections(filters.scopes, collections);
     const visibleCollections = canonicalKeys(snapshot.visibleCollections);
+    // A copy from before the tag existed is the current session's (readGuestSearch
+    // accepted it as such).
+    const session = typeof snapshot.session === "string" ? snapshot.session : peekGuestSessionTag();
     return {
       continuity: {
+        ...(typeof snapshot.key === "string" ? { key: snapshot.key } : {}),
+        ...(session ? { session } : {}),
+        ...(typeof snapshot.startedAt === "number" ? { startedAt: snapshot.startedAt } : {}),
         savedAt: snapshot.savedAt,
         request: {
           query: snapshot.query,
@@ -106,6 +154,107 @@ export function readGuestSearch(): RestoredGuestSearch | null {
   } catch {
     return null;
   }
+}
+
+/** One of this browser's guest searches, as the list of them shows it. */
+export interface GuestSearchSummary {
+  readonly key: string;
+  readonly query: string;
+  readonly startedAt: number;
+}
+
+function continuityKey(continuity: GuestContinuitySnapshot): string {
+  return continuity.key ?? `guest-${continuity.startedAt ?? continuity.savedAt}`;
+}
+
+function storedSearchKeys(): string[] {
+  const keys: string[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const name = localStorage.key(i);
+      if (name?.startsWith(GUEST_SEARCH_PREFIX)) keys.push(name);
+    }
+  } catch {}
+  return keys;
+}
+
+/**
+ * The current session's searches kept in this browser, each under its own
+ * storage key (so tabs saving at once never overwrite each other). Reading prunes what
+ * may no longer be shown: an expired search, another session's, an unreadable one.
+ */
+function readStoredGuestSearches(): GuestContinuitySnapshot[] {
+  const session = peekGuestSessionTag();
+  const searches: GuestContinuitySnapshot[] = [];
+  for (const name of storedSearchKeys()) {
+    let parsed: RestoredGuestSearch | null = null;
+    try {
+      const raw = JSON.parse(localStorage.getItem(name) ?? "null") as { session?: unknown } | null;
+      if (raw && session !== null && raw.session === session) parsed = parseGuestSearch(raw);
+    } catch {}
+    if (parsed && parsed.continuity.key === name.slice(GUEST_SEARCH_PREFIX.length)) {
+      searches.push(parsed.continuity);
+    } else {
+      try { localStorage.removeItem(name); } catch {}
+    }
+  }
+  return searches.sort((x, y) => (x.startedAt ?? x.savedAt) - (y.startedAt ?? y.savedAt));
+}
+
+/**
+ * This browser's guest searches from the last 30 days, oldest first: the kept ones, and
+ * the one this tab shows if it is not kept (saved before the list existed). Each opens
+ * again without spending a search.
+ */
+export function readGuestSearches(): GuestContinuitySnapshot[] {
+  const searches = readStoredGuestSearches();
+  const current = readGuestSearch()?.continuity;
+  if (current
+    && !searches.some((search) => continuityKey(search) === continuityKey(current))) {
+    searches.push(current);
+  }
+  return searches;
+}
+
+export function guestSearchSummaries(): GuestSearchSummary[] {
+  return readGuestSearches().map((search) => ({
+    key: continuityKey(search),
+    query: search.request.query,
+    startedAt: search.startedAt ?? search.savedAt,
+  }));
+}
+
+/** A kept guest search by key. An explanation it never received shows as absent. */
+export function findGuestSearch(key: string): GuestContinuitySnapshot | null {
+  const found = readGuestSearches().find((search) => continuityKey(search) === key);
+  if (!found) return null;
+  return {
+    ...found,
+    key,
+    passages: found.passages.map((passage) => (
+      passage.explanation === null ? { ...passage, explanation: "" } : passage)),
+  };
+}
+
+/** The documents this browser's guest searches came from: the ones the guest reader
+ *  opens (the API checks the same searches, by the guest's token). */
+export function guestSearchDocumentIds(): Set<string> {
+  // The tab's own search counts before it completes: the API opens its documents as
+  // soon as its results are stored.
+  const current = readGuestSearch()?.continuity;
+  return new Set([...readGuestSearches(), ...(current ? [current] : [])].flatMap(
+    (search) => search.passages.map((passage) => passage.source.document_id)));
+}
+
+/** Call `listener` when this browser's kept guest searches may have changed, in this tab
+ *  or another. Returns the unsubscribe. */
+export function subscribeGuestSearches(listener: () => void): () => void {
+  window.addEventListener("storage", listener);
+  window.addEventListener(GUEST_SEARCHES_CHANGED, listener);
+  return () => {
+    window.removeEventListener("storage", listener);
+    window.removeEventListener(GUEST_SEARCHES_CHANGED, listener);
+  };
 }
 
 function canonicalKeys(keys: readonly unknown[]): string[] {
@@ -157,8 +306,19 @@ function clearGuestSearch() {
   try { sessionStorage.removeItem(GUEST_CONTINUITY_KEY); } catch {}
 }
 
-export function saveGuestSearch(continuity: GuestContinuitySnapshot) {
-  const snapshot: GuestContinuityStorage = {
+/** A search as storage keeps it, under the session that ran it; null when it may not be
+ *  written: no guest session (claimed into an account, or cleared), or another session's
+ *  search (this tab outlived a claim, and a new guest token appeared since). */
+function storedGuestSearch(
+  continuity: GuestContinuitySnapshot,
+): (GuestContinuityStorage & { key: string }) | null {
+  const session = peekGuestSessionTag();
+  if (session === null) return null;
+  if (continuity.session !== undefined && continuity.session !== session) return null;
+  return {
+    session,
+    key: continuityKey(continuity),
+    startedAt: continuity.startedAt ?? continuity.savedAt,
     savedAt: continuity.savedAt,
     query: continuity.request.query,
     passages: [...continuity.passages],
@@ -173,7 +333,38 @@ export function saveGuestSearch(continuity: GuestContinuitySnapshot) {
     ...(continuity.request.scopes
       ? { scopes: continuity.request.scopes as Record<string, ScopeSelection> } : {}),
   };
+}
+
+export function saveGuestSearch(continuity: GuestContinuitySnapshot) {
+  const snapshot = storedGuestSearch(continuity);
+  if (snapshot === null) {
+    // Without a session, keep nothing in this tab either.
+    if (peekGuestSessionTag() === null) clearGuestSearch();
+    return;
+  }
   try { sessionStorage.setItem(GUEST_CONTINUITY_KEY, JSON.stringify(snapshot)); } catch {}
+  // Every save, from the moment its results are shown: a search counted against the
+  // trial stays reopenable however the guest leaves it (a new search, New Search, the
+  // reader), and later saves of it update the same entry.
+  rememberGuestSearch(snapshot);
+}
+
+/** Keep a search under its own key, then drop the oldest past the cap. */
+function rememberGuestSearch(snapshot: GuestContinuityStorage & { key: string }) {
+  const name = `${GUEST_SEARCH_PREFIX}${snapshot.key}`;
+  let added: boolean;
+  try {
+    added = localStorage.getItem(name) === null;
+    localStorage.setItem(name, JSON.stringify(snapshot));
+  } catch {
+    return;
+  }
+  if (!added) return;
+  const kept = readStoredGuestSearches();
+  for (const old of kept.slice(0, Math.max(0, kept.length - GUEST_SEARCHES_KEPT))) {
+    try { localStorage.removeItem(`${GUEST_SEARCH_PREFIX}${continuityKey(old)}`); } catch {}
+  }
+  try { window.dispatchEvent(new Event(GUEST_SEARCHES_CHANGED)); } catch {}
 }
 
 /** The request's filters as the API takes them; `scopes` only when something narrows. */
@@ -292,7 +483,7 @@ interface SearchSummary {
 interface GuestGate {
   readonly searchCount: number;
   readonly requestSignup: (reason: "limit") => void;
-  readonly recordCompletedSearch: () => void;
+  readonly recordCompletedSearch: (trialSearchesUsed?: number) => void;
 }
 
 interface PagePendingHistory {
@@ -390,10 +581,10 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
             searchAnalytics?.trialExhausted();
             current.guestGate?.requestSignup(reason);
           },
-          recordCompletedSearch(resultCount) {
+          recordCompletedSearch(resultCount, trialSearchesUsed) {
             const gate = current.guestGate;
             const completedNumber = (gate?.searchCount ?? 0) + 1;
-            gate?.recordCompletedSearch();
+            gate?.recordCompletedSearch(trialSearchesUsed);
             if (completedNumber === 1 && resultCount > 0) {
               current.onFirstGuestSearchWithPassages();
             }
@@ -401,6 +592,11 @@ function createSearchPageExperience(options: SearchPageExperienceOptions): Searc
         },
         guestContinuity: {
           restore: () => current.restoredGuestSearch?.continuity ?? null,
+          session: () => {
+            getGuestSessionToken();
+            return peekGuestSessionTag();
+          },
+          find: findGuestSearch,
           save: saveGuestSearch,
           clear: clearGuestSearch,
         },
