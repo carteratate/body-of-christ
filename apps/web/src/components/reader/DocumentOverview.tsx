@@ -16,7 +16,7 @@ import { OverviewNotes } from "@/components/common/PassageFacts";
 import { parseOverviewNotes } from "@/lib/card-notes";
 import { canonicalCollectionKey, getCollectionMeta } from "@/lib/collections";
 import { LIFT } from "@/lib/lift";
-import { hasReaderReturnMarker, isReaderReturnKey, movedReaderHref, readerSectionCollection, type ReaderOrigin } from "@/lib/readerNavigation";
+import { hasReaderReturnMarker, isReaderReturnKey, movedReaderHref, parseReaderOrigin, READER_BACK_TARGET, readerSectionCollection } from "@/lib/readerNavigation";
 import { NavPendingBar } from "@/components/common/NavPending";
 import { useReaderBack } from "./useReaderBack";
 import { getGuestSessionToken } from "@/lib/trial";
@@ -25,7 +25,6 @@ import { ContentsTree } from "./ContentsTree";
 import { heldCountLabel, placeHeldTexts, type OverviewEntry } from "@/lib/held-texts";
 import { HeldCell } from "./HeldText";
 
-const ORIGINS = new Set(["search", "saved", "library", "history"]);
 const SECTION_BATCH_SIZE = 30;
 
 const KIND_PLURALS: Record<string, string> = {
@@ -88,7 +87,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
   const guideBack = params.get("guideBack") === "1";
   const preview = params.get("preview") === "1";
   const originParam = params.get("from");
-  const origin = (originParam && ORIGINS.has(originParam) ? originParam : "library") as ReaderOrigin;
+  const origin = parseReaderOrigin(originParam);
   const returnKey = params.get("returnKey");
   const [documentInfo, setDocumentInfo] = useState<DocumentInfo | null>(null);
   const [chapters, setChapters] = useState<TocEntry[]>([]);
@@ -200,7 +199,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
 
   const { goBack, pending: backPending } = useReaderBack({ isGuest, origin, returnKey, preview: params.get("preview") === "1" });
 
-  const backLabel = origin === "saved" ? "Saved Passages" : origin === "history" ? "Search History" : origin === "search" ? "Search" : "Library";
+  const backLabel = READER_BACK_TARGET[origin];
 
   if (loading) {
     return (
