@@ -465,7 +465,7 @@ def test_soteriology_builds_whole():
 def test_mariology_builds_whole():
     doc = _frozen(MARIOLOGY)
     assert doc.id == "7604c0e5-a364-53d4-bfe4-ff73f81e1774"
-    assert len(doc.passages) == 75
+    assert len(doc.passages) == 76
     assert doc.metadata["source_key"] == "theologians/mariologydogmati00pohl/mariology"
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
     # Every section of the outline, in its order, and nothing else.
@@ -475,9 +475,9 @@ def test_mariology_builds_whole():
     for k in chapters:
         group = k.split("/")[1]
         groups[group] = groups.get(group, 0) + 1
-    # Part I with its two chapters (5 sections), Part II with its two (9), and the Appendix
-    # with its three chapters (4). The scan's copy lacks the Introduction (p. 2, a blank leaf).
-    assert groups == {"part-1": 5, "part-2": 9, "appendix": 4}
+    # The Introduction, Part I with its two chapters (5 sections), Part II with its two (9),
+    # and the Appendix with its three chapters (4).
+    assert groups == {"introduction": 1, "part-1": 5, "part-2": 9, "appendix": 4}
     # Its first edition, St. Louis 1914 (copyright 1914): no first_published.
     assert doc.year == 1914 and doc.metadata["genre"] == "treatise"
     assert doc.collection == "medieval" and doc.author == P.POHLE
@@ -489,6 +489,17 @@ def test_mariology_builds_whole():
     first = {}
     for p in doc.passages:
         first.setdefault(p.chapter_key, p)
+    # The scan's p. 2 is a blank leaf; its Introduction is read from another copy of the
+    # same edition (mariologydogmati00pohl_0, leaf n10), its two notes' calls left out.
+    assert first[f"{MARIOLOGY.slug}/introduction"].content == (
+        "Introduction\n\nMariology is that part of Dogmatic Theology which treats of the "
+        "Blessed Virgin Mary, the Mother of our Divine Redeemer.\n\nMariology is closely "
+        "related to both Christology and Soteriology. Mary is truly Deipara because Christ is "
+        "truly Godman. As His mother she is the mother of our Redeemer, and thus intimately "
+        "bound up with the atonement.\n\nThe chief prerogative of the Blessed Virgin is her "
+        "divine motherhood. From it flow all her other prerogatives. Hence Mariology naturally "
+        "falls into two main divisions: (1) The divine motherhood of Mary considered as the "
+        "source of all her prerogatives, and (2) These prerogatives considered in themselves.")
     assert first[f"{MARIOLOGY.slug}/part-1"].content.startswith(
         "Part I\n\nMary's Divine Motherhood as the Source of All Her Prerogatives\n\n"
         "The Blessed Virgin Mary is really and truly the Mother of God.")

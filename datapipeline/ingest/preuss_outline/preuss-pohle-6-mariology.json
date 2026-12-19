@@ -2,6 +2,19 @@
  {
   "kind": "section",
   "level": 1,
+  "key": "introduction",
+  "label": "Introduction",
+  "short": "Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
   "key": "part-1",
   "label": "Part I: Mary's Divine Motherhood as the Source of All Her Prerogatives",
   "short": "Part I",
