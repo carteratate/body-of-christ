@@ -75644,6 +75644,48 @@
   "card_translator": "Translated by a Dominican Father (1883)"
  },
  {
+  "work_id": "medieval/theologians-soteriology00pohluoft-soteriology",
+  "document_id": "e4234764-0a5c-5f4a-a572-6138b0d4886a",
+  "collection": "medieval",
+  "source_key": "theologians/soteriology00pohluoft/soteriology",
+  "title": "Soteriology: A Dogmatic Treatise on the Redemption",
+  "author": "Joseph Pohle, adapted by Arthur Preuss",
+  "frozen_on": "2026-12-19",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1913,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Authorized English version by Arthur Preuss (1914)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Authorized English version by Arthur Preuss (1914)"
+ },
+ {
   "work_id": "medieval/theologians-stbernardssermon01bern-sermons-on-the-canticle",
   "document_id": "c1c4a2d5-e093-51c6-9e04-c1f01f02bc78",
   "collection": "medieval",

@@ -11393,6 +11393,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/soteriology00pohluoft/soteriology00pohluoft_djvu.xml",
+  "sha256": "c30e80f836082825e86a047c317d9f718ce7c34fc66d1b43b03d1549efd341c0",
+  "bytes": 3829269,
+  "url": "https://archive.org/download/soteriology00pohluoft/soteriology00pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-19",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/stbernardssermon01bern/stbernardssermon01bern_djvu.xml",
   "sha256": "1aa4a8544b29e38a1b89427985cf0780f952f6d7debad2bca43bd9f016208e3a",
   "bytes": 12647881,

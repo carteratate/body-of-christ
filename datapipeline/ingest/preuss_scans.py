@@ -122,7 +122,11 @@ CHRISTOLOGY = Volume("preuss-pohle-4-christology", "christology00pohluoft", "chr
                              nihil_obstat="3 Nov. 1915", imprimatur="3 Nov. 1915"),
                      first_published=1913)
 
-VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY)
+SOTERIOLOGY = Volume("preuss-pohle-5-soteriology", "soteriology00pohluoft", "soteriology",
+                     "Soteriology: A Dogmatic Treatise on the Redemption", POHLE, 1914,
+                     "Dogmatic Theology, vol. V", first_published=1913)
+
+VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
@@ -171,10 +175,10 @@ _AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|
 _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
 # Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600",
-# and a council's "Canon 3".
+# a council's "Canon 3", and the book's own divisions ("(Article 1)", "Chapters 8 to 10").
 _BEFORE = frozenset(
     "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent., figure number "
-    "Canon".split())
+    "Canon Article Articles Chapter Chapters".split())
 # A note's number never reaches this; a figure past it is a year, a page or a count.
 _LARGEST_CALL = 299
 

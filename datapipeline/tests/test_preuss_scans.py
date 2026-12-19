@@ -69,12 +69,15 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("et gratiâ 115 apud Deum", "et gratiâ apud Deum"),   # after a Latin circumflex
     ("solâ intelligentiâ86 quae", "solâ intelligentiâ quae"),
     ("ἕνωσις φυσική1 and μία", "ἕνωσις φυσική and μία"),   # after a Greek word
+    ("on the Cross (Article 1) and then", "on the Cross (Article 1) and then"),
+    ("particularly Chapters 8 to 10. As", "particularly Chapters 8 to 10. As"),
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept
 TRINITY = P.TRINITY
 AUTHOR = P.AUTHOR
 CHRISTOLOGY = P.CHRISTOLOGY
+SOTERIOLOGY = P.SOTERIOLOGY
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -397,3 +400,59 @@ def test_christology_builds_whole():
         assert p.chapter_label and p.reference.startswith(CHRISTOLOGY.title), p.anchor
     pinned = json.loads((CALLS / f"{CHRISTOLOGY.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(CHRISTOLOGY) == pinned
+
+
+def test_soteriology_builds_whole():
+    doc = _frozen(SOTERIOLOGY)
+    assert doc.id == "e4234764-0a5c-5f4a-a572-6138b0d4886a"
+    assert len(doc.passages) == 76
+    assert doc.metadata["source_key"] == "theologians/soteriology00pohluoft/soteriology"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(SOTERIOLOGY.work) if e["kind"] == "section"]
+    assert chapters == [f"{SOTERIOLOGY.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Introduction; Part I with its Prefatory Remarks and two chapters (11 sections with
+    # their articles) and Part II with its three chapters (4). No preface in this volume.
+    assert groups == {"introduction": 1, "part-1": 12, "part-2": 5}
+    # Dated by its first publication (copyright 1913); the credit names the edition the
+    # scan prints (St. Louis, 1914), the one transcribed.
+    assert doc.year == 1913 and doc.metadata["genre"] == "treatise"
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{SOTERIOLOGY.slug}/part-1"] == "Part I: The Work of Redemption"
+    # The print closes this title with a stop; the label does not.
+    assert labels[f"{SOTERIOLOGY.slug}/part-1/chapter-2/section-1/article-2"] == \
+        "Part I, Chapter II, Section 1, Article 2: The Dogma of Christ's Vicarious Atonement " \
+        "Proved from Revelation"
+    first = {}
+    for p in doc.passages:
+        first.setdefault(p.chapter_key, p)
+    assert first[f"{SOTERIOLOGY.slug}/part-1"].content.startswith(
+        "Part I\n\nThe Work of Redemption\n\nPrefatory Remarks\n\nThe Redemption could not")
+    # Part I's second chapter's first section is a group: its headings open its first article.
+    opening = first[f"{SOTERIOLOGY.slug}/part-1/chapter-2/section-1/article-1"]
+    assert opening.content.startswith(
+        "Chapter II\n\nThe Redemption of the Human Race Through Christ's Vicarious Atonement"
+        "\n\nSection 1\n\nThe Reality of Christ's Vicarious Atonement\n\nArticle 1\n\n"
+        "Vicarious Atonement Defined\n\n")
+    assert first[f"{SOTERIOLOGY.slug}/introduction"].content.startswith(
+        "Introduction\n\nChristology deals with the Person of our Divine Redeemer")
+    # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Billuart, De Incarnatione" not in text and "Le Sacrifice de" not in text
+    # The book's own divisions keep their figures; the build check's fixes hold.
+    assert "(Article 1) and then" in text and "Chapters 8 to 10" in text
+    assert "de Ratione Salutis Nostrae ex Sermonibus" in text
+    assert '(5) The "chastisement of our peace was upon him;" (6)' in text
+    assert "3. Speculations Regarding the Location of the Limbo.—" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(SOTERIOLOGY.title), p.anchor
+    pinned = json.loads((CALLS / f"{SOTERIOLOGY.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(SOTERIOLOGY) == pinned
