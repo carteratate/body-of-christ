@@ -91,17 +91,23 @@ def kept_paragraphs(data: dict) -> list[_Para]:
 # Pohle numbers his notes by chapter, up to three figures, and Preuss's added notes take a
 # letter ("33a"). A call is set close after a word or its punctuation ("world.33a",
 # "am.”1"), or after a year's or a verse's figure and its stop ("A. D. 675.11"), but not
-# inside a number ("2,500").
-_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’”\")\]])(?!(?<=\d,)\d{3}(?!\d))(?<!\d\.\d)"
+# inside a number ("2,500") or as a ratio's second term ("99:1"). A word with accented
+# Latin letters ("intelligentiâ86") or a Greek word ("ὀνόματι10") takes its call too.
+_WORD_OR_STOP = (r"[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u017e"
+                 r"\u0370-\u03ff\u1f00-\u1fff.,;:!?'’”\")\]]")
+_CALL = re.compile(rf"(?<={_WORD_OR_STOP})(?!(?<=\d,)\d{{3}}(?!\d))(?<!\d\.\d)(?<!\d:)"
                    r"\d{1,3}[a-d]?(?=[\s.,;:!?'’”\")\]—]|$)")
 # ... or, as the OCR read it, set off by a space ("Nyssa 12a repeats"), before a space, a
 # dash or a bracket. A figure in a reference stays (`_keeps`); each volume's test pins every
 # spaced figure this weighs, both those it takes off and those it keeps.
-_SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’”\")\]]) \d{1,3}[a-d]?(?=[ —)]|$)")
+_SPACED_CALL = re.compile(rf"(?<={_WORD_OR_STOP}) \d{{1,3}}[a-d]?(?=[ —)]|$)")
 # Pohle cites Scripture by Roman chapter and figure verse ("Rom. I, 18 sqq.", "1 Cor. II,
 # 7"), and the councils and the schoolmen by their own markers ("prop. 23", "qu. 2").
+# A book's number is followed by the book and a chapter ("1 John II, 3", "1 Cor. XI", "1 John
+# 3"), so a figure before a name is a call ("formed man.” 8 John of Damascus").
 _NUMBERED_BOOK = re.compile(
-    r" (?:Cor|Tim|Thess|Kings|Pet|Mach|John|Ioa|Io|Par|Paral|Esdr|Sam|Chron|Reg)\b")
+    r" (?:Cor|Tim|Thess|Kings|Pet|Mach|John|Ioa|Io|Par|Paral|Esdr|Sam|Chron|Reg)\b\.? "
+    r"(?:[IVXL]+\b|\d)")
 _AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|[-–=×]\s?\d|times\b)")
 _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())

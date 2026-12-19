@@ -50,6 +50,17 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("(A. D. 675.11) and A. D. 380,29 then", "(A. D. 675.) and A. D. 380, then"),
     ("(+ after 394). In", "(+ after 394). In"),
     ("textum 1 Ioa. V, 7", "textum 1 Ioa. V, 7"),
+    ("as 99:1. Again, as 1:3. Then", "as 99:1. Again, as 1:3. Then"),  # ratios
+    ("Gal. IV,4sq.: “ Misit", "Gal. IV,4sq.: “ Misit"),
+    ("ἐπὶ τῷ ὀνόματι10 occur", "ἐπὶ τῷ ὀνόματι occur"),        # a call after Greek
+    ("ὁ παντοκράτωρ67 to whom", "ὁ παντοκράτωρ to whom"),
+    ("ἡ φυσική 1 ἕνωσις", "ἡ φυσική ἕνωσις"),
+    ("ex intelligentiâ86 procedit", "ex intelligentiâ procedit"),  # accented Latin
+    ("de gratiâ 115 Christi", "de gratiâ Christi"),
+    ("formed man.” 8 John of Damascus", "formed man.” John of Damascus"),  # not a book
+    ("we all die.” 1 Tim. II, 14", "we all die.” 1 Tim. II, 14"),
+    ("of Satan.” 2 Cor. XI, 3", "of Satan.” 2 Cor. XI, 3"),
+    ("as in 1 John II, 3 and 1 John 3, 9", "as in 1 John II, 3 and 1 John 3, 9"),
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept
