@@ -26,7 +26,7 @@ describe("AboutPage", () => {
     }
   });
 
-  it("describes TheoCorpus as the landing page does", () => {
+  it("opens with the shared site description the landing page uses", () => {
     render(<AboutPage />);
     expect(screen.getByText(SITE_DESCRIPTION)).toBeTruthy();
   });
