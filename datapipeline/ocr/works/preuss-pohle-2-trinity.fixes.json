@@ -14816,5 +14816,62 @@
   "find": "For wherever\n\nseveral",
   "replace": "For wherever several",
   "why": "The sentence runs on across the page break: one paragraph (checked against the page images by the reviewer)."
+ },
+ {
+  "passage": "0011",
+  "find": "(1. e., Christ)",
+  "replace": "(i. e., Christ)",
+  "why": "pp. 13-14: OCR '1.' for 'i.' in 'i. e.' (review of #659)."
+ },
+ {
+  "passage": "0012",
+  "find": "7. ¢., God with us",
+  "replace": "i. e., God with us",
+  "why": "pp. 14-15: OCR '7. ¢.' for 'i. e.' (review of #659)."
+ },
+ {
+  "passage": "0029",
+  "find": "A. Ὁ. 1633",
+  "replace": "A. D. 1633",
+  "why": "pp. 33-34: OCR Greek 'Ὁ' for the D of 'A. D.' (review of #659)."
+ },
+ {
+  "passage": "0039",
+  "find": "Jer. XXXI,9:",
+  "replace": "Jer. XXXI, 9:",
+  "why": "pp. 44-45: the verse set close after the chapter's comma read as a note call; spaced as Pohle cites (review of #659)."
+ },
+ {
+  "passage": "0059",
+  "find": "John V,19:",
+  "replace": "John V, 19:",
+  "why": "pp. 67-68: the verse set close after the chapter's comma read as a note call; spaced as Pohle cites (review of #659)."
+ },
+ {
+  "passage": "0077",
+  "continues": true,
+  "why": "p. 85: 'in Filio eius est' continues 0076's quotation of 1 John V, 11 mid-sentence across the page turn (review of #659)."
+ },
+ {
+  "passage": "0121",
+  "continues": true,
+  "why": "p. 137: 'from the lips of the early martyrs' continues 0120's sentence across the page turn (review of #659)."
+ },
+ {
+  "passage": "0166",
+  "continues": true,
+  "why": "p. 197: 'defined by the Church' continues 0165's sentence across the page turn (review of #659)."
+ },
+ {
+  "passage": "0233",
+  "find": "hypostatically, 7. e., each",
+  "replace": "hypostatically, i. e., each",
+  "why": "pp. 279-281: OCR '7.' for 'i.' in 'i. e.' (review of #659)."
+ },
+ {
+  "passage": "0238",
+  "find": "another, 7. e., the divine",
+  "replace": "another, i. e., the divine",
+  "why": "pp. 285-287: OCR '7.' for 'i.' in 'i. e.' (review of #659)."
  }
 ]
