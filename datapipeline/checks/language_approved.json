@@ -5430,6 +5430,36 @@
   "sha1": "0a27f63d6038161c6ce362d7bd807f06f1afe242"
  },
  {
+  "document_id": "7604c0e5-a364-53d4-bfe4-ff73f81e1774",
+  "anchor": "mariology/part-1/chapter-2/section-2/from-p18",
+  "collection": "medieval",
+  "title": "Mariology: A Dogmatic Treatise on the Blessed Virgin Mary, Mother of God",
+  "language": "la",
+  "words": 10,
+  "starts": "wit alii ad mensuram gratiam acceperunt",
+  "sha1": "38dba2ffb07f76ccbf8f4500cb94fa19b8026c70"
+ },
+ {
+  "document_id": "7604c0e5-a364-53d4-bfe4-ff73f81e1774",
+  "anchor": "mariology/part-2/chapter-1/section-1/from-p10",
+  "collection": "medieval",
+  "title": "Mariology: A Dogmatic Treatise on the Blessed Virgin Mary, Mother of God",
+  "language": "la",
+  "words": 32,
+  "starts": "follows et ait dominus deus ad",
+  "sha1": "978237e892f9414ed7c64cdb63f26663a1fb678a"
+ },
+ {
+  "document_id": "7604c0e5-a364-53d4-bfe4-ff73f81e1774",
+  "anchor": "mariology/part-2/chapter-1/section-1/from-p20",
+  "collection": "medieval",
+  "title": "Mariology: A Dogmatic Treatise on the Blessed Virgin Mary, Mother of God",
+  "language": "la",
+  "words": 115,
+  "starts": "pius ix says atque haec quidem",
+  "sha1": "dc7036107457bcce94f046d7f9491e559b0d1c6d"
+ },
+ {
   "document_id": "762b9768-b760-5ce2-bf12-434f6782c9e2",
   "anchor": "u48",
   "collection": "medieval",

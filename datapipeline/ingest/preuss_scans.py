@@ -132,7 +132,11 @@ SOTERIOLOGY = Volume("preuss-pohle-5-soteriology", "soteriology00pohluoft", "sot
                              "with some abridgement and added references", copyright=1913,
                              nihil_obstat="25 Sept. 1913", imprimatur="26 Sept. 1913"))
 
-VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY)
+MARIOLOGY = Volume("preuss-pohle-6-mariology", "mariologydogmati00pohl", "mariology",
+                   "Mariology: A Dogmatic Treatise on the Blessed Virgin Mary, Mother of God",
+                   POHLE, 1914, "Dogmatic Theology, vol. VI")
+
+VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
@@ -181,10 +185,11 @@ _AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|
 _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
 # Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600",
-# a council's "Canon 3", and the book's own divisions ("(Article 1)", "Chapters 8 to 10").
+# a council's "Canon 3", the book's own divisions ("(Article 1)", "Chapters 8 to 10"), and a
+# condemned proposition's number ("the proposition (No. 73) of Baius").
 _BEFORE = frozenset(
     "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent., figure number "
-    "Canon Article Articles Chapter Chapters".split())
+    "Canon Article Articles Chapter Chapters No.".split())
 # A note's number never reaches this; a figure past it is a year, a page or a count.
 _LARGEST_CALL = 299
 

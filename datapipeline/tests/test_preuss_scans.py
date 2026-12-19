@@ -71,6 +71,7 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("ἕνωσις φυσική1 and μία", "ἕνωσις φυσική and μία"),   # after a Greek word
     ("on the Cross (Article 1) and then", "on the Cross (Article 1) and then"),
     ("particularly Chapters 8 to 10. As", "particularly Chapters 8 to 10. As"),
+    ("the proposition (No. 73) of Baius", "the proposition (No. 73) of Baius"),
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept
@@ -78,6 +79,7 @@ TRINITY = P.TRINITY
 AUTHOR = P.AUTHOR
 CHRISTOLOGY = P.CHRISTOLOGY
 SOTERIOLOGY = P.SOTERIOLOGY
+MARIOLOGY = P.MARIOLOGY
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -458,3 +460,55 @@ def test_soteriology_builds_whole():
         assert p.chapter_label and p.reference.startswith(SOTERIOLOGY.title), p.anchor
     pinned = json.loads((CALLS / f"{SOTERIOLOGY.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(SOTERIOLOGY) == pinned
+
+
+def test_mariology_builds_whole():
+    doc = _frozen(MARIOLOGY)
+    assert doc.id == "7604c0e5-a364-53d4-bfe4-ff73f81e1774"
+    assert len(doc.passages) == 75
+    assert doc.metadata["source_key"] == "theologians/mariologydogmati00pohl/mariology"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(MARIOLOGY.work) if e["kind"] == "section"]
+    assert chapters == [f"{MARIOLOGY.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # Part I with its two chapters (5 sections), Part II with its two (9), and the Appendix
+    # with its three chapters (4). The scan's copy lacks the Introduction (p. 2, a blank leaf).
+    assert groups == {"part-1": 5, "part-2": 9, "appendix": 4}
+    # Its first edition, St. Louis 1914 (copyright 1914): no first_published.
+    assert doc.year == 1914 and doc.metadata["genre"] == "treatise"
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{MARIOLOGY.slug}/part-1"] == \
+        "Part I: Mary's Divine Motherhood as the Source of All Her Prerogatives"
+    assert labels[f"{MARIOLOGY.slug}/appendix/chapter-3"] == \
+        "Appendix, Chapter III: The Worship of Images"
+    first = {}
+    for p in doc.passages:
+        first.setdefault(p.chapter_key, p)
+    assert first[f"{MARIOLOGY.slug}/part-1"].content.startswith(
+        "Part I\n\nMary's Divine Motherhood as the Source of All Her Prerogatives\n\n"
+        "The Blessed Virgin Mary is really and truly the Mother of God.")
+    # The print's title has no comma after "Saints"; kept as printed.
+    assert first[f"{MARIOLOGY.slug}/appendix"].content.startswith(
+        "Appendix\n\nOn the Worship of the Saints Relics, and Images\n\nThe worship due")
+    # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Incompa-rabili" not in text and "Le Culte des Saints" not in text
+    # A condemned proposition's number stays; the build check's fixes hold, the misprints
+    # corrected under the series rule among them.
+    assert "the proposition (No. 73) of Baius" in text
+    assert "thy father and I have sought" in text
+    assert "αὐτοῦ πτέρναν." in text and "The Magdeburg Centuriators" in text
+    assert "the Seventh Ecumenical Council also" in text and "γ) Bellarmine held" in text
+    assert "(amara, afflicta)" in text and "χαριτόω means I show" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(MARIOLOGY.title), p.anchor
+    pinned = json.loads((CALLS / f"{MARIOLOGY.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(MARIOLOGY) == pinned

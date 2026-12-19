@@ -10999,6 +10999,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/mariologydogmati00pohl/mariologydogmati00pohl_djvu.xml",
+  "sha256": "f8921c16096f10b5803a1a80fe53163f767b102d95fffbff12f52399eea401c2",
+  "bytes": 4314274,
+  "url": "https://archive.org/download/mariologydogmati00pohl/mariologydogmati00pohl_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-19",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pascal-pensees.xml",
   "sha256": "37033b976d68c6efe1524ad2bfaf3da7f6c0f4ef94bd5d4228585390207938ff",
   "bytes": 732500,
