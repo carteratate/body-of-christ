@@ -7789,5 +7789,23 @@
   "passage": "0166",
   "continues": true,
   "why": "p. 211: 'guide of the human race?' continues the question '... in his capacity as teacher and' ending 0165. The sentence runs on across the page break: one paragraph (checked against the page images)."
+ },
+ {
+  "passage": "0108",
+  "find": "docente …in tantum",
+  "replace": "docente … in tantum",
+  "why": "pp. 138-139: the ellipsis spaced on both sides, as the volume sets it (review of #662)."
+ },
+ {
+  "passage": "0137",
+  "find": "as a \" nova haeresis.”",
+  "replace": "as a “nova haeresis.”",
+  "why": "pp. 174-176: OCR straight quotation mark and stray space for the opening “ (review of #662)."
+ },
+ {
+  "passage": "0219",
+  "find": "inductus est talis defectus ”",
+  "replace": "inductus est talis defectus.”",
+  "why": "pp. 274-275: the stop before the closing quotation mark dropped by the OCR (review of #662)."
  }
 ]
