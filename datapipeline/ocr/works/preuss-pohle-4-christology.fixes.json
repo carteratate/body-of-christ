@@ -5970,5 +5970,125 @@
   "find": "Filius lesus Christus",
   "replace": "Filius Iesus Christus",
   "why": "p. 205: OCR 'l' for the capital I of 'Iesus' (build check)."
+ },
+ {
+  "passage": "0046",
+  "find": "3. THE THEOLOGICAL FORMULA OF THE \"THREE SUBSTANCES.\"",
+  "replace": "3. The Theological Formula of the \"Three Substances.\"",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0048",
+  "find": "1. HERETICAL DOCTRINES ON THIS SUBJECT vs. THE TEACHING OF THE CHURCH.",
+  "replace": "1. Heretical Doctrines on This Subject vs. the Teaching of the Church.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0050",
+  "find": "2. THE TEACHING OF REVELATION.",
+  "replace": "2. The Teaching of Revelation.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0053",
+  "find": "3. INCIDENTAL THEOLOGICAL QUESTIONS.",
+  "replace": "3. Incidental Theological Questions.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0056",
+  "find": "1. HERETICAL TEACHINGS AND THE CHURCH.",
+  "replace": "1. Heretical Teachings and the Church.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0057",
+  "find": "2. THE PASSIBILITY OF CHRIST'S HUMAN NATURE DEMONSTRATED FROM DIVINE REVELATION.",
+  "replace": "2. The Passibility of Christ's Human Nature Demonstrated from Divine Revelation.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0063",
+  "find": "3. THE LIMITATIONS OF CHRIST'S PASSIBILITY.",
+  "replace": "3. The Limitations of Christ's Passibility.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0064",
+  "find": "4. A FAMOUS THEOLOGICAL CONTROVERSY.",
+  "replace": "4. A Famous Theological Controversy.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0068",
+  "find": "1. NESTORIANISM AND THE CHURCH.",
+  "replace": "1. Nestorianism and the Church.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0071",
+  "find": "2. THE DOGMA OF THE HYPOSTATIC UNION DEMONSTRATED FROM SACRED SCRIPTURE.",
+  "replace": "2. The Dogma of the Hypostatic Union Demonstrated from Sacred Scripture.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0074",
+  "find": "3. THE PATRISTIC ARGUMENT.",
+  "replace": "3. The Patristic Argument.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0137",
+  "find": "1. DEFINITION OF PERICHORESIS.",
+  "replace": "1. Definition of Perichoresis.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0139",
+  "find": "2. THE POWER OF PERICHORESIS.",
+  "replace": "2. The Power of Perichoresis.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0141",
+  "find": "3. THE IMPORT OF PERICHORESIS.",
+  "replace": "3. The Import of Perichoresis.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0141",
+  "find": "1. DEFINITION OF THE TERM.",
+  "replace": "1. Definition of the Term.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0144",
+  "find": "2. SPECIAL RULES FOR THE PREDICATION OF IDIOMS.",
+  "replace": "2. Special Rules for the Predication of Idioms.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0148",
+  "find": "3. SOME FAMOUS AMPHIBOLOGIES.",
+  "replace": "3. Some Famous Amphibologies.",
+  "why": "run-in head printed in small capitals, written in title case as vol. III and the rest of this volume (review of #683)"
+ },
+ {
+  "passage": "0078",
+  "find": "persons, vis.: the",
+  "replace": "persons, viz.: the",
+  "why": "p. 102: OCR 'vis.' for the print's italic 'viz.' (review of #683)"
+ },
+ {
+  "passage": "0209",
+  "find": "\" Est impossible,\"",
+  "replace": "\" Est impossibile,\"",
+  "why": "p. 262: misprint 'impossible' for the Latin 'impossibile' (St. Thomas); corrected (review of #683)"
+ },
+ {
+  "passage": "0133",
+  "find": "Neury Saint-Sepulchre",
+  "replace": "Neuvy Saint-Sepulchre",
+  "why": "p. 173: misprint 'Neury' for 'Neuvy'; corrected (review of #683)"
  }
 ]
