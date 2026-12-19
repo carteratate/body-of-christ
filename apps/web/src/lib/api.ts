@@ -336,11 +336,14 @@ export async function streamGuestSearch(
   if (!res.ok) {
     if (res.status === 429) {
       const body = await res.json().catch(() => ({})) as { detail?: string };
+      // Only trial_exhausted is final for the session. A network's daily cap
+      // (guest_ip_limit) and a search still running that may be refunded
+      // (trial_pending) pass, so they are rate limits, not the end of the trial.
       if ((body.detail ?? "") === "trial_exhausted") {
         callbacks.onError("trial_exhausted");
         return;
       }
-      callbacks.onRateLimit(null, "per_minute");
+      callbacks.onRateLimit(null, body.detail === "guest_ip_limit" ? "daily" : "per_minute");
       return;
     }
     reportSearchHttpFailure(res.status, callbacks);
@@ -884,6 +887,34 @@ async function fetchSources(token: string): Promise<SourceDocument[]> {
   return data.sources;
 }
 
+let publicLibraryCache: SourceDocument[] | null = null;
+let publicLibraryRequest: Promise<SourceDocument[]> | null = null;
+
+/**
+ * The Library's catalogue for a visitor without an account (`GET /v1/library`, a
+ * narrower contract than /v1/sources). Fetched once a page load, and only by the
+ * guest Library page.
+ */
+export async function getPublicLibrary(): Promise<SourceDocument[]> {
+  if (publicLibraryCache) return publicLibraryCache;
+  if (!publicLibraryRequest) {
+    publicLibraryRequest = (async () => {
+      const res = await fetch(`${API_URL}/v1/library`);
+      if (!res.ok) throw new Error(`API error ${res.status}`);
+      const data = await res.json() as { sources: SourceDocument[] };
+      return data.sources;
+    })();
+  }
+  try {
+    const sources = await publicLibraryRequest;
+    // An empty list is not kept, so the Library's "Try again" asks again.
+    if (sources.length > 0) publicLibraryCache = sources;
+    return sources;
+  } finally {
+    publicLibraryRequest = null;
+  }
+}
+
 // ── V2 Evaluate (Custom Source Scores) ────────────────────────────────────
 
 export class EvaluateRateLimitError extends Error {
@@ -1008,4 +1039,26 @@ export async function streamExplanations(
     if (signal?.aborted) return;
     callbacks.onError("Explanation stream interrupted");
   }
+}
+
+// ── Curated examples (pre-outreach WS5) ───────────────────────────────────
+
+/** A curated example search: a question and the passages chosen for it, read live
+ *  from the corpus by the API (`GET /v1/examples/{slug}`). No scores and no
+ *  explanations: it is not a retrieval result. Public; needs no guest session. */
+export interface CuratedExample {
+  slug: string;
+  question: string;
+  results: ChunkResult[];
+  /** The passage the page opens with, if any. */
+  expanded_chunk_id: string | null;
+}
+
+/** The example, or null when the API has none to show under this slug (404): the page
+ *  then offers the visitor's own search instead. Other failures throw. */
+export async function getCuratedExample(slug: string, signal?: AbortSignal): Promise<CuratedExample | null> {
+  const res = await fetch(`${API_URL}/v1/examples/${encodeURIComponent(slug)}`, { signal });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`API error ${res.status}`);
+  return await res.json() as CuratedExample;
 }

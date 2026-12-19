@@ -43,7 +43,11 @@ routing and React stay outside the runtime.
   `searchExperienceSlot`, so leaving `/search` does not abort a search or its explanations.
   `SearchPage` reattaches on mount and sends `resume-presentation`. New Search resets it
   through `AppShell.newSearch`; sign-out and `AppShell` unmount dispose it. The guest runtime
-  lives and dies with the page.
+  lives and dies with the page. Every guest search whose results were shown is also kept in
+  localStorage (`theocorpus-guest-search:` keys, tagged with a hash of the guest session, 30
+  days, cleared on claim): the guest sidebar's Search History reopens one with
+  `open-guest-search`, which spends no trial search, and the guest Library opens their
+  documents.
 - **`/search?restore=<id>` names what the page holds** (`routeSearchId` in `view.ts`). The
   page rewrites it once a live search is saved and drops it while a new one runs, keeping
   Next's history state (`__NA`) so Next does not sync it: a synced write dispatches a router

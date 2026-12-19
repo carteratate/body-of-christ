@@ -69,7 +69,8 @@ skip the test for PRs that change only that file.
   from `sub` (`app/auth/`).
 - RLS MUST be enabled on all user-owned tables.
 - The Supabase service role key MUST NEVER appear in frontend code.
-- **Guests** have no Supabase user: a guest session token grants a limited search trial, and
+- **Guests** have no Supabase user: a guest session token grants a search trial of three
+  searches (`_GUEST_SEARCH_LIMIT`, also the per-IP daily cap), and
   guest work is claimed into a real account on signup (`POST /v1/guest/claim`). Guest state
   lives in `guest_trials` and `guest_trial_retrievals`; it is never a JWT identity.
 
@@ -121,6 +122,9 @@ hand. The USCCB requires its notice on any use of the US English *Catechism of t
 Church*: keep it wherever that text is shown or copied. Papal documents
 held for permission (only English is Carlen's 1981 translation) are retired, not deleted; see
 `docs/adr/0001-retire-papal-documents-without-public-domain-english.md`.
+The one reader exception for a visitor with no account or trial is the curated example: a
+document `services/api/app/curated_examples.json` names opens while it is `full`
+(`services/api/AGENTS.md`).
 
 **Retired corpus rows** (`retired_at`, tombstones, redirects) must never be shown as search
 results: keep every search path filtering out passages that are not `searchable`, retired, or

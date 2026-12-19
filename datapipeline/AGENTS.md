@@ -29,6 +29,10 @@ the plan's Decision log entry "Publishing: windows, lock PRs and batches" alread
   where `health_patterns.json` opts a collection or document in.
 - After a publish that changes vatican.va passages, rerun `python3 -m checks.source_links --write` so
   `services/api/app/source_link_misses.json` stays current.
+- **After a publish that touches a curated example's documents**, check its passages still
+  match `services/api/app/curated_examples.json` (reference, text hash, not retired,
+  searchable; `services/api/AGENTS.md`). The API drops one that differs, and a changed
+  passage needs Carter's review.
 - The pools here register no jsonb codec, so `json.dumps` on a jsonb parameter is correct
   (the API is the opposite; root §4).
 

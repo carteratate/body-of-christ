@@ -37,6 +37,14 @@ function deepFreeze<T>(value: T): T {
   return Object.isFrozen(value) ? value : Object.freeze(value);
 }
 
+/** A unique id for a guest search, so two tabs never name theirs alike. */
+function randomId(): string {
+  try {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  } catch {}
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+}
+
 function freezeRequest(request: SearchRequest): SearchRequest {
   return Object.freeze({
     query: request.query.trim(),
@@ -124,42 +132,63 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
     canRetry: false,
   });
 
+  // Which guest search the snapshot shows, so each save updates its own entry.
+  let guestSearch: {
+    readonly key: string;
+    readonly startedAt: number;
+    readonly session?: string;
+  } | null = null;
+
+  /** A revealed snapshot of a guest search kept in this browser, or null if unusable. */
+  const guestSnapshot = (
+    continuity: GuestContinuitySnapshot,
+    runId: number,
+  ): ActiveSearchSnapshot | null => {
+    if (!isValidRequest(continuity.request)) return null;
+    const request = freezeRequest(continuity.request);
+    const passages = Object.freeze(continuity.passages.map(freezePassage));
+    const transport = continuity.outcome === null
+      ? {
+          status: "ranked-ready" as const,
+          resultCount: passages.length,
+          completionFailure: null,
+        }
+      : {
+          status: "complete" as const,
+          searchId: continuity.searchId,
+          resultCount: passages.length,
+          outcome: continuity.outcome,
+          collectionOutcomes: freezeOutcomes({ ...continuity.collectionOutcomes }),
+          persisted: true,
+          deliveryOutcome: continuity.deliveryOutcome ?? null,
+        };
+    guestVisibleCollections = Object.freeze([
+      ...(continuity.visibleCollections ?? continuity.request.collections),
+    ]);
+    const startedAt = continuity.startedAt ?? continuity.savedAt;
+    guestSearch = {
+      key: continuity.key ?? `guest-${startedAt}`,
+      startedAt,
+      ...(continuity.session ? { session: continuity.session } : {}),
+    };
+    return {
+      status: "active-search",
+      runId,
+      audience: "guest",
+      request,
+      transport,
+      presentation: { status: "revealed", filtersReady: true },
+      passages,
+      saveWarning: null,
+      canRetry: false,
+    };
+  };
+
   if (ports.audience.kind === "guest" && ports.guestContinuity?.restore) {
     try {
       const continuity = ports.guestContinuity.restore();
-      if (continuity && isValidRequest(continuity.request)) {
-        const request = freezeRequest(continuity.request);
-        guestVisibleCollections = Object.freeze([
-          ...(continuity.visibleCollections ?? continuity.request.collections),
-        ]);
-        const passages = Object.freeze(continuity.passages.map(freezePassage));
-        const transport = continuity.outcome === null
-          ? {
-              status: "ranked-ready" as const,
-              resultCount: passages.length,
-              completionFailure: null,
-            }
-          : {
-              status: "complete" as const,
-              searchId: continuity.searchId,
-              resultCount: passages.length,
-              outcome: continuity.outcome,
-              collectionOutcomes: freezeOutcomes({ ...continuity.collectionOutcomes }),
-              persisted: true,
-              deliveryOutcome: continuity.deliveryOutcome ?? null,
-            };
-        snapshot = deepFreeze({
-          status: "active-search",
-          runId: generation,
-          audience: "guest",
-          request,
-          transport,
-          presentation: { status: "revealed", filtersReady: true },
-          passages,
-          saveWarning: null,
-          canRetry: false,
-        });
-      }
+      const restored = continuity ? guestSnapshot(continuity, generation) : null;
+      if (restored) snapshot = deepFreeze(restored);
     } catch {
       // Invalid or unavailable same-tab continuity starts as a fresh search page.
     }
@@ -254,30 +283,40 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       explanation: ownedRun.bufferedExplanations[passage.chunk_id] ?? passage.explanation,
     })));
 
-  const saveGuestContinuity = (current: ActiveSearchSnapshot) => {
-    if (ports.audience.kind !== "guest" || !ports.guestContinuity
-      || current.presentation.status === "animating") return;
-    bestEffort(() => {
-      const complete = current.transport.status === "complete" ? current.transport : null;
-      const continuity: GuestContinuitySnapshot = Object.freeze({
-        savedAt: ports.time?.now() ?? Date.now(),
-        request: current.request,
-        searchId: complete?.searchId ?? null,
-        passages: current.passages,
-        outcome: complete?.outcome ?? null,
-        collectionOutcomes: complete?.collectionOutcomes ?? EMPTY_OUTCOMES,
-        deliveryOutcome: complete?.deliveryOutcome ?? null,
-        visibleCollections: guestVisibleCollections,
-      });
-      return ports.guestContinuity!.save(continuity);
+  /** The guest search on screen, as browser storage keeps it. */
+  const guestContinuityOf = (current: ActiveSearchSnapshot): GuestContinuitySnapshot => {
+    const complete = current.transport.status === "complete" ? current.transport : null;
+    const savedAt = ports.time?.now() ?? Date.now();
+    return Object.freeze({
+      ...(guestSearch ?? { key: `guest-${savedAt}`, startedAt: savedAt }),
+      savedAt,
+      request: current.request,
+      searchId: complete?.searchId ?? null,
+      passages: current.passages,
+      outcome: complete?.outcome ?? null,
+      collectionOutcomes: complete?.collectionOutcomes ?? EMPTY_OUTCOMES,
+      deliveryOutcome: complete?.deliveryOutcome ?? null,
+      visibleCollections: guestVisibleCollections,
     });
   };
 
-  const recordGuestCompletion = (ownedRun: ActiveRun, resultCount: number) => {
+  const saveGuestContinuity = (current: ActiveSearchSnapshot) => {
+    if (ports.audience.kind !== "guest" || !ports.guestContinuity
+      || current.presentation.status === "animating") return;
+    bestEffort(() => ports.guestContinuity!.save(guestContinuityOf(current)));
+  };
+
+  const recordGuestCompletion = (
+    ownedRun: ActiveRun,
+    resultCount: number,
+    trialSearchesUsed?: number,
+  ) => {
     if (ports.audience.kind !== "guest" || ownedRun.guestCompletionRecorded) return;
     ownedRun.guestCompletionRecorded = true;
     if (ports.guestAccess) {
-      bestEffort(() => ports.guestAccess!.recordCompletedSearch(resultCount));
+      bestEffort(() => (trialSearchesUsed === undefined
+        ? ports.guestAccess!.recordCompletedSearch(resultCount)
+        : ports.guestAccess!.recordCompletedSearch(resultCount, trialSearchesUsed)));
     }
   };
 
@@ -357,7 +396,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
       }
       ownedRun.bufferedPassages.push(freezePassage({ ...passage, explanation: null }));
     },
-    onPassagesReady(resultCount) {
+    onPassagesReady(resultCount, trialSearchesUsed) {
       if (!isCurrent(ownedRun.id)) return;
       const current = activeSnapshot(ownedRun.id);
       if (ports.audience.kind !== "guest") {
@@ -374,7 +413,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
           ? { ...current.presentation, resultsReady: true }
           : current.presentation,
       });
-      recordGuestCompletion(ownedRun, resultCount);
+      recordGuestCompletion(ownedRun, resultCount, trialSearchesUsed);
     },
     onExplanationDelta(passageId, delta) {
       if (!isCurrent(ownedRun.id)) return;
@@ -553,6 +592,22 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
     const ownedRun = nextRun(request, null, pendingEntryId);
     if (ports.audience.kind === "guest" && ports.guestContinuity) {
       guestVisibleCollections = Object.freeze([...request.collections]);
+      let startedAt: number;
+      try {
+        startedAt = ports.time?.now() ?? Date.now();
+      } catch {
+        startedAt = Date.now();
+      }
+      let session: string | null = null;
+      try {
+        session = ports.guestContinuity.session?.() ?? null;
+      } catch {}
+      guestSearch = {
+        key: `guest-${randomId()}`,
+        startedAt,
+        // Saves of this search go only to the guest session that ran it.
+        ...(session ? { session } : {}),
+      };
       bestEffort(() => ports.guestContinuity!.clear());
     }
     if (pendingEntryId && ports.pendingHistory) {
@@ -680,6 +735,29 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
     });
   };
 
+  /**
+   * Show an earlier guest search kept in this browser. Nothing is sent to the API, so
+   * no trial search is spent. Like New Search, it leaves any search in progress.
+   */
+  const openGuestSearch = (key: string) => {
+    if (ports.audience.kind !== "guest" || !ports.guestContinuity?.find) return;
+    // Already on screen: leave it, and any explanations still arriving for it.
+    if (snapshot.status === "active-search" && guestSearch?.key === key) return;
+    let continuity: GuestContinuitySnapshot | null;
+    try {
+      continuity = ports.guestContinuity.find(key);
+    } catch {
+      return;
+    }
+    if (!continuity || !isValidRequest(continuity.request)) return;
+    abortCurrent();
+    generation += 1;
+    const opened = guestSnapshot({ ...continuity, key }, generation);
+    if (!opened) return;
+    emit(opened);
+    saveGuestContinuity(opened);
+  };
+
   const retry = () => {
     if (snapshot.status !== "failure" || !snapshot.canRetry) return;
     if (snapshot.request) startSearch(snapshot.request);
@@ -798,6 +876,7 @@ export function createSearchExperience(ports: SearchExperiencePorts): SearchExpe
         guestVisibleCollections = Object.freeze([...command.collections]);
         if (snapshot.status === "active-search") saveGuestContinuity(snapshot);
         break;
+      case "open-guest-search": openGuestSearch(command.key); break;
       case "cancel": resetToIdle(); break;
       case "reset":
         resetToIdle();

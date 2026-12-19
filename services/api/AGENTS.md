@@ -29,6 +29,15 @@ at the staged collection: see "Reading a staged corpus" in `datapipeline/README.
   documents.
 - An excerpt-only passage's `source_credit` is the rights holder's required line; for the
   Catechism it is the USCCB notice, verbatim.
+- **Curated examples** (`curated_examples.json`, `routes/examples.py`) store no passage text:
+  each passage is a chunk ID and document ID with the `reference` and `content_sha256` Carter
+  approved. `GET /v1/examples/{slug}` drops a passage that is missing, retired, unsearchable,
+  moved or no longer matches its hash, answers 404 below two passages and 503 when visibility
+  cannot be checked. `documents._curated_example_document` lets anyone read a document an
+  example names while it is `full`, following no redirect out of the example's documents.
+  Swapping the example is a data-only change (plus `EXAMPLE_SLUGS` in the web's
+  `lib/analytics.ts` for a new slug; a test keeps them equal). A changed passage needs Carter's
+  review again.
 
 ## Search pipeline
 

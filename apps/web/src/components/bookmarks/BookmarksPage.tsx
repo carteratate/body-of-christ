@@ -9,6 +9,7 @@ import { BookmarkCard } from "./BookmarkCard";
 import { getBookmarks, removeBookmark, type Bookmark } from "@/lib/api";
 import { Toast, useToast } from "@/components/common";
 import { getCollectionMeta } from "@/lib/collections";
+import { trackPassageUnsaved } from "@/lib/analytics";
 
 function normalizeSearchValue(value: string | null | undefined): string {
   return (value ?? "")
@@ -98,6 +99,8 @@ export function BookmarksPage() {
     setBookmarkForChunk(bookmark.chunk_id, null);
     try {
       await removeBookmark(token, bookmark.id);
+      // Counted once the removal is real; a rolled-back one is not.
+      trackPassageUnsaved({ collection: bookmark.chunk?.source.collection ?? "", isGuest: false });
     } catch {
       if (mutationRequestId !== requestRef.current) return;
       setBookmarks((prev) => {
