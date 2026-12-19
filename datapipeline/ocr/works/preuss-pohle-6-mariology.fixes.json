@@ -2267,5 +2267,11 @@
   "find": "Vol. XII.\n\nOlder works worth consulting",
   "replace": "Vol. XII. Older works worth consulting",
   "why": "p. 180: 'Older works worth consulting' is the small-type close of the Readings list; joined to it so the build leaves it out with the list. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "absolute et primaria",
+  "replace": "absolute et primario",
+  "why": "p. 177: OCR 'primaria' for the print's 'primario' (review of #685)."
  }
 ]
