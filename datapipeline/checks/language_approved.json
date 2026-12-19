@@ -9850,6 +9850,2326 @@
   "sha1": "f6724c4d3dc989301fc9d393cfe091aa5cbfc881"
  },
  {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/introduction",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 39,
+  "starts": "saeculo natus perfectus deus perfectus homo",
+  "sha1": "b3f74e7756f4f44c9a1b622c8413be690a7e27a9"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/introduction",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 35,
+  "starts": "athanasian creed est ergo fides recta",
+  "sha1": "c410731152e4e1a195b59b9c9b3a26f778a8c76c"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/introduction",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "deum unus omnino non confusione substantiae",
+  "sha1": "e7d3f8d6adb12a55cf47e03936964e64b4ebb46b"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-1/from-p15",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 33,
+  "starts": "conspectu eius obtulerunt eum et dedit",
+  "sha1": "5f2338c164b6cb59bf43a48ac8588fa17a5ce134"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-1/from-p19",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 11,
+  "starts": "second epistle simon petrus iis qui",
+  "sha1": "58464094a946eb44e0364dbf8660396fa78b5061"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-1/from-p19",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "follows et manifeste magnum est pietatis",
+  "sha1": "5a2f9ce6f277da6554b4f185fbdb3fdd57d545a3"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-1/from-p36",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 63,
+  "starts": "says verum neque de christo erubescimus",
+  "sha1": "33d8f74a1ff8a53e52ef40a1955acdb29dbb6fa1"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-1",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 22,
+  "starts": "eo scil christo fuisse sed solidum",
+  "sha1": "02f5d452a54ef527ad2e07676ada6885b42bcafe"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-1",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 8,
+  "starts": "read therein nec imaginarium corpus aut",
+  "sha1": "2efc5ea56e5b33350f63b6e87f324ad042d84ee6"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-1",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 14,
+  "starts": "utraque natura atque perfectum non adoptivum",
+  "sha1": "821ad85187d0e5c4ec391f66ca8253ecabc9e4b9"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-1",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 19,
+  "starts": "says anathematizat ecclesia etiam manichaeum cum",
+  "sha1": "88ae512a5445a5efc3dfcf1809145f3ee245cac5"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-1",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 29,
+  "starts": "christo veritatem penitus sustulerunt necnon valentinum",
+  "sha1": "b309ba73fb5a6b06329d5a57484bf736dc1d8a78"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 26,
+  "starts": "se quod cruci figeretur quod moreretur",
+  "sha1": "b029f8a771dad0d6424f3b55e79562a17aeb1a13"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 14,
+  "starts": "illo scil christo vera erunt si",
+  "sha1": "d931f4f8e639490f4b954b7cfcdffb11ba73e8b9"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-1/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 38,
+  "starts": "nugatory sequitur says tertullian ut omnia",
+  "sha1": "64fce42df849ebb74f5278ceee7b60840a8a759e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-1/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 25,
+  "starts": "writer quod videbatur et quod erat",
+  "sha1": "a1aa3ddc776a9e97717a932dc8a158b34e0bedc5"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p20",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "it",
+  "words": 21,
+  "starts": "blessed redeemer homo qua caro et",
+  "sha1": "1398dfac2c4fef2ee98c656362e6381e857a634f"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p20",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "famous soteriological axiom quod assumptum non",
+  "sha1": "eee5d8a58d512256e9d2aa6310aa2cc9bacbdc86"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p26",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 36,
+  "starts": "corpore simpliciter sed solum ad tempus",
+  "sha1": "7fe6c355b0e049e1ce7d9a2057a3b997aafa1173"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p26",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 5,
+  "starts": "carne non tamen oportebat divinitatem",
+  "sha1": "ab4a5fec86a58cbdbfcbf2586ecfd135ada2ed56"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p29",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 37,
+  "starts": "christo duas naturas et tres substantias",
+  "sha1": "bada4a76010a46c95d666796f4cd14f5c2d8c91d"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p9",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "fr",
+  "words": 27,
+  "starts": "se verus deus existens fieret verus",
+  "sha1": "0807d8c6cca1e2ee6b4779a030ab82a13d4774b6"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p9",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 13,
+  "starts": "rome anathematizamus eos qui pro hominis",
+  "sha1": "1f2dd19234b044a36030072abebf23456d9e780c"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p9",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 27,
+  "starts": "florence anathematizat ecclesia arium etiam qui",
+  "sha1": "ab782f827ebe9124cdf721ead823a960367a6045"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p9",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "christo humanitatem veram ibidem non fuisse",
+  "sha1": "cfd851d75190a94c39e31117355be0718e1aefe1"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p9",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "quibus deus pater existit una cum",
+  "sha1": "d74b3f05a5c8b35299af2419c98e02f3ce283825"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-2",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 50,
+  "starts": "humanitate deum verum et hominem verum",
+  "sha1": "8f49d4c1015a41e354f712227f86bd2482563130"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-2",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 23,
+  "starts": "novissimis autem diebus eundem propter nos",
+  "sha1": "a714303a0508645ac6ec3477acbedca404d36df8"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-2/from-p15",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 16,
+  "starts": "adam ut non alia plasmatio fieret",
+  "sha1": "1fffccafb0e38ef436054f15f29ffa735a5f00da"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-2/from-p15",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 18,
+  "starts": "ea natum est inquit de spiritu",
+  "sha1": "381a6132ffc855c049ec3cfed64f96eea81e75ac"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-2/from-p15",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 50,
+  "starts": "ea enim erat quod ex ea",
+  "sha1": "9e1f302598a867467804baabc133eb1fad8c5449"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-2/from-p8",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 21,
+  "starts": "iacob autem genuit ioseph virum mariae",
+  "sha1": "04b0b90e160b5c655e9cbd9139b2ecdb981942ab"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-2/from-p8",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 32,
+  "starts": "qui enim sanctificat et qui sanctificantur",
+  "sha1": "68aa1acdd813307618d8d0ff2a4bcd666f8ab587"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 22,
+  "starts": "christo aiunt esse susceptam affectum autem",
+  "sha1": "0fb6c03371119982f3cdf540f6b65b95c460f8e2"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 27,
+  "starts": "follows x n homo iesus christus",
+  "sha1": "147e08dced7abe5f98cb00b0093c939fbd5e82e2"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 16,
+  "starts": "contrary properties impassibilis deus non dedignatus",
+  "sha1": "24b2bec6220b6537d9daa5b720967307c8df0550"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 11,
+  "starts": "human nature unde valde eos errare",
+  "sha1": "3606cfa60b25b278ae0e54be9a0d0bcf2082289e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 33,
+  "starts": "quo quamvis ictus incideret aut vulnus",
+  "sha1": "3bc6e76db9cb3ca257ff53680fcf353f7a37ca76"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 12,
+  "starts": "monte quod attactu suo fugat febres",
+  "sha1": "556b17b0ec9c23330fbb508127cca00bb3de3af6"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "deo percussum persecuti sunt super dolorem",
+  "sha1": "956ec6e84c387ba159b8277f039d012d81632757"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 41,
+  "starts": "se desaevientis excepit caro ilia id",
+  "sha1": "b51de9baa934edf4e81b2b3e4c812b3fa6fe535d"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 21,
+  "starts": "corpus domini irruens passio nec non",
+  "sha1": "dad667067621165f9f85dd2aef2f4bb075a7d6f4"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p6",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "it",
+  "words": 28,
+  "starts": "d defined deus et homo dei",
+  "sha1": "1c5576658995641376b0d2601cca886d5299bf89"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-3/from-p6",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 29,
+  "starts": "heb ii sq nusquam enim angelos",
+  "sha1": "df3db39e4f3571fc77cf521bcb58a69bc4758405"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 6,
+  "starts": "unam personam atque subsistentiam concurrente non",
+  "sha1": "1264063cb579cc233848917baac8238b51530c30"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 18,
+  "starts": "duas personas partitum aut divisum sed",
+  "sha1": "40e2fbb45b6e60a30840f4bf1d8606f6d24f7746"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p13",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "forma dei esset non rapinam arbitratus",
+  "sha1": "da6e4a4c9b24d7c0e9215aacc57837b1396a1c52"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 33,
+  "starts": "eum qui natus est descendit et",
+  "sha1": "05285443b855a58ef9d0592c920bd01ce6eb9ac3"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 9,
+  "starts": "christ non enim alter ex patre",
+  "sha1": "219fa89e0673d5ee008c055776ff8c39a3a3ca77"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 22,
+  "starts": "true god verbum caro erit filius",
+  "sha1": "5915c2ea68c99d20759d3c2867e3c90b38288a1f"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 8,
+  "starts": "eucharistia calicem suum sanguinem panem suum",
+  "sha1": "7d609064c74b221897093305ddbe948784841482"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 18,
+  "starts": "man si enim alter quidem passus",
+  "sha1": "85700c3215705df2cf81b0f7740c24c73e3d80db"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "it",
+  "words": 9,
+  "starts": "divine attributes verbum dei suo sanguine",
+  "sha1": "a644fa0c687a87063915ad819169a78ada26ffa6"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 6,
+  "starts": "e naturam non confusum sed coniunctum",
+  "sha1": "b6e1e61478eb70e8fc32ce26ca93e70fd3871c35"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 23,
+  "starts": "says sed idem aliter ex patre",
+  "sha1": "f53e5e163166dfdf4d5201efe898c5f290521098"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p25",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 13,
+  "starts": "e subsistentiam ut unus sit utrumque",
+  "sha1": "351cf6276f0ad07e5ff8e2475def68ef82ada3b5"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p25",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "ὑπόστασις thus st athanasius unum esse",
+  "sha1": "d35d5ccd713ccced3edcc9cc39fc1f0e0d0f2fad"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p32",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 25,
+  "starts": "trinitate res habet illic enim alius",
+  "sha1": "2bed37f40d08ed26d07fe1dc9e433044c39c671a"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p32",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 36,
+  "starts": "follows aliud quidem et aliud sunt",
+  "sha1": "456296558fc44d4eae8f84e239663f46239641e6"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p36",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 24,
+  "starts": "se si filium et spiritum s",
+  "sha1": "3157be30b28da9408235904be0f11604307f35b1"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p36",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 24,
+  "starts": "st cyril sicut suum cuique nostrum",
+  "sha1": "84f7f5fb42cc0bfe27731ede7e686acde9e203e6"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p36",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 110,
+  "starts": "follows errant docentes alium esse qui",
+  "sha1": "f4a48c20338094c7b0f95d758d415bc3b5aeff51"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p43",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "it",
+  "words": 12,
+  "starts": "d defines si quis unam naturam",
+  "sha1": "35505053f7a38b2772fb323950423bc4506278c2"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p43",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 28,
+  "starts": "duos unam credimus esse filii naturam",
+  "sha1": "5a4174859c887a3376d92b9717ebb35a1c0f24dd"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p43",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 28,
+  "starts": "epistola ad acac melit ea ex",
+  "sha1": "cd493025c6e8daddce4eb406db9935015a82d6bc"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p43",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 37,
+  "starts": "voces accipit sicut patres docuerunt quod",
+  "sha1": "e39c51caf2314a4da538c5ce8056e14101867f88"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p45",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 42,
+  "starts": "follows si quis non tantummodo contemplatione",
+  "sha1": "079b5027d8c476f4173369a290df40de275da348"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p45",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "classical one unio naturarum hypostatica seu",
+  "sha1": "9a7b352d5540e1415275eeb321f27ff67da21b0e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p45",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 24,
+  "starts": "e humanati inconfuse inseparabiliter incommutabiliter esse",
+  "sha1": "d0dbacb0d1834d81991688938728959036b85252"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p7",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 26,
+  "starts": "canon reads si quis non confitetur",
+  "sha1": "107118a172ca43c20e3cc1fc006b301549e1b575"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p7",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 26,
+  "starts": "hypostatic si quis non confitetur carni",
+  "sha1": "48fbad72aa28b32a4cbdbb2379f8b52d194c4c86"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 18,
+  "starts": "says non potest humanâ vel angelicâ",
+  "sha1": "be212025eec87fe05d67bbf129d631fd78e98b67"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "unam convenisse personam nisi fides credat",
+  "sha1": "c798c4e5acab95b47c5c7fea69ed132387aa3de6"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 45,
+  "starts": "ever nihil illi contulit aut detraxit",
+  "sha1": "1109aef8a7137d07569e7a239a2c55d9c278819e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 7,
+  "starts": "e christo quamvis sint plura bona",
+  "sha1": "420a770fbd5013df143ec5d6b91545c942f80a0d"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "melius et ab eo formaretur ineffabiliter",
+  "sha1": "a1b17584e454709ac74e103ea5d60322f20ff5cd"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 51,
+  "starts": "e verbo quia est ibi bonum",
+  "sha1": "b46354066adf31d2cbd168bc5f555287b4083fca"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 12,
+  "starts": "st augustine non immutavit homo deum",
+  "sha1": "d74b418d90808cf4350880edb431db829a5fe875"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p22",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 52,
+  "starts": "st john damascene aptly observes hypostasis",
+  "sha1": "154329a2261b915fb868c815df4b609e2aff7bdf"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p27",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 9,
+  "starts": "christological axiom quod assumptum non est",
+  "sha1": "c17602efceccc3f7f0942d6ad961742d5ada59a1"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p27",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 45,
+  "starts": "e natura aliudne hypostasis orthodoxus aliud",
+  "sha1": "e4810e2da1f2f95416418b63593de97ca2fd0da6"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p32",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 32,
+  "starts": "theodore abucara clearly teaches non satis",
+  "sha1": "1466c9ce2a46e8fe3b2cbd9cefc420af84758566"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p32",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 5,
+  "starts": "continuis dat etiam utrique esse",
+  "sha1": "50483bc384791dfdf6993e64530987397a5ebbf7"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p32",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 8,
+  "starts": "e hypostaseos propriae non tamen aufert",
+  "sha1": "6f930f1ff43f856084c8d26003af8fe631047417"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p32",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 9,
+  "starts": "e humana natura idcirco non est",
+  "sha1": "a0b881d8861b2cd4599add4bce4e01914abf5d13"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p32",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 9,
+  "starts": "christo eo ipso est nobilior says",
+  "sha1": "ab0f14923c58287706e26f45d9f450cf39d0f1e8"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p32",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 26,
+  "starts": "pope innocent iii consumptio ibi non",
+  "sha1": "c5a5e074481d7df9db3196ac5d2e78442188a501"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p38",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 29,
+  "starts": "defined incarnationem quoque huius filii dei",
+  "sha1": "172979d48c4ad423323e06b3f1edb8796376ad66"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p38",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "thus non deus verbum per divinam",
+  "sha1": "5a8594d363c50fde427f7e489bcf04004260e1c3"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p38",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 12,
+  "starts": "id quod est proprium filii non",
+  "sha1": "e1a8b5855a2e23afe880a82e8cfca26af269d272"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p41",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 58,
+  "starts": "st thomas potentia divinae personae est",
+  "sha1": "6f42fff91d64f7dc21d0c908f9731b348b518779"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p41",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 38,
+  "starts": "follows filiatio temporalis qua christus dicitur",
+  "sha1": "903cf9dfb238f15fbebb328e1b55fa5160e3e5d1"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p51",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 63,
+  "starts": "follows si verbum terminaret naturam humanam",
+  "sha1": "0a24c39461edacbec9d1ca36d7c07902b39a8ac8"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p51",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 5,
+  "starts": "follows esse quidem est unum",
+  "sha1": "2529fba17e05e94d3f0dde4ba00b5659f2b7fa2b"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p51",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 33,
+  "starts": "damascus says neque enim deus verbum",
+  "sha1": "2558afcc286dcad7931eae1a5cd9afa1918bbc18"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p51",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 30,
+  "starts": "divinis sicut omnia absoluta sed tribus",
+  "sha1": "349d3fc90259b9ad5889eca9364ec21546738b04"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p51",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 11,
+  "starts": "e existere quod pater et spiritus",
+  "sha1": "c27ba8ed0ae255ea4cb7d00ed02d1fcafaee894a"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p53",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 28,
+  "starts": "e corpus et anima humana natura",
+  "sha1": "02101ffd5c308c6dcbbe0531ec868fa540eaa007"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p53",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 11,
+  "starts": "se seorsum obtinuit caro existentiam una",
+  "sha1": "46f85a3b42258cdb94f48c12da4f866298d99840"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p53",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 93,
+  "starts": "sicut christus est unum simpliciter propter",
+  "sha1": "64ee3972baedc3c7e64d7b3c1e339d02c1485d7e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p53",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 21,
+  "starts": "illo itaque verbo et non per",
+  "sha1": "8518a3d3c4ca4fa90c76e928da26206e84d5023d"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p53",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 6,
+  "starts": "omni natura invenimus personalem vero non",
+  "sha1": "85a75b87134af10266e5594c314031f5b787db30"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p53",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 22,
+  "starts": "says eas vero hypostases quae existentiam",
+  "sha1": "96a56782fd79aca0937b4007e8984036011db79e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-2/from-p57",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 11,
+  "starts": "theological axiom christus est unum ex",
+  "sha1": "6abf62792dd7d5f2fb001f8e1867d8ee15ee33a8"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 5,
+  "starts": "warning si tamen recedat auditor",
+  "sha1": "2ba21bc6ac3dba13e34769a14367191ec663d5fb"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 15,
+  "starts": "consuetudine corporum qua solent duo liquores",
+  "sha1": "51796651a9119ef8e8ab533df0a504971fe1fc4d"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 7,
+  "starts": "hac persona mixtura est dei et",
+  "sha1": "89cbc4923e3c20dbcd638d51ad51f62b2de6c6a3"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 8,
+  "starts": "unitate personae anima unitur corpori ut",
+  "sha1": "cc7544cfb08747c83ebddf03819d83c7c80caeff"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 8,
+  "starts": "unitate personae deus unitur homini ut",
+  "sha1": "fd69f3d74a3ff8db3c4fc72d02ddb275faad2e60"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-1/from-p8",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 12,
+  "starts": "idipsum naturis naturae utriusque res eadem",
+  "sha1": "05b382c2037da9a5d51664919c6ee8b06eb47be0"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-1/from-p8",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 21,
+  "starts": "se ad salutem ecclesiae constitutus et",
+  "sha1": "15e419221dc3cd46a94e35fe4a3e8a08ca30bb43"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-1/from-p8",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 15,
+  "starts": "utroque ne forte deus esse homo",
+  "sha1": "233d13a0efd33837f168983abe419c1fe2ed8a97"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-1/from-p8",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "follows perfectam habet duplicem naturam ne",
+  "sha1": "504637f50099900afa444d316fdfca87226b296e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-1/from-p8",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 9,
+  "starts": "una sola natura deus super terram",
+  "sha1": "f148a6a4bb19e9939a3d096ea3ed394dd06e62bb"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p13",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 12,
+  "starts": "numerus voluntatum non sequitur numerum personarum",
+  "sha1": "011ff14379324ec5550db4b46f89143a4c6abc02"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p13",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 35,
+  "starts": "sixth general council defined duas naturales",
+  "sha1": "0744d9c7b2232c71d0fc1408a1bd220a41400068"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p13",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 21,
+  "starts": "e divinam et humanam confitemur sicut",
+  "sha1": "32cc9156ee01a5254326da2d508fc0ca1ca6b0a1"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p13",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 45,
+  "starts": "s trinitate dicuntur necesse est ut",
+  "sha1": "e1f8fb6f0ab88189087ef39da5d8fcb5864e4e42"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 20,
+  "starts": "damascus says non divisas operationes dicimus",
+  "sha1": "d805a0a594096f650a128b2847a265de7e8a057e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p23",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 23,
+  "starts": "coelo ubique consuetas operationes implevit licet",
+  "sha1": "ad2ec16261e7ebe93c4155505ee6f3f0bee8dd7b"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p23",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 37,
+  "starts": "haberet humanitatem dum per humanitatem non",
+  "sha1": "efde637bc35a1fb0331f3149d3d3430dbc297a2e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p7",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "thou wilt luke xxii non mea",
+  "sha1": "338fd69c0b4a2b2f66ecb282015d04324d98731e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p7",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 37,
+  "starts": "monothelitism sicut enim deus non mutatur",
+  "sha1": "55a65344f432e1707df750a5c663f4e29f14a469"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p7",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 11,
+  "starts": "john v non quaero voluntatem meam",
+  "sha1": "650b53992f42a17d191afae42572582647f3414b"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-2/article-2/from-p7",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 14,
+  "starts": "texts among others matth xxvi pater",
+  "sha1": "6efd07402f3e3fe4d189689657e1740ed178ba83"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-3",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 42,
+  "starts": "incarnatione verbi non fuit deitas copulata",
+  "sha1": "1687db1c4b0991d95f0e405cf6eec530b4456217"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-3",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 21,
+  "starts": "following terms natura quippe nostra non",
+  "sha1": "af34edc669fcd5d2ce04d8e59d3f633957189280"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 12,
+  "starts": "se una christi persona univit ut",
+  "sha1": "009dd578d5e88c5ac2b08c12266347220e486dcd"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-3/from-p15",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 13,
+  "starts": "passione effusus qui maxime fuit salubris",
+  "sha1": "4fa2f1acdf7f7af8fd2ab71a23be08db3b6f9983"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-3/from-p15",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 5,
+  "starts": "says manifestum est quod sanguis",
+  "sha1": "fb1b9183521029637df319ad357f4c2ebb98f5f8"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-3/from-p16",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 38,
+  "starts": "tridentine council ipsum autem corpus sub",
+  "sha1": "03069e6741842e996f55a3223e4780cb1020f951"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-3/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 19,
+  "starts": "quibusdam ecclesiis pro reliquiis conservatur non",
+  "sha1": "5f8bceb83c7099ded0a159dbc20546bea115761a"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-3/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 5,
+  "starts": "class sanguis autem ille qui",
+  "sha1": "cce19a958e3aee7488d0d89cc82387353845217a"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-3/from-p22",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 12,
+  "starts": "christ's eternal priesthood cfr heb vii",
+  "sha1": "95180993da27a75c5b5e5228707bc1c67f9089e3"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-3/from-p22",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 6,
+  "starts": "et regni eius non erit finis",
+  "sha1": "9b308fa0d2820f0329abe035fb62fc7e6ca9a7e0"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 9,
+  "starts": "carnem et tamen verissime verbum caro",
+  "sha1": "99fc7de578341397d56d26f8c8d7dd0f5772ae93"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 39,
+  "starts": "follows deus qui capax est non",
+  "sha1": "d59573a96bafc7dc4ded67f80cd62542e54832a5"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 40,
+  "starts": "ephesus carnem domini vivificatricem esse et",
+  "sha1": "d6c13fa0b36b2a7a0f9be05190fef65bb79955f2"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-1/from-p11",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 11,
+  "starts": "instrumentum coniunctum produces truly theandric effects",
+  "sha1": "d8a687a1efc3ed4335d5c63543b10282a9870de7"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-1/from-p13",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "humilitate maiestas nec infert unitas confusionem",
+  "sha1": "f28995403bfac5af6efd62e84a6f66c8d6af767e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 38,
+  "starts": "ephesus una persona composita christus totus",
+  "sha1": "c0cbb036e0704ff54da98e50b39e8b33271b223d"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 6,
+  "starts": "c christus secundum humanitatem est omnipraesens",
+  "sha1": "2d06d551a73535f4e9dda05c2ff9b28739b140a2"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 12,
+  "starts": "christus est servus dei δοῦλος θεοῦ",
+  "sha1": "72385215450293e406447d9b633aeb8fbac0686d"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 22,
+  "starts": "ephesus decreed si quis audeat dicere",
+  "sha1": "96e87a8704f0c005c1c6da9fd42dc12a60237451"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 7,
+  "starts": "qui habet deitatem nata est ex",
+  "sha1": "abc888081f51887afdd37dccb89dde9ce0f773c7"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p22",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 29,
+  "starts": "d adoptivum eum filium quasi purum",
+  "sha1": "0ef3d283358d8f7961ba68ec37a49e8881eb0e3a"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p22",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 13,
+  "starts": "umbra prophetiae dictus est servus propter",
+  "sha1": "24637fe1017216c66d394144601babbd4221738f"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p24",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 14,
+  "starts": "d defines si quis christum deum",
+  "sha1": "318ebe4c3a98b010a03bb61873c2757c049f8b55"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p24",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "ubiquist hypothesis unus idemque homo says",
+  "sha1": "84ad2a6f1585d4612d9a2c05cf7a8e97fcfc5a32"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p24",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 32,
+  "starts": "praefata chalcedonensi synodo decantato sanctus deus",
+  "sha1": "955e79af51715a42b43f192a35f1f6d0e96a09e0"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p24",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 16,
+  "starts": "says per quam definitionem concilii chalcedonensis",
+  "sha1": "df4a044e47400980786fda098a381dfc56348522"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-2/from-p6",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 72,
+  "starts": "utraque natura divina scil et humana",
+  "sha1": "2630c2acfd973d541049bdba7fa82caad7cc2979"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 30,
+  "starts": "dei filium non cadit nomen adoptionis",
+  "sha1": "5b5279bb810c827593beb050fa6e3df2ba34c032"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 7,
+  "starts": "frankfort says adoptivus dici non potest",
+  "sha1": "9a6addc5a9c839a673afd7ba6f654b34d3eaf642"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 5,
+  "starts": "qui alienus est ab eo",
+  "sha1": "9cf5641b331239999555cad9d5fbf6fcee02fbd9"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-3/from-p12",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 29,
+  "starts": "st hilary says multi nos filii",
+  "sha1": "bb6912802c2fc488f89a29dcbb3030094064f024"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-3/from-p15",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 59,
+  "starts": "divine inheritance st thomas says christus",
+  "sha1": "f1827aba26ac15bf9f06e28eff00fbd02d5f378e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-1/article-3/from-p17",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 53,
+  "starts": "says proinde non solum iesum christum",
+  "sha1": "49ba66ce76f8df2edcbe3bb76ad68f495aa4b0b1"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 18,
+  "starts": "concupiscence fomes peccati si quis defendit",
+  "sha1": "a836057402d06ff60622ec8b9e6af7a182172cc2"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p10",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 23,
+  "starts": "ephesus et pro se obtulisse semetipsum",
+  "sha1": "27e4553b96aeeeea266a3cdd8c3d49f96f82b294"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p19",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 8,
+  "starts": "salvatore intelligitur non est contrarium deo",
+  "sha1": "4399b1352132898c9de0cf2492d237c51ad398c0"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p19",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 44,
+  "starts": "sixth ecumenical council defined sicut enim",
+  "sha1": "a78e88f2cbe64c99c289b4a7189bbeaf5b32e638"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p22",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 70,
+  "starts": "follows simpliciter loquendo christus nunquam potuit",
+  "sha1": "01a9fc94c7cefc8af0029e171ff07a6bec8c3f99"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p22",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "meipso et potestatem habeo ponendi eam",
+  "sha1": "066c5cf8449e853eaff305555c3856b88095723c"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p22",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 11,
+  "starts": "human nature cfr john x sed",
+  "sha1": "e19679ec916e8c52bf8db223ada4d96a0535daf7"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p30",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 30,
+  "starts": "de lugo videtur non tribuendum christo",
+  "sha1": "3a60ab7ba7c6e034040a4596b76ee43ff8212ce7"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p31",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "christo autem fuit liberum arbitrium determinatum",
+  "sha1": "472aec4c842ad1510c0f7aa56eaa042489bf9759"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p31",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 64,
+  "starts": "process thus determinatio potentiae ad unum",
+  "sha1": "a90aee58e84e6fb156ec807d0bbb550569207217"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p32",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 18,
+  "starts": "putas quia non possum rogare patrem",
+  "sha1": "a29dcfb74d9f1c5175998e7fd31d273937f54c83"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p32",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 29,
+  "starts": "words non potest maior libertas excogitari",
+  "sha1": "b7eddcfbefa7cfb28e7906c55813be50662d2ccc"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p40",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "fr",
+  "words": 5,
+  "starts": "se hoc est hominem se",
+  "sha1": "47a4f1440bc6737058bb2a90bd7c50fb7901b5d4"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p40",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 25,
+  "starts": "quite common thus st ambrose writes",
+  "sha1": "96779c7b5ae6ed28ea1de281816ef010bd28e5b3"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p40",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 14,
+  "starts": "filius dicitur christus propter divinitatem haec",
+  "sha1": "c5426b79657567b536b0f4450fa483001ed3abb2"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p40",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 20,
+  "starts": "aliis christis sed totius ungentis praesentiâ",
+  "sha1": "c789aee7af1c3720a657067855e82f08ea500413"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p40",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 30,
+  "starts": "quo scil verbo et ipse filius",
+  "sha1": "ed9bae628d9ed3fd14b1e18f040054e6c3d0e897"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p55",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 46,
+  "starts": "christo gratiam habitualem propter tria primo",
+  "sha1": "169947db26179588e0362f554d9aeb86dc37f84d"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p55",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "unitate consequens est ut anima christi",
+  "sha1": "6e7eb96ea1be4f77c760e55acee2625325f937c1"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p55",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 14,
+  "starts": "alios redundantem secundum illud io de",
+  "sha1": "8dd5a164f466a82d7616f984e701a7de3b357988"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p55",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 11,
+  "starts": "christo non est dispositio ad unionem",
+  "sha1": "9979a6d51d674ed67dc2dae4cfef9e631af6a018"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p59",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 5,
+  "starts": "eo fides esse non potuit",
+  "sha1": "06f673428820f13c11058e4098f7f886e3a9848e"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p59",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 23,
+  "starts": "primo instanti suae conceptionis plene vidit",
+  "sha1": "89bce97d308bada75f63e2cbd4cd157ca2b90bd4"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p66",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 18,
+  "starts": "sq et omnia subiecit sub pedibus",
+  "sha1": "02cd949bcfef57f3f15f52be04f164d7814642f5"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p66",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 14,
+  "starts": "et ipse est caput corporis ecclesiae",
+  "sha1": "0e2a4b2234769604da3596b1b6b95a12370f6a54"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p70",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 36,
+  "starts": "says non videtur posse negari sine",
+  "sha1": "ddd844fd7e9ba2cf13403aa237fd4fd8dd4ce29b"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-1/from-p71",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "suarez pertinently observes hoc non pertinet",
+  "sha1": "8171fa90978bd06e5b87449e5a879deeeceb586b"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p10",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 38,
+  "starts": "says qui de christo aliter existimaret",
+  "sha1": "3a6d03d6e7bf7dbc3a3d60d85fe0f161a7520c06"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p10",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "coelum nisi qui descendit de coelo",
+  "sha1": "712f7815bd5e201328e20546b935aff684a9721a"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p13",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 22,
+  "starts": "quia lex per moysen data est",
+  "sha1": "a1deacfbab676f89f5dc17fc684928dc8efe0774"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p13",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 15,
+  "starts": "sua essentia nec damnum sui recipiens",
+  "sha1": "acb69852b7f215fae567e805e8925c7a820b6a72"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p13",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 30,
+  "starts": "john viii et non cognovistis eum",
+  "sha1": "e7f984e798452a4caf7e4c64b6d557bbfebb0fd2"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 34,
+  "starts": "beatific vision caveamus ne quum anima",
+  "sha1": "330b01c4e343cc8b946ac865bf8a9f897fcbaba4"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 19,
+  "starts": "sanitate fidei alienum ut dicamus animam",
+  "sha1": "7a4399f1a8fa98c1281eab72d0d6bace571d55cd"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 25,
+  "starts": "hoc potius dicendum est quia novit",
+  "sha1": "eee85bec8e59523ff6a79a50428b735526ba55dd"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p18",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 27,
+  "starts": "possumus plane dicere animam christi habere",
+  "sha1": "f65bcf67c8b0dded06a3b1f1bb295b381d65cf7b"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p25",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 35,
+  "starts": "dei visione consistit et ad eam",
+  "sha1": "04f3a3ade3e55c80492c94db22c61bc06f4f0c63"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p25",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 14,
+  "starts": "gloriam adduxerat auctorem salutis eorum per",
+  "sha1": "41af1038729c745a24cddc24483ca4470b84ed1a"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p30",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 13,
+  "starts": "angelic doctor quod aliqua creatura comprehendat",
+  "sha1": "922bc3b088b2a886050bbad59cb561298faa5691"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p30",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 15,
+  "starts": "finito et ideo dicendum est quod",
+  "sha1": "b170af63de56f283801246793f1782791932acaf"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p35",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 10,
+  "starts": "verbo et scientia infusa sive indita",
+  "sha1": "83218e582aa6410788c38ba9f4b3df2ee515e010"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p35",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 14,
+  "starts": "angelis secundum eundem augustinum ponitur duplex",
+  "sha1": "9258a7f5eb50b9c8e9911e0c9c830d1af62956d8"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p35",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 11,
+  "starts": "christo secundum eius animam scientia beata",
+  "sha1": "dbb9f7f20df1539f1adb077999f96e8ad0d1bb37"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p35",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 14,
+  "starts": "propria natura per species sibi inditas",
+  "sha1": "f170ac398c6b3487e506c8f60f8fd49f9425085d"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p38",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 16,
+  "starts": "john iii quem enim misit deus",
+  "sha1": "1f6cbe80bbc14df97ddc6dca19110af17aa76641"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p38",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 23,
+  "starts": "follows ipse enim est qui dat",
+  "sha1": "6fcaa095ac426f8ddce9c66a3e3053f20db83037"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p38",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 31,
+  "starts": "forma enim dei manens spiritum dat",
+  "sha1": "cae9bedc3a54f73f8d781ceccb14af3190f34454"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p38",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 33,
+  "starts": "follows sub quibus comprehenduntur omnia cognoscibilia",
+  "sha1": "cd4fddbe19e81dbdac65ac2a253ed86249d1ecc3"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p44",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 20,
+  "starts": "diversis linguis spiritus non fuerit diversus",
+  "sha1": "1e1723cad3467a427e5aeb372ee34b06bba0b0cd"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p44",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 25,
+  "starts": "says fuit valde quod admiraremur quod",
+  "sha1": "4a4d065fcc14474512f1faf99631f7020a0e2aa5"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p44",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 43,
+  "starts": "unam inaccessibilis et substantialis sapientiae hypostasim",
+  "sha1": "f2336ebcab8b95a4048b62edfaced22bb5782172"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p54",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 18,
+  "starts": "human intellect cfr heb v et",
+  "sha1": "43415dfa5ba752d261e2b4d04081a596d155df67"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "humana natura deus plantavit non solum",
+  "sha1": "27339229e0c12968081c87b403da73d0ed9aebeb"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 7,
+  "starts": "intellectu possibili eius receptae quod est",
+  "sha1": "2aec2d1415aaa5a0223b7e18c824009d56355471"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 5,
+  "starts": "follows nihil eorum quae deus",
+  "sha1": "355c838d76d25a4731f3929e42afc6c06a527145"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 7,
+  "starts": "abstraction sic igitur necesse est dicere",
+  "sha1": "3d8d08df5b3bdc4db209ce4cafdfad1a8e7f21f4"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 25,
+  "starts": "principio eam perfectam habuit sed scientia",
+  "sha1": "55945dbe2a235164311276184bbd60c756c6c89f"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 15,
+  "starts": "perfecta aetate quod patet ex hoc",
+  "sha1": "57a122dcebe8a7f4ff06aa837720e42cb7acaf43"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 65,
+  "starts": "answers doceat te ordo verborum profectus",
+  "sha1": "5a5228ca9d2de98b662ee2a7342fe5e99c8fd9af"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 13,
+  "starts": "anima christi fuit non solum intellectus",
+  "sha1": "773e1c82ca231955e1e9104e7799a2e7cf2f18f9"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 8,
+  "starts": "ipso scientiam acquisitam quam quidem experimentalem",
+  "sha1": "89cef77b6e344da16ea7363830a9fa217a269832"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 6,
+  "starts": "dei verbo manifestum est autem quod",
+  "sha1": "91971db67c3e399e922095c66fee928eb62d609a"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-2/from-p56",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 25,
+  "starts": "anima christi aliquid fuit frustra frustra",
+  "sha1": "e4603422e73482186a29864fb7eb79ed9e911c2b"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p24",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 40,
+  "starts": "hac ipsa carne hic ambulavit et",
+  "sha1": "28ac04469fc0618321f8740e65c037141b404dda"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p24",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 17,
+  "starts": "psalm xcviii st ambrose remarks per",
+  "sha1": "8137ea52bb11aeece885325111838c922db32500"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p24",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 13,
+  "starts": "domino iesu adorarunt neque enim divisus",
+  "sha1": "cf9e16d0ac798e7c8792d47017ebccf67fd3f4ae"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p24",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 35,
+  "starts": "ad christum quia ipsum quaero hic",
+  "sha1": "e6e0af65822165ee35fb8fd26e1a530c4068acf1"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p31",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 73,
+  "starts": "says dupliciter potest intelligi uno modo",
+  "sha1": "235b2140137511ae45439144a3e24f08e290b06f"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p31",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 34,
+  "starts": "passage confitemur d n iesum christum",
+  "sha1": "f986b5ecf35077b3968c914b79a58338d114fde9"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p41",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 16,
+  "starts": "phrase hoc cultu symbolice renovari memoriam",
+  "sha1": "01a12becb4ed6e4e1f15cfac18a882ab265b98ad"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p41",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 22,
+  "starts": "read en res quam iesus colendam",
+  "sha1": "4245af967e23b40abe384f43eaa31656580890d5"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p41",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 20,
+  "starts": "says ut est cor iesu cor",
+  "sha1": "cbbffe116b74476a90cc57ef499c2666ac9ceed9"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p9",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 29,
+  "starts": "wit si quis audet dicere assumptum",
+  "sha1": "2bc9745f1e1390160c19e9d88aed7410c0d02677"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-2/section-2/article-3/from-p9",
+  "collection": "medieval",
+  "title": "Christology: A Dogmatic Treatise on the Incarnation",
+  "language": "la",
+  "words": 33,
+  "starts": "duabus naturis adorari dicit christum ex",
+  "sha1": "e9dc9c60c9d3ceecde5507dd948fdc0d1db7540f"
+ },
+ {
   "document_id": "a510ccd1-2127-5472-830a-ed0d9263207f",
   "anchor": "u13",
   "collection": "theologians",

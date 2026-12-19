@@ -66,11 +66,15 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("which we have adopted in §2, we", "which we have adopted in §2, we"),
     ("a word § and its note", "a word and its note"),
     ("A. D. 529. Canon 15 says:", "A. D. 529. Canon 15 says:"),   # a council's canon
+    ("et gratiâ 115 apud Deum", "et gratiâ apud Deum"),   # after a Latin circumflex
+    ("solâ intelligentiâ86 quae", "solâ intelligentiâ quae"),
+    ("ἕνωσις φυσική1 and μία", "ἕνωσις φυσική and μία"),   # after a Greek word
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept
 TRINITY = P.TRINITY
 AUTHOR = P.AUTHOR
+CHRISTOLOGY = P.CHRISTOLOGY
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -335,3 +339,58 @@ def test_god_the_author_of_nature_builds_whole():
         assert p.chapter_label and p.reference.startswith(AUTHOR.title), p.anchor
     pinned = json.loads((CALLS / f"{AUTHOR.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(AUTHOR) == pinned
+
+
+def test_christology_builds_whole():
+    doc = _frozen(CHRISTOLOGY)
+    assert doc.id == "a399e1c3-2b63-5bdb-a711-536ec5318f21"
+    assert len(doc.passages) == 141
+    assert doc.metadata["source_key"] == "theologians/christology00pohluoft/christology"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(CHRISTOLOGY.work) if e["kind"] == "section"]
+    assert chapters == [f"{CHRISTOLOGY.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # Pohle's Preface and the Introduction; Part I with its two chapters (7 sections with
+    # their articles) and Part II with its two (16); the Appendix on Nestorius.
+    assert groups == {"preface": 1, "introduction": 1, "part-1": 7, "part-2": 16, "appendix": 1}
+    # Dated by its first publication (copyright 1913); the credit names the second edition
+    # the scan prints (St. Louis, 1916), the one transcribed.
+    assert doc.year == 1913 and doc.metadata["genre"] == "treatise"
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{CHRISTOLOGY.slug}/part-1"] == \
+        "Part I: Duality in Unity, or the Constitutive Elements of Christ"
+    assert labels[f"{CHRISTOLOGY.slug}/part-2/chapter-2/section-2/article-1"] == \
+        "Part II, Chapter II, Section 2, Article 1: The Ethical Perfection of Christ's Human " \
+        "Will, or His Holiness"
+    first = {}
+    for p in doc.passages:
+        first.setdefault(p.chapter_key, p)
+    # Part I's second chapter's first section is a group: its headings open its first article.
+    opening = first[f"{CHRISTOLOGY.slug}/part-1/chapter-2/section-1/article-1"]
+    assert opening.content.startswith(
+        "Section 1\n\nReality and Integrity of Christ's Sacred Humanity\n\nArticle 1\n\n"
+        "The Reality of Christ's Sacred Humanity, as Defined Against the Docetae\n\n")
+    assert [(m["role"], m.get("level")) for m in opening.metadata["headings"]] == [
+        ("heading", 3)] * 4
+    assert first[f"{CHRISTOLOGY.slug}/preface"].content.startswith(
+        "Preface\n\nIn treating of God as the Author of Nature and the Supernatural, we showed")
+    assert first[f"{CHRISTOLOGY.slug}/appendix"].content.startswith(
+        "Appendix\n\nIn the text (pp. 90 sq.) we have given")
+    # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Garnerius, De Haeresi" not in text
+    # Calls after a circumflex or a Greek word are taken off; the build check's fixes hold.
+    assert "et gratiâ apud Deum" in text and "ἕνωσις φυσική and μία" in text
+    assert "β) External proofs" in text and "in the past; (3) the Logos" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(CHRISTOLOGY.title), p.anchor
+    pinned = json.loads((CALLS / f"{CHRISTOLOGY.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(CHRISTOLOGY) == pinned

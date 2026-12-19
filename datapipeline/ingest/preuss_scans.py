@@ -113,7 +113,11 @@ AUTHOR = Volume("preuss-pohle-3-author-of-nature", "GodTheAuthorOfNature",
                         nihil_obstat="20 Oct. 1915", imprimatur="24 Oct. 1915"),
                 first_published=1912)
 
-VOLUMES = (GOD, TRINITY, AUTHOR)
+CHRISTOLOGY = Volume("preuss-pohle-4-christology", "christology00pohluoft", "christology",
+                     "Christology: A Dogmatic Treatise on the Incarnation", POHLE, 1916,
+                     "Dogmatic Theology, vol. IV", first_published=1913)
+
+VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
