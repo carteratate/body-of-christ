@@ -11,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from theoeval.readapi import RunReader, make_app
-from theoeval.records import ProviderSpan
+from theoeval.records import ProviderSpan, StageEvent
 from theoeval.sample import run_sample
 from theoeval.synthetic import PRICES, run_synthetic
 from theoeval.views import Views, critical_path
@@ -382,3 +382,31 @@ def test_latency_reports_first_result_and_first_strong_card(client):
         if first is not None and strong is not None:
             assert first <= strong + 1e-6
 
+
+
+# --- Gap audit (G9): redundancy, stage cost and delay, the matched bypass ----------------
+
+
+def test_trace_reports_stage_costs_and_the_matched_bypass(client):
+    t = client.get("/api/runs/views-synthetic/views/trace", params={"arm": "a111"}).json()
+    costs = t["stage_costs"]
+    assert costs and all(v["cost_per_attempt"]["value"] is not None for v in costs.values())
+    assert all(v["critical_path_ms"]["value"] >= 0 for v in costs.values())
+    bypass = t["bypass"]
+    assert {b["bypass_arm"] for b in bypass.values()} == {"a011", "a101", "a110"}
+    for stage, b in bypass.items():
+        assert b["q_delta"]["denominator"] > 0
+        assert b["cost_delta_per_attempt"] is not None
+
+
+def test_redundancy_counts_kept_passages_from_a_document_already_kept():
+    from theoeval.transitions import transitions
+
+    events = [
+        StageEvent(attempt_id="x", stage="display", stage_id="d", stage_seq=1,
+                   passage_id=p, decision="kept", input_rank=i, output_rank=i, eligible=True)
+        for i, p in enumerate(["p1", "p2", "p3"], 1)
+    ]
+    out = transitions("x", events, {"p1": 4, "p2": 3, "p3": 2}, documents={"p1": "doc-a", "p2": "doc-a", "p3": "doc-b"})
+    assert out[-1].redundant_out == 1
+    assert transitions("x", events, {"p1": 4})[-1].redundant_out is None
