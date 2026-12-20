@@ -446,3 +446,33 @@ def test_2c_substitution_never_evicts_a_seated_citation():
 async def test_run_from_candidates_refuses_a_citation_arm():
     with pytest.raises(ValueError, match="citation arms"):
         await runner.run_from_candidates(citation_arm("cite_rrf"), {}, Q, COLS, 3)
+
+
+async def test_the_fallback_thresholds_count_visible_passages_not_merely_eligible_ones():
+    # Three eligible (s9, f9, b9) but f9 is hidden: 2 visible, so "below 3" fires.
+    ans = FakeAnswer([FakeCitation("a", passage_ids=("s9",)), FakeCitation("b", passage_ids=("f9",)),
+                      FakeCitation("c", passage_ids=("b9",))])
+    _, _, st, _ = await run(citation_arm("cite_rrf"), ans=ans)
+    fb = citations_stage(st).info["fallback"]
+    assert (fb["resolved_eligible"], fb["resolved_visible"]) == (3, 2)
+    assert fb["below_threshold"]["3"] is True and fb["below_threshold"]["1"] is False
+
+
+async def test_found_by_retrieval_counts_a_passage_a_path_found_even_when_fusion_cut_it(monkeypatch):
+    from app.config import settings
+
+    # A one-deep fusion cut, and s8 fourth on the query path (past every path's top three
+    # that fusion always admits): a path found it, fusion cut it.
+    monkeypatch.setattr(settings, "cohere_max_pool", 1)
+    scr = script()
+    scr.passages["s8"] = _summa(8, "Reply to Objection 2")
+    scr.vector[("summa", "query")] = ["s1", "s3", "s4", "s8"]
+    scr.cohere["summa"]["s8"] = 0.3
+    assert isinstance(scr.listwise, dict)
+    scr.listwise["s8"] = 0.3
+    ans = FakeAnswer([FakeCitation("ST I q.1 a.1 ad 2", passage_ids=("s8",))])
+    _, _, st, _ = await run(citation_arm("cite_rrf"), ans=ans, scr=scr)
+    fused = {d.passage_id for s in st.stage_named("fuse", "summa") for d in s.decisions if d.decision == "kept"}
+    assert "s8" not in fused
+    (entry,) = citations_stage(st).info["lifecycle"]
+    assert entry["passages"][0]["found_by_retrieval"] is True
