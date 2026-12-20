@@ -93,6 +93,8 @@ def _eligible(row: PassageRow) -> bool:
 # "Dei Filius, Chapter", "Book").
 _NUMBER = re.compile(r"(?<![A-Za-z0-9])(\d+|[IVXLCDM]+)(?![A-Za-z0-9])")
 MAX_GROUPS = 10  # numbered groups A2 shows per work
+# Works whose numbers must name their numbering (the resolver's NUMBERING_RISK): A2 shows the tag.
+NUMBERING_TAG = {"church-fathers/the-epistles-of-cyprian": "ANF"}
 
 
 @dataclass(frozen=True)
@@ -132,12 +134,15 @@ def _numbered(work: Work, index: CitationIndex, rows: list[PassageRow]) -> list[
         words = re.sub(r"\s*\([^)]*\)", "", loc.PART_OF.sub("", place_text(row))).strip()  # "(Ben. 71)"
         if (sp := _split(words)) is not None:
             groups.setdefault(sp[0], []).append((sp[1], sp[2]))
+    tag = f" ({NUMBERING_TAG[work.key]})" if work.key in NUMBERING_TAG else ""
     out: list[tuple[str, str]] = []
-    for head in sorted(groups, key=lambda h: (min(n for n, _ in groups[h]), h)):
+    for head in groups:  # reading order
         nums = sorted({n for n, _ in groups[head]})
-        probes = [_form(head, str(n)) for n in sorted({nums[0], nums[len(nums) // 2], nums[-1]})]
+        probes = [_form(head, str(n)) + tag for n in sorted({nums[0], nums[len(nums) // 2], nums[-1]})]
         if all(_resolves(index, work.key, pr) == work.key for pr in probes):
-            out.append((_form(head, _range(nums)), probes[0]))
+            shown = _range(nums)
+            missing = " (some missing)" if shown.endswith(" (some missing)") else ""
+            out.append((_form(head, shown.removesuffix(missing)) + tag + missing, probes[0]))
             continue
         # The number repeats under different parts ("Book 3" holds chapters 1-25, as does
         # every book): one level down for each, where that resolves.
@@ -158,10 +163,11 @@ def _named(index: CitationIndex, work: Work, rows: list[PassageRow]) -> list[str
     """Parts named in words only, each by its shortest opening that resolves to it."""
     shown: list[str] = []
     for row in rows:
-        segments = [x.strip() for x in loc.PART_OF.sub("", place_text(row)).strip(" ,.;:").split(",") if x.strip()]
+        text = loc.PART_OF.sub("", place_text(row)).split(";")[0].strip(" ,.;:")  # ";" separates parts here
+        segments = [x.strip() for x in re.split(r",| · ", text) if x.strip()]
         for k in range(1, len(segments) + 1):
             cand = ", ".join(segments[:k])
-            if cand in shown or ";" in cand or "|" in cand:  # the catalogue's own separators
+            if cand in shown or "|" in cand:  # the catalogue's own separator
                 break
             res = resolve(Citation(1, work.key, cand), index)
             if res.outcome == "resolved" and row.passage_id in res.passage_ids:

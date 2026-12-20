@@ -164,8 +164,8 @@ class Proposer:
 
     def worst_case_tokens(self, level: Level, collections) -> tuple[int, int]:
         """(input, output) tokens a call can use at most, for spending caps: the whole system
-        prompt uncached plus the longest budgeted question, and the output cap. A question
-        longer than the budget adds its own estimate (``question_tokens``)."""
+        prompt uncached plus the budgeted question (QUESTION_MAX_TOKENS), and the output cap. For
+        a longer question, add ``question_tokens(question) - QUESTION_MAX_TOKENS``."""
         return estimate_tokens(system_prompt(self.catalogue(level, collections))) + QUESTION_MAX_TOKENS, \
             PROPOSER_MAX_TOKENS
 

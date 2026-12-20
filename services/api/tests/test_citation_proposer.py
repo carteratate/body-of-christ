@@ -59,8 +59,8 @@ def _shown_forms(line: str) -> tuple[str, str | None, list[str]]:
         part = part.removeprefix("parts: ").replace(" (some missing)", "")
         if part == "...":
             continue
-        m = re.fullmatch(r"(.*?)(\d+)-(\d+)", part)
-        forms += [m.group(1) + m.group(2), m.group(1) + m.group(3)] if m else [part]
+        m = re.fullmatch(r"(.*?)(\d+)-(\d+)(.*)", part)
+        forms += [m.group(1) + m.group(2) + m.group(4), m.group(1) + m.group(3) + m.group(4)] if m else [part]
     return key or title, author, forms
 
 
@@ -82,11 +82,31 @@ def test_every_form_a2_shows_resolves_to_its_work():
     assert checked > 30
 
 
-@pytest.mark.parametrize("work, locator", [
-    ("Council of Trent", "Session 6, Decree on Reformation, Chapter 4"), ("ccc", "1030-1032"), ("cic", "Can. 1055"),
-    ("summa", "II-II, q. 83, a. 2"), ("Rerum Novarum", "15"), ("Rerum Novarum", "§15"), ("Romans", "8:28")])
-def test_the_conventions_examples_resolve(work, locator):
-    assert resolve(Citation(1, work, locator), INDEX).outcome == "resolved"
+def test_the_conventions_quote_forms_the_resolver_reads():
+    """The places CONVENTIONS quotes parse as places (the fixture holds only some of the works)."""
+    from app.citations import locators as loc
+    from app.citations.catalogue import CONVENTIONS
+    text = " ".join(CONVENTIONS.values())
+    for quoted in ("Session 6, Decree on Justification, Chapter 4", "Session 6, Canon 9", "Book XIX, chapter 13",
+                   "Can. 1055", "Letter 130", "Homily 53"):
+        assert f'"{quoted}"' in text and loc.outline(quoted), quoted
+    for quoted in ("II-II, q. 83, a. 2", "I, q. 2, a. 3, co.", "I-II, q. 90, a. 1, ad 2", "III, q. 60, prologue"):
+        assert f'"{quoted}"' in text and loc.summa(quoted).question, quoted
+
+
+@pytest.mark.parametrize("work, locator, author", [
+    ("Council of Trent", "Session 6, Chapter 4", None), ("ccc", "1030-1032", None), ("cic", "Can. 1055", None),
+    ("summa", "II-II, q. 83, a. 2", None), ("Rerum Novarum", "15", None), ("Rerum Novarum", "§15", None),
+    ("Romans", "8:28", None), ("Lumen Gentium", "8", None), ("City of God", "Book XIX", "Augustine"),
+    ("Letters of Augustine", "Letter 130", "Augustine")])
+def test_the_conventions_examples_resolve(work, locator, author):
+    assert resolve(Citation(1, work, locator, author), INDEX).outcome == "resolved"
+
+
+def test_cyprians_letters_are_listed_with_their_numbering():
+    line = next(x for x in build(INDEX, "A2", ALL).text.splitlines() if x.startswith("The Epistles of Cyprian"))
+    assert line.endswith("Epistle 62 (ANF)")
+    assert resolve(Citation(1, "The Epistles of Cyprian", "Epistle 62 (ANF)", "Cyprian"), INDEX).outcome == "resolved"
 
 
 def test_a_work_no_citation_can_reach_is_not_listed():
@@ -155,3 +175,10 @@ def test_worst_case_tokens_cover_the_whole_prompt():
     assert p.worst_case_tokens("A0", ALL)[0] < p.worst_case_tokens("A2", ALL)[0]
     assert Proposer.question_tokens("short") == QUESTION_MAX_TOKENS
     assert Proposer.question_tokens("x" * 5000) > QUESTION_MAX_TOKENS
+
+
+def test_every_numbering_risk_has_a_tag_the_catalogue_shows():
+    from app.citations.catalogue import NUMBERING_TAG
+    from app.citations.resolver import NUMBERING_RISK
+    assert set(NUMBERING_TAG) == set(NUMBERING_RISK)
+    assert all(pattern.search(f"({NUMBERING_TAG[k]})") for k, (_, pattern) in NUMBERING_RISK.items())
