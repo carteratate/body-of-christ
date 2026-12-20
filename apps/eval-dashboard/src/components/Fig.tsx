@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+
+const OPENED = "theoeval-fig-open";
 import type { Definition, Figure } from "@/lib/types";
 
 export function showFigure(f: Figure, digits = 2): string {
@@ -13,6 +15,8 @@ export function showFigure(f: Figure, digits = 2): string {
 
 // Every number opens its drill-down: definition, numerator, denominator, scope, version,
 // exclusions and the records it came from. A button, so it works by keyboard; Escape closes.
+// Double-click is the shortcut to the records: the drawer opens with them in view and focused.
+// Opening one drawer closes any other, so there is never a stack of them.
 export function Fig({
   f,
   defs,
@@ -25,7 +29,28 @@ export function Fig({
   testid?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [toRecords, setToRecords] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
+  const records = useRef<HTMLHeadingElement>(null);
+  const id = useId();
+  const show = (records: boolean) => {
+    setToRecords(records);
+    setOpen(true);
+    window.dispatchEvent(new CustomEvent(OPENED, { detail: id }));
+  };
+  useEffect(() => {
+    const onOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== id) setOpen(false);
+    };
+    window.addEventListener(OPENED, onOther);
+    return () => window.removeEventListener(OPENED, onOther);
+  }, [id]);
+  useEffect(() => {
+    if (open && toRecords && records.current) {
+      records.current.scrollIntoView({ block: "start" });
+      records.current.focus();
+    }
+  }, [open, toRecords]);
   const d = defs[f.key];
   const close = () => {
     setOpen(false);
@@ -48,9 +73,10 @@ export function Fig({
         type="button"
         ref={opener}
         className="fig"
-        onClick={() => setOpen(true)}
+        onClick={() => show(false)}
+        onDoubleClick={() => show(true)}
         data-testid={testid}
-        title="Open its definition and sources"
+        title="Open its definition and sources (double-click: straight to its records)"
       >
         {showFigure(f, digits)}
       </button>
@@ -62,7 +88,7 @@ export function Fig({
           aria-label={`How ${d?.name ?? f.key} was computed`}
           data-testid="fig-drawer"
         >
-          <button type="button" className="close" onClick={close} autoFocus>
+          <button type="button" className="close" onClick={close} autoFocus={!toRecords}>
             Close <span className="kbd">Esc</span>
           </button>
           <h3>{d?.name ?? f.key}</h3>
@@ -94,7 +120,9 @@ export function Fig({
           ) : (
             <p className="small muted">None.</p>
           )}
-          <h4>Contributing records ({f.n_contributing})</h4>
+          <h4 ref={records} tabIndex={-1} data-testid="fig-records">
+            Contributing records ({f.n_contributing})
+          </h4>
           <ul className="small ids">
             {f.contributing.map((c) => (
               <li key={c}>

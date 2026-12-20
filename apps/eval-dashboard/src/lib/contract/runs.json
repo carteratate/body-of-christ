@@ -1,0 +1,85 @@
+{
+ "runs": [
+  {
+   "arms": [
+    "a111",
+    "a110"
+   ],
+   "collection_order": [
+    "bible",
+    "summa",
+    "church-fathers"
+   ],
+   "corpus_publication": "fixture-2026-12-20",
+   "created_at": "2026-12-20T11:24:20.504282-05:00",
+   "exported_at": "2026-12-20T16:24:22.112445+00:00",
+   "git_sha": "6a910f6a0236721c0cc9b042c55765724c39c15d",
+   "indicators": {
+    "billing": [
+     "fake"
+    ],
+    "fixture": true,
+    "judge_backends": [
+     "synthetic"
+    ],
+    "mode": "offline",
+    "notes": [
+     "Fixture run: retrieval lists, scores and",
+     "Synthetic judgments: no model produced t",
+     "Every provider call was a fake; no money"
+    ],
+    "replay": false,
+    "sources": [
+     "fixture"
+    ],
+    "synthetic_judgments": true
+   },
+   "judge_version": "synthetic",
+   "metric_version": "scoring-v1",
+   "mode": "offline",
+   "run_id": "contract-judging",
+   "suite": "fixture-prayer"
+  },
+  {
+   "arms": [
+    "a000",
+    "a100",
+    "a010"
+   ],
+   "collection_order": [
+    "bible",
+    "summa",
+    "church-fathers"
+   ],
+   "corpus_publication": "synthetic",
+   "created_at": "2026-12-20T11:23:59.741856-05:00",
+   "exported_at": "2026-12-20T16:24:20.499401+00:00",
+   "git_sha": "6a910f6a0236721c0cc9b042c55765724c39c15d",
+   "indicators": {
+    "billing": [
+     "fake"
+    ],
+    "fixture": true,
+    "judge_backends": [
+     "synthetic"
+    ],
+    "mode": "offline",
+    "notes": [
+     "Fixture run: retrieval lists, scores and",
+     "Synthetic judgments: no model produced t",
+     "Every provider call was a fake; no money"
+    ],
+    "replay": false,
+    "sources": [
+     "fixture"
+    ],
+    "synthetic_judgments": true
+   },
+   "judge_version": "synthetic",
+   "metric_version": "scoring-v1",
+   "mode": "offline",
+   "run_id": "contract-syn",
+   "suite": "synthetic-5-seed0"
+  }
+ ]
+}

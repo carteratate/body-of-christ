@@ -89,17 +89,30 @@ def critical_path(spans: Sequence[ProviderSpan]) -> tuple[list[str], int]:
 
 
 class Views:
-    def __init__(self, r: RunReader, profile: Profile | None = None, baseline: str | None = None):
+    def __init__(self, r: RunReader, profile: Profile | None = None, baseline: str | None = None,
+                 cohort: Sequence[str] | None = None):
+        """``cohort`` limits the comparison to some arms: questions are paired over those arms
+        only, so a question another arm failed comes back. The judged pool, which sets the
+        ideal, still holds every arm's evidence, so a score does not move with the cohort."""
         self.r = r
         profile = profile or PROFILES["original-v1"]
         frozen = next((f for f in PROFILES.values() if _same(f, profile)), None)
         self.profile = frozen or profile
         self.exploratory = frozen is None
-        arms = [a.arm_id for a in r.manifest.arms]
+        every = [a.arm_id for a in r.manifest.arms]
+        arms = every
+        if cohort:
+            unknown = [a for a in cohort if a not in every]
+            if unknown:
+                raise ValueError(f"unknown arm(s) in the cohort: {', '.join(unknown)}")
+            arms = [a for a in every if a in set(cohort)]
         if baseline is not None and baseline not in arms:
-            raise ValueError(f"unknown baseline arm {baseline!r}")
+            raise ValueError(f"baseline arm {baseline!r} is not in the compared arms")
         self.baseline = baseline or (arms[-1] if arms else None)
         self.arm_ids = arms
+        self.cohort_limited = arms != every
+        self._manifest = r.manifest if not self.cohort_limited else r.manifest.model_copy(
+            update={"arms": tuple(a for a in r.manifest.arms if a.arm_id in set(arms))})
 
     # -- shared joins ----------------------------------------------------------------
 
@@ -115,7 +128,7 @@ class Views:
 
     @cached_property
     def scores(self):
-        return score_run(self.r.manifest, self.r.attempts, self.r.events, self.r.judgments, self.profile,
+        return score_run(self._manifest, self.r.attempts, self.r.events, self.r.judgments, self.profile,
                          self.r.passage_records, self.r.cases)
 
     @cached_property
@@ -172,7 +185,7 @@ class Views:
                             "yield_scale": self.profile.yield_scale},
                 "baseline": self.baseline, "arms": [{"arm_id": a.arm_id, "label": a.label, "code": a.code}
                                                     for a in self.r.manifest.arms],
-                "paired_cases": self.paired_cases}
+                "paired_cases": self.paired_cases, "cohort": self.arm_ids, "cohort_limited": self.cohort_limited}
 
     def _open_scored(self, arm: str) -> list:
         """Scored attempts of the paired open questions for one arm."""
@@ -182,7 +195,11 @@ class Views:
 
     # -- 1. Overview -----------------------------------------------------------------
 
-    def overview(self) -> dict[str, Any]:
+    def overview(self, *, exclude_blocked: bool = False, cost_cap: float | None = None,
+                 latency_cap: float | None = None) -> dict[str, Any]:
+        """The leaderboard and the Pareto frontier. The filters (correctness, budget) apply
+        before the frontier: a filtered arm stays in the table, says why it was set aside, and
+        neither joins the frontier nor dominates any arm on it."""
         n = len(self.paired_cases)
         arms = []
         blocks = self._blocks()
@@ -218,7 +235,18 @@ class Views:
                                     "(not only the paired ones)",
                               contributing=[b["case_id"] for b in blocks[arm]]),
             })
-        frontier, dominated = self._pareto(arms)
+        for a in arms:
+            why = []
+            if exclude_blocked and a["blocks"]["value"]:
+                why.append(f"{a['blocks']['value']} promotion block(s)")
+            cost = a["cost_per_attempt"]["value"]
+            if cost_cap is not None and (cost is None or cost > cost_cap):
+                why.append("no cost estimate" if cost is None else f"cost per attempt ${cost:.5f} over the ${cost_cap:g} cap")
+            t = a["latency_median"]["value"]
+            if latency_cap is not None and (t is None or t > latency_cap):
+                why.append("no median time" if t is None else f"median time {t:.0f} ms over the {latency_cap:g} ms cap")
+            a["filtered_out"] = why
+        frontier, dominated = self._pareto([a for a in arms if not a["filtered_out"]])
         for a in arms:
             a["frontier"] = a["arm_id"] in frontier
             a["dominated_by"] = dominated.get(a["arm_id"], [])
@@ -226,6 +254,7 @@ class Views:
                        if a[f]["value"] is None]
             a["not_comparable"] = f"not comparable: no {', '.join(missing)}" if missing else None
         return {**self._head(), "view": "overview", "comparable_cases": n, "arms_data": arms,
+                "filters": {"exclude_blocked": exclude_blocked, "cost_cap": cost_cap, "latency_cap": latency_cap},
                 "frontier_note": "A dominates B when it is no worse on Q, median time and cost, and better on one. "
                                  "The frontier is not a significance claim: see Quality for intervals."}
 

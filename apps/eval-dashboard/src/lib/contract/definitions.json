@@ -1,0 +1,290 @@
+{
+ "C": {
+  "formula": "25 × the set judge's complementarity gra",
+  "name": "Complementarity",
+  "range": "0-100",
+  "scope": "The ordered displayed set."
+ },
+ "H": {
+  "formula": "25 × the set judge's holistic grade (0-4",
+  "name": "Holistic usefulness",
+  "range": "0-100",
+  "scope": "The ordered displayed set."
+ },
+ "P": {
+  "formula": "Original: 100 × mean signal value [0,0,0",
+  "name": "Signal",
+  "range": "0-100",
+  "scope": "All displayed cards."
+ },
+ "Q": {
+  "formula": "Q = wR·R + wY·Y + wP·P + wC·C + wH·H",
+  "name": "Composite quality",
+  "range": "0-100; undefined without a set judgment ",
+  "scope": "One displayed result; repetitions averag"
+ },
+ "R": {
+  "formula": "100 × nDCG@10: Σ(2^r − 1)/log2(i+1) over",
+  "name": "Ranked quality",
+  "range": "0-100; undefined when the pool holds no ",
+  "scope": "Display order as shown; missing slots ea"
+ },
+ "Y": {
+  "formula": "V = Σ yield value of each card's grade [",
+  "name": "Valuable yield",
+  "range": "0-100",
+  "scope": "A repeated passage earns nothing after i"
+ },
+ "base": {
+  "formula": "wR·R + wY·Y + wP·P: the part set judgmen",
+  "name": "First-three points",
+  "range": "0-75 at the default weights",
+  "scope": "As Q."
+ },
+ "blocks": {
+  "formula": "Count of attribution, voice, citation, a",
+  "name": "Promotion blocks",
+  "range": "count",
+  "scope": "Blocks promotion whatever Q says."
+ },
+ "cost_estimate": {
+  "formula": "Σ usage × the run's pinned unit prices.",
+  "name": "Estimated standalone cost",
+  "range": "USD",
+  "scope": "Every span of the arm's attempts."
+ },
+ "cost_per_attempt": {
+  "formula": "Σ usage × pinned unit price ÷ attempts.",
+  "name": "Estimated cost per attempt",
+  "range": "USD",
+  "scope": "Every attempt, failures included; an est"
+ },
+ "cost_per_success": {
+  "formula": "Estimated cost of all attempts ÷ complet",
+  "name": "Cost per success",
+  "range": "USD",
+  "scope": "Failures' cost counts; their results do "
+ },
+ "critical_path": {
+  "formula": "Last span end − first span start, follow",
+  "name": "Critical path",
+  "range": "ms",
+  "scope": "One attempt."
+ },
+ "experienced_success": {
+  "formula": "Questions with a completed attempt ÷ que",
+  "name": "Experienced success",
+  "range": "0-1",
+  "scope": "What a user got, retries included."
+ },
+ "first_strong_rank": {
+  "formula": "Position of the first card graded 3+.",
+  "name": "First strong rank",
+  "range": "1-",
+  "scope": "Attempts that showed one."
+ },
+ "grade_histogram": {
+  "formula": "Cards shown at each grade; a repeat coun",
+  "name": "Displayed grades",
+  "range": "count",
+  "scope": "Paired open questions."
+ },
+ "hit@1": {
+  "formula": "Share of attempts with a card graded 3+ ",
+  "name": "Hit@1",
+  "range": "0-1",
+  "scope": "Paired open questions."
+ },
+ "hit@10": {
+  "formula": "Share of attempts with a card graded 3+ ",
+  "name": "Hit@10",
+  "range": "0-1",
+  "scope": "Paired open questions."
+ },
+ "hit@3": {
+  "formula": "Share of attempts with a card graded 3+ ",
+  "name": "Hit@3",
+  "range": "0-1",
+  "scope": "Paired open questions."
+ },
+ "hit@5": {
+  "formula": "Share of attempts with a card graded 3+ ",
+  "name": "Hit@5",
+  "range": "0-1",
+  "scope": "Paired open questions."
+ },
+ "judge_done": {
+  "formula": "Jobs whose last try ended valid, uncerta",
+  "name": "Judge jobs done",
+  "range": "0-1",
+  "scope": "This run's judge queue (judge_jobs.jsonl"
+ },
+ "judge_failed_tries": {
+  "formula": "Tries that ended invalid, in a backend e",
+  "name": "Failed tries",
+  "range": "count",
+  "scope": "A subscription limit is not a failed try"
+ },
+ "judge_left": {
+  "formula": "Jobs never tried, stopped by a subscript",
+  "name": "Judge jobs left",
+  "range": "count",
+  "scope": "Exhausted jobs (out of tries) are counte"
+ },
+ "known_recall": {
+  "formula": "Strong passages shown ÷ strong passages ",
+  "name": "Known recall",
+  "range": "0-1",
+  "scope": "Recall against known judged evidence onl"
+ },
+ "latency": {
+  "formula": "Attempt finished_at − started_at.",
+  "name": "End-to-end time",
+  "range": "ms",
+  "scope": "Fixture runs carry the spec's hand-writt"
+ },
+ "latency_p95": {
+  "formula": "Nearest-rank 95th percentile of end-to-e",
+  "name": "95th-percentile time",
+  "range": "ms",
+  "scope": "Latency-eligible attempts of the arm."
+ },
+ "ndcg3": {
+  "formula": "R's formula cut at three cards.",
+  "name": "nDCG@3",
+  "range": "0-100",
+  "scope": "Display order."
+ },
+ "ndcg5": {
+  "formula": "R's formula cut at five cards.",
+  "name": "nDCG@5",
+  "range": "0-100",
+  "scope": "Display order."
+ },
+ "paired_diff": {
+  "formula": "Mean of Q(arm) − Q(baseline) over paired",
+  "name": "Paired difference",
+  "range": "points",
+  "scope": "Paired open questions."
+ },
+ "pool_coverage": {
+  "formula": "Pool entries with a valid raw grade ÷ po",
+  "name": "Pool coverage",
+  "range": "0-1",
+  "scope": "Only this run's completed tries under th"
+ },
+ "reciprocal_rank": {
+  "formula": "1 ÷ first strong rank; 0 when none.",
+  "name": "Reciprocal rank",
+  "range": "0-1",
+  "scope": "Per attempt, then averaged."
+ },
+ "reliability": {
+  "formula": "Completed first attempts ÷ first attempt",
+  "name": "First-attempt success",
+  "range": "0-1",
+  "scope": "Retries and fallbacks are reported, neve"
+ },
+ "spend": {
+  "formula": "Σ cost of paid spans.",
+  "name": "Spend",
+  "range": "USD",
+  "scope": "Actual dollars; fakes and subscription j"
+ },
+ "strong_precision": {
+  "formula": "Cards graded 3+ ÷ cards shown.",
+  "name": "Strong precision",
+  "range": "0-1",
+  "scope": "Per attempt, then averaged."
+ },
+ "transition.cap_cost": {
+  "formula": "1 − legal best ÷ unconstrained best k.",
+  "name": "Cap cost",
+  "range": "0-1",
+  "scope": "What the per-collection limit cost."
+ },
+ "transition.efficiency": {
+  "formula": "Gain kept ÷ best gain reachable from the",
+  "name": "Selection efficiency",
+  "range": "0-1",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.grade4_in": {
+  "formula": "Count per question.",
+  "name": "grade4 in",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.grade4_out": {
+  "formula": "Count per question.",
+  "name": "grade4 out",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.grade4_survival": {
+  "formula": "Grade 4 kept ÷ grade 4 in.",
+  "name": "Grade-4 survival",
+  "range": "0-1",
+  "scope": "Macro-averaged."
+ },
+ "transition.low_removed": {
+  "formula": "Grade 0-1 cut ÷ grade 0-1 in.",
+  "name": "Low grades removed",
+  "range": "0-1",
+  "scope": "Macro-averaged."
+ },
+ "transition.n_in": {
+  "formula": "Count per question.",
+  "name": "n in",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.n_out": {
+  "formula": "Count per question.",
+  "name": "n out",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.strong_in": {
+  "formula": "Count per question.",
+  "name": "strong in",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.strong_out": {
+  "formula": "Count per question.",
+  "name": "strong out",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.strong_survival": {
+  "formula": "Grade 3+ passages kept ÷ grade 3+ in.",
+  "name": "Strong survival",
+  "range": "0-1",
+  "scope": "Macro-averaged."
+ },
+ "transition.topk_efficiency": {
+  "formula": "Gain of the incoming top k by rank ÷ the",
+  "name": "Keep-incoming-top-k efficiency",
+  "range": "0-1",
+  "scope": "The bypass to compare with."
+ },
+ "transition.unjudged_in": {
+  "formula": "Count per question.",
+  "name": "unjudged in",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.unjudged_out": {
+  "formula": "Count per question.",
+  "name": "unjudged out",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "weak_burden": {
+  "formula": "Cards graded 0-1 (or repeated) ÷ cards s",
+  "name": "Weak burden",
+  "range": "0-1",
+  "scope": "Per attempt, then averaged."
+ }
+}

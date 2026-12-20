@@ -1,0 +1,404 @@
+{
+ "arms": [
+  {
+   "arm_id": "a000",
+   "code": "000",
+   "label": "keyword + vector only"
+  },
+  {
+   "arm_id": "a100",
+   "code": "100",
+   "label": "HyDE"
+  },
+  {
+   "arm_id": "a010",
+   "code": "010",
+   "label": "Cohere"
+  }
+ ],
+ "arms_data": [
+  {
+   "Q": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "synthetic:passage:syn-00-08",
+     "synthetic:passage:syn-00-13"
+    ],
+    "denominator": 2,
+    "exclusions": [
+     "exact_lookup case: not scored by Q (it h",
+     "gap case: not scored by Q (it has its ow",
+     "synthetic-03: not scored by every arm, s"
+    ],
+    "key": "Q",
+    "n_contributing": 22,
+    "numerator": 98.76731519014513,
+    "scope": "Σ per-question Q ÷ 2 paired open questio",
+    "unit": null,
+    "value": 49.38365759507256,
+    "version": "scoring-v1/original-v1"
+   },
+   "arm_id": "a000",
+   "blocks": {
+    "contributing": [
+     "synthetic-02"
+    ],
+    "denominator": null,
+    "exclusions": [],
+    "key": "blocks",
+    "n_contributing": 1,
+    "numerator": null,
+    "scope": "promotion blocks across every displayed ",
+    "unit": null,
+    "value": 1,
+    "version": "metrics-v1"
+   },
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0:embed",
+     "contract-syn:synthetic-01:a000:0:embed",
+     "contract-syn:synthetic-02:a000:0:embed"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "cost_per_attempt",
+    "n_contributing": 5,
+    "numerator": 3.282e-05,
+    "scope": "estimated standalone cost (usage × pinne",
+    "unit": "usd",
+    "value": 6.564e-06,
+    "version": "fixture-2026-12-20"
+   },
+   "dominated_by": [],
+   "filtered_out": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 5,
+    "scope": "first attempts that completed",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "frontier": true,
+   "latency_median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts, finished minu",
+    "unit": "ms",
+    "value": 356.0,
+    "version": "timing-v1"
+   },
+   "latency_p95": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency_p95",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "nearest-rank 95th percentile",
+    "unit": "ms",
+    "value": 413.0,
+    "version": "timing-v1"
+   },
+   "not_comparable": null
+  },
+  {
+   "Q": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "synthetic:passage:syn-00-08",
+     "synthetic:passage:syn-00-05"
+    ],
+    "denominator": 2,
+    "exclusions": [
+     "exact_lookup case: not scored by Q (it h",
+     "attempt degraded",
+     "gap case: not scored by Q (it has its ow"
+    ],
+    "key": "Q",
+    "n_contributing": 24,
+    "numerator": 129.77958291539497,
+    "scope": "Σ per-question Q ÷ 2 paired open questio",
+    "unit": null,
+    "value": 64.88979145769748,
+    "version": "scoring-v1/original-v1"
+   },
+   "arm_id": "a100",
+   "blocks": {
+    "contributing": [
+     "synthetic-02"
+    ],
+    "denominator": null,
+    "exclusions": [],
+    "key": "blocks",
+    "n_contributing": 1,
+    "numerator": null,
+    "scope": "promotion blocks across every displayed ",
+    "unit": null,
+    "value": 1,
+    "version": "metrics-v1"
+   },
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0:hyde",
+     "contract-syn:synthetic-00:a100:0:embed",
+     "contract-syn:synthetic-01:a100:0:hyde"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "cost_per_attempt",
+    "n_contributing": 10,
+    "numerator": 0.01102612,
+    "scope": "estimated standalone cost (usage × pinne",
+    "unit": "usd",
+    "value": 0.002205224,
+    "version": "fixture-2026-12-20"
+   },
+   "dominated_by": [],
+   "filtered_out": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 4,
+    "scope": "first attempts that completed",
+    "unit": null,
+    "value": 0.8,
+    "version": "reliability-v1"
+   },
+   "frontier": true,
+   "latency_median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts, finished minu",
+    "unit": "ms",
+    "value": 1180.0,
+    "version": "timing-v1"
+   },
+   "latency_p95": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency_p95",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "nearest-rank 95th percentile",
+    "unit": "ms",
+    "value": 1724.0,
+    "version": "timing-v1"
+   },
+   "not_comparable": null
+  },
+  {
+   "Q": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "synthetic:passage:syn-00-13",
+     "synthetic:passage:syn-00-11"
+    ],
+    "denominator": 2,
+    "exclusions": [
+     "exact_lookup case: not scored by Q (it h",
+     "gap case: not scored by Q (it has its ow",
+     "synthetic-03: not scored by every arm, s"
+    ],
+    "key": "Q",
+    "n_contributing": 17,
+    "numerator": 119.49981215854388,
+    "scope": "Σ per-question Q ÷ 2 paired open questio",
+    "unit": null,
+    "value": 59.74990607927194,
+    "version": "scoring-v1/original-v1"
+   },
+   "arm_id": "a010",
+   "blocks": {
+    "contributing": [
+     "synthetic-02"
+    ],
+    "denominator": null,
+    "exclusions": [],
+    "key": "blocks",
+    "n_contributing": 1,
+    "numerator": null,
+    "scope": "promotion blocks across every displayed ",
+    "unit": null,
+    "value": 1,
+    "version": "metrics-v1"
+   },
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0:embed",
+     "contract-syn:synthetic-00:a010:0:cohere",
+     "contract-syn:synthetic-01:a010:0:embed"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "cost_per_attempt",
+    "n_contributing": 10,
+    "numerator": 0.0100372,
+    "scope": "estimated standalone cost (usage × pinne",
+    "unit": "usd",
+    "value": 0.00200744,
+    "version": "fixture-2026-12-20"
+   },
+   "dominated_by": [],
+   "filtered_out": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 5,
+    "scope": "first attempts that completed",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "frontier": true,
+   "latency_median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts, finished minu",
+    "unit": "ms",
+    "value": 711.0,
+    "version": "timing-v1"
+   },
+   "latency_p95": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency_p95",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "nearest-rank 95th percentile",
+    "unit": "ms",
+    "value": 823.0,
+    "version": "timing-v1"
+   },
+   "not_comparable": null
+  }
+ ],
+ "baseline": "a111",
+ "cohort": [
+  "a000",
+  "a100",
+  "a010"
+ ],
+ "cohort_limited": false,
+ "comparable_cases": 2,
+ "exploratory": false,
+ "filters": {
+  "cost_cap": 0.01,
+  "exclude_blocked": false,
+  "latency_cap": null
+ },
+ "frontier_note": "A dominates B when it is no worse on Q, ",
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Fixture run: retrieval lists, scores and",
+   "Synthetic judgments: no model produced t",
+   "Every provider call was a fake; no money"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "paired_cases": [
+  "synthetic-00",
+  "synthetic-02"
+ ],
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "synthetic",
+  "created_at": "2026-12-20T11:23:59.741856-05:00",
+  "exported_at": "2026-12-20T16:24:20.499401+00:00",
+  "git_sha": "6a910f6a0236721c0cc9b042c55765724c39c15d",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-syn",
+  "suite": "synthetic-5-seed0"
+ },
+ "view": "overview"
+}

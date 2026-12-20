@@ -1,0 +1,692 @@
+{
+ "arms": [
+  {
+   "arm_id": "a111",
+   "attempt_id": "contract-judging:a111:0",
+   "code": "111",
+   "completion": "completed",
+   "displayed": [
+    {
+     "access": "full",
+     "author": null,
+     "collection": "bible",
+     "content_sha256": "caf4e3779480288299dd56b4a2520fb77c05dd73",
+     "date": null,
+     "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
+     "document_title": "Matthew",
+     "genre": null,
+     "grade": 3,
+     "judgment_ids": [
+      "synthetic:passage:5dbb9e91-45f5-518f-a2b",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P1"
+     ],
+     "lifecycle": "live",
+     "passage_id": "5dbb9e91-45f5-518f-a2b9-b5e1333f9ffa",
+     "rank": 1,
+     "reference": "Matthew 6:5–15",
+     "speaker": null,
+     "text": "“When you pray, you shall not be as the ",
+     "voice": null
+    },
+    {
+     "access": "full",
+     "author": null,
+     "collection": "bible",
+     "content_sha256": "eae7b73bec875c3f23d749ed46dc3b0ea1afc313",
+     "date": null,
+     "document_id": "f6c464a4-98e0-52be-9599-49d778fca15e",
+     "document_title": "Philippians",
+     "genre": null,
+     "grade": 3,
+     "judgment_ids": [
+      "synthetic:passage:7de85d5a-bb0d-5188-b7a",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P9"
+     ],
+     "lifecycle": "live",
+     "passage_id": "7de85d5a-bb0d-5188-b7a7-281ae495a525",
+     "rank": 2,
+     "reference": "Philippians 4:1–9",
+     "speaker": null,
+     "text": "Therefore, my brothers, beloved and long",
+     "voice": null
+    },
+    {
+     "access": "full",
+     "author": "Thomas Aquinas",
+     "collection": "summa",
+     "content_sha256": "ea55b0d4473fad04708a0ec1325e33798246cc26",
+     "date": "1265 to 1274",
+     "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
+     "document_title": "Summa Theologiae",
+     "genre": null,
+     "grade": 4,
+     "judgment_ids": [
+      "synthetic:passage:5cd56005-c38d-5b34-a7a",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P6"
+     ],
+     "lifecycle": "live",
+     "passage_id": "5cd56005-c38d-5b34-a7a7-5c20d67720f2",
+     "rank": 3,
+     "reference": "Summa Theologiae II-II, q. 83, a. 2, ad ",
+     "speaker": null,
+     "text": "We need to pray to God, not in order to ",
+     "voice": null
+    }
+   ],
+   "excluded": null,
+   "label": "Production shape: HyDE, Cohere, listwise",
+   "lost": [
+    {
+     "access": "full",
+     "author": "Augustine",
+     "collection": "church-fathers",
+     "content_sha256": "f0475d664bcf974f0095ca60ec38c8c7f38743ad",
+     "cut": {
+      "collection": "church-fathers",
+      "cutoff": 3,
+      "decision": "dropped",
+      "input_rank": 4,
+      "merged_into": null,
+      "raw_score": null,
+      "reason": "rank 4 in church-fathers is past the col",
+      "stage": "collection_trim",
+      "stage_id": "contract-judging:a111:0:collection_trim",
+      "stage_seq": 5
+     },
+     "date": "c. 393, early in his priesthood",
+     "document_id": "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+     "document_title": "Our Lord’s Sermon on the Mount",
+     "genre": "commentary",
+     "grade": 4,
+     "judgment_ids": [
+      "synthetic:passage:e6ecda70-a4c6-536b-8c7",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P8"
+     ],
+     "lifecycle": "live",
+     "passage_id": "e6ecda70-a4c6-536b-8c72-c0da877b6cb0",
+     "reference": "Our Lord’s Sermon on the Mount, Book II ",
+     "speaker": null,
+     "voice": null
+    },
+    {
+     "access": "full",
+     "author": "Augustine",
+     "collection": "church-fathers",
+     "content_sha256": "ca91edff3bdc28ac3b0bdd46029b3c6b92ce8716",
+     "cut": {
+      "collection": "church-fathers",
+      "cutoff": null,
+      "decision": "not_selected",
+      "input_rank": 6,
+      "merged_into": null,
+      "raw_score": null,
+      "reason": null,
+      "stage": "listwise",
+      "stage_id": "contract-judging:a111:0:listwise",
+      "stage_seq": 8
+     },
+     "date": "391 to 430, preached over nearly forty y",
+     "document_id": "31b86bfc-292f-5ab7-9056-59599b64a3c3",
+     "document_title": "Sermons on Selected Lessons of the New T",
+     "genre": "sermon",
+     "grade": 2,
+     "judgment_ids": [
+      "synthetic:passage:5432d232-0fd5-5835-9b4",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P5"
+     ],
+     "lifecycle": "live",
+     "passage_id": "5432d232-0fd5-5835-9b4d-14111b71c3d6",
+     "reference": "Sermons on Selected Lessons of the New T",
+     "speaker": null,
+     "voice": null
+    },
+    {
+     "access": "full",
+     "author": "Alphonsus Liguori",
+     "collection": "theologians",
+     "content_sha256": "75ee606b71b960080be8f55c6ab5148fc5af4ef1",
+     "cut": {
+      "collection": "theologians",
+      "cutoff": null,
+      "decision": "not_selected",
+      "input_rank": 8,
+      "merged_into": null,
+      "raw_score": null,
+      "reason": null,
+      "stage": "listwise",
+      "stage_id": "contract-judging:a111:0:listwise",
+      "stage_seq": 8
+     },
+     "date": "1759",
+     "document_id": "d9b5cb58-c453-5627-89f8-f5c34799427e",
+     "document_title": "The Great Means of Salvation and of Perf",
+     "genre": "treatise",
+     "grade": 2,
+     "judgment_ids": [
+      "synthetic:passage:23ac1a86-e0bb-5305-8c8",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P4"
+     ],
+     "lifecycle": "live",
+     "passage_id": "23ac1a86-e0bb-5305-8c8c-a34d762b3564",
+     "reference": "The Great Means of Salvation and of Perf",
+     "speaker": null,
+     "voice": null
+    }
+   ],
+   "repetition": 0,
+   "scores": {
+    "original-v1": {
+     "components": {
+      "C": 75.0,
+      "H": 75.0,
+      "P": 100.0,
+      "R": 67.69572872368245,
+      "Y": 66.71289163019205,
+      "base": 56.98694152465275,
+      "ndcg3": 59.180766027273506,
+      "ndcg5": 73.59113882688324
+     },
+     "eligible": 1,
+     "missing": 0,
+     "pool_version": "unfrozen:96440dfab482",
+     "value": 75.73694152465275
+    },
+    "position-v1": {
+     "components": {
+      "C": 75.0,
+      "H": 75.0,
+      "P": 100.0,
+      "R": 67.69572872368245,
+      "Y": 66.71289163019205,
+      "base": 56.98694152465275,
+      "ndcg3": 59.180766027273506,
+      "ndcg5": 73.59113882688324
+     },
+     "eligible": 1,
+     "missing": 0,
+     "pool_version": "unfrozen:96440dfab482",
+     "value": 75.73694152465275
+    }
+   },
+   "set": {
+    "complementarity": 3,
+    "holistic": 3,
+    "judgment_ids": [
+     "synthetic:set:cc5faac3990363f7",
+     "job-161b23162702add0165b0864#1:set"
+    ]
+   },
+   "source": "fixture",
+   "stages": [
+    {
+     "added": 0,
+     "cut_grades": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "unjudged": 0
+     },
+     "dropped": 0,
+     "events": 6,
+     "merged": 0,
+     "not_selected": 0,
+     "out": 6,
+     "out_grades": {
+      "0": 1,
+      "1": 2,
+      "2": 2,
+      "3": 1,
+      "4": 0,
+      "unjudged": 0
+     },
+     "paths": [
+      "fts"
+     ],
+     "stage": "retrieve:fts",
+     "stage_id": "contract-judging:a111:0:retrieve:fts",
+     "stage_seq": 1
+    },
+    {
+     "added": 0,
+     "cut_grades": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "unjudged": 0
+     },
+     "dropped": 0,
+     "events": 7,
+     "merged": 0,
+     "not_selected": 0,
+     "out": 7,
+     "out_grades": {
+      "0": 1,
+      "1": 1,
+      "2": 0,
+      "3": 2,
+      "4": 3,
+      "unjudged": 0
+     },
+     "paths": [
+      "query"
+     ],
+     "stage": "retrieve:query",
+     "stage_id": "contract-judging:a111:0:retrieve:query",
+     "stage_seq": 2
+    },
+    {
+     "added": 0,
+     "cut_grades": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "unjudged": 0
+     },
+     "dropped": 0,
+     "events": 8,
+     "merged": 0,
+     "not_selected": 0,
+     "out": 8,
+     "out_grades": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 3,
+      "4": 3,
+      "unjudged": 0
+     },
+     "paths": [
+      "hyde"
+     ],
+     "stage": "retrieve:hyde",
+     "stage_id": "contract-judging:a111:0:retrieve:hyde",
+     "stage_seq": 3
+    }
+   ]
+  },
+  {
+   "arm_id": "a110",
+   "attempt_id": "contract-judging:a110:0",
+   "code": "110",
+   "completion": "completed",
+   "displayed": [
+    {
+     "access": "full",
+     "author": null,
+     "collection": "bible",
+     "content_sha256": "caf4e3779480288299dd56b4a2520fb77c05dd73",
+     "date": null,
+     "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
+     "document_title": "Matthew",
+     "genre": null,
+     "grade": 3,
+     "judgment_ids": [
+      "synthetic:passage:5dbb9e91-45f5-518f-a2b",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P1"
+     ],
+     "lifecycle": "live",
+     "passage_id": "5dbb9e91-45f5-518f-a2b9-b5e1333f9ffa",
+     "rank": 1,
+     "reference": "Matthew 6:5–15",
+     "speaker": null,
+     "text": "“When you pray, you shall not be as the ",
+     "voice": null
+    },
+    {
+     "access": "full",
+     "author": null,
+     "collection": "bible",
+     "content_sha256": "eae7b73bec875c3f23d749ed46dc3b0ea1afc313",
+     "date": null,
+     "document_id": "f6c464a4-98e0-52be-9599-49d778fca15e",
+     "document_title": "Philippians",
+     "genre": null,
+     "grade": 3,
+     "judgment_ids": [
+      "synthetic:passage:7de85d5a-bb0d-5188-b7a",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P9"
+     ],
+     "lifecycle": "live",
+     "passage_id": "7de85d5a-bb0d-5188-b7a7-281ae495a525",
+     "rank": 2,
+     "reference": "Philippians 4:1–9",
+     "speaker": null,
+     "text": "Therefore, my brothers, beloved and long",
+     "voice": null
+    },
+    {
+     "access": "full",
+     "author": "Thomas Aquinas",
+     "collection": "summa",
+     "content_sha256": "ea55b0d4473fad04708a0ec1325e33798246cc26",
+     "date": "1265 to 1274",
+     "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
+     "document_title": "Summa Theologiae",
+     "genre": null,
+     "grade": 4,
+     "judgment_ids": [
+      "synthetic:passage:5cd56005-c38d-5b34-a7a",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P6"
+     ],
+     "lifecycle": "live",
+     "passage_id": "5cd56005-c38d-5b34-a7a7-5c20d67720f2",
+     "rank": 3,
+     "reference": "Summa Theologiae II-II, q. 83, a. 2, ad ",
+     "speaker": null,
+     "text": "We need to pray to God, not in order to ",
+     "voice": null
+    }
+   ],
+   "excluded": null,
+   "label": "No listwise: HyDE, Cohere",
+   "lost": [
+    {
+     "access": "full",
+     "author": "Augustine",
+     "collection": "church-fathers",
+     "content_sha256": "f0475d664bcf974f0095ca60ec38c8c7f38743ad",
+     "cut": {
+      "collection": "church-fathers",
+      "cutoff": 3,
+      "decision": "dropped",
+      "input_rank": 4,
+      "merged_into": null,
+      "raw_score": null,
+      "reason": "rank 4 in church-fathers is past the col",
+      "stage": "collection_trim",
+      "stage_id": "contract-judging:a110:0:collection_trim",
+      "stage_seq": 5
+     },
+     "date": "c. 393, early in his priesthood",
+     "document_id": "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+     "document_title": "Our Lord’s Sermon on the Mount",
+     "genre": "commentary",
+     "grade": 4,
+     "judgment_ids": [
+      "synthetic:passage:e6ecda70-a4c6-536b-8c7",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P8"
+     ],
+     "lifecycle": "live",
+     "passage_id": "e6ecda70-a4c6-536b-8c72-c0da877b6cb0",
+     "reference": "Our Lord’s Sermon on the Mount, Book II ",
+     "speaker": null,
+     "voice": null
+    },
+    {
+     "access": "full",
+     "author": "John Chrysostom",
+     "collection": "church-fathers",
+     "content_sha256": "50adda223042185fc9d8e165c1b059de0f7e6b2b",
+     "cut": {
+      "collection": "church-fathers",
+      "cutoff": 3,
+      "decision": "dropped",
+      "input_rank": 5,
+      "merged_into": null,
+      "raw_score": null,
+      "reason": "rank 5 in church-fathers is past the col",
+      "stage": "collection_trim",
+      "stage_id": "contract-judging:a110:0:collection_trim",
+      "stage_seq": 5
+     },
+     "date": "c. 391",
+     "document_id": "38362062-c45e-5626-95ab-912c4a32ef7d",
+     "document_title": "Homilies on the Gospel of Saint John",
+     "genre": "commentary",
+     "grade": 1,
+     "judgment_ids": [
+      "synthetic:passage:8e81cdae-6a17-5827-822"
+     ],
+     "lifecycle": "live",
+     "passage_id": "8e81cdae-6a17-5827-8221-97f0ed132c66",
+     "reference": "Homilies on the Gospel of Saint John, Ho",
+     "speaker": null,
+     "voice": null
+    },
+    {
+     "access": "full",
+     "author": "Blaise Pascal",
+     "collection": "theologians",
+     "content_sha256": "7562f9432662729a14b1f9a1a11577d9285778bf",
+     "cut": {
+      "collection": "theologians",
+      "cutoff": 2,
+      "decision": "dropped",
+      "input_rank": 3,
+      "merged_into": null,
+      "raw_score": null,
+      "reason": "Cohere rank 3 in theologians is past the",
+      "stage": "quota_cap",
+      "stage_id": "contract-judging:a110:0:quota_cap",
+      "stage_seq": 7
+     },
+     "date": "1662",
+     "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
+     "document_title": "Pensées",
+     "genre": "other",
+     "grade": 1,
+     "judgment_ids": [
+      "synthetic:passage:7d03dfe8-6900-546d-9e8",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P10"
+     ],
+     "lifecycle": "live",
+     "passage_id": "7d03dfe8-6900-546d-9e8c-0fdcdf82f41b",
+     "reference": "Pensées, Section VII. Morality and Doctr",
+     "speaker": null,
+     "voice": null
+    }
+   ],
+   "repetition": 0,
+   "scores": {
+    "original-v1": {
+     "components": {
+      "C": 50.0,
+      "H": 75.0,
+      "P": 87.5,
+      "R": 71.84985360175902,
+      "Y": 69.88057880877977,
+      "base": 56.525100782722646,
+      "ndcg3": 59.180766027273506,
+      "ndcg5": 73.59113882688324
+     },
+     "eligible": 1,
+     "missing": 0,
+     "pool_version": "unfrozen:96440dfab482",
+     "value": 71.52510078272265
+    },
+    "position-v1": {
+     "components": {
+      "C": 50.0,
+      "H": 75.0,
+      "P": 91.5052726392592,
+      "R": 71.84985360175902,
+      "Y": 69.88057880877977,
+      "base": 57.32615531057449,
+      "ndcg3": 59.180766027273506,
+      "ndcg5": 73.59113882688324
+     },
+     "eligible": 1,
+     "missing": 0,
+     "pool_version": "unfrozen:96440dfab482",
+     "value": 72.32615531057449
+    }
+   },
+   "set": {
+    "complementarity": 2,
+    "holistic": 3,
+    "judgment_ids": [
+     "synthetic:set:7b8e4ef680e46893"
+    ]
+   },
+   "source": "fixture",
+   "stages": [
+    {
+     "added": 0,
+     "cut_grades": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "unjudged": 0
+     },
+     "dropped": 0,
+     "events": 6,
+     "merged": 0,
+     "not_selected": 0,
+     "out": 6,
+     "out_grades": {
+      "0": 1,
+      "1": 2,
+      "2": 2,
+      "3": 1,
+      "4": 0,
+      "unjudged": 0
+     },
+     "paths": [
+      "fts"
+     ],
+     "stage": "retrieve:fts",
+     "stage_id": "contract-judging:a110:0:retrieve:fts",
+     "stage_seq": 1
+    },
+    {
+     "added": 0,
+     "cut_grades": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "unjudged": 0
+     },
+     "dropped": 0,
+     "events": 7,
+     "merged": 0,
+     "not_selected": 0,
+     "out": 7,
+     "out_grades": {
+      "0": 1,
+      "1": 1,
+      "2": 0,
+      "3": 2,
+      "4": 3,
+      "unjudged": 0
+     },
+     "paths": [
+      "query"
+     ],
+     "stage": "retrieve:query",
+     "stage_id": "contract-judging:a110:0:retrieve:query",
+     "stage_seq": 2
+    },
+    {
+     "added": 0,
+     "cut_grades": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "unjudged": 0
+     },
+     "dropped": 0,
+     "events": 8,
+     "merged": 0,
+     "not_selected": 0,
+     "out": 8,
+     "out_grades": {
+      "0": 0,
+      "1": 0,
+      "2": 2,
+      "3": 3,
+      "4": 3,
+      "unjudged": 0
+     },
+     "paths": [
+      "hyde"
+     ],
+     "stage": "retrieve:hyde",
+     "stage_id": "contract-judging:a110:0:retrieve:hyde",
+     "stage_seq": 3
+    }
+   ]
+  }
+ ],
+ "case": {
+  "case_id": "fixture-prayer",
+  "category": null,
+  "difficulty": "medium",
+  "family_id": "prayer",
+  "intent": "Understand why petitionary prayer makes ",
+  "profile": "open",
+  "question": "Why do I need to pray if God already kno",
+  "tags": [
+   "prayer",
+   "providence",
+   "fixture"
+  ]
+ },
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Fixture run: retrieval lists, scores and",
+   "Synthetic judgments: no model produced t",
+   "Every provider call was a fake; no money"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "pool": [
+  {
+   "document_title": "Summa Theologiae",
+   "grade": 4,
+   "passage_id": "5cd56005-c38d-5b34-a7a7-5c20d67720f2",
+   "reference": "Summa Theologiae II-II, q. 83, a. 2, ad "
+  },
+  {
+   "document_title": "Letters of Augustine",
+   "grade": 4,
+   "passage_id": "9ae4de4a-5572-594b-b655-b6e98239ee39",
+   "reference": "Letters of Augustine, Letter CXXX · To P"
+  },
+  {
+   "document_title": "Our Lord’s Sermon on the Mount",
+   "grade": 4,
+   "passage_id": "e6ecda70-a4c6-536b-8c72-c0da877b6cb0",
+   "reference": "Our Lord’s Sermon on the Mount, Book II "
+  }
+ ],
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "fixture-2026-12-20",
+  "created_at": "2026-12-20T11:24:20.504282-05:00",
+  "exported_at": "2026-12-20T16:24:22.112445+00:00",
+  "git_sha": "6a910f6a0236721c0cc9b042c55765724c39c15d",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-judging",
+  "suite": "fixture-prayer"
+ }
+}
