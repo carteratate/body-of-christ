@@ -15,9 +15,9 @@ The stages chain. A downstream stage takes its parent's fingerprint as an input,
   reused across arms and republishes exactly when the question, text, attribution,
   context and rubric are identical.
 
-Stochastic stages (HyDE retrieval, the listwise model, a judge) take ``draw``: the
-repetition number. A fresh repetition is a new draw and never reads the first one's
-cache. ``batch`` keeps a judgment made alone apart from one made in a batch.
+Stages that can vary between runs (retrieval, the listwise model, a judge) take ``draw``:
+the repetition number. A fresh repetition is a new, independent end-to-end trial and
+never reads the first one's cache, even for an arm without HyDE. ``batch`` keeps a judgment made alone apart from one made in a batch.
 
 Bump :data:`FINGERPRINT_VERSION` when a recipe changes, so no old entry matches by accident.
 """
@@ -36,7 +36,8 @@ FINGERPRINT_VERSION = 1
 STAGE_INPUTS: dict[str, frozenset[str]] = {
     # Candidates from keyword, direct-vector and HyDE-vector search, fused and fetched.
     "retrieval": frozenset({
-        "question", "search", "corpus", "retrieval_shape", "models", "prompts", "implementation", "draw",
+        "question", "search", "corpus", "retrieval_shape", "settings", "models", "prompts", "implementation",
+        "draw",
     }),
     # The dedicated reranker (Cohere) over a capture's candidates, in their order.
     "rerank": frozenset({"parent", "candidate_order", "model", "settings", "implementation"}),
@@ -58,7 +59,8 @@ STAGE_INPUTS: dict[str, frozenset[str]] = {
 STAGE_CODE: dict[str, tuple[str, ...]] = {
     "retrieval": (
         "app/rag/compare/shared_runner.py", "app/rag/pipelines/runner.py", "app/rag/search_plan.py",
-        "app/rag/collection_scope.py", "app/rag/steps/embed.py", "app/rag/steps/hyde_s25.py",
+        "app/rag/collection_scope.py", "app/rag/constants.py", "app/rag/qdrant_client.py",
+        "app/rag/steps/budget.py", "app/rag/steps/embed.py", "app/rag/steps/hyde_s25.py",
         "app/rag/steps/hyde_luna.py", "app/rag/steps/retrieve_fts.py", "app/rag/steps/retrieve_vector.py",
         "app/rag/steps/rrf.py", "app/rag/steps/fetch_positions.py",
     ),

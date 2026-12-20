@@ -8,8 +8,8 @@ under a different plan is refused (``recovery.check_resume``).
 
 Order: repetitions run in turn; within one, cases come in a seeded shuffle and each
 case's arms in their own seeded shuffle, so arms are interleaved rather than run in
-blocks (load and time-of-day bias fall evenly), while arms sharing a capture still run
-next to each other.
+blocks (load and time-of-day bias fall evenly). Arms are sorted by id first, so the
+order they are passed in changes nothing.
 
 The dry run (:meth:`ExecutionPlan.dry_run`) is the default: it reports the resolved
 search, the arms, combinations that cannot run and why, unique retrieval captures (arms
@@ -90,6 +90,24 @@ def retrieval_models() -> dict[str, Any]:
         ),
         "hyde_genre_provider": settings.hyde_genre_provider,
         "embedding": "text-embedding-3-large",
+    }
+
+
+def retrieval_settings() -> dict[str, Any]:
+    """The settings-level retrieval defaults the runner reads at call time, which an arm
+    that does not pin its own falls back to: the same thresholds run_eval_suite.py's
+    capture fingerprint records."""
+    from app.config import settings
+
+    return {
+        "candidate_multiplier": settings.candidate_multiplier,
+        "hyde_luna_concurrency": settings.hyde_luna_concurrency,
+        "cohere_max_pool": settings.cohere_max_pool,
+        "retrieval_k_min": settings.retrieval_k_min,
+        "retrieval_k_max": settings.retrieval_k_max,
+        "rrf_k": settings.rrf_k,
+        "qdrant_oversampling": settings.qdrant_oversampling,
+        "qdrant_rescore": settings.qdrant_rescore,
     }
 
 
@@ -206,12 +224,14 @@ def build_plan(
     seed: int = 0,
     defaults: SearchSpec | None = None,
     models: Mapping[str, Any] | None = None,
+    settings: Mapping[str, Any] | None = None,
     prompts: Mapping[str, str] | None = None,
     implementation: Mapping[str, str] | None = None,
 ) -> ExecutionPlan:
     """The plan for ``suite`` under one scenario. ``defaults`` defaults to the checked
     fresh-visitor search, ``models`` to the configured retrieval models
-    (:func:`retrieval_models`), ``implementation`` to the retrieval code's hashes;
+    (:func:`retrieval_models`), ``settings`` to the retrieval defaults
+    (:func:`retrieval_settings`), ``implementation`` to the retrieval code's hashes;
     ``prompts`` names any prompt not in that code."""
     if repetitions < 1:
         raise ValueError("a plan has at least one repetition")
@@ -222,6 +242,8 @@ def build_plan(
     defaults = defaults or fresh_visitor()
     impl = dict(implementation) if implementation is not None else code_hashes("retrieval")
     models = dict(models) if models is not None else retrieval_models()
+    retrieval_defaults = dict(settings) if settings is not None else retrieval_settings()
+    arms = sorted(arms, key=lambda a: a.arm_id)
 
     shapes: dict[str, dict[str, Any]] = {}
     invalid: list[InvalidArm] = []
@@ -252,7 +274,7 @@ def build_plan(
             for arm in rng.sample(runnable, len(runnable)):
                 key = stage_fingerprint("retrieval", {
                     "question": questions[case_id], "search": searches[case_id], "corpus": corpus,
-                    "retrieval_shape": shapes[arm.arm_id], "models": models,
+                    "retrieval_shape": shapes[arm.arm_id], "settings": retrieval_defaults, "models": models,
                     "prompts": dict(prompts or {}), "implementation": impl, "draw": rep,
                 })
                 items.append(PlanItem(len(items), case_id, arm.arm_id, rep, searches[case_id], key))

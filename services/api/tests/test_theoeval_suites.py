@@ -203,6 +203,11 @@ def test_the_fresh_visitor_search_matches_the_api():
     assert list(spec.collections) == DEFAULT_COLLECTIONS
     assert GuestSearchRequest.model_fields["quota"].default == spec.quota == 3
     assert spec.scopes is None
+    from app.routes.preferences import _DEFAULT_PREFERENCES
+
+    signed_in = defaults_mod.recorded()["signed_in_without_preferences"]
+    assert signed_in["quota"] == _DEFAULT_PREFERENCES.default_quota
+    assert _DEFAULT_PREFERENCES.default_collections == list(spec.collections)
 
 
 def test_a_new_collection_or_quota_change_is_reported(monkeypatch):
@@ -339,6 +344,18 @@ def test_a_changed_retrieval_model_changes_every_capture_key():
     assert not {i.capture_key for i in base.items} & {i.capture_key for i in other.items}
 
 
+def test_a_changed_retrieval_default_changes_every_capture_key():
+    from theoeval.suites.plan import retrieval_settings
+
+    base = _plan(repetitions=1)
+    other = _plan(repetitions=1, settings={**retrieval_settings(), "rrf_k": retrieval_settings()["rrf_k"] + 1})
+    assert not {i.capture_key for i in base.items} & {i.capture_key for i in other.items}
+
+
+def test_arm_order_does_not_change_the_plan():
+    assert _plan(arms=list(reversed(EIGHT))).plan_hash == _plan().plan_hash
+
+
 def test_registry_arms_are_resolved_and_bad_ones_reported():
     prod = _arm("111", arm_id="prod", pipeline="hyde_cohere_luna_seats10t80_ftsminmatch")
     sample = _arm("111", arm_id="noise", pipeline="hyde_cohere_luna_seats10t80_ftsminmatch_hydesample")
@@ -362,6 +379,7 @@ def test_per_case_scenarios_plan_only_their_cases():
 
 def _retrieval(**kw):
     base = dict(question="q", search=SearchSpec(("bible",), 3), corpus=CORPUS, retrieval_shape={"hyde": True},
+                settings={"rrf_k": 60},
                 models={"hyde": "m"}, prompts={"hyde": "p"}, implementation={"f": "h"}, draw=0)
     base.update(kw)
     return base
