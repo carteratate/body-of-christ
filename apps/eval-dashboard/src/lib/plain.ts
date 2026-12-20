@@ -78,8 +78,8 @@ export const CITATION_HELP: { term: string; text: string }[] = [
     term: "Setups 1, 2a, 2b and 2c",
     text:
       "1: the cited passages are the only candidates. 2a: they join the merge of the normal search's lists. 2b: " +
-      "they go straight into Cohere's reorder. 2c: they get places kept for them in the AI final pick, skipping " +
-      "Cohere.",
+      "they go straight into Cohere's reorder. 2c: they get places kept for them in the AI final pick, even when " +
+      "Cohere would have cut them.",
   },
   {
     term: "Same budget and bigger pool",

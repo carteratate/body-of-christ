@@ -54,7 +54,8 @@ class CitationArm:
             "cohere_pool": "the cited passages go straight into Cohere's reorder"
                            + (", replacing the same number of other candidates" if self.placement == "substitute"
                               else ", added on top of the usual candidates"),
-            "listwise_seats": "the cited passages get places kept for them in the AI final pick, skipping Cohere"
+            "listwise_seats": "the cited passages get places kept for them in the AI final pick even when Cohere "
+                              "would have cut them"
                               + (", replacing the lowest-scored places" if self.placement == "substitute"
                                  else ", added on top"),
         }[self.mode]

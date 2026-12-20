@@ -266,7 +266,8 @@ export default async function CitationsPage({ params, searchParams }: Props) {
           <p className="small muted">
             Each step from where the setup&apos;s cited passages join the search. Reached: passages that arrived at the
             step; kept and cut: what it did with them. Strong: graded 3 or 4. &quot;Named passages added&quot; is where
-            cited passages the normal search had not brought join, so a later step can reach more than the one before.
+            cited passages the normal search had not brought join (cited passages it had found go through its steps as
+            usual), so a later step can reach more than the one before.
           </p>
           {v.arms_data.map((a) => (
             <details key={a.arm_id} data-testid={`cite-survival-${a.arm_id}`}>
