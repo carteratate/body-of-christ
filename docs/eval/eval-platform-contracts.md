@@ -210,6 +210,7 @@ prints a dry-run plan. Both call nothing.
 
 ## Open for later steps
 
-- **Judgment pools.** `Score.pool_version` names a frozen pool, but no Pool record or pool
-  location exists yet. Pools span runs and arms, so they don't belong in one run's
-  directory. 2C and 2D settle this before either writes one.
+- **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored
+  once per version at `$THEOEVAL_HOME/pools/<name>/v<k>.json`, outside any run. A version
+  only adds entries to its parent. `PoolGrades` returns a median grade or `Unknown`, never 0.
+  `Score.pool_version` names `<name>/v<k>`. See `docs/eval/judging.md`.

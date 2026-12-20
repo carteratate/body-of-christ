@@ -1,0 +1,376 @@
+"""The judging queue: dispatch planned jobs to the subscription judge, safely and resumably.
+
+- **Refuses without a passing preflight** for the same invocation, in a ``subscription``
+  run, with a backend that bills as ``subscription``. A refused queue leaves every job
+  pending; :func:`export_pending` writes them out.
+- **Concurrency** starts at one; ``Limits.concurrency`` raises it.
+- **Ceilings**: ``max_jobs`` and ``max_tokens`` per queue session. A job's worst-case
+  tokens are reserved before dispatch; a job that does not fit is not started, and the
+  queue stops with ``token_ceiling``. Actual usage settles the reservation when the CLI
+  reports it; when it does not, the whole reservation counts as used and the try is marked
+  usage-unknown.
+- **Pause**: ``should_pause()`` is polled before every dispatch; in-flight jobs finish.
+- **Subscription limit**: the first ``limit`` stops scheduling, in-flight jobs drain, and
+  the report lists what is left. A limited try is not a failed try. Nothing ever buys
+  capacity or switches backend.
+- **Billing or isolation breach**: stops at once, like a limit, and the report says why.
+  The queue will not continue until a new preflight passes.
+- **Retries** are capped (``max_tries`` per job): only invalid output, a backend error and
+  an interrupted try count. Every try's judgments are kept, so invalid and uncertain
+  attempts stay distinct.
+- **Restart**: a job is done once it has a terminal event. On resume, a ``dispatched``
+  event with no outcome is recorded ``interrupted`` (its usage is unknown) and the job
+  retried within its cap; a try whose judgments were written but whose event was not is
+  reconciled from those judgments, never judged again.
+
+Records: jobs and events go to the run directory's ``judge_jobs.jsonl`` and
+``judge_events.jsonl``, judgments to ``judgments.jsonl``, one ``ProviderSpan`` (billing
+``subscription``, no dollars) per try to ``provider_spans.jsonl``.
+"""
+
+from __future__ import annotations
+
+import json
+import threading
+import time
+from collections import Counter
+from collections.abc import Callable, Iterable
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+from theoeval.artifacts import RunDir, atomic_write_text
+from theoeval.judge.anonymity import Ineligible, LeakError, TextStore, assert_no_leaks, identities, judge_item
+from theoeval.judge.backend import CallResult, JudgeBackend
+from theoeval.judge.jobs import COUNTS_AS_TRY, TERMINAL, JobEvent, JudgeJob
+from theoeval.judge.preflight import PreflightReport
+from theoeval.judge.rubrics import SYSTEM_PROMPT, render
+from theoeval.judge.validation import Shown, unjudgeable, validate
+from theoeval.policy import PolicyRefused, SpendPolicy
+from theoeval.records import Billing, Case, Judgment, Passage, ProviderSpan
+
+
+class QueueRefused(RuntimeError):
+    pass
+
+
+@dataclass
+class _ProviderView:
+    name: str
+    billing: Billing
+
+
+@dataclass(frozen=True)
+class Limits:
+    concurrency: int = 1
+    max_jobs: int | None = None
+    max_tokens: int | None = None
+    max_tries: int = 3
+
+    def __post_init__(self) -> None:
+        if self.concurrency < 1 or self.max_tries < 1:
+            raise ValueError("concurrency and max_tries are at least 1")
+
+
+@dataclass
+class QueueReport:
+    stopped: str  # done | paused | subscription_limit | billing | isolation_breach | job_ceiling | token_ceiling
+    counts: dict[str, int] = field(default_factory=dict)
+    remaining: list[str] = field(default_factory=list)
+    exhausted: list[str] = field(default_factory=list)
+    tokens_used: int = 0
+    tokens_unknown_tries: int = 0
+    dispatched: int = 0
+    detail: str | None = None
+    resets_at: int | None = None
+
+    @property
+    def complete(self) -> bool:
+        """Every job ended valid, uncertain or abstained: nothing unjudgeable, nothing left."""
+        return self.stopped == "done" and not self.remaining and not self.exhausted and not self.counts.get("unjudgeable")
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+@dataclass
+class JobBook:
+    """Every job and the state of each, rebuilt from the run directory."""
+
+    jobs: dict[str, JudgeJob]
+    events: dict[str, list[JobEvent]]
+    judged_tries: dict[str, set[int]]
+
+    @classmethod
+    def load(cls, run: RunDir) -> JobBook:
+        jobs: dict[str, JudgeJob] = {}
+        for j in run.iter(JudgeJob):
+            jobs.setdefault(j.job_id, j)
+        events: dict[str, list[JobEvent]] = {}
+        for e in run.iter(JobEvent):
+            events.setdefault(e.job_id, []).append(e)
+        tried: dict[str, set[int]] = {}
+        for jd in run.iter(Judgment):
+            if jd.batch_id and "#" in jd.batch_id:
+                job_id, _, n = jd.batch_id.rpartition("#")
+                if n.isdigit() and job_id in jobs:
+                    tried.setdefault(job_id, set()).add(int(n))
+        return cls(jobs, events, tried)
+
+    def last(self, job_id: str) -> JobEvent | None:
+        evs = self.events.get(job_id)
+        return evs[-1] if evs else None
+
+    def state(self, job_id: str) -> str:
+        e = self.last(job_id)
+        return e.state if e else "pending"
+
+    def tries(self, job_id: str) -> int:
+        return sum(1 for e in self.events.get(job_id, []) if e.state in COUNTS_AS_TRY or e.state in TERMINAL)
+
+    def next_try(self, job_id: str) -> int:
+        return max((e.try_no for e in self.events.get(job_id, [])), default=0) + 1
+
+
+def add_jobs(run: RunDir, jobs: Iterable[JudgeJob]) -> int:
+    """Append planned jobs the run does not hold yet. Unjudgeable jobs are closed at once,
+    with their unjudgeable judgments. Returns how many were added."""
+    book = JobBook.load(run)
+    added = 0
+    for job in jobs:
+        if job.run_id != run.manifest().run_id:
+            raise QueueRefused(f"job {job.job_id} belongs to run {job.run_id}")
+        if job.job_id in book.jobs:
+            continue
+        run.append(job)
+        book.jobs[job.job_id] = job
+        added += 1
+        if not job.jobable:
+            for jd in unjudgeable(job, "claude-subscription"):
+                run.append(jd)
+            run.append(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=0, state="unjudgeable", at=_now(),
+                                detail=job.unjudgeable_reason))
+    return added
+
+
+def export_pending(run: RunDir, out: Path) -> int:
+    """Write every job not yet done, one JSON object per line, for a later or manual run."""
+    book = JobBook.load(run)
+    rows = []
+    for job_id, job in book.jobs.items():
+        st = book.state(job_id)
+        if st not in TERMINAL:
+            rows.append(json.dumps({"job": json.loads(job.model_dump_json()), "state": st, "tries": book.tries(job_id)}))
+    atomic_write_text(out, "".join(r + "\n" for r in rows))
+    return len(rows)
+
+
+@dataclass
+class JudgeQueue:
+    run: RunDir
+    backend: JudgeBackend
+    cases: dict[str, Case]
+    passages: dict[str, Passage]
+    texts: TextStore
+    preflight: PreflightReport | None
+    limits: Limits = field(default_factory=Limits)
+    should_pause: Callable[[], bool] = lambda: False
+    recheck: Callable[[Passage], bool] | None = None
+    extra_forbidden: tuple[str, ...] = ()
+
+    def _refuse_unless_safe(self) -> None:
+        manifest = self.run.manifest()
+        policy = SpendPolicy.from_manifest(manifest)
+        try:
+            policy.check(_ProviderView(self.backend.name, self.backend.billing))
+        except PolicyRefused as e:
+            raise QueueRefused(str(e)) from e
+        if manifest.mode != "subscription":
+            raise QueueRefused(f"a {manifest.mode} run does not judge on the subscription; judging needs mode subscription")
+        if self.backend.billing != "subscription":
+            raise QueueRefused("the judge backend must bill as subscription")
+        if self.preflight is None or not self.preflight.ok:
+            raise QueueRefused("no passing preflight; jobs stay pending (export_pending writes them)")
+        if self.preflight.fingerprint != self.backend.fingerprint:
+            raise QueueRefused("the preflight was made for a different judge command")
+        if self.preflight.model != self.backend.model or self.preflight.effort != self.backend.effort:
+            raise QueueRefused("the preflight was made for a different model or effort; no substitution")
+        self._forbidden = identities(self.passages.values(), [
+            manifest.run_id, *(a.arm_id for a in manifest.arms), *(a.pipeline for a in manifest.arms),
+            *self.extra_forbidden,
+        ])
+
+    # -- prompt --
+
+    def _shown(self, job: JudgeJob) -> tuple[str, dict[str, Shown]]:
+        case = self.cases[job.case_id]
+        variant = job.context_variant or "displayed"
+
+        def build(items):
+            out = []
+            for it in items:
+                p = self.passages[it.passage_id]
+                if p.content_sha256 != it.content_sha256:
+                    raise Ineligible("passage text changed since the job was planned")
+                p = p.model_copy(update={"context_sha256": it.context_sha256})
+                out.append(judge_item(p, it.anon_id, self.texts, variant, self.recheck))
+            return out
+
+        a = build(job.items)
+        b = build(job.items_b) if job.items_b else None
+        prompt = render(job.task, case.question, a, b)
+        assert_no_leaks(prompt, self._forbidden)
+        assert_no_leaks(SYSTEM_PROMPT, self._forbidden)
+        shown = {it.anon_id: Shown(it.text, it.context) for it in (*a, *(b or []))}
+        return prompt, shown
+
+    # -- one try --
+
+    def _try(self, job: JudgeJob, try_no: int) -> tuple[str, CallResult | None, str | None]:
+        """One try. Returns (outcome, backend result, detail). Outcomes: a validation state
+        (valid, uncertain, abstained, invalid), or limit, error, breach, billing, leak,
+        unjudgeable."""
+        try:
+            prompt, shown = self._shown(job)
+        except Ineligible as e:
+            return "unjudgeable", None, str(e)
+        except LeakError as e:
+            return "leak", None, str(e)
+        t0 = time.monotonic_ns()
+        result = self.backend.call(prompt)
+        t1 = time.monotonic_ns()
+        span_id = f"{job.job_id}#{try_no}"
+        self.run.append(ProviderSpan(
+            span_id=span_id, stage="judge", provider=self.backend.name, model=result.resolved_model or job.model,
+            billing="subscription", start_ns=t0, end_ns=max(t1, t0), batch_id=span_id,
+            usage=result.usage, usage_known=result.usage_known,
+        ))
+        if result.outcome != "ok":
+            return result.outcome, result, result.detail
+        verdict = validate(job, result.text or "", shown, try_no=try_no, backend=self.backend.name, span_id=span_id)
+        for jd in verdict.judgments:
+            self.run.append(jd)
+        return verdict.state, result, "; ".join(verdict.errors[:5]) or None
+
+    # -- the loop --
+
+    _STOPS = {"limit": "subscription_limit", "billing": "billing", "breach": "isolation_breach", "leak": "isolation_breach"}
+    _EVENT = {"billing": "refused", "breach": "refused", "leak": "refused"}
+
+    def run_queue(self) -> QueueReport:
+        self._refuse_unless_safe()
+        book = JobBook.load(self.run)
+        self._reconcile(book)
+        report = QueueReport(stopped="done")
+        queue: list[JudgeJob] = []
+        for jid, j in book.jobs.items():
+            if book.state(jid) in TERMINAL:
+                continue
+            if book.tries(jid) >= self.limits.max_tries:
+                report.exhausted.append(jid)
+            else:
+                queue.append(j)
+
+        lock = threading.Lock()
+        reserved = 0
+        stop: list[str] = []
+        inflight: dict[Future, tuple[JudgeJob, int, int]] = {}
+
+        def append_event(ev: JobEvent) -> None:
+            self.run.append(ev)
+            book.events.setdefault(ev.job_id, []).append(ev)
+
+        def finish(job: JudgeJob, try_no: int, held: int, state: str, res: CallResult | None, detail: str | None) -> None:
+            nonlocal reserved
+            used = int(sum(res.usage.values())) if res is not None and res.usage_known else None
+            with lock:
+                reserved -= held
+                if res is not None:
+                    # Unknown usage counts as the whole reservation: never under-count.
+                    report.tokens_used += used if used is not None else held
+                    report.tokens_unknown_tries += used is None
+            if state == "unjudgeable":
+                closed = job.model_copy(update={"unjudgeable_reason": f"at dispatch: {detail}"})
+                for jd in unjudgeable(closed, self.backend.name):
+                    self.run.append(jd.model_copy(update={"judgment_id": f"{jd.judgment_id}@{try_no}"}))
+            append_event(JobEvent(
+                job_id=job.job_id, run_id=job.run_id, try_no=try_no,
+                state=self._EVENT.get(state, state),  # type: ignore[arg-type]
+                at=_now(), reserved_tokens=held, used_tokens=used,
+                span_id=f"{job.job_id}#{try_no}" if res is not None else None, detail=detail,
+            ))
+            if state in self._STOPS:
+                stop.append(self._STOPS[state])
+                report.detail = report.detail or detail
+                if state == "limit" and res is not None:
+                    report.resets_at = res.resets_at
+                queue.insert(0, job)  # not the job's fault: it stays pending
+            elif state in COUNTS_AS_TRY:
+                if book.tries(job.job_id) < self.limits.max_tries:
+                    queue.append(job)
+                else:
+                    report.exhausted.append(job.job_id)
+
+        with ThreadPoolExecutor(max_workers=self.limits.concurrency) as pool:
+            while True:
+                while queue and not stop and len(inflight) < self.limits.concurrency:
+                    if self.should_pause():
+                        stop.append("paused")
+                        break
+                    if self.limits.max_jobs is not None and report.dispatched >= self.limits.max_jobs:
+                        stop.append("job_ceiling")
+                        break
+                    job = queue[0]
+                    with lock:
+                        if self.limits.max_tokens is not None and (
+                            report.tokens_used + reserved + job.est_tokens > self.limits.max_tokens
+                        ):
+                            stop.append("token_ceiling")
+                            break
+                        reserved += job.est_tokens
+                    queue.pop(0)
+                    try_no = book.next_try(job.job_id)
+                    append_event(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=try_no, state="dispatched",
+                                          at=_now(), reserved_tokens=job.est_tokens))
+                    report.dispatched += 1
+                    inflight[pool.submit(self._try, job, try_no)] = (job, try_no, job.est_tokens)
+                if not inflight:
+                    break
+                done, _ = wait(inflight, return_when=FIRST_COMPLETED)
+                for fut in done:
+                    job, try_no, held = inflight.pop(fut)
+                    try:
+                        state, res, detail = fut.result()
+                    except Exception as e:  # noqa: BLE001 - one job's crash must not lose the queue's state
+                        state, res, detail = "error", None, type(e).__name__
+                    finish(job, try_no, held, state, res, detail)
+
+        if stop:
+            report.stopped = stop[0]
+        final = JobBook.load(self.run)
+        report.counts = dict(Counter(final.state(j) for j in final.jobs))
+        exhausted = set(report.exhausted)
+        report.exhausted = sorted(exhausted)
+        report.remaining = sorted(j for j in final.jobs if final.state(j) not in TERMINAL and j not in exhausted)
+        return report
+
+    def _reconcile(self, book: JobBook) -> None:
+        """Close tries a crash left open: judged but unrecorded, or dispatched and lost."""
+        for job_id, evs in book.events.items():
+            last = evs[-1]
+            if last.state != "dispatched":
+                continue
+            job = book.jobs[job_id]
+            if last.try_no in book.judged_tries.get(job_id, set()):
+                states = {jd.status for jd in self.run.iter(Judgment) if jd.batch_id == f"{job_id}#{last.try_no}"}
+                state = "invalid" if "invalid" in states else "uncertain" if "uncertain" in states else (
+                    "abstained" if states == {"abstained"} else "valid")
+                detail = "reconciled from stored judgments after a restart"
+            else:
+                state, detail = "interrupted", "dispatched before a restart with no outcome; usage unknown"
+            ev = JobEvent(job_id=job_id, run_id=job.run_id, try_no=last.try_no, state=state, at=_now(),  # type: ignore[arg-type]
+                          reserved_tokens=last.reserved_tokens, detail=detail)
+            self.run.append(ev)
+            evs.append(ev)
