@@ -558,6 +558,12 @@ def _match(work: Work, cited: tuple[loc.Step, ...], locator: str) -> tuple[_Foun
         hits, paths, deepest = [hits[i] for i in named_kinds], [paths[i] for i in named_kinds], \
             [deepest[i] for i in named_kinds]
     exact = [i for i, path in enumerate(paths) if all(any(c[1:] == s[1:] for s in path) for c in cited)]
+    # An exact match search never shows does not outrank a live passage holding the place:
+    # "CCC 2267" is the current text in §2263-2267, not the superseded 1997 §2267.
+    def live(r: PassageRow) -> bool:
+        return r.searchable and not r.retired and not r.document_retired
+    if not any(live(hits[i]) for i in exact) and any(live(h) for h in hits):
+        exact = []
     if exact and len(exact) < len(hits):  # "Ver. 1-6" means that passage, not one that touches verse 6
         hits, paths, deepest = [hits[i] for i in exact], [paths[i] for i in exact], [deepest[i] for i in exact]
     if not hits:
