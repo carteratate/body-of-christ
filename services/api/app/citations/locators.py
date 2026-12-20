@@ -45,7 +45,14 @@ for _canon, _words in {
         KINDS[_w] = _canon
 
 # Kinds that number the same divisions: "§54" cites what a translation calls "Section 54".
-SAME: dict[str | None, str] = {"section": "para"}
+SAME: dict[str, str] = {"section": "para"}
+
+
+def canon(kind: str) -> str:
+    return SAME.get(kind, kind)
+# Kinds that number a document's paragraphs, whatever a translation calls them: a citation
+# using one the work does not ("art. 8" where Lumen Gentium has §8) is read as a bare number.
+PARAGRAPH_KINDS = frozenset({"para", "art", "section"})
 
 _NUM = r"(?:\d+|[ivxlcdm]+|[IVXLCDM]+)"
 _RANGE = rf"({_NUM})(?:\s*[-–]\s*({_NUM}))?"
@@ -105,7 +112,7 @@ def step_matches(c: Step, p: Step, *, bare_passage: bool = False) -> bool:
     Matt. XIV. 13" is never taken for a homily."""
     ck, clo, chi = c
     pk, plo, phi = p
-    ck, pk = SAME.get(ck, ck), SAME.get(pk, pk)
+    ck, pk = (canon(ck) if ck else None), (canon(pk) if pk else None)
     if ck is not None and (ck != pk if pk is not None else not bare_passage):
         return False
     return plo <= clo and chi <= phi or clo <= plo <= chi or clo <= phi <= chi
@@ -117,7 +124,14 @@ def match_outline(cited: tuple[Step, ...], passage: tuple[Step, ...]) -> int | N
     i = 0
     last = None
     bare = all(k is None for k, _, _ in passage)
-    for c in cited:
+    for j, c in enumerate(cited):
+        # A bare leading number ("III.22", "53") is the passage's first division, never a
+        # number further in ("Homily XLIX · Matt. XIV. 53").
+        if j == 0 and c[0] is None:
+            if not passage or not step_matches(c, passage[0], bare_passage=bare):
+                return None
+            last, i = 0, 1
+            continue
         while i < len(passage) and not step_matches(c, passage[i], bare_passage=bare):
             i += 1
         if i == len(passage):

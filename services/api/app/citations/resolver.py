@@ -27,14 +27,19 @@ from app.citations.text import fold, number, slug, title_key
 WHOLE_WORK_MAX = 3
 MAX_CANDIDATES = 10
 
-# Common Latin titles of works the corpus holds under English titles (title keys).
-LATIN: dict[str, str] = {
-    "civitate dei": "city god", "confessiones": "confessions augustine", "trinitate": "holy trinity",
-    "doctrina christiana": "christian doctrine", "enchiridion": "enchiridion",
-    "incarnatione verbi": "incarnation word", "adversus haereses": "against heresies",
-    "contra faustum": "reply faustus manichaean", "imitatione christi": "imitation christ",
-    "consolatione philosophiae": "consolation philosophy", "cur deus homo": "cur deus homo",
+# Other names for titles the corpus holds (title keys): Latin titles, and English titles of
+# works held under a Latin one. A name may mean several works: the author then decides.
+OTHER_NAMES: dict[str, tuple[str, ...]] = {
+    "civitate dei": ("city god",), "confessiones": ("confessions augustine",),
+    "trinitate": ("holy trinity",), "trinity": ("holy trinity", "trinitate"), "holy trinity": ("trinitate",),
+    "doctrina christiana": ("christian doctrine",), "incarnatione verbi": ("incarnation word",),
+    "adversus haereses": ("against heresies",), "contra faustum": ("reply faustus manichaean",),
+    "imitatione christi": ("imitation christ",), "consolatione philosophiae": ("consolation philosophy",),
+    "confessions": ("confessions augustine",), "epistles": ("letters",), "epistulae": ("letters",),
+    "epistolae": ("letters",), "sermones": ("sermons",),
 }
+# Words an author's name shares with other authors' names: never enough to tell them apart.
+_AUTHOR_FILLER = {"pope", "bishop", "blessed", "doctor", "father", "fr", "abbot", "deacon", "priest"}
 SPECIAL: dict[str, tuple[str, ...]] = {
     "summa": ("summa", "summa theologiae", "summa theologica", "st", "s th", "sth"),
     "ccc": ("ccc", "catechism", "catechism catholic church"),
@@ -96,6 +101,42 @@ def _parse(scheme: str, text: str) -> object:
     return loc.outline(text)
 
 
+def _author_words(name: str | None) -> frozenset[str]:
+    return frozenset(w for w in title_key(name or "").split() if w not in _AUTHOR_FILLER)
+
+
+def author_matches(cited: str, held: str | None) -> bool:
+    """Whether a cited author names the work's author: one name's words contain the other's
+    ("Augustine" and "Augustine of Hippo"; "Chrysostom" and "John Chrysostom"), so "Leo the
+    Great" never matches "Gregory the Great". A work with no author matches anyone."""
+    a, b = _author_words(cited), _author_words(held)
+    if not b or not a:
+        return True
+    return a <= b or b <= a
+
+
+# Words a cited title may leave out of the held one: "Homilies on John" for "Homilies on
+# the Gospel of Saint John", never for "Ten Homilies on the First Epistle of John".
+_TITLE_FILLER = frozenset({"gospel", "blessed", "holy", "apostle", "according", "sermons", "book", "books"})
+
+
+def _in_order(want: list[str], have: list[str]) -> bool:
+    """``want`` is ``have`` with only filler words left out, in the same order."""
+    i = 0
+    for w in have:
+        if i < len(want) and w == want[i]:
+            i += 1
+        elif w not in _TITLE_FILLER:
+            return False
+    return i == len(want)
+
+
+@dataclass(frozen=True)
+class WorkMatch:
+    works: tuple[Work, ...]           # the works the citation may mean, author checked
+    by_title: tuple[Work, ...] = ()   # works the title alone matched, before the author check
+
+
 class CitationIndex:
     """The works the resolver can resolve into, built deterministically from passage rows."""
 
@@ -106,6 +147,8 @@ class CitationIndex:
         for w in works:
             for n in w.names:
                 self._by_name[n].append(w.key)
+        self._title_keys: tuple[tuple[str, str, re.Pattern[str]], ...] = tuple(
+            (w.key, tk, re.compile(rf"(?:^| ){re.escape(tk)}(?: |$)")) for w in works if (tk := title_key(w.title)))
 
     @classmethod
     def from_rows(cls, rows: Iterable[PassageRow]) -> CitationIndex:
@@ -153,28 +196,59 @@ class CitationIndex:
 
     # -- finding the work --
 
-    def candidates(self, citation: Citation) -> list[Work]:
+    def find(self, citation: Citation) -> WorkMatch:
+        """The works a citation names. In order, stopping at the first that leaves a work
+        after the author check: a work key; the exact title (or a standard name for the
+        Summa, Catechism or Code); another name for it (OTHER_NAMES); then a looser title
+        match: the cited words inside a title, when they are two or more words or open it
+        ("Letters" for "Letters of Jerome", never "Letter" for "The Spirit and the Letter")."""
         if citation.work in self.works:
-            return [self.works[citation.work]]
+            return WorkMatch((self.works[citation.work],))
         raw = re.sub(r"[^a-z0-9 ]", "", fold(citation.work)).strip()
         for key, names in SPECIAL.items():
             if raw in names and key in self.works:
-                return [self.works[key]]
+                return WorkMatch((self.works[key],))
         k = title_key(citation.work)
-        if not self._by_name.get(k):  # a held title wins over the Latin table ("De Trinitate" is Hilary's)
-            k = next((v for lat, v in LATIN.items() if k == lat or k.endswith(" " + lat) or k.startswith(lat + " ")), k)
-        found = list(dict.fromkeys(self._by_name.get(k, [])))
-        if not found and k:
-            pat = re.compile(rf"(?:^| ){re.escape(k)}(?: |$)")
-            found = [w.key for w in self.works.values()
-                     if pat.search(title_key(w.title)) or (len(title_key(w.title).split()) >= 2
-                                                           and re.search(rf"(?:^| ){re.escape(title_key(w.title))}(?: |$)", k))]
-        works = [self.works[x] for x in found]
-        if citation.author and len(works) > 1:
-            want = set(title_key(citation.author).split())
-            by_author = [w for w in works if want & set(title_key(w.author or "").split())]
-            works = by_author or works
-        return works
+        if not k:
+            return WorkMatch(())
+        tried: list[Work] = []
+
+        def keep(keys: Iterable[str]) -> tuple[Work, ...] | None:
+            ws = [self.works[x] for x in dict.fromkeys(keys) if self.works[x] not in tried]
+            tried.extend(ws)
+            if citation.author:
+                ws = [w for w in ws if author_matches(citation.author, w.author)]
+            return tuple(ws) or None
+
+        by_author = bool(citation.author)
+        stages = [
+            lambda: self._by_name.get(k, []),
+            lambda: [x for alt in OTHER_NAMES.get(k, ()) for x in self._by_name.get(alt, [])],
+            lambda: self._loose(k, by_author),
+            lambda: [x for alt in OTHER_NAMES.get(k, ()) for x in self._loose(alt, by_author)],
+        ]
+        for stage in stages:
+            if (found := keep(stage())) is not None:
+                return WorkMatch(found, tuple(tried))
+        return WorkMatch((), tuple(tried))
+
+    def _loose(self, k: str, by_author: bool) -> list[str]:
+        """Titles the cited words sit inside (two or more words), or open: one word opens a
+        title only when an author is cited ("Letters" by Jerome for "Letters of Jerome";
+        never "Faith" alone for "The Faith of Our Fathers")."""
+        words = k.split()
+        inside = re.compile(rf"(?:^| ){re.escape(k)}(?: |$)")
+        out = []
+        for key, tk, whole in self._title_keys:
+            if len(words) >= 2 and inside.search(tk):
+                out.append(key)
+            elif tk.startswith(k + " ") and (len(words) >= 2 or by_author):
+                out.append(key)
+            elif len(tk.split()) >= 2 and whole.search(k):
+                out.append(key)  # the cited name holds the whole title: "Augustine's City of God"
+            elif by_author and len(words) >= 2 and _in_order(words, tk.split()):
+                out.append(key)  # "Homilies on John" by Chrysostom: "Homilies on the Gospel of Saint John"
+        return out
 
 
 def _eligibility(rows: Sequence[PassageRow], scope: frozenset[str] | None) -> tuple[list[str], dict[str, IneligibleReason]]:
@@ -219,19 +293,21 @@ def _summa(work: Work, locator: str) -> _Found:
     place = loc.summa(locator)
     if place is None:
         return _Found((), "unsupported_form", f"no question number could be read in '{locator}'")
-    hits = [r for r, p in zip(work.rows, work.places, strict=True)
-            if isinstance(p, loc.SummaPlace) and p.question == place.question
-            and (place.part is None or p.part == place.part)
-            and (place.article is None or p.article == place.article)
-            and (place.section is None or p.section == place.section)]
+    hits, parts_hit = [], set()
+    for r, p in zip(work.rows, work.places, strict=True):
+        if (isinstance(p, loc.SummaPlace) and p.question == place.question
+                and (place.part is None or p.part == place.part)
+                and (place.article is None or p.article == place.article)
+                and (place.section is None or p.section == place.section)):
+            hits.append(r)
+            parts_hit.add(p.part)
     norm = place.text()
     if not hits:
         same_q = any(isinstance(p, loc.SummaPlace) and p.question == place.question
                      and (place.part is None or p.part == place.part) for p in work.places)
         what = "no such article or section" if same_q else "no such question"
         return _Found((), "not_found", f"{norm}: {what} in the Summa", locator_norm=norm)
-    parts = sorted({p.part for r, p in zip(work.rows, work.places, strict=True)
-                    if r in hits and isinstance(p, loc.SummaPlace)}, key=lambda x: loc.SUMMA_PARTS.index(x))
+    parts = sorted((x for x in parts_hit if x), key=loc.SUMMA_PARTS.index)
     if place.part is None and len(parts) > 1:
         return _Found((), "ambiguous", f"q. {place.question} exists in {len(parts)} parts of the Summa",
                       candidates=tuple(f"summa {pt}, q. {place.question}" + (f", a. {place.article}" if place.article else "")
@@ -244,10 +320,15 @@ def _bible(work: Work, citation: Citation, locator: str) -> _Found:
     if place is None:
         return _Found((), "unsupported_form", f"no chapter could be read in '{locator}'")
     norm = f"{work.title} {place.text()}"
-    hint = fold(" ".join(x for x in (citation.locator, citation.raw, citation.work) if x))
-    if work.title == "Psalms" and any(re.search(rf"\b{h}\b", hint) for h in bib.VULGATE_HINTS):
+    if work.title == "Psalms" and (bib.VULGATE_FORM.search(locator) or bib.VULGATE_FORM.search(citation.work)):
         mapped = bib.vulgate_psalm(place.chapter)
-        target = loc.BiblePlace(mapped[0], mapped[-1], place.verse, place.verse_end if len(mapped) == 1 else None)
+        if place.verse is None or place.chapter != place.chapter_end:
+            target = loc.BiblePlace(mapped[0], mapped[-1], None, None)
+        else:
+            ps, v = bib.vulgate_psalm_verse(place.chapter, place.verse)
+            ps_end, v_end = bib.vulgate_psalm_verse(place.chapter, place.verse_end or place.verse)
+            target = loc.BiblePlace(ps, ps_end, v, v_end)
+            mapped = tuple(dict.fromkeys((ps, ps_end)))
         hits = _bible_hits(work, target)
         if hits:
             return _Found(hits, "edition_mismatch",
@@ -304,13 +385,23 @@ def _residual_words(locator: str) -> set[str]:
     return out
 
 
-def _outline(work: Work, locator: str) -> _Found:
-    cited = loc.outline(locator)
-    if not cited:
-        return _by_label(work, locator) or _Found((), "unsupported_form",
-                                                   f"no section number could be read in '{locator}'")
+def _kinds(work: Work) -> tuple[set[str], str | None]:
+    """The kinds of division the work numbers, and the one most passages start with."""
+    seen: set[str] = set()
+    first: dict[str, int] = defaultdict(int)  # canonical kind -> passages it opens
+    for steps in work.places:
+        if isinstance(steps, tuple) and steps:
+            seen |= {loc.canon(k) for k, _, _ in steps if k is not None}
+            if (opening := steps[0][0]) is not None:
+                first[loc.canon(opening)] += 1
+    return seen, (max(sorted(first), key=first.__getitem__) if first else None)
+
+
+def _match(work: Work, cited: tuple[loc.Step, ...], locator: str) -> tuple[_Found, bool]:
+    """The passages a numbered place names, and whether each was matched down to its last
+    step (the citation is as fine as the passages are divided)."""
     norm = loc.steps_text(cited)
-    hits, paths = [], []
+    hits, paths, deepest = [], [], []
     for r, steps in zip(work.rows, work.places, strict=True):
         if not isinstance(steps, tuple):
             continue
@@ -318,30 +409,79 @@ def _outline(work: Work, locator: str) -> _Found:
         if last is not None:
             hits.append(r)
             paths.append(steps[:last + 1])
+            deepest.append(last == len(steps) - 1)
+    label = {r.passage_id: lab for r, lab in zip(work.rows, work.labels, strict=True)}
     words = _residual_words(locator)
     if words and hits:  # "Part I · Introduction": the words narrow what the numbers found
-        label = {r.passage_id: lab for r, lab in zip(work.rows, work.labels, strict=True)}
         named = [i for i, r in enumerate(hits) if words <= set(label[r.passage_id].split())]
         if named:
-            hits, paths = [hits[i] for i in named], [paths[i] for i in named]
+            hits, paths, deepest = [hits[i] for i in named], [paths[i] for i in named], [deepest[i] for i in named]
     exact = [i for i, path in enumerate(paths) if all(any(c[1:] == s[1:] for s in path) for c in cited)]
     if exact and len(exact) < len(hits):  # "Ver. 1-6" means that passage, not one that touches verse 6
-        hits, paths = [hits[i] for i in exact], [paths[i] for i in exact]
-    if hits:
-        distinct = list(dict.fromkeys(paths))
-        if len(distinct) > 1 and len({p[:-1] for p in distinct}) > 1:
-            return _Found((), "ambiguous", f"'{locator}' fits {len(distinct)} places in {work.title}",
-                          candidates=tuple(loc.steps_text(p) for p in distinct[:MAX_CANDIDATES]), locator_norm=norm)
-        return _Found(tuple(hits), reason=norm, locator_norm=norm)
+        hits, paths, deepest = [hits[i] for i in exact], [paths[i] for i in exact], [deepest[i] for i in exact]
+    if not hits:
+        return _Found((), "not_found", f"no {norm} in {work.title}", locator_norm=norm), False
+    distinct = list(dict.fromkeys(paths))
+    if len(distinct) > 1 and len({p[:-1] for p in distinct}) > 1:
+        return _Found((), "ambiguous", f"'{locator}' fits {len(distinct)} places in {work.title}",
+                      candidates=tuple(loc.steps_text(p) for p in distinct[:MAX_CANDIDATES]), locator_norm=norm), False
+    if all(deepest):
+        # The same numbers under different headings ("Session 13 ... Chapter IV" of two decrees).
+        heads: dict[frozenset[str], str] = {}
+        for r in hits:
+            heads.setdefault(frozenset(_residual_words(label[r.passage_id])), label[r.passage_id])
+        if len(heads) > 1 and not words:
+            return _Found((), "ambiguous", f"'{locator}' fits {len(heads)} differently named places in {work.title}",
+                          candidates=tuple(list(heads.values())[:MAX_CANDIDATES]), locator_norm=norm), True
+    return _Found(tuple(hits), reason=norm, locator_norm=norm), all(deepest)
+
+
+def _outline(work: Work, locator: str) -> _Found:
+    cited = loc.outline(locator)
+    if not cited:
+        return _by_label(work, locator) or _Found((), "unsupported_form",
+                                                   f"no section number could be read in '{locator}'")
+    kinds, top = _kinds(work)
+    if not kinds and not any(isinstance(p, tuple) and p for p in work.places):
+        return _by_label(work, locator) or _Found(
+            (), "unsupported_form", f"{work.title} in this corpus does not number its divisions: "
+                                    "a part can be cited by its heading", locator_norm=loc.steps_text(cited))
+    # A paragraph-like kind the work does not use ("art. 8" where it has §8) is read as a bare
+    # number; any other kind it never numbers ("Mansion 7") cannot be found by number.
+    missing = [k for k, _, _ in cited if k is not None and loc.canon(k) not in kinds]
+    if any(k not in loc.PARAGRAPH_KINDS for k in missing):
+        return _by_label(work, locator) or _Found(
+            (), "unsupported_form", f"{work.title} in this corpus does not number its {missing[0]}s: a part can "
+                                    "be cited by its heading or by the divisions it numbers", locator_norm=loc.steps_text(cited))
+    cited = tuple((None if k in missing else k, lo, hi) for k, lo, hi in cited)
+    norm = loc.steps_text(cited)
+    found, _ = _match(work, cited, locator)
+    if found.rows or found.outcome == "ambiguous":
+        return found
+    # Finer than this edition divides ("Confessions 10.27.38" where the corpus stops at
+    # book 10, chapter 27): the enclosing place, when nothing inside it is numbered further.
+    for n in range(len(cited) - 1, 0, -1):
+        coarse, deepest = _match(work, cited[:n], loc.steps_text(cited[:n]))
+        if coarse.rows:
+            if deepest:
+                return _Found(coarse.rows, "edition_mismatch",
+                              f"{loc.steps_text(cited[:n])} of {work.title}: this edition does not divide it "
+                              f"further, so {norm} is inside these passages", locator_norm=coarse.locator_norm)
+            break
     if (named := _by_label(work, locator)) is not None:
         return named
     kind, n, _ = cited[0]
-    known = sorted({lo for steps in work.places if isinstance(steps, tuple)
-                    for k, lo, _hi in steps if k == kind or kind is None})
+    kind = loc.canon(kind) if kind is not None else top
+    known = sorted({lo for steps in work.places if isinstance(steps, tuple) and steps
+                    for k, lo, _hi in steps[:1] if k is not None and loc.canon(k) == kind})
     if kind is not None and known and known[0] < n < known[-1] and n not in known:
         return _Found((), "corpus_gap", f"{work.title} in the corpus has {kind} {known[0]} to {known[-1]} "
                                         f"but not {kind} {n}", locator_norm=norm)
     return _Found((), "not_found", f"no {norm} in {work.title}", locator_norm=norm)
+
+
+# When several works fit and none holds the place, the first of these that one of them gives.
+_FAILURE_ORDER = ("ambiguous", "corpus_gap", "edition_mismatch", "not_found", "unsupported_form", "other")
 
 
 def resolve(citation: Citation, index: CitationIndex, *, scope: frozenset[str] | None = None) -> Resolution:
@@ -352,10 +492,16 @@ def resolve(citation: Citation, index: CitationIndex, *, scope: frozenset[str] |
         m = re.match(r"\s*((?:[1-4]\s*)?[A-Za-z][A-Za-z .]*?)\.?\s+(\d.*)$", citation.locator or "")
         if m and bib.book(m.group(1)):
             citation = Citation(citation.rank, m.group(1), m.group(2), citation.author, citation.raw)
-    works = index.candidates(citation)
-    if not works and bib.book(citation.work):
-        works = index.candidates(Citation(citation.rank, bib.book(citation.work) or "", citation.locator))
+    match = index.find(citation)
+    if not match.works and (book := bib.book(citation.work)):
+        match = index.find(Citation(citation.rank, book, citation.locator, None, citation.raw))
+    works: tuple[Work, ...] = match.works
     if not works:
+        if match.by_title:
+            held = "; ".join(f"{w.title} by {w.author or 'an unnamed author'}" for w in match.by_title[:3])
+            return Resolution("not_found", f"the corpus holds {held}, not '{citation.work}' by {citation.author}: "
+                                           "it may be a work the corpus does not hold, or a wrong attribution",
+                              candidates=tuple(w.key for w in match.by_title[:MAX_CANDIDATES]), version=index.version)
         return Resolution("not_found", f"no work in the corpus matches '{citation.work}'"
                           + (f" by {citation.author}" if citation.author else "")
                           + ": it may be a work the corpus does not hold, or one that does not exist",
@@ -363,12 +509,23 @@ def resolve(citation: Citation, index: CitationIndex, *, scope: frozenset[str] |
     if len(works) > 1:
         found = [(w, _in_work(w, citation)) for w in works]
         hits = [(w, f) for w, f in found if f.rows]
-        if len(hits) != 1:
-            return Resolution("ambiguous", f"'{citation.work}' fits {len(works)} works",
-                              candidates=tuple(w.key for w in works[:MAX_CANDIDATES]), version=index.version)
+        if len(hits) > 1:
+            return Resolution("ambiguous", f"'{citation.work}' fits {len(hits)} works that hold this place",
+                              candidates=tuple(w.key for w, _ in hits[:MAX_CANDIDATES]), version=index.version)
+        if not hits:  # none holds the place: the most telling failure among them
+            work, f = min(found, key=lambda wf: _FAILURE_ORDER.index(wf[1].outcome)
+                          if wf[1].outcome in _FAILURE_ORDER else len(_FAILURE_ORDER))
+            if f.outcome == "ambiguous":
+                return Resolution("ambiguous", f.reason, work_key=work.key, candidates=f.candidates,
+                                  locator_norm=f.locator_norm, version=index.version)
+            others = ", ".join(w.key for w, _ in found[:MAX_CANDIDATES])
+            return Resolution(f.outcome, f"{f.reason} (checked {len(found)} works named '{citation.work}': {others})",  # type: ignore[arg-type]
+                              work_key=work.key, candidates=tuple(w.key for w, _ in found[:MAX_CANDIDATES]),
+                              locator_norm=f.locator_norm, version=index.version)
         work, f = hits[0]
     else:
-        work, f = works[0], _in_work(works[0], citation)
+        work = next(iter(works))
+        f = _in_work(work, citation)
     collections = {r.passage_id: r.collection for r in f.rows}
     if not f.rows:
         return Resolution(f.outcome, f.reason, work_key=work.key, candidates=f.candidates,  # type: ignore[arg-type]
@@ -389,6 +546,12 @@ _BIBLE_Q = re.compile(r"^\s*((?:[1-4]|i{1,3}|iv)?\s*[A-Za-z][A-Za-z ]*?)\.?\s+(\
 _CCC_Q = re.compile(r"^\s*(?:ccc|catechism(?: of the catholic church)?)\s*,?\s*(?:§§?|para\.?|n\.?|no\.?)?\s*(\d+(?:\s*[-–]\s*\d+)?)\s*$", re.I)
 _CIC_Q = re.compile(r"^\s*(?:cic|code of canon law)?\s*,?\s*(?:can\.?|canon)\s*(\d+)\s*$", re.I)
 _SUMMA_Q = re.compile(r"^\s*(?:summa theologiae|summa theologica|summa|st|s\.\s*th\.)\b[\s,]*(.+)$", re.I)
+# The whole rest of an exact Summa reference: an optional part, then "q. N" (with article and
+# section) or the compact "N.N"; nothing else.
+_SUMMA_PLACE = re.compile(
+    r"(?:(?:i-ii|i-iiae|ia-?iiae|1a-?2ae|ii-ii|ii-iiae|iia-?iiae|2a-?2ae|iii|iiia|3a|ia|1a|i|suppl\.?)[\s,]+)?"
+    r"(?:q\.?\s*\d+(?:[\s,]+a\.?\s*\d+)?(?:[\s,]+(?:co\.?|ad\s*\d+|obj\.?\s*\d+|sed contra|prologue))?"
+    r"|\d+\s*\.\s*\d+(?:\s*\.\s*\d+)?)")
 
 
 def parse_reference(question: str, index: CitationIndex) -> Citation | None:
@@ -400,9 +563,8 @@ def parse_reference(question: str, index: CitationIndex) -> Citation | None:
         return Citation(1, "ccc", m.group(1), raw=question)
     if m := _CIC_Q.match(q):
         return Citation(1, "cic", f"Can. {m.group(1)}", raw=question)
-    if (m := _SUMMA_Q.match(q)) and loc.summa(m.group(1)) is not None and re.search(r"\d", m.group(1)):
-        if re.fullmatch(r"[\sIVXivx\-.,:;0-9a-z]*", fold(m.group(1))) and len(m.group(1)) <= 60:
-            return Citation(1, "summa", m.group(1), raw=question)
+    if (m := _SUMMA_Q.match(q)) and _SUMMA_PLACE.fullmatch(fold(m.group(1)).strip(" ,.;:")):
+        return Citation(1, "summa", m.group(1), raw=question)
     if (m := _BIBLE_Q.match(q)) and bib.book(m.group(1)):
         return Citation(1, bib.book(m.group(1)) or "", m.group(2), raw=question)
     # "<work title>, <place>" for a work the index holds

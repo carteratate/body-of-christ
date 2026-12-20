@@ -78,6 +78,19 @@ ROWS = [
     row("summa", "Summa Theologiae", "Summa Theologiae I-II, q. 90, a. 1, co.: Whether law is something pertaining to reason?",
         "Thomas Aquinas", passage_id="st-i-ii-90-1-co"),
     row("church-fathers", "Epistle to Diognetus", "Epistle to Diognetus, Chapter VI", "Mathetes", passage_id="diog-6"),
+    # Review r1: same-titled works by other authors, a generic-titled work, more psalms, a
+    # work divided coarser than its standard citations, a council with two decrees.
+    row("church-fathers", "Letters", "Letters, Letter XXII · To the Brethren", "Basil", passage_id="basil-22"),
+    row("church-fathers", "On the Spirit and the Letter", "On the Spirit and the Letter, Chapter 12", "Augustine",
+        passage_id="spirit-letter-12"),
+    row("bible", "Psalms", "Psalms 22", passage_id="ps-22"),
+    row("bible", "Psalms", "Psalms 10", passage_id="ps-10"),
+    row("theologians", "The Interior Castle", "The Interior Castle, The Seventh Mansions · Chapter I", "Teresa of Avila",
+        passage_id="castle-7-1"),
+    row("councils", "Council of Trent", "Council of Trent, Session 13, Decree on the Eucharist, Chapter IV",
+        passage_id="trent-13-euch-4"),
+    row("councils", "Council of Trent", "Council of Trent, Session 13, Decree on Reformation, Chapter IV",
+        passage_id="trent-13-ref-4"),
     # Church law, councils and papal documents.
     row("church-law", "Code of Canon Law (1983)", "Code of Canon Law, Can. 1055", passage_id="can-1055"),
     row("councils", "Council of Trent", "Council of Trent, Session 6, Decree on Reformation, Chapter IV", passage_id="trent-6-4"),
@@ -294,3 +307,79 @@ def test_snapshot_rows_take_each_documents_newest_snapshot(tmp_path):
     full = snap("full-only", [{**bare, "id": "d2"}], [{"id": "c3", "document_id": "d2", "reference": "x"}], gz=False)
     (row,) = from_snapshot_dirs([full])
     assert (row.genre, row.issuer, row.scope_fields_known) == (None, None, False)
+
+
+# --- review r1: wrong passages must never come back as resolved --------------------------
+
+
+def test_the_cited_author_decides_even_when_one_title_matches(index):
+    from app.citations.resolver import author_matches
+
+    assert r(index, "Letters", "22", "Jerome").passage_ids == ("jer-22",)  # "Letters" alone is Basil's
+    assert r(index, "Letters", "Letter 22", "Basil").passage_ids == ("basil-22",)
+    res = r(index, "Letters", "Letter 22", "Gregory the Great")
+    assert res.outcome == "not_found" and "Letters by Basil" in res.reason and not res.passage_ids
+    assert not author_matches("Leo the Great", "Gregory the Great")
+    assert not author_matches("Cyril of Alexandria", "Cyril of Jerusalem")
+    assert author_matches("Augustine of Hippo", "Augustine") and author_matches("Chrysostom", "John Chrysostom")
+    assert author_matches("Pope Leo XIII", "Leo XIII") and author_matches("Anyone", None)
+
+
+def test_a_one_word_title_never_matches_a_title_it_does_not_open(index):
+    for work, locator, author in [("Letter", "12", "Augustine"), ("Homily", "1", None), ("Spirit", "12", None)]:
+        assert r(index, work, locator, author).outcome != "resolved"
+    assert r(index, "Spirit and the Letter", "12").passage_ids == ("spirit-letter-12",)
+
+
+def test_only_a_numbering_named_for_the_cited_number_renumbers_a_psalm(index):
+    assert r(index, "Psalms", "22:1 (LXX 21)").passage_ids == ("ps-22",)  # the Hebrew number is cited
+    assert resolve(Citation(1, "Psalms", "51", raw="Psalm 51 (Latin: Miserere)"), index).passage_ids == ("ps-51",)
+    assert resolve(Citation(1, "Psalms", "22", raw="Dr. Hahn on Psalm 22"), index).passage_ids == ("ps-22",)
+    for loc_ in ("LXX 50", "50 (Vulgate)", "Vulg. 50:3"):
+        res = r(index, "Psalms", loc_)
+        assert res.outcome == "edition_mismatch" and res.passage_ids == ("ps-51",), loc_
+    assert r(index, "Psalms", "9:25 (Vulgate)").passage_ids == ("ps-10",)  # Vulgate 9:22-39 is Hebrew 10
+    assert bib.vulgate_psalm_verse(9, 25) == (10, 4) and bib.vulgate_psalm_verse(113, 10) == (115, 2)
+
+
+def test_a_finer_number_than_the_edition_divides_resolves_to_the_enclosing_place(index):
+    res = r(index, "Against Heresies", "III.22.4", "Irenaeus")
+    assert res.outcome == "edition_mismatch" and res.passage_ids == ("ah-3-22",) and "does not divide" in res.reason
+    assert r(index, "City of God", "XIX.13.2").passage_ids == ("cog-19-13",)
+    # The chapter level exists in book XIX, so a missing chapter is not the whole book.
+    assert r(index, "City of God", "Book XIX, chapter 14").outcome == "not_found"
+
+
+def test_several_works_none_holding_the_place_is_not_ambiguous(index):
+    res = r(index, "Against Heresies", "Book II, chapter 3")
+    assert res.outcome == "not_found" and len(res.candidates) == 2
+
+
+def test_kinds_the_work_does_not_number(index):
+    assert r(index, "Lumen Gentium", "art. 8").passage_ids == ("lg-8",)  # paragraphs by another name
+    assert r(index, "Interior Castle", "Mansion 7").outcome == "unsupported_form"
+    assert r(index, "Interior Castle", "Seventh Mansions").passage_ids == ("castle-7-1",)
+
+
+def test_a_bare_number_is_the_first_division(index):
+    assert r(index, "Homilies on the Gospel of Saint Matthew", "15").outcome != "resolved"  # not "Matt. XV."
+    assert r(index, "Homilies on the Gospel of Saint Matthew", "53").outcome == "corpus_gap"
+    assert r(index, "Homilies on the Gospel of Saint Matthew", "54").passage_ids == ("chm-LIV",)
+
+
+def test_the_same_numbers_under_two_headings_are_ambiguous(index):
+    res = r(index, "Council of Trent", "Session 13, Chapter 4")
+    assert res.outcome == "ambiguous" and len(res.candidates) == 2
+    assert r(index, "Council of Trent", "Session 13, Decree on Reformation, Chapter 4").passage_ids == ("trent-13-ref-4",)
+
+
+@pytest.mark.parametrize("question", ["St Thomas Aquinas on the 5 ways", "Summa on the 7 sacraments",
+                                      "ST I 2 3 and grace"])
+def test_a_question_about_the_summa_is_not_a_summa_reference(index, question):
+    assert parse_reference(question, index) is None
+
+
+@pytest.mark.parametrize("question", ["ST I-II 90.1", "Summa Theologiae III, q. 60, a. 1", "Summa, q. 2"])
+def test_summa_references_parse(index, question):
+    c = parse_reference(question, index)
+    assert c is not None and c.work == "summa"

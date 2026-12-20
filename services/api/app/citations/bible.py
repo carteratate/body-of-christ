@@ -6,6 +6,8 @@ the corpus's place as an ``edition_mismatch``.
 """
 from __future__ import annotations
 
+import re
+
 from app.citations.text import title_key
 
 # Book title in the corpus -> the other names and abbreviations a citation may use.
@@ -114,4 +116,25 @@ def vulgate_psalm(n: int) -> tuple[int, ...]:
     return (147,)  # 146 and 147
 
 
-VULGATE_HINTS = ("vulgate", "vulg", "lxx", "septuagint", "douay", "dr", "greek", "latin")
+# The Vulgate verses that open each Hebrew psalm of a psalm the Vulgate joins or splits:
+# Vulgate psalm -> ((first Vulgate verse, Hebrew psalm, Hebrew verse of that first verse), ...).
+_SPLITS: dict[int, tuple[tuple[int, int, int], ...]] = {
+    9: ((1, 9, 1), (22, 10, 1)), 113: ((1, 114, 1), (9, 115, 1)),
+    114: ((1, 116, 1),), 115: ((1, 116, 10),), 146: ((1, 147, 1),), 147: ((1, 147, 12),),
+}
+
+
+def vulgate_psalm_verse(n: int, verse: int) -> tuple[int, int]:
+    """The Hebrew psalm and verse for a verse numbered as in the Vulgate. Verse numbers can
+    still differ by one where a title counts as a verse; the psalm is what this guarantees."""
+    for first, ps, v0 in reversed(_SPLITS.get(n, ())):
+        if verse >= first:
+            return ps, v0 + verse - first
+    return vulgate_psalm(n)[0], verse
+
+
+# A Greek or Latin numbering named for the cited number itself: "50 (Vulgate)", "LXX 50",
+# "Vulg. 50:3". A number in parentheses beside it ("22:1 (LXX 21)") is the other numbering,
+# not this one, so it does not count.
+VULGATE_FORM = re.compile(r"^\s*(?:vulg(?:ate)?|lxx|septuagint|douay(?:-rheims)?)\.?\s+(?=\d)"
+                          r"|\(\s*(?:vulg(?:ate)?|lxx|septuagint|douay(?:-rheims)?)\.?\s*\)", re.I)
