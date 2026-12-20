@@ -185,3 +185,10 @@ def test_an_unknown_preference_arm_is_reported(source, cases):
     prep = _prepare(cases, preferences=[("a111", "a999")], scope="displayed")
     assert any("arm a999 has no completed displayed set" in s for s in prep.skipped)
     assert "preference" not in set(prep.groups.values())
+
+
+def test_every_source_passage_is_held_for_the_set_jobs(source, cases):
+    prep = _prepare(cases, scope="displayed")
+    held = {p.passage_id for p in prep.run.iter(Passage)}
+    named = {it.passage_id for j in JobBook.load(prep.run).jobs.values() for it in (*j.items, *j.items_b)}
+    assert named <= held and {p.passage_id for p in source.passages.values()} <= held

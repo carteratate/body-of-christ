@@ -127,6 +127,12 @@ def prepare_captured_run(
     # may be another run's chunk with the same subject) and its text, so it judges alone.
     have = {p.passage_id for p in run.iter(Passage)}
     used: dict[str, str] = {}
+    for c in cands:  # the source's own chunks: set and preference jobs name these ids
+        if c.passage.passage_id not in have:
+            run.append(c.passage)
+            have.add(c.passage.passage_id)
+        if (t := src.texts.get(c.passage.content_sha256)) is not None:
+            used[c.passage.content_sha256] = t
     for e in pool.entries:
         if e.subject_hash not in mine.get(e.case_id, ()):
             continue
