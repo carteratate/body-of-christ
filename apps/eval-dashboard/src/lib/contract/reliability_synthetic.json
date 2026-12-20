@@ -236,6 +236,11 @@
  "judge": {
   "calibration": null,
   "calibration_note": "No repeated judgments in this run.",
+  "context": {
+   "disagreements": [],
+   "judged_both": 0,
+   "note": "No passage in this run was graded both a"
+  },
   "preferences": 0,
   "statuses": {
    "valid": 99
