@@ -401,7 +401,7 @@ export type ReliabilityView = ViewHead & {
     swapped: number;
   };
   judging: Judging;
-  quota_pauses: { job_id: string; at: string; detail: string | null }[];
+  quota_pauses: { job_id: string; at: string; detail: string | null; still_pending: boolean }[];
   quota_note: string;
 };
 
@@ -437,6 +437,7 @@ export type PoolVersion = {
   created_at: string;
   entries: number;
   added: number;
+  added_contexts: number;
   cases: number;
   contexts: number;
   digest: string;
@@ -459,16 +460,15 @@ export type Judging = {
     left_tokens: number;
     failed_tries: Record<string, number>;
     limits: {
-      subscription: { job_id: string; at: string; detail: string | null }[];
+      subscription: { job_id: string; at: string; detail: string | null; still_pending: boolean }[];
       refused: { job_id: string; at: string; detail: string | null }[];
-      backend_errors_in_row: number;
+      trailing_backend_errors: number;
       backend_errors_stopped: boolean;
       session_stop: string | null;
       resets_at: number | null;
     };
     tokens: { used_or_reserved: number; unknown_usage_tries: number; dispatched: number; note: string };
     retry_cap: { value: number; known: boolean; note: string };
-    session: Record<string, unknown> | null;
     session_error: string | null;
   } | null;
   preflight: {
@@ -483,9 +483,10 @@ export type Judging = {
     checks?: { name: string | null; ok: boolean | null; detail: string | null }[];
   } | null;
   pools: {
-    pools: { name: string; versions: PoolVersion[] }[];
+    pools: { name: string; synthetic: boolean; versions: PoolVersion[] }[];
     errors: string[];
     root: string;
+    rubrics: string[];
     note: string;
   };
   calibration: {
@@ -493,6 +494,7 @@ export type Judging = {
     report?: Record<string, unknown> | null;
     version?: string | null;
     unknown_keys?: string[];
+    bad_fields?: string[];
     forecast: string | null;
     note?: string;
   } | null;

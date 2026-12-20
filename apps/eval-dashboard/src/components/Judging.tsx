@@ -60,13 +60,14 @@ function PairTable({ title, data, testid }: { title: string; data: unknown; test
   );
 }
 
-function when(iso: string | null | undefined): string {
-  if (!iso) return "—";
+function when(iso: unknown): string {
+  if (typeof iso !== "string" || !iso) return "—";
   return iso.replace("T", " ").replace(/:\d\d(\.\d+)?(\+00:00|Z)$/, " UTC");
 }
 
 function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record<string, Definition> }) {
-  const resets = q.limits.resets_at ? new Date(q.limits.resets_at * 1000).toISOString() : null;
+  const d = typeof q.limits.resets_at === "number" ? new Date(q.limits.resets_at * 1000) : null;
+  const resets = d && !Number.isNaN(d.getTime()) ? d.toISOString() : null;
   return (
     <section className="panel" data-testid="judge-queue">
       <h3>Judge queue</h3>
@@ -121,8 +122,8 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
         {q.limits.subscription.length > 0 ? (
           q.limits.subscription.map((l, i) => (
             <li key={i}>
-              Subscription limit at {when(l.at)} on <code>{l.job_id}</code>: {l.detail ?? "no detail"}. The job stays
-              pending; a limit is not a failed try.
+              Subscription limit at {when(l.at)} on <code>{l.job_id}</code>: {l.detail ?? "no detail"}.{" "}
+              {l.still_pending ? "The job is still pending" : "The job was judged later"}; a limit is not a failed try.
             </li>
           ))
         ) : (
@@ -135,8 +136,9 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
           </li>
         ))}
         <li>
-          Backend errors in a row, at most: {q.limits.backend_errors_in_row}
-          {q.limits.backend_errors_stopped ? " (enough to stop the queue)" : ""}.
+          {q.limits.backend_errors_stopped
+            ? "The last session stopped after backend errors in a row."
+            : `Backend errors at the end of the event log: ${q.limits.trailing_backend_errors} (the queue counts them per session; the files keep no session boundary).`}
         </li>
         <li>{q.retry_cap.note}.</li>
         <li>
@@ -207,7 +209,8 @@ function Preflight({ p }: { p: NonNullable<JudgingData["preflight"]> }) {
       <ul>
         {(p.checks ?? []).map((c, i) => (
           <li key={i}>
-            {c.ok ? "✓" : "✗"} {c.name}: {c.detail}
+            <span aria-hidden="true">{c.ok ? "✓" : "✗"}</span>
+            <span className="sr-only">{c.ok ? "passed: " : "failed: "}</span> {c.name}: {c.detail}
           </li>
         ))}
       </ul>
@@ -224,7 +227,10 @@ function Pools({ pools, defs }: { pools: JudgingData["pools"]; defs: Record<stri
       ) : (
         pools.pools.map((p) => (
           <div key={p.name}>
-            <h4>{p.name}</h4>
+            <h4>
+              {p.name}
+              {p.synthetic && <span className="explore-label small"> SYNTHETIC POOL</span>}
+            </h4>
             <div className="scroll">
               <table>
                 <thead>
@@ -250,7 +256,10 @@ function Pools({ pools, defs }: { pools: JudgingData["pools"]; defs: Record<stri
                       </td>
                       <td className="small">{when(v.created_at)}</td>
                       <td className="n">{v.entries}</td>
-                      <td className="n">+{v.added}</td>
+                      <td className="n">
+                        +{v.added}
+                        {v.added_contexts ? <div className="small muted">+{v.added_contexts} context(s)</div> : null}
+                      </td>
                       <td className="n">{v.cases}</td>
                       <td className="n">{v.contexts}</td>
                       <td className="n">{v.coverage ? <Fig f={v.coverage} defs={defs} /> : "—"}</td>
@@ -301,7 +310,8 @@ function Calibration({ c }: { c: NonNullable<JudgingData["calibration"]> }) {
             {c.unknown_keys && c.unknown_keys.length
               ? ` · fields this view does not know: ${c.unknown_keys.join(", ")}`
               : ""}
-            . {c.note}
+            {c.bad_fields && c.bad_fields.length ? ` · fields of the wrong type: ${c.bad_fields.join(", ")}` : ""}.{" "}
+            {c.note}
           </p>
           {validity.length > 0 && (
             <>
@@ -340,7 +350,8 @@ function Calibration({ c }: { c: NonNullable<JudgingData["calibration"]> }) {
           <PairTable title="Set grades, display order against reversed" data={r.set_order} />
           <p className="small">
             Preference side reversals: {String(r.side_reversals ?? "—")} of {String(r.side_pairs ?? "—")} pairs (
-            {pct(typeof r.reversal_rate === "number" ? r.reversal_rate : null)})
+            {pct(typeof r.reversal_rate === "number" ? r.reversal_rate : null)}); {String(r.tie_mismatches ?? "—")} more
+            called a tie in one orientation only
             {counts.length ? ` · choices: ${counts.map(([k, n]) => `${String(n)} ${k}`).join(", ")}` : ""}.
           </p>
         </>

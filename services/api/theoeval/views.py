@@ -546,6 +546,9 @@ class Views:
         stability = self._stability()
         reps = defaultdict(list)
         for j in self.r.judgments:
+            # A synthetic queue judgment (the judging sample) copies a fixture grade: not a draw.
+            if j.backend == "synthetic" and j.batch_id is not None:
+                continue
             if j.task == "passage" and j.status == "valid" and j.grade is not None:
                 reps[(j.case_id, j.passage_id, j.context_variant)].append(j.grade)
         repeated = [g for g in reps.values() if len(g) > 1]

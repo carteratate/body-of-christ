@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from theoeval.artifacts import ArtifactError, RunDir
-from theoeval.judge.jobs import COUNTS_AS_TRY, TERMINAL
+from theoeval.judge.jobs import COUNTS_AS_TRY, TERMINAL, JobEvent
 from theoeval.judge.pools import Graded, Pool, PoolGrades, PoolStore
 from theoeval.judge.queue import JobBook, Limits
 from theoeval.judge.rubrics import RUBRICS
@@ -38,8 +38,22 @@ FORECAST_MAX_CHARS = 20_000
 # The keys of the calibration report this view knows (feat/eval-calibration, AgreementReport).
 AGREEMENT_KEYS = (
     "version", "run_id", "validity", "passage_repeat", "passage_vs_single", "histograms", "spread", "set_repeat",
-    "set_order", "preference_repeat", "side_reversals", "side_pairs", "preference_counts", "reversal_rate",
+    "set_order", "preference_repeat", "side_reversals", "side_pairs", "tie_mismatches", "preference_counts",
+    "reversal_rate",
 )
+SYNTHETIC_POOL_PREFIX = "synthetic-"
+
+
+def _str(v: Any) -> str | None:
+    return v if isinstance(v, str) else None
+
+
+def _int(v: Any) -> int | None:
+    return v if isinstance(v, int) and not isinstance(v, bool) else None
+
+
+def _bool(v: Any) -> bool | None:
+    return v if isinstance(v, bool) else None
 
 
 def _fig(value: Any, key: str, *, scope: str, numerator: Any = None, denominator: Any = None,
@@ -66,18 +80,15 @@ def _json(path: Path) -> tuple[dict[str, Any] | None, str | None]:
 # --- The queue ------------------------------------------------------------------------
 
 
-def _streak(states: list[str], of: str) -> int:
-    best = cur = 0
-    for s in states:
-        cur = cur + 1 if s == of else 0
-        best = max(best, cur)
-    return best
-
 
 def queue_state(run: RunDir, book: JobBook) -> dict[str, Any]:
     session, session_error = _json(run.path / "judge_queue.json")
-    limits = (session or {}).get("limits") or {}
-    max_tries = limits.get("max_tries")
+    limits = (session or {}).get("limits")
+    if session is not None and not isinstance(limits, dict):
+        session_error = session_error or "judge_queue.json has no limits object"
+        limits = {}
+    limits = limits or {}
+    max_tries = _int(limits.get("max_tries"))
     cap_known = isinstance(max_tries, int) and max_tries >= 1
     cap = max_tries if cap_known else Limits().max_tries
 
@@ -86,20 +97,19 @@ def queue_state(run: RunDir, book: JobBook) -> dict[str, Any]:
     failed_tries: Counter[str] = Counter()
     limit_hits, refusals = [], []
     tokens = unknown_usage = dispatched = 0
-    timeline: list[tuple[Any, str]] = []
     for job_id, job in book.jobs.items():
         evs = book.events.get(job_id, [])
         state = book.state(job_id)
         tries = book.tries(job_id)
         for e in evs:
-            timeline.append((e.at, e.state))
             if e.state == "dispatched":
                 dispatched += 1
                 continue
             if e.state in COUNTS_AS_TRY:
                 failed_tries[e.state] += 1
             if e.state == "limit":
-                limit_hits.append({"job_id": job_id, "at": e.at.isoformat(), "detail": e.detail})
+                limit_hits.append({"job_id": job_id, "at": e.at.isoformat(), "detail": e.detail,
+                                   "still_pending": state not in TERMINAL})
             if e.state == "refused":
                 refusals.append({"job_id": job_id, "at": e.at.isoformat(), "detail": e.detail})
             if e.try_no >= 1:
@@ -123,8 +133,16 @@ def queue_state(run: RunDir, book: JobBook) -> dict[str, Any]:
             "detail": (last.detail if last else None) or job.unjudgeable_reason,
             "pool": f"{job.pool_name}/v{job.pool_version}" if job.pool_name else None,
         })
-    timeline.sort(key=lambda t: t[0])
-    errors_in_row = _streak([s for _, s in timeline if s != "dispatched"], "error")
+    # The queue counts errors in a row within one session and resets on any other outcome. The
+    # files keep no session boundary, so the view shows only the trailing streak, in the order
+    # the events were appended, and says the queue stopped only when its report says so.
+    outcomes = [e.state for e in run.iter(JobEvent) if e.state != "dispatched"]
+    trailing = 0
+    for s in reversed(outcomes):
+        if s != "error":
+            break
+        trailing += 1
+    session_stop = _str((session or {}).get("stopped"))
     n = len(jobs)
     ids = {g: [j["job_id"] for j in jobs if j["group"] == g] for g in ("done", "left", "exhausted", "in_flight", "unjudgeable")}
     left = [j for j in jobs if j["group"] in ("left", "in_flight")]
@@ -155,15 +173,14 @@ def queue_state(run: RunDir, book: JobBook) -> dict[str, Any]:
         "limits": {
             "subscription": limit_hits,
             "refused": refusals,
-            "backend_errors_in_row": errors_in_row,
-            "backend_errors_stopped": errors_in_row >= Limits().max_consecutive_errors,
-            "session_stop": (session or {}).get("stopped"),
-            "resets_at": (session or {}).get("resets_at"),
+            "trailing_backend_errors": trailing,
+            "backend_errors_stopped": session_stop == "backend_errors",
+            "session_stop": session_stop,
+            "resets_at": _int((session or {}).get("resets_at")),
         },
         "tokens": {"used_or_reserved": tokens, "unknown_usage_tries": unknown_usage, "dispatched": dispatched,
                    "note": "a try whose usage is unknown counts its whole reservation"},
         "retry_cap": {"value": cap, "known": cap_known, "note": cap_note},
-        "session": session,
         "session_error": session_error,
     }
 
@@ -174,13 +191,14 @@ def preflight_state(run: RunDir) -> dict[str, Any] | None:
         return {"error": error}
     if data is None:
         return None
-    checks = data.get("checks") or []
+    checks = data.get("checks")
     return {
-        "ok": data.get("ok"), "at": data.get("at"), "model": data.get("model"), "effort": data.get("effort"),
-        "subscription_type": data.get("subscription_type"), "cli_version": data.get("cli_version"),
-        "extra_usage_off_confirmed": data.get("extra_usage_off_confirmed"),
-        "checks": [{"name": c.get("name"), "ok": c.get("ok"), "detail": c.get("detail")}
-                   for c in checks if isinstance(c, dict)],
+        "ok": _bool(data.get("ok")), "at": _str(data.get("at")), "model": _str(data.get("model")),
+        "effort": _str(data.get("effort")), "subscription_type": _str(data.get("subscription_type")),
+        "cli_version": _str(data.get("cli_version")),
+        "extra_usage_off_confirmed": _str(data.get("extra_usage_off_confirmed")),
+        "checks": [{"name": _str(c.get("name")), "ok": _bool(c.get("ok")), "detail": _str(c.get("detail"))}
+                   for c in (checks if isinstance(checks, list) else []) if isinstance(c, dict)],
     }
 
 
@@ -196,32 +214,41 @@ def _pool_names(home: Path) -> list[str]:
 
 def pools_state(home: Path, book: JobBook | None, judgments: list[Judgment]) -> dict[str, Any]:
     store = PoolStore(home)
-    used = {(j.pool_name, j.pool_version) for j in (book.jobs.values() if book else ()) if j.pool_name}
+    jobs = list(book.jobs.values()) if book else []
+    used = {(j.pool_name, j.pool_version) for j in jobs if j.pool_name}
     batches = book.complete_batches() if book else {}
-    rubric = RUBRICS["passage"].version
+    # The rubric the run's passage jobs used, so a later rubric edit does not empty coverage.
+    rubrics = sorted({j.rubric_version for j in jobs if j.task == "passage"}) or [RUBRICS["passage"].version]
     out, errors = [], []
     for name in _pool_names(home):
         try:
             versions = store.versions(name)
-        except ArtifactError as e:
-            errors.append(f"{name}: {e}")
+        except (ArtifactError, OSError) as e:
+            errors.append(f"{name}: could not be listed ({type(e).__name__})")
             continue
-        rows, prev = [], None
+        rows: list[dict[str, Any]] = []
+        prev: set[tuple[str, str]] | None = None
+        prev_ctx: set[tuple[str, str, str]] | None = None
         for v in versions:
             try:
                 pool: Pool = store.read(name, v)
-            except (ArtifactError, ValueError) as e:
+            except (ArtifactError, ValueError, OSError) as e:
                 errors.append(f"{name} v{v}: could not be read ({type(e).__name__})")
                 continue
             keys = {(e.case_id, e.subject_hash) for e in pool.entries}
+            ctx = {(e.case_id, e.subject_hash, c) for e in pool.entries for c in e.contexts}
             added = len(keys - prev) if prev is not None else len(keys)
+            added_ctx = len(ctx - prev_ctx) if prev_ctx is not None else len(ctx)
             row: dict[str, Any] = {
                 "version": v, "parent_version": pool.parent_version, "created_at": pool.created_at.isoformat(),
-                "entries": len(pool.entries), "added": added, "cases": len({e.case_id for e in pool.entries}),
+                "entries": len(pool.entries), "added": added, "added_contexts": added_ctx,
+                "cases": len({e.case_id for e in pool.entries}),
                 "contexts": sum(len(e.contexts) for e in pool.entries), "digest": pool.digest[:12],
                 "used_by_run": (name, v) in used,
             }
-            if book is not None and book.jobs:
+            # Coverage only for a version this run judges: another pool's 0% would read as a measurement.
+            if (name, v) in used:
+                rubric = rubrics[0]
                 grades = PoolGrades(pool, judgments, rubric_version=rubric, batches=batches)
                 reasons: Counter[str] = Counter()
                 judged_ids, open_ids = [], []
@@ -239,11 +266,11 @@ def pools_state(home: Path, book: JobBook | None, judgments: list[Judgment]) -> 
                     exclusions=[f"{k}: {c}" for k, c in sorted(reasons.items())], contributing=judged_ids)
                 row["unknown"] = dict(reasons)
             rows.append(row)
-            prev = keys
-        out.append({"name": name, "versions": rows})
-    return {"pools": out, "errors": errors, "root": "$THEOEVAL_HOME/pools",
-            "note": "A version is written once and only adds to its parent. Coverage counts only this run's "
-                    "completed tries; an unjudged entry is unknown, never 0."}
+            prev, prev_ctx = keys, ctx
+        out.append({"name": name, "synthetic": name.startswith(SYNTHETIC_POOL_PREFIX), "versions": rows})
+    return {"pools": out, "errors": errors, "root": "$THEOEVAL_HOME/pools", "rubrics": rubrics,
+            "note": "A version is written once and only adds to its parent. Coverage is shown for the versions "
+                    "this run judges and counts only its completed tries; an unjudged entry is unknown, never 0."}
 
 
 # --- Calibration ----------------------------------------------------------------------
@@ -263,11 +290,19 @@ def calibration_state(run: RunDir) -> dict[str, Any] | None:
     if error:
         return {"error": error, "forecast": text}
     report = dict(data or {})
-    if "reversal_rate" not in report and report.get("side_pairs"):
-        report["reversal_rate"] = report.get("side_reversals", 0) / report["side_pairs"]
+    problems = [k for k in ("side_reversals", "side_pairs", "tie_mismatches")
+                if k in report and _int(report[k]) is None]
+    for k in problems:
+        report[k] = None  # shown as absent, and named
+    if not isinstance(report.get("reversal_rate"), (int, float)) or isinstance(report.get("reversal_rate"), bool):
+        report.pop("reversal_rate", None)
+        pairs, rev = _int(report.get("side_pairs")), _int(report.get("side_reversals"))
+        if pairs and rev is not None:
+            report["reversal_rate"] = rev / pairs
     return {
         "report": report or None,
-        "version": report.get("version"),
+        "version": _str(report.get("version")),
+        "bad_fields": problems,
         "unknown_keys": sorted(set(report) - set(AGREEMENT_KEYS)),
         "forecast": text,
         "note": "Agreement measures the judge's consistency on fixed inputs; it cannot show that a grade is right.",
@@ -288,10 +323,19 @@ def judging(run_path: Path, home: Path) -> dict[str, Any]:
             book = JobBook.load(run)
             judgments = list(run.iter(Judgment))
             out["queue"] = queue_state(run, book)
-        except (ArtifactError, ValueError) as e:
+        except Exception as e:  # noqa: BLE001 - reported on the page instead
             out["error"] = f"the judge queue's records could not be read ({type(e).__name__})"
+            out["queue"] = None
             book = None
-    out["preflight"] = preflight_state(run)
-    out["pools"] = pools_state(home, book, judgments)
-    out["calibration"] = calibration_state(run)
+            judgments = []
+    # One damaged file must not take down the others or the view.
+    for key, read in (("preflight", lambda: preflight_state(run)),
+                      ("pools", lambda: pools_state(home, book, judgments)),
+                      ("calibration", lambda: calibration_state(run))):
+        try:
+            out[key] = read()
+        except Exception as e:  # noqa: BLE001 - reported on the page instead
+            out[key] = {"error": f"{key} could not be read ({type(e).__name__})"} if key != "pools" else {
+                "pools": [], "errors": [f"pools could not be read ({type(e).__name__})"], "root": "$THEOEVAL_HOME/pools",
+                "rubrics": [], "note": ""}
     return out

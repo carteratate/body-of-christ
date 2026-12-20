@@ -49,6 +49,8 @@ def test_the_queue_state_is_rebuilt_from_jobs_and_events(run, home):
     assert q["failed_tries"] == {"invalid": 1, "error": 1}
     assert q["figures"]["done"]["numerator"] == 2 and q["figures"]["done"]["denominator"] == 5
     assert len(q["limits"]["subscription"]) == 1 and q["limits"]["session_stop"] == "subscription_limit"
+    assert q["limits"]["subscription"][0]["still_pending"] is True
+    assert q["limits"]["backend_errors_stopped"] is False and q["limits"]["trailing_backend_errors"] == 0
     assert q["retry_cap"] == {"value": 3, "known": True, "note": "retry cap 3 from judge_queue.json"}
     left = [j for j in q["jobs"] if j["group"] == "left"]
     assert q["left_tokens"] == sum(j["est_tokens"] for j in left)
@@ -68,12 +70,14 @@ def test_without_the_session_report_the_retry_cap_is_an_estimate(run, home, tmp_
 def test_pools_show_each_version_what_it_added_and_its_coverage(run, home):
     pools = judging(run.path, home)["pools"]["pools"]
     (pool,) = pools
+    assert pool["name"] == "synthetic-prayer-pool" and pool["synthetic"] is True
     v1, v2 = pool["versions"]
     assert (v1["version"], v1["parent_version"], v2["parent_version"]) == (1, None, 1)
     assert v2["entries"] == v1["entries"] + 1 and v2["added"] == 1 and v1["used_by_run"] and not v2["used_by_run"]
     cov = v1["coverage"]
     assert cov["value"] == pytest.approx(cov["numerator"] / cov["denominator"])
-    assert v2["unknown"]["unjudged"] == v1["unknown"]["unjudged"] + 1  # the later find is unknown, never 0
+    assert "coverage" not in v2  # the run never judged v2: no coverage that would read as a measurement
+    assert v2["added_contexts"] >= 0 and v1["added_contexts"] == v1["contexts"]
 
 
 def test_only_completed_tries_count_toward_coverage(run, home):
@@ -101,6 +105,7 @@ def test_a_report_without_reversal_rate_gets_it_from_its_counts(run, home, tmp_p
     p.write_text(json.dumps(data))
     c = judging(copy, home)["calibration"]
     assert c["report"]["reversal_rate"] == pytest.approx(0.1) and c["version"] is None
+    assert c["report"]["tie_mismatches"] == 1
     assert c["unknown_keys"] == ["new_metric"]
 
 
@@ -147,3 +152,64 @@ def test_the_reliability_view_carries_judging_and_reads_nothing_it_writes(client
     assert rel["quota_pauses"] and "1 subscription limit" in rel["quota_note"]
     assert rel["indicators"]["fixture"]
     assert _snapshot(home) == before  # read-only: no file under the home changed or appeared
+
+
+def test_the_sample_never_adds_to_the_real_pilots_pool(home, run):
+    from theoeval.judge.pilot import prepare_fixture_run
+    from theoeval.judge.pools import PoolStore
+
+    assert PoolStore(home).versions("prayer-pool") == []
+    real = prepare_fixture_run("prayer", run_id="jv-real-pilot", home=home, model="claude-opus-5-5", effort="high")
+    assert real.pool.name == "prayer-pool" and real.pool.version == 1
+    assert all(j.jobable for j in real.jobs)  # the synthetic later find is not in the real pool
+
+
+def test_wrong_shaped_side_files_are_reported_and_the_view_still_answers(run, home, tmp_path, client):
+    import shutil
+
+    copy = tmp_path / "runs" / "jv-shapes"
+    shutil.copytree(run.path, copy)
+    (copy / "judge_queue.json").write_text(json.dumps({"limits": [1], "stopped": 5, "resets_at": "14:00"}))
+    (copy / "judge_preflight.json").write_text(json.dumps({"ok": "yes", "at": 5, "model": {"x": 1}, "checks": "no"}))
+    p = copy / "derived" / "calibration_agreement.json"
+    data = json.loads(p.read_text())
+    data.update({"side_pairs": "20", "side_reversals": None, "version": {"v": 1}})
+    p.write_text(json.dumps(data))
+    out = judging(copy, home)
+    q = out["queue"]
+    assert q["session_error"] and q["limits"]["session_stop"] is None and q["limits"]["resets_at"] is None
+    assert q["retry_cap"]["known"] is False
+    assert out["preflight"] == {"ok": None, "at": None, "model": None, "effort": None, "subscription_type": None,
+                                "cli_version": None, "extra_usage_off_confirmed": None, "checks": []}
+    c = out["calibration"]
+    assert c["version"] is None and set(c["bad_fields"]) == {"side_pairs", "side_reversals"}
+    assert "reversal_rate" in c["report"]  # the file's own rate stands; the bad counts are shown as absent
+
+
+def test_a_junk_pool_directory_is_reported_not_raised(run, home, tmp_path):
+    import shutil
+
+    h = tmp_path / "home"
+    shutil.copytree(home / "pools", h / "pools")
+    (h / "pools" / "junk" / "v3.json").mkdir(parents=True)
+    (h / "pools" / "Bad Name").mkdir()
+    pools = judging(run.path, h)["pools"]
+    assert any("junk v3" in e for e in pools["errors"]) and any("Bad Name" in e for e in pools["errors"])
+
+
+def test_the_queue_says_backend_errors_stopped_it_only_when_its_report_does(run, home, tmp_path):
+    import shutil
+    from datetime import UTC, datetime
+
+    from theoeval.judge.jobs import JobEvent
+
+    copy = tmp_path / "runs" / "jv-errors"
+    shutil.copytree(run.path, copy)
+    job = json.loads((copy / "judge_jobs.jsonl").read_text().splitlines()[-1])["job_id"]
+    with open(copy / "judge_events.jsonl", "a") as f:
+        for n in range(3):
+            ev = JobEvent(job_id=job, run_id="jv-sample", try_no=10 + n, state="error",
+                          at=datetime(2026, 12, 20, 9, tzinfo=UTC), detail="x")
+            f.write(ev.model_dump_json() + "\n")
+    q = judging(copy, home)["queue"]
+    assert q["limits"]["trailing_backend_errors"] == 3 and q["limits"]["backend_errors_stopped"] is False
