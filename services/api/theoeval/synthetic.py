@@ -21,7 +21,9 @@ import random
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 from theoeval.artifacts import RunDir
 from theoeval.export import export_run
@@ -56,6 +58,8 @@ PRICES = {
     "embed": {"input_tokens": Decimal("0.02") / 1_000_000},
     "cohere": {"search_units": Decimal("0.002")},
     "listwise": {"input_tokens": Decimal("3.00") / 1_000_000, "output_tokens": Decimal("15.00") / 1_000_000},
+    # The citation proposer of the citations sample (citation_synthetic), at Luna-like rates.
+    "citations": {"input_tokens": Decimal("0.20") / 1_000_000, "output_tokens": Decimal("1.20") / 1_000_000},
 }
 PRICING_DATE = "fixture-2026-12-20"
 QUESTIONS = (
@@ -97,7 +101,9 @@ def _grade(rng: random.Random, gap: bool) -> int:
     return rng.choices((0, 1, 2, 3, 4), weights=(25, 20, 20, 20, 15))[0]
 
 
-def _case(rng: random.Random, i: int, run_id: str, n_cases: int) -> _Case:
+def _case(rng: random.Random, i: int, run_id: str, n_cases: int,
+          arm_list: tuple[ArmConfig, ...] | None = None) -> _Case:
+    arm_list = arm_list or arms()
     question, family = QUESTIONS[i % len(QUESTIONS)]
     kind = "exact_lookup" if i == 1 else "gap" if i == n_cases - 1 else "open"
     case_id = f"synthetic-{i:02d}"
@@ -168,9 +174,9 @@ def _case(rng: random.Random, i: int, run_id: str, n_cases: int) -> _Case:
         "retrieval": {"rrf_k": 20, "paths": paths, "collection_trim": 3},
         "cohere": {"scores": cohere, "seats_per_collection": 2},
         "listwise": {"selected": listwise},
-        "timings_ms": {arm.arm_id: timings(arm) for arm in arms()},
+        "timings_ms": {arm.arm_id: timings(arm) for arm in arm_list},
         "grades": grades,
-        "arms": [a.model_dump(mode="json") for a in arms()],
+        "arms": [a.model_dump(mode="json") for a in arm_list],
         "set_grades": {},  # trace builds no judgments here; the synthetic judge below does
     }
     flags = {}
@@ -190,6 +196,8 @@ def _usage(stage: str, rng: random.Random, n_docs: int) -> dict[str, float]:
         return {"search_units": max(1, math.ceil(n_docs / 100))}
     if stage == "listwise":
         return {"input_tokens": 500 * n_docs + rng.randint(200, 400), "output_tokens": rng.randint(80, 160)}
+    if stage == "citations":
+        return {"input_tokens": rng.randint(20_000, 80_000), "output_tokens": rng.randint(200, 2000)}
     return {"requests": 1}
 
 
@@ -229,16 +237,25 @@ def _set_judgment(case_id: str, set_hash: str, shown: list[str], grades: dict[st
     )
 
 
-def run_synthetic(home: Path | None = None, run_id: str | None = None, n_cases: int = 10, seed: int = 0) -> RunDir:
+# A hook a derived sample (``citation_synthetic``) uses to change one question's traced records
+# before the judge grades the pool: (case, records by file name, rng) -> extra records to append.
+Extend = Callable[["_Case", dict[str, Any], random.Random], list[Any]]
+
+
+def run_synthetic(home: Path | None = None, run_id: str | None = None, n_cases: int = 10, seed: int = 0, *,
+                  arm_list: tuple[ArmConfig, ...] | None = None, extend: Extend | None = None,
+                  suite: str | None = None) -> RunDir:
     if not 3 <= n_cases <= len(QUESTIONS):
         raise ValueError(f"n_cases must be 3-{len(QUESTIONS)}")
     rng = random.Random(seed)
     now = datetime.now(UTC)
     run_id = run_id or f"synthetic-{now.strftime('%Y%m%dT%H%M%S%fZ')}"
     manifest = Manifest(
-        run_id=run_id, created_at=now, mode="offline", git_sha=_git_sha(), suite=f"synthetic-{n_cases}-seed{seed}",
+        run_id=run_id, created_at=now, mode="offline", git_sha=_git_sha(),
+        suite=suite or f"synthetic-{n_cases}-seed{seed}",
         dataset_hash="synthetic", subset_hash="synthetic", corpus_publication="synthetic", vector_index="synthetic",
-        embedding_version="synthetic", collection_order=COLLECTIONS, arms=arms(), pricing_date=PRICING_DATE,
+        embedding_version="synthetic", collection_order=COLLECTIONS, arms=arm_list or arms(),
+        pricing_date=PRICING_DATE,
         judge_version="synthetic", metric_version="scoring-v1", seeds={"synthetic": seed},
     )
     policy = SpendPolicy.from_manifest(manifest)
@@ -250,11 +267,12 @@ def run_synthetic(home: Path | None = None, run_id: str | None = None, n_cases: 
     all_cases: dict[str, Case] = {}
     started = now
     for i in range(n_cases):
-        c = _case(rng, i, run_id, n_cases)
+        c = _case(rng, i, run_id, n_cases, arm_list)
         fx = Fixture(name=c.case.case_id, spec=c.spec, case=c.case, manifest=manifest, passages=c.passages, texts={},
                      attempts=[], stage_events=[], provider_spans=[], judgments=[])
         providers = FakeProviders(fx, policy)
         records = trace(c.spec, c.passages, run_id, providers, case_key=c.case.case_id)
+        extra = extend(c, records, rng) if extend is not None else []
         alias = c.spec["aliases"]
         grades = {alias[a]: g for a, g in c.spec["grades"].items()}
         # The judge: one grade per pooled passage, one set grade per display.
@@ -328,7 +346,7 @@ def run_synthetic(home: Path | None = None, run_id: str | None = None, n_cases: 
         rd.append(c.case)
         for p in c.passages.values():
             rd.append(p)
-        for r in (*events, *spans, *judgments, *attempts):
+        for r in (*events, *spans, *judgments, *attempts, *extra):
             rd.append(r)
         all_attempts += attempts
         all_events += events

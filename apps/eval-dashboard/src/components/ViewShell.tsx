@@ -9,7 +9,7 @@ import { GRADE_HELP, SAME_QUESTIONS_HELP, SETUP_HELP, SWITCH_HELP, TAB_LABEL, VI
 import type { ViewHead } from "@/lib/types";
 
 // The views the score's weights and the comparison setup change; the others hide the controls.
-const WEIGHTED = new Set<Tab>(["Overview", "Quality", "Reliability"]);
+const WEIGHTED = new Set<Tab>(["Overview", "Quality", "Reliability", "Citations"]);
 
 // What every view starts with: where you are, what the view is for, what in the run is not
 // real, the six tabs, the scoring controls, and which questions the setups are compared on.

@@ -123,3 +123,8 @@ EVAL_API_URL=http://127.0.0.1:8765 npm run dev -- -H 127.0.0.1 -p 3100
 Server components read the API through `src/lib/api.ts`; client components go through the
 GET-only proxy `src/app/api/[...path]/route.ts`, so the browser never reaches the Python
 process. Next's telemetry is off in every script.
+
+**Citations** (#728): the Citations tab shows what citation-directed retrieval added against
+production: new strong passages, the outcome of each lookup, how far cited passages got,
+what a fallback would have done, and the cost. Try it on the synthetic sample:
+`python -m theoeval sample --citations`.

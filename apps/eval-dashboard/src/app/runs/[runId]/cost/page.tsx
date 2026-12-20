@@ -40,6 +40,7 @@ function Rows({ rows, label }: { rows: CostView["by_stage"]; label: string }) {
             <th className="n">Calls</th>
             <th className="n">Estimated cost</th>
             <th className="n">Money spent</th>
+            <th className="n">Reused</th>
             <th>Paid how</th>
             <th>What was used</th>
           </tr>
@@ -53,6 +54,7 @@ function Rows({ rows, label }: { rows: CostView["by_stage"]; label: string }) {
                 <td className="n">{r.calls}</td>
                 <td className="n">{usd(r.estimate)}</td>
                 <td className="n">{usd(r.spend)}</td>
+                <td className="n">{r.reused || "—"}</td>
                 <td>{r.billing.map((b) => BILLING[b] ?? b).join(", ")}</td>
                 <td className="small">{usage(r.usage) || "not recorded"}</td>
               </tr>
@@ -92,6 +94,7 @@ export default async function CostPage({ params, searchParams }: Props) {
               <th>Setup</th>
               <th className="n">Money spent</th>
               <th className="n">Estimated cost</th>
+              <th className="n">Of it, reused retrieval</th>
               <th className="n">Per search</th>
               <th className="n">Per search that finished</th>
             </tr>
@@ -106,6 +109,9 @@ export default async function CostPage({ params, searchParams }: Props) {
                 <td className="n">
                   <Fig f={a.estimate} defs={defs} />
                 </td>
+                <td className="n">
+                  <Fig f={a.shared} defs={defs} />
+                </td>
                 <td className="n">{a.per_attempt === null ? "—" : usd(a.per_attempt)}</td>
                 <td className="n">
                   <Fig f={a.per_success} defs={defs} />
@@ -115,7 +121,16 @@ export default async function CostPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
+      <p className="small">
+        <strong>Of it, reused retrieval</strong>: searches that share the same retrieval buy it once
+        and reuse it. Each setup&apos;s estimate still includes the retrieval it reused, as if it had
+        run alone; the money for it was spent only once.
+      </p>
       <h2>By step of the search</h2>
+      <p className="small">
+        <strong>Calls</strong> counts each call once, where it was bought. <strong>Reused</strong> counts
+        how many more times other searches used that same call&apos;s result without paying again.
+      </p>
       <Rows rows={v.by_stage} label="Step" />
       <h2>By provider (the company called)</h2>
       <Rows rows={v.by_provider} label="Provider" />
