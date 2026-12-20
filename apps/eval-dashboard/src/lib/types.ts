@@ -300,6 +300,7 @@ export type QualityView = ViewHead & {
       weak_burden: number | null;
       approximate: boolean;
     }[];
+    requested_works_missing?: { case_id: string; attempt_id: string; works: string[] }[];
     vs_baseline?: Paired;
     regressions?: { case_id: string; question: string | null; baseline: number; arm: number; diff: number }[];
   }[];

@@ -404,6 +404,13 @@ def test_registry_arms_are_resolved_and_bad_ones_reported():
     assert keys["prod"] != keys["noise"]  # its own HyDE draw is its own capture
 
 
+def test_every_per_case_scenario_has_a_case_in_development_30():
+    dev = load_suite("development-30")
+    for sid in load_scenarios():
+        plan = _plan(suite=dev, scenario_id=sid, arms=EIGHT[-1:], repetitions=1)
+        assert plan.items, f"{sid} plans nothing in development-30"
+
+
 def test_per_case_scenarios_plan_only_their_cases():
     plan = _plan(suite=load_suite("full-100"), scenario_id="focused", arms=EIGHT[-1:], repetitions=1)
     assert len(plan.items) == 15 and len(plan.not_applicable) == 85
