@@ -1,0 +1,311 @@
+"""The plan's operator commands, added to ``python -m theoeval`` (step 3, #693).
+
+    validate   check every case, suite, scenario and committed fixture
+    plan       a dry-run execution plan and its budget forecast (calls nothing)
+    run        an offline fixture run; a live run is refused until the traced runner
+               (#690) and an approved budget exist
+    judge      the judge queue (#691); not here yet, and says so
+    compare    paired per-case score differences between two arms or runs
+    losses     the passages a stage cut, with their grades
+
+Nothing here calls a provider. ``__main__`` registers these beside ``sample``, ``export``,
+``serve`` and ``dashboard``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Callable
+from pathlib import Path
+from statistics import mean, median
+from typing import Any
+
+HomeFn = Callable[[argparse.Namespace], Path | None]
+
+NOT_YET = 2  # exit status of a command whose step has not landed
+
+
+def _print(value: Any, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(value, indent=2, default=str))
+        return
+    for key, val in value.items() if isinstance(value, dict) else ():
+        if isinstance(val, (dict, list)):
+            print(f"{key}:")
+            print("  " + json.dumps(val, default=str, indent=2).replace("\n", "\n  "))
+        else:
+            print(f"{key}: {val}")
+
+
+# --- validate --------------------------------------------------------------------------
+
+
+def cmd_validate(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval.fixture import FIXTURES, load_fixture
+    from theoeval.suites.__main__ import main as suites_main
+
+    status = suites_main(["validate"])
+    for path in sorted(p for p in FIXTURES.iterdir() if (p / "spec.json").exists()):
+        load_fixture(path.name)
+        print(f"fixture {path.name}: ok")
+    return status
+
+
+# --- plan --------------------------------------------------------------------------------
+
+
+def _arms(codes: list[str] | None, pipelines: list[str] | None):
+    from theoeval.records import ArmConfig
+    from theoeval.suites.__main__ import EIGHT_ARMS
+
+    arms = [a for a in EIGHT_ARMS if codes is None or a.code in codes]
+    if codes is not None and len(arms) != len(set(codes)):
+        raise SystemExit(f"--arms takes codes 000 to 111, got {codes}")
+    if pipelines:
+        from app.rag.pipelines.registry import PIPELINES
+
+        for name in pipelines:
+            config = PIPELINES.get(name)
+            if config is None:
+                raise SystemExit(f"--pipelines: no registry pipeline {name!r}")
+            arms.append(ArmConfig(
+                arm_id=name, label=name, hyde=config.retrieval.hyde, dedicated_rerank=config.rerank.use_cohere,
+                listwise_rerank=config.rerank.llm_provider is not None, pipeline=name,
+            ))
+        if codes is None:
+            arms = arms[len(EIGHT_ARMS):]
+    return arms
+
+
+def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval.forecast import forecast
+    from theoeval.suites.cache import StageCache
+    from theoeval.suites.plan import CorpusIdentity, build_plan
+    from theoeval.suites.suite import SuiteUnavailable, load_suite
+
+    try:
+        suite = load_suite(args.suite)
+    except SuiteUnavailable as exc:
+        print(exc, file=sys.stderr)
+        return NOT_YET
+    plan = build_plan(
+        suite, args.scenario, _arms(args.arms, args.pipelines),
+        corpus=CorpusIdentity(args.corpus, args.vector_index, args.embedding_version),
+        repetitions=args.repetitions, seed=args.seed,
+    )
+    cached = StageCache(home(args)).keys("retrieval") if args.use_cache else frozenset()
+    out: dict[str, Any] = {"plan": plan.dry_run(cached), "forecast": forecast(plan, cached_keys=cached).to_json()}
+    if args.items:
+        out["items"] = [i.to_json() for i in plan.items]
+    _print(out, args.json)
+    return 0
+
+
+# --- run ---------------------------------------------------------------------------------
+
+
+def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
+    if args.fixture:
+        from theoeval.sample import run_sample
+
+        rd = run_sample(args.fixture, home=home(args), run_id=args.run_id)
+        print(f"run {rd.path.name}: fixture {args.fixture} run offline, scored and exported to {rd.path / 'tables'}")
+        return 0
+    print(
+        "A live run is not available. It needs the traced runner (#690) and a spend cap Carter has\n"
+        "approved; the plan authorizes none. See what it would do and cost with:\n"
+        f"  python -m theoeval plan --suite {args.suite} --scenario {args.scenario}",
+        file=sys.stderr,
+    )
+    return NOT_YET
+
+
+# --- judge -------------------------------------------------------------------------------
+
+
+def cmd_judge(args: argparse.Namespace, home: HomeFn) -> int:
+    print(
+        "The judge queue is step 2C (#691) and is not merged yet; nothing was judged.\n"
+        "When it lands it runs only on the Claude Code subscription, refuses any API key or\n"
+        "paid fallback, and resumes missing jobs only.",
+        file=sys.stderr,
+    )
+    return NOT_YET
+
+
+# --- compare -----------------------------------------------------------------------------
+
+
+def _scores(run_id: str, profile: str, home: Path | None) -> list[Any]:
+    from theoeval.artifacts import RunDir, read_jsonl
+    from theoeval.records import Score
+
+    rd = RunDir.open(run_id, home)
+    path = rd.path / "derived" / f"scores-{profile}.jsonl"
+    if not path.exists():
+        raise SystemExit(f"run {run_id} has no {profile} scores ({path.name}); score it first")
+    return read_jsonl(path, Score).records
+
+
+def compare(baseline: list[Any], candidate: list[Any]) -> dict[str, Any]:
+    """Paired per-case differences, candidate minus baseline, over the cases both scored
+    against the same judgment pool. Cases scored against different pools are listed and
+    left out: their scores are not comparable."""
+    base = {s.case_id: s for s in baseline if s.case_id is not None and s.value is not None}
+    cand = {s.case_id: s for s in candidate if s.case_id is not None and s.value is not None}
+    common = sorted(base.keys() & cand.keys())
+    mismatched = [c for c in common if base[c].pool_version != cand[c].pool_version]
+    paired = [c for c in common if c not in mismatched]
+    deltas = {c: round(cand[c].value - base[c].value, 4) for c in paired}
+    return {
+        "cases_paired": len(paired),
+        "only_baseline": sorted(base.keys() - cand.keys()),
+        "only_candidate": sorted(cand.keys() - base.keys()),
+        "pool_version_differs": mismatched,
+        "mean_difference": round(mean(deltas.values()), 4) if deltas else None,
+        "median_difference": round(median(deltas.values()), 4) if deltas else None,
+        "win_tie_loss": [sum(d > 0 for d in deltas.values()), sum(d == 0 for d in deltas.values()),
+                         sum(d < 0 for d in deltas.values())],
+        "per_case": deltas,
+        "interval": "not computed here: paired bootstrap intervals are step 2D (#692)",
+    }
+
+
+def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
+    runs = args.runs
+    if len(runs) not in (1, 2):
+        raise SystemExit("--runs takes one run (two arms of it) or two runs")
+    b_run, c_run = runs[0], runs[-1]
+    b_all, c_all = _scores(b_run, args.profile, home(args)), _scores(c_run, args.profile, home(args))
+    b_arms = sorted({s.arm_id for s in b_all})
+    c_arms = sorted({s.arm_id for s in c_all})
+    b_arm = args.baseline or (b_arms[0] if len(runs) == 2 and len(b_arms) == 1 else None)
+    c_arm = args.candidate or (c_arms[0] if len(runs) == 2 and len(c_arms) == 1 else None)
+    if b_arm is None or c_arm is None:
+        raise SystemExit(f"name the arms: --baseline {b_arms} --candidate {c_arms}")
+    if b_run == c_run and b_arm == c_arm:
+        raise SystemExit("baseline and candidate are the same arm of the same run")
+    result = compare([s for s in b_all if s.arm_id == b_arm], [s for s in c_all if s.arm_id == c_arm])
+    _print({"profile": args.profile, "baseline": f"{b_run}/{b_arm}", "candidate": f"{c_run}/{c_arm}", **result},
+           args.json)
+    return 0
+
+
+# --- losses ------------------------------------------------------------------------------
+
+CUTS = frozenset({"dropped", "merged", "not_selected"})
+
+
+def losses(run_id: str, home: Path | None, *, stage: str | None = None, arm: str | None = None,
+           case: str | None = None) -> list[dict[str, Any]]:
+    """Each passage an attempt saw but did not display, at the first stage that cut it."""
+    from theoeval.artifacts import RunDir, latest_attempts
+    from theoeval.records import Attempt, Judgment, Passage, StageEvent
+
+    rd = RunDir.open(run_id, home)
+    attempts = [a for a in latest_attempts(rd.iter(Attempt))
+                if (arm is None or a.arm_id == arm) and (case is None or a.case_id == case)]
+    events: dict[str, list[StageEvent]] = {}
+    for e in rd.iter(StageEvent):
+        events.setdefault(e.attempt_id, []).append(e)
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    grades: dict[tuple[str, str], list[int]] = {}
+    for j in rd.iter(Judgment):
+        if j.task == "passage" and j.status == "valid" and j.passage_id and j.grade is not None:
+            grades.setdefault((j.case_id, j.passage_id), []).append(j.grade)
+    out: list[dict[str, Any]] = []
+    for a in attempts:
+        evs = sorted(events.get(a.attempt_id, []), key=lambda e: e.stage_seq)
+        shown = {e.passage_id for e in evs if e.stage == "display" and e.decision == "kept"}
+        first: dict[str, StageEvent] = {}
+        for e in evs:
+            if e.passage_id not in shown and e.passage_id not in first and e.decision in CUTS:
+                first[e.passage_id] = e
+        for pid, e in first.items():
+            if stage is not None and e.stage != stage:
+                continue
+            p = passages.get(pid)
+            g = grades.get((a.case_id, pid), [])
+            out.append({
+                "case": a.case_id, "arm": a.arm_id, "repetition": a.repetition, "stage": e.stage,
+                "decision": e.decision, "reason": e.reason, "input_rank": e.input_rank,
+                "merged_into": e.merged_into, "passage": pid, "reference": p.reference if p else None,
+                "grades": sorted(g), "grade_median": median(g) if g else None,
+            })
+    out.sort(key=lambda r: (r["case"], r["arm"], r["repetition"], -(r["grade_median"] or -1)))
+    return out
+
+
+def cmd_losses(args: argparse.Namespace, home: HomeFn) -> int:
+    rows = losses(args.run_id, home(args), stage=args.stage, arm=args.arm, case=args.case)
+    if args.json:
+        print(json.dumps(rows, indent=2, default=str))
+        return 0
+    if not rows:
+        print("no losses" + (f" at {args.stage}" if args.stage else ""))
+    for r in rows:
+        grade = "unjudged" if r["grade_median"] is None else f"grade {r['grade_median']}"
+        why = r["reason"] or ("into " + r["merged_into"] if r["merged_into"] else "not selected")
+        print(f"{r['case']} {r['arm']} r{r['repetition']}  {r['stage']:<16} {grade:<9} {r['reference'] or r['passage']}"
+              f"  ({r['decision']}: {why})")
+    return 0
+
+
+# --- registration ------------------------------------------------------------------------
+
+
+def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
+    def bind(fn):
+        return lambda args: fn(args, home)
+
+    v = sub.add_parser("validate", help="check every case, suite, scenario and committed fixture")
+    v.set_defaults(fn=bind(cmd_validate))
+
+    from theoeval.suites.suite import suite_names
+
+    p = sub.add_parser("plan", help="a dry-run plan and budget forecast for a suite (calls nothing)")
+    p.add_argument("--suite", default="smoke-10", choices=suite_names())
+    p.add_argument("--scenario", default="fresh-visitor")
+    p.add_argument("--arms", nargs="+", metavar="CODE",
+                   help="architecture arms by code, 000 to 111 (HyDE, dedicated rerank, listwise); default all eight")
+    p.add_argument("--pipelines", nargs="+", metavar="NAME", help="registry pipelines as arms (e.g. production)")
+    p.add_argument("--repetitions", type=int, default=1)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--corpus", default="unresolved", help="corpus publication id (part of every capture key)")
+    p.add_argument("--vector-index", default="unresolved")
+    p.add_argument("--embedding-version", default="unresolved")
+    p.add_argument("--use-cache", action="store_true", help="count captures already in $THEOEVAL_HOME/cache")
+    p.add_argument("--items", action="store_true", help="also list every plan item")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=bind(cmd_plan))
+
+    r = sub.add_parser("run", help="run a fixture offline (a live run is refused until #690 and a budget)")
+    r.add_argument("--fixture", help="a committed fixture, e.g. prayer (the same as `sample`)")
+    r.add_argument("--run-id")
+    r.add_argument("--suite", default="smoke-10")
+    r.add_argument("--scenario", default="fresh-visitor")
+    r.set_defaults(fn=bind(cmd_run))
+
+    j = sub.add_parser("judge", help="the subscription judge queue (step 2C, #691; not merged yet)")
+    j.add_argument("--run", dest="run_id")
+    j.add_argument("--backend", default="claude-subscription", choices=["claude-subscription"])
+    j.add_argument("--resume", action="store_true")
+    j.set_defaults(fn=bind(cmd_judge))
+
+    c = sub.add_parser("compare", help="paired per-case score differences between two arms or runs")
+    c.add_argument("--runs", nargs="+", required=True, metavar="RUN_ID", help="one run (compare two of its arms) or two")
+    c.add_argument("--profile", default="position-v1")
+    c.add_argument("--baseline", metavar="ARM")
+    c.add_argument("--candidate", metavar="ARM")
+    c.add_argument("--json", action="store_true")
+    c.set_defaults(fn=bind(cmd_compare))
+
+    lo = sub.add_parser("losses", help="passages a stage cut, with their grades")
+    lo.add_argument("--run", dest="run_id", required=True)
+    lo.add_argument("--stage", help="only cuts at this stage, e.g. cohere or collection_trim")
+    lo.add_argument("--arm")
+    lo.add_argument("--case")
+    lo.add_argument("--json", action="store_true")
+    lo.set_defaults(fn=bind(cmd_losses))

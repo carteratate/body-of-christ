@@ -1,0 +1,245 @@
+"""Dry-run budget forecast: what a plan would cost in production dollars, and a bound.
+
+It reads only the plan (no provider is called) and prices every live request the plan
+implies, stage by stage, at the pinned rates in ``app.rag.steps.cost_tracker``.
+
+- **expected**: each request at a typical size (the ``EXPECTED`` assumptions below).
+- **worst case**: each request at the largest size the code allows (output at its
+  ``max_tokens``, input at the pool caps, a Cohere call at the most search units its pool
+  can bill), every provider retry spent, and every request of every capture made (nothing
+  served from cache that is not already cached). This bounds one pass over the plan.
+- **worst case with re-attempts**: the bound above times the most attempts recovery
+  makes per item (``recovery.MAX_ATTEMPTS``). A paid run's cap should cover this, or the
+  run must stop when the cap cannot cover the next request (``policy.SpendPolicy``).
+
+A request whose model has no pinned price makes the forecast **unbounded**: it says
+which, and a paid run must not start (the plan requires known prices).
+
+Judging runs on the Claude Code subscription, never production dollars: the forecast
+counts judge jobs and prices them at zero. Optional explanations are not part of an
+evaluation run and are not forecast.
+"""
+
+from __future__ import annotations
+
+import math
+from collections import Counter
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from typing import Any
+
+from theoeval.suites.plan import ExecutionPlan, retrieval_models
+from theoeval.suites.recovery import MAX_ATTEMPTS
+
+# Provider retries per request (the SDK clients' max_retries). Worst case pays them all.
+PROVIDER_RETRIES = 2
+
+# Typical sizes, in tokens, for the expected figure. Assumptions, printed with the forecast.
+EXPECTED = {
+    "hyde_input": 400, "hyde_output": 250, "genre_input": 600, "genre_output": 20,
+    "embed_input": 300, "listwise_input": 18_000, "listwise_output": 3_000, "cohere_units": 1,
+}
+# Bounds the code does not set itself: a system prompt plus the question.
+PROMPT_BOUND = 2_000
+QUESTION_BOUND = 1_000  # SearchRequest.query max_length is 1000 characters, so at most ~1000 tokens
+
+
+@dataclass
+class StageForecast:
+    stage: str
+    model: str | None
+    requests_max: int  # live requests at most, before provider retries
+    expected_usd: float | None
+    worst_usd: float | None
+    note: str = ""
+
+
+@dataclass
+class Forecast:
+    stages: list[StageForecast]
+    judge_jobs_upper_bound: dict[str, int]
+    pricing_date: str
+    unpriced: list[str] = field(default_factory=list)
+    assumptions: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def bounded(self) -> bool:
+        return not self.unpriced
+
+    @property
+    def expected_usd(self) -> float | None:
+        return None if not self.bounded else round(sum(s.expected_usd or 0.0 for s in self.stages), 4)
+
+    @property
+    def worst_usd(self) -> float | None:
+        return None if not self.bounded else round(sum(s.worst_usd or 0.0 for s in self.stages), 4)
+
+    @property
+    def worst_with_reattempts_usd(self) -> float | None:
+        worst = self.worst_usd
+        return None if worst is None else round(worst * MAX_ATTEMPTS, 4)
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "pricing_date": self.pricing_date,
+            "bounded": self.bounded,
+            "unpriced_models": self.unpriced,
+            "expected_usd": self.expected_usd,
+            "worst_case_usd": self.worst_usd,
+            "worst_case_with_reattempts_usd": self.worst_with_reattempts_usd,
+            "stages": [s.__dict__ for s in self.stages],
+            "judge": {"billing": "claude-subscription, $0 production dollars", **self.judge_jobs_upper_bound},
+            "assumptions": self.assumptions,
+        }
+
+
+def _hyde_generations(collection: str, focused: bool) -> tuple[int, int, int]:
+    """(expected generations, worst generations, max output tokens) for one collection."""
+    from app.rag.steps import hyde_s25
+
+    if collection == "bible":
+        # A focused Bible search uses every prompt ("free" and each genre); a standard one
+        # a selection, but the bound takes every prompt.
+        worst = 1 + len(hyde_s25._GENRE_HYDE_PROMPTS)
+        expected = worst if focused else hyde_s25._BIBLE_SELECTED_GENRE_COUNT
+        return expected, worst, hyde_s25._COLLECTION_MAX_TOKENS.get("bible", hyde_s25._DEFAULT_MAX_TOKENS)
+    if collection == "papal":
+        kinds = hyde_s25._PAPAL_KINDS
+        return len(kinds), len(kinds), max(k.max_tokens for k in kinds.values())
+    return 1, 1, hyde_s25._COLLECTION_MAX_TOKENS.get(collection, hyde_s25._DEFAULT_MAX_TOKENS)
+
+
+def _max_hyde_output() -> int:
+    from app.rag.steps import hyde_s25
+
+    return max(hyde_s25._DEFAULT_MAX_TOKENS, *hyde_s25._COLLECTION_MAX_TOKENS.values(),
+               *(k.max_tokens for k in hyde_s25._PAPAL_KINDS.values()))
+
+
+def _listwise_model(pipeline: str | None) -> str:
+    from app.config import settings
+
+    if pipeline is not None:
+        from app.rag.pipelines.registry import PIPELINES
+
+        rerank = PIPELINES[pipeline].rerank
+        if rerank.llm_model:
+            return rerank.llm_model
+        if rerank.llm_provider == "haiku":
+            return settings.rerank_model
+    return settings.rerank_luna_model
+
+
+def forecast(
+    plan: ExecutionPlan,
+    *,
+    cached_keys: frozenset[str] = frozenset(),
+    provider_retries: int = PROVIDER_RETRIES,
+    rates: Mapping[str, tuple[float, float]] | None = None,
+    cohere_per_unit: float | None = None,
+) -> Forecast:
+    """Price ``plan``. ``rates`` (model -> $ per million input, output tokens) and
+    ``cohere_per_unit`` default to the pinned production rates."""
+    from app.config import settings
+    from app.rag.steps import cost_tracker as ct
+
+    pinned = ct.pricing_snapshot()
+    if rates is None:
+        rates = {m: (r["input"], r["output"]) for m, r in pinned["token_rates_per_million"].items()}
+    per_unit: float = pinned["cohere_rerank_per_search_unit"] if cohere_per_unit is None else cohere_per_unit
+    models = retrieval_models()
+    unpriced: set[str] = set()
+    tries = 1 + provider_retries
+
+    def tokens(model: str, n_in: float, n_out: float) -> float | None:
+        if model not in rates:
+            unpriced.add(model)
+            return None
+        r_in, r_out = rates[model]
+        return (n_in * r_in + n_out * r_out) / 1_000_000
+
+    expected_usd: dict[str, float] = {}
+    worst_usd: dict[str, float] = {}
+    unpriced_stages: set[str] = set()
+    counts: Counter[str] = Counter()
+    stage_model: dict[str, str | None] = {}
+
+    def add(stage: str, model: str | None, n: int, expected: float | None, worst: float | None) -> None:
+        counts[stage] += n
+        stage_model.setdefault(stage, model)
+        if expected is None or worst is None:
+            unpriced_stages.add(stage)
+            return
+        expected_usd[stage] = expected_usd.get(stage, 0.0) + expected
+        worst_usd[stage] = worst_usd.get(stage, 0.0) + worst
+
+    arms = {a.arm_id: a for a in plan.arms}
+    seen: set[str] = set()
+    for item in plan.items:
+        arm = arms[item.arm_id]
+        cols = item.search.collections
+        if item.capture_key not in seen and item.capture_key not in cached_keys:
+            seen.add(item.capture_key)
+            # The question's embedding, then one per HyDE passage.
+            embeds_e, embeds_w = 1, 1
+            if arm.hyde:
+                for col in cols:
+                    exp_n, worst_n, max_out = _hyde_generations(col, item.search.focused)
+                    e = tokens(models["hyde"], exp_n * EXPECTED["hyde_input"], exp_n * EXPECTED["hyde_output"])
+                    w = tokens(models["hyde"], worst_n * (PROMPT_BOUND + QUESTION_BOUND) * tries,
+                               worst_n * max_out * tries)
+                    add("hyde", models["hyde"], worst_n, e, w)
+                    embeds_e += exp_n
+                    embeds_w += worst_n
+                if "bible" in cols and not item.search.focused:
+                    e = tokens(models["hyde_genre_selector"], EXPECTED["genre_input"], EXPECTED["genre_output"])
+                    w = tokens(models["hyde_genre_selector"], (PROMPT_BOUND + QUESTION_BOUND) * tries, 100 * tries)
+                    add("hyde_genre", models["hyde_genre_selector"], 1, e, w)
+            max_hyde_out = _max_hyde_output()
+            e = tokens(models["embedding"], embeds_e * EXPECTED["embed_input"], 0)
+            w = tokens(models["embedding"], embeds_w * max(QUESTION_BOUND, max_hyde_out) * tries, 0)
+            add("embed", models["embedding"], embeds_w, e, w)
+            counts["retrieve:fts"] += len(cols)
+            counts["retrieve:query"] += len(cols)
+            if arm.hyde:
+                counts["retrieve:hyde"] += len(cols)
+        if arm.dedicated_rerank:
+            # One call per collection. A call bills one unit per query plus 100 document
+            # chunks of up to 500 tokens: at most cohere_max_pool documents, each cut to
+            # cohere_max_tokens_per_doc, with the question in every chunk.
+            chunks = math.ceil((settings.cohere_max_tokens_per_doc + QUESTION_BOUND) / 500)
+            worst_units = math.ceil(settings.cohere_max_pool * chunks / 100)
+            n = len(cols)
+            add("cohere", "cohere-rerank", n, n * EXPECTED["cohere_units"] * per_unit,
+                n * worst_units * tries * per_unit)
+        if arm.listwise_rerank:
+            model = _listwise_model(arm.pipeline)
+            pool = 25 if item.search.focused else settings.llm_pool_global_cap
+            e = tokens(model, EXPECTED["listwise_input"], EXPECTED["listwise_output"])
+            w = tokens(model, (PROMPT_BOUND + QUESTION_BOUND + pool * settings.cohere_max_tokens_per_doc) * tries,
+                       settings.llm_rerank_max_tokens * tries)
+            add("listwise", model, 1, e, w)
+
+    stages = []
+    for s in sorted(counts):
+        free = s.startswith("retrieve:")
+        priced = not free and s not in unpriced_stages
+        stages.append(StageForecast(
+            s, stage_model.get(s), counts[s],
+            round(expected_usd.get(s, 0.0), 4) if priced else (0.0 if free else None),
+            round(worst_usd.get(s, 0.0), 4) if priced else (0.0 if free else None),
+            "our own Postgres and Qdrant: no per-request price" if free else "",
+        ))
+    dry = plan.dry_run(cached_keys)
+    return Forecast(
+        stages=stages,
+        judge_jobs_upper_bound=dry["judge_upper_bound"],
+        pricing_date=pinned["effective_date"],
+        unpriced=sorted(unpriced),
+        assumptions={
+            "expected_sizes_tokens": EXPECTED, "prompt_bound_tokens": PROMPT_BOUND,
+            "question_bound_tokens": QUESTION_BOUND, "provider_retries": provider_retries,
+            "max_attempts_per_item": MAX_ATTEMPTS, "cached_captures": dry["cached_captures"],
+            "models": models,
+        },
+    )

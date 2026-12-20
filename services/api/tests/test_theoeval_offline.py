@@ -1,0 +1,182 @@
+"""Step 3 of the evaluation platform (#693): the operator commands, the budget forecast, and
+CI's proof that nothing in ``theoeval`` makes a live call.
+
+The proof is in two parts. Every command an operator runs offline is run here, in
+process, with every provider credential and service URL removed from the environment
+and every way out of the process refused: socket connects, DNS, and httpx (which the
+Anthropic, OpenAI and Cohere SDKs all send through). Any attempt fails the test. And
+no ``theoeval`` module imports a provider SDK or a database client itself, so a live
+call could only come through the API's own step modules, which the plan never runs.
+"""
+
+from __future__ import annotations
+
+import ast
+import contextlib
+import io
+import json
+import os
+import socket
+from pathlib import Path
+
+import httpx
+import pytest
+
+from theoeval.__main__ import main
+from theoeval.forecast import forecast
+from theoeval.records import ArmConfig
+from theoeval.suites.plan import CorpusIdentity, build_plan
+from theoeval.suites.suite import load_suite
+
+API = Path(__file__).resolve().parents[1]
+THEOEVAL = API / "theoeval"
+SECRET_ENV = ("_API_KEY", "_SECRET", "_TOKEN", "DATABASE_URL", "SUPABASE", "QDRANT_URL", "COHERE", "OPENAI", "ANTHROPIC")
+PRODUCTION = "hyde_cohere_luna_seats10t80_ftsminmatch"
+
+
+@pytest.fixture
+def no_network(monkeypatch, tmp_path):
+    for key in list(os.environ):
+        if any(marker in key for marker in SECRET_ENV):
+            monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("THEOEVAL_HOME", str(tmp_path / "home"))
+    attempts: list[str] = []
+
+    def refuse(what):
+        def _refuse(*args, **_kwargs):
+            attempts.append(f"{what} {args[1:2]}")
+            raise AssertionError(f"theoeval tried to reach the network: {what}")
+        return _refuse
+
+    monkeypatch.setattr(socket.socket, "connect", refuse("socket.connect"))
+    monkeypatch.setattr(socket.socket, "connect_ex", refuse("socket.connect_ex"))
+    monkeypatch.setattr(socket, "getaddrinfo", refuse("getaddrinfo"))
+    monkeypatch.setattr(socket, "create_connection", refuse("create_connection"))
+    monkeypatch.setattr(httpx.Client, "send", refuse("httpx.Client.send"))
+    monkeypatch.setattr(httpx.AsyncClient, "send", refuse("httpx.AsyncClient.send"))
+    yield attempts
+    assert attempts == [], f"live calls attempted: {attempts}"
+
+
+def run(*argv: str) -> tuple[int, str]:
+    out, err = io.StringIO(), io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+        code = main(list(argv))
+    return code, out.getvalue() + err.getvalue()
+
+
+# --- No live calls --------------------------------------------------------------------
+
+
+def test_every_offline_command_runs_without_the_network(no_network):
+    assert run("validate")[0] == 0
+    code, out = run("run", "--fixture", "prayer", "--run-id", "offline-1")
+    assert code == 0 and "offline-1" in out
+    assert run("sample", "--run-id", "offline-2")[0] == 0
+    assert run("export", "offline-1")[0] == 0
+    for scenario in ("fresh-visitor", "focused", "scoped-genre", "quota-5"):
+        code, out = run("plan", "--suite", "legacy-80", "--scenario", scenario, "--pipelines", PRODUCTION, "--json")
+        assert code == 0 and json.loads(out)["forecast"]["bounded"]
+    assert run("plan", "--suite", "smoke-10", "--repetitions", "2", "--use-cache")[0] == 0
+    code, out = run("compare", "--runs", "offline-1", "--baseline", "a111", "--candidate", "a110", "--json")
+    assert code == 0 and json.loads(out)["cases_paired"] == 1
+    assert run("compare", "--runs", "offline-1", "offline-2", "--baseline", "a111", "--candidate", "a111")[0] == 0
+    code, out = run("losses", "--run", "offline-1", "--stage", "collection_trim", "--json")
+    assert code == 0 and {r["stage"] for r in json.loads(out)} == {"collection_trim"}
+
+
+def test_live_work_is_refused_not_attempted(no_network):
+    code, out = run("run", "--suite", "smoke-10")
+    assert code == 2 and "approved" in out
+    code, out = run("judge", "--run", "x", "--resume")
+    assert code == 2 and "nothing was judged" in out
+    if not (THEOEVAL / "suites/new_cases.jsonl").exists():  # until the drafted cases (#700) merge
+        assert run("plan", "--suite", "full-100")[0] == 2
+
+
+FORBIDDEN = {"anthropic", "openai", "cohere", "qdrant_client", "asyncpg", "httpx", "requests", "aiohttp", "supabase"}
+FORBIDDEN_APP = {"app.db", "app.rag.qdrant_client", "app.rag.api_keys"}
+
+
+def test_no_theoeval_module_imports_a_provider_or_database_client():
+    offenders = []
+    for path in sorted(THEOEVAL.rglob("*.py")):
+        tree = ast.parse(path.read_text("utf-8"))
+        for node in ast.walk(tree):
+            names = []
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+                names = [node.module]
+            for name in names:
+                if name.split(".")[0] in FORBIDDEN or any(name == m or name.startswith(m + ".") for m in FORBIDDEN_APP):
+                    offenders.append(f"{path.relative_to(API)}: {name}")
+    assert offenders == []
+
+
+# --- The forecast ---------------------------------------------------------------------
+
+CORPUS = CorpusIdentity("pub", "idx", "emb")
+
+
+def _prod_arm() -> ArmConfig:
+    return ArmConfig(arm_id="prod", label="production", hyde=True, dedicated_rerank=True, listwise_rerank=True,
+                     pipeline=PRODUCTION)
+
+
+def _forecast(suite="smoke-10", scenario="fresh-visitor", arms=None, **kw):
+    plan = build_plan(load_suite(suite), scenario, arms or [_prod_arm()], corpus=CORPUS, **kw)
+    return plan, forecast(plan)
+
+
+def test_the_worst_case_bounds_the_expected_cost_stage_by_stage():
+    _, f = _forecast()
+    assert f.bounded and f.expected_usd > 0
+    assert f.worst_usd >= f.expected_usd and f.worst_with_reattempts_usd >= f.worst_usd
+    for stage in f.stages:
+        assert stage.worst_usd >= stage.expected_usd
+    priced = {s.stage for s in f.stages if s.worst_usd}
+    assert {"hyde", "embed", "cohere", "listwise"} <= priced
+    assert all(s.worst_usd == 0 for s in f.stages if s.stage.startswith("retrieve:"))
+    assert f.to_json()["judge"]["billing"].startswith("claude-subscription")
+
+
+def test_the_forecast_scales_with_the_plan():
+    _, one = _forecast()
+    _, two = _forecast(repetitions=2)
+    assert two.expected_usd == pytest.approx(2 * one.expected_usd, rel=1e-3)
+    eight = [ArmConfig(arm_id=f"a{c}", label=c, hyde=c[0] == "1", dedicated_rerank=c[1] == "1",
+                       listwise_rerank=c[2] == "1") for c in ("000", "100", "010", "001", "110", "101", "011", "111")]
+    _, f = _forecast(arms=eight)
+    stages = {s.stage: s for s in f.stages}
+    assert stages["cohere"].requests_max == 4 * 10 * 9  # four arms rerank, ten cases, nine collections
+    assert stages["listwise"].requests_max == 4 * 10
+
+
+def test_cached_captures_cost_nothing_to_retrieve_but_still_rerank():
+    plan, full = _forecast()
+    cached = frozenset(i.capture_key for i in plan.items)
+    warm = forecast(plan, cached_keys=cached)
+    stages = {s.stage: s for s in warm.stages}
+    assert "hyde" not in stages and "embed" not in stages
+    assert stages["cohere"].worst_usd == {s.stage: s for s in full.stages}["cohere"].worst_usd
+
+
+def test_an_unpriced_model_makes_the_forecast_unbounded():
+    plan, _ = _forecast()
+    f = forecast(plan, rates={"text-embedding-3-large": (0.13, 0.0)})
+    assert not f.bounded and f.expected_usd is None and f.worst_usd is None
+    assert "gpt-5.6-luna" in f.unpriced
+
+
+def test_focused_bible_bounds_every_hyde_prompt():
+    from app.rag.steps import hyde_s25
+
+    plan, f = _forecast(suite="legacy-80", scenario="focused")
+    bible_cases = sum(1 for i in plan.items if i.search.collections == ("bible",))
+    other = len(plan.items) - bible_cases
+    hyde = {s.stage: s for s in f.stages}["hyde"]
+    papal = sum(1 for i in plan.items if i.search.collections == ("papal",))
+    assert hyde.requests_max == (bible_cases * (1 + len(hyde_s25._GENRE_HYDE_PROMPTS))
+                                 + papal * len(hyde_s25._PAPAL_KINDS) + (other - papal))
+    assert "hyde_genre" not in {s.stage for s in f.stages}  # focused Bible takes every genre, no selection

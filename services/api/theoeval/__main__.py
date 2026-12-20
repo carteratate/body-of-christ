@@ -8,6 +8,15 @@
     .venv/bin/python -m theoeval export RUN_ID   # re-export one run's Parquet tables
     .venv/bin/python -m theoeval serve           # only the read API, http://127.0.0.1:8765
 
+    .venv/bin/python -m theoeval validate        # check every case, suite, scenario and fixture
+    .venv/bin/python -m theoeval plan --suite smoke-10   # dry-run plan and budget forecast
+    .venv/bin/python -m theoeval run --fixture prayer    # an offline fixture run (= sample)
+    .venv/bin/python -m theoeval compare --runs RUN_ID --baseline a111 --candidate a110
+    .venv/bin/python -m theoeval losses --run RUN_ID --stage collection_trim
+    .venv/bin/python -m theoeval judge ...       # step 2C (#691); not merged yet
+
+The operator runbook is docs/eval/runbook.md.
+
 Runs live under ``$THEOEVAL_HOME`` (default ``~/.local/share/theoeval``), never in Git.
 """
 
@@ -199,6 +208,10 @@ def main(argv: list[str] | None = None) -> int:
                    help="next dev instead of the built app, for working on the dashboard (localhost only; "
                         "it checks registry.npmjs.org for a newer Next)")
     d.set_defaults(fn=cmd_dashboard)
+
+    from theoeval.cli_ops import register
+
+    register(sub, _home)  # validate, plan, run, judge, compare, losses (#693)
 
     args = ap.parse_args(argv)
     return args.fn(args)
