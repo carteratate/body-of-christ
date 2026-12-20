@@ -124,7 +124,9 @@ def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
 
         try:  # eval2b's acceptance run (#693), which may land after this module
             run_fastlane = importlib.import_module("theoeval.fastlane").run_fastlane
-        except ModuleNotFoundError:
+        except ModuleNotFoundError as exc:
+            if exc.name != "theoeval.fastlane":
+                raise
             print("the Fastlane acceptance run (#693, eval2b) is not merged yet", file=sys.stderr)
             return NOT_YET
         try:
