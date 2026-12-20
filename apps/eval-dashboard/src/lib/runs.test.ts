@@ -6,7 +6,7 @@ import type { RunListing } from "./types";
 describe("runs listing", () => {
   it("renders a damaged run beside a readable one", async () => {
     const runs: RunListing[] = [
-      { run_id: "broken", created_at: "", error: "JSONDecodeError: bad export.json" },
+      { run_id: "broken", created_at: "", error: "cannot be read (JSONDecodeError)" },
       {
         run_id: "ok",
         created_at: "2026-12-20T00:00:00Z",
@@ -33,7 +33,7 @@ describe("runs listing", () => {
     ];
     const { RunsTable } = await import("../components/RunsTable");
     const html = renderToStaticMarkup(RunsTable({ runs }));
-    expect(html).toContain("Cannot be read: JSONDecodeError");
+    expect(html).toContain("cannot be read (JSONDecodeError)");
     expect(html).toContain("fixture · synthetic judgments · fake providers");
   });
 });
