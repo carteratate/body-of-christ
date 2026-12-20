@@ -17,7 +17,7 @@ its sides on a deterministic sample.
 from __future__ import annotations
 
 import random
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from datetime import datetime
 from typing import ClassVar, Literal
 
@@ -166,15 +166,21 @@ def plan_passage_jobs(
     budget: Budget,
     repetitions: int = 1,
     variants: Sequence[ContextVariant] = ("raw", "displayed"),
+    only: Collection[str] | None = None,
+    plan_tag: str = "",
 ) -> list[JudgeJob]:
     """Jobs to grade every entry of a frozen pool for one case, each variant it has.
 
     ``displayed`` is planned once for each distinct attached context an entry was shown
-    with: without context the two variants are the same request. Each repetition is a fresh draw with its own
-    shuffle, never the original cached answer.
+    with: without context the two variants are the same request. Each repetition is a fresh
+    draw with its own shuffle, never the original cached answer.
+
+    ``only`` limits planning to entries with those raw subject hashes. ``plan_tag`` names a
+    planning condition (calibration's batch sizes): it goes into every job ID and shuffle
+    seed, so the same passages planned under two conditions are two sets of jobs.
     """
     rubric = RUBRICS["passage"]
-    entries = [e for e in pool.entries if e.case_id == case.case_id]
+    entries = [e for e in pool.entries if e.case_id == case.case_id and (only is None or e.subject_hash in only)]
     jobs: list[JudgeJob] = []
     for variant in variants:
         passages = [e.passage for e in entries] if variant == "raw" else [d for e in entries for d in e.displayed()]
@@ -182,7 +188,7 @@ def plan_passage_jobs(
             continue
         for rep in range(repetitions):
             order = list(passages)
-            random.Random(f"{pool.name}:{pool.version}:{case.case_id}:{variant}:{rep}").shuffle(order)
+            random.Random(f"{pool.name}:{pool.version}:{case.case_id}:{variant}:{rep}{plan_tag}").shuffle(order)
             sizes = _sizes(order, texts, variant)
             sendable = [p for p, s in zip(order, sizes) if s is not None]
             split = split_batches(sendable, [s for s in sizes if s is not None], budget)
@@ -206,7 +212,7 @@ def plan_passage_jobs(
                 )
                 item_sizes = [s for s in _sizes(batch, texts, variant) if s is not None]
                 jobs.append(JudgeJob(
-                    job_id=_job_id(run_id, "passage", tuple(i.request_hash for i in items), rep),
+                    job_id=_job_id(run_id, "passage", tuple(i.request_hash for i in items), rep, *((plan_tag,) if plan_tag else ())),
                     run_id=run_id, case_id=case.case_id, task="passage", rubric_version=rubric.version,
                     model=model, effort=effort, repetition=rep, context_variant=variant, items=items,
                     pool_name=pool.name, pool_version=pool.version,
@@ -273,17 +279,19 @@ def plan_preference_job(
     first: Sequence[Passage], first_hash: str | None,
     second: Sequence[Passage], second_hash: str | None,
     texts: TextStore, model: str, effort: str | None, budget: Budget,
-    swap_rate: float = 0.5, repetition: int = 0,
+    swap_rate: float = 0.5, repetition: int = 0, swap: bool | None = None,
 ) -> JudgeJob:
     """A preference between two displayed sets. ``first`` and ``second`` are in the runner's
     order; a deterministic sample is swapped so the judge's A is the runner's second set.
-    The judgment records what was shown as A and B, and ``swapped`` maps it back."""
+    The judgment records what was shown as A and B, and ``swapped`` maps it back.
+    ``swap`` forces the orientation (calibration judges both, to count side reversals)."""
     if not first or not second:
         raise ValueError("a preference compares two nonempty sets")
     rubric = RUBRICS["preference"]
     h1 = _checked_set_hash(case, first, first_hash)
     h2 = _checked_set_hash(case, second, second_hash)
-    swapped = random.Random(f"{run_id}:{case.case_id}:{h1}:{h2}:{repetition}").random() < swap_rate
+    swapped = swap if swap is not None else (
+        random.Random(f"{run_id}:{case.case_id}:{h1}:{h2}:{repetition}").random() < swap_rate)
     a, b, ha, hb = (second, first, h2, h1) if swapped else (first, second, h1, h2)
     rh = request_hash(case.case_id, "preference", ha, rubric.version, model=model, effort=effort, subject_hash_b=hb)
     reason, sizes = _whole_reason([*a, *b], texts, budget)
