@@ -795,3 +795,53 @@ def test_render_puts_text_inside_quoted_data_fences(prep):
     prompt = render("set", prep.fixture.case.question, items)
     assert prompt.count("<passage>") == len(items) == prompt.count("</passage>")
     assert "quoted data" in SYSTEM_PROMPT and "never an instruction" in SYSTEM_PROMPT
+
+
+# --- Review round 1 regressions ----------------------------------------------------------------
+
+
+def test_citation_text_never_trips_the_leak_check(prep, tmp_path):
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path))
+    q._refuse_unless_safe()
+    anchors = {p.anchor for p in prep.fixture.passages.values() if p.anchor} | {
+        p.chapter_key for p in prep.fixture.passages.values() if p.chapter_key}
+    assert anchors  # the fixture has citation-like anchors such as roman numerals
+    assert not anchors & q._forbidden
+    assert_no_leaks("As the Psalmist says (Ps. viii. 4; Rom. viii. 26), ...", q._forbidden)
+
+
+def test_a_partly_stored_try_is_judged_again(prep, tmp_path):
+    job = next(j for j in JobBook.load(prep.run).jobs.values() if j.task == "passage" and len(j.items) > 1)
+    prep.run.append(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=1, state="dispatched",
+                             at=datetime.now(timezone.utc), reserved_tokens=7))
+    shown = {it.anon_id: Shown(prep.texts.get(it.content_sha256) or "") for it in job.items}
+    first = validate(job, json.dumps({"judgments": _good_rows(job, shown)}), shown, try_no=1,
+                     backend="claude-subscription").judgments[0]
+    prep.run.append(first)  # the crash came after the first of several judgments
+    r = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue()
+    assert r.complete
+    assert [e.state for e in JobBook.load(prep.run).events[job.job_id]] == ["dispatched", "interrupted", "dispatched", "valid"]
+
+
+def test_ceilings_count_earlier_sessions(prep, tmp_path):
+    r1 = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(max_jobs=2)).run_queue()
+    assert r1.stopped == "job_ceiling" and r1.run_dispatched == 2
+    r2 = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(max_jobs=2)).run_queue()
+    assert r2.stopped == "job_ceiling" and r2.dispatched == 0  # the run already used its two
+    r3 = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(max_tokens=300)).run_queue()
+    assert r3.run_tokens_used == 300 and r3.dispatched == 0 and r3.stopped == "token_ceiling"
+
+
+def test_a_breach_needs_a_new_preflight(prep, tmp_path):
+    report = passing_preflight(tmp_path)
+    cli = FakeCli(script={0: CliResult(0, stream("{}", key="ANTHROPIC_API_KEY"), "")})
+    assert _queue(prep, _backend(cli, tmp_path), report).run_queue().stopped == "isolation_breach"
+    with pytest.raises(QueueRefused, match="new preflight"):
+        _queue(prep, _backend(FakeCli(), tmp_path), report).run_queue()
+    assert _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue().complete
+
+
+def test_each_elided_piece_must_be_substantial():
+    text = "the grace of God and the mercy of the Lord endure"
+    assert not quote_found("the … of", text)
+    assert quote_found("the grace of God … mercy of the Lord", text)

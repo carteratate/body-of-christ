@@ -80,11 +80,10 @@ def _norm(s: str) -> str:
 
 
 def quote_found(quote: str, *sources: str | None) -> bool:
-    q = _norm(quote).strip(" .,;:'\"…")
-    if len(q) < 8:
-        return False
-    q = q.replace("...", "…")
+    q = _norm(quote).strip(" .,;:'\"…").replace("...", "…")
     parts = [p.strip() for p in q.split("…") if p.strip()]
+    if not parts or any(len(p) < 8 for p in parts):
+        return False  # each piece must be long enough to support something
     hay = [_norm(s) for s in sources if s]
     # An elided quote ("a … b") must match each piece, in order, in one source.
     for h in hay:

@@ -4,7 +4,7 @@
   run, with a backend that bills as ``subscription``. A refused queue leaves every job
   pending; :func:`export_pending` writes them out.
 - **Concurrency** starts at one; ``Limits.concurrency`` raises it.
-- **Ceilings**: ``max_jobs`` and ``max_tokens`` per queue session. A job's worst-case
+- **Ceilings**: ``max_jobs`` and ``max_tokens`` per run, counting earlier sessions. A job's worst-case
   tokens are reserved before dispatch; a job that does not fit is not started, and the
   queue stops with ``token_ceiling``. Actual usage settles the reservation when the CLI
   reports it; when it does not, the whole reservation counts as used and the try is marked
@@ -14,7 +14,7 @@
   the report lists what is left. A limited try is not a failed try. Nothing ever buys
   capacity or switches backend.
 - **Billing or isolation breach**: stops at once, like a limit, and the report says why.
-  The queue will not continue until a new preflight passes.
+  The run refuses to continue under any preflight older than the breach.
 - **Retries** are capped (``max_tries`` per job): only invalid output, a backend error and
   an interrupted try count. Every try's judgments are kept, so invalid and uncertain
   attempts stay distinct.
@@ -79,9 +79,11 @@ class QueueReport:
     counts: dict[str, int] = field(default_factory=dict)
     remaining: list[str] = field(default_factory=list)
     exhausted: list[str] = field(default_factory=list)
-    tokens_used: int = 0
+    tokens_used: int = 0  # this session
     tokens_unknown_tries: int = 0
-    dispatched: int = 0
+    dispatched: int = 0  # this session
+    run_dispatched: int = 0  # the whole run, which max_jobs caps
+    run_tokens_used: int = 0  # the whole run, which max_tokens caps
     detail: str | None = None
     resets_at: int | None = None
 
@@ -249,9 +251,12 @@ class JudgeQueue:
         ))
         if result.outcome != "ok":
             return result.outcome, result, result.detail
-        verdict = validate(job, result.text or "", shown, try_no=try_no, backend=self.backend.name, span_id=span_id)
-        for jd in verdict.judgments:
-            self.run.append(jd)
+        try:
+            verdict = validate(job, result.text or "", shown, try_no=try_no, backend=self.backend.name, span_id=span_id)
+            for jd in verdict.judgments:
+                self.run.append(jd)
+        except Exception as e:  # noqa: BLE001 - keep the result, so its usage still counts
+            return "error", result, f"after the call: {type(e).__name__}"
         return verdict.state, result, "; ".join(verdict.errors[:5]) or None
 
     # -- the loop --
@@ -262,8 +267,19 @@ class JudgeQueue:
     def run_queue(self) -> QueueReport:
         self._refuse_unless_safe()
         book = JobBook.load(self.run)
+        assert self.preflight is not None
+        since = datetime.fromisoformat(self.preflight.at)
+        if any(e.state == "refused" and e.at >= since for evs in book.events.values() for e in evs):
+            raise QueueRefused("a billing or isolation breach stopped this run after the preflight; run a new preflight")
         self._reconcile(book)
         report = QueueReport(stopped="done")
+        # The ceilings are per run: earlier sessions' dispatches and tokens count.
+        prior_jobs = sum(1 for evs in book.events.values() for e in evs if e.state == "dispatched")
+        prior_tokens = sum(
+            (e.used_tokens if e.used_tokens is not None else e.reserved_tokens)
+            for evs in book.events.values() for e in evs if e.state != "dispatched" and e.try_no >= 1
+        )
+        report.run_dispatched, report.run_tokens_used = prior_jobs, prior_tokens
         queue: list[JudgeJob] = []
         for jid, j in book.jobs.items():
             if book.state(jid) in TERMINAL:
@@ -285,12 +301,14 @@ class JudgeQueue:
         def finish(job: JudgeJob, try_no: int, held: int, state: str, res: CallResult | None, detail: str | None) -> None:
             nonlocal reserved
             used = int(sum(res.usage.values())) if res is not None and res.usage_known else None
+            # A try that never reached the backend spent nothing; unknown usage counts as the
+            # whole reservation, so a ceiling never under-counts.
+            spent = 0 if res is None else used if used is not None else held
             with lock:
                 reserved -= held
-                if res is not None:
-                    # Unknown usage counts as the whole reservation: never under-count.
-                    report.tokens_used += used if used is not None else held
-                    report.tokens_unknown_tries += used is None
+                report.tokens_used += spent
+                report.run_tokens_used += spent
+                report.tokens_unknown_tries += res is not None and used is None
             if state == "unjudgeable":
                 closed = job.model_copy(update={"unjudgeable_reason": f"at dispatch: {detail}"})
                 for jd in unjudgeable(closed, self.backend.name):
@@ -298,7 +316,7 @@ class JudgeQueue:
             append_event(JobEvent(
                 job_id=job.job_id, run_id=job.run_id, try_no=try_no,
                 state=self._EVENT.get(state, state),  # type: ignore[arg-type]
-                at=_now(), reserved_tokens=held, used_tokens=used,
+                at=_now(), reserved_tokens=held if res is not None else 0, used_tokens=used,
                 span_id=f"{job.job_id}#{try_no}" if res is not None else None, detail=detail,
             ))
             if state in self._STOPS:
@@ -319,13 +337,13 @@ class JudgeQueue:
                     if self.should_pause():
                         stop.append("paused")
                         break
-                    if self.limits.max_jobs is not None and report.dispatched >= self.limits.max_jobs:
+                    if self.limits.max_jobs is not None and report.run_dispatched >= self.limits.max_jobs:
                         stop.append("job_ceiling")
                         break
                     job = queue[0]
                     with lock:
                         if self.limits.max_tokens is not None and (
-                            report.tokens_used + reserved + job.est_tokens > self.limits.max_tokens
+                            report.run_tokens_used + reserved + job.est_tokens > self.limits.max_tokens
                         ):
                             stop.append("token_ceiling")
                             break
@@ -335,6 +353,7 @@ class JudgeQueue:
                     append_event(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=try_no, state="dispatched",
                                           at=_now(), reserved_tokens=job.est_tokens))
                     report.dispatched += 1
+                    report.run_dispatched += 1
                     inflight[pool.submit(self._try, job, try_no)] = (job, try_no, job.est_tokens)
                 if not inflight:
                     break
@@ -363,13 +382,16 @@ class JudgeQueue:
             if last.state != "dispatched":
                 continue
             job = book.jobs[job_id]
-            if last.try_no in book.judged_tries.get(job_id, set()):
-                states = {jd.status for jd in self.run.iter(Judgment) if jd.batch_id == f"{job_id}#{last.try_no}"}
+            stored = [jd for jd in self.run.iter(Judgment) if jd.batch_id == f"{job_id}#{last.try_no}"]
+            expected = len(job.items) if job.task == "passage" else 1
+            if len(stored) == expected:
+                states = {jd.status for jd in stored}
                 state = "invalid" if "invalid" in states else "uncertain" if "uncertain" in states else (
                     "abstained" if states == {"abstained"} else "valid")
                 detail = "reconciled from stored judgments after a restart"
             else:
-                state, detail = "interrupted", "dispatched before a restart with no outcome; usage unknown"
+                # Nothing stored, or a crash part-way through storing: judge it again.
+                state, detail = "interrupted", "dispatched before a restart with no complete outcome; usage unknown"
             ev = JobEvent(job_id=job_id, run_id=job.run_id, try_no=last.try_no, state=state, at=_now(),  # type: ignore[arg-type]
                           reserved_tokens=last.reserved_tokens, detail=detail)
             self.run.append(ev)

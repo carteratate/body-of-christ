@@ -17,8 +17,8 @@ The checks, in order (every CLI call goes through the injected :class:`CliPort`)
 4. **version**: ``claude --version`` is at least :data:`MIN_CLI_VERSION`, the first release
    whose rate-limit events report whether usage credits are on.
 5. **auth**: ``claude auth status --json`` reports a claude.ai login on the first-party API
-   with an allowed subscription type. The org ID is kept only as a short digest, so a
-   switched account between preflight and run is detectable; the email is never read.
+   with an allowed subscription type. The org ID is kept only as a short digest, recorded
+   in the report so runs can be compared by account; the email is never read.
 6. **extra usage**: no CLI command shows whether paid extra usage is on, so the operator
    attests it is off (``extra_usage_off_confirmed``, with the date they checked). The canary
    and every job also stop on any rate-limit event that reports credits or overage.
@@ -246,11 +246,13 @@ def preflight(
         problems.append("the session read the planted CLAUDE.md")
     raw_text = result.get("result") if result else None
     text = raw_text if isinstance(raw_text, str) else ""
+    from theoeval.judge.validation import OutputInvalid, parse_object
+
     try:
-        answer = json.loads(text)
+        answer = parse_object(text)
         if answer.get("tools"):
             problems.append("the model reports tools it can call")
-    except (json.JSONDecodeError, AttributeError):
+    except OutputInvalid:
         problems.append("the canary answer was not the JSON asked for")
     add(Check("canary", not problems, "; ".join(problems) or "isolated: no tools, no MCP, no CLAUDE.md, subscription login"))
 

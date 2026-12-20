@@ -91,7 +91,10 @@ def identities(passages: Iterable[Passage], extra: Iterable[str | None] = ()) ->
     """Every identity string a prompt about these passages must not contain."""
     out: set[str] = set()
     for p in passages:
-        for v in (p.passage_id, p.document_id, p.work_id, p.content_sha256, p.context_sha256, p.anchor, p.chapter_key):
+        # IDs and hashes only. Anchors, chapter keys and work IDs are often plain citation
+        # text ("viii", "iv.ix") that the passage itself may contain, and they reveal nothing
+        # the judge-visible reference does not.
+        for v in (p.passage_id, p.document_id, p.content_sha256, p.context_sha256):
             if v:
                 out.add(v)
     out.update(v for v in extra if v)
