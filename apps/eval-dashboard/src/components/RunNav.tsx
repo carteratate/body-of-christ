@@ -8,11 +8,12 @@ const TABS = [
   ["/latency", "Latency"],
   ["/cost", "Cost"],
   ["/reliability", "Reliability"],
+  ["/citations", "Citations"],
 ] as const;
 
 export type Tab = (typeof TABS)[number][1];
 
-// The six views. The scoring profile and baseline travel in the query string, so a
+// The views. The scoring profile and baseline travel in the query string, so a
 // reweighting follows you from view to view, and Reset (or dropping the query) ends it.
 export function RunNav({ runId, active, query }: { runId: string; active: Tab; query: string }) {
   const base = `/runs/${encodeURIComponent(runId)}`;

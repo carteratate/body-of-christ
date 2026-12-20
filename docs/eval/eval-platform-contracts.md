@@ -492,3 +492,40 @@ under `services/api/theoeval/` too.
   once per version at `$THEOEVAL_HOME/pools/<name>/v<k>.json`, outside any run. A version
   only adds entries to its parent. `PoolGrades` returns a median grade or `Unknown`, never 0.
   `Score.pool_version` names `<name>/v<k>`. See `docs/eval/judging.md`.
+
+## The citation view (#728, evaluation only)
+
+`GET /api/runs/{run}/views/citations` (`theoeval/citation_view.py`) reports what
+citation-directed retrieval added, lost and cost. The dashboard's Citations tab shows it.
+
+**Input.** One `CitationSummary` per citation-arm attempt, in `citation_summaries.jsonl`.
+It holds eval2b's `citations` stage `info` unchanged: `lifecycle`, `fallback` and `proposal`,
+plus the arm's `mode`, `downstream`, `placement` and `cap`. Later stages are read from the
+stage events by passage id, and grades from the judgments. A citation arm is any arm whose
+`pipeline` parses as one of eval2b's `cite_...` names (`theoeval/citation_arms.py`). Until the
+runner writes these records, `python -m theoeval sample --citations` builds a synthetic run
+that does.
+
+**What it counts.**
+- **Reference.** "New" and "against production" compare with the comparison setup when it is
+  not a citation setup. Otherwise they compare with production's control among the compared
+  setups.
+- **New strong passages.** Admitted passages graded 3–4 that production did not display for
+  the same question. They are split into *never seen* (production's trace never names them)
+  and *seen, not shown* (production found and cut them). Each counts once per question.
+  Grade-4 passages, and those this setup displayed, are also counted on their own.
+- **Outcomes.** Each lookup outcome is counted apart: resolved, ambiguous, unsupported form,
+  edition mismatch, corpus gap, not found, ineligible, other. So is each passage status
+  before the search used it. Nothing is counted as "hallucinated".
+- **Survival.** Each step from where the arm's citations join (2a: fuse; 2b: cohere; 2c:
+  listwise; configuration 1: its whole trace), with reached, kept and cut counts, and
+  strong passages counted apart.
+- **Fallback.** For 1, 3, 5 and 8 visible resolved passages: the questions below each
+  threshold, with exact-reference questions counted apart, and the score against
+  production with production's score substituted on those questions. It is worked out
+  afterwards; no fallback ran.
+- **Breakdowns and costs.** Results by collection and by question category, the added cost
+  (the `citations` and `citation_inject` spans), the proposer's time, the time against
+  production, and the share of searches that finished.
+- **Budgets.** Same-budget arms (configuration 1, 2a and `sub`) and bigger-pool arms
+  (`expand`) are listed apart, in `budget_groups`, and never ranked together.

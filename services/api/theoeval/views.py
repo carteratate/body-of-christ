@@ -808,6 +808,12 @@ class Views:
 
     # -- 6. Reliability --------------------------------------------------------------
 
+    def citations(self) -> dict[str, Any]:
+        """What citation-directed retrieval added, lost and cost (#728): ``citation_view``."""
+        from theoeval.citation_view import build
+
+        return build(self)
+
     def reliability(self) -> dict[str, Any]:
         sets = set_grades(self.r.judgments)
         arms = []

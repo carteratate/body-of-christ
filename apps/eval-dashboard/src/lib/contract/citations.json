@@ -1,0 +1,1636 @@
+{
+ "arms": [
+  {
+   "arm_id": "alone_none",
+   "code": "000",
+   "label": "citations: cite_alone_none_c25_A1_luna",
+   "meaning": "setup 1: luna names passages with a list"
+  },
+  {
+   "arm_id": "alone_both",
+   "code": "011",
+   "label": "citations: cite_alone_both_c25_A2_luna",
+   "meaning": "setup 1: luna names passages with a list"
+  },
+  {
+   "arm_id": "rrf",
+   "code": "111",
+   "label": "citations: cite_rrf_c8_A2_luna",
+   "meaning": "setup 2a: luna names passages with a lis"
+  }
+ ],
+ "arms_data": [
+  {
+   "added_cost_per_search": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_added_cost",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "the 6 search(es) whose citation calls ha",
+    "unit": "usd",
+    "value": 0.012099,
+    "version": "citations-v1"
+   },
+   "admitted": 10,
+   "admitted_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_admitted",
+    "n_contributing": 6,
+    "numerator": 10,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 1.6666666666666667,
+    "version": "citations-v1"
+   },
+   "already_shown_by_production": 7,
+   "arm_id": "alone_none",
+   "budget": "same budget",
+   "by_category": {
+    "fasting": {
+     "new_shown_per_question": 0,
+     "new_strong_per_question": 0,
+     "q_delta": -36.714764543413764,
+     "questions": 2
+    },
+    "prayer": {
+     "new_shown_per_question": 0,
+     "new_strong_per_question": 0,
+     "q_delta": -19.32788278301699,
+     "questions": 2
+    },
+    "suffering": {
+     "new_shown_per_question": 0,
+     "new_strong_per_question": 0,
+     "q_delta": -90.31537268905859,
+     "questions": 2
+    }
+   },
+   "by_collection": {
+    "bible": {
+     "admitted": 3,
+     "shown": 3,
+     "strong": 1
+    },
+    "church-fathers": {
+     "admitted": 1,
+     "shown": 1
+    },
+    "summa": {
+     "admitted": 2,
+     "shown": 2,
+     "strong": 2
+    },
+    "theologians": {
+     "admitted": 4,
+     "shown": 4,
+     "strong": 4
+    }
+   },
+   "cap": 25,
+   "configuration": "1",
+   "downstream": "none",
+   "duplicates": 1,
+   "fallback": [
+    {
+     "exact": 1,
+     "exact_below": 0,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": -23.189352967461126,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 2,
+     "threshold": 1
+    },
+    {
+     "exact": 1,
+     "exact_below": 1,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": -12.905991331497566,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 4,
+     "threshold": 3
+    },
+    {
+     "exact": 1,
+     "exact_below": 1,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": 0.0,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 6,
+     "threshold": 5
+    }
+   ],
+   "found_by_retrieval_share": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 0,
+    "exclusions": [],
+    "key": "cite_found_by_retrieval",
+    "n_contributing": 6,
+    "numerator": 0,
+    "scope": "passages that went into the search, in s",
+    "unit": null,
+    "value": null,
+    "version": "citations-v1"
+   },
+   "level": "A1",
+   "lost_strong": [],
+   "meaning": "setup 1: luna names passages with a list",
+   "missing_records": [],
+   "mode": "alone",
+   "model": "luna",
+   "new_exceptional_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_exceptional",
+    "n_contributing": 6,
+    "numerator": 0,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0,
+    "version": "citations-v1"
+   },
+   "new_never_seen": 0,
+   "new_seen_not_shown": 0,
+   "new_strong_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_strong",
+    "n_contributing": 6,
+    "numerator": 0,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0,
+    "version": "citations-v1"
+   },
+   "new_strong_shown_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_strong_shown",
+    "n_contributing": 6,
+    "numerator": 0,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0,
+    "version": "citations-v1"
+   },
+   "outcomes": {
+    "ambiguous": 1,
+    "corpus_gap": 2,
+    "not_found": 1,
+    "resolved": 9,
+    "unsupported_form": 2
+   },
+   "placement": null,
+   "proposed_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_proposed",
+    "n_contributing": 6,
+    "numerator": 15,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 2.5,
+    "version": "citations-v1"
+   },
+   "proposer_ms": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_proposer_ms",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "6 citation request(s)",
+    "unit": "ms",
+    "value": 1056.5,
+    "version": "citations-v1"
+   },
+   "proposer_tokens": {
+    "input": 152250,
+    "output": 1830
+   },
+   "q_delta": {
+    "contributing": [
+     "synthetic-00",
+     "synthetic-02",
+     "synthetic-03"
+    ],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "cite_q_delta",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "the 4 question(s) both this setup and pr",
+    "unit": null,
+    "value": -45.768196139725774,
+    "version": "citations-v1"
+   },
+   "questions_with_new": 0,
+   "searches": 6,
+   "statuses": {
+    "admitted": 10,
+    "duplicate": 1
+   },
+   "survival": [
+    {
+     "entered": 10,
+     "kept": 10,
+     "stage": "quota_cap",
+     "strong_entered": 7,
+     "strong_kept": 7
+    },
+    {
+     "entered": 10,
+     "kept": 10,
+     "stage": "display",
+     "strong_entered": 7,
+     "strong_kept": 7
+    }
+   ],
+   "time_vs_production_ms": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_time_delta",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "typical time of this setup's searches mi",
+    "unit": "ms",
+    "value": -2956.0,
+    "version": "citations-v1"
+   },
+   "ungraded": 0,
+   "worked": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_worked",
+    "n_contributing": 6,
+    "numerator": 6,
+    "scope": "this setup's 6 search(es)",
+    "unit": null,
+    "value": 1.0,
+    "version": "citations-v1"
+   },
+   "works_new": 0,
+   "works_strong": 5,
+   "zero_citation_share": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_zero_share",
+    "n_contributing": 6,
+    "numerator": 1,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0.16666666666666666,
+    "version": "citations-v1"
+   }
+  },
+  {
+   "added_cost_per_search": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_added_cost",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "the 6 search(es) whose citation calls ha",
+    "unit": "usd",
+    "value": 0.010787933333333333,
+    "version": "citations-v1"
+   },
+   "admitted": 12,
+   "admitted_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_admitted",
+    "n_contributing": 6,
+    "numerator": 12,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 2.0,
+    "version": "citations-v1"
+   },
+   "already_shown_by_production": 9,
+   "arm_id": "alone_both",
+   "budget": "same budget",
+   "by_category": {
+    "fasting": {
+     "new_shown_per_question": 1,
+     "new_strong_per_question": 1,
+     "q_delta": -32.34824384781357,
+     "questions": 2
+    },
+    "prayer": {
+     "new_shown_per_question": 0,
+     "new_strong_per_question": 0,
+     "q_delta": -21.62087033024629,
+     "questions": 2
+    },
+    "suffering": {
+     "new_shown_per_question": 0,
+     "new_strong_per_question": 0,
+     "q_delta": -9.256643249962352,
+     "questions": 2
+    }
+   },
+   "by_collection": {
+    "bible": {
+     "admitted": 2,
+     "shown": 2,
+     "strong": 2
+    },
+    "church-fathers": {
+     "admitted": 2,
+     "shown": 2,
+     "strong": 2
+    },
+    "summa": {
+     "admitted": 2,
+     "shown": 2,
+     "strong": 2
+    },
+    "theologians": {
+     "admitted": 6,
+     "new_strong": 2,
+     "shown": 6,
+     "strong": 5
+    }
+   },
+   "cap": 25,
+   "configuration": "1",
+   "downstream": "both",
+   "duplicates": 3,
+   "fallback": [
+    {
+     "exact": 1,
+     "exact_below": 0,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": -23.893500318958946,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 1,
+     "threshold": 1
+    },
+    {
+     "exact": 1,
+     "exact_below": 1,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": -8.53900428855215,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 4,
+     "threshold": 3
+    },
+    {
+     "exact": 1,
+     "exact_below": 1,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": -2.314160812490588,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 5,
+     "threshold": 5
+    }
+   ],
+   "found_by_retrieval_share": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 0,
+    "exclusions": [],
+    "key": "cite_found_by_retrieval",
+    "n_contributing": 6,
+    "numerator": 0,
+    "scope": "passages that went into the search, in s",
+    "unit": null,
+    "value": null,
+    "version": "citations-v1"
+   },
+   "level": "A2",
+   "lost_strong": [],
+   "meaning": "setup 1: luna names passages with a list",
+   "missing_records": [],
+   "mode": "alone",
+   "model": "luna",
+   "new_exceptional_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_exceptional",
+    "n_contributing": 6,
+    "numerator": 0,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0,
+    "version": "citations-v1"
+   },
+   "new_never_seen": 1,
+   "new_seen_not_shown": 1,
+   "new_strong_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_strong",
+    "n_contributing": 6,
+    "numerator": 2,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0.3333333333333333,
+    "version": "citations-v1"
+   },
+   "new_strong_shown_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_strong_shown",
+    "n_contributing": 6,
+    "numerator": 2,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0.3333333333333333,
+    "version": "citations-v1"
+   },
+   "outcomes": {
+    "ambiguous": 1,
+    "corpus_gap": 1,
+    "edition_mismatch": 2,
+    "ineligible": 2,
+    "resolved": 11,
+    "unsupported_form": 2
+   },
+   "placement": null,
+   "proposed_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_proposed",
+    "n_contributing": 6,
+    "numerator": 19,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 3.1666666666666665,
+    "version": "citations-v1"
+   },
+   "proposer_ms": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_proposer_ms",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "6 citation request(s)",
+    "unit": "ms",
+    "value": 887.5,
+    "version": "citations-v1"
+   },
+   "proposer_tokens": {
+    "input": 482104,
+    "output": 2301
+   },
+   "q_delta": {
+    "contributing": [
+     "synthetic-00",
+     "synthetic-02",
+     "synthetic-03"
+    ],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "cite_q_delta",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "the 4 question(s) both this setup and pr",
+    "unit": null,
+    "value": -23.893500318958946,
+    "version": "citations-v1"
+   },
+   "questions_with_new": 1,
+   "searches": 6,
+   "statuses": {
+    "admitted": 12,
+    "duplicate": 3,
+    "ineligible": 2
+   },
+   "survival": [
+    {
+     "entered": 12,
+     "kept": 12,
+     "stage": "cohere",
+     "strong_entered": 11,
+     "strong_kept": 11
+    },
+    {
+     "entered": 12,
+     "kept": 12,
+     "stage": "seat_trim",
+     "strong_entered": 11,
+     "strong_kept": 11
+    },
+    {
+     "entered": 12,
+     "kept": 12,
+     "stage": "listwise",
+     "strong_entered": 11,
+     "strong_kept": 11
+    }
+   ],
+   "time_vs_production_ms": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_time_delta",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "typical time of this setup's searches mi",
+    "unit": "ms",
+    "value": 387.0,
+    "version": "citations-v1"
+   },
+   "ungraded": 0,
+   "worked": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_worked",
+    "n_contributing": 6,
+    "numerator": 6,
+    "scope": "this setup's 6 search(es)",
+    "unit": null,
+    "value": 1.0,
+    "version": "citations-v1"
+   },
+   "works_new": 1,
+   "works_strong": 7,
+   "zero_citation_share": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_zero_share",
+    "n_contributing": 6,
+    "numerator": 1,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0.16666666666666666,
+    "version": "citations-v1"
+   }
+  },
+  {
+   "added_cost_per_search": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0:citati",
+     "contract-cites:synthetic-01:rrf:0:citati",
+     "contract-cites:synthetic-02:rrf:0:citati"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_added_cost",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "the 6 search(es) whose citation calls ha",
+    "unit": "usd",
+    "value": 0.008321366666666666,
+    "version": "citations-v1"
+   },
+   "admitted": 13,
+   "admitted_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_admitted",
+    "n_contributing": 6,
+    "numerator": 13,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 2.1666666666666665,
+    "version": "citations-v1"
+   },
+   "already_shown_by_production": 8,
+   "arm_id": "rrf",
+   "budget": "same budget",
+   "by_category": {
+    "fasting": {
+     "new_shown_per_question": 0,
+     "new_strong_per_question": 0.5,
+     "q_delta": 0.0,
+     "questions": 2
+    },
+    "prayer": {
+     "new_shown_per_question": 0,
+     "new_strong_per_question": 0.5,
+     "q_delta": 0.0,
+     "questions": 2
+    },
+    "suffering": {
+     "new_shown_per_question": 0.5,
+     "new_strong_per_question": 0.5,
+     "q_delta": -2.2187554557316105,
+     "questions": 2
+    }
+   },
+   "by_collection": {
+    "bible": {
+     "admitted": 4,
+     "new_strong": 1,
+     "shown": 2,
+     "strong": 3
+    },
+    "church-fathers": {
+     "admitted": 2,
+     "shown": 1,
+     "strong": 1
+    },
+    "summa": {
+     "admitted": 1,
+     "shown": 1,
+     "strong": 1
+    },
+    "theologians": {
+     "admitted": 6,
+     "new_strong": 2,
+     "shown": 5,
+     "strong": 6
+    }
+   },
+   "cap": 8,
+   "configuration": "2a",
+   "downstream": null,
+   "duplicates": 1,
+   "fallback": [
+    {
+     "exact": 1,
+     "exact_below": 0,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": -0.5546888639329026,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 2,
+     "threshold": 1
+    },
+    {
+     "exact": 1,
+     "exact_below": 0,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": -0.5546888639329026,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 2,
+     "threshold": 3
+    },
+    {
+     "exact": 1,
+     "exact_below": 1,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": 0.0,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 6,
+     "threshold": 5
+    }
+   ],
+   "found_by_retrieval_share": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 13,
+    "exclusions": [],
+    "key": "cite_found_by_retrieval",
+    "n_contributing": 6,
+    "numerator": 13,
+    "scope": "passages that went into the search, in s",
+    "unit": null,
+    "value": 1.0,
+    "version": "citations-v1"
+   },
+   "level": "A2",
+   "lost_strong": [
+    {
+     "attempt_id": "contract-cites:synthetic-00:rrf:0",
+     "case_id": "synthetic-00",
+     "decision": "not_selected",
+     "document_title": "Synthetic work of Matthew",
+     "grade": 4,
+     "new_vs_production": true,
+     "passage_id": "syn-00-15",
+     "reason": null,
+     "reference": "Synthetic bible §0.15",
+     "stage": "listwise"
+    },
+    {
+     "attempt_id": "contract-cites:synthetic-03:rrf:0",
+     "case_id": "synthetic-03",
+     "decision": "dropped",
+     "document_title": "Synthetic work of Alphonsus Liguori",
+     "grade": 3,
+     "new_vs_production": true,
+     "passage_id": "syn-03-11",
+     "reason": "collection_trim",
+     "reference": "Synthetic theologians §3.11",
+     "stage": "collection_trim"
+    }
+   ],
+   "meaning": "setup 2a: luna names passages with a lis",
+   "missing_records": [],
+   "mode": "rrf",
+   "model": "luna",
+   "new_exceptional_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_exceptional",
+    "n_contributing": 6,
+    "numerator": 1,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0.16666666666666666,
+    "version": "citations-v1"
+   },
+   "new_never_seen": 0,
+   "new_seen_not_shown": 3,
+   "new_strong_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_strong",
+    "n_contributing": 6,
+    "numerator": 3,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0.5,
+    "version": "citations-v1"
+   },
+   "new_strong_shown_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_strong_shown",
+    "n_contributing": 6,
+    "numerator": 1,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0.16666666666666666,
+    "version": "citations-v1"
+   },
+   "outcomes": {
+    "corpus_gap": 1,
+    "edition_mismatch": 2,
+    "ineligible": 3,
+    "resolved": 10
+   },
+   "placement": null,
+   "proposed_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_proposed",
+    "n_contributing": 6,
+    "numerator": 16,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 2.6666666666666665,
+    "version": "citations-v1"
+   },
+   "proposer_ms": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_proposer_ms",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "6 citation request(s)",
+    "unit": "ms",
+    "value": 741.0,
+    "version": "citations-v1"
+   },
+   "proposer_tokens": {
+    "input": 483784,
+    "output": 1943
+   },
+   "q_delta": {
+    "contributing": [
+     "synthetic-00",
+     "synthetic-02",
+     "synthetic-03"
+    ],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "cite_q_delta",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "the 4 question(s) both this setup and pr",
+    "unit": null,
+    "value": -0.5546888639329026,
+    "version": "citations-v1"
+   },
+   "questions_with_new": 3,
+   "searches": 6,
+   "statuses": {
+    "admitted": 13,
+    "duplicate": 1,
+    "ineligible": 3
+   },
+   "survival": [
+    {
+     "entered": 8,
+     "kept": 8,
+     "stage": "fuse",
+     "strong_entered": 8,
+     "strong_kept": 8
+    },
+    {
+     "cut": 3,
+     "entered": 13,
+     "kept": 10,
+     "stage": "collection_trim",
+     "strong_cut": 1,
+     "strong_entered": 11,
+     "strong_kept": 10
+    },
+    {
+     "entered": 10,
+     "kept": 10,
+     "stage": "cohere",
+     "strong_entered": 10,
+     "strong_kept": 10
+    }
+   ],
+   "time_vs_production_ms": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_time_delta",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "typical time of this setup's searches mi",
+    "unit": "ms",
+    "value": 349.0,
+    "version": "citations-v1"
+   },
+   "ungraded": 0,
+   "worked": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_worked",
+    "n_contributing": 6,
+    "numerator": 6,
+    "scope": "this setup's 6 search(es)",
+    "unit": null,
+    "value": 1.0,
+    "version": "citations-v1"
+   },
+   "works_new": 3,
+   "works_strong": 7,
+   "zero_citation_share": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_zero_share",
+    "n_contributing": 6,
+    "numerator": 2,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0.3333333333333333,
+    "version": "citations-v1"
+   }
+  },
+  {
+   "added_cost_per_search": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_added_cost",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "the 6 search(es) whose citation calls ha",
+    "unit": "usd",
+    "value": 0.0100928,
+    "version": "citations-v1"
+   },
+   "admitted": 12,
+   "admitted_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_admitted",
+    "n_contributing": 6,
+    "numerator": 12,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 2.0,
+    "version": "citations-v1"
+   },
+   "already_shown_by_production": 11,
+   "arm_id": "cohere_sub",
+   "budget": "same budget",
+   "by_category": {
+    "fasting": {
+     "new_shown_per_question": 0,
+     "new_strong_per_question": 0,
+     "q_delta": 0.0,
+     "questions": 2
+    },
+    "prayer": {
+     "new_shown_per_question": 0,
+     "new_strong_per_question": 0,
+     "q_delta": 0.0,
+     "questions": 2
+    },
+    "suffering": {
+     "new_shown_per_question": 0,
+     "new_strong_per_question": 0,
+     "q_delta": 0.0,
+     "questions": 2
+    }
+   },
+   "by_collection": {
+    "bible": {
+     "admitted": 2,
+     "shown": 2,
+     "strong": 2
+    },
+    "church-fathers": {
+     "admitted": 3,
+     "shown": 2,
+     "strong": 2
+    },
+    "summa": {
+     "admitted": 4,
+     "shown": 4,
+     "strong": 4
+    },
+    "theologians": {
+     "admitted": 3,
+     "shown": 3,
+     "strong": 3
+    }
+   },
+   "cap": 8,
+   "configuration": "2b",
+   "downstream": null,
+   "duplicates": 1,
+   "fallback": [
+    {
+     "exact": 1,
+     "exact_below": 0,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": 0.0,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 1,
+     "threshold": 1
+    },
+    {
+     "exact": 1,
+     "exact_below": 0,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": 0.0,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 3,
+     "threshold": 3
+    },
+    {
+     "exact": 1,
+     "exact_below": 1,
+     "q_delta_with_fallback": {
+      "contributing": [
+       "synthetic-00",
+       "synthetic-02",
+       "synthetic-03"
+      ],
+      "denominator": 4,
+      "exclusions": [],
+      "key": "cite_fallback_q_delta",
+      "n_contributing": 4,
+      "numerator": null,
+      "scope": "questions both this setup and production",
+      "unit": null,
+      "value": 0.0,
+      "version": "citations-v1"
+     },
+     "questions": 6,
+     "questions_below": 6,
+     "threshold": 5
+    }
+   ],
+   "found_by_retrieval_share": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 12,
+    "exclusions": [],
+    "key": "cite_found_by_retrieval",
+    "n_contributing": 6,
+    "numerator": 12,
+    "scope": "passages that went into the search, in s",
+    "unit": null,
+    "value": 1.0,
+    "version": "citations-v1"
+   },
+   "level": "A2",
+   "lost_strong": [],
+   "meaning": "setup 2b: luna names passages with a lis",
+   "missing_records": [],
+   "mode": "cohere_pool",
+   "model": "luna",
+   "new_exceptional_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_exceptional",
+    "n_contributing": 6,
+    "numerator": 0,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0,
+    "version": "citations-v1"
+   },
+   "new_never_seen": 0,
+   "new_seen_not_shown": 0,
+   "new_strong_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_strong",
+    "n_contributing": 6,
+    "numerator": 0,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0,
+    "version": "citations-v1"
+   },
+   "new_strong_shown_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_new_strong_shown",
+    "n_contributing": 6,
+    "numerator": 0,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0,
+    "version": "citations-v1"
+   },
+   "outcomes": {
+    "corpus_gap": 1,
+    "edition_mismatch": 2,
+    "ineligible": 1,
+    "not_found": 2,
+    "resolved": 12
+   },
+   "placement": "substitute",
+   "proposed_per_question": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_proposed",
+    "n_contributing": 6,
+    "numerator": 18,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 3,
+    "version": "citations-v1"
+   },
+   "proposer_ms": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_proposer_ms",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "6 citation request(s)",
+    "unit": "ms",
+    "value": 849.0,
+    "version": "citations-v1"
+   },
+   "proposer_tokens": {
+    "input": 483035,
+    "output": 2124
+   },
+   "q_delta": {
+    "contributing": [
+     "synthetic-00",
+     "synthetic-02",
+     "synthetic-03"
+    ],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "cite_q_delta",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "the 4 question(s) both this setup and pr",
+    "unit": null,
+    "value": 0.0,
+    "version": "citations-v1"
+   },
+   "questions_with_new": 0,
+   "searches": 6,
+   "statuses": {
+    "admitted": 12,
+    "duplicate": 1,
+    "ineligible": 1
+   },
+   "survival": [
+    {
+     "entered": 12,
+     "kept": 12,
+     "stage": "cohere",
+     "strong_entered": 11,
+     "strong_kept": 11
+    },
+    {
+     "cut": 1,
+     "entered": 12,
+     "kept": 11,
+     "stage": "seat_trim",
+     "strong_cut": 0,
+     "strong_entered": 11,
+     "strong_kept": 11
+    },
+    {
+     "entered": 11,
+     "kept": 11,
+     "stage": "listwise",
+     "strong_entered": 11,
+     "strong_kept": 11
+    }
+   ],
+   "time_vs_production_ms": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_time_delta",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "typical time of this setup's searches mi",
+    "unit": "ms",
+    "value": 220.0,
+    "version": "citations-v1"
+   },
+   "ungraded": 0,
+   "worked": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_worked",
+    "n_contributing": 6,
+    "numerator": 6,
+    "scope": "this setup's 6 search(es)",
+    "unit": null,
+    "value": 1.0,
+    "version": "citations-v1"
+   },
+   "works_new": 0,
+   "works_strong": 7,
+   "zero_citation_share": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_zero_share",
+    "n_contributing": 6,
+    "numerator": 0,
+    "scope": "this setup's 6 search(es) with a citatio",
+    "unit": null,
+    "value": 0.0,
+    "version": "citations-v1"
+   }
+  }
+ ],
+ "baseline": "production",
+ "budget_groups": {
+  "bigger pool": [
+   "cohere_exp"
+  ],
+  "same budget": [
+   "alone_none",
+   "alone_both",
+   "rrf"
+  ]
+ },
+ "categories": [
+  "fasting",
+  "prayer",
+  "suffering"
+ ],
+ "cohort": [
+  "alone_none",
+  "alone_both",
+  "rrf"
+ ],
+ "cohort_limited": false,
+ "empty": null,
+ "exploratory": false,
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "no_comparison": null,
+ "outcome_names": {
+  "ambiguous": "could mean more than one passage",
+  "corpus_gap": "a real work we do not hold",
+  "edition_mismatch": "numbered for another edition or translat",
+  "ineligible": "found, but not allowed to be shown",
+  "not_found": "not found (it may not exist)",
+  "other": "other problem",
+  "resolved": "found in the corpus",
+  "unsupported_form": "written in a form the lookup does not re"
+ },
+ "paired_cases": [
+  "synthetic-00",
+  "synthetic-02",
+  "synthetic-03"
+ ],
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "questions": {
+  "synthetic-00": "Why do I need to pray if God already kno",
+  "synthetic-01": "Where does Paul say to have no anxiety a",
+  "synthetic-02": "What did the early Church teach about fa",
+  "synthetic-03": "Why did the Fathers fast on Wednesdays a",
+  "synthetic-04": "How can a good God allow suffering?",
+  "synthetic-05": "What did Pope Gregory XX teach about pri"
+ },
+ "reference_arm": "production",
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "synthetic",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-cites",
+  "suite": "citations-synthetic-6-seed0"
+ },
+ "status_names": {
+  "admitted": "went into the search",
+  "duplicate": "already brought by an earlier citation",
+  "excluded_by_scope": "outside the chosen kinds of document or ",
+  "ineligible": "not allowed to be shown",
+  "no_row": "the lookup returned no passage details",
+  "not_in_corpus": "no longer in the corpus",
+  "not_searchable": "hidden from search",
+  "out_of_scope": "in a collection this search does not cov",
+  "over_cap": "left out: over the limit of cited passag",
+  "scope_unchecked": "left out: could not check it is inside t",
+  "visibility_unchecked": "left out: could not check it may be show"
+ },
+ "thresholds": [
+  1,
+  3,
+  5
+ ],
+ "version": "citations-v1",
+ "view": "citations"
+}

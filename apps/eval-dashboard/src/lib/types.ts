@@ -394,6 +394,100 @@ export type CostView = ViewHead & {
   note: string;
 };
 
+// #728: theoeval/citation_view.py
+export type CitationArmData = {
+  arm_id: string;
+  configuration: string;
+  mode: string;
+  downstream: string | null;
+  placement: string | null;
+  cap: number;
+  level: string;
+  model: string;
+  budget: string;
+  meaning: string;
+  searches: number;
+  missing_records: string[];
+  proposed_per_question: Figure;
+  zero_citation_share: Figure;
+  admitted_per_question: Figure;
+  found_by_retrieval_share: Figure;
+  new_strong_per_question: Figure;
+  new_strong_shown_per_question: Figure;
+  new_exceptional_per_question: Figure;
+  questions_with_new: number;
+  new_never_seen: number;
+  new_seen_not_shown: number;
+  already_shown_by_production: number;
+  admitted: number;
+  ungraded: number;
+  duplicates: number;
+  works_strong: number;
+  works_new: number;
+  q_delta: Figure;
+  // Keys present only when counted (a missing key is 0).
+  outcomes: Partial<Record<string, number>>;
+  statuses: Partial<Record<string, number>>;
+  survival: {
+    stage: string;
+    entered: number;
+    kept?: number;
+    cut?: number;
+    strong_entered?: number;
+    strong_kept?: number;
+    strong_cut?: number;
+  }[];
+  by_collection: Record<string, Partial<Record<string, number>>>;
+  by_category: Record<
+    string,
+    {
+      questions: number;
+      new_strong_per_question: number | null;
+      new_shown_per_question: number | null;
+      q_delta: number | null;
+    }
+  >;
+  fallback: {
+    threshold: number;
+    questions_below: number;
+    questions: number;
+    exact_below: number;
+    exact: number;
+    q_delta_with_fallback: Figure;
+  }[];
+  added_cost_per_search: Figure;
+  proposer_ms: Figure;
+  time_vs_production_ms: Figure;
+  proposer_tokens: Partial<Record<string, number>>;
+  worked: Figure;
+  lost_strong: {
+    case_id: string;
+    passage_id: string;
+    attempt_id: string;
+    grade: number;
+    reference: string | null;
+    document_title: string | null;
+    stage: string | null;
+    decision: string | null;
+    reason: string | null;
+    new_vs_production: boolean;
+  }[];
+};
+
+export type CitationsView = ViewHead & {
+  view: "citations";
+  version: string;
+  // Why there is nothing to show, in plain words; null when there is.
+  empty: string | null;
+  reference_arm: string | null;
+  budget_groups: Record<string, string[]>;
+  categories: string[];
+  thresholds: number[];
+  outcome_names: Record<string, string>;
+  status_names: Record<string, string>;
+  arms_data: CitationArmData[];
+};
+
 export type ReliabilityView = ViewHead & {
   arms_data: {
     arm_id: string;

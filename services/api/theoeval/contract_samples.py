@@ -41,6 +41,9 @@ VOLATILE = {"created_at": "2026-01-01T00:00:00+00:00", "exported_at": "2026-01-0
 # cannot produce them. Anything else always null or always empty fails the drift test,
 # because tsc cannot check a type it never sees a value of (an empty JSON list types as never[]).
 ALLOW_EMPTY = {
+    # every citation search in the sample writes its citation record; the list names those that did not
+    "citations.arms_data[].missing_records",
+    "citations.no_comparison",
     # every sample run can compare its setups, so the reason they can't is always null (a string otherwise)
     "cost.no_comparison",
     "latency.no_comparison",
@@ -117,12 +120,14 @@ def _trim(v: Any, key: str | None = None) -> Any:
 def build() -> dict[str, Any]:
     from theoeval.judging_sample import run_judging_sample
     from theoeval.readapi import make_app
+    from theoeval.citation_synthetic import run_citation_synthetic
     from theoeval.synthetic import run_synthetic
 
     with tempfile.TemporaryDirectory(prefix="theoeval-contract-") as tmp:
         home = Path(tmp)
         run_synthetic(home=home, run_id="contract-syn", n_cases=5, seed=0)
         judging = run_judging_sample(home, run_id="contract-judging")
+        run_citation_synthetic(home=home, run_id="contract-cites", n_cases=6, seed=0)
         client = TestClient(make_app(home))
 
         def get(path: str, **params: Any) -> Any:
@@ -156,6 +161,9 @@ def build() -> dict[str, Any]:
             "case_synthetic": syn_case,
             "passage": get(f"/api/runs/{judging.path.name}/attempts/{arm['attempt_id']}/passages/{lost}"),
             "passage_synthetic": get(f"{syn}/attempts/{syn_arm['attempt_id']}/passages/{syn_lost['passage_id']}"),
+            "citations": get("/api/runs/contract-cites/views/citations"),
+            # The eight-arm synthetic run has no citation setups: the view's empty state.
+            "citations_synthetic": get(f"{syn}/views/citations"),
             "step1_overview": get(f"/api/runs/{judging.path.name}/overview"),
         }
     return {k: _trim(v) for k, v in out.items()}

@@ -48,6 +48,13 @@ def cmd_sample(args) -> int:
         print(f"run {rd.path.name}: the prayer sample plus a synthetic judge queue, pools and calibration report")
         print("see its Reliability view: .venv/bin/python -m theoeval dashboard")
         return 0
+    if args.citations:
+        from theoeval.citation_synthetic import run_citation_synthetic
+
+        rd = run_citation_synthetic(home=_home(args), run_id=args.run_id, n_cases=args.cases, seed=args.seed)
+        print(f"run {rd.path.name}: {args.cases} synthetic questions x six citation setups and production")
+        print("see its Citations view: .venv/bin/python -m theoeval dashboard")
+        return 0
     if args.synthetic:
         from theoeval.synthetic import run_synthetic
 
@@ -216,8 +223,10 @@ def main(argv: list[str] | None = None) -> int:
                    help="instead, a seeded synthetic run of all eight arms over several invented questions")
     s.add_argument("--judging", action="store_true",
                    help="instead, the prayer sample with a synthetic judge queue, pool versions and calibration report")
-    s.add_argument("--cases", type=int, default=10, help="--synthetic: how many questions (3-10)")
-    s.add_argument("--seed", type=int, default=0, help="--synthetic: the random seed")
+    s.add_argument("--citations", action="store_true",
+                   help="instead, a seeded synthetic run of citation-directed retrieval setups beside production (#728)")
+    s.add_argument("--cases", type=int, default=10, help="--synthetic, --citations: how many questions (3-10)")
+    s.add_argument("--seed", type=int, default=0, help="--synthetic, --citations: the random seed")
     s.set_defaults(fn=cmd_sample)
 
     e = sub.add_parser("export", help="rewrite one run's Parquet tables from its records")

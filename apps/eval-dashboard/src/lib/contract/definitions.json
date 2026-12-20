@@ -87,6 +87,110 @@
   "range": "-100 to 100",
   "scope": "The bypass differs only in this stage."
  },
+ "cite_added_cost": {
+  "formula": "Estimated cost of the citations and cita",
+  "label": "Cost added by the citations",
+  "name": "Cost added by citations",
+  "plain": "What the AI's citation request and the l",
+  "range": "usd",
+  "scope": "The run's fixed prices; unknown with no "
+ },
+ "cite_admitted": {
+  "formula": "Distinct passages with status admitted (",
+  "label": "Cited passages used per question",
+  "name": "Cited passages admitted",
+  "plain": "Passages found from the AI's citations t",
+  "range": "count",
+  "scope": "Per search, then averaged."
+ },
+ "cite_fallback_q_delta": {
+  "formula": "As cite_q_delta, with the baseline's Q s",
+  "label": "Score against production, with a fallbac",
+  "name": "Score against production, with a fallbac",
+  "plain": "The same, if the search had fallen back ",
+  "range": "-100 to 100",
+  "scope": "Retrospective: no fallback ran."
+ },
+ "cite_found_by_retrieval": {
+  "formula": "Admitted passages a retrieval path found",
+  "label": "Also found by the normal search",
+  "name": "Also found by retrieval",
+  "plain": "Share of the cited passages the normal s",
+  "range": "0-1",
+  "scope": "Unknown for configuration 1, which retri"
+ },
+ "cite_new_exceptional": {
+  "formula": "New strong passages graded 4 ÷ searches.",
+  "label": "New exceptional passages per question",
+  "name": "New exceptional passages",
+  "plain": "The new strong passages graded 4, the be",
+  "range": "count",
+  "scope": "As cite_new_strong, grade 4 only."
+ },
+ "cite_new_strong": {
+  "formula": "Admitted passages graded 3-4 that produc",
+  "label": "New strong passages per question",
+  "name": "New strong passages",
+  "plain": "Cited passages graded 3 or 4 that produc",
+  "range": "count",
+  "scope": "Against the baseline arm on the same que"
+ },
+ "cite_new_strong_shown": {
+  "formula": "New strong passages this setup displayed",
+  "label": "New strong passages shown per question",
+  "name": "New strong passages shown",
+  "plain": "Of those new strong passages, the ones t",
+  "range": "count",
+  "scope": "As cite_new_strong, displayed only."
+ },
+ "cite_proposed": {
+  "formula": "Citations the proposer named ÷ searches ",
+  "label": "Citations named per question",
+  "name": "Citations proposed",
+  "plain": "How many passages the AI named per quest",
+  "range": "count",
+  "scope": "Zero citations is a normal answer."
+ },
+ "cite_proposer_ms": {
+  "formula": "Median of the proposal's latency_ms.",
+  "label": "Time to name the passages",
+  "name": "Proposer time",
+  "plain": "Typical time the AI took to answer with ",
+  "range": "ms",
+  "scope": "The proposer's own time, as recorded."
+ },
+ "cite_q_delta": {
+  "formula": "Mean over questions both answered of thi",
+  "label": "Score against production",
+  "name": "Score against production",
+  "plain": "This setup's overall score minus product",
+  "range": "-100 to 100",
+  "scope": "No interval here; the Quality view gives"
+ },
+ "cite_time_delta": {
+  "formula": "Median attempt time minus the baseline's",
+  "label": "Time against production",
+  "name": "Time against production",
+  "plain": "How much longer this setup's typical sea",
+  "range": "ms",
+  "scope": "Latency-eligible attempts; difference of"
+ },
+ "cite_worked": {
+  "formula": "Completed attempts ÷ attempts.",
+  "label": "Searches that finished",
+  "name": "Searches that finished",
+  "plain": "Share of this setup's searches that fini",
+  "range": "0-1",
+  "scope": "Latest attempt per question and repetiti"
+ },
+ "cite_zero_share": {
+  "formula": "Searches whose proposer named none ÷ sea",
+  "label": "Questions where it named nothing",
+  "name": "Searches with no citation",
+  "plain": "Share of searches where the AI named no ",
+  "range": "0-1",
+  "scope": "No fallback runs (Carter, #728)."
+ },
  "cost_estimate": {
   "formula": "Σ usage × the run's pinned unit prices.",
   "label": "Estimated cost",
