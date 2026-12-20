@@ -231,6 +231,31 @@ home, `score` cannot choose one alone.
   resume.
 - The source run must have `texts.jsonl` beside its records; a live run writes one.
 
+### More draws: monitoring and targeted repeats
+
+After a judging run's first draws, `repeat` adds fresh draws. It never replaces a draw:
+an entry's grade stays the median of all of them.
+
+```
+.venv/bin/python -m theoeval.judge repeat --run RUN-judge --sample 0.1 --draws 3
+.venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD
+.venv/bin/python -m theoeval.judge repeats --run RUN-judge
+```
+
+- **Monitor** is a seeded random share of the judged entries, chosen without looking at
+  grades. Its agreement is the judge-variance figure to quote.
+- **Targeted** entries are chosen for their grades:
+  - borderline: their draws disagree;
+  - influential: displayed by the source and graded 3 or more.
+
+  Their agreement is biased by that choice, so it is reported apart.
+- An entry in both groups counts as monitor.
+- Each chosen entry is brought up to `--draws` valid draws. The number must be odd, so
+  the median is a draw.
+- Run `repeat --draws 5` later to give the borderline entries more draws.
+- `repeats` writes `derived/repeat_agreement.{md,json}`. It counts every draw of each
+  group's entries, the first ones included, and only completed tries.
+
 ## Calibration (step 4a, #694)
 
 The code is `services/api/theoeval/calibration/`. It is offline except for `judge`, and the
@@ -323,5 +348,12 @@ ceiling.
    - validity counts per condition.
 
    Only completed tries count. Agreement measures consistency, not validity.
-6. Freeze the rubric, context policy, batch size and scoring profile from the report.
+6. If capacity allows, extend a fixed sample to five draws. The plan asks for it, and the
+   sample is chosen without looking at grades:
+   ```
+   .venv/bin/python -m theoeval.calibration extend --run cal-1-run --sample 20 --to 5
+   ```
+   Judge again, then report. The sample's figure (`passage:b1:x5`) counts all five draws.
+   Every other figure keeps its three repeats.
+7. Freeze the rubric, context policy, batch size and scoring profile from the report.
    Choose the largest batch whose agreement with b1 holds. That decision is Carter's.

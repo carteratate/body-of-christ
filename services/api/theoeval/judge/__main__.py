@@ -15,6 +15,10 @@
     python -m theoeval.judge judge --run JUDGE_RUN --extra-usage-off-confirmed 2026-12-21
                                   [--max-jobs N] [--max-tokens N] [--concurrency 1]
                                                           preflight, then judge; resumable
+    python -m theoeval.judge repeat --run JUDGE_RUN [--sample 0.1] [--seed 0] [--draws 3]
+                                  [--no-borderline] [--no-influential]
+                                                          more draws: a random sample, borderline, influential
+    python -m theoeval.judge repeats --run JUDGE_RUN      agreement of the monitor and targeted repeats
     python -m theoeval.judge status --run RUN_ID          job states
     python -m theoeval.judge export --run RUN_ID --out FILE
                                                           write pending jobs as JSONL
@@ -112,6 +116,16 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--run", required=True)
         p.add_argument("--pilot", help="a judged run whose measured usage scales the forecast")
         p.add_argument("--tokens-per-window", type=int, help="your own figure for one 5-hour window")
+    rp = sub.add_parser("repeat")
+    rp.add_argument("--run", required=True)
+    rp.add_argument("--sample", type=float, default=0.1, help="the share of judged entries to monitor")
+    rp.add_argument("--seed", type=int, default=0)
+    rp.add_argument("--draws", type=int, default=3, help="valid draws each chosen entry is brought up to (odd)")
+    rp.add_argument("--no-borderline", action="store_true")
+    rp.add_argument("--no-influential", action="store_true")
+    rp.add_argument("--pilot")
+    rp.add_argument("--tokens-per-window", type=int)
+    sub.add_parser("repeats").add_argument("--run", required=True)
     jr = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
     jr.add_argument("--run", required=True)
     jr.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
@@ -154,6 +168,25 @@ def main(argv: list[str] | None = None) -> int:
         print(_forecast(done.run, a.pilot, a.tokens_per_window))
         print(f"\nAfter judging: python -m theoeval score --run {a.source} --pool {done.pool.name} "
               f"--pool-version {done.pool.version}")
+        return 0
+    if a.cmd == "repeat":
+        from theoeval.calibration.sources import TEXTS, JsonlTextStore
+        from theoeval.judge.repeats import plan_repeats
+        from theoeval.records import Case
+
+        run = RunDir.open(a.run)
+        rp = plan_repeats(run, cases={c.case_id: c for c in run.iter(Case)}, texts=JsonlTextStore(run.path / TEXTS),
+                          sample_rate=a.sample, seed=a.seed, draws=a.draws, borderline=not a.no_borderline,
+                          influential=not a.no_influential)
+        for group, rows in rp.chosen.items():
+            print(f"{group}: {len(rows)} entries")
+        print(f"{rp.added} jobs added; nothing sent")
+        print(_forecast(run, a.pilot, a.tokens_per_window))
+        return 0
+    if a.cmd == "repeats":
+        from theoeval.judge.repeats import render_repeats, write_repeat_report
+
+        print(render_repeats(write_repeat_report(RunDir.open(a.run))))
         return 0
     if a.cmd == "forecast":
         print(_forecast(RunDir.open(a.run), a.pilot, a.tokens_per_window))

@@ -427,3 +427,39 @@ def render_forecast(f: Forecast) -> str:
     lines += ["", f"Suggested ceiling: `--max-tokens {ceiling}` (the queue stops cleanly before passing it; "
               "rerun with a higher one to continue)."]
     return "\n".join(lines)
+
+
+# --- Extending a fixed sample to more repeats ------------------------------------------------
+
+EXTENDED = "passage:b1:x"  # + the draw count: the fixed sample's condition
+
+
+def extend_repeats(run: RunDir, *, cases: dict[str, Case], texts, sample: int = 20, seed: int = 0, to: int = 5,
+                   budget: Budget = Budget()) -> list[JudgeJob]:
+    """Bring a fixed, seeded sample of the manifest's pairs to ``to`` single-passage draws
+    ("extend a fixed sample to five if capacity allows"). The sample is chosen without looking
+    at grades. Its extra draws carry the condition ``passage:b1:x<to>`` so the agreement
+    report shows the sample's draws apart and every other figure keeps its three repeats."""
+    plan = load_plan(run)
+    repeats = int(plan["repeats"])
+    if to <= repeats:
+        raise ValueError(f"the run already plans {repeats} repeats")
+    if 1 not in plan["batch_sizes"]:
+        raise ValueError("the run judged no single passages to extend")
+    pool = PoolStore(run.path.parent.parent).read(plan["pool"]["name"], plan["pool"]["version"])
+    subjects = sorted(plan["pair_subjects"])
+    chosen = set(random.Random(f"extend:{seed}").sample(subjects, min(sample, len(subjects))))
+    model, effort = next((j.model, j.effort) for j in run.iter(JudgeJob))
+    cond = f"{EXTENDED}{to}"
+    single = dataclasses.replace(budget, max_batch=1)
+    jobs: list[JudgeJob] = []
+    for case_id in sorted({e.case_id for e in pool.entries if e.subject_hash in chosen}):
+        only = {e.subject_hash for e in pool.entries if e.case_id == case_id and e.subject_hash in chosen}
+        jobs += plan_passage_jobs(run_id=run.manifest().run_id, case=cases[case_id], pool=pool, texts=texts, model=model,
+                                  effort=effort, budget=single, repetitions=to - repeats, only=only, plan_tag=":b1",
+                                  variants=("raw",), first_repetition=repeats)
+    plan["conditions"].update({j.job_id: cond for j in jobs})
+    plan.setdefault("extended", {})[cond] = sorted(chosen)
+    atomic_write_text(run.path / PLAN_FILE, json.dumps(plan, indent=1) + "\n")
+    add_jobs(run, jobs)
+    return jobs

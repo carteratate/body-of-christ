@@ -532,3 +532,20 @@ def test_the_agreement_file_has_the_keys_judgeview_knows(manifest, source, cases
     doc = json.loads((run.path / "derived" / "calibration_agreement.json").read_text())
     assert set(doc) == set(AGREEMENT_KEYS)
     assert doc["version"] == "agreement-v1" and doc["reversal_rate"] == 1.0
+
+
+def test_a_fixed_sample_extends_to_five_draws_and_is_reported_apart(manifest, source, cases):
+    from theoeval.calibration.plan import extend_repeats
+
+    run, plan = _prepare(manifest, source, cases, run_id="ext", batch_sizes=(1,), repeats=3)
+    _judge(run, cases, FakeJudge())
+    before = run_agreement(run)
+    jobs = extend_repeats(run, cases=cases, texts=JsonlTextStore(run.path / TEXTS), sample=8, seed=2, to=5)
+    assert len(jobs) == 8 * 2 and {j.repetition for j in jobs} == {3, 4}
+    with pytest.raises(ValueError, match="already plans"):
+        extend_repeats(run, cases=cases, texts=JsonlTextStore(run.path / TEXTS), to=3)
+    _judge(run, cases, FakeJudge())
+    after = run_agreement(run)
+    assert after.passage_repeat["passage:b1"] == before.passage_repeat["passage:b1"]
+    assert after.passage_repeat["passage:b1:x5"].n == 8 * 10  # every pair of five draws
+    assert "passage:b1:x5" not in after.passage_vs_single
