@@ -45,7 +45,7 @@ cd services/api
 ```
 
 The first `dashboard` run installs the dashboard's packages with `npm ci`. That is the
-only network use, and it happens once. To view the dashboard from a phone over Tailscale,
+only network use, and it happens once (`dashboard --dev` also lets Next check for a newer version). To view the dashboard from a phone over Tailscale,
 add `--host 0.0.0.0` and open `http://lenovo:3100`. Ctrl-C stops both servers.
 
 ## Commands
@@ -158,7 +158,7 @@ spends money: everything in "What needs Carter" applies to it.
   directly. The API's step modules that `plan` imports for their constants do import the
   SDKs, but nothing calls them.
 
-The step 0–2 test files block the network the same way.
+The contracts, slice and suites test files also refuse socket connects, but only this file refuses httpx, gRPC and subprocesses.
 
 ## Stopping things
 

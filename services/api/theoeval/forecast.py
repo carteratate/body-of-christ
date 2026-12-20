@@ -91,10 +91,19 @@ class Forecast:
     def worst_usd(self) -> float | None:
         return None if not self.bounded else round(sum(s.worst_usd or 0.0 for s in self.stages), 4)
 
+    # The retrieval-capture cost counted once per plan item rather than once per capture
+    # key: a failed item can leave its shared capture uncached, so every arm sharing it
+    # may pay for it again on each of its own re-attempts.
+    capture_worst_per_item_usd: float = 0.0
+    capture_worst_shared_usd: float = 0.0
+
     @property
     def worst_with_reattempts_usd(self) -> float | None:
         worst = self.worst_usd
-        return None if worst is None else round(worst * MAX_ATTEMPTS, 4)
+        if worst is None:
+            return None
+        unshared = worst - self.capture_worst_shared_usd + self.capture_worst_per_item_usd
+        return round(unshared * MAX_ATTEMPTS, 4)
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -149,11 +158,14 @@ def _arm_config(arm: ArmConfig):
 
 def _arm_models(arm: ArmConfig, defaults: Mapping[str, Any]) -> dict[str, Any]:
     """The HyDE and genre-selector models an arm calls: its pipeline's pins, else settings."""
+    from app.config import settings
+
     models = dict(defaults)
     retrieval = _arm_config(arm).retrieval
-    if retrieval.hyde_luna_model:
+    # A pin names a Luna model, so it applies only where the provider is Luna.
+    if retrieval.hyde_luna_model and settings.hyde_passage_provider == "luna":
         models["hyde"] = retrieval.hyde_luna_model
-    if retrieval.hyde_genre_luna_model:
+    if retrieval.hyde_genre_luna_model and settings.hyde_genre_provider == "luna":
         models["hyde_genre_selector"] = retrieval.hyde_genre_luna_model
     return models
 
@@ -167,8 +179,11 @@ def _listwise_pool(arm: ArmConfig, n_collections: int, quota: int, focused: bool
         return FOCUSED_TERMINAL_CANDIDATE_BUDGET
 
     def standard(rerank) -> int:
-        if rerank.terminal_seats is not None:  # seats x collections; the cap never trims
-            return rerank.terminal_seats.per_collection(n_collections) * n_collections
+        if rerank.terminal_seats is not None:
+            # Seats x the collections that returned candidates (the cap never trims). That
+            # product is not monotone in the count, so take the most any count up to n seats.
+            seats = rerank.terminal_seats
+            return max(seats.per_collection(a) * a for a in range(1, n_collections + 1))
         keep = quota + settings.cohere_keep_extra
         # The global cap, except that every collection keeps its floor.
         return min(keep * n_collections,
@@ -233,12 +248,13 @@ def forecast(
 
     arms = {a.arm_id: a for a in plan.arms}
     seen: set[str] = set()
+    capture_shared = capture_items = 0.0
     for item in plan.items:
         arm = arms[item.arm_id]
         cols = item.search.collections
         arm_models = _arm_models(arm, models)
-        if item.capture_key not in seen and item.capture_key not in cached_keys:
-            seen.add(item.capture_key)
+        if item.capture_key not in cached_keys:
+            capture: list[tuple[str, str, int, float | None, float | None]] = []
             # The question's embedding, then one per HyDE passage.
             embeds_e, embeds_w = 1, 1
             if arm.hyde:
@@ -247,22 +263,31 @@ def forecast(
                     e = tokens(arm_models["hyde"], exp_n * EXPECTED["hyde_input"], exp_n * EXPECTED["hyde_output"])
                     w = tokens(arm_models["hyde"], worst_n * (PROMPT_BOUND + QUESTION_BOUND) * LLM_TRIES,
                                worst_n * max_out * LLM_TRIES)
-                    add("hyde", arm_models["hyde"], worst_n, e, w)
+                    capture.append(("hyde", arm_models["hyde"], worst_n, e, w))
                     embeds_e += exp_n
                     embeds_w += worst_n
                 if "bible" in cols and not item.search.focused:
                     genre = arm_models["hyde_genre_selector"]
                     e = tokens(genre, EXPECTED["genre_input"], EXPECTED["genre_output"])
                     w = tokens(genre, (PROMPT_BOUND + QUESTION_BOUND) * LLM_TRIES, 100 * LLM_TRIES)
-                    add("hyde_genre", genre, 1, e, w)
+                    capture.append(("hyde_genre", genre, 1, e, w))
             max_hyde_out = _max_hyde_output()
             e = tokens(models["embedding"], embeds_e * EXPECTED["embed_input"], 0)
             w = tokens(models["embedding"], embeds_w * max(QUESTION_BOUND, max_hyde_out) * EMBED_TRIES, 0)
-            add("embed", models["embedding"], embeds_w, e, w)
-            counts["retrieve:fts"] += len(cols)
-            counts["retrieve:query"] += len(cols)
-            if arm.hyde:
-                counts["retrieve:hyde"] += len(cols)
+            capture.append(("embed", models["embedding"], embeds_w, e, w))
+            # A shared capture is made once; the re-attempt bound counts it per item.
+            first = item.capture_key not in seen
+            seen.add(item.capture_key)
+            for stage, model, n, e, w in capture:
+                if first:
+                    add(stage, model, n, e, w)
+                    capture_shared += w or 0.0
+                capture_items += w or 0.0
+            if first:
+                counts["retrieve:fts"] += len(cols)
+                counts["retrieve:query"] += len(cols)
+                if arm.hyde:
+                    counts["retrieve:hyde"] += len(cols)
         if arm.dedicated_rerank:
             # One call per collection. A call bills one unit per query plus 100 document
             # chunks of up to 500 tokens: at most cohere_max_pool documents, each cut to
@@ -296,6 +321,8 @@ def forecast(
         judge_jobs_upper_bound=dry["judge_upper_bound"],
         pricing_date=pinned["effective_date"],
         unpriced=sorted(unpriced),
+        capture_worst_per_item_usd=capture_items,
+        capture_worst_shared_usd=capture_shared,
         assumptions={
             "expected_sizes_tokens": EXPECTED, "prompt_bound_tokens": PROMPT_BOUND,
             "question_bound_tokens": QUESTION_BOUND,

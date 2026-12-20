@@ -109,7 +109,9 @@ def test_every_offline_command_runs_without_the_network(no_network):
 def test_live_work_is_refused_not_attempted(no_network):
     code, out = run("run", "--suite", "smoke-10")
     assert code == 2 and "approved" in out
-    if not (THEOEVAL / "fastlane.py").exists():
+    if (THEOEVAL / "fastlane.py").exists():  # eval2b's acceptance run, under the same guard
+        assert run("run", "--fixture", "prayer", "--fastlane", "--run-id", "fl-1")[0] == 0
+    else:
         assert run("run", "--fixture", "prayer", "--fastlane")[0] == 2
     code, out = run("judge", "--run", "x", "--resume")
     assert code == 2 and "nothing was judged" in out
@@ -255,3 +257,19 @@ def test_fastlane_pipeline_names_resolve():
     wrong = ArmConfig(arm_id="w", label="w", hyde=False, dedicated_rerank=False, listwise_rerank=True,
                       pipeline="fastlane_101")
     assert _forecast(arms=[wrong, fl])[0].invalid_arms[0].arm_id == "w"
+
+
+def test_reattempts_count_a_shared_capture_once_per_item():
+    from theoeval.suites.__main__ import EIGHT_ARMS
+
+    plan, f = _forecast(arms=list(EIGHT_ARMS))  # the HyDE arms share one capture key per case
+    assert f.capture_worst_per_item_usd > f.capture_worst_shared_usd > 0
+    assert f.worst_with_reattempts_usd is not None and f.worst_usd is not None
+    assert f.worst_with_reattempts_usd > f.worst_usd * 6
+
+
+def test_the_seated_pool_takes_the_most_any_active_count_seats():
+    from theoeval.forecast import _listwise_pool
+
+    # TerminalSeats(10, 80, 25): 7 collections seat 77, but 4 active of them seat 80.
+    assert _listwise_pool(_prod_arm(), 7, 3, focused=False) == 80

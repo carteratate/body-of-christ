@@ -89,7 +89,7 @@ def retrieval_models() -> dict[str, Any]:
             settings.hyde_genre_luna_model if settings.hyde_genre_provider == "luna" else settings.hyde_model
         ),
         "hyde_genre_provider": settings.hyde_genre_provider,
-        "embedding": "text-embedding-3-large",
+        "embedding": settings.embedding_model,
     }
 
 

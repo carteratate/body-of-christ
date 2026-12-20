@@ -73,10 +73,10 @@ def _arms(codes: list[str] | None, pipelines: list[str] | None):
     if codes is not None and len(arms) != len(set(codes)):
         raise SystemExit(f"--arms takes codes 000 to 111, got {codes}")
     if pipelines:
-        from app.rag.pipelines.registry import PIPELINES
+        from theoeval.suites.plan import registry_pipeline
 
         for name in pipelines:
-            config = PIPELINES.get(name)
+            config = registry_pipeline(name)
             if config is None:
                 raise SystemExit(f"--pipelines: no registry pipeline {name!r}")
             arms.append(ArmConfig(
