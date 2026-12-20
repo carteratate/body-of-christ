@@ -47,7 +47,8 @@ The queue won't dispatch without a passing report for the same command, model an
    `pro` or `max` plan. The org ID is stored only as a 12-character digest, and the email is
    never read.
 6. **Extra usage.** No command reports it, so the operator confirms on claude.ai that extra
-   usage is off and passes the date they checked (`--extra-usage-off-confirmed`). A clean
+   usage is off and passes the date they checked (`--extra-usage-off-confirmed`), which must
+   be no more than a week old. A clean
    environment alone doesn't guarantee zero spend.
 7. **Canary.** One short judge call goes through the exact judge command. Its workdir holds
    a CLAUDE.md with a random token. The call passes only if the session reports no tools, no
@@ -71,13 +72,15 @@ A failed check changes nothing: planned jobs stay pending, and
   usage-limit result, stops scheduling. In-flight jobs drain, and the report lists the
   remaining jobs and the reset time. A limited try isn't a failed try. Nothing ever buys
   capacity.
-- **Billing or isolation breach.** Credits or overage that are on or in use, a session with
-  tools, an API key or a different model, or a prompt that fails the leak check all stop
+- **Billing or isolation breach.** Credits or overage that are on or in use, or a session with
+  tools, an API key or a different model, all stop
   the queue at once and are recorded as `refused`. The run then refuses any preflight made
-  before the breach.
+  before the breach. A prompt that fails the leak check is not a breach: it closes its job
+  as unjudgeable (`leak check: …`), which blocks complete scoring.
 - **Retries.** Retries are capped at `max_tries`. Only invalid output, a backend error and
   an interrupted try count against the cap. Every try's judgments are kept, so `invalid`,
   `uncertain` and `abstained` stay distinct.
+- **One queue per run.** A second queue on the same run is refused.
 - **Restart.** A job is done once it has a terminal event. If a job was dispatched but has
   no outcome when the queue restarts, it is recorded `interrupted` and retried. If all of
   its judgments were written but its event was not, the event is rebuilt from those
@@ -145,7 +148,9 @@ case, with every sighting's provenance and every distinct attached context. Exac
 equivalents merge. Nothing merges on similarity alone, so two translations stay two
 entries.
 
-`PoolGrades.grade()` returns the median of the valid draws, keeping every draw. Otherwise
+`PoolGrades.grade()` counts a queue judgment only when its try completed
+(`JobBook.complete_batches()`). The displayed variant of a passage with no attached context
+is its raw grade. It returns the median of the valid draws, keeping every draw. Otherwise
 it returns `Unknown(not_in_pool | unjudged | no_valid_draw | unjudgeable)`, never 0.
 `coverage()` gives the judged fraction.
 

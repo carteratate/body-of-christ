@@ -13,6 +13,8 @@
 - **Subscription limit**: the first ``limit`` stops scheduling, in-flight jobs drain, and
   the report lists what is left. A limited try is not a failed try. Nothing ever buys
   capacity or switches backend.
+- **One queue per run**: a second ``run_queue`` on the same run is refused (a lock file),
+  so it cannot mark the first one's in-flight tries interrupted and judge them again.
 - **Billing or isolation breach**: stops at once, like a limit, and the report says why.
   The run refuses to continue under any preflight older than the breach.
 - **Retries** are capped (``max_tries`` per job): only invalid output, a backend error and
@@ -30,6 +32,7 @@ Records: jobs and events go to the run directory's ``judge_jobs.jsonl`` and
 
 from __future__ import annotations
 
+import fcntl
 import json
 import threading
 import time
@@ -131,6 +134,17 @@ class JobBook:
 
     def tries(self, job_id: str) -> int:
         return sum(1 for e in self.events.get(job_id, []) if e.state in COUNTS_AS_TRY or e.state in TERMINAL)
+
+    def complete_batches(self) -> dict[str, int]:
+        """Each completed try's batch ID and item count: the tries whose judgments count
+        (``pools.PoolGrades``). A try a crash left partly stored is not among them."""
+        out = {}
+        for job_id, evs in self.events.items():
+            job = self.jobs.get(job_id)
+            for e in evs:
+                if job is not None and e.state in TERMINAL and e.try_no >= 1:
+                    out[f"{job_id}#{e.try_no}"] = len(job.items) + len(job.items_b)
+        return out
 
     def next_try(self, job_id: str) -> int:
         return max((e.try_no for e in self.events.get(job_id, [])), default=0) + 1
@@ -239,7 +253,9 @@ class JudgeQueue:
         except Ineligible as e:
             return "unjudgeable", None, str(e)
         except LeakError as e:
-            return "leak", None, str(e)
+            # The same prompt would fail every time: close the job (it blocks complete
+            # scoring and says why) rather than stop the run on every resume.
+            return "unjudgeable", None, f"leak check: {e}"
         t0 = time.monotonic_ns()
         result = self.backend.call(prompt)
         t1 = time.monotonic_ns()
@@ -261,11 +277,22 @@ class JudgeQueue:
 
     # -- the loop --
 
-    _STOPS = {"limit": "subscription_limit", "billing": "billing", "breach": "isolation_breach", "leak": "isolation_breach"}
-    _EVENT = {"billing": "refused", "breach": "refused", "leak": "refused"}
+    _STOPS = {"limit": "subscription_limit", "billing": "billing", "breach": "isolation_breach"}
+    _EVENT = {"billing": "refused", "breach": "refused"}
 
     def run_queue(self) -> QueueReport:
         self._refuse_unless_safe()
+        with open(self.run.path / "judge_queue.lock", "a") as lockfile:
+            try:
+                fcntl.flock(lockfile.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as e:
+                raise QueueRefused("another queue is judging this run; one queue per run") from e
+            try:
+                return self._run_locked()
+            finally:
+                fcntl.flock(lockfile.fileno(), fcntl.LOCK_UN)
+
+    def _run_locked(self) -> QueueReport:
         book = JobBook.load(self.run)
         assert self.preflight is not None
         since = datetime.fromisoformat(self.preflight.at)

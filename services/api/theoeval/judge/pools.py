@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import json
 import statistics
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -238,20 +238,31 @@ class PoolGrades:
 
     Only judgments whose ``subject_hash`` the pool holds, under the given rubric (and model,
     when named), count. Every draw is kept; the grade is their median.
+
+    A queue judgment (one with a ``batch_id``) counts only when its try completed:
+    ``batches`` maps each completed try's batch ID to its item count, as
+    ``queue.JobBook.complete_batches()`` gives it. Judgments a crash left from a try that
+    never completed are never a draw. A judgment with no batch ID (a synthetic fixture
+    grade) is not from the queue and always counts.
     """
 
     def __init__(
         self, pool: Pool, judgments: Iterable[Judgment], *, rubric_version: str, model: str | None = None,
-        batch_sizes: dict[str, int] | None = None,
+        batches: Mapping[str, int] | None = None,
     ) -> None:
         self.pool = pool
         self._valid: dict[tuple[str, str, str], list[tuple[int, str | None]]] = {}
         self._seen: dict[tuple[str, str, str], set[str]] = {}
-        sizes = batch_sizes or {}
+        sizes = dict(batches or {})
         for j in judgments:
             if j.task != "passage" or j.rubric_version != rubric_version or (model and j.model != model):
                 continue
             key = (j.case_id, j.subject_hash, j.context_variant or "raw")
+            if j.status in ("invalid", "unjudgeable"):
+                self._seen.setdefault(key, set()).add(j.status)
+                continue
+            if j.batch_id is not None and j.batch_id not in sizes:
+                continue  # from a try that never completed
             self._seen.setdefault(key, set()).add(j.status)
             if j.status == "valid" and j.grade is not None:
                 self._valid.setdefault(key, []).append((j.grade, j.batch_id))
@@ -261,6 +272,8 @@ class PoolGrades:
         raw = passage_subject_hash(passage.model_copy(update={"context_sha256": None}))
         if raw not in self.pool.subjects(case_id):
             return Unknown("not_in_pool")
+        if variant == "displayed" and passage.context_sha256 is None:
+            variant = "raw"  # with no attached context the two variants are one request
         subject = passage_subject_hash(passage, passage.context_sha256) if variant == "displayed" else raw
         key = (case_id, subject, variant)
         draws = self._valid.get(key)

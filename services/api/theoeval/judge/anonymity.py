@@ -19,7 +19,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import Protocol
 
-from theoeval.hashing import JUDGE_VISIBLE_FACTS
+from theoeval.hashing import JUDGE_VISIBLE_FACTS, sha256
 from theoeval.records import ContextVariant, Passage
 
 
@@ -78,11 +78,15 @@ def judge_item(
     text = texts.get(passage.content_sha256)
     if text is None:
         raise Ineligible("passage text is unavailable at this hash")
+    if sha256(text) != passage.content_sha256:
+        raise Ineligible("the stored text does not match the passage's hash")
     context = None
     if variant == "displayed" and passage.context_sha256 is not None:
         context = texts.get(passage.context_sha256)
         if context is None:
             raise Ineligible("attached context is unavailable at this hash")
+        if sha256(context) != passage.context_sha256:
+            raise Ineligible("the stored context does not match its hash")
     facts = {k: getattr(passage, k) for k in JUDGE_VISIBLE_FACTS}
     return JudgeItem(anon_id=anon_id, text=text, facts=facts, context=context)
 

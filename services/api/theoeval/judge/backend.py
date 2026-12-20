@@ -220,7 +220,8 @@ def interpret(stdout: str, returncode: int, model: str, duration_ns: int = 0) ->
             for name, row in mu.items():
                 if isinstance(row, dict) and row.get("provider") not in (None, "firstParty"):
                     return CallResult("breach", detail=f"model usage served by {row.get('provider')!r}", duration_ns=duration_ns)
-                resolved = name if resolved is None else resolved
+                if resolved is None or name == model:
+                    resolved = name
     if outcome == "billing":
         return CallResult("billing", detail=detail, usage=usage, usage_known=known, duration_ns=duration_ns)
     if outcome == "limit":

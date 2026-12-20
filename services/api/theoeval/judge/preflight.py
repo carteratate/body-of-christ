@@ -20,7 +20,8 @@ The checks, in order (every CLI call goes through the injected :class:`CliPort`)
    with an allowed subscription type. The org ID is kept only as a short digest, recorded
    in the report so runs can be compared by account; the email is never read.
 6. **extra usage**: no CLI command shows whether paid extra usage is on, so the operator
-   attests it is off (``extra_usage_off_confirmed``, with the date they checked). The canary
+   attests it is off (``extra_usage_off_confirmed``, the date they checked: not in the
+   future and at most a week old). The canary
    and every job also stop on any rate-limit event that reports credits or overage.
 7. **canary**: one judge call, through the exact judge command, of a harmless prompt. The
    workdir holds a CLAUDE.md with a canary token; the session must report no tools, no MCP
@@ -39,7 +40,7 @@ import secrets
 import subprocess
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -56,6 +57,7 @@ from theoeval.judge.backend import (
 )
 
 MIN_CLI_VERSION = (2, 1, 295)
+ATTESTATION_MAX_AGE = timedelta(days=7)
 ALLOWED_SUBSCRIPTIONS = frozenset({"pro", "max"})
 MANAGED_SETTINGS = (Path("/etc/claude-code/managed-settings.json"),)
 _FORBIDDEN_SETTINGS = ("apiKeyHelper", "awsAuthRefresh", "awsCredentialExport", "gcpAuthRefresh")
@@ -142,6 +144,7 @@ def preflight(
     allowed_subscriptions: frozenset[str] = ALLOWED_SUBSCRIPTIONS,
     managed_settings: tuple[Path, ...] = MANAGED_SETTINGS,
     run_canary: bool = True,
+    today: date | None = None,
 ) -> PreflightReport:
     report = PreflightReport(
         ok=False, at=datetime.now(timezone.utc).isoformat(), fingerprint=invocation.fingerprint,
@@ -214,9 +217,14 @@ def preflight(
     add(Check("auth", not auth_problems, "; ".join(auth_problems) or f"claude.ai login, {report.subscription_type} plan"))
 
     # 6. extra usage
-    add(Check("extra_usage", extra_usage_off_confirmed is not None,
-              f"operator confirmed extra usage off on {extra_usage_off_confirmed}" if extra_usage_off_confirmed else
-              "confirm at claude.ai (Settings, Usage) that extra usage is off, then pass the date you checked"))
+    today = today or date.today()
+    if extra_usage_off_confirmed is None:
+        eu_ok, eu = False, "confirm at claude.ai (Settings, Usage) that extra usage is off, then pass the date you checked"
+    elif not timedelta(0) <= today - extra_usage_off_confirmed <= ATTESTATION_MAX_AGE:
+        eu_ok, eu = False, f"the confirmation date {extra_usage_off_confirmed} is in the future or older than {ATTESTATION_MAX_AGE.days} days"
+    else:
+        eu_ok, eu = True, f"operator confirmed extra usage off on {extra_usage_off_confirmed}"
+    add(Check("extra_usage", eu_ok, eu))
 
     if not run_canary or not all(c.ok for c in report.checks):
         if run_canary:

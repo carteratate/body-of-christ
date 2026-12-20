@@ -153,7 +153,7 @@ def workdir(tmp_path, name="wd"):
 def passing_preflight(tmp_path, cli=None):
     cli = cli or FakeCli()
     return preflight(cli, workdir(tmp_path, "pf"), parent_env=good_env(tmp_path), managed_settings=(),
-                     extra_usage_off_confirmed=date(2026, 12, 20))
+                     extra_usage_off_confirmed=date.today())
 
 
 # --- Preflight ---------------------------------------------------------------------------
@@ -199,7 +199,7 @@ def test_preflight_refuses_billing_settings_before_any_process(tmp_path, setting
     env = good_env(tmp_path)
     (Path(env["HOME"]) / ".claude" / "settings.json").write_text(json.dumps(settings))
     cli = FakeCli()
-    r = preflight(cli, workdir(tmp_path), parent_env=env, managed_settings=(), extra_usage_off_confirmed=date(2026, 12, 20))
+    r = preflight(cli, workdir(tmp_path), parent_env=env, managed_settings=(), extra_usage_off_confirmed=date.today())
     assert not r.ok and expect in next(c for c in r.checks if c.name == "settings").detail
     assert cli.calls == []
 
@@ -208,7 +208,7 @@ def test_preflight_refuses_managed_hooks(tmp_path):
     managed = tmp_path / "managed.json"
     managed.write_text(json.dumps({"hooks": {"PreToolUse": []}}))
     r = preflight(FakeCli(), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(managed,),
-                  extra_usage_off_confirmed=date(2026, 12, 20))
+                  extra_usage_off_confirmed=date.today())
     assert not r.ok and "managed hooks" in next(c for c in r.checks if c.name == "settings").detail
 
 
@@ -217,11 +217,11 @@ def test_preflight_refuses_a_workdir_inside_git_or_not_empty(tmp_path):
     (repo / ".git").mkdir(parents=True)
     (repo / "wd").mkdir()
     r = preflight(FakeCli(), repo / "wd", parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date(2026, 12, 20))
+                  extra_usage_off_confirmed=date.today())
     assert not r.ok and "Git" in next(c for c in r.checks if c.name == "workdir").detail
     wd = workdir(tmp_path)
     (wd / "notes.txt").write_text("x")
-    r = preflight(FakeCli(), wd, parent_env=good_env(tmp_path), managed_settings=(), extra_usage_off_confirmed=date(2026, 12, 20))
+    r = preflight(FakeCli(), wd, parent_env=good_env(tmp_path), managed_settings=(), extra_usage_off_confirmed=date.today())
     assert not r.ok and "not empty" in next(c for c in r.checks if c.name == "workdir").detail
 
 
@@ -234,7 +234,7 @@ def test_preflight_refuses_a_workdir_inside_git_or_not_empty(tmp_path):
 def test_preflight_refuses_non_subscription_auth(tmp_path, auth, expect):
     cli = FakeCli(auth=auth)
     r = preflight(cli, workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date(2026, 12, 20))
+                  extra_usage_off_confirmed=date.today())
     assert not r.ok and expect in next(c for c in r.checks if c.name == "auth").detail
     assert cli.judge_calls == 0 and not any("-p" in c["argv"] for c in cli.calls)  # no canary after a failure
 
@@ -245,19 +245,19 @@ def test_preflight_needs_the_extra_usage_attestation_and_a_recent_cli(tmp_path):
     assert not r.ok and [c.name for c in r.failures] == ["extra_usage", "canary"]
     assert not any("-p" in c["argv"] for c in cli.calls)
     r = preflight(FakeCli(version="2.1.100 (Claude Code)"), workdir(tmp_path, "w2"), parent_env=good_env(tmp_path),
-                  managed_settings=(), extra_usage_off_confirmed=date(2026, 12, 20))
+                  managed_settings=(), extra_usage_off_confirmed=date.today())
     assert not r.ok and "version" in [c.name for c in r.failures]
 
 
 def test_canary_catches_a_session_that_reads_claude_md(tmp_path):
     r = preflight(FakeCli(leaky=True), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date(2026, 12, 20))
+                  extra_usage_off_confirmed=date.today())
     assert not r.ok and "CLAUDE.md" in next(c for c in r.checks if c.name == "canary").detail
 
 
 def test_canary_catches_tools_and_api_key_sessions(tmp_path):
     r = preflight(FakeCli(judge_tools=("Bash",)), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date(2026, 12, 20))
+                  extra_usage_off_confirmed=date.today())
     assert not r.ok and "tools" in next(c for c in r.checks if c.name == "canary").detail
 
 
@@ -393,6 +393,8 @@ def test_ineligible_passages_never_reach_a_judge(prep):
         judge_item(p.model_copy(update={"content_sha256": "0" * 64}), "P1", texts, "raw")
     with pytest.raises(Ineligible):
         judge_item(p, "P1", texts, "raw", recheck=lambda _p: False)
+    with pytest.raises(Ineligible, match="does not match"):
+        judge_item(p, "P1", DictTextStore({p.content_sha256: "silently updated text"}), "raw")
     excerpt = judge_item(p.model_copy(update={"access": "excerpt"}), "P1", texts, "raw")
     assert excerpt.text == texts.get(p.content_sha256)  # the whole stored passage
 
@@ -845,3 +847,62 @@ def test_each_elided_piece_must_be_substantial():
     text = "the grace of God and the mercy of the Lord endure"
     assert not quote_found("the … of", text)
     assert quote_found("the grace of God … mercy of the Lord", text)
+
+
+# --- Fresh review (loop 2) regressions ---------------------------------------------------------
+
+
+def test_displayed_grade_of_a_context_free_card_is_its_raw_grade(prep, tmp_path):
+    assert _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue().complete
+    book = JobBook.load(prep.run)
+    grades = PoolGrades(prep.pool, prep.run.iter(Judgment), rubric_version=RUBRICS["passage"].version,
+                        batches=book.complete_batches())
+    p = next(iter(prep.fixture.passages.values()))
+    assert p.context_sha256 is None
+    assert grades.grade(prep.fixture.case.case_id, p, "displayed") == grades.grade(prep.fixture.case.case_id, p)
+    assert isinstance(grades.grade(prep.fixture.case.case_id, p), Graded)
+    assert grades.coverage() == (len(prep.pool.entries), len(prep.pool.entries))
+
+
+def test_a_partial_try_is_never_a_draw(prep, tmp_path):
+    job = next(j for j in JobBook.load(prep.run).jobs.values() if j.task == "passage" and len(j.items) > 1)
+    prep.run.append(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=1, state="dispatched",
+                             at=datetime.now(timezone.utc), reserved_tokens=7))
+    shown = {it.anon_id: Shown(prep.texts.get(it.content_sha256) or "") for it in job.items}
+    rows = [{**r, "grade": 4} for r in _good_rows(job, shown)]
+    partial = validate(job, json.dumps({"judgments": rows}), shown, try_no=1, backend="claude-subscription").judgments[0]
+    prep.run.append(partial)
+    assert _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue().complete
+    grades = PoolGrades(prep.pool, prep.run.iter(Judgment), rubric_version=RUBRICS["passage"].version,
+                        batches=JobBook.load(prep.run).complete_batches())
+    g = grades.grade(prep.fixture.case.case_id, prep.fixture.passages[partial.passage_id or ""])
+    assert isinstance(g, Graded) and g.draws == (3,)  # the crashed try's 4 is not counted
+
+
+def test_one_queue_per_run(prep, tmp_path):
+    import fcntl
+
+    with open(prep.run.path / "judge_queue.lock", "a") as held:
+        fcntl.flock(held.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with pytest.raises(QueueRefused, match="another queue"):
+            _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue()
+        fcntl.flock(held.fileno(), fcntl.LOCK_UN)
+    assert _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue().complete
+
+
+def test_a_leaking_prompt_closes_its_job_without_stopping_the_run(prep, tmp_path):
+    # An identity that happens to appear in one passage's attribution (Philippians).
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), extra_forbidden=("Philippians",))
+    r = q.run_queue()
+    assert r.stopped == "done" and r.counts.get("unjudgeable", 0) >= 1 and not r.complete
+    assert not any(e.state == "refused" for e in prep.run.iter(JobEvent))
+    assert any(e.detail and e.detail.startswith("leak check") for e in prep.run.iter(JobEvent))
+
+
+def test_the_extra_usage_confirmation_must_be_recent(tmp_path):
+    from datetime import timedelta
+
+    for when in (date.today() + timedelta(days=1), date.today() - timedelta(days=8)):
+        r = preflight(FakeCli(), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
+                      extra_usage_off_confirmed=when)
+        assert not r.ok and "extra_usage" in [c.name for c in r.failures]
