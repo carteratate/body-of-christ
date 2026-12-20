@@ -98,7 +98,8 @@ Run directory files:
 - `provider_spans.jsonl` holds one span per try, billed as `subscription`, with no dollars.
 - `judge_preflight.json` holds the preflight report.
 - `judge_queue.json` holds the last queue session's report: how it stopped, what is left or
-  exhausted, the tokens it used, and the limits it applied. Each session overwrites it. The
+  exhausted, the tokens it used, and the limits it applied. Each session that finishes
+  overwrites it; a refused or crashed session leaves the previous one, which its `at` dates. The
   dashboard reads its retry cap from this file; the job and event files remain the record.
 
 ## What the judge sees

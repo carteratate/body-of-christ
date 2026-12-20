@@ -438,7 +438,10 @@ class JudgeQueue:
         last session ended and which retry cap it applied."""
         doc = {**asdict(report), "complete": report.complete, "at": _now().isoformat(),
                "limits": asdict(self.limits)}
-        atomic_write_text(self.run.path / QUEUE_SESSION, json.dumps(doc, indent=1, sort_keys=True) + "\n")
+        try:
+            atomic_write_text(self.run.path / QUEUE_SESSION, json.dumps(doc, indent=1, sort_keys=True) + "\n")
+        except OSError:  # advisory: the judging is recorded; never lose the report over this file
+            pass
 
     def _reconcile(self, book: JobBook) -> None:
         """Close tries a crash left open: judged but unrecorded, or dispatched and lost."""

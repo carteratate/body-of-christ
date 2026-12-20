@@ -520,6 +520,7 @@ def test_the_queue_leaves_its_session_report_and_judgeview_reads_the_cap(manifes
     assert doc["limits"]["max_tries"] == 3 and "at" in doc and doc["remaining"]
     state = queue_state(run, JobBook.load(run))
     assert "from judge_queue.json" in json.dumps(state)
+    assert state["retry_cap"]["known"] is True and state["limits"]["session_stop"] == "subscription_limit"
 
 
 def test_the_agreement_file_has_the_keys_judgeview_knows(manifest, source, cases):
