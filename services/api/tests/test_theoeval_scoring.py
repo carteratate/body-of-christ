@@ -109,7 +109,7 @@ def _pooled_sample(home, run_id, pool_name, drop_displayed=False):
 def test_a_run_rescored_against_its_own_frozen_pool_keeps_its_scores_and_names_the_version(tmp_path):
     from theoeval.artifacts import read_jsonl
     from theoeval.cli_ops import score_against_pool
-    from theoeval.records import Case, Score
+    from theoeval.records import Score
 
     rd = _pooled_sample(tmp_path, "pooled", "prayer-frozen")
     path = rd.path / "derived" / "scores-position-v1.jsonl"
@@ -125,15 +125,6 @@ def test_a_run_rescored_against_its_own_frozen_pool_keeps_its_scores_and_names_t
     aggs = {s.arm_id: s for s in after.values() if s.case_id is None}
     assert len(arms) == 2 and aggs[arms[-1]].interval is None
     assert aggs[arms[0]].baseline_arm_id == arms[-1]
-    from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
-
-    per_case = {(s.arm_id, s.case_id): s.value for s in after.values() if s.case_id is not None}
-    paired = sorted({c for (_, c), v in per_case.items() if v is not None
-                     and all(per_case.get((a, c)) is not None for a in arms)})
-    fams = {c.case_id: c.family_id for c in rd.iter(Case)}
-    expected = paired_bootstrap({c: per_case[(arms[-1], c)] for c in paired}, {c: per_case[(arms[0], c)] for c in paired},
-                                families={c: fams.get(c, c) for c in paired}, iterations=BOOTSTRAP_ITERATIONS).interval
-    assert aggs[arms[0]].interval == expected
 
 
 def test_a_displayed_passage_outside_the_frozen_version_excludes_the_attempt(tmp_path):

@@ -325,8 +325,7 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
     different pools are listed and left out: their scores are not comparable."""
     from dataclasses import asdict
 
-    from theoeval.bootstrap import paired_bootstrap
-    from theoeval.bootstrap import BOOTSTRAP_ITERATIONS
+    from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 
     base = {s.case_id: s for s in baseline if s.case_id is not None and s.value is not None}
     cand = {s.case_id: s for s in candidate if s.case_id is not None and s.value is not None}
@@ -462,7 +461,7 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
     cases = {c.case_id: c for c in rd.iter(Case)} or None
     manifest = rd.manifest()
     # Each arm's stored interval is against the last arm, the views' default baseline.
-    baseline = manifest.arms[-1].arm_id
+    baseline = manifest.arms[-1].arm_id if manifest.arms else None
     scored = {profile.name: score_run(manifest, attempts, events, judgments, profile, passages, cases,
                                       frozen=frozen, baseline=baseline) for profile in PROFILES.values()}
     counts = {n: sum(1 for s in scores if s.value is not None) for n, scores in scored.items()}
