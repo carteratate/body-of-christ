@@ -288,5 +288,9 @@ def test_snapshot_rows_take_each_documents_newest_snapshot(tmp_path):
     new = snap("batch", [doc], [{"id": "c2", "document_id": "d1", "reference": "Rerum Novarum, §2", "position": 1,
                                  "searchable": "False", "superseded_by": "c9"}], gz=True)
     rows = from_snapshot_dirs([old, new])
-    assert [(r.passage_id, r.author, r.searchable, r.retired, r.access, r.genre, r.issuer) for r in rows] == [
-        ("c2", None, False, True, "excerpt", "encyclical", None)]
+    assert [(r.passage_id, r.author, r.searchable, r.retired, r.access, r.genre, r.issuer, r.scope_fields_known)
+            for r in rows] == [("c2", None, False, True, "excerpt", "encyclical", None, True)]
+    bare = {k: v for k, v in doc.items() if k not in ("genre", "issuer")}
+    full = snap("full-only", [{**bare, "id": "d2"}], [{"id": "c3", "document_id": "d2", "reference": "x"}], gz=False)
+    (row,) = from_snapshot_dirs([full])
+    assert (row.genre, row.issuer, row.scope_fields_known) == (None, None, False)

@@ -6,7 +6,8 @@
   so a full snapshot followed by later batch snapshots gives each document's newest rows.
   Text is never kept.
   A tombstone (``superseded_by``) counts as retired. Genre and issuer come from documents
-  that carry them (the batch snapshots); a document known only from the full snapshot has none.
+  that carry them (the batch snapshots); a document known only from the full snapshot has
+  ``scope_fields_known=False``.
 - ``from_passages``: a run's or fixture's ``Passage`` records.
 
 Nothing here reads the database; a read-only live loader can sit beside these later.
@@ -60,7 +61,8 @@ def _snapshot(d: Path) -> dict[str, list[PassageRow]]:
             document_retired=_set(doc, "retired_at") or _set(doc, "superseded_by"),
             access=doc.get("reader_access") or "full",
             genre=doc.get("genre") if _set(doc, "genre") else None,
-            issuer=doc.get("issuer") if _set(doc, "issuer") else None))
+            issuer=doc.get("issuer") if _set(doc, "issuer") else None,
+            scope_fields_known="genre" in doc and "issuer" in doc))
     return out
 
 
@@ -74,5 +76,6 @@ def from_snapshot_dirs(dirs: Iterable[Path]) -> list[PassageRow]:
 def from_passages(passages: Iterable[Passage]) -> list[PassageRow]:
     return [PassageRow(passage_id=p.passage_id, document_id=p.document_id, collection=p.collection,
                        title=p.document_title, author=p.author, reference=p.reference or "", position=i,
-                       searchable=True, retired=p.lifecycle in ("retired", "removed", "moved"))
+                       searchable=True, retired=p.lifecycle in ("retired", "removed", "moved"),
+                       genre=p.genre, issuer=p.issuer, scope_fields_known=False)
             for i, p in enumerate(passages)]

@@ -59,6 +59,9 @@ class PassageRow:
     position: int = 0
     genre: str | None = None   # for the caller's genre and issuer scopes; None is never excluded
     issuer: str | None = None
+    # False when the source could not say what genre and issuer the document has (None then
+    # means "unknown", not "none"): a search that excludes genres or issuers cannot clear it.
+    scope_fields_known: bool = True
 
 
 @dataclass(frozen=True)
