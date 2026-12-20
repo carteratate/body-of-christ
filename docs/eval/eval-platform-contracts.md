@@ -1,0 +1,137 @@
+# Evaluation platform: shared contracts (step 0)
+
+Map issue #686, step 0 issue #687. The code is `services/api/theoeval/`. It is offline
+tooling: the API image copies only `app/`, so none of this is deployed.
+
+## Records
+
+`theoeval/records.py` defines eight record types. Each has a schema version `v`, and a
+record from another version is refused on load. Each record is frozen and refuses unknown
+fields. A record read from disk must carry `v`; only constructing one in code stamps the
+current version.
+
+| Record | What it holds |
+|---|---|
+| `Case` | A question, how it is searched, and its scoring `profile` (`open`, `exact_lookup` or `gap`). When `collections`, `quota` or `scopes` is left `None`, the run resolves the production default. `focused` follows from quota 10, which requires exactly one collection |
+| `Manifest` | A run's identity and everything that decides whether two runs are comparable, including its `ArmConfig`s. A `paid` run also records its cap and who authorized it |
+| `Attempt` | One case under one arm and repetition. A retry is a new attempt with a parent. It keeps the runner's terminal facts (`outcome`, `collection_outcomes`, `delivery_outcome`, and quality, latency and cost eligibility as separate flags) and the `displayed_set_hash` that set judgments join on |
+| `Passage` | A passage's identity and facts at one corpus version. It holds a content hash, never the text |
+| `StageEvent` | What one stage did to one passage. The decision is one of: `kept` (with a rank); `added` (put in by a later stage, such as the collection guarantee, with a reason); `dropped` (with a reason); `merged` (into another passage); `not_selected` (an opaque model omission, with no invented reason); or `attached` (context shown with a card, with its `relation`). `stage_id` and `parent_stage_ids` link stage instances, so fusion names every path it read. `path_label` tells apart the lists within one family (`hyde`, `hyde_1`) |
+| `ProviderSpan` | One provider call: monotonic times, retries, usage, and a `billing` of `fake`, `subscription` or `paid`. Only a `paid` span carries dollars |
+| `Judgment` | One judge output, with the grades its task needs. `status` keeps valid, invalid, uncertain, unjudgeable and abstained outputs apart, and only a valid one has grades. `context_variant` says whether the judge saw the raw candidate or the displayed card. A set judgment carries per-card `contributions`. A preference judgment names both sets and whether the sides were swapped. `backend: synthetic` marks a grade no model produced |
+| `Score` | A derived score. It can be recomputed from judgments and is never the source of truth. An `interval` is paired against `baseline_arm_id` |
+
+Hashes that join records are built only by `theoeval/hashing.py`, and each one carries
+`RECIPE_VERSION`. The three recipes:
+- **A passage as judged:** its text, its judge-visible facts (attribution, voice, date,
+  genre) and any attached context.
+- **An ordered displayed set:** built from each card's subject hash.
+- **A judge request:** the subject, its context variant, the rubric, the model and the effort.
+
+A corrected attribution or a changed text therefore never reuses an old grade.
+
+An attempt is appended as `running` when it starts and again when it ends. Readers use
+`artifacts.latest_attempts`. A run appends one `Passage` record per passage and corpus
+version, so a writer skips a passage the run already recorded.
+
+A record from another schema version raises `SchemaVersionError`, which is distinct from
+the error for a damaged file.
+
+Stage names come from one list, `records.STAGES`, which `StageEvent` and `ProviderSpan`
+both check against. A span's `stage_id` names the stage instance it served, so cost and
+latency join the trace. A new stage is added to that list.
+
+`ArmConfig` covers the plan's eight architecture arms: `hyde`, `dedicated_rerank` and
+`listwise_rerank`, so `code` runs from `000` to `111`. A `pipeline` field can pin a
+registry entry, such as production as its own control arm.
+
+## Run directories
+
+`theoeval/artifacts.py` lays out a run like this:
+
+```
+$THEOEVAL_HOME/runs/<run_id>/        default ~/.local/share/theoeval; refused inside Git
+    manifest.json                    written once, atomically; a run id is never reused
+    attempts.jsonl  passages.jsonl  stage_events.jsonl  provider_spans.jsonl  judgments.jsonl
+                                     append-only, one validated record per line, fsynced
+    derived/<name>.jsonl             recomputable outputs (scores per profile), replaced atomically
+    tables/                          reserved for Parquet exports queried with DuckDB (step 1)
+```
+
+A final line with no newline was left by a crash mid-write. A read skips it and reports
+it, and the next append cuts it off before writing, so a resumed run stays readable. A bad
+line anywhere else raises.
+
+## Spending policy
+
+`theoeval/policy.py` defines three run modes:
+
+- **`offline`** (the default) allows only fakes.
+- **`subscription`** adds the Claude Code subscription judge, and never a paid provider.
+- **`paid`** needs a positive cap and the name of whoever authorized it. Before each paid
+  request it reserves that request's worst-case cost, then settles the actual cost afterwards.
+
+`SpendPolicy.from_manifest(manifest, attempts)` rebuilds the policy for a resumed run. It
+carries over what the run's attempts already spent. A paid attempt is appended twice: once
+with its reservation before dispatch, and again when settled. Only its last record counts. It refuses to start while an attempt
+still holds an open reservation, because that request's real cost is unknown.
+
+The plan authorizes no amount, so nothing runs in `paid` today.
+
+## Fakes
+
+`theoeval/fakes.py` has one fake for each provider:
+
+- keyword search;
+- Qdrant, for both the query path and the HyDE path;
+- HyDE;
+- embeddings;
+- Cohere;
+- the listwise model;
+- the judge.
+
+Each fake checks the spend policy, records a fake span, and returns only what the fixture
+recorded. Asked anything the fixture doesn't hold, it raises `NotInFixture`. None of them
+imports a client library or opens a socket.
+
+These fakes read the fixture, keyed on the question. They don't take the runner's step
+signatures (vectors, scopes, `RetrievalPath`s), so step 2B (#690) owns the fakes shaped to
+those ports.
+
+## The prayer fixture
+
+`theoeval/fixtures/prayer/` holds the fixture's files:
+
+- `spec.json` is written by hand. It holds the case, two arms (`a111`, the production
+  shape, and `a110`, with no listwise step), the three retrieval lists, the Cohere scores,
+  the listwise choice, the timings and the grades. **All of it is synthetic.**
+- `passages.jsonl` and `texts.jsonl` hold twelve real passages, all from public-domain
+  documents with full reader access. They are the curated example's passages without the
+  excerpt-only Compendium, plus six found by keyword search. They come from a read-only
+  query of the corpus on 20 Dec 2026.
+- `stage_events.jsonl`, `attempts.jsonl`, `provider_spans.jsonl` and `judgments.jsonl` are
+  generated from the spec:
+
+  ```
+  cd services/api && .venv/bin/python -m theoeval.fixture_build prayer
+  ```
+
+  A test fails if the committed files differ from what the spec builds.
+
+`theoeval.fixture.load_fixture("prayer")` validates every record and the links between
+them, and offers `displayed(attempt)`, `losses(attempt)` (the first stage that cut each
+passage), `text(passage)` and `passage_grade(passage)`. One example: in both arms the
+per-collection trim cuts Augustine's commentary on the Sermon on the Mount, which is graded 4.
+
+The fixture's fusion is simpler than production's. It fuses global lists and sums votes;
+production fuses each collection separately, with one best vote per family. Its stages
+show the record shapes, not production's exact arithmetic.
+
+The tests are in `services/api/tests/test_theoeval_contracts.py`. They run with the
+network blocked and provider credentials removed.
+
+## Open for later steps
+
+- **Judgment pools.** `Score.pool_version` names a frozen pool, but no Pool record or pool
+  location exists yet. Pools span runs and arms, so they don't belong in one run's
+  directory. 2C and 2D settle this before either writes one.

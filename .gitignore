@@ -46,3 +46,4 @@ docs/superpowers/
 docs/eval/*
 !docs/eval/ROUND3_REPORT.md
 !docs/eval/eval80-round3-final.jsonl
+!docs/eval/eval-platform-contracts.md
