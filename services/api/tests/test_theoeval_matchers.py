@@ -15,7 +15,7 @@ CARDS = [
     passage("p1", "Lumen Gentium, §8", anchor="lumen-gentium/8"),
     passage("p2", "John 3:16–21", title="John", collection="bible", anchor="john/3/16"),
     passage("p3", "Summa Theologiae II-II, q. 83, a. 2, obj. 1", title="Summa Theologiae", collection="summa",
-            role="objection", voice="rejected", author="Thomas Aquinas"),
+            voice="rejected", author="Thomas Aquinas"),
     passage("p4", "Lumen Gentium, §40", anchor="lumen-gentium/40/from-e2"),
 ]
 

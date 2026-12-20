@@ -1,8 +1,8 @@
 """Passage matchers shared by the corpus integrity checks and the evaluation (gap G20).
 
 ``Match`` describes a passage by the facts that identify it: its document or work, its
-anchor (a unit and its later pieces), its citation and the range it cites, its speaker's role
-and voice, its author. It was written for ``scripts/republish_checks.py``, which still uses it
+anchor (a unit and its later pieces), its citation and the citation its range opens with, its
+voice, its author. It was written for ``scripts/republish_checks.py``, which still uses it
 unchanged; here it also reads the evaluation's ``Passage`` records, so a case can assert that
 a named passage is shown.
 
