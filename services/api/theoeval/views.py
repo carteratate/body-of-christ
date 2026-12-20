@@ -13,10 +13,10 @@ every arm scored. Exact-lookup and gap questions are reported under their own pr
 
 from __future__ import annotations
 
-from collections import defaultdict
-from collections.abc import Iterable, Sequence
 import dataclasses
 import math
+from collections import defaultdict
+from collections.abc import Iterable, Sequence
 from dataclasses import asdict
 from decimal import Decimal
 from functools import cached_property
@@ -90,7 +90,6 @@ def critical_path(spans: Sequence[ProviderSpan]) -> tuple[list[str], int]:
     return [s.span_id for s in path], max(s.end_ns for s in spans) - min(s.start_ns for s in spans)
 
 
-
 def _pct(fraction: float) -> str:
     """A judged fraction as a percentage, rounded down: one unjudged entry in 300 is 99%."""
     return f"{math.floor(fraction * 100)}%"
@@ -101,6 +100,7 @@ def _incomplete(judged: float | None) -> list[str]:
         return []
     return [f"incomplete pool: as little as {_pct(judged)} of a question's pool is judged (or cannot be judged), "
             "so Q is provisional and the arm is not ranked"]
+
 
 class Views:
     def __init__(self, r: RunReader, profile: Profile | None = None, baseline: str | None = None):
