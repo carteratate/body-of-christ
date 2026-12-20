@@ -11,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from theoeval.readapi import RunReader, make_app
-from theoeval.records import ProviderSpan
+from theoeval.records import ProviderSpan, StageEvent
 from theoeval.sample import run_sample
 from theoeval.synthetic import PRICES, run_synthetic
 from theoeval.views import Views, critical_path
@@ -382,3 +382,42 @@ def test_latency_reports_first_result_and_first_strong_card(client):
         if first is not None and strong is not None:
             assert first <= strong + 1e-6
 
+
+
+# --- Gap audit (G9): redundancy, stage cost and delay, the matched bypass ----------------
+
+
+def test_trace_reports_stage_costs_and_the_matched_bypass(client):
+    t = client.get("/api/runs/views-synthetic/views/trace", params={"arm": "a111"}).json()
+    costs = t["stage_costs"]
+    assert costs and all(v["critical_path_ms"]["value"] >= 0 for v in costs.values())
+    assert any(v["cost_per_attempt"]["value"] is not None for v in costs.values())
+    bypass = t["bypass"]
+    assert {b["bypass_arm"] for b in bypass.values()} == {"a011", "a101", "a110"}
+    for b in bypass.values():
+        assert b["q_delta"]["denominator"] > 0
+        assert b["cost_delta_per_attempt"]["value"] is not None
+        # Q counts paired questions; cost counts both arms' attempts on those questions.
+        assert b["cost_delta_per_attempt"]["denominator"] == 2 * b["q_delta"]["denominator"]
+
+
+def test_a_fixture_without_prices_reports_cost_unknown_not_zero(client):
+    t = client.get("/api/runs/views-prayer/views/trace", params={"arm": "a111"}).json()
+    assert all(v["cost_per_attempt"]["value"] is None for v in t["stage_costs"].values())
+    assert t["bypass"]["listwise"]["bypass_arm"] == "a110"
+    assert t["bypass"]["hyde"] == {"bypass_arm": None, "reason": "no arm differs from this one only in this stage"}
+
+
+def test_redundancy_counts_repeated_text_and_the_set_judges_repetition_labels():
+    from theoeval.transitions import transitions
+
+    events = [
+        StageEvent(attempt_id="x", stage="display", stage_id="d", stage_seq=1,
+                   passage_id=p, decision="kept", input_rank=i, output_rank=i, eligible=True)
+        for i, p in enumerate(["p1", "p2", "p3", "p4"], 1)
+    ]
+    grades = {"p1": 4, "p2": 4, "p3": 3, "p4": 2}
+    same_text = {"p1": "h1", "p2": "h1", "p3": "h3", "p4": "h4"}
+    out = transitions("x", events, grades, {"p4": "repetition"}, same_text)
+    assert out[-1].redundant_out == 2
+    assert transitions("x", events, grades)[-1].redundant_out is None
