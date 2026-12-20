@@ -3,6 +3,8 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Indicators } from "@/components/Indicators";
 import { Def } from "@/components/Def";
+import { Attached, placeAbove } from "@/components/Attached";
+import { CardText } from "@/components/CardText";
 import { Grade, Hist } from "@/components/Grade";
 import { LostPassages } from "@/components/LostPassages";
 import { ScoreExplorer } from "@/components/ScoreExplorer";
@@ -119,20 +121,15 @@ export default async function Inspector({
               <ol className="cards" data-testid={`displayed-${a.arm_id}`}>
                 {a.displayed.map((c) => (
                   <li key={`${c.rank}-${c.passage_id}`}>
+                    <Attached items={c.attached.filter(placeAbove)} rank={c.rank} where="above" />
                     <span className="muted small">{c.rank}.</span> <Grade g={c.grade} />{" "}
                     <span className="ref">{c.reference ?? c.document_title}</span>
                     <div className="meta">
                       {c.author ?? "—"} · {c.document_title} · {c.collection}
                       {c.voice ? ` · voice ${c.voice}` : ""}
                     </div>
-                    {c.text ? (
-                      <details className="text">
-                        <summary>Text</summary>
-                        <p>{c.text}</p>
-                      </details>
-                    ) : (
-                      <div className="meta">Text not held locally.</div>
-                    )}
+                    <CardText c={c} />
+                    <Attached items={c.attached.filter((x) => !placeAbove(x))} rank={c.rank} where="below" />
                   </li>
                 ))}
               </ol>

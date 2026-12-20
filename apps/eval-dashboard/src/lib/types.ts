@@ -83,7 +83,15 @@ export type Card = {
   grade: number | null;
   judgment_ids: string[];
   text?: string | null;
+  text_withheld?: string | null;
+  excerpt_only?: boolean;
 };
+
+// Context shown with a card (stage attach_context). relation names the card: answered_by (an
+// objection; the parts are its answer) or answers (a reply; the part is its objection).
+export type AttachedCard =
+  | (Card & { relation: string | null; stage: string; missing?: undefined })
+  | { passage_id: string; relation: string | null; missing: true };
 
 export type Cut = {
   stage: string;
@@ -124,7 +132,7 @@ export type CaseArm = {
   completion: string;
   source: string;
   excluded: string | null;
-  displayed: (Card & { rank: number })[];
+  displayed: (Card & { rank: number; attached: AttachedCard[] })[];
   lost: (Card & { cut: Cut })[];
   stages: StageRow[];
   set: { complementarity: number; holistic: number; judgment_ids: string[] } | null;

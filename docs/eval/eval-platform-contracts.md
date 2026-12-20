@@ -368,6 +368,21 @@ tracing on, against production's providers. eval2a's CLI calls both
   written, so no dollar goes unrecorded and the run stays resumable. Judging is a
   separate step.
 
+## Text and attached context in the dashboard
+
+The read API resolves passage text locally by exact hash: the run's own `texts.jsonl`
+first (`{"content_sha256", "content"}` per line, the shape calibration writes), then the
+committed fixtures'. A line whose text does not match its hash is never used. Text is shown
+only for a `live` passage; an excerpt-only passage shows its whole stored passage and says
+so. Anything withheld carries `text_withheld`, the reason. Lifecycle and access are the
+passage's as the run recorded them: offline, a passage retired after the run still shows.
+Each displayed card lists its `attached` context (stage `attach_context`, decision
+`attached`) under the same text rules. `relation` names what the card is, as the runner's
+`stitch.attachment_relation` sets it: `answered_by` (the card is an objection; the parts
+are the article's answer, shown below it) or `answers` (the card is a reply; the part is
+the objection it answers, shown above it). Scoring already leaves attached context out of
+the pool.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored
