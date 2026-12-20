@@ -466,11 +466,14 @@ is production's control except for its `PipelineConfig.citation`.
   candidates and nothing is retrieved. The four downstream choices are the Fastlane
   arms' rerank configurations.
 - **2a** (`cite_rrf`): the citation list votes in fusion as one more family, applied to
-  the fused pool, so a replayed retrieval capture serves it.
+  the fused pool, so a replayed retrieval capture serves it. Two edge differences from
+  fusing all four paths at once: a path's top-three passage inside `top_n` is not known
+  to be protected, and a cited passage RRF had cut re-enters with its citation vote alone.
 - **2b** (`cite_cohere_<expand|sub>`): with `expand`, one more Cohere call scores the
-  citation passages Cohere had not seen, and existing scores stand. With `sub`, they
-  lead each collection's list, so the one-unit trim drops the tail: the same Cohere
-  budget.
+  citation passages Cohere had not seen, and existing scores stand. Its own cost and time
+  are in `citation_inject`'s `info.incremental`. With `sub`, they lead each collection's
+  list, cut to the number of documents Cohere would have read from the fused list alone,
+  so they displace that tail (`info.displaced`): the same number of documents read.
 - **2c** (`cite_seats_<expand|sub>`): reserved seats in the listwise pool past Cohere's
   cut. With `expand`, they are added; with `sub`, they replace the lowest-scored seats one
   for one, never a collection's only seat.
@@ -482,11 +485,16 @@ search admits, in citation order. The name's last two parts are the catalogue le
 **Guards.** A passage is admitted only if:
 - the resolver calls it eligible;
 - its collection is one the search covers;
-- `fetch_positions` finds it visible, the same check every vector candidate passes.
+- the search's genre, issuer and work scopes do not exclude it. A row must carry
+  `genre`/`issuer` when the search excludes either; otherwise it is `scope_unchecked`.
+  A known None is never excluded, as in search;
+- `fetch_positions` finds it visible, the same check every vector candidate passes. On a
+  schema before 0042 that check is only "the row exists".
 
-When that lookup is skipped, every citation passage is dropped (`visibility_unchecked`),
-since no Qdrant filter stands behind them. Excerpt-only documents stay eligible, as in
-search.
+When the lookup does not run, every citation passage is dropped
+(`visibility_unchecked`), since no Qdrant filter stands behind them. An orphan drops only
+itself. The cap then takes the first `cap` passages that passed every guard.
+Excerpt-only documents stay eligible, as in search.
 
 **Port.** `CitationSource.retrieve(query, collections=, config=, cost_tracker=)` returns
 `CitationRetrieval`. Each `CitationRecord` mirrors eval2a's `Resolution`: `passage_ids` in
@@ -499,14 +507,19 @@ stage. Offline runs use `theoeval.citations.FakeCitationSource`.
   - `lifecycle`: per citation, its rank, raw text, outcome, reason and resolver version,
     plus each passage's status (`admitted`, `over_cap`, `duplicate`, `out_of_scope`,
     `no_row`, `ineligible:<reason>`, `not_searchable`, `not_in_corpus`,
-    `visibility_unchecked`) and `found_by_retrieval`;
-  - `fallback`: `resolved_eligible` (distinct, before the cap), `admitted`,
-    `exact_reference`, and `below_threshold` for 1, 3, 5 and 8;
+    `visibility_unchecked`, `excluded_by_scope`, `scope_unchecked`) and
+    `found_by_retrieval` (a retrieval path found it, read from the trace's path lists when
+    tracing, else the fused pool; None in configuration 1, which retrieves nothing);
+  - `fallback`: `resolved_eligible` (distinct, inside the collections and scopes),
+    `resolved_visible` (of those, visible), `admitted` (after the cap),
+    `exact_reference`, and `below_threshold` for 1, 3, 5 and 8 (counted on visible);
   - `proposal`: model, level, usage, latency, catalogue version and prompt hash.
 - `citation_inject` records what injection did to a pool (`added` with
   `citation`/`citation_expansion`/`citation_reserved_seat`, `dropped` with
   `citation_substituted` or `fusion_cutoff`).
-- Survival at later stages is read by passage id, as for any passage.
+- Survival at later stages is read by passage id, as for any passage. In configuration 1
+  the `citations` stage is the run-wide head, so every later stage descends from it;
+  `citation_inject` names it as a parent.
 
 **Not yet** (the next PR, once eval2a's proposer lands):
 - the real source;
@@ -515,7 +528,7 @@ stage. Offline runs use `theoeval.citations.FakeCitationSource`.
 - sharing one proposal across arms through the stage cache;
 - writing stage summaries (the lifecycle) into run records.
 
-`shared_runner` refuses citation arms.
+`shared_runner` and `runner.run_from_candidates` refuse citation arms.
 
 ## Open for later steps
 

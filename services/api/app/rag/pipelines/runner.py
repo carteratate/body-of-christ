@@ -303,6 +303,8 @@ async def run_from_candidates(
     transform identical upstream evidence. Candidates are copied because downstream
     stages may mutate their objects. `trace` records each narrowing (`trace.py`).
     """
+    if getattr(config, "citation", None) is not None:
+        raise ValueError(f"{config.name}: citation arms run through runner.run (#728)")
     token = stage_trace.activate(trace)
     try:
         return await _run_from_candidates(
@@ -702,6 +704,9 @@ async def _run(
             citation, merged, query=query, collections=collections,
             top_n=_pool_sizes(config, quota)[1], rrf_k=config.retrieval.rrf_k,
             cost_tracker=tracker,
+            scopes=({scope.collection: scope for scope in search_plan.scopes}
+                    if search_plan is not None and search_plan.scopes else None),
+            found_by_retrieval=citation_retrieval.retrieved_ids(pre_enrichment),
         ))
     hook_kw = {} if citation_hook is None else {"citations": citation_hook}
     terminal_budget = (

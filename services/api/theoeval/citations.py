@@ -39,10 +39,13 @@ class FakeCitationSource:
     passages: Mapping[str, FakePassage]
     answers: Mapping[str, FakeAnswer]
     version: str = "fake-resolver-1"
+    # Genre and issuer per passage id, for scoped searches; a passage not listed has a row
+    # without them, which a genre- or issuer-scoped search cannot check.
+    scope_fields: Mapping[str, Mapping[str, str | None]] = field(default_factory=dict)
     calls: list[tuple[str, tuple[str, ...], CitationConfig]] = field(default_factory=list)
 
     async def retrieve(self, query: str, *, collections: Sequence[str], config: CitationConfig,
-                       cost_tracker: Any) -> CitationRetrieval:
+                       cost_tracker: Any, scopes: Any = None) -> CitationRetrieval:
         self.calls.append((query, tuple(collections), config))
         answer = self.answers.get(query, FakeAnswer([]))  # zero citations is a normal answer
         records, rows = [], {}
@@ -55,7 +58,7 @@ class FakeCitationSource:
             ))
             for pid in c.passage_ids:
                 if pid in self.passages:
-                    rows[pid] = self.passages[pid].vector_row()
+                    rows[pid] = {**self.passages[pid].vector_row(), **self.scope_fields.get(pid, {})}
         return CitationRetrieval(
             citations=records, rows=rows, exact_reference=answer.exact_reference,
             model=f"fake-{config.proposer_model}", latency_ms=answer.latency_ms,

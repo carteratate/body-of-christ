@@ -329,3 +329,120 @@ def test_2c_expansion_adds_every_unseated_citation_and_drops_nothing():
     out = hook.seat(pool, {})
     assert {r.chunk_id for r in out} == {"a1", "b1", "c1"}
     assert next(r for r in out if r.chunk_id == "c1").score_source == "citation"
+
+
+# --- review round 1 -------------------------------------------------------------------------
+
+
+def _status(st) -> dict[str, str]:
+    return {p["id"]: p["status"] for c in citations_stage(st).info["lifecycle"] for p in c["passages"]
+            if p["status"] != "duplicate"}
+
+
+async def _run_scoped(config, scopes, scope_fields, ans=None):
+    from app.rag.collection_scope import CollectionScope
+    from app.rag.search_plan import resolve_search_plan
+
+    scr = script()
+    source = FakeCitationSource(scr.passages, {Q: ans or answer()}, scope_fields=scope_fields)
+    plan = resolve_search_plan(COLS, 3)
+    plan = dataclasses.replace(plan, scopes=tuple(CollectionScope(c, **kw) for c, kw in scopes.items()))
+    st = StageTrace()
+    random.seed(1234)
+    with fake_ports(scr), cr.use_source(source):
+        result = await runner.run(config, Q, list(plan.collections), 3, search_plan=plan, trace=st)
+    return result, st
+
+
+async def test_a_scoped_search_admits_no_cited_passage_its_scope_excludes():
+    # summa's work doc-summa excluded; bible's "wisdom" genre excluded: b9 is wisdom, and
+    # s1/s9 are in the excluded work. A row without its genre cannot be checked.
+    result, st = await _run_scoped(
+        citation_arm("cite_alone_none"),
+        {"summa": {"excluded_documents": frozenset({"doc-summa"})},
+         "bible": {"excluded_genres": frozenset({"wisdom"})}},
+        {"b9": {"genre": "wisdom", "issuer": None}})
+    status = _status(st)
+    assert status["s9"] == status["s1"] == status["b9"] == "excluded_by_scope"
+    assert ids(result) == []
+    _, st = await _run_scoped(citation_arm("cite_alone_none"),
+                              {"bible": {"excluded_genres": frozenset({"wisdom"})}}, {})
+    assert _status(st)["b9"] == "scope_unchecked" and _status(st)["s9"] == "admitted"
+    _, st = await _run_scoped(citation_arm("cite_alone_none"),
+                              {"bible": {"excluded_genres": frozenset({"wisdom"})}},
+                              {"b9": {"genre": None, "issuer": None}})
+    assert _status(st)["b9"] == "admitted"  # no genre: search's rule, never excluded
+
+
+async def test_one_orphan_drops_only_itself():
+    scr = script()
+    scr.passages["s9"] = dataclasses.replace(scr.passages["s9"], orphan=True)
+    result, _, st, _ = await run(citation_arm("cite_alone_none"), scr=scr)
+    status = _status(st)
+    assert status["s9"] == "not_in_corpus" and status["s1"] == status["b9"] == "admitted"
+    assert set(ids(result)) == {"s1", "b9"}
+
+
+async def test_the_cap_counts_only_passages_every_guard_let_through():
+    ans = FakeAnswer([FakeCitation("Enchiridion 9", passage_ids=("f9",)),
+                      FakeCitation("ST I q.2 a.3", passage_ids=("s9",))])
+    result, _, st, _ = await run(citation_arm("cite_alone_none_c1"), ans=ans)
+    assert _status(st) == {"f9": "not_searchable", "s9": "admitted"} and ids(result) == ["s9"]
+    fb = citations_stage(st).info["fallback"]
+    assert (fb["resolved_eligible"], fb["resolved_visible"], fb["admitted"]) == (2, 1, 1)
+
+
+async def test_a_resolver_ineligible_id_never_enters_even_if_also_listed_as_resolved():
+    ans = FakeAnswer([FakeCitation("ST I q.2 a.3", passage_ids=("s9", "s1"), ineligible={"s9": "retired"})])
+    result, _, st, _ = await run(citation_arm("cite_alone_none"), ans=ans)
+    assert _status(st) == {"s9": "ineligible:retired", "s1": "admitted"} and ids(result) == ["s1"]
+
+
+async def test_2b_substitution_displaces_the_tail_cohere_would_have_read():
+    _, ports, st, _ = await run(citation_arm("cite_cohere_sub"))
+    control = (await run(FASTLANE_CONTROL))[1]
+    def sent(ps, col):
+        return [c for c in ps.calls if c[0] == "cohere" and c[1] == col]
+    summa = next(s for s in st.stage_named("citation_inject", "summa"))
+    displaced = summa.info["displaced"]
+    assert displaced and all(d.decision == "dropped" for d in summa.decisions if d.passage_id in displaced)
+    n_control = len(sent(control, "summa")[0][2]) if sent(control, "summa") else None
+    n_arm = len(sent(ports, "summa")[0][2]) if sent(ports, "summa") else None
+    assert n_control == n_arm  # the same number of documents read: a matched budget
+
+
+async def test_2b_expansion_reports_its_own_cost_and_time():
+    _, _, st, _ = await run(citation_arm("cite_cohere_expand"))
+    for s in st.stage_named("citation_inject"):
+        inc = s.info["incremental"]
+        assert inc["cost_usd"] >= 0 and "seconds" in inc and inc["breakdown"]
+
+
+async def test_found_by_retrieval_is_unknown_when_nothing_was_retrieved():
+    _, _, st, _ = await run(citation_arm("cite_alone_none"))
+    assert {p["found_by_retrieval"] for c in citations_stage(st).info["lifecycle"] for p in c["passages"]} == {None}
+    _, _, st, _ = await run(citation_arm("cite_rrf"))
+    found = {p["id"]: p["found_by_retrieval"] for c in citations_stage(st).info["lifecycle"] for p in c["passages"]}
+    assert found["s1"] is True and found["s9"] is False and found["s4"] is True  # s4: a path found it
+
+
+async def test_every_stage_descends_from_the_citations_in_configuration_1_and_injection_names_them():
+    _, _, st, _ = await run(citation_arm("cite_alone_both"))
+    cites = citations_stage(st).stage_id
+    roots = [s for s in st.stages if not s.parent_ids and s.stage_id != cites]
+    assert roots == []
+    _, _, st, _ = await run(citation_arm("cite_seats_sub"))
+    (inject,) = st.stage_named("citation_inject")
+    assert citations_stage(st).stage_id in inject.parent_ids
+
+
+def test_2c_substitution_never_evicts_a_seated_citation():
+    pool = [_rc("c1", "summa", 0.01), _rc("a1", "summa", 0.9), _rc("a2", "summa", 0.5)]
+    hook = cr.RerankHook(_admitted("listwise_seats", "substitute", ["c1", "c2"]))
+    out = hook.seat(pool, {})
+    assert {r.chunk_id for r in out} == {"c1", "a1", "c2"}  # a2 went, not the seated c1
+
+
+async def test_run_from_candidates_refuses_a_citation_arm():
+    with pytest.raises(ValueError, match="citation arms"):
+        await runner.run_from_candidates(citation_arm("cite_rrf"), {}, Q, COLS, 3)
