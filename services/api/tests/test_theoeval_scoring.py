@@ -9,7 +9,10 @@ from __future__ import annotations
 
 import pytest
 
+import random
+
 from theoeval.scoring import ORIGINAL, POSITION, IncompleteJudgments, score_open
+from theoeval.sensitivity import LAYOUT, SetGrades, perturbations, winner_sensitivity
 
 
 def _cards(side: str, digits: str):
@@ -214,3 +217,115 @@ def test_a_passage_retired_in_this_run_leaves_the_frozen_pool(tmp_path):
     passages[pid] = passages[pid].model_copy(update={"lifecycle": "retired"})
     after, _ = frozen.inputs(passages, list(rd.iter(StageEvent)))
     assert len(after[case]) == len(before[case]) - 1
+
+
+# --- G4: the plan's intended preferences, and winner sensitivity ----------------------------
+
+_EQUAL = SetGrades(3, 3, 3, 3)
+# The plan's table and its mock set grades: equal for A and both B rows, C 1 vs 4 and H 3 vs 4
+# for C, C 3 vs 4 at equal H for D.
+_INTENDED = {
+    "A": ("44", "333333", _EQUAL, "right"),
+    "B": ("444433332200000", "444333", _EQUAL, "left"),
+    "B reordered": ("440004433332200", "444333", _EQUAL, "right"),
+    "C": ("44444", "444", SetGrades(1, 3, 4, 4), "right"),
+    "D": ("4444333", "44433333", SetGrades(3, 3, 4, 3), "right"),
+}
+
+
+@pytest.mark.parametrize("case", sorted(_INTENDED))
+def test_position_v1_gives_every_intended_preference(case):
+    left, right, grades, intended = _INTENDED[case]
+    assert winner_sensitivity(left, right, POSITION, grades).winner == intended
+
+
+@pytest.mark.parametrize("case", sorted(_INTENDED))
+def test_original_v1_misses_only_b(case):
+    """The plan: "The original P makes B narrowly lose at equal C and H", which is why
+    position-v1 is the challenger. Every other case goes the intended way under both."""
+    left, right, grades, intended = _INTENDED[case]
+    got = winner_sensitivity(left, right, ORIGINAL, grades)
+    if case == "B":
+        assert got.winner == "right" and -1 < got.margin < 0
+    else:
+        assert got.winner == intended
+
+
+def test_identical_displays_tie_whatever_their_passages():
+    got = winner_sensitivity("4320", "4320", POSITION, _EQUAL)
+    assert got.winner == "tie" and got.margin == 0
+
+
+def test_a_single_exact_citation_beats_volume_of_weaker_cards():
+    pool = [4, 1, 1, 1]
+    one = score_open([("cite", 4)], pool, POSITION, 3, 3)
+    volume = score_open([("t1", 1), ("t2", 1), ("t3", 1)], pool, POSITION, 3, 3)
+    assert one.R > volume.R and one.Y > volume.Y and one.P > volume.P  # type: ignore[operator]
+    assert winner_sensitivity("4", "111", POSITION, _EQUAL).winner == "left"
+
+
+def test_late_relevant_text_counts_but_less_than_early():
+    early = winner_sensitivity("4000", "0004", POSITION, _EQUAL)
+    assert early.winner == "left"
+    assert winner_sensitivity("0004", "000", POSITION, _EQUAL).winner == "left"  # late still beats none
+
+
+def test_independent_testimony_earns_yield_a_repeat_does_not():
+    """Scoring's half of "repeated vs independent historical testimony": two distinct
+    passages of the same grade both earn yield; the same passage shown twice earns once.
+    Whether two witnesses are really independent is the set judge's call (C)."""
+    pool = [3, 3]
+    independent = score_open([("a", 3), ("b", 3)], pool, POSITION, 3, 3)
+    repeated = score_open([("a", 3), ("a", 3)], pool, POSITION, 3, 3)
+    once = score_open([("a", 3)], pool, POSITION, 3, 3)
+    assert repeated.Y == once.Y  # the repeat earns nothing more
+    assert independent.Y > repeated.Y and independent.q(POSITION) > repeated.q(POSITION)
+
+
+def test_perturbations_are_one_step_each():
+    for kind, digits in perturbations("4302"):
+        assert kind in {"swap", "junk", "drop", "grade"}
+        assert abs(len(digits) - 4) <= 1
+
+
+def test_winner_sensitivity_report():
+    """The report the plan asks for, pinned as a regression detector, not a target: any
+    change to a profile or to the perturbation set must rewrite this table on purpose.
+
+    What it shows: B under original-v1 and C under both profiles are the fragile cases,
+    each flipped by half of all layout changes. position-v1 makes B robust to layout. C is
+    a finding, not a pass: the plan calls it a "decisive right", but with its mock set
+    grades the margin is 2.9 points and an added or dropped card flips it. The plan's next
+    step for that is to test discounting redundant yield before altering weights."""
+    report = {(case, p.name): winner_sensitivity(left, right, p, g).to_json()
+              for case, (left, right, g, _) in _INTENDED.items() for p in (ORIGINAL, POSITION)}
+    fragile = {k for k, v in report.items() if v["layout_flip_rate"] >= 0.5}
+    assert fragile == {("B", "original-v1"), ("C", "original-v1"), ("C", "position-v1")}
+    assert {k: (v["winner"], v["margin"], v["flip_rate"]) for k, v in report.items()} == {
+        ("A", "original-v1"): ("right", -4.02, 0.222), ("A", "position-v1"): ("right", -4.02, 0.167),
+        ("B", "original-v1"): ("right", -0.23, 0.421), ("B", "position-v1"): ("left", 2.27, 0.132),
+        ("B reordered", "original-v1"): ("right", -4.56, 0.025),
+        ("B reordered", "position-v1"): ("right", -3.69, 0.025),
+        ("C", "original-v1"): ("right", -2.9, 0.417), ("C", "position-v1"): ("right", -2.9, 0.417),
+        ("D", "original-v1"): ("right", -3.43, 0.034), ("D", "position-v1"): ("right", -3.43, 0.034),
+    }
+    assert LAYOUT == ("swap", "junk", "drop")
+
+
+def test_on_unseen_pairs_a_wider_margin_is_a_steadier_winner():
+    """Not fitted to the plan's five: 300 seeded random pairs. Layout flips fall as the
+    margin widens, and a lead of six points or more almost never flips on layout."""
+    rng = random.Random(686)
+    bands: dict[int, list[float]] = {0: [], 1: [], 2: [], 3: []}
+    for _ in range(300):
+        left = "".join(rng.choice("0012334") for _ in range(rng.randint(1, 10)))
+        right = "".join(rng.choice("0012334") for _ in range(rng.randint(1, 10)))
+        try:
+            got = winner_sensitivity(left, right, POSITION, _EQUAL)
+        except ValueError:  # nothing relevant in the pool: no winner to perturb
+            continue
+        m = abs(got.margin)
+        bands[0 if m < 1 else 1 if m < 3 else 2 if m < 6 else 3].append(got.rate(LAYOUT))
+    means = [sum(b) / len(b) for b in bands.values()]
+    assert all(bands.values()) and means == sorted(means, reverse=True)
+    assert means[0] > 0.2 and means[3] < 0.02
