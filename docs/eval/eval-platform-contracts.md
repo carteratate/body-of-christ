@@ -283,6 +283,20 @@ Modules in `services/api/theoeval/`; each figure carries its version.
 Known formula behaviour: nDCG's gain for grade 1 is 1, so a trailing grade-1 card raises R
 slightly. The negative controls use grade-0 junk; a test pins the grade-1 behaviour.
 
+## Judging in the dashboard
+
+`theoeval/judgeview.py` (`judgeview-v1`) reads, never writes: a run's `judge_jobs.jsonl`,
+`judge_events.jsonl`, `judge_preflight.json` and (when the queue writes it)
+`judge_queue.json`; every `$THEOEVAL_HOME/pools/<name>/v<k>.json`; and the run's
+`derived/calibration_agreement.json` and `forecast.md`. It never imports
+`theoeval.calibration`: the report is read by its keys (`version`, `validity`,
+`passage_repeat`, `passage_vs_single`, `histograms`, `spread`, `set_repeat`, `set_order`,
+`preference_repeat`, `side_reversals`, `side_pairs`, `preference_counts`,
+`reversal_rate`; agreement tables are `n`, `exact`, `within_one`, `severe`, `kappa`).
+Unknown keys are shown by name; a missing `reversal_rate` is computed from its counts.
+Without `judge_queue.json` the retry cap is unknown, and "out of tries" is an estimate at
+the queue's default, labelled as one. Pool coverage counts only the run's completed tries.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored

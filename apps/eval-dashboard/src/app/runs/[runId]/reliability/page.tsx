@@ -2,6 +2,7 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
+import { Judging } from "@/components/Judging";
 import { toQuery } from "@/components/RunNav";
 import { ViewShell } from "@/components/ViewShell";
 import { num } from "@/lib/format";
@@ -154,6 +155,7 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
           : v.judge.calibration_note}{" "}
         Preference judgments: {v.judge.preferences} ({v.judge.swapped} with sides swapped). {v.quota_note}
       </p>
+      <Judging j={v.judging} defs={defs} />
     </ViewShell>
   );
 }

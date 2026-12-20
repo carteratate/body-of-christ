@@ -110,6 +110,20 @@ DEFINITIONS: dict[str, dict[str, str]] = {
     "transition.low_removed": {"name": "Low grades removed", "formula": "Grade 0-1 cut ÷ grade 0-1 in.",
                                "scope": "Macro-averaged.", "range": "0-1"},
 }
+DEFINITIONS.update({
+    "judge_done": {"name": "Judge jobs done", "formula": "Jobs whose last try ended valid, uncertain or abstained "
+                   "÷ jobs planned.", "scope": "This run's judge queue (judge_jobs.jsonl, judge_events.jsonl).",
+                   "range": "0-1"},
+    "judge_left": {"name": "Judge jobs left", "formula": "Jobs never tried, stopped by a subscription limit, or "
+                   "dispatched with no outcome yet.", "scope": "Exhausted jobs (out of tries) are counted apart.",
+                   "range": "count"},
+    "judge_failed_tries": {"name": "Failed tries", "formula": "Tries that ended invalid, in a backend error or "
+                           "interrupted: the ones the retry cap counts.", "scope": "A subscription limit is not a "
+                           "failed try.", "range": "count"},
+    "pool_coverage": {"name": "Pool coverage", "formula": "Pool entries with a valid raw grade ÷ pool entries.",
+                      "scope": "Only this run's completed tries under the current passage rubric; an unjudged entry "
+                               "is unknown, never 0.", "range": "0-1"},
+})
 for _k in ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in", "strong_out"):
     DEFINITIONS[f"transition.{_k}"] = {"name": _k.replace("_", " "), "formula": "Count per question.",
                                        "scope": "Macro-averaged over questions where defined.", "range": "count"}

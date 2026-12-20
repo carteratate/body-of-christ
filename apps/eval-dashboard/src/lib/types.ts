@@ -400,6 +400,100 @@ export type ReliabilityView = ViewHead & {
     preferences: number;
     swapped: number;
   };
-  quota_pauses: unknown[];
+  judging: Judging;
+  quota_pauses: { job_id: string; at: string; detail: string | null }[];
   quota_note: string;
+};
+
+// --- Judging (services/api/theoeval/judgeview.py) --------------------------------------
+
+export type PairStats = {
+  n: number;
+  exact: number | null;
+  within_one: number | null;
+  severe: number;
+  kappa: number | null;
+};
+
+export type JudgeJobRow = {
+  job_id: string;
+  task: string;
+  case_id: string;
+  variant: string | null;
+  repetition: number;
+  items: number;
+  est_tokens: number;
+  state: string;
+  group: "done" | "left" | "in_flight" | "exhausted" | "unjudgeable";
+  tries: number;
+  last_at: string | null;
+  detail: string | null;
+  pool: string | null;
+};
+
+export type PoolVersion = {
+  version: number;
+  parent_version: number | null;
+  created_at: string;
+  entries: number;
+  added: number;
+  cases: number;
+  contexts: number;
+  digest: string;
+  used_by_run: boolean;
+  coverage?: Figure;
+  unknown?: Record<string, number>;
+};
+
+export type Judging = {
+  version: string;
+  available: boolean;
+  error: string | null;
+  queue: {
+    jobs: JudgeJobRow[];
+    n_jobs: number;
+    groups: Record<"done" | "left" | "in_flight" | "exhausted" | "unjudgeable", number>;
+    states: Record<string, number>;
+    by_task: Record<string, Record<string, number>>;
+    figures: { done: Figure; left: Figure; failed_tries: Figure };
+    left_tokens: number;
+    failed_tries: Record<string, number>;
+    limits: {
+      subscription: { job_id: string; at: string; detail: string | null }[];
+      refused: { job_id: string; at: string; detail: string | null }[];
+      backend_errors_in_row: number;
+      backend_errors_stopped: boolean;
+      session_stop: string | null;
+      resets_at: number | null;
+    };
+    tokens: { used_or_reserved: number; unknown_usage_tries: number; dispatched: number; note: string };
+    retry_cap: { value: number; known: boolean; note: string };
+    session: Record<string, unknown> | null;
+    session_error: string | null;
+  } | null;
+  preflight: {
+    error?: string;
+    ok?: boolean | null;
+    at?: string | null;
+    model?: string | null;
+    effort?: string | null;
+    subscription_type?: string | null;
+    cli_version?: string | null;
+    extra_usage_off_confirmed?: string | null;
+    checks?: { name: string | null; ok: boolean | null; detail: string | null }[];
+  } | null;
+  pools: {
+    pools: { name: string; versions: PoolVersion[] }[];
+    errors: string[];
+    root: string;
+    note: string;
+  };
+  calibration: {
+    error?: string;
+    report?: Record<string, unknown> | null;
+    version?: string | null;
+    unknown_keys?: string[];
+    forecast: string | null;
+    note?: string;
+  } | null;
 };
