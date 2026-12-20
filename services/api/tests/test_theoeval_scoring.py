@@ -75,3 +75,142 @@ def test_a_pool_with_nothing_relevant_leaves_ranked_quality_undefined():
 def test_an_empty_display_with_relevant_evidence_available_scores_zero():
     c = score_open([], [4, 3], ORIGINAL, 0, 0)
     assert (c.R, c.Y, c.P, c.q(ORIGINAL)) == (0.0, 0.0, 0.0, 0.0)
+
+
+# --- Gap audit (G1): scoring against a frozen pool version ---------------------------------
+
+
+def _pooled_sample(home, run_id, pool_name, drop_displayed=False):
+    from datetime import datetime, timezone
+
+    from theoeval.judge.pools import PoolStore, build_pool, candidates_from_run
+    from theoeval.records import Attempt, Passage, StageEvent
+    from theoeval.sample import run_sample
+
+    rd = run_sample("prayer", home=home, run_id=run_id)
+    atts, evs = list(rd.iter(Attempt)), list(rd.iter(StageEvent))
+    ps = {p.passage_id: p for p in rd.iter(Passage)}
+    shown = {e.passage_id for e in evs if e.stage == "display"}
+    if drop_displayed:
+        gone = sorted(shown)[0]
+        evs_for_pool = [e for e in evs if e.passage_id != gone]
+    else:
+        evs_for_pool = evs
+    cands = candidates_from_run(run_id, {a.attempt_id: a.case_id for a in atts},
+                                {a.attempt_id: a.arm_id for a in atts}, evs_for_pool, ps)
+    pool = build_pool(pool_name, cands, created_at=datetime(2026, 12, 20, tzinfo=timezone.utc))
+    PoolStore(home).write(pool)
+    return rd
+
+
+def test_a_run_rescored_against_its_own_frozen_pool_keeps_its_scores_and_names_the_version(tmp_path):
+    from theoeval.artifacts import read_jsonl
+    from theoeval.cli_ops import score_against_pool
+    from theoeval.records import Score
+
+    rd = _pooled_sample(tmp_path, "pooled", "prayer-frozen")
+    path = rd.path / "derived" / "scores-position-v1.jsonl"
+    before = {s.score_id: s for s in read_jsonl(path, Score).records}
+    assert all(s.pool_version.startswith("unfrozen:") for s in before.values())
+    label, counts = score_against_pool("pooled", tmp_path, pool="prayer-frozen", version=1, rubric="synthetic-0")
+    after = {s.score_id: s for s in read_jsonl(path, Score).records}
+    assert label.startswith("prayer-frozen/v1+") and counts["position-v1"] == len(before)
+    assert {k: s.value for k, s in after.items()} == {k: s.value for k, s in before.items()}
+    assert {s.pool_version for s in after.values()} == {label}
+
+
+def test_a_displayed_passage_outside_the_frozen_version_excludes_the_attempt(tmp_path):
+    from theoeval.judge.pools import PoolGrades, PoolStore
+    from theoeval.records import Attempt, Judgment, Passage, StageEvent
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import FrozenPool, score_attempts
+
+    rd = _pooled_sample(tmp_path, "stale", "prayer-stale", drop_displayed=True)
+    pool = PoolStore(tmp_path).read("prayer-stale", 1)
+    judgments = list(rd.iter(Judgment))
+    frozen = FrozenPool(pool, PoolGrades(pool, judgments, rubric_version="synthetic-0"))
+    scored = score_attempts(list(rd.iter(Attempt)), list(rd.iter(StageEvent)), judgments, PROFILES["position-v1"],
+                            {p.passage_id: p for p in rd.iter(Passage)}, frozen=frozen)
+    stale = [s for s in scored if s.excluded and "not in pool prayer-stale/v1" in s.excluded]
+    assert stale and all(s.components is None for s in stale)
+
+
+def test_score_without_a_named_or_used_pool_says_so(tmp_path):
+    from theoeval.cli_ops import score_against_pool
+    from theoeval.sample import run_sample
+
+    run_sample("prayer", home=tmp_path, run_id="nopool")
+    with pytest.raises(SystemExit, match="name one with --pool"):  # nothing under this home judged a pool
+        score_against_pool("nopool", tmp_path)
+
+
+def test_judgments_from_the_judging_run_grade_the_capture_run(tmp_path):
+    """Judging runs in its own run: the capture run is graded by that run's judgments, and the
+    label changes with the judgments counted, so compare never pairs different grade sets."""
+    from theoeval.cli_ops import score_against_pool
+    from theoeval.judge.jobs import JobItem, JudgeJob
+    from theoeval.records import Judgment
+
+    rd = _pooled_sample(tmp_path, "capture", "split-pool")
+    judgments = list(rd.iter(Judgment))
+    passage = [j for j in judgments if j.task == "passage"]
+    # The capture run keeps only its set judgments; a second run holds the passage judgments
+    # and a passage job that names the pool.
+    (rd.path / "judgments.jsonl").write_text(
+        "".join(j.model_dump_json() + "\n" for j in judgments if j.task != "passage"), "utf-8")
+    judge = _pooled_sample(tmp_path, "judging", "unused-pool")
+    (judge.path / "judgments.jsonl").write_text("".join(j.model_dump_json() + "\n" for j in passage), "utf-8")
+    first = passage[0]
+    judge.append(JudgeJob(
+        job_id="judging:p0", run_id="judging", case_id=first.case_id, task="passage", rubric_version="synthetic-0",
+        model="m", context_variant="raw",
+        items=(JobItem(anon_id="A", passage_id=first.passage_id or "p", content_sha256="0" * 64,
+                       subject_hash=first.subject_hash, request_hash="r" * 64),),
+        pool_name="split-pool", pool_version=1, est_tokens=1))
+    alone = tmp_path / "alone"
+    _pooled_sample(alone, "capture", "split-pool")
+    (alone / "runs" / "capture" / "judgments.jsonl").write_text(
+        "".join(j.model_dump_json() + "\n" for j in judgments if j.task != "passage"), "utf-8")
+    with pytest.raises(SystemExit, match="nothing in run capture"):
+        score_against_pool("capture", alone, pool="split-pool", version=1, rubric="synthetic-0")
+    label, counts = score_against_pool("capture", tmp_path)
+    assert label.startswith("split-pool/v1+") and counts["position-v1"] > 0
+
+
+def test_an_exact_duplicate_under_another_id_is_one_pool_entry(tmp_path):
+    from theoeval.judge.pools import PoolGrades, PoolStore
+    from theoeval.records import Attempt, Judgment, Passage, StageEvent
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import FrozenPool, score_attempts
+
+    rd = _pooled_sample(tmp_path, "dupe", "dupe-pool")
+    pool = PoolStore(tmp_path).read("dupe-pool", 1)
+    judgments = list(rd.iter(Judgment))
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    events = list(rd.iter(StageEvent))
+    # Show one displayed passage under a second id with the same text and facts.
+    shown = next(e for e in events if e.stage == "display")
+    passages["copy"] = passages[shown.passage_id].model_copy(update={"passage_id": "copy"})
+    events = [e.model_copy(update={"passage_id": "copy"}) if e is shown else e for e in events]
+    frozen = FrozenPool(pool, PoolGrades(pool, judgments, rubric_version="synthetic-0"))
+    scored = score_attempts(list(rd.iter(Attempt)), events, judgments, PROFILES["position-v1"], passages,
+                            frozen=frozen)
+    target = next(s for s in scored if s.attempt.attempt_id == shown.attempt_id)
+    assert target.excluded is None or "not in pool" not in target.excluded
+
+
+def test_a_passage_retired_in_this_run_leaves_the_frozen_pool(tmp_path):
+    from theoeval.judge.pools import PoolGrades, PoolStore
+    from theoeval.records import Judgment, Passage, StageEvent
+    from theoeval.scoring_run import FrozenPool
+
+    rd = _pooled_sample(tmp_path, "retired", "retired-pool")
+    pool = PoolStore(tmp_path).read("retired-pool", 1)
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    frozen = FrozenPool(pool, PoolGrades(pool, list(rd.iter(Judgment)), rubric_version="synthetic-0"))
+    case = pool.entries[0].case_id
+    before, _ = frozen.inputs(passages, list(rd.iter(StageEvent)))
+    pid = next(iter(passages))
+    passages[pid] = passages[pid].model_copy(update={"lifecycle": "retired"})
+    after, _ = frozen.inputs(passages, list(rd.iter(StageEvent)))
+    assert len(after[case]) == len(before[case]) - 1
