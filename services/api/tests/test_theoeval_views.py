@@ -397,12 +397,18 @@ def test_reliability_lists_where_the_displayed_context_changes_a_grade(tmp_path)
     raw = [j for j in rd.iter(Judgment) if j.task == "passage" and j.status == "valid"][:2]
     for i, j in enumerate(raw):
         rd.append(j.model_copy(update={"judgment_id": f"ctx-displayed-{i}", "context_variant": "displayed",
+                                       "subject_hash": f"ctx-a-{i}",
                                        "grade": j.grade if i == 0 else (j.grade + 1) % 5}))
+    # The first passage is also shown with a second context, under which it reads differently.
+    rd.append(raw[0].model_copy(update={"judgment_id": "ctx-displayed-b", "context_variant": "displayed",
+                                        "subject_hash": "ctx-b-0", "grade": (raw[0].grade + 2) % 5}))
     export_run(rd)
     ctx = TestClient(make_app(tmp_path)).get("/api/runs/ctx/views/reliability").json()["judge"]["context"]
-    assert ctx["judged_both"] == 2
-    [d] = ctx["disagreements"]
-    assert d["passage_id"] == raw[1].passage_id and d["raw"] == raw[1].grade and d["displayed"] == (raw[1].grade + 1) % 5
+    assert ctx["judged_both"] == 3
+    by_subject = {d["subject_hash"]: d for d in ctx["disagreements"]}
+    assert set(by_subject) == {"ctx-a-1", "ctx-b-0"}  # context A of the first passage agrees with raw
+    assert by_subject["ctx-a-1"]["raw"] == raw[1].grade
+    assert by_subject["ctx-b-0"]["displayed"] == (raw[0].grade + 2) % 5
 
 
 def test_reliability_says_when_no_passage_was_graded_both_ways(client):
