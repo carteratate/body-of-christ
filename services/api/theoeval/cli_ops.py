@@ -2,13 +2,15 @@
 
     validate   check every case, suite, scenario and committed fixture
     plan       a dry-run execution plan and its budget forecast (calls nothing)
-    run        an offline fixture run; a live run is refused until the traced runner
-               (#690) and an approved budget exist
+    run        an offline fixture run; or, with --paid, --cap and --authorized-by, a live
+               suite run through eval2b's live runner (#695), refused without all three
+               or when the worst case with re-attempts exceeds the cap
     judge      the judge queue (#691): python -m theoeval.judge's commands
     compare    paired per-case score differences between two arms or runs
     losses     the passages a stage cut, with their grades
 
-Nothing here calls a provider. ``__main__`` registers these beside ``sample``, ``export``,
+Nothing here calls a provider except ``run --paid``, which hands the plan to
+``theoeval.live.run_live``. ``__main__`` registers these beside ``sample``, ``export``,
 ``serve`` and ``dashboard``.
 """
 
@@ -25,6 +27,8 @@ from typing import Any
 HomeFn = Callable[[argparse.Namespace], Path | None]
 
 NOT_YET = 2  # exit status of a command whose step has not landed
+REFUSED = 3  # a spend rule refused the command (as the judge CLI's 3)
+STOPPED_AT_CAP = 4  # a paid run stopped at its cap; it resumes with the same --run-id
 
 
 def _print(value: Any, as_json: bool) -> None:
@@ -88,9 +92,9 @@ def _arms(codes: list[str] | None, pipelines: list[str] | None):
     return arms
 
 
-def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
-    from theoeval.forecast import forecast
-    from theoeval.suites.cache import StageCache
+def _plan(args: argparse.Namespace):
+    """The plan the shared plan options name, or None (with a message) when the suite needs
+    a file that is not here yet."""
     from theoeval.suites.plan import CorpusIdentity, build_plan
     from theoeval.suites.suite import SuiteUnavailable, load_suite
 
@@ -98,17 +102,70 @@ def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
         suite = load_suite(args.suite)
     except SuiteUnavailable as exc:
         print(exc, file=sys.stderr)
-        return NOT_YET
-    plan = build_plan(
+        return None
+    return build_plan(
         suite, args.scenario, _arms(args.arms, args.pipelines),
         corpus=CorpusIdentity(args.corpus, args.vector_index, args.embedding_version),
         repetitions=args.repetitions, seed=args.seed,
     )
+
+
+def _live():
+    """eval2b's live runner (#695, ``theoeval/live.py``), or None while it is not merged."""
+    import importlib
+
+    try:
+        return importlib.import_module("theoeval.live")
+    except ModuleNotFoundError as exc:
+        if exc.name != "theoeval.live":
+            raise
+        print("the live runner (#695, eval2b's theoeval/live.py) is not merged yet", file=sys.stderr)
+        return None
+
+
+def _positive_int(text: str) -> int:
+    value = int(text)
+    if value <= 0:
+        raise argparse.ArgumentTypeError(f"must be a positive number of tokens, got {text}")
+    return value
+
+
+def _cap(text: str | None):
+    from decimal import Decimal, InvalidOperation
+
+    if text is None:
+        return None
+    try:
+        cap = Decimal(text)
+    except InvalidOperation:
+        cap = None
+    if cap is None or not cap.is_finite() or cap <= 0:
+        print(f"refused: --cap takes a positive amount of dollars, e.g. 25 or 12.50; got {text!r}", file=sys.stderr)
+        raise SystemExit(REFUSED)
+    return cap
+
+
+def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval.forecast import forecast
+    from theoeval.suites.cache import StageCache
+
+    if args.cap is not None and not args.approval:
+        print("--cap is checked by the approval: add --approval", file=sys.stderr)
+        return REFUSED
+    cap = _cap(args.cap)
+    plan = _plan(args)
+    if plan is None:
+        return NOT_YET
     cached = StageCache(home(args)).keys("retrieval") if args.use_cache else frozenset()
     out: dict[str, Any] = {
         "plan": plan.dry_run(cached),
         "forecast": forecast(plan, cached_keys=cached, max_card_tokens=args.max_card_tokens).to_json(),
     }
+    if args.approval:
+        live = _live()
+        if live is None:
+            return NOT_YET
+        out["approval"] = live.approval(plan, cached_keys=cached, cap_usd=cap)
     if args.items:
         out["items"] = [i.to_json() for i in plan.items]
     _print(out, args.json)
@@ -119,6 +176,10 @@ def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
 
 
 def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
+    if (args.fixture or args.fastlane) and (args.paid or args.cap is not None or args.authorized_by):
+        print("refused: --fixture and --fastlane run offline; --paid, --cap and --authorized-by are for a suite",
+              file=sys.stderr)
+        return REFUSED
     if args.fastlane:
         import importlib
 
@@ -144,13 +205,65 @@ def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
         rd = run_sample(args.fixture, home=home(args), run_id=args.run_id)
         print(f"run {rd.path.name}: fixture {args.fixture} run offline, scored and exported to {rd.path / 'tables'}")
         return 0
-    print(
-        "A live run is not available. It needs the traced runner (#690) and a spend cap Carter has\n"
-        "approved; the plan authorizes none. See what it would do and cost with:\n"
-        f"  python -m theoeval plan --suite {args.suite} --scenario {args.scenario}",
-        file=sys.stderr,
-    )
-    return NOT_YET
+    if not args.paid:
+        print(
+            "A live run calls paid providers. It needs --paid, a --cap in dollars and the name of\n"
+            "who approved it (--authorized-by); Carter approves every paid run. See what it would\n"
+            "do and cost first with:\n"
+            f"  python -m theoeval plan --suite {args.suite} --scenario {args.scenario} --approval --cap USD",
+            file=sys.stderr,
+        )
+        return REFUSED
+    return _run_paid(args, home)
+
+
+def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval.forecast import forecast
+    from theoeval.policy import BudgetExhausted, PolicyRefused
+    from theoeval.suites.cache import StageCache
+
+    from theoeval.forecast import MAX_CARD_TOKENS
+
+    cap = _cap(args.cap)
+    if cap is None or not (args.authorized_by or "").strip() or not args.run_id:
+        # The run id is required so a run stopped at its cap can be resumed, never restarted.
+        print("refused: a paid run needs --cap USD, --authorized-by NAME and --run-id ID", file=sys.stderr)
+        return REFUSED
+    if args.max_card_tokens < MAX_CARD_TOKENS:
+        # The card bound is an assumption about the corpus: a paid run may raise it, never lower it.
+        print(f"refused: a paid run cannot lower --max-card-tokens below {MAX_CARD_TOKENS}", file=sys.stderr)
+        return REFUSED
+    plan = _plan(args)
+    if plan is None:
+        return NOT_YET
+    cache = StageCache(home(args))
+    cached = cache.keys("retrieval")
+    f = forecast(plan, cached_keys=cached, max_card_tokens=args.max_card_tokens)
+    worst = f.worst_with_reattempts_usd
+    if worst is None:
+        print(f"refused: the forecast is unbounded (no pinned price for {', '.join(f.unpriced)})", file=sys.stderr)
+        return REFUSED
+    if worst > cap:
+        print(f"refused: the worst case with re-attempts is ${worst:,.2f}, above the ${cap} cap", file=sys.stderr)
+        return REFUSED
+    live = _live()
+    if live is None:
+        return NOT_YET
+    _print({"approval": live.approval(plan, cached_keys=cached, cap_usd=cap)}, args.json)
+    try:
+        rd = live.run_live(
+            plan, cap_usd=cap, authorized_by=args.authorized_by.strip(), run_id=args.run_id,
+            home=home(args), cache=cache, max_card_tokens=args.max_card_tokens,
+        )
+    except getattr(live, "PolicyRefused", PolicyRefused) as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return REFUSED
+    except getattr(live, "BudgetExhausted", BudgetExhausted) as exc:
+        print(f"stopped at the cap: {exc}\nRun {args.run_id} is resumable: repeat this command unchanged.",
+              file=sys.stderr)
+        return STOPPED_AT_CAP
+    print(f"run {rd.path.name}: {len(plan.items)} items, live")
+    return 0
 
 
 # --- judge -------------------------------------------------------------------------------
@@ -317,31 +430,39 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     from theoeval.forecast import MAX_CARD_TOKENS
     from theoeval.suites.suite import suite_names
 
+    def plan_options(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--suite", default="smoke-10", choices=suite_names())
+        p.add_argument("--scenario", default="fresh-visitor")
+        p.add_argument("--arms", nargs="+", metavar="CODE",
+                       help="architecture arms by code, 000 to 111 (HyDE, dedicated rerank, listwise); default all eight")
+        p.add_argument("--pipelines", nargs="+", metavar="NAME", help="registry pipelines as arms (e.g. production)")
+        p.add_argument("--repetitions", type=int, default=1)
+        p.add_argument("--seed", type=int, default=0)
+        p.add_argument("--corpus", default="unresolved", help="corpus publication id (part of every capture key)")
+        p.add_argument("--vector-index", default="unresolved")
+        p.add_argument("--embedding-version", default="unresolved")
+        p.add_argument("--max-card-tokens", type=_positive_int, default=MAX_CARD_TOKENS,
+                       help="the largest listwise card the worst case assumes (the code sends whole passages)")
+        p.add_argument("--cap", metavar="USD", help="the spend cap in dollars")
+
     p = sub.add_parser("plan", help="a dry-run plan and budget forecast for a suite (calls nothing)")
-    p.add_argument("--suite", default="smoke-10", choices=suite_names())
-    p.add_argument("--scenario", default="fresh-visitor")
-    p.add_argument("--arms", nargs="+", metavar="CODE",
-                   help="architecture arms by code, 000 to 111 (HyDE, dedicated rerank, listwise); default all eight")
-    p.add_argument("--pipelines", nargs="+", metavar="NAME", help="registry pipelines as arms (e.g. production)")
-    p.add_argument("--repetitions", type=int, default=1)
-    p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--corpus", default="unresolved", help="corpus publication id (part of every capture key)")
-    p.add_argument("--vector-index", default="unresolved")
-    p.add_argument("--embedding-version", default="unresolved")
-    p.add_argument("--max-card-tokens", type=int, default=MAX_CARD_TOKENS,
-                   help="the largest listwise card the worst case assumes (the code sends whole passages)")
+    plan_options(p)
+    p.add_argument("--approval", action="store_true",
+                   help="also the pre-run approval: the manifest a paid run would record and its cap check")
     p.add_argument("--use-cache", action="store_true", help="count captures already in $THEOEVAL_HOME/cache")
     p.add_argument("--items", action="store_true", help="also list every plan item")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=bind(cmd_plan))
 
-    r = sub.add_parser("run", help="run a fixture offline (a live run is refused until #690 and a budget)")
+    r = sub.add_parser("run", help="run a fixture offline, or a suite live with --paid, a cap and an approver")
     r.add_argument("--fixture", help="a committed fixture, e.g. prayer (the same as `sample`)")
     r.add_argument("--fastlane", action="store_true",
                    help="the eight Fastlane arms and production's control through the real runner on fakes")
-    r.add_argument("--run-id")
-    r.add_argument("--suite", default="smoke-10")
-    r.add_argument("--scenario", default="fresh-visitor")
+    r.add_argument("--run-id", help="names the run; an existing paid run's id resumes it")
+    plan_options(r)
+    r.add_argument("--paid", action="store_true", help="call the real providers, billed to production (Carter approves)")
+    r.add_argument("--authorized-by", metavar="NAME", help="who approved this paid run and its cap")
+    r.add_argument("--json", action="store_true")
     r.set_defaults(fn=bind(cmd_run))
 
     j = sub.add_parser("judge", add_help=False,
