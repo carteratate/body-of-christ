@@ -214,21 +214,39 @@ _METER: contextvars.ContextVar[_Meter | None] = contextvars.ContextVar("theoeval
 _SINGLE_REQUEST = frozenset({"embed", "cohere", "listwise"})  # one logical request per call
 
 
+def _http_client_classes() -> list[type]:
+    """Every async HTTP client class a paid SDK may send through. OpenAI and Anthropic send
+    through ``httpx2`` (their own fork); Cohere through ``httpx``. A test builds each SDK's
+    client and checks its class is here, so an SDK upgrade cannot slip past the meter."""
+    import importlib
+
+    classes = []
+    for name in ("httpx", "httpx2"):
+        try:
+            classes.append(importlib.import_module(name).AsyncClient)
+        except ImportError:
+            continue
+    return classes
+
+
 @contextlib.contextmanager
 def _metered_transport():
-    """Count every request httpx sends while a paid call's meter is set (all three SDKs
-    send through ``httpx.AsyncClient.send``)."""
-    import httpx
+    """Count every request sent while a paid call's meter is set, on every client class
+    ``_http_client_classes`` names (``send`` is where ``request`` and ``stream`` end)."""
 
-    orig = httpx.AsyncClient.send
+    def metered(orig):
+        async def send(self, request, *a, **kw):
+            meter = _METER.get()
+            if meter is not None:
+                meter.before_send(request)
+            return await orig(self, request, *a, **kw)
 
-    async def send(self, request, *a, **kw):
-        meter = _METER.get()
-        if meter is not None:
-            meter.before_send(request)
-        return await orig(self, request, *a, **kw)
+        send.theoeval_metered = True  # type: ignore[attr-defined]
+        return send
 
-    with mock.patch.object(httpx.AsyncClient, "send", send):
+    with contextlib.ExitStack() as stack:
+        for cls in _http_client_classes():
+            stack.enter_context(mock.patch.object(cls, "send", metered(cls.send)))
         yield
 
 

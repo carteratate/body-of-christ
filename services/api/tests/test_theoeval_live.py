@@ -593,36 +593,59 @@ def _call(session, stage, reservation, send):
     return asyncio.run(go())
 
 
-def test_an_sdk_retry_settles_the_call_at_its_whole_reservation():
-    """OpenAI retries a 500 inside the call; only the final response reports usage, so the
-    call is charged its whole reservation, not the usage it reports."""
-    import httpx
+def test_every_paid_sdk_client_sends_through_the_meter():
+    """Each provider's client, built as production builds it, sends through a class the
+    meter patches: an SDK that moves to another HTTP library fails here, not on a bill."""
+    import anthropic
+    import cohere
     import openai
 
-    replies = iter([httpx.Response(500, json={"error": {"message": "x"}}),
-                    httpx.Response(200, json={"object": "list", "model": "m", "data": [
-                        {"object": "embedding", "index": 0, "embedding": [0.1]}],
-                        "usage": {"prompt_tokens": 1, "total_tokens": 1}})])
-    sent = []
+    clients = [openai.AsyncOpenAI(api_key="test")._client, anthropic.AsyncAnthropic(api_key="test")._client,
+               cohere.AsyncClientV2(api_key="test")._client_wrapper.httpx_client.httpx_client]
+    with live._metered_transport():
+        for c in clients:
+            assert getattr(type(c).send, "theoeval_metered", False), type(c).__mro__
 
-    def handler(request):
-        sent.append(request)
-        return next(replies)
 
-    client = openai.AsyncOpenAI(api_key="test", base_url="http://fake.invalid/v1", max_retries=2,
-                                http_client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+def test_an_sdk_retry_settles_the_call_at_its_whole_reservation():
+    """OpenAI retries a 500 inside the call, on its own default HTTP client; only the final
+    response reports usage, so the meter alone makes the call charge its whole reservation."""
+    import httpx2
+    import openai
 
-    async def send(tracker):
-        r = await client.embeddings.create(input="x", model="text-embedding-3-small")
-        tracker.record("embed", "text-embedding-3-small", r.usage.prompt_tokens, 0)
-        return r
+    def reply(status):
+        if status != 200:
+            return httpx2.Response(status, json={"error": {"message": "x"}})
+        return httpx2.Response(200, json={"object": "list", "model": "m", "data": [
+            {"object": "embedding", "index": 0, "embedding": [0.1]}],
+            "usage": {"prompt_tokens": 1, "total_tokens": 1}})
 
-    session = _session("1")
-    _call(session, "embed", "0.01", send)
+    def run_with(statuses):
+        replies, sent = iter(statuses), []
+
+        def handler(request):
+            sent.append(request)
+            return reply(next(replies))
+
+        client = openai.AsyncOpenAI(api_key="test", base_url="http://fake.invalid/v1", max_retries=2)
+        client._client = type(client._client)(transport=httpx2.MockTransport(handler))
+
+        async def send(tracker):
+            r = await client.embeddings.create(input="x", model="text-embedding-3-large")
+            tracker.record("embed", "text-embedding-3-large", r.usage.prompt_tokens, 0)
+            return r
+
+        session = _session("1")
+        _call(session, "embed", "0.01", send)
+        return session, sent
+
+    clean, sent = run_with([200])  # the control: priced usage, no retry, settled at its usage
+    assert len(sent) == 1 and clean.spans[0].usage_known and clean.spans[0].cost_usd < Decimal("0.01")
+    retried, sent = run_with([500, 200])
     assert len(sent) == 2
-    (span,) = session.spans
+    (span,) = retried.spans
     assert span.cost_usd == Decimal("0.01") and not span.usage_known
-    assert session.policy.spent == Decimal("0.01") and session.policy.reserved == 0
+    assert retried.policy.spent == Decimal("0.01") and retried.policy.reserved == 0
 
 
 def test_requests_beyond_those_priced_are_reserved_first_or_never_sent():
