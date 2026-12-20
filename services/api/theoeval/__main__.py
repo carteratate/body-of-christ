@@ -72,43 +72,85 @@ def _wait(url: str, seconds: float) -> bool:
     return False
 
 
+def _port_free(host: str, port: int) -> bool:
+    import socket
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        try:
+            s.bind((host, port))
+        except OSError:
+            return False
+    return True
+
+
+def _stop(procs: list[subprocess.Popen]) -> None:
+    """Stop each child's whole process group (npm -> sh -> node -> next-server), politely
+    first. Each child runs in its own session, so a signal reaches every process under it."""
+    for sig, wait in ((signal.SIGINT, 8), (signal.SIGTERM, 5), (signal.SIGKILL, 2)):
+        live = [p for p in procs if p.poll() is None]
+        for p in live:
+            try:
+                os.killpg(p.pid, sig)
+            except ProcessLookupError:
+                pass
+        deadline = time.monotonic() + wait
+        for p in live:
+            try:
+                p.wait(timeout=max(0.1, deadline - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                pass
+    for p in procs:  # a grandchild can outlive its parent: clear the group regardless
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+
+
 def cmd_dashboard(args) -> int:
     npm = shutil.which("npm")
     if npm is None:
         print("npm is not installed; the dashboard needs Node 20 or later", file=sys.stderr)
         return 1
+    for host, port in ((LOCAL, args.api_port), (args.host, args.port)):
+        if not _port_free(host, port):
+            print(f"port {port} is in use; pick another with --port / --api-port", file=sys.stderr)
+            return 1
     if not (DASHBOARD / "node_modules").exists():
-        print("installing the dashboard's packages (first run only)...")
+        print("installing the dashboard's packages (first run only)...", flush=True)
         subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=DASHBOARD, check=True)
-    api = f"http://127.0.0.1:{args.api_port}"
+    api = f"http://{LOCAL}:{args.api_port}"
+    env = {**os.environ, "EVAL_API_URL": api, "NEXT_TELEMETRY_DISABLED": "1"}
+    if args.prod:
+        subprocess.run([npm, "run", "build"], cwd=DASHBOARD, check=True, env=env)
+
+    # Ctrl-C or a TERM from a supervisor stops both servers. Installing the handlers also
+    # undoes an inherited "ignore SIGINT" (a shell's background job).
+    def interrupted(signum, _frame):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGINT, interrupted)
+    signal.signal(signal.SIGTERM, interrupted)
+
     cmd = [sys.executable, "-m", "theoeval", *(["--home", args.home] if args.home else []),
-           "serve", "--host", "127.0.0.1", "--port", str(args.api_port)]
-    procs = [subprocess.Popen(cmd, cwd=Path(__file__).resolve().parents[1])]
+           "serve", "--host", LOCAL, "--port", str(args.api_port)]
+    procs: list[subprocess.Popen] = []
     try:
-        if not _wait(f"{api}/api/runs", 20):
+        procs.append(subprocess.Popen(cmd, cwd=Path(__file__).resolve().parents[1], start_new_session=True))
+        if not _wait(f"{api}/api/runs", 20) or procs[0].poll() is not None:
             print("the read API did not start", file=sys.stderr)
             return 1
         script = "start" if args.prod else "dev"
-        if args.prod:
-            subprocess.run([npm, "run", "build"], cwd=DASHBOARD, check=True, env={**os.environ, "EVAL_API_URL": api})
-        procs.append(subprocess.Popen([npm, "run", script, "--", "-H", args.host, "-p", str(args.port)], cwd=DASHBOARD,
-                                      env={**os.environ, "EVAL_API_URL": api}))
+        procs.append(subprocess.Popen([npm, "run", script, "--", "-H", args.host, "-p", str(args.port)],
+                                      cwd=DASHBOARD, env=env, start_new_session=True))
         shown = "localhost" if args.host == LOCAL else args.host
         print(f"dashboard: http://{shown}:{args.port}  (read-only; Ctrl-C stops it)", flush=True)
         while all(p.poll() is None for p in procs):
             time.sleep(0.5)
-        return 0
+        print("a server stopped; shutting down", file=sys.stderr)
+        return 1
     except KeyboardInterrupt:
         return 0
     finally:
-        for p in procs:
-            if p.poll() is None:
-                p.send_signal(signal.SIGINT)
-        for p in procs:
-            try:
-                p.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                p.kill()
+        _stop(procs)
 
 
 def main(argv: list[str] | None = None) -> int:
