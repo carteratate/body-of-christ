@@ -256,3 +256,88 @@ def test_a_gain_inside_the_tie_margin_is_a_tie_not_a_win():
     base = {f"q{i}": 50.0 for i in range(20)}
     cand = {f"q{i}": 50.0 + 0.1 + (i % 3) * 0.09 for i in range(20)}
     assert paired_bootstrap(base, cand, iterations=1000).verdict == "tie"
+
+
+# --- Gap audit (G2, G3): incomplete pools and empty displays -----------------------------
+
+
+def _records(rd):
+    from theoeval.records import Attempt, Case, Judgment, Passage, StageEvent
+
+    return (rd.manifest(), list(rd.iter(Attempt)), list(rd.iter(StageEvent)),
+            list(rd.iter(Judgment)), {p.passage_id: p for p in rd.iter(Passage)},
+            {c.case_id: c for c in rd.iter(Case)})
+
+
+def test_an_empty_successful_display_scores_zero_not_excluded(synthetic):
+    from theoeval.artifacts import latest_attempts
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import score_attempts
+
+    _, attempts, events, judgments, passages, _ = _records(synthetic)
+    profile = PROFILES["position-v1"]
+    before = {s.attempt.attempt_id: s for s in score_attempts(attempts, events, judgments, profile, passages)}
+    target = next(a for a in latest_attempts(attempts)
+                  if before[a.attempt_id].components is not None and before[a.attempt_id].components.R)
+    emptied = [e for e in events if not (e.attempt_id == target.attempt_id and e.stage == "display")]
+    after = {s.attempt.attempt_id: s for s in score_attempts(attempts, emptied, judgments, profile, passages)}
+    s = after[target.attempt_id]
+    assert s.excluded is None and s.components is not None
+    assert (s.components.R, s.components.C, s.components.H) == (0, 0, 0) and s.q(profile) == 0
+
+
+def test_a_partly_judged_pool_is_flagged_and_not_ranked(synthetic):
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import POOL_JUDGED, score_run
+
+    manifest, attempts, events, judgments, passages, cases = _records(synthetic)
+    profile = PROFILES["position-v1"]
+    full = {s.score_id: s for s in score_run(manifest, attempts, events, judgments, profile, passages, cases)}
+    assert all(s.components.get(POOL_JUDGED) == 1 for s in full.values() if s.components)
+    # Drop the judgments of one unshown pool passage of the first case: that case's pool is
+    # now partly judged, and so is every arm's aggregate over the paired cases.
+    case = sorted(cases)[0]
+    shown = {e.passage_id for e in events if e.stage == "display"}
+    pid = next(e.passage_id for e in events
+               if e.eligible and e.passage_id not in shown and e.decision != "attached"
+               and any(a.attempt_id == e.attempt_id and a.case_id == case for a in attempts))
+    kept = [j for j in judgments if not (j.case_id == case and j.passage_id == pid)]
+    partial = score_run(manifest, attempts, events, kept, profile, passages, cases)
+    per_case = [s for s in partial if s.case_id == case and s.components]
+    assert per_case and all(s.components[POOL_JUDGED] < 1 for s in per_case)
+    aggs = [s for s in partial if s.case_id is None and s.components]
+    assert aggs and all(s.components[POOL_JUDGED] < 1 for s in aggs)
+
+
+def test_the_overview_does_not_rank_an_arm_with_a_partly_judged_pool():
+    rows = [{"arm_id": a, "Q": {"value": q}, "latency_median": {"value": 100}, "cost_per_attempt": {"value": 0.01},
+             "pool_judged": j} for a, q, j in (("a", 60.0, 1.0), ("b", 70.0, 0.9))]
+    frontier, dominated = Views._pareto(rows)
+    assert frontier == {"a"} and not dominated
+
+
+def test_quality_marks_a_partly_judged_verdict_provisional(home, synthetic):
+    from theoeval.artifacts import RunDir
+    from theoeval.records import Judgment
+
+    # A copy of the synthetic run with one unshown pool passage's judgments removed.
+    rd = run_synthetic(home=home, run_id="views-partial", n_cases=10, seed=0)
+    judgments = list(rd.iter(Judgment))
+    from theoeval.records import StageEvent
+
+    events = list(rd.iter(StageEvent))
+    shown = {e.passage_id for e in events if e.stage == "display"}
+    target = next(j for j in judgments if j.task == "passage" and j.passage_id and j.passage_id not in shown)
+    path = rd.path / "judgments.jsonl"
+    lines = [ln for ln in path.read_text("utf-8").splitlines()
+             if not (f'"{target.passage_id}"' in ln and f'"{target.case_id}"' in ln and '"passage"' in ln)]
+    path.write_text("\n".join(lines) + "\n", "utf-8")
+    from theoeval.export import export_run
+
+    export_run(RunDir.open("views-partial", home))
+    v = Views(RunReader(rd.path), baseline="a111")
+    q = v.quality()
+    other = next(a for a in q["arms_data"] if a["arm_id"] != "a111")
+    assert other["vs_baseline"]["verdict"].startswith("provisional (")
+    assert any(x.startswith("incomplete pool") for x in other["Q"]["exclusions"])
+    assert not any(a["frontier"] for a in v.overview()["arms_data"])
