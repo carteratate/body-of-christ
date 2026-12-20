@@ -464,6 +464,24 @@ def test_one_damaged_run_does_not_hide_the_others(home, run):
     (bad / "export.json").write_text("{not json")
     runs = {r["run_id"]: r for r in RunStore(home).runs()}
     assert "error" in runs["slice-damaged"] and "indicators" in runs["slice-test"]
+    # Only the kind of failure is reported, never the exception's text.
+    assert runs["slice-damaged"]["error"] == "cannot be read (JSONDecodeError)"
+
+
+def test_a_run_id_cannot_lead_out_of_the_home(home, run, tmp_path):
+    """CodeQL py/path-injection on #698: the pattern refuses separators and a leading
+    dot, and a run that is a symlink out of the home is refused too."""
+    from theoeval.readapi import NotFound
+
+    outside = tmp_path / "elsewhere"
+    (outside / "tables").mkdir(parents=True)
+    (outside / "tables" / "export.json").write_text("{}")
+    (home / "runs" / "slice-link").symlink_to(outside, target_is_directory=True)
+    store = RunStore(home)
+    for bad in ("../elsewhere", "..", ".hidden", "a/b", "slice-link"):
+        with pytest.raises(NotFound):
+            store.reader(bad)
+    store.reader("slice-test").close()
 
 
 def test_the_dashboard_command_stops_every_process_it_started(tmp_path):

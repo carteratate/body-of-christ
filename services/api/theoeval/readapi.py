@@ -16,6 +16,8 @@ and every answer says ``"exploratory": true``.
 from __future__ import annotations
 
 import json
+import logging
+import os
 import re
 from collections import defaultdict
 from dataclasses import asdict
@@ -34,6 +36,7 @@ from theoeval.records import Attempt, Judgment, Manifest, Passage, StageEvent
 from theoeval.scoring import ORIGINAL, PROFILES, Profile
 from theoeval.scoring_run import case_pools, displayed, passage_grades, score_attempts, score_run, set_grades
 
+logger = logging.getLogger(__name__)
 _RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
 CUTS = ("dropped", "merged", "not_selected")
 
@@ -439,6 +442,13 @@ def _p95(values: list[float]) -> float | None:
     return sorted(values)[i]
 
 
+def _damaged(e: Exception) -> str:
+    """What the run list says about a run it cannot read: the kind of failure only, so
+    no exception text (paths, internals) reaches the response; the server logs it."""
+    logger.warning("theoeval: cannot read run", exc_info=e)
+    return f"cannot be read ({type(e).__name__})"
+
+
 class RunStore:
     """Every exported run under one home."""
 
@@ -448,7 +458,13 @@ class RunStore:
     def _path(self, run_id: str) -> Path:
         if not _RUN_ID.match(run_id):
             raise NotFound(f"bad run id {run_id!r}")
-        path = self.root / run_id
+        # The pattern already refuses separators and a leading dot; resolving and
+        # checking the parent also keeps a symlinked run from leading out of the home.
+        root = os.path.realpath(self.root)
+        resolved = os.path.realpath(os.path.join(root, run_id))
+        if not resolved.startswith(root + os.sep) or os.path.dirname(resolved) != root:
+            raise NotFound(f"bad run id {run_id!r}")
+        path = Path(resolved)
         if not (path / "tables" / "export.json").exists():
             raise NotFound(f"no exported run {run_id}")
         return path
@@ -463,12 +479,12 @@ class RunStore:
             try:
                 r = RunReader(d)
             except Exception as e:  # one damaged run must not hide the others
-                out.append({"run_id": d.name, "created_at": "", "error": f"{type(e).__name__}: {e}"})
+                out.append({"run_id": d.name, "created_at": "", "error": _damaged(e)})
                 continue
             try:
                 out.append({**r.run_summary(), "indicators": r.indicators(), "arms": [a.arm_id for a in r.manifest.arms]})
             except Exception as e:
-                out.append({"run_id": d.name, "created_at": "", "error": f"{type(e).__name__}: {e}"})
+                out.append({"run_id": d.name, "created_at": "", "error": _damaged(e)})
             finally:
                 r.close()
         return sorted(out, key=lambda r: r["created_at"], reverse=True)

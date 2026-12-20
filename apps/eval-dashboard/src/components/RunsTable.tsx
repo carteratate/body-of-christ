@@ -20,7 +20,7 @@ export function RunsTable({ runs }: { runs: RunListing[] }) {
             <tr key={r.run_id} data-testid="damaged-run">
               <td>{r.run_id}</td>
               <td colSpan={5} className="explore-label">
-                Cannot be read: {r.error}
+                {r.error}
               </td>
             </tr>
           ) : (
