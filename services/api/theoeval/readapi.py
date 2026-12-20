@@ -726,8 +726,24 @@ def make_app(home: Path | None = None) -> FastAPI:
             raise HTTPException(404, "no such view")
         q = dict(request.query_params)
 
+        cohort = [a for a in (q.get("arms") or "").split(",") if a] or None
+        caps = {}
+        for k in ("cost_cap", "latency_cap"):
+            if q.get(k) not in (None, ""):
+                try:
+                    caps[k] = float(q[k])
+                except ValueError:
+                    raise HTTPException(422, f"{k} must be a number") from None
+                if not math.isfinite(caps[k]) or caps[k] < 0:
+                    raise HTTPException(422, f"{k} must be a finite number, 0 or more")
+        if q.get("blocked") not in (None, "", "exclude"):
+            raise HTTPException(422, "blocked takes only the value exclude")
+        exclude_blocked = q.get("blocked") == "exclude"
+
         def go(r: RunReader):
-            v = Views(r, profile_from(q), baseline=q.get("baseline") or None)
+            v = Views(r, profile_from(q), baseline=q.get("baseline") or None, cohort=cohort)
+            if name == "overview":
+                return v.overview(exclude_blocked=exclude_blocked, **caps)
             if name == "trace":
                 return v.trace(q.get("arm") or v.arm_ids[-1])
             if name == "latency":

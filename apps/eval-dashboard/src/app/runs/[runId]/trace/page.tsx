@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cohortArms } from "@/lib/format";
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
@@ -46,7 +47,7 @@ export default async function TracePage({ params, searchParams }: Props) {
     <ViewShell head={v} active="Trace" query={query}>
       <nav className="controls" aria-label="Arm">
         <span className="small">Arm:</span>
-        {v.arms.map((a) => (
+        {cohortArms(v).map((a) => (
           <Link
             key={a.arm_id}
             href={`/runs/${run}/trace?${armQuery(a.arm_id)}`}

@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -137,45 +136,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     # judge: the only command that uses the subscription.
-    import tempfile
-
-    from theoeval.judge.backend import ClaudeSubscriptionBackend, Invocation, SubprocessPort
-    from theoeval.judge.preflight import preflight, write_report as write_preflight
-    from theoeval.judge.queue import JudgeQueue, Limits
-    from theoeval.records import Passage
-
-    from theoeval.judge.queue import JobBook
+    from theoeval.judge.queue import Limits
+    from theoeval.judge.session import judge_session
 
     run = RunDir.open(a.run)
     load_plan(run)
-    planned = {(job.model, job.effort) for job in JobBook.load(run).jobs.values()}
-    if len(planned) != 1:
-        print(f"refused: the run's jobs name {len(planned)} model and effort pairs; judge one at a time", file=sys.stderr)
-        return 3
-    model, effort = planned.pop()
-    inv = Invocation(model=model, effort=effort)
-    workdir = Path(tempfile.mkdtemp(prefix="theoeval-judge-", dir="/tmp"))
-    port = SubprocessPort()
-    report = preflight(port, workdir, invocation=inv, parent_env=dict(os.environ),
-                       extra_usage_off_confirmed=a.extra_usage_off_confirmed)
-    for c in report.checks:
-        print(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
-    write_preflight(report, run.path / "judge_preflight.json")
-    if not report.ok:
-        print("refused: jobs stay pending")
-        return 3
-    q = JudgeQueue(
-        run=run, backend=ClaudeSubscriptionBackend(port, workdir, inv), cases=_cases(),
-        passages={p.passage_id: p for p in run.iter(Passage)}, texts=JsonlTextStore(run.path / TEXTS),
-        preflight=report, limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens),
-        should_pause=lambda: (run.path / "PAUSE").exists(),
-    )
-    res = q.run_queue()
-    print(f"stopped: {res.stopped}; dispatched {res.dispatched}; tokens {res.tokens_used}; run total "
-          f"{res.run_tokens_used}; states {res.counts}; remaining {len(res.remaining)}")
-    if res.detail:
-        print(f"detail: {res.detail}")
-    return 0 if res.stopped == "done" else 3
+    return judge_session(run, cases=_cases(), texts=JsonlTextStore(run.path / TEXTS),
+                         extra_usage_off_confirmed=a.extra_usage_off_confirmed,
+                         limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens))
 
 
 if __name__ == "__main__":

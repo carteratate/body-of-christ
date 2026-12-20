@@ -1,0 +1,785 @@
+{
+ "arms": [
+  {
+   "arm_id": "a000",
+   "code": "000",
+   "label": "keyword + vector only"
+  },
+  {
+   "arm_id": "a100",
+   "code": "100",
+   "label": "HyDE"
+  },
+  {
+   "arm_id": "a010",
+   "code": "010",
+   "label": "Cohere"
+  }
+ ],
+ "baseline": "a111",
+ "cohort": [
+  "a000",
+  "a100",
+  "a010"
+ ],
+ "cohort_limited": false,
+ "exploratory": false,
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Fixture run: retrieval lists, scores and",
+   "Synthetic judgments: no model produced t",
+   "Every provider call was a fake; no money"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "missing": [
+  "browser render"
+ ],
+ "missing_reason": "In-process and fixture runs have no brow",
+ "paired_cases": [
+  "synthetic-00",
+  "synthetic-02"
+ ],
+ "per_arm": {
+  "a000": {
+   "attempts": [
+    {
+     "attempt_id": "contract-syn:synthetic-00:a000:0",
+     "case_id": "synthetic-00",
+     "completion": "completed",
+     "ms": 387.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-01:a000:0",
+     "case_id": "synthetic-01",
+     "completion": "completed",
+     "ms": 306.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-02:a000:0",
+     "case_id": "synthetic-02",
+     "completion": "completed",
+     "ms": 292.0
+    }
+   ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 261.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 331.0,
+    "version": "timing-v1"
+   },
+   "max": 413.0,
+   "median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts",
+    "unit": "ms",
+    "value": 356.0,
+    "version": "timing-v1"
+   },
+   "min": 292.0,
+   "p95": 413.0,
+   "values": [
+    292.0,
+    306.0,
+    356.0
+   ]
+  },
+  "a001": {
+   "attempts": [
+    {
+     "attempt_id": "contract-syn:synthetic-00:a001:0",
+     "case_id": "synthetic-00",
+     "completion": "completed",
+     "ms": 2758.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-01:a001:0",
+     "case_id": "synthetic-01",
+     "completion": "completed",
+     "ms": 3814.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-02:a001:0",
+     "case_id": "synthetic-02",
+     "completion": "completed",
+     "ms": 2985.0
+    }
+   ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 239.5,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "2 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 3399.5,
+    "version": "timing-v1"
+   },
+   "max": 32985.0,
+   "median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "latency-eligible attempts",
+    "unit": "ms",
+    "value": 4129.0,
+    "version": "timing-v1"
+   },
+   "min": 2758.0,
+   "p95": 32985.0,
+   "values": [
+    2758.0,
+    2985.0,
+    3814.0
+   ]
+  },
+  "a010": {
+   "attempts": [
+    {
+     "attempt_id": "contract-syn:synthetic-00:a010:0",
+     "case_id": "synthetic-00",
+     "completion": "completed",
+     "ms": 780.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-01:a010:0",
+     "case_id": "synthetic-01",
+     "completion": "completed",
+     "ms": 660.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-02:a010:0",
+     "case_id": "synthetic-02",
+     "completion": "completed",
+     "ms": 823.0
+    }
+   ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 231.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 740.5,
+    "version": "timing-v1"
+   },
+   "max": 823.0,
+   "median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts",
+    "unit": "ms",
+    "value": 711.0,
+    "version": "timing-v1"
+   },
+   "min": 660.0,
+   "p95": 823.0,
+   "values": [
+    660.0,
+    701.0,
+    711.0
+   ]
+  },
+  "a011": {
+   "attempts": [
+    {
+     "attempt_id": "contract-syn:synthetic-00:a011:0",
+     "case_id": "synthetic-00",
+     "completion": "completed",
+     "ms": 4165.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-01:a011:0",
+     "case_id": "synthetic-01",
+     "completion": "completed",
+     "ms": 2772.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-02:a011:0",
+     "case_id": "synthetic-02",
+     "completion": "completed",
+     "ms": 2630.0
+    }
+   ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a011:0",
+     "contract-syn:synthetic-01:a011:0",
+     "contract-syn:synthetic-02:a011:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 323.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a011:0",
+     "contract-syn:synthetic-01:a011:0",
+     "contract-syn:synthetic-02:a011:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 2994.0,
+    "version": "timing-v1"
+   },
+   "max": 4165.0,
+   "median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a011:0",
+     "contract-syn:synthetic-01:a011:0",
+     "contract-syn:synthetic-02:a011:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts",
+    "unit": "ms",
+    "value": 3216.0,
+    "version": "timing-v1"
+   },
+   "min": 2630.0,
+   "p95": 4165.0,
+   "values": [
+    2630.0,
+    2772.0,
+    3216.0
+   ]
+  },
+  "a100": {
+   "attempts": [
+    {
+     "attempt_id": "contract-syn:synthetic-00:a100:0",
+     "case_id": "synthetic-00",
+     "completion": "completed",
+     "ms": 1607.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-01:a100:0",
+     "case_id": "synthetic-01",
+     "completion": "completed",
+     "ms": 1148.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-02:a100:0",
+     "case_id": "synthetic-02",
+     "completion": "completed",
+     "ms": 1724.0
+    }
+   ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 320.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 1377.5,
+    "version": "timing-v1"
+   },
+   "max": 1724.0,
+   "median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts",
+    "unit": "ms",
+    "value": 1180.0,
+    "version": "timing-v1"
+   },
+   "min": 1121.0,
+   "p95": 1724.0,
+   "values": [
+    1121.0,
+    1148.0,
+    1180.0
+   ]
+  },
+  "a101": {
+   "attempts": [
+    {
+     "attempt_id": "contract-syn:synthetic-00:a101:0",
+     "case_id": "synthetic-00",
+     "completion": "completed",
+     "ms": 3372.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-01:a101:0",
+     "case_id": "synthetic-01",
+     "completion": "completed",
+     "ms": 3439.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-02:a101:0",
+     "case_id": "synthetic-02",
+     "completion": "completed",
+     "ms": 2801.0
+    }
+   ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a101:0",
+     "contract-syn:synthetic-01:a101:0",
+     "contract-syn:synthetic-02:a101:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 313.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a101:0",
+     "contract-syn:synthetic-01:a101:0",
+     "contract-syn:synthetic-02:a101:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 3405.5,
+    "version": "timing-v1"
+   },
+   "max": 4555.0,
+   "median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a101:0",
+     "contract-syn:synthetic-01:a101:0",
+     "contract-syn:synthetic-02:a101:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts",
+    "unit": "ms",
+    "value": 3439.0,
+    "version": "timing-v1"
+   },
+   "min": 2801.0,
+   "p95": 4555.0,
+   "values": [
+    2801.0,
+    3372.0,
+    3439.0
+   ]
+  },
+  "a110": {
+   "attempts": [
+    {
+     "attempt_id": "contract-syn:synthetic-00:a110:0",
+     "case_id": "synthetic-00",
+     "completion": "completed",
+     "ms": 1639.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-01:a110:0",
+     "case_id": "synthetic-01",
+     "completion": "completed",
+     "ms": 1800.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-02:a110:0",
+     "case_id": "synthetic-02",
+     "completion": "completed",
+     "ms": 1694.0
+    }
+   ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a110:0",
+     "contract-syn:synthetic-01:a110:0",
+     "contract-syn:synthetic-02:a110:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 301.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a110:0",
+     "contract-syn:synthetic-01:a110:0",
+     "contract-syn:synthetic-02:a110:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 1666.5,
+    "version": "timing-v1"
+   },
+   "max": 1800.0,
+   "median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a110:0",
+     "contract-syn:synthetic-01:a110:0",
+     "contract-syn:synthetic-02:a110:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts",
+    "unit": "ms",
+    "value": 1639.0,
+    "version": "timing-v1"
+   },
+   "min": 1179.0,
+   "p95": 1800.0,
+   "values": [
+    1179.0,
+    1495.0,
+    1639.0
+   ]
+  },
+  "a111": {
+   "attempts": [
+    {
+     "attempt_id": "contract-syn:synthetic-00:a111:0",
+     "case_id": "synthetic-00",
+     "completion": "completed",
+     "ms": 3228.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-01:a111:0",
+     "case_id": "synthetic-01",
+     "completion": "completed",
+     "ms": 3466.0
+    },
+    {
+     "attempt_id": "contract-syn:synthetic-02:a111:0",
+     "case_id": "synthetic-02",
+     "completion": "completed",
+     "ms": 4003.0
+    }
+   ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 275.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 3347.0,
+    "version": "timing-v1"
+   },
+   "max": 5386.0,
+   "median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts",
+    "unit": "ms",
+    "value": 3466.0,
+    "version": "timing-v1"
+   },
+   "min": 3041.0,
+   "p95": 5386.0,
+   "values": [
+    3041.0,
+    3228.0,
+    3466.0
+   ]
+  }
+ },
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "synthetic",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-syn",
+  "suite": "synthetic-5-seed0"
+ },
+ "view": "latency",
+ "waterfall": {
+  "arm_id": "a111",
+  "attempt_id": "contract-syn:synthetic-00:a111:0",
+  "attempt_ms": 3228.0,
+  "case_id": "synthetic-00",
+  "critical_path": {
+   "contributing": [
+    "contract-syn:synthetic-00:a111:0:hyde",
+    "contract-syn:synthetic-00:a111:0:embed",
+    "contract-syn:synthetic-00:a111:0:retriev"
+   ],
+   "denominator": null,
+   "exclusions": [],
+   "key": "critical_path",
+   "n_contributing": 5,
+   "numerator": "hyde + embed + retrieve:hyde + cohere + ",
+   "scope": "last span end - first span start, along ",
+   "unit": "ms",
+   "value": 3228.0,
+   "version": "timing-v1"
+  },
+  "first_backend_result_ms": 411.0,
+  "spans": [
+   {
+    "critical": false,
+    "end_ms": 411.0,
+    "provider": "fake-fts",
+    "queue_ms": 0.0,
+    "retries": 0,
+    "span_id": "contract-syn:synthetic-00:a111:0:retriev",
+    "stage": "retrieve:fts",
+    "start_ms": 0.0,
+    "throttle_ms": 0.0
+   },
+   {
+    "critical": true,
+    "end_ms": 823.0,
+    "provider": "fake-hyde",
+    "queue_ms": 0.0,
+    "retries": 0,
+    "span_id": "contract-syn:synthetic-00:a111:0:hyde",
+    "stage": "hyde",
+    "start_ms": 0.0,
+    "throttle_ms": 0.0
+   },
+   {
+    "critical": true,
+    "end_ms": 981.0,
+    "provider": "fake-embed",
+    "queue_ms": 0.0,
+    "retries": 0,
+    "span_id": "contract-syn:synthetic-00:a111:0:embed",
+    "stage": "embed",
+    "start_ms": 823.0,
+    "throttle_ms": 0.0
+   }
+  ],
+  "sum_of_durations_ms": 3804.0
+ }
+}

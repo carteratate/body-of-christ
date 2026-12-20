@@ -9,7 +9,9 @@
 #          src/lib/fresh-visitor-defaults.test.ts reads services/api/theoeval/suites/fresh_visitor.json)
 #   tests  the api and datapipeline jobs: anything that is not documentation
 #   image  the api-image job, which builds services/api/Dockerfile: services/api/
-#   evaldash  the eval-dashboard job: apps/eval-dashboard/ (the local theoeval dashboard)
+#   evaldash  the eval-dashboard job: apps/eval-dashboard/ (the local theoeval dashboard), and
+#          services/api/theoeval/, which shapes the JSON the dashboard's types are checked against
+#          (src/lib/contract.test.ts reads the samples theoeval.contract_samples writes)
 #
 # Documentation is docs/ and any *.md, except docs/adr/, which datapipeline tests read
 # (tests/test_papal_held.py checks ADR 0001's table). The workflow file counts for both.
@@ -37,7 +39,7 @@ while IFS= read -r path; do
     services/api/*|.github/*|scripts/ci_changes.sh) image=true ;;
   esac
   case "$path" in
-    apps/eval-dashboard/*|.github/*|scripts/ci_changes.sh) evaldash=true ;;
+    apps/eval-dashboard/*|services/api/theoeval/*|.github/*|scripts/ci_changes.sh) evaldash=true ;;
   esac
 done
 echo "web=$web"

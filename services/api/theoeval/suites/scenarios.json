@@ -1,5 +1,5 @@
 {
-  "note": "Search scenarios. A run measures one scenario, so scenarios are never mixed in one score. 'standard' scenarios apply to every case and resolve what a case leaves unset from the fresh-visitor defaults (fresh_visitor.json); per-case scenarios apply only to the cases they list. Per-case choices are first picks over the legacy cases; the new cases add their own with new_cases.jsonl.",
+  "note": "Search scenarios. A run measures one scenario, so scenarios are never mixed in one score. 'standard' scenarios apply to every case and resolve what a case leaves unset from the fresh-visitor defaults (fresh_visitor.json); per-case scenarios apply only to the cases they list. Per-case choices are first picks.",
   "scenarios": [
     {
       "id": "fresh-visitor",
@@ -84,6 +84,26 @@
           "collections": [
             "theologians"
           ]
+        },
+        "new-003": {
+          "collections": [
+            "church-fathers"
+          ]
+        },
+        "new-005": {
+          "collections": [
+            "church-fathers"
+          ]
+        },
+        "new-007": {
+          "collections": [
+            "bible"
+          ]
+        },
+        "new-008": {
+          "collections": [
+            "summa"
+          ]
         }
       }
     },
@@ -106,6 +126,16 @@
             "catechism": {
               "documents": [
                 "c6d78d5e-5f23-5f86-b0ca-97a741e186bf"
+              ]
+            }
+          }
+        },
+        "new-014": {
+          "scopes": {
+            "catechism": {
+              "documents": [
+                "9679c400-d314-5394-b916-f6fc27b50104",
+                "800373b1-d6c8-5a26-8910-8d1485b224c2"
               ]
             }
           }

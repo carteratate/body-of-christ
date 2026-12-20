@@ -1,0 +1,1577 @@
+{
+ "arm": "a111",
+ "arms": [
+  {
+   "arm_id": "a000",
+   "code": "000",
+   "label": "keyword + vector only"
+  },
+  {
+   "arm_id": "a100",
+   "code": "100",
+   "label": "HyDE"
+  },
+  {
+   "arm_id": "a010",
+   "code": "010",
+   "label": "Cohere"
+  }
+ ],
+ "attempts": 5,
+ "baseline": "a111",
+ "bypass": {
+  "cohere": {
+   "bypass_arm": "a101",
+   "cost_delta_per_attempt": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_cost_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a101 over the 2 paired q",
+    "unit": "usd",
+    "value": -0.0028597799999999993,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_delta_ms": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_path_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a101 over the 2 paired q",
+    "unit": "ms",
+    "value": 529.0,
+    "version": "timing-v1"
+   },
+   "q_delta": {
+    "contributing": [],
+    "denominator": 2,
+    "exclusions": [],
+    "key": "bypass_q_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a101 over the 2 paired q",
+    "unit": null,
+    "value": 0.0,
+    "version": "scoring-v1/original-v1"
+   }
+  },
+  "hyde": {
+   "bypass_arm": "a011",
+   "cost_delta_per_attempt": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_cost_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a011 over the 2 paired q",
+    "unit": "usd",
+    "value": 0.003131789999999999,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_delta_ms": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_path_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a011 over the 2 paired q",
+    "unit": "ms",
+    "value": 218.0,
+    "version": "timing-v1"
+   },
+   "q_delta": {
+    "contributing": [],
+    "denominator": 2,
+    "exclusions": [],
+    "key": "bypass_q_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a011 over the 2 paired q",
+    "unit": null,
+    "value": 10.825934427175781,
+    "version": "scoring-v1/original-v1"
+   }
+  },
+  "listwise": {
+   "bypass_arm": "a110",
+   "cost_delta_per_attempt": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_cost_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a110 over the 2 paired q",
+    "unit": "usd",
+    "value": 0.01381029,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_delta_ms": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_path_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a110 over the 2 paired q",
+    "unit": "ms",
+    "value": 1949.0,
+    "version": "timing-v1"
+   },
+   "q_delta": {
+    "contributing": [],
+    "denominator": 2,
+    "exclusions": [],
+    "key": "bypass_q_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a110 over the 2 paired q",
+    "unit": null,
+    "value": 1.5919327687818026,
+    "version": "scoring-v1/original-v1"
+   }
+  }
+ },
+ "cohort": [
+  "a000",
+  "a100",
+  "a010"
+ ],
+ "cohort_limited": false,
+ "exploratory": false,
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Fixture run: retrieval lists, scores and",
+   "Synthetic judgments: no model produced t",
+   "Every provider call was a fake; no money"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "lost_strong": [
+  {
+   "attempt_id": "contract-syn:synthetic-00:a111:0",
+   "case_id": "synthetic-00",
+   "contribution": null,
+   "group": "bible",
+   "kept": "syn-00-08",
+   "kept_grade": 1,
+   "kept_ref": "Synthetic bible §0.8",
+   "lost": "syn-00-15",
+   "lost_grade": 4,
+   "lost_ref": "Synthetic bible §0.15",
+   "stage": "collection_trim"
+  },
+  {
+   "attempt_id": "contract-syn:synthetic-03:a111:0",
+   "case_id": "synthetic-03",
+   "contribution": null,
+   "group": "summa",
+   "kept": "syn-03-06",
+   "kept_grade": 2,
+   "kept_ref": "Synthetic summa §3.6",
+   "lost": "syn-03-08",
+   "lost_grade": 4,
+   "lost_ref": "Synthetic summa §3.8",
+   "stage": "collection_trim"
+  },
+  {
+   "attempt_id": "contract-syn:synthetic-00:a111:0",
+   "case_id": "synthetic-00",
+   "contribution": null,
+   "group": "church-fathers",
+   "kept": "syn-00-03",
+   "kept_grade": 1,
+   "kept_ref": "Synthetic church-fathers §0.3",
+   "lost": "syn-00-10",
+   "lost_grade": 3,
+   "lost_ref": "Synthetic church-fathers §0.10",
+   "stage": "collection_trim"
+  },
+  {
+   "attempt_id": "contract-syn:synthetic-00:a111:0",
+   "case_id": "synthetic-00",
+   "contribution": "distinct",
+   "group": null,
+   "kept": "syn-00-05",
+   "kept_grade": 3,
+   "kept_ref": "Synthetic bible §0.5",
+   "lost": "syn-00-12",
+   "lost_grade": 3,
+   "lost_ref": "Synthetic theologians §0.12",
+   "stage": "listwise"
+  }
+ ],
+ "missing_known_strong": 0,
+ "overlap": {
+  "fts": {
+   "fts": 35,
+   "hyde": 19,
+   "query": 12
+  },
+  "hyde": {
+   "fts": 19,
+   "hyde": 45,
+   "query": 17
+  },
+  "query": {
+   "fts": 12,
+   "hyde": 17,
+   "query": 33
+  }
+ },
+ "paired_cases": [
+  "synthetic-00",
+  "synthetic-02"
+ ],
+ "paths": {
+  "fts": {
+   "returned": 35,
+   "strong": 13,
+   "unique_strong": 3
+  },
+  "hyde": {
+   "returned": 45,
+   "strong": 17,
+   "unique_strong": 3
+  },
+  "query": {
+   "returned": 33,
+   "strong": 12,
+   "unique_strong": 3
+  }
+ },
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "synthetic",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-syn",
+  "suite": "synthetic-5-seed0"
+ },
+ "stage_costs": {
+  "cohere": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": 0.002,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 359.2,
+    "version": "timing-v1"
+   }
+  },
+  "embed": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": 4.3799999999999996e-06,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 125.4,
+    "version": "timing-v1"
+   }
+  },
+  "hyde": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": 0.0022811999999999997,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 941.2,
+    "version": "timing-v1"
+   }
+  },
+  "listwise": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": 0.013229399999999999,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 2150.8,
+    "version": "timing-v1"
+   }
+  },
+  "retrieve:fts": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [
+     "no priced spans"
+    ],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": null,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 0.0,
+    "version": "timing-v1"
+   }
+  },
+  "retrieve:hyde": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [
+     "no priced spans"
+    ],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": null,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 160.6,
+    "version": "timing-v1"
+   }
+  },
+  "retrieve:query": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [
+     "no priced spans"
+    ],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": null,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 87.6,
+    "version": "timing-v1"
+   }
+  }
+ },
+ "stages": [
+  {
+   "attempts": 5,
+   "figures": {
+    "cap_cost": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.cap_cost",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "efficiency": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.efficiency",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "grade4_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.grade4_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "grade4_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.grade4_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 1.2,
+     "version": "transitions-v2"
+    },
+    "grade4_survival": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.grade4_survival",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "low_removed": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.low_removed",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "n_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.n_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "n_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.n_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 7,
+     "version": "transitions-v2"
+    },
+    "redundant_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.redundant_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "strong_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.strong_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "strong_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.strong_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 2.6,
+     "version": "transitions-v2"
+    },
+    "strong_survival": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.strong_survival",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "topk_efficiency": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.topk_efficiency",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "unjudged_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.unjudged_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "unjudged_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.unjudged_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 0,
+     "version": "transitions-v2"
+    }
+   },
+   "in_grades": null,
+   "instances": 5,
+   "out_grades": {
+    "0": 4,
+    "1": 10,
+    "2": 8,
+    "3": 7,
+    "4": 6,
+    "unjudged": 0
+   },
+   "per_collection": {},
+   "retrieval": true,
+   "stage": "retrieve:fts"
+  },
+  {
+   "attempts": 5,
+   "figures": {
+    "cap_cost": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.cap_cost",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "efficiency": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.efficiency",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "grade4_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.grade4_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "grade4_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.grade4_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 0.6,
+     "version": "transitions-v2"
+    },
+    "grade4_survival": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.grade4_survival",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "low_removed": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.low_removed",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "n_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.n_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "n_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.n_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 6.6,
+     "version": "transitions-v2"
+    },
+    "redundant_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.redundant_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "strong_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.strong_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "strong_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.strong_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 2.4,
+     "version": "transitions-v2"
+    },
+    "strong_survival": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.strong_survival",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "topk_efficiency": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.topk_efficiency",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "unjudged_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.unjudged_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "unjudged_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.unjudged_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 0,
+     "version": "transitions-v2"
+    }
+   },
+   "in_grades": null,
+   "instances": 5,
+   "out_grades": {
+    "0": 3,
+    "1": 12,
+    "2": 6,
+    "3": 9,
+    "4": 3,
+    "unjudged": 0
+   },
+   "per_collection": {},
+   "retrieval": true,
+   "stage": "retrieve:query"
+  },
+  {
+   "attempts": 5,
+   "figures": {
+    "cap_cost": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.cap_cost",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "efficiency": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.efficiency",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "grade4_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.grade4_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "grade4_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.grade4_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 1.2,
+     "version": "transitions-v2"
+    },
+    "grade4_survival": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.grade4_survival",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "low_removed": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.low_removed",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "n_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.n_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "n_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.n_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 9,
+     "version": "transitions-v2"
+    },
+    "redundant_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.redundant_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "strong_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.strong_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "strong_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.strong_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 3.4,
+     "version": "transitions-v2"
+    },
+    "strong_survival": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.strong_survival",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "topk_efficiency": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.topk_efficiency",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "unjudged_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.unjudged_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
+    },
+    "unjudged_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.unjudged_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 0,
+     "version": "transitions-v2"
+    }
+   },
+   "in_grades": null,
+   "instances": 5,
+   "out_grades": {
+    "0": 6,
+    "1": 14,
+    "2": 8,
+    "3": 11,
+    "4": 6,
+    "unjudged": 0
+   },
+   "per_collection": {},
+   "retrieval": true,
+   "stage": "retrieve:hyde"
+  },
+  {
+   "attempts": 5,
+   "figures": {
+    "cap_cost": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.cap_cost",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 0.0,
+     "version": "transitions-v2"
+    },
+    "efficiency": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.efficiency",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 1.0,
+     "version": "transitions-v2"
+    },
+    "grade4_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.grade4_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances summed, th",
+     "unit": null,
+     "value": 2,
+     "version": "transitions-v2"
+    },
+    "grade4_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.grade4_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances summed, th",
+     "unit": null,
+     "value": 2,
+     "version": "transitions-v2"
+    },
+    "grade4_survival": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 4,
+     "exclusions": [],
+     "key": "transition.grade4_survival",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 1.0,
+     "version": "transitions-v2"
+    },
+    "low_removed": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.low_removed",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 0.0,
+     "version": "transitions-v2"
+    },
+    "n_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.n_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances summed, th",
+     "unit": null,
+     "value": 13.8,
+     "version": "transitions-v2"
+    },
+    "n_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.n_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances summed, th",
+     "unit": null,
+     "value": 13.8,
+     "version": "transitions-v2"
+    },
+    "redundant_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.redundant_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances summed, th",
+     "unit": null,
+     "value": 0,
+     "version": "transitions-v2"
+    },
+    "strong_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.strong_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances summed, th",
+     "unit": null,
+     "value": 4.8,
+     "version": "transitions-v2"
+    },
+    "strong_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.strong_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances summed, th",
+     "unit": null,
+     "value": 4.8,
+     "version": "transitions-v2"
+    },
+    "strong_survival": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 4,
+     "exclusions": [],
+     "key": "transition.strong_survival",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 1.0,
+     "version": "transitions-v2"
+    },
+    "topk_efficiency": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.topk_efficiency",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": 1.0,
+     "version": "transitions-v2"
+    },
+    "unjudged_in": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.unjudged_in",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances summed, th",
+     "unit": null,
+     "value": 0,
+     "version": "transitions-v2"
+    },
+    "unjudged_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.unjudged_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances summed, th",
+     "unit": null,
+     "value": 0,
+     "version": "transitions-v2"
+    }
+   },
+   "in_grades": {
+    "0": 10,
+    "1": 21,
+    "2": 14,
+    "3": 14,
+    "4": 10,
+    "unjudged": 0
+   },
+   "instances": 5,
+   "out_grades": {
+    "0": 10,
+    "1": 21,
+    "2": 14,
+    "3": 14,
+    "4": 10,
+    "unjudged": 0
+   },
+   "per_collection": {},
+   "retrieval": false,
+   "stage": "fuse"
+  }
+ ],
+ "view": "trace"
+}
