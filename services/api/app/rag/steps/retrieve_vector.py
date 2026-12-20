@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Mapping
+from collections.abc import Coroutine
+from typing import Any, Mapping
 
 from app.config import settings
 from app.rag.pipelines import trace as stage_trace
@@ -81,7 +82,7 @@ async def _search_vector(
             )
             continue
         if scores is not None and getattr(r, "score", None) is not None:
-            scores[str(r.id)] = float(r.score)
+            scores[str(r.id)] = r.score  # as Qdrant gave it: nothing here may raise
         results.append({
             "id": str(r.id),
             "content": payload["content"],
@@ -135,10 +136,10 @@ async def run(
     # Each list's similarities by (collection, label), kept only while tracing.
     similarity: dict[tuple[str, str], dict[str, float]] = {}
 
-    def _search(scope: CollectionScope, vec: list[float], label: str):
+    def _search(col: str, scope: CollectionScope, vec: list[float], label: str) -> Coroutine[Any, Any, list[dict]]:
         if trace is None:
             return _search_vector(scope, vec, n, label, params)
-        scores = similarity.setdefault((scope.collection, label), {})
+        scores = similarity.setdefault((col, label), {})
         return _search_vector(scope, vec, n, label, params, scores=scores)
 
     async def _search_collection(col: str) -> tuple[str, list[RetrievalPath]]:
@@ -148,9 +149,9 @@ async def run(
         labels = []
         for i, vec in enumerate(col_vecs):
             label = "hyde" if i == 0 else f"hyde_{i}"
-            coros.append(_search(scope, vec, label))
+            coros.append(_search(col, scope, vec, label))
             labels.append(label)
-        coros.append(_search(scope, query_vec, "query"))
+        coros.append(_search(col, scope, query_vec, "query"))
         labels.append("query")
 
         raw = await asyncio.gather(*coros, return_exceptions=True)

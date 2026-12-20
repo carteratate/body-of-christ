@@ -482,6 +482,7 @@ async def test_the_real_vector_search_reports_similarity_without_changing_its_ro
 
     payload = {"content": "c", "collection": "summa", "document_id": "d", "document_title": "t"}
     points = [SimpleNamespace(id="p1", score=0.91, payload=payload),
+              SimpleNamespace(id="bad", score=0.80, payload={"content": "c"}),  # incomplete: skipped
               SimpleNamespace(id="p2", score=0.52, payload=payload)]
 
     async def query_points(**_):
@@ -497,5 +498,5 @@ async def test_the_real_vector_search_reports_similarity_without_changing_its_ro
     plain = await retrieve_vector._search_vector(scope, [0.0], 5, "query")
     scores: dict[str, float] = {}
     traced = await retrieve_vector._search_vector(scope, [0.0], 5, "query", scores=scores)
-    assert traced == plain
-    assert scores == {"p1": 0.91, "p2": 0.52}
+    assert traced == plain and [r["id"] for r in plain] == ["p1", "p2"]
+    assert scores == {"p1": 0.91, "p2": 0.52}  # a skipped point leaves no score
