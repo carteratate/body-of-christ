@@ -24,7 +24,7 @@ from __future__ import annotations
 import contextvars
 import functools
 import logging
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, ParamSpec, Protocol
 
@@ -142,13 +142,18 @@ class StageTrace:
         self, stage: str, items: Iterable[Any], *, collection: str | None = None,
         parents: Sequence[str] | None = None, path: str | None = None,
         path_label: str | None = None, info: dict[str, Any] | None = None,
+        scores: Mapping[str, float] | None = None, score_source: str | None = None,
     ) -> TracedStage:
-        """A stage that produced a ranked list from nothing it narrowed (retrieval)."""
+        """A stage that produced a ranked list from nothing it narrowed (retrieval).
+        `scores` gives the raw score by passage id when the items carry none (a vector
+        list's similarities), with `score_source` naming it."""
         traced = self.open(stage, collection=collection, parents=parents, path=path,
                            path_label=path_label, info=info)
         for rank, item in enumerate(items, 1):
             pid, col = _identity(item)
             score, source = score_of(item)
+            if score is None and scores and pid in scores:
+                score, source = scores[pid], score_source
             traced.decisions.append(TracedDecision(
                 pid, "kept", col, output_rank=rank, score=score, score_source=source))
         return traced

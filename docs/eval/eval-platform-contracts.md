@@ -236,9 +236,15 @@ no trace, and a run with one decides exactly what a run without one decides:
 | `display` | run | the results in order |
 
 The listwise model scores every card it is given, so no stage emits `not_selected`
-today; a low score is dropped at `dedup` under the include floor. Retrieval and fusion
-events carry no `raw_score` for now (the rows hold no similarity), and a recorder hook
-that raises is noted in `StageTrace.errors` without touching the run.
+today; a low score is dropped at `dedup` under the include floor. Raw scores (G10):
+- A vector list's events carry Qdrant's similarity (`score_source` `qdrant_similarity`).
+  `_search_vector` collects it only while a trace is active; production's call and rows
+  are master's.
+- Fusion and every stage after it carry RRF's or the reranker's score.
+- Keyword-search events carry ranks only. Reading `ts_rank` would change the SQL
+  production sends.
+
+A recorder hook that raises is noted in `StageTrace.errors` without touching the run.
 
 `theoeval/ports.py` fakes the runner's ports at their lowest seams and logs every call,
 which is how a test shows that a disabled stage made none. `tests/runner_scenarios.py`
