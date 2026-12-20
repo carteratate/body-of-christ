@@ -108,23 +108,6 @@ def _incomplete(judged: float | None) -> list[str]:
 OPTIONAL_STAGE = "explain"
 
 
-def _current_prices() -> dict[str, Any]:
-    from app.rag.steps.cost_tracker import pricing_snapshot
-
-    return pricing_snapshot()
-
-
-def _reprice(span: ProviderSpan, prices: dict[str, Any]) -> float | None:
-    """A span's usage at the given prices: tokens by model, Cohere by search unit. None when
-    the span's model or usage has no current price."""
-    usage = span.usage
-    if "search_units" in usage:
-        return usage["search_units"] * prices["cohere_rerank_per_search_unit"]
-    rates = prices["token_rates_per_million"].get(span.model or "")
-    if rates is None or not ({"input_tokens", "output_tokens"} & usage.keys()):
-        return None
-    return (usage.get("input_tokens", 0) * rates["input"] + usage.get("output_tokens", 0) * rates["output"]) / 1e6
-
 class Views:
     def __init__(self, r: RunReader, profile: Profile | None = None, baseline: str | None = None):
         self.r = r
@@ -483,18 +466,19 @@ class Views:
     # -- 4. Latency ------------------------------------------------------------------
 
     def _milestones(self, a: Attempt) -> tuple[float | None, float | None]:
-        """(first backend result, first grade 3+ displayed) in ms from the attempt's first span.
-        The stream sends every card together once ranking completes, so a strong card is
-        displayed when the last ranking span ends (explanations and judging excluded); there is
-        no browser in these runs, so render time is not included."""
+        """(first backend result, first grade 3+ displayed) in ms.
+
+        First backend result: the first retrieval span's end after the attempt's first span;
+        None when the run records no retrieval spans (live runs record paid calls only).
+        First grade 3+ displayed: the attempt's own time when it displayed a grade 3+ card.
+        An in-process attempt ends when ranking returns, and the stream sends every card
+        together after ranking, so this is a lower bound: it leaves out the card lookups
+        before the first card is sent and the browser."""
         spans = [s for s in self.spans if s.attempt_id == a.attempt_id and s.stage not in (OPTIONAL_STAGE, "judge")]
-        if not spans:
-            return None, None
-        t0 = min(s.start_ns for s in spans)
         retrieved = [s.end_ns for s in spans if s.stage.startswith("retrieve:")]
-        first = (min(retrieved) - t0) / 1e6 if retrieved else None
+        first = (min(retrieved) - min(s.start_ns for s in spans)) / 1e6 if retrieved else None
         strong = any((self.grade(a.case_id, p) or 0) >= 3 for p in self.shown(a))
-        return first, (max(s.end_ns for s in spans) - t0) / 1e6 if strong else None
+        return first, _ms(a) if strong else None
 
     def latency(self, attempt_id: str | None = None) -> dict[str, Any]:
         per_arm = {}
@@ -511,13 +495,14 @@ class Views:
                             "first_backend_result": fig(
                                 median(firsts) if firsts else None, "first_backend_result", denominator=len(firsts),
                                 unit="ms", version="timing-v1",
-                                scope="latency-eligible attempts: first retrieval span's end after the first span",
+                                scope="latency-eligible attempts with retrieval spans: first retrieval span's end "
+                                      "after the first span (live runs record paid calls only, so none)",
                                 contributing=[k for k, m in timed.items() if m[0] is not None]),
                             "first_strong_displayed": fig(
                                 median(strongs) if strongs else None, "first_strong_displayed", denominator=len(strongs),
                                 unit="ms", version="timing-v1",
-                                scope="latency-eligible attempts that displayed a grade 3+ card: the end of ranking, "
-                                      "when the stream sends every card (no browser render)",
+                                scope="latency-eligible attempts that displayed a grade 3+ card: the attempt's time, "
+                                      "which ends with ranking; a lower bound (no card lookups, no browser render)",
                                 exclusions=[f"{len(timed) - len(strongs)} attempt(s) displayed no grade 3+ card"]
                                 if len(strongs) < len(timed) else [],
                                 contributing=[k for k, m in timed.items() if m[1] is not None]),
@@ -594,7 +579,6 @@ class Views:
                                          scope="usage × pinned unit prices over every attempt, failures included",
                                          contributing=c["span_ids"]),
                          "per_attempt": c["per_attempt"],
-                         "repriced": self._repriced(arm),
                          "per_success": fig(c["estimate"] / len(ok) if ok else None, "cost_per_success", unit="usd",
                                             numerator=c["estimate"], denominator=len(ok), version=c["pricing"],
                                             scope="all attempts' estimated cost / completed attempts",
@@ -618,29 +602,12 @@ class Views:
                                                  scope="optional explanations, outside every arm's cost",
                                                  contributing=[s.span_id for s in explain])},
                 "pricing_date": self.r.manifest.pricing_date,
-                "current_pricing_date": _current_prices()["effective_date"],
+                "missing": ["current repricing"],
+                "missing_reason": "Repricing needs each call's tokens or search units by model; spans record the "
+                                  "pipeline's dollar estimate per step, so only the run's pinned prices apply.",
                 "note": "Estimates multiply recorded usage by the run's pinned prices; spend counts only paid spans. "
-                        "Optional explanations are counted apart from the arms. Repriced figures multiply the same "
-                        "usage by today's pinned production prices."}
+                        "Optional explanations are counted apart from the arms (no runner records them yet)."}
 
-    def _repriced(self, arm: str) -> dict[str, Any]:
-        """The arm's recorded usage at today's pinned production prices (``cost_tracker``)."""
-        ids = {a.attempt_id for a in self.latest if a.arm_id == arm}
-        spans = [s for s in self.spans if s.attempt_id in ids and s.stage not in (OPTIONAL_STAGE, "judge")]
-        prices = _current_prices()
-        total, priced, unpriced = 0.0, [], []
-        for s in spans:
-            usd = _reprice(s, prices)
-            if usd is None:
-                unpriced.append(s.span_id)
-            else:
-                total += usd
-                priced.append(s.span_id)
-        return fig(total if spans and not unpriced else None, "cost_repriced", unit="usd",
-                   version=f"prices {prices['effective_date']}", denominator=len(spans),
-                   scope="recorded usage × today's pinned production prices, every attempt",
-                   exclusions=[f"{len(unpriced)} span(s) with no current price for their model or usage"]
-                   if unpriced else [], contributing=priced)
 
     # -- 6. Reliability --------------------------------------------------------------
 
