@@ -36,7 +36,7 @@ def test_a_passage_only_a_citation_found_is_judged_like_the_rest():
     pool = build_pool("cite-test", cands, created_at=datetime(2026, 12, 21, tzinfo=UTC))
     texts = DictTextStore({**fx.texts, cited.content_sha256: TEXT})
     jobs = plan_passage_jobs(run_id="cite-run", case=fx.case, pool=pool, texts=texts, model="m", effort=None,
-                             budget=Budget(max_batch=100), variants=("raw",))
+                             budget=Budget(), variants=("raw",))
     entry = next(e for e in pool.entries if e.passage.passage_id == "cited-1")
     assert [pv.stage for pv in entry.provenance] == [CITATION_STAGE]  # the sighting is recorded
     (job,) = [j for j in jobs if any(it.passage_id == "cited-1" for it in j.items)]
