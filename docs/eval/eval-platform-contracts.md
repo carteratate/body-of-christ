@@ -7,18 +7,23 @@ tooling: the API image copies only `app/`, so none of this is deployed.
 
 `theoeval/records.py` defines eight record types. Each has a schema version `v`, and a
 record from another version is refused on load. Each record is frozen and refuses unknown
-fields.
+fields. A record read from disk must carry `v`; only constructing one in code stamps the
+current version.
 
 | Record | What it holds |
 |---|---|
-| `Case` | A question and how it is searched. When `collections`, `quota` or `scopes` is left `None`, the run resolves the production default |
-| `Manifest` | A run's identity and everything that decides whether two runs are comparable, including its `ArmConfig`s |
+| `Case` | A question, how it is searched, and its scoring `profile` (`open`, `exact_lookup` or `gap`). When `collections`, `quota` or `scopes` is left `None`, the run resolves the production default. `focused` follows from quota 10, which requires exactly one collection |
+| `Manifest` | A run's identity and everything that decides whether two runs are comparable, including its `ArmConfig`s. A `paid` run also records its cap and who authorized it |
 | `Attempt` | One case under one arm and repetition. A retry is a new attempt with a parent |
 | `Passage` | A passage's identity and facts at one corpus version. It holds a content hash, never the text |
-| `StageEvent` | What one stage did to one passage: `kept` (with a rank), `dropped` (with a reason), `merged` (into another passage) or `not_selected` (an opaque model omission, with no invented reason) |
+| `StageEvent` | What one stage did to one passage. The decision is one of: `kept` (with a rank); `added` (put in by a later stage, such as the collection guarantee, with a reason); `dropped` (with a reason); `merged` (into another passage); `not_selected` (an opaque model omission, with no invented reason); or `attached` (context shown with a card, with its `relation`). `stage_id` and `parent_stage_ids` link stage instances, so fusion names every path it read. `path_label` tells apart the lists within one family (`hyde`, `hyde_1`) |
 | `ProviderSpan` | One provider call: monotonic times, retries, usage, and a `billing` of `fake`, `subscription` or `paid`. Only a `paid` span carries dollars |
-| `Judgment` | One judge output, with the grades its task needs. `backend: synthetic` marks a grade no model produced |
-| `Score` | A derived score. It can be recomputed from judgments and is never the source of truth |
+| `Judgment` | One judge output, with the grades its task needs. `status` keeps valid, invalid, uncertain, unjudgeable and abstained outputs apart, and only a valid one has grades. `context_variant` says whether the judge saw the raw candidate or the displayed card. A set judgment carries per-card `contributions`. A preference judgment names both sets and whether the sides were swapped. `backend: synthetic` marks a grade no model produced |
+| `Score` | A derived score. It can be recomputed from judgments and is never the source of truth. An `interval` is paired against `baseline_arm_id` |
+
+Stage names come from one list, `records.STAGES`, which `StageEvent` and `ProviderSpan`
+both check against. A span's `stage_id` names the stage instance it served, so cost and
+latency join the trace. A new stage is added to that list.
 
 `ArmConfig` covers the plan's eight architecture arms: `hyde`, `dedicated_rerank` and
 `listwise_rerank`, so `code` runs from `000` to `111`. A `pipeline` field can pin a
@@ -37,8 +42,9 @@ $THEOEVAL_HOME/runs/<run_id>/        default ~/.local/share/theoeval; refused in
     tables/                          reserved for Parquet exports queried with DuckDB (step 1)
 ```
 
-A torn final line, left by a crash mid-write, is skipped and reported. A bad line anywhere
-else raises.
+A final line with no newline was left by a crash mid-write. A read skips it and reports
+it, and the next append cuts it off before writing, so a resumed run stays readable. A bad
+line anywhere else raises.
 
 ## Spending policy
 
@@ -67,6 +73,10 @@ Each fake checks the spend policy, records a fake span, and returns only what th
 recorded. Asked anything the fixture doesn't hold, it raises `NotInFixture`. None of them
 imports a client library or opens a socket.
 
+These fakes read the fixture, keyed on the question. They don't take the runner's step
+signatures (vectors, scopes, `RetrievalPath`s), so step 2B (#690) owns the fakes shaped to
+those ports.
+
 ## The prayer fixture
 
 `theoeval/fixtures/prayer/` holds the fixture's files:
@@ -91,6 +101,10 @@ imports a client library or opens a socket.
 them, and offers `displayed(attempt)`, `losses(attempt)` (the first stage that cut each
 passage), `text(passage)` and `passage_grade(passage)`. One example: in both arms the
 per-collection trim cuts Augustine's commentary on the Sermon on the Mount, which is graded 4.
+
+The fixture's fusion is simpler than production's. It fuses global lists and sums votes;
+production fuses each collection separately, with one best vote per family. Its stages
+show the record shapes, not production's exact arithmetic.
 
 The tests are in `services/api/tests/test_theoeval_contracts.py`. They run with the
 network blocked and provider credentials removed.

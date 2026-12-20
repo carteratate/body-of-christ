@@ -17,9 +17,10 @@ by the runner. Nothing here is a judge request: 2C builds those from a whitelist
 from __future__ import annotations
 
 from datetime import datetime
+from decimal import Decimal
 from typing import Any, ClassVar, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
 
 
 class SchemaVersionError(ValueError):
@@ -27,7 +28,12 @@ class SchemaVersionError(ValueError):
 
 
 class Record(BaseModel):
-    """Base for every stored record: frozen, no unknown fields, versioned."""
+    """Base for every stored record: frozen, no unknown fields, versioned.
+
+    Constructing a record stamps the current version. Reading one from disk passes
+    ``context={"stored": True}`` (``artifacts.read_jsonl``), where a missing ``v`` is refused
+    rather than read as current.
+    """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -38,10 +44,12 @@ class Record(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def _stamp_version(cls, data: Any) -> Any:
+    def _stamp_version(cls, data: Any, info: ValidationInfo) -> Any:
         if isinstance(data, dict):
             v = data.get("v")
             if v is None:
+                if (info.context or {}).get("stored"):
+                    raise SchemaVersionError(f"stored {cls.KIND} record has no schema version")
                 return {**data, "v": cls.VERSION}
             if v != cls.VERSION:
                 raise SchemaVersionError(
@@ -52,17 +60,37 @@ class Record(BaseModel):
 
 # --- Shared vocabulary ----------------------------------------------------------------
 
-SearchMode = Literal["standard", "focused", "exact_lookup", "gap"]
+RunMode = Literal["offline", "subscription", "paid"]
+ScoringProfile = Literal["open", "exact_lookup", "gap"]
 Split = Literal["fixture", "development", "holdout"]
 AttemptSource = Literal["live", "replay", "fixture"]
 Completion = Literal["completed", "degraded", "failed", "abandoned"]
 Access = Literal["full", "excerpt"]
-Lifecycle = Literal["live", "retired", "moved", "held"]
+Lifecycle = Literal["live", "retired", "moved", "removed", "held"]
 RetrievalPathName = Literal["fts", "query", "hyde"]
-Decision = Literal["kept", "dropped", "merged", "not_selected"]
+Decision = Literal["kept", "added", "dropped", "merged", "not_selected", "attached"]
 Billing = Literal["fake", "subscription", "paid"]
 JudgeTask = Literal["passage", "set", "preference"]
 JudgeBackend = Literal["synthetic", "claude-subscription"]
+JudgmentStatus = Literal["valid", "invalid", "uncertain", "unjudgeable", "abstained"]
+ContextVariant = Literal["raw", "displayed"]
+Contribution = Literal["distinct", "corroboration", "elaboration", "repetition", "none"]
+
+
+# Stage names shared by StageEvent and ProviderSpan, in pipeline order. A span and the
+# events of the stage it served use the same name, so cost and latency join the trace.
+# Adding a name is how 2B registers a stage it traces.
+STAGES: tuple[str, ...] = (
+    "hyde", "embed", "retrieve:fts", "retrieve:query", "retrieve:hyde", "fuse", "eligibility",
+    "collection_trim", "cohere", "seat_trim", "quota_cap", "listwise", "dedup", "source_cap",
+    "collection_guarantee", "min_floor", "attach_context", "display", "judge",
+)
+
+
+def _known_stage(stage: str) -> str:
+    if stage not in STAGES:
+        raise ValueError(f"unknown stage {stage!r}; add it to records.STAGES")
+    return stage
 
 
 class Assertion(BaseModel):
@@ -78,7 +106,10 @@ class Assertion(BaseModel):
 
 
 class Case(Record):
-    """One benchmark question and how it is searched.
+    """One benchmark question, how it is searched, and how its results are scored.
+
+    ``profile`` picks the scoring (open question, exact lookup, known gap); ``focused`` is
+    the retrieval shape, which follows from quota 10 exactly as ``resolve_search_plan`` does.
 
     ``collections``, ``quota`` and ``scopes`` left as None mean "the production default a
     fresh visitor gets", resolved per run into the Manifest, never frozen here.
@@ -94,7 +125,7 @@ class Case(Record):
     intent: str
     tags: tuple[str, ...] = ()
     difficulty: Literal["easy", "medium", "hard"] | None = None
-    search_mode: SearchMode = "standard"
+    profile: ScoringProfile = "open"
     collections: tuple[str, ...] | None = None
     scopes: dict[str, dict[str, tuple[str, ...]]] = Field(default_factory=dict)
     quota: int | None = None
@@ -108,6 +139,17 @@ class Case(Record):
         if q is not None and q not in (3, 4, 5, 10):
             raise ValueError("quota must be one of 3, 4, 5, 10 (CLAUDE.md section 18)")
         return q
+
+    @model_validator(mode="after")
+    def _focused(self) -> Case:
+        if self.quota == 10 and (self.collections is None or len(self.collections) != 1):
+            raise ValueError("quota 10 is focused search: exactly one collection (CLAUDE.md section 18)")
+        return self
+
+    @property
+    def focused(self) -> bool:
+        """Retrieval shape, derived as the API derives it; separate from the scoring profile."""
+        return self.quota == 10
 
 
 # --- Arm and Manifest -----------------------------------------------------------------
@@ -152,7 +194,9 @@ class Manifest(Record):
     run_id: str
     parent_run_id: str | None = None
     created_at: datetime
-    mode: Billing | Literal["offline"]
+    mode: RunMode
+    cap_usd: Decimal | None = None
+    authorized_by: str | None = None
     git_sha: str
     dirty_digest: str | None = None
     suite: str
@@ -178,6 +222,8 @@ class Manifest(Record):
         ids = [a.arm_id for a in self.arms]
         if len(ids) != len(set(ids)):
             raise ValueError("arm ids must be unique within a manifest")
+        if (self.mode == "paid") != (self.cap_usd is not None and bool(self.authorized_by)):
+            raise ValueError("a paid run records its cap and who authorized it; no other run has a cap")
         return self
 
 
@@ -202,8 +248,8 @@ class Attempt(Record):
     degradations: tuple[str, ...] = ()
     fallback: str | None = None
     reason: str | None = None
-    spend_usd: float | None = None
-    reserved_usd: float = 0.0
+    spend_usd: Decimal | None = None
+    reserved_usd: Decimal = Decimal("0")
 
 
 # --- Passage --------------------------------------------------------------------------
@@ -219,6 +265,7 @@ class Passage(Record):
     work_id: str | None = None
     corpus_version: str
     anchor: str | None = None
+    chapter_key: str | None = None
     span: tuple[int, int] | None = None
     reference: str | None = None
     content_sha256: str
@@ -242,10 +289,20 @@ class Passage(Record):
 class StageEvent(Record):
     """What one stage did to one passage in one attempt.
 
-    A stage emits one event per passage it received (or produced, for retrieval). ``kept``
-    passages carry ``output_rank``; ``dropped`` ones a verifiable ``reason``; ``merged``
-    ones the representative they folded into (``merged_into``); ``not_selected`` is for an
-    opaque model omission, where inventing a reason would be a lie.
+    A stage emits one event per passage it received (or produced, for retrieval).
+
+    - ``kept``: carries ``output_rank``.
+    - ``added``: a passage the stage put in that was not in its input (the collection
+      guarantee, the minimum floor); carries ``output_rank`` and a ``reason``.
+    - ``dropped``: carries a verifiable ``reason``.
+    - ``merged``: names the representative it folded into (``merged_into``).
+    - ``not_selected``: an opaque model omission, where inventing a reason would be a lie.
+    - ``attached``: context shown with a card but not a result itself (an objection or its
+      reply, ``stitch.py``); names the card (``attached_to``) and the ``relation``.
+
+    ``stage_id`` names this stage instance within the attempt; ``parent_stage_ids`` the
+    instances whose output it read (fusion has several). ``path`` is the retrieval family
+    and ``path_label`` the exact list within it (``hyde``, ``hyde_1``: one per HyDE vector).
     """
 
     KIND: ClassVar[str] = "stage_event"
@@ -253,8 +310,10 @@ class StageEvent(Record):
     attempt_id: str
     stage: str
     stage_seq: int
-    parent_stage: str | None = None
+    stage_id: str
+    parent_stage_ids: tuple[str, ...] = ()
     path: RetrievalPathName | None = None
+    path_label: str | None = None
     collection: str | None = None
     passage_id: str
     input_rank: int | None = None
@@ -264,19 +323,26 @@ class StageEvent(Record):
     decision: Decision
     reason: str | None = None
     merged_into: str | None = None
+    attached_to: str | None = None
+    relation: str | None = None
     source_cap: int | None = None
     cutoff: int | None = None
 
+    _stage = field_validator("stage")(classmethod(lambda cls, v: _known_stage(v)))
+
     @model_validator(mode="after")
     def _decision_shape(self) -> StageEvent:
-        if self.decision == "kept" and self.output_rank is None:
-            raise ValueError("a kept passage needs output_rank")
-        if self.decision != "kept" and self.output_rank is not None:
-            raise ValueError("only a kept passage has output_rank")
-        if self.decision == "dropped" and not self.reason:
-            raise ValueError("a dropped passage needs a reason")
+        ranked = self.decision in ("kept", "added")
+        if ranked and self.output_rank is None:
+            raise ValueError(f"a {self.decision} passage needs output_rank")
+        if not ranked and self.output_rank is not None:
+            raise ValueError("only a kept or added passage has output_rank")
+        if self.decision in ("dropped", "added") and not self.reason:
+            raise ValueError(f"a {self.decision} passage needs a reason")
         if self.decision == "merged" and not self.merged_into:
             raise ValueError("a merged passage names merged_into")
+        if self.decision == "attached" and not (self.attached_to and self.relation):
+            raise ValueError("an attached passage names attached_to and relation")
         return self
 
 
@@ -284,7 +350,11 @@ class StageEvent(Record):
 
 
 class ProviderSpan(Record):
-    """One provider call. Times are monotonic nanoseconds; costs are incremental dollars."""
+    """One provider call. Times are monotonic nanoseconds; costs are incremental dollars.
+
+    ``stage`` uses the same names as StageEvent; ``stage_id`` joins the span to the stage
+    instance it served, so cost and latency line up with trace transitions.
+    """
 
     KIND: ClassVar[str] = "provider_span"
 
@@ -292,6 +362,7 @@ class ProviderSpan(Record):
     parent_span_id: str | None = None
     attempt_id: str | None = None
     stage: str
+    stage_id: str | None = None
     provider: str
     model: str | None = None
     billing: Billing
@@ -302,14 +373,16 @@ class ProviderSpan(Record):
     retries: int = 0
     usage: dict[str, float] = Field(default_factory=dict)
     cache_hit: bool = False
-    cost_usd: float | None = None
-    standalone_cost_usd: float | None = None
+    cost_usd: Decimal | None = None
+    standalone_cost_usd: Decimal | None = None
+
+    _stage = field_validator("stage")(classmethod(lambda cls, v: _known_stage(v)))
 
     @model_validator(mode="after")
     def _times(self) -> ProviderSpan:
         if self.end_ns < self.start_ns:
             raise ValueError("span ends before it starts")
-        if self.billing != "paid" and self.cost_usd not in (None, 0.0):
+        if self.billing != "paid" and self.cost_usd not in (None, 0):
             raise ValueError("only a paid span carries production dollars")
         return self
 
@@ -317,8 +390,27 @@ class ProviderSpan(Record):
 # --- Judgment -------------------------------------------------------------------------
 
 
+class CardContribution(BaseModel):
+    """The set judge's call on one card, relative to the cards before it."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    passage_id: str
+    label: Contribution
+    reason: str
+    insight: str | None = None
+
+
 class Judgment(Record):
-    """One judge output. ``synthetic`` marks a fixture grade no model produced."""
+    """One judge output. ``synthetic`` marks a fixture grade no model produced.
+
+    ``status`` keeps invalid, uncertain, unjudgeable (too large to judge intact; blocks
+    complete scoring) and abstained outputs apart from valid ones; only a valid judgment
+    carries grades. ``context_variant`` says whether the judge read the raw candidate or the
+    displayed card with its attached context. A preference judgment names both sets
+    (``subject_hash`` is A as shown, ``subject_hash_b`` B) and whether the sides were
+    swapped from the runner's order, so reversals can be mapped back outside the judge.
+    """
 
     KIND: ClassVar[str] = "judgment"
 
@@ -327,7 +419,10 @@ class Judgment(Record):
     case_id: str
     task: JudgeTask
     subject_hash: str
+    subject_hash_b: str | None = None
+    swapped: bool | None = None
     passage_id: str | None = None
+    context_variant: ContextVariant | None = None
     rubric_version: str
     backend: JudgeBackend
     model: str | None = None
@@ -340,21 +435,32 @@ class Judgment(Record):
     holistic: int | None = Field(default=None, ge=0, le=4)
     preference: Literal["A", "B", "tie"] | None = None
     justification: str | None = None
-    evidence: str | None = None
+    supporting_span: str | None = None
+    relevant_span_location: str | None = None
+    context_sufficient: bool | None = None
+    historical_authority_fit: str | None = None
+    voice_risk: bool | None = None
+    misleading_attribution: bool | None = None
+    contributions: tuple[CardContribution, ...] = ()
+    decisive: tuple[str, ...] = ()
     flags: tuple[str, ...] = ()
-    valid: bool = True
-    abstained: bool = False
+    status: JudgmentStatus = "valid"
 
     @model_validator(mode="after")
     def _task_shape(self) -> Judgment:
-        if not self.valid or self.abstained:
+        graded = (self.grade, self.complementarity, self.holistic, self.preference)
+        if self.status != "valid":
+            if any(g is not None for g in graded):
+                raise ValueError(f"a {self.status} judgment carries no grades")
             return self
-        if self.task == "passage" and (self.grade is None or self.passage_id is None):
-            raise ValueError("a passage judgment needs grade and passage_id")
+        if self.task == "passage" and (self.grade is None or self.passage_id is None or self.context_variant is None):
+            raise ValueError("a passage judgment needs grade, passage_id and context_variant")
         if self.task == "set" and (self.complementarity is None or self.holistic is None):
             raise ValueError("a set judgment needs complementarity and holistic grades")
-        if self.task == "preference" and self.preference is None:
-            raise ValueError("a preference judgment needs A, B or tie")
+        if self.task == "preference" and (
+            self.preference is None or self.subject_hash_b is None or self.swapped is None
+        ):
+            raise ValueError("a preference judgment needs A, B or tie, both set hashes and swapped")
         return self
 
 
@@ -362,7 +468,10 @@ class Judgment(Record):
 
 
 class Score(Record):
-    """A derived score. Recomputable from judgments; never the source of truth."""
+    """A derived score. Recomputable from judgments; never the source of truth.
+
+    ``interval`` is a paired interval against ``baseline_arm_id`` when that is set.
+    """
 
     KIND: ClassVar[str] = "score"
 
@@ -370,6 +479,7 @@ class Score(Record):
     run_id: str
     arm_id: str
     case_id: str | None = None
+    baseline_arm_id: str | None = None
     pool_version: str
     profile: str
     eligible: int
@@ -377,6 +487,12 @@ class Score(Record):
     components: dict[str, float | None] = Field(default_factory=dict)
     value: float | None = None
     interval: tuple[float, float] | None = None
+
+    @model_validator(mode="after")
+    def _paired(self) -> Score:
+        if self.interval is not None and self.baseline_arm_id is None:
+            raise ValueError("an interval is paired; name baseline_arm_id")
+        return self
     contributing: tuple[str, ...] = ()
 
 

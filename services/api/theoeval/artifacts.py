@@ -11,8 +11,9 @@
         tables/                         reserved for Parquet exports (DuckDB), step 1
 
 Append-only files get one validated record per line, flushed and fsynced, so a crash loses
-at most the line being written. The reader skips a torn final line and reports it; a torn
-line anywhere else is corruption and raises. Records are validated on write and on read,
+at most the line being written. The reader skips a final line with no newline and reports
+it as torn; the next append cuts it off before writing. A bad line anywhere else is
+corruption and raises. Records are validated on write and on read,
 so a file never holds something the schema refuses.
 """
 
@@ -103,14 +104,45 @@ def read_jsonl(path: Path, kind: type[R]) -> ReadResult:
         if not line:
             continue
         last = i == len(lines) - 1
+        if last and not complete_tail:
+            # No newline: the write never finished, even if what is there parses. The next
+            # append cuts it (_drop_torn_tail), so reading it would report a record that
+            # later disappears.
+            torn = True
+            break
         try:
-            out.append(kind.model_validate(json.loads(line)))
+            out.append(kind.model_validate(json.loads(line), context={"stored": True}))
         except (json.JSONDecodeError, ValidationError) as e:
-            if last and not complete_tail:
-                torn = True
-                break
             raise ArtifactError(f"{path}:{i + 1}: {e}") from e
     return ReadResult(out, torn)
+
+
+def _drop_torn_tail(f) -> None:
+    """Cut a file back to its last newline, removing a line a crash left half-written.
+
+    Without this the next append would glue a whole record onto the fragment, and the
+    joined line, no longer last, would make every later read fail. A complete record that
+    lost only its newline is cut too: the reader skips a torn tail, so it was never read.
+    """
+    f.seek(0, os.SEEK_END)
+    size = f.tell()
+    if size == 0:
+        return
+    pos, chunk = size, 4096
+    while pos > 0:
+        start = max(0, pos - chunk)
+        f.seek(start)
+        block = f.read(pos - start)
+        i = block.rfind(b"\n")
+        if i != -1:
+            end = start + i + 1
+            break
+        pos = start
+    else:
+        end = 0
+    if end != size:
+        f.truncate(end)
+    f.seek(0, os.SEEK_END)
 
 
 @dataclass
@@ -146,8 +178,10 @@ class RunDir:
         name = APPEND_ONLY.get(type(record))
         if name is None:
             raise ArtifactError(f"{type(record).__name__} is not an append-only record")
-        line = type(record).model_validate(record.model_dump()).model_dump_json() + "\n"
-        with open(self.path / name, "a", encoding="utf-8") as f:
+        line = (type(record).model_validate(record.model_dump()).model_dump_json() + "\n").encode("utf-8")
+        path = self.path / name
+        with open(path, "a+b") as f:
+            _drop_torn_tail(f)
             f.write(line)
             f.flush()
             os.fsync(f.fileno())

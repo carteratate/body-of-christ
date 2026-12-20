@@ -85,7 +85,7 @@ class Fixture:
 
     def passage_grade(self, passage_id: str) -> int | None:
         for j in self.judgments:
-            if j.task == "passage" and j.passage_id == passage_id and j.valid and not j.abstained:
+            if j.task == "passage" and j.passage_id == passage_id and j.status == "valid":
                 return j.grade
         return None
 

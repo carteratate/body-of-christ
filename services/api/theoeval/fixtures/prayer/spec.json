@@ -21,7 +21,7 @@
     "intent": "Understand why petitionary prayer makes sense when God already knows our needs.",
     "tags": ["prayer", "providence", "fixture"],
     "difficulty": "medium",
-    "search_mode": "standard",
+    "profile": "open",
     "collections": ["bible", "summa", "church-fathers", "theologians"],
     "split": "fixture",
     "family_id": "prayer"
@@ -59,12 +59,11 @@
     "seats_per_collection": 2
   },
   "listwise": {
-    "arm": "a111",
     "selected": ["P1", "P3", "P4", "P2", "P5", "P6"]
   },
   "timings_ms": {
-    "a111": {"fts": [0, 310], "hyde": [0, 880], "embed": [880, 1030], "vector_query": [880, 1080], "vector_hyde": [1030, 1240], "cohere": [1240, 1650], "listwise": [1650, 4150]},
-    "a110": {"fts": [0, 290], "hyde": [0, 910], "embed": [910, 1060], "vector_query": [910, 1100], "vector_hyde": [1060, 1270], "cohere": [1270, 1700]}
+    "a111": {"retrieve:fts": [0, 310], "hyde": [0, 880], "embed": [880, 1030], "retrieve:query": [880, 1080], "retrieve:hyde": [1030, 1240], "cohere": [1240, 1650], "listwise": [1650, 4150]},
+    "a110": {"retrieve:fts": [0, 290], "hyde": [0, 910], "embed": [910, 1060], "retrieve:query": [910, 1100], "retrieve:hyde": [1060, 1270], "cohere": [1270, 1700]}
   },
   "grades": {"P1": 4, "P3": 4, "P7": 4, "P6": 3, "P2": 3, "P4": 3, "P5": 3, "P8": 2, "P9": 2, "P11": 1, "P12": 1, "P10": 0},
   "set_grades": {

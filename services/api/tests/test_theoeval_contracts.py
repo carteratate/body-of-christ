@@ -115,6 +115,35 @@ def test_a_record_from_another_schema_version_is_refused(fx):
         Case.model_validate({**raw, "v": 2})
 
 
+def test_a_stored_record_without_a_version_is_refused(tmp_path, fx):
+    path = tmp_path / "attempts.jsonl"
+    raw = fx.attempts[0].model_dump(mode="json")
+    del raw["v"]
+    path.write_text(json.dumps(raw) + "\n")
+    with pytest.raises(ArtifactError, match="no schema version"):
+        read_jsonl(path, Attempt)
+
+
+def test_a_focused_case_is_quota_ten_on_one_collection(fx):
+    base = fx.case.model_dump()
+    assert not fx.case.focused
+    case = Case.model_validate({**base, "quota": 10, "collections": ["summa"], "profile": "exact_lookup"})
+    assert case.focused and case.profile == "exact_lookup"
+    with pytest.raises(ValidationError, match="exactly one collection"):
+        Case.model_validate({**base, "quota": 10})
+
+
+def test_only_a_paid_manifest_records_a_cap_and_its_authorizer(fx):
+    raw = fx.manifest.model_dump()
+    Manifest.model_validate({**raw, "mode": "paid", "cap_usd": "5", "authorized_by": "Carter, 21 Dec"})
+    with pytest.raises(ValidationError):
+        Manifest.model_validate({**raw, "mode": "paid"})
+    with pytest.raises(ValidationError):
+        Manifest.model_validate({**raw, "cap_usd": "5", "authorized_by": "x"})
+    with pytest.raises(ValidationError):
+        Manifest.model_validate({**raw, "mode": "fake"})
+
+
 def test_records_refuse_unknown_fields(fx):
     with pytest.raises(ValidationError):
         Case.model_validate({**fx.case.model_dump(), "pipeline_name": "leak"})
@@ -129,9 +158,15 @@ def test_records_refuse_unknown_fields(fx):
     ({"decision": "merged", "merged_into": "p2"}, True),
     ({"decision": "merged"}, False),
     ({"decision": "not_selected"}, True),
+    ({"decision": "added", "output_rank": 3, "reason": "collection guarantee"}, True),
+    ({"decision": "added", "output_rank": 3}, False),
+    ({"decision": "attached", "attached_to": "p2", "relation": "answered_by"}, True),
+    ({"decision": "attached", "attached_to": "p2"}, False),
+    ({"decision": "kept", "output_rank": 1, "stage": "rerank_magic"}, False),
 ])
 def test_a_stage_event_says_what_happened_in_the_shape_its_decision_needs(kw, ok):
-    make = lambda: StageEvent(attempt_id="a", stage="dedup", stage_seq=1, passage_id="p1", **kw)  # noqa: E731
+    kw = {"stage": "dedup", **kw}
+    make = lambda: StageEvent(attempt_id="a", stage_seq=1, stage_id="a:dedup", passage_id="p1", **kw)  # noqa: E731
     if ok:
         make()
     else:
@@ -141,14 +176,26 @@ def test_a_stage_event_says_what_happened_in_the_shape_its_decision_needs(kw, ok
 
 def test_a_judgment_carries_the_grades_its_task_needs():
     base = dict(judgment_id="j", request_hash="r", case_id="c", subject_hash="s", rubric_version="x", backend="synthetic")
-    Judgment(task="passage", passage_id="p", grade=3, **base)
-    Judgment(task="passage", valid=False, **base)  # an invalid output is kept, without a grade
+    Judgment(task="passage", passage_id="p", grade=3, context_variant="raw", **base)
+    for status in ("invalid", "uncertain", "unjudgeable", "abstained"):
+        Judgment(task="passage", status=status, **base)  # kept, without a grade
+        with pytest.raises(ValidationError):
+            Judgment(task="passage", status=status, grade=2, **base)
     with pytest.raises(ValidationError):
-        Judgment(task="passage", passage_id="p", **base)
+        Judgment(task="passage", passage_id="p", context_variant="raw", **base)
+    with pytest.raises(ValidationError):
+        Judgment(task="passage", passage_id="p", grade=3, **base)  # which context did it read?
     with pytest.raises(ValidationError):
         Judgment(task="set", complementarity=2, **base)
     with pytest.raises(ValidationError):
-        Judgment(task="passage", passage_id="p", grade=5, **base)
+        Judgment(task="passage", passage_id="p", grade=5, context_variant="raw", **base)
+    Judgment(task="set", complementarity=2, holistic=3, contributions=(
+        {"passage_id": "p1", "label": "distinct", "reason": "first card"},
+        {"passage_id": "p2", "label": "repetition", "reason": "same argument as p1"},
+    ), **base)
+    Judgment(task="preference", preference="B", subject_hash_b="sb", swapped=True, decisive=("p3",), **base)
+    with pytest.raises(ValidationError):
+        Judgment(task="preference", preference="B", **base)  # which sets, which way round?
 
 
 def test_only_a_paid_span_carries_dollars():
@@ -156,7 +203,7 @@ def test_only_a_paid_span_carries_dollars():
     with pytest.raises(ValidationError):
         ProviderSpan(span_id="s", stage="judge", provider="claude", billing="subscription", start_ns=0, end_ns=1, cost_usd=0.5)
     with pytest.raises(ValidationError):
-        ProviderSpan(span_id="s", stage="x", provider="x", billing="fake", start_ns=5, end_ns=1)
+        ProviderSpan(span_id="s", stage="embed", provider="x", billing="fake", start_ns=5, end_ns=1)
 
 
 # --- Spending policy ------------------------------------------------------------------
@@ -195,9 +242,14 @@ def test_a_paid_run_needs_an_authorized_cap_and_reserves_the_worst_case_first():
         p.reserve(Decimal("0.50"))
     p.settle(held, Decimal("0.20"))
     assert (p.spent, p.reserved) == (Decimal("0.20"), Decimal("0"))
-    p.reserve(Decimal("0.80"))
+    held = p.reserve(Decimal("0.80"))
     with pytest.raises(BudgetExhausted):
         p.reserve(Decimal("0.01"))
+    with pytest.raises(PolicyRefused):
+        p.settle(Decimal("0.90"), Decimal("0"))  # more than is reserved
+    with pytest.raises(BudgetExhausted, match="above its worst case"):
+        p.settle(held, Decimal("0.85"))
+    assert p.spent == Decimal("1.05")  # what was spent is still recorded
 
 
 # --- Fakes ----------------------------------------------------------------------------
@@ -260,6 +312,19 @@ def test_a_torn_last_line_is_skipped_but_corruption_elsewhere_raises(tmp_path, f
         f.write('{"v": 1, "attempt_id": "half')
     result = run.read(Attempt)
     assert result.torn_tail and len(result.records) == 1
+
+    # The crashed run resumes: the next append cuts the torn line and every record reads.
+    run.append(fx.attempts[1])
+    result = run.read(Attempt)
+    assert not result.torn_tail
+    assert [a.attempt_id for a in result.records] == [a.attempt_id for a in fx.attempts[:2]]
+
+    # A complete record that lost only its newline counts as torn on read and is cut on append.
+    with open(path, "a") as f:
+        f.write(fx.attempts[0].model_dump_json())
+    assert run.read(Attempt).torn_tail and len(run.read(Attempt).records) == 2
+    run.append(fx.attempts[0])
+    assert len(run.read(Attempt).records) == 3
 
     path.write_text('{"broken"\n' + fx.attempts[0].model_dump_json() + "\n")
     with pytest.raises(ArtifactError):

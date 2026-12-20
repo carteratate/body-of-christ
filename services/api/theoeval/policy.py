@@ -20,11 +20,9 @@ from __future__ import annotations
 import threading
 from dataclasses import dataclass, field
 from decimal import Decimal
-from typing import Literal, Protocol
+from typing import Protocol
 
-from theoeval.records import Billing
-
-RunMode = Literal["offline", "subscription", "paid"]
+from theoeval.records import Billing, RunMode
 
 _ALLOWED: dict[RunMode, frozenset[Billing]] = {
     "offline": frozenset({"fake"}),
@@ -84,10 +82,20 @@ class SpendPolicy:
             return worst_case_usd
 
     def settle(self, reserved: Decimal, actual_usd: Decimal) -> None:
-        """Release a reservation and record what the request actually cost."""
+        """Release a reservation and record what the request actually cost.
+
+        An actual cost above its reservation means the worst-case bound was wrong: the cost
+        is still recorded (it was spent), then the run is stopped.
+        """
+        if self.mode != "paid":
+            raise PolicyRefused(f"a {self.mode} run settles no dollars")
         with self._lock:
+            if reserved > self._reserved:
+                raise PolicyRefused(f"settling {reserved} but only {self._reserved} is reserved")
             self._reserved -= reserved
             self._spent += actual_usd
+        if actual_usd > reserved:
+            raise BudgetExhausted(f"a request cost {actual_usd}, above its worst case {reserved}; stop the run")
 
     @property
     def spent(self) -> Decimal:

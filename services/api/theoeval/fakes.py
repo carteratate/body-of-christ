@@ -1,5 +1,9 @@
 """Deterministic stand-ins for every provider the pipeline and the judge call.
 
+These are fixture readers for the contracts and the vertical slice: keyed on the
+question, returning the fixture's lists. They do not take the runner's step signatures
+(vectors, scopes, ``RetrievalPath``s); 2B (#690) owns fakes shaped to those ports.
+
 Each fake serves the answers a fixture recorded and nothing else: asked a question the
 fixture does not hold, it raises instead of inventing output. Each bills as ``fake``,
 checks the run's :class:`~theoeval.policy.SpendPolicy` before answering (so the offline
@@ -61,7 +65,7 @@ class FakeKeywordSearch(_Fake):
     name: str = "fake-fts"
 
     def search(self, question: str) -> list[str]:
-        self._enter("fts", question)
+        self._enter("retrieve:fts", question)
         return self._ids(self.fixture.spec["retrieval"]["paths"]["fts"])
 
 
@@ -72,7 +76,7 @@ class FakeVectorSearch(_Fake):
     def search(self, question: str, path: str) -> list[str]:
         if path not in ("query", "hyde"):
             raise ValueError(path)
-        self._enter(f"vector_{path}", question)
+        self._enter(f"retrieve:{path}", question)
         return self._ids(self.fixture.spec["retrieval"]["paths"][path])
 
 

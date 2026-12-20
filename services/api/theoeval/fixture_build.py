@@ -33,11 +33,11 @@ FIXTURES = Path(__file__).parent / "fixtures"
 RUBRIC_VERSION = "synthetic-0"
 
 _SPAN_PROVIDERS = {
-    "fts": "fake-fts",
+    "retrieve:fts": "fake-fts",
     "hyde": "fake-hyde",
     "embed": "fake-embed",
-    "vector_query": "fake-qdrant",
-    "vector_hyde": "fake-qdrant",
+    "retrieve:query": "fake-qdrant",
+    "retrieve:hyde": "fake-qdrant",
     "cohere": "fake-cohere",
     "listwise": "fake-listwise",
 }
@@ -92,26 +92,38 @@ def build(name: str) -> dict[str, list]:
         arm = ArmConfig.model_validate(arm_raw)
         att = attempt_id(run_id, arm.arm_id)
         seq = 0
+        parents: tuple[str, ...] = ()
+
+        def sid(stage: str) -> str:
+            return f"{att}:{stage}"
 
         def emit(stage: str, **kw) -> None:
             pid = kw.pop("alias")
-            events.append(StageEvent(attempt_id=att, stage=stage, stage_seq=seq, passage_id=alias[pid], **kw))
+            events.append(StageEvent(attempt_id=att, stage=stage, stage_seq=seq, stage_id=sid(stage),
+                                     parent_stage_ids=parents, passage_id=alias[pid], **kw))
+
+        def follows(previous: str) -> None:
+            nonlocal seq, parents
+            seq += 1
+            parents = (sid(previous),)
 
         # 1. Retrieval paths. HyDE's path exists only when the arm runs HyDE.
         paths = {p: ids for p, ids in spec["retrieval"]["paths"].items() if p != "hyde" or arm.hyde}
         for path, ids in paths.items():
             seq += 1
             for r, a in enumerate(ids, start=1):
-                emit(f"retrieve:{path}", alias=a, path=path, collection=collection[a], output_rank=r, decision="kept")
+                emit(f"retrieve:{path}", alias=a, path=path, path_label=path, collection=collection[a],
+                     output_rank=r, decision="kept")
 
-        # 2. Fusion.
+        # 2. Fusion reads every path.
+        parents = tuple(sid(f"retrieve:{p}") for p in paths)
         seq += 1
         fused = rrf(paths, spec["retrieval"]["rrf_k"])
         for r, (a, score) in enumerate(fused, start=1):
             emit("fuse", alias=a, collection=collection[a], input_rank=None, output_rank=r, raw_score=round(score, 6), decision="kept")
 
         # 3. Per-collection trim by fused rank.
-        seq += 1
+        follows("fuse")
         cut = spec["retrieval"]["collection_trim"]
         survivors: dict[str, list[str]] = {c: [] for c in order}
         for c in order:
@@ -125,8 +137,9 @@ def build(name: str) -> dict[str, list]:
                          reason=f"rank {r} in {c} is past the collection trim of {cut}")
 
         # 4. Cohere, per collection, then its seat cut (listwise arm) or the quota cap.
+        last = "collection_trim"
         if arm.dedicated_rerank:
-            seq += 1
+            follows(last)
             scores = spec["cohere"]["scores"]
             ranked: dict[str, list[str]] = {}
             for c in order:
@@ -134,9 +147,9 @@ def build(name: str) -> dict[str, list]:
                 for r, a in enumerate(ranked[c], start=1):
                     emit("cohere", alias=a, collection=c, input_rank=survivors[c].index(a) + 1, output_rank=r,
                          raw_score=scores[a], decision="kept")
-            seq += 1
             seats = spec["cohere"]["seats_per_collection"]
             stage = "seat_trim" if arm.listwise_rerank else "quota_cap"
+            follows("cohere")
             for c in order:
                 kept = []
                 for r, a in enumerate(ranked[c], start=1):
@@ -147,10 +160,11 @@ def build(name: str) -> dict[str, list]:
                         emit(stage, alias=a, collection=c, input_rank=r, cutoff=seats, decision="dropped",
                              reason=f"Cohere rank {r} in {c} is past the {stage.replace('_', ' ')} of {seats}")
                 survivors[c] = kept
+            last = stage
 
         # 5. Listwise selection over the pooled seats. Omissions carry no invented reason.
         if arm.listwise_rerank:
-            seq += 1
+            follows(last)
             selected = spec["listwise"]["selected"]
             pool = [a for c in order for a in survivors[c]]
             for i, a in enumerate(pool, start=1):
@@ -161,9 +175,10 @@ def build(name: str) -> dict[str, list]:
                     emit("listwise", alias=a, collection=collection[a], input_rank=i, decision="not_selected")
             for c in order:
                 survivors[c] = sorted((a for a in survivors[c] if a in selected), key=selected.index)
+            last = "listwise"
 
         # 6. Display: collection order, then the last stage's order within each.
-        seq += 1
+        follows(last)
         shown = [a for c in order for a in survivors[c]]
         for r, a in enumerate(shown, start=1):
             emit("display", alias=a, collection=collection[a], output_rank=r, decision="kept")
@@ -172,7 +187,8 @@ def build(name: str) -> dict[str, list]:
         timings = spec["timings_ms"][arm.arm_id]
         for stage, (s, e) in timings.items():
             spans.append(ProviderSpan(
-                span_id=f"{att}:{stage}", attempt_id=att, stage=stage, provider=_SPAN_PROVIDERS[stage],
+                span_id=f"{att}:{stage}", attempt_id=att, stage=stage, stage_id=sid(stage),
+                provider=_SPAN_PROVIDERS[stage],
                 billing="fake", start_ns=s * 1_000_000, end_ns=e * 1_000_000,
             ))
         attempts.append(Attempt(
@@ -189,6 +205,7 @@ def build(name: str) -> dict[str, list]:
             judgment_id=f"synthetic:passage:{p.passage_id}",
             request_hash=sha256(json.dumps([case_id, p.content_sha256, RUBRIC_VERSION])),
             case_id=case_id, task="passage", subject_hash=p.content_sha256, passage_id=p.passage_id,
+            context_variant="raw",
             rubric_version=RUBRIC_VERSION, backend="synthetic", grade=grade,
             justification="Synthetic fixture grade; no model produced it.",
         ))
