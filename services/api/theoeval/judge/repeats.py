@@ -114,12 +114,13 @@ def plan_repeats(
             group, reason = MONITOR, "random sample"
         elif why:
             group, reason = TARGETED, "; ".join(why)
-            members[key] = TARGETED
         else:
             continue
         more = draws - len(g.draws) - pending[(e.case_id, e.subject_hash)]
         if more <= 0:
             continue
+        if group == TARGETED:  # a member only once it gets draws chosen for its grades
+            members.setdefault(key, TARGETED)
         chosen[group].append((e.case_id, e.subject_hash, reason))
         need[(e.case_id, group)][e.subject_hash] = more
 
