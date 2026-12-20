@@ -101,6 +101,16 @@ def _parse(scheme: str, text: str) -> object:
     return loc.outline(text)
 
 
+_NOT_A_NAME = frozenset({"apostle", "evangelist", "prophet", "king", "the", "holy"})
+
+
+def is_biblical_author(name: str | None) -> bool:
+    """Whether a cited author is one of Scripture's own (Paul, St. Paul the Apostle, John
+    the Evangelist), every word of the name, so John Chrysostom and Pope Paul VI are not."""
+    words = _author_words(name) - _NOT_A_NAME
+    return bool(words) and words <= _BIBLICAL_AUTHORS
+
+
 def _author_words(name: str | None) -> frozenset[str]:
     return frozenset(w for w in title_key(name or "").split() if w not in _AUTHOR_FILLER)
 
@@ -155,6 +165,7 @@ def _in_order(want: list[str], have: list[str]) -> bool:
 class WorkMatch:
     works: tuple[Work, ...]           # the works the citation may mean, author checked
     by_title: tuple[Work, ...] = ()   # works the title alone matched, before the author check
+    unsure: str | None = None         # why the works found cannot be told apart by the citation
 
 
 class CitationIndex:
@@ -197,8 +208,8 @@ class CitationIndex:
             scheme = _scheme(first.collection, first.title)
             names = {title_key(first.title)}
             special = SPECIAL.get(key.split("--")[0])
-            if special:
-                names |= {title_key(n) for n in special}
+            if special:  # never a key of two letters or fewer: "S. Th." keys to "th"
+                names |= {tk for n in special if len(tk := title_key(n)) > 2}
             if scheme == "bible":
                 names |= {k for k, b in bib.ALIASES.items() if b == first.title}
             places = [_parse(scheme, _place_text(r)) for r in rs]
@@ -223,13 +234,17 @@ class CitationIndex:
         Summa, Catechism or Code); another name for it (OTHER_NAMES); then a looser title
         match: the cited words inside a title, when they are two or more words or open it
         ("Letters" for "Letters of Jerome", never "Letter" for "The Spirit and the Letter")."""
-        # An author the corpus holds rules out works with no author: "Romans" by Ignatius is
-        # his letter, never the Bible's book.
+        # A cited author rules out the Bible unless it is Scripture's own (Paul, John), and an
+        # author the corpus holds rules out every work with no author: "Romans" by Ignatius is
+        # his letter; "Romans" by John Chrysostom is neither Scripture nor a guess.
         held = bool(citation.author) and any(author_matches(citation.author, a) for a in self._authors)
+        biblical = is_biblical_author(citation.author)
 
         def fits(w: Work) -> bool:
             if not citation.author:
                 return True
+            if w.scheme == "bible":
+                return biblical
             return author_matches(citation.author, w.author) and (w.author is not None or not held)
 
         def direct(w: Work) -> WorkMatch:
@@ -260,8 +275,31 @@ class CitationIndex:
         ]
         for stage in stages:
             if (found := keep(stage())) is not None:
-                return WorkMatch(found, tuple(tried))
+                return WorkMatch(found, tuple(tried), self._unsure(citation, k, found))
         return WorkMatch((), tuple(tried))
+
+    def _unsure(self, citation: Citation, k: str, found: tuple[Work, ...]) -> str | None:
+        """Why a match that looks single cannot be trusted: the same title with a year
+        ("Quanta Cura" and "Quanta Cura (1864)"); a one-word title other works also carry,
+        with no author ("Letters", "Apology"); an author's name several held authors share
+        ("Gregory")."""
+        mine = {w.key for w in found}
+        if all(w.scheme == "bible" for w in found):
+            return None  # a Bible book named exactly is the Bible; a Father's letter needs its author
+        same = [key for key, tk, _ in self._title_keys
+                if key not in mine and re.fullmatch(rf"{re.escape(k)} \d{{4}}", tk)]
+        if same and not citation.author:
+            return f"other works are also titled '{citation.work}' ({', '.join(same[:3])}): name the author"
+        if len(k.split()) == 1 and not citation.author:
+            word = _same_words(k)
+            others = [key for key, tk, _ in self._title_keys if word in tk.split() and key not in mine]
+            if others:
+                return f"'{citation.work}' is part of {len(others) + len(found)} titles: name the author or the full title"
+        if citation.author and len(k.split()) == 1:
+            authors = [a for a in self._authors if author_matches(citation.author, a)]
+            if len(authors) > 1:
+                return f"'{citation.author}' could be {', '.join(authors[:4])}: name the author in full"
+        return None
 
     def _loose(self, k: str, by_author: bool) -> list[str]:
         """Titles the cited words sit inside (two or more words), or open: one word opens a
@@ -279,8 +317,11 @@ class CitationIndex:
             elif (by_author and len(words) == 1 and k not in _GENERIC_TITLE_WORDS and tk.split()[-1] == k
                   and not set(tk.split()) & _COMMENTARY_WORDS):
                 out.append(key)  # "Smyrnaeans" or "Romans" by Ignatius: the author decides
-            elif len(tk.split()) >= 2 and whole.search(k):
-                out.append(key)  # the cited name holds the whole title: "Augustine's City of God"
+            elif (len(tk.split()) >= 2 and whole.search(k) and self.works[key].scheme != "bible"
+                  and not (set(words) - set(tk.split())) & _COMMENTARY_WORDS):
+                # the cited name holds the whole title: "Augustine's City of God"; never
+                # "Commentary on 1 Corinthians" for the letter it comments on
+                out.append(key)
             elif len(words) >= 2 and _in_order(words, tk.split()):
                 out.append(key)  # "Homilies on John": "Homilies on the Gospel of Saint John"
         return out
@@ -351,11 +392,28 @@ def _summa(work: Work, locator: str) -> _Found:
 
 
 def _bible(work: Work, citation: Citation, locator: str) -> _Found:
+    vulgate = work.title == "Psalms" and bool(bib.VULGATE_FORM.search(locator))
+    locator = bib.VULGATE_FORM.sub(" ", locator).strip()
+    if work.title == "Psalms" and (both := bib.BOTH_NUMBERS.match(locator)):
+        a, b, rest = int(both.group(1)), int(both.group(2)), both.group(3).lstrip(":")
+        if b in bib.vulgate_psalm(a) and a not in bib.vulgate_psalm(b):
+            hebrew = b
+        elif a in bib.vulgate_psalm(b) and b not in bib.vulgate_psalm(a):
+            hebrew = a
+        else:
+            return _Found((), "unsupported_form", f"Psalm '{locator}': the two numbers are not one psalm in "
+                                                  "the two numberings")
+        target = loc.bible(f"{hebrew}:{rest}" if rest.strip() else str(hebrew))
+        hits = _bible_hits(work, target) if target else ()
+        if hits and target:
+            return _Found(hits, reason=f"Psalm {hebrew} in this Bible's (Hebrew) numbering, cited with its "
+                                       "Greek and Latin number", locator_norm=f"Psalms {target.text()}")
+        return _Found((), "not_found", f"no Psalm {hebrew} {rest} in this Bible", locator_norm=f"Psalms {hebrew}")
     place = loc.bible(locator)
     if place is None:
         return _Found((), "unsupported_form", f"no chapter could be read in '{locator}'")
     norm = f"{work.title} {place.text()}"
-    if work.title == "Psalms" and bib.VULGATE_FORM.search(locator):
+    if vulgate:
         mapped = bib.vulgate_psalm(place.chapter)
         if place.verse is None or place.chapter != place.chapter_end:
             target = loc.BiblePlace(mapped[0], mapped[-1], None, None)
@@ -410,6 +468,17 @@ def _by_label(work: Work, locator: str) -> _Found | None:
     return _Found(tuple(groups.get(want) or next(iter(groups.values()))), reason=want, locator_norm=want)
 
 
+def _head(label: str) -> tuple[str, ...]:
+    """The words of a place's label before its first number: "sixth mansions chapter" in
+    "The Sixth Mansions · Chapter VII", "book" in "Book XIX · Chapter 13"."""
+    out = []
+    for w in label.split():
+        if w.isdigit() or number(w) is not None:
+            break
+        out.append(w)
+    return tuple(out)
+
+
 def _residual_words(locator: str) -> set[str]:
     """The words of a place that are neither a division's kind nor a number."""
     out = set()
@@ -437,20 +506,23 @@ def _match(work: Work, cited: tuple[loc.Step, ...], locator: str) -> tuple[_Foun
     step (the citation is as fine as the passages are divided)."""
     norm = loc.steps_text(cited)
     hits, paths, deepest = [], [], []
-    for r, steps in zip(work.rows, work.places, strict=True):
+    words = _residual_words(locator)
+    # A purely numeric citation's bare first number never lands under a named heading.
+    bare_first = bool(cited) and cited[0][0] is None and not words
+    for r, steps, lab in zip(work.rows, work.places, work.labels, strict=True):
         if not isinstance(steps, tuple):
             continue
+        if bare_first and not set(_head(lab)) <= set(loc.KINDS):
+            continue  # a bare "VII.2" never lands under a named heading ("The Sixth Mansions · Chapter VII")
         last = loc.match_outline(cited, steps)
         if last is not None:
             hits.append(r)
             paths.append(steps[:last + 1])
             deepest.append(last == len(steps) - 1)
     label = {r.passage_id: lab for r, lab in zip(work.rows, work.labels, strict=True)}
-    words = _residual_words(locator)
-    if words and hits:  # "Part I · Introduction": the words narrow what the numbers found
+    if words and hits:  # "Part I · Introduction": the words must be in the place found
         named = [i for i, r in enumerate(hits) if words <= set(label[r.passage_id].split())]
-        if named:
-            hits, paths, deepest = [hits[i] for i in named], [paths[i] for i in named], [deepest[i] for i in named]
+        hits, paths, deepest = [hits[i] for i in named], [paths[i] for i in named], [deepest[i] for i in named]
     named_kinds = [i for i, path in enumerate(paths) if any(k is not None for k, _, _ in path)]
     if named_kinds and len(named_kinds) < len(hits):  # "2.15": Book II, chapter 15, not "Retractations II.15"
         hits, paths, deepest = [hits[i] for i in named_kinds], [paths[i] for i in named_kinds], \
@@ -461,6 +533,15 @@ def _match(work: Work, cited: tuple[loc.Step, ...], locator: str) -> tuple[_Foun
     if not hits:
         return _Found((), "not_found", f"no {norm} in {work.title}", locator_norm=norm), False
     distinct = list(dict.fromkeys(paths))
+    shapes = {tuple(loc.canon(k) if k else None for k, _, _ in p) for p in distinct}
+    head_set = {_head(label[r.passage_id]) for r in hits}
+    if len(shapes) > 1 or (len(head_set) > 1 and not words):
+        # Different kinds of division ("Chapter IX" and "Letter IX") or different headings
+        # ("Dei Filius, Chapter IV" and "Pastor Aeternus, Chapter IV") under one number.
+        named = {_head(label[r.passage_id]): label[r.passage_id] for r in hits}
+        return _Found((), "ambiguous", f"'{locator}' fits {max(len(shapes), len(head_set))} different places in "
+                                       f"{work.title}", candidates=tuple(list(named.values())[:MAX_CANDIDATES]),
+                      locator_norm=norm), False
     if len(distinct) > 1 and len({p[:-1] for p in distinct}) > 1:
         return _Found((), "ambiguous", f"'{locator}' fits {len(distinct)} places in {work.title}",
                       candidates=tuple(loc.steps_text(p) for p in distinct[:MAX_CANDIDATES]), locator_norm=norm), False
@@ -473,6 +554,26 @@ def _match(work: Work, cited: tuple[loc.Step, ...], locator: str) -> tuple[_Foun
             return _Found((), "ambiguous", f"'{locator}' fits {len(heads)} differently named places in {work.title}",
                           candidates=tuple(list(heads.values())[:MAX_CANDIDATES]), locator_norm=norm), True
     return _Found(tuple(hits), reason=norm, locator_norm=norm), all(deepest)
+
+
+def _two_numberings(work: Work, step: loc.Step, locator: str) -> _Found:
+    """A sermon number where the work carries both the translation's numbering and the
+    standard (Benedictine) one. "Sermon 71" usually means Ben. 71: it resolves when both
+    readings give the same passages, or when only the standard one is held; otherwise it is
+    ambiguous, never the translation's sermon of that number by default."""
+    _, lo, hi = step
+    std, _ = _match(work, (("ben", lo, hi),), locator)
+    own, _ = _match(work, (("sermon", lo, hi),), locator)
+    if std.rows and (not own.rows or set(own.rows) == set(std.rows)):
+        return _Found(std.rows, reason=f"Sermon {lo} in the standard (Benedictine) numbering",
+                      locator_norm=f"ben {lo}")
+    if own.rows or std.rows:
+        return _Found((), "ambiguous", f"'{locator}' is Ben. {lo} in the standard numbering, not held here, and "
+                                       f"Sermon {lo} of this translation is a different sermon" if not std.rows else
+                      f"'{locator}' names two sermons: Ben. {lo} and this translation's Sermon {lo}",
+                      candidates=tuple(c for c, f in ((f"ben {lo}", std), (f"sermon {lo}", own)) if f.rows),
+                      locator_norm=f"ben {lo}")
+    return _Found((), "not_found", f"no sermon {lo} in {work.title} in either numbering", locator_norm=f"ben {lo}")
 
 
 def _outline(work: Work, locator: str) -> _Found:
@@ -494,6 +595,8 @@ def _outline(work: Work, locator: str) -> _Found:
                                     "be cited by its heading or by the divisions it numbers", locator_norm=loc.steps_text(cited))
     cited = tuple((None if k in missing else k, lo, hi) for k, lo, hi in cited)
     norm = loc.steps_text(cited)
+    if "ben" in kinds and len(cited) == 1 and cited[0][0] in (None, "sermon"):
+        return _two_numberings(work, cited[0], locator)
     found, _ = _match(work, cited, locator)
     if found.rows or found.outcome == "ambiguous":
         return found
@@ -501,6 +604,8 @@ def _outline(work: Work, locator: str) -> _Found:
     # book 10, chapter 27): the enclosing place, when nothing inside it is numbered further.
     # Never for chapter:verse, which is Scripture's form, not a division of this work.
     for n in range(len(cited) - 1, 0, -1) if not re.fullmatch(r"\s*\d+\s*:\s*\d+.*", locator) else ():
+        if n < 2 and all(k is None for k, _, _ in cited[:n]):
+            break  # one bare number ("I" of "I.9") could be any level: no guess
         coarse, deepest = _match(work, cited[:n], loc.steps_text(cited[:n]))
         if coarse.rows:
             if deepest:
@@ -535,14 +640,23 @@ def resolve(citation: Citation, index: CitationIndex, *, scope: frozenset[str] |
     if bib.VULGATE_FORM.search(citation.work):  # "Psalms (Vulgate)": the numbering goes with the place
         citation = Citation(citation.rank, bib.VULGATE_FORM.sub(" ", citation.work).strip(),
                             f"{citation.locator or ''} (Vulgate)".strip(), citation.author, citation.raw)
-    scripture = (book := bib.book(citation.work)) is not None and (
-        not citation.author or bool(_author_words(citation.author) & _BIBLICAL_AUTHORS))
+    # An initialism in capitals ("NA 2", "RM 2", "GE 2") is a Church document as often as a
+    # Bible book: it counts as one only with chapter and verse.
+    initialism = re.fullmatch(r"[A-Z]{2,3}", citation.work.strip()) is not None and ":" not in (citation.locator or "")
+    scripture = (book := bib.book(citation.work)) is not None and not initialism and (
+        not citation.author or is_biblical_author(citation.author))
     # A Bible book named with no author, or by its own author, is the Bible, even when a
     # Father's letter or a commentary shares the name ("Letter to the Romans 8:28").
     match = index.find(Citation(citation.rank, book, citation.locator, None, citation.raw)) \
         if scripture and book else WorkMatch(())
     if not match.works:
         match = index.find(citation)
+    if initialism and any(w.scheme == "bible" for w in match.works):
+        return Resolution("ambiguous", f"'{citation.work}' may be a Bible book or a document's initials: cite "
+                                       "chapter and verse, or the document's title", version=index.version)
+    if match.unsure:
+        return Resolution("ambiguous", match.unsure, candidates=tuple(w.key for w in match.works[:MAX_CANDIDATES]),
+                          version=index.version)
     works: tuple[Work, ...] = match.works
     if not works:
         if match.by_title:
@@ -557,9 +671,13 @@ def resolve(citation: Citation, index: CitationIndex, *, scope: frozenset[str] |
     if len(works) > 1:
         found = [(w, _in_work(w, citation)) for w in works]
         hits = [(w, f) for w, f in found if f.rows]
-        if len(hits) > 1:
-            return Resolution("ambiguous", f"'{citation.work}' fits {len(hits)} works that hold this place",
-                              candidates=tuple(w.key for w, _ in hits[:MAX_CANDIDATES]), version=index.version)
+        authors = {w.author for w in works}
+        if len(hits) > 1 or (hits and len(authors) > 1):
+            # Several authors' works fit the title: which holds the place does not say which
+            # was meant. One author's works (a work stored one book per document) can decide.
+            return Resolution("ambiguous", f"'{citation.work}' fits {len(works)} works by "
+                                           f"{len(authors)} author(s); name the author or the full title",
+                              candidates=tuple(w.key for w in works[:MAX_CANDIDATES]), version=index.version)
         if not hits:  # none holds the place: the most telling failure among them
             work, f = min(found, key=lambda wf: _FAILURE_ORDER.index(wf[1].outcome)
                           if wf[1].outcome in _FAILURE_ORDER else len(_FAILURE_ORDER))

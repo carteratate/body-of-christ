@@ -102,6 +102,26 @@ ROWS = [
         passage_id="trin-retr"),
     row("church-fathers", "On the Holy Trinity", "On the Holy Trinity, Book II · Chapter 15", "Augustine",
         passage_id="trin-2-15"),
+    # Fresh review: same numbers under different headings or kinds, same titles by year,
+    # authors sharing a name, two numberings of Augustine's sermons.
+    row("theologians", "The Story of a Soul", "The Story of a Soul, Chapter IX. The Night of the Soul",
+        "Thérèse of Lisieux", passage_id="soul-9"),
+    row("theologians", "The Story of a Soul", "The Story of a Soul, Letters to Her Sister Céline · Letter IX",
+        "Thérèse of Lisieux", passage_id="soul-letter-9"),
+    row("church-fathers", "To His Wife", "To His Wife, Chapter II", "Tertullian", passage_id="wife-2"),
+    row("church-fathers", "To His Wife", "To His Wife, Book II · Chapter I", "Tertullian", passage_id="wife-b2-1"),
+    row("theologians", "The Interior Castle", "The Interior Castle, The Sixth Mansions · Chapter VII",
+        "Teresa of Avila", passage_id="castle-6-7"),
+    row("encyclicals", "Quanta Cura", "Quanta Cura, §3", "Pope Benedict XIV", passage_id="qc-1741-3"),
+    row("papal", "Quanta Cura (1864)", "Quanta Cura (1864), §3", "Pope Pius IX", passage_id="qc-1864-3"),
+    row("church-fathers", "Letters of Gregory of Nyssa", "Letters of Gregory of Nyssa, Letter II", "Gregory of Nyssa",
+        passage_id="nyssa-2"),
+    row("church-fathers", "Letters of Gregory the Great", "Letters of Gregory the Great, Letter II",
+        "Gregory the Great", passage_id="greg-2"),
+    row("church-fathers", "Sermons on Selected Lessons of the New Testament",
+        "Sermons on Selected Lessons of the New Testament, Sermon XXI (Ben. 71)", "Augustine", passage_id="aug-s21"),
+    row("church-fathers", "Sermons on Selected Lessons of the New Testament",
+        "Sermons on Selected Lessons of the New Testament, Sermon LXXI (Ben. 121)", "Augustine", passage_id="aug-s71"),
     # Church law, councils and papal documents.
     row("church-law", "Code of Canon Law (1983)", "Code of Canon Law, Can. 1055", passage_id="can-1055"),
     row("councils", "Council of Trent", "Council of Trent, Session 6, Decree on Reformation, Chapter IV", passage_id="trent-6-4"),
@@ -330,7 +350,7 @@ def test_the_cited_author_decides_even_when_one_title_matches(index):
 
     assert r(index, "Letters", "22", "Jerome").passage_ids == ("jer-22",)  # "Letters" alone is Basil's
     assert r(index, "Letters", "Letter 22", "Basil").passage_ids == ("basil-22",)
-    res = r(index, "Letters", "Letter 22", "Gregory the Great")
+    res = r(index, "Letters", "Letter 22", "Ambrose")
     assert res.outcome == "not_found" and "Letters by Basil" in res.reason and not res.passage_ids
     assert not author_matches("Leo the Great", "Gregory the Great")
     assert not author_matches("Cyril of Alexandria", "Cyril of Jerusalem")
@@ -445,3 +465,70 @@ def test_chapter_and_verse_never_fall_back_to_a_chapter_of_another_work(index):
 def test_a_roman_five_is_never_a_verse(index):
     assert outline("V.9") == ((None, 5, 5), (None, 9, 9)) and outline("Book V") == (("book", 5, 5),)
     assert outline("vv. 3-5") == (("verse", 3, 5),) and outline("ver. 3") == (("verse", 3, 3),)
+
+
+# --- fresh review: model-style citations --------------------------------------------------
+
+
+def test_a_fathers_or_popes_name_is_not_a_biblical_author(index):
+    from app.citations.resolver import is_biblical_author
+
+    assert r(index, "Romans", "4", "John Chrysostom").outcome == "not_found"
+    assert r(index, "Romans", "8:28", "Pope Paul VI").outcome == "not_found"
+    assert is_biblical_author("St. Paul the Apostle") and is_biblical_author("John the Evangelist")
+    assert not is_biblical_author("John Paul II") and not is_biblical_author("Peter Chrysologus")
+
+
+def test_capital_initials_are_not_a_bible_book_without_chapter_and_verse(index):
+    assert r(index, "RM", "2").outcome == "ambiguous"  # Redemptoris Missio as much as Romans
+    assert r(index, "RM", "8:28").passage_ids == ("rom-8-18",)
+    assert bib.book("Jo") is None  # never Joshua
+
+
+@pytest.mark.parametrize("locator", ["viii. 28", "VIII, 28", "C:1"])
+def test_a_bible_place_must_open_with_its_chapter_number(index, locator):
+    assert r(index, "Rom", locator).outcome == "unsupported_form"
+
+
+def test_psalms_cited_in_both_numberings_and_a_dotted_verse(index):
+    for loc_ in ("50 (51)", "50 [51]", "50/51", "50 (Heb. 51)"):
+        assert r(index, "Ps", loc_).passage_ids == ("ps-51",), loc_
+    for loc_ in ("50 Vulgate", "50 DR"):
+        res = r(index, "Ps", loc_)
+        assert res.outcome == "edition_mismatch" and res.passage_ids == ("ps-51",), loc_
+    assert r(index, "Rom", "8.28").passage_ids == ("rom-8-18",)
+
+
+def test_a_commentary_title_never_resolves_to_the_text_it_comments_on(index):
+    for work in ("Commentary on Romans", "Homilies on Romans", "Sermons on Romans"):
+        assert r(index, work, "8").outcome != "resolved", work
+
+
+def test_one_number_under_different_kinds_or_headings(index):
+    assert r(index, "Story of a Soul", "9").passage_ids == ("soul-9",)  # never Letter IX under its heading
+    assert r(index, "To His Wife", "2").outcome == "ambiguous"  # Chapter II or Book II
+
+
+def test_a_bare_number_never_lands_under_another_heading(index):
+    assert r(index, "Interior Castle", "VII.1").outcome != "resolved"  # not the Sixth Mansions' chapter VII
+    assert r(index, "Interior Castle", "VII.1").passage_ids == ()
+
+
+def test_same_title_by_year_and_shared_author_names_are_ambiguous(index):
+    assert r(index, "Quanta Cura", "3").outcome == "ambiguous"
+    assert r(index, "Quanta Cura", "3", "Pius IX").passage_ids == ("qc-1864-3",)
+    assert r(index, "Letters", "2", "Gregory").outcome == "ambiguous"
+    assert r(index, "Letters", "2", "Gregory the Great").passage_ids == ("greg-2",)
+    assert r(index, "Letters", "2").outcome == "ambiguous"  # many works are someone's letters
+
+
+def test_augustines_sermons_in_two_numberings(index):
+    assert r(index, "Sermons", "Sermon 71", "Augustine").outcome == "ambiguous"  # Ben. 71 or the translation's 71
+    assert r(index, "Sermons", "Ben. 71", "Augustine").passage_ids == ("aug-s21",)
+    assert r(index, "Sermons", "Sermon 121", "Augustine").passage_ids == ("aug-s71",)  # Ben. 121, no other 121
+
+
+def test_summa_dotted_parts_and_single_letters():
+    assert summa("I.II q. 94 a. 2").part == "I-II" and summa("II.II q. 83").part == "II-II"
+    assert outline("Ms C") == () and outline("Section C") == () and outline("L. 233") == ((None, 233, 233),)
+    assert outline("Homily L") == (("homily", 50, 50),)

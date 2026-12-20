@@ -13,7 +13,7 @@ from app.citations.text import title_key
 # Book title in the corpus -> the other names and abbreviations a citation may use.
 BOOKS: dict[str, tuple[str, ...]] = {
     "Genesis": ("gen", "gn", "ge"), "Exodus": ("exod", "ex", "exo"), "Leviticus": ("lev", "lv"),
-    "Numbers": ("num", "nm", "nb"), "Deuteronomy": ("deut", "dt", "deu"), "Joshua": ("josh", "jos", "jo"),
+    "Numbers": ("num", "nm", "nb"), "Deuteronomy": ("deut", "dt", "deu"), "Joshua": ("josh", "jos"),  # never "jo": that is John
     "Judges": ("judg", "jdg", "jgs", "jg"), "Ruth": ("ru", "rth"), "1 Samuel": ("1 sam", "1 sm", "1 kingdoms"),
     "2 Samuel": ("2 sam", "2 sm", "2 kingdoms"), "1 Kings": ("1 kgs", "1 ki", "3 kingdoms"),
     "2 Kings": ("2 kgs", "2 ki", "4 kingdoms"), "1 Chronicles": ("1 chr", "1 chron", "1 paralipomenon"),
@@ -157,4 +157,7 @@ def vulgate_psalm_verse(n: int, verse: int) -> tuple[int, int]:
 # "Vulg. 50:3". A number in parentheses beside it ("22:1 (LXX 21)") is the other numbering,
 # not this one, so it does not count.
 VULGATE_FORM = re.compile(r"^\s*(?:vulg(?:ate)?|lxx|septuagint|douay(?:-rheims)?)\.?\s+(?=\d)"
-                          r"|\(\s*(?:vulg(?:ate)?|lxx|septuagint|douay(?:-rheims)?)\.?\s*\)", re.I)
+                          r"|\(\s*(?:vulg(?:ate)?|lxx|septuagint|douay(?:-rheims)?|dr)\.?\s*\)"
+                          r"|(?<=\d)\s+(?:vulg(?:ate)?|lxx|septuagint|douay(?:-rheims)?|dr)\.?\s*$", re.I)
+# A psalm cited with both numbers: "50 (51)", "22 [23]", "50/51", "50 (Heb. 51)", "109 (110):1".
+BOTH_NUMBERS = re.compile(r"^\s*(\d+)\s*(?:\(|\[|/)\s*(?:heb(?:rew)?\.?\s*)?(\d+)\s*[)\]]?\s*(.*)$", re.I)

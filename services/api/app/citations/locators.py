@@ -28,6 +28,7 @@ for _canon, _words in {
     "letter": ("letter", "letters", "ep", "epist", "epistle", "epistles", "epistola"),
     "homily": ("homily", "homilies", "hom"),
     "sermon": ("sermon", "sermons", "serm"),
+    "ben": ("ben",),  # the Benedictine (standard) number of Augustine's sermons: "Sermon LXXI (Ben. 121)"
     "psalm": ("psalm", "ps"),
     "tome": ("tome", "tomus"),
     "session": ("session", "sess"),
@@ -77,6 +78,9 @@ def outline(locator: str) -> tuple[Step, ...]:
         kind = KINDS.get(word)
         if kind is None:
             continue
+        if kind in _LETTERED_KINDS and any(t and t.isalpha() and len(t) == 1 and t.upper() not in "IVX"
+                                           for t in (m.group(2), m.group(3))):
+            continue  # "Section C", "Part B": a letter, not a numeral ("Homily L" is fifty)
         lo = number(m.group(2))
         hi = number(m.group(3)) if m.group(3) else lo
         if lo is None or hi is None:
@@ -88,11 +92,23 @@ def outline(locator: str) -> tuple[Step, ...]:
             continue
         lo = number(m.group(1), allow_lower_roman=False)
         hi = number(m.group(2), allow_lower_roman=False) if m.group(2) else lo
-        if lo is None or hi is None or (m.group(1).isalpha() and len(m.group(1)) == 1 and m.group(1) == "I"
-                                         and not _alone(s, m)):
+        if lo is None or hi is None or not _numeral_ok(m.group(1), s, m) or (
+                m.group(2) and not _numeral_ok(m.group(2), s, m)):
             continue
         out.append((m.start(), (None, lo, max(lo, hi))))
     return tuple(step for _, step in sorted(out))
+
+
+# Divisions that are lettered as often as numbered: one letter after them is not a numeral.
+_LETTERED_KINDS = frozenset({"section", "para", "part", "art", "can"})
+
+
+def _numeral_ok(token: str, s: str, m: re.Match) -> bool:
+    """A one-letter Roman numeral counts only as I, V or X standing beside punctuation ("Book
+    V,", "I."): "Ms C", "Appendix D", "L. 233" and the pronoun "I" are not numbers."""
+    if not token.isalpha() or len(token) > 1:
+        return True
+    return token.upper() in "IVX" and _alone(s, m)
 
 
 def _alone(s: str, m: re.Match) -> bool:
@@ -146,8 +162,9 @@ def match_outline(cited: tuple[Step, ...], passage: tuple[Step, ...]) -> int | N
 
 SUMMA_PARTS = ("I", "I-II", "II-II", "III", "Suppl.")
 _PART_WORDS = [
-    (r"(?:i-ii|ia[- ]?iiae|1a[- ]?2ae|i\s*-\s*ii(?:ae)?|prima secundae|first part of the second part)", "I-II"),
-    (r"(?:ii-ii|iia[- ]?iiae|2a[- ]?2ae|ii\s*-\s*ii(?:ae)?|secunda secundae|second part of the second part)", "II-II"),
+    (r"(?:ii-ii|ii\.ii|iia[- ]?iiae|2a[- ]?2ae|2\.2|ii\s*-\s*ii(?:ae)?|secunda secundae|second part of the second part)",
+     "II-II"),
+    (r"(?:i-ii|i\.ii|ia[- ]?iiae|1a[- ]?2ae|1\.2|i\s*-\s*ii(?:ae)?|prima secundae|first part of the second part)", "I-II"),
     (r"(?:suppl(?:ement(?:um)?)?\.?|supplement|xp)", "Suppl."),
     (r"(?:iii[a]?|3a|tertia(?: pars)?|third part)", "III"),
     (r"(?:i[a]?|1a|prima(?: pars)?|first part)", "I"),
@@ -253,8 +270,10 @@ class BiblePlace:
 
 
 def bible(locator: str) -> BiblePlace | None:
-    """"6:8", "6:8-10", "6:8–7:2", "2", "2-3"."""
-    m = _CV.search(locator)
+    """"6:8", "6:8-10", "6:8–7:2", "16.18", "2", "2-3". The place must open the locator:
+    a Roman or lettered chapter ("v. 3", "xvi. 18", "C:1") is not read, never guessed."""
+    text = re.sub(r"^(\s*\d+)\s*\.\s*(?=\d)", r"\1:", locator)  # "16.18" is 16:18
+    m = _CV.match(text.strip())
     if not m:
         return None
     c = int(m.group(1))
