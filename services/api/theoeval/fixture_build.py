@@ -18,7 +18,7 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from theoeval.artifacts import write_jsonl_lines
+from theoeval.artifacts import read_jsonl, write_jsonl_lines
 from theoeval.hashing import passage_subject_hash, request_hash, set_hash
 from theoeval.records import (
     ArmConfig,
@@ -65,10 +65,7 @@ def build(name: str) -> dict[str, list]:
     d = FIXTURES / name
     spec = json.loads((d / "spec.json").read_text("utf-8"))
     alias = spec["aliases"]
-    passages = {
-        p.passage_id: p
-        for p in (Passage.model_validate_json(line) for line in (d / "passages.jsonl").read_text("utf-8").splitlines() if line)
-    }
+    passages = {p.passage_id: p for p in read_jsonl(d / "passages.jsonl", Passage).records}
     collection = {a: passages[alias[a]].collection for a in alias}
     order = spec["manifest"]["collection_order"]
     run_id = spec["manifest"]["run_id"]
@@ -188,7 +185,8 @@ def build(name: str) -> dict[str, list]:
             attempt_id=att, run_id=run_id, case_id=case_id, arm_id=arm.arm_id, source="fixture",
             started_at=started, finished_at=started + timedelta(milliseconds=max(e for _, e in timings.values())),
             completion="completed", outcome="success", collection_outcomes={c: "results" for c in order},
-            displayed_set_hash=set_hash(case_id, displayed[arm.arm_id]),
+            displayed_set_hash=set_hash(case_id, [passage_subject_hash(passages[p]) for p in displayed[arm.arm_id]]),
+            collections=tuple(order),
         ))
 
     # Judgments: one per pooled passage (arm-independent), one set judgment per display.
@@ -197,17 +195,18 @@ def build(name: str) -> dict[str, list]:
         p = passages[alias[a]]
         judgments.append(Judgment(
             judgment_id=f"synthetic:passage:{p.passage_id}",
-            request_hash=request_hash(case_id, "passage", passage_subject_hash(p.content_sha256), RUBRIC_VERSION),
-            case_id=case_id, task="passage", subject_hash=passage_subject_hash(p.content_sha256), passage_id=p.passage_id,
+            request_hash=request_hash(case_id, "passage", passage_subject_hash(p), RUBRIC_VERSION,
+                                      model=None, effort=None, context_variant="raw"),
+            case_id=case_id, task="passage", subject_hash=passage_subject_hash(p), passage_id=p.passage_id,
             context_variant="raw",
             rubric_version=RUBRIC_VERSION, backend="synthetic", grade=grade,
             justification="Synthetic fixture grade; no model produced it.",
         ))
     for arm_id, g in spec["set_grades"].items():
-        h = set_hash(case_id, displayed[arm_id])
+        h = set_hash(case_id, [passage_subject_hash(passages[p]) for p in displayed[arm_id]])
         judgments.append(Judgment(
             judgment_id=f"synthetic:set:{h[:16]}",
-            request_hash=request_hash(case_id, "set", h, RUBRIC_VERSION),
+            request_hash=request_hash(case_id, "set", h, RUBRIC_VERSION, model=None, effort=None),
             case_id=case_id, task="set", subject_hash=h, rubric_version=RUBRIC_VERSION, backend="synthetic",
             complementarity=g["complementarity"], holistic=g["holistic"],
             justification="Synthetic fixture grade; no model produced it.",

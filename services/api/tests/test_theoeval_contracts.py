@@ -16,7 +16,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from theoeval.artifacts import ArtifactError, RunDir, read_jsonl
+from theoeval.artifacts import ArtifactError, RunDir, latest_attempts, read_jsonl
+from theoeval.hashing import passage_subject_hash, request_hash, set_hash
 from theoeval.fakes import (
     FakeCohere,
     FakeEmbedder,
@@ -111,6 +112,20 @@ def test_only_a_cut_is_a_loss_not_a_passage_added_later_or_shown_as_context(fx):
     lost = {loss.passage.passage_id for loss in traced.losses(att)}
     assert al["P12"] not in lost and al["P9"] not in lost
     assert al["P7"] in lost
+
+
+def test_a_corrected_attribution_or_changed_card_changes_what_a_judgment_joins_to(fx):
+    p = next(iter(fx.passages.values()))
+    base = passage_subject_hash(p)
+    assert passage_subject_hash(p.model_copy(update={"voice": "rejected"})) != base
+    assert passage_subject_hash(p.model_copy(update={"author": "Pseudo-Augustine"})) != base
+    assert passage_subject_hash(p, context_sha256="ctx") != base
+    assert set_hash("c", [base]) != set_hash("c", [passage_subject_hash(p.model_copy(update={"content_sha256": "x"}))])
+    args = ("c", "passage", base, "r1")
+    raw = request_hash(*args, model="m", effort="high", context_variant="raw")
+    assert raw != request_hash(*args, model="m", effort="high", context_variant="displayed")
+    assert raw != request_hash(*args, model="m", effort="low", context_variant="raw")
+    assert raw != request_hash(*args, model="m2", effort="high", context_variant="raw")
 
 
 def test_the_committed_records_are_what_the_spec_builds():
@@ -303,8 +318,10 @@ def test_a_resumed_paid_run_starts_from_what_it_already_spent(fx):
     with pytest.raises(PolicyRefused, match="settle it first"):
         SpendPolicy.from_manifest(m, [opened])
     # Appended open, then settled: only the last record of an attempt counts.
+    opened = opened.model_copy(update={"completion": "running"})
     settled = fx.attempts[0].model_copy(update={"spend_usd": Decimal("0.07")})
     assert SpendPolicy.from_manifest(m, [opened, settled]).spent == Decimal("0.07")
+    assert latest_attempts([opened, settled]) == [settled]
 
 
 # --- Fakes ----------------------------------------------------------------------------
@@ -382,6 +399,10 @@ def test_a_torn_last_line_is_skipped_but_corruption_elsewhere_raises(tmp_path, f
     assert run.read(Attempt).torn_tail and len(run.read(Attempt).records) == 2
     run.append(fx.attempts[0])
     assert len(run.read(Attempt).records) == 3
+
+    path.write_text(fx.attempts[0].model_dump_json() + "\n\n" + fx.attempts[1].model_dump_json() + "\n")
+    with pytest.raises(ArtifactError, match="blank line"):
+        read_jsonl(path, Attempt)
 
     path.write_text('{"broken"\n' + fx.attempts[0].model_dump_json() + "\n")
     with pytest.raises(ArtifactError):

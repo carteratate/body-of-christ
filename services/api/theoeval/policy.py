@@ -78,10 +78,9 @@ class SpendPolicy:
         spent is unknown: refuse until someone settles it by hand.
         """
         policy = cls(manifest.mode, manifest.cap_usd, manifest.authorized_by)
-        last: dict[str, Attempt] = {}
-        for a in attempts:
-            last[a.attempt_id] = a
-        for a in last.values():
+        from theoeval.artifacts import latest_attempts
+
+        for a in latest_attempts(attempts):
             if a.reserved_usd:
                 raise PolicyRefused(f"attempt {a.attempt_id} still holds {a.reserved_usd} reserved; settle it first")
             if a.spend_usd:

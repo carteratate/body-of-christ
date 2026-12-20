@@ -117,9 +117,11 @@ def read_jsonl(path: Path, kind: type[R]) -> ReadResult:
     out: list[R] = []
     torn = False
     for i, line in enumerate(lines):
-        if not line:
-            continue
         last = i == len(lines) - 1
+        if not line:
+            if last:
+                continue  # the empty segment after the final newline
+            raise ArtifactError(f"{path}:{i + 1}: blank line; append never writes one")
         if last and not complete_tail:
             # No newline: the write never finished, even if what is there parses. The next
             # append cuts it (_drop_torn_tail), so reading it would report a record that
@@ -164,6 +166,16 @@ def _drop_torn_tail(f) -> None:
     if end != size:
         f.truncate(end)
     f.seek(0, os.SEEK_END)
+
+
+def latest_attempts(attempts: Iterable[Attempt]) -> list[Attempt]:
+    """The last record of each attempt, in first-seen order. An attempt is appended when it
+    starts ("running", with any reservation) and again when it ends; scoring, reliability
+    and spend all read only its last record."""
+    last: dict[str, Attempt] = {}
+    for a in attempts:
+        last[a.attempt_id] = a
+    return list(last.values())
 
 
 @dataclass

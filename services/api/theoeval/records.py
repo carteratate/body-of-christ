@@ -1,7 +1,8 @@
 """The evaluation platform's record types, one versioned schema each.
 
 Every record carries ``v``, its schema version. A record written under another version is
-refused on load (:class:`SchemaVersionError`) rather than read as if nothing changed: old
+refused on load (:class:`SchemaVersionError` from ``artifacts.check_version``, which every
+stored read goes through; a direct ``model_validate`` reports it inside a ValidationError) rather than read as if nothing changed: old
 results stay immutable and a schema change ships with an explicit migration or a new
 reader. Bump a ``VERSION`` whenever a field is added, removed or changes meaning.
 
@@ -64,7 +65,7 @@ RunMode = Literal["offline", "subscription", "paid"]
 ScoringProfile = Literal["open", "exact_lookup", "gap"]
 Split = Literal["fixture", "development", "holdout"]
 AttemptSource = Literal["live", "replay", "fixture"]
-Completion = Literal["completed", "degraded", "failed", "abandoned"]
+Completion = Literal["running", "completed", "degraded", "failed", "abandoned"]
 Access = Literal["full", "excerpt"]
 Lifecycle = Literal["live", "retired", "moved", "removed", "held"]
 RetrievalPathName = Literal["fts", "query", "hyde"]
@@ -81,7 +82,7 @@ Contribution = Literal["distinct", "corroboration", "elaboration", "repetition",
 # events of the stage it served use the same name, so cost and latency join the trace.
 # Adding a name is how 2B registers a stage it traces.
 STAGES: tuple[str, ...] = (
-    "hyde", "embed", "retrieve:fts", "retrieve:query", "retrieve:hyde", "fuse", "fetch_positions",
+    "hyde", "hyde_genre", "embed", "retrieve:fts", "retrieve:query", "retrieve:hyde", "fuse", "fetch_positions",
     "eligibility", "collection_trim", "cohere", "seat_trim", "quota_cap", "listwise", "dedup",
     "source_cap", "collection_guarantee", "min_floor", "fetch_context", "attach_context", "display",
     "explain", "judge",
@@ -260,7 +261,14 @@ class Attempt(Record):
     cost_eligible: bool = True
     # hashing.set_hash of the cards displayed, in order: how set judgments join back.
     displayed_set_hash: str | None = None
+    # What the attempt actually ran with, after resolving the case's defaults: an
+    # underfilled search is judged against its own quota.
+    quota: int | None = None
+    collections: tuple[str, ...] | None = None
     spend_usd: Decimal | None = None
+    # The sum of the attempt's open per-request reservations (policy.reserve). A paid
+    # attempt is appended "running" with its reservation before dispatch and again when
+    # settled; readers take the last record per attempt_id (artifacts.latest_attempts).
     reserved_usd: Decimal = Decimal("0")
 
 

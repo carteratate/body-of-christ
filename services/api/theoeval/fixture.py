@@ -13,7 +13,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from theoeval.artifacts import read_jsonl
+from theoeval.artifacts import latest_attempts, read_jsonl
 from theoeval.fixture_build import FIXTURES
 from theoeval.hashing import sha256
 from theoeval.records import (
@@ -61,7 +61,7 @@ class Fixture:
         return self.manifest.arms
 
     def attempt_for(self, arm_id: str, repetition: int = 0) -> Attempt:
-        for a in self.attempts:
+        for a in latest_attempts(self.attempts):
             if a.arm_id == arm_id and a.repetition == repetition:
                 return a
         raise KeyError(arm_id)

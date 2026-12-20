@@ -21,8 +21,18 @@ current version.
 | `Judgment` | One judge output, with the grades its task needs. `status` keeps valid, invalid, uncertain, unjudgeable and abstained outputs apart, and only a valid one has grades. `context_variant` says whether the judge saw the raw candidate or the displayed card. A set judgment carries per-card `contributions`. A preference judgment names both sets and whether the sides were swapped. `backend: synthetic` marks a grade no model produced |
 | `Score` | A derived score. It can be recomputed from judgments and is never the source of truth. An `interval` is paired against `baseline_arm_id` |
 
-Hashes that join records are built only by `theoeval/hashing.py`: a passage as judged, an
-ordered displayed set, and a judge request.
+Hashes that join records are built only by `theoeval/hashing.py`, and each one carries
+`RECIPE_VERSION`. The three recipes:
+- **A passage as judged:** its text, its judge-visible facts (attribution, voice, date,
+  genre) and any attached context.
+- **An ordered displayed set:** built from each card's subject hash.
+- **A judge request:** the subject, its context variant, the rubric, the model and the effort.
+
+A corrected attribution or a changed text therefore never reuses an old grade.
+
+An attempt is appended as `running` when it starts and again when it ends. Readers use
+`artifacts.latest_attempts`. A run appends one `Passage` record per passage and corpus
+version, so a writer skips a passage the run already recorded.
 
 A record from another schema version raises `SchemaVersionError`, which is distinct from
 the error for a damaged file.
