@@ -397,17 +397,18 @@ def _trace_fusion(
     trace = stage_trace.current()
     if trace is None:
         return
-    for col in sorted(set(vec_raw) | set(fts_raw), key=lambda c: list(merged).index(c)
-                      if c in merged else len(merged)):
-        rows = [row for path in vec_raw.get(col, []) for row in path.rows]
-        rows += fts_raw.get(col, [])
-        parents = trace.stage_ids("retrieve:", col)
-        # Inputs are ordered by best rank on any path, so input_rank is that best rank.
+    # In the order fusion produced its collections; one with paths but no output last.
+    for col in dict.fromkeys([*merged, *vec_raw, *fts_raw]):
+        path_rows = [p.rows for p in vec_raw.get(col, [])] + [fts_raw.get(col, [])]
+        # The input is every passage any path returned, ordered by its best rank on any
+        # path (stable, so a tie keeps path order).
         best: dict[str, int] = {}
-        for path_rows in [p.rows for p in vec_raw.get(col, [])] + [fts_raw.get(col, [])]:
-            for rank, row in enumerate(path_rows, 1):
+        for one_path in path_rows:
+            for rank, row in enumerate(one_path, 1):
                 best[str(row["id"])] = min(best.get(str(row["id"]), rank), rank)
-        rows.sort(key=lambda row: best[str(row["id"])])
+        rows = sorted((row for one_path in path_rows for row in one_path),
+                      key=lambda row: best[str(row["id"])])
+        parents = trace.stage_ids("retrieve:", col)
         trace.narrow("fuse", rows, merged.get(col, []), reason="fusion_cutoff",
                      collection=col, parents=parents, cutoff=top_n,
                      info={"paths": len(parents)})

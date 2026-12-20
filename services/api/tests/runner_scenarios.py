@@ -242,7 +242,30 @@ async def _write_golden() -> None:
     print(f"wrote {GOLDEN} ({len(golden)} scenarios)")
 
 
-if __name__ == "__main__":
-    import asyncio
+async def _check_golden() -> list[str]:
+    """Every scenario, traced and untraced, against the golden file: the mismatches."""
+    from app.rag.pipelines.trace import StageTrace
 
+    golden = json.loads(GOLDEN.read_text())
+    mismatches = []
+    for s in SCENARIOS:
+        for label, kwargs in (("off", {}), ("on", {"trace": StageTrace()})):
+            got = json.loads(json.dumps(await run_scenario(s, **kwargs), sort_keys=True))
+            if got != golden[s.name]:
+                mismatches.append(f"{s.name} (tracing {label})")
+    return mismatches
+
+
+if __name__ == "__main__":
+    # Run with PYTHONHASHSEED=0, from a directory without an .env (settings read one
+    # from the working directory), and conftest's stub environment variables: the
+    # golden file was recorded that way, because RRF orders score ties and collections
+    # by Python's per-process string hash (see the test module).
+    import asyncio
+    import sys
+
+    if sys.argv[1:] == ["--check"]:
+        bad = asyncio.run(_check_golden())
+        print("\n".join(bad) or "all scenarios match the golden runs")
+        sys.exit(1 if bad else 0)
     asyncio.run(_write_golden())

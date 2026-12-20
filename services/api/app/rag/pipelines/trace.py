@@ -80,7 +80,10 @@ class StageTrace:
         # The latest stage instance per collection (None: the run-wide one), so a new
         # stage's parents default to whatever produced its input.
         self._heads: dict[str | None, str] = {}
-        self._global_since: int | None = None
+        # Reasons a step learned for a passage before the stage that drops it is
+        # recorded (fetch_positions knows why a row is missing; the runner records
+        # the eligibility stage after it returns).
+        self._pending: dict[str, dict[str, str]] = {}
 
     # --- recording ------------------------------------------------------------------
 
@@ -182,11 +185,22 @@ class StageTrace:
 
     def attach(self, stage: str, card_id: str, collection: str | None, relation: str,
                parts: Iterable[Any], *, parents: Sequence[str] | None = None) -> None:
+        if parents is None and None in self._heads:
+            # Context attaches to a final result, so it follows the run-wide stages,
+            # not the card's collection's last per-collection one.
+            parents = (self._heads[None],)
         traced = self.open(stage, collection=collection, parents=parents, head=False)
         for part in parts:
             pid, col = _identity(part)
             traced.decisions.append(TracedDecision(
                 pid, "attached", col, attached_to=card_id, relation=relation))
+
+    def note_reason(self, stage: str, passage_id: str, reason: str) -> None:
+        self._pending.setdefault(stage, {})[passage_id] = reason
+
+    def pending_reasons(self, stage: str) -> dict[str, str]:
+        """The reasons noted for `stage`, cleared so a later instance starts empty."""
+        return self._pending.pop(stage, {})
 
     # --- reading ----------------------------------------------------------------------
 

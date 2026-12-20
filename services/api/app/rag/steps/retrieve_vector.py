@@ -6,6 +6,7 @@ import logging
 from typing import Mapping
 
 from app.config import settings
+from app.rag.pipelines import trace as stage_trace
 from app.rag.collection_scope import CollectionScope
 from app.rag.qdrant_client import get_qdrant_client, read_collection, searchable_indexed
 from app.rag.steps import degradation
@@ -122,6 +123,10 @@ async def run(
     # back to quota * candidate_multiplier.
     n = k if k is not None else quota * settings.candidate_multiplier
     params = search_params(oversampling, rescore)
+    trace = stage_trace.current()
+    # Each path's outcome, recorded once every collection is done so the trace lists
+    # them in the order the collections were asked for, not the order they finished.
+    path_log: dict[str, list[tuple[str, object]]] = {}
 
     async def _search_collection(col: str) -> tuple[str, list[RetrievalPath]]:
         scope = (scopes or {}).get(col) or CollectionScope(col)
@@ -136,6 +141,8 @@ async def run(
         labels.append("query")
 
         raw = await asyncio.gather(*coros, return_exceptions=True)
+        if trace is not None:
+            path_log[col] = list(zip(labels, raw))
         strategy_lists: list[RetrievalPath] = []
         for label, result in zip(labels, raw):
             if isinstance(result, BaseException):
@@ -154,6 +161,8 @@ async def run(
         *[_search_collection(col) for col in collections],
         return_exceptions=True,
     )
+    if trace is not None:
+        _trace_paths(trace, collections, path_log)
     output: dict[str, list[RetrievalPath]] = {}
     for item in results:
         if isinstance(item, BaseException):
@@ -167,3 +176,24 @@ async def run(
         if strategy_lists:
             output[col] = strategy_lists
     return output
+
+
+def _trace_paths(
+    trace: stage_trace.StageTrace, collections: list[str],
+    path_log: dict[str, list[tuple[str, object]]],
+) -> None:
+    """One stage per vector list: `retrieve:hyde` (labels hyde, hyde_1, ...) under the
+    collection's HyDE stage, or `retrieve:query`. A failed list is a stage with no
+    passages and the failure in `info`."""
+    for col in collections:
+        hyde_parent = trace.stage_ids("hyde", col)[-1:]
+        for label, result in path_log.get(col, []):
+            family = "query" if label == "query" else "hyde"
+            parents = () if family == "query" else hyde_parent
+            if isinstance(result, BaseException):
+                trace.open(f"retrieve:{family}", collection=col, parents=parents,
+                           path=family, path_label=label,
+                           info={"failed": type(result).__name__})
+            else:
+                trace.ranked(f"retrieve:{family}", result, collection=col,  # type: ignore[arg-type]
+                             parents=parents, path=family, path_label=label)

@@ -82,31 +82,28 @@
    [
     "positions",
     [
-     "f2",
-     "f1",
-     "f3",
-     "f4",
-     "f5",
-     "f6",
+     "b1",
+     "b3",
+     "b2",
      "s1",
      "s3",
      "s4",
      "s2",
-     "b1",
-     "b3",
-     "b2"
-    ]
-   ],
-   [
-    "cohere",
-    "church-fathers",
-    [
      "f2",
      "f1",
      "f3",
      "f4",
      "f5",
      "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4"
     ]
    ],
    [
@@ -121,11 +118,14 @@
    ],
    [
     "cohere",
-    "bible",
+    "church-fathers",
     [
-     "b1",
-     "b4",
-     "b3"
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
     ]
    ],
    [
@@ -815,31 +815,29 @@
    [
     "positions",
     [
-     "f2",
-     "f1",
-     "f3",
-     "f4",
-     "f5",
-     "f6",
+     "b1",
+     "b3",
+     "b2",
      "s1",
      "s3",
      "s4",
      "s2",
-     "b1",
-     "b3",
-     "b2"
-    ]
-   ],
-   [
-    "cohere",
-    "church-fathers",
-    [
      "f2",
      "f1",
      "f3",
      "f4",
      "f5",
      "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
     ]
    ],
    [
@@ -855,12 +853,14 @@
    ],
    [
     "cohere",
-    "bible",
+    "church-fathers",
     [
-     "b1",
-     "b3",
-     "b4",
-     "b2"
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
     ]
    ],
    [
@@ -1178,31 +1178,29 @@
    [
     "positions",
     [
-     "f2",
-     "f1",
-     "f3",
-     "f4",
-     "f5",
-     "f6",
+     "b1",
+     "b3",
+     "b2",
      "s1",
      "s3",
      "s4",
      "s2",
-     "b1",
-     "b3",
-     "b2"
-    ]
-   ],
-   [
-    "cohere",
-    "church-fathers",
-    [
      "f2",
      "f1",
      "f3",
      "f4",
      "f5",
      "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
     ]
    ],
    [
@@ -1218,12 +1216,14 @@
    ],
    [
     "cohere",
-    "bible",
+    "church-fathers",
     [
-     "b1",
-     "b3",
-     "b4",
-     "b2"
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
     ]
    ],
    [
@@ -1491,26 +1491,24 @@
    [
     "positions",
     [
-     "f2",
-     "f1",
-     "f4",
-     "f6",
+     "b1",
+     "b3",
      "s1",
      "s3",
      "s4",
-     "b1",
-     "b3"
+     "f2",
+     "f1",
+     "f4",
+     "f6"
     ]
    ],
    [
     "cohere",
-    "church-fathers",
+    "bible",
     [
-     "f2",
-     "f3",
-     "f1",
-     "f4",
-     "f6"
+     "b1",
+     "b3",
+     "b4"
     ]
    ],
    [
@@ -1525,11 +1523,13 @@
    ],
    [
     "cohere",
-    "bible",
+    "church-fathers",
     [
-     "b1",
-     "b4",
-     "b3"
+     "f2",
+     "f3",
+     "f1",
+     "f4",
+     "f6"
     ]
    ],
    [
@@ -1803,31 +1803,29 @@
    [
     "positions",
     [
-     "f2",
-     "f1",
-     "f3",
-     "f4",
-     "f5",
-     "f6",
+     "b1",
+     "b3",
+     "b2",
      "s1",
      "s3",
      "s4",
      "s2",
-     "b1",
-     "b3",
-     "b2"
-    ]
-   ],
-   [
-    "cohere",
-    "church-fathers",
-    [
      "f2",
      "f1",
      "f3",
      "f4",
      "f5",
      "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
     ]
    ],
    [
@@ -1843,12 +1841,14 @@
    ],
    [
     "cohere",
-    "bible",
+    "church-fathers",
     [
-     "b1",
-     "b3",
-     "b4",
-     "b2"
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
     ]
    ],
    [
@@ -2242,31 +2242,29 @@
    [
     "positions",
     [
-     "f2",
-     "f1",
-     "f3",
-     "f4",
-     "f5",
-     "f6",
+     "b1",
+     "b3",
+     "b2",
      "s1",
      "s3",
      "s4",
      "s2",
-     "b1",
-     "b3",
-     "b2"
-    ]
-   ],
-   [
-    "cohere",
-    "church-fathers",
-    [
      "f2",
      "f1",
      "f3",
      "f4",
      "f5",
      "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
     ]
    ],
    [
@@ -2282,12 +2280,14 @@
    ],
    [
     "cohere",
-    "bible",
+    "church-fathers",
     [
-     "b1",
-     "b3",
-     "b4",
-     "b2"
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
     ]
    ],
    [
@@ -2598,31 +2598,29 @@
    [
     "positions",
     [
-     "f2",
-     "f1",
-     "f3",
-     "f4",
-     "f5",
-     "f6",
+     "b1",
+     "b3",
+     "b2",
      "s1",
      "s3",
      "s4",
      "s2",
-     "b1",
-     "b3",
-     "b2"
-    ]
-   ],
-   [
-    "cohere",
-    "church-fathers",
-    [
      "f2",
      "f1",
      "f3",
      "f4",
      "f5",
      "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
     ]
    ],
    [
@@ -2638,12 +2636,14 @@
    ],
    [
     "cohere",
-    "bible",
+    "church-fathers",
     [
-     "b1",
-     "b3",
-     "b4",
-     "b2"
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
     ]
    ],
    [
@@ -2952,24 +2952,24 @@
      "L25",
      "L5",
      "L24",
-     "L23",
      "L6",
-     "L22",
+     "L23",
      "L7",
-     "L8",
+     "L22",
      "L21",
-     "L9",
+     "L8",
      "L20",
+     "L9",
      "L19",
      "L10",
-     "L11",
      "L18",
-     "L17",
+     "L11",
      "L12",
+     "L17",
      "L16",
      "L13",
-     "L14",
-     "L15"
+     "L15",
+     "L14"
     ]
    ],
    [
@@ -2988,14 +2988,14 @@
      "L25",
      "L5",
      "L24",
-     "L23",
      "L6",
-     "L22",
+     "L23",
      "L7",
-     "L8",
+     "L22",
      "L21",
-     "L9",
+     "L8",
      "L20",
+     "L9",
      "L19",
      "L10"
     ]
@@ -3229,31 +3229,29 @@
    [
     "positions",
     [
-     "f2",
-     "f1",
-     "f3",
-     "f4",
-     "f5",
-     "f6",
+     "b1",
+     "b3",
+     "b2",
      "s1",
      "s3",
      "s4",
      "s2",
-     "b1",
-     "b3",
-     "b2"
-    ]
-   ],
-   [
-    "cohere",
-    "church-fathers",
-    [
      "f2",
      "f1",
      "f3",
      "f4",
      "f5",
      "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
     ]
    ],
    [
@@ -3269,12 +3267,14 @@
    ],
    [
     "cohere",
-    "bible",
+    "church-fathers",
     [
-     "b1",
-     "b3",
-     "b4",
-     "b2"
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
     ]
    ],
    [
@@ -3492,7 +3492,7 @@
       "message": "pool exhausted"
      },
      "reason": "OSError",
-     "scope": "church-fathers",
+     "scope": "bible",
      "stage": "fetch_positions"
     },
     {
@@ -3512,14 +3512,14 @@
       "message": "pool exhausted"
      },
      "reason": "OSError",
-     "scope": "bible",
+     "scope": "church-fathers",
      "stage": "fetch_positions"
     }
    ],
    "degradations": [
-    "fetch_positions:church-fathers:OSError",
+    "fetch_positions:bible:OSError",
     "fetch_positions:summa:OSError",
-    "fetch_positions:bible:OSError"
+    "fetch_positions:church-fathers:OSError"
    ],
    "delivery_outcome": "complete",
    "latency_eligible": false,
@@ -3617,31 +3617,29 @@
    [
     "positions",
     [
-     "f2",
-     "f1",
-     "f3",
-     "f4",
-     "f5",
-     "f6",
+     "b1",
+     "b3",
+     "b2",
      "s1",
      "s3",
      "s4",
      "s2",
-     "b1",
-     "b3",
-     "b2"
-    ]
-   ],
-   [
-    "cohere",
-    "church-fathers",
-    [
      "f2",
      "f1",
      "f3",
      "f4",
      "f5",
      "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
     ]
    ],
    [
@@ -3657,12 +3655,14 @@
    ],
    [
     "cohere",
-    "bible",
+    "church-fathers",
     [
-     "b1",
-     "b3",
-     "b4",
-     "b2"
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
     ]
    ],
    [
@@ -3881,31 +3881,29 @@
    [
     "positions",
     [
-     "f2",
-     "f1",
-     "f3",
-     "f4",
-     "f5",
-     "f6",
+     "b1",
+     "b3",
+     "b2",
      "s1",
      "s3",
      "s4",
      "s2",
-     "b1",
-     "b3",
-     "b2"
-    ]
-   ],
-   [
-    "cohere",
-    "church-fathers",
-    [
      "f2",
      "f1",
      "f3",
      "f4",
      "f5",
      "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
     ]
    ],
    [
@@ -3921,12 +3919,14 @@
    ],
    [
     "cohere",
-    "bible",
+    "church-fathers",
     [
-     "b1",
-     "b3",
-     "b4",
-     "b2"
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
     ]
    ],
    [

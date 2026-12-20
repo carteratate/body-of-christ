@@ -19,7 +19,7 @@ from dataclasses import dataclass
 
 from app.rag.steps.budget import TerminalSeats
 from app.rag.steps.retrieve_fts import FTS_MODES, FtsMode
-from app.rag.steps.rerank import RerankConfig
+from app.rag.steps.rerank import FastlaneRerankConfig, RerankConfig
 
 
 @dataclass(frozen=True)
@@ -194,3 +194,60 @@ PIPELINES: dict[str, PipelineConfig] = {
         hyde_sample=1,
     ),
 }
+
+
+# --- Fastlane (#690): evaluation only, never offered to a search --------------------
+#
+# Eight arms, one bit each for HyDE, the dedicated reranker (Cohere) and the listwise
+# LLM call: "000" is fusion alone, "111" every stage. Everything else is production's
+# (keyword search on and matching half the terms, RRF k and Qdrant settings from the
+# deployment, Luna at its default model and effort). They live here and not in
+# PIPELINES, so no route, saved search or `run_eval_suite.py --pipelines` reaches them
+# by name; the evaluation platform asks for them through `fastlane_arm`.
+#
+# Routes the production rule cannot express use `FastlaneRerankConfig`: "x00" ends at
+# fusion and "x01" seats each collection's first `FASTLANE_LLM_SEATS` in RRF order for
+# the listwise call. "x10" is Cohere alone (terminal, as `hyde_cohere`) and "x11" is
+# production's Cohere -> listwise with its seats. A HyDE-off arm derives its retrieval
+# depth from its path count, as `nohyde_cohere` does.
+FASTLANE_LLM_SEATS = TerminalSeats(minimum=10, total=80, maximum=25)
+
+# Production, pinned: the control every Fastlane comparison is read against. A test
+# holds it equal to `PIPELINES[_PRODUCTION_PIPELINE]`, so moving production fails
+# until this is re-pinned on purpose, and holds "111" equal to it.
+FASTLANE_CONTROL = PIPELINES["hyde_cohere_luna_seats10t80_ftsminmatch"]
+
+
+def _fastlane(bits: str) -> PipelineConfig:
+    hyde, cohere, listwise = (b == "1" for b in bits)
+    retrieval = RetrievalConfig(hyde=hyde, fts=True, fts_mode="min_match")
+    rerank: RerankConfig
+    if cohere:
+        rerank = RerankConfig(
+            use_cohere=True, llm_provider="luna" if listwise else None,
+            terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
+        )
+    else:
+        rerank = FastlaneRerankConfig(
+            use_cohere=False, llm_provider="luna" if listwise else None,
+            terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
+        )
+    return PipelineConfig(name=f"fastlane_{bits}", retrieval=retrieval, rerank=rerank)
+
+
+FASTLANE_ARMS: dict[str, PipelineConfig] = {
+    bits: _fastlane(bits)
+    for bits in (f"{n:03b}" for n in range(8))
+}
+
+
+def fastlane_arm(bits: str) -> PipelineConfig:
+    """A Fastlane arm by its bits (HyDE, Cohere, listwise), e.g. "101"; "control" for
+    the pinned production arm."""
+    if bits == "control":
+        return FASTLANE_CONTROL
+    try:
+        return FASTLANE_ARMS[bits]
+    except KeyError:
+        raise ValueError(f"unknown Fastlane arm {bits!r}; expected one of "
+                         f"{sorted(FASTLANE_ARMS)} or 'control'") from None

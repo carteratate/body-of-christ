@@ -20,6 +20,7 @@ from collections import deque
 import cohere
 
 from app.config import settings
+from app.rag.pipelines import trace as stage_trace
 from app.rag.steps import budget, degradation
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.rerank_docs import cohere_document
@@ -321,6 +322,7 @@ async def run_per_collection(
                 details={"hint": "Set COHERE_API_KEY to enable Cohere reranking."},
             )
             out[col] = _fallback_ranked(col_candidates)
+        _trace_cohere(active, out, {col: "client_not_initialized" for col in active})
         return out
 
     semaphore = asyncio.Semaphore(settings.cohere_concurrency)
@@ -334,6 +336,7 @@ async def run_per_collection(
     )
 
     out: dict[str, list[RankedChunk]] = {}
+    fallbacks: dict[str, str] = {}
     for col, result in zip(cols, results):
         if isinstance(result, BaseException):
             # Degrade this collection to RRF order rather than losing the query.
@@ -346,6 +349,30 @@ async def run_per_collection(
                 scope=col, details={"message": str(result)[:300]},
             )
             out[col] = _fallback_ranked(active[col])
+            fallbacks[col] = type(result).__name__
         else:
             out[col] = result
+    _trace_cohere(active, out, fallbacks)
     return out
+
+
+def _trace_cohere(
+    active: dict[str, list[ChunkCandidate]], out: dict[str, list[RankedChunk]],
+    fallbacks: dict[str, str],
+) -> None:
+    """Per collection, `collection_trim` (the prefix one search unit holds; Cohere
+    scores every passage it is sent, so the prefix is as long as its output) and then
+    `cohere`'s order. A collection Cohere failed on keeps every candidate in RRF order
+    with `rrf_fallback` scores, and both stages say so in `info`."""
+    trace = stage_trace.current()
+    if trace is None:
+        return
+    for col, candidates in active.items():
+        ranked = out.get(col, [])
+        fallback = fallbacks.get(col)
+        info = {"fallback": fallback} if fallback else None
+        sent = candidates if fallback else candidates[:len(ranked)]
+        trace.narrow("collection_trim", candidates, sent, reason="cohere_unit_budget",
+                     collection=col, cutoff=None if fallback else len(sent), info=info)
+        trace.narrow("cohere", sent, ranked, reason="not_ranked", collection=col,
+                     info=info)
