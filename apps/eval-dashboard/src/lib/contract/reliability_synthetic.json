@@ -1,0 +1,351 @@
+{
+ "arms": [
+  {
+   "arm_id": "a000",
+   "code": "000",
+   "label": "keyword + vector only"
+  },
+  {
+   "arm_id": "a100",
+   "code": "100",
+   "label": "HyDE"
+  },
+  {
+   "arm_id": "a010",
+   "code": "010",
+   "label": "Cohere"
+  }
+ ],
+ "arms_data": [
+  {
+   "arm_id": "a000",
+   "degraded": [],
+   "experienced_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "experienced_success",
+    "n_contributing": 5,
+    "numerator": 5,
+    "scope": "questions answered, retries and fallback",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "failures": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 5,
+    "scope": "first attempts that completed",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "first_attempts": 5,
+   "missing_set_judgments": [],
+   "retries": [],
+   "unjudged_cards": 0
+  },
+  {
+   "arm_id": "a100",
+   "degraded": [
+    {
+     "attempt_id": "contract-syn:synthetic-03:a100:0",
+     "case_id": "synthetic-03",
+     "degradations": [
+      "hyde_partial"
+     ],
+     "reason": "one HyDE draw failed (synthetic)"
+    }
+   ],
+   "experienced_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "experienced_success",
+    "n_contributing": 5,
+    "numerator": 4,
+    "scope": "questions answered, retries and fallback",
+    "unit": null,
+    "value": 0.8,
+    "version": "reliability-v1"
+   },
+   "failures": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 4,
+    "scope": "first attempts that completed",
+    "unit": null,
+    "value": 0.8,
+    "version": "reliability-v1"
+   },
+   "first_attempts": 5,
+   "missing_set_judgments": [],
+   "retries": [],
+   "unjudged_cards": 0
+  },
+  {
+   "arm_id": "a010",
+   "degraded": [],
+   "experienced_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "experienced_success",
+    "n_contributing": 5,
+    "numerator": 5,
+    "scope": "questions answered, retries and fallback",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "failures": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 5,
+    "scope": "first attempts that completed",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "first_attempts": 5,
+   "missing_set_judgments": [],
+   "retries": [],
+   "unjudged_cards": 0
+  },
+  {
+   "arm_id": "a001",
+   "degraded": [],
+   "experienced_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "experienced_success",
+    "n_contributing": 6,
+    "numerator": 5,
+    "scope": "questions answered, retries and fallback",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "failures": [
+    {
+     "attempt_id": "contract-syn:synthetic-02:a001:0:first",
+     "case_id": "synthetic-02",
+     "completion": "failed",
+     "reason": "listwise timed out (synthetic)"
+    }
+   ],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0:first"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 4,
+    "scope": "first attempts that completed",
+    "unit": null,
+    "value": 0.8,
+    "version": "reliability-v1"
+   },
+   "first_attempts": 5,
+   "missing_set_judgments": [],
+   "retries": [
+    {
+     "attempt_id": "contract-syn:synthetic-02:a001:0",
+     "case_id": "synthetic-02",
+     "completion": "completed",
+     "parent": "contract-syn:synthetic-02:a001:0:first"
+    }
+   ],
+   "unjudged_cards": 0
+  }
+ ],
+ "baseline": "a111",
+ "cohort": [
+  "a000",
+  "a100",
+  "a010"
+ ],
+ "cohort_limited": false,
+ "exploratory": false,
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Fixture run: retrieval lists, scores and",
+   "Synthetic judgments: no model produced t",
+   "Every provider call was a fake; no money"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "judge": {
+  "calibration": null,
+  "calibration_note": "No repeated judgments in this run.",
+  "preferences": 0,
+  "statuses": {
+   "valid": 99
+  },
+  "swapped": 0
+ },
+ "judging": {
+  "available": false,
+  "calibration": null,
+  "error": null,
+  "pools": {
+   "errors": [],
+   "note": "A version is written once and only adds ",
+   "pools": [
+    {
+     "name": "synthetic-prayer-pool",
+     "synthetic": true,
+     "versions": [
+      {
+       "added": 12,
+       "added_contexts": 0,
+       "cases": 1,
+       "contexts": 0,
+       "created_at": "2026-01-01T00:00:00+00:00",
+       "digest": "30d63cd1cc27",
+       "entries": 12,
+       "parent_version": null,
+       "used_by_run": false,
+       "version": 1
+      },
+      {
+       "added": 1,
+       "added_contexts": 0,
+       "cases": 1,
+       "contexts": 0,
+       "created_at": "2026-01-01T00:00:00+00:00",
+       "digest": "89ed506c01df",
+       "entries": 13,
+       "parent_version": 1,
+       "used_by_run": false,
+       "version": 2
+      }
+     ]
+    }
+   ],
+   "root": "$THEOEVAL_HOME/pools",
+   "rubrics": [
+    "passage-v1@6b89093f14fe"
+   ]
+  },
+  "preflight": null,
+  "queue": null,
+  "version": "judgeview-v1"
+ },
+ "paired_cases": [
+  "synthetic-00",
+  "synthetic-02"
+ ],
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "quota_note": "No judge quota pause is recorded in this",
+ "quota_pauses": [],
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "synthetic",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-syn",
+  "suite": "synthetic-5-seed0"
+ },
+ "stability": [
+  {
+   "arm_id": "a000",
+   "case_id": "synthetic-00",
+   "overlap": 0.3333333333333333,
+   "q_diff": -20.007991141912754,
+   "same_first_strong": true
+  },
+  {
+   "arm_id": "a100",
+   "case_id": "synthetic-00",
+   "overlap": 0.45454545454545453,
+   "q_diff": -16.14953866772602,
+   "same_first_strong": false
+  },
+  {
+   "arm_id": "a010",
+   "case_id": "synthetic-00",
+   "overlap": 0.4444444444444444,
+   "q_diff": -8.72299058319173,
+   "same_first_strong": true
+  }
+ ],
+ "view": "reliability"
+}

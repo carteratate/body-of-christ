@@ -1,0 +1,568 @@
+{
+ "arms": [
+  {
+   "arm_id": "a111",
+   "code": "111",
+   "label": "Production shape: HyDE, Cohere, listwise"
+  },
+  {
+   "arm_id": "a110",
+   "code": "110",
+   "label": "No listwise: HyDE, Cohere"
+  }
+ ],
+ "arms_data": [
+  {
+   "arm_id": "a111",
+   "degraded": [],
+   "experienced_success": {
+    "contributing": [
+     "contract-judging:a111:0"
+    ],
+    "denominator": 1,
+    "exclusions": [],
+    "key": "experienced_success",
+    "n_contributing": 1,
+    "numerator": 1,
+    "scope": "questions answered, retries and fallback",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "failures": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-judging:a111:0"
+    ],
+    "denominator": 1,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 1,
+    "numerator": 1,
+    "scope": "first attempts that completed",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "first_attempts": 1,
+   "missing_set_judgments": [],
+   "retries": [],
+   "unjudged_cards": 0
+  },
+  {
+   "arm_id": "a110",
+   "degraded": [],
+   "experienced_success": {
+    "contributing": [
+     "contract-judging:a110:0"
+    ],
+    "denominator": 1,
+    "exclusions": [],
+    "key": "experienced_success",
+    "n_contributing": 1,
+    "numerator": 1,
+    "scope": "questions answered, retries and fallback",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "failures": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-judging:a110:0"
+    ],
+    "denominator": 1,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 1,
+    "numerator": 1,
+    "scope": "first attempts that completed",
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "first_attempts": 1,
+   "missing_set_judgments": [],
+   "retries": [],
+   "unjudged_cards": 0
+  }
+ ],
+ "baseline": "a110",
+ "cohort": [
+  "a111",
+  "a110"
+ ],
+ "cohort_limited": false,
+ "exploratory": false,
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Fixture run: retrieval lists, scores and",
+   "Synthetic judgments: no model produced t",
+   "Every provider call was a fake; no money"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "judge": {
+  "calibration": null,
+  "calibration_note": "No repeated judgments in this run.",
+  "preferences": 0,
+  "statuses": {
+   "invalid": 10,
+   "valid": 25
+  },
+  "swapped": 0
+ },
+ "judging": {
+  "available": true,
+  "calibration": {
+   "bad_fields": [],
+   "forecast": "# Calibration forecast (synthetic)\n\nNo c",
+   "note": "Agreement measures the judge's consisten",
+   "report": {
+    "histograms": {
+     "b1": {
+      "0": 21,
+      "1": 18,
+      "2": 24,
+      "3": 22,
+      "4": 15
+     }
+    },
+    "passage_repeat": {
+     "b1": {
+      "exact": 0.71,
+      "kappa": 0.82,
+      "n": 300,
+      "severe": 4,
+      "within_one": 0.96
+     },
+     "b10": {
+      "exact": 0.66,
+      "kappa": 0.77,
+      "n": 300,
+      "severe": 7,
+      "within_one": 0.94
+     },
+     "b25": {
+      "exact": 0.6,
+      "kappa": 0.7,
+      "n": 300,
+      "severe": 12,
+      "within_one": 0.9
+     },
+     "b5": {
+      "exact": 0.68,
+      "kappa": 0.79,
+      "n": 300,
+      "severe": 6,
+      "within_one": 0.95
+     }
+    },
+    "passage_vs_single": {
+     "b10": {
+      "exact": 0.7,
+      "kappa": 0.81,
+      "n": 100,
+      "severe": 2,
+      "within_one": 0.96
+     },
+     "b25": {
+      "exact": 0.62,
+      "kappa": 0.72,
+      "n": 100,
+      "severe": 5,
+      "within_one": 0.91
+     },
+     "b5": {
+      "exact": 0.74,
+      "kappa": 0.84,
+      "n": 100,
+      "severe": 1,
+      "within_one": 0.97
+     }
+    },
+    "preference_counts": {
+     "first": 11,
+     "second": 7,
+     "tie": 2
+    },
+    "preference_repeat": {
+     "agreement": 0.8
+    },
+    "reversal_rate": 0.1,
+    "run_id": "contract-judging",
+    "set_order": {
+     "complementarity": {
+      "exact": 0.55,
+      "kappa": 0.6,
+      "n": 20,
+      "severe": 2,
+      "within_one": 0.9
+     },
+     "holistic": {
+      "exact": 0.6,
+      "kappa": 0.66,
+      "n": 20,
+      "severe": 1,
+      "within_one": 0.95
+     }
+    },
+    "set_repeat": {
+     "complementarity": {
+      "exact": 0.65,
+      "kappa": 0.71,
+      "n": 40,
+      "severe": 1,
+      "within_one": 0.95
+     },
+     "holistic": {
+      "exact": 0.7,
+      "kappa": 0.76,
+      "n": 40,
+      "severe": 0,
+      "within_one": 0.98
+     }
+    },
+    "side_pairs": 20,
+    "side_reversals": 2,
+    "spread": {
+     "b1": 1.31,
+     "b10": 1.27
+    },
+    "tie_mismatches": 1,
+    "validity": {
+     "b1": {
+      "invalid": 3,
+      "uncertain": 1,
+      "valid": 96
+     },
+     "b10": {
+      "invalid": 2,
+      "valid": 98
+     }
+    },
+    "version": "agreement-v1"
+   },
+   "unknown_keys": [],
+   "version": "agreement-v1"
+  },
+  "error": null,
+  "pools": {
+   "errors": [],
+   "note": "A version is written once and only adds ",
+   "pools": [
+    {
+     "name": "synthetic-prayer-pool",
+     "synthetic": true,
+     "versions": [
+      {
+       "added": 12,
+       "added_contexts": 0,
+       "cases": 1,
+       "contexts": 0,
+       "coverage": {
+        "contributing": [
+         "662d930514c5",
+         "dcf923aeb70a",
+         "077be13be7e6"
+        ],
+        "denominator": 12,
+        "exclusions": [
+         "unjudged: 2"
+        ],
+        "key": "pool_coverage",
+        "n_contributing": 10,
+        "numerator": 10,
+        "scope": "entries with a valid raw grade from this",
+        "unit": null,
+        "value": 0.8333333333333334,
+        "version": "judgeview-v1"
+       },
+       "created_at": "2026-01-01T00:00:00+00:00",
+       "digest": "30d63cd1cc27",
+       "entries": 12,
+       "parent_version": null,
+       "unknown": {
+        "unjudged": 2
+       },
+       "used_by_run": true,
+       "version": 1
+      },
+      {
+       "added": 1,
+       "added_contexts": 0,
+       "cases": 1,
+       "contexts": 0,
+       "created_at": "2026-01-01T00:00:00+00:00",
+       "digest": "89ed506c01df",
+       "entries": 13,
+       "parent_version": 1,
+       "used_by_run": false,
+       "version": 2
+      }
+     ]
+    }
+   ],
+   "root": "$THEOEVAL_HOME/pools",
+   "rubrics": [
+    "passage-v1@6b89093f14fe"
+   ]
+  },
+  "preflight": {
+   "at": "2026-01-01T00:00:00+00:00",
+   "checks": [
+    {
+     "detail": "synthetic: no check was run",
+     "name": "environment",
+     "ok": true
+    },
+    {
+     "detail": "synthetic: no check was run",
+     "name": "workdir",
+     "ok": true
+    },
+    {
+     "detail": "synthetic: no check was run",
+     "name": "settings",
+     "ok": true
+    }
+   ],
+   "cli_version": "synthetic",
+   "effort": "high",
+   "extra_usage_off_confirmed": "2026-12-20",
+   "model": "claude-opus-5-5",
+   "ok": true,
+   "subscription_type": "max"
+  },
+  "queue": {
+   "by_task": {
+    "passage": {
+     "done": 1,
+     "left": 1
+    },
+    "preference": {
+     "left": 1
+    },
+    "set": {
+     "done": 1,
+     "left": 1
+    }
+   },
+   "failed_tries": {
+    "error": 1,
+    "invalid": 1
+   },
+   "figures": {
+    "done": {
+     "contributing": [
+      "job-2d26fe062fc6eb13b0a3d53c",
+      "job-161b23162702add0165b0864"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "judge_done",
+     "n_contributing": 2,
+     "numerator": 2,
+     "scope": "jobs whose last try ended valid, uncerta",
+     "unit": null,
+     "value": 0.4,
+     "version": "judgeview-v1"
+    },
+    "failed_tries": {
+     "contributing": [],
+     "denominator": null,
+     "exclusions": [],
+     "key": "judge_failed_tries",
+     "n_contributing": 0,
+     "numerator": 2,
+     "scope": "tries that count against the retry cap: ",
+     "unit": null,
+     "value": 2,
+     "version": "judgeview-v1"
+    },
+    "left": {
+     "contributing": [
+      "job-ddf8da9c1e65a8078313e843",
+      "job-1cb8ad6caf7f60ef6aa0b113",
+      "job-161c4ddd138f55fc3b37b46a"
+     ],
+     "denominator": null,
+     "exclusions": [],
+     "key": "judge_left",
+     "n_contributing": 3,
+     "numerator": null,
+     "scope": "jobs still to judge: never tried, stoppe",
+     "unit": null,
+     "value": 3,
+     "version": "judgeview-v1"
+    }
+   },
+   "groups": {
+    "done": 2,
+    "exhausted": 0,
+    "in_flight": 0,
+    "left": 3,
+    "unjudgeable": 0
+   },
+   "jobs": [
+    {
+     "case_id": "fixture-prayer",
+     "detail": null,
+     "est_tokens": 15263,
+     "group": "done",
+     "items": 10,
+     "job_id": "job-2d26fe062fc6eb13b0a3d53c",
+     "last_at": "2026-01-01T00:00:00+00:00",
+     "pool": "synthetic-prayer-pool/v1",
+     "repetition": 0,
+     "state": "valid",
+     "task": "passage",
+     "tries": 2,
+     "variant": "raw"
+    },
+    {
+     "case_id": "fixture-prayer",
+     "detail": null,
+     "est_tokens": 7761,
+     "group": "left",
+     "items": 2,
+     "job_id": "job-ddf8da9c1e65a8078313e843",
+     "last_at": null,
+     "pool": "synthetic-prayer-pool/v1",
+     "repetition": 0,
+     "state": "pending",
+     "task": "passage",
+     "tries": 0,
+     "variant": "raw"
+    },
+    {
+     "case_id": "fixture-prayer",
+     "detail": null,
+     "est_tokens": 9609,
+     "group": "done",
+     "items": 6,
+     "job_id": "job-161b23162702add0165b0864",
+     "last_at": "2026-01-01T00:00:00+00:00",
+     "pool": null,
+     "repetition": 0,
+     "state": "valid",
+     "task": "set",
+     "tries": 1,
+     "variant": null
+    },
+    {
+     "case_id": "fixture-prayer",
+     "detail": "subscription usage limit reached; resets",
+     "est_tokens": 12273,
+     "group": "left",
+     "items": 8,
+     "job_id": "job-1cb8ad6caf7f60ef6aa0b113",
+     "last_at": "2026-01-01T00:00:00+00:00",
+     "pool": null,
+     "repetition": 0,
+     "state": "limit",
+     "task": "set",
+     "tries": 1,
+     "variant": null
+    }
+   ],
+   "left_tokens": 36916,
+   "limits": {
+    "backend_errors_stopped": false,
+    "refused": [],
+    "resets_at": 1797775200,
+    "session_stop": "subscription_limit",
+    "subscription": [
+     {
+      "at": "2026-01-01T00:00:00+00:00",
+      "detail": "subscription usage limit reached; resets",
+      "job_id": "job-1cb8ad6caf7f60ef6aa0b113",
+      "still_pending": true
+     }
+    ],
+    "trailing_backend_errors": 0
+   },
+   "n_jobs": 5,
+   "retry_cap": {
+    "known": true,
+    "note": "retry cap 3 from judge_queue.json",
+    "value": 3
+   },
+   "session_error": null,
+   "states": {
+    "limit": 1,
+    "pending": 2,
+    "valid": 2
+   },
+   "tokens": {
+    "dispatched": 5,
+    "note": "a try whose usage is unknown counts its ",
+    "unknown_usage_tries": 2,
+    "used_or_reserved": 42068
+   }
+  },
+  "version": "judgeview-v1"
+ },
+ "paired_cases": [
+  "fixture-prayer"
+ ],
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "quota_note": "1 subscription limit(s) recorded by the ",
+ "quota_pauses": [
+  {
+   "at": "2026-01-01T00:00:00+00:00",
+   "detail": "subscription usage limit reached; resets",
+   "job_id": "job-1cb8ad6caf7f60ef6aa0b113",
+   "still_pending": true
+  }
+ ],
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "fixture-2026-12-20",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-judging",
+  "suite": "fixture-prayer"
+ },
+ "stability": [
+  {
+   "arm_id": "a111",
+   "case_id": "fixture-prayer",
+   "overlap": 0.75,
+   "q_diff": 4.211840741930104,
+   "same_first_strong": true
+  }
+ ],
+ "view": "reliability"
+}

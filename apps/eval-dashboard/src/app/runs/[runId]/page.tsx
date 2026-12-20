@@ -2,10 +2,12 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
+import { FilterBar } from "@/components/FilterBar";
 import { Pareto } from "@/components/Pareto";
+import { Suspense } from "react";
 import { toQuery } from "@/components/RunNav";
 import { ViewShell } from "@/components/ViewShell";
-import { num } from "@/lib/format";
+import { cohortArms, num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +31,9 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   const label = Object.fromEntries(v.arms.map((a) => [a.arm_id, a]));
   return (
     <ViewShell head={v} active="Overview" query={query}>
+      <Suspense>
+        <FilterBar arms={v.arms.map((a) => a.arm_id)} filters={v.filters} cohort={v.cohort} />
+      </Suspense>
       <h2>Leaderboard</h2>
       <div className="scroll">
         <table data-testid="leaderboard">
@@ -74,7 +79,11 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                   <Fig f={a.blocks} defs={defs} />
                 </td>
                 <td>
-                  {a.frontier ? (
+                  {a.filtered_out.length ? (
+                    <span className="small muted" data-testid={`filtered-${a.arm_id}`}>
+                      set aside: {a.filtered_out.join("; ")}
+                    </span>
+                  ) : a.frontier ? (
                     <span className="frontier">on frontier</span>
                   ) : a.not_comparable ? (
                     <span className="small muted">{a.not_comparable}</span>
@@ -87,7 +96,10 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="small muted">{v.frontier_note} Arms with promotion blocks are listed in Quality.</p>
+      <p className="small muted">
+        {v.frontier_note} Filters apply before the frontier: an arm set aside stays in the table but neither joins the
+        frontier nor dominates an arm on it. Arms with promotion blocks are listed in Quality.
+      </p>
 
       <h2>Quality against time and cost</h2>
       <Pareto arms={v.arms_data} />
@@ -98,7 +110,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           <thead>
             <tr>
               <th>Question</th>
-              {v.arms.map((a) => (
+              {cohortArms(v).map((a) => (
                 <th className="n" key={a.arm_id}>
                   {a.arm_id}
                 </th>
@@ -116,7 +128,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                     <div className="small muted">not in the paired comparison</div>
                   )}
                 </td>
-                {v.arms.map((a) => (
+                {cohortArms(v).map((a) => (
                   <td className="n" key={a.arm_id}>
                     {num(c.scores["original-v1"]?.[a.arm_id], 1)}
                   </td>

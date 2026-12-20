@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cohortArms } from "@/lib/format";
 import { Suspense } from "react";
 import { Indicators } from "./Indicators";
 import { ProfileBar } from "./ProfileBar";
@@ -27,7 +28,7 @@ export function ViewShell({
       <Indicators ind={head.indicators} />
       <RunNav runId={head.run.run_id} active={active} query={query} />
       <Suspense>
-        <ProfileBar exploratory={head.exploratory} arms={head.arms.map((a) => a.arm_id)} baseline={head.baseline} />
+        <ProfileBar exploratory={head.exploratory} arms={cohortArms(head).map((a) => a.arm_id)} baseline={head.baseline} />
       </Suspense>
       <p className="small muted">
         Profile {head.profile.name} · baseline {head.baseline ?? "—"} · {head.paired_cases.length} paired open

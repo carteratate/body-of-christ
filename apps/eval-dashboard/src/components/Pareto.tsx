@@ -74,9 +74,10 @@ export function Pareto({ arms }: { arms: Arm[] }) {
                 cx={sx(p.x)}
                 cy={sy(p.y)}
                 r={r}
-                fill={p.a.frontier ? "var(--accent)" : "var(--g2)"}
+                fill={p.a.filtered_out.length ? "none" : p.a.frontier ? "var(--accent)" : "var(--g2)"}
                 fillOpacity={0.7}
                 stroke="var(--fg)"
+                strokeDasharray={p.a.filtered_out.length ? "3 2" : undefined}
                 strokeWidth={p.a.frontier ? 1.5 : 0.5}
               />
               <text x={right ? sx(p.x) - r - 3 : sx(p.x) + r + 3} y={sy(p.y) + 4} textAnchor={right ? "end" : "start"}>
@@ -88,8 +89,8 @@ export function Pareto({ arms }: { arms: Arm[] }) {
       </svg>
       <p className="small muted">
         Accent colour with a heavy outline: on the frontier (no other arm is at least as good on Q, median time and
-        cost, and better on one). Bubble area: estimated cost per attempt. A frontier marker is not a significance
-        claim.
+        cost, and better on one). Bubble area: estimated cost per attempt. Hollow, dashed: set aside by a filter. A
+        frontier marker is not a significance claim.
       </p>
     </div>
   );
