@@ -366,7 +366,14 @@ tracing on, against production's providers. eval2a's CLI calls both
 - **Refusals.** These happen before any call:
   - no cap or no authorizer;
   - an unbounded forecast;
-  - a cap below the remaining worst case plus what is already spent;
+  - a cap that, less what is already spent, does not cover the next search's worst case
+    (`start_needs_usd`). A cap below the whole plan's worst case is allowed: the run
+    stops cleanly at the cap, exports what it bought, and says how far it got
+    (`cap_covers`). Every HTTP request a paid call sends is counted at the transport: a
+    retry inside the call settles it at its whole reservation, and a request beyond those
+    the reservation was priced for reserves the call's worst case again or is never sent.
+    A call costing more than its reservation raises `WorstCaseExceeded`, reported apart
+    from an ordinary stop at the cap;
   - a plan with no `capture_inputs`;
   - a resume under another plan, cap or authorizer, or with an open reservation.
 - **The cap.** Before each item, an item the remaining cap cannot cover is not started,
@@ -461,7 +468,6 @@ pinned control (`FASTLANE_CONTROL`) except for its paths:
 - **Not yet.** Budget sweeps (experiment 5) and native budgets for the arms without
   Cohere (C8) wait for Carter's choice of budgets.
 
-<<<<<<< HEAD
 ## Plain language in the read API
 
 Every definition from `GET /api/definitions` also carries `label` (words, not letters) and
@@ -471,7 +477,7 @@ in words; the production control says so) and `no_comparison`: why no quality ca
 compared, in plain words, or null when it can. The question payload's arms carry `meaning`
 too. Indicator notes, the frontier note, transition approximations, latency's missing list
 and the judging notes are plain sentences.
-=======
+
 ## Overview filters and the dashboard's type contract
 
 `GET /api/runs/{run}/views/{name}` takes `arms=a,b,…`, a cohort: questions are paired over
@@ -484,7 +490,6 @@ dashboard reads to `apps/eval-dashboard/src/lib/contract/`; `contract.test.ts` c
 dashboard's types against them with `tsc`, and `tests/test_theoeval_contract_samples.py`
 fails when the API's shape drifts from them. The eval-dashboard CI job runs on changes
 under `services/api/theoeval/` too.
->>>>>>> origin/master
 
 ## Open for later steps
 

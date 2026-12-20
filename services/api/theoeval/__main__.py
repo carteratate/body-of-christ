@@ -70,6 +70,39 @@ def cmd_sample(args) -> int:
     return 0
 
 
+def cmd_trial(args) -> int:
+    from datetime import date
+
+    from theoeval.trials import _prayer_case, rehearse, trials
+
+    chosen = sorted(trials()) if args.number == "all" else [int(args.number)]
+    if args.action == "list":
+        for n, tr in trials().items():
+            kinds = sorted({s.kind for s in tr.steps} - {"offline", "view"}) or ["offline"]
+            print(f"trial {n}: {tr.title}  (uses: {', '.join(kinds)})")
+        print("details: docs/eval/trials.md; steps: python -m theoeval trial show N")
+        return 0
+    if args.action == "show":
+        values = {"date": "YYYY-MM-DD", "cap": args.cap, "who": "Carter", "case": _prayer_case()}
+        for n in chosen:
+            tr = trials()[n]
+            print(f"trial {n}: {tr.title}  (run from services/api)")
+            for i, step in enumerate(tr.steps, 1):
+                print(f"  {i}. [{step.kind}] {step.says}\n     {step.command(**values)}")
+        print(f"\n--extra-usage-off-confirmed takes the date you checked claude.ai (today is {date.today()}).")
+        return 0
+    failed = 0
+    for n in chosen:
+        r = rehearse(n, cap=args.cap)
+        print(r.render() + "\n")
+        failed += not r.ok
+        if r.ok:  # a passing rehearsal's throwaway folder goes; a failing one stays to look at
+            import shutil
+
+            shutil.rmtree(r.home, ignore_errors=True)
+    return 1 if failed else 0
+
+
 def cmd_export(args) -> int:
     from theoeval.artifacts import RunDir
     from theoeval.export import export_run
@@ -246,6 +279,12 @@ def main(argv: list[str] | None = None) -> int:
                    help="next dev instead of the built app, for working on the dashboard (localhost only; "
                         "it checks registry.npmjs.org for a newer Next)")
     d.set_defaults(fn=cmd_dashboard)
+
+    t = sub.add_parser("trial", help="the trial kit: list the real trials, show one's steps, or rehearse it with stand-ins")
+    t.add_argument("action", choices=("list", "show", "rehearse"))
+    t.add_argument("number", nargs="?", default="all", help="1, 2, 3 or all (default)")
+    t.add_argument("--cap", default="5", help="rehearse/show: the dollar cap trial 3 uses (default 5)")
+    t.set_defaults(fn=cmd_trial)
 
     from theoeval.cli_ops import forward_judge, register
 
