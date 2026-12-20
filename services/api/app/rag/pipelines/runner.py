@@ -178,7 +178,7 @@ def _pool_sizes(config: PipelineConfig, quota: int) -> tuple[int, int]:
         # Ablation pipelines pin k so removing a path does not also deepen the
         # remaining ones (see RetrievalConfig.retrieval_k_override).
         return config.retrieval.retrieval_k_override, pool
-    n_paths = 1 + int(config.retrieval.hyde) + int(config.retrieval.fts)
+    n_paths = int(config.retrieval.query) + int(config.retrieval.hyde) + int(config.retrieval.fts)
     return budget.retrieval_k(pool, n_paths), pool
 
 
@@ -636,7 +636,9 @@ async def _run(
 
             fts_task = asyncio.create_task(_keyword_search())
         try:
-            query_vec = await _timed_async("embed", embed.run(query, tracker))
+            # The path-subset arms can turn the direct-vector path off; production never does.
+            query_vec = (await _timed_async("embed", embed.run(query, tracker))
+                         if config.retrieval.query else None)
             overrides = hyde_overrides(config.retrieval) if config.retrieval.hyde else {}
             hyde_call = (
                 hyde_s25.run(query, collections, tracker, all_bible_genres=True, **overrides)
@@ -650,6 +652,7 @@ async def _run(
                 scopes=scopes,
                 oversampling=config.retrieval.qdrant_oversampling,
                 rescore=config.retrieval.qdrant_rescore,
+                **({} if config.retrieval.query else {"query_path": False}),
             ))
             if fts_task is not None:
                 try:
