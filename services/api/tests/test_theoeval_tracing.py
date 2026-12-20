@@ -372,3 +372,62 @@ async def test_listwise_only_failure_keeps_rrf_order_as_results():
     assert trace.stage_named("listwise")[0].info == {"fallback": "upstream_order_used"}
     chunks = snap["result"]["chunks"]
     assert chunks and {c["score_source"] for c in chunks} == {"rrf"}
+
+
+# --- review round 1 ---------------------------------------------------------------------
+
+
+async def test_fusion_input_ranks_count_each_passage_once():
+    _, trace = await _traced("healthy")
+    for stage in trace.stage_named("fuse"):
+        ranks = sorted(d.input_rank for d in stage.decisions)
+        assert ranks == list(range(1, len(ranks) + 1)), stage.stage_id
+    _, trace = await _traced("failures")
+    assert trace.stage_named("fuse", "bible")[0].info == {"paths": 3}  # hyde_1 failed
+
+
+async def test_a_failing_recorder_hook_changes_nothing(monkeypatch):
+    scenario = _BY_NAME["healthy"]
+    off = await run_scenario(scenario)
+
+    def boom(self, *args, **kwargs):
+        raise RuntimeError("recorder bug")
+
+    monkeypatch.setattr(StageTrace, "narrow", boom)
+    monkeypatch.setattr(StageTrace, "ranked", boom)
+    on, trace = await _traced("healthy")
+    assert _canonical(on) == _canonical(off)
+    assert trace.errors and all("recorder bug" in e for e in trace.errors)
+
+
+def test_a_merge_chain_names_its_final_survivor():
+    from types import SimpleNamespace
+
+    from app.rag import dedup
+
+    def chunk(cid):
+        return SimpleNamespace(chunk_id=cid, collection="summa", include=True,
+                               reranker_score=0.5, score_source="luna")
+
+    a, b, c = chunk("A"), chunk("B"), chunk("C")
+    trace = StageTrace()
+    dedup._trace(trace, [c, a, b], [c], [c], {"B": "A", "A": "C"}, 2)
+    merged = {d.passage_id: d.merged_into for d in trace.stage_named("dedup")[0].decisions
+              if d.decision == "merged"}
+    assert merged == {"A": "C", "B": "C"}
+
+
+def test_an_opaque_omission_is_not_selected():
+    from types import SimpleNamespace
+
+    def chunk(cid):
+        return SimpleNamespace(chunk_id=cid, collection="summa", reranker_score=0.5,
+                               score_source="luna")
+
+    trace = StageTrace()
+    stage = trace.narrow("listwise", [chunk("A"), chunk("B")], [chunk("A")],
+                         reason="unused", opaque=True)
+    gone = stage.decisions[-1]
+    assert (gone.passage_id, gone.decision, gone.reason) == ("B", "not_selected", None)
+    (event,) = [e for e in stage_events(trace, "a") if e.passage_id == "B"]
+    assert event.decision == "not_selected"

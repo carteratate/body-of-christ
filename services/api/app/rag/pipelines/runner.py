@@ -239,6 +239,7 @@ async def _stitching_context(final: list[RankedChunk], timed_async, timed_sync
     return context
 
 
+@stage_trace.guarded
 def _trace_attachments(final: list[RankedChunk], context: dict[str, AttachedContext]) -> None:
     trace = stage_trace.current()
     if trace is None:
@@ -250,12 +251,14 @@ def _trace_attachments(final: list[RankedChunk], context: dict[str, AttachedCont
                          attached.relation, attached.parts)
 
 
+@stage_trace.guarded
 def _trace_display(final: list[RankedChunk]) -> None:
     trace = stage_trace.current()
     if trace is not None:
         trace.narrow("display", final, final, reason="not_displayed")
 
 
+@stage_trace.guarded
 def _trace_result_shaping(
     ranked: list[RankedChunk], deduped: list[RankedChunk], guaranteed: list[RankedChunk],
     capped: list[RankedChunk], final: list[RankedChunk], quota: int,
@@ -269,7 +272,9 @@ def _trace_result_shaping(
     trace.narrow("quota_cap", guaranteed, capped, reason="quota_cap", cutoff=quota)
     if final is not capped:
         # The floor reads the whole scored list, not the capped one, and its picks were
-        # already dropped upstream: it records only what it puts back.
+        # already dropped upstream: it records only what it puts back, as `added`
+        # (an exception to "one event per passage received", documented in the
+        # contracts doc).
         stage = trace.open("min_floor", info={"read": len(ranked)})
         floor_in = {c.chunk_id: n for n, c in enumerate(ranked, 1)}
         for rank, chunk in enumerate(final, 1):
@@ -368,6 +373,7 @@ async def _run_from_candidates(
 
 
 
+@stage_trace.guarded
 def _trace_hyde(config: PipelineConfig, collections: list[str], hyde_vecs: dict) -> None:
     """HyDE writes passages no corpus holds, so its stage names no passage: it records
     how many vectors each collection got, and parents the HyDE retrieval paths."""
@@ -379,6 +385,7 @@ def _trace_hyde(config: PipelineConfig, collections: list[str], hyde_vecs: dict)
                    info={"vectors": len(hyde_vecs.get(col, []))})
 
 
+@stage_trace.guarded
 def _trace_keyword(fts_raw: dict[str, list[dict]]) -> None:
     trace = stage_trace.current()
     if trace is None:
@@ -388,6 +395,7 @@ def _trace_keyword(fts_raw: dict[str, list[dict]]) -> None:
                      path_label="fts")
 
 
+@stage_trace.guarded
 def _trace_fusion(
     vec_raw: dict, fts_raw: dict[str, list[dict]],
     merged: dict[str, list[ChunkCandidate]], top_n: int,
@@ -406,14 +414,21 @@ def _trace_fusion(
         for one_path in path_rows:
             for rank, row in enumerate(one_path, 1):
                 best[str(row["id"])] = min(best.get(str(row["id"]), rank), rank)
-        rows = sorted((row for one_path in path_rows for row in one_path),
-                      key=lambda row: best[str(row["id"])])
+        ordered = sorted((row for one_path in path_rows for row in one_path),
+                         key=lambda row: best[str(row["id"])])
+        rows, seen = [], set()  # once each, at its best rank: input ranks are 1..n
+        for row in ordered:
+            if str(row["id"]) not in seen:
+                seen.add(str(row["id"]))
+                rows.append(row)
         parents = trace.stage_ids("retrieve:", col)
+        failed = sum(1 for s in trace.stages if s.stage_id in parents and "failed" in s.info)
         trace.narrow("fuse", rows, merged.get(col, []), reason="fusion_cutoff",
                      collection=col, parents=parents, cutoff=top_n,
-                     info={"paths": len(parents)})
+                     info={"paths": len(parents) - failed})
 
 
+@stage_trace.guarded
 def _trace_eligibility(
     before: dict[str, list[ChunkCandidate]], after: dict[str, list[ChunkCandidate]],
 ) -> None:

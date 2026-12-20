@@ -313,6 +313,7 @@ async def apply_dedup(
     return final
 
 
+@stage_trace.guarded
 def _trace(
     trace: stage_trace.StageTrace, ranked: list[RankedChunk], survivors: list[RankedChunk],
     final: list[RankedChunk], keeper: dict[str, str], per_source_cap: int,
@@ -322,6 +323,14 @@ def _trace(
     was paired with (which may itself go later, to the source cap). Then `source_cap`:
     a passage past its source's allowance is dropped (`per_source_cap`)."""
     reasons = {c.chunk_id: "below_include_floor" for c in ranked if not c.include}
+    # A passage can be merged into one that a later pair merged in turn (B into A,
+    # then A into C): name the survivor the chain ends at.
+    for dropped, into in list(keeper.items()):
+        seen = {dropped}
+        while into in keeper and into not in seen:
+            seen.add(into)
+            into = keeper[into]
+        keeper[dropped] = into
     trace.narrow("dedup", ranked, survivors, reason="below_include_floor",
                  reasons=reasons, merged_into=keeper)
     trace.narrow("source_cap", survivors, final, reason="per_source_cap",

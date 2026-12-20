@@ -22,9 +22,14 @@ gathered. A decision is the first and only thing a stage says about a passage:
 from __future__ import annotations
 
 import contextvars
-from collections.abc import Iterable, Sequence
+import functools
+import logging
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
-from typing import Any, Protocol
+from typing import Any, ParamSpec, Protocol
+
+logger = logging.getLogger(__name__)
+_P = ParamSpec("_P")
 
 
 class _Ranked(Protocol):
@@ -84,6 +89,8 @@ class StageTrace:
         # recorded (fetch_positions knows why a row is missing; the runner records
         # the eligibility stage after it returns).
         self._pending: dict[str, dict[str, str]] = {}
+        # What a recorder hook raised (`guarded`): the run went on undisturbed.
+        self.errors: list[str] = []
 
     # --- recording ------------------------------------------------------------------
 
@@ -142,9 +149,12 @@ class StageTrace:
         parents: Sequence[str] | None = None, reasons: dict[str, str] | None = None,
         merged_into: dict[str, str] | None = None, added_reason: str | None = None,
         source_cap: int | None = None, cutoff: int | None = None,
-        info: dict[str, Any] | None = None,
+        info: dict[str, Any] | None = None, opaque: bool = False,
     ) -> TracedStage:
         """Compare one stage's input with its output.
+
+        `opaque`: the stage is a model whose omissions have no checkable reason, so a
+        missing passage is `not_selected` rather than dropped.
 
         A passage in the output is kept (or added, when it was not in the input, with
         `added_reason`); one missing from it is dropped with `reasons[id]` or `reason`,
@@ -175,10 +185,11 @@ class StageTrace:
             seen.add(pid)
             score, source = score_of(item)
             into = (merged_into or {}).get(pid)
+            gone = "merged" if into else "not_selected" if opaque else "dropped"
             traced.decisions.append(TracedDecision(
-                pid, "merged" if into else "dropped", col, input_rank=rank,
+                pid, gone, col, input_rank=rank,
                 score=score, score_source=source,
-                reason=None if into else (reasons or {}).get(pid, reason),
+                reason=None if into or opaque else (reasons or {}).get(pid, reason),
                 merged_into=into, source_cap=source_cap, cutoff=cutoff,
             ))
         return traced
@@ -223,6 +234,21 @@ _current: contextvars.ContextVar[StageTrace | None] = contextvars.ContextVar(
 def current() -> StageTrace | None:
     """The active run's trace, or None when tracing is off (always, in production)."""
     return _current.get()
+
+
+def guarded(hook: Callable[_P, None]) -> Callable[_P, None]:
+    """A recorder hook that may not change what its step decides: an exception in it
+    is noted on the active trace (`StageTrace.errors`) and logged, never raised."""
+    @functools.wraps(hook)
+    def wrapper(*args: _P.args, **kwargs: _P.kwargs) -> None:
+        try:
+            hook(*args, **kwargs)
+        except Exception as exc:
+            logger.warning("stage trace hook %s failed: %r", hook.__name__, exc)
+            trace = current()
+            if trace is not None:
+                trace.errors.append(f"{hook.__name__}: {type(exc).__name__}: {exc}")
+    return wrapper
 
 
 def activate(trace: StageTrace | None) -> contextvars.Token:

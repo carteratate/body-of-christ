@@ -267,5 +267,8 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--check"]:
         bad = asyncio.run(_check_golden())
         print("\n".join(bad) or "all scenarios match the golden runs")
+        if bad:
+            print("If master's ranking changed on purpose, rewrite the golden file from "
+                  "master's runner with the environment above: python -m tests.runner_scenarios")
         sys.exit(1 if bad else 0)
     asyncio.run(_write_golden())

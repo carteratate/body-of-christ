@@ -356,6 +356,7 @@ async def run_per_collection(
     return out
 
 
+@stage_trace.guarded
 def _trace_cohere(
     active: dict[str, list[ChunkCandidate]], out: dict[str, list[RankedChunk]],
     fallbacks: dict[str, str],

@@ -93,7 +93,8 @@ PROVIDERS = {
 class RerankConfig:
     """Which rerankers a pipeline runs.
 
-    Cohere always runs. An LLM alone (the pointwise `llm_only` mode) was removed in
+    Cohere always runs in a `RerankConfig` (evaluation's `FastlaneRerankConfig`
+    subclass is the one exception). An LLM alone (the pointwise `llm_only` mode) was removed in
     October 2026; `use_cohere=False` is rejected at construction rather than
     silently returning raw RRF order as if it had been scored.
     """
@@ -174,6 +175,10 @@ class FastlaneRerankConfig(RerankConfig):
       measurement to hold one against), and the one listwise call ranks them. A focused
       plan's terminal budget sets the seats instead, as it does for `both`.
 
+    Both routes score with RRF (at most about 0.15), below `guarantee_min_score`, so the
+    collection guarantee never fires on them; it has nothing to do, since every passage
+    is `include=True` and each collection with candidates reaches dedup.
+
     A Fastlane arm WITH Cohere uses plain `RerankConfig`, so the arm that turns every
     stage on is production's own configuration.
     """
@@ -251,6 +256,7 @@ def _llm_pool_from(
     return pool
 
 
+@stage_trace.guarded
 def _trace_seats(
     per_collection: dict[str, list[RankedChunk]], kept: dict[str, list[RankedChunk]],
     allocation: dict[str, int], keep: int, *, floor: float | None,
@@ -289,6 +295,7 @@ def _trace_seats(
         ]
 
 
+@stage_trace.guarded
 def _trace_listwise(pool: list[RankedChunk], ranked: list[RankedChunk]) -> None:
     """One global stage over every seated passage: the listwise order, or, when the
     call failed or its answer broke the contract, the upstream order it kept (the
@@ -297,7 +304,7 @@ def _trace_listwise(pool: list[RankedChunk], ranked: list[RankedChunk]) -> None:
     if trace is None or not pool:
         return
     trace.narrow(
-        "listwise", pool, ranked, reason="not_selected",
+        "listwise", pool, ranked, reason="not_selected", opaque=True,
         parents=tuple(s.stage_id for s in trace.stages if s.stage == "seat_trim"),
         info={"fallback": "upstream_order_used"} if ranked is pool else None,
     )

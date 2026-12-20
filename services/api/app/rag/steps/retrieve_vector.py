@@ -178,6 +178,7 @@ async def run(
     return output
 
 
+@stage_trace.guarded
 def _trace_paths(
     trace: stage_trace.StageTrace, collections: list[str],
     path_log: dict[str, list[tuple[str, object]]],

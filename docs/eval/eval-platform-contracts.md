@@ -192,16 +192,18 @@ no trace, and a run with one decides exactly what a run without one decides:
 | `collection_trim` | collection | `cohere_unit_budget` (`cutoff` = documents sent) |
 | `cohere` | collection | reorders; on failure `info.fallback` and `rrf_fallback` scores |
 | `seat_trim` | collection | `below_keep_floor`, `beyond_seats`, `global_cap` |
-| `listwise` | run | reorders; `info.fallback` when the upstream order stood |
-| `dedup` | run | `below_include_floor`; a near-duplicate is `merged` |
+| `listwise` | run | reorders; an omitted card would be `not_selected`; `info.fallback` when the upstream order stood |
+| `dedup` | run | `below_include_floor`; a near-duplicate is `merged` into the survivor of its pairs |
 | `source_cap` | run | `per_source_cap` (`source_cap` = allowance) |
-| `collection_guarantee`, `min_floor` | run | `added` with a reason |
+| `collection_guarantee`, `min_floor` | run | `added` with a reason; `min_floor` records only its picks, not the whole list it read |
 | `quota_cap` | run | `quota_cap` (`cutoff` = quota) |
 | `attach_context` | card | `attached`, with `attached_to` and `relation` |
 | `display` | run | the results in order |
 
 The listwise model scores every card it is given, so no stage emits `not_selected`
-today; a low score is dropped at `dedup` under the include floor.
+today; a low score is dropped at `dedup` under the include floor. Retrieval and fusion
+events carry no `raw_score` for now (the rows hold no similarity), and a recorder hook
+that raises is noted in `StageTrace.errors` without touching the run.
 
 `theoeval/ports.py` fakes the runner's ports at their lowest seams and logs every call,
 which is how a test shows that a disabled stage made none. `tests/runner_scenarios.py`
