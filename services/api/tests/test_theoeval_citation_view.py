@@ -240,3 +240,27 @@ def test_the_record_is_the_citations_stage_info_unchanged():
     s = summary_from_info(info, attempt_id="a", case_id="c", arm_id="x")
     assert (s.mode, s.placement, s.cap) == ("listwise_seats", "substitute", 8)
     assert s.lifecycle == info["lifecycle"] and s.fallback == info["fallback"] and s.proposal == info["proposal"]
+
+
+@pytest.mark.parametrize("name", ["cite_alone_both", "cite_rrf", "cite_cohere_sub", "cite_cohere_expand",
+                                  "cite_seats_sub", "cite_seats_expand"])
+async def test_eval2bs_real_citation_stage_feeds_the_record_and_the_view_reads_every_word(name):
+    """The record is built from what eval2b's step really writes (an offline run of its arm),
+    and every outcome and status in it is one the view can name; its name parses to the same
+    configuration."""
+    from app.rag.pipelines.registry import citation_arm
+    from tests.test_theoeval_citation_arms import run
+    from theoeval.citation_view import OUTCOMES, STATUSES, status_key
+    from theoeval.trace_adapter import stage_events, stage_summaries
+
+    config = citation_arm(name)
+    _, _, st, _ = await run(config)
+    (info,) = [s["info"] for s in stage_summaries(st) if s["stage"] == "citations"]
+    s = summary_from_info(info, attempt_id="a-1", case_id="q", arm_id=name)
+    arm = parse(config.name)
+    assert (s.mode, s.downstream, s.placement, s.cap) == (arm.mode, arm.downstream, arm.placement, arm.cap)
+    assert {c["outcome"] for c in s.lifecycle} <= set(OUTCOMES)
+    assert {status_key(p["status"]) for c in s.lifecycle for p in c["passages"]} <= set(STATUSES)
+    assert {"below_threshold", "exact_reference", "resolved_visible"} <= set(s.fallback)
+    # Survival starts at the citations stage, which the events carry.
+    assert any(e.stage == "citations" for e in stage_events(st, "a-1"))
