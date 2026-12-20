@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 
 from theoeval.artifacts import RunDir
-from theoeval.calibration.agreement import PairStats, agreement, render_report, run_agreement, weighted_kappa
+from theoeval.calibration.agreement import PairStats, agreement, render_report, run_agreement, weighted_kappa, write_report
 from theoeval.calibration.manifest import build_manifest, render_markdown, select_questions
 from theoeval.calibration.plan import (
     forecast,
@@ -504,3 +504,30 @@ def test_extrapolated_jobs_widen_the_high_end(manifest, source, cases):
     for j in b25:
         _, _, hi, out = m.predict(j.est_tokens)
         assert out and hi >= j.est_tokens * m.worst_ratio
+
+
+# --- Records the dashboard reads (judgeview) ----------------------------------------------------
+
+
+def test_the_queue_leaves_its_session_report_and_judgeview_reads_the_cap(manifest, source, cases):
+    from theoeval.judge.queue import QUEUE_SESSION
+    from theoeval.judgeview import queue_state
+
+    run, _ = _prepare(manifest, source, cases, run_id="sess", batch_sizes=(1,), repeats=1)
+    _judge(run, cases, FakeJudge(limit_after=4))
+    doc = json.loads((run.path / QUEUE_SESSION).read_text())
+    assert doc["stopped"] == "subscription_limit" and doc["complete"] is False
+    assert doc["limits"]["max_tries"] == 3 and "at" in doc and doc["remaining"]
+    state = queue_state(run, JobBook.load(run))
+    assert "from judge_queue.json" in json.dumps(state)
+
+
+def test_the_agreement_file_has_the_keys_judgeview_knows(manifest, source, cases):
+    from theoeval.judgeview import AGREEMENT_KEYS
+
+    run, _ = _prepare(manifest, source, cases, run_id="keys", batch_sizes=(1,), repeats=2)
+    _judge(run, cases, FakeJudge(position_bias=True))
+    write_report(run)
+    doc = json.loads((run.path / "derived" / "calibration_agreement.json").read_text())
+    assert set(doc) == set(AGREEMENT_KEYS)
+    assert doc["version"] == "agreement-v1" and doc["reversal_rate"] == 1.0
