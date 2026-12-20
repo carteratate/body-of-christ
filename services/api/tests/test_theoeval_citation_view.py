@@ -121,11 +121,11 @@ def test_outcomes_are_kept_apart_never_one_hallucination_count(view):
 def test_survival_starts_where_the_citations_join(view, home):
     arms = {a["arm_id"]: a for a in view["arms_data"]}
     first = {k: a["survival"][0]["stage"] for k, a in arms.items() if a["survival"]}
-    # Counted from the citations stage on: nothing before it (no fusion, no retrieval) counts;
-    # a passage the pool lacked starts at "citation_inject", just before the join step.
-    assert first["seats_sub"] in ("listwise", "citation_inject")
-    assert first["cohere_sub"] in ("cohere", "citation_inject")
-    assert first["rrf"] in ("collection_trim", "citation_inject")
+    # Counted from the citations stage on, which follows fusion: nothing before it (no fusion, no
+    # retrieval) counts; a passage the pool lacked comes in at "citation_inject".
+    for k in ("rrf", "cohere_sub", "seats_sub"):
+        assert first[k] in ("collection_trim", "citation_inject"), k
+        assert any(r["stage"] == "citation_inject" for r in arms[k]["survival"]), k
     assert not any(r["stage"] == "fuse" for k in ("rrf", "cohere_sub", "seats_sub") for r in arms[k]["survival"])
     assert not any(r["stage"].startswith("retrieve:") for a in arms.values() for r in a["survival"])
     # Configuration 1 has no retrieval at all, and the AI final pick only when asked for.

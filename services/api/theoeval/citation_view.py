@@ -40,10 +40,10 @@ THRESHOLDS = (1, 3, 5, 8)
 CITATION_STAGES = ("citations", "citation_inject")
 MAX_LOST = 40
 CUT = ("dropped", "merged", "not_selected")
-# Survival is counted from the attempt's ``citations`` stage on. eval2b opens that stage where
-# the citations join (2a after fusion and eligibility, 2b before Cohere, 2c before the final
-# pick; configuration 1 as the head of its trace), so every later stage is one the citations
-# went through, and ``citation_inject`` is where the passages the pool lacked came in.
+# Survival is counted from the attempt's ``citations`` stage on. eval2b opens that stage once,
+# right after fusion and eligibility, for 2a, 2b and 2c (configuration 1: as the head of its
+# trace), so every later stage is one the cited passages went through; ``citation_inject``, at
+# each mode's own step, is where the passages the pool lacked came in.
 
 
 class CitationSummary(Record):
@@ -175,8 +175,8 @@ def build(views: Views) -> dict[str, Any]:
     empty = None
     if not arms:
         empty = ("This run has no citation setups (setups where an AI names the passages it thinks answer the "
-                 "question), so there is nothing to show here. The citations sample run shows what this view "
-                 "looks like.")
+                 "question), so there is nothing to show here. To see this view filled in, open a run made with "
+                 "\"python -m theoeval sample --citations\" (the run named citations, when made that way).")
     elif not summaries:
         empty = ("This run's citation setups recorded nothing about their citations, so their outcomes cannot be "
                  "shown. The search runner does not write these records yet; the citations sample run has them.")

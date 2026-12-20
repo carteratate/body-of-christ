@@ -223,13 +223,14 @@ def _inject(events: list[StageEvent], a: Attempt, admitted: list[str], cite, gra
     for e in mine:  # room for the citation stages between the tracer's
         events[events.index(e)] = e.model_copy(update={"stage_seq": e.stage_seq * 10})
     join = JOIN[cite.mode]
-    if join not in seq_of:
-        return None
-    # As eval2b opens them: the citations stage, then the injection, just before the join step.
+    # As eval2b opens it: the citations stage right after fusion, for every mode; the injection
+    # just before each mode's own step.
     sid = f"{a.attempt_id}:citations"
     for r, p in enumerate(admitted, 1):
-        events.append(_event(base, stage="citations", stage_seq=seq_of[join] * 10 - 7, stage_id=sid, passage_id=p,
-                             output_rank=r, decision="kept"))
+        events.append(_event(base, stage="citations", stage_seq=seq_of.get("fuse", 0) * 10 + 3, stage_id=sid,
+                             passage_id=p, output_rank=r, decision="kept"))
+    if join not in seq_of:
+        return None
     # A cited passage already shown changes nothing. Any other one is re-decided from where the
     # citations join: one the normal search never found enters there, and one it found but cut
     # is brought back there (its later events are replaced).

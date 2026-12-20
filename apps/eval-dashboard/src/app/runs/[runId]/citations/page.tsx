@@ -37,7 +37,7 @@ function tokens(t: Partial<Record<string, number>>): string {
       ([k, v]) =>
         `${Math.round(v as number).toLocaleString()} ${k === "input" ? "read" : k === "output" ? "written" : k}`,
     );
-  return parts.length ? `, using ${parts.join(" and ")} tokens a search` : "";
+  return parts.length ? `, and per search ${parts.join(" and ")} tokens (word pieces)` : "";
 }
 
 function num(v: number | null | undefined, digits = 1): string {
@@ -308,9 +308,10 @@ export default async function CitationsPage({ params, searchParams }: Props) {
 
           <h2>If it had fallen back to production</h2>
           <p className="small muted">
-            No fallback ran. For each limit: how many of the questions searched found fewer cited passages than that (in
-            brackets, of the questions that name their passage outright), and the score against production had
-            production answered those questions instead. The score uses only questions both answered.
+            No fallback ran. For each limit: out of every question searched, how many found fewer cited passages than
+            that in at least one search (in brackets, of the questions that name their passage outright), and the score
+            against production had production answered in those searches instead. The score uses only the questions both
+            setups answered, so its count can be smaller.
           </p>
           <div className="scroll">
             <table data-testid="cite-fallback">

@@ -115,7 +115,8 @@ export const SWITCH_HELP: [string, string][] = [
 export const SETUP_HELP =
   "A setup is one way of running the search. Its name, like a101, lists its three switches in order, 1 for on " +
   "and 0 for off: a101 has the sample-answer search on, the Cohere reorder off and the AI final pick on. " +
-  '"control" is today\'s production search, kept unchanged as a yardstick.';
+  '"control" (called production on the Citations page) is today\'s production search, kept unchanged as a ' +
+  "yardstick. Citation setups have their own names instead, explained under each.";
 
 export const GRADE_HELP =
   "A judge grades each passage for the question, from 4 down to 0: 4 exceptional (decisive or central), " +

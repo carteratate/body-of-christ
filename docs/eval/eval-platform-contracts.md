@@ -523,10 +523,10 @@ The runner should call it wherever it writes stage summaries out. Nothing does y
 - **Outcomes.** Each lookup outcome is counted apart: resolved, ambiguous, unsupported form,
   edition mismatch, corpus gap, not found, ineligible, other. So is each passage status
   before the search used it. Nothing is counted as "hallucinated".
-- **Survival.** Each step after the attempt's `citations` stage. eval2b opens that stage where
-  the citations join: 2a after fusion, 2b before Cohere, 2c before the final pick, and
-  configuration 1 as its head. `citation_inject` is included, because it is where the
-  passages the pool lacked come in. Every admitted passage is counted, graded or not, with
+- **Survival.** Each step after the attempt's `citations` stage. eval2b opens that stage
+  once, right after fusion and eligibility, for 2a, 2b and 2c, and as the head of
+  configuration 1. `citation_inject`, at each mode's own step, is included, because it is
+  where the passages the pool lacked come in. Every admitted passage is counted, graded or not, with
   strong passages counted apart.
 - **Fallback.** For 1, 3, 5 and 8 visible resolved passages: the questions below each
   threshold, with exact-reference questions counted apart, and the score against
