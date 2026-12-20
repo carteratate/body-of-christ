@@ -13,7 +13,8 @@ implies, stage by stage, at the pinned rates in ``app.rag.steps.cost_tracker``.
   printed with the forecast; check it against the corpus before a paid run. This bounds
   one pass over the plan under that assumption.
 - **worst case with re-attempts**: the bound above times the most attempts recovery
-  makes per item (``recovery.MAX_ATTEMPTS``). A paid run's cap should cover this, or the
+  makes per item (``recovery.MAX_ATTEMPTS``), with each shared retrieval capture charged
+  once per item rather than once. A paid run's cap should cover this, or the
   run must stop when the cap cannot cover the next request (``policy.SpendPolicy``).
 
 A request whose model has no pinned price makes the forecast **unbounded**: it says
@@ -113,6 +114,8 @@ class Forecast:
             "expected_usd": self.expected_usd,
             "worst_case_usd": self.worst_usd,
             "worst_case_with_reattempts_usd": self.worst_with_reattempts_usd,
+            "capture_worst_shared_usd": round(self.capture_worst_shared_usd, 4),
+            "capture_worst_per_item_usd": round(self.capture_worst_per_item_usd, 4),
             "stages": [s.__dict__ for s in self.stages],
             "judge": {"billing": "claude-subscription, $0 production dollars", **self.judge_jobs_upper_bound},
             "assumptions": self.assumptions,

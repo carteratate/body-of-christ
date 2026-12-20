@@ -90,8 +90,9 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
     card. Before a paid run, check that against the corpus's largest passage, and raise it
     with `--max-card-tokens` if needed;
   - `worst_case_with_reattempts_usd` is that bound times the most attempts recovery
-    makes per item. A paid run's cap should cover it; otherwise the run stops when the
-    cap cannot cover the next request;
+    makes per item, with each retrieval capture that arms share charged once per item
+    (a failed item can leave it uncached). A paid run's cap should cover it; otherwise
+    the run stops when the cap cannot cover the next request;
   - `bounded: false` means some model has no pinned price. Do not run paid until it has
     one;
   - the judge is listed in jobs, at $0 in production dollars, because it runs on the
