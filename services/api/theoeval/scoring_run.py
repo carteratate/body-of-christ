@@ -14,6 +14,11 @@ disagree. Nothing here calls a model.
 - An attempt is scored only when it completed, is quality-eligible and every displayed card
   has a grade. Anything else is excluded with its reason, never scored as complete. An
   attempt whose pool holds nothing relevant has R undefined and is flagged for gap analysis.
+- Against a frozen pool (:class:`FrozenPool`, plan #686 "Pooling and reliability"), a case's
+  pool is that pool version's live entries and grades come from ``judge.pools.PoolGrades``,
+  matched by subject hash, so every compared arm and run is scored against the same version
+  and ``Score.pool_version`` names it (``<name>/v<k>``). A displayed passage the version
+  does not hold excludes the attempt until a new version takes it in.
 - Repetitions of one case under one arm are averaged. An arm's aggregate weights equally the
   cases every arm in the run scored (paired), so arms are never ranked over different
   question sets; a case missing for any arm counts as ``missing`` on every arm.
@@ -26,8 +31,10 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from statistics import mean, median_low
+from typing import Any
 
 from theoeval.artifacts import latest_attempts
+from theoeval.hashing import passage_subject_hash
 from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, Score, StageEvent
 from theoeval.scoring import Components, IncompleteJudgments, Profile, score_open
 
@@ -48,6 +55,45 @@ def passage_grades(judgments: Iterable[Judgment]) -> dict[tuple[str, str], tuple
         grades = [j.grade for j in js if j.grade is not None]
         out[key] = (median_low(grades), [j.judgment_id for j in js])
     return out
+
+
+@dataclass(frozen=True)
+class FrozenPool:
+    """One written pool version and its grades (``judge.pools.Pool`` and ``PoolGrades``)."""
+
+    pool: Any
+    grades: Any
+
+    @property
+    def label(self) -> str:
+        return f"{self.pool.name}/v{self.pool.version}"
+
+    def inputs(self, passages: Mapping[str, Passage]) -> tuple[dict[str, list[str]],
+                                                             dict[tuple[str, str], tuple[int, list[str]]]]:
+        """(case pools, grades) in the shape ``case_pools`` and ``passage_grades`` give, keyed
+        by this run's passage id where the run holds the entry's subject, else by
+        ``pool:<subject hash>``. Only live entries count, as in ``case_pools``."""
+        from theoeval.judge.pools import Graded
+
+        run_ids: dict[str, str] = {}
+        for pid, p in passages.items():
+            run_ids.setdefault(raw_subject(p), pid)
+        pools: dict[str, list[str]] = defaultdict(list)
+        grades: dict[tuple[str, str], tuple[int, list[str]]] = {}
+        for e in self.pool.entries:
+            if e.passage.lifecycle != "live":
+                continue
+            key = run_ids.get(e.subject_hash, f"pool:{e.subject_hash}")
+            pools[e.case_id].append(key)
+            g = self.grades.grade(e.case_id, e.passage)
+            if isinstance(g, Graded):
+                grades[(e.case_id, key)] = (g.grade, [f"pool:{self.label}:{e.subject_hash[:12]}"])
+        return dict(pools), grades
+
+
+def raw_subject(p: Passage) -> str:
+    """A passage's subject hash without attached context: a pool entry's key."""
+    return passage_subject_hash(p.model_copy(update={"context_sha256": None}))
 
 
 def set_grades(judgments: Iterable[Judgment]) -> dict[str, tuple[int, int, list[str]]]:
@@ -141,17 +187,21 @@ def case_pools(
 
 def score_attempts(
     attempts: Iterable[Attempt], events: Sequence[StageEvent], judgments: Sequence[Judgment], profile: Profile,
-    passages: Mapping[str, Passage], cases: Mapping[str, Case] | None = None,
+    passages: Mapping[str, Passage], cases: Mapping[str, Case] | None = None, frozen: FrozenPool | None = None,
 ) -> list[AttemptScore]:
     """``cases``, when given, leaves exact-lookup and gap cases out of Q: they have their own
-    profiles (``theoeval.metrics``). An attempt of one is listed with that reason."""
+    profiles (``theoeval.metrics``). An attempt of one is listed with that reason. ``frozen``
+    scores against a written pool version instead of the run's own pool."""
     latest = latest_attempts(attempts)
-    grades = passage_grades(judgments)
     sets = set_grades(judgments)
     by_attempt: dict[str, list[StageEvent]] = defaultdict(list)
     for e in events:
         by_attempt[e.attempt_id].append(e)
-    pools = case_pools(latest, events, passages)
+    if frozen is None:
+        grades = passage_grades(judgments)
+        pools = case_pools(latest, events, passages)
+    else:
+        pools, grades = frozen.inputs(passages)
 
     out: list[AttemptScore] = []
     for a in latest:
@@ -169,6 +219,15 @@ def score_attempts(
                                     + ("" if a.quality_eligible else ", not quality-eligible"), contributing=(), **base))
             continue
         shown = displayed(by_attempt[a.attempt_id], a.attempt_id)
+        if frozen is not None:
+            outside = [p for p in dict.fromkeys(shown) if p not in set(pool) and p in passages
+                       and passages[p].lifecycle == "live"]
+            if outside:
+                out.append(AttemptScore(
+                    components=None, contributing=(), **base,
+                    excluded=f"{len(outside)} displayed passage(s) not in pool {frozen.label}: "
+                             "extend the pool to a new version and rescore every arm"))
+                continue
         # A card that should never have been shown earns nothing and flags the attempt: one
         # outside the eligible pool (not live, or never eligible anywhere), or one whose own
         # display event says it was ineligible. Scoring an off-pool grade would push R past 100.
@@ -230,15 +289,19 @@ def _components(scored: list[AttemptScore], profile: Profile) -> dict[str, float
 def score_run(
     manifest: Manifest, attempts: Iterable[Attempt], events: Sequence[StageEvent],
     judgments: Sequence[Judgment], profile: Profile, passages: Mapping[str, Passage],
-    cases: Mapping[str, Case] | None = None,
+    cases: Mapping[str, Case] | None = None, frozen: FrozenPool | None = None,
 ) -> list[Score]:
     """One Score per (arm, case), repetitions averaged, then one per arm over the cases every
     arm scored. ``missing`` on an arm's aggregate counts the cases left out of the pairing.
-    With ``cases``, only open questions are scored here."""
-    grades = passage_grades(judgments)
+    With ``cases``, only open questions are scored here. With ``frozen``, every score is
+    against that pool version and names it."""
     attempts = [a for a in attempts if not cases or a.case_id not in cases or cases[a.case_id].profile == "open"]
-    pools = case_pools(attempts, events, passages)
-    scored = score_attempts(attempts, events, judgments, profile, passages)
+    if frozen is None:
+        grades = passage_grades(judgments)
+        pools = case_pools(attempts, events, passages)
+    else:
+        pools, grades = frozen.inputs(passages)
+    scored = score_attempts(attempts, events, judgments, profile, passages, frozen=frozen)
     out: list[Score] = []
     per_case: dict[str, dict[str, tuple[float, dict[str, float | None], tuple[str, ...]]]] = defaultdict(dict)
     cases = list(dict.fromkeys(s.attempt.case_id for s in scored))
@@ -256,14 +319,14 @@ def score_run(
                 comps = {**comps, POOL_JUDGED: (reps[0].pool_size - reps[0].unjudged_in_pool) / reps[0].pool_size}
             out.append(Score(
                 score_id=f"{manifest.run_id}:{profile.name}:{arm.arm_id}:{case_id}", run_id=manifest.run_id,
-                arm_id=arm.arm_id, case_id=case_id, pool_version=pool_version(case_id, grades, pools.get(case_id, [])),
+                arm_id=arm.arm_id, case_id=case_id, pool_version=frozen.label if frozen else pool_version(case_id, grades, pools.get(case_id, [])),
                 profile=profile.name,
                 eligible=len(ok), missing=len(reps) - len(ok), components=comps, value=value, contributing=contrib,
             ))
             if value is not None:
                 per_case[arm.arm_id][case_id] = (value, comps, contrib)
     paired = [c for c in cases if all(c in per_case[a.arm_id] for a in manifest.arms)]
-    versions = sorted({pool_version(c, grades, pools.get(c, [])) for c in paired})
+    versions = sorted({frozen.label if frozen else pool_version(c, grades, pools.get(c, [])) for c in paired})
     for arm in manifest.arms:
         rows = [per_case[arm.arm_id][c] for c in paired]
         agg = {k: (mean(r[1][k] for r in rows) if rows and all(r[1].get(k) is not None for r in rows) else None)

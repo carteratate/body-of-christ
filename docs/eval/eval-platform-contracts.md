@@ -304,6 +304,14 @@ expected figure, a worst-case bound for one pass, and that bound times the most 
 per item, with each shared retrieval capture charged once per item. A model with no pinned price makes the forecast unbounded. `tests/test_theoeval_offline.py`
 proves the commands make no live call. The runbook is `docs/eval/runbook.md`.
 
+`theoeval score --run RUN [--pool NAME --pool-version K --rubric R]` rescores a run's open
+questions against a written pool version (`scoring_run.FrozenPool`: the version's live
+entries, graded by `judge.pools.PoolGrades`, matched by subject hash). By default it uses the
+pool, version and rubric the run's passage judge jobs used. Every Score then names
+`<name>/v<k>`, so `compare` pairs runs scored against the same version and lists the rest. An
+attempt that displayed a passage the version does not hold is excluded until a new version
+takes it in. Without a frozen pool, scores keep the run-local `unfrozen:<hash>` pool.
+
 ## Judging in the dashboard
 
 `theoeval/judgeview.py` (`judgeview-v1`) reads, never writes: a run's `judge_jobs.jsonl`,

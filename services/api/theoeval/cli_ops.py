@@ -367,6 +367,64 @@ def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
     return 0
 
 
+# --- score -------------------------------------------------------------------------------
+
+
+def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = None, version: int | None = None,
+                       rubric: str | None = None) -> tuple[str, dict[str, int]]:
+    """Rescore a run's open questions against a written pool version, for every profile, and
+    re-export its tables. The pool, version and rubric default to the ones the run's judge
+    jobs used. Returns the pool label and, per profile, how many scores have a value."""
+    from theoeval.artifacts import RunDir
+    from theoeval.export import export_run
+    from theoeval.judge.pools import PoolGrades, PoolStore
+    from theoeval.judge.queue import JobBook
+    from theoeval.records import Attempt, Case, Judgment, Passage, StageEvent
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import FrozenPool, score_run
+
+    rd = RunDir.open(run_id, home)
+    book = JobBook.load(rd)
+    used = sorted({(j.pool_name, j.pool_version, j.rubric_version) for j in book.jobs.values()
+                   if j.task == "passage" and j.pool_name})
+    name = pool or (used[-1][0] if used else None)
+    if name is None:
+        raise SystemExit(f"run {run_id} has no passage judge jobs naming a pool: name one with --pool")
+    store = PoolStore(home)
+    mine = [u for u in used if u[0] == name]
+    k = version if version is not None else (max(u[1] for u in mine if u[1] is not None) if mine else None)
+    frozen_pool = store.read(name, k) if k is not None else store.latest(name)
+    if frozen_pool is None:
+        raise SystemExit(f"no written pool {name!r}")
+    rubrics = sorted({u[2] for u in mine if u[1] == frozen_pool.version})
+    rubric = rubric or (rubrics[-1] if rubrics else None)
+    if rubric is None:
+        from theoeval.judge.rubrics import RUBRICS
+
+        rubric = RUBRICS["passage"].version
+    judgments = list(rd.iter(Judgment))
+    frozen = FrozenPool(frozen_pool, PoolGrades(frozen_pool, judgments, rubric_version=rubric,
+                                                batches=book.complete_batches()))
+    attempts, events = list(rd.iter(Attempt)), list(rd.iter(StageEvent))
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    cases = {c.case_id: c for c in rd.iter(Case)} or None
+    counts = {}
+    for profile in PROFILES.values():
+        scores = score_run(rd.manifest(), attempts, events, judgments, profile, passages, cases, frozen=frozen)
+        rd.write_derived(f"scores-{profile.name}", scores)
+        counts[profile.name] = sum(1 for s in scores if s.value is not None)
+    export_run(rd)
+    return frozen.label, counts
+
+
+def cmd_score(args: argparse.Namespace, home: HomeFn) -> int:
+    label, counts = score_against_pool(args.run_id, home(args), pool=args.pool, version=args.pool_version,
+                                       rubric=args.rubric)
+    print(f"run {args.run_id} rescored against pool {label}: "
+          + ", ".join(f"{p} {n} score(s)" for p, n in counts.items()))
+    return 0
+
+
 # --- losses ------------------------------------------------------------------------------
 
 
@@ -485,6 +543,13 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     c.add_argument("--seed", type=int, default=0, help="the bootstrap's seed")
     c.add_argument("--json", action="store_true")
     c.set_defaults(fn=bind(cmd_compare))
+
+    sc = sub.add_parser("score", help="rescore a run against a frozen judgment pool version (compare then pairs it)")
+    sc.add_argument("--run", dest="run_id", required=True)
+    sc.add_argument("--pool", help="pool name (default: the one the run's judge jobs used)")
+    sc.add_argument("--pool-version", type=int, help="pool version (default: the newest the run's jobs used)")
+    sc.add_argument("--rubric", help="passage rubric version (default: the one the run's jobs used)")
+    sc.set_defaults(fn=bind(cmd_score))
 
     lo = sub.add_parser("losses", help="passages a stage cut, with their grades")
     lo.add_argument("--run", dest="run_id", required=True)
