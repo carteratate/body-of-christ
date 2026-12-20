@@ -395,6 +395,37 @@ are the article's answer, shown below it) or `answers` (the card is a reply; the
 the objection it answers, shown above it). Scoring already leaves attached context out of
 the pool.
 
+## Scoring's acceptance checks (G4, G27)
+
+- **Preferences.** `tests/test_theoeval_scoring.py` asserts the plan's intended winner for
+  A, B, B reordered, C and D. position-v1 gives every one. original-v1 misses only B, by
+  0.23 points, as the plan says it would.
+- **Winner sensitivity.** `theoeval/sensitivity.py` reports it: every one-step
+  perturbation of either side (an adjacent swap, an appended junk card, the last card
+  dropped, or one grade moved by one), the share that flips the winner, and the share
+  among layout changes alone. Layout changes keep the pair's pool; a grade change
+  rebuilds it. Set grades stay fixed. The report for the plan's cases is pinned as a
+  regression detector:
+  - B under original-v1 and C under both profiles are fragile: half of all layout
+    changes flip them.
+  - position-v1 makes B robust to layout. A, B reordered and D never flip on layout.
+  - **C is a finding.** The plan calls it a "decisive right", but with its mock set
+    grades it wins by 2.9 points, and an added or dropped card flips it. The plan's next
+    step for that is to test discounting redundant yield before altering weights.
+  - On 300 seeded unseen pairs, layout flips fall as the margin widens. Below one point
+    more than 20% flip; at six points or more fewer than 2% do.
+- **Not tested here.** "Requested author scope" and whether two witnesses are really
+  independent are the set judge's calls. Scoring's part is tested: two distinct passages
+  both earn yield, and a repeated one earns once.
+- **Fastlane rules.** `tests/test_theoeval_fastlane_rules.py` runs all eight Fastlane arms
+  and the control, in a standard and a focused search. In every arm:
+  - a passage Postgres hides or lacks is never shown or attached, and the trace says why;
+  - voice and role survive reranking;
+  - a displayed objection carries its answer;
+  - the per-source cap (per work, and per chapter in a focused search), the quota and the
+    cosine-duplicate check hold. Each binds in the fixture, so the tests fail when the
+    rule does.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored
