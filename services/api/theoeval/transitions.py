@@ -29,9 +29,16 @@ from statistics import mean
 
 from theoeval.records import Judgment, StageEvent
 
-TRANSITIONS_VERSION = "transitions-v1"
+TRANSITIONS_VERSION = "transitions-v2"  # v2: averaged per question first; approximations named
 # Cuts made per collection, each keeping its own count: the legal best is per collection.
 PER_COLLECTION = frozenset({"collection_trim", "seat_trim", "quota_cap", "cohere"})
+# Stages whose real constraint the best-reachable gain does not model: their efficiency and
+# cap cost compare the stage against a looser best, so they are labelled approximate.
+UNMODELLED = {
+    "source_cap": "approximate: the best reachable ignores the per-source allowance",
+    "dedup": "approximate: the best reachable ignores which passages are near-duplicates",
+}
+UNJUDGED = "approximate: unjudged passages in the input"
 CUT = frozenset({"dropped", "merged", "not_selected"})
 
 
@@ -91,6 +98,8 @@ class Transition:
     cap_cost: float | None
     approximate: bool
     lost_strong: list[Substitute] = field(default_factory=list)
+    collection: str | None = None  # the one collection a per-collection instance covers
+    approximations: tuple[str, ...] = ()  # why the figures are approximate, in words
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -111,10 +120,16 @@ def transitions(
     for e in events:
         if e.attempt_id == attempt_id and e.decision != "attached":
             by_stage[(e.stage_seq, e.stage, e.stage_id)].append(e)
+    instances: dict[str, int] = defaultdict(int)
+    for _seq, stage, _sid in by_stage:
+        instances[stage] += 1
     out: list[Transition] = []
     for (seq, stage, sid), evs in sorted(by_stage.items()):
         retrieval = stage.startswith("retrieve:")
         kept = [e for e in evs if e.decision in ("kept", "added")]
+        # A stage the attempt ran once per collection: name the instance's collection.
+        cols = {e.collection for e in evs}
+        collection = next(iter(cols)) if instances[stage] > 1 and len(cols) == 1 else None
         kept_ids = list(dict.fromkeys(e.passage_id for e in kept))
         strong_out = sum(1 for p in kept_ids if (grades.get(p) or 0) >= 3)
         g4_out = sum(1 for p in kept_ids if grades.get(p) == 4)
@@ -126,7 +141,8 @@ def transitions(
                 strong_in=None, strong_out=strong_out, grade4_survival=None, strong_survival=None, low_removed=None,
                 k=None, retained_gain=None, legal_best_gain=None, topk_incoming_gain=None,
                 unconstrained_best_gain=None, efficiency=None, topk_efficiency=None, cap_cost=None,
-                approximate=any(p not in grades for p in kept_ids),
+                approximate=any(p not in grades for p in kept_ids), collection=collection,
+                approximations=(UNJUDGED,) if any(p not in grades for p in kept_ids) else (),
             ))
             continue
         incoming = [e for e in evs if e.decision != "added"]
@@ -179,7 +195,9 @@ def transitions(
             efficiency=None if legal == 0 else retained / legal,
             topk_efficiency=None if legal == 0 else topk / legal,
             cap_cost=None if unconstrained == 0 else 1 - legal / unconstrained,
-            approximate=any(p not in grades for p in in_ids), lost_strong=lost,
+            approximate=any(p not in grades for p in in_ids), lost_strong=lost, collection=collection,
+            approximations=((UNJUDGED,) if any(p not in grades for p in in_ids) else ())
+            + ((UNMODELLED[stage],) if stage in UNMODELLED else ()),
         ))
     return out
 
@@ -219,15 +237,29 @@ def contributions_for(judgments: Iterable[Judgment], set_hash: str | None) -> di
     return {}
 
 
+# Counts a question's per-collection instances split between them: its figure is their sum.
+COUNTS = frozenset({"n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in",
+                    "strong_out"})
 NUMERIC = ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in", "strong_out",
            "grade4_survival", "strong_survival", "low_removed", "efficiency", "topk_efficiency", "cap_cost")
 
 
 def macro_average(per_case: Sequence[Transition]) -> dict[str, dict[str, float | int | None]]:
-    """One stage's transitions across questions: each figure averaged over the questions where
-    it is defined, with how many that was (``n``) out of how many reached the stage."""
+    """One stage's transitions across questions: each figure first taken over a question's own
+    instances of the stage (one per collection for a per-collection stage: counts summed,
+    ratios averaged), then averaged over the
+    questions where it is defined, with how many that was (``n``) out of how many questions
+    (attempts) reached the stage (``of``). A question with nine collections weighs one."""
+    by_attempt: dict[str, list[Transition]] = defaultdict(list)
+    for t in per_case:
+        by_attempt[t.attempt_id].append(t)
     out: dict[str, dict[str, float | int | None]] = {}
     for name in NUMERIC:
-        vals = [getattr(t, name) for t in per_case if getattr(t, name) is not None]
-        out[name] = {"mean": mean(vals) if vals else None, "n": len(vals), "of": len(per_case)}
+        vals = []
+        for ts in by_attempt.values():
+            mine = [getattr(t, name) for t in ts if getattr(t, name) is not None]
+            if mine:
+                # Retrieval lists (per path and vector) overlap, so their counts are averaged.
+                vals.append(sum(mine) if name in COUNTS and not ts[0].retrieval else mean(mine))
+        out[name] = {"mean": mean(vals) if vals else None, "n": len(vals), "of": len(by_attempt)}
     return out

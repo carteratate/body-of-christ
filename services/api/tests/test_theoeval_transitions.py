@@ -84,3 +84,48 @@ def test_macro_average_counts_where_a_figure_is_defined(fx):
     b = _by_stage(fx, "a110")["collection_trim"]
     m = macro_average([a, b])
     assert m["efficiency"] == {"mean": pytest.approx(65 / 80), "n": 2, "of": 2}
+
+
+# --- Gap audit (G7, G8) -------------------------------------------------------------------
+
+
+def _ev(attempt, stage, seq, sid, pid, decision, col, rank=None):
+    from theoeval.records import StageEvent
+
+    return StageEvent(attempt_id=attempt, stage=stage, stage_seq=seq, stage_id=sid, passage_id=pid, decision=decision,
+                      reason=None if decision == "kept" else "r", collection=col, input_rank=rank,
+                      output_rank=rank if decision == "kept" else None,
+                      merged_into="x" if decision == "merged" else None)
+
+
+def test_a_question_with_many_collections_weighs_one_question():
+    from theoeval.transitions import macro_average
+
+    # Question q1 runs seat_trim in three collections and keeps its strong passage in each
+    # (efficiency 1); question q2 runs it in one collection and keeps the weak one (0).
+    events = []
+    for col in ("bible", "papal", "summa"):
+        events += [_ev("q1", "seat_trim", 1, f"s-{col}", f"{col}-good", "kept", col, 1),
+                   _ev("q1", "seat_trim", 1, f"s-{col}", f"{col}-bad", "dropped", col, 2)]
+    events += [_ev("q2", "seat_trim", 1, "s", "good", "dropped", "bible", 1), _ev("q2", "seat_trim", 1, "s", "bad", "kept",
+                                                                               "bible", 2)]
+    grades = {"bible-good": 4, "papal-good": 4, "summa-good": 4, "good": 4,
+              "bible-bad": 0, "papal-bad": 0, "summa-bad": 0, "bad": 0}
+    ts = transitions("q1", events, grades) + transitions("q2", events, grades)
+    assert len(ts) == 4
+    assert {t.collection for t in ts if t.attempt_id == "q1"} == {"bible", "papal", "summa"}
+    assert [t.collection for t in ts if t.attempt_id == "q2"] == [None]  # one instance: not per collection
+    m = macro_average(ts)
+    assert m["efficiency"] == {"mean": pytest.approx(0.5), "n": 2, "of": 2}  # not (1+1+1+0)/4
+    assert m["n_in"]["mean"] == pytest.approx((6 + 2) / 2)  # q1's three collections sum to 6
+
+
+def test_dedup_and_source_cap_are_labelled_approximate():
+    events = [_ev("a", stage, 1, "s", p, d, "bible", r) for stage in ("dedup",)
+              for p, d, r in (("x", "kept", 1), ("y", "merged", 2))]
+    [t] = transitions("a", events, {"x": 3, "y": 4})
+    assert any("near-duplicates" in n for n in t.approximations)
+    [t] = transitions("a", [e.model_copy(update={"stage": "source_cap"}) for e in events], {"x": 3, "y": 4})
+    assert any("per-source" in n for n in t.approximations)
+    [t] = transitions("a", [e.model_copy(update={"stage": "quota_cap"}) for e in events], {"x": 3, "y": 4})
+    assert t.approximations == ()
