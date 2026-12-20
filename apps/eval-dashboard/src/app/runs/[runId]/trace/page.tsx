@@ -4,6 +4,8 @@ import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
 import { Grade, Hist } from "@/components/Grade";
 import { toQuery } from "@/components/RunNav";
+import { Explain } from "@/components/Explain";
+import { STAGE, stageName } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 
 export const dynamic = "force-dynamic";
@@ -14,14 +16,14 @@ type Props = {
 };
 
 const FIGS = [
-  ["n_in", "In"],
-  ["n_out", "Out"],
-  ["strong_survival", "3+ kept"],
-  ["grade4_survival", "4 kept"],
-  ["low_removed", "0-1 removed"],
-  ["efficiency", "Efficiency"],
-  ["topk_efficiency", "Top-k bypass"],
-  ["cap_cost", "Cap cost"],
+  ["n_in", "Passages in"],
+  ["n_out", "Passages out"],
+  ["strong_survival", "Strong kept"],
+  ["grade4_survival", "Exceptional kept"],
+  ["low_removed", "Weak removed"],
+  ["efficiency", "How well it chose"],
+  ["topk_efficiency", "Just keeping the top"],
+  ["cap_cost", "Cost of the limit"],
 ] as const;
 
 export default async function TracePage({ params, searchParams }: Props) {
@@ -44,8 +46,8 @@ export default async function TracePage({ params, searchParams }: Props) {
   const paths = Object.keys(v.paths).sort();
   return (
     <ViewShell head={v} active="Trace" query={query}>
-      <nav className="controls" aria-label="Arm">
-        <span className="small">Arm:</span>
+      <nav className="controls" aria-label="Setup">
+        <span className="small">Setup:</span>
         {v.arms.map((a) => (
           <Link
             key={a.arm_id}
@@ -58,16 +60,39 @@ export default async function TracePage({ params, searchParams }: Props) {
         ))}
       </nav>
       <p className="small muted">
-        {v.arm}: {v.arms.find((a) => a.arm_id === v.arm)?.label} · {v.attempts} completed attempt(s). Every figure is a
-        macro-average over the questions where it is defined; click one for its denominator.
+        Setup {v.arm}: {v.arms.find((a) => a.arm_id === v.arm)?.meaning} · {v.attempts} finished search(es). Each figure
+        is an average over the questions; tap one to see how many questions it covers.
       </p>
 
-      <h2>Stage flow</h2>
+      <h2>What each step did</h2>
+      <p className="small muted">
+        Steps in the order the search runs them. The first rows find passages; the rest narrow the list down to the
+        cards shown.
+      </p>
+      <Explain label="What do the steps and columns mean?" testid="steps-help">
+        <ul>
+          {v.stages.map((s) => (
+            <li key={s.stage}>
+              <strong>{stageName(s.stage)}</strong>: {STAGE[s.stage]?.help ?? "a step of the search."}
+            </li>
+          ))}
+        </ul>
+        <ul>
+          {FIGS.map(([k, l]) => (
+            <li key={k}>
+              <strong>{l}</strong>: {defs[`transition.${k}`]?.plain}
+            </li>
+          ))}
+          <li>
+            <strong>Grades out</strong>: the grades of the passages the step passed on, 4 down to 0; ? is not graded.
+          </li>
+        </ul>
+      </Explain>
       <div className="scroll">
         <table data-testid="stage-flow">
           <thead>
             <tr>
-              <th>Stage</th>
+              <th>Step</th>
               {FIGS.map(([, l]) => (
                 <th className="n" key={l}>
                   {l}
@@ -79,7 +104,10 @@ export default async function TracePage({ params, searchParams }: Props) {
           <tbody>
             {v.stages.map((s) => (
               <tr key={s.stage}>
-                <td>{s.stage}</td>
+                <td>
+                  {stageName(s.stage)}
+                  <div className="small muted">{s.stage}</div>
+                </td>
                 {FIGS.map(([k]) => (
                   <td className="n" key={k}>
                     {s.retrieval && !["n_out"].includes(k) ? "—" : <Fig f={s.figures[k]} defs={defs} />}
@@ -94,23 +122,27 @@ export default async function TracePage({ params, searchParams }: Props) {
         </table>
       </div>
       <p className="small muted">
-        Efficiency: gain kept ÷ best gain reachable from the same input under the same per-collection limits. Top-k
-        bypass: keeping the incoming top k instead. Cap cost: what the per-collection limit cost against the global
-        best.
+        &quot;How well it chose&quot; near 1 means the step kept the best it could. If &quot;Just keeping the top&quot;
+        is as high, the step adds little over keeping the list in the order it arrived. A dash: the figure does not
+        apply to a step that finds passages.
       </p>
 
-      <h2>Retrieval paths</h2>
+      <h2>Which searches found what</h2>
+      <p className="small muted">
+        For each way of finding passages: how many it returned, how many were strong (graded 3 or 4), how many strong
+        ones no other search found, and how many passages it shared with each other search.
+      </p>
       <div className="scroll">
         <table data-testid="paths">
           <thead>
             <tr>
-              <th>Path</th>
+              <th>Search</th>
               <th className="n">Returned</th>
               <th className="n">Strong</th>
-              <th className="n">Only this path</th>
+              <th className="n">Strong, found only here</th>
               {paths.map((p) => (
                 <th className="n" key={p}>
-                  ∩ {p}
+                  shared with {p}
                 </th>
               ))}
             </tr>
@@ -133,23 +165,27 @@ export default async function TracePage({ params, searchParams }: Props) {
         </table>
       </div>
       <p className="small muted">
-        Summed over questions. Known strong evidence this arm never retrieved: {v.missing_known_strong}. Overlap alone
-        does not show a path&apos;s causal value; an ablation run does.
+        Added up over the questions. Strong passages some other setup found but this one never did:{" "}
+        {v.missing_known_strong}. Sharing passages does not show whether a search is needed; only a run with that search
+        switched off can show that.
       </p>
 
-      <h2>Strong passages lost ({v.lost_strong.length})</h2>
+      <h2>Strong passages a step threw away ({v.lost_strong.length})</h2>
+      <p className="small muted">
+        Each passage graded 3 or 4 that a step dropped, beside the weakest passage the step kept instead.
+      </p>
       {v.lost_strong.length === 0 ? (
-        <p className="muted">None.</p>
+        <p className="muted">No step dropped a strong passage.</p>
       ) : (
         <div className="scroll">
           <table data-testid="lost-strong">
             <thead>
               <tr>
                 <th>Question</th>
-                <th>Stage</th>
-                <th>Lost</th>
-                <th>Kept in its place</th>
-                <th>Set judge on the kept card</th>
+                <th>Step</th>
+                <th>Dropped</th>
+                <th>Kept instead</th>
+                <th>Judge&apos;s note on the kept card</th>
               </tr>
             </thead>
             <tbody>
@@ -159,7 +195,7 @@ export default async function TracePage({ params, searchParams }: Props) {
                     <Link href={`/runs/${run}/cases/${encodeURIComponent(l.case_id)}${qs}`}>{l.case_id}</Link>
                   </td>
                   <td>
-                    {l.stage}
+                    {stageName(l.stage)}
                     {l.group ? <span className="small muted"> · {l.group}</span> : null}
                   </td>
                   <td>
@@ -182,7 +218,8 @@ export default async function TracePage({ params, searchParams }: Props) {
         </div>
       )}
       <p className="small muted">
-        A loss count alone cannot establish harm: read each beside what was kept and what the set judge said of it.
+        A drop is not always harm: read it beside what was kept instead and the judge&apos;s note on that card
+        (&quot;distinct&quot; adds something new; &quot;repetition&quot; repeats an earlier card).
       </p>
     </ViewShell>
   );

@@ -9,6 +9,7 @@ import { Grade, Hist } from "@/components/Grade";
 import { LostPassages } from "@/components/LostPassages";
 import { ScoreExplorer } from "@/components/ScoreExplorer";
 import { num } from "@/lib/format";
+import { COMPLETION, stageName } from "@/lib/plain";
 import type { CaseView } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -37,10 +38,16 @@ export default async function Inspector({
       </p>
       <h1>{v.case.question ?? v.case.case_id}</h1>
       <Indicators ind={v.indicators} />
-      {v.case.intent && <p className="muted">Intent: {v.case.intent}</p>}
+      <p className="intro">
+        <strong>What each setup showed for this question, and why.</strong> Each panel is one setup: its scores, the
+        cards it showed with their grades, the good passages it found but dropped, and what each step did.
+      </p>
+      {v.case.intent && <p className="muted">What a good answer covers: {v.case.intent}</p>}
       <p className="small muted">
-        Scoring profile {v.case.profile ?? "open"} · {v.pool.length} passages in the judged pool (every passage any arm
-        saw) · grades{" "}
+        {v.case.profile && v.case.profile !== "open"
+          ? `Scored as a ${v.case.profile.replace("_", " ")} question · `
+          : ""}
+        {v.pool.length} passages graded for this question (everything any setup found) · their grades{" "}
         {v.pool.map((p) => (
           <span key={p.passage_id} title={p.reference ?? p.document_title}>
             <Grade g={p.grade} />{" "}
@@ -50,8 +57,8 @@ export default async function Inspector({
 
       {reweighted && (
         <p className="small explore-label" data-testid="profile-not-applied">
-          The exploratory profile from the views is not applied on this page: the scores here are the frozen
-          profiles&apos;. Use the panel below to explore this question.
+          The weights you changed on the other views are not used here: these are the standard scores. Use the panel
+          below to try other weights for this question.
         </p>
       )}
       <ScoreExplorer
@@ -76,11 +83,12 @@ export default async function Inspector({
                 {a.arm_id} <span className="muted small">{a.code}</span>
               </h2>
               <div className="small muted">
-                {a.label} · {a.completion} · source {a.source} · rep {a.repetition}
+                {a.meaning ?? a.label} · {COMPLETION[a.completion] ?? a.completion}
+                {a.repetition ? ` · repeat ${a.repetition}` : ""}
               </div>
               {a.excluded && (
                 <p className="small explore-label" data-testid={`excluded-${a.arm_id}`}>
-                  Not scored: {a.excluded}
+                  No score: {a.excluded}
                 </p>
               )}
               <div className="scroll">
@@ -88,11 +96,11 @@ export default async function Inspector({
                   <thead>
                     <tr>
                       <th className="n">
-                        <Def k="Q" defs={defs} />
+                        <Def k="Q" defs={defs} label={defs.Q?.label} />
                       </th>
                       {(["R", "Y", "P", "C", "H", "ndcg3", "ndcg5"] as const).map((k) => (
                         <th className="n" key={k}>
-                          <Def k={k} defs={defs} label={k.replace("ndcg", "@")} />
+                          <Def k={k} defs={defs} label={defs[k]?.label ?? k} />
                         </th>
                       ))}
                     </tr>
@@ -112,12 +120,12 @@ export default async function Inspector({
                 </table>
               </div>
               <div className="small muted">
-                Position-sensitive P: {num(a.scores["position-v1"]?.components.P)} (Q{" "}
-                {num(a.scores["position-v1"]?.value, 2)}) · set judge: complementarity {a.set?.complementarity ?? "—"},
-                holistic {a.set?.holistic ?? "—"}
+                If top cards count more: precision {num(a.scores["position-v1"]?.components.P)}, overall{" "}
+                {num(a.scores["position-v1"]?.value, 2)} · the judge&apos;s grades for the whole set, 0-4: variety{" "}
+                {a.set?.complementarity ?? "—"}, usefulness {a.set?.holistic ?? "—"}
               </div>
 
-              <h3>Displayed ({a.displayed.length})</h3>
+              <h3>Cards shown ({a.displayed.length})</h3>
               <ol className="cards" data-testid={`displayed-${a.arm_id}`}>
                 {a.displayed.map((c) => (
                   <li key={`${c.rank}-${c.passage_id}`}>
@@ -134,28 +142,29 @@ export default async function Inspector({
                 ))}
               </ol>
 
-              <h3>Lost ({a.lost.length})</h3>
+              <h3>Found but dropped ({a.lost.length})</h3>
+              <p className="small muted">Tap one to see which step dropped it and why.</p>
               <LostPassages runId={v.run.run_id} arm={a} />
 
-              <h3>Stage flow</h3>
+              <h3>Each step</h3>
               <div className="scroll">
                 <table data-testid={`stages-${a.arm_id}`}>
                   <thead>
                     <tr>
                       <th>#</th>
-                      <th>Stage</th>
-                      <th className="n">Events</th>
-                      <th className="n">Out</th>
-                      <th className="n">Cut</th>
-                      <th>Surviving grades</th>
-                      <th>Cut grades</th>
+                      <th>Step</th>
+                      <th className="n">Passages handled</th>
+                      <th className="n">Passed on</th>
+                      <th className="n">Dropped</th>
+                      <th>Grades passed on</th>
+                      <th>Grades dropped</th>
                     </tr>
                   </thead>
                   <tbody>
                     {a.stages.map((st) => (
                       <tr key={st.stage_id}>
                         <td>{st.stage_seq}</td>
-                        <td>{st.stage}</td>
+                        <td>{stageName(st.stage)}</td>
                         <td className="n">{st.events}</td>
                         <td className="n">{st.out}</td>
                         <td className="n">{st.dropped + st.merged + st.not_selected || ""}</td>
@@ -169,7 +178,9 @@ export default async function Inspector({
                 </table>
               </div>
               <p className="small">
-                <a href={`/runs/${run}/latency?attempt=${encodeURIComponent(a.attempt_id)}`}>Timing of this attempt</a>
+                <a href={`/runs/${run}/latency?attempt=${encodeURIComponent(a.attempt_id)}`}>
+                  How long this search took, step by step
+                </a>
               </p>
             </section>
           );

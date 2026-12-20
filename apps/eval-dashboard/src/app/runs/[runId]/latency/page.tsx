@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
 import { toQuery } from "@/components/RunNav";
+import { stageName } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import { ms } from "@/lib/format";
 
@@ -34,17 +35,21 @@ export default async function LatencyPage({ params, searchParams }: Props) {
   const wmax = w ? Math.max(1, ...w.spans.map((s) => s.end_ms)) : 1;
   return (
     <ViewShell head={v} active="Latency" query={query}>
-      <h2>Distribution</h2>
+      <h2>How long searches took</h2>
+      <p className="small muted">
+        Typical time: the middle search, half were faster. Slow-case time: 19 searches in 20 were at least this fast.
+        Each tick in the last column is one search, left is faster.
+      </p>
       <div className="scroll">
         <table data-testid="latency">
           <thead>
             <tr>
-              <th>Arm</th>
-              <th className="n">Median</th>
-              <th className="n">P95</th>
-              <th className="n">Min</th>
-              <th className="n">Max</th>
-              <th style={{ minWidth: "12rem" }}>Each attempt</th>
+              <th>Setup</th>
+              <th className="n">Typical time</th>
+              <th className="n">Slow-case time</th>
+              <th className="n">Fastest</th>
+              <th className="n">Slowest</th>
+              <th style={{ minWidth: "12rem" }}>Each search</th>
             </tr>
           </thead>
           <tbody>
@@ -58,7 +63,7 @@ export default async function LatencyPage({ params, searchParams }: Props) {
                 <td className="n">{ms(a.min)}</td>
                 <td className="n">{ms(a.max)}</td>
                 <td>
-                  <div className="strip" aria-label={`${a.values.length} attempts`}>
+                  <div className="strip" aria-label={`${a.values.length} searches`}>
                     {a.values.map((x, i) => (
                       <span key={i} style={{ left: `${(x / max) * 98}%` }} title={ms(x)} />
                     ))}
@@ -70,13 +75,17 @@ export default async function LatencyPage({ params, searchParams }: Props) {
         </table>
       </div>
       <p className="small muted">
-        Missing here: {v.missing.join(" and ")}. {v.missing_reason} Fixture timings are hand-written or random, never
-        measurements; replay timings do not show live speed.
+        Not measured here: {v.missing.join(" and ")}. {v.missing_reason} In practice or replayed runs the times are
+        written by hand or repeated, so they do not show real speed.
       </p>
 
-      <h2>One attempt</h2>
+      <h2>One search, step by step</h2>
+      <p className="small muted">
+        Pick a search to see each call it made on a timeline. Calls marked ★ are the ones the search waited on: speed
+        them up and the search gets faster. Calls that ran alongside them do not add to the wait.
+      </p>
       <details open={!w}>
-        <summary>Pick an attempt</summary>
+        <summary>Pick a search</summary>
         <div className="scroll">
           <table>
             <tbody>
@@ -102,9 +111,9 @@ export default async function LatencyPage({ params, searchParams }: Props) {
       {w ? (
         <section className="panel" data-testid="waterfall">
           <p className="small">
-            {w.attempt_id} · critical path <Fig f={w.critical_path} defs={defs} /> ({w.critical_path.numerator ?? "—"})
-            · sum of span durations {ms(w.sum_of_durations_ms)}, which is not elapsed time · first backend result{" "}
-            {ms(w.first_backend_result_ms)}
+            {w.attempt_id} · time spent waiting <Fig f={w.critical_path} defs={defs} /> (
+            {w.critical_path.numerator ?? "—"}) · all calls added up {ms(w.sum_of_durations_ms)}, more than the wait
+            because some ran at the same time · first passages back after {ms(w.first_backend_result_ms)}
           </p>
           <div className="scroll">
             <table>
@@ -112,7 +121,7 @@ export default async function LatencyPage({ params, searchParams }: Props) {
                 {w.spans.map((s) => (
                   <tr key={s.span_id}>
                     <td className="small" style={{ whiteSpace: "nowrap" }}>
-                      {s.stage}
+                      {stageName(s.stage)}
                       {s.critical ? " ★" : ""}
                     </td>
                     <td style={{ width: "100%", minWidth: "10rem" }}>
@@ -134,11 +143,12 @@ export default async function LatencyPage({ params, searchParams }: Props) {
             </table>
           </div>
           <p className="small muted">
-            ★ on the critical path. Queue and throttle time are part of each span when recorded.
+            ★ the search waited on this call. Time spent queued or slowed by a provider&apos;s limit is included when it
+            was recorded.
           </p>
         </section>
       ) : (
-        <p className="muted">No attempt picked.</p>
+        <p className="muted">Pick a search above to see its timeline.</p>
       )}
     </ViewShell>
   );

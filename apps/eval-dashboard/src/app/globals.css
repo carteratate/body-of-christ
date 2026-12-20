@@ -136,3 +136,11 @@ ul.attached { list-style: none; margin: 0.35rem 0 0.2rem 0.6rem; padding: 0 0 0 
 ul.attached li { margin: 0.25rem 0; }
 ul.attached.above { margin: 0 0 0.35rem 0.6rem; }
 .relation { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; border: 1px solid var(--line); border-radius: 3px; padding: 0 0.3rem; color: var(--muted); }
+
+/* Plain-language pass: what each view is for, and tap-to-expand notes (no hover needed) */
+p.intro { margin: 0.25rem 0 0.5rem; max-width: 60rem; }
+details.explain { display: inline-block; margin: 0.15rem 0; }
+details.explain > summary { cursor: pointer; color: var(--accent); font-size: 0.85rem; }
+details.explain[open] { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.6rem; margin: 0.4rem 0; }
+details.explain ul { padding-left: 1.1rem; margin: 0.3rem 0; }
+p.empty { border-left: 4px solid var(--warn-line); background: var(--card); padding: 0.5rem 0.75rem; margin: 0.75rem 0; }

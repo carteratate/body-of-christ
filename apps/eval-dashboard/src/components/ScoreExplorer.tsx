@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { COMPONENT_KEYS, DEFAULT_EXPLORE, type ExploreParams, exploreQuery, isDefault, num } from "@/lib/format";
+import { EXPLORING_NOTE, PART, STANDARD_NOTE } from "@/lib/plain";
 import type { Explore } from "@/lib/types";
 
 type Frozen = { arm_id: string; label: string; original: number | null; position: number | null };
@@ -48,15 +49,19 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
   const sum = COMPONENT_KEYS.reduce((s, k) => s + params.weights[k], 0);
 
   return (
-    <section className={`explore ${exploring ? "" : "off"}`} aria-label="Scoring profile" data-testid="explorer">
+    <section
+      className={`explore ${exploring ? "" : "off"}`}
+      aria-label="Try other weights for this question"
+      data-testid="explorer"
+    >
       <div className="controls">
-        <strong>Scoring profile</strong>
+        <strong>Try other weights for this question</strong>
         {exploring ? (
           <span className="explore-label" data-testid="exploratory-label">
-            EXPLORATORY · local only, not saved, not a frozen result
+            WHAT-IF · {EXPLORING_NOTE}
           </span>
         ) : (
-          <span className="muted small">Frozen profile original-v1. Change a weight to explore.</span>
+          <span className="muted small">{STANDARD_NOTE} Change a weight to see a what-if.</span>
         )}
         <button
           type="button"
@@ -73,14 +78,14 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
       <div className="controls">
         {COMPONENT_KEYS.map((k) => (
           <label key={k}>
-            {k}
+            {PART[k].name}
             <input
               type="number"
               min={0}
               max={1}
               step={0.05}
               value={params.weights[k]}
-              aria-label={`Weight of ${k}`}
+              aria-label={`Weight of ${PART[k].name}`}
               data-testid={`weight-${k}`}
               onChange={(e) => {
                 const v = Math.min(1, Math.max(0, Number(e.target.value) || 0));
@@ -89,27 +94,29 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
             />
           </label>
         ))}
-        <span className={`small ${Math.abs(sum - 1) > 1e-9 ? "explore-label" : "muted"}`}>sum {num(sum, 2)}</span>
+        <span className={`small ${Math.abs(sum - 1) > 1e-9 ? "explore-label" : "muted"}`}>
+          weights add up to {num(sum, 2)}
+        </span>
         <label>
-          P
+          Precision counts
           <select
             value={params.signal}
-            aria-label="Signal variant"
+            aria-label="How precision counts the cards"
             data-testid="signal"
             onChange={(e) => setParams((p) => ({ ...p, signal: e.target.value as ExploreParams["signal"] }))}
           >
-            <option value="original">original (mean)</option>
-            <option value="position">position-weighted</option>
+            <option value="original">every card the same</option>
+            <option value="position">top cards count more</option>
           </select>
         </label>
         <label>
-          Yield scale
+          Strong passages needed for most of the useful-passages points
           <input
             type="number"
             min={0.5}
             step={0.5}
             value={yieldText}
-            aria-label="Yield scale"
+            aria-label="How many strong passages earn most of the useful-passages points"
             data-testid="yield-scale"
             onChange={(e) => {
               // Keep what is typed ("0." on the way to "0.5"); apply it once it is a positive number.
@@ -126,11 +133,11 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
         <table>
           <thead>
             <tr>
-              <th>Arm</th>
-              <th className="n">Q original-v1</th>
-              <th className="n">Q position-v1</th>
-              <th className="n">{exploring ? "Q exploratory" : ""}</th>
-              <th className="n">{exploring ? "Rank" : ""}</th>
+              <th>Setup</th>
+              <th className="n">Overall score</th>
+              <th className="n">If top cards count more</th>
+              <th className="n">{exploring ? "With your weights" : ""}</th>
+              <th className="n">{exploring ? "Place" : ""}</th>
             </tr>
           </thead>
           <tbody>

@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
 import { toQuery } from "@/components/RunNav";
+import { Explain } from "@/components/Explain";
 import { ViewShell } from "@/components/ViewShell";
 import { num } from "@/lib/format";
 import type { QualityView } from "@/lib/types";
@@ -15,6 +16,14 @@ type Props = {
 };
 
 const COMPONENTS = ["R", "Y", "P", "C", "H", "ndcg3", "ndcg5"] as const;
+// The judge's paired verdict, in plain words (theoeval/bootstrap.py verdicts).
+const VERDICT: Record<string, string> = {
+  "candidate better": "better",
+  "baseline better": "worse",
+  tie: "about the same",
+  inconclusive: "can't tell yet",
+  "no data": "no shared questions",
+};
 const DIAG = ["strong_precision", "weak_burden", "first_strong_rank", "reciprocal_rank", "known_recall"] as const;
 
 function RankCurves({ arms }: { arms: QualityView["arms_data"] }) {
@@ -29,7 +38,7 @@ function RankCurves({ arms }: { arms: QualityView["arms_data"] }) {
   const sy = (g: number) => T + (1 - g / 4) * (H - T - B);
   return (
     <div className="svgwrap">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Mean grade at each display position, per arm">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Average grade at each card position, for each setup">
         {[0, 1, 2, 3, 4].map((g) => (
           <g key={g}>
             <line x1={L} x2={W - R} y1={sy(g)} y2={sy(g)} stroke="var(--line)" />
@@ -39,7 +48,7 @@ function RankCurves({ arms }: { arms: QualityView["arms_data"] }) {
           </g>
         ))}
         <text x={(W + L - R) / 2} y={H - 6} textAnchor="middle">
-          display position
+          card position
         </text>
         {arms.map((a, i) => {
           const pts = a.rank_curve.map((p) => `${sx(p.rank)},${sy(p.mean_grade)}`).join(" ");
@@ -76,16 +85,28 @@ export default async function QualityPage({ params, searchParams }: Props) {
   const allCols = [...new Set(v.arms_data.flatMap((a) => Object.keys(a.collections)))].sort();
   return (
     <ViewShell head={v} active="Quality" query={query}>
-      <h2>Components</h2>
+      <h2>The score and its parts</h2>
+      <p className="small muted">
+        Each part is out of 100. The overall score weighs them as set above. Tap a number for what it measures.
+      </p>
+      <Explain label="What do the parts mean?" testid="parts-help">
+        <ul>
+          {["Q", ...COMPONENTS].map((k) => (
+            <li key={k}>
+              <strong>{defs[k]?.label ?? k}</strong>: {defs[k]?.plain}
+            </li>
+          ))}
+        </ul>
+      </Explain>
       <div className="scroll">
         <table data-testid="components">
           <thead>
             <tr>
-              <th>Arm</th>
-              <th className="n">Q</th>
+              <th>Setup</th>
+              <th className="n">{defs.Q?.label ?? "Overall score"}</th>
               {COMPONENTS.map((k) => (
                 <th className="n" key={k}>
-                  {k.replace("ndcg", "@")}
+                  {defs[k]?.label ?? k}
                 </th>
               ))}
             </tr>
@@ -110,16 +131,42 @@ export default async function QualityPage({ params, searchParams }: Props) {
         </table>
       </div>
 
-      <h2>Against the baseline ({v.baseline})</h2>
+      <h2>Compared with setup {v.baseline}</h2>
+      <p className="small muted">
+        How much higher or lower each setup scores than {v.baseline} on the same questions, and whether that gap is
+        bigger than chance.
+      </p>
+      <Explain label="How to read this" testid="paired-help">
+        <ul>
+          <li>
+            <strong>Average gap</strong>: the setup&apos;s score minus {v.baseline}&apos;s, averaged over the same
+            questions. Positive is better.
+          </li>
+          <li>
+            <strong>Likely range</strong>: where the true gap probably lies (95% confidence), worked out by re-drawing
+            the questions at random 5,000 times. Related questions are drawn together, so a cluster of similar questions
+            cannot count several times. If the range includes 0, the gap may be chance.
+          </li>
+          <li>
+            <strong>Better / same / worse</strong>: on how many questions it scored more than half a point higher,
+            within half a point, or lower.
+          </li>
+          <li>
+            <strong>Verdict</strong>: &quot;better&quot; or &quot;worse&quot; only when the whole range is beyond half a
+            point; &quot;about the same&quot; when it lies within half a point; otherwise &quot;can&apos;t tell
+            yet&quot;. With few questions, most gaps are &quot;can&apos;t tell yet&quot;.
+          </li>
+        </ul>
+      </Explain>
       <div className="scroll">
         <table data-testid="paired">
           <thead>
             <tr>
-              <th>Arm</th>
-              <th className="n">Mean diff</th>
-              <th>95% interval</th>
-              <th className="n">W / T / L</th>
-              <th className="n">Questions (families)</th>
+              <th>Setup</th>
+              <th className="n">Average gap</th>
+              <th>Likely range</th>
+              <th className="n">Better / same / worse</th>
+              <th className="n">Questions (groups of related ones)</th>
               <th>Verdict</th>
             </tr>
           </thead>
@@ -153,7 +200,7 @@ export default async function QualityPage({ params, searchParams }: Props) {
                             : "muted"
                     }
                   >
-                    {a.vs_baseline.verdict}
+                    {VERDICT[a.vs_baseline.verdict] ?? a.vs_baseline.verdict}
                   </td>
                 </tr>
               ) : null,
@@ -161,25 +208,24 @@ export default async function QualityPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="small muted">
-        Paired bootstrap over whole question families, 5,000 draws, seeded. A tie is within half a point. With few
-        questions, most differences are inconclusive.
-      </p>
 
-      <h2>Diagnostics</h2>
+      <h2>Where the scores come from</h2>
+      <p className="small muted">
+        Simpler measures of the same cards, to see why a score is high or low. Tap a number for what it means.
+      </p>
       <div className="scroll">
         <table data-testid="diagnostics">
           <thead>
             <tr>
-              <th>Arm</th>
+              <th>Setup</th>
               {DIAG.map((k) => (
                 <th className="n" key={k}>
-                  {k.replace(/_/g, " ")}
+                  {defs[k]?.label ?? k}
                 </th>
               ))}
               {["1", "3", "5", "10"].map((k) => (
                 <th className="n" key={k}>
-                  hit@{k}
+                  {defs[`hit@${k}`]?.label ?? `hit@${k}`}
                 </th>
               ))}
             </tr>
@@ -204,12 +250,16 @@ export default async function QualityPage({ params, searchParams }: Props) {
         </table>
       </div>
 
-      <h2>Displayed grades</h2>
+      <h2>Cards shown, by grade</h2>
+      <p className="small muted">
+        How many of the cards each setup showed got each grade (4 exceptional, 3 strong, 2 supporting, 1 tangential, 0
+        irrelevant). A repeated card counts as 0.
+      </p>
       <div className="scroll">
         <table data-testid="histogram">
           <thead>
             <tr>
-              <th>Arm</th>
+              <th>Setup</th>
               {["4", "3", "2", "1", "0"].map((g) => (
                 <th className="n" key={g}>
                   grade {g}
@@ -231,15 +281,18 @@ export default async function QualityPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <h3>Mean grade by position</h3>
+      <h3>Average grade at each position</h3>
+      <p className="small muted">
+        Card 1 on the left. A line that starts high and falls puts its best cards first, which is what a reader wants.
+      </p>
       <RankCurves arms={v.arms_data} />
 
-      <h2>Categories and collections</h2>
+      <h2>By kind of question, and by collection</h2>
       <div className="scroll">
         <table>
           <thead>
             <tr>
-              <th>Arm</th>
+              <th>Setup</th>
               {allCats.map((c) => (
                 <th className="n" key={c}>
                   {c}
@@ -261,12 +314,14 @@ export default async function QualityPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="small muted">Mean Q per category (questions).</p>
+      <p className="small muted">
+        Average overall score for each kind of question; the number of questions in brackets.
+      </p>
       <div className="scroll">
         <table>
           <thead>
             <tr>
-              <th>Arm</th>
+              <th>Setup</th>
               {allCols.map((c) => (
                 <th className="n" key={c}>
                   {c}
@@ -288,15 +343,16 @@ export default async function QualityPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="small muted">Cards shown per collection, and how many were graded 3+.</p>
+      <p className="small muted">Cards shown from each collection, and how many were strong (graded 3 or 4).</p>
 
-      <h2>Regressions against {v.baseline}</h2>
+      <h2>Questions where a setup does worse than {v.baseline}</h2>
+      <p className="small muted">Questions where the setup scored more than half a point below {v.baseline}.</p>
       {v.arms_data
         .filter((a) => a.regressions && a.regressions.some((r) => r.diff < -0.5))
         .map((a) => (
           <details key={a.arm_id}>
             <summary>
-              {a.arm_id}: {a.regressions!.filter((r) => r.diff < -0.5).length} question(s) worse
+              {a.arm_id}: worse on {a.regressions!.filter((r) => r.diff < -0.5).length} question(s)
             </summary>
             <ul className="small">
               {a
@@ -313,14 +369,18 @@ export default async function QualityPage({ params, searchParams }: Props) {
           </details>
         ))}
 
-      <h2>Exact lookups and gaps</h2>
+      <h2>Questions with a known answer, and questions with none</h2>
+      <p className="small muted">
+        A known-answer question asks for one passage (for example a named canon): did the setup find it, and where? A
+        no-answer question has no good passage in the corpus: the right result is to show nothing misleading.
+      </p>
       <div className="scroll">
         <table data-testid="exact-gap">
           <thead>
             <tr>
-              <th>Arm</th>
-              <th>Exact lookup (exact-v1)</th>
-              <th>Gap questions</th>
+              <th>Setup</th>
+              <th>Known-answer questions</th>
+              <th>No-answer questions</th>
             </tr>
           </thead>
           <tbody>
@@ -331,8 +391,8 @@ export default async function QualityPage({ params, searchParams }: Props) {
                   {a.exact.length
                     ? a.exact.map((e) => (
                         <div key={e.case_id} className="small">
-                          {e.case_id}: {num(e.value, 1)} · {e.success ? `found at ${e.rank}` : "not found"}
-                          {e.citation_correct === false ? " · misattributed" : ""}
+                          {e.case_id}: {num(e.value, 1)} · {e.success ? `found at card ${e.rank}` : "not found"}
+                          {e.citation_correct === false ? " · credited to the wrong source" : ""}
                         </div>
                       ))
                     : "—"}
@@ -342,9 +402,13 @@ export default async function QualityPage({ params, searchParams }: Props) {
                     ? a.gap.map((g) => (
                         <div key={g.case_id} className="small">
                           {g.case_id}: {g.abstained ? "nothing useful shown" : "showed useful cards"}
-                          {g.justified === true ? " (justified)" : g.justified === false ? " (evidence existed)" : ""}
+                          {g.justified === true
+                            ? " (right: there was nothing to find)"
+                            : g.justified === false
+                              ? " (wrong: good evidence existed)"
+                              : ""}
                           {g.misleading.length ? ` · ${g.misleading.length} misleading` : ""}
-                          {g.approximate ? " · approximate: some cards unjudged" : ""}
+                          {g.approximate ? " · approximate: some cards not graded" : ""}
                         </div>
                       ))
                     : "—"}
@@ -355,17 +419,18 @@ export default async function QualityPage({ params, searchParams }: Props) {
         </table>
       </div>
 
-      <h2>Promotion blocks</h2>
+      <h2>Problems that rule a setup out</h2>
+      <p className="small muted">{defs.blocks?.plain}</p>
       {v.arms_data.every((a) => !a.blocks.length) ? (
-        <p className="muted">None.</p>
+        <p className="muted">No setup showed any of these problems.</p>
       ) : (
         <div className="scroll">
           <table data-testid="blocks">
             <thead>
               <tr>
-                <th>Arm</th>
+                <th>Setup</th>
                 <th>Question</th>
-                <th>Kind</th>
+                <th>Problem</th>
                 <th>Detail</th>
               </tr>
             </thead>
@@ -386,7 +451,6 @@ export default async function QualityPage({ params, searchParams }: Props) {
           </table>
         </div>
       )}
-      <p className="small muted">A block stops promotion whatever Q says.</p>
     </ViewShell>
   );
 }

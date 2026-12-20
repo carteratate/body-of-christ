@@ -33,6 +33,7 @@ from theoeval.metrics import (
     promotion_blocks,
     score_exact,
 )
+from theoeval.plain import arm_meaning
 from theoeval.records import Attempt, ProviderSpan
 from theoeval.scoring import PROFILES, Profile
 from theoeval.scoring_run import POOL_JUDGED, displayed, score_attempts, score_run, scorable, set_grades
@@ -184,9 +185,27 @@ class Views:
         return {"run": self.r.run_summary(), "indicators": self.r.indicators(), "exploratory": self.exploratory,
                 "profile": {"name": self.profile.name, "weights": self.profile.weights, "signal": self.profile.signal,
                             "yield_scale": self.profile.yield_scale},
-                "baseline": self.baseline, "arms": [{"arm_id": a.arm_id, "label": a.label, "code": a.code}
-                                                    for a in self.r.manifest.arms],
-                "paired_cases": self.paired_cases}
+                "baseline": self.baseline, "arms": [{"arm_id": a.arm_id, "label": a.label, "code": a.code,
+                                                     "meaning": arm_meaning(a)} for a in self.r.manifest.arms],
+                "paired_cases": self.paired_cases, "no_comparison": self.no_comparison()}
+
+    def no_comparison(self) -> str | None:
+        """Why no quality can be compared in this run, in plain words, or None when it can."""
+        if self.paired_cases:
+            return None
+        has_grades = any(j.task == "passage" for j in self.r.judgments)
+        has_set = any(j.task == "set" and j.status == "valid" for j in self.r.judgments)
+        if not has_grades:
+            return ("This run has no grades yet: it only checks that every setup runs. With nothing graded there "
+                    "are no quality scores to compare. Open a synthetic or judged run to compare quality.")
+        if not has_set:
+            return ("The passages here have grades, but no setup's results were graded as a whole set, which the "
+                    "overall score needs. So this run shows what each step kept and dropped, and what it cost, "
+                    "but not which setup is better. Open a synthetic or judged run to compare quality.")
+        if not any(s.value is not None for s in self.scores if s.case_id is not None):
+            return "No setup's results could be scored: each was missing a grade it needed (see the exclusions)."
+        return ("No question was scored for every setup, and setups are compared only on questions all of them "
+                "answered. See the exclusions for what each setup is missing.")
 
     def _open_scored(self, arm: str) -> list:
         """Scored attempts of the paired open questions for one arm."""
@@ -239,14 +258,15 @@ class Views:
         for a in arms:
             a["frontier"] = a["arm_id"] in frontier
             a["dominated_by"] = dominated.get(a["arm_id"], [])
-            missing = [k for k, f in (("Q", "Q"), ("median time", "latency_median"), ("cost", "cost_per_attempt"))
-                       if a[f]["value"] is None]
+            missing = [k for k, f in (("overall score", "Q"), ("typical time", "latency_median"),
+                                      ("cost", "cost_per_attempt")) if a[f]["value"] is None]
             if a["pool_judged"] is not None and a["pool_judged"] < 1:
-                missing.append(f"complete judging ({_pct(a['pool_judged'])} of a pool judged)")
-            a["not_comparable"] = f"not comparable: no {', '.join(missing)}" if missing else None
+                missing.append(f"complete grading (only {_pct(a['pool_judged'])} of the passages graded)")
+            a["not_comparable"] = f"can't tell: no {', '.join(missing)}" if missing else None
         return {**self._head(), "view": "overview", "comparable_cases": n, "arms_data": arms,
-                "frontier_note": "A dominates B when it is no worse on Q, median time and cost, and better on one. "
-                                 "The frontier is not a significance claim: see Quality for intervals."}
+                "frontier_note": "A setup is beaten when another is at least as good on score, typical time and "
+                                 "cost, and better on one. Being a best trade-off does not mean the difference is "
+                                 "real: the Quality view gives the ranges."}
 
     @staticmethod
     def _pareto(arms: list[dict[str, Any]]) -> tuple[set[str], dict[str, list[str]]]:
@@ -472,8 +492,8 @@ class Views:
                             "attempts": [{"attempt_id": a.attempt_id, "case_id": a.case_id, "ms": _ms(a),
                                           "completion": a.completion} for a in mine]}
         out = {**self._head(), "view": "latency", "per_arm": per_arm,
-               "missing": ["browser render", "first grade 3+ displayed"],
-               "missing_reason": "In-process and fixture runs have no browser; display time is not recorded per card."}
+               "missing": ["the time the browser takes to draw the page", "the time until the first strong card appears"],
+               "missing_reason": "These runs have no browser, and the time each card appears is not recorded."}
         if attempt_id is not None:
             a = next((x for x in self.latest if x.attempt_id == attempt_id), None)
             if a is None:
@@ -552,9 +572,10 @@ class Views:
                                 for k, v in sorted(per_attempt.items())],
                 "judge": {"calls": len(judge), "billing": sorted({s.billing for s in judge}),
                           "usage": _sum_usage(s.usage for s in judge),
-                          "note": "Judge workload is subscription or fake, never production dollars."},
+                          "note": "Grading runs on a subscription or is simulated, so it never costs production money."},
                 "pricing_date": self.r.manifest.pricing_date,
-                "note": "Estimates multiply recorded usage by the run's pinned prices; spend counts only paid spans."}
+                "note": "Estimates multiply what each call used (tokens, searches) by the run's fixed prices. Money spent "
+                        "counts only calls that were actually paid for."}
 
     # -- 6. Reliability --------------------------------------------------------------
 
@@ -611,12 +632,13 @@ class Views:
         pauses = (judging["queue"] or {}).get("limits", {}).get("subscription", []) if judging["queue"] else []
         return {**self._head(), "view": "reliability", "arms_data": arms, "stability": stability,
                 "judge": {"statuses": dict(statuses), "calibration": calibration,
-                          "calibration_note": None if calibration else "No repeated judgments in this run.",
+                          "calibration_note": None if calibration else
+                          "No passage was graded twice in this run, so the judge's consistency is not measured.",
                           "preferences": len(prefs), "swapped": sum(bool(j.swapped) for j in prefs)},
                 "judging": judging,
                 "quota_pauses": pauses,
-                "quota_note": (f"{len(pauses)} subscription limit(s) recorded by the judge queue." if pauses else
-                               "No judge quota pause is recorded in this run.")}
+                "quota_note": (f"Grading paused {len(pauses)} time(s) at the subscription's usage limit." if pauses
+                               else "Grading never had to pause for the subscription's usage limit.")}
 
     def _stability(self) -> list[dict[str, Any]]:
         """Per question and arm, against the baseline: displayed-set overlap (Jaccard),

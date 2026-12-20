@@ -87,7 +87,7 @@ def test_a111s_critical_path_on_the_prayer_fixture_reconciles_by_hand(client):
     assert w["critical_path"]["numerator"] == "hyde + embed + retrieve:hyde + cohere + listwise"
     assert w["sum_of_durations_ms"] == 4660 and w["attempt_ms"] == 4150
     assert w["first_backend_result_ms"] == 310
-    assert lat["missing"] == ["browser render", "first grade 3+ displayed"]
+    assert lat["missing"] == ["the time the browser takes to draw the page", "the time until the first strong card appears"]
 
 
 def test_parallel_spans_are_never_summed():

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TAB_LABEL } from "@/lib/plain";
 
 const TABS = [
   ["", "Overview"],
@@ -24,7 +25,7 @@ export function RunNav({ runId, active, query }: { runId: string; active: Tab; q
           aria-current={active === label ? "page" : undefined}
           className={active === label ? "on" : ""}
         >
-          {label}
+          {TAB_LABEL[label]}
         </Link>
       ))}
     </nav>

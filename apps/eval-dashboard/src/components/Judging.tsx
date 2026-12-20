@@ -4,11 +4,17 @@ import { num } from "@/lib/format";
 
 const GROUP_LABEL = {
   done: "done",
-  left: "left",
-  in_flight: "dispatched, no outcome",
+  left: "left to do",
+  in_flight: "sent, no answer yet",
   exhausted: "out of tries",
-  unjudgeable: "unjudgeable",
+  unjudgeable: "can't be graded",
 } as const;
+// What a grading job asks the judge (JudgeJob.task).
+const TASK: Record<string, string> = {
+  passage: "grade passages",
+  set: "grade a set of cards",
+  preference: "compare two sets",
+};
 const GROUPS = Object.keys(GROUP_LABEL) as (keyof typeof GROUP_LABEL)[];
 
 function pct(v: number | null | undefined): string {
@@ -34,12 +40,12 @@ function PairTable({ title, data, testid }: { title: string; data: unknown; test
         <table data-testid={testid}>
           <thead>
             <tr>
-              <th>Condition</th>
+              <th>Test</th>
               <th className="n">Pairs</th>
-              <th className="n">Exact</th>
-              <th className="n">Within one</th>
-              <th className="n">Severe</th>
-              <th className="n">Weighted κ</th>
+              <th className="n">Same grade</th>
+              <th className="n">Within one grade</th>
+              <th className="n">Two or more apart</th>
+              <th className="n">Agreement beyond chance</th>
             </tr>
           </thead>
           <tbody>
@@ -70,13 +76,17 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
   const resets = d && !Number.isNaN(d.getTime()) ? d.toISOString() : null;
   return (
     <section className="panel" data-testid="judge-queue">
-      <h3>Judge queue</h3>
+      <h3>Grading to do</h3>
+      <p className="small muted">
+        The judge works through a list of jobs: grading a batch of passages, grading the set of cards a setup showed, or
+        comparing two sets. This shows how much is done and what stopped or slowed it.
+      </p>
       <p>
         <strong>
           <Fig f={q.figures.done} defs={defs} testid="judge-done" />
         </strong>{" "}
-        of {q.n_jobs} job(s) done · <Fig f={q.figures.left} defs={defs} testid="judge-left" /> left (about{" "}
-        {q.left_tokens.toLocaleString()} worst-case tokens) · <Fig f={q.figures.failed_tries} defs={defs} /> failed tr
+        of {q.n_jobs} job(s) done · <Fig f={q.figures.left} defs={defs} testid="judge-left" /> left (at most about{" "}
+        {q.left_tokens.toLocaleString()} tokens of usage) · <Fig f={q.figures.failed_tries} defs={defs} /> failed tr
         {q.figures.failed_tries.value === 1 ? "y" : "ies"}
         {Object.keys(q.failed_tries).length
           ? ` (${Object.entries(q.failed_tries)
@@ -88,7 +98,7 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
         <table data-testid="judge-groups">
           <thead>
             <tr>
-              <th>Task</th>
+              <th>Kind of job</th>
               {GROUPS.map((g) => (
                 <th className="n" key={g}>
                   {GROUP_LABEL[g]}
@@ -99,7 +109,7 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
           <tbody>
             {Object.entries(q.by_task).map(([task, c]) => (
               <tr key={task}>
-                <td>{task}</td>
+                <td>{TASK[task] ?? task}</td>
                 {GROUPS.map((g) => (
                   <td className="n" key={g}>
                     {c[g] ?? 0}
@@ -111,56 +121,57 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
         </table>
       </div>
 
-      <h4>Limits</h4>
+      <h4>What stopped or slowed it</h4>
       <ul className="small" data-testid="judge-limits">
         {q.limits.session_stop && (
           <li>
-            Last session stopped: <strong>{q.limits.session_stop.replace(/_/g, " ")}</strong>
-            {resets ? `; capacity resets ${when(resets)}` : ""}.
+            The last grading session stopped: <strong>{q.limits.session_stop.replace(/_/g, " ")}</strong>
+            {resets ? `; the subscription's usage resets ${when(resets)}` : ""}.
           </li>
         )}
         {q.limits.subscription.length > 0 ? (
           q.limits.subscription.map((l, i) => (
             <li key={i}>
-              Subscription limit at {when(l.at)} on <code>{l.job_id}</code>: {l.detail ?? "no detail"}.{" "}
-              {l.still_pending ? "The job is still pending" : "The job was judged later"}; a limit is not a failed try.
+              Paused at the subscription&apos;s usage limit at {when(l.at)} on <code>{l.job_id}</code>:{" "}
+              {l.detail ?? "no detail"}. {l.still_pending ? "The job is still waiting" : "The job was graded later"}; a
+              pause does not count as a failed try.
             </li>
           ))
         ) : (
-          <li>No subscription limit recorded.</li>
+          <li>Grading never paused for the subscription&apos;s usage limit.</li>
         )}
         {q.limits.refused.map((l, i) => (
           <li key={`r${i}`} className="verdict-bad">
-            Billing or isolation breach at {when(l.at)} on <code>{l.job_id}</code>: {l.detail ?? "no detail"}. The run
-            refuses any preflight made before it.
+            Refused at {when(l.at)} on <code>{l.job_id}</code>: grading would have been billed or left its sandbox (
+            {l.detail ?? "no detail"}). Grading stays stopped until the safety check is run again.
           </li>
         ))}
         <li>
           {q.limits.backend_errors_stopped
-            ? "The last session stopped after backend errors in a row."
-            : `Backend errors at the end of the event log: ${q.limits.trailing_backend_errors} (the queue counts them per session; the files keep no session boundary).`}
+            ? "The last session stopped after several errors in a row from the judge service."
+            : `Errors in a row from the judge service at the end of the log: ${q.limits.trailing_backend_errors}.`}
         </li>
         <li>{q.retry_cap.note}.</li>
         <li>
-          {q.tokens.dispatched} dispatch(es), {q.tokens.used_or_reserved.toLocaleString()} tokens used or reserved;{" "}
-          {q.tokens.note}.
+          {q.tokens.dispatched} job(s) sent to the judge, {q.tokens.used_or_reserved.toLocaleString()} tokens of usage
+          spent or set aside; {q.tokens.note}.
         </li>
         {q.session_error && <li className="verdict-bad">{q.session_error}</li>}
       </ul>
 
       <details>
-        <summary>Jobs ({q.n_jobs})</summary>
+        <summary>Every job ({q.n_jobs})</summary>
         <div className="scroll">
           <table data-testid="judge-jobs">
             <thead>
               <tr>
                 <th>Job</th>
-                <th>Task</th>
+                <th>Kind</th>
                 <th>State</th>
                 <th className="n">Tries</th>
-                <th className="n">Items</th>
-                <th className="n">Est. tokens</th>
-                <th>Last event</th>
+                <th className="n">Things to grade</th>
+                <th className="n">Usage estimate (tokens)</th>
+                <th>Last update</th>
                 <th>Detail</th>
               </tr>
             </thead>
@@ -171,9 +182,9 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
                     <code>{j.job_id}</code>
                   </td>
                   <td>
-                    {j.task}
+                    {TASK[j.task] ?? j.task}
                     {j.variant ? ` · ${j.variant}` : ""}
-                    {j.repetition ? ` · rep ${j.repetition}` : ""}
+                    {j.repetition ? ` · repeat ${j.repetition}` : ""}
                   </td>
                   <td>
                     {j.state}
@@ -198,12 +209,13 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
 }
 
 function Preflight({ p }: { p: NonNullable<JudgingData["preflight"]> }) {
-  if (p.error) return <p className="small verdict-bad">Preflight: {p.error}</p>;
+  if (p.error) return <p className="small verdict-bad">Safety check before grading: {p.error}</p>;
   return (
     <details className="small" data-testid="judge-preflight">
       <summary>
-        Preflight {p.ok ? "passed" : <span className="verdict-bad">did not pass</span>} {when(p.at)} · {p.model}
-        {p.effort ? ` (${p.effort})` : ""} · plan {p.subscription_type ?? "—"} · extra usage off confirmed{" "}
+        Safety check before grading {p.ok ? "passed" : <span className="verdict-bad">did not pass</span>} {when(p.at)} ·
+        judge model {p.model}
+        {p.effort ? ` (${p.effort})` : ""} · plan {p.subscription_type ?? "—"} · paid extra usage confirmed off{" "}
         {p.extra_usage_off_confirmed ?? "—"}
       </summary>
       <ul>
@@ -221,29 +233,33 @@ function Preflight({ p }: { p: NonNullable<JudgingData["preflight"]> }) {
 function Pools({ pools, defs }: { pools: JudgingData["pools"]; defs: Record<string, Definition> }) {
   return (
     <section className="panel" data-testid="judge-pools">
-      <h3>Pools</h3>
+      <h3>Saved grade lists</h3>
+      <p className="small muted">
+        A grade list holds, for each question, every passage any setup showed, with the judge&apos;s grades. It is saved
+        in numbered versions, so later runs are scored against exactly the same grades and stay comparable.
+      </p>
       {pools.pools.length === 0 ? (
-        <p className="muted small">No pool under {pools.root}.</p>
+        <p className="muted small">No grade list has been saved yet.</p>
       ) : (
         pools.pools.map((p) => (
           <div key={p.name}>
             <h4>
               {p.name}
-              {p.synthetic && <span className="explore-label small"> SYNTHETIC POOL</span>}
+              {p.synthetic && <span className="explore-label small"> MADE-UP GRADES, FOR TESTING</span>}
             </h4>
             <div className="scroll">
               <table>
                 <thead>
                   <tr>
                     <th>Version</th>
-                    <th>Created</th>
-                    <th className="n">Entries</th>
-                    <th className="n">Added</th>
+                    <th>Saved</th>
+                    <th className="n">Passages</th>
+                    <th className="n">New in this version</th>
                     <th className="n">Questions</th>
-                    <th className="n">Contexts</th>
-                    <th className="n">Coverage</th>
-                    <th>Unknown</th>
-                    <th>Digest</th>
+                    <th className="n">Context passages</th>
+                    <th className="n">Graded</th>
+                    <th>Not graded, because</th>
+                    <th>Fingerprint</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -252,7 +268,7 @@ function Pools({ pools, defs }: { pools: JudgingData["pools"]; defs: Record<stri
                       <td>
                         v{v.version}
                         {v.parent_version ? <span className="small muted"> from v{v.parent_version}</span> : null}
-                        {v.used_by_run ? <div className="small frontier">this run judges it</div> : null}
+                        {v.used_by_run ? <div className="small frontier">this run uses it</div> : null}
                       </td>
                       <td className="small">{when(v.created_at)}</td>
                       <td className="n">{v.entries}</td>
@@ -300,13 +316,18 @@ function Calibration({ c }: { c: NonNullable<JudgingData["calibration"]> }) {
   const counts = Object.entries(asRecord(r.preference_counts));
   return (
     <section className="panel" data-testid="judge-calibration">
-      <h3>Calibration</h3>
+      <h3>Is the judge consistent?</h3>
+      <p className="small muted">
+        Some items are graded twice, or with the cards in a different order, to see whether the judge gives the same
+        answer. &quot;Agreement beyond chance&quot; (weighted kappa) is 1 for perfect agreement and 0 for no better than
+        chance.
+      </p>
       {c.error ? (
         <p className="small verdict-bad">{c.error}</p>
       ) : c.report ? (
         <>
           <p className="small">
-            Report {c.version ?? <span className="muted">(unversioned)</span>}
+            Check {c.version ?? <span className="muted">(no version recorded)</span>}
             {c.unknown_keys && c.unknown_keys.length
               ? ` · fields this view does not know: ${c.unknown_keys.join(", ")}`
               : ""}
@@ -315,12 +336,12 @@ function Calibration({ c }: { c: NonNullable<JudgingData["calibration"]> }) {
           </p>
           {validity.length > 0 && (
             <>
-              <h4>Validity</h4>
+              <h4>Usable answers per test</h4>
               <div className="scroll">
                 <table>
                   <thead>
                     <tr>
-                      <th>Condition</th>
+                      <th>Test</th>
                       {statuses.map((s) => (
                         <th className="n" key={s}>
                           {s}
@@ -344,23 +365,24 @@ function Calibration({ c }: { c: NonNullable<JudgingData["calibration"]> }) {
               </div>
             </>
           )}
-          <PairTable title="Passage grades, repeated draws" data={r.passage_repeat} testid="cal-passage-repeat" />
-          <PairTable title="Passage grades in a batch against alone" data={r.passage_vs_single} />
-          <PairTable title="Set grades, repeated draws" data={r.set_repeat} />
-          <PairTable title="Set grades, display order against reversed" data={r.set_order} />
+          <PairTable title="Passages graded twice" data={r.passage_repeat} testid="cal-passage-repeat" />
+          <PairTable title="Passages graded in a batch, then one at a time" data={r.passage_vs_single} />
+          <PairTable title="Sets graded twice" data={r.set_repeat} />
+          <PairTable title="Sets graded in the order shown, then reversed" data={r.set_order} />
           <p className="small">
-            Preference side reversals: {String(r.side_reversals ?? "—")} of {String(r.side_pairs ?? "—")} pairs (
-            {pct(typeof r.reversal_rate === "number" ? r.reversal_rate : null)}); {String(r.tie_mismatches ?? "—")} more
-            called a tie in one orientation only
+            Head-to-head comparisons shown both ways round: the judge changed its pick in{" "}
+            {String(r.side_reversals ?? "—")} of {String(r.side_pairs ?? "—")} pairs (
+            {pct(typeof r.reversal_rate === "number" ? r.reversal_rate : null)}); in {String(r.tie_mismatches ?? "—")}{" "}
+            more it called a tie only one way round
             {counts.length ? ` · choices: ${counts.map(([k, n]) => `${String(n)} ${k}`).join(", ")}` : ""}.
           </p>
         </>
       ) : (
-        <p className="muted small">No agreement report in this run (derived/calibration_agreement.json).</p>
+        <p className="muted small">No consistency check has been run for this run.</p>
       )}
       {c.forecast && (
         <details>
-          <summary>Forecast (forecast.md)</summary>
+          <summary>Forecast of grading time and usage</summary>
           <pre className="small" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
             {c.forecast}
           </pre>
@@ -379,7 +401,7 @@ export function Judging({ j, defs }: { j: JudgingData; defs: Record<string, Defi
       {j.queue ? (
         <Queue q={j.queue} defs={defs} />
       ) : (
-        !j.error && <p className="muted small">This run has no judge queue (judge_jobs.jsonl).</p>
+        !j.error && <p className="muted small">No grading has been planned for this run.</p>
       )}
       {j.preflight && <Preflight p={j.preflight} />}
       <Pools pools={j.pools} defs={defs} />

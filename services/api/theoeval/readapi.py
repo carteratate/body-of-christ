@@ -17,10 +17,9 @@ and every answer says ``"exploratory": true``.
 
 from __future__ import annotations
 
-import math
-
 import json
 import logging
+import math
 import os
 import re
 from collections import defaultdict
@@ -33,13 +32,21 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
-from theoeval.hashing import sha256
 from theoeval.artifacts import default_home
 from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
+from theoeval.hashing import sha256
+from theoeval.plain import add_plain, arm_meaning
 from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, StageEvent
 from theoeval.scoring import ORIGINAL, PROFILES, Profile
-from theoeval.scoring_run import case_pools, displayed, passage_grades, score_attempts, score_run, set_grades
+from theoeval.scoring_run import (
+    case_pools,
+    displayed,
+    passage_grades,
+    score_attempts,
+    score_run,
+    set_grades,
+)
 
 logger = logging.getLogger(__name__)
 _RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
@@ -133,6 +140,7 @@ for _k in ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_
 for _k in (1, 3, 5, 10):
     DEFINITIONS[f"hit@{_k}"] = {"name": f"Hit@{_k}", "formula": f"Share of attempts with a card graded 3+ in the first {_k}.",
                                 "scope": "Paired open questions.", "range": "0-1"}
+add_plain(DEFINITIONS)  # every definition also says, in plain words, what it tells you
 
 
 class NotFound(LookupError):
@@ -307,13 +315,14 @@ class RunReader:
         sources, backends, billing = (sorted(r[k] or []) for k in ("sources", "backends", "billing"))
         notes = []
         if "fixture" in sources:
-            notes.append("Fixture run: retrieval lists, scores and timings are hand-written, not measured.")
+            notes.append("Practice data: the passages found, their scores and the timings were written by hand to "
+                         "test with, not measured from a real search.")
         if "replay" in sources:
-            notes.append("Replay: timings do not show live speed.")
+            notes.append("Replayed: the searches repeat a recorded run, so the times do not show real speed.")
         if "synthetic" in backends:
-            notes.append("Synthetic judgments: no model produced these grades.")
+            notes.append("Made-up grades: no judge read these passages; the grades were generated to test with.")
         if billing == ["fake"]:
-            notes.append("Every provider call was a fake; no money was spent.")
+            notes.append("No real calls: every call to an AI or search service was simulated, and no money was spent.")
         return {"fixture": "fixture" in sources, "replay": "replay" in sources,
                 "synthetic_judgments": "synthetic" in backends, "sources": sources, "judge_backends": backends,
                 "billing": billing, "mode": self.manifest.mode, "notes": notes}
@@ -487,6 +496,7 @@ class RunReader:
             s = sets.get(a.displayed_set_hash or "")
             out_arms.append({
                 "arm_id": a.arm_id, "label": arms_by_id[a.arm_id].label, "code": arms_by_id[a.arm_id].code,
+                "meaning": arm_meaning(arms_by_id[a.arm_id]),
                 "attempt_id": a.attempt_id, "repetition": a.repetition, "completion": a.completion, "source": a.source,
                 "excluded": "; ".join(excluded[a.attempt_id]) or None,
                 "displayed": [{"rank": i, **self._card(passages[p], case_id),

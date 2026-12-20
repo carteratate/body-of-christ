@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { Explain } from "./Explain";
 import { Indicators } from "./Indicators";
 import { ProfileBar } from "./ProfileBar";
 import { RunNav, type Tab } from "./RunNav";
+import { GRADE_HELP, SAME_QUESTIONS_HELP, SETUP_HELP, SWITCH_HELP, TAB_LABEL, VIEW_INTRO } from "@/lib/plain";
 import type { ViewHead } from "@/lib/types";
 
-// What every view starts with: where you are, what in the run is synthetic, the six tabs and
-// the scoring profile.
+// What every view starts with: where you are, what the view is for, what in the run is not
+// real, the six tabs, the scoring controls, and which questions the setups are compared on.
 export function ViewShell({
   head,
   active,
@@ -18,21 +20,43 @@ export function ViewShell({
   query: string;
   children: React.ReactNode;
 }) {
+  const intro = VIEW_INTRO[active];
+  const n = head.paired_cases.length;
   return (
     <>
       <p className="small">
         <Link href="/">Runs</Link> / <span style={{ overflowWrap: "anywhere" }}>{head.run.run_id}</span>
       </p>
-      <h1>{active}</h1>
+      <h1>{TAB_LABEL[active]}</h1>
+      <p className="intro" data-testid="view-intro">
+        <strong>{intro.question}</strong> {intro.read}
+      </p>
+      <Explain label="What are setups and grades?" testid="setup-help">
+        <p>{SETUP_HELP}</p>
+        <ul>
+          {SWITCH_HELP.map(([name, help]) => (
+            <li key={name}>
+              <strong>{name}</strong> {help}
+            </li>
+          ))}
+        </ul>
+        <p>{GRADE_HELP}</p>
+      </Explain>
       <Indicators ind={head.indicators} />
       <RunNav runId={head.run.run_id} active={active} query={query} />
       <Suspense>
         <ProfileBar exploratory={head.exploratory} arms={head.arms.map((a) => a.arm_id)} baseline={head.baseline} />
       </Suspense>
-      <p className="small muted">
-        Profile {head.profile.name} · baseline {head.baseline ?? "—"} · {head.paired_cases.length} paired open
-        question(s): every arm is compared only on those.
-      </p>
+      {head.no_comparison ? (
+        <p className="empty" data-testid="no-comparison">
+          {head.no_comparison}
+        </p>
+      ) : (
+        <div className="small muted" data-testid="compared-on">
+          Setups are compared on the same {n} question{n === 1 ? "" : "s"}, measured against setup{" "}
+          <strong>{head.baseline ?? "—"}</strong>. <Explain label="Why only these?">{SAME_QUESTIONS_HELP}</Explain>
+        </div>
+      )}
       {children}
     </>
   );

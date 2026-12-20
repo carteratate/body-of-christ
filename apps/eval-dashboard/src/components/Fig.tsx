@@ -59,32 +59,38 @@ export function Fig({
           className="drawer"
           role="dialog"
           aria-modal="false"
-          aria-label={`How ${d?.name ?? f.key} was computed`}
+          aria-label={`How ${d?.label ?? f.key} was worked out`}
           data-testid="fig-drawer"
         >
           <button type="button" className="close" onClick={close} autoFocus>
             Close <span className="kbd">Esc</span>
           </button>
-          <h3>{d?.name ?? f.key}</h3>
+          <h3>{d?.label ?? f.key}</h3>
           <p className="big">{showFigure(f, 4)}</p>
-          {d && <p>{d.formula}</p>}
+          {d && <p data-testid="fig-plain">{d.plain}</p>}
+          <h4>How it was worked out</h4>
+          {d && (
+            <p className="small">
+              {d.name}: {d.formula}
+            </p>
+          )}
           <dl className="facts">
-            <dt>Numerator</dt>
+            <dt>Counted</dt>
             <dd>{f.numerator ?? "—"}</dd>
-            <dt>Denominator</dt>
+            <dt>Out of</dt>
             <dd>{f.denominator ?? "—"}</dd>
-            <dt>Scope</dt>
+            <dt>Over</dt>
             <dd>{f.scope}</dd>
-            <dt>Version</dt>
-            <dd>{f.version}</dd>
             {d && (
               <>
-                <dt>Range</dt>
+                <dt>Possible values</dt>
                 <dd>{d.range}</dd>
               </>
             )}
+            <dt>Method version</dt>
+            <dd>{f.version}</dd>
           </dl>
-          <h4>Exclusions ({f.exclusions.length})</h4>
+          <h4>Left out ({f.exclusions.length})</h4>
           {f.exclusions.length ? (
             <ul className="small">
               {f.exclusions.map((x, i) => (
@@ -92,9 +98,10 @@ export function Fig({
               ))}
             </ul>
           ) : (
-            <p className="small muted">None.</p>
+            <p className="small muted">Nothing was left out.</p>
           )}
-          <h4>Contributing records ({f.n_contributing})</h4>
+          <h4>Records it was worked out from ({f.n_contributing})</h4>
+          <p className="small muted">The searches, grades and calls behind this number, by their ids.</p>
           <ul className="small ids">
             {f.contributing.map((c) => (
               <li key={c}>

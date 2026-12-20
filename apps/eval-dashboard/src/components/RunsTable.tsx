@@ -8,11 +8,11 @@ export function RunsTable({ runs }: { runs: RunListing[] }) {
         <thead>
           <tr>
             <th>Run</th>
-            <th>Created</th>
-            <th>Suite</th>
-            <th>Mode</th>
-            <th>Arms</th>
-            <th>What it is</th>
+            <th>Made</th>
+            <th>Questions used</th>
+            <th>Where it ran</th>
+            <th>Setups tried</th>
+            <th>Not real</th>
           </tr>
         </thead>
         <tbody>
@@ -21,7 +21,7 @@ export function RunsTable({ runs }: { runs: RunListing[] }) {
               <tr key={r.run_id} data-testid="damaged-run">
                 <td>{r.run_id}</td>
                 <td colSpan={5} className="explore-label">
-                  {r.error}
+                  Damaged, so it can&apos;t be opened: {r.error}
                 </td>
               </tr>
             ) : (
@@ -31,17 +31,17 @@ export function RunsTable({ runs }: { runs: RunListing[] }) {
                 </td>
                 <td>{new Date(r.created_at).toLocaleString()}</td>
                 <td>{r.suite}</td>
-                <td>{r.mode}</td>
+                <td>{r.mode === "offline" ? "offline, on this machine" : r.mode}</td>
                 <td>{r.arms.join(", ")}</td>
                 <td data-testid="run-indicators">
                   {[
-                    r.indicators.fixture && "fixture",
-                    r.indicators.replay && "replay",
-                    r.indicators.synthetic_judgments && "synthetic judgments",
-                    r.indicators.billing.join("/") === "fake" && "fake providers",
+                    r.indicators.fixture && "practice data",
+                    r.indicators.replay && "replayed",
+                    r.indicators.synthetic_judgments && "made-up grades",
+                    r.indicators.billing.join("/") === "fake" && "no real calls",
                   ]
                     .filter(Boolean)
-                    .join(" · ")}
+                    .join(" · ") || "—"}
                 </td>
               </tr>
             ),

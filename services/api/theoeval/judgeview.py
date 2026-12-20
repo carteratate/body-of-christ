@@ -146,8 +146,8 @@ def queue_state(run: RunDir, book: JobBook) -> dict[str, Any]:
     n = len(jobs)
     ids = {g: [j["job_id"] for j in jobs if j["group"] == g] for g in ("done", "left", "exhausted", "in_flight", "unjudgeable")}
     left = [j for j in jobs if j["group"] in ("left", "in_flight")]
-    cap_note = (f"retry cap {cap} from judge_queue.json" if cap_known else
-                f"retry cap unknown (no judge_queue.json): exhausted is estimated at the queue's default, {cap}")
+    cap_note = (f"each job gets at most {cap} tries" if cap_known else
+                f"how many tries each job gets was not recorded, so \"out of tries\" assumes the usual {cap}")
     by_task: dict[str, Counter[str]] = defaultdict(Counter)
     for j in jobs:
         by_task[j["task"]][j["group"]] += 1
@@ -179,7 +179,7 @@ def queue_state(run: RunDir, book: JobBook) -> dict[str, Any]:
             "resets_at": _int((session or {}).get("resets_at")),
         },
         "tokens": {"used_or_reserved": tokens, "unknown_usage_tries": unknown_usage, "dispatched": dispatched,
-                   "note": "a try whose usage is unknown counts its whole reservation"},
+                   "note": "a job whose usage was not reported counts everything set aside for it"},
         "retry_cap": {"value": cap, "known": cap_known, "note": cap_note},
         "session_error": session_error,
     }
@@ -279,8 +279,8 @@ def pools_state(home: Path, book: JobBook | None, judgments: list[Judgment]) -> 
 
 def _pools_result(pools: list[dict[str, Any]], errors: list[str], rubrics: list[str]) -> dict[str, Any]:
     return {"pools": pools, "errors": errors, "root": "$THEOEVAL_HOME/pools", "rubrics": rubrics,
-            "note": "A version is written once and only adds to its parent. Coverage is shown for the versions "
-                    "this run judges and counts only its completed tries; an unjudged entry is unknown, never 0."}
+            "note": "A saved version never changes; a new one only adds passages to the one before. \"Graded\" is "
+                    "shown for the versions this run uses; a passage not graded yet is unknown, never counted as 0."}
 
 
 # --- Calibration ----------------------------------------------------------------------
@@ -315,7 +315,7 @@ def calibration_state(run: RunDir) -> dict[str, Any] | None:
         "bad_fields": problems,
         "unknown_keys": sorted(set(report) - set(AGREEMENT_KEYS)),
         "forecast": text,
-        "note": "Agreement measures the judge's consistency on fixed inputs; it cannot show that a grade is right.",
+        "note": "This shows whether the judge is consistent, not whether its grades are right.",
     }
 
 

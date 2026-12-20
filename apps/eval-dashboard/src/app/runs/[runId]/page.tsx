@@ -4,6 +4,7 @@ import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
 import { Pareto } from "@/components/Pareto";
 import { toQuery } from "@/components/RunNav";
+import { Explain } from "@/components/Explain";
 import { ViewShell } from "@/components/ViewShell";
 import { num } from "@/lib/format";
 
@@ -29,20 +30,45 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   const label = Object.fromEntries(v.arms.map((a) => [a.arm_id, a]));
   return (
     <ViewShell head={v} active="Overview" query={query}>
-      <h2>Leaderboard</h2>
+      <h2>Setups ranked</h2>
+      <Explain label="What do the columns mean?" testid="leaderboard-help">
+        <ul>
+          <li>
+            <strong>Overall score</strong>: {defs.Q?.plain}
+          </li>
+          <li>
+            <strong>Typical time</strong> and <strong>slow-case time</strong>: {defs.latency?.plain}{" "}
+            {defs.latency_p95?.plain}
+          </li>
+          <li>
+            <strong>Cost per search</strong>: {defs.cost_per_attempt?.plain}
+          </li>
+          <li>
+            <strong>Worked first time</strong>: {defs.reliability?.plain}
+          </li>
+          <li>
+            <strong>Problems</strong>: {defs.blocks?.plain}
+          </li>
+          <li>
+            <strong>Best trade-off?</strong> Yes when no other setup is at least as good on score, time and cost and
+            better on one of them. Otherwise it names the setups that are. This is not a claim that the difference is
+            real: the Quality view gives the ranges.
+          </li>
+        </ul>
+      </Explain>
       <div className="scroll">
         <table data-testid="leaderboard">
           <thead>
             <tr>
               <th>#</th>
-              <th>Arm</th>
-              <th className="n">Q</th>
-              <th className="n">Median</th>
-              <th className="n">P95</th>
-              <th className="n">Cost/attempt</th>
-              <th className="n">1st-attempt success</th>
-              <th className="n">Blocks</th>
-              <th>Frontier</th>
+              <th>Setup</th>
+              <th className="n">Overall score</th>
+              <th className="n">Typical time</th>
+              <th className="n">Slow-case time</th>
+              <th className="n">Cost per search</th>
+              <th className="n">Worked first time</th>
+              <th className="n">Problems</th>
+              <th>Best trade-off?</th>
             </tr>
           </thead>
           <tbody>
@@ -51,7 +77,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                 <td>{i + 1}</td>
                 <td>
                   <strong>{a.arm_id}</strong>
-                  <div className="small muted">{label[a.arm_id]?.label}</div>
+                  <div className="small muted">{label[a.arm_id]?.meaning}</div>
                 </td>
                 <td className="n">
                   <strong>
@@ -75,11 +101,11 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                 </td>
                 <td>
                   {a.frontier ? (
-                    <span className="frontier">on frontier</span>
+                    <span className="frontier">yes</span>
                   ) : a.not_comparable ? (
                     <span className="small muted">{a.not_comparable}</span>
                   ) : (
-                    <span className="small muted">dominated by {a.dominated_by.join(", ")}</span>
+                    <span className="small muted">no: {a.dominated_by.join(", ")} at least as good on all three</span>
                   )}
                 </td>
               </tr>
@@ -87,19 +113,26 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="small muted">{v.frontier_note} Arms with promotion blocks are listed in Quality.</p>
+      <p className="small muted">{v.frontier_note} The Quality view lists each problem.</p>
 
-      <h2>Quality against time and cost</h2>
+      <h2>Score against time and cost</h2>
+      <p className="small muted">
+        Each dot is a setup: higher is better results, further left is faster. Filled dots are the best trade-offs.
+      </p>
       <Pareto arms={v.arms_data} />
 
       <h2>Questions</h2>
+      <p className="small muted">
+        Each question&apos;s overall score for each setup, out of 100. Open a question to see the cards each setup
+        showed and the passages it lost on the way.
+      </p>
       <div className="scroll">
         <table data-testid="cases">
           <thead>
             <tr>
               <th>Question</th>
               {v.arms.map((a) => (
-                <th className="n" key={a.arm_id}>
+                <th className="n" key={a.arm_id} title={a.meaning}>
                   {a.arm_id}
                 </th>
               ))}
@@ -113,7 +146,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                     {c.question ?? c.case_id}
                   </Link>
                   {!v.paired_cases.includes(c.case_id) && (
-                    <div className="small muted">not in the paired comparison</div>
+                    <div className="small muted">not used to compare setups (some setup has no score for it)</div>
                   )}
                 </td>
                 {v.arms.map((a) => (
@@ -126,14 +159,19 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="small muted">Per-question Q under the frozen original-v1 profile.</p>
+      <p className="small muted">
+        These per-question scores always use the standard weights. A dash means the setup could not be scored on that
+        question; the list below says why.
+      </p>
       {o.exclusions.length > 0 && (
         <details data-testid="exclusions">
-          <summary>{o.exclusions.length} exclusion(s) and flag(s)</summary>
+          <summary>
+            {o.exclusions.length} thing{o.exclusions.length === 1 ? "" : "s"} left out or flagged, and why
+          </summary>
           <ul className="small">
             {o.exclusions.map((x, i) => (
               <li key={i}>
-                {x.arm_id ?? "all arms"} · {x.case_id}: {x.reason}
+                {x.arm_id ?? "every setup"} · {x.case_id}: {x.reason}
               </li>
             ))}
           </ul>
