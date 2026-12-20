@@ -1,0 +1,51 @@
+{
+  "note": "Search scenarios. A run measures one scenario, so scenarios are never mixed in one score. 'standard' scenarios apply to every case and resolve what a case leaves unset from the fresh-visitor defaults (fresh_visitor.json); per-case scenarios apply only to the cases they list. Per-case choices are drafts for Carter's read.",
+  "scenarios": [
+    {"id": "fresh-visitor", "mode": "standard",
+     "description": "What a fresh visitor gets: every enabled collection, the guest's default quota, no filters."},
+    {"id": "quota-3", "mode": "standard", "quota": 3, "description": "Fresh-visitor collections at quota 3."},
+    {"id": "quota-4", "mode": "standard", "quota": 4,
+     "description": "Fresh-visitor collections at quota 4 (also a signed-in user's default with no saved preferences)."},
+    {"id": "quota-5", "mode": "standard", "quota": 5, "description": "Fresh-visitor collections at quota 5."},
+    {"id": "focused", "mode": "focused", "quota": 10,
+     "description": "Focused search: one collection, quota 10, the focused budgets.",
+     "cases": {
+       "legacy-003": {"collections": ["theologians"]},
+       "legacy-006": {"collections": ["summa"]},
+       "legacy-012": {"collections": ["bible"]},
+       "legacy-015": {"collections": ["papal"]},
+       "legacy-019": {"collections": ["catechism"]},
+       "legacy-020": {"collections": ["councils"]},
+       "legacy-057": {"collections": ["bible"]},
+       "legacy-060": {"collections": ["councils"]},
+       "legacy-063": {"collections": ["roman-curia"]},
+       "legacy-068": {"collections": ["church-law"]},
+       "legacy-074": {"collections": ["theologians"]},
+       "new-003": {"collections": ["church-fathers"]},
+       "new-005": {"collections": ["church-fathers"]},
+       "new-007": {"collections": ["bible"]},
+       "new-008": {"collections": ["summa"]}
+     }},
+    {"id": "scoped-work", "mode": "scoped",
+     "description": "Fresh-visitor search with the work filter narrowing one collection.",
+     "cases": {
+       "legacy-019": {"scopes": {"catechism": {"documents": ["9679c400-d314-5394-b916-f6fc27b50104"]}}},
+       "legacy-020": {"scopes": {"catechism": {"documents": ["c6d78d5e-5f23-5f86-b0ca-97a741e186bf"]}}},
+       "new-014": {"scopes": {"catechism": {"documents": ["9679c400-d314-5394-b916-f6fc27b50104", "800373b1-d6c8-5a26-8910-8d1485b224c2"]}}}
+     }},
+    {"id": "scoped-issuer", "mode": "scoped",
+     "description": "Fresh-visitor search with the issuer filter narrowing one collection.",
+     "cases": {
+       "legacy-015": {"scopes": {"papal": {"issuers": ["pope-leo-xiii", "pope-pius-xi", "pope-john-paul-ii"]}}},
+       "legacy-048": {"scopes": {"papal": {"issuers": ["pope-john-paul-ii", "pope-francis"]}}},
+       "legacy-077": {"scopes": {"papal": {"issuers": ["pope-gregory-xvi", "pope-pius-ix", "pope-leo-xiii"]}}}
+     }},
+    {"id": "scoped-genre", "mode": "scoped",
+     "description": "Fresh-visitor search with the genre filter narrowing one collection.",
+     "cases": {
+       "legacy-011": {"scopes": {"papal": {"genres": ["encyclical"]}}},
+       "legacy-045": {"scopes": {"papal": {"genres": ["encyclical"]}}},
+       "legacy-063": {"scopes": {"roman-curia": {"genres": ["instruction", "declaration"]}}}
+     }}
+  ]
+}

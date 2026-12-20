@@ -1,0 +1,40 @@
+{
+  "name": "development-30",
+  "description": "smoke-10 plus twenty more for architecture comparisons, spread over categories and the new gaps.",
+  "subset_of": [
+    "full-100"
+  ],
+  "expect_count": 30,
+  "case_ids": [
+    "legacy-000",
+    "legacy-002",
+    "legacy-007",
+    "legacy-013",
+    "legacy-017",
+    "legacy-019",
+    "new-001",
+    "new-007",
+    "new-017",
+    "new-019",
+    "legacy-003",
+    "legacy-005",
+    "legacy-006",
+    "legacy-009",
+    "legacy-012",
+    "legacy-014",
+    "legacy-016",
+    "legacy-024",
+    "legacy-031",
+    "legacy-041",
+    "legacy-048",
+    "legacy-053",
+    "legacy-057",
+    "legacy-063",
+    "legacy-072",
+    "new-003",
+    "new-005",
+    "new-009",
+    "new-011",
+    "new-015"
+  ]
+}

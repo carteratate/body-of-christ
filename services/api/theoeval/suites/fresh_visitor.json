@@ -1,0 +1,10 @@
+{
+  "note": "What a fresh visitor's first search sends: a guest with nothing stored. Web: DEFAULT_GUEST_SEARCH_PREFERENCES (apps/web/src/lib/search-draft.ts), collections in COLLECTIONS order (apps/web/src/lib/collections.ts), checked by apps/web/src/lib/fresh-visitor-defaults.test.ts. API: POST /v1/search/guest resolves it with resolve_search_plan, checked by services/api/tests/test_theoeval_suites.py. Update this file in the change that adds a collection (under unreleased) and in the one that releases it (into collections, in the web's order); both tests fail until then.",
+  "collections": ["bible", "catechism", "summa", "papal", "councils", "church-fathers", "theologians", "church-law", "roman-curia"],
+  "unreleased": [],
+  "quota": 3,
+  "translation": "WEB-C",
+  "scopes": null,
+  "display": "one list in the order the stream sends its chunk events; the per-collection toggles only hide cards",
+  "signed_in_without_preferences": {"collections": "same", "quota": 4}
+}

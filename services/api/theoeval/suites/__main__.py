@@ -1,0 +1,70 @@
+"""``python -m theoeval.suites validate`` and ``... plan --suite S --scenario X``.
+
+Offline: it reads the committed suites and the API's code, and calls nothing.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from theoeval.records import ArmConfig
+from theoeval.suites.defaults import fresh_visitor
+from theoeval.suites.plan import CorpusIdentity, build_plan
+from theoeval.suites.scenarios import NotApplicable, load_scenarios, resolve
+from theoeval.suites.suite import load_cases, load_suite, suite_names, validate
+
+# The plan's eight architecture arms (HyDE, dedicated rerank, listwise): 000 to 111.
+EIGHT_ARMS = tuple(
+    ArmConfig(arm_id=f"a{h}{d}{l}", label=f"arm {h}{d}{l}", hyde=bool(h), dedicated_rerank=bool(d), listwise_rerank=bool(l))
+    for h, d, l in ((0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1), (0, 1, 1), (1, 1, 1))
+)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m theoeval.suites")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("validate", help="check every case, suite and scenario")
+    p = sub.add_parser("plan", help="print a dry-run plan (calls nothing)")
+    p.add_argument("--suite", default="smoke-10", choices=suite_names())
+    p.add_argument("--scenario", default="fresh-visitor")
+    p.add_argument("--arms", nargs="+", default=None, help="arm codes such as 111 000 (default: all eight)")
+    p.add_argument("--repetitions", type=int, default=1)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--corpus", default="unresolved", help="corpus publication id (recorded in the capture key)")
+    p.add_argument("--items", action="store_true", help="also print every plan item")
+    args = ap.parse_args(argv)
+
+    if args.cmd == "validate":
+        validate()
+        defaults = fresh_visitor()
+        counts = {}
+        for sc in load_scenarios().values():
+            for source in ("cases", "diagnostics"):
+                for case in load_cases(source):
+                    resolve(case, sc, defaults)
+            counts[sc.scenario_id] = sum(
+                1 for c in load_cases() if not isinstance(resolve(c, sc, defaults), NotApplicable))
+        print(json.dumps({
+            "suites": {n: len(load_suite(n).cases) for n in suite_names()},
+            "scenario_cases": counts,
+            "fresh_visitor": defaults.to_json(),
+        }, indent=2))
+        return 0
+
+    arms = EIGHT_ARMS if not args.arms else tuple(a for a in EIGHT_ARMS if a.code in args.arms)
+    plan = build_plan(
+        load_suite(args.suite), args.scenario, arms,
+        corpus=CorpusIdentity(args.corpus, "unresolved", "unresolved"),
+        repetitions=args.repetitions, seed=args.seed,
+    )
+    out = plan.dry_run()
+    if args.items:
+        out["items"] = [i.to_json() for i in plan.items]
+    print(json.dumps(out, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

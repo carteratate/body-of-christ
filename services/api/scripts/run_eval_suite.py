@@ -38,213 +38,45 @@ PIPELINES = [
     "hyde_cohere_luna_seats10t80_ftsminmatch_hydesample",  # noise floor
 ]
 
-COLLECTIONS = ["bible", "catechism", "summa", "papal", "church-fathers"]
+# The legacy benchmark's five collections, before the suite searched what a fresh visitor
+# gets. Pass `--collections legacy-5 --quota 4` to reproduce (or resume) a report made
+# before the migration (#689).
+LEGACY_COLLECTIONS = ["bible", "catechism", "summa", "papal", "church-fathers"]
 
-# Each query targets a different retrieval behaviour, not just a different topic.
-QUERIES: list[tuple[str, str, str]] = [
-    ("Why does God allow suffering? What is the Christian answer to evil and pain?",
-     "doctrinal", "broad; every collection has material"),
-    ("Is it ever right to lie? Does intention matter, or is deception always wrong?",
-     "moral_practical", "moral reasoning; should favour Summa + Catechism"),
-    ("What does the Church teach about angels?",
-     "doctrinal_narrow", "SHORT query, sparse topic — recall stress"),
-    ("What does the tradition say about spiritual dryness, when God feels absent?",
-     "devotional", "should favour church-fathers; tests sparse-collection surfacing"),
-    ("Can a person be obligated to disobey a law or authority? When does conscience "
-     "override obedience?",
-     "juridical_moral", "tests a collection easily crowded out"),
-    ("What is the purpose of confession? How does absolution actually work?",
-     "doctrinal_juridical", "sacramental mechanics"),
-    ("How do grace and free will coexist? If God knows everything, how can choices be free?",
-     "philosophical", "Summa-dominant; per-source cap stress"),
-    ("What does the Church teach about killing in war and in self-defense?",
-     "moral_contested", "doctrinal development; multi-angle stress"),
-    ("What is the soul, and what happens to it after death?",
-     "doctrinal_crosscutting", "every collection applies; redundancy stress"),
-    ("Scripture says God is love and God is truth. In what sense does God not merely "
-     "have these qualities but is them, and are there other things God simply is?",
-     "doctrinal_technical", "LONGEST query; HyDE + query-length stress"),
+# The 80 questions, by index, from the suite they now live in
+# (theoeval/suites/cases.jsonl, legacy-000 to legacy-079: text, index, category and
+# rationale unchanged, so query_manifest_sha256 is the same as before the migration).
+# Each targets a different retrieval behaviour, not just a different topic.
+from theoeval.suites.suite import legacy_queries  # noqa: E402
 
-    # --- Queries 10-19: register diversity ---------------------------------------
-    # Queries 0-9 are all written in a formal, third-person, propositional voice
-    # ("What does the Church teach about X"), which is close to how the corpus
-    # itself is written. That under-exercises HyDE, whose entire job is bridging the
-    # gap between how a user phrases something and how a 13th-century text does.
-    # These ten deliberately vary REGISTER as well as topic: first-person, objection-
-    # laden, second-hand, grieving, colloquial. Corpus support for each was checked
-    # against the five eval collections before inclusion.
-    ("How do I know what God actually wants me to do with my life?",
-     "vocational_reflective",
-     "first-person and abstract with NO keyword anchor - the purest HyDE test here. "
-     "Corpus support is thin (no Ignatian discernment literature), so a low ceiling "
-     "for every pipeline is expected; it measures graceful degradation"),
-    ("Why does the Church say sex belongs only in marriage? It feels arbitrary.",
-     "moral_contested_objection",
-     "objection embedded in the query; encyclical-dominant. NOTE: Humanae Vitae and "
-     "Theology of the Body are NOT in the eval collections, so Casti Connubii and "
-     "Veritatis Splendor carry this alone - partly measures a corpus gap"),
-    ("What's happening when Jacob wrestles with God at the Jabbok, and why does he "
-     "get a new name?",
-     "scriptural_narrative",
-     "narrative retrieval: the right answer is one pericope plus commentary, not a "
-     "survey. Tests whether a reranker trained on propositional relevance can handle "
-     "a story, and stresses best_passage_selection"),
-    ("My friend says the Eucharist is just a symbol. What's the actual argument that "
-     "it's really Jesus?",
-     "apologetic_secondhand",
-     "adversarial framing at one remove, colloquial register"),
-    ("Someone I love died and I can't bring myself to pray. Is that okay?",
-     "pastoral_grief",
-     "low keyword density, emotionally framed, non-propositional - the corpus never "
-     "says 'it's okay', so retrieval must bridge to consolation material"),
-    ("Is it wrong to want to be wealthy? What do I actually owe the poor?",
-     "moral_social",
-     "inverts the suite's Summa gravity: encyclicals + Bible dominant"),
-    ("What if I'm not sure I believe any of this anymore?",
-     "reflective_doubt",
-     "near-neighbour discrimination - must NOT simply return query 3's spiritual "
-     "dryness material; doubt and desolation are adjacent but distinct"),
-    ("Why do Catholics pray to Mary? Isn't that worshipping her?",
-     "apologetic_lexical_gap",
-     "pure lexical mismatch: the user says 'worship'/'pray to', the corpus says "
-     "veneration, dulia, intercession. The sharpest test of what FTS contributes"),
-    ("How can the Church be holy when priests abused people and bishops covered it up?",
-     "contested_selfcritical",
-     "the corpus is self-authored, so this tests whether retrieval surfaces genuinely "
-     "self-critical material or defensive material; modern framing with no direct "
-     "patristic vocabulary"),
-    ("I get distracted every single time I try to pray. How do you actually pray?",
-     "practical_prayer",
-     "a near-exact match exists (CCC 2725-2745 on distraction in prayer), so this "
-     "tests whether pipelines find the obvious right passage or drift to abstraction"),
+QUERIES: list[tuple[str, str, str]] = legacy_queries()
 
-    # --- Queries 20-79: Round 3 expansion -----------------------------------------
-    ("What does the Church mean by the Trinity—one God in three persons?",
-     "canonical_doctrine", "central dogma; canonical-section selection across collections"),
-    ("Why did God become human? What did the Incarnation accomplish that could not happen otherwise?",
-     "canonical_doctrine", "Incarnation and atonement; must beat generic Christmas material"),
-    ("What is original sin, and in what sense are people born with it if they did not personally commit Adam's sin?",
-     "doctrinal_distinction", "inherited condition versus personal guilt"),
-    ("What happens in baptism? Is it only a public symbol, or does baptism actually do something?",
-     "sacramental_apologetic", "sacramental causality rather than generic baptism references"),
-    ("Why does the Church teach that Mary remained a virgin?",
-     "marian_doctrine", "Marian doctrine distinct from intercession and worship"),
-    ("What does 'the resurrection of the body' mean? Do Christians become embodied again after death?",
-     "eschatology_distinction", "final resurrection versus the intermediate state of the soul"),
-    ("What is purgatory, and why would someone who is already saved still need purification?",
-     "eschatology_doctrinal", "purification versus hell, suffering, or loss of salvation"),
-    ("What is the communion of saints?",
-     "doctrinal_narrow", "short-query recall across ecclesiology and eschatology"),
-    ("What does it mean to say the Church is one, holy, catholic, and apostolic?",
-     "ecclesiology_multifacet", "four required facets with clear canonical treatments"),
-    ("What is providence? Does God actively govern everything that happens?",
-     "doctrinal_philosophical", "divine governance distinct from foreknowledge and theodicy"),
 
-    ("What is the difference between the Immaculate Conception and the Virgin Birth?",
-     "near_neighbor", "two commonly confused Marian doctrines"),
-    ("What is the difference between Christ's Ascension and Mary's Assumption?",
-     "near_neighbor", "similar vocabulary but different subjects and claims"),
-    ("How is the Trinity different from saying that God appears in three different modes?",
-     "heresy_distinction", "orthodox Trinity versus modalism"),
-    ("What is the difference between mortal and venial sin?",
-     "moral_distinction", "requires criteria and consequences, not generic sin passages"),
-    ("What is the difference between temptation and sin? Have I sinned merely because an evil thought occurred to me?",
-     "pastoral_moral", "involuntary movement versus consent and moral action"),
-    ("How are contrition, confession, penance, and absolution different?",
-     "sacramental_multifacet", "four related concepts that must not be collapsed"),
-    ("What is the difference between worship, veneration, and honor?",
-     "doctrinal_distinction", "technical distinctions behind devotional practice"),
-    ("How is papal infallibility different from saying the pope cannot make mistakes?",
-     "authority_distinction", "infallibility versus impeccability, prudence, or omniscience"),
-    ("What is the difference between natural law and whatever laws a government happens to enact?",
-     "juridical_distinction", "moral law versus positive civil law"),
-    ("How can Jesus be fully God and fully human without being two persons?",
-     "christology_technical", "nature versus person and canonical Christological formulation"),
+def resolve_collections(choice: list[str] | None) -> list[str]:
+    """The collections a run searches, in order.
 
-    ("Is stealing food ever morally permissible if someone's family is starving?",
-     "moral_case", "property, necessity, intention, and circumstances"),
-    ("Can an action with a good effect and a bad effect ever be morally permitted?",
-     "moral_implicit_concept", "retrieve double-effect reasoning without naming it"),
-    ("Is refusing extraordinary medical treatment the same as euthanasia?",
-     "bioethics_distinction", "omission versus direct killing; corpus-ceiling check"),
-    ("Do I have to forgive someone who has never apologized and may hurt me again?",
-     "pastoral_moral", "forgiveness versus reconciliation, justice, and safety"),
-    ("When does anger become sinful? Is anger at injustice ever good?",
-     "moral_distinction", "passion versus consent, righteous anger versus excess"),
-    ("Can private property be morally legitimate if the goods of creation are meant for everyone?",
-     "social_doctrine", "ownership versus universal destination of goods"),
-    ("Is civil disobedience ever justified?",
-     "political_moral", "public lawbreaking distinct from private conscience"),
-    ("Are people morally responsible for actions done under fear, coercion, addiction, or severe pressure?",
-     "moral_multifacet", "voluntariness and diminished culpability across conditions"),
-    ("Is the death penalty compatible with Christian teaching?",
-     "moral_development", "development and corpus-era tension; report by source date"),
-    ("Can Christians use wealth to enjoy good things, or must everything beyond basic necessity be given away?",
-     "moral_practical", "moderation and use of goods rather than the existing duty-to-poor framing"),
+    None (the default) is what a fresh visitor's first search sends, checked against the
+    API (`theoeval.suites.defaults.fresh_visitor`); it fails loudly when a collection
+    has appeared since it was recorded. `legacy-5` is the old five; anything else is a
+    list of collection keys, searched in the order given."""
+    if not choice:
+        from theoeval.suites.defaults import fresh_visitor
 
-    ("Why does God ask Abraham to sacrifice Isaac?",
-     "scriptural_narrative", "difficult narrative, testing, obedience, and typology"),
-    ("What does Jesus mean when he says to turn the other cheek?",
-     "scriptural_moral", "specific saying requiring qualified moral interpretation"),
-    ("Why does Jesus cry, 'My God, my God, why have you forsaken me?' if he is divine?",
-     "scriptural_christology", "Passion, Psalm 22, and Christology"),
-    ("What does Paul mean when he says we are justified by faith apart from works?",
-     "scriptural_soteriology", "Pauline justification with balancing qualifications"),
-    ("How should Catholics understand James saying that a person is justified by works and not by faith alone?",
-     "scriptural_soteriology", "paired faith-and-works interpretation from James"),
-    ("Why does Jesus call Peter the rock, and what does that passage establish?",
-     "scriptural_ecclesiology", "exact pericope plus Petrine-authority interpretation"),
-    ("What does it mean to be 'born again' or 'born from above' in John 3?",
-     "scriptural_sacramental", "translation ambiguity, conversion, and baptism"),
-    ("Why are some of the Psalms so violent? Can Christians pray for judgment against enemies?",
-     "scriptural_genre", "imprecation, genre, spiritual interpretation, and pastoral use"),
-    ("How can doctrine develop without the Church changing what Christians are required to believe?",
-     "development_historical", "continuity versus contradiction"),
-    ("Why were councils needed if the apostles already taught the faith?",
-     "authority_historical", "heresy, clarification, and conciliar authority"),
+        return list(fresh_visitor().collections)
+    if choice == ["legacy-5"]:
+        return list(LEGACY_COLLECTIONS)
+    from app.rag.constants import VALID_COLLECTIONS
 
-    ("Why should Christians trust Sacred Tradition? How is it different from merely human traditions?",
-     "authority_apologetic", "apostolic Tradition versus changeable customs and traditions of men"),
-    ("How did the Church know which books belong in the Bible if the Bible does not contain its own table of contents?",
-     "canon_historical", "canon formation and ecclesial authority; validate patristic coverage"),
-    ("What is apostolic succession, and why does an unbroken line of bishops matter?",
-     "ecclesiology_historical", "continuity of office and teaching across Scripture and Fathers"),
-    ("Are Catholics required to agree with every statement made by a pope or bishop?",
-     "authority_adversarial", "levels of authority, assent, and prudential judgment"),
-    ("If salvation is a gift of grace, in what sense can Christians merit anything before God?",
-     "soteriology_distinction", "grace-enabled merit versus independently earning salvation"),
-    ("Does God predestine some people to salvation? Does he also predestine anyone to damnation?",
-     "soteriology_contested", "predestination, freedom, and reprobation with qualifications"),
-    ("Can someone lose salvation after truly believing and being baptized?",
-     "soteriology_apologetic", "perseverance, mortal sin, grace, and restoration"),
-    ("Does the Church teach that anyone is definitely in hell, or that hell might be empty?",
-     "eschatology_contested", "defined doctrine versus theological hope; corpus-risk query"),
-    ("What is an annulment? Is it just a Catholic version of divorce?",
-     "sacramental_apologetic", "marital validity versus dissolution"),
-    ("Why can someone be excommunicated? Does excommunication mean the Church believes that person is damned?",
-     "canonical_pastoral", "medicinal discipline versus final judgment; corpus-risk query"),
+    unknown = [c for c in choice if c not in VALID_COLLECTIONS]
+    if unknown or len(set(choice)) != len(choice):
+        raise SystemExit(f"--collections: unknown or repeated collections {unknown or choice}")
+    return list(choice)
 
-    ("Why does the Church have binding rules about fasting and abstinence? Can an external practice actually help someone spiritually?",
-     "ascetical_practical", "bodily discipline, obedience, penance, and interior conversion"),
-    ("I keep confessing the same sins. Does that mean my repentance is not real or that confession is not working?",
-     "pastoral_repetitive_sin", "habit, contrition, perseverance, and sacramental practice"),
-    ("How can I tell the difference between a guilty conscience and scrupulosity?",
-     "pastoral_discernment", "conscience formation versus excessive fear; corpus-risk query"),
-    ("Jesus warns against vain repetition, so why do Catholics repeat prayers such as the Rosary?",
-     "prayer_apologetic", "empty repetition versus persistence and meditation"),
-    ("Is contemplative prayer only for monks and mystics, or is every Christian called to it?",
-     "spirituality_practical", "contemplation across states of life"),
-    ("If caring for other people is good, why would anyone withdraw from the world to live a monastic or contemplative life?",
-     "spirituality_objection", "active versus contemplative life and differing vocations"),
-    ("The Bible and Christian societies tolerated slavery. How can the Church claim moral authority after that?",
-     "historical_selfcritical", "development, dignity, and historical complicity; corpus-risk query"),
-    ("Did the Church change its teaching about religious freedom, or did Vatican II contradict earlier popes?",
-     "development_contested", "development versus contradiction; councils-dependent corpus-risk query"),
-    ("Why did Christians once condemn charging interest as usury when modern economies depend on lending?",
-     "moral_development_historical", "object and circumstance across changed economic structures"),
-    ("If Church leaders have sometimes been corrupt or disastrously wrong in practice, why trust the Church to teach reliably?",
-     "ecclesiology_adversarial", "teaching reliability versus personal holiness and governance"),
-]
+
+def default_quota() -> int:
+    from theoeval.suites.defaults import fresh_visitor
+
+    return fresh_visitor().quota
 
 
 # Failures no amount of retrying will clear. Everything else (timeouts, 429s, DNS)
@@ -342,8 +174,9 @@ def _hash_files(paths: list[Path]) -> str:
     return hashlib.sha256(b"".join(path.read_bytes() for path in paths)).hexdigest()
 
 
-def _artifact_fingerprint(pipelines: list[str], quota: int) -> dict:
+def _artifact_fingerprint(pipelines: list[str], quota: int, collections: list[str] | None = None) -> dict:
     """Identity of inputs that can change captured retrieval candidates."""
+    collections = resolve_collections(None) if collections is None else collections
     from app.config import settings
     from app.rag.pipelines.registry import PIPELINES as REGISTRY
 
@@ -363,7 +196,9 @@ def _artifact_fingerprint(pipelines: list[str], quota: int) -> dict:
         json.dumps(QUERIES, ensure_ascii=False, separators=(",", ":")).encode()
     ).hexdigest()
     return {
-        "collections": sorted(COLLECTIONS),
+        "collections": sorted(collections),
+        # The order sent: the order a visitor's request lists them in.
+        "collection_order": list(collections),
         "quota": quota,
         "query_manifest_sha256": query_hash,
         "capture_implementation_sha256": _hash_files(capture_files),
@@ -401,7 +236,7 @@ def _artifact_fingerprint(pipelines: list[str], quota: int) -> dict:
     }
 
 
-def _fingerprint(pipelines: list[str], quota: int) -> dict:
+def _fingerprint(pipelines: list[str], quota: int, collections: list[str] | None = None) -> dict:
     """Identity of the experiment, so a resumed run cannot silently mix configs.
 
     Resumability keys on query_idx alone, so without this, resuming after editing
@@ -411,6 +246,8 @@ def _fingerprint(pipelines: list[str], quota: int) -> dict:
     """
     from app.config import settings
     from app.rag.compare.judge import WEIGHTS, _JUDGE_MODEL
+
+    collections = resolve_collections(None) if collections is None else collections
     from app.rag.pipelines.registry import PIPELINES as REGISTRY
     from app.rag.steps.cost_tracker import pricing_snapshot
 
@@ -433,13 +270,13 @@ def _fingerprint(pipelines: list[str], quota: int) -> dict:
 
     return {
         "pipelines": sorted(pipelines),
-        "collections": sorted(COLLECTIONS),
+        "collections": sorted(collections),
         "quota": quota,
         "judge_model": _JUDGE_MODEL,
         "judge_weights": WEIGHTS,
         "query_manifest_sha256": query_hash,
         "implementation_sha256": implementation_hash,
-        "artifact_fingerprint": _artifact_fingerprint(pipelines, quota),
+        "artifact_fingerprint": _artifact_fingerprint(pipelines, quota, collections),
         "pipeline_configs": {
             name: dataclasses.asdict(REGISTRY[name]) for name in sorted(pipelines)
         },
@@ -534,10 +371,19 @@ async def main() -> None:
     ap.add_argument("--out", default="/tmp/eval.jsonl")
     ap.add_argument("--queries", nargs="+", type=int, default=None)
     ap.add_argument("--pipelines", nargs="+", default=PIPELINES)
-    ap.add_argument("--quota", type=int, default=4)
+    ap.add_argument("--quota", type=int, default=None,
+                    help="default: the fresh visitor's quota (4 reproduces pre-#689 reports)")
+    ap.add_argument("--collections", nargs="+", default=None,
+                    help="default: every collection a fresh visitor searches; "
+                         "`legacy-5` for the old five-collection benchmark")
     ap.add_argument("--artifacts-dir", default=None)
     ap.add_argument("--max-consecutive-ineligible", type=int, default=3)
     args = ap.parse_args()
+    collections = resolve_collections(args.collections)
+    if args.quota is None:
+        args.quota = default_quota()
+    if args.quota not in (3, 4, 5):
+        raise SystemExit("--quota: this runner compares standard searches (3, 4 or 5)")
 
     from app.db import close_pool, init_pool
     from app.rag.api_keys import close_api_keys, init_api_keys
@@ -564,7 +410,7 @@ async def main() -> None:
     )
     artifacts_dir.mkdir(parents=True, exist_ok=True)
     attempts_out = out.with_suffix(".attempts.jsonl")
-    fingerprint = _fingerprint(args.pipelines, args.quota)
+    fingerprint = _fingerprint(args.pipelines, args.quota, collections)
     artifact_fingerprint = fingerprint["artifact_fingerprint"]
     done = _completed(out, fingerprint)
     idxs = args.queries if args.queries is not None else list(range(len(QUERIES)))
@@ -583,8 +429,9 @@ async def main() -> None:
 
     print(f"pipelines : {len(args.pipelines)} -> {', '.join(args.pipelines)}")
     print(f"queries   : {len(todo)} to run ({len(done)} already complete)")
-    print(f"cohere    : ~{sum(1 for p in args.pipelines if 'cohere' in p) * len(COLLECTIONS)}"
-          f" calls/query = ~{sum(1 for p in args.pipelines if 'cohere' in p) * len(COLLECTIONS) * len(todo)} total")
+    print(f"search    : {len(collections)} collections ({', '.join(collections)}), quota {args.quota}")
+    print(f"cohere    : ~{sum(1 for p in args.pipelines if 'cohere' in p) * len(collections)}"
+          f" calls/query = ~{sum(1 for p in args.pipelines if 'cohere' in p) * len(collections) * len(todo)} total")
     print(f"output    : {out}", flush=True)
     print(f"artifacts : {artifacts_dir}", flush=True)
     print(f"attempts  : {attempts_out}", flush=True)
@@ -627,7 +474,7 @@ async def main() -> None:
                     print("  shared retrieval: replaying cached artifact", flush=True)
                 else:
                     artifacts = await shared_runner.capture(
-                        query, COLLECTIONS, args.quota, configs,
+                        query, collections, args.quota, configs,
                     )
                     if artifacts.quality_eligible:
                         _write_json_atomic(artifact_path, {
