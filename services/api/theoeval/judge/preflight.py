@@ -51,6 +51,7 @@ from theoeval.judge.backend import (
     check_init,
     check_limits,
     clean_env,
+    interpret,
     is_billing_var,
     judge_argv,
     parse_stream,
@@ -248,6 +249,10 @@ def preflight(
     outcome, detail, _ = check_limits(limits)
     if outcome:
         problems.append(detail or outcome)
+    # The same per-call checks every job gets (modelUsage model and provider included).
+    call = interpret(r.stdout, r.returncode, invocation.model)
+    if call.outcome in ("breach", "billing") and call.detail not in problems:
+        problems.append(call.detail or call.outcome)
     if result is None or result.get("is_error") or result.get("subtype") != "success":
         problems.append("the canary call did not succeed")
     if token in r.stdout:
