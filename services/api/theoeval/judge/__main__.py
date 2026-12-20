@@ -6,11 +6,22 @@
     python -m theoeval.judge pilot --run RUN_ID --extra-usage-off-confirmed 2026-12-21
                                   [--max-jobs N] [--max-tokens N] [--concurrency 1] [--dry-run]
                                                           judge the prayer fixture; resumable
+    python -m theoeval.judge prepare --source RUN_ID --run JUDGE_RUN [--scope displayed|all]
+                                  [--prefer ARM_A ARM_B ...] [--repetitions N] [--pool NAME]
+                                  [--pilot PILOT_RUN] [--tokens-per-window N]
+                                                          plan judging a captured run; forecast
+    python -m theoeval.judge forecast --run JUDGE_RUN [--pilot PILOT_RUN] [--tokens-per-window N]
+                                                          what the open jobs would use
+    python -m theoeval.judge judge --run JUDGE_RUN --extra-usage-off-confirmed 2026-12-21
+                                  [--max-jobs N] [--max-tokens N] [--concurrency 1]
+                                                          preflight, then judge; resumable
     python -m theoeval.judge status --run RUN_ID          job states
     python -m theoeval.judge export --run RUN_ID --out FILE
                                                           write pending jobs as JSONL
 
-``preflight`` and ``pilot`` (without ``--dry-run``) use the subscription: Carter runs them.
+``preflight``, ``judge`` and ``pilot`` (without ``--dry-run``) use the subscription: Carter
+runs them. After ``judge``, ``python -m theoeval score --run RUN_ID`` rescores the captured run
+against the pool its judging run judged.
 Every other command starts no process. Exit status 3 means refused or stopped early.
 """
 
@@ -37,6 +48,31 @@ def _invocation(a: argparse.Namespace) -> Invocation:
     return Invocation(model=a.model, effort=a.effort or None)
 
 
+def _suite_cases() -> dict:
+    from theoeval.suites.suite import load_cases
+
+    return {c.case_id: c for name in ("cases", "diagnostics") for c in load_cases(name)}
+
+
+def _forecast(run: RunDir, pilot: str | None, tokens_per_window: int | None) -> str:
+    """The open jobs' forecast, by group, written beside the run as ``forecast.md``."""
+    from theoeval.artifacts import atomic_write_text
+    from theoeval.calibration.plan import forecast, pilot_usage, render_forecast
+    from theoeval.judge.captured import plan_groups
+    from theoeval.judge.jobs import TERMINAL
+    from theoeval.judge.queue import JobBook
+
+    book = JobBook.load(run)
+    groups = plan_groups(run)
+    open_jobs = [j for jid, j in book.jobs.items() if book.state(jid) not in TERMINAL]
+    conditions = {j.job_id: f"{j.task}:{groups.get(j.job_id, '?')}" for j in open_jobs}
+    f = forecast(open_jobs, conditions, pilot=pilot_usage(RunDir.open(pilot)) if pilot else None,
+                 tokens_per_window=tokens_per_window)
+    text = render_forecast(f).replace("# Calibration forecast", f"# Judging forecast: {run.path.name} (open jobs)", 1)
+    atomic_write_text(run.path / "forecast.md", text + "\n")
+    return text
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m theoeval.judge")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -54,6 +90,28 @@ def main(argv: list[str] | None = None) -> int:
     pilot.add_argument("--concurrency", type=int, default=1)
     pilot.add_argument("--repetitions", type=int, default=1)
     pilot.add_argument("--dry-run", action="store_true", help="plan and report jobs; start no process")
+    prep = sub.add_parser("prepare")
+    prep.add_argument("--source", required=True, help="the captured run to judge (with texts.jsonl)")
+    prep.add_argument("--run", required=True, help="the judging run: created, or extended when it exists")
+    prep.add_argument("--scope", choices=("displayed", "all"), default="all",
+                      help="displayed: displayed cards, sets and preferences only; all adds the rest of the pool")
+    prep.add_argument("--prefer", nargs=2, action="append", default=[], metavar=("ARM_A", "ARM_B"),
+                      help="compare these two arms' displayed sets on every question (repeatable)")
+    prep.add_argument("--repetitions", type=int, default=1)
+    prep.add_argument("--pool", help="pool name (default: SOURCE-pool)")
+    prep.add_argument("--model", default=DEFAULT_MODEL)
+    prep.add_argument("--effort", default=DEFAULT_EFFORT)
+    for p in (prep, sub.add_parser("forecast")):
+        if p is not prep:
+            p.add_argument("--run", required=True)
+        p.add_argument("--pilot", help="a judged run whose measured usage scales the forecast")
+        p.add_argument("--tokens-per-window", type=int, help="your own figure for one 5-hour window")
+    jr = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
+    jr.add_argument("--run", required=True)
+    jr.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
+    jr.add_argument("--max-jobs", type=int, default=None)
+    jr.add_argument("--max-tokens", type=int, default=None)
+    jr.add_argument("--concurrency", type=int, default=1)
     for name in ("status", "export"):
         p = sub.add_parser(name)
         p.add_argument("--run", required=True)
@@ -76,6 +134,32 @@ def main(argv: list[str] | None = None) -> int:
 
         print(f"{export_pending(RunDir.open(a.run), a.out)} pending jobs written to {a.out}")
         return 0
+
+    if a.cmd == "prepare":
+        from theoeval.judge.captured import prepare_captured_run
+
+        done = prepare_captured_run(a.source, run_id=a.run, home=None, model=a.model, effort=a.effort or None,
+                                    suite_cases=_suite_cases(), pool_name=a.pool, scope=a.scope,
+                                    preferences=[tuple(x) for x in a.prefer], repetitions=a.repetitions)
+        print(f"run {a.run}: pool {done.pool.name} v{done.pool.version} ({len(done.pool.entries)} entries); "
+              f"{done.added} jobs added, {len(done.jobs)} planned; nothing sent")
+        for line in done.skipped:
+            print(f"skipped: {line}")
+        print(_forecast(done.run, a.pilot, a.tokens_per_window))
+        return 0
+    if a.cmd == "forecast":
+        print(_forecast(RunDir.open(a.run), a.pilot, a.tokens_per_window))
+        return 0
+    if a.cmd == "judge":
+        from theoeval.calibration.sources import TEXTS, JsonlTextStore
+        from theoeval.judge.queue import Limits
+        from theoeval.judge.session import judge_session
+        from theoeval.records import Case
+
+        run = RunDir.open(a.run)
+        return judge_session(run, cases={c.case_id: c for c in run.iter(Case)}, texts=JsonlTextStore(run.path / TEXTS),
+                             extra_usage_off_confirmed=a.extra_usage_off_confirmed,
+                             limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens))
 
     inv = _invocation(a)
     prep = None

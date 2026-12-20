@@ -1,0 +1,146 @@
+"""Judging a captured run (gap G23): plan order, scope, resume, a judged-then-scored round
+trip and the subscription session's refusals. Offline: a fake judge and a fake CLI port."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from tests.test_theoeval_calibration import MODEL, FakeJudge, _no_fsync, _report, make_source, offline  # noqa: F401
+from theoeval.artifacts import RunDir
+from theoeval.calibration.sources import TEXTS, JsonlTextStore
+from theoeval.judge.backend import CliResult
+from theoeval.judge.captured import plan_groups, prepare_captured_run
+from theoeval.judge.jobs import TERMINAL
+from theoeval.judge.pools import PoolStore, candidates_from_run
+from theoeval.judge.queue import JobBook, JudgeQueue
+from theoeval.judge.session import judge_session
+from theoeval.records import Case, Passage, StageEvent
+from theoeval.suites.suite import load_cases
+
+GROUP_ORDER = {"displayed": 0, "set": 1, "preference": 2, "rest": 3}
+
+
+@pytest.fixture
+def cases():
+    return {c.case_id: c for c in load_cases("cases")[:2]}
+
+
+@pytest.fixture
+def source(cases):
+    return make_source("cap-src", list(cases), n_passages=20)
+
+
+def _prepare(cases, run_id="cap-judge", **kw):
+    kw.setdefault("preferences", [("a111", "a110")])
+    return prepare_captured_run("cap-src", run_id=run_id, home=None, model=MODEL, effort="high", suite_cases=cases, **kw)
+
+
+def _queue(run, backend, **kw):
+    return JudgeQueue(run=run, backend=backend, cases={c.case_id: c for c in run.iter(Case)},
+                      passages={p.passage_id: p for p in run.iter(Passage)}, texts=JsonlTextStore(run.path / TEXTS),
+                      preflight=_report(), **kw).run_queue()
+
+
+def test_displayed_cards_then_sets_then_preferences_then_the_rest(source, cases):
+    prep = _prepare(cases)
+    book = JobBook.load(prep.run)
+    order = [GROUP_ORDER[prep.groups[jid]] for jid in book.jobs]
+    assert order == sorted(order) and set(order) == {0, 1, 2, 3}
+    tasks = {g: {book.jobs[j].task for j in book.jobs if prep.groups[j] == g} for g in GROUP_ORDER}
+    assert tasks == {"displayed": {"passage"}, "set": {"set"}, "preference": {"preference"}, "rest": {"passage"}}
+    # The judging run carries its cases, passages and texts; the pool is written.
+    assert {c.case_id for c in prep.run.iter(Case)} == set(cases)
+    assert PoolStore(None).read(prep.pool.name, prep.pool.version) == prep.pool
+    texts = JsonlTextStore(prep.run.path / TEXTS)
+    assert all(texts.get(p.content_sha256) for p in prep.run.iter(Passage))
+    assert plan_groups(prep.run) == prep.groups
+
+
+def test_displayed_scope_first_then_all_adds_only_the_rest(source, cases):
+    first = _prepare(cases, scope="displayed")
+    assert set(first.groups.values()) == {"displayed", "set", "preference"}
+    again = _prepare(cases, scope="displayed")
+    assert again.added == 0
+    second = _prepare(cases, scope="all")
+    assert second.pool.version == first.pool.version
+    assert second.added == sum(1 for g in second.groups.values() if g == "rest") > 0
+    book = JobBook.load(second.run)
+    assert len(book.jobs) == len(second.groups)
+
+
+def test_a_limit_leaves_the_intermediate_passages_unjudged(source, cases):
+    prep = _prepare(cases)
+    n_first = sum(1 for g in prep.groups.values() if g != "rest")
+    _queue(prep.run, FakeJudge(limit_after=n_first))
+    book = JobBook.load(prep.run)
+    done = {jid for jid in book.jobs if book.state(jid) in TERMINAL}
+    assert done == {jid for jid, g in prep.groups.items() if g != "rest"}
+
+
+def test_judge_then_score_the_captured_run(source, cases):
+    from theoeval.cli_ops import score_against_pool
+
+    prep = _prepare(cases)
+    assert _queue(prep.run, FakeJudge()).complete
+    label, counts = score_against_pool("cap-src", None)
+    assert label.startswith(f"{prep.pool.name}/v{prep.pool.version}")
+    assert all(n > 0 for n in counts.values())
+
+
+def test_another_source_run_is_refused(source, cases):
+    _prepare(cases)
+    make_source("cap-src-2", list(cases), n_passages=6)
+    with pytest.raises(Exception, match="judges cap-src"):
+        prepare_captured_run("cap-src-2", run_id="cap-judge", home=None, model=MODEL, effort="high", suite_cases=cases)
+
+
+def test_a_card_added_at_display_counts_as_displayed():
+    e = StageEvent.model_construct(attempt_id="t", passage_id="p", stage="display", decision="added")
+    p = Passage.model_construct(passage_id="p")
+    (cand,) = candidates_from_run("r", {"t": "c"}, {"t": "a"}, [e], {"p": p})
+    assert cand.provenance.displayed
+
+
+class _FailingPort:
+    """A CLI port whose every call fails: the preflight cannot pass."""
+
+    def run(self, argv, *, env, cwd, stdin, timeout_s):
+        return CliResult(127, "", "claude: not found")
+
+
+def test_a_failed_preflight_leaves_every_job_pending(source, cases, tmp_path):
+    prep = _prepare(cases, scope="displayed")
+    lines: list[str] = []
+    code = judge_session(prep.run, cases={c.case_id: c for c in prep.run.iter(Case)},
+                         texts=JsonlTextStore(prep.run.path / TEXTS), extra_usage_off_confirmed=None,
+                         port=_FailingPort(), workdir=tmp_path, out=lines.append)
+    assert code == 3 and any(line.startswith("refused") for line in lines)
+    assert (prep.run.path / "judge_preflight.json").exists()
+    book = JobBook.load(prep.run)
+    assert not any(book.state(j) in TERMINAL for j in book.jobs)
+
+
+def test_jobs_planned_with_two_models_are_refused(source, cases):
+    _prepare(cases, scope="displayed")
+    run = _prepare(cases, scope="all", run_id="cap-judge").run
+    other = prepare_captured_run("cap-src", run_id="cap-judge", home=None, model="claude-sonnet-5-5", effort="high",
+                                 suite_cases=cases, scope="all", repetitions=2)
+    assert other.added > 0
+    lines: list[str] = []
+    assert judge_session(run, cases={}, texts=JsonlTextStore(run.path / TEXTS), extra_usage_off_confirmed=None,
+                         out=lines.append) == 3
+    assert "model and effort pairs" in lines[0]
+
+
+def test_forecast_names_the_groups(source, cases, capsys):
+    from theoeval.judge.__main__ import main
+
+    assert main(["prepare", "--source", "cap-src", "--run", "cap-cli", "--scope", "displayed",
+                 "--prefer", "a111", "a110"]) == 0
+    out = capsys.readouterr().out
+    assert "Judging forecast: cap-cli" in out and "passage:displayed" in out and "preference:preference" in out
+    assert "nothing sent" in out and (RunDir.open("cap-cli").path / "forecast.md").exists()
+    assert main(["forecast", "--run", "cap-cli"]) == 0
+    json.loads((RunDir.open("cap-cli").path / "judging_plan.json").read_text())
