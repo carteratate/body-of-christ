@@ -9,7 +9,7 @@ kill, :func:`recover` sorts every plan item into one of:
 - **orphaned**: its latest attempt is still ``running`` with nothing reserved, so the
   process died mid-attempt. The resume appends that attempt again as ``abandoned``
   (reason ``interrupted``), then runs a new attempt with it as parent;
-- **blocked**: its latest attempt still holds a paid reservation. That request's real cost
+- **blocked**: its latest attempt still holds a paid reservation, whatever its state. That request's real cost
   is unknown, so nothing resumes until an operator settles it (the spend policy refuses
   too);
 - **to_run**: never attempted, or its last attempt failed or was abandoned and the retry
@@ -109,10 +109,10 @@ def recover(
         if last.completion in ("completed", "degraded"):
             out.done.append(item)
             continue
+        if last.reserved_usd > Decimal("0"):
+            out.blocked.append(last)
+            continue
         if last.completion == "running":
-            if last.reserved_usd > Decimal("0"):
-                out.blocked.append(last)
-                continue
             out.orphaned.append(last)
         failures = sum(1 for a in history if a.completion == "failed")
         if failures >= max_failures or len(history) >= max_attempts:

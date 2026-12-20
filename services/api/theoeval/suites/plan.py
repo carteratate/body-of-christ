@@ -75,6 +75,24 @@ class InvalidArm:
     reason: str
 
 
+def retrieval_models() -> dict[str, Any]:
+    """The models production retrieval calls, as configured: the same fields
+    run_eval_suite.py's capture fingerprint records. A changed HyDE, genre-selector or
+    embedding model changes every capture key. The HyDE prompts are code, covered by the
+    retrieval implementation hashes."""
+    from app.config import settings
+
+    return {
+        "hyde": settings.hyde_luna_model if settings.hyde_passage_provider == "luna" else settings.hyde_model,
+        "hyde_passage_provider": settings.hyde_passage_provider,
+        "hyde_genre_selector": (
+            settings.hyde_genre_luna_model if settings.hyde_genre_provider == "luna" else settings.hyde_model
+        ),
+        "hyde_genre_provider": settings.hyde_genre_provider,
+        "embedding": "text-embedding-3-large",
+    }
+
+
 def retrieval_shape(arm: ArmConfig) -> dict[str, Any] | InvalidArm:
     """What decides an arm's candidates. Arms with equal shapes share one capture.
 
@@ -87,8 +105,11 @@ def retrieval_shape(arm: ArmConfig) -> dict[str, Any] | InvalidArm:
         config = PIPELINES.get(arm.pipeline)
         if config is None:
             return InvalidArm(arm.arm_id, f"no registry pipeline {arm.pipeline!r}")
-        if config.retrieval.hyde != arm.hyde:
-            return InvalidArm(arm.arm_id, f"{arm.pipeline} has hyde={config.retrieval.hyde}, the arm says {arm.hyde}")
+        actual = (config.retrieval.hyde, config.rerank.use_cohere, config.rerank.llm_provider is not None)
+        claimed = (arm.hyde, arm.dedicated_rerank, arm.listwise_rerank)
+        if actual != claimed:
+            code = "".join("1" if b else "0" for b in actual)
+            return InvalidArm(arm.arm_id, f"{arm.pipeline} is arm {code}, the arm says {arm.code}")
         return {"pipeline_retrieval": dataclasses.asdict(config.retrieval)}
     return {"hyde": arm.hyde, "retrieval": dict(arm.settings.get("retrieval", {}))}
 
@@ -189,7 +210,9 @@ def build_plan(
     implementation: Mapping[str, str] | None = None,
 ) -> ExecutionPlan:
     """The plan for ``suite`` under one scenario. ``defaults`` defaults to the checked
-    fresh-visitor search; ``implementation`` to the retrieval code's hashes."""
+    fresh-visitor search, ``models`` to the configured retrieval models
+    (:func:`retrieval_models`), ``implementation`` to the retrieval code's hashes;
+    ``prompts`` names any prompt not in that code."""
     if repetitions < 1:
         raise ValueError("a plan has at least one repetition")
     ids = [a.arm_id for a in arms]
@@ -198,6 +221,7 @@ def build_plan(
     sc = scenario(scenario_id)
     defaults = defaults or fresh_visitor()
     impl = dict(implementation) if implementation is not None else code_hashes("retrieval")
+    models = dict(models) if models is not None else retrieval_models()
 
     shapes: dict[str, dict[str, Any]] = {}
     invalid: list[InvalidArm] = []
@@ -228,7 +252,7 @@ def build_plan(
             for arm in rng.sample(runnable, len(runnable)):
                 key = stage_fingerprint("retrieval", {
                     "question": questions[case_id], "search": searches[case_id], "corpus": corpus,
-                    "retrieval_shape": shapes[arm.arm_id], "models": dict(models or {}),
+                    "retrieval_shape": shapes[arm.arm_id], "models": models,
                     "prompts": dict(prompts or {}), "implementation": impl, "draw": rep,
                 })
                 items.append(PlanItem(len(items), case_id, arm.arm_id, rep, searches[case_id], key))

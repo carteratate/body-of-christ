@@ -39,8 +39,9 @@ PIPELINES = [
 ]
 
 # The legacy benchmark's five collections, before the suite searched what a fresh visitor
-# gets. Pass `--collections legacy-5 --quota 4` to reproduce (or resume) a report made
-# before the migration (#689).
+# gets. `--collections legacy-5 --quota 4` reproduces a report made before the migration
+# (#689) and reuses its retrieval captures (`--artifacts-dir`); its results file cannot be
+# resumed, because the fingerprint hashes this script, so write a new `--out`.
 LEGACY_COLLECTIONS = ["bible", "catechism", "summa", "papal", "church-fathers"]
 
 # The 80 questions, by index, from the suite they now live in
@@ -195,10 +196,8 @@ def _artifact_fingerprint(pipelines: list[str], quota: int, collections: list[st
     query_hash = hashlib.sha256(
         json.dumps(QUERIES, ensure_ascii=False, separators=(",", ":")).encode()
     ).hexdigest()
-    return {
+    fingerprint = {
         "collections": sorted(collections),
-        # The order sent: the order a visitor's request lists them in.
-        "collection_order": list(collections),
         "quota": quota,
         "query_manifest_sha256": query_hash,
         "capture_implementation_sha256": _hash_files(capture_files),
@@ -234,6 +233,11 @@ def _artifact_fingerprint(pipelines: list[str], quota: int, collections: list[st
             "qdrant_rescore": settings.qdrant_rescore,
         },
     }
+    # The order sent, which the legacy five never varied: leaving it out for them keeps
+    # captures made before #689 reusable from their --artifacts-dir.
+    if collections != LEGACY_COLLECTIONS:
+        fingerprint["collection_order"] = list(collections)
+    return fingerprint
 
 
 def _fingerprint(pipelines: list[str], quota: int, collections: list[str] | None = None) -> dict:

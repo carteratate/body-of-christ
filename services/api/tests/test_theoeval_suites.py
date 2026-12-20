@@ -90,7 +90,11 @@ def test_the_runner_reads_the_suite_and_keeps_its_query_hash():
     fp = runner._fingerprint(["hyde_cohere_luna"], 4, runner.LEGACY_COLLECTIONS)
     assert fp["query_manifest_sha256"] == LEGACY_QUERIES_SHA256
     assert fp["collections"] == sorted(runner.LEGACY_COLLECTIONS)
-    assert fp["artifact_fingerprint"]["collection_order"] == runner.LEGACY_COLLECTIONS
+    # Pre-#689 captures stay reusable: the legacy five's capture fingerprint has the old keys.
+    assert set(fp["artifact_fingerprint"]) == {
+        "collections", "quota", "query_manifest_sha256", "capture_implementation_sha256",
+        "retrieval_configs", "models", "thresholds",
+    }
 
 
 def test_the_runner_defaults_to_the_fresh_visitor_search():
@@ -326,6 +330,15 @@ def test_arms_with_one_retrieval_shape_share_a_capture():
     assert plan.dry_run(cached_keys=keys)["captures_to_run"] == 20 - len(keys)
 
 
+def test_a_changed_retrieval_model_changes_every_capture_key():
+    from theoeval.suites.plan import retrieval_models
+
+    base = _plan(repetitions=1)
+    assert base.plan_hash == _plan(repetitions=1, models=retrieval_models()).plan_hash
+    other = _plan(repetitions=1, models={**retrieval_models(), "hyde": "another-model"})
+    assert not {i.capture_key for i in base.items} & {i.capture_key for i in other.items}
+
+
 def test_registry_arms_are_resolved_and_bad_ones_reported():
     prod = _arm("111", arm_id="prod", pipeline="hyde_cohere_luna_seats10t80_ftsminmatch")
     sample = _arm("111", arm_id="noise", pipeline="hyde_cohere_luna_seats10t80_ftsminmatch_hydesample")
@@ -410,7 +423,11 @@ def test_the_cache_round_trips_and_refuses_changes(tmp_path):
         cache.put("retrieval", inputs, {"candidates": ["p2"]})
     assert cache.get("retrieval", _retrieval(corpus=CorpusIdentity("pub-2", "x", "e"))) is None
     path = next((tmp_path / "cache" / "retrieval").glob("*/*.json"))
-    entry = json.loads(path.read_text())
+    raw = path.read_text()
+    path.write_text(raw[:-10])
+    with pytest.raises(CacheError, match="damaged"):
+        cache.get("retrieval", inputs)
+    entry = json.loads(raw)
     entry["inputs"]["question"] = "edited"
     path.write_text(json.dumps(entry))
     with pytest.raises(CacheError, match="does not match"):
@@ -450,6 +467,9 @@ def test_recovery_resumes_only_missing_work():
     fresh = [r for r in rec.to_run if r.item != orphan]
     assert all(r.parent_attempt_id is None and r.attempt_id.endswith(":t1") for r in fresh)
     assert [r.item.seq for r in rec.to_run] == sorted(r.item.seq for r in rec.to_run)
+    # A reservation still open after a failure blocks too: its real cost is unknown.
+    unsettled = recover(plan, [*attempts[:-1], _attempt(degraded, 1, "failed", reserved_usd=Decimal("0.01"))])
+    assert len(unsettled.blocked) == 2
     closed = interrupted(rec.orphaned[0], T0)
     assert closed.completion == "abandoned" and closed.reason == "interrupted"
     # After the orphan is closed and its retry fails once, it is tried again.

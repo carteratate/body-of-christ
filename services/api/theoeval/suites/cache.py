@@ -42,7 +42,10 @@ class StageCache:
         path = self._path(stage, key)
         if not path.exists():
             return None
-        entry = json.loads(path.read_text("utf-8"))
+        try:
+            entry = json.loads(path.read_text("utf-8"))
+        except json.JSONDecodeError as exc:
+            raise CacheError(f"cache entry {path} is damaged: {exc}") from exc
         if entry.get("stage") != stage or entry.get("key") != key or stage_fingerprint(stage, entry["inputs"]) != key:
             raise CacheError(f"cache entry {path} does not match its key")
         return entry["value"]
