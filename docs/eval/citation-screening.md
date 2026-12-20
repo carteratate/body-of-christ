@@ -97,7 +97,7 @@ A2 survive at every gate".
 | 0. Offline | fixtures | 117 | $0 | 0 |
 | 1. Proposers | 10 | 9 | $10 | 190 |
 | 2. Integrations | 10 | ≤ 14 | $5–15 | 160 |
-| 3. Caps, reranking | 30 | ≤ 16 | $16–45 | 860 |
+| 3. Caps, reranking | 30 | ≤ 16 | $16–40 | 860 |
 | 4. Finalists | 100 × 3 | ≤ 3 + production | $60–450 | 3,600 |
 | **Total** | | | **$90–520** | **4,800** |
 
@@ -153,7 +153,9 @@ One proposer call then costs:
 | Luna | $0.005 | $0.009 | $0.020 |
 | Haiku | $0.009 | $0.033 | $0.088 |
 | Frontier (Opus 5.5) | $0.14 | $0.23 | $0.45 |
-| Frontier (Sonnet 4.6, $3 / $15, the newest Sonnet in the price table) | $0.10 | $0.17 | $0.34 |
+| Frontier (Sonnet 4.6) | $0.10 | $0.17 | $0.34 |
+
+Sonnet 4.6 ($3 / $15) is the newest Sonnet in the price table.
 
 The frontier rows dominate every total. The A1 and A2 catalogue is the same text in every
 call, so the provider's prompt caching could cut its input cost several times over. These
@@ -312,7 +314,7 @@ Keep at most 4 setups, ranked by their average difference from production. When 
 setups compete for the last place and the platform's verdict between them is "tie" or
 "inconclusive", the cheaper one takes it. The controls stop here (decision 5).
 
-## Gate 3: caps, bigger pools and reranking choices ($16 to $45, about 860 judge requests)
+## Gate 3: caps, bigger pools and reranking choices ($16 to $40, about 860 judge requests)
 
 **What runs:** the gate-2 survivors only, on development-30, in one run:
 - each 2b or 2c survivor in four versions: replacing or adding on top, each with a cap of 5
@@ -332,7 +334,7 @@ That makes at most 16 setups.
 
   The totals:
   - about $16 with Luna proposers, $19 with Haiku;
-  - about $45 if every frontier pair survives (only three exist).
+  - about $40 if every frontier pair survives (only three exist).
 - subscription:
   - production's pool for the 20 questions not seen yet: about 300 requests;
   - one set request per setup and question, production included: up to 510;
