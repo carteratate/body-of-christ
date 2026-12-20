@@ -10,5 +10,8 @@ the shared contracts every later step builds on:
 - ``fakes``      deterministic providers that serve a fixture and never touch the network;
 - ``fixture``    loads and checks a committed fixture (``fixtures/prayer``).
 
+Step 2A (#689) adds ``suites``: the benchmark cases, named suites, search scenarios,
+execution plans, cache fingerprints and restart recovery.
+
 The contract note is ``docs/eval/eval-platform-contracts.md``.
 """

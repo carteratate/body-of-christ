@@ -1,0 +1,13 @@
+{
+  "name": "legacy-80",
+  "description": "The 80 questions of scripts/run_eval_suite.py, unchanged, in their original order.",
+  "subset_of": [
+    "full-100"
+  ],
+  "expect_count": 80,
+  "select": {
+    "tags": [
+      "legacy"
+    ]
+  }
+}

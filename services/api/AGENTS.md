@@ -57,7 +57,9 @@ at the staged collection: see "Reading a staged corpus" in `datapipeline/README.
 ## Evaluation
 
 Compare pipelines with `scripts/run_eval_suite.py` (in-process, writes nothing to the
-database). Pipelines with the same retrieval shape share one capture of the candidates
+database). Its 80 questions live in `theoeval/suites/cases.jsonl`, and it searches what a
+fresh visitor gets (`theoeval/suites/fresh_visitor.json`); `--collections legacy-5 --quota 4`
+reproduces the benchmark from before #689. Pipelines with the same retrieval shape share one capture of the candidates
 (`rag/compare/shared_runner.py`), each replays its own reranking, and `rag/compare/judge.py`
 scores them. A new model or
 setting to test is one new registry entry pinning it.

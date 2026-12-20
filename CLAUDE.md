@@ -204,7 +204,9 @@ collection and never changes focused eligibility.
   migration extending `documents_collection_check` on `public.documents` and, when it exists,
   `staging.documents` (as 0049 does). Keep it in the web's `UNRELEASED_COLLECTIONS` until its documents
   are published; the release PR moves it into the web's `COLLECTIONS` and adds it to the
-  collection list and count in the `/evaluate` prompt (`routes/evaluate.py`).
+  collection list and count in the `/evaluate` prompt (`routes/evaluate.py`). The evaluation's
+  `services/api/theoeval/suites/fresh_visitor.json` mirrors both lists (`unreleased`, then
+  `collections`); tests on both sides fail until it does.
 
 ---
 

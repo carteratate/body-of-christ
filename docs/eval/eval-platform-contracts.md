@@ -130,6 +130,50 @@ show the record shapes, not production's exact arithmetic.
 The tests are in `services/api/tests/test_theoeval_contracts.py`. They run with the
 network blocked and provider credentials removed.
 
+## Suites, scenarios and plans (step 2A)
+
+Map issue #686, step 2A issue #689. The code is `theoeval/suites/`; `python -m
+theoeval.suites validate` checks it and `python -m theoeval.suites plan --suite smoke-10`
+prints a dry-run plan. Both call nothing.
+
+- **Cases.** `cases.jsonl` holds `legacy-000` to `legacy-079`, `run_eval_suite.py`'s
+  questions with their text, index, category and rationale unchanged (a test pins the
+  runner's old query hash). `new_cases.jsonl` holds the 20 new cases for the plan's ten
+  gaps; it lands in its own PR once Carter has read them, and until then full-100, which
+  `requires` it, is unavailable. `diagnostics.jsonl` holds the prayer example, outside
+  the 100.
+- **Suites.** `manifests/` names smoke-10 ⊂ development-30 ⊂ full-100 and legacy-80 ⊂
+  full-100, by explicit IDs or a selection by tags and profiles. A suite outside its
+  declared parent does not load.
+- **Fresh-visitor defaults.** `fresh_visitor.json` records the search a guest's first
+  search sends: all nine collections in the web's order, quota 3. A web test checks it
+  against the web's request and `defaults.fresh_visitor()` against the API (guest route
+  quota, `resolve_search_plan`, `VALID_COLLECTIONS`), so a new collection fails both until
+  the file lists it (under `unreleased` until its release). A signed-in user without saved preferences gets quota 4.
+- **Scenarios.** `scenarios.json`: fresh visitor, quotas 3, 4 and 5, focused search, and
+  the work, issuer and genre filters. A run measures one scenario (`Manifest.scope`), so
+  scenarios are never averaged together. Every resolved search passes through
+  `resolve_search_plan`, so a scenario the API would refuse fails at plan time.
+- **Plans.** `plan.build_plan` crosses a suite, one scenario, the arms and repetitions into
+  one item per attempt, in a seeded order with arms interleaved per case. Equal inputs
+  give equal items and `plan_hash`, which the run records in `Manifest.scope`. Arms with
+  one retrieval shape share a capture per case and repetition. A registry arm takes its
+  pipeline's whole `RetrievalConfig`.
+- **Display order.** The web shows one list in the order the stream sends `chunk` events.
+  The per-collection toggles only hide cards, so scoring uses the runner's final order.
+- **Fingerprints.** `fingerprints.STAGE_INPUTS` fixes each cacheable stage's inputs
+  (retrieval, rerank, listwise, postprocess, judgment, score). A missing or undeclared
+  input is refused. Stages chain through `parent`, so a republish invalidates retrieval
+  and what follows, and a scoring weight invalidates only scores. A judgment is keyed on
+  `hashing.request_hash`. Stochastic stages take `draw`, the repetition, so a fresh
+  repetition never reads the first draw. `cache.StageCache` stores results by
+  fingerprint outside Git, written once.
+- **Recovery.** `recovery.recover(plan, attempts)` sorts each item into done, to run,
+  orphaned (`running` with nothing reserved: close it as `abandoned`/`interrupted`, then
+  retry with it as parent), blocked (an open paid reservation) or exhausted.
+  `check_resume` refuses a run recorded under another plan. It assumes one process
+  writes the run at a time.
+
 ## Open for later steps
 
 - **Judgment pools.** `Score.pool_version` names a frozen pool, but no Pool record or pool
