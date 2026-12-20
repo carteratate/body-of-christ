@@ -105,8 +105,8 @@ the dashboard: compare, then drill down
    - **Useful passages (25%).** How many strong passages it shows. Each extra one adds less
      than the last.
    - **Precision (20%).** How much of what it shows is worth reading.
-   - **Complement (15%).** The set grade for covering different sides, scaled to 100.
-   - **Overall (10%).** The set grade for overall usefulness, scaled to 100.
+   - **Variety (15%).** The set grade for covering different sides, scaled to 100.
+   - **Usefulness as a whole (10%).** The set grade for overall usefulness, scaled to 100.
 
    The prayer scores, in the dashboard's standard scoring:
    - **Production (`a111`): 75.7.** It shows fewer cards, all worth reading, and its
@@ -196,7 +196,7 @@ Merged:
 - the trace figures count each question once;
 - `theoeval score` scores a run against a saved, versioned set of grades, so every run you
   compare is scored against the same grades;
-- time to the first strong card, separated in Latency (PR #720);
+- time to the first strong card, separated in Speed (PR #720);
 - judging a captured run (G23, PR #724).
 
 ## What is not built, or not yet proven
@@ -226,13 +226,11 @@ Merged:
   - The 20 new ones are merged with your amendments (PR #700).
   - There are no unseen holdout questions.
   - The 80 old questions have no intent, difficulty or expected answers recorded.
-- **The dashboard's plain-language pass** (PR #727) is merged after this guide's tour was
-  written: where a screen's wording differs from the tour's, trust the screen's own
-  explanation, and tell us if the two disagree on what a number means.
 - **Dashboard gaps:**
   - it scores each run against its own grades, not the saved set that `score` and `compare`
     use;
-  - the leaderboard still gives a rank number to a setup marked "not comparable";
+  - the leaderboard still gives a rank number to a setup that can't be compared (one missing
+    a score, a time, a cost or complete grades);
   - browser render time and repricing at today's prices are not measured.
 - **Experiments not yet possible:**
   - the plan's tests of individual retrieval paths have a switch now (PR #721), not yet used
@@ -267,56 +265,61 @@ cd services/api
 
 Then open `http://lenovo:3100`.
 
-**Labels on the screens today:**
-- **Q:** the score out of 100.
-- **R, Y, P, C, H:** its five parts, in the order above (Ranking, Useful passages,
-  Precision, Complement, Overall).
-- **Median and P95:** the typical time, and the time 95% of searches beat.
-- **Frontier:** setups that no other setup beats on score, time and cost together.
-  "Dominated by" names a setup that does.
-- **Blocks:** rule failures, such as rights or attribution, that would stop a setup on their
+**Words on the screens.** Every view opens with the question it answers, and every number
+has a "What is this?" box. The ones the tour uses:
+- **Overall score:** the score out of 100. Its five parts are named as above: Ranking,
+  Useful passages, Precision, Variety, Usefulness as a whole.
+- **Typical time and slow-case time:** the median time, and the time 95% of searches beat.
+- **Best trade-off?:** yes when no other setup is at least as good on score, time and cost
+  and better on one; otherwise it names the setups that are.
+- **Problems:** rule failures, such as rights or attribution, that rule a setup out on their
   own.
+- **Compare with:** the setup every other setup is measured against.
 
 **The tour:**
 
 1. **Runs (1 minute).** The home page lists every run. All three carry the same labels
-   ("fixture", "synthetic judgments", "fake providers"), so tell them apart by the start of
+   ("Practice data", "Made-up grades", "No real calls"), so tell them apart by the start of
    the name:
    - `sample-prayer-…` is the prayer example;
    - `synthetic-…` is the invented questions;
    - `fastlane-prayer-…` is the run through the real search code.
 
    Open the synthetic run first: it is the only one with enough questions to compare setups.
-2. **Overview (3 minutes).** The leaderboard ranks the setups by Q. The chart plots Q against
-   time, with cost as the size of each dot.
-   - Tap any number to see how it was computed.
-   - "Not comparable" means a setup is missing a score, a time, a cost or complete grades.
-   - In the Fastlane run every setup is "not comparable". That run has passage grades but no
-     set grades, so it has no scores: it only checks that every setup runs.
-3. **Quality (3 minutes).** The five parts for each setup.
-   - "Against the baseline" shows each setup's difference from the setup named in the
-     heading. That is production (`a111`) in the synthetic run.
+2. **Overview (3 minutes).** The leaderboard ranks the setups by overall score. The chart
+   plots the score against time, with cost as the size of each dot.
+   - Tap any number to see what it means and how it was computed.
+   - A setup missing a score, a time, a cost or complete grades says why in place of an answer
+     under "Best trade-off?".
+   - The Fastlane run opens with a message saying why its setups can't be compared: it has
+     passage grades but no grades for the sets of cards, so it shows what each step did and
+     cost, not which setup is better. Its Quality view shows only that message.
+3. **Quality (3 minutes).** "The score and its parts" for each setup.
+   - "Compared with setup …" shows each setup's difference from the setup chosen in "Compare
+     with". That is production (`a111`) in the synthetic run.
    - A range that includes zero means the difference may be chance.
-   - The weight boxes at the top of every view let you see what would change if you cared
-     more about one part. Nothing is saved, and Reset puts the standard weights back.
-4. **Trace (3 minutes).** One setup's steps, in order, with how many strong passages went in
-   and came out of each.
-   - "Strong passages lost" lists each good passage a step cut, beside what was kept instead.
+   - The bar "How the overall score is weighted" (on Overview, Quality and Reliability) lets
+     you try other weights in What-if mode. Nothing is saved, and Reset puts the standard
+     weights back.
+4. **Search steps (3 minutes).** One setup's steps, in order, with how many strong passages
+   went in and came out of each ("What each step did").
+   - "Strong passages a step threw away" lists each good passage a step cut, beside what was
+     kept instead.
    - In the prayer run, pick `a111` to see the Augustine passage cut at the collection trim.
 5. **A question (2 minutes).** Open a question from the Overview's list. You see each setup's
    cards in the order shown, with their grades and text, and every cut passage, with where it
    was cut.
-6. **Latency and Cost (2 minutes).**
-   - Latency shows how long each setup takes. Open one attempt to see its timeline: steps
-     that run at the same time overlap, and the critical path is the chain that sets the
+6. **Speed and Cost (2 minutes).**
+   - Speed shows how long each setup takes. Open one search to see its timeline: steps that
+     run at the same time overlap, and the waiting chain is the chain of steps that sets the
      total.
    - Cost shows estimated dollars by setup, step and provider. The judge is listed apart: it
      runs on the subscription, never production dollars.
 7. **Reliability (1 minute).**
-   - Failed and retried attempts.
-   - "Stability against" the baseline: for each setup, how many passages it shares with the
-     baseline, whether its first strong card is the same, and the score difference.
-   - The judging status.
+   - "Did the searches finish?": failed and retried searches.
+   - "How close each setup's results are to …" the compared setup: how many passages it
+     shares with it, whether its first strong card is the same, and the score difference.
+   - "Grading": the judging status.
 
 If any screen leaves you unsure what a number means, that is a bug in the dashboard: please
 say which one.
@@ -324,9 +327,9 @@ say which one.
 ## The trials: cost, and what each tells us
 
 The numbers follow eval2b's trial kit (`docs/eval/trials.md`). Trials 1 and 2 use the offline
-sample run's prayer question; trial 3 is independent of them. The kit gives the exact commands, a rehearsal on fakes, and how to stop and undo.
-The figures below are the platform's own forecasts, at the pinned production prices of
-23 September 2026.
+sample run's prayer question; trial 3 is independent of them. The kit gives the exact
+commands, a rehearsal on fakes, and how to stop and undo. The figures below are the
+platform's own forecasts, at the pinned production prices of 23 September 2026.
 
 **Trial 1: the judge on the prayer example**
 - **What runs:** the safety check (1 short test call), which the pilot repeats, then 5 judge
