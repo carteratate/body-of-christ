@@ -1,0 +1,51 @@
+"""The trial kit (docs/eval/trials.md): each trial's rehearsal runs every step through the
+real command code with stand-ins, and passes. Nothing real runs: the rehearsal blocks the
+network and every process but git, and the judge's ``claude`` is a stand-in."""
+from __future__ import annotations
+
+import os
+import socket
+
+import pytest
+
+from theoeval import trials
+from theoeval.__main__ import main
+
+
+@pytest.mark.parametrize("number", [1, 2, 3])
+def test_a_trials_rehearsal_passes_end_to_end(number, tmp_path):
+    before = dict(os.environ)
+    r = trials.rehearse(number, tmp_path / "home")
+    assert r.ok, r.render()
+    assert [x.step.kind for x in r.results if x.step.kind != "view"] and all(x.code == 0 for x in r.results)
+    assert dict(os.environ) == before  # the stand-ins are undone
+    assert socket.socket.connect is not trials._refuse_network
+    if number in (1, 2):
+        assert r.judge_calls > 0  # the judge ran, against the stand-in
+    else:
+        assert r.judge_calls == 0
+
+
+def test_a_rehearsal_starts_no_process_but_git(tmp_path):
+    import subprocess
+
+    with trials._stand_ins(tmp_path, 1):
+        with pytest.raises(RuntimeError, match="no process but git"):
+            subprocess.run(["claude", "--version"])
+        with pytest.raises(RuntimeError, match="network"):
+            socket.create_connection(("example.com", 443))
+
+
+def test_every_trial_names_what_it_uses():
+    kinds = {n: {s.kind for s in t.steps} for n, t in trials.trials().items()}
+    assert "subscription" in kinds[1] and "subscription" in kinds[2] and "paid" in kinds[3]
+    assert "paid" not in kinds[1] | kinds[2]
+
+
+def test_show_prints_every_exact_command(capsys):
+    assert main(["trial", "show", "all"]) == 0
+    out = capsys.readouterr().out
+    for t in trials.trials().values():
+        for step in t.steps:
+            assert step.args[0] in out
+    assert "--extra-usage-off-confirmed YYYY-MM-DD" in out and "--authorized-by Carter" in out
