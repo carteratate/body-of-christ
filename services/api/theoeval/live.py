@@ -63,7 +63,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
-from theoeval.artifacts import RunDir, latest_attempts
+from theoeval.artifacts import RunDir
 from theoeval.export import export_run
 from theoeval.hashing import passage_subject_hash, set_hash, sha256
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
@@ -264,6 +264,18 @@ def manifest_for(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authori
     )
 
 
+def _cap(value: Decimal | str | float | None) -> Decimal | None:
+    if value is None:
+        return None
+    try:
+        cap = Decimal(str(value))
+    except ArithmeticError:
+        raise PolicyRefused(f"cap {value!r} is not an amount of dollars") from None
+    if not cap.is_finite():
+        raise PolicyRefused(f"cap {value!r} is not an amount of dollars")
+    return cap
+
+
 def _remaining_plan(plan: ExecutionPlan, items: Iterable[PlanItem]) -> ExecutionPlan:
     return dataclasses.replace(plan, items=tuple(items))
 
@@ -277,7 +289,7 @@ def approval(plan: ExecutionPlan, *, cached_keys: frozenset[str] = frozenset(),
     ``can_start`` is exactly the check :func:`run_live` makes before its first call."""
     fc = _forecast(plan, cached_keys, max_card_tokens)
     worst = fc.worst_with_reattempts_usd
-    cap = Decimal(str(cap_usd)) if cap_usd is not None else None
+    cap = _cap(cap_usd)
     reasons: list[str] = []
     if not fc.bounded:
         reasons.append(f"unbounded: no pinned price for {fc.unpriced}")
@@ -389,7 +401,7 @@ def _search_plan(item: PlanItem):
                                {c: dict(s) for c, s in scopes.items()} if scopes else None)
 
 
-def _open_or_create(plan: ExecutionPlan, run_id: str, cap: Decimal, authorized_by: str,
+def _open_or_create(plan: ExecutionPlan, run_id: str, cap: Decimal | None, authorized_by: str,
                     home: Path | None, max_card_tokens: int | None) -> tuple[RunDir, bool]:
     try:
         rd = RunDir.open(run_id, home)
@@ -414,7 +426,7 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
 
     ``access`` and ``providers`` default to production's (``documents_access``,
     ``production_providers``); tests pass fakes."""
-    cap = Decimal(str(cap_usd))
+    cap = _cap(cap_usd)
     SpendPolicy("paid", cap, authorized_by)  # refuses a missing cap or authorizer first
     capture_inputs: Mapping[str, Mapping[str, Any]] | None = getattr(plan, "capture_inputs", None)
     if capture_inputs is None:

@@ -78,6 +78,8 @@ theoeval.fixture_build`), so edit `spec.json` and rebuild rather than editing th
 Its stage tracing runs inside `rag/steps/` behind `trace.current()`, which is None in
 production: a hook may record but never change what a step decides, and
 `tests/test_theoeval_tracing.py` holds traced and untraced runs to master's golden runs.
+`runner.run`'s `retrieved` / `on_retrieved` (capture and replay of one search's retrieval)
+are for `theoeval/live.py` only; live search passes neither.
 
 ## Focused search details
 

@@ -318,6 +318,48 @@ Unknown keys are shown by name; a missing `reversal_rate` is computed from its c
 Without `judge_queue.json` the retry cap is unknown, and "out of tries" is an estimate at
 the queue's default, labelled as one. Pool coverage counts only the run's completed tries.
 
+## The paid live run (step 4b, code path only)
+
+`theoeval/live.py` builds the path #695's experiments will take. **Nothing has run it**,
+and nothing may run it without a cap Carter approves. `approval(plan, cap_usd=)` is the
+sheet for that approval: the dry run, eval2a's forecast, the worst case with re-attempts,
+the manifest the run would record, and `can_start` with its refusals.
+`run_live(plan, cap_usd=, authorized_by=, run_id=)` runs the plan through the real runner,
+tracing on, against production's providers. eval2a's CLI calls both
+(`plan ... --approval`, `run ... --paid`).
+
+- **Spend.** Every paid call goes through one of four seams: `embed.run`, `hyde_s25.run`,
+  `rerank_cohere._rerank_one_collection` and `listwise.rerank_pool`.
+  - Each call is checked and reserved at its worst case first: the forecast's
+    `worst_usd / requests_max` for that stage, with every retry billed.
+  - It is then settled at the cost the tracker recorded. A call that failed, degraded or
+    used an unpriced model settles at its full reservation.
+  - Each attempt is appended `running`, holding its item's whole worst case, before its
+    first call, and appended again when it is settled.
+- **Refusals.** These happen before any call:
+  - no cap or no authorizer;
+  - an unbounded forecast;
+  - a cap below the remaining worst case plus what is already spent;
+  - a plan with no `capture_inputs`;
+  - a resume under another plan, cap or authorizer, or with an open reservation.
+- **The cap.** Before each item, an item the remaining cap cannot cover is not started,
+  and the run raises `BudgetExhausted`. A call that costs more than its reservation is
+  recorded and also stops the run. Either way the run stays resumable, and a resume counts
+  what was already spent.
+- **Captures.** `runner.run(retrieved=, on_retrieved=)` (evaluation only) captures one
+  search's retrieval and replays it, so the rest of the run is production's path either
+  way. The first arm that needs a capture buys it and stores it in `StageCache` under the
+  plan's `capture_key`. Every later arm sharing the retrieval shape, and every resume,
+  replays it and buys nothing. A capture that recorded a degradation is not cached.
+- **Records.** A run records:
+  - attempts with `spend_usd`;
+  - paid `ProviderSpan`s with their dollars;
+  - traced `StageEvent`s, including a replayed capture's retrieval stages;
+  - `Passage` facts from the candidates, with access read from `documents.reader_access`
+    (a document it cannot read counts as excerpt-only).
+
+  Judging is a separate step.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored
