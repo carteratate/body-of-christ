@@ -133,24 +133,28 @@ def _max_hyde_output() -> int:
                *(k.max_tokens for k in hyde_s25._PAPAL_KINDS.values()))
 
 
+def _arm_config(arm: ArmConfig):
+    """The pipeline an arm runs: the registry entry it pins, else the Fastlane arm of its
+    code (registry.fastlane_arm, #690)."""
+    from app.rag.pipelines.registry import PIPELINES, fastlane_arm
+
+    return PIPELINES[arm.pipeline] if arm.pipeline is not None else fastlane_arm(arm.code)
+
+
 def _arm_models(arm: ArmConfig, defaults: Mapping[str, Any]) -> dict[str, Any]:
     """The HyDE and genre-selector models an arm calls: its pipeline's pins, else settings."""
     models = dict(defaults)
-    if arm.pipeline is not None:
-        from app.rag.pipelines.registry import PIPELINES
-
-        retrieval = PIPELINES[arm.pipeline].retrieval
-        if retrieval.hyde_luna_model:
-            models["hyde"] = retrieval.hyde_luna_model
-        if retrieval.hyde_genre_luna_model:
-            models["hyde_genre_selector"] = retrieval.hyde_genre_luna_model
+    retrieval = _arm_config(arm).retrieval
+    if retrieval.hyde_luna_model:
+        models["hyde"] = retrieval.hyde_luna_model
+    if retrieval.hyde_genre_luna_model:
+        models["hyde_genre_selector"] = retrieval.hyde_genre_luna_model
     return models
 
 
 def _listwise_pool(arm: ArmConfig, n_collections: int, quota: int, focused: bool) -> int:
     """The most candidates the listwise call can receive (rerank._llm_pool_from)."""
     from app.config import settings
-    from app.rag.pipelines.registry import PIPELINES
     from app.rag.search_plan import FOCUSED_TERMINAL_CANDIDATE_BUDGET
 
     if focused:
@@ -164,24 +168,16 @@ def _listwise_pool(arm: ArmConfig, n_collections: int, quota: int, focused: bool
         return min(keep * n_collections,
                    max(settings.llm_pool_global_cap, settings.llm_pool_floor_per_col * n_collections))
 
-    if arm.pipeline is not None:
-        return standard(PIPELINES[arm.pipeline].rerank)
-    # An arm without a pipeline has no rerank shape until #690 defines it: take the
-    # largest any registry pipeline would send.
-    return max(standard(c.rerank) for c in PIPELINES.values())
+    return standard(_arm_config(arm).rerank)
 
 
-def _listwise_model(pipeline: str | None) -> str:
+def _listwise_model(rerank) -> str:
     from app.config import settings
 
-    if pipeline is not None:
-        from app.rag.pipelines.registry import PIPELINES
-
-        rerank = PIPELINES[pipeline].rerank
-        if rerank.llm_model:
-            return rerank.llm_model
-        if rerank.llm_provider == "haiku":
-            return settings.rerank_model
+    if rerank.llm_model:
+        return rerank.llm_model
+    if rerank.llm_provider == "haiku":
+        return settings.rerank_model
     return settings.rerank_luna_model
 
 
@@ -271,7 +267,7 @@ def forecast(
             add("cohere", "cohere-rerank", n, n * EXPECTED["cohere_units"] * per_unit,
                 n * worst_units * cohere_tries * per_unit)
         if arm.listwise_rerank:
-            model = _listwise_model(arm.pipeline)
+            model = _listwise_model(_arm_config(arm).rerank)
             pool = _listwise_pool(arm, len(cols), item.search.quota, item.search.focused)
             e = tokens(model, EXPECTED["listwise_input"], EXPECTED["listwise_output"])
             w = tokens(model, (PROMPT_BOUND + QUESTION_BOUND + pool * max_card_tokens) * LLM_TRIES,

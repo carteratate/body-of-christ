@@ -109,6 +109,8 @@ def test_every_offline_command_runs_without_the_network(no_network):
 def test_live_work_is_refused_not_attempted(no_network):
     code, out = run("run", "--suite", "smoke-10")
     assert code == 2 and "approved" in out
+    if not (THEOEVAL / "fastlane.py").exists():
+        assert run("run", "--fixture", "prayer", "--fastlane")[0] == 2
     code, out = run("judge", "--run", "x", "--resume")
     assert code == 2 and "nothing was judged" in out
     if not (THEOEVAL / "suites/new_cases.jsonl").exists():  # until the drafted cases (#700) merge
@@ -236,3 +238,10 @@ def test_retries_are_each_clients_own():
     _, f = _forecast()
     attempts = f.to_json()["assumptions"]["http_attempts_per_request"]
     assert attempts == {"embed": 4, "llm": 3, "cohere": 15}
+
+
+def test_a_code_arm_is_priced_as_its_fastlane_arm():
+    from theoeval.forecast import _listwise_pool
+
+    seated = ArmConfig(arm_id="a001", label="001", hyde=False, dedicated_rerank=False, listwise_rerank=True)
+    assert _listwise_pool(seated, 9, 3, focused=False) == 90  # registry.FASTLANE_LLM_SEATS

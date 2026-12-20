@@ -119,6 +119,15 @@ def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
 
 
 def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
+    if args.fastlane:
+        try:
+            from theoeval.fastlane import run_fastlane  # eval2b's acceptance run (#693)
+        except ImportError:
+            print("the Fastlane acceptance run (#693, eval2b) is not merged yet", file=sys.stderr)
+            return NOT_YET
+        rd = run_fastlane(args.fixture or "prayer", home=home(args), run_id=args.run_id)
+        print(f"run {rd.path.name}: the eight Fastlane arms and the production control, offline")
+        return 0
     if args.fixture:
         from theoeval.sample import run_sample
 
@@ -299,6 +308,8 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
 
     r = sub.add_parser("run", help="run a fixture offline (a live run is refused until #690 and a budget)")
     r.add_argument("--fixture", help="a committed fixture, e.g. prayer (the same as `sample`)")
+    r.add_argument("--fastlane", action="store_true",
+                   help="the eight Fastlane arms and production's control through the real runner on fakes")
     r.add_argument("--run-id")
     r.add_argument("--suite", default="smoke-10")
     r.add_argument("--scenario", default="fresh-visitor")

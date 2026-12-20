@@ -57,6 +57,7 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
 | `validate` | Checks every case, suite, scenario and committed fixture, and that the recorded fresh-visitor search still matches the API | none |
 | `plan --suite S --scenario X` | The dry-run plan and budget forecast. Pick arms by code (`--arms 111 110`) or registry pipeline (`--pipelines NAME`). `--repetitions`, `--seed`, `--use-cache`, `--items`, `--json` | none |
 | `run --fixture prayer` | An offline fixture run, scored and exported (the same as `sample`) | none |
+| `run --fixture prayer --fastlane` | The eight Fastlane arms and production's control through the real runner on fakes (eval2b's acceptance run; refused until it merges) | none |
 | `run --suite S` | Refused: a live run needs the traced runner (#690) and an approved budget | none |
 | `compare --runs RUN [RUN2] --baseline ARM --candidate ARM` | Paired per-case score differences. Cases judged against different pools are listed, not compared | none |
 | `losses --run RUN [--stage S]` | Each passage a stage cut, at its first cut, with its grades | none |
