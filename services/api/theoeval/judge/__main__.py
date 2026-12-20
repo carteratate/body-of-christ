@@ -71,6 +71,10 @@ def _forecast(run: RunDir, pilot: str | None, tokens_per_window: int | None) -> 
     f = forecast(open_jobs, conditions, pilot=pilot_usage(RunDir.open(pilot)) if pilot else None,
                  tokens_per_window=tokens_per_window)
     text = render_forecast(f).replace("# Calibration forecast", f"# Judging forecast: {run.path.name} (open jobs)", 1)
+    tried = sum(1 for j in open_jobs if book.tries(j.job_id))
+    if tried:
+        text += (f"\n\n{tried} of these jobs were tried before and have fewer tries left, so the retry "
+                 "ceiling above is an upper bound.")
     atomic_write_text(run.path / "forecast.md", text + "\n")
     return text
 

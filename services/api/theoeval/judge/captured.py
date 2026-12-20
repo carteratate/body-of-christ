@@ -31,10 +31,11 @@ from theoeval.hashing import passage_subject_hash
 from theoeval.calibration.sources import TEXTS, JsonlTextStore, Source, write_texts
 from theoeval.judge.jobs import JudgeJob, plan_passage_jobs, plan_preference_job, plan_set_job
 from theoeval.judge.pools import Pool, PoolStore, build_pool, candidates_from_run, extend_pool
-from theoeval.judge.queue import add_jobs
+from theoeval.judge.jobs import TERMINAL
+from theoeval.judge.queue import JobBook, Limits, add_jobs
 from theoeval.judge.rubrics import RUBRICS
 from theoeval.judge.splitting import Budget
-from theoeval.records import Case, Passage
+from theoeval.records import Case, Manifest, Passage
 
 Scope = Literal["displayed", "all"]
 PLAN = "judging_plan.json"  # job_id -> group, for the forecast
@@ -75,6 +76,28 @@ def pool_version_for(run: RunDir, store: PoolStore, name: str, cands, at: dateti
     return pool
 
 
+def _judged_elsewhere(run: RunDir, pool_name: str) -> set[tuple[str, str]]:
+    """(case, raw subject) of every raw passage job of this pool in other runs under the home
+    that is judged or can still be judged: not unjudgeable, not out of tries."""
+    out: set[tuple[str, str]] = set()
+    cap = Limits().max_tries
+    for path in sorted(p for p in run.path.parent.iterdir() if p.is_dir() and p != run.path):
+        if not (path / "judge_jobs.jsonl").exists():
+            continue
+        try:
+            book = JobBook.load(RunDir(path))
+        except (ArtifactError, OSError, ValueError):
+            continue
+        for jid, j in book.jobs.items():
+            if j.task != "passage" or j.context_variant != "raw" or j.pool_name != pool_name:
+                continue
+            state = book.state(jid)
+            if state == "unjudgeable" or (state not in TERMINAL and book.tries(jid) >= cap):
+                continue
+            out |= {(j.case_id, it.subject_hash) for it in j.items}
+    return out
+
+
 def prepare_captured_run(
     source_run: str, *, run_id: str, home: Path | None, model: str, effort: str | None,
     suite_cases: dict[str, Case] | None = None,
@@ -96,10 +119,13 @@ def prepare_captured_run(
         if run.manifest().parent_run_id != source_run:
             raise ArtifactError(f"run {run_id} judges {run.manifest().parent_run_id}, not {source_run}")
     else:
-        manifest = src.manifest.model_copy(update={
+        # A live source is ``paid``, with its cap; the judging run spends no dollars. Validated
+        # before it is written, so a bad manifest never reaches disk.
+        manifest = Manifest.model_validate(src.manifest.model_copy(update={
             "run_id": run_id, "parent_run_id": source_run, "created_at": at, "mode": "subscription",
+            "cap_usd": None, "authorized_by": None,
             "judge_version": "|".join(r.version for r in RUBRICS.values()),
-        })
+        }).model_dump())
         run = RunDir.create(manifest, home)
 
     cases = {**(suite_cases or {}), **{c.case_id: c for c in RunDir.open(source_run, home).iter(Case)}}
@@ -123,6 +149,17 @@ def prepare_captured_run(
         mine.setdefault(c.case_id, set()).add(h)
         if c.provenance.displayed:
             shown_subjects.setdefault(c.case_id, set()).add(h)
+    # Each unique input is judged once per draw: a subject another judging run of this pool has
+    # graded or still has planned is left to it (its draws count here too, through the pool).
+    elsewhere = _judged_elsewhere(run, name)
+    taken = 0
+    for case_id, subjects in mine.items():
+        drop = {h for h in subjects if (case_id, h) in elsewhere}
+        taken += len(drop)
+        subjects -= drop
+        shown_subjects.get(case_id, set()).difference_update(drop)
+    if taken:
+        skipped.append(f"{taken} passages already judged or planned by another judging run of {name}")
     # The judging run holds what it shows: each planned entry's representative passage (its id
     # may be another run's chunk with the same subject) and its text, so it judges alone.
     have = {p.passage_id for p in run.iter(Passage)}

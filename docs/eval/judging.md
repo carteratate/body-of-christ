@@ -204,7 +204,8 @@ home, `score` cannot choose one alone.
 - `prepare` makes the pool from every passage any arm, stage or repetition of the source
   saw. It is version 1 of `RUN-pool`, or a new version of the pool `--pool` names, adding
   this run's discoveries. It plans only what this run saw: a shared pool's other entries are
-  left to the runs that saw them. It copies the cases, passages and texts the judge needs
+  left to the runs that saw them. A passage another judging run of the pool has graded or
+  still has planned is not planned again; its grades count here through the pool. It copies the cases, passages and texts the judge needs
   into the judging run. It plans jobs in this order:
   1. every displayed card;
   2. one set job per displayed set of a completed, quality-eligible attempt (the sets

@@ -4,6 +4,7 @@ trip and the subscription session's refusals. Offline: a fake judge and a fake C
 from __future__ import annotations
 
 import json
+from decimal import Decimal
 
 import pytest
 
@@ -192,3 +193,28 @@ def test_every_source_passage_is_held_for_the_set_jobs(source, cases):
     held = {p.passage_id for p in prep.run.iter(Passage)}
     named = {it.passage_id for j in JobBook.load(prep.run).jobs.values() for it in (*j.items, *j.items_b)}
     assert named <= held and {p.passage_id for p in source.passages.values()} <= held
+
+
+# --- Fresh review (loop 2) regressions -----------------------------------------------------------
+
+
+def test_a_paid_live_source_makes_a_subscription_judging_run(cases):
+    src = make_source("cap-paid", list(cases), n_passages=6)
+    run = RunDir.open("cap-paid")
+    paid = src.manifest.model_copy(update={"mode": "paid", "cap_usd": Decimal("1"), "authorized_by": "Carter"})
+    (run.path / "manifest.json").write_text(paid.model_dump_json(indent=2) + "\n")
+    assert RunDir.open("cap-paid").manifest().mode == "paid"
+    prep = prepare_captured_run("cap-paid", run_id="cap-paid-judge", home=None, model=MODEL, effort="high",
+                                suite_cases=cases)
+    m = prep.run.manifest()
+    assert m.mode == "subscription" and m.cap_usd is None and m.authorized_by is None and prep.added > 0
+
+
+def test_a_subject_another_judging_run_holds_is_not_planned_again(source, cases):
+    first = _prepare(cases, pool_name="shared")
+    second = _prepare(cases, run_id="cap-judge-2", pool_name="shared")
+    assert first.added > 0
+    assert not [j for j in second.jobs if j.task == "passage"]
+    assert any("already judged or planned by another judging run" in s for s in second.skipped)
+    # Sets are per run: the second run still judges its own displayed sets.
+    assert any(j.task == "set" for j in second.jobs)
