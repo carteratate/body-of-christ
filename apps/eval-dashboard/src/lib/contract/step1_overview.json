@@ -161,9 +161,9 @@
   ],
   "mode": "offline",
   "notes": [
-   "Fixture run: retrieval lists, scores and",
-   "Synthetic judgments: no model produced t",
-   "Every provider call was a fake; no money"
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
   ],
   "replay": false,
   "sources": [

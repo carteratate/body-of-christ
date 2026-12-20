@@ -17,10 +17,9 @@ and every answer says ``"exploratory": true``.
 
 from __future__ import annotations
 
-import math
-
 import json
 import logging
+import math
 import os
 import re
 from collections import defaultdict
@@ -33,13 +32,21 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
-from theoeval.hashing import sha256
 from theoeval.artifacts import default_home
 from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
+from theoeval.hashing import sha256
+from theoeval.plain import add_plain, arm_meaning
 from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, StageEvent
 from theoeval.scoring import ORIGINAL, PROFILES, Profile
-from theoeval.scoring_run import case_pools, displayed, passage_grades, score_attempts, score_run, set_grades
+from theoeval.scoring_run import (
+    case_pools,
+    displayed,
+    passage_grades,
+    score_attempts,
+    score_run,
+    set_grades,
+)
 
 logger = logging.getLogger(__name__)
 _RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
@@ -66,6 +73,12 @@ DEFINITIONS: dict[str, dict[str, str]] = {
              "scope": "As Q.", "range": "0-75 at the default weights"},
     "latency": {"name": "End-to-end time", "formula": "Attempt finished_at − started_at.",
                 "scope": "Fixture runs carry the spec's hand-written timings, not measurements.", "range": "ms"},
+    "first_backend_result": {"name": "Time to first retrieval result", "formula": "Median, over latency-eligible "
+                             "attempts with retrieval spans, of the first retrieval span's end after the first span.",
+                             "scope": "Live runs record paid calls only, so it is unknown there.", "range": "ms"},
+    "first_strong_displayed": {"name": "Time to first strong card", "formula": "Median attempt time over attempts "
+                               "that displayed a grade 3+ card; ranking's end, when every card is sent together.",
+                               "scope": "A lower bound: no card lookups, no browser drawing.", "range": "ms"},
     "latency_p95": {"name": "95th-percentile time", "formula": "Nearest-rank 95th percentile of end-to-end times.",
                     "scope": "Latency-eligible attempts of the arm.", "range": "ms"},
     "critical_path": {"name": "Critical path", "formula": "Last span end − first span start, following the chain of "
@@ -93,7 +106,7 @@ DEFINITIONS: dict[str, dict[str, str]] = {
     "first_strong_rank": {"name": "First strong rank", "formula": "Position of the first card graded 3+.",
                           "scope": "Attempts that showed one.", "range": "1-"},
     "reciprocal_rank": {"name": "Reciprocal rank", "formula": "1 ÷ first strong rank; 0 when none.",
-                        "scope": "Per attempt, then averaged.", "range": "0-1"},
+                        "scope": "Per attempt, then averaged.", "range": "0-1 (1 = the first card; not a share)"},
     "known_recall": {"name": "Known recall", "formula": "Strong passages shown ÷ strong passages in the judged pool.",
                      "scope": "Recall against known judged evidence only.", "range": "0-1"},
     "paired_diff": {"name": "Paired difference", "formula": "Mean of Q(arm) − Q(baseline) over paired questions, with "
@@ -154,6 +167,7 @@ DEFINITIONS.update({
 for _k in (1, 3, 5, 10):
     DEFINITIONS[f"hit@{_k}"] = {"name": f"Hit@{_k}", "formula": f"Share of attempts with a card graded 3+ in the first {_k}.",
                                 "scope": "Paired open questions.", "range": "0-1"}
+add_plain(DEFINITIONS)  # every definition also says, in plain words, what it tells you
 
 
 class NotFound(LookupError):
@@ -309,7 +323,7 @@ class RunReader:
             lacking = [a for a in arms if a not in has_q[case_id]]
             if lacking and len(lacking) < len(arms):
                 out.append({"attempt_id": None, "arm_id": None, "case_id": case_id,
-                            "reason": f"left out of every arm's average: no score for {', '.join(lacking)}"})
+                            "reason": f"left out for every setup, because these have no score for it: {', '.join(lacking)}"})
         return out
 
     @cached_property
@@ -328,13 +342,14 @@ class RunReader:
         sources, backends, billing = (sorted(r[k] or []) for k in ("sources", "backends", "billing"))
         notes = []
         if "fixture" in sources:
-            notes.append("Fixture run: retrieval lists, scores and timings are hand-written, not measured.")
+            notes.append("Practice data: the passages found, their scores and the timings were written by hand to "
+                         "test with, not measured from a real search.")
         if "replay" in sources:
-            notes.append("Replay: timings do not show live speed.")
+            notes.append("Replayed: the searches repeat a recorded run, so the times do not show real speed.")
         if "synthetic" in backends:
-            notes.append("Synthetic judgments: no model produced these grades.")
+            notes.append("Made-up grades: no judge read these passages; the grades were generated to test with.")
         if billing == ["fake"]:
-            notes.append("Every provider call was a fake; no money was spent.")
+            notes.append("No real calls: every call to an AI or search service was simulated, and no money was spent.")
         return {"fixture": "fixture" in sources, "replay": "replay" in sources,
                 "synthetic_judgments": "synthetic" in backends, "sources": sources, "judge_backends": backends,
                 "billing": billing, "mode": self.manifest.mode, "notes": notes}
@@ -508,6 +523,7 @@ class RunReader:
             s = sets.get(a.displayed_set_hash or "")
             out_arms.append({
                 "arm_id": a.arm_id, "label": arms_by_id[a.arm_id].label, "code": arms_by_id[a.arm_id].code,
+                "meaning": arm_meaning(arms_by_id[a.arm_id]),
                 "attempt_id": a.attempt_id, "repetition": a.repetition, "completion": a.completion, "source": a.source,
                 "excluded": "; ".join(excluded[a.attempt_id]) or None,
                 "displayed": [{"rank": i, **self._card(passages[p], case_id),

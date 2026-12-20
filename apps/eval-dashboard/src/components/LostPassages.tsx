@@ -3,6 +3,7 @@
 import { CardText } from "./CardText";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Grade } from "./Grade";
+import { DECISION, reasonText, stageName } from "@/lib/plain";
 import type { CaseArm, PassageTrace } from "@/lib/types";
 
 // The passages an attempt saw but did not show. Click one (or focus it and press Enter;
@@ -75,14 +76,13 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
             >
               <Grade g={l.grade} />
               <span>
-                <span className="ref">{l.reference ?? l.document_title}</span>
-                <span className="meta">
-                  {" "}
-                  · {l.author ?? "—"} · {l.collection}
-                </span>
+                {(l.reference ?? l.document_title) ? (
+                  <span className="ref">{l.reference ?? l.document_title}</span>
+                ) : null}
+                <span className="meta"> {[l.author, l.collection].filter(Boolean).join(" · ")}</span>
                 <div className="cutby">
-                  cut at <b>{l.cut.stage}</b>
-                  {l.cut.decision === "not_selected" ? " (not selected by the model; no reason recorded)" : ""}
+                  dropped at <b>{stageName(l.cut.stage)}</b>
+                  {l.cut.decision === "not_selected" ? " (the AI did not choose it; it gives no reason)" : ""}
                 </div>
               </span>
             </button>
@@ -90,7 +90,7 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
         ))}
       </ul>
       {open && selected && (
-        <aside className="drawer" role="dialog" aria-label="Why this passage was lost" data-testid="loss-drawer">
+        <aside className="drawer" role="dialog" aria-label="Why this passage was dropped" data-testid="loss-drawer">
           <button type="button" className="close" onClick={close} autoFocus>
             Close <span className="kbd">Esc</span>
           </button>
@@ -98,27 +98,32 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
             <Grade g={selected.grade} /> {selected.reference ?? selected.document_title}
           </h3>
           <p className="meta">
-            {selected.author ?? "—"} · {selected.document_title} · {selected.collection} · arm {arm.arm_id}
+            {[selected.author, selected.document_title, selected.collection, `setup ${arm.arm_id}`]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
           <div className="panel removed" data-testid="loss-stage">
             <div>
-              Removed at stage <strong>{selected.cut.stage}</strong> (step {selected.cut.stage_seq}),{" "}
-              <strong>{selected.cut.decision.replace("_", " ")}</strong>.
+              Dropped at <strong>{stageName(selected.cut.stage)}</strong> (step {selected.cut.stage_seq}):{" "}
+              <strong>{DECISION[selected.cut.decision] ?? selected.cut.decision}</strong>.
             </div>
             <div>
-              Reason:{" "}
-              {selected.cut.reason ?? (
-                <em>none recorded{selected.cut.decision === "not_selected" ? ": an opaque model omission" : ""}</em>
+              Why:{" "}
+              {reasonText(selected.cut.reason) ?? (
+                <em>
+                  no reason recorded
+                  {selected.cut.decision === "not_selected" ? ": the AI left it out without saying why" : ""}
+                </em>
               )}
             </div>
             <div className="small muted">
-              input rank {selected.cut.input_rank ?? "—"} · cutoff {selected.cut.cutoff ?? "—"} · collection{" "}
-              {selected.cut.collection ?? "—"}
-              {selected.cut.raw_score !== null ? ` · score ${selected.cut.raw_score}` : ""}
-              {selected.cut.merged_into ? ` · merged into ${selected.cut.merged_into}` : ""}
+              place in the list it came in {selected.cut.input_rank ?? "—"} · places kept {selected.cut.cutoff ?? "—"} ·
+              collection {selected.cut.collection ?? "—"}
+              {selected.cut.raw_score !== null ? ` · step's score ${selected.cut.raw_score}` : ""}
+              {selected.cut.merged_into ? ` · folded into ${selected.cut.merged_into}` : ""}
             </div>
           </div>
-          <h3>Path through the stages</h3>
+          <h3>What each step did with it</h3>
           {error && <p className="error">{error}</p>}
           {!trace && !error && <p className="muted">Loading…</p>}
           {trace && (
@@ -126,12 +131,12 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Stage</th>
+                  <th>Step</th>
                   <th>Decision</th>
-                  <th className="n">In</th>
-                  <th className="n">Out</th>
+                  <th className="n">Place in</th>
+                  <th className="n">Place out</th>
                   <th className="n">Score</th>
-                  <th>Reason</th>
+                  <th>Why</th>
                 </tr>
               </thead>
               <tbody>
@@ -139,14 +144,14 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
                   <tr key={i} className={["dropped", "merged", "not_selected"].includes(e.decision) ? "removed" : ""}>
                     <td>{e.stage_seq}</td>
                     <td>
-                      {e.stage}
+                      {stageName(e.stage)}
                       {e.path_label ? <span className="muted small"> {e.path_label}</span> : null}
                     </td>
-                    <td>{e.decision.replace("_", " ")}</td>
+                    <td>{DECISION[e.decision] ?? e.decision}</td>
                     <td className="n">{e.input_rank ?? "—"}</td>
                     <td className="n">{e.output_rank ?? "—"}</td>
                     <td className="n">{e.raw_score ?? "—"}</td>
-                    <td className="small">{e.reason ?? ""}</td>
+                    <td className="small">{reasonText(e.reason) ?? ""}</td>
                   </tr>
                 ))}
               </tbody>

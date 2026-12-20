@@ -126,6 +126,6 @@ def test_dedup_and_source_cap_are_labelled_approximate():
     [t] = transitions("a", events, {"x": 3, "y": 4})
     assert any("near-duplicates" in n for n in t.approximations)
     [t] = transitions("a", [e.model_copy(update={"stage": "source_cap"}) for e in events], {"x": 3, "y": 4})
-    assert any("per-source" in n for n in t.approximations)
+    assert any("limit per source" in n for n in t.approximations)
     [t] = transitions("a", [e.model_copy(update={"stage": "quota_cap"}) for e in events], {"x": 3, "y": 4})
     assert t.approximations == ()
