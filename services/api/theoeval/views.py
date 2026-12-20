@@ -430,14 +430,25 @@ class Views:
             missing_known += len(d.missing_known_strong)
         stages = []
         for stage, ts in sorted(per_stage.items(), key=lambda kv: mean(seq[kv[0]])):
-            m = macro_average(ts)
-            stages.append({"stage": stage, "attempts": len(ts), "retrieval": ts[0].retrieval,
-                           "figures": {k: fig(v["mean"], f"transition.{k}", numerator=None, denominator=v["n"],
-                                              scope=f"macro-average over {v['n']} of {v['of']} questions where defined",
-                                              version=TRANSITIONS_VERSION, contributing=[t.attempt_id for t in ts],
-                                              exclusions=["approximate: unjudged passages in the input"]
-                                              if any(t.approximate for t in ts) else [])
-                                       for k, v in m.items()},
+            notes = list(dict.fromkeys(n for t in ts for n in t.approximations))
+            contributing = list(dict.fromkeys(t.attempt_id for t in ts))
+
+            def figures(group: list) -> dict[str, Any]:
+                return {k: fig(v["mean"], f"transition.{k}", numerator=None, denominator=v["n"],
+                               scope=f"each question's own instances averaged, then the macro-average over "
+                                     f"{v['n']} of {v['of']} questions where defined",
+                               version=TRANSITIONS_VERSION, exclusions=notes,
+                               contributing=list(dict.fromkeys(t.attempt_id for t in group)))
+                        for k, v in macro_average(group).items()}
+
+            by_col: dict[str, list] = defaultdict(list)
+            for t in ts:
+                if t.collection is not None:
+                    by_col[t.collection].append(t)
+            stages.append({"stage": stage, "attempts": len(contributing), "instances": len(ts),
+                           "retrieval": ts[0].retrieval, "figures": figures(ts),
+                           "per_collection": {c: figures(g) for c, g in sorted(by_col.items())}
+                           if len(by_col) > 1 else {},
                            "out_grades": _sum_hist(t.out_grades for t in ts),
                            "in_grades": None if ts[0].retrieval else _sum_hist(t.in_grades for t in ts if t.in_grades)})
         lost.sort(key=lambda x: (-x["lost_grade"], x["case_id"], x["stage"]))

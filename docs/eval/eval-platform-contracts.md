@@ -282,7 +282,7 @@ Modules in `services/api/theoeval/`; each figure carries its version.
   efficiency: gain kept ÷ the best gain reachable from the same input under the same
   per-collection limits (gain 2^g − 1); also the keep-incoming-top-k bypass, the
   unconstrained best and the cap cost. Each lost strong passage is paired with what was
-  kept in its place. Figures are macro-averaged over questions where defined.
+  kept in its place. Each figure is averaged over a question's own instances of the stage (one per collection for a per-collection stage), then macro-averaged over questions where defined; per-collection stages also get per-collection figures. `dedup` and `source_cap` are labelled approximate: their best reachable gain ignores near-duplicate pairs and the per-source allowance (`transitions-v2`).
 - **`bootstrap.py`**: a seeded paired bootstrap that resamples whole question families.
   Verdict "candidate better" / "baseline better" only when the interval clears the tie
   margin (0.5 points); otherwise "inconclusive" or "tie".
