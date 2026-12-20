@@ -334,6 +334,115 @@
    },
    "not_comparable": null,
    "pool_judged": 1.0
+  },
+  {
+   "Q": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "synthetic:passage:syn-00-11",
+     "synthetic:passage:syn-00-16"
+    ],
+    "denominator": 2,
+    "exclusions": [
+     "exact_lookup case: not scored by Q (it h",
+     "attempt failed",
+     "gap case: not scored by Q (it has its ow"
+    ],
+    "key": "Q",
+    "n_contributing": 11,
+    "numerator": 129.4178821414565,
+    "scope": "Σ per-question Q ÷ 2 paired open questio",
+    "unit": null,
+    "value": 64.70894107072824,
+    "version": "scoring-v1/original-v1"
+   },
+   "arm_id": "a001",
+   "blocks": {
+    "contributing": [
+     "synthetic-02"
+    ],
+    "denominator": null,
+    "exclusions": [],
+    "key": "blocks",
+    "n_contributing": 1,
+    "numerator": null,
+    "scope": "promotion blocks across every displayed ",
+    "unit": null,
+    "value": 1,
+    "version": "metrics-v1"
+   },
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0:embed",
+     "contract-syn:synthetic-00:a001:0:listwis",
+     "contract-syn:synthetic-01:a001:0:embed"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cost_per_attempt",
+    "n_contributing": 10,
+    "numerator": 0.0814416,
+    "scope": "estimated standalone cost (usage × pinne",
+    "unit": "usd",
+    "value": 0.0135736,
+    "version": "fixture-2026-12-20"
+   },
+   "dominated_by": [
+    "a100",
+    "a110"
+   ],
+   "filtered_out": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0:first"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 4,
+    "scope": "first attempts that completed",
+    "unit": null,
+    "value": 0.8,
+    "version": "reliability-v1"
+   },
+   "frontier": false,
+   "latency_median": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "latency",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "latency-eligible attempts, finished minu",
+    "unit": "ms",
+    "value": 4129.0,
+    "version": "timing-v1"
+   },
+   "latency_p95": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "latency_p95",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "nearest-rank 95th percentile",
+    "unit": "ms",
+    "value": 32985.0,
+    "version": "timing-v1"
+   },
+   "not_comparable": null,
+   "pool_judged": 1.0
   }
  ],
  "baseline": "a111",
@@ -346,7 +455,7 @@
  "comparable_cases": 2,
  "exploratory": false,
  "filters": {
-  "cost_cap": 0.01,
+  "cost_cap": null,
   "exclude_blocked": false,
   "latency_cap": null
  },
@@ -394,9 +503,9 @@
    "church-fathers"
   ],
   "corpus_publication": "synthetic",
-  "created_at": "2026-12-20T12:12:30.380954-05:00",
-  "exported_at": "2026-12-20T17:12:37.177850+00:00",
-  "git_sha": "5582b6a636973f71dbf39b5e438149343f29f401",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
   "judge_version": "synthetic",
   "metric_version": "scoring-v1",
   "mode": "offline",

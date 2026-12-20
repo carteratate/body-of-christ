@@ -71,6 +71,49 @@
      "speaker": null,
      "text": "We need to pray to God, not in order to ",
      "voice": null
+    },
+    {
+     "access": "full",
+     "author": "Augustine",
+     "collection": "church-fathers",
+     "content_sha256": "20c5a5dd341bfff0e686781e779ca632a63137c3",
+     "date": null,
+     "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+     "document_title": "Letters of Augustine",
+     "genre": "letter",
+     "grade": 4,
+     "judgment_ids": [
+      "synthetic:passage:9ae4de4a-5572-594b-b65"
+     ],
+     "lifecycle": "live",
+     "passage_id": "9ae4de4a-5572-594b-b655-b6e98239ee39",
+     "rank": 5,
+     "reference": "Letters of Augustine, Letter CXXX · To P",
+     "speaker": null,
+     "text": "16. With the same design He added: “Ask,",
+     "voice": null
+    },
+    {
+     "access": "full",
+     "author": "Thomas Aquinas (compiler)",
+     "collection": "theologians",
+     "content_sha256": "65fd155cd77a11a6a10d9a2af8b6140eb9709d8e",
+     "date": "1264",
+     "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+     "document_title": "Catena Aurea: Gospel of Matthew",
+     "genre": "commentary",
+     "grade": 3,
+     "judgment_ids": [
+      "synthetic:passage:e4263613-9514-51bb-a70",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P3"
+     ],
+     "lifecycle": "live",
+     "passage_id": "e4263613-9514-51bb-a70f-e779172cad5f",
+     "rank": 6,
+     "reference": "Catena Aurea: Gospel of Matthew, Chapter",
+     "speaker": "Jerome",
+     "text": "Or this there starts up a heresy of cert",
+     "voice": null
     }
    ],
    "excluded": null,
@@ -383,6 +426,49 @@
      "speaker": null,
      "text": "We need to pray to God, not in order to ",
      "voice": null
+    },
+    {
+     "access": "full",
+     "author": "Augustine",
+     "collection": "church-fathers",
+     "content_sha256": "20c5a5dd341bfff0e686781e779ca632a63137c3",
+     "date": null,
+     "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+     "document_title": "Letters of Augustine",
+     "genre": "letter",
+     "grade": 4,
+     "judgment_ids": [
+      "synthetic:passage:9ae4de4a-5572-594b-b65"
+     ],
+     "lifecycle": "live",
+     "passage_id": "9ae4de4a-5572-594b-b655-b6e98239ee39",
+     "rank": 5,
+     "reference": "Letters of Augustine, Letter CXXX · To P",
+     "speaker": null,
+     "text": "16. With the same design He added: “Ask,",
+     "voice": null
+    },
+    {
+     "access": "full",
+     "author": "Thomas Aquinas (compiler)",
+     "collection": "theologians",
+     "content_sha256": "65fd155cd77a11a6a10d9a2af8b6140eb9709d8e",
+     "date": "1264",
+     "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
+     "document_title": "Catena Aurea: Gospel of Matthew",
+     "genre": "commentary",
+     "grade": 3,
+     "judgment_ids": [
+      "synthetic:passage:e4263613-9514-51bb-a70",
+      "job-2d26fe062fc6eb13b0a3d53c#2:P3"
+     ],
+     "lifecycle": "live",
+     "passage_id": "e4263613-9514-51bb-a70f-e779172cad5f",
+     "rank": 7,
+     "reference": "Catena Aurea: Gospel of Matthew, Chapter",
+     "speaker": "Jerome",
+     "text": "Or this there starts up a heresy of cert",
+     "voice": null
     }
    ],
    "excluded": null,
@@ -684,9 +770,9 @@
    "church-fathers"
   ],
   "corpus_publication": "fixture-2026-12-20",
-  "created_at": "2026-12-20T12:12:37.182608-05:00",
-  "exported_at": "2026-12-20T17:12:37.713640+00:00",
-  "git_sha": "5582b6a636973f71dbf39b5e438149343f29f401",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
   "judge_version": "synthetic",
   "metric_version": "scoring-v1",
   "mode": "offline",

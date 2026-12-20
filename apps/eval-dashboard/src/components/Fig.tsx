@@ -31,12 +31,15 @@ export function Fig({
 }) {
   const [open, setOpen] = useState(false);
   const [toRecords, setToRecords] = useState(false);
+  // Counts double-clicks, so a second one on an open drawer scrolls to the records again.
+  const [jumps, setJumps] = useState(0);
   const opener = useRef<HTMLButtonElement>(null);
   const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
   const records = useRef<HTMLHeadingElement>(null);
   const id = useId();
   const show = (jump: boolean) => {
     setToRecords(jump);
+    if (jump) setJumps((n) => n + 1);
     setOpen(true);
     window.dispatchEvent(new CustomEvent(OPENED, { detail: id }));
   };
@@ -58,7 +61,7 @@ export function Fig({
       records.current.scrollIntoView({ block: "start" });
       records.current.focus();
     }
-  }, [open, toRecords]);
+  }, [open, toRecords, jumps]);
   const d = defs[f.key];
   const close = () => {
     setOpen(false);

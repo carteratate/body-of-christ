@@ -32,14 +32,67 @@ REPO = Path(__file__).resolve().parents[3]
 OUT = REPO / "apps" / "eval-dashboard" / "src" / "lib" / "contract"
 MAX_ITEMS = 3
 MAX_CHARS = 40
+# Values that change on every build (clock, commit): written as fixed text, so --write does
+# not churn the committed samples. Their type (string) is still checked.
+VOLATILE = {"created_at": "2026-01-01T00:00:00+00:00", "exported_at": "2026-01-01T00:00:00+00:00",
+            "git_sha": "0000000", "at": "2026-01-01T00:00:00+00:00", "last_at": "2026-01-01T00:00:00+00:00"}
+
+# Fields that are null, or lists that are empty, in every sample on purpose: the offline runs
+# cannot produce them. Anything else always null or always empty fails the drift test,
+# because tsc cannot check a type it never sees a value of (an empty JSON list types as never[]).
+ALLOW_EMPTY = {
+    # a reader record's optional fields: the fixtures have no speaker, voice, genre or category, no excluded arm and no merge
+    "case.arms[].displayed[].voice",
+    "case.arms[].excluded",
+    "case.arms[].lost[].cut.merged_into",
+    "case.arms[].lost[].cut.raw_score",
+    "case.arms[].lost[].speaker",
+    "case.arms[].lost[].voice",
+    # the passage drawer's optional fields: the offline runs attach, merge and source-cap nothing on these passages
+    "passage.events[].attached_to",
+    "passage.events[].merged_into",
+    "passage.events[].relation",
+    "passage.events[].score_source",
+    "passage.events[].source_cap",
+    "passage.passage.speaker",
+    "passage.passage.voice",
+    # every synthetic arm has a score, a time and a cost
+    "overview.arms_data[].not_comparable",
+    # the synthetic gap questions show nothing misleading or unjudged
+    "quality.arms_data[].gap[].misleading",
+    "quality.arms_data[].gap[].unjudged",
+    # error and empty states of the judging section: the samples are healthy runs
+    "reliability.arms_data[].missing_set_judgments",
+    "reliability.judge.calibration",
+    "reliability.judging.calibration.bad_fields",
+    "reliability.judging.calibration.unknown_keys",
+    "reliability.judging.error",
+    "reliability.judging.pools.errors",
+    "reliability.judging.queue.limits.refused",
+    "reliability.judging.queue.session_error",
+    # the step-1 overview's optional fields, unused by the offline arms
+    "step1_overview.arms[].pipeline",
+    "step1_overview.exclusions",
+}
 
 
-def _trim(v: Any) -> Any:
-    """Small and stable: lists keep their first items, long strings are cut."""
+def _trim(v: Any, key: str | None = None) -> Any:
+    """Small and stable: lists keep a few items (the first, then any adding a key the kept ones
+    lack), long strings are cut, volatile values are fixed."""
+    if key in VOLATILE and isinstance(v, str):
+        return VOLATILE[key]
     if isinstance(v, dict):
-        return {k: _trim(x) for k, x in v.items()}
+        return {k: _trim(x, k) for k, x in v.items()}
     if isinstance(v, list):
-        return [_trim(x) for x in v[:MAX_ITEMS]]
+        kept: list[Any] = []
+        filled: set[str] = set()
+        for x in v:
+            # A key counts as filled once a kept item has a value there that is not null or empty.
+            mine = {k for k, y in x.items() if y not in (None, [], {})} if isinstance(x, dict) else set()
+            if len(kept) < MAX_ITEMS or (mine - filled):
+                kept.append(x)
+                filled |= mine
+        return [_trim(x) for x in kept]
     if isinstance(v, str) and len(v) > MAX_CHARS:
         return v[:MAX_CHARS]
     return v
@@ -64,20 +117,29 @@ def build() -> dict[str, Any]:
 
         syn = "/api/runs/contract-syn"
         attempt = get(f"{syn}/views/latency")["per_arm"]["a111"]["attempts"][0]["attempt_id"]
+        # A synthetic question and a passage some stage dropped with a reason, so the drawer's
+        # fields carry values.
+        syn_case = get(f"{syn}/cases/{get(f'{syn}/overview')['cases'][0]['case_id']}")
+        syn_arm = next(a for a in syn_case["arms"] if a["lost"])
+        syn_lost = next((x for x in syn_arm["lost"] if x["cut"].get("reason")), syn_arm["lost"][0])
         case = get(f"/api/runs/{judging.path.name}/cases/fixture-prayer")
         arm = case["arms"][0]
         lost = arm["lost"][0]["passage_id"] if arm["lost"] else arm["displayed"][0]["passage_id"]
         out = {
             "runs": get("/api/runs"),
             "definitions": get("/api/definitions"),
-            "overview": get(f"{syn}/views/overview", cost_cap=0.01),
+            "overview": get(f"{syn}/views/overview"),
+            "overview_filtered": get(f"{syn}/views/overview", cost_cap=0, latency_cap=0, blocked="exclude"),
             "quality": get(f"{syn}/views/quality"),
             "trace": get(f"{syn}/views/trace", arm="a111"),
             "latency": get(f"{syn}/views/latency", attempt=attempt),
             "cost": get(f"{syn}/views/cost"),
             "reliability": get(f"/api/runs/{judging.path.name}/views/reliability"),
+            "reliability_synthetic": get(f"{syn}/views/reliability"),
             "case": case,
+            "case_synthetic": syn_case,
             "passage": get(f"/api/runs/{judging.path.name}/attempts/{arm['attempt_id']}/passages/{lost}"),
+            "passage_synthetic": get(f"{syn}/attempts/{syn_arm['attempt_id']}/passages/{syn_lost['passage_id']}"),
             "step1_overview": get(f"/api/runs/{judging.path.name}/overview"),
         }
     return {k: _trim(v) for k, v in out.items()}
@@ -112,11 +174,52 @@ def differences(a: Any, b: Any, path: str = "$") -> list[str]:
     if isinstance(a, list) and isinstance(b, list):
         ia = [json.loads(x) for x in a[1]]
         ib = [json.loads(x) for x in b[1]]
-        if not ia or not ib:
+        if not ia and not ib:
             return []
-        # Compare the first item shape of each: lists hold one kind of record here.
-        return differences(ia[0], ib[0], f"{path}[]")
+        if not ia or not ib:
+            return [f"{path}[]: empty in the {'committed sample' if not ia else 'API'}, not in the other"]
+        # Every item counts: the items' shapes merged (keys of any item; a key's types merged).
+        return differences(_merge(ia), _merge(ib), f"{path}[]")
     return [] if a == b else [f"{path}: {a} in the committed sample, {b} from the API"]
+
+
+def _merge(shapes: list[Any]) -> Any:
+    """One shape for a list's items: dicts merge key by key; a scalar type list keeps the
+    non-null one when there is one."""
+    dicts = [x for x in shapes if isinstance(x, dict)]
+    if dicts and len(dicts) == len(shapes):
+        keys = sorted(set().union(*dicts))
+        return {k: _merge([d[k] for d in dicts if k in d]) for k in keys}
+    lists = [x for x in shapes if isinstance(x, list)]
+    if lists and len(lists) == len(shapes):
+        return ["list", sorted({y for x in lists for y in x[1]})]
+    typed = sorted({json.dumps(x, sort_keys=True) for x in shapes if x != "null"})
+    return json.loads(typed[0]) if len(typed) == 1 else ("null" if not typed else ["mixed", typed])
+
+
+FIGURE_KEYS = {"value", "key", "scope", "version", "contributing"}
+
+
+def gaps(samples: dict[str, Any]) -> list[str]:
+    """Fields tsc never sees a value of: null in every occurrence, or a list or object empty
+    in every occurrence, across all samples. A figure's fields are pooled under "Figure", since
+    the dashboard has one Figure type for them all."""
+    seen: dict[str, set[str]] = {}
+
+    def walk(x: Any, p: str) -> None:
+        kind = "null" if x is None else "empty" if x == [] or x == {} else "value"
+        seen.setdefault(p, set()).add(kind)
+        if isinstance(x, dict):
+            base = "Figure" if FIGURE_KEYS <= set(x) else p
+            for k, y in x.items():
+                walk(y, f"{base}.{k}")
+        elif isinstance(x, list):
+            for y in x:
+                walk(y, f"{p}[]")
+
+    for name, v in samples.items():
+        walk(v, name.removesuffix("_synthetic").removesuffix("_filtered"))  # one type, several samples
+    return sorted(p for p, kinds in seen.items() if "value" not in kinds and p not in ALLOW_EMPTY)
 
 
 def write(samples: dict[str, Any], out: Path = OUT) -> None:

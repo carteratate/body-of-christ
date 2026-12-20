@@ -290,7 +290,7 @@
         "value": 0.8333333333333334,
         "version": "judgeview-v1"
        },
-       "created_at": "2026-12-20T09:00:00+00:00",
+       "created_at": "2026-01-01T00:00:00+00:00",
        "digest": "30d63cd1cc27",
        "entries": 12,
        "parent_version": null,
@@ -305,7 +305,7 @@
        "added_contexts": 0,
        "cases": 1,
        "contexts": 0,
-       "created_at": "2026-12-20T11:00:00+00:00",
+       "created_at": "2026-01-01T00:00:00+00:00",
        "digest": "89ed506c01df",
        "entries": 13,
        "parent_version": 1,
@@ -321,7 +321,7 @@
    ]
   },
   "preflight": {
-   "at": "2026-12-20T09:00:00+00:00",
+   "at": "2026-01-01T00:00:00+00:00",
    "checks": [
     {
      "detail": "synthetic: no check was run",
@@ -424,7 +424,7 @@
      "group": "done",
      "items": 10,
      "job_id": "job-2d26fe062fc6eb13b0a3d53c",
-     "last_at": "2026-12-20T09:02:40+00:00",
+     "last_at": "2026-01-01T00:00:00+00:00",
      "pool": "synthetic-prayer-pool/v1",
      "repetition": 0,
      "state": "valid",
@@ -454,10 +454,25 @@
      "group": "done",
      "items": 6,
      "job_id": "job-161b23162702add0165b0864",
-     "last_at": "2026-12-20T09:04:00+00:00",
+     "last_at": "2026-01-01T00:00:00+00:00",
      "pool": null,
      "repetition": 0,
      "state": "valid",
+     "task": "set",
+     "tries": 1,
+     "variant": null
+    },
+    {
+     "case_id": "fixture-prayer",
+     "detail": "subscription usage limit reached; resets",
+     "est_tokens": 12273,
+     "group": "left",
+     "items": 8,
+     "job_id": "job-1cb8ad6caf7f60ef6aa0b113",
+     "last_at": "2026-01-01T00:00:00+00:00",
+     "pool": null,
+     "repetition": 0,
+     "state": "limit",
      "task": "set",
      "tries": 1,
      "variant": null
@@ -471,7 +486,7 @@
     "session_stop": "subscription_limit",
     "subscription": [
      {
-      "at": "2026-12-20T09:06:40+00:00",
+      "at": "2026-01-01T00:00:00+00:00",
       "detail": "subscription usage limit reached; resets",
       "job_id": "job-1cb8ad6caf7f60ef6aa0b113",
       "still_pending": true
@@ -518,7 +533,7 @@
  "quota_note": "1 subscription limit(s) recorded by the ",
  "quota_pauses": [
   {
-   "at": "2026-12-20T09:06:40+00:00",
+   "at": "2026-01-01T00:00:00+00:00",
    "detail": "subscription usage limit reached; resets",
    "job_id": "job-1cb8ad6caf7f60ef6aa0b113",
    "still_pending": true
@@ -531,9 +546,9 @@
    "church-fathers"
   ],
   "corpus_publication": "fixture-2026-12-20",
-  "created_at": "2026-12-20T12:12:37.182608-05:00",
-  "exported_at": "2026-12-20T17:12:37.713640+00:00",
-  "git_sha": "5582b6a636973f71dbf39b5e438149343f29f401",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
   "judge_version": "synthetic",
   "metric_version": "scoring-v1",
   "mode": "offline",

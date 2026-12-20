@@ -18,13 +18,17 @@ import type {
   TraceView,
 } from "./types";
 import caseSample from "./contract/case.json";
+import caseSynthetic from "./contract/case_synthetic.json";
 import cost from "./contract/cost.json";
 import definitions from "./contract/definitions.json";
 import latency from "./contract/latency.json";
 import overview from "./contract/overview.json";
+import overviewFiltered from "./contract/overview_filtered.json";
 import passage from "./contract/passage.json";
+import passageSynthetic from "./contract/passage_synthetic.json";
 import quality from "./contract/quality.json";
 import reliability from "./contract/reliability.json";
+import reliabilitySynthetic from "./contract/reliability_synthetic.json";
 import runs from "./contract/runs.json";
 import step1 from "./contract/step1_overview.json";
 import trace from "./contract/trace.json";
@@ -46,13 +50,17 @@ const checked = {
   runs: runs satisfies Widen<{ runs: RunListing[] }>,
   definitions: definitions satisfies Widen<Record<string, Definition>>,
   overview: overview satisfies Widen<OverviewView>,
+  overviewFiltered: overviewFiltered satisfies Widen<OverviewView>,
   quality: quality satisfies Widen<QualityView>,
   trace: trace satisfies Widen<TraceView>,
   latency: latency satisfies Widen<LatencyView>,
   cost: cost satisfies Widen<CostView>,
   reliability: reliability satisfies Widen<ReliabilityView>,
+  reliabilitySynthetic: reliabilitySynthetic satisfies Widen<ReliabilityView>,
   case: caseSample satisfies Widen<CaseView>,
+  caseSynthetic: caseSynthetic satisfies Widen<CaseView>,
   passage: passage satisfies Widen<PassageTrace>,
+  passageSynthetic: passageSynthetic satisfies Widen<PassageTrace>,
   step1: step1 satisfies Widen<Overview>,
 };
 

@@ -140,7 +140,7 @@ export type CaseView = {
     intent?: string;
     profile?: string;
     tags?: string[];
-    difficulty?: string;
+    difficulty?: string | null;
   };
   pool: { passage_id: string; grade: number | null; reference: string | null; document_title: string }[];
   arms: CaseArm[];
