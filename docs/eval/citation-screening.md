@@ -1,0 +1,466 @@
+# Citation-directed retrieval: a staged screening plan
+
+**For Carter. This is a proposal to approve, change or reject. Nothing in it has run.** It
+answers the last line of your decisions in #728: "Before executing the full experimental
+matrix, propose a staged screening strategy to eliminate unpromising configurations cheaply."
+
+## The idea in one paragraph
+
+In citation-directed retrieval, a model reads the question and names the passages it thinks
+answer it, such as "Summa Theologiae I, q. 2, a. 3". A fixed resolver then looks each one up
+in the corpus. The ways to set this up multiply quickly:
+
+- **9 ways to ask:** three models times three amounts of help.
+  - The models: production Luna, Haiku, and a frontier model.
+  - **A0:** the model's own memory, plus the list of collections and how citations are
+    written.
+  - **A1:** a short catalogue of the works and authors we hold.
+  - **A2:** the catalogue plus the top levels of each structured work's contents.
+- **13 ways to use the answers** (4 + 1 + 4 + 4):
+  - **Setup 1:** the resolved passages alone, with 4 reranking choices: none, Cohere only,
+    the final model only, or both.
+  - **2a:** they join the merge where the normal search paths' results (keyword, meaning
+    and HyDE search, where a model writes a sample answer and the search looks for
+    passages like it) are combined into one list.
+  - **2b:** they join Cohere's input. Cohere is the first reranker: it reorders the
+    candidates and keeps the best few dozen. They either replace some existing candidates (same
+    budget) or are added on top (a bigger pool), each with a cap of 5 or 10.
+  - **2c:** they get places reserved in the final model's rerank, skipping Cohere, with the
+    same four options as 2b. The final model, Luna in production, picks and orders the
+    passages you see from Cohere's shortlist.
+
+That is 117 setups. The plan below drops most of them in four cheap gates before any full
+comparison. Each gate costs more per setup than the last, but runs far fewer setups.
+
+## Words used here
+
+- **Grade:** the judge's 0–4 score for one passage: 4 exceptional, 3 strong, 2
+  supporting, 1 tangential, 0 irrelevant. "Strong" below means 3 or 4.
+- **The judge, blind:** a Claude model on your subscription grades passages. It sees the
+  question and each passage's text and attribution. It never sees which setup or search
+  path found a passage. Up to 10 passages go in one request.
+- **Set request:** one judge request that grades the whole list of results a setup showed
+  for one question.
+- **Pool:** every passage any setup or search step saw for a question, each kept once. The
+  judge grades the pool. The quality score's "Ranking" part compares each setup's order with
+  the best order of everything graded.
+- **Question sets:** smoke-10, development-30 and full-100 are the benchmark's 10, 30 and
+  100 questions. Each contains the smaller one, so a later gate re-tests questions an
+  earlier gate saw.
+- **Quality score:** the platform's 0–100 score for one setup on one question.
+- **Tie margin:** half a point (0.5 out of 100).
+- **Interval:** the platform resamples the questions many times to show how far a
+  difference between two setups could move by chance. The result is a range (the "95%
+  interval"). Against production, the platform calls it:
+  - **worse:** production is ahead by more than half a point across the whole range;
+  - **better:** the setup is ahead by more than half a point across the whole range;
+  - **tie:** the whole range lies within half a point either way;
+  - **inconclusive:** anything else.
+- **Same budget vs. bigger pool:** a same-budget setup keeps production's number of
+  candidates and replaces some of them. A bigger-pool setup adds candidates, so it costs
+  more, and it is compared on quality for its cost.
+- **Controls:** runs kept only for comparison, to show what a choice adds. Here, the A0
+  and A1 versions of the best model show what the catalogue adds over the model's memory.
+- **Category groups:** the benchmark's question categories gathered into a few groups,
+  such as "historical" or "doctrinal", so each group has enough questions to report.
+- **Who builds what:** eval2a, eval2b and eval1 are the agent lanes building the other
+  parts of #728: the catalogue and resolver, the setups and their records, and the
+  dashboard.
+- **Exact-reference question:** a question that names its passage, such as "What does
+  John 3:16 say?". Citation lookup should almost never miss these, so they are reported
+  apart.
+
+## Before gate 1 can start
+
+1. Judging a recorded search run is merged (PR #724). It is how any of these runs gets
+   graded.
+2. The judge calibration has run (about 570 subscription requests; its runbook is in
+   `docs/eval/judging.md`), so the
+   batch size and rubric are frozen. The request counts below assume 10 passages per
+   request.
+3. Trial 3 has recorded production on smoke-10. Gates 1 and 2 compare against it.
+4. Exact-reference questions are tagged in the benchmark. None are tagged today; #700 or a
+   follow-up can add the tag.
+5. The category groups are agreed (decision 6). 80 questions spread over about 70
+   categories are too thin to report one by one, so results come by category group and
+   by collection.
+6. full-100 needs the 20 new questions (#700). Only gate 4 uses it.
+7. eval2b has priced the proposer in the live runner. The worst-case figures wait on it.
+
+## What each gate costs, in brief
+
+The dollar ranges run from "only Luna or Haiku proposers survive" to "frontier proposers at
+A2 survive at every gate".
+
+| Gate | Questions | Setups | Dollars | Judge requests |
+|---|---|---|---|---|
+| 0. Offline | fixtures | 117 | $0 | 0 |
+| 1. Proposers | 10 | 9 | $10 | 190 |
+| 2. Integrations | 10 | ≤ 14 | $5–15 | 160 |
+| 3. Caps, reranking | 30 | ≤ 16 | $16–40 | 860 |
+| 4. Finalists | 100 × 3 | ≤ 3 + production | $60–450 | 3,600 |
+| **Total** | | | **$90–520** | **4,800** |
+
+All figures are expected and approximate. Gate 4's low end assumes three Luna finalists;
+with only one finalist it is about $28.
+
+With at most one frontier finalist (decision 3), the top of the range falls from about
+$520 to about $300.
+
+The full matrix would cost far more: roughly $5,000 and over 37,000 judge requests. Every
+setup would run 100 questions three times, at about $0.04 to $0.50 a search.
+
+**The cap you approve is not the expected figure.** Every paid run refuses to start unless
+its cap covers the worst case, which assumes every request is retried as often as the code
+allows.
+- For production's searches, the worst case has run about 350 times the expected figure.
+  Trial 3 expects $0.36 and needs a cap of $126.54.
+- The proposer's worst case is not known until eval2b prices it.
+
+So each gate asks for a cap much larger than the figures above, while the expected spend
+stays near them. `python -m theoeval plan --approval` prints both for each gate before you
+decide.
+
+## How the figures were estimated
+
+All dollar figures use the pinned production prices of 23 September 2026. The catalogue
+does not exist yet; eval2a is building it. Its size sets most of the proposer's cost, so
+these sizes are assumptions, to be replaced by measured ones at gate 0:
+
+| Help level | Input tokens per question (assumed) | Output tokens (up to about 20 citations) |
+|---|---|---|
+| A0 | 1,500 | 1,500 |
+| A1 | 25,000 | 1,500 |
+| A2 | 80,000 | 1,500 |
+
+Prices per million tokens, input / output:
+- production Luna (`gpt-5.6-luna`): $0.20 / $1.20;
+- Haiku: $1 / $5;
+- the frontier model, priced as Opus 5.5 through the API: $4 / $20.
+
+Hidden reasoning ("thinking") bills as output. The assumptions are:
+- the frontier model: 5,000 tokens a call;
+- Luna: 2,000 tokens a call. The price table notes that Luna's reasoning bills as output.
+- Haiku: none.
+
+eval2b's pricing will confirm all three. Any other model, such as a newer Sonnet, needs its
+price added to the platform's price table first.
+
+One proposer call then costs:
+
+| | A0 | A1 | A2 |
+|---|---|---|---|
+| Luna | $0.005 | $0.009 | $0.020 |
+| Haiku | $0.009 | $0.033 | $0.088 |
+| Frontier (Opus 5.5) | $0.14 | $0.23 | $0.45 |
+| Frontier (Sonnet 4.6) | $0.10 | $0.17 | $0.34 |
+
+Sonnet 4.6 ($3 / $15) is the newest Sonnet in the price table.
+
+The frontier rows dominate every total. The A1 and A2 catalogue is the same text in every
+call, so the provider's prompt caching could cut its input cost several times over. These
+figures assume no caching, so they err high. For comparison, production's own search costs
+about $0.036 per question.
+
+**The normal search is shared within one run.**
+- Production's retrieval runs once per question and repetition, and every setup in that run
+  reuses it. The platform stores the retrieved candidates once (a "capture") and replays
+  them for each setup. Each setup pays only for its own reranking, about
+  $0.03 per question.
+- 2a changes the merge, which comes right after retrieval. The plan assumes eval2b redoes
+  only the merge on the stored retrieval. If 2a needs a retrieval of its own, it adds about
+  $0.006 a question.
+- Gate 2 replays trial 3's stored retrieval of smoke-10 from the platform's store across
+  runs, so production is not searched again.
+- Gate 3 replays the same 10 questions from the store, and runs production in full only
+  for its 20 new questions.
+- Gate 4's fresh runs share nothing, so each finalist pays for its whole search.
+- Gates 2 and 3 also assume that each proposer's answer is shared across the setups that
+  use it. That sharing is eval2b's to build. Without it, every setup calls its own proposer,
+  and gate 2 rises to about $36.
+
+**Judge requests are on the subscription, never in dollars.**
+- Each passage is judged once per question, however many setups found it.
+- Production's own pool must be judged too, not just the new passages. That is about 150
+  passages, or 15 requests, per question the first time a question is used. The 150 is an
+  assumption based on the platform's figure of about 216 per question for eight setups.
+- Some cards show a passage with a short neighbouring passage attached, such as an
+  objection beside its reply. Live runs do not record that, so each passage is judged once,
+  on its own, not a second time with its neighbour.
+- Each request is roughly 10,000 tokens, so 4,800 requests are roughly 48 million tokens
+  of subscription use. Trial 2 measures the real figure, and how long a request takes,
+  before gate 1.
+
+## Gate 0: offline, on fixtures (free)
+
+**What runs:**
+- every setup on the offline fixtures, with stand-in providers that return recorded
+  answers;
+- the resolver, against a hand-made list of citations with known right answers: resolved,
+  ambiguous, unsupported form, edition or numbering mismatch, corpus gap, not found;
+- the catalogue build, to measure its real size at A0, A1 and A2.
+
+**It drops:**
+- setups that fail;
+- any setup that lets through a passage that should not be shown: ineligible, retired, or
+  excerpt-only where the reader is restricted;
+- any setup that loses a passage's attribution.
+
+**Rule to pass:**
+- every setup runs;
+- the resolver gets every hand-made case right;
+- there are no rule breaches;
+- the measured catalogue sizes replace the assumptions above, and this page's costs are
+  recomputed before gate 1.
+
+## Gate 1: which ways of asking find anything new? (about $10, about 190 judge requests)
+
+**What runs:** the proposer and resolver alone, with no reranking (setup 1 with neither
+reranker). All 9 model and help-level pairs run once, on smoke-10. Production is not run
+again: gates 1 and 2 reuse trial 3's production run of smoke-10.
+
+**What is measured, for each pair:**
+- citations proposed and resolved;
+- each failure reason in its own category, never lumped together as "hallucinated";
+- how often the model proposed nothing;
+- **new strong passages per question**, counted two ways:
+  1. strong passages production never saw at all (not in its pool);
+  2. strong passages production saw but did not show, for example ones Cohere or a later
+     step that cuts the list to size dropped, which a citation would rescue.
+
+Exact-reference questions and each category group are reported apart. Grade-4 passages are
+also counted on their own, beside strong ones.
+
+**Cost:**
+- dollars: 10 questions × the 9 proposer calls, about $10.
+- subscription:
+  - production's smoke-10 pool, about 150 requests, unless earlier trial work judged it;
+  - production's 10 displayed sets, 10 requests;
+  - the resolved passages new to the pool, about 30 requests.
+
+**It drops:** pairs that find nothing new, and pairs no better than a cheaper one.
+
+**Rule to pass:** a pair survives when both hold. The best A2 pair is the one exception: it
+needs only rule 1, since you asked to prioritize A2.
+1. It finds at least 0.5 new strong passages per question (both kinds together), or at
+   least one on 3 or more of the 10 questions.
+2. No cheaper pair finds as many, or more. Pairs within one new strong passage of each
+   other over the 10 questions count as equal.
+
+Keep at most 3 survivors, ranked by new strong passages per question. If the best A2 pair
+survives, it is one of the 3. When two pairs compete for the last place and are within one
+passage of each other, the cheaper one takes it. The best model is the model of the top-ranked pair. Its
+A0 and A1 runs also go on to gate 2 as controls, as you asked, whether or not they would
+survive alone.
+- They do not count toward the 3.
+- They show whether the catalogue (A1, A2) adds anything over the model's memory (A0).
+
+**If no pair survives:** stop. The report gives the failure categories, so you can tell a
+weak idea from a resolver or catalogue problem before you decide anything.
+
+Ten questions are few: only a large effect shows up. So the rules above are deliberately
+loose. They drop pairs that find almost nothing, not pairs that are slightly worse.
+
+## Gate 2: which integration helps without clearly hurting? ($5 to $15, about 160 judge requests)
+
+**What runs:** each gate-1 survivor (at most 3) with four integrations. All four use
+production's budget, so only the integration changes:
+- setup 1 with both rerankers;
+- 2a;
+- 2b, replacing candidates, with a cap of 5;
+- 2c, replacing candidates, with a cap of 5.
+
+This gate tries 2b and 2c only as replacements. An integration that helps only when its
+passages are added on top would be dropped before that version is tried. That is the price
+of screening cheaply, and gate 3 is where the bigger-pool versions are tried.
+
+The two controls run in one integration chosen in advance: setup 1 with both rerankers.
+That shows most plainly what each help level finds. It makes at most 14 setups on smoke-10,
+in one run. A control that is the same setup as a survivor's (its A0 or A1 survived gate 1
+on its own) runs once. The controls end at gate 2: they have answered their question by
+then.
+
+**What is measured:**
+- each setup's quality score against production on the same questions, with its interval;
+- the new strong passages that reach what is shown, not just the pool;
+- where citations were lost;
+- added time and cost.
+
+**Cost:**
+- dollars: about $0.03 of reranking per setup and question (about $4), plus the proposers'
+  calls.
+  - $5 with Luna or Haiku proposers;
+  - about $15 with frontier proposers;
+  - up to about $36 if proposer answers cannot be shared.
+- subscription: one set request per setup and question (140), plus about 20 requests for
+  new passages.
+
+**It drops:** setups that are clearly worse than production, and setups that show nothing
+new.
+
+**Rule to pass:** a setup survives unless one of these holds:
+1. Its interval against production says "worse": production is ahead by more than half a
+   point across the whole range. On 10
+   questions most real differences come out "inconclusive", and those pass: this gate drops
+   only clear harm.
+2. It shows no new strong passage on any question.
+3. It has a severe failure that production does not have: a question where it shows
+   nothing graded 2 or more while production shows a 3 or 4.
+   - An empty result from setup 1 when the proposer named nothing does not count here. That
+     is the "no fallback" case you asked to keep, and the fallback analysis reports it
+     instead.
+
+Keep at most 4 setups, ranked by their average difference from production. When two
+setups compete for the last place and the platform's verdict between them is "tie" or
+"inconclusive", the cheaper one takes it. The controls stop here (decision 5).
+
+## Gate 3: caps, bigger pools and reranking choices ($16 to $40, about 860 judge requests)
+
+**What runs:** the gate-2 survivors only, on development-30, in one run:
+- each 2b or 2c survivor in four versions: replacing or adding on top, each with a cap of 5
+  or 10;
+- each setup-1 survivor in its four reranking choices;
+- a 2a survivor once, as it is.
+
+That makes at most 16 setups.
+
+**Cost:**
+- dollars:
+  - production in full for the 20 new questions, about $0.72. The 10 already seen are
+    replayed from the store.
+  - Every setup reuses production's retrieval and adds about $0.03 of reranking per
+    question, up to about $14.
+  - The proposers' calls on 30 questions come on top.
+
+  The totals:
+  - about $16 with Luna proposers, $19 with Haiku;
+  - about $40 if every frontier pair survives (only three exist).
+- subscription:
+  - production's pool for the 20 questions not seen yet: about 300 requests;
+  - one set request per setup and question, production included: up to 510;
+  - new passages: about 50.
+
+**It drops:** the worse caps and reranking choices.
+
+**Rule to pass:** same-budget setups and bigger-pool setups are ranked apart, never in one
+list.
+- Same budget: keep the 2 best by quality score. Setup 1's reranking choices count here:
+  they never use more candidates than production does.
+- Bigger pool: compare each with its own same-budget version, question by question. Keep it
+  only if its quality gain is "better", not "inconclusive". Its extra cost per question is
+  shown beside it.
+
+Keep at most 3 finalists in all: the 2 best same-budget setups and the best bigger-pool
+setup, or 3 same-budget setups if no bigger-pool setup qualifies.
+- Each group is ranked by average difference from production.
+- Cost decides only the last place in a group, between neighbours whose verdict against
+  each other is "tie" or "inconclusive". The cheaper one takes it, and the faster one when
+  they cost the same.
+
+So an expensive setup that ranks first is kept even when its lead is not certain.
+
+## Gate 4: finalists ($60 to $450, about 3,600 judge requests)
+
+**What runs:** the finalists and production, on full-100, three times each, as fresh,
+independent searches. This is the finalist step in the evaluation plan (#686, step 7).
+
+**Cost:**
+- dollars: fresh runs share nothing, so each setup pays for its own 300 searches.
+  - Production: about $11.
+  - Each finalist: the same $11 plus its proposer. At A2 the proposer is about $6 for
+    Luna, $26 for Haiku, and $135 for Opus 5.5 (about $102 with Sonnet 4.6).
+  - In all:
+    - three Luna finalists: about $60;
+    - three Haiku finalists: about $120;
+    - three frontier finalists at A2: about $450;
+    - a single Luna finalist: about $28.
+- subscription:
+  - production's pool for the 70 new questions: about 1,050 requests;
+  - passages new in the repeat runs: about 450;
+  - one set request per setup, question and repeat: up to 1,200;
+  - one blind side-by-side comparison of each finalist against production, per question
+    and repeat, as the evaluation plan asks for finalists: up to 900.
+
+**The report gives:**
+- each finalist's difference from production, with its interval;
+- how often the side-by-side judge preferred it, with sides swapped on half the
+  comparisons so the order cannot decide;
+- wins, ties and losses by question;
+- results by category group and collection;
+- severe failures;
+- time, reliability and cost.
+
+**It drops nothing by rule.** It gives you the evidence to decide against the quality
+tolerance and the time and cost targets you set before looking; the evaluation plan asks
+for those first. A finalist whose interval crosses the tie margin is reported as
+inconclusive, not as a win.
+
+**Its limits:**
+- The finalists were chosen on questions that full-100 contains, so their result there
+  flatters them a little.
+- The plan's independent holdout questions do not exist yet. A decision to ship should wait
+  for them.
+
+## What is recorded at every gate, for later (free)
+
+**Fallback.** Active fallback stays off, as you decided. Every run records how many
+citations resolved for each question. From that, the report shows what a fallback would
+have done at 1, 3, 5 and 8 resolved passages, with exact-reference questions apart. This
+costs nothing extra.
+
+**The life of each citation:**
+- what was proposed, and in what order;
+- its outcome and the reason;
+- the passage it resolved to;
+- whether the normal search also found it;
+- how far it got;
+- its grade;
+- whether it was shown;
+- its time and cost.
+
+That record is eval2b's and eval1's part of #728.
+
+## Judging: no special treatment
+
+Resolved passages are judged like every other passage:
+- They join the same per-question pool. Each is kept once, by its text and attribution,
+  with every place it was seen recorded.
+- They are judged in the same blind batches, under the same rubric.
+- The judge sees the question and each passage's text and attribution. It never sees the
+  path that found the passage, the citation, or its rank.
+
+This is how judging already works for any search step. A test checks that a passage found
+only by a citation step is pooled and batched with the others. It also checks that the
+passage reaches the judge with its attribution but with no sign of the path. Repeats and
+calibration apply to them as to any pooled passage, since neither looks at the path.
+
+## What you would decide
+
+1. **Approve the four gates and their rules, or change them.** The thresholds are proposals:
+   - gate 1: 0.5 new strong passages per question;
+   - gate 2: drop only setups that are clearly worse or show nothing new;
+   - gate 3: same-budget and bigger-pool setups kept apart;
+   - the number kept at each gate: 3, then 4, then 3.
+2. **The frontier model.** Opus 5.5 through the API is assumed, at $0.45 a call at A2.
+   Sonnet 4.6 costs $0.34. With Sonnet, gate 1 costs about $8 instead of $10, and a
+   frontier finalist about $113 instead of $146. Either way, the frontier model is most of
+   every dollar total.
+3. **How many frontier finalists.**
+   - At most one: gate 4 comes to about $230, and the plan to about $300.
+   - Up to three: about $450 and $520.
+4. **Spending.** Each gate is a separate paid run with its own cap and your name on it.
+   Approving this plan approves no money.
+5. **How far the controls go.** Proposed: they stop at gate 2, once they have shown
+   whether the catalogue helps. Carrying them to gate 4 would add up to two setups at
+   each later gate: about $130 and 1,200 judge requests more at gate 4 if the best model
+   is the frontier one, far less for Luna or Haiku.
+6. **The category groups.** eval2c would propose groups from the categories' shared first
+   word (for example, every "historical_..." category in one group), for you to approve
+   before gate 1.
+7. **Before gate 4:** the largest quality loss against production you would accept, and
+   your time and cost targets. The evaluation plan asks for these before any finalist
+   results are seen.
+
+About the thresholds in decision 1: no typical rate is known yet. Gate 1 measures it. The
+rules are set loose on purpose, so that a good setup is far more likely to go through a
+gate than to be dropped by chance.
