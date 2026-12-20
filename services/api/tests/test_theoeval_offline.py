@@ -245,3 +245,13 @@ def test_a_code_arm_is_priced_as_its_fastlane_arm():
 
     seated = ArmConfig(arm_id="a001", label="001", hyde=False, dedicated_rerank=False, listwise_rerank=True)
     assert _listwise_pool(seated, 9, 3, focused=False) == 90  # registry.FASTLANE_LLM_SEATS
+
+
+def test_fastlane_pipeline_names_resolve():
+    fl = ArmConfig(arm_id="f101", label="101", hyde=True, dedicated_rerank=False, listwise_rerank=True,
+                   pipeline="fastlane_101")
+    plan, f = _forecast(arms=[fl])
+    assert not plan.invalid_arms and f.bounded
+    wrong = ArmConfig(arm_id="w", label="w", hyde=False, dedicated_rerank=False, listwise_rerank=True,
+                      pipeline="fastlane_101")
+    assert _forecast(arms=[wrong, fl])[0].invalid_arms[0].arm_id == "w"

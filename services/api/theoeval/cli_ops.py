@@ -120,12 +120,20 @@ def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
 
 def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
     if args.fastlane:
-        try:
-            from theoeval.fastlane import run_fastlane  # eval2b's acceptance run (#693)
-        except ImportError:
+        import importlib
+
+        try:  # eval2b's acceptance run (#693), which may land after this module
+            run_fastlane = importlib.import_module("theoeval.fastlane").run_fastlane
+        except ModuleNotFoundError:
             print("the Fastlane acceptance run (#693, eval2b) is not merged yet", file=sys.stderr)
             return NOT_YET
-        rd = run_fastlane(args.fixture or "prayer", home=home(args), run_id=args.run_id)
+        try:
+            rd = run_fastlane(args.fixture or "prayer", home=home(args), run_id=args.run_id)
+        except Exception as exc:  # AcceptanceError: an arm failed; nothing was written
+            if type(exc).__name__ != "AcceptanceError":
+                raise
+            print(f"acceptance run failed: {exc}", file=sys.stderr)
+            return 1
         print(f"run {rd.path.name}: the eight Fastlane arms and the production control, offline")
         return 0
     if args.fixture:

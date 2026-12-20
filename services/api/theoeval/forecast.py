@@ -136,9 +136,15 @@ def _max_hyde_output() -> int:
 def _arm_config(arm: ArmConfig):
     """The pipeline an arm runs: the registry entry it pins, else the Fastlane arm of its
     code (registry.fastlane_arm, #690)."""
-    from app.rag.pipelines.registry import PIPELINES, fastlane_arm
+    from app.rag.pipelines.registry import fastlane_arm
+    from theoeval.suites.plan import registry_pipeline
 
-    return PIPELINES[arm.pipeline] if arm.pipeline is not None else fastlane_arm(arm.code)
+    if arm.pipeline is None:
+        return fastlane_arm(arm.code)
+    config = registry_pipeline(arm.pipeline)
+    if config is None:
+        raise ValueError(f"no pipeline {arm.pipeline!r}")
+    return config
 
 
 def _arm_models(arm: ArmConfig, defaults: Mapping[str, Any]) -> dict[str, Any]:
