@@ -1,0 +1,10 @@
+{
+  "name": "diagnostics",
+  "description": "Diagnostic cases outside the 100 (the prayer example, late relevance). Never averaged with a benchmark suite.",
+  "subset_of": [],
+  "expect_count": 1,
+  "source": "diagnostics",
+  "select": {
+    "all": true
+  }
+}
