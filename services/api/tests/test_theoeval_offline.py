@@ -1,12 +1,16 @@
 """Step 3 of the evaluation platform (#693): the operator commands, the budget forecast, and
 CI's proof that nothing in ``theoeval`` makes a live call.
 
-The proof is in two parts. Every command an operator runs offline is run here, in
-process, with every provider credential and service URL removed from the environment
-and every way out of the process refused: socket connects, DNS, and httpx (which the
-Anthropic, OpenAI and Cohere SDKs all send through). Any attempt fails the test. And
-no ``theoeval`` module imports a provider SDK or a database client itself, so a live
-call could only come through the API's own step modules, which the plan never runs.
+The proof is in two parts. Every offline command except ``serve`` and ``dashboard`` (which
+start servers) is run here, in process, with every provider credential and service URL
+removed from the environment and every way out of the process refused:
+- Python socket connects and DNS, which the default asyncio loop, urllib and requests use;
+- httpx, which the Anthropic, OpenAI and Cohere SDKs send through;
+- gRPC channels, qdrant_client's other transport, whose C core opens its own sockets;
+- subprocesses other than local git (npm, curl).
+Any attempt fails the test, and uvloop (which connects in C) must not be loaded. And no
+``theoeval`` module imports a provider SDK or a database client directly; the API's step
+modules it imports for their constants are imported, never called.
 """
 
 from __future__ import annotations
@@ -17,6 +21,8 @@ import io
 import json
 import os
 import socket
+import subprocess
+import sys
 from pathlib import Path
 
 import httpx
@@ -54,7 +60,22 @@ def no_network(monkeypatch, tmp_path):
     monkeypatch.setattr(socket, "create_connection", refuse("create_connection"))
     monkeypatch.setattr(httpx.Client, "send", refuse("httpx.Client.send"))
     monkeypatch.setattr(httpx.AsyncClient, "send", refuse("httpx.AsyncClient.send"))
+    real_popen = subprocess.Popen
+
+    def popen(cmd, *args, **kwargs):
+        if isinstance(cmd, (list, tuple)) and cmd and cmd[0] == "git" and "fetch" not in cmd and "push" not in cmd:
+            return real_popen(cmd, *args, **kwargs)  # local git (the manifest's SHA)
+        return refuse("subprocess.Popen")(None, cmd)
+
+    monkeypatch.setattr(subprocess, "Popen", popen)
+    import grpc
+    import grpc.aio
+
+    for name in ("insecure_channel", "secure_channel"):
+        monkeypatch.setattr(grpc, name, refuse(f"grpc.{name}"))
+        monkeypatch.setattr(grpc.aio, name, refuse(f"grpc.aio.{name}"))
     yield attempts
+    assert "uvloop" not in sys.modules
     assert attempts == [], f"live calls attempted: {attempts}"
 
 
@@ -180,3 +201,38 @@ def test_focused_bible_bounds_every_hyde_prompt():
     assert hyde.requests_max == (bible_cases * (1 + len(hyde_s25._GENRE_HYDE_PROMPTS))
                                  + papal * len(hyde_s25._PAPAL_KINDS) + (other - papal))
     assert "hyde_genre" not in {s.stage for s in f.stages}  # focused Bible takes every genre, no selection
+
+
+def test_the_listwise_pool_follows_the_arms_own_rule():
+    from app.config import settings
+    from theoeval.forecast import MAX_CARD_TOKENS, _listwise_pool
+
+    prod = _prod_arm()
+    # Production seats ten per collection over nine collections, and its cap never trims.
+    assert _listwise_pool(prod, 9, 3, focused=False) == 90
+    plain = ArmConfig(arm_id="p", label="p", hyde=True, dedicated_rerank=True, listwise_rerank=True,
+                      pipeline="hyde_cohere_luna")
+    assert _listwise_pool(plain, 9, 3, focused=False) == min(
+        (3 + settings.cohere_keep_extra) * 9, max(settings.llm_pool_global_cap, settings.llm_pool_floor_per_col * 9))
+    assert _listwise_pool(prod, 1, 10, focused=True) == 25
+    _, f = _forecast()
+    listwise = {s.stage: s for s in f.stages}["listwise"]
+    per_call = listwise.worst_usd / listwise.requests_max
+    in_rate = 0.20  # gpt-5.6-luna, $ per million input tokens
+    assert per_call >= 90 * MAX_CARD_TOKENS * in_rate / 1_000_000
+
+
+def test_a_pipeline_that_pins_its_hyde_model_is_priced_at_it():
+    pinned = ArmConfig(arm_id="h6", label="h6", hyde=True, dedicated_rerank=True, listwise_rerank=True,
+                       pipeline="hyde6_cohere_luna6")
+    plan, f = _forecast(arms=[pinned])
+    stages = {s.stage: s for s in f.stages}
+    assert stages["hyde"].model == "gpt-6-luna" and stages["hyde_genre"].model == "gpt-6-luna"
+    unpriced = forecast(plan, rates={"gpt-5.6-luna": (0.2, 1.2), "text-embedding-3-large": (0.13, 0.0)})
+    assert "gpt-6-luna" in unpriced.unpriced and not unpriced.bounded
+
+
+def test_retries_are_each_clients_own():
+    _, f = _forecast()
+    attempts = f.to_json()["assumptions"]["http_attempts_per_request"]
+    assert attempts == {"embed": 4, "llm": 3, "cohere": 15}

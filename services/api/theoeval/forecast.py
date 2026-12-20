@@ -4,10 +4,14 @@ It reads only the plan (no provider is called) and prices every live request the
 implies, stage by stage, at the pinned rates in ``app.rag.steps.cost_tracker``.
 
 - **expected**: each request at a typical size (the ``EXPECTED`` assumptions below).
-- **worst case**: each request at the largest size the code allows (output at its
-  ``max_tokens``, input at the pool caps, a Cohere call at the most search units its pool
-  can bill), every provider retry spent, and every request of every capture made (nothing
-  served from cache that is not already cached). This bounds one pass over the plan.
+- **worst case**: each request at the largest size the code allows: output at its
+  ``max_tokens``, the listwise pool at the arm's real rule (seats per collection, or the
+  global cap with its floor), a Cohere call at the most search units its pool can bill.
+  Every HTTP attempt each client can make is billed, and every capture not already
+  cached is made. One input is not capped by the code: a listwise card carries the
+  complete passage and its annotation, so the bound assumes ``MAX_CARD_TOKENS`` per card,
+  printed with the forecast; check it against the corpus before a paid run. This bounds
+  one pass over the plan under that assumption.
 - **worst case with re-attempts**: the bound above times the most attempts recovery
   makes per item (``recovery.MAX_ATTEMPTS``). A paid run's cap should cover this, or the
   run must stop when the cap cannot cover the next request (``policy.SpendPolicy``).
@@ -28,11 +32,24 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
+from theoeval.records import ArmConfig
 from theoeval.suites.plan import ExecutionPlan, retrieval_models
 from theoeval.suites.recovery import MAX_ATTEMPTS
 
-# Provider retries per request (the SDK clients' max_retries). Worst case pays them all.
-PROVIDER_RETRIES = 2
+# HTTP attempts per logical request, from each client's own retry settings. The worst
+# case assumes every attempt bills (a timed-out request can still be processed and billed).
+#   embeddings: embed.py's AsyncOpenAI(max_retries=3)
+#   HyDE, genre selector, listwise: AsyncOpenAI(max_retries=2) / Anthropic's default 2
+#   Cohere: rerank_cohere.py's 429 loop (cohere_max_retries_429 + 1) around the SDK's own
+#   2 retries
+EMBED_TRIES = 4
+LLM_TRIES = 3
+COHERE_SDK_TRIES = 3
+
+# The code does not cap a listwise card: it sends the complete passage and its annotation
+# (rerank_docs.llm_card). The worst case therefore assumes a largest card, which a paid run
+# must check against the corpus it reads (docs/eval/runbook.md).
+MAX_CARD_TOKENS = 6_000
 
 # Typical sizes, in tokens, for the expected figure. Assumptions, printed with the forecast.
 EXPECTED = {
@@ -48,7 +65,7 @@ QUESTION_BOUND = 1_000  # SearchRequest.query max_length is 1000 characters, so 
 class StageForecast:
     stage: str
     model: str | None
-    requests_max: int  # live requests at most, before provider retries
+    requests_max: int  # logical requests at most; the worst case adds each client's retries
     expected_usd: float | None
     worst_usd: float | None
     note: str = ""
@@ -116,6 +133,44 @@ def _max_hyde_output() -> int:
                *(k.max_tokens for k in hyde_s25._PAPAL_KINDS.values()))
 
 
+def _arm_models(arm: ArmConfig, defaults: Mapping[str, Any]) -> dict[str, Any]:
+    """The HyDE and genre-selector models an arm calls: its pipeline's pins, else settings."""
+    models = dict(defaults)
+    if arm.pipeline is not None:
+        from app.rag.pipelines.registry import PIPELINES
+
+        retrieval = PIPELINES[arm.pipeline].retrieval
+        if retrieval.hyde_luna_model:
+            models["hyde"] = retrieval.hyde_luna_model
+        if retrieval.hyde_genre_luna_model:
+            models["hyde_genre_selector"] = retrieval.hyde_genre_luna_model
+    return models
+
+
+def _listwise_pool(arm: ArmConfig, n_collections: int, quota: int, focused: bool) -> int:
+    """The most candidates the listwise call can receive (rerank._llm_pool_from)."""
+    from app.config import settings
+    from app.rag.pipelines.registry import PIPELINES
+    from app.rag.search_plan import FOCUSED_TERMINAL_CANDIDATE_BUDGET
+
+    if focused:
+        return FOCUSED_TERMINAL_CANDIDATE_BUDGET
+
+    def standard(rerank) -> int:
+        if rerank.terminal_seats is not None:  # seats x collections; the cap never trims
+            return rerank.terminal_seats.per_collection(n_collections) * n_collections
+        keep = quota + settings.cohere_keep_extra
+        # The global cap, except that every collection keeps its floor.
+        return min(keep * n_collections,
+                   max(settings.llm_pool_global_cap, settings.llm_pool_floor_per_col * n_collections))
+
+    if arm.pipeline is not None:
+        return standard(PIPELINES[arm.pipeline].rerank)
+    # An arm without a pipeline has no rerank shape until #690 defines it: take the
+    # largest any registry pipeline would send.
+    return max(standard(c.rerank) for c in PIPELINES.values())
+
+
 def _listwise_model(pipeline: str | None) -> str:
     from app.config import settings
 
@@ -134,7 +189,7 @@ def forecast(
     plan: ExecutionPlan,
     *,
     cached_keys: frozenset[str] = frozenset(),
-    provider_retries: int = PROVIDER_RETRIES,
+    max_card_tokens: int = MAX_CARD_TOKENS,
     rates: Mapping[str, tuple[float, float]] | None = None,
     cohere_per_unit: float | None = None,
 ) -> Forecast:
@@ -149,7 +204,7 @@ def forecast(
     per_unit: float = pinned["cohere_rerank_per_search_unit"] if cohere_per_unit is None else cohere_per_unit
     models = retrieval_models()
     unpriced: set[str] = set()
-    tries = 1 + provider_retries
+    cohere_tries = (settings.cohere_max_retries_429 + 1) * COHERE_SDK_TRIES
 
     def tokens(model: str, n_in: float, n_out: float) -> float | None:
         if model not in rates:
@@ -166,7 +221,8 @@ def forecast(
 
     def add(stage: str, model: str | None, n: int, expected: float | None, worst: float | None) -> None:
         counts[stage] += n
-        stage_model.setdefault(stage, model)
+        if stage_model.setdefault(stage, model) != model:
+            stage_model[stage] = "several"
         if expected is None or worst is None:
             unpriced_stages.add(stage)
             return
@@ -178,6 +234,7 @@ def forecast(
     for item in plan.items:
         arm = arms[item.arm_id]
         cols = item.search.collections
+        arm_models = _arm_models(arm, models)
         if item.capture_key not in seen and item.capture_key not in cached_keys:
             seen.add(item.capture_key)
             # The question's embedding, then one per HyDE passage.
@@ -185,19 +242,20 @@ def forecast(
             if arm.hyde:
                 for col in cols:
                     exp_n, worst_n, max_out = _hyde_generations(col, item.search.focused)
-                    e = tokens(models["hyde"], exp_n * EXPECTED["hyde_input"], exp_n * EXPECTED["hyde_output"])
-                    w = tokens(models["hyde"], worst_n * (PROMPT_BOUND + QUESTION_BOUND) * tries,
-                               worst_n * max_out * tries)
-                    add("hyde", models["hyde"], worst_n, e, w)
+                    e = tokens(arm_models["hyde"], exp_n * EXPECTED["hyde_input"], exp_n * EXPECTED["hyde_output"])
+                    w = tokens(arm_models["hyde"], worst_n * (PROMPT_BOUND + QUESTION_BOUND) * LLM_TRIES,
+                               worst_n * max_out * LLM_TRIES)
+                    add("hyde", arm_models["hyde"], worst_n, e, w)
                     embeds_e += exp_n
                     embeds_w += worst_n
                 if "bible" in cols and not item.search.focused:
-                    e = tokens(models["hyde_genre_selector"], EXPECTED["genre_input"], EXPECTED["genre_output"])
-                    w = tokens(models["hyde_genre_selector"], (PROMPT_BOUND + QUESTION_BOUND) * tries, 100 * tries)
-                    add("hyde_genre", models["hyde_genre_selector"], 1, e, w)
+                    genre = arm_models["hyde_genre_selector"]
+                    e = tokens(genre, EXPECTED["genre_input"], EXPECTED["genre_output"])
+                    w = tokens(genre, (PROMPT_BOUND + QUESTION_BOUND) * LLM_TRIES, 100 * LLM_TRIES)
+                    add("hyde_genre", genre, 1, e, w)
             max_hyde_out = _max_hyde_output()
             e = tokens(models["embedding"], embeds_e * EXPECTED["embed_input"], 0)
-            w = tokens(models["embedding"], embeds_w * max(QUESTION_BOUND, max_hyde_out) * tries, 0)
+            w = tokens(models["embedding"], embeds_w * max(QUESTION_BOUND, max_hyde_out) * EMBED_TRIES, 0)
             add("embed", models["embedding"], embeds_w, e, w)
             counts["retrieve:fts"] += len(cols)
             counts["retrieve:query"] += len(cols)
@@ -211,13 +269,13 @@ def forecast(
             worst_units = math.ceil(settings.cohere_max_pool * chunks / 100)
             n = len(cols)
             add("cohere", "cohere-rerank", n, n * EXPECTED["cohere_units"] * per_unit,
-                n * worst_units * tries * per_unit)
+                n * worst_units * cohere_tries * per_unit)
         if arm.listwise_rerank:
             model = _listwise_model(arm.pipeline)
-            pool = 25 if item.search.focused else settings.llm_pool_global_cap
+            pool = _listwise_pool(arm, len(cols), item.search.quota, item.search.focused)
             e = tokens(model, EXPECTED["listwise_input"], EXPECTED["listwise_output"])
-            w = tokens(model, (PROMPT_BOUND + QUESTION_BOUND + pool * settings.cohere_max_tokens_per_doc) * tries,
-                       settings.llm_rerank_max_tokens * tries)
+            w = tokens(model, (PROMPT_BOUND + QUESTION_BOUND + pool * max_card_tokens) * LLM_TRIES,
+                       settings.llm_rerank_max_tokens * LLM_TRIES)
             add("listwise", model, 1, e, w)
 
     stages = []
@@ -238,7 +296,9 @@ def forecast(
         unpriced=sorted(unpriced),
         assumptions={
             "expected_sizes_tokens": EXPECTED, "prompt_bound_tokens": PROMPT_BOUND,
-            "question_bound_tokens": QUESTION_BOUND, "provider_retries": provider_retries,
+            "question_bound_tokens": QUESTION_BOUND,
+            "max_listwise_card_tokens": max_card_tokens,
+            "http_attempts_per_request": {"embed": EMBED_TRIES, "llm": LLM_TRIES, "cohere": cohere_tries},
             "max_attempts_per_item": MAX_ATTEMPTS, "cached_captures": dry["cached_captures"],
             "models": models,
         },

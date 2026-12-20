@@ -46,9 +46,18 @@ def cmd_validate(args: argparse.Namespace, home: HomeFn) -> int:
     from theoeval.fixture import FIXTURES, load_fixture
     from theoeval.suites.__main__ import main as suites_main
 
-    status = suites_main(["validate"])
+    try:
+        status = suites_main(["validate"])
+    except (ValueError, RuntimeError) as exc:  # SuiteError, ScenarioError, DefaultsChanged
+        print(f"invalid: {exc}", file=sys.stderr)
+        return 1
     for path in sorted(p for p in FIXTURES.iterdir() if (p / "spec.json").exists()):
-        load_fixture(path.name)
+        try:
+            load_fixture(path.name)
+        except ValueError as exc:
+            print(f"fixture {path.name}: invalid: {exc}", file=sys.stderr)
+            status = 1
+            continue
         print(f"fixture {path.name}: ok")
     return status
 
@@ -96,7 +105,10 @@ def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
         repetitions=args.repetitions, seed=args.seed,
     )
     cached = StageCache(home(args)).keys("retrieval") if args.use_cache else frozenset()
-    out: dict[str, Any] = {"plan": plan.dry_run(cached), "forecast": forecast(plan, cached_keys=cached).to_json()}
+    out: dict[str, Any] = {
+        "plan": plan.dry_run(cached),
+        "forecast": forecast(plan, cached_keys=cached, max_card_tokens=args.max_card_tokens).to_json(),
+    }
     if args.items:
         out["items"] = [i.to_json() for i in plan.items]
     _print(out, args.json)
@@ -234,7 +246,8 @@ def losses(run_id: str, home: Path | None, *, stage: str | None = None, arm: str
                 "merged_into": e.merged_into, "passage": pid, "reference": p.reference if p else None,
                 "grades": sorted(g), "grade_median": median(g) if g else None,
             })
-    out.sort(key=lambda r: (r["case"], r["arm"], r["repetition"], -(r["grade_median"] or -1)))
+    out.sort(key=lambda r: (r["case"], r["arm"], r["repetition"],
+                            1 if r["grade_median"] is None else 0, -(r["grade_median"] or 0)))
     return out
 
 
@@ -263,6 +276,7 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     v = sub.add_parser("validate", help="check every case, suite, scenario and committed fixture")
     v.set_defaults(fn=bind(cmd_validate))
 
+    from theoeval.forecast import MAX_CARD_TOKENS
     from theoeval.suites.suite import suite_names
 
     p = sub.add_parser("plan", help="a dry-run plan and budget forecast for a suite (calls nothing)")
@@ -276,6 +290,8 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     p.add_argument("--corpus", default="unresolved", help="corpus publication id (part of every capture key)")
     p.add_argument("--vector-index", default="unresolved")
     p.add_argument("--embedding-version", default="unresolved")
+    p.add_argument("--max-card-tokens", type=int, default=MAX_CARD_TOKENS,
+                   help="the largest listwise card the worst case assumes (the code sends whole passages)")
     p.add_argument("--use-cache", action="store_true", help="count captures already in $THEOEVAL_HOME/cache")
     p.add_argument("--items", action="store_true", help="also list every plan item")
     p.add_argument("--json", action="store_true")

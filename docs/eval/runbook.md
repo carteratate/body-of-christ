@@ -61,7 +61,8 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
 | `compare --runs RUN [RUN2] --baseline ARM --candidate ARM` | Paired per-case score differences. Cases judged against different pools are listed, not compared | none |
 | `losses --run RUN [--stage S]` | Each passage a stage cut, at its first cut, with its grades | none |
 | `judge` | The subscription judge queue. Not here yet: step 2C (#691) adds it | none |
-| `export RUN`, `serve`, `dashboard` | Re-export Parquet, the read API alone, the dashboard | none |
+| `export RUN`, `serve` | Re-export Parquet, the read API alone | none |
+| `dashboard` | The read API and the dashboard | `npm ci` on the first run only |
 
 `python -m theoeval.suites plan` is the same plan without the forecast.
 
@@ -80,8 +81,13 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
 - **`forecast`:** dollars at the pinned production rates (`pricing_date`), per stage:
   - `expected_usd` takes each request at a typical size (the `assumptions` block lists
     the sizes);
-  - `worst_case_usd` takes each request at the largest size the code allows, with every
-    provider retry paid. It bounds one pass over the plan;
+  - `worst_case_usd` takes each request at the largest size the code allows. Every HTTP
+    attempt each client can make is billed: embeddings 4, the LLM calls 3, and Cohere 15
+    (its 429 loop around the SDK's retries). It bounds one pass over the plan, with one
+    assumption. A listwise card carries a whole passage and its annotation, and the code
+    caps neither, so the bound assumes at most `max_listwise_card_tokens` (6,000) per
+    card. Before a paid run, check that against the corpus's largest passage, and raise it
+    with `--max-card-tokens` if needed;
   - `worst_case_with_reattempts_usd` is that bound times the most attempts recovery
     makes per item. A paid run's cap should cover it; otherwise the run stops when the
     cap cannot cover the next request;
@@ -91,8 +97,9 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
     subscription.
 
 Example: `plan --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch`.
-At the September 2026 rates this was about $0.36 expected, $4.69 worst case and $28.11
-with re-attempts. Run it again for current figures rather than quoting these.
+At the September 2026 rates this was about $0.36 expected, $21.09 worst case and $126.54
+with re-attempts. The worst case is dominated by the listwise call: production seats 90
+cards on a nine-collection search. Run it again for current figures rather than quoting these.
 
 ## Suites and scenarios
 
@@ -142,10 +149,13 @@ spends money: everything in "What needs Carter" applies to it.
 
 `services/api/tests/test_theoeval_offline.py` runs in the CI `api` job:
 
-- It runs every command above in process, with provider credentials removed and socket
-  connects, DNS and httpx (the transport of the Anthropic, OpenAI and Cohere SDKs)
-  refused. Any attempt fails the test.
-- It also checks that no `theoeval` module imports a provider SDK or a database client.
+- It runs every command above except `serve` and `dashboard` (which start servers) in
+  process, with provider credentials removed. It refuses socket connects, DNS, httpx (the
+  transport of the Anthropic, OpenAI and Cohere SDKs), gRPC channels and every
+  subprocess but local `git`. Any attempt fails the test.
+- It also checks that no `theoeval` module imports a provider SDK or a database client
+  directly. The API's step modules that `plan` imports for their constants do import the
+  SDKs, but nothing calls them.
 
 The step 0–2 test files block the network the same way.
 
