@@ -134,13 +134,13 @@ def test_diagnostics_stay_outside_the_benchmark():
     assert [c.case_id for c in diag][:3] == ["diag-prayer", "diag-spelling-015", "diag-spelling-016"]
     assert "late-relevance" in diag[0].tags
     assert not {c.case_id for c in diag} & set(load_suite("full-100").case_ids)
-    assert len(load_suite("diagnostics").cases) == len(diag) == 10
+    assert len(load_suite("diagnostics").cases) == len(diag) == 12
 
 
 def test_known_failures_are_diagnostics_naming_their_source():
     # G21: the RF list's known retrieval failures, carried forward as cases outside the 100.
     kf = load_suite("known-failures").cases
-    assert len(kf) == 7 and all(c.case_id.startswith("kf-") for c in kf)
+    assert len(kf) == 9 and all(c.case_id.startswith("kf-") for c in kf)
     assert all("known-failure" in c.tags and any(t.startswith("rf:") for t in c.tags) for c in kf)
     assert all("known failure" in (c.rationale or "") for c in kf)
 
