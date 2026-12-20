@@ -232,9 +232,10 @@ also counted on their own, beside strong ones.
    other over the 10 questions count as equal.
 
 Keep at most the best 3 pairs, ranked by new strong passages per question, with the cheaper
-pair winning a tie. The best A2 pair always goes on, as one of the 3, since you asked to
-prioritize A2. The best model is the model of the top-ranked pair. Its A0 and A1 runs
-also go on to gate 2 as controls, as you asked, whether or not they would survive alone.
+pair winning a tie. The best A2 pair that passes rule 1 always goes on, as one of the 3,
+since you asked to prioritize A2. The best model is the model of the top-ranked pair. Its
+A0 and A1 runs also go on to gate 2 as controls, as you asked, whether or not they would
+survive alone.
 - They do not count toward the 3.
 - They show whether the catalogue (A1, A2) adds anything over the model's memory (A0).
 
@@ -328,8 +329,9 @@ list.
   shown beside it.
 
 Keep at most 3 finalists in all: the 2 best same-budget setups and the best bigger-pool
-setup, or 3 same-budget setups if no bigger-pool setup qualifies. When the difference between two setups comes out "tie" or
-"inconclusive", keep the cheaper one, and the faster one only when they cost the same.
+setup, or 3 same-budget setups if no bigger-pool setup qualifies. When the difference
+between two setups comes out "tie" or "inconclusive", keep the cheaper one, and the faster
+one only when they cost the same.
 
 ## Gate 4: finalists ($27 to $450, about 3,600 judge requests)
 
@@ -420,7 +422,8 @@ calibration apply to these passages unchanged.
    Approving this plan approves no money.
 5. **How far the controls go.** Proposed: they stop at gate 2, once they have shown
    whether the catalogue helps. Carrying them to gate 4 would add up to two setups at
-   each later gate.
+   each later gate: about $130 and 1,200 judge requests more at gate 4 if the best model
+   is the frontier one, far less for Luna or Haiku.
 6. **The category groups.** eval2c would propose groups from the categories' shared first
    word (for example, every "historical_..." category in one group), for you to approve
    before gate 1.
