@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Literal
 
 from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text
+from theoeval.hashing import passage_subject_hash
 from theoeval.calibration.sources import TEXTS, JsonlTextStore, Source, write_texts
 from theoeval.judge.jobs import JudgeJob, plan_passage_jobs, plan_preference_job, plan_set_job
 from theoeval.judge.pools import Pool, PoolStore, build_pool, candidates_from_run, extend_pool
@@ -113,25 +114,29 @@ def prepare_captured_run(
     store = PoolStore(home)
     pool = pool_version_for(run, store, name, cands, at)
 
-    # The judging run holds the passages and texts it shows, so it judges without the source.
+    # Only this run's own sightings are planned: a shared pool's other entries belong to the
+    # runs that saw them (and their judging runs), never closed or re-judged from here.
+    mine: dict[str, set[str]] = {}
+    shown_subjects: dict[str, set[str]] = {}
+    for c in cands:
+        h = passage_subject_hash(c.passage.model_copy(update={"context_sha256": None}))
+        mine.setdefault(c.case_id, set()).add(h)
+        if c.provenance.displayed:
+            shown_subjects.setdefault(c.case_id, set()).add(h)
+    # The judging run holds what it shows: each planned entry's representative passage (its id
+    # may be another run's chunk with the same subject) and its text, so it judges alone.
     have = {p.passage_id for p in run.iter(Passage)}
     used: dict[str, str] = {}
-    for c in cands:
-        p = c.passage
-        if p.passage_id not in have:
-            run.append(p)
-            have.add(p.passage_id)
-        for h in (p.content_sha256, p.context_sha256):
-            if h and (t := src.texts.get(h)) is not None:
-                used[h] = t
-    for e in src.events.values():  # attached context shown with a card
-        for ev in e:
-            p = src.passages.get(ev.passage_id)
-            if ev.decision == "attached" and p is not None and p.passage_id not in have:
-                run.append(p)
-                have.add(p.passage_id)
-                if (t := src.texts.get(p.content_sha256)) is not None:
-                    used[p.content_sha256] = t
+    for e in pool.entries:
+        if e.subject_hash not in mine.get(e.case_id, ()):
+            continue
+        if e.passage.passage_id not in have:
+            run.append(e.passage)
+            have.add(e.passage.passage_id)
+        if (t := src.texts.get(e.passage.content_sha256)) is not None:
+            used[e.passage.content_sha256] = t
+    # Attached context is not judged for captured runs yet: a live run sets no
+    # ``context_sha256``, so only the raw variant is planned (docs/eval/judging.md).
     old = JsonlTextStore(run.path / TEXTS).texts  # empty when the run is new
     write_texts(run.path / TEXTS, {**old, **used})
 
@@ -144,18 +149,16 @@ def prepare_captured_run(
                 groups[j.job_id] = group
                 jobs.append(j)
 
-    by_case = sorted({a.case_id for a in attempts})
-    shown_subjects: dict[str, set[str]] = {}
+    by_case = sorted(mine)
     for case_id in by_case:
-        shown_subjects[case_id] = {e.subject_hash for e in pool.entries
-                                   if e.case_id == case_id and any(pv.displayed for pv in e.provenance)}
-    for case_id in by_case:
-        add(plan_passage_jobs(run_id=run_id, case=cases[case_id], pool=pool, texts=src.texts, model=model,
-                              effort=effort, budget=budget, repetitions=repetitions,
-                              only=shown_subjects[case_id]), "displayed")
+        if shown_subjects.get(case_id):
+            add(plan_passage_jobs(run_id=run_id, case=cases[case_id], pool=pool, texts=src.texts, model=model,
+                                  effort=effort, budget=budget, repetitions=repetitions,
+                                  only=shown_subjects[case_id]), "displayed")
+    # Sets and preferences only where scoring reads them: completed, quality-eligible attempts.
     shown_sets: dict[tuple[str, str, int], tuple] = {}
     for a in attempts:
-        if a.completion not in ("completed", "degraded"):
+        if a.completion != "completed" or not a.quality_eligible:
             continue
         shown = src.displayed(a.attempt_id)
         if not shown:
@@ -165,22 +168,30 @@ def prepare_captured_run(
             add([plan_set_job(run_id=run_id, case=cases[a.case_id], displayed=shown,
                               displayed_set_hash=a.displayed_set_hash, texts=src.texts, model=model, effort=effort,
                               budget=budget, repetition=rep)], "set")
+    arms = {arm for _, arm, _ in shown_sets}
     for first, second in preferences:
+        for arm in (first, second):
+            if arm not in arms:
+                skipped.append(f"preference {first} vs {second}: arm {arm} has no completed displayed set")
         for (case_id, arm, r), (a1, s1) in sorted(shown_sets.items()):
             if arm != first:
                 continue
             other = shown_sets.get((case_id, second, r))
             if other is None:
-                skipped.append(f"{case_id} repetition {r}: no displayed set from {second} to compare with {first}")
+                if second in arms:
+                    skipped.append(f"{case_id} repetition {r}: no displayed set from {second} to compare with {first}")
                 continue
             a2, s2 = other
+            if a1.displayed_set_hash is not None and a1.displayed_set_hash == a2.displayed_set_hash:
+                skipped.append(f"{case_id} repetition {r}: {first} and {second} displayed the same set")
+                continue
             for rep in range(repetitions):
                 add([plan_preference_job(run_id=run_id, case=cases[case_id], first=s1, first_hash=a1.displayed_set_hash,
                                          second=s2, second_hash=a2.displayed_set_hash, texts=src.texts, model=model,
                                          effort=effort, budget=budget, repetition=rep)], "preference")
     if scope == "all":
         for case_id in by_case:
-            rest = {e.subject_hash for e in pool.entries if e.case_id == case_id} - shown_subjects[case_id]
+            rest = mine[case_id] - shown_subjects.get(case_id, set())
             if rest:
                 add(plan_passage_jobs(run_id=run_id, case=cases[case_id], pool=pool, texts=src.texts, model=model,
                                       effort=effort, budget=budget, repetitions=repetitions, only=rest), "rest")
@@ -188,4 +199,4 @@ def prepare_captured_run(
     known = json.loads((run.path / PLAN).read_text()) if (run.path / PLAN).exists() else {}
     known.update(groups)
     atomic_write_text(run.path / PLAN, json.dumps(known, indent=0, sort_keys=True) + "\n")
-    return PreparedJudging(run=run, pool=pool, jobs=jobs, groups=groups, added=added, skipped=skipped)
+    return PreparedJudging(run=run, pool=pool, jobs=jobs, groups=groups, added=added, skipped=sorted(set(skipped)))

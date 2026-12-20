@@ -60,11 +60,13 @@ def _forecast(run: RunDir, pilot: str | None, tokens_per_window: int | None) -> 
     from theoeval.calibration.plan import forecast, pilot_usage, render_forecast
     from theoeval.judge.captured import plan_groups
     from theoeval.judge.jobs import TERMINAL
-    from theoeval.judge.queue import JobBook
+    from theoeval.judge.queue import JobBook, Limits
 
     book = JobBook.load(run)
     groups = plan_groups(run)
-    open_jobs = [j for jid, j in book.jobs.items() if book.state(jid) not in TERMINAL]
+    cap = Limits().max_tries  # the cap `judge` applies
+    # What the queue would still send: not finished, not out of tries.
+    open_jobs = [j for jid, j in book.jobs.items() if book.state(jid) not in TERMINAL and book.tries(jid) < cap]
     conditions = {j.job_id: f"{j.task}:{groups.get(j.job_id, '?')}" for j in open_jobs}
     f = forecast(open_jobs, conditions, pilot=pilot_usage(RunDir.open(pilot)) if pilot else None,
                  tokens_per_window=tokens_per_window)
@@ -146,6 +148,8 @@ def main(argv: list[str] | None = None) -> int:
         for line in done.skipped:
             print(f"skipped: {line}")
         print(_forecast(done.run, a.pilot, a.tokens_per_window))
+        print(f"\nAfter judging: python -m theoeval score --run {a.source} --pool {done.pool.name} "
+              f"--pool-version {done.pool.version}")
         return 0
     if a.cmd == "forecast":
         print(_forecast(RunDir.open(a.run), a.pilot, a.tokens_per_window))

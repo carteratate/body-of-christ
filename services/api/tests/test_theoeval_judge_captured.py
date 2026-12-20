@@ -10,11 +10,11 @@ import pytest
 from tests.test_theoeval_calibration import MODEL, FakeJudge, _no_fsync, _report, make_source, offline  # noqa: F401
 from theoeval.artifacts import RunDir
 from theoeval.calibration.sources import TEXTS, JsonlTextStore
-from theoeval.judge.backend import CliResult
+from theoeval.judge.backend import CallResult, CliResult
 from theoeval.judge.captured import plan_groups, prepare_captured_run
 from theoeval.judge.jobs import TERMINAL
 from theoeval.judge.pools import PoolStore, candidates_from_run
-from theoeval.judge.queue import JobBook, JudgeQueue
+from theoeval.judge.queue import JobBook, JudgeQueue, Limits
 from theoeval.judge.session import judge_session
 from theoeval.records import Case, Passage, StageEvent
 from theoeval.suites.suite import load_cases
@@ -144,3 +144,44 @@ def test_forecast_names_the_groups(source, cases, capsys):
     assert "nothing sent" in out and (RunDir.open("cap-cli").path / "forecast.md").exists()
     assert main(["forecast", "--run", "cap-cli"]) == 0
     json.loads((RunDir.open("cap-cli").path / "judging_plan.json").read_text())
+
+
+# --- Review round 1 regressions ---------------------------------------------------------------
+
+
+def test_a_shared_pool_plans_only_this_runs_sightings(source, cases):
+    first = _prepare(cases, pool_name="shared", scope="displayed")
+    make_source("cap-src-b", list(cases), n_passages=6)
+    second = prepare_captured_run("cap-src-b", run_id="cap-judge-b", home=None, model=MODEL, effort="high",
+                                  suite_cases=cases, pool_name="shared")
+    assert second.pool.version == first.pool.version + 1
+    book = JobBook.load(second.run)
+    assert not [j for j in book.jobs if book.state(j) == "unjudgeable"]
+    planned = {it.passage_id for j in book.jobs.values() if j.task == "passage" for it in j.items}
+    texts = JsonlTextStore(second.run.path / TEXTS)
+    held = {p.passage_id: p for p in second.run.iter(Passage)}
+    assert planned <= set(held) and all(texts.get(held[pid].content_sha256) for pid in planned)
+    assert _queue(second.run, FakeJudge()).complete  # the queue has every passage it was planned with
+
+
+class _FailsFirst(FakeJudge):
+    def call(self, prompt):
+        if self.calls == 0:
+            self.calls += 1
+            return CallResult("error", detail="transient")
+        return super().call(prompt)
+
+
+def test_a_retried_displayed_job_keeps_its_place_ahead_of_the_rest(source, cases):
+    prep = _prepare(cases)
+    n_first = sum(1 for g in prep.groups.values() if g != "rest")
+    _queue(prep.run, _FailsFirst(), limits=Limits(max_jobs=n_first + 1))
+    book = JobBook.load(prep.run)
+    done = {jid for jid in book.jobs if book.state(jid) in TERMINAL}
+    assert done == {jid for jid, g in prep.groups.items() if g != "rest"}
+
+
+def test_an_unknown_preference_arm_is_reported(source, cases):
+    prep = _prepare(cases, preferences=[("a111", "a999")], scope="displayed")
+    assert any("arm a999 has no completed displayed set" in s for s in prep.skipped)
+    assert "preference" not in set(prep.groups.values())
