@@ -253,3 +253,12 @@ def test_a_judging_run_of_only_sets_still_scores(source, cases):
     assert _queue(b.run, FakeJudge()).complete
     _, counts = score_against_pool("cap-src-b", None, pool="shared", version=b.pool.version)
     assert all(n > 0 for n in counts.values())
+
+
+def test_more_repetitions_later_add_passage_draws(source, cases):
+    _prepare(cases, scope="displayed")
+    more = _prepare(cases, scope="displayed", repetitions=2)
+    book = JobBook.load(more.run)
+    assert {j.repetition for j in book.jobs.values() if j.task == "passage"} == {0, 1}
+    assert {j.repetition for j in book.jobs.values() if j.task == "set"} == {0, 1}
+    assert _prepare(cases, scope="displayed", repetitions=2).added == 0

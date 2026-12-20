@@ -76,18 +76,18 @@ def pool_version_for(run: RunDir, store: PoolStore, name: str, cands, at: dateti
     return pool
 
 
-def _held(book: JobBook, pool_name: str) -> set[tuple[str, str]]:
-    """(case, raw subject) of every raw passage job of this pool in one run that is judged or
-    can still be judged: not unjudgeable, not out of tries."""
+def _held(book: JobBook, pool_name: str) -> set[tuple[str, str, int]]:
+    """(case, raw subject, repetition) of every raw passage job of this pool in one run that
+    is judged or can still be judged: not unjudgeable, not out of tries."""
     cap = Limits().max_tries
-    out: set[tuple[str, str]] = set()
+    out: set[tuple[str, str, int]] = set()
     for jid, j in book.jobs.items():
         if j.task != "passage" or j.context_variant != "raw" or j.pool_name != pool_name:
             continue
         state = book.state(jid)
         if state == "unjudgeable" or (state not in TERMINAL and book.tries(jid) >= cap):
             continue
-        out |= {(j.case_id, it.subject_hash) for it in j.items}
+        out |= {(j.case_id, it.subject_hash, j.repetition) for it in j.items}
     return out
 
 
@@ -98,7 +98,7 @@ def _judged_elsewhere(run: RunDir, pool_name: str) -> set[tuple[str, str]]:
         if not (path / "judge_jobs.jsonl").exists():
             continue
         try:
-            out |= _held(JobBook.load(RunDir(path)), pool_name)
+            out |= {(c, h) for c, h, _ in _held(JobBook.load(RunDir(path)), pool_name)}
         except (ArtifactError, OSError, ValueError):
             continue
     return out
@@ -157,15 +157,17 @@ def prepare_captured_run(
             shown_subjects.setdefault(c.case_id, set()).add(h)
     # Each unique input is judged once per draw: a subject another judging run of this pool has
     # graded or still has planned is left to it (its draws count here too, through the pool).
-    # This run's own jobs are left alone too: a later `prepare` plans only subjects nothing
-    # holds, so a changed hold elsewhere never re-batches (and re-judges) what is planned here.
+    # This run's own jobs are left alone too: each repetition plans only subjects this run does
+    # not hold at that repetition, so a later `prepare` never re-batches (and re-judges) what is
+    # planned here, while more --repetitions still add draws.
     elsewhere = _judged_elsewhere(run, name)
-    own = _held(JobBook.load(run), name)
+    own_at = _held(JobBook.load(run), name)
+    own = {(c, h) for c, h, _ in own_at}
     taken = 0
     for case_id, subjects in mine.items():
         drop = {h for h in subjects if (case_id, h) in elsewhere and (case_id, h) not in own}
         taken += len(drop)
-        subjects -= {h for h in subjects if (case_id, h) in elsewhere or (case_id, h) in own}
+        subjects -= drop
         shown_subjects.get(case_id, set()).intersection_update(subjects)
     if taken:
         skipped.append(f"{taken} passages already judged or planned by another judging run of {name} "
@@ -202,12 +204,17 @@ def prepare_captured_run(
                 groups[j.job_id] = group
                 jobs.append(j)
 
+    def passages_for(case_id: str, subjects: set[str], group: str) -> None:
+        for r in range(repetitions):
+            only = {h for h in subjects if (case_id, h, r) not in own_at}
+            if only:
+                add(plan_passage_jobs(run_id=run_id, case=cases[case_id], pool=pool, texts=src.texts, model=model,
+                                      effort=effort, budget=budget, repetitions=1, first_repetition=r, only=only),
+                    group)
+
     by_case = sorted(mine)
     for case_id in by_case:
-        if shown_subjects.get(case_id):
-            add(plan_passage_jobs(run_id=run_id, case=cases[case_id], pool=pool, texts=src.texts, model=model,
-                                  effort=effort, budget=budget, repetitions=repetitions,
-                                  only=shown_subjects[case_id]), "displayed")
+        passages_for(case_id, shown_subjects.get(case_id, set()), "displayed")
     # Sets and preferences only where scoring reads them: completed, quality-eligible attempts.
     shown_sets: dict[tuple[str, str, int], tuple] = {}
     for a in attempts:
@@ -244,10 +251,7 @@ def prepare_captured_run(
                                          effort=effort, budget=budget, repetition=rep)], "preference")
     if scope == "all":
         for case_id in by_case:
-            rest = mine[case_id] - shown_subjects.get(case_id, set())
-            if rest:
-                add(plan_passage_jobs(run_id=run_id, case=cases[case_id], pool=pool, texts=src.texts, model=model,
-                                      effort=effort, budget=budget, repetitions=repetitions, only=rest), "rest")
+            passages_for(case_id, mine[case_id] - shown_subjects.get(case_id, set()), "rest")
     added = add_jobs(run, jobs)
     known = json.loads((run.path / PLAN).read_text()) if (run.path / PLAN).exists() else {}
     known.update(groups)
