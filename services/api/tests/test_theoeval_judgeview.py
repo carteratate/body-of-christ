@@ -222,3 +222,14 @@ def test_the_view_knows_every_field_the_merged_agreement_report_writes():
     from theoeval.judgeview import AGREEMENT_KEYS
 
     assert {f.name for f in dataclasses.fields(AgreementReport)} <= set(AGREEMENT_KEYS)
+
+
+def test_the_judging_sample_keeps_the_plain_samples_indicators(run, home):
+    plain = run_sample("prayer", home=home, run_id="jv-plain-3")
+    a, b = RunReader(run.path), RunReader(plain.path)
+    try:
+        assert a.indicators() == b.indicators()
+        assert any("no money was spent" in n for n in a.indicators()["notes"])
+    finally:
+        a.close()
+        b.close()

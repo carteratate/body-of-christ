@@ -93,9 +93,9 @@ def run_judging_sample(home: Path | None = None, run_id: str = "sample-judging")
         span = f"{job.job_id}#{try_no}"
         if state == "dispatched":
             dispatches += 1
-        else:  # one span per try, as the queue writes it: subscription, no dollars
+        else:  # one span per try, as the queue writes it; billed "fake", since no judge ran
             run.append(ProviderSpan(span_id=span, stage="judge", provider="synthetic", model=job.model,
-                                    billing="subscription", start_ns=int(started.timestamp() * 1e9),
+                                    billing="fake", start_ns=int(started.timestamp() * 1e9),
                                     end_ns=int(t.timestamp() * 1e9), batch_id=span,
                                     usage={"output_tokens": float(used)} if used is not None else {},
                                     usage_known=used is not None))

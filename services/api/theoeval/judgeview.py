@@ -217,8 +217,12 @@ def pools_state(home: Path, book: JobBook | None, judgments: list[Judgment]) -> 
     jobs = list(book.jobs.values()) if book else []
     used = {(j.pool_name, j.pool_version) for j in jobs if j.pool_name}
     batches = book.complete_batches() if book else {}
-    # The rubric the run's passage jobs used, so a later rubric edit does not empty coverage.
-    rubrics = sorted({j.rubric_version for j in jobs if j.task == "passage"}) or [RUBRICS["passage"].version]
+    # The rubric each pool version's passage jobs used, so a later rubric edit does not empty coverage.
+    rubric_of: dict[tuple[str, int | None], list[str]] = defaultdict(list)
+    for j in jobs:
+        if j.task == "passage" and j.pool_name and j.rubric_version not in rubric_of[(j.pool_name, j.pool_version)]:
+            rubric_of[(j.pool_name, j.pool_version)].append(j.rubric_version)
+    rubrics = sorted({r for rs in rubric_of.values() for r in rs}) or [RUBRICS["passage"].version]
     out, errors = [], []
     for name in _pool_names(home):
         try:
@@ -248,7 +252,8 @@ def pools_state(home: Path, book: JobBook | None, judgments: list[Judgment]) -> 
             }
             # Coverage only for a version this run judges: another pool's 0% would read as a measurement.
             if (name, v) in used:
-                rubric = rubrics[0]
+                mine = sorted(rubric_of.get((name, v), [])) or [RUBRICS["passage"].version]
+                rubric, others = mine[-1], mine[:-1]
                 grades = PoolGrades(pool, judgments, rubric_version=rubric, batches=batches)
                 reasons: Counter[str] = Counter()
                 judged_ids, open_ids = [], []
@@ -263,12 +268,17 @@ def pools_state(home: Path, book: JobBook | None, judgments: list[Judgment]) -> 
                 row["coverage"] = _fig(
                     len(judged_ids) / n if n else None, "pool_coverage", numerator=len(judged_ids), denominator=n,
                     scope=f"entries with a valid raw grade from this run's completed tries (rubric {rubric})",
-                    exclusions=[f"{k}: {c}" for k, c in sorted(reasons.items())], contributing=judged_ids)
+                    exclusions=[f"{k}: {c}" for k, c in sorted(reasons.items())]
+                    + [f"judgments under rubric {o} are not counted" for o in others], contributing=judged_ids)
                 row["unknown"] = dict(reasons)
             rows.append(row)
             prev, prev_ctx = keys, ctx
         out.append({"name": name, "synthetic": name.startswith(SYNTHETIC_POOL_PREFIX), "versions": rows})
-    return {"pools": out, "errors": errors, "root": "$THEOEVAL_HOME/pools", "rubrics": rubrics,
+    return _pools_result(out, errors, rubrics)
+
+
+def _pools_result(pools: list[dict[str, Any]], errors: list[str], rubrics: list[str]) -> dict[str, Any]:
+    return {"pools": pools, "errors": errors, "root": "$THEOEVAL_HOME/pools", "rubrics": rubrics,
             "note": "A version is written once and only adds to its parent. Coverage is shown for the versions "
                     "this run judges and counts only its completed tries; an unjudged entry is unknown, never 0."}
 
@@ -335,7 +345,6 @@ def judging(run_path: Path, home: Path) -> dict[str, Any]:
         try:
             out[key] = read()
         except Exception as e:  # noqa: BLE001 - reported on the page instead
-            out[key] = {"error": f"{key} could not be read ({type(e).__name__})"} if key != "pools" else {
-                "pools": [], "errors": [f"pools could not be read ({type(e).__name__})"], "root": "$THEOEVAL_HOME/pools",
-                "rubrics": [], "note": ""}
+            why = f"{key} could not be read ({type(e).__name__})"
+            out[key] = {"error": why} if key != "pools" else _pools_result([], [why], [])
     return out
