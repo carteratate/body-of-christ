@@ -174,7 +174,7 @@ one-time setup in `docs/eval/runbook.md` ("Local setup").
 - **The commands, the forecast and the paid-run path (step 3).**
   - A paid run refuses to start without a cap you approved, the approver's name and a run
     name, and it refuses when the worst case is above the cap.
-  - A test blocks the network and runs every offline command, to prove nothing calls out.
+  - A test blocks the network and runs every offline command except `score`, to prove nothing calls out.
   - Check: `.venv/bin/python -m theoeval --help`.
   - Check: `.venv/bin/python -m pytest -q tests/test_theoeval_offline.py`.
 - **The live runner and the calibration tools (step 4 code, not yet run).**
@@ -210,7 +210,7 @@ Open:
 - **Only a real session can confirm some judge facts:**
   - that the login is your subscription with no API key;
   - that the model is exactly the one requested;
-  - that the judge's settings flags work together;
+  - that the judge's lockdown flag works in non-interactive mode;
   - the wording of the usage-limit message.
 
   The preflight refuses if any of them differs.
