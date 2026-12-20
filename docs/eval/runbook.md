@@ -57,11 +57,11 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
 | `validate` | Checks every case, suite, scenario and committed fixture, and that the recorded fresh-visitor search still matches the API | none |
 | `plan --suite S --scenario X` | The dry-run plan and budget forecast. Pick arms by code (`--arms 111 110`) or registry pipeline (`--pipelines NAME`). `--repetitions`, `--seed`, `--use-cache`, `--items`, `--json` | none |
 | `run --fixture prayer` | An offline fixture run, scored and exported (the same as `sample`) | none |
-| `run --fixture prayer --fastlane` | The eight Fastlane arms and production's control through the real runner on fakes (eval2b's acceptance run; refused until it merges) | none |
+| `run --fixture prayer --fastlane` | The eight Fastlane arms and production's control through the real runner on fakes (step 3's acceptance run, #705) | none |
 | `plan … --approval --cap USD` | Also the pre-run approval from the live runner: the manifest a paid run would record and its cap check (exit 2 until eval2b's `theoeval/live.py` merges) | none |
 | `run --suite S … --paid --cap USD --authorized-by NAME --run-id ID` | A live run through eval2b's live runner (#695). Refused (exit 3) without all four flags, with `--max-card-tokens` below its default, when the forecast is unbounded, or when the worst case with re-attempts is above the cap. It prints the approval, then runs; at the cap it stops (exit 4) and the same command with the same `--run-id` resumes without re-buying cached captures. **Only with Carter's approval of the cap** | paid providers, up to the cap |
-| `compare --runs RUN [RUN2] --baseline ARM --candidate ARM` | Paired per-case score differences. Cases judged against different pools are listed, not compared | none |
-| `losses --run RUN [--stage S]` | Each passage a stage cut, at its first cut, with its grades | none |
+| `compare --runs RUN [RUN2] --baseline ARM --candidate ARM` | Paired per-case score differences and a 95% paired bootstrap interval that resamples whole question families, with its verdict at the 0.5-point tie margin. Cases judged against different pools are listed, not compared | none |
+| `losses --run RUN [--stage S]` | Each passage a stage cut, at the stage that lost it (the first cut after it was last kept or added, as the dashboard shows it), with its grades | none |
 | `judge …` | The subscription judge queue, the same as `python -m theoeval.judge …` (see `docs/eval/judging.md`). `command`, `status`, `export` and `pilot --dry-run` start nothing; `preflight` and `pilot` use the subscription, so Carter runs them | subscription only, for `preflight` and `pilot` |
 | `export RUN`, `serve` | Re-export Parquet, the read API alone | none |
 | `dashboard` | The read API and the dashboard | `npm ci` on the first run only |
