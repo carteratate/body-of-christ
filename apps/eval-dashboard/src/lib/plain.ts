@@ -1,0 +1,291 @@
+// What every screen says in plain words (Carter, 20 Dec: "I have no idea what this is").
+// The figure labels and one-line meanings come from the read API's definitions
+// (services/api/theoeval/plain.py); this file holds the dashboard's own prose: what each view
+// is for, the setup switches, the grades and the scoring controls.
+import type { Tab } from "@/components/RunNav";
+
+// The tab names as shown. The route names stay as they are.
+export const TAB_LABEL: Record<Tab, string> = {
+  Overview: "Overview",
+  Quality: "Quality",
+  Trace: "Search steps",
+  Latency: "Speed",
+  Cost: "Cost",
+  Reliability: "Reliability",
+};
+
+// Each view opens with the question it answers and how to read it.
+export const VIEW_INTRO: Record<Tab, { question: string; read: string }> = {
+  Overview: {
+    question: "Which way of running the search gives the best results for its time and cost?",
+    read:
+      "Each row is one setup: one combination of search features. The table ranks them by overall score " +
+      "(out of 100) and shows how long and how much each search took. Tap any number to see how it was worked out.",
+  },
+  Quality: {
+    question: "How good are each setup's results, and is the difference from the comparison setup real?",
+    read:
+      "The overall score splits into five parts (ranking, useful passages, precision, variety, usefulness as a " +
+      "whole). The difference column says how far each setup is from the comparison setup, with a range: when the " +
+      "range crosses 0, the difference may be chance.",
+  },
+  Trace: {
+    question: "At which step of the search are good passages found, kept or lost?",
+    read:
+      "A search runs in steps: several ways of finding passages, then steps that merge, reorder and cut the list " +
+      "down to the cards shown. Each row is one step, averaged over the questions. Open a step to see every " +
+      "passage it handled.",
+  },
+  Latency: {
+    question: "How long does each setup make the reader wait?",
+    read:
+      "Typical time is the middle search (half were faster); slow-case time is what 1 search in 20 exceeds. " +
+      "Pick a search to see which steps it waited on.",
+  },
+  Cost: {
+    question: "What would each setup cost to run, and what was actually spent?",
+    read:
+      "Estimates multiply what each call used by the run's fixed prices. Money spent counts only calls that were " +
+      "paid for; fake calls and subscription judging are $0.",
+  },
+  Reliability: {
+    question: "Does each setup finish, and how steady are its results?",
+    read:
+      "Worked first time and worked in the end show failures and retries. The grading section shows how much of " +
+      "the judge's work is done. Steadiness compares each setup's cards with the comparison setup's, question by " +
+      "question.",
+  },
+};
+
+// The three switches a setup turns on or off (services/api/theoeval/plain.py SWITCHES).
+export const SWITCH_HELP: [string, string][] = [
+  [
+    "sample-answer search",
+    "(HyDE) an AI writes a short sample answer, and the search also looks for passages like it.",
+  ],
+  ["Cohere reorder", "Cohere's reranker reorders the passages found before the final choice."],
+  ["AI final pick", "(listwise) an AI model reads the shortlist and picks the cards to show, in order."],
+];
+
+export const SETUP_HELP =
+  "A setup is one way of running the search. Its name, like a101, lists its three switches in order, 1 for on " +
+  "and 0 for off: a101 has the sample-answer search on, the Cohere reorder off and the AI final pick on. " +
+  '"control" is today\'s production search, kept unchanged as a yardstick.';
+
+export const GRADE_HELP =
+  "A judge grades each passage for the question, from 4 down to 0: 4 exceptional (decisive or central), " +
+  "3 strong (direct, worthwhile progress), 2 supporting (useful background), 1 tangential, 0 irrelevant. " +
+  '"Strong" means 3 or 4; "?" means not graded yet.';
+
+// The five parts of the overall score, by their letter in the URL (?R=0.3 ...). Same wording
+// as services/api/theoeval/plain.py; a test keeps the names equal.
+export const PART: Record<"R" | "Y" | "P" | "C" | "H", { name: string; help: string }> = {
+  R: { name: "Ranking", help: "are the best passages near the top?" },
+  Y: { name: "Useful passages", help: "how much strong material it shows; each adds less than the one before." },
+  P: { name: "Precision", help: "how much of what it shows is worth reading; weak or repeated cards pull it down." },
+  C: {
+    name: "Variety",
+    help: "do the passages add different things rather than repeat each other (the judge's grade of the set).",
+  },
+  H: {
+    name: "Usefulness as a whole",
+    help: "the judge's grade of the whole set as a starting point for the question.",
+  },
+};
+
+// The scoring controls (ProfileBar).
+export const WEIGHTS_HELP =
+  "The overall score adds five parts, each out of 100, by these weights. Change a weight to see how the ranking " +
+  "would change if you cared more about that part. Nothing is saved: the change lives in this page's address " +
+  "only, and Reset puts the standard weights back.";
+
+export const PRECISION_VARIANT_HELP =
+  'How precision counts the cards: "every card the same" (standard) or "top cards count more".';
+
+export const COMPARE_WITH_HELP =
+  "The setup every other one is measured against in the difference columns. Standard: the last setup listed, " +
+  "usually production's switches.";
+
+export const SAME_QUESTIONS_HELP =
+  "Setups are compared only on questions every setup answered and that could be scored, so a setup is never " +
+  "helped or hurt by a question another one skipped.";
+
+export const EXPLORING_NOTE =
+  "You changed the weights: these rankings are a what-if, not the run's official result. Nothing is saved; " +
+  "Reset puts the standard weights back.";
+
+export const STANDARD_NOTE = "Standard weights: this is the run's official result.";
+
+// The search's steps, as the trace names them (app/rag/pipelines/runner.py and rag/steps/).
+export const STAGE: Record<string, { name: string; help: string }> = {
+  "retrieve:query": {
+    name: "Meaning search",
+    help: "finds passages whose meaning is close to the question (vector search).",
+  },
+  "retrieve:fts": { name: "Word search", help: "finds passages that contain the question's words (keyword search)." },
+  "retrieve:hyde": {
+    name: "Sample-answer search",
+    help: "an AI writes a short sample answer, and this finds passages like it (HyDE).",
+  },
+  eligibility: { name: "Unpublished passages removed", help: "drops passages that are not in the searchable corpus." },
+  fuse: { name: "Lists merged", help: "combines the search lists into one ranking (reciprocal rank fusion)." },
+  collection_trim: {
+    name: "Shortlist for Cohere",
+    help: "per collection, only the top passages are sent to Cohere, to keep its cost down.",
+  },
+  cohere: { name: "Cohere reorder", help: "Cohere's reranker scores the shortlist and reorders it." },
+  seat_trim: {
+    name: "Top few per collection",
+    help: "keeps the best few passages of each collection after reordering.",
+  },
+  listwise: { name: "AI final pick", help: "an AI model reads the shortlist and picks the cards to show, in order." },
+  dedup: {
+    name: "Duplicates removed",
+    help: "drops a passage that nearly repeats a neighbouring passage of the same document.",
+  },
+  source_cap: { name: "Limit per source", help: "keeps at most a few passages from one chapter or work." },
+  collection_guarantee: {
+    name: "One per collection",
+    help: "adds the best passage of a chosen collection that would otherwise show none.",
+  },
+  quota_cap: { name: "Limit per collection", help: "keeps at most the chosen number of cards per collection." },
+  display: { name: "Cards shown", help: "what the reader saw, in order." },
+  // Spans that serve several steps, as the cost and speed views name them.
+  embed: { name: "Turning text into vectors", help: "the question is turned into numbers for meaning search." },
+  hyde: { name: "Writing the sample answer", help: "an AI writes the sample answer used by sample-answer search." },
+  judge: { name: "Grading", help: "the judge grading passages and sets." },
+};
+
+export function stageName(stage: string): string {
+  return STAGE[stage]?.name ?? stage;
+}
+
+// Why a step dropped a passage, for the reason codes the runner records.
+export const REASON: Record<string, string> = {
+  below_include_floor: "the AI did not choose it",
+  below_keep_floor: "its score was below the minimum",
+  beyond_seats: "past the top few of its collection",
+  global_cap: "past the overall limit",
+  quota_cap: "past the limit per collection",
+  cohere_unit_budget: "not in Cohere's shortlist",
+  not_in_corpus: "not in the published corpus",
+  not_searchable: "hidden from search",
+  not_guaranteed: "not needed to fill a collection",
+};
+
+export function reasonText(reason: string | null): string | null {
+  return reason === null ? null : (REASON[reason] ?? reason);
+}
+
+// What a step did with a passage (StageEvent.decision).
+export const DECISION: Record<string, string> = {
+  kept: "kept",
+  added: "added",
+  dropped: "dropped",
+  merged: "folded into a near-duplicate",
+  not_selected: "not chosen",
+  attached: "shown with another card",
+};
+
+// How a search ended (Attempt.completion).
+export const COMPLETION: Record<string, string> = {
+  running: "still running",
+  completed: "finished",
+  degraded: "finished with a fallback",
+  failed: "failed",
+  abandoned: "given up",
+};
+
+// A retrieval list's label (StageEvent.path_label: query, fts, hyde, hyde_1 ...).
+export function pathName(label: string): string {
+  const m = /^hyde_(\d+)$/.exec(label);
+  if (m) return `Sample-answer search ${Number(m[1]) + 1}`;
+  return { query: "Meaning search", fts: "Word search", hyde: "Sample-answer search" }[label] ?? label;
+}
+
+// A provider as the cost view names it; a fake one says so.
+export function providerName(p: string): string {
+  const fake = p.startsWith("fake-");
+  const base = fake ? p.slice(5) : p;
+  const name =
+    {
+      fts: "Word search",
+      qdrant: "Vector database",
+      embed: "Turning text into vectors",
+      hyde: "Writing the sample answer",
+      listwise: "AI final pick",
+      cohere: "Cohere",
+    }[base] ?? base;
+  return fake ? `${name} (simulated)` : name;
+}
+
+// A recorded reason with the runner's words for its steps replaced by the dashboard's.
+// Only whole phrases the runner and samples are known to write; anything else is shown as
+// recorded, never half-rewritten.
+const REASON_PHRASES: [string, string][] = [
+  ["listwise timed out", "the AI final pick timed out"],
+  ["one HyDE draw failed", "one sample-answer search failed"],
+  ["judge: misleading attribution", "the judge says a card names the wrong author or speaker"],
+];
+
+export function plainReason(r: string): string {
+  return REASON_PHRASES.reduce((s, [from, to]) => s.split(from).join(to), r);
+}
+
+// The kinds of problem that rule a setup out (theoeval/metrics.py Block.kind).
+export const BLOCK_KIND: Record<string, string> = {
+  attribution: "wrong author or speaker",
+  citation: "asked-for passage not shown",
+  access: "showed a passage that should be hidden",
+  rights: "showed a passage not cleared to show",
+  scope: "outside the chosen collections",
+  voice: "wrong voice (who is speaking)",
+};
+
+// Why a search fell back (Attempt.degradations).
+export const DEGRADATION: Record<string, string> = {
+  hyde_partial: "part of the sample-answer search failed",
+  rrf_fallback: "Cohere did not answer, so the merged list was used as it was",
+  listwise_fallback: "the AI final pick did not answer, so the earlier order was used",
+};
+
+export function degradationText(d: string): string {
+  return DEGRADATION[d] ?? d.replace(/_/g, " ");
+}
+
+// The scorer's reasons for leaving something out, reworded (theoeval/scoring_run.py, views.py).
+export function plainExclusion(x: string): string {
+  return x
+    .replace(
+      /exact_lookup case: not scored by Q \(it has its own profile\)/,
+      "a known-answer question: scored separately, not in the overall score",
+    )
+    .replace(
+      /gap case: not scored by Q \(it has its own profile\)/,
+      "a no-answer question: scored separately, not in the overall score",
+    )
+    .replace(
+      /no set judgment: C, H and Q undefined/g,
+      "the set of cards was not graded as a whole, so there is no overall score",
+    )
+    .replace(/no set judgment/g, "the set of cards was not graded as a whole")
+    .replace(
+      /displayed passage\(s\) not in pool ([^:]+):.*$/,
+      "card(s) shown are not in the saved grade list $1, which needs a new version",
+    )
+    .replace(/displayed card\(s\) unjudged/g, "card(s) shown were not graded")
+    .replace(/^attempt (\w+)/, (_, c: string) => `the search ${COMPLETION[c] ?? c}`)
+    .replace(/not quality-eligible/g, "not counted for quality");
+}
+
+// A judge-consistency test's name (theoeval/calibration conditions).
+export function conditionName(k: string): string {
+  const m = /^b(\d+)$/.exec(k);
+  if (m) return `batches of ${m[1]}`;
+  return { complementarity: "Variety", holistic: "Usefulness as a whole" }[k] ?? k.replace(/_/g, " ");
+}
+
+// A question's text from a view's head, falling back to its id.
+export function questionText(head: { questions?: Record<string, string> }, caseId: string): string {
+  return head.questions?.[caseId] ?? caseId;
+}

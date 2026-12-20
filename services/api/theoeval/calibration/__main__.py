@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -41,11 +40,16 @@ from theoeval.judge.backend import DEFAULT_EFFORT, DEFAULT_MODEL
 from theoeval.records import Case
 
 
-def _cases() -> dict[str, Case]:
+def _cases(*runs: RunDir) -> dict[str, Case]:
+    """The suite's cases, plus any case a given run records that the suite lacks (a fixture
+    run carries its own question, such as the prayer example's). The suite's wins."""
     from theoeval.suites.suite import load_cases
 
     out = {c.case_id: c for c in load_cases("cases")}
     out.update({c.case_id: c for c in load_cases("diagnostics")})
+    for run in runs:
+        for c in run.iter(Case):
+            out.setdefault(c.case_id, c)
     return out
 
 
@@ -101,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.cmd == "select":
         sources = [Source.load(rid) for rid in a.sources]
-        cases = _cases()
+        cases = _cases(*(RunDir.open(rid) for rid in a.sources))
         held = {c for src in sources for att in src.attempts for c in [att.case_id]}
         candidates = [c for cid, c in cases.items() if cid in held]
         qs = select_questions(candidates, n=a.questions, seed=a.seed, require=a.require)
@@ -120,10 +124,15 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "prepare":
         m = _manifest(a.name)
         sources = [Source.load(rid) for rid in m.source_runs]
+        cases = _cases(*(RunDir.open(rid) for rid in m.source_runs))
         run, plan = prepare_calibration_run(
-            m, sources, _cases(), run_id=a.run, home=None, model=a.model, effort=a.effort or None,
+            m, sources, cases, run_id=a.run, home=None, model=a.model, effort=a.effort or None,
             created_at=datetime.now(UTC), batch_sizes=a.batch_sizes, repeats=a.repeats,
         )
+        recorded = {c.case_id for c in run.iter(Case)}
+        for q in m.questions:  # so `judge` finds a question the suite lacks
+            if q.case_id not in recorded:
+                run.append(cases[q.case_id])
         print(_forecast_md(run, a.pilot, a.tokens_per_window))
         print(f"\nrun {a.run} prepared with {len(plan.jobs)} jobs, nothing sent; forecast in {run.path / 'forecast.md'}")
         return 0
@@ -137,45 +146,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     # judge: the only command that uses the subscription.
-    import tempfile
-
-    from theoeval.judge.backend import ClaudeSubscriptionBackend, Invocation, SubprocessPort
-    from theoeval.judge.preflight import preflight, write_report as write_preflight
-    from theoeval.judge.queue import JudgeQueue, Limits
-    from theoeval.records import Passage
-
-    from theoeval.judge.queue import JobBook
+    from theoeval.judge.queue import Limits
+    from theoeval.judge.session import judge_session
 
     run = RunDir.open(a.run)
     load_plan(run)
-    planned = {(job.model, job.effort) for job in JobBook.load(run).jobs.values()}
-    if len(planned) != 1:
-        print(f"refused: the run's jobs name {len(planned)} model and effort pairs; judge one at a time", file=sys.stderr)
-        return 3
-    model, effort = planned.pop()
-    inv = Invocation(model=model, effort=effort)
-    workdir = Path(tempfile.mkdtemp(prefix="theoeval-judge-", dir="/tmp"))
-    port = SubprocessPort()
-    report = preflight(port, workdir, invocation=inv, parent_env=dict(os.environ),
-                       extra_usage_off_confirmed=a.extra_usage_off_confirmed)
-    for c in report.checks:
-        print(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
-    write_preflight(report, run.path / "judge_preflight.json")
-    if not report.ok:
-        print("refused: jobs stay pending")
-        return 3
-    q = JudgeQueue(
-        run=run, backend=ClaudeSubscriptionBackend(port, workdir, inv), cases=_cases(),
-        passages={p.passage_id: p for p in run.iter(Passage)}, texts=JsonlTextStore(run.path / TEXTS),
-        preflight=report, limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens),
-        should_pause=lambda: (run.path / "PAUSE").exists(),
-    )
-    res = q.run_queue()
-    print(f"stopped: {res.stopped}; dispatched {res.dispatched}; tokens {res.tokens_used}; run total "
-          f"{res.run_tokens_used}; states {res.counts}; remaining {len(res.remaining)}")
-    if res.detail:
-        print(f"detail: {res.detail}")
-    return 0 if res.stopped == "done" else 3
+    return judge_session(run, cases=_cases(run), texts=JsonlTextStore(run.path / TEXTS),
+                         extra_usage_off_confirmed=a.extra_usage_off_confirmed,
+                         limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens))
 
 
 if __name__ == "__main__":

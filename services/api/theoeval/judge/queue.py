@@ -32,6 +32,7 @@ Records: jobs and events go to the run directory's ``judge_jobs.jsonl`` and
 
 from __future__ import annotations
 
+import bisect
 import fcntl
 import json
 import threading
@@ -39,7 +40,7 @@ import time
 from collections import Counter
 from collections.abc import Callable, Iterable
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -63,6 +64,9 @@ class QueueRefused(RuntimeError):
 class _ProviderView:
     name: str
     billing: Billing
+
+
+QUEUE_SESSION = "judge_queue.json"  # the last session's report and limits (judgeview reads it)
 
 
 @dataclass(frozen=True)
@@ -297,7 +301,9 @@ class JudgeQueue:
             except BlockingIOError as e:
                 raise QueueRefused("another queue is judging this run; one queue per run") from e
             try:
-                return self._run_locked()
+                report = self._run_locked()
+                self._write_session(report)
+                return report
             finally:
                 fcntl.flock(lockfile.fileno(), fcntl.LOCK_UN)
 
@@ -335,6 +341,7 @@ class JudgeQueue:
             else:
                 queue.append(j)
 
+        rank = {j.job_id: i for i, j in enumerate(queue)}  # planning order, the order of judge_jobs.jsonl
         lock = threading.Lock()
         reserved = 0
         stop: list[str] = []
@@ -379,7 +386,12 @@ class JudgeQueue:
                 queue.insert(0, job)  # not the job's fault: it stays pending
             elif state in COUNTS_AS_TRY:
                 if book.tries(job.job_id) < self.limits.max_tries:
-                    queue.append(job)
+                    # Back near its planned place: callers plan what matters most first
+                    # (displayed cards before intermediate passages), and a retry keeps that.
+                    # Never ahead of the next waiting job, so a CLI that fails fast spreads its
+                    # errors over jobs instead of spending one job's every try in a row.
+                    at = bisect.bisect_left(queue, rank[job.job_id], key=lambda j: rank[j.job_id])
+                    queue.insert(max(at, 1) if queue else 0, job)
                 else:
                     report.exhausted.append(job.job_id)
 
@@ -426,6 +438,17 @@ class JudgeQueue:
         report.exhausted = sorted(exhausted)
         report.remaining = sorted(j for j in final.jobs if final.state(j) not in TERMINAL and j not in exhausted)
         return report
+
+    def _write_session(self, report: QueueReport) -> None:
+        """The last session's report and limits, for the dashboard (``judgeview``): overwritten
+        each session, atomically. The job and event files stay the record; this only says how the
+        last session ended and which retry cap it applied."""
+        doc = {**asdict(report), "complete": report.complete, "at": _now().isoformat(),
+               "limits": asdict(self.limits)}
+        try:
+            atomic_write_text(self.run.path / QUEUE_SESSION, json.dumps(doc, indent=1, sort_keys=True) + "\n")
+        except OSError:  # advisory: the judging is recorded; never lose the report over this file
+            pass
 
     def _reconcile(self, book: JobBook) -> None:
         """Close tries a crash left open: judged but unrecorded, or dispatched and lost."""

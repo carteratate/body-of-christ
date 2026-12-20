@@ -19,7 +19,7 @@ current version.
 | `StageEvent` | What one stage did to one passage. The decision is one of: `kept` (with a rank); `added` (put in by a later stage, such as the collection guarantee, with a reason); `dropped` (with a reason); `merged` (into another passage); `not_selected` (an opaque model omission, with no invented reason); or `attached` (context shown with a card, with its `relation`). `stage_id` and `parent_stage_ids` link stage instances, so fusion names every path it read. `path_label` tells apart the lists within one family (`hyde`, `hyde_1`) |
 | `ProviderSpan` | One provider call: monotonic times, retries, usage, and a `billing` of `fake`, `subscription` or `paid`. Only a `paid` span carries dollars |
 | `Judgment` | One judge output, with the grades its task needs. `status` keeps valid, invalid, uncertain, unjudgeable and abstained outputs apart, and only a valid one has grades. `context_variant` says whether the judge saw the raw candidate or the displayed card. A set judgment carries per-card `contributions`. A preference judgment names both sets and whether the sides were swapped. `backend: synthetic` marks a grade no model produced |
-| `Score` | A derived score. It can be recomputed from judgments and is never the source of truth. An `interval` is paired against `baseline_arm_id` |
+| `Score` | A derived score. It can be recomputed from judgments and is never the source of truth. An `interval` is paired against `baseline_arm_id`: scoring a run against a frozen pool stores it on each arm's aggregate against the run's last arm (the Quality view's default baseline), computed over the stored scores with the view's method and settings (95%, whole families redrawn, the same draws and seed) |
 
 Hashes that join records are built only by `theoeval/hashing.py`, and each one carries
 `RECIPE_VERSION`. The three recipes:
@@ -174,9 +174,16 @@ prints a dry-run plan. Both call nothing.
 - **Cases.** `cases.jsonl` holds `legacy-000` to `legacy-079`, `run_eval_suite.py`'s
   questions with their text, index, category and rationale unchanged (a test pins the
   runner's old query hash). `new_cases.jsonl` holds the 20 new cases for the plan's ten
-  gaps; it lands in its own PR once Carter has read them, and until then full-100, which
-  `requires` it, is unavailable. `diagnostics.jsonl` holds the prayer example, outside
-  the 100.
+  gaps, two each (`new-001` to `new-020`, tagged `gap:<name>`), with Carter's amendments
+  of 20 Dec 2026 (PR #700). full-100 `requires` it. `diagnostics.jsonl` holds, outside the
+  100, the prayer example and the correctly spelled controls for the two misspelled cases
+  (`diag-spelling-015`, `-016`: only the misspellings corrected, same family).
+- **Assertions.** `includes_each_work` names a work the displayed cards should include; a
+  miss is listed in Quality's `requested_works_missing`, and other sources are never
+  penalized (it is not a promotion block). `within_scope` is for a scoped search's
+  collections, documents and works by ID, never a title. No evaluation-only field
+  (rationale, intent, category, tags, difficulty, assertions, family) reaches a judge: the
+  prompt carries the question alone (`test_no_evaluation_only_field_reaches_a_judge`).
 - **Suites.** `manifests/` names smoke-10 ⊂ development-30 ⊂ full-100 and legacy-80 ⊂
   full-100, by explicit IDs or a selection by tags and profiles. A suite outside its
   declared parent does not load.
@@ -236,9 +243,15 @@ no trace, and a run with one decides exactly what a run without one decides:
 | `display` | run | the results in order |
 
 The listwise model scores every card it is given, so no stage emits `not_selected`
-today; a low score is dropped at `dedup` under the include floor. Retrieval and fusion
-events carry no `raw_score` for now (the rows hold no similarity), and a recorder hook
-that raises is noted in `StageTrace.errors` without touching the run.
+today; a low score is dropped at `dedup` under the include floor. Raw scores (G10):
+- A vector list's events carry Qdrant's similarity (`score_source` `qdrant_similarity`).
+  `_search_vector` collects it only while a trace is active; production's call and rows
+  are master's.
+- Fusion and every stage after it carry RRF's or the reranker's score.
+- Keyword-search events carry ranks only. Reading `ts_rank` would change the SQL
+  production sends.
+
+A recorder hook that raises is noted in `StageTrace.errors` without touching the run.
 
 `theoeval/ports.py` fakes the runner's ports at their lowest seams and logs every call,
 which is how a test shows that a disabled stage made none. `tests/runner_scenarios.py`
@@ -353,7 +366,14 @@ tracing on, against production's providers. eval2a's CLI calls both
 - **Refusals.** These happen before any call:
   - no cap or no authorizer;
   - an unbounded forecast;
-  - a cap below the remaining worst case plus what is already spent;
+  - a cap that, less what is already spent, does not cover the next search's worst case
+    (`start_needs_usd`). A cap below the whole plan's worst case is allowed: the run
+    stops cleanly at the cap, exports what it bought, and says how far it got
+    (`cap_covers`). Every HTTP request a paid call sends is counted at the transport: a
+    retry inside the call settles it at its whole reservation, and a request beyond those
+    the reservation was priced for reserves the call's worst case again or is never sent.
+    A call costing more than its reservation raises `WorstCaseExceeded`, reported apart
+    from an ordinary stop at the cap;
   - a plan with no `capture_inputs`;
   - a resume under another plan, cap or authorizer, or with an open reservation.
 - **The cap.** Before each item, an item the remaining cap cannot cover is not started,
@@ -375,6 +395,11 @@ tracing on, against production's providers. eval2a's CLI calls both
   - traced `StageEvent`s, including a replayed capture's retrieval stages;
   - `Passage` facts from the candidates, with access read from `documents.reader_access`
     (a document it cannot read counts as excerpt-only).
+  - every recorded passage's text in the run's own `texts.jsonl` (`{"content_sha256",
+    "content"}` per line, ASCII-escaped, each hash once), written before the records that
+    name it. That is what calibration's sources and the read API read. Like the records,
+    a half-written last line is cut on the next open and skipped by readers. It stays in
+    the run folder, local.
 
   Whatever ends an attempt (a crash included), its spans and a settled record are
   written, so no dollar goes unrecorded and the run stays resumable. Judging is a
@@ -394,6 +419,153 @@ Each displayed card lists its `attached` context (stage `attach_context`, decisi
 are the article's answer, shown below it) or `answers` (the card is a reply; the part is
 the objection it answers, shown above it). Scoring already leaves attached context out of
 the pool.
+
+## Scoring's acceptance checks (G4, G27)
+
+- **Preferences.** `tests/test_theoeval_scoring.py` asserts the plan's intended winner for
+  A, B, B reordered, C and D. position-v1 gives every one. original-v1 misses only B, by
+  0.23 points, as the plan says it would.
+- **Winner sensitivity.** `theoeval/sensitivity.py` reports it: every one-step
+  perturbation of either side (an adjacent swap, an appended junk card, the last card
+  dropped, or one grade moved by one), the share that flips the winner, and the share
+  among layout changes alone. Layout changes keep the pair's pool; a grade change
+  rebuilds it. Set grades stay fixed. The report for the plan's cases is pinned as a
+  regression detector:
+  - B under original-v1 and C under both profiles are fragile: half of all layout
+    changes flip them.
+  - position-v1 makes B robust to layout. A, B reordered and D never flip on layout.
+  - **C is a finding.** The plan calls it a "decisive right", but with its mock set
+    grades it wins by 2.9 points, and an added or dropped card flips it. The plan's next
+    step for that is to test discounting redundant yield before altering weights.
+  - On 300 seeded unseen pairs, layout flips fall as the margin widens. Below one point
+    more than 20% flip; at six points or more fewer than 2% do.
+- **Not tested here.** "Requested author scope" and whether two witnesses are really
+  independent are the set judge's calls. Scoring's part is tested: two distinct passages
+  both earn yield, and a repeated one earns once.
+- **Fastlane rules.** `tests/test_theoeval_fastlane_rules.py` runs all eight Fastlane arms
+  and the control, in a standard and a focused search. In every arm:
+  - a passage Postgres hides or lacks is never shown or attached, and the trace says why;
+  - voice and role survive reranking;
+  - a displayed objection carries its answer;
+  - the per-source cap (per work, and per chapter in a focused search), the quota and the
+    cosine-duplicate check hold. Each binds in the fixture, so the tests fail when the
+    rule does.
+
+## Path-subset arms (#695 experiment 3)
+
+`registry.PATH_ARMS` holds the seven non-empty subsets of production's three retrieval
+paths, named by bits for direct vector, HyDE and keyword: `paths_100` is direct vector
+alone, and `paths_111` is all three. Plans name them as `paths_<bits>`. Each arm is the
+pinned control (`FASTLANE_CONTROL`) except for its paths:
+- **Same depth.** Its per-path depth is pinned at the control's three-path value, so
+  removing a path never also deepens the others. `paths_111` therefore searches and
+  ranks exactly as the control does, which a test checks. Its pinned depth is part of
+  its retrieval shape, though, so a plan holding both captures each once. The depth is
+  fixed when the registry loads, from that moment's settings.
+- **The switch.** The direct-vector path is the new `RetrievalConfig.query` (default on).
+  With it off the question is not embedded, and `retrieve_vector.run` gets
+  `query_path=False`. Production never sets it, and its calls are master's.
+- **Not yet.** Budget sweeps (experiment 5) and native budgets for the arms without
+  Cohere (C8) wait for Carter's choice of budgets.
+
+## Citation-directed retrieval arms (#728, evaluation only)
+
+A model proposes references, a deterministic resolver (eval2a's) maps each one to corpus
+passages, and those passages join the search. The code is in
+`app/rag/steps/citation_retrieval.py`; the arms are `registry.CITATION_ARMS`, resolved by
+`citation_arm` (`cite_...`) and `plan.registry_pipeline`, never in `PIPELINES`. Every arm
+is production's control except for its `PipelineConfig.citation`.
+
+- **Configuration 1** (`cite_alone_<none|cohere|llm|both>`): the citations are the only
+  candidates and nothing is retrieved. The four downstream choices are the Fastlane
+  arms' rerank configurations.
+- **2a** (`cite_rrf`): the citation list votes in fusion as one more family, applied to
+  the fused pool, so a replayed retrieval capture serves it. Two edge differences from
+  fusing all four paths at once: a path's top-three passage inside `top_n` is not known
+  to be protected, and a cited passage RRF had cut re-enters with its citation vote alone.
+- **2b** (`cite_cohere_<expand|sub>`): with `expand`, one more Cohere call scores the
+  citation passages Cohere had not seen, and existing scores stand. Its own cost and time
+  are in `citation_inject`'s `info.incremental`. With `sub`, they lead each collection's
+  list, cut to the number of documents Cohere would have read from the fused list alone,
+  so they displace that tail (`info.displaced`): the same number of documents read.
+- **2c** (`cite_seats_<expand|sub>`): reserved seats in the listwise pool past Cohere's
+  cut. With `expand`, they are added; with `sub`, they replace the lowest-scored seats one
+  for one, never a collection's only seat.
+
+`c<cap>` (default 25 for configuration 1, 8 otherwise) is the most citation passages a
+search admits, in citation order. The name's last two parts are the catalogue level
+(`A0`/`A1`/`A2`) and the proposer model.
+
+**Guards.** A passage is admitted only if:
+- the resolver calls it eligible;
+- its collection is one the search covers;
+- the search's genre, issuer and work scopes do not exclude it. A row must carry
+  `genre`/`issuer` when the search excludes either; otherwise it is `scope_unchecked`.
+  A known None is never excluded, as in search;
+- `fetch_positions` finds it visible, the same check every vector candidate passes. On a
+  schema before 0042 that check is only "the row exists".
+
+When the lookup does not run, every citation passage is dropped
+(`visibility_unchecked`), since no Qdrant filter stands behind them. An orphan drops only
+itself. The cap then takes the first `cap` passages that passed every guard.
+Excerpt-only documents stay eligible, as in search.
+
+**Port.** `CitationSource.retrieve(query, collections=, config=, cost_tracker=)` returns
+`CitationRetrieval`. Each `CitationRecord` mirrors eval2a's `Resolution`: `passage_ids` in
+reading order, `ineligible` with its reasons, and `collections`. It is set for a run with
+`citation_retrieval.use_source`. Without a source a citation arm fails at its `citations`
+stage. Offline runs use `theoeval.citations.FakeCitationSource`.
+
+**Trace.**
+- The `citations` stage lists the admitted passages. Its `info` holds:
+  - `lifecycle`: per citation, its rank, raw text, outcome, reason and resolver version,
+    plus each passage's status (`admitted`, `over_cap`, `duplicate`, `out_of_scope`,
+    `no_row`, `ineligible:<reason>`, `not_searchable`, `not_in_corpus`,
+    `visibility_unchecked`, `excluded_by_scope`, `scope_unchecked`) and
+    `found_by_retrieval` (a retrieval path found it, read from the trace's path lists when
+    tracing, else the fused pool; None in configuration 1, which retrieves nothing);
+  - `fallback`: `resolved_eligible` (distinct, inside the collections and scopes),
+    `resolved_visible` (of those, visible), `admitted` (after the cap),
+    `exact_reference`, and `below_threshold` for 1, 3, 5 and 8 (counted on visible);
+  - `proposal`: model, level, usage, latency, catalogue version and prompt hash.
+- `citation_inject` records what injection did to a pool (`added` with
+  `citation`/`citation_expansion`/`citation_reserved_seat`, `dropped` with
+  `citation_substituted` or `fusion_cutoff`).
+- Survival at later stages is read by passage id, as for any passage. In configuration 1
+  the `citations` stage is the run-wide head, so every later stage descends from it;
+  `citation_inject` names it as a parent.
+
+**Not yet** (the next PR, once eval2a's proposer lands):
+- the real source;
+- the proposer's forecast stage and paid seam (`live._pipeline` refuses citation arms
+  until then);
+- sharing one proposal across arms through the stage cache;
+- writing stage summaries (the lifecycle) into run records.
+
+`shared_runner` and `runner.run_from_candidates` refuse citation arms.
+
+## Plain language in the read API
+
+Every definition from `GET /api/definitions` also carries `label` (words, not letters) and
+`plain` (what the figure tells you), from `theoeval/plain.py`; `add_plain` raises at import
+when a definition has none. Every view's head adds each arm's `meaning` (its three switches
+in words; the production control says so) and `no_comparison`: why no quality can be
+compared, in plain words, or null when it can. The question payload's arms carry `meaning`
+too. Indicator notes, the frontier note, transition approximations, latency's missing list
+and the judging notes are plain sentences.
+
+## Overview filters and the dashboard's type contract
+
+`GET /api/runs/{run}/views/{name}` takes `arms=a,b,…`, a cohort: questions are paired over
+those arms only (`score_run` gets a manifest limited to them), while the pool that sets
+the ideal still holds every arm's evidence. The Overview also takes `blocked=exclude`,
+`cost_cap` (USD per attempt) and `latency_cap` (median ms). Filters apply before the
+frontier: each arm carries `filtered_out` (reasons) and a set-aside arm neither joins the
+frontier nor dominates. `theoeval.contract_samples` writes samples of every payload the
+dashboard reads to `apps/eval-dashboard/src/lib/contract/`; `contract.test.ts` checks the
+dashboard's types against them with `tsc`, and `tests/test_theoeval_contract_samples.py`
+fails when the API's shape drifts from them. The eval-dashboard CI job runs on changes
+under `services/api/theoeval/` too.
 
 ## Open for later steps
 

@@ -35,7 +35,11 @@ class JsonlTextStore:
         self.texts: dict[str, str] = {}
         if not path.exists():
             return
-        for n, line in enumerate(path.read_text("utf-8").splitlines(), start=1):
+        lines = path.read_text("utf-8").split("\n")
+        # Split on newline only: str.splitlines() also breaks on U+2028, U+2029 and NEL,
+        # which passage text may hold. The last piece has no newline: empty, or a line a
+        # crash left half-written, which is skipped as artifacts.py's readers skip one.
+        for n, line in enumerate(lines[:-1], start=1):
             if not line:
                 continue
             row = json.loads(line)
@@ -104,7 +108,7 @@ class Source:
             p.context_sha256 is None or self.texts.get(p.context_sha256) is not None)
 
     def displayed(self, attempt_id: str) -> list[Passage]:
-        shown = [e for e in self.events.get(attempt_id, ()) if e.stage == "display" and e.decision == "kept"]
+        shown = [e for e in self.events.get(attempt_id, ()) if e.stage == "display" and e.decision in ("kept", "added")]
         return [self.passages[e.passage_id] for e in sorted(shown, key=lambda e: e.output_rank or 0)]
 
     def sightings(self, case_id: str) -> dict[str, Sighting]:

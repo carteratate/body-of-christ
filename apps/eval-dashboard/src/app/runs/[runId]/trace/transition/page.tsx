@@ -5,6 +5,7 @@ import { Grade, Hist } from "@/components/Grade";
 import { toQuery } from "@/components/RunNav";
 import { ViewShell } from "@/components/ViewShell";
 import { num } from "@/lib/format";
+import { DECISION, pathName, questionText, reasonText, stageName } from "@/lib/plain";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-// G11: one stage of one arm, question by question. Every passage the stage saw, with its input
+// G11: one step of one setup, question by question. Every passage the stage saw, with its input
 // and output ranks, decision and reason, its pool grade, and, for a strong passage it cut, the
 // weakest kept passage that took its place; the instance's ceiling figures beside it.
 const CUT = new Set(["dropped", "not_selected", "merged"]);
@@ -41,12 +42,16 @@ export default async function TransitionPage({ params, searchParams }: Props) {
   return (
     <ViewShell head={v} active="Trace" query={back.toString()}>
       <p className="small">
-        <Link href={`/runs/${run}/trace?${back.toString()}`}>← Trace</Link> · arm <strong>{v.arm}</strong> · stage{" "}
-        <strong>{v.stage}</strong>
-        {v.case_id ? ` · question ${v.case_id}` : ""}
+        <Link href={`/runs/${run}/trace?${back.toString()}`}>← Search steps</Link> · setup <strong>{v.arm}</strong> ·
+        step <strong>{stageName(v.stage)}</strong>
+        {v.case_id ? ` · question "${questionText(v, v.case_id)}"` : ""}
       </p>
-      <nav className="controls" aria-label="Stage">
-        <span className="small">Stage:</span>
+      <p className="intro">
+        Every passage this step received or found, question by question: where it stood going in and coming out, its
+        grade, and what the step did with it.
+      </p>
+      <nav className="controls" aria-label="Step">
+        <span className="small">Step:</span>
         {v.stages.map((s) => (
           <Link
             key={s}
@@ -54,60 +59,61 @@ export default async function TransitionPage({ params, searchParams }: Props) {
             aria-current={s === v.stage ? "page" : undefined}
             className={s === v.stage ? "frontier" : ""}
           >
-            {s}
+            {stageName(s)}
           </Link>
         ))}
       </nav>
       <p className="small muted">{v.note}</p>
-      {v.questions.length === 0 && <p>No completed attempt of this arm ran this stage.</p>}
+      {v.questions.length === 0 && <p className="empty">No finished search of this setup ran this step.</p>}
       {v.questions.map((q, qi) => (
         <details key={q.attempt_id} open={qi < 3 || v.case_id !== null} className="transition" data-testid="tq">
           <summary>
-            <strong>{q.case_id}</strong> {q.question}{" "}
+            <strong>{q.question ?? q.case_id}</strong>{" "}
             <Link href={`/runs/${run}/cases/${encodeURIComponent(q.case_id)}`} className="small">
-              inspect
+              open this question
             </Link>
           </summary>
           {q.instances.map((i) => (
             <div key={i.stage_id} className="instance">
               {(i.collection || q.instances.length > 1) && (
                 <p className="small">
-                  Instance {i.stage_id}
-                  {i.collection ? ` · ${i.collection}` : ""}
+                  {i.collection ? `In the ${i.collection} collection` : "One run of this step"}
+                  <span className="muted"> ({i.stage_id})</span>
                 </p>
               )}
               {i.figures && !v.retrieval && (
                 <p className="small" data-testid="ceiling">
-                  In {i.figures.n_in ?? "—"} → out {i.figures.n_out ?? "—"} · strong {i.figures.strong_in ?? "—"} →{" "}
-                  {i.figures.strong_out ?? "—"} · gain kept {num(i.figures.retained_gain, 2)} of best reachable{" "}
-                  {num(i.figures.legal_best_gain, 2)} (efficiency {num(i.figures.efficiency, 2)}) · cap cost{" "}
-                  {num(i.figures.cap_cost, 2)}
+                  {i.figures.n_in ?? "—"} passages in, {i.figures.n_out ?? "—"} out; strong ones{" "}
+                  {i.figures.strong_in ?? "—"} in, {i.figures.strong_out ?? "—"} out. Value kept{" "}
+                  {num(i.figures.retained_gain, 2)} of the most it could have kept ({num(i.figures.legal_best_gain, 2)}
+                  ), so {num(i.figures.efficiency, 2)} of the best; value lost only to the limit per source{" "}
+                  {num(i.figures.cap_cost, 2)}.
                 </p>
               )}
               {(i.in_grades || i.out_grades) && (
                 <p className="small">
                   {i.in_grades && (
                     <>
-                      Grades in <Hist h={i.in_grades} />{" "}
+                      Grades going in <Hist h={i.in_grades} />{" "}
                     </>
                   )}
                   {i.out_grades && (
                     <>
-                      Grades out <Hist h={i.out_grades} />
+                      Grades coming out <Hist h={i.out_grades} />
                     </>
                   )}
                 </p>
               )}
-              {i.approximations.length > 0 && <p className="small muted">Approximate: {i.approximations.join("; ")}</p>}
+              {i.approximations.length > 0 && <p className="small muted">{i.approximations.join("; ")}</p>}
               <div className="scroll">
                 <table data-testid="transition-passages">
                   <thead>
                     <tr>
-                      <th className="n">In</th>
-                      <th className="n">Out</th>
+                      <th className="n">Place in</th>
+                      <th className="n">Place out</th>
                       <th>Grade</th>
                       <th>Passage</th>
-                      <th>Decision</th>
+                      <th>What the step did</th>
                       <th>Kept in its place</th>
                     </tr>
                   </thead>
@@ -121,12 +127,14 @@ export default async function TransitionPage({ params, searchParams }: Props) {
                         </td>
                         <td>
                           <span title={p.passage_id}>{p.reference ?? p.passage_id}</span>
-                          {p.path_label ? <span className="small muted"> · {p.path_label}</span> : null}
+                          {p.path_label ? <span className="small muted"> · {pathName(p.path_label)}</span> : null}
                         </td>
                         <td>
-                          {p.decision}
-                          {p.reason ? <span className="small muted"> · {p.reason}</span> : null}
-                          {p.merged_into ? <span className="small muted"> · into {p.merged_into}</span> : null}
+                          {DECISION[p.decision] ?? p.decision}
+                          {p.reason ? <span className="small muted"> · {reasonText(p.reason)}</span> : null}
+                          {p.merged_into ? (
+                            <span className="small muted"> · folded into a near-duplicate ({p.merged_into})</span>
+                          ) : null}
                         </td>
                         <td>
                           {p.substitute ? (

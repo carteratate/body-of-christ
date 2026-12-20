@@ -6,6 +6,9 @@ and costs nothing unless a section says otherwise.
 
 ## What needs Carter
 
+The three smallest real trials, ready to start and rehearsed with stand-ins, are in
+`docs/eval/trials.md` (`python -m theoeval trial list|show|rehearse`).
+
 The platform does nothing paid or live on its own. Ask Carter first for:
 
 - **A live retrieval run** (real embeddings, Qdrant, Cohere, HyDE, listwise). This needs
@@ -59,7 +62,7 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
 | `run --fixture prayer` | An offline fixture run, scored and exported (the same as `sample`) | none |
 | `run --fixture prayer --fastlane` | The eight Fastlane arms and production's control through the real runner on fakes (step 3's acceptance run, #705) | none |
 | `plan … --approval --cap USD` | Also the pre-run approval from the live runner: the manifest a paid run would record and its cap check (exit 2 until eval2b's `theoeval/live.py` merges) | none |
-| `run --suite S … --paid --cap USD --authorized-by NAME --run-id ID` | A live run through eval2b's live runner (#695). Refused (exit 3) without all four flags, with `--max-card-tokens` below its default, when the forecast is unbounded, or when the worst case with re-attempts is above the cap. It prints the approval, then runs; at the cap it stops (exit 4) and the same command with the same `--run-id` resumes without re-buying cached captures. **Only with Carter's approval of the cap** | paid providers, up to the cap |
+| `run --suite S … --paid --cap USD --authorized-by NAME --run-id ID` | A live run through eval2b's live runner (#695). Refused (exit 3) without all four flags, with `--max-card-tokens` below its default, when the forecast is unbounded, or when the cap, less what is spent, does not cover the next search's worst case (`start_needs_usd`). It prints the approval, then runs. A cap below the whole plan's worst case is allowed: at the cap it stops (exit 4), exports what it bought and says how many searches it finished. Interrupted, the same command with the same `--run-id` resumes; to go past the cap, start a new `--run-id` with a higher cap, and cached captures are not bought again. **Only with Carter's approval of the cap** | paid providers, up to the cap |
 | `compare --runs RUN [RUN2] --baseline ARM --candidate ARM` | Paired per-case score differences and a 95% paired bootstrap interval that resamples whole question families, with its verdict at the 0.5-point tie margin. Cases judged against different pools are listed, not compared | none |
 | `score --run RUN [--pool NAME --pool-version K --rubric R]` | Rescore a run against a frozen judgment pool version, graded by every run that judged it (default: the only pool, version and rubric judge jobs used; name one when there are several), so every arm and run compared is scored against the same pool; then re-export its tables. The dashboard's views still use the run-local pool | none |
 | `losses --run RUN [--stage S]` | Each passage a stage cut, at the stage that lost it (the first cut after it was last kept or added, as the dashboard shows it), with its grades | none |
@@ -85,16 +88,23 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
   - `expected_usd` takes each request at a typical size (the `assumptions` block lists
     the sizes);
   - `worst_case_usd` takes each request at the largest size the code allows. Every HTTP
-    attempt each client can make is billed: embeddings 4, the LLM calls 3, and Cohere 15
-    (its 429 loop around the SDK's retries). It bounds one pass over the plan, with one
+    attempt each client can make is billed: embeddings 4, the LLM calls 3, and Cohere 3
+    (the SDK's tries). A paid run does not rely on that count: it meters every HTTP request
+    a call sends (`live._Meter`). A retry inside a call charges the call its whole
+    reservation, and a request beyond those the call was priced for (Cohere's own 429 loop,
+    say) reserves the call's worst case again first, or is never sent. Each stage's `note`
+    says where its worst case comes from. It bounds one pass over the plan, with one
     assumption. A listwise card carries a whole passage and its annotation, and the code
     caps neither, so the bound assumes at most `max_listwise_card_tokens` (6,000) per
     card. Before a paid run, check that against the corpus's largest passage, and raise it
     with `--max-card-tokens` if needed;
   - `worst_case_with_reattempts_usd` is that bound times the most attempts recovery
     makes per item, with each retrieval capture that arms share charged once per item
-    (a failed item can leave it uncached). A paid run's cap should cover it; otherwise
-    the run stops when the cap cannot cover the next request;
+    (a failed item can leave it uncached). It is the most a run could ever cost, not a
+    floor for the cap. The cap needs to cover only the next search's worst case
+    (`item_worst_max_usd` is the largest), because the run checks it before each search
+    and reserves each call's worst case before making it. Below the whole plan's worst
+    case, the run stops cleanly at the cap; `cap_covers` says how far the cap reaches;
   - `bounded: false` means some model has no pinned price. Do not run paid until it has
     one;
   - the judge is listed in jobs, at $0 in production dollars, because it runs on the

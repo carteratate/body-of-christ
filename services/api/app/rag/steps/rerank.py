@@ -21,6 +21,7 @@ import dataclasses
 import logging
 import time
 from dataclasses import dataclass
+from typing import Any
 
 from app.config import settings
 from app.rag.pipelines import trace as stage_trace
@@ -370,12 +371,16 @@ async def run(
     quota: int,
     cost_tracker: CostTracker,
     terminal_candidate_budget: int | None = None,
+    citations: Any = None,
 ) -> tuple[list[RankedChunk], list[RankedChunk]]:
     """Rerank per `config`.
 
     Returns `(ranked, all_scored)`. `ranked` drives ordering and dedup; `all_scored`
     is the widest scored set available, for `collection_guarantee`. They are the same
     list except in `both` mode.
+
+    `citations` is evaluation only (`citation_retrieval.RerankHook`, #728): None in
+    production, where nothing below changes.
     """
     mode = config.mode
 
@@ -394,6 +399,8 @@ async def run(
     per_collection = await rerank_cohere.run_per_collection(
         candidates, query, quota, cost_tracker,
     )
+    if citations is not None:
+        per_collection = await citations.after_cohere(per_collection, query, quota, cost_tracker)
     all_scored = [c for chunks in per_collection.values() for c in chunks]
     all_scored.sort(key=lambda r: r.reranker_score, reverse=True)
 
@@ -408,6 +415,8 @@ async def run(
 
     # both
     pool = _llm_pool_from(per_collection, quota, terminal_candidate_budget, config)
+    if citations is not None:
+        pool = citations.seat(pool, per_collection)
     provider = config.provider()
     terminal_started = time.perf_counter()
     cost_before_terminal = cost_tracker.total_cost()

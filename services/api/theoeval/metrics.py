@@ -120,6 +120,23 @@ class ExactScore:
                 "citation": 100.0 * bool(self.citation_correct)}
 
 
+def missing_works(case: Case, shown: Sequence[Passage]) -> list[str]:
+    """The works an ``includes_each_work`` assertion names that no displayed card comes from.
+    A diagnostic, not a promotion block: other sources beside the named works are never
+    penalized. A card matches when its document title, normalized, contains the work's name
+    ("Rerum Novarum" matches "Rerum Novarum (On Capital and Labor)"; "On the Incarnation of the
+    Word" never matches "On the Incarnation of the Lord")."""
+    titles = [normalize_reference(p.document_title) for p in shown if p.document_title]
+    out = []
+    for a in case.assertions:
+        if a.kind != "includes_each_work":
+            continue
+        want = normalize_reference(a.value)
+        if not any(want in t for t in titles):
+            out.append(a.value)
+    return out
+
+
 def _attributed(p: Passage, who: str) -> bool:
     want = normalize_reference(who)
     return any(normalize_reference(x) == want for x in (p.author, p.speaker) if x)

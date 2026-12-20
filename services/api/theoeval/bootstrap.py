@@ -20,6 +20,13 @@ from dataclasses import dataclass
 from statistics import mean
 
 BOOTSTRAP_VERSION = "paired-bootstrap-v1"
+# Draws per interval wherever a stored or shown interval is computed, so the two agree.
+BOOTSTRAP_ITERATIONS = 5000
+
+# A figure's uncertainty when none is worked out (G15): every figure carries one or this.
+NOT_ESTIMATED = {"kind": "none", "interval": None, "level": None,
+                 "note": "No range is worked out for this figure: it is a count, a share of counts or a summary "
+                         "of what was recorded, not an average over questions."}
 
 
 @dataclass(frozen=True)

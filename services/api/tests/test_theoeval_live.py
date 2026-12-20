@@ -9,6 +9,7 @@ arithmetic on fake calls.
 from __future__ import annotations
 
 import contextlib
+import json
 import dataclasses
 import socket
 from decimal import Decimal
@@ -18,7 +19,7 @@ import pytest
 
 from theoeval import live
 from theoeval.artifacts import RunDir, latest_attempts
-from theoeval.policy import BudgetExhausted, PolicyRefused
+from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy, WorstCaseExceeded
 from theoeval.ports import FakePassage, PortScript, fake_ports
 from theoeval.records import ArmConfig, Attempt, Passage, ProviderSpan, StageEvent
 from theoeval.suites.cache import StageCache
@@ -131,8 +132,8 @@ def test_a_paid_run_refuses_without_a_cap_and_an_authorizer(home, cap, who):
 def test_a_cap_below_the_worst_case_refuses_to_start(home):
     plan = make_plan()
     sheet = live.approval(plan, cap_usd="0.01")
-    assert not sheet["can_start"] and "below the worst case" in sheet["refusals"][0]
-    with pytest.raises(PolicyRefused, match="below the worst case"):
+    assert not sheet["can_start"] and "below the next search's worst case" in sheet["refusals"][0]
+    with pytest.raises(PolicyRefused, match="below the next search's worst case"):
         run(plan, home, cap="0.01")
     assert not (home / "runs" / "live-test").exists()  # a refused run writes nothing
 
@@ -248,7 +249,7 @@ def test_an_item_the_cap_cannot_cover_is_not_started(home, monkeypatch):
         return b if calls["n"] < 3 else dataclasses.replace(b, total=Decimal("1000000"))
 
     monkeypatch.setattr(live, "item_budget", budget)
-    with pytest.raises(BudgetExhausted, match="resumable"):
+    with pytest.raises(BudgetExhausted, match="Stopped at the cap after 2 of"):
         run(plan, home)
     rd = RunDir.open("live-test", home)
     attempts = _latest(rd)
@@ -263,8 +264,10 @@ def test_a_call_above_its_reservation_stops_the_run_after_recording_it(home, mon
         return dataclasses.replace(b, embed=Decimal("0.000001"))
 
     monkeypatch.setattr(live, "item_budget", tiny)
-    with pytest.raises(BudgetExhausted, match="above its worst case"):
+    with pytest.raises(WorstCaseExceeded, match="above its worst case") as stop:
         run(make_plan(), home)
+    assert "the bound the cap relies on was wrong" in str(stop.value)
+    assert "Stopped at the cap" not in str(stop.value)  # not reported as an ordinary stop
     rd = RunDir.open("live-test", home)
     (a,) = _latest(rd)
     assert a.completion == "abandoned" and a.reason == "budget_exhausted" and a.reserved_usd == 0
@@ -403,7 +406,7 @@ def test_a_cohere_reservation_refused_inside_its_gather_still_stops_the_run(home
         return dataclasses.replace(b, cohere=Decimal("10000"))  # the item check passes; a call cannot
 
     monkeypatch.setattr(live, "item_budget", budget)
-    with pytest.raises(BudgetExhausted, match="resumable"):
+    with pytest.raises(BudgetExhausted, match="Stopped at the cap"):
         _, ports = run(make_plan(1), home)
     rd = RunDir.open("live-test", home)
     (a,) = _latest(rd)
@@ -450,3 +453,217 @@ def test_a_plan_whose_inputs_do_not_rebuild_their_keys_is_refused(home):
     bad = {**plan.capture_inputs, key: {**plan.capture_inputs[key], "draw": 99}}
     with pytest.raises(PolicyRefused, match="do not match"):
         run(dataclasses.replace(plan, capture_inputs=bad), home)
+
+
+# --- the run's own text store (judging.md: "A live capture must write it") ---------------
+
+
+def _texts(rd):
+    from theoeval.calibration.sources import JsonlTextStore
+
+    return JsonlTextStore(rd.path / live.TEXTS)  # hash-checks every line
+
+
+def test_every_recorded_passage_has_its_text_beside_the_records(home):
+    rd, _ = run(make_plan(1), home)
+    store = _texts(rd)
+    passages = list(rd.iter(Passage))
+    assert passages and all(store.get(p.content_sha256) is not None for p in passages)
+    lines = (rd.path / live.TEXTS).read_text("ascii").split("\n")
+    assert lines[-1] == "" and len(lines) - 1 == len(store.texts)  # each hash once, ASCII
+
+
+def test_a_resumed_run_adds_its_new_texts_and_repeats_none(home, monkeypatch):
+    plan = make_plan()
+    real = live.item_budget
+    calls = {"n": 0}
+
+    def stop_second(*a, **kw):
+        calls["n"] += 1
+        b = real(*a, **kw)
+        return b if calls["n"] != 2 else dataclasses.replace(b, total=Decimal("1000000"))
+
+    s = script()
+    s.passages["summa-3"] = dataclasses.replace(s.passages["summa-3"], text="late\u2028line\x85end")
+    monkeypatch.setattr(live, "item_budget", stop_second)
+    with pytest.raises(BudgetExhausted):
+        run(plan, home, ports_script=s)
+    rd = RunDir.open("live-test", home)
+    # A crash left half a line, and the run resumes past it.
+    with (rd.path / live.TEXTS).open("ab") as f:
+        f.write(b'{"content_sha256": "abc", "cont')
+    monkeypatch.setattr(live, "item_budget", real)
+    rd, _ = run(plan, home, ports_script=s)
+    store = _texts(rd)
+    hashes = [json.loads(x)["content_sha256"]
+              for x in (rd.path / live.TEXTS).read_text("ascii").split("\n") if x]
+    assert len(hashes) == len(set(hashes)) == len(store.texts)
+    assert all(store.get(p.content_sha256) is not None for p in rd.iter(Passage))
+    assert any("\u2028" in t for t in store.texts.values())
+
+
+def test_the_text_store_reader_skips_a_torn_tail_and_odd_line_breaks(tmp_path):
+    from theoeval.calibration.sources import JsonlTextStore
+    from theoeval.hashing import sha256
+
+    text = "a\u2028b\x85c\u2029d"
+    path = tmp_path / "texts.jsonl"
+    body = json.dumps({"content_sha256": sha256(text), "content": text}, ensure_ascii=False)
+    path.write_text(body + "\n" + '{"content_sha256": "x", "con', "utf-8")
+    assert JsonlTextStore(path).get(sha256(text)) == text
+
+
+# --- a cap below the whole plan's worst case (trial kit) ----------------------------------------
+
+
+def test_a_cap_covering_one_search_starts_and_says_what_it_covers():
+    plan = make_plan()
+    sheet = live.approval(plan, cap_usd="500")
+    needs = Decimal(sheet["start_needs_usd"])
+    assert Decimal(sheet["plan_worst_usd"]) < Decimal(sheet["worst_case_usd"])
+    small = live.approval(plan, cap_usd=str(needs))
+    assert small["can_start"] and "stops cleanly at the cap" in small["cap_covers"]
+    assert "whole plan" in sheet["cap_covers"]
+    below = live.approval(plan, cap_usd=str(needs - Decimal("0.000001")))
+    assert not below["can_start"]
+
+
+def test_a_small_cap_stops_cleanly_after_what_it_covers_and_never_passes_it(home):
+    plan = make_plan()
+    needs = Decimal(live.approval(plan, cap_usd="500")["start_needs_usd"])
+    cap = needs + Decimal("0.001")  # one search at its worst, with a little left over
+    with pytest.raises(BudgetExhausted, match=r"Stopped at the cap after \d+ of \d+ searches") as stop:
+        run(plan, home, cap=str(cap))
+    assert "new --run-id with a higher cap" in str(stop.value)
+    rd = RunDir.open("live-test", home)
+    attempts = _latest(rd)
+    done = [a for a in attempts if a.completion == "completed"]
+    assert 1 <= len(done) < len(plan.items) and len(done) == len(attempts)
+    assert f"after {len(done)} of {len(plan.items)} searches" in str(stop.value)
+    spent = sum((a.spend_usd or Decimal(0)) for a in attempts)
+    assert 0 < spent <= cap
+    assert sum((s.cost_usd or Decimal(0)) for s in rd.iter(ProviderSpan)) <= cap
+    assert (rd.path / "tables").exists()  # what it bought is exported for the dashboard
+
+
+def test_the_forecast_says_where_each_worst_case_comes_from():
+    from theoeval.forecast import forecast
+
+    f = forecast(make_plan()).to_json()
+    notes = {s["stage"]: s["note"] for s in f["stages"]}
+    assert "SDK tries" in notes["cohere"] and "6,000 tokens" in notes["listwise"]
+    assert f["item_worst_max_usd"] and f["item_worst_max_usd"] < f["worst_case_usd"]
+
+
+def test_a_cap_stop_comes_where_the_next_search_no_longer_fits(home, monkeypatch):
+    """Every call settles at its whole reservation (as if each cost its worst case): the run
+    finishes exactly the searches the cap covers, never spends past it, and stops where the
+    next search's worst case no longer fits."""
+    monkeypatch.setattr(live._Meter, "retried", True)  # usage unknown: settle at the reservation
+    plan = make_plan()
+    needs = Decimal(live.approval(plan, cap_usd="500")["start_needs_usd"])
+    cap = needs + Decimal("0.0001")
+    with pytest.raises(BudgetExhausted, match="Stopped at the cap"):
+        run(plan, home, cap=str(cap))
+    rd = RunDir.open("live-test", home)
+    done = [a for a in _latest(rd) if a.completion == "completed"]
+    spent = sum((s.cost_usd or Decimal(0)) for s in rd.iter(ProviderSpan))
+    assert done and spent <= cap
+    nxt = plan.items[len(done)]
+    cached = StageCache(home).keys("retrieval")
+    assert cap - spent < live._ITEM_BUDGET(plan, nxt, cached_keys=cached).total
+
+
+# --- requests an SDK sends inside one call --------------------------------------------------
+
+
+def _session(cap: str) -> live.PaidSession:
+    s = live.PaidSession(SpendPolicy(mode="paid", cap_usd=Decimal(cap), authorized_by=AUTHORIZER))
+    s.begin("a-1", live.CallBudget(embed=Decimal("0.01"), requests={"embed": 4, "cohere": 3}))
+    return s
+
+
+def _call(session, stage, reservation, send):
+    import asyncio
+
+    async def go():
+        with live._metered_transport():
+            return await session.call(stage, Decimal(reservation), None, send, lambda e: False)
+
+    return asyncio.run(go())
+
+
+def test_every_paid_sdk_client_sends_through_the_meter():
+    """Each provider's client, built as production builds it, sends through a class the
+    meter patches: an SDK that moves to another HTTP library fails here, not on a bill."""
+    import anthropic
+    import cohere
+    import openai
+
+    clients = [openai.AsyncOpenAI(api_key="test")._client, anthropic.AsyncAnthropic(api_key="test")._client,
+               cohere.AsyncClientV2(api_key="test")._client_wrapper.httpx_client.httpx_client]
+    with live._metered_transport():
+        for c in clients:
+            assert getattr(type(c).send, "theoeval_metered", False), type(c).__mro__
+
+
+def test_an_sdk_retry_settles_the_call_at_its_whole_reservation():
+    """OpenAI retries a 500 inside the call, on its own default HTTP client; only the final
+    response reports usage, so the meter alone makes the call charge its whole reservation."""
+    import httpx2
+    import openai
+
+    def reply(status):
+        if status != 200:
+            return httpx2.Response(status, json={"error": {"message": "x"}})
+        return httpx2.Response(200, json={"object": "list", "model": "m", "data": [
+            {"object": "embedding", "index": 0, "embedding": [0.1]}],
+            "usage": {"prompt_tokens": 1, "total_tokens": 1}})
+
+    def run_with(statuses):
+        replies, sent = iter(statuses), []
+
+        def handler(request):
+            sent.append(request)
+            return reply(next(replies))
+
+        client = openai.AsyncOpenAI(api_key="test", base_url="http://fake.invalid/v1", max_retries=2)
+        client._client = type(client._client)(transport=httpx2.MockTransport(handler))
+
+        async def send(tracker):
+            r = await client.embeddings.create(input="x", model="text-embedding-3-large")
+            tracker.record("embed", "text-embedding-3-large", r.usage.prompt_tokens, 0)
+            return r
+
+        session = _session("1")
+        _call(session, "embed", "0.01", send)
+        return session, sent
+
+    clean, sent = run_with([200])  # the control: priced usage, no retry, settled at its usage
+    assert len(sent) == 1 and clean.spans[0].usage_known and clean.spans[0].cost_usd < Decimal("0.01")
+    retried, sent = run_with([500, 200])
+    assert len(sent) == 2
+    (span,) = retried.spans
+    assert span.cost_usd == Decimal("0.01") and not span.usage_known
+    assert retried.policy.spent == Decimal("0.01") and retried.policy.reserved == 0
+
+
+def test_requests_beyond_those_priced_are_reserved_first_or_never_sent():
+    """A loop around the SDK (Cohere's 429 loop, say) sends more requests than the call's
+    reservation was priced for: each extra one reserves the call's worst case again, and
+    the one the cap cannot cover is never sent."""
+    import httpx
+
+    sent = []
+    client = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: sent.append(r) or httpx.Response(429)))
+
+    async def storm(tracker):
+        for _ in range(10):
+            await client.get("http://fake.invalid/rerank")
+
+    session = _session("0.05")  # the call's 0.01 plus four more at most
+    with pytest.raises(BudgetExhausted):
+        _call(session, "cohere", "0.01", storm)
+    assert len(sent) == 3 + 4  # three priced, four reserved again, the eighth refused unsent
+    assert session.policy.spent <= Decimal("0.05") and session.policy.reserved == 0
+    assert session.exhausted is not None  # the attempt buys nothing more

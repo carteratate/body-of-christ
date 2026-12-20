@@ -11,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from theoeval.readapi import RunReader, make_app
-from theoeval.records import ProviderSpan
+from theoeval.records import ProviderSpan, StageEvent
 from theoeval.sample import run_sample
 from theoeval.synthetic import PRICES, run_synthetic
 from theoeval.views import Views, critical_path
@@ -87,7 +87,7 @@ def test_a111s_critical_path_on_the_prayer_fixture_reconciles_by_hand(client):
     assert w["critical_path"]["numerator"] == "hyde + embed + retrieve:hyde + cohere + listwise"
     assert w["sum_of_durations_ms"] == 4660 and w["attempt_ms"] == 4150
     assert w["first_backend_result_ms"] == 310
-    assert lat["missing"] == ["browser render", "first grade 3+ displayed"]
+    assert lat["missing"] == ["the time the browser takes to draw the page"]
 
 
 def test_parallel_spans_are_never_summed():
@@ -244,10 +244,11 @@ def test_a_question_one_arm_lost_is_disclosed_on_every_arm(synthetic):
         r.close()
     assert victim not in q["paired_cases"]
     a001 = next(a for a in q["arms_data"] if a["arm_id"] == "a001")
-    assert any(victim in x for x in a001["Q"]["exclusions"])
-    assert any(victim in x for x in a001["components"]["R"]["exclusions"])
+    asked = r.cases[victim].question  # the note names the question in words
+    assert any(asked in x for x in a001["Q"]["exclusions"])
+    assert any(asked in x for x in a001["components"]["R"]["exclusions"])
     assert victim in a001["vs_baseline"]["unpaired"] and "synthetic-03" in a001["vs_baseline"]["unpaired"]
-    assert any(victim in x for x in next(a for a in o["arms_data"] if a["arm_id"] == "a001")["Q"]["exclusions"])
+    assert any(asked in x for x in next(a for a in o["arms_data"] if a["arm_id"] == "a001")["Q"]["exclusions"])
 
 
 def test_a_gain_inside_the_tie_margin_is_a_tie_not_a_win():
@@ -339,7 +340,7 @@ def test_quality_marks_a_partly_judged_verdict_provisional(home, synthetic):
     q = v.quality()
     other = next(a for a in q["arms_data"] if a["arm_id"] != "a111")
     assert other["vs_baseline"]["verdict"].startswith("provisional (")
-    assert any(x.startswith("incomplete pool") for x in other["Q"]["exclusions"])
+    assert any(x.startswith("grading incomplete") for x in other["Q"]["exclusions"])
     assert not any(a["frontier"] for a in v.overview()["arms_data"])
 
 
@@ -355,3 +356,128 @@ def test_the_trace_view_weighs_each_question_once_on_the_real_runners_trace(home
     assert len(seat["per_collection"]) > 1
     assert seat["figures"]["n_in"]["denominator"] <= seat["attempts"]
     assert all(not s["per_collection"] for s in t["stages"] if s["stage"] in ("dedup", "listwise", "display"))
+
+
+# --- Gap audit (G18, G19): latency milestones; explanations and repricing in Cost ----------
+
+
+def test_cost_keeps_explanations_apart_and_names_repricing_missing(client):
+    c = client.get("/api/runs/views-synthetic/views/cost").json()
+    assert "explanations" in c and c["missing"] == ["costs at today's prices"]
+    by_stage = c["by_stage"]
+    explain = by_stage.get("explain", {}).get("estimate", 0.0)
+    judge = by_stage.get("judge", {}).get("estimate", 0.0)
+    arms_total = sum(a["estimate"]["value"] for a in c["arms_data"])
+    attempts_total = sum(r["estimate"] for r in c["per_attempt"])
+    assert arms_total == pytest.approx(attempts_total - explain - judge, abs=1e-9)
+    assert c["explanations"]["estimate"]["value"] == pytest.approx(explain)
+
+
+def test_latency_reports_first_result_and_first_strong_card(client):
+    lat = client.get("/api/runs/views-synthetic/views/latency").json()
+    assert lat["missing"] == ["the time the browser takes to draw the page"]
+    for arm in lat["per_arm"].values():
+        first, strong = arm["first_backend_result"]["value"], arm["first_strong_displayed"]["value"]
+        if strong is not None:
+            assert arm["min"] - 1e-6 <= strong <= arm["max"] + 1e-6
+        if first is not None and strong is not None:
+            assert first <= strong + 1e-6
+
+
+
+# --- Gap audit (G6): raw against displayed-context grades ---------------------------------
+
+
+def test_reliability_lists_where_the_displayed_context_changes_a_grade(tmp_path):
+    from theoeval.artifacts import RunDir
+    from theoeval.export import export_run
+    from theoeval.records import Judgment
+
+    run_sample("prayer", home=tmp_path, run_id="ctx")
+    rd = RunDir.open("ctx", tmp_path)
+    raw = [j for j in rd.iter(Judgment) if j.task == "passage" and j.status == "valid"][:2]
+    for i, j in enumerate(raw):
+        rd.append(j.model_copy(update={"judgment_id": f"ctx-displayed-{i}", "context_variant": "displayed",
+                                       "subject_hash": f"ctx-a-{i}",
+                                       "grade": j.grade if i == 0 else (j.grade + 1) % 5}))
+    # The first passage is also shown with a second context, under which it reads differently.
+    rd.append(raw[0].model_copy(update={"judgment_id": "ctx-displayed-b", "context_variant": "displayed",
+                                        "subject_hash": "ctx-b-0", "grade": (raw[0].grade + 2) % 5}))
+    export_run(rd)
+    ctx = TestClient(make_app(tmp_path)).get("/api/runs/ctx/views/reliability").json()["judge"]["context"]
+    assert ctx["judged_both"] == 3
+    by_subject = {d["subject_hash"]: d for d in ctx["disagreements"]}
+    assert set(by_subject) == {"ctx-a-1", "ctx-b-0"}  # context A of the first passage agrees with raw
+    assert by_subject["ctx-a-1"]["raw"] == raw[1].grade
+    assert by_subject["ctx-b-0"]["displayed"] == (raw[0].grade + 2) % 5
+
+
+def test_reliability_says_when_no_passage_was_graded_both_ways(client):
+    ctx = client.get("/api/runs/views-prayer/views/reliability").json()["judge"]["context"]
+    assert ctx["judged_both"] == 0 and ctx["disagreements"] == [] and "No passage" in ctx["note"]
+
+
+# --- Gap audit (G9): redundancy, stage cost and delay, the matched bypass ----------------
+
+
+def test_trace_reports_stage_costs_and_the_matched_bypass(client):
+    t = client.get("/api/runs/views-synthetic/views/trace", params={"arm": "a111"}).json()
+    costs = t["stage_costs"]
+    assert costs and all(v["critical_path_ms"]["value"] >= 0 for v in costs.values())
+    assert any(v["cost_per_attempt"]["value"] is not None for v in costs.values())
+    bypass = t["bypass"]
+    assert {b["bypass_arm"] for b in bypass.values()} == {"a011", "a101", "a110"}
+    for b in bypass.values():
+        assert b["q_delta"]["denominator"] > 0
+        assert b["cost_delta_per_attempt"]["value"] is not None
+        # Q counts paired questions; cost counts both arms' attempts on those questions.
+        assert b["cost_delta_per_attempt"]["denominator"] == 2 * b["q_delta"]["denominator"]
+
+
+def test_a_fixture_without_prices_reports_cost_unknown_not_zero(client):
+    t = client.get("/api/runs/views-prayer/views/trace", params={"arm": "a111"}).json()
+    assert all(v["cost_per_attempt"]["value"] is None for v in t["stage_costs"].values())
+    assert t["bypass"]["listwise"]["bypass_arm"] == "a110"
+    assert t["bypass"]["hyde"] == {"bypass_arm": None, "reason": "no arm differs from this one only in this stage"}
+
+
+def test_redundancy_counts_repeated_text_and_the_set_judges_repetition_labels():
+    from theoeval.transitions import transitions
+
+    events = [
+        StageEvent(attempt_id="x", stage="display", stage_id="d", stage_seq=1,
+                   passage_id=p, decision="kept", input_rank=i, output_rank=i, eligible=True)
+        for i, p in enumerate(["p1", "p2", "p3", "p4"], 1)
+    ]
+    grades = {"p1": 4, "p2": 4, "p3": 3, "p4": 2}
+    same_text = {"p1": "h1", "p2": "h1", "p3": "h3", "p4": "h4"}
+    out = transitions("x", events, grades, {"p4": "repetition"}, same_text)
+    assert out[-1].redundant_out == 2
+    assert transitions("x", events, grades)[-1].redundant_out is None
+
+
+def test_stored_scores_carry_the_interval_the_quality_view_shows(client, synthetic):
+    """G5: with a baseline, each other arm's aggregate Score stores its paired interval, the
+    same 95% bootstrap the Quality view draws (same questions, families, draws and seed)."""
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import score_run
+
+    manifest, attempts, events, judgments, passages, cases = _records(synthetic)
+    q = client.get("/api/runs/views-synthetic/views/quality").json()
+    baseline = q["baseline"]
+    profile = PROFILES[q["profile"]["name"]]
+    scores = score_run(manifest, attempts, events, judgments, profile, passages, cases, baseline=baseline)
+    aggs = {s.arm_id: s for s in scores if s.case_id is None}
+    assert aggs[baseline].interval is None and aggs[baseline].baseline_arm_id is None
+    for entry in q["arms_data"]:
+        if entry["arm_id"] == baseline:
+            continue
+        stored = aggs[entry["arm_id"]]
+        assert stored.baseline_arm_id == baseline
+        assert stored.interval is not None
+        assert list(stored.interval) == pytest.approx(entry["vs_baseline"]["interval"])
+    assert all(s.interval is None for s in scores if s.case_id is not None)  # per question: no interval
+    without = score_run(manifest, attempts, events, judgments, profile, passages, cases)
+    assert all(s.interval is None and s.baseline_arm_id is None for s in without)
+    with pytest.raises(ValueError, match="not in the run"):
+        score_run(manifest, attempts, events, judgments, profile, passages, cases, baseline="nope")

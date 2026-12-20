@@ -127,6 +127,7 @@ export type CaseArm = {
   arm_id: string;
   label: string;
   code: string;
+  meaning: string;
   attempt_id: string;
   repetition: number;
   completion: string;
@@ -148,7 +149,7 @@ export type CaseView = {
     intent?: string;
     profile?: string;
     tags?: string[];
-    difficulty?: string;
+    difficulty?: string | null;
   };
   pool: { passage_id: string; grade: number | null; reference: string | null; document_title: string }[];
   arms: CaseArm[];
@@ -212,7 +213,9 @@ export type RunListing =
   | (RunSummary & { indicators: Indicators; arms: string[]; error?: undefined })
   | { run_id: string; created_at: string; error: string };
 
-export type Definition = { name: string; formula: string; scope: string; range: string };
+// `label` and `plain` say in plain words what the figure is and what it tells you
+// (services/api/theoeval/plain.py); `name` and `formula` are the technical definition.
+export type Definition = { name: string; formula: string; scope: string; range: string; label: string; plain: string };
 
 // --- Step 2D views (services/api/theoeval/views.py) ------------------------------------
 
@@ -288,12 +291,19 @@ export type ViewHead = {
   exploratory: boolean;
   profile: { name: string; weights: Record<string, number>; signal: string; yield_scale: number };
   baseline: string | null;
-  arms: { arm_id: string; label: string; code: string }[];
+  arms: { arm_id: string; label: string; code: string; meaning: string }[];
   paired_cases: string[];
+  // Why no quality can be compared in this run, in plain words; null when it can.
+  no_comparison: string | null;
+  // Question text by id.
+  questions: Record<string, string>;
+  cohort: string[];
+  cohort_limited: boolean;
 };
 
 export type OverviewView = ViewHead & {
   comparable_cases: number;
+  filters: { exclude_blocked: boolean; cost_cap: number | null; latency_cap: number | null };
   frontier_note: string;
   arms_data: {
     arm_id: string;
@@ -306,6 +316,7 @@ export type OverviewView = ViewHead & {
     frontier: boolean;
     dominated_by: string[];
     not_comparable: string | null;
+    filtered_out: string[];
   }[];
 };
 
@@ -353,6 +364,7 @@ export type QualityView = ViewHead & {
       weak_burden: number | null;
       approximate: boolean;
     }[];
+    requested_works_missing?: { case_id: string; attempt_id: string; works: string[] }[];
     vs_baseline?: Paired;
     regressions?: { case_id: string; question: string | null; baseline: number; arm: number; diff: number }[];
   }[];

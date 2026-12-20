@@ -178,7 +178,7 @@ def _pool_sizes(config: PipelineConfig, quota: int) -> tuple[int, int]:
         # Ablation pipelines pin k so removing a path does not also deepen the
         # remaining ones (see RetrievalConfig.retrieval_k_override).
         return config.retrieval.retrieval_k_override, pool
-    n_paths = 1 + int(config.retrieval.hyde) + int(config.retrieval.fts)
+    n_paths = int(config.retrieval.query) + int(config.retrieval.hyde) + int(config.retrieval.fts)
     return budget.retrieval_k(pool, n_paths), pool
 
 
@@ -303,6 +303,8 @@ async def run_from_candidates(
     transform identical upstream evidence. Candidates are copied because downstream
     stages may mutate their objects. `trace` records each narrowing (`trace.py`).
     """
+    if getattr(config, "citation", None) is not None:
+        raise ValueError(f"{config.name}: citation arms run through runner.run (#728)")
     token = stage_trace.activate(trace)
     try:
         return await _run_from_candidates(
@@ -636,7 +638,9 @@ async def _run(
 
             fts_task = asyncio.create_task(_keyword_search())
         try:
-            query_vec = await _timed_async("embed", embed.run(query, tracker))
+            # The path-subset arms can turn the direct-vector path off; production never does.
+            query_vec = (await _timed_async("embed", embed.run(query, tracker))
+                         if config.retrieval.query else None)
             overrides = hyde_overrides(config.retrieval) if config.retrieval.hyde else {}
             hyde_call = (
                 hyde_s25.run(query, collections, tracker, all_bible_genres=True, **overrides)
@@ -650,6 +654,7 @@ async def _run(
                 scopes=scopes,
                 oversampling=config.retrieval.qdrant_oversampling,
                 rescore=config.retrieval.qdrant_rescore,
+                **({} if config.retrieval.query else {"query_path": False}),
             ))
             if fts_task is not None:
                 try:
@@ -681,12 +686,29 @@ async def _run(
         _trace_eligibility(pre_enrichment, merged)
         return merged, pre_enrichment
 
-    if retrieved is not None:
+    citation = getattr(config, "citation", None)  # evaluation only (#728); None in production
+    if citation is not None and citation.mode == "alone":
+        # Configuration 1: the citations are the only candidates, so nothing is retrieved.
+        merged, pre_enrichment = {}, {}
+    elif retrieved is not None:
         merged, pre_enrichment = _replay_retrieved(retrieved, timings)
     else:
         merged, pre_enrichment = await _retrieve()
         if on_retrieved is not None:
             on_retrieved(_capture_retrieved(merged, pre_enrichment, timings, tracker))
+    citation_hook = None
+    if citation is not None:
+        from app.rag.steps import citation_retrieval
+
+        merged, citation_hook = await _timed_async("citations", citation_retrieval.apply(
+            citation, merged, query=query, collections=collections,
+            top_n=_pool_sizes(config, quota)[1], rrf_k=config.retrieval.rrf_k,
+            cost_tracker=tracker,
+            scopes=({scope.collection: scope for scope in search_plan.scopes}
+                    if search_plan is not None and search_plan.scopes else None),
+            found_by_retrieval=citation_retrieval.retrieved_ids(pre_enrichment),
+        ))
+    hook_kw = {} if citation_hook is None else {"citations": citation_hook}
     terminal_budget = (
         search_plan.terminal_candidate_budget
         if search_plan is not None and search_plan.focused
@@ -695,10 +717,10 @@ async def _run(
     rerank_coro = (
         rerank.run(
             config.rerank, merged, query, quota, tracker,
-            terminal_candidate_budget=terminal_budget,
+            terminal_candidate_budget=terminal_budget, **hook_kw,
         )
         if terminal_budget is not None
-        else rerank.run(config.rerank, merged, query, quota, tracker)
+        else rerank.run(config.rerank, merged, query, quota, tracker, **hook_kw)
     )
     ranked, all_scored = await _timed_async("rerank", rerank_coro)
     dedup_coro = (

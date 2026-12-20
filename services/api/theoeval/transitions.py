@@ -35,10 +35,10 @@ PER_COLLECTION = frozenset({"collection_trim", "seat_trim", "quota_cap", "cohere
 # Stages whose real constraint the best-reachable gain does not model: their efficiency and
 # cap cost compare the stage against a looser best, so they are labelled approximate.
 UNMODELLED = {
-    "source_cap": "approximate: the best reachable ignores the per-source allowance",
-    "dedup": "approximate: the best reachable ignores which passages are near-duplicates",
+    "source_cap": "approximate: the best possible ignores the limit per source",
+    "dedup": "approximate: the best possible ignores which passages are near-duplicates",
 }
-UNJUDGED = "approximate: unjudged passages in the input"
+UNJUDGED = "approximate: some passages coming in were not graded"
 CUT = frozenset({"dropped", "merged", "not_selected"})
 
 
@@ -99,6 +99,7 @@ class Transition:
     approximate: bool
     lost_strong: list[Substitute] = field(default_factory=list)
     collection: str | None = None  # the one collection a per-collection instance covers
+    redundant_out: int | None = None  # kept passages repeating another kept one (not for retrieval)
     approximations: tuple[str, ...] = ()  # why the figures are approximate, in words
 
     def as_dict(self) -> dict:
@@ -111,11 +112,31 @@ def _best(ids: Sequence[str], k: int, grades: Mapping[str, int]) -> float:
 
 def transitions(
     attempt_id: str, events: Sequence[StageEvent], grades: Mapping[str, int],
-    contributions: Mapping[str, str] | None = None,
+    contributions: Mapping[str, str] | None = None, contents: Mapping[str, str] | None = None,
 ) -> list[Transition]:
     """``grades`` maps passage id to its pool grade (unjudged passages are absent);
-    ``contributions`` maps a displayed passage to the set judge's label for it."""
+    ``contributions`` maps a displayed passage to the set judge's label for it; ``contents``
+    maps a passage to its text hash, for the redundancy count (``redundant_out``)."""
     contributions = contributions or {}
+    contents = contents or {}
+
+    def redundant(ids: Sequence[str], stage: str) -> int | None:
+        """Kept passages that repeat another kept passage: the same text under another id, and
+        at display also the cards the set judge labelled ``repetition`` (another translation
+        or a near-copy of an earlier card). None when neither source is available."""
+        if not contents and not (stage == "display" and contributions):
+            return None
+        seen: set[str] = set()
+        n = 0
+        for p in ids:
+            h = contents.get(p)
+            if h is not None and h in seen:
+                n += 1
+            elif stage == "display" and contributions.get(p) == "repetition":
+                n += 1
+            if h is not None:
+                seen.add(h)
+        return n
     by_stage: dict[tuple[int, str, str], list[StageEvent]] = defaultdict(list)
     for e in events:
         if e.attempt_id == attempt_id and e.decision != "attached":
@@ -196,6 +217,7 @@ def transitions(
             topk_efficiency=None if legal == 0 else topk / legal,
             cap_cost=None if unconstrained == 0 else 1 - legal / unconstrained,
             approximate=any(p not in grades for p in in_ids), lost_strong=lost, collection=collection,
+            redundant_out=redundant(kept_ids, stage),
             approximations=((UNJUDGED,) if any(p not in grades for p in in_ids) else ())
             + ((UNMODELLED[stage],) if stage in UNMODELLED else ()),
         ))
@@ -239,9 +261,10 @@ def contributions_for(judgments: Iterable[Judgment], set_hash: str | None) -> di
 
 # Counts a question's per-collection instances split between them: its figure is their sum.
 COUNTS = frozenset({"n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in",
-                    "strong_out"})
+                    "strong_out", "redundant_out"})
 NUMERIC = ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in", "strong_out",
-           "grade4_survival", "strong_survival", "low_removed", "efficiency", "topk_efficiency", "cap_cost")
+           "grade4_survival", "strong_survival", "low_removed", "efficiency", "topk_efficiency", "cap_cost",
+           "redundant_out")
 
 
 def macro_average(per_case: Sequence[Transition]) -> dict[str, dict[str, float | int | None]]:
