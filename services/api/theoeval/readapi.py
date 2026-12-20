@@ -130,6 +130,27 @@ DEFINITIONS.update({
 for _k in ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in", "strong_out"):
     DEFINITIONS[f"transition.{_k}"] = {"name": _k.replace("_", " "), "formula": "Count per question.",
                                        "scope": "Macro-averaged over questions where defined.", "range": "count"}
+DEFINITIONS.update({
+    "transition.redundant_out": {
+        "name": "Repeats kept", "formula": "Kept passages whose text repeats another kept passage; at display also "
+        "the cards the set judge labelled repetition.", "scope": "Summed across collections, then averaged over "
+        "questions. Not reported for retrieval.", "range": "count"},
+    "stage_cost": {"name": "Stage cost", "formula": "Estimated standalone cost of the stage's provider calls ÷ "
+                   "attempts with provider calls.", "scope": "Provider-call stages (HyDE's embedding is under "
+                   "embed). Unknown when no call is priced.", "range": "usd"},
+    "stage_critical_delay": {"name": "Time on the critical path", "formula": "Duration of the stage's calls that "
+                             "lie on the attempt's critical path ÷ attempts with provider calls.",
+                             "scope": "Parallel calls off the critical path add nothing.", "range": "ms"},
+    "bypass_q_delta": {"name": "Score gained by the stage", "formula": "Mean over paired questions of this arm's "
+                       "Q minus the matched bypass arm's Q.", "scope": "The bypass differs only in this stage.",
+                       "range": "-100 to 100"},
+    "bypass_cost_delta": {"name": "Cost of the stage", "formula": "Estimated cost per attempt minus the bypass "
+                          "arm's, on the same questions.", "scope": "Unknown when either arm has no priced "
+                          "calls.", "range": "usd"},
+    "bypass_path_delta": {"name": "Delay of the stage", "formula": "Median critical path minus the bypass arm's, "
+                          "on the same questions.", "scope": "Difference of medians, not a paired median.",
+                          "range": "ms"},
+})
 for _k in (1, 3, 5, 10):
     DEFINITIONS[f"hit@{_k}"] = {"name": f"Hit@{_k}", "formula": f"Share of attempts with a card graded 3+ in the first {_k}.",
                                 "scope": "Paired open questions.", "range": "0-1"}

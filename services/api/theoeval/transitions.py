@@ -99,7 +99,7 @@ class Transition:
     approximate: bool
     lost_strong: list[Substitute] = field(default_factory=list)
     collection: str | None = None  # the one collection a per-collection instance covers
-    redundant_out: int | None = None  # kept passages from a document already kept
+    redundant_out: int | None = None  # kept passages repeating another kept one (not for retrieval)
     approximations: tuple[str, ...] = ()  # why the figures are approximate, in words
 
     def as_dict(self) -> dict:
@@ -112,20 +112,31 @@ def _best(ids: Sequence[str], k: int, grades: Mapping[str, int]) -> float:
 
 def transitions(
     attempt_id: str, events: Sequence[StageEvent], grades: Mapping[str, int],
-    contributions: Mapping[str, str] | None = None, documents: Mapping[str, str] | None = None,
+    contributions: Mapping[str, str] | None = None, contents: Mapping[str, str] | None = None,
 ) -> list[Transition]:
     """``grades`` maps passage id to its pool grade (unjudged passages are absent);
-    ``contributions`` maps a displayed passage to the set judge's label for it; ``documents``
-    maps a passage to its document, for the redundancy count (``redundant_out``)."""
+    ``contributions`` maps a displayed passage to the set judge's label for it; ``contents``
+    maps a passage to its text hash, for the redundancy count (``redundant_out``)."""
     contributions = contributions or {}
-    documents = documents or {}
+    contents = contents or {}
 
-    def redundant(ids: Sequence[str]) -> int | None:
-        """Kept passages that repeat a document another kept passage already brings."""
-        if not documents:
+    def redundant(ids: Sequence[str], stage: str) -> int | None:
+        """Kept passages that repeat another kept passage: the same text under another id, and
+        at display also the cards the set judge labelled ``repetition`` (another translation
+        or a near-copy of an earlier card). None when neither source is available."""
+        if not contents and not (stage == "display" and contributions):
             return None
-        docs = [documents.get(p, p) for p in ids]
-        return len(docs) - len(set(docs))
+        seen: set[str] = set()
+        n = 0
+        for p in ids:
+            h = contents.get(p)
+            if h is not None and h in seen:
+                n += 1
+            elif stage == "display" and contributions.get(p) == "repetition":
+                n += 1
+            if h is not None:
+                seen.add(h)
+        return n
     by_stage: dict[tuple[int, str, str], list[StageEvent]] = defaultdict(list)
     for e in events:
         if e.attempt_id == attempt_id and e.decision != "attached":
@@ -152,7 +163,6 @@ def transitions(
                 k=None, retained_gain=None, legal_best_gain=None, topk_incoming_gain=None,
                 unconstrained_best_gain=None, efficiency=None, topk_efficiency=None, cap_cost=None,
                 approximate=any(p not in grades for p in kept_ids), collection=collection,
-                redundant_out=redundant(kept_ids),
                 approximations=(UNJUDGED,) if any(p not in grades for p in kept_ids) else (),
             ))
             continue
@@ -207,7 +217,7 @@ def transitions(
             topk_efficiency=None if legal == 0 else topk / legal,
             cap_cost=None if unconstrained == 0 else 1 - legal / unconstrained,
             approximate=any(p not in grades for p in in_ids), lost_strong=lost, collection=collection,
-            redundant_out=redundant(kept_ids),
+            redundant_out=redundant(kept_ids, stage),
             approximations=((UNJUDGED,) if any(p not in grades for p in in_ids) else ())
             + ((UNMODELLED[stage],) if stage in UNMODELLED else ()),
         ))
