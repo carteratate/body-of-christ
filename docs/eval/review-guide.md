@@ -299,7 +299,7 @@ has a "What is this?" box. The ones the tour uses:
      with". That is production (`a111`) in the synthetic run.
    - A range that includes zero means the difference may be chance.
    - The bar "How the overall score is weighted" (on Overview, Quality and Reliability) lets
-     you try other weights in What-if mode. Nothing is saved, and Reset puts the standard
+     you try other weights as a what-if. Nothing is saved, and Reset puts the standard
      weights back.
 4. **Search steps (3 minutes).** One setup's steps, in order, with how many strong passages
    went in and came out of each ("What each step did").
@@ -311,8 +311,7 @@ has a "What is this?" box. The ones the tour uses:
    was cut.
 6. **Speed and Cost (2 minutes).**
    - Speed shows how long each setup takes. Open one search to see its timeline: steps that
-     run at the same time overlap, and the waiting chain is the chain of steps that sets the
-     total.
+     run at the same time overlap, and the steps marked ★ are the chain that sets the total.
    - Cost shows estimated dollars by setup, step and provider. The judge is listed apart: it
      runs on the subscription, never production dollars.
 7. **Reliability (1 minute).**
