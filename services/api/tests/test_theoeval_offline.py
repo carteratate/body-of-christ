@@ -100,10 +100,27 @@ def test_every_offline_command_runs_without_the_network(no_network):
         assert code == 0 and json.loads(out)["forecast"]["bounded"]
     assert run("plan", "--suite", "smoke-10", "--repetitions", "2", "--use-cache")[0] == 0
     code, out = run("compare", "--runs", "offline-1", "--baseline", "a111", "--candidate", "a110", "--json")
-    assert code == 0 and json.loads(out)["cases_paired"] == 1
+    result = json.loads(out)
+    assert code == 0 and result["cases_paired"] == 1
+    boot = result["bootstrap"]  # one case: the interval needs two families, so no verdict either way
+    assert boot["n_cases"] == 1 and boot["verdict"] == "inconclusive" and boot["interval"] is None
     assert run("compare", "--runs", "offline-1", "offline-2", "--baseline", "a111", "--candidate", "a111")[0] == 0
     code, out = run("losses", "--run", "offline-1", "--stage", "collection_trim", "--json")
     assert code == 0 and {r["stage"] for r in json.loads(out)} == {"collection_trim"}
+    # The CLI and the dashboard's read API name the same stage for every lost passage.
+    from theoeval.readapi import RunStore
+
+    reader = RunStore(None).reader("offline-1")
+    code, out = run("losses", "--run", "offline-1", "--json")
+    cli = {(r["case"], r["arm"], r["passage"]): r["stage"] for r in json.loads(out)}
+    api = {}
+    from theoeval.artifacts import RunDir, latest_attempts
+    from theoeval.records import Attempt
+
+    for att in [a.model_dump() for a in latest_attempts(RunDir.open("offline-1", None).iter(Attempt))]:
+        for lost in reader.losses(att["attempt_id"], att["case_id"], reader_passages(reader)):
+            api[(att["case_id"], att["arm_id"], lost["passage_id"])] = lost["cut"]["stage"]
+    assert cli and cli == api
 
 
 def test_live_work_is_refused_not_attempted(no_network):
@@ -119,10 +136,7 @@ def test_live_work_is_refused_not_attempted(no_network):
     code, out = run(*paid, "--cap", "1", "--authorized-by", "x")
     assert code == 3 and "above the $1 cap" in out
     assert "theoeval.live" not in sys.modules or (THEOEVAL / "live.py").exists()
-    if (THEOEVAL / "fastlane.py").exists():  # eval2b's acceptance run, under the same guard
-        assert run("run", "--fixture", "prayer", "--fastlane", "--run-id", "fl-1")[0] == 0
-    else:
-        assert run("run", "--fixture", "prayer", "--fastlane")[0] == 2
+    assert run("run", "--fixture", "prayer", "--fastlane", "--run-id", "fl-1")[0] == 0
     code, out = run("judge", "command")  # the judge queue (#691): prints, starts nothing
     assert code == 0 and "claude -p" in out
     assert run("judge", "pilot", "--run", "jd-1", "--dry-run")[0] == 0
@@ -388,3 +402,41 @@ def test_capture_inputs_rebuild_every_capture_key():
         assert stage_fingerprint("retrieval", inputs) == key
     again, _ = _forecast(arms=list(EIGHT_ARMS), repetitions=2)
     assert again.plan_hash == plan.plan_hash and again == plan
+
+
+def reader_passages(reader):
+    return {r["passage_id"]: r for r in reader.rows("SELECT * FROM passages")}
+
+
+def test_a_passage_added_back_is_lost_at_its_later_cut():
+    from theoeval.records import StageEvent
+    from theoeval.scoring_run import lost_at
+
+    def ev(stage, seq, decision, pid="x"):
+        return StageEvent(attempt_id="a", stage=stage, stage_seq=seq, stage_id=f"s{seq}", passage_id=pid,
+                          decision=decision, reason=None if decision == "kept" else "r", collection="c",
+                          output_rank=1 if decision in ("kept", "added") else None)
+
+    events = [ev("fuse", 1, "kept"), ev("seat_trim", 2, "dropped"), ev("collection_guarantee", 3, "added"),
+              ev("quota_cap", 4, "dropped"), ev("fuse", 1, "kept", "y"), ev("display", 5, "kept", "y")]
+    events.append(StageEvent(attempt_id="a", stage="dedup", stage_seq=4, stage_id="s4b", passage_id="z",
+                             decision="dropped", reason="r", collection="c"))  # no input rank
+    lost = lost_at(events, "a")
+    assert {p: e.stage for p, e in lost.items()} == {"x": "quota_cap", "z": "dedup"}
+
+    # The read API's query names the same stages for the same events.
+    from theoeval.export import columns, connect
+    from theoeval.readapi import RunReader
+
+    con = connect()
+    cols = columns(StageEvent)
+    con.execute(f"CREATE TABLE stage_events ({', '.join(f'{k} {t}' for k, t in cols.items())})")
+    for e in events:
+        row = e.model_dump(mode="json")
+        con.execute(f"INSERT INTO stage_events VALUES ({', '.join('?' * len(cols))})",
+                    [json.dumps(row[k]) if cols[k] == "JSON" else row[k] for k in cols])
+    reader = RunReader.__new__(RunReader)
+    reader.con = con
+    reader._card = lambda p, case_id, with_text: {"passage_id": p["passage_id"], "grade": None}
+    api = reader.losses("a", "q", {p: {"passage_id": p} for p in ("x", "y", "z")})
+    assert {r["passage_id"]: r["cut"]["stage"] for r in api} == {"x": "quota_cap", "z": "dedup"}

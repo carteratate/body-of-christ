@@ -19,7 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from statistics import mean, median
 from typing import Any
@@ -181,20 +181,11 @@ def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
               file=sys.stderr)
         return REFUSED
     if args.fastlane:
-        import importlib
+        from theoeval.fastlane import AcceptanceError, run_fastlane
 
-        try:  # eval2b's acceptance run (#693), which may land after this module
-            run_fastlane = importlib.import_module("theoeval.fastlane").run_fastlane
-        except ModuleNotFoundError as exc:
-            if exc.name != "theoeval.fastlane":
-                raise
-            print("the Fastlane acceptance run (#693, eval2b) is not merged yet", file=sys.stderr)
-            return NOT_YET
         try:
             rd = run_fastlane(args.fixture or "prayer", home=home(args), run_id=args.run_id)
-        except Exception as exc:  # AcceptanceError: an arm failed; nothing was written
-            if type(exc).__name__ != "AcceptanceError":
-                raise
+        except AcceptanceError as exc:  # an arm failed; nothing was written
             print(f"acceptance run failed: {exc}", file=sys.stderr)
             return 1
         print(f"run {rd.path.name}: the eight Fastlane arms and the production control, offline")
@@ -312,10 +303,26 @@ def _scores(run_id: str, profile: str, home: Path | None) -> list[Any]:
     return read_jsonl(path, Score).records
 
 
-def compare(baseline: list[Any], candidate: list[Any]) -> dict[str, Any]:
+def _families(run_id: str, home: Path | None) -> dict[str, str]:
+    """case id -> family id, from the cases the run recorded (step 2D); empty for a run
+    recorded before it kept its cases, whose cases then resample one by one."""
+    from theoeval.artifacts import RunDir
+    from theoeval.records import Case
+
+    return {c.case_id: c.family_id for c in RunDir.open(run_id, home).iter(Case)}
+
+
+def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str, str] | None = None,
+            seed: int = 0) -> dict[str, Any]:
     """Paired per-case differences, candidate minus baseline, over the cases both scored
-    against the same judgment pool. Cases scored against different pools are listed and
-    left out: their scores are not comparable."""
+    against the same judgment pool, with a 95% paired bootstrap interval that resamples
+    whole question families (``bootstrap.paired_bootstrap``). Cases scored against
+    different pools are listed and left out: their scores are not comparable."""
+    from dataclasses import asdict
+
+    from theoeval.bootstrap import paired_bootstrap
+    from theoeval.views import BOOTSTRAP_ITERATIONS
+
     base = {s.case_id: s for s in baseline if s.case_id is not None and s.value is not None}
     cand = {s.case_id: s for s in candidate if s.case_id is not None and s.value is not None}
     common = sorted(base.keys() & cand.keys())
@@ -332,7 +339,9 @@ def compare(baseline: list[Any], candidate: list[Any]) -> dict[str, Any]:
         "win_tie_loss": [sum(d > 0 for d in deltas.values()), sum(d == 0 for d in deltas.values()),
                          sum(d < 0 for d in deltas.values())],
         "per_case": deltas,
-        "interval": "not computed here: paired bootstrap intervals are step 2D (#692)",
+        "bootstrap": asdict(paired_bootstrap(
+            {c: base[c].value for c in paired}, {c: cand[c].value for c in paired},
+            families=families, seed=seed, iterations=BOOTSTRAP_ITERATIONS)),
     }
 
 
@@ -350,7 +359,9 @@ def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
         raise SystemExit(f"name the arms: --baseline {b_arms} --candidate {c_arms}")
     if b_run == c_run and b_arm == c_arm:
         raise SystemExit("baseline and candidate are the same arm of the same run")
-    result = compare([s for s in b_all if s.arm_id == b_arm], [s for s in c_all if s.arm_id == c_arm])
+    families = {**_families(b_run, home(args)), **_families(c_run, home(args))}
+    result = compare([s for s in b_all if s.arm_id == b_arm], [s for s in c_all if s.arm_id == c_arm],
+                     families=families, seed=args.seed)
     _print({"profile": args.profile, "baseline": f"{b_run}/{b_arm}", "candidate": f"{c_run}/{c_arm}", **result},
            args.json)
     return 0
@@ -358,14 +369,15 @@ def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
 
 # --- losses ------------------------------------------------------------------------------
 
-CUTS = frozenset({"dropped", "merged", "not_selected"})
 
 
 def losses(run_id: str, home: Path | None, *, stage: str | None = None, arm: str | None = None,
            case: str | None = None) -> list[dict[str, Any]]:
-    """Each passage an attempt saw but did not display, at the first stage that cut it."""
+    """Each passage an attempt saw but did not display, at the stage that lost it
+    (``scoring_run.lost_at``, the dashboard's rule)."""
     from theoeval.artifacts import RunDir, latest_attempts
     from theoeval.records import Attempt, Judgment, Passage, StageEvent
+    from theoeval.scoring_run import lost_at
 
     rd = RunDir.open(run_id, home)
     attempts = [a for a in latest_attempts(rd.iter(Attempt))
@@ -380,13 +392,7 @@ def losses(run_id: str, home: Path | None, *, stage: str | None = None, arm: str
             grades.setdefault((j.case_id, j.passage_id), []).append(j.grade)
     out: list[dict[str, Any]] = []
     for a in attempts:
-        evs = sorted(events.get(a.attempt_id, []), key=lambda e: e.stage_seq)
-        shown = {e.passage_id for e in evs if e.stage == "display" and e.decision == "kept"}
-        first: dict[str, StageEvent] = {}
-        for e in evs:
-            if e.passage_id not in shown and e.passage_id not in first and e.decision in CUTS:
-                first[e.passage_id] = e
-        for pid, e in first.items():
+        for pid, e in lost_at(events.get(a.attempt_id, []), a.attempt_id).items():
             if stage is not None and e.stage != stage:
                 continue
             p = passages.get(pid)
@@ -476,6 +482,7 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     c.add_argument("--profile", default="position-v1")
     c.add_argument("--baseline", metavar="ARM")
     c.add_argument("--candidate", metavar="ARM")
+    c.add_argument("--seed", type=int, default=0, help="the bootstrap's seed")
     c.add_argument("--json", action="store_true")
     c.set_defaults(fn=bind(cmd_compare))
 

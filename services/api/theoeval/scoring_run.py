@@ -69,6 +69,30 @@ def displayed(events: Iterable[StageEvent], attempt_id: str) -> list[str]:
     return [e.passage_id for e in sorted(shown, key=lambda e: e.output_rank or 0)]
 
 
+CUTS = frozenset({"dropped", "merged", "not_selected"})
+
+
+def lost_at(events: Iterable[StageEvent], attempt_id: str) -> dict[str, StageEvent]:
+    """Each passage the attempt saw but did not display, with the stage that lost it: the
+    first cut at or after the last stage that kept or added it. A passage one stage cut and a
+    later stage added back (the collection guarantee) is lost at the later cut. The read
+    API's ``losses`` query applies the same rule, so the CLI and the dashboard agree."""
+    evs = sorted((e for e in events if e.attempt_id == attempt_id),
+                 key=lambda e: (e.stage_seq, e.input_rank is None, e.input_rank or 0))
+    shown = set(displayed(evs, attempt_id))
+    last_kept: dict[str, int] = {}
+    for e in evs:
+        if e.decision in ("kept", "added"):
+            last_kept[e.passage_id] = max(last_kept.get(e.passage_id, -1), e.stage_seq)
+    out: dict[str, StageEvent] = {}
+    for e in evs:
+        pid = e.passage_id
+        if (pid not in shown and pid not in out and e.decision in CUTS
+                and e.stage_seq >= last_kept.get(pid, -1)):
+            out[pid] = e
+    return out
+
+
 @dataclass(frozen=True)
 class AttemptScore:
     attempt: Attempt
