@@ -89,7 +89,7 @@ def retrieval_models() -> dict[str, Any]:
             settings.hyde_genre_luna_model if settings.hyde_genre_provider == "luna" else settings.hyde_model
         ),
         "hyde_genre_provider": settings.hyde_genre_provider,
-        "embedding": "text-embedding-3-large",
+        "embedding": settings.embedding_model,
     }
 
 
@@ -111,6 +111,20 @@ def retrieval_settings() -> dict[str, Any]:
     }
 
 
+def registry_pipeline(name: str):
+    """A pipeline by name: a registry entry, a Fastlane arm (``fastlane_<code>``) or a
+    path-subset arm (``paths_<bits>``), the last two kept out of PIPELINES on purpose.
+    None when there is no such pipeline."""
+    from app.rag.pipelines.registry import FASTLANE_ARMS, PATH_ARMS, PIPELINES
+
+    if name in PIPELINES:
+        return PIPELINES[name]
+    for prefix, arms in (("fastlane_", FASTLANE_ARMS), ("paths_", PATH_ARMS)):
+        if name.startswith(prefix):
+            return arms.get(name.removeprefix(prefix))
+    return None
+
+
 def retrieval_shape(arm: ArmConfig) -> dict[str, Any] | InvalidArm:
     """What decides an arm's candidates. Arms with equal shapes share one capture.
 
@@ -118,9 +132,7 @@ def retrieval_shape(arm: ArmConfig) -> dict[str, Any] | InvalidArm:
     every per-pipeline retrieval setting (RRF k, keyword mode, oversampling, the HyDE
     models and sample) is in the shape; otherwise the arm's ``settings["retrieval"]``."""
     if arm.pipeline is not None:
-        from app.rag.pipelines.registry import PIPELINES
-
-        config = PIPELINES.get(arm.pipeline)
+        config = registry_pipeline(arm.pipeline)
         if config is None:
             return InvalidArm(arm.arm_id, f"no registry pipeline {arm.pipeline!r}")
         actual = (config.retrieval.hyde, config.rerank.use_cohere, config.rerank.llm_provider is not None)
@@ -146,6 +158,10 @@ class ExecutionPlan:
     items: tuple[PlanItem, ...]
     not_applicable: tuple[NotApplicable, ...]
     invalid_arms: tuple[InvalidArm, ...]
+    # capture_key -> the inputs build_plan fingerprinted for it, so a live run can store a
+    # capture under exactly that key (StageCache.put("retrieval", inputs, ...)). Derived
+    # from the fields above, so it is not part of plan_hash.
+    capture_inputs: Mapping[str, Mapping[str, Any]] = dataclasses.field(default_factory=dict, compare=False)
 
     @property
     def plan_hash(self) -> str:
@@ -268,20 +284,23 @@ def build_plan(
     rng = random.Random(int(sha256(json.dumps(
         ["order", seed, suite.subset_hash, scenario_id, sorted(ids), repetitions])) [:16], 16))
     items: list[PlanItem] = []
+    capture_inputs: dict[str, dict[str, Any]] = {}
     case_ids = [c.case_id for c in suite.cases if c.case_id in searches]
     for rep in range(repetitions):
         for case_id in rng.sample(case_ids, len(case_ids)):
             for arm in rng.sample(runnable, len(runnable)):
-                key = stage_fingerprint("retrieval", {
+                inputs = {
                     "question": questions[case_id], "search": searches[case_id], "corpus": corpus,
                     "retrieval_shape": shapes[arm.arm_id], "settings": retrieval_defaults, "models": models,
                     "prompts": dict(prompts or {}), "implementation": impl, "draw": rep,
-                })
+                }
+                key = stage_fingerprint("retrieval", inputs)
+                capture_inputs.setdefault(key, inputs)
                 items.append(PlanItem(len(items), case_id, arm.arm_id, rep, searches[case_id], key))
 
     return ExecutionPlan(
         suite=suite.name, dataset_hash=suite.dataset_hash, subset_hash=suite.subset_hash,
         scenario_id=scenario_id, defaults=defaults, arms=tuple(runnable), repetitions=repetitions,
         seed=seed, corpus=corpus, items=tuple(items), not_applicable=tuple(skipped),
-        invalid_arms=tuple(invalid),
+        invalid_arms=tuple(invalid), capture_inputs=capture_inputs,
     )

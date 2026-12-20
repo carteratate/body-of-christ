@@ -14,12 +14,13 @@ unenriched collections works without a separate pipeline.
 """
 from __future__ import annotations
 
+import dataclasses
 import math
 from dataclasses import dataclass
 
 from app.rag.steps.budget import TerminalSeats
 from app.rag.steps.retrieve_fts import FTS_MODES, FtsMode
-from app.rag.steps.rerank import RerankConfig
+from app.rag.steps.rerank import FastlaneRerankConfig, RerankConfig
 
 
 @dataclass(frozen=True)
@@ -67,8 +68,14 @@ class RetrievalConfig:
     # off; they change nothing against a collection without quantization.
     qdrant_oversampling: float | None = None
     qdrant_rescore: bool | None = None
+    # The direct-vector path: the question's own embedding searched in Qdrant. Like
+    # `fts`, an ablation control for the path-subset arms (#695 experiment 3), not a
+    # production option. Off, the question is not embedded at all.
+    query: bool = True
 
     def __post_init__(self) -> None:
+        if not (self.query or self.hyde or self.fts):
+            raise ValueError("a retrieval needs at least one path (query, hyde or fts)")
         # `settings.rrf_k` is validated by pydantic and no request field reaches
         # rrf_k, so a hand-edited literal here is the only way a bad value gets in
         # — and it fails silently: `_rrf_merge` takes a per-family `max` against
@@ -194,3 +201,91 @@ PIPELINES: dict[str, PipelineConfig] = {
         hyde_sample=1,
     ),
 }
+
+
+# --- Fastlane (#690): evaluation only, never offered to a search --------------------
+#
+# Eight arms, one bit each for HyDE, the dedicated reranker (Cohere) and the listwise
+# LLM call: "000" is fusion alone, "111" every stage. Everything else is production's
+# (keyword search on and matching half the terms, RRF k and Qdrant settings from the
+# deployment, Luna at its default model and effort). They live here and not in
+# PIPELINES, so no route, saved search or `run_eval_suite.py --pipelines` reaches them
+# by name; the evaluation platform asks for them through `fastlane_arm`.
+#
+# Routes the production rule cannot express use `FastlaneRerankConfig`: "x00" ends at
+# fusion and "x01" seats each collection's first `FASTLANE_LLM_SEATS` in RRF order for
+# the listwise call. "x10" is Cohere alone (terminal, as `hyde_cohere`) and "x11" is
+# production's Cohere -> listwise with its seats. A HyDE-off arm derives its retrieval
+# depth from its path count, as `nohyde_cohere` does.
+FASTLANE_LLM_SEATS = TerminalSeats(minimum=10, total=80, maximum=25)
+
+# Production, pinned: the control every Fastlane comparison is read against. A test
+# holds it equal to `PIPELINES[_PRODUCTION_PIPELINE]`, so moving production fails
+# until this is re-pinned on purpose, and holds "111" equal to it.
+FASTLANE_CONTROL = PIPELINES["hyde_cohere_luna_seats10t80_ftsminmatch"]
+
+
+def _fastlane(bits: str) -> PipelineConfig:
+    hyde, cohere, listwise = (b == "1" for b in bits)
+    retrieval = RetrievalConfig(hyde=hyde, fts=True, fts_mode="min_match")
+    rerank: RerankConfig
+    if cohere:
+        rerank = RerankConfig(
+            use_cohere=True, llm_provider="luna" if listwise else None,
+            terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
+        )
+    else:
+        rerank = FastlaneRerankConfig(
+            use_cohere=False, llm_provider="luna" if listwise else None,
+            terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
+        )
+    return PipelineConfig(name=f"fastlane_{bits}", retrieval=retrieval, rerank=rerank)
+
+
+FASTLANE_ARMS: dict[str, PipelineConfig] = {
+    bits: _fastlane(bits)
+    for bits in (f"{n:03b}" for n in range(8))
+}
+
+
+def _path_arm(bits: str) -> PipelineConfig:
+    """Production's control with only the paths ``bits`` names (direct vector, HyDE,
+    keyword), every other setting kept. k stays pinned at the control's three-path depth,
+    so removing a path does not also deepen the others (`retrieval_k_override`)."""
+    from app.config import settings
+    from app.rag.steps.budget import retrieval_k
+
+    query, hyde, fts = (b == "1" for b in bits)
+    retrieval = dataclasses.replace(
+        FASTLANE_CONTROL.retrieval, query=query, hyde=hyde, fts=fts,
+        retrieval_k_override=retrieval_k(settings.cohere_max_pool, 3),
+    )
+    return dataclasses.replace(FASTLANE_CONTROL, name=f"paths_{bits}", retrieval=retrieval)
+
+
+# The seven non-empty subsets of (direct vector, HyDE, keyword), named by those bits,
+# e.g. "101" is direct vector and keyword without HyDE. "111" is the control with k
+# pinned at the depth the control already uses. Kept out of PIPELINES like the Fastlane
+# arms; resolve one with `path_arm`.
+PATH_ARMS: dict[str, PipelineConfig] = {
+    bits: _path_arm(bits) for bits in (f"{n:03b}" for n in range(1, 8))
+}
+
+
+def path_arm(bits: str) -> PipelineConfig:
+    try:
+        return PATH_ARMS[bits]
+    except KeyError:
+        raise ValueError(f"unknown path arm {bits!r}; expected one of {sorted(PATH_ARMS)}") from None
+
+
+def fastlane_arm(bits: str) -> PipelineConfig:
+    """A Fastlane arm by its bits (HyDE, Cohere, listwise), e.g. "101"; "control" for
+    the pinned production arm."""
+    if bits == "control":
+        return FASTLANE_CONTROL
+    try:
+        return FASTLANE_ARMS[bits]
+    except KeyError:
+        raise ValueError(f"unknown Fastlane arm {bits!r}; expected one of "
+                         f"{sorted(FASTLANE_ARMS)} or 'control'") from None

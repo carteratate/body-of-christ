@@ -34,6 +34,7 @@ from pydantic import ValidationError
 from theoeval.records import (
     SchemaVersionError,
     Attempt,
+    Case,
     Judgment,
     Manifest,
     Passage,
@@ -45,6 +46,7 @@ from theoeval.records import (
 R = TypeVar("R", bound=Record)
 
 APPEND_ONLY: dict[type[Record], str] = {
+    Case: "cases.jsonl",  # the cases the run searched, as it read them (step 2D)
     Attempt: "attempts.jsonl",
     Passage: "passages.jsonl",
     StageEvent: "stage_events.jsonl",
@@ -55,6 +57,17 @@ APPEND_ONLY: dict[type[Record], str] = {
 
 class ArtifactError(RuntimeError):
     pass
+
+
+def register_append_only(kind: type[Record], filename: str) -> None:
+    """Let a workstream's own record type live in a run directory (the judge queue's jobs
+    and events). The file name must be new, flat and ``.jsonl``."""
+    if "/" in filename or not filename.endswith(".jsonl"):
+        raise ArtifactError(f"bad append-only file name {filename!r}")
+    taken = {v: k for k, v in APPEND_ONLY.items()}
+    if taken.get(filename, kind) is not kind:
+        raise ArtifactError(f"{filename} already holds {taken[filename].__name__}")
+    APPEND_ONLY[kind] = filename
 
 
 _RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")

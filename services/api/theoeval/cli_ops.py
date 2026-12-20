@@ -1,0 +1,601 @@
+"""The plan's operator commands, added to ``python -m theoeval`` (step 3, #693).
+
+    validate   check every case, suite, scenario and committed fixture
+    plan       a dry-run execution plan and its budget forecast (calls nothing)
+    run        an offline fixture run; or, with --paid, --cap and --authorized-by, a live
+               suite run through eval2b's live runner (#695), refused without all three
+               or when the worst case with re-attempts exceeds the cap
+    judge      the judge queue (#691): python -m theoeval.judge's commands
+    compare    paired per-case score differences between two arms or runs
+    losses     the passages a stage cut, with their grades
+
+Nothing here calls a provider except ``run --paid``, which hands the plan to
+``theoeval.live.run_live``. ``__main__`` registers these beside ``sample``, ``export``,
+``serve`` and ``dashboard``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Callable, Mapping
+from pathlib import Path
+from statistics import mean, median
+from typing import Any
+
+HomeFn = Callable[[argparse.Namespace], Path | None]
+
+NOT_YET = 2  # exit status of a command whose step has not landed
+REFUSED = 3  # a spend rule refused the command (as the judge CLI's 3)
+STOPPED_AT_CAP = 4  # a paid run stopped at its cap; it resumes with the same --run-id
+
+
+def _print(value: Any, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(value, indent=2, default=str))
+        return
+    for key, val in value.items() if isinstance(value, dict) else ():
+        if isinstance(val, (dict, list)):
+            print(f"{key}:")
+            print("  " + json.dumps(val, default=str, indent=2).replace("\n", "\n  "))
+        else:
+            print(f"{key}: {val}")
+
+
+# --- validate --------------------------------------------------------------------------
+
+
+def cmd_validate(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval.fixture import FIXTURES, load_fixture
+    from theoeval.suites.__main__ import main as suites_main
+
+    try:
+        status = suites_main(["validate"])
+    except (ValueError, RuntimeError) as exc:  # SuiteError, ScenarioError, DefaultsChanged
+        print(f"invalid: {exc}", file=sys.stderr)
+        return 1
+    for path in sorted(p for p in FIXTURES.iterdir() if (p / "spec.json").exists()):
+        try:
+            load_fixture(path.name)
+        except ValueError as exc:
+            print(f"fixture {path.name}: invalid: {exc}", file=sys.stderr)
+            status = 1
+            continue
+        print(f"fixture {path.name}: ok")
+    return status
+
+
+# --- plan --------------------------------------------------------------------------------
+
+
+def _arms(codes: list[str] | None, pipelines: list[str] | None):
+    from theoeval.records import ArmConfig
+    from theoeval.suites.__main__ import EIGHT_ARMS
+
+    arms = [a for a in EIGHT_ARMS if codes is None or a.code in codes]
+    if codes is not None and len(arms) != len(set(codes)):
+        raise SystemExit(f"--arms takes codes 000 to 111, got {codes}")
+    if pipelines:
+        from theoeval.suites.plan import registry_pipeline
+
+        for name in pipelines:
+            config = registry_pipeline(name)
+            if config is None:
+                raise SystemExit(f"--pipelines: no registry pipeline {name!r}")
+            arms.append(ArmConfig(
+                arm_id=name, label=name, hyde=config.retrieval.hyde, dedicated_rerank=config.rerank.use_cohere,
+                listwise_rerank=config.rerank.llm_provider is not None, pipeline=name,
+            ))
+        if codes is None:
+            arms = arms[len(EIGHT_ARMS):]
+    return arms
+
+
+def _plan(args: argparse.Namespace):
+    """The plan the shared plan options name, or None (with a message) when the suite needs
+    a file that is not here yet."""
+    from theoeval.suites.plan import CorpusIdentity, build_plan
+    from theoeval.suites.suite import SuiteUnavailable, load_suite
+
+    try:
+        suite = load_suite(args.suite)
+    except SuiteUnavailable as exc:
+        print(exc, file=sys.stderr)
+        return None
+    return build_plan(
+        suite, args.scenario, _arms(args.arms, args.pipelines),
+        corpus=CorpusIdentity(args.corpus, args.vector_index, args.embedding_version),
+        repetitions=args.repetitions, seed=args.seed,
+    )
+
+
+def _live():
+    """eval2b's live runner (#695, ``theoeval/live.py``), or None while it is not merged."""
+    import importlib
+
+    try:
+        return importlib.import_module("theoeval.live")
+    except ModuleNotFoundError as exc:
+        if exc.name != "theoeval.live":
+            raise
+        print("the live runner (#695, eval2b's theoeval/live.py) is not merged yet", file=sys.stderr)
+        return None
+
+
+def _positive_int(text: str) -> int:
+    value = int(text)
+    if value <= 0:
+        raise argparse.ArgumentTypeError(f"must be a positive number of tokens, got {text}")
+    return value
+
+
+def _cap(text: str | None):
+    from decimal import Decimal, InvalidOperation
+
+    if text is None:
+        return None
+    try:
+        cap = Decimal(text)
+    except InvalidOperation:
+        cap = None
+    if cap is None or not cap.is_finite() or cap <= 0:
+        print(f"refused: --cap takes a positive amount of dollars, e.g. 25 or 12.50; got {text!r}", file=sys.stderr)
+        raise SystemExit(REFUSED)
+    return cap
+
+
+def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval.forecast import forecast
+    from theoeval.suites.cache import StageCache
+
+    if args.cap is not None and not args.approval:
+        print("--cap is checked by the approval: add --approval", file=sys.stderr)
+        return REFUSED
+    cap = _cap(args.cap)
+    plan = _plan(args)
+    if plan is None:
+        return NOT_YET
+    cached = StageCache(home(args)).keys("retrieval") if args.use_cache else frozenset()
+    out: dict[str, Any] = {
+        "plan": plan.dry_run(cached),
+        "forecast": forecast(plan, cached_keys=cached, max_card_tokens=args.max_card_tokens).to_json(),
+    }
+    if args.approval:
+        live = _live()
+        if live is None:
+            return NOT_YET
+        out["approval"] = live.approval(plan, cached_keys=cached, cap_usd=cap)
+    if args.items:
+        out["items"] = [i.to_json() for i in plan.items]
+    _print(out, args.json)
+    return 0
+
+
+# --- run ---------------------------------------------------------------------------------
+
+
+def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
+    if (args.fixture or args.fastlane) and (args.paid or args.cap is not None or args.authorized_by):
+        print("refused: --fixture and --fastlane run offline; --paid, --cap and --authorized-by are for a suite",
+              file=sys.stderr)
+        return REFUSED
+    if args.fastlane:
+        from theoeval.fastlane import AcceptanceError, run_fastlane
+
+        try:
+            rd = run_fastlane(args.fixture or "prayer", home=home(args), run_id=args.run_id)
+        except AcceptanceError as exc:  # an arm failed; nothing was written
+            print(f"acceptance run failed: {exc}", file=sys.stderr)
+            return 1
+        print(f"run {rd.path.name}: the eight Fastlane arms and the production control, offline")
+        return 0
+    if args.fixture:
+        from theoeval.sample import run_sample
+
+        rd = run_sample(args.fixture, home=home(args), run_id=args.run_id)
+        print(f"run {rd.path.name}: fixture {args.fixture} run offline, scored and exported to {rd.path / 'tables'}")
+        return 0
+    if not args.paid:
+        print(
+            "A live run calls paid providers. It needs --paid, a --cap in dollars and the name of\n"
+            "who approved it (--authorized-by); Carter approves every paid run. See what it would\n"
+            "do and cost first with:\n"
+            f"  python -m theoeval plan --suite {args.suite} --scenario {args.scenario} --approval --cap USD",
+            file=sys.stderr,
+        )
+        return REFUSED
+    return _run_paid(args, home)
+
+
+def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval.forecast import forecast
+    from theoeval.policy import BudgetExhausted, PolicyRefused
+    from theoeval.suites.cache import StageCache
+
+    from theoeval.forecast import MAX_CARD_TOKENS
+
+    cap = _cap(args.cap)
+    if cap is None or not (args.authorized_by or "").strip() or not args.run_id:
+        # The run id is required so a run stopped at its cap can be resumed, never restarted.
+        print("refused: a paid run needs --cap USD, --authorized-by NAME and --run-id ID", file=sys.stderr)
+        return REFUSED
+    if args.max_card_tokens < MAX_CARD_TOKENS:
+        # The card bound is an assumption about the corpus: a paid run may raise it, never lower it.
+        print(f"refused: a paid run cannot lower --max-card-tokens below {MAX_CARD_TOKENS}", file=sys.stderr)
+        return REFUSED
+    plan = _plan(args)
+    if plan is None:
+        return NOT_YET
+    cache = StageCache(home(args))
+    cached = cache.keys("retrieval")
+    f = forecast(plan, cached_keys=cached, max_card_tokens=args.max_card_tokens)
+    worst = f.worst_with_reattempts_usd
+    if worst is None:
+        print(f"refused: the forecast is unbounded (no pinned price for {', '.join(f.unpriced)})", file=sys.stderr)
+        return REFUSED
+    if worst > cap:
+        print(f"refused: the worst case with re-attempts is ${worst:,.2f}, above the ${cap} cap", file=sys.stderr)
+        return REFUSED
+    live = _live()
+    if live is None:
+        return NOT_YET
+    _print({"approval": live.approval(plan, cached_keys=cached, cap_usd=cap)}, args.json)
+    try:
+        rd = live.run_live(
+            plan, cap_usd=cap, authorized_by=args.authorized_by.strip(), run_id=args.run_id,
+            home=home(args), cache=cache, max_card_tokens=args.max_card_tokens,
+        )
+    except getattr(live, "PolicyRefused", PolicyRefused) as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return REFUSED
+    except getattr(live, "BudgetExhausted", BudgetExhausted) as exc:
+        print(f"stopped at the cap: {exc}\nRun {args.run_id} is resumable: repeat this command unchanged.",
+              file=sys.stderr)
+        return STOPPED_AT_CAP
+    print(f"run {rd.path.name}: {len(plan.items)} items, live")
+    return 0
+
+
+# --- judge -------------------------------------------------------------------------------
+
+
+def forward_judge(argv: list[str]) -> int | None:
+    """``[--home H] judge ARGS…`` runs the judge queue's own CLI (``python -m theoeval.judge``,
+    step 2C) on ARGS, help included; None for any other command. Its refusals stand: the
+    subscription runs need Carter's confirmation flags. The judge CLI reads its runs from
+    $THEOEVAL_HOME, so ``--home`` is passed on that way."""
+    rest = list(argv)
+    home: str | None = None
+    if rest[:1] == ["--home"] and len(rest) >= 2:
+        home, rest = rest[1], rest[2:]
+    elif rest and rest[0].startswith("--home="):
+        home, rest = rest[0].split("=", 1)[1], rest[1:]
+    if not rest or rest[0] != "judge":
+        return None
+    import os
+
+    from theoeval.judge.__main__ import main as judge_main
+
+    if home is not None:
+        os.environ["THEOEVAL_HOME"] = str(Path(home).expanduser())
+    try:
+        return judge_main(rest[1:] or ["--help"])
+    except SystemExit as exc:  # argparse's --help and usage errors
+        return exc.code if isinstance(exc.code, int) else 1
+
+
+def cmd_judge(args: argparse.Namespace, home: HomeFn) -> int:  # reached only through --help listings
+    return forward_judge(["judge"]) or 0
+
+
+# --- compare -----------------------------------------------------------------------------
+
+
+def _scores(run_id: str, profile: str, home: Path | None) -> list[Any]:
+    from theoeval.artifacts import RunDir, read_jsonl
+    from theoeval.records import Score
+
+    rd = RunDir.open(run_id, home)
+    path = rd.path / "derived" / f"scores-{profile}.jsonl"
+    if not path.exists():
+        raise SystemExit(f"run {run_id} has no {profile} scores ({path.name}); score it first")
+    return read_jsonl(path, Score).records
+
+
+def _families(run_id: str, home: Path | None) -> dict[str, str]:
+    """case id -> family id, from the cases the run recorded (step 2D); empty for a run
+    recorded before it kept its cases, whose cases then resample one by one."""
+    from theoeval.artifacts import RunDir
+    from theoeval.records import Case
+
+    return {c.case_id: c.family_id for c in RunDir.open(run_id, home).iter(Case)}
+
+
+def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str, str] | None = None,
+            seed: int = 0) -> dict[str, Any]:
+    """Paired per-case differences, candidate minus baseline, over the cases both scored
+    against the same judgment pool, with a 95% paired bootstrap interval that resamples
+    whole question families (``bootstrap.paired_bootstrap``). Cases scored against
+    different pools are listed and left out: their scores are not comparable."""
+    from dataclasses import asdict
+
+    from theoeval.bootstrap import paired_bootstrap
+    from theoeval.views import BOOTSTRAP_ITERATIONS
+
+    base = {s.case_id: s for s in baseline if s.case_id is not None and s.value is not None}
+    cand = {s.case_id: s for s in candidate if s.case_id is not None and s.value is not None}
+    common = sorted(base.keys() & cand.keys())
+    mismatched = [c for c in common if base[c].pool_version != cand[c].pool_version]
+    paired = [c for c in common if c not in mismatched]
+    deltas = {c: round(cand[c].value - base[c].value, 4) for c in paired}
+    return {
+        "cases_paired": len(paired),
+        "only_baseline": sorted(base.keys() - cand.keys()),
+        "only_candidate": sorted(cand.keys() - base.keys()),
+        "pool_version_differs": mismatched,
+        "mean_difference": round(mean(deltas.values()), 4) if deltas else None,
+        "median_difference": round(median(deltas.values()), 4) if deltas else None,
+        "win_tie_loss": [sum(d > 0 for d in deltas.values()), sum(d == 0 for d in deltas.values()),
+                         sum(d < 0 for d in deltas.values())],
+        "per_case": deltas,
+        "bootstrap": asdict(paired_bootstrap(
+            {c: base[c].value for c in paired}, {c: cand[c].value for c in paired},
+            families=families, seed=seed, iterations=BOOTSTRAP_ITERATIONS)),
+    }
+
+
+def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
+    runs = args.runs
+    if len(runs) not in (1, 2):
+        raise SystemExit("--runs takes one run (two arms of it) or two runs")
+    b_run, c_run = runs[0], runs[-1]
+    b_all, c_all = _scores(b_run, args.profile, home(args)), _scores(c_run, args.profile, home(args))
+    b_arms = sorted({s.arm_id for s in b_all})
+    c_arms = sorted({s.arm_id for s in c_all})
+    b_arm = args.baseline or (b_arms[0] if len(runs) == 2 and len(b_arms) == 1 else None)
+    c_arm = args.candidate or (c_arms[0] if len(runs) == 2 and len(c_arms) == 1 else None)
+    if b_arm is None or c_arm is None:
+        raise SystemExit(f"name the arms: --baseline {b_arms} --candidate {c_arms}")
+    if b_run == c_run and b_arm == c_arm:
+        raise SystemExit("baseline and candidate are the same arm of the same run")
+    families = {**_families(b_run, home(args)), **_families(c_run, home(args))}
+    result = compare([s for s in b_all if s.arm_id == b_arm], [s for s in c_all if s.arm_id == c_arm],
+                     families=families, seed=args.seed)
+    _print({"profile": args.profile, "baseline": f"{b_run}/{b_arm}", "candidate": f"{c_run}/{c_arm}", **result},
+           args.json)
+    return 0
+
+
+# --- score -------------------------------------------------------------------------------
+
+
+def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = None, version: int | None = None,
+                       rubric: str | None = None) -> tuple[str, dict[str, int]]:
+    """Rescore a run's open questions against a written pool version, for every profile, and
+    re-export its tables. Grades come from the judgments of every run under the home whose
+    passage judge jobs judged that pool (judging usually runs in its own run), counted from
+    their completed tries only. The pool, version and rubric default to the only ones those
+    jobs used; when there is more than one, name it. Returns the pool label and, per
+    profile, how many scores have a value. Writes nothing when no score would have one."""
+    from theoeval.artifacts import ArtifactError, RunDir
+    from theoeval.export import export_run
+    from theoeval.hashing import sha256
+    from theoeval.judge.pools import PoolGrades, PoolStore
+    from theoeval.judge.queue import JobBook
+    from theoeval.judge.rubrics import RUBRICS
+    from theoeval.records import Attempt, Case, Judgment, Passage, StageEvent
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import FrozenPool, score_run
+
+    rd = RunDir.open(run_id, home)
+    # Every run's passage jobs: which pools, versions and rubrics were judged, and where.
+    judged_in: list[tuple[RunDir, JobBook]] = []
+    used: set[tuple[str, int | None, str]] = set()
+    runs = rd.path.parent
+    for path in sorted(p for p in runs.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()):
+        try:
+            other = RunDir.open(path.name, home)
+            book = JobBook.load(other)
+        except (ArtifactError, OSError, ValueError) as exc:
+            print(f"skipping run {path.name}: its judge jobs cannot be read ({exc})", file=sys.stderr)
+            continue
+        mine = {(j.pool_name, j.pool_version, j.rubric_version) for j in book.jobs.values()
+                if j.task == "passage" and j.pool_name}
+        if mine:
+            judged_in.append((other, book))
+            used |= mine
+
+    def only(values: set, what: str, flag: str):
+        if len(values) == 1:
+            return next(iter(values))
+        if not values:
+            return None
+        raise SystemExit(f"judge jobs used more than one {what} ({', '.join(map(str, sorted(values)))}): name one with {flag}")
+
+    name = pool or only({u[0] for u in used}, "pool", "--pool")
+    if name is None:
+        raise SystemExit("no judge jobs under this home name a pool: name one with --pool")
+    store = PoolStore(home)
+    k = version if version is not None else only({u[1] for u in used if u[0] == name and u[1] is not None},
+                                                  f"version of pool {name}", "--pool-version")
+    try:
+        frozen_pool = store.read(name, k) if k is not None else store.latest(name)
+    except ArtifactError as exc:
+        raise SystemExit(f"pool {name} v{k}: {exc}") from None
+    if frozen_pool is None:
+        raise SystemExit(f"no written pool {name!r}")
+    rubric = rubric or only({u[2] for u in used if u[0] == name and u[1] == frozen_pool.version},
+                            f"rubric for {name} v{frozen_pool.version}", "--rubric") or RUBRICS["passage"].version
+    names = {o.path.name for o, book in judged_in if any(j.pool_name == name for j in book.jobs.values())}
+    names.add(rd.path.name)  # its own judgments too (set judgments, a fixture's grades)
+    judgments, batches, ids = [], {}, set()
+    for o, book in judged_in:
+        if o.path.name in names:
+            batches.update(book.complete_batches())
+    for n in sorted(names):
+        for j in RunDir.open(n, home).iter(Judgment):
+            if j.judgment_id not in ids:  # a judgment copied into two runs is one draw
+                ids.add(j.judgment_id)
+                judgments.append(j)
+    subjects = {(e.case_id, e.subject_hash) for e in frozen_pool.entries}
+    counted = sorted(j.judgment_id for j in judgments
+                     if j.task == "passage" and j.rubric_version == rubric and (j.case_id, j.subject_hash) in subjects
+                     and (j.batch_id is None or j.batch_id in batches))
+    frozen = FrozenPool(frozen_pool, PoolGrades(frozen_pool, judgments, rubric_version=rubric, batches=batches),
+                        judgments_digest=sha256("\n".join(counted)))
+    attempts, events = list(rd.iter(Attempt)), list(rd.iter(StageEvent))
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    cases = {c.case_id: c for c in rd.iter(Case)} or None
+    scored = {profile.name: score_run(rd.manifest(), attempts, events, judgments, profile, passages, cases,
+                                      frozen=frozen) for profile in PROFILES.values()}
+    counts = {n: sum(1 for s in scores if s.value is not None) for n, scores in scored.items()}
+    if not any(counts.values()):
+        raise SystemExit(f"nothing in run {run_id} scores against {frozen.label}; its scores are left as they were")
+    for n, scores in scored.items():
+        rd.write_derived(f"scores-{n}", scores)
+    export_run(rd)
+    return frozen.label, counts
+
+
+def cmd_score(args: argparse.Namespace, home: HomeFn) -> int:
+    label, counts = score_against_pool(args.run_id, home(args), pool=args.pool, version=args.pool_version,
+                                       rubric=args.rubric)
+    print(f"run {args.run_id} rescored against pool {label}: "
+          + ", ".join(f"{p} {n} score(s)" for p, n in counts.items()))
+    return 0
+
+
+# --- losses ------------------------------------------------------------------------------
+
+
+
+def losses(run_id: str, home: Path | None, *, stage: str | None = None, arm: str | None = None,
+           case: str | None = None) -> list[dict[str, Any]]:
+    """Each passage an attempt saw but did not display, at the stage that lost it
+    (``scoring_run.lost_at``, the dashboard's rule)."""
+    from theoeval.artifacts import RunDir, latest_attempts
+    from theoeval.records import Attempt, Judgment, Passage, StageEvent
+    from theoeval.scoring_run import lost_at
+
+    rd = RunDir.open(run_id, home)
+    attempts = [a for a in latest_attempts(rd.iter(Attempt))
+                if (arm is None or a.arm_id == arm) and (case is None or a.case_id == case)]
+    events: dict[str, list[StageEvent]] = {}
+    for e in rd.iter(StageEvent):
+        events.setdefault(e.attempt_id, []).append(e)
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    grades: dict[tuple[str, str], list[int]] = {}
+    for j in rd.iter(Judgment):
+        if j.task == "passage" and j.status == "valid" and j.passage_id and j.grade is not None:
+            grades.setdefault((j.case_id, j.passage_id), []).append(j.grade)
+    out: list[dict[str, Any]] = []
+    for a in attempts:
+        for pid, e in lost_at(events.get(a.attempt_id, []), a.attempt_id).items():
+            if stage is not None and e.stage != stage:
+                continue
+            p = passages.get(pid)
+            g = grades.get((a.case_id, pid), [])
+            out.append({
+                "case": a.case_id, "arm": a.arm_id, "repetition": a.repetition, "stage": e.stage,
+                "decision": e.decision, "reason": e.reason, "input_rank": e.input_rank,
+                "merged_into": e.merged_into, "passage": pid, "reference": p.reference if p else None,
+                "grades": sorted(g), "grade_median": median(g) if g else None,
+            })
+    out.sort(key=lambda r: (r["case"], r["arm"], r["repetition"],
+                            1 if r["grade_median"] is None else 0, -(r["grade_median"] or 0)))
+    return out
+
+
+def cmd_losses(args: argparse.Namespace, home: HomeFn) -> int:
+    rows = losses(args.run_id, home(args), stage=args.stage, arm=args.arm, case=args.case)
+    if args.json:
+        print(json.dumps(rows, indent=2, default=str))
+        return 0
+    if not rows:
+        print("no losses" + (f" at {args.stage}" if args.stage else ""))
+    for r in rows:
+        grade = "unjudged" if r["grade_median"] is None else f"grade {r['grade_median']}"
+        why = r["reason"] or ("into " + r["merged_into"] if r["merged_into"] else "not selected")
+        print(f"{r['case']} {r['arm']} r{r['repetition']}  {r['stage']:<16} {grade:<9} {r['reference'] or r['passage']}"
+              f"  ({r['decision']}: {why})")
+    return 0
+
+
+# --- registration ------------------------------------------------------------------------
+
+
+def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
+    def bind(fn):
+        return lambda args: fn(args, home)
+
+    v = sub.add_parser("validate", help="check every case, suite, scenario and committed fixture")
+    v.set_defaults(fn=bind(cmd_validate))
+
+    from theoeval.forecast import MAX_CARD_TOKENS
+    from theoeval.suites.suite import suite_names
+
+    def plan_options(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--suite", default="smoke-10", choices=suite_names())
+        p.add_argument("--scenario", default="fresh-visitor")
+        p.add_argument("--arms", nargs="+", metavar="CODE",
+                       help="architecture arms by code, 000 to 111 (HyDE, dedicated rerank, listwise); default all eight")
+        p.add_argument("--pipelines", nargs="+", metavar="NAME", help="registry pipelines as arms (e.g. production)")
+        p.add_argument("--repetitions", type=int, default=1)
+        p.add_argument("--seed", type=int, default=0)
+        p.add_argument("--corpus", default="unresolved", help="corpus publication id (part of every capture key)")
+        p.add_argument("--vector-index", default="unresolved")
+        p.add_argument("--embedding-version", default="unresolved")
+        p.add_argument("--max-card-tokens", type=_positive_int, default=MAX_CARD_TOKENS,
+                       help="the largest listwise card the worst case assumes (the code sends whole passages)")
+        p.add_argument("--cap", metavar="USD", help="the spend cap in dollars")
+
+    p = sub.add_parser("plan", help="a dry-run plan and budget forecast for a suite (calls nothing)")
+    plan_options(p)
+    p.add_argument("--approval", action="store_true",
+                   help="also the pre-run approval: the manifest a paid run would record and its cap check")
+    p.add_argument("--use-cache", action="store_true", help="count captures already in $THEOEVAL_HOME/cache")
+    p.add_argument("--items", action="store_true", help="also list every plan item")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=bind(cmd_plan))
+
+    r = sub.add_parser("run", help="run a fixture offline, or a suite live with --paid, a cap and an approver")
+    r.add_argument("--fixture", help="a committed fixture, e.g. prayer (the same as `sample`)")
+    r.add_argument("--fastlane", action="store_true",
+                   help="the eight Fastlane arms and production's control through the real runner on fakes")
+    r.add_argument("--run-id", help="names the run; an existing paid run's id resumes it")
+    plan_options(r)
+    r.add_argument("--paid", action="store_true", help="call the real providers, billed to production (Carter approves)")
+    r.add_argument("--authorized-by", metavar="NAME", help="who approved this paid run and its cap")
+    r.add_argument("--json", action="store_true")
+    r.set_defaults(fn=bind(cmd_run))
+
+    j = sub.add_parser("judge", add_help=False,
+                       help="the subscription judge queue: python -m theoeval.judge's commands (#691)")
+    j.add_argument("judge_args", nargs=argparse.REMAINDER,
+                   help="command, preflight, pilot, status or export, and their options")
+    j.set_defaults(fn=bind(cmd_judge))
+
+    c = sub.add_parser("compare", help="paired per-case score differences between two arms or runs")
+    c.add_argument("--runs", nargs="+", required=True, metavar="RUN_ID", help="one run (compare two of its arms) or two")
+    c.add_argument("--profile", default="position-v1")
+    c.add_argument("--baseline", metavar="ARM")
+    c.add_argument("--candidate", metavar="ARM")
+    c.add_argument("--seed", type=int, default=0, help="the bootstrap's seed")
+    c.add_argument("--json", action="store_true")
+    c.set_defaults(fn=bind(cmd_compare))
+
+    sc = sub.add_parser("score", help="rescore a run against a frozen judgment pool version (compare then pairs it)")
+    sc.add_argument("--run", dest="run_id", required=True)
+    sc.add_argument("--pool", help="pool name (default: the only pool any judging run under the home used)")
+    sc.add_argument("--pool-version", type=int, help="pool version (default: the only version of it judged)")
+    sc.add_argument("--rubric", help="passage rubric version (default: the only rubric its passage jobs used)")
+    sc.set_defaults(fn=bind(cmd_score))
+
+    lo = sub.add_parser("losses", help="passages a stage cut, with their grades")
+    lo.add_argument("--run", dest="run_id", required=True)
+    lo.add_argument("--stage", help="only cuts at this stage, e.g. cohere or collection_trim")
+    lo.add_argument("--arm")
+    lo.add_argument("--case")
+    lo.add_argument("--json", action="store_true")
+    lo.set_defaults(fn=bind(cmd_losses))

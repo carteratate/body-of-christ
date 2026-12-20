@@ -39,6 +39,7 @@ from theoeval.records import (
     Judgment,
     Manifest,
     ProviderSpan,
+    Score,
     StageEvent,
 )
 
@@ -373,8 +374,8 @@ def test_a_run_appends_validated_records_and_is_immutable(tmp_path, fx):
     assert [a.attempt_id for a in run.iter(Attempt)] == [a.attempt_id for a in fx.attempts]
     with pytest.raises(ArtifactError, match="immutable"):
         RunDir.create(_manifest(fx), home=tmp_path)
-    with pytest.raises(ArtifactError, match="not an append-only"):
-        run.append(fx.case)
+    with pytest.raises(ArtifactError, match="not an append-only"):  # a derived record
+        run.append(Score(score_id="s", run_id="r1", arm_id="a111", pool_version="p", profile="x", eligible=0))
     assert RunDir.open("r1", home=tmp_path).manifest().run_id == "r1"
     with pytest.raises(ArtifactError, match="bad run id"):
         RunDir.open("../r1", home=tmp_path)

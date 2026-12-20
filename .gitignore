@@ -47,3 +47,6 @@ docs/eval/*
 !docs/eval/ROUND3_REPORT.md
 !docs/eval/eval80-round3-final.jsonl
 !docs/eval/eval-platform-contracts.md
+!docs/eval/judging.md
+!docs/eval/runbook.md
+!docs/eval/review-guide.md

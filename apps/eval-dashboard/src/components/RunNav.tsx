@@ -1,0 +1,41 @@
+import Link from "next/link";
+
+const TABS = [
+  ["", "Overview"],
+  ["/quality", "Quality"],
+  ["/trace", "Trace"],
+  ["/latency", "Latency"],
+  ["/cost", "Cost"],
+  ["/reliability", "Reliability"],
+] as const;
+
+export type Tab = (typeof TABS)[number][1];
+
+// The six views. The scoring profile and baseline travel in the query string, so a
+// reweighting follows you from view to view, and Reset (or dropping the query) ends it.
+export function RunNav({ runId, active, query }: { runId: string; active: Tab; query: string }) {
+  const base = `/runs/${encodeURIComponent(runId)}`;
+  return (
+    <nav className="tabs" aria-label="Views">
+      {TABS.map(([path, label]) => (
+        <Link
+          key={label}
+          href={`${base}${path}${query ? `?${query}` : ""}`}
+          aria-current={active === label ? "page" : undefined}
+          className={active === label ? "on" : ""}
+        >
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+// Turns Next's searchParams into the query string the read API takes.
+export function toQuery(sp: Record<string, string | string[] | undefined>): string {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(sp)) {
+    if (typeof v === "string" && v !== "") q.set(k, v);
+  }
+  return q.toString();
+}

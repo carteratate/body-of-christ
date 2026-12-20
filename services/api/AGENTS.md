@@ -75,6 +75,11 @@ image. Its records, run layout, spend policy and fakes are in `docs/eval/eval-pl
 It is offline by default: a fake refuses a request its fixture lacks, and nothing runs paid
 without a cap Carter authorized. Its fixture records are generated (`python -m
 theoeval.fixture_build`), so edit `spec.json` and rebuild rather than editing them by hand.
+Its stage tracing runs inside `rag/steps/` behind `trace.current()`, which is None in
+production: a hook may record but never change what a step decides, and
+`tests/test_theoeval_tracing.py` holds traced and untraced runs to master's golden runs.
+`runner.run`'s `retrieved` / `on_retrieved` (capture and replay of one search's retrieval)
+are for `theoeval/live.py` only; live search passes neither.
 
 ## Focused search details
 

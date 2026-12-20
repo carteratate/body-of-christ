@@ -1,0 +1,744 @@
+"""A small, read-only API over exported runs, for the local dashboard (#688).
+
+    cd services/api && .venv/bin/python -m theoeval serve     # http://127.0.0.1:8765
+
+It reads only ``$THEOEVAL_HOME/runs/<run_id>/tables/*.parquet`` (``theoeval.export``) with
+DuckDB, plus passage text: the run's own ``texts.jsonl`` first, then the committed fixtures'
+(each line checked against its hash). Text is shown only for a ``live`` passage; an
+excerpt-only passage shows its whole stored passage, never more. Every route is a
+GET; nothing is written, nothing calls a model or the network, and a run id must match the
+run-id pattern and name a directory under the runs root, so no request reaches another
+file. It binds to 127.0.0.1 unless told otherwise.
+
+``/explore`` rescores a run under a profile given in the query string. It recomputes from
+the same records with the same code (``scoring_run``) as the frozen scores, writes nothing,
+and every answer says ``"exploratory": true``.
+"""
+
+from __future__ import annotations
+
+import math
+
+import json
+import logging
+import os
+import re
+from collections import defaultdict
+from dataclasses import asdict
+from functools import cached_property
+from pathlib import Path
+from statistics import median
+from typing import Any
+
+from fastapi import FastAPI, HTTPException, Request
+from pydantic import BaseModel
+
+from theoeval.hashing import sha256
+from theoeval.artifacts import default_home
+from theoeval.export import TABLES, columns, connect, sql_path
+from theoeval.fixture_build import FIXTURES
+from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, StageEvent
+from theoeval.scoring import ORIGINAL, PROFILES, Profile
+from theoeval.scoring_run import case_pools, displayed, passage_grades, score_attempts, score_run, set_grades
+
+logger = logging.getLogger(__name__)
+_RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
+CUTS = ("dropped", "merged", "not_selected")
+
+DEFINITIONS: dict[str, dict[str, str]] = {
+    "Q": {"name": "Composite quality", "formula": "Q = wR·R + wY·Y + wP·P + wC·C + wH·H",
+          "scope": "One displayed result; repetitions averaged, then questions weighted equally.",
+          "range": "0-100; undefined without a set judgment or with an unjudged displayed card."},
+    "R": {"name": "Ranked quality", "formula": "100 × nDCG@10: Σ(2^r − 1)/log2(i+1) over the first ten cards, "
+          "divided by the best such sum from the case's judged pool (every passage any arm saw).",
+          "scope": "Display order as shown; missing slots earn zero.", "range": "0-100; undefined when the pool holds no relevant passage."},
+    "Y": {"name": "Valuable yield", "formula": "V = Σ yield value of each card's grade [0,0,0.2,0.6,1]; Y = 100 × (1 − e^(−V/4)).",
+          "scope": "A repeated passage earns nothing after its first card.", "range": "0-100"},
+    "P": {"name": "Signal", "formula": "Original: 100 × mean signal value [0,0,0.5,1,1]. Position: 100 × Σ w(i)·value / Σ w(i), "
+          "w(i) = 1/log2(i+1).", "scope": "All displayed cards.", "range": "0-100"},
+    "C": {"name": "Complementarity", "formula": "25 × the set judge's complementarity grade (0-4).",
+          "scope": "The ordered displayed set.", "range": "0-100"},
+    "H": {"name": "Holistic usefulness", "formula": "25 × the set judge's holistic grade (0-4).",
+          "scope": "The ordered displayed set.", "range": "0-100"},
+    "ndcg3": {"name": "nDCG@3", "formula": "R's formula cut at three cards.", "scope": "Display order.", "range": "0-100"},
+    "ndcg5": {"name": "nDCG@5", "formula": "R's formula cut at five cards.", "scope": "Display order.", "range": "0-100"},
+    "base": {"name": "First-three points", "formula": "wR·R + wY·Y + wP·P: the part set judgments do not touch.",
+             "scope": "As Q.", "range": "0-75 at the default weights"},
+    "latency": {"name": "End-to-end time", "formula": "Attempt finished_at − started_at.",
+                "scope": "Fixture runs carry the spec's hand-written timings, not measurements.", "range": "ms"},
+    "latency_p95": {"name": "95th-percentile time", "formula": "Nearest-rank 95th percentile of end-to-end times.",
+                    "scope": "Latency-eligible attempts of the arm.", "range": "ms"},
+    "critical_path": {"name": "Critical path", "formula": "Last span end − first span start, following the chain of "
+                      "spans each waited on. Parallel durations are never summed.", "scope": "One attempt.", "range": "ms"},
+    "cost_per_attempt": {"name": "Estimated cost per attempt", "formula": "Σ usage × pinned unit price ÷ attempts.",
+                         "scope": "Every attempt, failures included; an estimate, not spend.", "range": "USD"},
+    "cost_estimate": {"name": "Estimated standalone cost", "formula": "Σ usage × the run's pinned unit prices.",
+                      "scope": "Every span of the arm's attempts.", "range": "USD"},
+    "cost_per_success": {"name": "Cost per success", "formula": "Estimated cost of all attempts ÷ completed attempts.",
+                         "scope": "Failures' cost counts; their results do not.", "range": "USD"},
+    "spend": {"name": "Spend", "formula": "Σ cost of paid spans.", "scope": "Actual dollars; fakes and subscription "
+              "judging are never production dollars.", "range": "USD"},
+    "reliability": {"name": "First-attempt success", "formula": "Completed first attempts ÷ first attempts.",
+                    "scope": "Retries and fallbacks are reported, never hidden.", "range": "0-1"},
+    "experienced_success": {"name": "Experienced success", "formula": "Questions with a completed attempt ÷ questions.",
+                            "scope": "What a user got, retries included.", "range": "0-1"},
+    "blocks": {"name": "Promotion blocks", "formula": "Count of attribution, voice, citation, access, rights and scope "
+               "failures on display.", "scope": "Blocks promotion whatever Q says.", "range": "count"},
+    "grade_histogram": {"name": "Displayed grades", "formula": "Cards shown at each grade; a repeat counts as 0.",
+                        "scope": "Paired open questions.", "range": "count"},
+    "strong_precision": {"name": "Strong precision", "formula": "Cards graded 3+ ÷ cards shown.",
+                         "scope": "Per attempt, then averaged.", "range": "0-1"},
+    "weak_burden": {"name": "Weak burden", "formula": "Cards graded 0-1 (or repeated) ÷ cards shown.",
+                    "scope": "Per attempt, then averaged.", "range": "0-1"},
+    "first_strong_rank": {"name": "First strong rank", "formula": "Position of the first card graded 3+.",
+                          "scope": "Attempts that showed one.", "range": "1-"},
+    "reciprocal_rank": {"name": "Reciprocal rank", "formula": "1 ÷ first strong rank; 0 when none.",
+                        "scope": "Per attempt, then averaged.", "range": "0-1"},
+    "known_recall": {"name": "Known recall", "formula": "Strong passages shown ÷ strong passages in the judged pool.",
+                     "scope": "Recall against known judged evidence only.", "range": "0-1"},
+    "paired_diff": {"name": "Paired difference", "formula": "Mean of Q(arm) − Q(baseline) over paired questions, with "
+                    "a 95% bootstrap interval resampling whole families.", "scope": "Paired open questions.",
+                    "range": "points"},
+    "transition.efficiency": {"name": "Selection efficiency", "formula": "Gain kept ÷ best gain reachable from the same "
+                              "input under the same per-collection limits (gain 2^g − 1).",
+                              "scope": "Macro-averaged over questions where defined.", "range": "0-1"},
+    "transition.topk_efficiency": {"name": "Keep-incoming-top-k efficiency", "formula": "Gain of the incoming top k "
+                                   "by rank ÷ the same legal best.", "scope": "The bypass to compare with.", "range": "0-1"},
+    "transition.cap_cost": {"name": "Cap cost", "formula": "1 − legal best ÷ unconstrained best k.",
+                            "scope": "What the per-collection limit cost.", "range": "0-1"},
+    "transition.strong_survival": {"name": "Strong survival", "formula": "Grade 3+ passages kept ÷ grade 3+ in.",
+                                   "scope": "Macro-averaged.", "range": "0-1"},
+    "transition.grade4_survival": {"name": "Grade-4 survival", "formula": "Grade 4 kept ÷ grade 4 in.",
+                                   "scope": "Macro-averaged.", "range": "0-1"},
+    "transition.low_removed": {"name": "Low grades removed", "formula": "Grade 0-1 cut ÷ grade 0-1 in.",
+                               "scope": "Macro-averaged.", "range": "0-1"},
+}
+DEFINITIONS.update({
+    "judge_done": {"name": "Judge jobs done", "formula": "Jobs whose last try ended valid, uncertain or abstained "
+                   "÷ jobs planned.", "scope": "This run's judge queue (judge_jobs.jsonl, judge_events.jsonl).",
+                   "range": "0-1"},
+    "judge_left": {"name": "Judge jobs left", "formula": "Jobs never tried, stopped by a subscription limit, or "
+                   "dispatched with no outcome yet.", "scope": "Exhausted jobs (out of tries) are counted apart.",
+                   "range": "count"},
+    "judge_failed_tries": {"name": "Failed tries", "formula": "Tries that ended invalid, in a backend error or "
+                           "interrupted: the ones the retry cap counts.", "scope": "A subscription limit is not a "
+                           "failed try.", "range": "count"},
+    "pool_coverage": {"name": "Pool coverage", "formula": "Pool entries with a valid raw grade ÷ pool entries.",
+                      "scope": "Only this run's completed tries under the current passage rubric; an unjudged entry "
+                               "is unknown, never 0.", "range": "0-1"},
+})
+for _k in ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in", "strong_out"):
+    DEFINITIONS[f"transition.{_k}"] = {"name": _k.replace("_", " "), "formula": "Count per question.",
+                                       "scope": "Macro-averaged over questions where defined.", "range": "count"}
+DEFINITIONS.update({
+    "transition.redundant_out": {
+        "name": "Repeats kept", "formula": "Kept passages whose text repeats another kept passage; at display also "
+        "the cards the set judge labelled repetition.", "scope": "Summed across collections, then averaged over "
+        "questions. Not reported for retrieval.", "range": "count"},
+    "stage_cost": {"name": "Stage cost", "formula": "Estimated standalone cost of the stage's provider calls ÷ "
+                   "attempts with provider calls.", "scope": "Provider-call stages (HyDE's embedding is under "
+                   "embed). Unknown when no call is priced.", "range": "usd"},
+    "stage_critical_delay": {"name": "Time on the critical path", "formula": "Duration of the stage's calls that "
+                             "lie on the attempt's critical path ÷ attempts with provider calls.",
+                             "scope": "Parallel calls off the critical path add nothing.", "range": "ms"},
+    "bypass_q_delta": {"name": "Score gained by the stage", "formula": "Mean over paired questions of this arm's "
+                       "Q minus the matched bypass arm's Q.", "scope": "The bypass differs only in this stage.",
+                       "range": "-100 to 100"},
+    "bypass_cost_delta": {"name": "Cost of the stage", "formula": "Estimated cost per attempt minus the bypass "
+                          "arm's, on the same questions.", "scope": "Unknown when either arm has no priced "
+                          "calls.", "range": "usd"},
+    "bypass_path_delta": {"name": "Delay of the stage", "formula": "Median critical path minus the bypass arm's, "
+                          "on the same questions.", "scope": "Difference of medians, not a paired median.",
+                          "range": "ms"},
+})
+for _k in (1, 3, 5, 10):
+    DEFINITIONS[f"hit@{_k}"] = {"name": f"Hit@{_k}", "formula": f"Share of attempts with a card graded 3+ in the first {_k}.",
+                                "scope": "Paired open questions.", "range": "0-1"}
+
+
+class NotFound(LookupError):
+    pass
+
+
+TEXTS_FILE = "texts.jsonl"
+
+
+def _read_texts(path: Path, out: dict[str, str], bad: set[str]) -> None:
+    """Add ``path``'s texts to ``out``. A line whose text does not match its hash is never
+    used: its hash goes in ``bad``. A line that cannot be read is skipped."""
+    try:
+        raw = path.read_bytes().splitlines()
+    except OSError:
+        return
+    for b in raw:
+        if not b:
+            continue
+        try:
+            row = json.loads(b.decode("utf-8"))
+            h, text = row["content_sha256"], row["content"]
+        except (ValueError, KeyError, TypeError):  # bad UTF-8 or JSON is a ValueError: skip the line
+            continue
+        if not isinstance(h, str) or not isinstance(text, str):
+            continue
+        if sha256(text) != h:
+            bad.add(h)
+            continue
+        out.setdefault(h, text)
+
+
+def _fixture_texts() -> tuple[dict[str, str], set[str]]:
+    out: dict[str, str] = {}
+    bad: set[str] = set()
+    for path in sorted(FIXTURES.glob(f"*/{TEXTS_FILE}")):
+        _read_texts(path, out, bad)
+    return out, bad
+
+
+def text_for(p: dict[str, Any], texts: dict[str, str], bad: set[str]) -> tuple[str | None, str | None]:
+    """(text, why it is withheld). Text is resolved locally by exact hash, shown only for a live
+    passage, and for an excerpt-only passage is the whole stored passage (never more)."""
+    if p.get("lifecycle") != "live":
+        return None, f"{p.get('lifecycle')} passage: its text is never shown"
+    h = p.get("content_sha256")
+    if h in texts:
+        return texts[h], None
+    if h in bad:
+        return None, "the stored text does not match its hash"
+    return None, "no stored text for this passage in the run or the fixtures"
+
+
+def profile_from(params: dict[str, Any]) -> Profile:
+    """An exploratory profile from query parameters, starting from the named base profile."""
+    base = PROFILES.get(params.get("base") or ORIGINAL.name)
+    if base is None:
+        raise ValueError(f"unknown base profile {params.get('base')!r}")
+    weights = dict(base.weights)
+    for k in weights:
+        if params.get(k) not in (None, ""):
+            v = float(params[k])
+            if not 0 <= v <= 1:
+                raise ValueError(f"weight {k} must be between 0 and 1")
+            weights[k] = v
+    signal = params.get("signal") or base.signal
+    yield_scale = float(params["yield_scale"]) if params.get("yield_scale") not in (None, "") else base.yield_scale
+    if not math.isfinite(yield_scale) or yield_scale <= 0:
+        raise ValueError("yield_scale must be positive")
+    return Profile(name="exploratory", weights=weights, signal=signal, yield_scale=yield_scale,
+                   yield_values=base.yield_values, signal_values=base.signal_values, k=base.k)
+
+
+class RunReader:
+    """One exported run, queried through DuckDB views over its Parquet tables."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        tables = path / "tables"
+        self.con = connect()
+        try:
+            self.export = json.loads((tables / "export.json").read_text("utf-8"))
+            for name, model in TABLES.items():
+                path = tables / (name + ".parquet")
+                if path.exists():
+                    self.con.execute(f"CREATE VIEW {name} AS SELECT * FROM read_parquet({sql_path(path)})")
+                else:  # exported before this table existed (cases, 2D): empty, with its columns
+                    cols = ", ".join(f"{k} {'VARCHAR' if t == 'JSON' else t}" for k, t in columns(model).items())
+                    self.con.execute(f"CREATE TABLE {name} ({cols})")
+        except BaseException:
+            self.con.close()
+            raise
+
+    def close(self) -> None:
+        self.con.close()
+
+    # -- rows and records ----------------------------------------------------------
+
+    def rows(self, sql: str, params: list | None = None) -> list[dict[str, Any]]:
+        cur = self.con.execute(sql, params or [])
+        names = [d[0] for d in cur.description]
+        return [dict(zip(names, r)) for r in cur.fetchall()]
+
+    def records(self, table: str, model: type[BaseModel], where: str = "", params: list | None = None) -> list:
+        cols = columns(model)
+        out = []
+        for row in self.rows(f"SELECT * FROM {table} {where}", params):
+            raw = {k: (json.loads(v) if cols[k] == "JSON" and v is not None else v) for k, v in row.items()}
+            out.append(model.model_validate(raw, context={"stored": True}))
+        return out
+
+    @cached_property
+    def manifest(self) -> Manifest:
+        return self.records("manifest", Manifest)[0]
+
+    @cached_property
+    def attempts(self) -> list[Attempt]:
+        order = {a.arm_id: i for i, a in enumerate(self.manifest.arms)}
+        rows = self.records("attempts", Attempt, "ORDER BY case_id, repetition, attempt_id")
+        return sorted(rows, key=lambda a: (a.case_id, order.get(a.arm_id, len(order)), a.repetition))
+
+    @cached_property
+    def events(self) -> list[StageEvent]:
+        return self.records("stage_events", StageEvent, "ORDER BY attempt_id, stage_seq, output_rank NULLS LAST")
+
+    @cached_property
+    def judgments(self) -> list[Judgment]:
+        return self.records("judgments", Judgment)
+
+    @cached_property
+    def passage_records(self) -> dict[str, Passage]:
+        return {p.passage_id: p for p in self.records("passages", Passage)}
+
+    @cached_property
+    def pools(self) -> dict[str, list[str]]:
+        return case_pools(self.attempts, self.events, self.passage_records)
+
+    def exclusions(self, profile: Profile = ORIGINAL) -> list[dict[str, Any]]:
+        """Everything left out of a score or scored with a penalty, with its reason (the plan:
+        disclose every exclusion): excluded attempts, flagged attempts, and questions left out of
+        every arm's average because some arm has no score for them."""
+        scored = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records, self.cases)
+        out = [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
+                "reason": s.excluded} for s in scored if s.excluded]
+        out += [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
+                 "reason": f"scored, flagged: {f}"} for s in scored for f in s.flags]
+        has_q: dict[str, set[str]] = defaultdict(set)
+        for s in scored:
+            if s.components is not None and s.q(profile) is not None:
+                has_q[s.attempt.case_id].add(s.attempt.arm_id)
+        arms = [a.arm_id for a in self.manifest.arms]
+        for case_id in dict.fromkeys(s.attempt.case_id for s in scored):
+            lacking = [a for a in arms if a not in has_q[case_id]]
+            if lacking and len(lacking) < len(arms):
+                out.append({"attempt_id": None, "arm_id": None, "case_id": case_id,
+                            "reason": f"left out of every arm's average: no score for {', '.join(lacking)}"})
+        return out
+
+    @cached_property
+    def grades(self) -> dict[tuple[str, str], tuple[int, list[str]]]:
+        return passage_grades(self.judgments)
+
+    # -- indicators ------------------------------------------------------------------
+
+    def indicators(self) -> dict[str, Any]:
+        """What in this run is not real, said on every view."""
+        r = self.rows("""
+            SELECT (SELECT list(DISTINCT source) FILTER (WHERE source IS NOT NULL) FROM attempts) AS sources,
+                   (SELECT list(DISTINCT backend) FILTER (WHERE backend IS NOT NULL) FROM judgments) AS backends,
+                   (SELECT list(DISTINCT billing) FILTER (WHERE billing IS NOT NULL) FROM provider_spans) AS billing
+        """)[0]
+        sources, backends, billing = (sorted(r[k] or []) for k in ("sources", "backends", "billing"))
+        notes = []
+        if "fixture" in sources:
+            notes.append("Fixture run: retrieval lists, scores and timings are hand-written, not measured.")
+        if "replay" in sources:
+            notes.append("Replay: timings do not show live speed.")
+        if "synthetic" in backends:
+            notes.append("Synthetic judgments: no model produced these grades.")
+        if billing == ["fake"]:
+            notes.append("Every provider call was a fake; no money was spent.")
+        return {"fixture": "fixture" in sources, "replay": "replay" in sources,
+                "synthetic_judgments": "synthetic" in backends, "sources": sources, "judge_backends": backends,
+                "billing": billing, "mode": self.manifest.mode, "notes": notes}
+
+    def run_summary(self) -> dict[str, Any]:
+        m = self.manifest
+        return {"run_id": m.run_id, "created_at": m.created_at.isoformat(), "mode": m.mode, "suite": m.suite,
+                "git_sha": m.git_sha, "corpus_publication": m.corpus_publication, "metric_version": m.metric_version,
+                "judge_version": m.judge_version, "collection_order": list(m.collection_order),
+                "exported_at": self.export.get("exported_at")}
+
+    # -- overview --------------------------------------------------------------------
+
+    def overview(self) -> dict[str, Any]:
+        scores = self.rows("SELECT * FROM scores")
+        timing = {r["arm_id"]: r for r in self.rows("""
+            SELECT arm_id,
+                   count(*) AS attempts,
+                   count(*) FILTER (WHERE completion = 'completed') AS completed,
+                   count(*) FILTER (WHERE completion = 'degraded') AS degraded,
+                   count(*) FILTER (WHERE completion IN ('failed', 'abandoned')) AS failed,
+                   count(*) FILTER (WHERE repetition = 0 AND parent_attempt_id IS NULL) AS first_attempts,
+                   list(epoch_ms(finished_at) - epoch_ms(started_at) ORDER BY attempt_id)
+                       FILTER (WHERE finished_at IS NOT NULL AND latency_eligible) AS latencies_ms
+            FROM attempts GROUP BY arm_id
+        """)}
+        spend = {r["arm_id"]: r for r in self.rows("""
+            SELECT a.arm_id, sum(coalesce(s.cost_usd, 0)) AS spend_usd, count(s.span_id) AS calls,
+                   list(DISTINCT s.billing) FILTER (WHERE s.billing IS NOT NULL) AS billing
+            FROM attempts a LEFT JOIN provider_spans s ON s.attempt_id = a.attempt_id GROUP BY a.arm_id
+        """)}
+        arms = []
+        for arm in self.manifest.arms:
+            t = timing.get(arm.arm_id, {})
+            lat = sorted(t.get("latencies_ms") or [])
+            by_profile = {}
+            for s in scores:
+                if s["arm_id"] == arm.arm_id and s["case_id"] is None:
+                    by_profile[s["profile"]] = {
+                        "value": s["value"], "eligible": s["eligible"], "missing": s["missing"],
+                        "components": json.loads(s["components"] or "{}"), "pool_version": s["pool_version"],
+                        "score_id": s["score_id"]}
+            sp = spend.get(arm.arm_id, {})
+            arms.append({
+                "arm_id": arm.arm_id, "label": arm.label, "code": arm.code, "hyde": arm.hyde,
+                "dedicated_rerank": arm.dedicated_rerank, "listwise_rerank": arm.listwise_rerank,
+                "pipeline": arm.pipeline, "scores": by_profile,
+                "latency_ms": {"median": median(lat) if lat else None, "p95": _p95(lat), "n": len(lat)},
+                "spend_usd": float(sp.get("spend_usd") or 0), "provider_calls": sp.get("calls", 0),
+                "billing": sorted(sp.get("billing") or []),
+                "reliability": {k: t.get(k, 0) for k in ("attempts", "completed", "degraded", "failed", "first_attempts")},
+            })
+        cases = self.rows("""
+            SELECT a.case_id, list(DISTINCT a.arm_id) AS arms, count(*) AS attempts
+            FROM attempts a GROUP BY a.case_id ORDER BY a.case_id
+        """)
+        case_scores = defaultdict(dict)
+        for s in scores:
+            if s["case_id"] is not None:
+                case_scores[s["case_id"]].setdefault(s["profile"], {})[s["arm_id"]] = s["value"]
+        questions = self._questions()
+        return {
+            "run": self.run_summary(), "indicators": self.indicators(), "profiles": sorted({s["profile"] for s in scores}),
+            "arms": arms, "exclusions": self.exclusions(),
+            "cases": [{**c, "question": questions.get(c["case_id"]), "scores": case_scores.get(c["case_id"], {})}
+                      for c in cases],
+        }
+
+    @cached_property
+    def cases(self) -> dict[str, Case]:
+        """The run's own Case records; a run exported before they were stored falls back to
+        the committed fixture specs."""
+        out = {c.case_id: c for c in self.records("cases", Case)}
+        if not out:
+            for spec in FIXTURES.glob("*/spec.json"):
+                c = Case.model_validate(json.loads(spec.read_text("utf-8"))["case"])
+                out[c.case_id] = c
+        return out
+
+    def _questions(self) -> dict[str, str]:
+        return {k: c.question for k, c in self.cases.items()}
+
+    def _case(self, case_id: str) -> dict[str, Any]:
+        c = self.cases.get(case_id)
+        if c is None:
+            return {"case_id": case_id, "question": None}
+        return {"case_id": c.case_id, "question": c.question, "intent": c.intent, "profile": c.profile,
+                "tags": list(c.tags), "difficulty": c.difficulty, "category": c.category, "family_id": c.family_id}
+
+    # -- question inspector ----------------------------------------------------------
+
+    @cached_property
+    def _text_store(self) -> tuple[dict[str, str], set[str]]:
+        """The run's own texts.jsonl first, then the committed fixtures'."""
+        out: dict[str, str] = {}
+        bad: set[str] = set()
+        _read_texts(self.path / TEXTS_FILE, out, bad)
+        fx, fx_bad = _fixture_texts()
+        for h, t in fx.items():
+            out.setdefault(h, t)
+        return out, (bad | fx_bad) - set(out)
+
+    @property
+    def texts(self) -> dict[str, str]:
+        return self._text_store[0]
+
+    def passages(self, ids: list[str] | None = None) -> dict[str, dict[str, Any]]:
+        rows = self.rows("SELECT * FROM passages" + (" WHERE passage_id IN (SELECT unnest(?))" if ids is not None else ""),
+                         [ids] if ids is not None else None)
+        return {r["passage_id"]: r for r in rows}
+
+    def _card(self, p: dict[str, Any], case_id: str, with_text: bool = True) -> dict[str, Any]:
+        g = self.grades.get((case_id, p["passage_id"]))
+        out = {k: p[k] for k in ("passage_id", "document_id", "reference", "collection", "document_title", "author",
+                                 "speaker", "voice", "date", "genre", "access", "lifecycle", "content_sha256")}
+        out["grade"] = g[0] if g else None
+        out["judgment_ids"] = g[1] if g else []
+        if with_text:
+            texts, bad = self._text_store
+            out["text"], out["text_withheld"] = text_for(p, texts, bad)
+            out["excerpt_only"] = p["access"] == "excerpt"
+        return out
+
+    @cached_property
+    def _attached_index(self) -> dict[tuple[str, str], list[StageEvent]]:
+        """(attempt, card) -> its ``attached`` events, built once per reader."""
+        out: dict[tuple[str, str], list[StageEvent]] = defaultdict(list)
+        for e in self.events:
+            if e.decision == "attached" and e.attached_to:
+                out[(e.attempt_id, e.attached_to)].append(e)
+        return out
+
+    def attached(self, attempt_id: str, case_id: str, card_id: str,
+                 passages: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+        """Context shown with a card, under the same text rules as the card. ``relation`` says
+        what the CARD is (``stitch.attachment_relation``): ``answered_by`` (the card is an
+        objection; these parts are the article's answer, shown below it) or ``answers`` (the
+        card is a reply; this is the objection it answers, shown above it). Parts keep the order
+        the trace lists them in."""
+        out, seen = [], set()
+        for e in self._attached_index.get((attempt_id, card_id), []):
+            if e.passage_id in seen:
+                continue
+            seen.add(e.passage_id)
+            p = passages.get(e.passage_id)
+            if p is None:
+                out.append({"passage_id": e.passage_id, "relation": e.relation, "missing": True})
+                continue
+            out.append({"relation": e.relation, "stage": e.stage, **self._card(p, case_id)})
+        return out
+
+    def case(self, case_id: str, profile: Profile | None = None) -> dict[str, Any]:
+        attempts = [a for a in self.attempts if a.case_id == case_id]
+        if not attempts:
+            raise NotFound(f"no case {case_id} in run {self.manifest.run_id}")
+        mine = {a.attempt_id for a in attempts}
+        ids = list({e.passage_id for e in self.events if e.attempt_id in mine}
+                   | {e.attached_to for e in self.events if e.attempt_id in mine and e.attached_to})
+        passages = self.passages(ids)
+        sets = set_grades(self.judgments)
+        excluded: dict[str, list[str]] = defaultdict(list)
+        for x in self.exclusions():
+            if x["attempt_id"]:
+                excluded[x["attempt_id"]].append(x["reason"])
+        frozen = {(s["arm_id"], s["profile"]): s for s in self.rows(
+            "SELECT * FROM scores WHERE case_id = ?", [case_id])}
+        arms_by_id = {a.arm_id: a for a in self.manifest.arms}
+        out_arms = []
+        for a in attempts:
+            shown = displayed(self.events, a.attempt_id)
+            s = sets.get(a.displayed_set_hash or "")
+            out_arms.append({
+                "arm_id": a.arm_id, "label": arms_by_id[a.arm_id].label, "code": arms_by_id[a.arm_id].code,
+                "attempt_id": a.attempt_id, "repetition": a.repetition, "completion": a.completion, "source": a.source,
+                "excluded": "; ".join(excluded[a.attempt_id]) or None,
+                "displayed": [{"rank": i, **self._card(passages[p], case_id),
+                               "attached": self.attached(a.attempt_id, case_id, p, passages)}
+                              for i, p in enumerate(shown, start=1)],
+                "lost": self.losses(a.attempt_id, case_id, passages),
+                "stages": self.stage_flow(a.attempt_id, case_id),
+                "set": None if s is None else {"complementarity": s[0], "holistic": s[1], "judgment_ids": s[2]},
+                "scores": {prof: {"value": r["value"], "components": json.loads(r["components"] or "{}"),
+                                  "pool_version": r["pool_version"], "eligible": r["eligible"], "missing": r["missing"]}
+                           for (arm, prof), r in frozen.items() if arm == a.arm_id},
+            })
+        pool = sorted(({"passage_id": pid, "grade": (self.grades.get((case_id, pid)) or (None,))[0],
+                        "reference": passages[pid]["reference"], "document_title": passages[pid]["document_title"]}
+                       for pid in self.pools.get(case_id, [])), key=lambda r: (-(r["grade"] if r["grade"] is not None else -1), r["passage_id"]))
+        return {"run": self.run_summary(), "indicators": self.indicators(), "case": self._case(case_id),
+                "pool": pool, "arms": out_arms}
+
+    def losses(self, attempt_id: str, case_id: str, passages: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+        """Each passage the attempt saw but did not display, with the stage that lost it: the first
+        cut after which the passage was never kept or added again. A passage one retrieval path
+        dropped but another kept, and a later stage cut, is lost at that later stage."""
+        rows = self.rows(f"""
+            WITH shown AS (
+                SELECT passage_id FROM stage_events
+                WHERE attempt_id = $1 AND stage = 'display' AND decision IN ('kept', 'added')
+            ), alive AS (
+                SELECT passage_id, max(stage_seq) AS last_kept FROM stage_events
+                WHERE attempt_id = $1 AND decision IN ('kept', 'added') GROUP BY passage_id
+            ), cut AS (
+                SELECT e.*, row_number() OVER (PARTITION BY e.passage_id ORDER BY e.stage_seq, e.input_rank NULLS LAST) AS n
+                FROM stage_events e LEFT JOIN alive USING (passage_id)
+                WHERE e.attempt_id = $1 AND e.decision IN {CUTS}
+                  AND e.passage_id NOT IN (SELECT passage_id FROM shown)
+                  AND e.stage_seq >= coalesce(alive.last_kept, -1)
+            )
+            SELECT passage_id, stage, stage_seq, stage_id, decision, reason, input_rank, cutoff, collection,
+                   raw_score, merged_into, path_label
+            FROM cut WHERE n = 1 ORDER BY stage_seq, collection, input_rank
+        """, [attempt_id])
+        out = []
+        for r in rows:
+            out.append({**self._card(passages[r["passage_id"]], case_id, with_text=False), "cut": {
+                k: r[k] for k in ("stage", "stage_seq", "stage_id", "decision", "reason", "input_rank", "cutoff",
+                                  "collection", "raw_score", "merged_into")}})
+        out.sort(key=lambda r: (-(r["grade"] if r["grade"] is not None else -1), r["cut"]["stage_seq"]))
+        return out
+
+    def stage_flow(self, attempt_id: str, case_id: str) -> list[dict[str, Any]]:
+        """Per stage instance: what came in and went out, with the grades that survived."""
+        rows = self.rows("""
+            SELECT stage_seq, stage, stage_id, list(DISTINCT path_label) FILTER (WHERE path_label IS NOT NULL) AS paths,
+                   count(*) AS events,
+                   list(passage_id) FILTER (WHERE decision IN ('kept', 'added')) AS out_ids,
+                   list(passage_id) FILTER (WHERE decision IN ('dropped', 'merged', 'not_selected')) AS cut_ids,
+                   count(*) FILTER (WHERE decision = 'dropped') AS dropped,
+                   count(*) FILTER (WHERE decision = 'merged') AS merged,
+                   count(*) FILTER (WHERE decision = 'not_selected') AS not_selected,
+                   count(*) FILTER (WHERE decision = 'added') AS added
+            FROM stage_events WHERE attempt_id = ? GROUP BY stage_seq, stage, stage_id ORDER BY stage_seq, stage
+        """, [attempt_id])
+
+        def hist(ids: list[str]) -> dict[str, int]:
+            h = {str(g): 0 for g in range(5)} | {"unjudged": 0}
+            for pid in dict.fromkeys(ids):
+                g = self.grades.get((case_id, pid))
+                h["unjudged" if g is None else str(g[0])] += 1
+            return h
+
+        for r in rows:
+            out_ids, cut_ids = r.pop("out_ids") or [], r.pop("cut_ids") or []
+            r["out"] = len(set(out_ids))
+            r["out_grades"] = hist(out_ids)
+            r["cut_grades"] = hist(cut_ids)
+        return rows
+
+    def passage_trace(self, attempt_id: str, passage_id: str) -> dict[str, Any]:
+        a = next((a for a in self.attempts if a.attempt_id == attempt_id), None)
+        if a is None:
+            raise NotFound(f"no attempt {attempt_id}")
+        p = self.passages([passage_id]).get(passage_id)
+        if p is None:
+            raise NotFound(f"no passage {passage_id}")
+        events = self.rows("""
+            SELECT stage_seq, stage, stage_id, parent_stage_ids, path, path_label, collection, input_rank, output_rank,
+                   raw_score, score_source, eligible, decision, reason, merged_into, attached_to, relation, source_cap, cutoff
+            FROM stage_events WHERE attempt_id = ? AND passage_id = ? ORDER BY stage_seq, path_label
+        """, [attempt_id, passage_id])
+        for e in events:
+            e["parent_stage_ids"] = json.loads(e["parent_stage_ids"] or "[]")
+        return {"run": self.run_summary(), "indicators": self.indicators(), "attempt_id": attempt_id,
+                "arm_id": a.arm_id, "passage": self._card(p, a.case_id), "events": events}
+
+    # -- exploratory rescoring -------------------------------------------------------
+
+    def explore(self, profile: Profile) -> dict[str, Any]:
+        per_attempt = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records,
+                                     self.cases)
+        scores = score_run(self.manifest, self.attempts, self.events, self.judgments, profile, self.passage_records,
+                           self.cases)
+        return {
+            "exploratory": True,
+            "profile": {"weights": profile.weights, "signal": profile.signal, "yield_scale": profile.yield_scale,
+                        "weight_sum": round(sum(profile.weights.values()), 6)},
+            "arms": [{"arm_id": s.arm_id, "value": s.value, "components": s.components, "eligible": s.eligible,
+                      "missing": s.missing} for s in scores if s.case_id is None],
+            "cases": [{"arm_id": s.arm_id, "case_id": s.case_id, "value": s.value, "components": s.components,
+                       "eligible": s.eligible, "missing": s.missing} for s in scores if s.case_id is not None],
+            "attempts": [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
+                          "q": s.q(profile), "components": None if s.components is None else asdict(s.components),
+                          "excluded": s.excluded} for s in per_attempt],
+        }
+
+
+def _p95(values: list[float]) -> float | None:
+    if not values:
+        return None
+    i = max(0, -(-95 * len(values) // 100) - 1)  # nearest rank
+    return sorted(values)[i]
+
+
+def _damaged(e: Exception) -> str:
+    """What the run list says about a run it cannot read: the kind of failure only, so
+    no exception text (paths, internals) reaches the response; the server logs it."""
+    logger.warning("theoeval: cannot read run", exc_info=e)
+    return f"cannot be read ({type(e).__name__})"
+
+
+class RunStore:
+    """Every exported run under one home."""
+
+    def __init__(self, home: Path | None = None):
+        self.root = (home or default_home()) / "runs"
+
+    def _path(self, run_id: str) -> Path:
+        if not _RUN_ID.match(run_id):
+            raise NotFound(f"bad run id {run_id!r}")
+        # The pattern already refuses separators and a leading dot; resolving and
+        # checking the parent also keeps a symlinked run from leading out of the home.
+        root = os.path.realpath(self.root)
+        resolved = os.path.realpath(os.path.join(root, run_id))
+        if not resolved.startswith(root + os.sep) or os.path.dirname(resolved) != root:
+            raise NotFound(f"bad run id {run_id!r}")
+        path = Path(resolved)
+        if not (path / "tables" / "export.json").exists():
+            raise NotFound(f"no exported run {run_id}")
+        return path
+
+    def runs(self) -> list[dict[str, Any]]:
+        out = []
+        if not self.root.exists():
+            return out
+        for d in self.root.iterdir():
+            if not (d / "tables" / "export.json").exists() or not _RUN_ID.match(d.name):
+                continue
+            try:
+                r = RunReader(d)
+            except Exception as e:  # one damaged run must not hide the others
+                out.append({"run_id": d.name, "created_at": "", "error": _damaged(e)})
+                continue
+            try:
+                out.append({**r.run_summary(), "indicators": r.indicators(), "arms": [a.arm_id for a in r.manifest.arms]})
+            except Exception as e:
+                out.append({"run_id": d.name, "created_at": "", "error": _damaged(e)})
+            finally:
+                r.close()
+        return sorted(out, key=lambda r: r["created_at"], reverse=True)
+
+    def reader(self, run_id: str) -> RunReader:
+        return RunReader(self._path(run_id))
+
+
+def make_app(home: Path | None = None) -> FastAPI:
+    store = RunStore(home)
+    app = FastAPI(title="theoeval read API", docs_url=None, redoc_url=None, openapi_url=None)
+
+    def with_reader(run_id: str, fn):
+        try:
+            r = store.reader(run_id)
+        except NotFound as e:
+            raise HTTPException(404, str(e)) from e
+        try:
+            return fn(r)
+        except NotFound as e:
+            raise HTTPException(404, str(e)) from e
+        except ValueError as e:
+            raise HTTPException(422, str(e)) from e
+        finally:
+            r.close()
+
+    @app.get("/api/runs")
+    def runs():
+        return {"runs": store.runs()}
+
+    @app.get("/api/definitions")
+    def definitions():
+        return DEFINITIONS
+
+    @app.get("/api/runs/{run_id}/overview")
+    def overview(run_id: str):
+        return with_reader(run_id, lambda r: r.overview())
+
+    @app.get("/api/runs/{run_id}/cases/{case_id}")
+    def case(run_id: str, case_id: str):
+        return with_reader(run_id, lambda r: r.case(case_id))
+
+    @app.get("/api/runs/{run_id}/attempts/{attempt_id}/passages/{passage_id}")
+    def passage(run_id: str, attempt_id: str, passage_id: str):
+        return with_reader(run_id, lambda r: r.passage_trace(attempt_id, passage_id))
+
+    @app.get("/api/runs/{run_id}/views/{name}")
+    def view(run_id: str, name: str, request: Request):
+        from theoeval.views import Views
+
+        if name not in ("overview", "quality", "trace", "latency", "cost", "reliability"):
+            raise HTTPException(404, "no such view")
+        q = dict(request.query_params)
+
+        def go(r: RunReader):
+            v = Views(r, profile_from(q), baseline=q.get("baseline") or None)
+            if name == "trace":
+                return v.trace(q.get("arm") or v.arm_ids[-1])
+            if name == "latency":
+                return v.latency(q.get("attempt") or None)
+            return getattr(v, name)()
+        return with_reader(run_id, go)
+
+    @app.get("/api/runs/{run_id}/explore")
+    def explore(run_id: str, request: Request):
+        def go(r: RunReader):
+            return r.explore(profile_from(dict(request.query_params)))
+        return with_reader(run_id, go)
+
+    return app

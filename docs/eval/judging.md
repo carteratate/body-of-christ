@@ -1,0 +1,282 @@
+# Evaluation platform: subscription-only judging (step 2C)
+
+Map issue #686, step issue #691. The code is `services/api/theoeval/judge/`; the module
+docstrings carry each contract in full. Judging runs only on Carter's Claude Code
+subscription. It refuses everything else and never falls back to an API key, usage
+credits or another provider.
+
+## The command it runs
+
+Every judge request is one fresh, non-interactive Claude Code session. It runs in an empty
+temporary directory outside Git (`/tmp/theoeval-judge-*`), and the prompt goes in on stdin.
+Its environment holds only `PATH HOME USER LANG LC_ALL LC_CTYPE TERM TMPDIR
+CLAUDE_CONFIG_DIR` (whichever of these are set) plus `DISABLE_AUTOUPDATER=1`:
+
+```
+claude -p --output-format stream-json --verbose --model claude-opus-5-5 --effort high \
+  --safe-mode --tools "" --strict-mcp-config --disable-slash-commands \
+  --no-session-persistence --permission-mode dontAsk --permission-prompts none \
+  --system-prompt "<rubrics.SYSTEM_PROMPT>"
+```
+
+`python -m theoeval.judge command` prints it. `--safe-mode` turns off CLAUDE.md, memory,
+skills, plugins, hooks and MCP servers, and leaves the subscription login working. `--bare`
+can't be used because it accepts only an API key. `--system-prompt` replaces the default
+prompt, so no machine, repo or memory section is sent.
+
+The judge checks each session's `system/init` event before it uses the answer. The session
+must have no tools and no MCP servers. Its `apiKeySource` must be `"none"`, which is the
+subscription login. It must be on the requested model, with no substitution, and its `modelUsage` must name that model. Any
+`modelUsage` provider other than `firstParty` stops the queue.
+
+## Preflight
+
+`theoeval.judge.preflight.preflight()` runs the checks below in order and records each one.
+The queue won't dispatch without a passing report for the same command, model and effort.
+
+1. **Environment.** The session gets the allowlisted environment only. Billing and provider
+   variables (`ANTHROPIC_*`, `CLAUDE_CODE_USE_*`, `AWS_*`, proxies and the like) are reported
+   by name and never passed. A planted canary variable must not reach the session.
+2. **Workdir.** The working directory is fresh, empty and outside any Git checkout.
+3. **Settings.** The user and managed settings set no `apiKeyHelper`, no billing variable in
+   `env`, no AWS or GCP auth helper and no non-claude.ai `forceLoginMethod`. Managed
+   settings define no hooks, because `--safe-mode` doesn't turn those off.
+4. **CLI version.** `claude --version` is at least 2.1.295, the first release whose
+   rate-limit events report whether usage credits are on.
+5. **Login.** `claude auth status --json` shows a `claude.ai` login on `firstParty` with a
+   `pro` or `max` plan. The org ID is stored only as a 12-character digest, and the email is
+   never read.
+6. **Extra usage.** No command reports it, so the operator confirms on claude.ai that extra
+   usage is off and passes the date they checked (`--extra-usage-off-confirmed`), which must
+   be no more than a week old. A clean
+   environment alone doesn't guarantee zero spend.
+7. **Canary.** One short judge call goes through the exact judge command. Its workdir holds
+   a CLAUDE.md with a random token. The call passes only if the session reports no tools, no
+   MCP servers, the subscription login and the requested model, and the token appears
+   nowhere in the output. The model must also report no instructions beyond the system
+   prompt and the canary, which catches user-level memory as well as the planted file. This is the only check that uses subscription capacity.
+
+A failed check changes nothing: planned jobs stay pending, and
+`python -m theoeval.judge export --run RUN --out FILE` writes them out.
+
+## Queue
+
+`theoeval.judge.queue.JudgeQueue`:
+
+- **Jobs and isolation.** Each job covers one question, and the queue starts at concurrency
+  one. `max_jobs` and `max_tokens` are per-run ceilings: a resumed session counts what
+  earlier sessions dispatched and used. Each job's worst-case
+  tokens are reserved before it is dispatched. Unknown usage counts as the full reservation.
+- **Pause.** The queue checks `should_pause()` before each dispatch. The pilot command
+  pauses when a file named `PAUSE` is in the run directory.
+- **Subscription limit.** A `rate_limit_event` with `rejected` or `credits_required`, or a
+  usage-limit result, stops scheduling. In-flight jobs drain, and the report lists the
+  remaining jobs and the reset time. A limited try isn't a failed try. Nothing ever buys
+  capacity.
+- **Billing or isolation breach.** Credits or overage that are on or in use, or a session with
+  tools, an API key or a different model, all stop
+  the queue at once and are recorded as `refused`. The run then refuses any preflight made
+  before the breach. A prompt that fails the leak check is not a breach: it closes its job
+  as unjudgeable (`leak check: …`), which blocks complete scoring.
+- **Retries.** Retries are capped at `max_tries`. Only invalid output, a backend error and
+  an interrupted try count against the cap. Every try's judgments are kept, so `invalid`,
+  `uncertain` and `abstained` stay distinct.
+- **One queue per run.** A second queue on the same run is refused.
+- **Backend errors.** Three errors in a row (`Limits.max_consecutive_errors`) stop the run,
+  so a CLI that fails fast isn't called for every job.
+- **Restart.** A job is done once it has a terminal event. If a job was dispatched but has
+  no outcome when the queue restarts, it is recorded `interrupted` and retried. If all of
+  its judgments were written but its event was not, the event is rebuilt from those
+  judgments and the job isn't judged again. A try with only some judgments stored is
+  `interrupted`.
+
+Run directory files:
+
+- `judge_jobs.jsonl` and `judge_events.jsonl` hold the jobs and their events. They are
+  registered with `artifacts.register_append_only`.
+- `judgments.jsonl` holds the judgments.
+- `provider_spans.jsonl` holds one span per try, billed as `subscription`, with no dollars.
+- `judge_preflight.json` holds the preflight report.
+- `judge_queue.json` holds the last queue session's report: how it stopped, what is left or
+  exhausted, the tokens it used, and the limits it applied. Each session that finishes
+  overwrites it; a refused or crashed session leaves the previous one, which its `at` dates. The
+  dashboard reads its retry cap from this file; the job and event files remain the record.
+
+## What the judge sees
+
+The judge sees the question, the rubric, anonymous IDs (`P1`… for passages, `C1`… for
+cards, `A1`/`B1`… for the two sides of a preference), the full stored text, the attribution
+facts in `hashing.JUDGE_VISIBLE_FACTS` and, for the displayed variant, the attached context.
+Retrieved text sits inside `<passage>` and `<context>` fences, and the system prompt treats
+it as quoted data.
+
+The judge never sees pipeline or arm names, scores, ranks, costs, survival, overlap,
+collections, IDs, hashes or file names. `anonymity.assert_no_leaks` checks every prompt for
+the run's identities before it is sent.
+
+Batch order is shuffled with a seed. Set and preference jobs keep display order. A
+deterministic sample of preferences swaps sides, and `Judgment.swapped` maps the answer
+back to the runner's order.
+
+Retired, moved, removed and held passages are never sent. Excerpt-only passages are sent
+whole, as stored. A passage whose text no longer matches its hash is unjudgeable, never
+silently replaced.
+
+## Rubrics
+
+The three rubrics are in `rubrics.py`: `passage-v1`, `set-v1` and `preference-v1`. Each
+version is its name plus a digest of its exact text, so an edited rubric never reuses a
+grade.
+
+## Splitting and validation
+
+Token counts are estimated at 3 UTF-8 bytes per token, which errs toward splitting. Passage
+batches are split between intact passages, at most `Budget.max_batch` (default 10) per
+batch. A passage that doesn't fit alone with its output headroom is unjudgeable. Sets and
+preferences are never split, and a set too large to fit is unjudgeable. Unjudgeable jobs are
+stored with `unjudgeable` judgments, and `QueueReport.complete` stays false.
+
+Validation rejects the whole try when:
+
+- the output isn't exactly one JSON object;
+- an ID is missing, repeated or unknown;
+- a set's cards are out of order, or the first card is labelled anything but `distinct` or
+  `none`;
+- a grade is outside 0–4, or isn't an integer;
+- a grade of 2 or more has no supporting quotation, or the quotation isn't in the passage
+  or its context (typography and `…` elisions are normalized);
+- a field has the wrong type.
+
+## Pools
+
+Pools live at `$THEOEVAL_HOME/pools/<name>/v<k>.json`, outside any run. Each version is
+written once and can only add entries to its parent. An entry is a raw subject hash per
+case, with every sighting's provenance and every distinct attached context. Exact
+equivalents merge. Nothing merges on similarity alone, so two translations stay two
+entries.
+
+`PoolGrades.grade()` counts a queue judgment only when its try completed
+(`JobBook.complete_batches()`). The displayed variant of a passage with no attached context
+is its raw grade. It returns the median of the valid draws, keeping every draw. Otherwise
+it returns `Unknown(not_in_pool | unjudged | no_valid_draw | unjudgeable)`, never 0.
+`coverage()` gives the judged fraction.
+
+## First real run (Carter)
+
+From `services/api`:
+
+```
+.venv/bin/python -m theoeval.judge pilot --run pilot-prayer-1 --dry-run
+.venv/bin/python -m theoeval.judge preflight --extra-usage-off-confirmed YYYY-MM-DD
+.venv/bin/python -m theoeval.judge pilot --run pilot-prayer-1 --extra-usage-off-confirmed YYYY-MM-DD --max-jobs 1
+.venv/bin/python -m theoeval.judge status --run pilot-prayer-1
+```
+
+The pilot plans five jobs for the prayer fixture: two passage batches, two sets and one
+preference, about 62k worst-case tokens. Rerunning `pilot` with the same `--run` resumes it.
+
+The first run checks facts that only a real session can confirm, because the fakes follow
+the documented Agent SDK shapes:
+
+- `claude auth status --json` reports `authMethod: "claude.ai"` and the plan name;
+- the init event's `model` is exactly `claude-opus-5-5`;
+- `apiKeySource` is `"none"` under the subscription login;
+- `--safe-mode` accepts `-p`;
+- the rate-limit event's field names.
+
+If any of these differs, the preflight refuses rather than proceeding.
+
+## Calibration (step 4a, #694)
+
+The code is `services/api/theoeval/calibration/`. It is offline except for `judge`, and the
+real run is Carter's. Every command is run from `services/api`.
+
+### What it judges
+
+`select` chooses ten varied questions: one per category family in turn, deterministic for
+a seed. `--require` names a case that must be included, such as the pilot's question. For
+each question it picks about ten passages from a captured run. Then it takes two displayed
+sets, the first of which is also judged reversed as an order probe, and one comparison
+between two arms' sets. That gives about 100 pairs, 20 sets and 10 comparisons.
+
+Pairs cover the strata the plan names:
+
+- `late`: shown at position 6 or lower, or cut after fusion;
+- `archaic`: dated before 1700, a proxy for archaic language;
+- `rejected_voice`: an objection or a reported voice;
+- `duplicate_translation`: shares a reference with different text;
+- `independent_testimony`: an early witness with another early author in the same question;
+- `displayed` and `cut`.
+
+Nothing is chosen by grade. The manifest page (`calibration.md`) lists every choice and its
+reason, and any shortfall.
+
+A source run is a captured run directory, and it is refused without `texts.jsonl` beside its records: one
+`{"content_sha256", "content"}` per line, checked against its hash. A live capture must
+write it; the fixtures already do.
+
+### The plan
+
+`prepare` creates a `subscription` run with every job pending. Each passage pair is judged
+alone and in batches of 5, 10 and 25, with three fresh repeats each. Batches never mix
+questions, so the b25 batches are filled with other passages from the same question's runs.
+Those fillers are judged too, but agreement uses the pairs only. Sets are judged in display
+order, and the probes reversed. Comparisons are judged with both sides, so side reversals
+are measured. Passages are judged raw, without attached context. That is about 570
+requests, each of which can be retried up to three times. `calibration.md` in the run lists
+the fillers.
+
+### Forecast first
+
+`prepare` prints `forecast.md`: requests, passages shown, and reserved tokens by condition.
+The reservation is the queue's per-job estimate, not a hard bound, because thinking is not
+budgeted.
+
+With `--pilot RUN`, expected tokens come from a per-task fit of the pilot's usage: a fixed
+cost per call plus a part that grows with the job, times the pilot's tries per job. The page
+says when a task was measured at one job size only, or not at all. In that case it uses
+the high end. It also says how many jobs fall outside the sizes the pilot measured. Their
+high end is the larger of the fit and the worst measured ratio. A pilot that judges single passages and batches, and a set, gives the best
+forecast. The plan gives the subscription no token allowance. Usage windows appear only when
+you pass `--tokens-per-window` from experience. The forecast also suggests a `--max-tokens`
+ceiling.
+
+### Runbook
+
+1. Capture the source runs (step 3), with `texts.jsonl`. Pilot one representative question
+   with a one-question calibration. Batch sizes 1 and 25 give the forecast both ends of
+   the job sizes it will predict, and the model and effort come from `prepare`:
+   ```
+   .venv/bin/python -m theoeval.calibration select --name pilot-1 --sources SRC --questions 1 --require CASE
+   .venv/bin/python -m theoeval.calibration prepare --name pilot-1 --run pilot-1-run --batch-sizes 1 25 --repeats 1
+   .venv/bin/python -m theoeval.calibration judge --run pilot-1-run --extra-usage-off-confirmed YYYY-MM-DD
+   ```
+2. Choose the calibration and read `$THEOEVAL_HOME/calibration/cal-1/calibration.md`:
+   ```
+   .venv/bin/python -m theoeval.calibration select --name cal-1 --sources SRC [SRC ...] --require CASE
+   ```
+3. Prepare the run and read the forecast. Nothing is sent yet.
+   ```
+   .venv/bin/python -m theoeval.calibration prepare --name cal-1 --run cal-1-run --pilot pilot-1-run
+   ```
+4. Judge, with the forecast's ceiling. The queue pauses at the subscription limit or when a
+   `PAUSE` file is in the run directory. Rerun the same command to resume.
+   ```
+   .venv/bin/python -m theoeval.calibration judge --run cal-1-run --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
+   ```
+5. Report:
+   ```
+   .venv/bin/python -m theoeval.calibration report --run cal-1-run
+   ```
+   This writes `derived/calibration_agreement.{md,json}`. The JSON carries `"version": "agreement-v1"`
+   and `reversal_rate`, the keys the dashboard reads; bump the version when a key changes:
+   - exact and within-one agreement, severe disagreements and quadratic-weighted kappa,
+     for repeats under each batch size and for each batch size against b1;
+   - grade histograms and spread;
+   - set grades in display order against reversed;
+   - preference side reversals and repeat agreement;
+   - validity counts per condition.
+
+   Only completed tries count. Agreement measures consistency, not validity.
+6. Freeze the rubric, context policy, batch size and scoring profile from the report.
+   Choose the largest batch whose agreement with b1 holds. That decision is Carter's.
