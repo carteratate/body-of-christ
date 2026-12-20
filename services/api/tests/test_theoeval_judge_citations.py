@@ -40,6 +40,6 @@ def test_a_passage_only_a_citation_found_is_judged_like_the_rest():
     assert len(job.items) > 1  # batched with the passages every other path found
     items = [judge_item(passages[it.passage_id], it.anon_id, texts, "raw") for it in job.items]
     prompt = render("passage", fx.case.question, items)
-    assert TEXT in prompt
+    assert TEXT in prompt and "Matthew 7:8" in prompt  # its text and attribution, like any passage
     for leak in (CITATION_STAGE, "citation", "retrieve", attempt.arm_id, fx.manifest.run_id, "cited-1"):
         assert leak not in prompt
