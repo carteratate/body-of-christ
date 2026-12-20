@@ -64,7 +64,7 @@ from pathlib import Path
 from typing import Any
 from unittest import mock
 
-from theoeval.artifacts import RunDir
+from theoeval.artifacts import RunDir, latest_attempts
 from theoeval.export import export_run
 from theoeval.hashing import passage_subject_hash, set_hash, sha256
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
@@ -144,6 +144,11 @@ def item_budget(plan: ExecutionPlan, item: PlanItem, *, cached_keys: frozenset[s
     total = embed + hyde + cohere * n_cohere + listwise
     models = {stage: s.model for stage, s in stages.items()}
     return CallBudget(embed=embed, hyde=hyde, cohere=cohere, listwise=listwise, total=total, models=models)
+
+
+# The approval's own reference, so the start check is the real item budget even where a
+# test replaces the per-item one (`item_budget`) to drive the run.
+_ITEM_BUDGET = item_budget
 
 
 # --- the paid seams ------------------------------------------------------------------------
@@ -302,23 +307,41 @@ def approval(plan: ExecutionPlan, *, cached_keys: frozenset[str] = frozenset(),
              cap_usd: Decimal | str | float | None = None, max_card_tokens: int | None = None,
              spent_usd: Decimal = Decimal("0")) -> dict[str, Any]:
     """What Carter approves before a paid run: the plan, the forecast and its worst case,
-    the manifest the run would record, and whether ``cap_usd`` covers the worst case.
+    the manifest the run would record, and what ``cap_usd`` covers.
 
-    ``can_start`` is exactly the check :func:`run_live` makes before its first call."""
+    A run may start when the cap, less what is spent, covers the next search's worst case
+    (``start_needs_usd``). It never spends past the cap: each search is started only if the
+    rest of the cap covers its worst case, and each call is reserved at its own worst case
+    first. A cap below the whole plan's worst case means the run may stop at the cap before
+    it finishes, cleanly and resumably (``cap_covers`` says which). ``can_start`` is exactly
+    the check :func:`run_live` makes before its first call."""
     fc = _forecast(plan, cached_keys, max_card_tokens)
     raw_worst = fc.worst_with_reattempts_usd
     # Each stage's rounding, on every re-attempt, taken back (see _ROUNDING).
     from theoeval.suites.recovery import MAX_ATTEMPTS
     worst = None if raw_worst is None else _usd(raw_worst) + _ROUNDING * len(fc.stages) * MAX_ATTEMPTS
+    plan_worst = None if fc.worst_usd is None else _usd(fc.worst_usd) + _ROUNDING * len(fc.stages)
     cap = _cap(cap_usd)
     reasons: list[str] = []
+    start_needs: Decimal | None = None
     if not fc.bounded:
         reasons.append(f"unbounded: no pinned price for {fc.unpriced}")
+    elif plan.items:
+        start_needs = _ITEM_BUDGET(plan, plan.items[0], cached_keys=cached_keys,
+                                   max_card_tokens=max_card_tokens).total
+    covers = None
     if cap is None:
         reasons.append("no cap given")
-    elif worst is not None and spent_usd + worst > cap:
-        reasons.append(f"the cap {cap} is below the worst case with re-attempts "
-                       f"{worst} (plus {spent_usd} already spent)")
+    elif start_needs is not None and spent_usd + start_needs > cap:
+        reasons.append(f"the cap {cap} is below the next search's worst case {start_needs} "
+                       f"(plus {spent_usd} already spent)")
+    elif worst is not None and plan_worst is not None and start_needs is not None:
+        left = cap - spent_usd
+        covers = ("the whole plan, even if every search were redone" if left >= worst
+                  else "the whole plan at its worst, though not every possible re-attempt" if left >= plan_worst
+                  else (f"at least {int(left // start_needs) if start_needs else len(plan.items)} search(es) at their "
+                        f"worst; the run stops cleanly at the cap if searches cost more than expected, "
+                        f"and a new run with a higher cap reuses the retrieval already bought"))
     if plan.invalid_arms:
         reasons.append(f"invalid arms: {[a.arm_id for a in plan.invalid_arms]}")
     sheet = {
@@ -326,6 +349,9 @@ def approval(plan: ExecutionPlan, *, cached_keys: frozenset[str] = frozenset(),
         "dry_run": plan.dry_run(cached_keys),
         "forecast": fc.to_json(),
         "worst_case_usd": None if worst is None else str(worst),
+        "plan_worst_usd": None if plan_worst is None else str(plan_worst),
+        "start_needs_usd": None if start_needs is None else str(start_needs),
+        "cap_covers": covers,
         "already_spent_usd": str(spent_usd),
         "cap_usd": None if cap is None else str(cap),
         "can_start": not reasons,
@@ -491,8 +517,18 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
     for orphan in rec.orphaned:
         rd.append(interrupted(orphan, now))
 
-    asyncio.run(_run_items(plan, rd, policy, rec.to_run, cache, capture_inputs, max_card_tokens,
-                           access or documents_access, providers or production_providers))
+    try:
+        asyncio.run(_run_items(plan, rd, policy, rec.to_run, cache, capture_inputs, max_card_tokens,
+                               access or documents_access, providers or production_providers))
+    except BudgetExhausted as exc:
+        # A clean stop: everything bought is recorded and exported, and the run resumes.
+        export_run(rd)
+        done = sum(1 for a in latest_attempts(rd.iter(Attempt)) if a.completion in ("completed", "degraded"))
+        raise BudgetExhausted(f"{exc}. Stopped at the cap after {done} of {len(plan.items)} searches, "
+                              f"${policy.spent} of ${policy.cap_usd} spent. Its results so far are "
+                              f"exported. A cap is approved once per run: to go further, start a new "
+                              f"--run-id with a higher cap; the retrieval it already bought is reused "
+                              f"from the cache") from exc
     export_run(rd)
     return rd
 
@@ -565,7 +601,7 @@ async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_
                                  max_card_tokens=max_card_tokens)
             if policy.spent + policy.reserved + budget.total > policy.cap_usd:
                 raise BudgetExhausted(f"cap {policy.cap_usd} cannot cover {retry.item.item_id}'s worst case "
-                                      f"{budget.total} (spent {policy.spent}); the run stops here, resumable")
+                                      f"{budget.total} (spent {policy.spent})")
             await _run_item(plan, rd, session, retry, budget, arms, questions, known, cache,
                             capture_inputs, access, texts)
 

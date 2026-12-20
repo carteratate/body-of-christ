@@ -132,8 +132,8 @@ def test_a_paid_run_refuses_without_a_cap_and_an_authorizer(home, cap, who):
 def test_a_cap_below_the_worst_case_refuses_to_start(home):
     plan = make_plan()
     sheet = live.approval(plan, cap_usd="0.01")
-    assert not sheet["can_start"] and "below the worst case" in sheet["refusals"][0]
-    with pytest.raises(PolicyRefused, match="below the worst case"):
+    assert not sheet["can_start"] and "below the next search's worst case" in sheet["refusals"][0]
+    with pytest.raises(PolicyRefused, match="below the next search's worst case"):
         run(plan, home, cap="0.01")
     assert not (home / "runs" / "live-test").exists()  # a refused run writes nothing
 
@@ -249,7 +249,7 @@ def test_an_item_the_cap_cannot_cover_is_not_started(home, monkeypatch):
         return b if calls["n"] < 3 else dataclasses.replace(b, total=Decimal("1000000"))
 
     monkeypatch.setattr(live, "item_budget", budget)
-    with pytest.raises(BudgetExhausted, match="resumable"):
+    with pytest.raises(BudgetExhausted, match="Stopped at the cap after 2 of"):
         run(plan, home)
     rd = RunDir.open("live-test", home)
     attempts = _latest(rd)
@@ -509,3 +509,45 @@ def test_the_text_store_reader_skips_a_torn_tail_and_odd_line_breaks(tmp_path):
     body = json.dumps({"content_sha256": sha256(text), "content": text}, ensure_ascii=False)
     path.write_text(body + "\n" + '{"content_sha256": "x", "con', "utf-8")
     assert JsonlTextStore(path).get(sha256(text)) == text
+
+
+# --- a cap below the whole plan's worst case (trial kit) ----------------------------------------
+
+
+def test_a_cap_covering_one_search_starts_and_says_what_it_covers():
+    plan = make_plan()
+    sheet = live.approval(plan, cap_usd="500")
+    needs = Decimal(sheet["start_needs_usd"])
+    assert Decimal(sheet["plan_worst_usd"]) < Decimal(sheet["worst_case_usd"])
+    small = live.approval(plan, cap_usd=str(needs))
+    assert small["can_start"] and "stops cleanly at the cap" in small["cap_covers"]
+    assert "whole plan" in sheet["cap_covers"]
+    below = live.approval(plan, cap_usd=str(needs - Decimal("0.000001")))
+    assert not below["can_start"]
+
+
+def test_a_small_cap_stops_cleanly_after_what_it_covers_and_never_passes_it(home):
+    plan = make_plan()
+    needs = Decimal(live.approval(plan, cap_usd="500")["start_needs_usd"])
+    cap = needs + Decimal("0.001")  # one search at its worst, with a little left over
+    with pytest.raises(BudgetExhausted, match=r"Stopped at the cap after \d+ of \d+ searches") as stop:
+        run(plan, home, cap=str(cap))
+    assert "new --run-id with a higher cap" in str(stop.value)
+    rd = RunDir.open("live-test", home)
+    attempts = _latest(rd)
+    done = [a for a in attempts if a.completion == "completed"]
+    assert 1 <= len(done) < len(plan.items) and len(done) == len(attempts)
+    assert f"after {len(done)} of {len(plan.items)} searches" in str(stop.value)
+    spent = sum((a.spend_usd or Decimal(0)) for a in attempts)
+    assert 0 < spent <= cap
+    assert sum((s.cost_usd or Decimal(0)) for s in rd.iter(ProviderSpan)) <= cap
+    assert (rd.path / "tables").exists()  # what it bought is exported for the dashboard
+
+
+def test_the_forecast_says_where_each_worst_case_comes_from():
+    from theoeval.forecast import forecast
+
+    f = forecast(make_plan()).to_json()
+    notes = {s["stage"]: s["note"] for s in f["stages"]}
+    assert "SDK tries" in notes["cohere"] and "6,000 tokens" in notes["listwise"]
+    assert f["item_worst_max_usd"] and f["item_worst_max_usd"] < f["worst_case_usd"]

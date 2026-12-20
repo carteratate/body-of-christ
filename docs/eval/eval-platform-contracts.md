@@ -359,7 +359,10 @@ tracing on, against production's providers. eval2a's CLI calls both
 - **Refusals.** These happen before any call:
   - no cap or no authorizer;
   - an unbounded forecast;
-  - a cap below the remaining worst case plus what is already spent;
+  - a cap that, less what is already spent, does not cover the next search's worst case
+    (`start_needs_usd`). A cap below the whole plan's worst case is allowed: the run
+    stops cleanly at the cap, exports what it bought, and says how far it got
+    (`cap_covers`);
   - a plan with no `capture_inputs`;
   - a resume under another plan, cap or authorizer, or with an open reservation.
 - **The cap.** Before each item, an item the remaining cap cannot cover is not started,

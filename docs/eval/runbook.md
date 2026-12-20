@@ -6,6 +6,9 @@ and costs nothing unless a section says otherwise.
 
 ## What needs Carter
 
+The three smallest real trials, ready to start and rehearsed with stand-ins, are in
+`docs/eval/trials.md` (`python -m theoeval trial list|show|rehearse`).
+
 The platform does nothing paid or live on its own. Ask Carter first for:
 
 - **A live retrieval run** (real embeddings, Qdrant, Cohere, HyDE, listwise). This needs

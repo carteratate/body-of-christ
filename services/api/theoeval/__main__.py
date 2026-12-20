@@ -261,7 +261,7 @@ def main(argv: list[str] | None = None) -> int:
     t = sub.add_parser("trial", help="the trial kit: list the real trials, show one's steps, or rehearse it with stand-ins")
     t.add_argument("action", choices=("list", "show", "rehearse"))
     t.add_argument("number", nargs="?", default="all", help="1, 2, 3 or all (default)")
-    t.add_argument("--cap", default="130", help="rehearse/show: the dollar cap trial 3 uses (default 130)")
+    t.add_argument("--cap", default="5", help="rehearse/show: the dollar cap trial 3 uses (default 5)")
     t.set_defaults(fn=cmd_trial)
 
     from theoeval.cli_ops import forward_judge, register

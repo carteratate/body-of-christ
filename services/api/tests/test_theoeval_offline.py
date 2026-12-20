@@ -132,9 +132,9 @@ def test_live_work_is_refused_not_attempted(no_network):
     assert run("run", "--suite", "smoke-10", "--paid", "--cap", "500", "--authorized-by", "x")[0] == 3  # no run id
     assert run(*paid, "--cap", "500", "--authorized-by", "x", "--max-card-tokens", "10")[0] == 3
     assert run("run", "--fixture", "prayer", "--paid", "--cap", "5", "--authorized-by", "x")[0] == 3
-    # The forecast refuses a cap below the worst case before the live runner is imported.
-    code, out = run(*paid, "--cap", "1", "--authorized-by", "x")
-    assert code == 3 and "above the $1 cap" in out
+    # A cap below the next search's worst case is refused before any call.
+    code, out = run(*paid, "--cap", "0.01", "--authorized-by", "x")
+    assert code == 3 and "below the next search's worst case" in out
     assert "theoeval.live" not in sys.modules or (THEOEVAL / "live.py").exists()
     assert run("run", "--fixture", "prayer", "--fastlane", "--run-id", "fl-1")[0] == 0
     code, out = run("judge", "command")  # the judge queue (#691): prints, starts nothing
@@ -271,7 +271,9 @@ def test_a_pipeline_that_pins_its_hyde_model_is_priced_at_it():
 def test_retries_are_each_clients_own():
     _, f = _forecast()
     attempts = f.to_json()["assumptions"]["http_attempts_per_request"]
-    assert attempts == {"embed": 4, "llm": 3, "cohere": 15}
+    # Cohere: the SDK's 3 tries. rerank_cohere's own loop retries only a 429, which Cohere
+    # refuses unprocessed and does not bill, so it adds nothing to the worst case.
+    assert attempts == {"embed": 4, "llm": 3, "cohere": 3}
 
 
 def test_a_code_arm_is_priced_as_its_fastlane_arm():
@@ -330,7 +332,8 @@ class _FakeLive:
         self.calls, self.raises = [], raises
 
     def approval(self, plan, *, cached_keys, cap_usd=None):
-        return {"plan_hash": plan.plan_hash, "cap_usd": str(cap_usd)}
+        return {"plan_hash": plan.plan_hash, "cap_usd": str(cap_usd), "can_start": True, "refusals": [],
+                "cap_covers": "at least 1 search(es) at their worst"}
 
     def run_live(self, plan, **kw):
         self.calls.append((plan, kw))
@@ -377,7 +380,7 @@ def test_a_paid_run_reports_a_refusal_and_a_stop_at_the_cap(fake_live):
     assert code == 3 and "a different cap" in out
     fake_live(raises=_FakeLive.BudgetExhausted("$500.00 spent"))
     code, out = run(*PAID)
-    assert code == 4 and "live-1 is resumable" in out
+    assert code == 4 and "stopped at the cap" in out and "$500.00 spent" in out
 
 
 def test_plan_approval_prints_the_live_runners_approval(fake_live):

@@ -41,8 +41,8 @@ from theoeval.suites.recovery import MAX_ATTEMPTS
 # case assumes every attempt bills (a timed-out request can still be processed and billed).
 #   embeddings: embed.py's AsyncOpenAI(max_retries=3)
 #   HyDE, genre selector, listwise: AsyncOpenAI(max_retries=2) / Anthropic's default 2
-#   Cohere: rerank_cohere.py's 429 loop (cohere_max_retries_429 + 1) around the SDK's own
-#   2 retries
+#   Cohere: the SDK's own 2 retries. rerank_cohere.py's 429 loop (cohere_max_retries_429)
+#   is not counted: a 429 is refused before Cohere does any work, and it bills nothing.
 EMBED_TRIES = 4
 LLM_TRIES = 3
 COHERE_SDK_TRIES = 3
@@ -97,6 +97,9 @@ class Forecast:
     # may pay for it again on each of its own re-attempts.
     capture_worst_per_item_usd: float = 0.0
     capture_worst_shared_usd: float = 0.0
+    # The worst case of the single most expensive item, its capture bought (never shared):
+    # the least cap with which a paid run can start (live.approval).
+    item_worst_max_usd: float | None = None
 
     @property
     def worst_with_reattempts_usd(self) -> float | None:
@@ -116,6 +119,7 @@ class Forecast:
             "worst_case_with_reattempts_usd": self.worst_with_reattempts_usd,
             "capture_worst_shared_usd": round(self.capture_worst_shared_usd, 4),
             "capture_worst_per_item_usd": round(self.capture_worst_per_item_usd, 4),
+            "item_worst_max_usd": None if self.item_worst_max_usd is None else round(self.item_worst_max_usd, 4),
             "stages": [s.__dict__ for s in self.stages],
             "judge": {"billing": "claude-subscription, $0 production dollars", **self.judge_jobs_upper_bound},
             "assumptions": self.assumptions,
@@ -224,7 +228,7 @@ def forecast(
     per_unit: float = pinned["cohere_rerank_per_search_unit"] if cohere_per_unit is None else cohere_per_unit
     models = retrieval_models()
     unpriced: set[str] = set()
-    cohere_tries = (settings.cohere_max_retries_429 + 1) * COHERE_SDK_TRIES
+    cohere_tries = COHERE_SDK_TRIES  # a 429 is refused unprocessed and unbilled (see above)
 
     def tokens(model: str, n_in: float, n_out: float) -> float | None:
         if model not in rates:
@@ -252,7 +256,10 @@ def forecast(
     arms = {a.arm_id: a for a in plan.arms}
     seen: set[str] = set()
     capture_shared = capture_items = 0.0
+    item_worst: list[float] = []
     for item in plan.items:
+        before = sum(worst_usd.values())
+        this_capture = 0.0
         arm = arms[item.arm_id]
         cols = item.search.collections
         arm_models = _arm_models(arm, models)
@@ -286,6 +293,7 @@ def forecast(
                     add(stage, model, n, e, w)
                     capture_shared += w or 0.0
                 capture_items += w or 0.0
+                this_capture += 0.0 if first else (w or 0.0)  # a shared capture, charged here too
             if first:
                 counts["retrieve:fts"] += len(cols)
                 counts["retrieve:query"] += len(cols)
@@ -307,7 +315,20 @@ def forecast(
             w = tokens(model, (PROMPT_BOUND + QUESTION_BOUND + pool * max_card_tokens) * LLM_TRIES,
                        settings.llm_rerank_max_tokens * LLM_TRIES)
             add("listwise", model, 1, e, w)
+        item_worst.append(sum(worst_usd.values()) - before + this_capture)
 
+    # Where the worst case comes from, stage by stage: why it sits above the expected figure.
+    chunks = math.ceil((settings.cohere_max_tokens_per_doc + QUESTION_BOUND) / 500)
+    gap_notes = {
+        "cohere": (f"expected 1 search unit per call (the packer fills one); worst "
+                   f"{math.ceil(settings.cohere_max_pool * chunks / 100)} units (every document at "
+                   f"{settings.cohere_max_tokens_per_doc} tokens) x {cohere_tries} SDK tries"),
+        "listwise": (f"expected {EXPECTED['listwise_input']:,} input tokens; worst every card at "
+                     f"{max_card_tokens:,} tokens and the longest output, x {LLM_TRIES} tries"),
+        "hyde": f"expected typical prompt and passage sizes; worst the longest allowed, x {LLM_TRIES} tries",
+        "hyde_genre": f"expected a short prompt; worst the longest allowed, x {LLM_TRIES} tries",
+        "embed": f"expected {EXPECTED['embed_input']} tokens per text; worst the longest allowed, x {EMBED_TRIES} tries",
+    }
     stages = []
     for s in sorted(counts):
         free = s.startswith("retrieve:")
@@ -316,7 +337,7 @@ def forecast(
             s, stage_model.get(s), counts[s],
             round(expected_usd.get(s, 0.0), 4) if priced else (0.0 if free else None),
             round(worst_usd.get(s, 0.0), 4) if priced else (0.0 if free else None),
-            "our own Postgres and Qdrant: no per-request price" if free else "",
+            "our own Postgres and Qdrant: no per-request price" if free else gap_notes.get(s, ""),
         ))
     dry = plan.dry_run(cached_keys)
     return Forecast(
@@ -326,6 +347,7 @@ def forecast(
         unpriced=sorted(unpriced),
         capture_worst_per_item_usd=capture_items,
         capture_worst_shared_usd=capture_shared,
+        item_worst_max_usd=(max(item_worst) if item_worst else 0.0) if not unpriced_stages else None,
         assumptions={
             "expected_sizes_tokens": EXPECTED, "prompt_bound_tokens": PROMPT_BOUND,
             "question_bound_tokens": QUESTION_BOUND,
