@@ -178,4 +178,9 @@ export type Explore = {
   attempts: { attempt_id: string; arm_id: string; case_id: string; q: number | null; components: Components | null; excluded: string | null }[];
 };
 
+// One row of /api/runs: a readable run, or a damaged one with only its id and the error.
+export type RunListing =
+  | (RunSummary & { indicators: Indicators; arms: string[]; error?: undefined })
+  | { run_id: string; created_at: string; error: string };
+
 export type Definition = { name: string; formula: string; scope: string; range: string };

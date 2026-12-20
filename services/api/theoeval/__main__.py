@@ -107,7 +107,22 @@ def _stop(procs: list[subprocess.Popen], waits: tuple[float, float, float] = (8,
             pass
 
 
+def _interrupted(signum, _frame):
+    raise KeyboardInterrupt
+
+
 def cmd_dashboard(args) -> int:
+    # Ctrl-C or a TERM from a supervisor stops both servers. Installing the handlers also
+    # undoes an inherited "ignore SIGINT" (a shell's background job).
+    signal.signal(signal.SIGINT, _interrupted)
+    signal.signal(signal.SIGTERM, _interrupted)
+    try:
+        return _dashboard(args)
+    except KeyboardInterrupt:
+        return 130
+
+
+def _dashboard(args) -> int:
     npm = shutil.which("npm")
     if npm is None:
         print("npm is not installed; the dashboard needs Node 20 or later", file=sys.stderr)
@@ -132,13 +147,6 @@ def cmd_dashboard(args) -> int:
         if subprocess.run([npm, "run", "build"], cwd=DASHBOARD, env=env).returncode != 0:
             print("the dashboard did not build", file=sys.stderr)
             return 1
-
-    # Ctrl-C or a TERM from a supervisor stops both servers. Installing the handlers also
-    # undoes an inherited "ignore SIGINT" (a shell's background job).
-    def interrupted(signum, _frame):
-        raise KeyboardInterrupt
-    signal.signal(signal.SIGINT, interrupted)
-    signal.signal(signal.SIGTERM, interrupted)
 
     cmd = [sys.executable, "-m", "theoeval", *(["--home", args.home] if args.home else []),
            "serve", "--host", LOCAL, "--port", str(args.api_port)]

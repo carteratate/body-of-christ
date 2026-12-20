@@ -120,7 +120,10 @@ def score_open(
 
     def ndcg(k: int) -> float | None:
         ideal = dcg(sorted(pool, reverse=True), k)
-        return None if ideal == 0 else 100.0 * dcg(grades, k) / ideal
+        got = dcg(grades, k)
+        if got > ideal + 1e-9:
+            raise ValueError("the displayed cards beat the pool's ideal ordering: a shown card is missing from the pool")
+        return None if ideal == 0 else 100.0 * got / ideal
 
     v = sum(profile.yield_values[g] for g in grades)
     y = 100.0 * (1.0 - math.exp(-v / profile.yield_scale))

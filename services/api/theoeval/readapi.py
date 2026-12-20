@@ -155,11 +155,25 @@ class RunReader:
         return case_pools(self.attempts, self.events, self.passage_records)
 
     def exclusions(self, profile: Profile = ORIGINAL) -> list[dict[str, Any]]:
-        """Every attempt left out of a score, with its reason (the plan: disclose every exclusion)."""
-        return [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
-                 "reason": s.excluded}
-                for s in score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records)
-                if s.excluded]
+        """Everything left out of a score or scored with a penalty, with its reason (the plan:
+        disclose every exclusion): excluded attempts, flagged attempts, and questions left out of
+        every arm's average because some arm has no score for them."""
+        scored = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records)
+        out = [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
+                "reason": s.excluded} for s in scored if s.excluded]
+        out += [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
+                 "reason": f"scored, flagged: {f}"} for s in scored for f in s.flags]
+        has_q: dict[str, set[str]] = defaultdict(set)
+        for s in scored:
+            if s.components is not None and s.q(profile) is not None:
+                has_q[s.attempt.case_id].add(s.attempt.arm_id)
+        arms = [a.arm_id for a in self.manifest.arms]
+        for case_id in dict.fromkeys(s.attempt.case_id for s in scored):
+            lacking = [a for a in arms if a not in has_q[case_id]]
+            if lacking and len(lacking) < len(arms):
+                out.append({"attempt_id": None, "arm_id": None, "case_id": case_id,
+                            "reason": f"left out of every arm's average: no score for {', '.join(lacking)}"})
+        return out
 
     @cached_property
     def grades(self) -> dict[tuple[str, str], tuple[int, list[str]]]:
@@ -295,7 +309,10 @@ class RunReader:
         ids = list({e.passage_id for e in self.events if e.attempt_id in {a.attempt_id for a in attempts}})
         passages = self.passages(ids)
         sets = set_grades(self.judgments)
-        excluded = {x["attempt_id"]: x["reason"] for x in self.exclusions()}
+        excluded: dict[str, list[str]] = defaultdict(list)
+        for x in self.exclusions():
+            if x["attempt_id"]:
+                excluded[x["attempt_id"]].append(x["reason"])
         frozen = {(s["arm_id"], s["profile"]): s for s in self.rows(
             "SELECT * FROM scores WHERE case_id = ?", [case_id])}
         arms_by_id = {a.arm_id: a for a in self.manifest.arms}
@@ -306,7 +323,7 @@ class RunReader:
             out_arms.append({
                 "arm_id": a.arm_id, "label": arms_by_id[a.arm_id].label, "code": arms_by_id[a.arm_id].code,
                 "attempt_id": a.attempt_id, "repetition": a.repetition, "completion": a.completion, "source": a.source,
-                "excluded": excluded.get(a.attempt_id),
+                "excluded": "; ".join(excluded[a.attempt_id]) or None,
                 "displayed": [{"rank": i, **self._card(passages[p], case_id)} for i, p in enumerate(shown, start=1)],
                 "lost": self.losses(a.attempt_id, case_id, passages),
                 "stages": self.stage_flow(a.attempt_id, case_id),

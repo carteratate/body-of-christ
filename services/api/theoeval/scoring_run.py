@@ -77,13 +77,17 @@ class AttemptScore:
     pool_size: int
     unjudged_in_pool: int
     contributing: tuple[str, ...]
+    flags: tuple[str, ...] = ()
 
     def q(self, profile: Profile) -> float | None:
         return None if self.components is None else self.components.q(profile)
 
 
-def pool_version(case_id: str, grades: dict[tuple[str, str], tuple[int, list[str]]]) -> str:
-    ids = sorted(jid for (c, _), (_, jids) in grades.items() if c == case_id for jid in jids)
+def pool_version(case_id: str, grades: dict[tuple[str, str], tuple[int, list[str]]], pool: Iterable[str]) -> str:
+    """The pool's members and the judgments that graded them; ``unfrozen`` until pools are frozen."""
+    members = set(pool)
+    ids = sorted([f"member:{p}" for p in members]
+                 + [jid for (c, p), (_, jids) in grades.items() if c == case_id and p in members for jid in jids])
     return "unfrozen:" + hashlib.sha256("\n".join(ids).encode()).hexdigest()[:12]
 
 
@@ -92,7 +96,7 @@ def scorable(a: Attempt) -> bool:
 
 
 def case_pools(
-    attempts: Iterable[Attempt], events: Iterable[StageEvent], passages: Mapping[str, Passage] | None = None
+    attempts: Iterable[Attempt], events: Iterable[StageEvent], passages: Mapping[str, Passage]
 ) -> dict[str, list[str]]:
     """case_id -> the passage ids that set the nDCG ceiling for every arm of the case."""
     latest = {a.attempt_id: a for a in latest_attempts(attempts)}
@@ -101,8 +105,8 @@ def case_pools(
         a = latest.get(e.attempt_id)
         if a is None or not scorable(a) or not e.eligible or e.decision == "attached":
             continue
-        p = passages.get(e.passage_id) if passages is not None else None
-        if p is not None and p.lifecycle != "live":
+        p = passages.get(e.passage_id)
+        if p is None or p.lifecycle != "live":
             continue
         pools[a.case_id].add(e.passage_id)
     return {c: sorted(ids) for c, ids in pools.items()}
@@ -110,7 +114,7 @@ def case_pools(
 
 def score_attempts(
     attempts: Iterable[Attempt], events: Sequence[StageEvent], judgments: Sequence[Judgment], profile: Profile,
-    passages: Mapping[str, Passage] | None = None,
+    passages: Mapping[str, Passage],
 ) -> list[AttemptScore]:
     latest = latest_attempts(attempts)
     grades = passage_grades(judgments)
@@ -131,7 +135,14 @@ def score_attempts(
                                     + ("" if a.quality_eligible else ", not quality-eligible"), contributing=(), **base))
             continue
         shown = displayed(by_attempt[a.attempt_id], a.attempt_id)
-        cards = [(p, grades.get((a.case_id, p), (None, []))[0]) for p in shown]
+        # A card that should never have been shown (not live, or ineligible where it was
+        # displayed) earns nothing, and the attempt is flagged; it is outside the pool, so
+        # scoring its grade would push R past 100.
+        in_pool = set(pool)
+        flags = tuple(f"displayed {p} although it is outside the eligible pool "
+                      f"({passages[p].lifecycle if p in passages else 'unknown passage'}); scored as 0"
+                      for p in dict.fromkeys(shown) if p not in in_pool)
+        cards = [(p, grades.get((a.case_id, p), (None, []))[0] if p in in_pool else 0) for p in shown]
         s = sets.get(a.displayed_set_hash or "")
         try:
             comps = score_open(cards, pool_grades, profile,
@@ -151,7 +162,8 @@ def score_attempts(
             excluded = "no relevant evidence in the judged pool: R undefined (flagged for gap analysis)"
         elif not s:
             excluded = "no set judgment: C, H and Q undefined"
-        out.append(AttemptScore(components=comps, excluded=excluded, contributing=tuple(contributing), **base))
+        out.append(AttemptScore(components=comps, excluded=excluded, contributing=tuple(contributing), flags=flags,
+                                **base))
     return out
 
 
@@ -168,11 +180,13 @@ def _components(scored: list[AttemptScore], profile: Profile) -> dict[str, float
 
 def score_run(
     manifest: Manifest, attempts: Iterable[Attempt], events: Sequence[StageEvent],
-    judgments: Sequence[Judgment], profile: Profile, passages: Mapping[str, Passage] | None = None,
+    judgments: Sequence[Judgment], profile: Profile, passages: Mapping[str, Passage],
 ) -> list[Score]:
     """One Score per (arm, case), repetitions averaged, then one per arm over the cases every
     arm scored. ``missing`` on an arm's aggregate counts the cases left out of the pairing."""
     grades = passage_grades(judgments)
+    attempts = list(attempts)
+    pools = case_pools(attempts, events, passages)
     scored = score_attempts(attempts, events, judgments, profile, passages)
     out: list[Score] = []
     per_case: dict[str, dict[str, tuple[float, dict[str, float | None], tuple[str, ...]]]] = defaultdict(dict)
@@ -187,20 +201,21 @@ def score_run(
             contrib = tuple(c for s in ok for c in s.contributing)
             out.append(Score(
                 score_id=f"{manifest.run_id}:{profile.name}:{arm.arm_id}:{case_id}", run_id=manifest.run_id,
-                arm_id=arm.arm_id, case_id=case_id, pool_version=pool_version(case_id, grades), profile=profile.name,
+                arm_id=arm.arm_id, case_id=case_id, pool_version=pool_version(case_id, grades, pools.get(case_id, [])),
+                profile=profile.name,
                 eligible=len(ok), missing=len(reps) - len(ok), components=comps, value=value, contributing=contrib,
             ))
             if value is not None:
                 per_case[arm.arm_id][case_id] = (value, comps, contrib)
     paired = [c for c in cases if all(c in per_case[a.arm_id] for a in manifest.arms)]
-    pools = sorted({pool_version(c, grades) for c in paired})
+    versions = sorted({pool_version(c, grades, pools.get(c, [])) for c in paired})
     for arm in manifest.arms:
         rows = [per_case[arm.arm_id][c] for c in paired]
         agg = {k: (mean(r[1][k] for r in rows) if rows and all(r[1].get(k) is not None for r in rows) else None)
                for k in (*COMPONENTS, "base")}
         out.append(Score(
             score_id=f"{manifest.run_id}:{profile.name}:{arm.arm_id}:all", run_id=manifest.run_id, arm_id=arm.arm_id,
-            pool_version=pools[0] if len(pools) == 1 else ("multiple:" + ",".join(pools) if pools else "none"),
+            pool_version=versions[0] if len(versions) == 1 else ("multiple:" + ",".join(versions) if versions else "none"),
             profile=profile.name, eligible=len(paired), missing=len(cases) - len(paired),
             components=agg if rows else {}, value=mean(r[0] for r in rows) if rows else None,
             contributing=tuple(dict.fromkeys(c for r in rows for c in r[2])),

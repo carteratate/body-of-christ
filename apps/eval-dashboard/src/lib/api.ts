@@ -1,6 +1,6 @@
 // Server-side reads from the Python read API. The browser never calls it directly: client
 // components go through the GET-only proxy at /api/[...path].
-import type { CaseView, Definition, Overview, PassageTrace, RunSummary, Indicators } from "./types";
+import type { CaseView, Definition, Overview, PassageTrace, RunListing } from "./types";
 
 export const API_URL = process.env.EVAL_API_URL ?? "http://127.0.0.1:8765";
 
@@ -30,7 +30,7 @@ async function get<T>(path: string): Promise<T> {
 const enc = encodeURIComponent;
 
 export const api = {
-  runs: () => get<{ runs: (RunSummary & { indicators: Indicators; arms: string[] })[] }>("/api/runs"),
+  runs: () => get<{ runs: RunListing[] }>("/api/runs"),
   definitions: () => get<Record<string, Definition>>("/api/definitions"),
   overview: (run: string) => get<Overview>(`/api/runs/${enc(run)}/overview`),
   case: (run: string, caseId: string) => get<CaseView>(`/api/runs/${enc(run)}/cases/${enc(caseId)}`),

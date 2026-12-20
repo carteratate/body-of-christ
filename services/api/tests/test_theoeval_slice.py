@@ -73,6 +73,10 @@ def client(home, run):
     return TestClient(make_app(home))
 
 
+def run_passages(run: RunDir) -> dict[str, Passage]:
+    return {p.passage_id: p for p in run.iter(Passage)}
+
+
 def _snapshot(path: Path) -> dict[str, tuple[int, int]]:
     return {str(p.relative_to(path)): (p.stat().st_size, p.stat().st_mtime_ns) for p in path.rglob("*") if p.is_file()}
 
@@ -169,7 +173,7 @@ def test_an_unjudged_displayed_card_excludes_the_attempt_instead_of_scoring_it(r
     a110 = next(a for a in attempts if a.arm_id == "a110")
     shown = [e.passage_id for e in events if e.attempt_id == a110.attempt_id and e.stage == "display"]
     judgments = [j for j in run.iter(Judgment) if j.passage_id != shown[-1]]
-    out = {s.attempt.arm_id: s for s in score_attempts(attempts, events, judgments, ORIGINAL)}
+    out = {s.attempt.arm_id: s for s in score_attempts(attempts, events, judgments, ORIGINAL, run_passages(run))}
     assert out["a110"].components is None and "unjudged" in (out["a110"].excluded or "")
     assert out["a111"].components is not None  # a111 did not show that passage
     assert out["a111"].unjudged_in_pool == 1  # but it was in the pool, and is not counted as a zero
@@ -479,7 +483,43 @@ def test_the_dashboard_command_stops_every_process_it_started(tmp_path):
     child = int(marker.read_text())
     _stop([p], waits=(0.3, 0.3, 0.3))
     assert p.poll() is not None
-    with pytest.raises(ProcessLookupError):
-        import os
 
-        os.kill(child, 0)
+    def gone() -> bool:  # an orphan stays a zombie until init reaps it; a zombie has stopped
+        try:
+            state = Path(f"/proc/{child}/stat").read_text().rsplit(")", 1)[1].split()[0]
+        except (FileNotFoundError, ProcessLookupError):
+            return True
+        return state in ("Z", "X")
+
+    deadline = time.monotonic() + 3
+    while not gone() and time.monotonic() < deadline:
+        time.sleep(0.05)
+    assert gone()
+
+
+def test_a_retired_passage_on_display_earns_nothing_and_is_flagged(fx):
+    attempts, events, judgments = _base(fx, fx.manifest.run_id)
+    shown = fx.displayed(fx.attempt_for("a111").attempt_id)[0].passage_id  # graded 3
+    retired = {**fx.passages, shown: fx.passages[shown].model_copy(update={"lifecycle": "retired"})}
+    out = {s.attempt.arm_id: s for s in score_attempts(attempts, events, judgments, ORIGINAL, retired)}
+    base = {s.attempt.arm_id: s for s in score_attempts(attempts, events, judgments, ORIGINAL, fx.passages)}
+    for arm in ("a111", "a110"):
+        assert out[arm].components.R <= 100 and out[arm].components.Y < base[arm].components.Y
+        assert any("retired" in f for f in out[arm].flags)
+
+
+def test_a_card_outside_the_pool_can_never_push_ranked_quality_past_100():
+    with pytest.raises(ValueError):
+        score_open([("x", 4), ("y", 3)], [3], ORIGINAL)
+
+
+def test_a_question_one_arm_could_not_score_is_disclosed(home, fx):
+    a0, e0, j0 = _base(fx, "slice-unpaired")
+    a1, e1, j1 = _clone_case(fx, "second", "slice-unpaired", set_for=("a110",))
+    rid = fx.manifest.run_id
+    a0 = [a.model_copy(update={"attempt_id": a.attempt_id.replace(rid, "slice-unpaired")}) for a in a0]
+    e0 = [e.model_copy(update={"attempt_id": e.attempt_id.replace(rid, "slice-unpaired")}) for e in e0]
+    _write_run(home, fx, "slice-unpaired", a0 + a1, e0 + e1, j0 + j1)
+    ex = TestClient(make_app(home)).get("/api/runs/slice-unpaired/overview").json()["exclusions"]
+    assert any(x["case_id"] == "second" and "every arm's average" in x["reason"] for x in ex)
+    assert any(x["arm_id"] == "a111" and x["case_id"] == "second" and "set judgment" in x["reason"] for x in ex)
