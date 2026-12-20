@@ -12,14 +12,15 @@ Related documents:
 - the plan: issue #686;
 - the commands: `docs/eval/runbook.md`;
 - the judge's rules: `docs/eval/judging.md`;
-- the trial kit, coming in eval2b's PR: `docs/eval/trials.md`.
+- the trial kit (merged in #730): `docs/eval/trials.md`.
 
 ## What needs you
 
 1. **The 20 new questions are merged** (PR #700, with your amendments). The full set of 100
    questions can be used.
 2. **Trial 1.** Confirm on claude.ai that extra usage is off, then run the judge on the prayer
-   example. This uses 6 subscription requests.
+   example. This uses 7 subscription requests: a safety check, the pilot's repeat of it, and
+   5 judging requests.
 3. **Set a budget for trial 3,** the first paid search run. A **$5 cap** is enough: about $0.36
    is expected, and the cap only has to cover the worst case of one search ($0.76) to start.
    The run stops cleanly if the cap runs out. Details in `docs/eval/trials.md`.
@@ -194,10 +195,9 @@ Merged:
 - a partly judged question is flagged;
 - the trace figures count each question once;
 - `theoeval score` scores a run against a saved, versioned set of grades, so every run you
-  compare is scored against the same grades.
-
-Open:
-- time to the first strong card, separated in Latency (PR #720).
+  compare is scored against the same grades;
+- time to the first strong card, separated in Latency (PR #720);
+- judging a captured run (G23, PR #724).
 
 ## What is not built, or not yet proven
 
@@ -206,10 +206,15 @@ Open:
   not checked against real grades.
 - **The judge is not calibrated.** The calibration run (about 570 subscription requests)
   measures whether it grades consistently. Until then, treat judge grades as provisional.
-- **Judging a captured live run** (gap G23) is built but not yet tried on a real run:
-  `python -m theoeval.judge prepare --source RUN --run JUDGE_RUN` plans the judging of a run's
-  passages, displayed cards first; `python -m theoeval.judge judge` runs it, and
-  `python -m theoeval score --run RUN` then scores the run.
+- **Judging a captured live run** (gap G23) is built but not yet tried on a real run. Three
+  commands, the second of which uses your subscription and is yours to run:
+  - `.venv/bin/python -m theoeval.judge prepare --source RUN --run JUDGE_RUN` plans the
+    judging of the run's passages. The cards searchers actually saw come first, so that if
+    the subscription limit is reached, those are the ones already graded (`--scope displayed`
+    plans only them);
+  - `.venv/bin/python -m theoeval.judge judge --run JUDGE_RUN --extra-usage-off-confirmed
+    YYYY-MM-DD` runs the judging, after the same safety check as trial 1;
+  - `.venv/bin/python -m theoeval score --run RUN` then scores the run.
 - **Only a real session can confirm some judge facts:**
   - that the login is your subscription with no API key;
   - that the model is exactly the one requested;
@@ -221,15 +226,17 @@ Open:
   - The 20 new ones are merged with your amendments (PR #700).
   - There are no unseen holdout questions.
   - The 80 old questions have no intent, difficulty or expected answers recorded.
-- **The dashboard's plain-language pass** (eval1) is not merged yet. Until it is, the screens
-  use the short labels listed in the tour.
+- **The dashboard's plain-language pass** (PR #727) is merged after this guide's tour was
+  written: where a screen's wording differs from the tour's, trust the screen's own
+  explanation, and tell us if the two disagree on what a number means.
 - **Dashboard gaps:**
   - it scores each run against its own grades, not the saved set that `score` and `compare`
     use;
   - the leaderboard still gives a rank number to a setup marked "not comparable";
   - browser render time and repricing at today's prices are not measured.
 - **Experiments not yet possible:**
-  - the plan's tests of individual retrieval paths have no switch yet; PR #721 adds one;
+  - the plan's tests of individual retrieval paths have a switch now (PR #721), not yet used
+    in a real run;
   - there are no saved experiment definitions;
   - setups without Cohere use production's step sizes (10, 80 and 25 passages), not sizes
     suited to them.
@@ -316,24 +323,25 @@ say which one.
 
 ## The trials: cost, and what each tells us
 
-The numbers follow eval2b's trial kit. Trial 3 runs before trial 2, because trial 2 needs its
-searches. The kit gives the exact commands, a rehearsal on fakes, and how to stop and undo.
+The numbers follow eval2b's trial kit (`docs/eval/trials.md`). Trials 1 and 2 use the offline
+sample run's prayer question; trial 3 is independent of them. The kit gives the exact commands, a rehearsal on fakes, and how to stop and undo.
 The figures below are the platform's own forecasts, at the pinned production prices of
 23 September 2026.
 
 **Trial 1: the judge on the prayer example**
-- **What runs:** the preflight (1 short test call), then 5 judge requests: 2 batches of
-  passages, 2 sets and 1 comparison.
-- **Cost:** subscription only. 6 requests, at most about 62,000 tokens. $0.
+- **What runs:** the safety check (1 short test call), which the pilot repeats, then 5 judge
+  requests: 2 batches of passages, 2 sets and 1 comparison.
+- **Cost:** subscription only. 7 requests, at most about 62,000 tokens. $0.
 - **It tells us:** whether real judging works on your subscription. Then `theoeval score`
   scores the prayer example against the judge's grades, so you can read them beside the
   hand-written ones.
 
-**Trial 2: the calibration pilot, first question (runs after trial 3)**
-- **What runs:** one question from trial 3. Its passages are judged one at a time and in a
-  batch of 25, plus its sets.
-- **Cost:** subscription only, about 16 requests. The kit prints the exact count before
-  anything runs.
+**Trial 2: the calibration pilot, first question**
+- **What runs:** the prayer question from the offline sample run (trial 1's first step).
+  About ten passages are judged one at a time and again in a batch of 25, plus two result
+  lists (one again in reversed order) and one comparison both ways round.
+- **Cost:** subscription only: a safety check and 16 judging requests, at most 48 with
+  retries. The kit prints the exact count before anything runs.
 - **It tells us:** how long real judge requests take and how many tokens they use, so the
   full calibration (about 570 requests) can be forecast.
 
@@ -344,8 +352,7 @@ The figures below are the platform's own forecasts, at the pinned production pri
   cap has to cover only one search's worst case to start; the run stops cleanly at the cap,
   so $5 covers at least six searches at their worst. Only what is used is spent.
 - **It tells us:** that live search runs through the platform, and whether its costs match
-  the forecast. Its searches are kept for trial 2 and later judging, which the captured-run
-  judging command (G23) prepares.
+  the forecast. Its searches are kept so they can be judged later (see G23 above).
 
 **For later, for comparison:**
 - All eight setups on smoke-10: about $1.25 expected. The cap only has to cover one search at
