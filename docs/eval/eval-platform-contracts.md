@@ -174,9 +174,16 @@ prints a dry-run plan. Both call nothing.
 - **Cases.** `cases.jsonl` holds `legacy-000` to `legacy-079`, `run_eval_suite.py`'s
   questions with their text, index, category and rationale unchanged (a test pins the
   runner's old query hash). `new_cases.jsonl` holds the 20 new cases for the plan's ten
-  gaps; it lands in its own PR once Carter has read them, and until then full-100, which
-  `requires` it, is unavailable. `diagnostics.jsonl` holds the prayer example, outside
-  the 100.
+  gaps, two each (`new-001` to `new-020`, tagged `gap:<name>`), with Carter's amendments
+  of 20 Dec 2026 (PR #700). full-100 `requires` it. `diagnostics.jsonl` holds, outside the
+  100, the prayer example and the correctly spelled controls for the two misspelled cases
+  (`diag-spelling-015`, `-016`: only the misspellings corrected, same family).
+- **Assertions.** `includes_each_work` names a work the displayed cards should include; a
+  miss is listed in Quality's `requested_works_missing`, and other sources are never
+  penalized (it is not a promotion block). `within_scope` is for a scoped search's
+  collections, documents and works by ID, never a title. No evaluation-only field
+  (rationale, intent, category, tags, difficulty, assertions, family) reaches a judge: the
+  prompt carries the question alone (`test_no_evaluation_only_field_reaches_a_judge`).
 - **Suites.** `manifests/` names smoke-10 ⊂ development-30 ⊂ full-100 and legacy-80 ⊂
   full-100, by explicit IDs or a selection by tags and profiles. A suite outside its
   declared parent does not load.

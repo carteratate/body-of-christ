@@ -41,6 +41,8 @@ VOLATILE = {"created_at": "2026-01-01T00:00:00+00:00", "exported_at": "2026-01-0
 # cannot produce them. Anything else always null or always empty fails the drift test,
 # because tsc cannot check a type it never sees a value of (an empty JSON list types as never[]).
 ALLOW_EMPTY = {
+    # the synthetic and sample runs' cases assert no includes_each_work, so no work is reported missing
+    "quality.arms_data[].requested_works_missing",
     # the fixtures attach no objection or answer to a card
     "case.arms[].displayed[].attached",
     # the synthetic run's per-collection stages run once per question, so no split is reported

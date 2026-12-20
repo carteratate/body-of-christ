@@ -238,3 +238,29 @@ def test_blocks_are_raised_independently_of_any_score():
 def test_a_correctly_labelled_objection_is_not_a_voice_block():
     objection = _passage("obj", "ST I q. 2 a. 3 obj. 1", voice="objection")
     assert promotion_blocks(_open_case(), [objection], {}, {}) == []
+
+
+def test_includes_each_work_reports_missing_works_without_penalizing_others():
+    """PR #700 amendment 4: each named work should be represented; other sources are fine."""
+    from theoeval.metrics import missing_works
+    from theoeval.records import Assertion, Case
+
+    case = Case(case_id="c", question="q", intent="i", split="development", family_id="c",
+                assertions=(Assertion(kind="includes_each_work", value="Rerum Novarum"),
+                            Assertion(kind="includes_each_work", value="Centesimus Annus")))
+
+    def card(title):
+        return _P(title)
+
+    assert missing_works(case, [card("Rerum Novarum"), card("Centesimus Annus"), card("Laborem Exercens")]) == []
+    assert missing_works(case, [card("Rerum Novarum"), card("Quadragesimo Anno")]) == ["Centesimus Annus"]
+    assert missing_works(case, []) == ["Rerum Novarum", "Centesimus Annus"]
+    one = Case(case_id="w", question="q", intent="i", split="development", family_id="w",
+               assertions=(Assertion(kind="includes_each_work", value="On the Incarnation of the Word"),))
+    assert missing_works(one, [card("On the Incarnation of the Lord, Against Nestorius")]) == [
+        "On the Incarnation of the Word"]
+
+
+class _P:
+    def __init__(self, title):
+        self.document_title = title
