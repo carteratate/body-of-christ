@@ -112,14 +112,17 @@ def retrieval_settings() -> dict[str, Any]:
 
 
 def registry_pipeline(name: str):
-    """A pipeline by name: a registry entry, or a Fastlane arm (``fastlane_<code>``, which
-    the registry keeps out of PIPELINES on purpose). None when there is no such pipeline."""
-    from app.rag.pipelines.registry import FASTLANE_ARMS, PIPELINES
+    """A pipeline by name: a registry entry, a Fastlane arm (``fastlane_<code>``) or a
+    path-subset arm (``paths_<bits>``), the last two kept out of PIPELINES on purpose.
+    None when there is no such pipeline."""
+    from app.rag.pipelines.registry import FASTLANE_ARMS, PATH_ARMS, PIPELINES
 
     if name in PIPELINES:
         return PIPELINES[name]
-    code = name.removeprefix("fastlane_")
-    return FASTLANE_ARMS.get(code) if code != name else None
+    for prefix, arms in (("fastlane_", FASTLANE_ARMS), ("paths_", PATH_ARMS)):
+        if name.startswith(prefix):
+            return arms.get(name.removeprefix(prefix))
+    return None
 
 
 def retrieval_shape(arm: ArmConfig) -> dict[str, Any] | InvalidArm:

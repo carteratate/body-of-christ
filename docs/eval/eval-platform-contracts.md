@@ -437,6 +437,21 @@ the pool.
     cosine-duplicate check hold. Each binds in the fixture, so the tests fail when the
     rule does.
 
+## Path-subset arms (#695 experiment 3)
+
+`registry.PATH_ARMS` holds the seven non-empty subsets of production's three retrieval
+paths, named by bits for direct vector, HyDE and keyword: `paths_100` is direct vector
+alone, and `paths_111` is all three. Plans name them as `paths_<bits>`. Each arm is the
+pinned control (`FASTLANE_CONTROL`) except for its paths:
+- **Same depth.** Its per-path depth is pinned at the control's three-path value, so
+  removing a path never also deepens the others. `paths_111` is therefore the control
+  exactly, which a test checks.
+- **The switch.** The direct-vector path is the new `RetrievalConfig.query` (default on).
+  With it off the question is not embedded, and `retrieve_vector.run` gets
+  `query_path=False`. Production never sets it, and its calls are master's.
+- **Not yet.** Budget sweeps (experiment 5) and native budgets for the arms without
+  Cohere (C8) wait for Carter's choice of budgets.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored

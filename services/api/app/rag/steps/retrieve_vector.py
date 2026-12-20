@@ -105,7 +105,7 @@ async def _search_vector(
 
 
 async def run(
-    query_vec: list[float],
+    query_vec: list[float] | None,
     hyde_vecs: dict[str, list[list[float]]],
     collections: list[str],
     quota: int,
@@ -114,6 +114,7 @@ async def run(
     scopes: Mapping[str, CollectionScope] | None = None,
     oversampling: float | None = None,
     rescore: bool | None = None,
+    query_path: bool = True,
 ) -> dict[str, list[RetrievalPath]]:
     """Run all Qdrant vector searches per collection.
 
@@ -151,8 +152,9 @@ async def run(
             label = "hyde" if i == 0 else f"hyde_{i}"
             coros.append(_search(col, scope, vec, label))
             labels.append(label)
-        coros.append(_search(col, scope, query_vec, "query"))
-        labels.append("query")
+        if query_path and query_vec is not None:  # off only in a path-subset ablation
+            coros.append(_search(col, scope, query_vec, "query"))
+            labels.append("query")
 
         raw = await asyncio.gather(*coros, return_exceptions=True)
         if trace is not None:
