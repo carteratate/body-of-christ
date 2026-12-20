@@ -126,6 +126,8 @@ def test_a_corrected_attribution_or_changed_card_changes_what_a_judgment_joins_t
     assert raw != request_hash(*args, model="m", effort="high", context_variant="displayed")
     assert raw != request_hash(*args, model="m", effort="low", context_variant="raw")
     assert raw != request_hash(*args, model="m2", effort="high", context_variant="raw")
+    with pytest.raises(ValueError, match="context variant"):
+        request_hash(*args, model="m", effort="high")
 
 
 def test_the_committed_records_are_what_the_spec_builds():

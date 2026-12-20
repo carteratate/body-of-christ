@@ -22,7 +22,7 @@ RECIPE_VERSION = 1
 
 # What the judge sees about a passage besides its text. A republish that corrects any of
 # these (an attribution, a voice) changes the subject, so the old grade is not reused.
-JUDGE_VISIBLE_FACTS = ("reference", "document_title", "author", "speaker", "role", "voice", "date", "genre")
+JUDGE_VISIBLE_FACTS = ("reference", "document_title", "author", "speaker", "role", "voice", "date", "genre", "issuer")
 
 
 def sha256(text: str) -> str:
@@ -62,4 +62,6 @@ def request_hash(
 
     It hashes ``case_id``, not the question text: a case's question never changes under its
     ID (a reworded question is a new case), which is what makes this "identical question"."""
+    if task == "passage" and context_variant is None:
+        raise ValueError("a passage request names its context variant (raw or displayed)")
     return _h("request", case_id, task, subject_hash, subject_hash_b, context_variant, rubric_version, model, effort)
