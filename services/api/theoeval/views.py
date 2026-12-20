@@ -21,7 +21,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import asdict
 from decimal import Decimal
 from functools import cached_property
-from statistics import mean, median
+from statistics import mean, median, median_low
 from typing import TYPE_CHECKING, Any
 
 from theoeval.bootstrap import BOOTSTRAP_VERSION, paired_bootstrap
@@ -110,17 +110,30 @@ OPTIONAL_STAGE = "explain"
 
 
 class Views:
-    def __init__(self, r: RunReader, profile: Profile | None = None, baseline: str | None = None):
+    def __init__(self, r: RunReader, profile: Profile | None = None, baseline: str | None = None,
+                 cohort: Sequence[str] | None = None):
+        """``cohort`` limits the comparison to some arms: questions are paired over those arms
+        only, so a question another arm failed comes back. The judged pool, which sets the
+        ideal, still holds every arm's evidence, so a score does not move with the cohort."""
         self.r = r
         profile = profile or PROFILES["original-v1"]
         frozen = next((f for f in PROFILES.values() if _same(f, profile)), None)
         self.profile = frozen or profile
         self.exploratory = frozen is None
-        arms = [a.arm_id for a in r.manifest.arms]
+        every = [a.arm_id for a in r.manifest.arms]
+        arms = every
+        if cohort:
+            unknown = [a for a in cohort if a not in every]
+            if unknown:
+                raise ValueError(f"unknown arm(s) in the cohort: {', '.join(unknown)}")
+            arms = [a for a in every if a in set(cohort)]
         if baseline is not None and baseline not in arms:
-            raise ValueError(f"unknown baseline arm {baseline!r}")
+            raise ValueError(f"baseline arm {baseline!r} is not in the compared arms")
         self.baseline = baseline or (arms[-1] if arms else None)
         self.arm_ids = arms
+        self.cohort_limited = arms != every
+        self._manifest = r.manifest if not self.cohort_limited else r.manifest.model_copy(
+            update={"arms": tuple(a for a in r.manifest.arms if a.arm_id in set(arms))})
 
     # -- shared joins ----------------------------------------------------------------
 
@@ -136,7 +149,7 @@ class Views:
 
     @cached_property
     def scores(self):
-        return score_run(self.r.manifest, self.r.attempts, self.r.events, self.r.judgments, self.profile,
+        return score_run(self._manifest, self.r.attempts, self.r.events, self.r.judgments, self.profile,
                          self.r.passage_records, self.r.cases)
 
     @cached_property
@@ -164,7 +177,12 @@ class Views:
 
     @cached_property
     def latest(self) -> list[Attempt]:
-        return self.r.attempts
+        """The attempts every view reads: the cohort's arms only, when one is set. Scoring still
+        builds the pool from every attempt (``score_attempts`` reads the reader directly)."""
+        if not self.cohort_limited:
+            return self.r.attempts
+        keep = set(self.arm_ids)
+        return [a for a in self.r.attempts if a.arm_id in keep]
 
     @cached_property
     def by_attempt_events(self):
@@ -185,7 +203,13 @@ class Views:
 
     @cached_property
     def spans(self) -> list[ProviderSpan]:
-        return self.r.records("provider_spans", ProviderSpan)
+        """Provider calls; with a cohort, only those of its arms' attempts and those tied to no
+        attempt (the judge's), so cost totals follow the cohort."""
+        spans = self.r.records("provider_spans", ProviderSpan)
+        if not self.cohort_limited:
+            return spans
+        ids = {a.attempt_id for a in self.latest}
+        return [s for s in spans if s.attempt_id is None or s.attempt_id in ids]
 
     def _head(self) -> dict[str, Any]:
         return {"run": self.r.run_summary(), "indicators": self.r.indicators(), "exploratory": self.exploratory,
@@ -193,7 +217,7 @@ class Views:
                             "yield_scale": self.profile.yield_scale},
                 "baseline": self.baseline, "arms": [{"arm_id": a.arm_id, "label": a.label, "code": a.code}
                                                     for a in self.r.manifest.arms],
-                "paired_cases": self.paired_cases}
+                "paired_cases": self.paired_cases, "cohort": self.arm_ids, "cohort_limited": self.cohort_limited}
 
     def _open_scored(self, arm: str) -> list:
         """Scored attempts of the paired open questions for one arm."""
@@ -203,7 +227,11 @@ class Views:
 
     # -- 1. Overview -----------------------------------------------------------------
 
-    def overview(self) -> dict[str, Any]:
+    def overview(self, *, exclude_blocked: bool = False, cost_cap: float | None = None,
+                 latency_cap: float | None = None) -> dict[str, Any]:
+        """The leaderboard and the Pareto frontier. The filters (correctness, budget) apply
+        before the frontier: a filtered arm stays in the table, says why it was set aside, and
+        neither joins the frontier nor dominates any arm on it."""
         n = len(self.paired_cases)
         arms = []
         blocks = self._blocks()
@@ -242,7 +270,18 @@ class Views:
                                     "(not only the paired ones)",
                               contributing=[b["case_id"] for b in blocks[arm]]),
             })
-        frontier, dominated = self._pareto(arms)
+        for a in arms:
+            why = []
+            if exclude_blocked and a["blocks"]["value"]:
+                why.append(f"{a['blocks']['value']} promotion block(s)")
+            cost = a["cost_per_attempt"]["value"]
+            if cost_cap is not None and (cost is None or cost > cost_cap):
+                why.append("no cost estimate" if cost is None else f"cost per attempt ${cost:.5f} over the ${cost_cap:g} cap")
+            t = a["latency_median"]["value"]
+            if latency_cap is not None and (t is None or t > latency_cap):
+                why.append("no median time" if t is None else f"median time {t:.0f} ms over the {latency_cap:g} ms cap")
+            a["filtered_out"] = why
+        frontier, dominated = self._pareto([a for a in arms if not a["filtered_out"]])
         for a in arms:
             a["frontier"] = a["arm_id"] in frontier
             a["dominated_by"] = dominated.get(a["arm_id"], [])
@@ -252,6 +291,7 @@ class Views:
                 missing.append(f"complete judging ({_pct(a['pool_judged'])} of a pool judged)")
             a["not_comparable"] = f"not comparable: no {', '.join(missing)}" if missing else None
         return {**self._head(), "view": "overview", "comparable_cases": n, "arms_data": arms,
+                "filters": {"exclude_blocked": exclude_blocked, "cost_cap": cost_cap, "latency_cap": latency_cap},
                 "frontier_note": "A dominates B when it is no worse on Q, median time and cost, and better on one. "
                                  "The frontier is not a significance claim: see Quality for intervals."}
 
@@ -773,6 +813,29 @@ class Views:
             "exact": mean(len(set(g)) == 1 for g in repeated),
             "within_one": mean(max(g) - min(g) <= 1 for g in repeated),
             "severe": sum(max(g) - min(g) >= 2 for g in repeated)}
+        # One passage can be displayed with several attached contexts, each its own judged
+        # subject: compare each displayed subject with the passage's raw grade, never a pool of them.
+        shown_draws: dict[tuple[str, str, str], list[int]] = defaultdict(list)
+        for j in self.r.judgments:
+            if j.backend == "synthetic" and j.batch_id is not None:
+                continue  # a synthetic queue's copy, as in the calibration counts above
+            if (j.task == "passage" and j.status == "valid" and j.grade is not None and j.passage_id
+                    and j.context_variant == "displayed"):
+                shown_draws[(j.case_id, j.passage_id, j.subject_hash)].append(j.grade)
+        compared = [(k, g) for k, g in sorted(shown_draws.items()) if (k[0], k[1], "raw") in reps]
+        differ = []
+        for (c, p, subject), grades in compared:
+            raw, shown = median_low(reps[(c, p, "raw")]), median_low(grades)
+            if raw != shown:
+                rec = self.r.passage_records.get(p)
+                differ.append({"case_id": c, "passage_id": p, "subject_hash": subject,
+                               "reference": rec.reference if rec else None, "raw": raw, "displayed": shown})
+        context = {
+            "judged_both": len(compared), "disagreements": differ,
+            "note": "Each passage graded alone (raw) and with an attached context the reader shows beside it "
+                    "(displayed), one row per context. Scores use the raw grade; a disagreement shows where "
+                    "that context changes how the passage reads." if compared else
+                    "No passage in this run was graded both alone and with its displayed context."}
         prefs = [j for j in self.r.judgments if j.task == "preference" and j.status == "valid"]
         statuses = defaultdict(int)
         for j in self.r.judgments:
@@ -782,7 +845,8 @@ class Views:
         return {**self._head(), "view": "reliability", "arms_data": arms, "stability": stability,
                 "judge": {"statuses": dict(statuses), "calibration": calibration,
                           "calibration_note": None if calibration else "No repeated judgments in this run.",
-                          "preferences": len(prefs), "swapped": sum(bool(j.swapped) for j in prefs)},
+                          "preferences": len(prefs), "swapped": sum(bool(j.swapped) for j in prefs),
+                          "context": context},
                 "judging": judging,
                 "quota_pauses": pauses,
                 "quota_note": (f"{len(pauses)} subscription limit(s) recorded by the judge queue." if pauses else

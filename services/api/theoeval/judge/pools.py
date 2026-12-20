@@ -127,7 +127,7 @@ def candidates_from_run(
             provenance=Provenance(
                 run_id=run_id, attempt_id=e.attempt_id, arm_id=arm_of_attempt.get(e.attempt_id),
                 stage=e.stage, passage_id=e.passage_id,
-                displayed=e.stage == "display" and e.decision == "kept",
+                displayed=e.stage == "display" and e.decision in ("kept", "added"),
             ),
         ))
     return out

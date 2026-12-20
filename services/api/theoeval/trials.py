@@ -201,6 +201,23 @@ def _provider_script():
                          hyde={c: 1 for c in recorded()["collections"]})
 
 
+def _modules_holding(real: Any, always: tuple[Any, ...]) -> list[Any]:
+    """Every loaded theoeval module that bound the real ``claude`` port by name (the
+    judge CLI, its session, calibration...), so no refactor can start the real judge in
+    a rehearsal. The modules the trials run are imported first."""
+    import importlib
+    import sys
+
+    for name in ("theoeval.judge.session", "theoeval.calibration.__main__", "theoeval.judge.__main__"):
+        with contextlib.suppress(ImportError):
+            importlib.import_module(name)
+    found = {id(m): m for m in always}
+    for name, mod in list(sys.modules.items()):
+        if name.startswith("theoeval") and getattr(mod, "SubprocessPort", None) is real:
+            found[id(mod)] = mod
+    return list(found.values())
+
+
 @contextlib.contextmanager
 def _stand_ins(home: Path, trial: int) -> Iterator[Any]:
     from theoeval.judge import __main__ as judge_main
@@ -214,7 +231,7 @@ def _stand_ins(home: Path, trial: int) -> Iterator[Any]:
     env.update({"THEOEVAL_HOME": str(home), "HOME": str(operator)})
     with contextlib.ExitStack() as stack:
         stack.enter_context(mock.patch.dict(os.environ, env, clear=True))
-        for target in (backend, judge_main):
+        for target in _modules_holding(backend.SubprocessPort, (backend, judge_main)):
             stack.enter_context(mock.patch.object(target, "SubprocessPort", lambda: cli))
         stack.enter_context(mock.patch("theoeval.judge.preflight.MANAGED_SETTINGS", ()))
         stack.enter_context(mock.patch.object(socket.socket, "connect", _refuse_network))

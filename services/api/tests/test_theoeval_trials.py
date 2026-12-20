@@ -61,3 +61,15 @@ def test_a_rehearsal_that_cannot_set_up_fails_plainly(tmp_path, monkeypatch):
     monkeypatch.setattr(trials, "_stand_ins", broken)
     r = trials.rehearse(3, tmp_path / "home")
     assert not r.ok and "FAILED" in r.render() and "main checkout" in r.render()
+
+
+def test_no_module_keeps_the_real_claude_port_during_a_rehearsal(tmp_path):
+    import sys
+
+    from theoeval.judge import backend
+
+    real = backend.SubprocessPort
+    with trials._stand_ins(tmp_path / "home", 1):
+        holding = [n for n, m in list(sys.modules.items())
+                   if n.startswith("theoeval") and getattr(m, "SubprocessPort", None) is real]
+    assert holding == []
