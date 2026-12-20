@@ -108,7 +108,7 @@ class Source:
             p.context_sha256 is None or self.texts.get(p.context_sha256) is not None)
 
     def displayed(self, attempt_id: str) -> list[Passage]:
-        shown = [e for e in self.events.get(attempt_id, ()) if e.stage == "display" and e.decision == "kept"]
+        shown = [e for e in self.events.get(attempt_id, ()) if e.stage == "display" and e.decision in ("kept", "added")]
         return [self.passages[e.passage_id] for e in sorted(shown, key=lambda e: e.output_rank or 0)]
 
     def sightings(self, case_id: str) -> dict[str, Sighting]:

@@ -32,6 +32,7 @@ Records: jobs and events go to the run directory's ``judge_jobs.jsonl`` and
 
 from __future__ import annotations
 
+import bisect
 import fcntl
 import json
 import threading
@@ -340,6 +341,7 @@ class JudgeQueue:
             else:
                 queue.append(j)
 
+        rank = {j.job_id: i for i, j in enumerate(queue)}  # planning order, the order of judge_jobs.jsonl
         lock = threading.Lock()
         reserved = 0
         stop: list[str] = []
@@ -384,7 +386,12 @@ class JudgeQueue:
                 queue.insert(0, job)  # not the job's fault: it stays pending
             elif state in COUNTS_AS_TRY:
                 if book.tries(job.job_id) < self.limits.max_tries:
-                    queue.append(job)
+                    # Back near its planned place: callers plan what matters most first
+                    # (displayed cards before intermediate passages), and a retry keeps that.
+                    # Never ahead of the next waiting job, so a CLI that fails fast spreads its
+                    # errors over jobs instead of spending one job's every try in a row.
+                    at = bisect.bisect_left(queue, rank[job.job_id], key=lambda j: rank[j.job_id])
+                    queue.insert(max(at, 1) if queue else 0, job)
                 else:
                     report.exhausted.append(job.job_id)
 
