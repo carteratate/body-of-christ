@@ -435,7 +435,8 @@ class Views:
             def figures(group: list) -> dict[str, Any]:
                 notes = list(dict.fromkeys(n for t in group for n in t.approximations))
                 return {k: fig(v["mean"], f"transition.{k}", numerator=None, denominator=v["n"],
-                               scope=f"each question's own instances {'summed' if k in COUNTS else 'averaged'}, "
+                               scope=f"each question's own instances "
+                                     f"{'summed' if k in COUNTS and not group[0].retrieval else 'averaged'}, "
                                      f"then the macro-average over {v['n']} of {v['of']} questions where defined",
                                version=TRANSITIONS_VERSION, exclusions=notes,
                                contributing=list(dict.fromkeys(t.attempt_id for t in group)))

@@ -259,6 +259,7 @@ def macro_average(per_case: Sequence[Transition]) -> dict[str, dict[str, float |
         for ts in by_attempt.values():
             mine = [getattr(t, name) for t in ts if getattr(t, name) is not None]
             if mine:
-                vals.append(sum(mine) if name in COUNTS else mean(mine))
+                # Retrieval lists (per path and vector) overlap, so their counts are averaged.
+                vals.append(sum(mine) if name in COUNTS and not ts[0].retrieval else mean(mine))
         out[name] = {"mean": mean(vals) if vals else None, "n": len(vals), "of": len(by_attempt)}
     return out
