@@ -34,6 +34,7 @@ from statistics import mean, median_low
 from typing import Any
 
 from theoeval.artifacts import latest_attempts
+from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 from theoeval.hashing import passage_subject_hash
 from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, Score, StageEvent
 from theoeval.scoring import Components, IncompleteJudgments, Profile, score_open
@@ -320,12 +321,17 @@ def _components(scored: list[AttemptScore], profile: Profile) -> dict[str, float
 def score_run(
     manifest: Manifest, attempts: Iterable[Attempt], events: Sequence[StageEvent],
     judgments: Sequence[Judgment], profile: Profile, passages: Mapping[str, Passage],
-    cases: Mapping[str, Case] | None = None, frozen: FrozenPool | None = None,
+    cases: Mapping[str, Case] | None = None, frozen: FrozenPool | None = None, baseline: str | None = None,
 ) -> list[Score]:
     """One Score per (arm, case), repetitions averaged, then one per arm over the cases every
     arm scored. ``missing`` on an arm's aggregate counts the cases left out of the pairing.
     With ``cases``, only open questions are scored here. With ``frozen``, every score is
-    against that pool version and names it."""
+    against that pool version and names it. With ``baseline`` (an arm of the run), every other
+    arm's aggregate also stores its paired interval against it: the same 95% bootstrap over
+    the paired questions, whole families redrawn, that the Quality view shows."""
+    if baseline is not None and baseline not in {a.arm_id for a in manifest.arms}:
+        raise ValueError(f"baseline arm {baseline!r} is not in the run")
+    families = {c.case_id: c.family_id for c in (cases or {}).values()}
     attempts = [a for a in attempts if not cases or a.case_id not in cases or cases[a.case_id].profile == "open"]
     grades: dict[tuple[str, str], tuple[int, list[str]]] = {}
     pools: dict[str, list[str]] = {}
@@ -360,6 +366,12 @@ def score_run(
     versions = sorted({frozen.label if frozen else pool_version(c, grades, pools.get(c, [])) for c in paired})
     for arm in manifest.arms:
         rows = [per_case[arm.arm_id][c] for c in paired]
+        interval = None
+        if baseline is not None and arm.arm_id != baseline and rows:
+            interval = paired_bootstrap({c: per_case[baseline][c][0] for c in paired},
+                                        {c: per_case[arm.arm_id][c][0] for c in paired},
+                                        families={c: families.get(c, c) for c in paired},
+                                        iterations=BOOTSTRAP_ITERATIONS).interval
         agg = {k: (mean(r[1][k] for r in rows) if rows and all(r[1].get(k) is not None for r in rows) else None)
                for k in (*COMPONENTS, "base")}
         judged = [r[1][POOL_JUDGED] for r in rows if r[1].get(POOL_JUDGED) is not None]
@@ -371,5 +383,6 @@ def score_run(
             profile=profile.name, eligible=len(paired), missing=len(cases) - len(paired),
             components=agg if rows else {}, value=mean(r[0] for r in rows) if rows else None,
             contributing=tuple(dict.fromkeys(c for r in rows for c in r[2])),
+            baseline_arm_id=baseline if baseline is not None and arm.arm_id != baseline else None, interval=interval,
         ))
     return out
