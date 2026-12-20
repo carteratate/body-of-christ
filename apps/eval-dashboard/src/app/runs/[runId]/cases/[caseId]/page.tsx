@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Indicators } from "@/components/Indicators";
 import { Def } from "@/components/Def";
+import { CardText } from "@/components/CardText";
 import { Grade, Hist } from "@/components/Grade";
 import { LostPassages } from "@/components/LostPassages";
 import { ScoreExplorer } from "@/components/ScoreExplorer";
@@ -125,13 +126,28 @@ export default async function Inspector({
                       {c.author ?? "—"} · {c.document_title} · {c.collection}
                       {c.voice ? ` · voice ${c.voice}` : ""}
                     </div>
-                    {c.text ? (
-                      <details className="text">
-                        <summary>Text</summary>
-                        <p>{c.text}</p>
-                      </details>
-                    ) : (
-                      <div className="meta">Text not held locally.</div>
+                    <CardText c={c} />
+                    {c.attached.length > 0 && (
+                      <ul className="attached" aria-label={`Context shown with card ${c.rank}`} data-testid="attached">
+                        {c.attached.map((x) => (
+                          <li key={x.passage_id}>
+                            <span className="relation">{x.relation ?? "attached"}</span>{" "}
+                            {x.missing ? (
+                              <span className="meta">{x.passage_id}: not in this run&apos;s passages</span>
+                            ) : (
+                              <>
+                                <Grade g={x.grade} /> <span className="ref">{x.reference ?? x.document_title}</span>
+                                <div className="meta">
+                                  {x.author ?? "—"} · {x.document_title}
+                                  {x.voice ? ` · voice ${x.voice}` : ""}
+                                  {x.lifecycle !== "live" ? ` · ${x.lifecycle}` : ""}
+                                </div>
+                                <CardText c={x} label={`${x.relation ?? "Context"} text`} />
+                              </>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </li>
                 ))}

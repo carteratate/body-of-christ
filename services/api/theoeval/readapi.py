@@ -3,7 +3,9 @@
     cd services/api && .venv/bin/python -m theoeval serve     # http://127.0.0.1:8765
 
 It reads only ``$THEOEVAL_HOME/runs/<run_id>/tables/*.parquet`` (``theoeval.export``) with
-DuckDB, plus passage text from the committed fixtures' ``texts.jsonl``. Every route is a
+DuckDB, plus passage text: the run's own ``texts.jsonl`` first, then the committed fixtures'
+(each line checked against its hash). Text is shown only for a ``live`` passage; an
+excerpt-only passage shows its whole stored passage, never more. Every route is a
 GET; nothing is written, nothing calls a model or the network, and a run id must match the
 run-id pattern and name a directory under the runs root, so no request reaches another
 file. It binds to 127.0.0.1 unless told otherwise.
@@ -25,6 +27,8 @@ from collections import defaultdict
 from dataclasses import asdict
 from functools import cached_property
 from pathlib import Path
+
+from theoeval.hashing import sha256
 from statistics import median
 from typing import Any
 
@@ -136,14 +140,51 @@ class NotFound(LookupError):
     pass
 
 
-def _texts() -> dict[str, str]:
+TEXTS_FILE = "texts.jsonl"
+
+
+def _read_texts(path: Path, out: dict[str, str], bad: set[str]) -> None:
+    """Add ``path``'s texts to ``out``. A line whose text does not match its hash is never
+    used: its hash goes in ``bad``. A line that cannot be read is skipped."""
+    try:
+        lines = path.read_text("utf-8").splitlines()
+    except OSError:
+        return
+    for line in lines:
+        if not line:
+            continue
+        try:
+            row = json.loads(line)
+            h, text = row["content_sha256"], row["content"]
+        except (ValueError, KeyError, TypeError):
+            continue
+        if not isinstance(h, str) or not isinstance(text, str):
+            continue
+        if sha256(text) != h:
+            bad.add(h)
+            continue
+        out.setdefault(h, text)
+
+
+def _fixture_texts() -> tuple[dict[str, str], set[str]]:
     out: dict[str, str] = {}
-    for path in FIXTURES.glob("*/texts.jsonl"):
-        for line in path.read_text("utf-8").splitlines():
-            if line:
-                row = json.loads(line)
-                out[row["content_sha256"]] = row["content"]
-    return out
+    bad: set[str] = set()
+    for path in sorted(FIXTURES.glob(f"*/{TEXTS_FILE}")):
+        _read_texts(path, out, bad)
+    return out, bad
+
+
+def text_for(p: dict[str, Any], texts: dict[str, str], bad: set[str]) -> tuple[str | None, str | None]:
+    """(text, why it is withheld). Text is resolved locally by exact hash, shown only for a live
+    passage, and for an excerpt-only passage is the whole stored passage (never more)."""
+    if p.get("lifecycle") != "live":
+        return None, f"{p.get('lifecycle')} passage: its text is never shown"
+    h = p.get("content_sha256")
+    if h in texts:
+        return texts[h], None
+    if h in bad:
+        return None, "the stored text does not match its hash"
+    return None, "no stored text for this passage in the run or the fixtures"
 
 
 def profile_from(params: dict[str, Any]) -> Profile:
@@ -366,8 +407,19 @@ class RunReader:
     # -- question inspector ----------------------------------------------------------
 
     @cached_property
+    def _text_store(self) -> tuple[dict[str, str], set[str]]:
+        """The run's own texts.jsonl first, then the committed fixtures'."""
+        out: dict[str, str] = {}
+        bad: set[str] = set()
+        _read_texts(self.path / TEXTS_FILE, out, bad)
+        fx, fx_bad = _fixture_texts()
+        for h, t in fx.items():
+            out.setdefault(h, t)
+        return out, (bad | fx_bad) - set(out)
+
+    @property
     def texts(self) -> dict[str, str]:
-        return _texts()
+        return self._text_store[0]
 
     def passages(self, ids: list[str] | None = None) -> dict[str, dict[str, Any]]:
         rows = self.rows("SELECT * FROM passages" + (" WHERE passage_id IN (SELECT unnest(?))" if ids is not None else ""),
@@ -381,14 +433,35 @@ class RunReader:
         out["grade"] = g[0] if g else None
         out["judgment_ids"] = g[1] if g else []
         if with_text:
-            out["text"] = self.texts.get(p["content_sha256"]) if p["access"] == "full" else None
+            texts, bad = self._text_store
+            out["text"], out["text_withheld"] = text_for(p, texts, bad)
+            out["excerpt_only"] = p["access"] == "excerpt"
+        return out
+
+    def attached(self, attempt_id: str, case_id: str, card_id: str,
+                 passages: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+        """Context shown with a card (an objection or its reply): every ``attached`` event of the
+        attempt naming this card, in the order recorded, with the same text rules as the card."""
+        out, seen = [], set()
+        for e in self.events:
+            if (e.attempt_id != attempt_id or e.decision != "attached" or e.attached_to != card_id
+                    or e.passage_id in seen):
+                continue
+            seen.add(e.passage_id)
+            p = passages.get(e.passage_id)
+            if p is None:
+                out.append({"passage_id": e.passage_id, "relation": e.relation, "missing": True})
+                continue
+            out.append({"relation": e.relation, "stage": e.stage, **self._card(p, case_id)})
         return out
 
     def case(self, case_id: str, profile: Profile | None = None) -> dict[str, Any]:
         attempts = [a for a in self.attempts if a.case_id == case_id]
         if not attempts:
             raise NotFound(f"no case {case_id} in run {self.manifest.run_id}")
-        ids = list({e.passage_id for e in self.events if e.attempt_id in {a.attempt_id for a in attempts}})
+        mine = {a.attempt_id for a in attempts}
+        ids = list({e.passage_id for e in self.events if e.attempt_id in mine}
+                   | {e.attached_to for e in self.events if e.attempt_id in mine and e.attached_to})
         passages = self.passages(ids)
         sets = set_grades(self.judgments)
         excluded: dict[str, list[str]] = defaultdict(list)
@@ -406,7 +479,9 @@ class RunReader:
                 "arm_id": a.arm_id, "label": arms_by_id[a.arm_id].label, "code": arms_by_id[a.arm_id].code,
                 "attempt_id": a.attempt_id, "repetition": a.repetition, "completion": a.completion, "source": a.source,
                 "excluded": "; ".join(excluded[a.attempt_id]) or None,
-                "displayed": [{"rank": i, **self._card(passages[p], case_id)} for i, p in enumerate(shown, start=1)],
+                "displayed": [{"rank": i, **self._card(passages[p], case_id),
+                               "attached": self.attached(a.attempt_id, case_id, p, passages)}
+                              for i, p in enumerate(shown, start=1)],
                 "lost": self.losses(a.attempt_id, case_id, passages),
                 "stages": self.stage_flow(a.attempt_id, case_id),
                 "set": None if s is None else {"complementarity": s[0], "holistic": s[1], "judgment_ids": s[2]},

@@ -318,6 +318,17 @@ Unknown keys are shown by name; a missing `reversal_rate` is computed from its c
 Without `judge_queue.json` the retry cap is unknown, and "out of tries" is an estimate at
 the queue's default, labelled as one. Pool coverage counts only the run's completed tries.
 
+## Text and attached context in the dashboard
+
+The read API resolves passage text locally by exact hash: the run's own `texts.jsonl`
+first (`{"content_sha256", "content"}` per line, the shape calibration writes), then the
+committed fixtures'. A line whose text does not match its hash is never used. Text is shown
+only for a `live` passage; an excerpt-only passage shows its whole stored passage and says
+so. Anything withheld carries `text_withheld`, the reason. Each displayed card lists its
+`attached` context (stage `attach_context`, decision `attached`: an objection or its
+reply) in the order recorded, under the same text rules. Scoring already leaves attached
+context out of the pool.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored
