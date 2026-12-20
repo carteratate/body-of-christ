@@ -497,6 +497,30 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
     return rd
 
 
+TEXTS = "texts.jsonl"
+
+
+def _append_texts(rd: RunDir, texts: Mapping[str, str]) -> None:
+    """Add passage text to the run's ``texts.jsonl`` (``{"content_sha256", "content"}`` per
+    line, the shape calibration and the read API read), each hash once, flushed and fsynced
+    as the records are. It stays in the run's folder: local, never published."""
+    import json
+    import os
+
+    path = rd.path / TEXTS
+    have: set[str] = set()
+    if path.exists():
+        have = {json.loads(line)["content_sha256"] for line in path.read_text("utf-8").splitlines() if line}
+    lines = [json.dumps({"content_sha256": h, "content": t}, ensure_ascii=False) + "\n"
+             for h, t in sorted(texts.items()) if h not in have]
+    if not lines:
+        return
+    with path.open("a", encoding="utf-8") as f:
+        f.writelines(lines)
+        f.flush()
+        os.fsync(f.fileno())
+
+
 def _keep_capture(cache: StageCache, inputs: Mapping[str, Any], seen: list[Any]):
     def keep(captured: Any) -> None:
         seen.append(captured)
@@ -587,6 +611,9 @@ async def _record_result(plan, rd, base, item, result, trace, cached, seen, know
     candidates += list(result.chunks)
     new = [c for c in candidates if c.chunk_id not in known]
     facts = _passages(new, await access(sorted({c.document_id for c in new})), plan.corpus.publication)
+    # Text before the records that name it, so a crash never leaves a passage without one.
+    _append_texts(rd, {sha256(c.content): c.content for c in new if c.chunk_id in facts
+                       and facts[c.chunk_id].content_sha256 == sha256(c.content)})
     for p in facts.values():
         rd.append(p)
         known[p.passage_id] = p

@@ -450,3 +450,21 @@ def test_a_plan_whose_inputs_do_not_rebuild_their_keys_is_refused(home):
     bad = {**plan.capture_inputs, key: {**plan.capture_inputs[key], "draw": 99}}
     with pytest.raises(PolicyRefused, match="do not match"):
         run(dataclasses.replace(plan, capture_inputs=bad), home)
+
+
+# --- the run's own text store (judging.md: "A live capture must write it") ---------------
+
+
+def test_every_recorded_passage_has_its_text_beside_the_records(home):
+    from theoeval.calibration.sources import JsonlTextStore
+
+    plan = make_plan(1)
+    rd, _ = run(plan, home)
+    store = JsonlTextStore(rd.path / live.TEXTS)  # hash-checks every line
+    passages = list(rd.iter(Passage))
+    assert passages and all(store.get(p.content_sha256) is not None for p in passages)
+    lines = (rd.path / live.TEXTS).read_text("utf-8").splitlines()
+    assert len(lines) == len(store.texts)  # each hash once
+
+    rd, _ = run(plan, home, run_id="again")  # a second run of the same plan writes its own
+    assert (rd.path / live.TEXTS).exists()
