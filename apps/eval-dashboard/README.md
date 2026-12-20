@@ -16,14 +16,17 @@ cd services/api
 .venv/bin/python -m theoeval dashboard   # 2. open the dashboard: http://localhost:3100
 ```
 
-The first command runs the prayer fixture's two arms (`a111`, production's shape, and
+The second command needs the npm registry once, for its first `npm ci`; after that nothing
+here touches the network. The first command runs the prayer fixture's two arms (`a111`, production's shape, and
 `a110`, without the listwise step) through the step 0 contracts into a new run directory,
 scores both with the `original-v1` and `position-v1` profiles, and exports the tables. The
-second starts the read API on 127.0.0.1:8765 and this app on 127.0.0.1:3100 (it runs
-`npm ci` the first time). Ctrl-C stops both.
+second starts the read API on 127.0.0.1:8765, builds this app and serves it on
+127.0.0.1:3100. Ctrl-C (or a TERM) stops both. A busy port is refused, never shared.
 
 `--host 0.0.0.0` makes the dashboard reachable from other machines (the read API stays on
-127.0.0.1); `--prod` serves a production build instead of dev mode.
+127.0.0.1). `--dev` runs `next dev` instead, for working on the app: localhost only, and it
+is not offline (Next checks registry.npmjs.org for a newer version whenever a browser
+connects, with no switch to stop it).
 
 ## What it shows
 
@@ -36,6 +39,10 @@ second starts the read API on 127.0.0.1:8765 and this app on 127.0.0.1:3100 (it 
   move, Escape closes) to see the stage that removed it, the recorded reason, and its path
   through every stage. A listwise omission says "not selected" with no invented reason.
 
+Every exclusion is listed with its reason: a failed attempt, an unjudged card, a missing
+set judgment, or a pool with nothing relevant (flagged for gap analysis). Arms are averaged
+only over the questions every arm scored.
+
 Every view starts with the run's indicators (fixture, replay, synthetic judgments, fake
 providers, mode). Every score heading opens its definition.
 
@@ -47,7 +54,7 @@ frozen profile; nothing is saved, and Reset (or a reload) returns to it.
 ## Development
 
 ```sh
-npm run typecheck && npm test
+npm run lint && npm run typecheck && npm test
 EVAL_API_URL=http://127.0.0.1:8765 npm run dev -- -H 127.0.0.1 -p 3100
 ```
 

@@ -9,7 +9,7 @@ The JSONL records stay the source of truth; the tables are derived and replaced 
 
 Column types come from each record's schema, so an empty table still has its columns:
 text and literals are VARCHAR, ints BIGINT, floats DOUBLE, bools BOOLEAN, datetimes
-TIMESTAMPTZ, dollars DECIMAL(18,6). Nested values (dicts, tuples, sub-records) are VARCHAR
+TIMESTAMPTZ, dollars DECIMAL(38,12) (a per-token price survives). Nested values (dicts, tuples, sub-records) are VARCHAR
 holding JSON. ``attempts`` holds each attempt's last record only (``latest_attempts``), the
 one every reader uses. ``scores`` holds every ``derived/scores-*.jsonl``.
 """
@@ -75,8 +75,19 @@ def _duck_type(annotation: Any) -> str:
     if annotation is datetime:
         return "TIMESTAMPTZ"
     if annotation is Decimal:
-        return "DECIMAL(18,6)"
+        return "DECIMAL(38,12)"
     return "JSON"
+
+
+def connect() -> duckdb.DuckDBPyConnection:
+    """An in-memory DuckDB that never fetches an extension: parquet and json are built in,
+    and anything else must fail rather than download."""
+    return duckdb.connect(config={"autoinstall_known_extensions": False, "autoload_known_extensions": False})
+
+
+def sql_path(path: Path) -> str:
+    """A path as a SQL string literal (COPY and read_parquet take no bound parameters)."""
+    return "'" + str(path).replace("'", "''") + "'"
 
 
 def columns(model: type[BaseModel]) -> dict[str, str]:
@@ -100,7 +111,7 @@ def _write_table(con: duckdb.DuckDBPyConnection, name: str, model: type[BaseMode
         spec = "{" + ", ".join(f"'{k}': '{t}'" for k, t in sql_cols.items()) + "}"
         con.execute(f"INSERT INTO {name} SELECT * FROM read_json(?, format='newline_delimited', columns={spec})",
                     [str(src)])
-    con.execute(f"COPY {name} TO '{out / (name + '.parquet')}' (FORMAT parquet)")
+    con.execute(f"COPY {name} TO {sql_path(out / (name + '.parquet'))} (FORMAT parquet)")
 
 
 def export_run(rd: RunDir) -> Path:
@@ -116,10 +127,11 @@ def export_run(rd: RunDir) -> Path:
         "scores": [s for p in sorted((rd.path / "derived").glob("scores-*.jsonl")) for s in read_jsonl(p, Score).records],
     }
     final = rd.path / "tables"
-    staging = Path(tempfile.mkdtemp(dir=rd.path, prefix=".tables."))
+    _sweep(rd.path)
+    staging = Path(tempfile.mkdtemp(dir=rd.path, prefix=".tables.new."))
     try:
         with tempfile.TemporaryDirectory() as scratch:
-            con = duckdb.connect()
+            con = connect()
             try:
                 for name, model in TABLES.items():
                     _write_table(con, name, model, tables[name], staging, Path(scratch))
@@ -133,14 +145,38 @@ def export_run(rd: RunDir) -> Path:
             "rows": {n: len(r) for n, r in tables.items()},
         }
         (staging / "export.json").write_text(json.dumps(meta, indent=2) + "\n", "utf-8")
-        old = None
-        if final.exists():
-            old = final.with_name(f".tables.old.{datetime.now(UTC).strftime('%Y%m%d%H%M%S%f')}")
-            final.rename(old)
-        staging.rename(final)
-        if old is not None:
-            shutil.rmtree(old)
     except BaseException:
         shutil.rmtree(staging, ignore_errors=True)
         raise
+    _swap(staging, final)
     return final
+
+
+def _swap(staging: Path, final: Path) -> None:
+    """Put ``staging`` in place of ``final``. Two renames: if the second fails the previous
+    export is renamed back, so ``tables/`` is never left missing. Readers may see a 404 for
+    the instant between the renames; the dashboard's next request finds the new tables."""
+    old = None
+    if final.exists():
+        old = final.with_name(f".tables.old.{datetime.now(UTC).strftime('%Y%m%d%H%M%S%f')}")
+        final.rename(old)
+    try:
+        staging.rename(final)
+    except BaseException:
+        if old is not None:
+            old.rename(final)
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+    if old is not None:
+        shutil.rmtree(old, ignore_errors=True)
+
+
+def _sweep(run: Path) -> None:
+    """Remove what an export killed mid-way left behind; restore tables/ if a swap died
+    between its renames."""
+    final = run / "tables"
+    olds = sorted(run.glob(".tables.old.*"))
+    if not final.exists() and olds:
+        olds.pop().rename(final)
+    for p in [*olds, *run.glob(".tables.new.*")]:
+        shutil.rmtree(p, ignore_errors=True)

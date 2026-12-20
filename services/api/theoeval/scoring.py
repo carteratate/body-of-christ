@@ -15,7 +15,8 @@ actual display order, ``w(i) = 1/log2(i+1)``:
 - H  holistic           25 x the set judge's holistic grade
 
 Q = sum of weight x component. An exact duplicate card (same passage shown twice) earns no
-additional gain or yield after its first occurrence. A grade that is missing is not zero:
+additional gain or yield after its first occurrence, and counts as grade 0 in P: a repeat is
+burden to the reader, not signal. A grade that is missing is not zero:
 ``score_open`` refuses an incomplete display rather than scoring it as complete.
 """
 

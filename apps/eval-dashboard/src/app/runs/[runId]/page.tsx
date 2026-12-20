@@ -92,9 +92,26 @@ export default async function RunOverview({ params }: { params: Promise<{ runId:
         </tbody>
       </table>
       <p className="small muted">
-        Pool {o.arms[0]?.scores[PROFILE]?.pool_version ?? "—"}. One question in this run: no uncertainty interval is
-        possible, and a frontier marker is not a significance claim.
+        Pool {o.arms[0]?.scores[PROFILE]?.pool_version ?? "—"}. Arms are averaged over the {o.arms[0]?.scores[PROFILE]?.eligible ?? 0}{" "}
+        question(s) every arm scored, each weighted equally.{" "}
+        {o.cases.length < 2
+          ? "With one question no uncertainty interval is possible."
+          : "No uncertainty intervals yet: differences here are not significance claims."}
       </p>
+      {o.exclusions.length > 0 && (
+        <details data-testid="exclusions">
+          <summary>
+            {o.exclusions.length} attempt(s) excluded from a score (profile {PROFILE})
+          </summary>
+          <ul className="small">
+            {o.exclusions.map((x) => (
+              <li key={x.attempt_id}>
+                {x.arm_id} · {x.case_id}: {x.reason}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       <ScoreExplorer
         runId={o.run.run_id}

@@ -144,17 +144,25 @@ cd services/api
   disabled stage makes no call. `fixture_build.build` uses the same `trace` with
   `SpecProviders`, so the committed fixture and a sample run cannot drift.
 - `theoeval/scoring_run.py` joins traces and judgments into `scoring.score_open`: a passage's
-  grade is the median (low) of its valid raw-context judgments; the pool is every passage any
-  arm of the case saw; an attempt that failed, is not quality-eligible or shows an unjudged
-  card is excluded and counted, never scored. It writes one `Score` per (arm, case) and one per
-  arm into `derived/scores-<profile>.jsonl`. `pool_version` is `unfrozen:<hash>` until 2C/2D
-  freeze pools.
+  grade is the median (low) of its valid raw-context judgments; the pool is every live passage
+  an eligible event of a completed, quality-eligible attempt of the case saw, across arms,
+  without attached context; an attempt that failed, is not quality-eligible or shows an
+  unjudged card is excluded with its reason, never scored, and one whose pool holds nothing
+  relevant is flagged for gap analysis. It writes one `Score` per (arm, case) and one per arm,
+  averaged over the cases every arm scored (`missing` counts the rest), into
+  `derived/scores-<profile>.jsonl`. `pool_version` is `unfrozen:<hash>` until 2C/2D freeze pools.
 - `theoeval/export.py` writes one Parquet file per record type, typed from the schema (nested
-  values as JSON text), plus `export.json`. `attempts` holds each attempt's last record.
+  values as JSON text, dollars as DECIMAL(38,12)), plus `export.json`. `attempts` holds each
+  attempt's last record. DuckDB runs with extension downloads off.
 - `theoeval/readapi.py` is the read-only API (GET only, 127.0.0.1, run ids checked against the
   runs root). `/explore` rescores under a profile from the query string with the same code and
   writes nothing. Passage text comes only from the committed fixtures' `texts.jsonl`.
-- The dashboard is `apps/eval-dashboard/` (its README covers what it shows).
+- The dashboard is `apps/eval-dashboard/` (its README covers what it shows). `dashboard` builds
+  and serves it, because `next dev` asks registry.npmjs.org for a newer Next whenever a
+  browser connects; `--dev` is for working on it, localhost only. CI's `eval-dashboard` job
+  lints, typechecks, tests and builds it.
+- A lost passage is shown at the first cut after which it was never kept or added again, so a
+  passage one retrieval path dropped and another kept is lost where it finally went.
 
 ## Open for later steps
 

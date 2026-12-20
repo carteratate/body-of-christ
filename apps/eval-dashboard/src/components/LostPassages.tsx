@@ -9,15 +9,16 @@ import type { CaseArm, PassageTrace } from "@/lib/types";
 // reason it recorded, and the passage's whole path through the stages.
 export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
   const [open, setOpen] = useState<string | null>(null);
-  const [trace, setTrace] = useState<PassageTrace | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  // Answers are kept with the passage they answer, so the drawer never shows another's trace.
+  const [answer, setAnswer] = useState<{ id: string; trace?: PassageTrace; error?: string } | null>(null);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const current = answer?.id === open ? answer : null;
+  const trace = current?.trace ?? null;
+  const error = current?.error ?? null;
 
   useEffect(() => {
     if (!open) return;
     const ctrl = new AbortController();
-    setTrace(null);
-    setError(null);
     fetch(
       `/api/runs/${encodeURIComponent(runId)}/attempts/${encodeURIComponent(arm.attempt_id)}/passages/${encodeURIComponent(open)}`,
       { signal: ctrl.signal },
@@ -25,10 +26,10 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
       .then(async (r) => {
         const body = await r.json();
         if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : r.statusText);
-        setTrace(body as PassageTrace);
+        setAnswer({ id: open, trace: body as PassageTrace });
       })
       .catch((e) => {
-        if (!ctrl.signal.aborted) setError(e instanceof Error ? e.message : String(e));
+        if (!ctrl.signal.aborted) setAnswer({ id: open, error: e instanceof Error ? e.message : String(e) });
       });
     return () => ctrl.abort();
   }, [open, runId, arm.attempt_id]);

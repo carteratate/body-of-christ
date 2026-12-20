@@ -7,24 +7,28 @@ disagree. Nothing here calls a model.
 
 - A passage's grade is the median (low) of its valid judgments on the raw candidate, over
   repetitions. Displayed-context judgments are not mixed in.
-- A case's pool is every passage any attempt of the case saw at any stage, across arms:
-  the nDCG ceiling for every arm compared in the run. An unjudged pool member is counted
-  as missing, never as grade 0.
+- A case's pool (:func:`case_pools`) is every passage an eligible stage event of a completed,
+  quality-eligible attempt of the case saw, across arms, minus attached context and any
+  passage that is not live: the "same eligible judged pool" that sets the nDCG ceiling for
+  every arm compared. An unjudged pool member is counted as missing, never as grade 0.
 - An attempt is scored only when it completed, is quality-eligible and every displayed card
-  has a grade. Anything else is excluded and counted, never scored as complete.
-- Repetitions of one case under one arm are averaged, then cases are weighted equally.
+  has a grade. Anything else is excluded with its reason, never scored as complete. An
+  attempt whose pool holds nothing relevant has R undefined and is flagged for gap analysis.
+- Repetitions of one case under one arm are averaged. An arm's aggregate weights equally the
+  cases every arm in the run scored (paired), so arms are never ranked over different
+  question sets; a case missing for any arm counts as ``missing`` on every arm.
 """
 
 from __future__ import annotations
 
 import hashlib
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from statistics import mean, median_low
 
 from theoeval.artifacts import latest_attempts
-from theoeval.records import Attempt, Judgment, Manifest, Score, StageEvent
+from theoeval.records import Attempt, Judgment, Manifest, Passage, Score, StageEvent
 from theoeval.scoring import Components, IncompleteJudgments, Profile, score_open
 
 COMPONENTS = ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")
@@ -83,8 +87,30 @@ def pool_version(case_id: str, grades: dict[tuple[str, str], tuple[int, list[str
     return "unfrozen:" + hashlib.sha256("\n".join(ids).encode()).hexdigest()[:12]
 
 
+def scorable(a: Attempt) -> bool:
+    return a.completion == "completed" and a.quality_eligible
+
+
+def case_pools(
+    attempts: Iterable[Attempt], events: Iterable[StageEvent], passages: Mapping[str, Passage] | None = None
+) -> dict[str, list[str]]:
+    """case_id -> the passage ids that set the nDCG ceiling for every arm of the case."""
+    latest = {a.attempt_id: a for a in latest_attempts(attempts)}
+    pools: dict[str, set[str]] = defaultdict(set)
+    for e in events:
+        a = latest.get(e.attempt_id)
+        if a is None or not scorable(a) or not e.eligible or e.decision == "attached":
+            continue
+        p = passages.get(e.passage_id) if passages is not None else None
+        if p is not None and p.lifecycle != "live":
+            continue
+        pools[a.case_id].add(e.passage_id)
+    return {c: sorted(ids) for c, ids in pools.items()}
+
+
 def score_attempts(
-    attempts: Iterable[Attempt], events: Sequence[StageEvent], judgments: Sequence[Judgment], profile: Profile
+    attempts: Iterable[Attempt], events: Sequence[StageEvent], judgments: Sequence[Judgment], profile: Profile,
+    passages: Mapping[str, Passage] | None = None,
 ) -> list[AttemptScore]:
     latest = latest_attempts(attempts)
     grades = passage_grades(judgments)
@@ -92,17 +118,15 @@ def score_attempts(
     by_attempt: dict[str, list[StageEvent]] = defaultdict(list)
     for e in events:
         by_attempt[e.attempt_id].append(e)
-    pool_ids: dict[str, set[str]] = defaultdict(set)
-    for a in latest:
-        pool_ids[a.case_id].update(e.passage_id for e in by_attempt[a.attempt_id] if e.decision != "attached")
+    pools = case_pools(latest, events, passages)
 
     out: list[AttemptScore] = []
     for a in latest:
-        pool = sorted(pool_ids[a.case_id])
+        pool = pools.get(a.case_id, [])
         judged = [grades[(a.case_id, p)] for p in pool if (a.case_id, p) in grades]
         pool_grades = [g for g, _ in judged]
         base = dict(attempt=a, pool_size=len(pool), unjudged_in_pool=len(pool) - len(judged))
-        if a.completion != "completed" or not a.quality_eligible:
+        if not scorable(a):
             out.append(AttemptScore(components=None, excluded=f"attempt {a.completion}"
                                     + ("" if a.quality_eligible else ", not quality-eligible"), contributing=(), **base))
             continue
@@ -122,7 +146,11 @@ def score_attempts(
             contributing += grades[(a.case_id, p)][1]
         if s:
             contributing += s[2]
-        excluded = None if s else "no set judgment: C, H and Q undefined"
+        excluded = None
+        if comps.R is None:
+            excluded = "no relevant evidence in the judged pool: R undefined (flagged for gap analysis)"
+        elif not s:
+            excluded = "no set judgment: C, H and Q undefined"
         out.append(AttemptScore(components=comps, excluded=excluded, contributing=tuple(contributing), **base))
     return out
 
@@ -140,20 +168,18 @@ def _components(scored: list[AttemptScore], profile: Profile) -> dict[str, float
 
 def score_run(
     manifest: Manifest, attempts: Iterable[Attempt], events: Sequence[StageEvent],
-    judgments: Sequence[Judgment], profile: Profile,
+    judgments: Sequence[Judgment], profile: Profile, passages: Mapping[str, Passage] | None = None,
 ) -> list[Score]:
-    """One Score per (arm, case), repetitions averaged, then one per arm over cases."""
+    """One Score per (arm, case), repetitions averaged, then one per arm over the cases every
+    arm scored. ``missing`` on an arm's aggregate counts the cases left out of the pairing."""
     grades = passage_grades(judgments)
-    scored = score_attempts(attempts, events, judgments, profile)
+    scored = score_attempts(attempts, events, judgments, profile, passages)
     out: list[Score] = []
+    per_case: dict[str, dict[str, tuple[float, dict[str, float | None], tuple[str, ...]]]] = defaultdict(dict)
+    cases = list(dict.fromkeys(s.attempt.case_id for s in scored))
     for arm in manifest.arms:
         mine = [s for s in scored if s.attempt.arm_id == arm.arm_id]
-        cases = list(dict.fromkeys(s.attempt.case_id for s in mine))
-        case_q: list[float] = []
-        case_comps: list[dict[str, float | None]] = []
-        missing_cases = 0
-        contributing: list[str] = []
-        for case_id in cases:
+        for case_id in dict.fromkeys(s.attempt.case_id for s in mine):
             reps = [s for s in mine if s.attempt.case_id == case_id]
             ok = [s for s in reps if s.components is not None and s.q(profile) is not None]
             comps = _components(ok, profile) if ok else {}
@@ -164,19 +190,19 @@ def score_run(
                 arm_id=arm.arm_id, case_id=case_id, pool_version=pool_version(case_id, grades), profile=profile.name,
                 eligible=len(ok), missing=len(reps) - len(ok), components=comps, value=value, contributing=contrib,
             ))
-            if value is None:
-                missing_cases += 1
-            else:
-                case_q.append(value)
-                case_comps.append(comps)
-                contributing += contrib
-        agg = {k: (mean(c[k] for c in case_comps) if case_comps and all(c.get(k) is not None for c in case_comps) else None)
+            if value is not None:
+                per_case[arm.arm_id][case_id] = (value, comps, contrib)
+    paired = [c for c in cases if all(c in per_case[a.arm_id] for a in manifest.arms)]
+    pools = sorted({pool_version(c, grades) for c in paired})
+    for arm in manifest.arms:
+        rows = [per_case[arm.arm_id][c] for c in paired]
+        agg = {k: (mean(r[1][k] for r in rows) if rows and all(r[1].get(k) is not None for r in rows) else None)
                for k in (*COMPONENTS, "base")}
-        pools = sorted({pool_version(c, grades) for c in cases})
         out.append(Score(
             score_id=f"{manifest.run_id}:{profile.name}:{arm.arm_id}:all", run_id=manifest.run_id, arm_id=arm.arm_id,
-            pool_version=pools[0] if len(pools) == 1 else "multiple:" + ",".join(pools), profile=profile.name,
-            eligible=len(case_q), missing=missing_cases, components=agg if case_q else {},
-            value=mean(case_q) if case_q else None, contributing=tuple(dict.fromkeys(contributing)),
+            pool_version=pools[0] if len(pools) == 1 else ("multiple:" + ",".join(pools) if pools else "none"),
+            profile=profile.name, eligible=len(paired), missing=len(cases) - len(paired),
+            components=agg if rows else {}, value=mean(r[0] for r in rows) if rows else None,
+            contributing=tuple(dict.fromkeys(c for r in rows for c in r[2])),
         ))
     return out

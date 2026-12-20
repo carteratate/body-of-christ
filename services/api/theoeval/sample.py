@@ -161,6 +161,6 @@ def run_sample(fixture: str = "prayer", home: Path | None = None, run_id: str | 
 
     for profile in PROFILES.values():
         rd.write_derived(f"scores-{profile.name}", score_run(manifest, attempts, records["stage_events.jsonl"],
-                                                              judgments, profile))
+                                                              judgments, profile, fx.passages))
     export_run(rd)
     return rd

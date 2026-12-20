@@ -56,6 +56,7 @@ export type Overview = {
   indicators: Indicators;
   profiles: string[];
   arms: ArmOverview[];
+  exclusions: { attempt_id: string; arm_id: string; case_id: string; reason: string }[];
   cases: {
     case_id: string;
     question: string | null;
@@ -122,6 +123,7 @@ export type CaseArm = {
   repetition: number;
   completion: string;
   source: string;
+  excluded: string | null;
   displayed: (Card & { rank: number })[];
   lost: (Card & { cut: Cut })[];
   stages: StageRow[];
@@ -172,6 +174,7 @@ export type Explore = {
   exploratory: true;
   profile: { weights: Record<string, number>; signal: string; yield_scale: number; weight_sum: number };
   arms: { arm_id: string; value: number | null; components: Components; eligible: number; missing: number }[];
+  cases: { arm_id: string; case_id: string; value: number | null; components: Components; eligible: number; missing: number }[];
   attempts: { attempt_id: string; arm_id: string; case_id: string; q: number | null; components: Components | null; excluded: string | null }[];
 };
 

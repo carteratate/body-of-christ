@@ -41,7 +41,9 @@ export default async function Inspector({ params }: { params: Promise<{ runId: s
       <ScoreExplorer
         runId={v.run.run_id}
         caseId={v.case.case_id}
-        frozen={v.arms.map((a) => ({
+        frozen={v.arms
+          .filter((a, i) => v.arms.findIndex((b) => b.arm_id === a.arm_id) === i)
+          .map((a) => ({
           arm_id: a.arm_id,
           label: a.label,
           original: a.scores["original-v1"]?.value ?? null,
@@ -60,6 +62,11 @@ export default async function Inspector({ params }: { params: Promise<{ runId: s
               <div className="small muted">
                 {a.label} · {a.completion} · source {a.source} · rep {a.repetition}
               </div>
+              {a.excluded && (
+                <p className="small explore-label" data-testid={`excluded-${a.arm_id}`}>
+                  Not scored: {a.excluded}
+                </p>
+              )}
               <table style={{ margin: "0.5rem 0" }}>
                 <thead>
                   <tr>

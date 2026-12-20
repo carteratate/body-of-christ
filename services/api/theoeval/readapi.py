@@ -24,16 +24,15 @@ from pathlib import Path
 from statistics import median
 from typing import Any
 
-import duckdb
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
 from theoeval.artifacts import default_home
-from theoeval.export import TABLES, columns
+from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
-from theoeval.records import Attempt, Judgment, Manifest, StageEvent
+from theoeval.records import Attempt, Judgment, Manifest, Passage, StageEvent
 from theoeval.scoring import ORIGINAL, PROFILES, Profile
-from theoeval.scoring_run import displayed, passage_grades, score_attempts, score_run, set_grades
+from theoeval.scoring_run import case_pools, displayed, passage_grades, score_attempts, score_run, set_grades
 
 _RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
 CUTS = ("dropped", "merged", "not_selected")
@@ -102,10 +101,14 @@ class RunReader:
     def __init__(self, path: Path):
         self.path = path
         tables = path / "tables"
-        self.con = duckdb.connect()
-        for name in TABLES:
-            self.con.execute(f"CREATE VIEW {name} AS SELECT * FROM read_parquet('{tables / (name + '.parquet')}')")
-        self.export = json.loads((tables / "export.json").read_text("utf-8"))
+        self.con = connect()
+        try:
+            self.export = json.loads((tables / "export.json").read_text("utf-8"))
+            for name in TABLES:
+                self.con.execute(f"CREATE VIEW {name} AS SELECT * FROM read_parquet({sql_path(tables / (name + '.parquet'))})")
+        except BaseException:
+            self.con.close()
+            raise
 
     def close(self) -> None:
         self.con.close()
@@ -144,6 +147,21 @@ class RunReader:
         return self.records("judgments", Judgment)
 
     @cached_property
+    def passage_records(self) -> dict[str, Passage]:
+        return {p.passage_id: p for p in self.records("passages", Passage)}
+
+    @cached_property
+    def pools(self) -> dict[str, list[str]]:
+        return case_pools(self.attempts, self.events, self.passage_records)
+
+    def exclusions(self, profile: Profile = ORIGINAL) -> list[dict[str, Any]]:
+        """Every attempt left out of a score, with its reason (the plan: disclose every exclusion)."""
+        return [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
+                 "reason": s.excluded}
+                for s in score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records)
+                if s.excluded]
+
+    @cached_property
     def grades(self) -> dict[tuple[str, str], tuple[int, list[str]]]:
         return passage_grades(self.judgments)
 
@@ -152,9 +170,9 @@ class RunReader:
     def indicators(self) -> dict[str, Any]:
         """What in this run is not real, said on every view."""
         r = self.rows("""
-            SELECT (SELECT list(DISTINCT source) FROM attempts) AS sources,
-                   (SELECT list(DISTINCT backend) FROM judgments) AS backends,
-                   (SELECT list(DISTINCT billing) FROM provider_spans) AS billing
+            SELECT (SELECT list(DISTINCT source) FILTER (WHERE source IS NOT NULL) FROM attempts) AS sources,
+                   (SELECT list(DISTINCT backend) FILTER (WHERE backend IS NOT NULL) FROM judgments) AS backends,
+                   (SELECT list(DISTINCT billing) FILTER (WHERE billing IS NOT NULL) FROM provider_spans) AS billing
         """)[0]
         sources, backends, billing = (sorted(r[k] or []) for k in ("sources", "backends", "billing"))
         notes = []
@@ -194,7 +212,7 @@ class RunReader:
         """)}
         spend = {r["arm_id"]: r for r in self.rows("""
             SELECT a.arm_id, sum(coalesce(s.cost_usd, 0)) AS spend_usd, count(s.span_id) AS calls,
-                   list(DISTINCT s.billing) AS billing
+                   list(DISTINCT s.billing) FILTER (WHERE s.billing IS NOT NULL) AS billing
             FROM attempts a LEFT JOIN provider_spans s ON s.attempt_id = a.attempt_id GROUP BY a.arm_id
         """)}
         arms = []
@@ -229,7 +247,7 @@ class RunReader:
         questions = self._questions()
         return {
             "run": self.run_summary(), "indicators": self.indicators(), "profiles": sorted({s["profile"] for s in scores}),
-            "arms": arms,
+            "arms": arms, "exclusions": self.exclusions(),
             "cases": [{**c, "question": questions.get(c["case_id"]), "scores": case_scores.get(c["case_id"], {})}
                       for c in cases],
         }
@@ -277,6 +295,7 @@ class RunReader:
         ids = list({e.passage_id for e in self.events if e.attempt_id in {a.attempt_id for a in attempts}})
         passages = self.passages(ids)
         sets = set_grades(self.judgments)
+        excluded = {x["attempt_id"]: x["reason"] for x in self.exclusions()}
         frozen = {(s["arm_id"], s["profile"]): s for s in self.rows(
             "SELECT * FROM scores WHERE case_id = ?", [case_id])}
         arms_by_id = {a.arm_id: a for a in self.manifest.arms}
@@ -287,6 +306,7 @@ class RunReader:
             out_arms.append({
                 "arm_id": a.arm_id, "label": arms_by_id[a.arm_id].label, "code": arms_by_id[a.arm_id].code,
                 "attempt_id": a.attempt_id, "repetition": a.repetition, "completion": a.completion, "source": a.source,
+                "excluded": excluded.get(a.attempt_id),
                 "displayed": [{"rank": i, **self._card(passages[p], case_id)} for i, p in enumerate(shown, start=1)],
                 "lost": self.losses(a.attempt_id, case_id, passages),
                 "stages": self.stage_flow(a.attempt_id, case_id),
@@ -297,20 +317,27 @@ class RunReader:
             })
         pool = sorted(({"passage_id": pid, "grade": (self.grades.get((case_id, pid)) or (None,))[0],
                         "reference": passages[pid]["reference"], "document_title": passages[pid]["document_title"]}
-                       for pid in ids), key=lambda r: (-(r["grade"] if r["grade"] is not None else -1), r["passage_id"]))
+                       for pid in self.pools.get(case_id, [])), key=lambda r: (-(r["grade"] if r["grade"] is not None else -1), r["passage_id"]))
         return {"run": self.run_summary(), "indicators": self.indicators(), "case": self._case(case_id),
                 "pool": pool, "arms": out_arms}
 
     def losses(self, attempt_id: str, case_id: str, passages: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-        """Each passage the attempt saw but did not display, with the first stage that cut it."""
+        """Each passage the attempt saw but did not display, with the stage that lost it: the first
+        cut after which the passage was never kept or added again. A passage one retrieval path
+        dropped but another kept, and a later stage cut, is lost at that later stage."""
         rows = self.rows(f"""
             WITH shown AS (
                 SELECT passage_id FROM stage_events
                 WHERE attempt_id = $1 AND stage = 'display' AND decision IN ('kept', 'added')
+            ), alive AS (
+                SELECT passage_id, max(stage_seq) AS last_kept FROM stage_events
+                WHERE attempt_id = $1 AND decision IN ('kept', 'added') GROUP BY passage_id
             ), cut AS (
-                SELECT *, row_number() OVER (PARTITION BY passage_id ORDER BY stage_seq, input_rank NULLS LAST) AS n
-                FROM stage_events
-                WHERE attempt_id = $1 AND decision IN {CUTS} AND passage_id NOT IN (SELECT passage_id FROM shown)
+                SELECT e.*, row_number() OVER (PARTITION BY e.passage_id ORDER BY e.stage_seq, e.input_rank NULLS LAST) AS n
+                FROM stage_events e LEFT JOIN alive USING (passage_id)
+                WHERE e.attempt_id = $1 AND e.decision IN {CUTS}
+                  AND e.passage_id NOT IN (SELECT passage_id FROM shown)
+                  AND e.stage_seq >= coalesce(alive.last_kept, -1)
             )
             SELECT passage_id, stage, stage_seq, stage_id, decision, reason, input_rank, cutoff, collection,
                    raw_score, merged_into, path_label
@@ -372,15 +399,16 @@ class RunReader:
     # -- exploratory rescoring -------------------------------------------------------
 
     def explore(self, profile: Profile) -> dict[str, Any]:
-        per_attempt = score_attempts(self.attempts, self.events, self.judgments, profile)
-        arms = {s.arm_id: s for s in score_run(self.manifest, self.attempts, self.events, self.judgments, profile)
-                if s.case_id is None}
+        per_attempt = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records)
+        scores = score_run(self.manifest, self.attempts, self.events, self.judgments, profile, self.passage_records)
         return {
             "exploratory": True,
             "profile": {"weights": profile.weights, "signal": profile.signal, "yield_scale": profile.yield_scale,
                         "weight_sum": round(sum(profile.weights.values()), 6)},
-            "arms": [{"arm_id": arm_id, "value": s.value, "components": s.components, "eligible": s.eligible,
-                      "missing": s.missing} for arm_id, s in arms.items()],
+            "arms": [{"arm_id": s.arm_id, "value": s.value, "components": s.components, "eligible": s.eligible,
+                      "missing": s.missing} for s in scores if s.case_id is None],
+            "cases": [{"arm_id": s.arm_id, "case_id": s.case_id, "value": s.value, "components": s.components,
+                       "eligible": s.eligible, "missing": s.missing} for s in scores if s.case_id is not None],
             "attempts": [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
                           "q": s.q(profile), "components": None if s.components is None else asdict(s.components),
                           "excluded": s.excluded} for s in per_attempt],
@@ -415,9 +443,15 @@ class RunStore:
         for d in self.root.iterdir():
             if not (d / "tables" / "export.json").exists() or not _RUN_ID.match(d.name):
                 continue
-            r = RunReader(d)
+            try:
+                r = RunReader(d)
+            except Exception as e:  # one damaged run must not hide the others
+                out.append({"run_id": d.name, "created_at": "", "error": f"{type(e).__name__}: {e}"})
+                continue
             try:
                 out.append({**r.run_summary(), "indicators": r.indicators(), "arms": [a.arm_id for a in r.manifest.arms]})
+            except Exception as e:
+                out.append({"run_id": d.name, "created_at": "", "error": f"{type(e).__name__}: {e}"})
             finally:
                 r.close()
         return sorted(out, key=lambda r: r["created_at"], reverse=True)

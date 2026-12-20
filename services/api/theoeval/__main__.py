@@ -3,6 +3,7 @@
     cd services/api
     .venv/bin/python -m theoeval sample          # run the prayer fixture's two arms, score, export
     .venv/bin/python -m theoeval dashboard       # read API + the dashboard at http://127.0.0.1:3100
+                                                 # (builds the app, then serves it; offline after npm ci)
 
     .venv/bin/python -m theoeval export RUN_ID   # re-export one run's Parquet tables
     .venv/bin/python -m theoeval serve           # only the read API, http://127.0.0.1:8765
@@ -83,10 +84,10 @@ def _port_free(host: str, port: int) -> bool:
     return True
 
 
-def _stop(procs: list[subprocess.Popen]) -> None:
+def _stop(procs: list[subprocess.Popen], waits: tuple[float, float, float] = (8, 5, 2)) -> None:
     """Stop each child's whole process group (npm -> sh -> node -> next-server), politely
     first. Each child runs in its own session, so a signal reaches every process under it."""
-    for sig, wait in ((signal.SIGINT, 8), (signal.SIGTERM, 5), (signal.SIGKILL, 2)):
+    for sig, wait in zip((signal.SIGINT, signal.SIGTERM, signal.SIGKILL), waits):
         live = [p for p in procs if p.poll() is None]
         for p in live:
             try:
@@ -120,8 +121,17 @@ def cmd_dashboard(args) -> int:
         subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=DASHBOARD, check=True)
     api = f"http://{LOCAL}:{args.api_port}"
     env = {**os.environ, "EVAL_API_URL": api, "NEXT_TELEMETRY_DISABLED": "1"}
-    if args.prod:
-        subprocess.run([npm, "run", "build"], cwd=DASHBOARD, check=True, env=env)
+    if args.dev and args.host != LOCAL:
+        print("--dev serves only this machine (Next refuses dev assets to other origins); "
+              "drop --dev to serve the built app on another address", file=sys.stderr)
+        return 1
+    if not args.dev:
+        # The built app makes no outbound call. `next dev` does: it asks registry.npmjs.org
+        # whether Next is current as soon as a browser connects, and nothing turns that off.
+        print("building the dashboard...", flush=True)
+        if subprocess.run([npm, "run", "build"], cwd=DASHBOARD, env=env).returncode != 0:
+            print("the dashboard did not build", file=sys.stderr)
+            return 1
 
     # Ctrl-C or a TERM from a supervisor stops both servers. Installing the handlers also
     # undoes an inherited "ignore SIGINT" (a shell's background job).
@@ -138,7 +148,7 @@ def cmd_dashboard(args) -> int:
         if not _wait(f"{api}/api/runs", 20) or procs[0].poll() is not None:
             print("the read API did not start", file=sys.stderr)
             return 1
-        script = "start" if args.prod else "dev"
+        script = "dev" if args.dev else "start"
         procs.append(subprocess.Popen([npm, "run", script, "--", "-H", args.host, "-p", str(args.port)],
                                       cwd=DASHBOARD, env=env, start_new_session=True))
         shown = "localhost" if args.host == LOCAL else args.host
@@ -177,7 +187,9 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--host", default=LOCAL, help="dashboard bind address (default 127.0.0.1: this machine only)")
     d.add_argument("--port", type=int, default=3100)
     d.add_argument("--api-port", type=int, default=8765)
-    d.add_argument("--prod", action="store_true", help="build and serve the production bundle instead of dev mode")
+    d.add_argument("--dev", action="store_true",
+                   help="next dev instead of the built app, for working on the dashboard (localhost only; "
+                        "it checks registry.npmjs.org for a newer Next)")
     d.set_defaults(fn=cmd_dashboard)
 
     args = ap.parse_args(argv)

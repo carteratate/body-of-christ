@@ -18,43 +18,37 @@ type Frozen = { arm_id: string; label: string; original: number | null; position
 // no model is called. Reset returns to the frozen profile.
 export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen: Frozen[]; caseId?: string }) {
   const [params, setParams] = useState<ExploreParams>(DEFAULT_EXPLORE);
-  const [result, setResult] = useState<Explore | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [yieldText, setYieldText] = useState(String(DEFAULT_EXPLORE.yieldScale));
+  // Answers are kept with the query they answer, so a stale one is never shown.
+  const [answer, setAnswer] = useState<{ query: string; data?: Explore; error?: string } | null>(null);
   const exploring = !isDefault(params);
+  const query = exploreQuery(params);
+  const current = exploring && answer?.query === query ? answer : null;
+  const result = current?.data ?? null;
+  const error = current?.error ?? null;
 
   useEffect(() => {
-    if (!exploring) {
-      setResult(null);
-      setError(null);
-      return;
-    }
+    if (!exploring) return;
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/runs/${encodeURIComponent(runId)}/explore?${exploreQuery(params)}`, {
-          signal: ctrl.signal,
-        });
+        const res = await fetch(`/api/runs/${encodeURIComponent(runId)}/explore?${query}`, { signal: ctrl.signal });
         const body = await res.json();
         if (!res.ok) throw new Error(typeof body.detail === "string" ? body.detail : res.statusText);
-        setResult(body as Explore);
-        setError(null);
+        setAnswer({ query, data: body as Explore });
       } catch (e) {
-        if (!ctrl.signal.aborted) setError(e instanceof Error ? e.message : String(e));
+        if (!ctrl.signal.aborted) setAnswer({ query, error: e instanceof Error ? e.message : String(e) });
       }
     }, 150);
     return () => {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [params, runId, exploring]);
+  }, [query, runId, exploring]);
 
   const value = (armId: string): number | null => {
     if (!result) return null;
-    if (caseId) {
-      const qs = result.attempts.filter((a) => a.arm_id === armId && a.case_id === caseId).map((a) => a.q);
-      if (!qs.length || qs.some((q) => q === null)) return null;
-      return (qs as number[]).reduce((s, q) => s + q, 0) / qs.length;
-    }
+    if (caseId) return result.cases.find((c) => c.arm_id === armId && c.case_id === caseId)?.value ?? null;
     return result.arms.find((a) => a.arm_id === armId)?.value ?? null;
   };
   const ranked = [...frozen].sort((a, b) => (value(b.arm_id) ?? -1) - (value(a.arm_id) ?? -1));
@@ -71,7 +65,15 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
         ) : (
           <span className="muted small">Frozen profile original-v1. Change a weight to explore.</span>
         )}
-        <button type="button" onClick={() => setParams(DEFAULT_EXPLORE)} disabled={!exploring} data-testid="reset">
+        <button
+          type="button"
+          onClick={() => {
+            setParams(DEFAULT_EXPLORE);
+            setYieldText(String(DEFAULT_EXPLORE.yieldScale));
+          }}
+          disabled={!exploring}
+          data-testid="reset"
+        >
           Reset
         </button>
       </div>
@@ -113,9 +115,16 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
             type="number"
             min={0.5}
             step={0.5}
-            value={params.yieldScale}
+            value={yieldText}
             aria-label="Yield scale"
-            onChange={(e) => setParams((p) => ({ ...p, yieldScale: Math.max(0.5, Number(e.target.value) || 4) }))}
+            data-testid="yield-scale"
+            onChange={(e) => {
+              // Keep what is typed ("0." on the way to "0.5"); apply it once it is a positive number.
+              setYieldText(e.target.value);
+              const v = Number(e.target.value);
+              if (e.target.value !== "" && Number.isFinite(v) && v > 0) setParams((p) => ({ ...p, yieldScale: v }));
+            }}
+            onBlur={() => setYieldText(String(params.yieldScale))}
           />
         </label>
       </div>

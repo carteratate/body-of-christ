@@ -289,3 +289,197 @@ def test_the_store_lists_only_exported_runs(home, run):
     (home / "runs" / "half-written").mkdir(parents=True, exist_ok=True)
     ids = [r["run_id"] for r in RunStore(home).runs()]
     assert "slice-test" in ids and "half-written" not in ids
+
+
+# --- Review round 1: edge cases a multi-case, failing run hits ---------------------------
+
+
+def _clone_case(fx, case_id: str, run_id: str, *, set_for: tuple[str, ...] = ("a111", "a110"), grade=None):
+    """The prayer case's records again under another case id, as one more question."""
+    from theoeval.hashing import passage_subject_hash, set_hash
+
+    attempts, events, judgments = [], [], []
+    for a in latest_attempts(fx.attempts):
+        att = f"{run_id}:{case_id}:{a.arm_id}"
+        shown = [p.passage_id for p in fx.displayed(a.attempt_id)]
+        h = set_hash(case_id, [passage_subject_hash(fx.passages[p]) for p in shown])
+        attempts.append(a.model_copy(update={"attempt_id": att, "case_id": case_id, "run_id": run_id,
+                                             "displayed_set_hash": h}))
+        events += [e.model_copy(update={"attempt_id": att}) for e in fx.events(a.attempt_id)]
+        if a.arm_id in set_for:
+            judgments.append(Judgment(judgment_id=f"{case_id}:set:{a.arm_id}", request_hash="x", case_id=case_id,
+                                      task="set", subject_hash=h, rubric_version="t", backend="synthetic",
+                                      complementarity=2, holistic=2))
+    for j in fx.judgments:
+        if j.task == "passage":
+            judgments.append(j.model_copy(update={"case_id": case_id, "judgment_id": f"{case_id}:{j.judgment_id}",
+                                                  **({"grade": grade} if grade is not None else {})}))
+    return attempts, events, judgments
+
+
+def _base(fx, run_id: str):
+    attempts = [a.model_copy(update={"run_id": run_id}) for a in latest_attempts(fx.attempts)]
+    return attempts, list(fx.stage_events), list(fx.judgments)
+
+
+def test_arms_are_averaged_only_over_the_questions_every_arm_scored(fx):
+    from theoeval.scoring_run import score_run
+
+    a0, e0, j0 = _base(fx, fx.manifest.run_id)
+    a1, e1, j1 = _clone_case(fx, "second", fx.manifest.run_id, set_for=("a110",))  # a111 has no set judgment
+    scores = score_run(fx.manifest, a0 + a1, e0 + e1, j0 + j1, ORIGINAL, fx.passages)
+    by = {(s.arm_id, s.case_id): s for s in scores}
+    assert by[("a111", "second")].value is None and by[("a110", "second")].value is not None
+    for arm in ("a111", "a110"):
+        overall = by[(arm, None)]
+        assert overall.eligible == 1 and overall.missing == 1
+        assert overall.value == pytest.approx(by[(arm, "fixture-prayer")].value)
+
+
+def test_a_pool_with_nothing_relevant_is_flagged_for_gap_analysis(fx):
+    a1, e1, j1 = _clone_case(fx, "gap", fx.manifest.run_id, grade=0)
+    out = score_attempts(a1, e1, j1, ORIGINAL, fx.passages)
+    assert all(s.components is not None and s.components.R is None for s in out)
+    assert all("gap analysis" in (s.excluded or "") for s in out)
+
+
+def test_the_pool_leaves_out_ineligible_events_retired_passages_and_failed_attempts(fx):
+    from theoeval.scoring_run import case_pools
+
+    attempts, events, _ = _base(fx, fx.manifest.run_id)
+    full = case_pools(attempts, events, fx.passages)["fixture-prayer"]
+    lost = fx.losses(fx.attempt_for("a110").attempt_id)[0].passage.passage_id
+    retired = {**fx.passages, lost: fx.passages[lost].model_copy(update={"lifecycle": "retired"})}
+    assert lost not in case_pools(attempts, events, retired)["fixture-prayer"]
+    ineligible = [e.model_copy(update={"eligible": False}) if e.passage_id == lost else e for e in events]
+    assert lost not in case_pools(attempts, ineligible, fx.passages)["fixture-prayer"]
+    failed = [a.model_copy(update={"completion": "failed"}) for a in attempts]
+    assert case_pools(failed, events, fx.passages) == {}
+    assert len(full) == 12
+
+
+def _write_run(home: Path, fx, run_id: str, attempts, events, judgments, spans=()) -> RunDir:
+    m = Manifest.model_validate({**fx.manifest.model_dump(), "run_id": run_id})
+    rd = RunDir.create(m, home)
+    for p in fx.passages.values():
+        rd.append(p)
+    for r in (*attempts, *events, *judgments, *spans):
+        rd.append(r)
+    from theoeval.scoring_run import score_run
+
+    rd.write_derived("scores-original-v1", score_run(m, attempts, events, judgments, ORIGINAL, fx.passages))
+    export_run(rd)
+    return rd
+
+
+def test_a_failed_attempt_with_no_provider_call_is_shown_and_disclosed_not_a_500(home, fx):
+    attempts, events, judgments = _base(fx, "slice-failed")
+    attempts = [a.model_copy(update={"attempt_id": a.attempt_id.replace(fx.manifest.run_id, "slice-failed")})
+                for a in attempts]
+    events = [e.model_copy(update={"attempt_id": e.attempt_id.replace(fx.manifest.run_id, "slice-failed")})
+              for e in events]
+    failed = attempts[1].model_copy(update={"attempt_id": "slice-failed:a110:1", "repetition": 1,
+                                            "completion": "failed", "reason": "timeout", "displayed_set_hash": None})
+    _write_run(home, fx, "slice-failed", [*attempts, failed], events, judgments)
+    c = TestClient(make_app(home))
+    o = c.get("/api/runs/slice-failed/overview")
+    assert o.status_code == 200
+    a110 = next(a for a in o.json()["arms"] if a["arm_id"] == "a110")
+    assert a110["reliability"]["failed"] == 1 and a110["billing"] == []
+    assert {"attempt_id": "slice-failed:a110:1", "arm_id": "a110", "case_id": "fixture-prayer",
+            "reason": "attempt failed"} in o.json()["exclusions"]
+    case = c.get("/api/runs/slice-failed/cases/fixture-prayer").json()
+    assert next(a for a in case["arms"] if a["attempt_id"] == "slice-failed:a110:1")["excluded"] == "attempt failed"
+
+
+def test_a_passage_dropped_on_one_path_but_kept_on_another_is_lost_where_it_finally_went(home, fx):
+    attempts, events, judgments = _base(fx, "slice-paths")
+    rid = fx.manifest.run_id
+    attempts = [a.model_copy(update={"attempt_id": a.attempt_id.replace(rid, "slice-paths")}) for a in attempts]
+    events = [e.model_copy(update={"attempt_id": e.attempt_id.replace(rid, "slice-paths")}) for e in events]
+    a111 = "slice-paths:a111:0"
+    lost = next(e for e in events if e.attempt_id == a111 and e.stage == "listwise" and e.decision == "not_selected")
+    early = StageEvent(attempt_id=a111, stage="retrieve:fts", stage_seq=1, stage_id="x", path="fts", path_label="fts",
+                       passage_id=lost.passage_id, decision="dropped", reason="below the keyword threshold")
+    _write_run(home, fx, "slice-paths", attempts, [early, *events], judgments)
+    r = RunReader(home / "runs" / "slice-paths")
+    try:
+        arm = next(a for a in r.case("fixture-prayer")["arms"] if a["arm_id"] == "a111")
+    finally:
+        r.close()
+    got = next(lost_ for lost_ in arm["lost"] if lost_["passage_id"] == lost.passage_id)
+    assert got["cut"]["stage"] == "listwise"
+
+
+def test_dollars_survive_the_export_to_the_last_digit(tmp_path):
+    from decimal import Decimal
+
+    from theoeval.export import _write_table, connect
+
+    span = ProviderSpan(span_id="s", stage="cohere", provider="cohere", billing="paid", start_ns=0, end_ns=1,
+                        cost_usd=Decimal("0.0000031"), standalone_cost_usd=Decimal("0.000000456789"))
+    con = connect()
+    try:
+        _write_table(con, "provider_spans", ProviderSpan, [span], tmp_path, tmp_path)
+        got = con.execute(f"SELECT cost_usd, standalone_cost_usd FROM '{tmp_path / 'provider_spans.parquet'}'").fetchone()
+    finally:
+        con.close()
+    assert got == (Decimal("0.0000031"), Decimal("0.000000456789"))
+
+
+def test_a_failed_swap_puts_the_previous_export_back(tmp_path, monkeypatch):
+    from theoeval.export import _swap, _sweep
+
+    final, staging = tmp_path / "tables", tmp_path / ".tables.new.x"
+    final.mkdir()
+    (final / "export.json").write_text("old")
+    staging.mkdir()
+    real = Path.rename
+
+    def fail_staging(self, target):
+        if self == staging:
+            raise OSError("disk full")
+        return real(self, target)
+
+    monkeypatch.setattr(Path, "rename", fail_staging)
+    with pytest.raises(OSError):
+        _swap(staging, final)
+    assert (final / "export.json").read_text() == "old" and not staging.exists()
+    monkeypatch.setattr(Path, "rename", real)
+    # A swap killed between its renames: the next export's sweep restores tables/.
+    final.rename(tmp_path / ".tables.old.1")
+    (tmp_path / ".tables.new.y").mkdir()
+    _sweep(tmp_path)
+    assert (final / "export.json").read_text() == "old"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["tables"]
+
+
+def test_one_damaged_run_does_not_hide_the_others(home, run):
+    bad = home / "runs" / "slice-damaged" / "tables"
+    bad.mkdir(parents=True)
+    (bad / "export.json").write_text("{not json")
+    runs = {r["run_id"]: r for r in RunStore(home).runs()}
+    assert "error" in runs["slice-damaged"] and "indicators" in runs["slice-test"]
+
+
+def test_the_dashboard_command_stops_every_process_it_started(tmp_path):
+    import subprocess
+    import time
+
+    from theoeval.__main__ import _stop
+
+    marker = tmp_path / "child.pid"
+    # A parent that ignores INT (as npm's shell can) with a grandchild under it.
+    script = f"trap '' INT; sleep 60 & echo $! > {marker}; wait"
+    p = subprocess.Popen(["bash", "-c", script], start_new_session=True)
+    for _ in range(50):
+        if marker.exists() and marker.read_text().strip():
+            break
+        time.sleep(0.05)
+    child = int(marker.read_text())
+    _stop([p], waits=(0.3, 0.3, 0.3))
+    assert p.poll() is not None
+    with pytest.raises(ProcessLookupError):
+        import os
+
+        os.kill(child, 0)

@@ -43,7 +43,9 @@ export function Scatter({ arms, profile }: { arms: ArmOverview[]; profile: strin
           </g>
         ))}
       </svg>
-      <p className="small muted">Spend is $0 for every fake arm, so no cost bubbles are drawn.</p>
+      <p className="small muted">
+        Cost bubbles are not drawn: {arms.every((a) => a.spend_usd === 0) ? "every arm spent $0." : "step 2D adds them."}
+      </p>
     </div>
   );
 }
