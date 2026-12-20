@@ -227,6 +227,59 @@ export type Figure = {
   contributing: string[];
   n_contributing: number;
   unit: string | null;
+  uncertainty: Uncertainty;
+};
+
+// G15: how uncertain a figure is. "bootstrap": a seeded 95% interval resampling question
+// families; "none": no interval is estimated, and `note` says why.
+export type Uncertainty = {
+  kind: "bootstrap" | "none";
+  interval: [number, number] | null;
+  level: number | null;
+  note: string;
+};
+
+export type TransitionPassage = {
+  passage_id: string;
+  reference: string | null;
+  collection: string | null;
+  path_label: string | null;
+  input_rank: number | null;
+  output_rank: number | null;
+  decision: string;
+  reason: string | null;
+  merged_into: string | null;
+  grade: number | null;
+  substitute: {
+    passage_id: string | null;
+    reference: string | null;
+    grade: number | null;
+    contribution: string | null;
+  } | null;
+};
+
+export type TransitionView = ViewHead & {
+  arm: string;
+  stage: string;
+  case_id: string | null;
+  retrieval: boolean;
+  stages: string[];
+  note: string;
+  questions: {
+    case_id: string;
+    question: string;
+    attempt_id: string;
+    instances: {
+      stage_id: string;
+      stage_seq: number;
+      collection: string | null;
+      figures: Record<string, number | null> | null;
+      in_grades: Record<string, number> | null;
+      out_grades: Record<string, number> | null;
+      approximations: string[];
+      passages: TransitionPassage[];
+    }[];
+  }[];
 };
 
 export type ViewHead = {

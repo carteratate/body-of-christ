@@ -77,6 +77,13 @@ export function Fig({
             <dd>{f.scope}</dd>
             <dt>Version</dt>
             <dd>{f.version}</dd>
+            <dt>Uncertainty</dt>
+            <dd data-testid="fig-uncertainty">
+              {f.uncertainty?.interval
+                ? `${Math.round((f.uncertainty.level ?? 0.95) * 100)}% interval ${showFigure({ ...f, value: f.uncertainty.interval[0] }, 4)} to ${showFigure({ ...f, value: f.uncertainty.interval[1] }, 4)}. `
+                : ""}
+              {f.uncertainty?.note ?? "not reported"}
+            </dd>
             {d && (
               <>
                 <dt>Range</dt>

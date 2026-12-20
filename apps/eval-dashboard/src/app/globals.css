@@ -136,3 +136,9 @@ ul.attached { list-style: none; margin: 0.35rem 0 0.2rem 0.6rem; padding: 0 0 0 
 ul.attached li { margin: 0.25rem 0; }
 ul.attached.above { margin: 0 0 0.35rem 0.6rem; }
 .relation { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; border: 1px solid var(--line); border-radius: 3px; padding: 0 0.3rem; color: var(--muted); }
+
+/* G11: one stage, question by question */
+details.transition { margin: 0.6rem 0; border-top: 1px solid var(--line, #ddd); padding-top: 0.4rem; }
+details.transition summary { cursor: pointer; }
+details.transition .instance { margin: 0.3rem 0 0.6rem; }
+tr.cut td { opacity: 0.75; }

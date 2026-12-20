@@ -41,6 +41,12 @@ export default async function TracePage({ params, searchParams }: Props) {
     q.set("arm", arm);
     return q.toString();
   };
+  const stageQuery = (stage: string) => {
+    const q = new URLSearchParams(query);
+    q.set("arm", v.arm);
+    q.set("stage", stage);
+    return q.toString();
+  };
   const paths = Object.keys(v.paths).sort();
   return (
     <ViewShell head={v} active="Trace" query={query}>
@@ -59,7 +65,8 @@ export default async function TracePage({ params, searchParams }: Props) {
       </nav>
       <p className="small muted">
         {v.arm}: {v.arms.find((a) => a.arm_id === v.arm)?.label} · {v.attempts} completed attempt(s). Every figure is a
-        macro-average over the questions where it is defined; click one for its denominator.
+        macro-average over the questions where it is defined; click one for its denominator. Open a stage for every
+        passage it saw, question by question.
       </p>
 
       <h2>Stage flow</h2>
@@ -73,18 +80,28 @@ export default async function TracePage({ params, searchParams }: Props) {
                   {l}
                 </th>
               ))}
+              <th>Grades in</th>
               <th>Grades out</th>
             </tr>
           </thead>
           <tbody>
             {v.stages.map((s) => (
               <tr key={s.stage}>
-                <td>{s.stage}</td>
+                <td>
+                  <Link
+                    href={`/runs/${run}/trace/transition?${stageQuery(s.stage)}`}
+                    data-testid={`drill-${s.stage}`}
+                    title="Every passage this stage saw, question by question"
+                  >
+                    {s.stage}
+                  </Link>
+                </td>
                 {FIGS.map(([k]) => (
                   <td className="n" key={k}>
                     {s.retrieval && !["n_out"].includes(k) ? "—" : <Fig f={s.figures[k]} defs={defs} />}
                   </td>
                 ))}
+                <td>{s.in_grades ? <Hist h={s.in_grades} /> : <span className="muted">—</span>}</td>
                 <td>
                   <Hist h={s.out_grades} />
                 </td>

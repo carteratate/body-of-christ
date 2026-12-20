@@ -16,14 +16,14 @@ from __future__ import annotations
 import dataclasses
 import math
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict
 from decimal import Decimal
 from functools import cached_property
 from statistics import mean, median
 from typing import TYPE_CHECKING, Any
 
-from theoeval.bootstrap import BOOTSTRAP_VERSION, paired_bootstrap
+from theoeval.bootstrap import BOOTSTRAP_VERSION, mean_interval, paired_bootstrap
 from theoeval.judgeview import judging as judge_state
 from theoeval.metrics import (
     METRICS_VERSION,
@@ -40,6 +40,7 @@ from theoeval.transitions import COUNTS, TRANSITIONS_VERSION, contributions_for,
 
 # Resamples for the paired intervals the views and `theoeval compare` print, so both agree.
 BOOTSTRAP_ITERATIONS = 5000
+UNCERTAINTY_ITERATIONS = 2000  # one arm's mean: many figures per view, so fewer resamples
 
 if TYPE_CHECKING:
     from theoeval.readapi import RunReader
@@ -47,12 +48,32 @@ if TYPE_CHECKING:
 MAX_CONTRIBUTING = 200
 
 
+# Every figure says how uncertain it is (G15). Means over questions carry a seeded bootstrap
+# interval resampling whole question families; anything else says that none was estimated.
+NOT_ESTIMATED = {"kind": "none", "interval": None, "level": None,
+                 "note": "no interval is estimated for this figure: it is a count, a ratio of counts or "
+                         "a summary of the recorded values"}
+
+
 def fig(value: Any, key: str, *, scope: str, version: str, numerator: Any = None, denominator: Any = None,
-        exclusions: Sequence[str] = (), contributing: Iterable[str] = (), unit: str | None = None) -> dict[str, Any]:
+        exclusions: Sequence[str] = (), contributing: Iterable[str] = (), unit: str | None = None,
+        uncertainty: dict[str, Any] | None = None) -> dict[str, Any]:
     ids = list(dict.fromkeys(contributing))
     return {"value": value, "key": key, "numerator": numerator, "denominator": denominator, "scope": scope,
             "version": version, "exclusions": list(exclusions), "contributing": ids[:MAX_CONTRIBUTING],
-            "n_contributing": len(ids), "unit": unit}
+            "n_contributing": len(ids), "unit": unit, "uncertainty": uncertainty or NOT_ESTIMATED}
+
+
+def family_interval(per_case: Mapping[str, float | None], families: Mapping[str, str], *,
+                    seed: int = 0) -> dict[str, Any]:
+    """The uncertainty of a mean over questions: a 95% bootstrap interval, families resampled whole."""
+    iv = mean_interval(per_case, families=families, iterations=UNCERTAINTY_ITERATIONS, seed=seed)
+    n = sum(v is not None for v in per_case.values())
+    n_fam = len({families.get(c, c) for c, v in per_case.items() if v is not None})
+    return {"kind": "bootstrap", "interval": list(iv) if iv else None, "level": 0.95,
+            "note": (f"{UNCERTAINTY_ITERATIONS:,} seeded resamples of {n_fam} question families "
+                     f"({n} questions); the interval is over these questions only, not the population")
+                    if iv else f"no interval: fewer than two question families ({n} question(s))"}
 
 
 def _p(values: Sequence[float], q: float) -> float | None:
@@ -142,6 +163,27 @@ class Views:
         return out
 
     @cached_property
+    def case_components(self) -> dict[str, dict[str, dict[str, float]]]:
+        """arm -> case -> its components (repetitions averaged), open questions only."""
+        out: dict[str, dict[str, dict[str, float]]] = defaultdict(dict)
+        for s in self.scores:
+            if s.case_id is not None and s.value is not None:
+                out[s.arm_id][s.case_id] = s.components
+        return out
+
+    def interval(self, arm: str, key: str) -> dict[str, Any]:
+        """G15: the bootstrap uncertainty of an arm's mean of ``key`` ("Q" or a component) over the
+        paired questions, resampling question families. Seeded, so a view is reproducible."""
+        if key == "Q":
+            per = {c: self.case_q[arm].get(c) for c in self.paired_cases}
+        else:
+            per = {c: self.case_components[arm].get(c, {}).get(key) for c in self.paired_cases}
+        if any(v is None for v in per.values()):
+            return {**NOT_ESTIMATED, "note": "no interval: the figure is undefined for some paired question"}
+        fams = {c: self.r.cases[c].family_id or c for c in self.paired_cases if c in self.r.cases}
+        return family_interval(per, fams)
+
+    @cached_property
     def paired_cases(self) -> list[str]:
         cases = {c for arm in self.case_q.values() for c in arm}
         return sorted(c for c in cases if all(self.case_q[a].get(c) is not None for a in self.arm_ids))
@@ -216,7 +258,8 @@ class Views:
                 "Q": fig(agg.value if agg else None, "Q",
                          numerator=None if not agg or agg.value is None else agg.value * n,
                          denominator=n, scope=f"Σ per-question Q ÷ {n} paired open question(s), each weighted equally",
-                         version=self.version, exclusions=excl, contributing=agg.contributing if agg else ()),
+                         version=self.version, exclusions=excl, contributing=agg.contributing if agg else (),
+                         uncertainty=self.interval(arm, "Q")),
                 "latency_median": fig(median(lat) if lat else None, "latency", numerator=None, denominator=len(lat),
                                       scope="latency-eligible attempts, finished minus started", unit="ms",
                                       version="timing-v1", contributing=lat_ids),
@@ -326,10 +369,11 @@ class Views:
                          denominator=n, scope=f"Σ per-question Q ÷ {n} paired open question(s)",
                          version=self.version, contributing=agg.contributing if agg else (),
                          exclusions=[s.excluded for s in self.scored if s.attempt.arm_id == arm and s.excluded]
-                         + self.unpaired_note() + _incomplete(judged)),
+                         + self.unpaired_note() + _incomplete(judged), uncertainty=self.interval(arm, "Q")),
                 "components": {k: fig(agg.components.get(k) if agg else None, k, denominator=n, version=self.version,
                                       scope=f"mean over {n} paired open question(s)",
-                                      exclusions=self.unpaired_note() + _incomplete(judged))
+                                      exclusions=self.unpaired_note() + _incomplete(judged),
+                                      uncertainty=self.interval(arm, k))
                                for k in ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")},
                 "grade_histogram": {g: fig(v, "grade_histogram", denominator=sum(hist.values()), version=self.version,
                                            scope="displayed cards of paired attempts (repeats as 0)", contributing=ids)
@@ -456,6 +500,71 @@ class Views:
         return {**self._head(), "view": "trace", "arm": arm, "attempts": len(attempts), "stages": stages,
                 "lost_strong": lost, "paths": dict(discovery), "overlap": {k: dict(v) for k, v in overlap.items()},
                 "missing_known_strong": missing_known}
+
+    def transition(self, arm: str, stage: str, case_id: str | None = None) -> dict[str, Any]:
+        """One stage of one arm, question by question (G11): every passage the stage saw, with its
+        input and output ranks, decision, reason and incoming pool grade; for each strong passage
+        it cut, the weakest kept passage that took its place; and the instance's ceiling figures.
+        ``case_id`` narrows it to one question."""
+        if arm not in self.arm_ids:
+            raise ValueError(f"unknown arm {arm!r}")
+        if case_id is not None and case_id not in self.r.cases:
+            raise ValueError(f"unknown question {case_id!r}")
+        attempts = [a for a in self.latest if a.arm_id == arm and scorable(a) and a.case_id in self.r.cases
+                    and (case_id is None or a.case_id == case_id)]
+        questions = []
+        for a in sorted(attempts, key=lambda x: (x.case_id, x.attempt_id)):
+            evs = [e for e in self.by_attempt_events[a.attempt_id] if e.stage == stage and e.decision != "attached"]
+            if not evs:
+                continue
+            grades = self.pool_grades(a.case_id)
+            contrib = contributions_for(self.r.judgments, a.displayed_set_hash)
+            ts = {t.stage_id: t for t in transitions(a.attempt_id, self.by_attempt_events[a.attempt_id], grades,
+                                                     contrib) if t.stage == stage}
+            by_instance: dict[str, list] = defaultdict(list)
+            for e in evs:
+                by_instance[e.stage_id].append(e)
+            instances = []
+            for sid, ievs in sorted(by_instance.items(), key=lambda kv: kv[1][0].stage_seq):
+                t = ts.get(sid)
+                subs = {s.lost: s for s in t.lost_strong} if t else {}
+                rows = []
+                for e in sorted(ievs, key=lambda e: (e.input_rank is None, e.input_rank or 0,
+                                                     e.output_rank is None, e.output_rank or 0, e.passage_id)):
+                    p = self.r.passage_records.get(e.passage_id)
+                    s = subs.get(e.passage_id)
+                    k = self.r.passage_records.get(s.kept) if s and s.kept else None
+                    rows.append({"passage_id": e.passage_id, "reference": p.reference if p else None,
+                                 "collection": e.collection, "path_label": e.path_label,
+                                 "input_rank": e.input_rank, "output_rank": e.output_rank, "decision": e.decision,
+                                 "reason": e.reason, "merged_into": e.merged_into, "grade": grades.get(e.passage_id),
+                                 "substitute": None if s is None else {
+                                     "passage_id": s.kept, "reference": k.reference if k else None,
+                                     "grade": s.kept_grade, "contribution": s.contribution}})
+                instances.append({
+                    "stage_id": sid, "stage_seq": ievs[0].stage_seq,
+                    "collection": t.collection if t else None,
+                    "figures": None if t is None else {
+                        k: getattr(t, k) for k in ("n_in", "n_out", "k", "strong_in", "strong_out",
+                                                   "retained_gain", "legal_best_gain", "topk_incoming_gain",
+                                                   "unconstrained_best_gain", "efficiency", "cap_cost")},
+                    "in_grades": t.in_grades if t else None, "out_grades": t.out_grades if t else None,
+                    "approximations": list(t.approximations) if t else [], "passages": rows})
+            questions.append({"case_id": a.case_id, "question": self.r.cases[a.case_id].question,
+                              "attempt_id": a.attempt_id, "instances": instances})
+        stages = sorted({e.stage for a in self.latest if a.arm_id == arm for e in self.by_attempt_events[a.attempt_id]
+                         if e.decision != "attached"},
+                        key=lambda s: min(e.stage_seq for a in self.latest if a.arm_id == arm
+                                          for e in self.by_attempt_events[a.attempt_id] if e.stage == s))
+        if stage not in stages:
+            raise ValueError(f"arm {arm!r} has no stage {stage!r}")
+        return {**self._head(), "view": "transition", "arm": arm, "stage": stage, "case_id": case_id,
+                "retrieval": stage.startswith("retrieve:"), "stages": stages, "questions": questions,
+                "note": "Ranks are the stage's own: input_rank in the list it received, output_rank in the list it "
+                        "passed on. Grades are the question's pool grades (absent: not judged). A substitute is "
+                        "the weakest passage kept in the same group (collection, for a per-collection stage) when "
+                        "a strong one was cut; the ceiling figures are those of the trace view, for this "
+                        "question alone."}
 
     # -- 4. Latency ------------------------------------------------------------------
 

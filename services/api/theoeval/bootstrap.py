@@ -93,3 +93,23 @@ def paired_bootstrap(
     else:
         verdict = "inconclusive"
     return PairedResult(mean_diff=observed, interval=(lo, hi), verdict=verdict, **base)
+
+
+def mean_interval(
+    values: Mapping[str, float | None], *, families: Mapping[str, str] | None = None, iterations: int = 2000,
+    level: float = 0.95, seed: int = 0,
+) -> tuple[float, float] | None:
+    """A seeded bootstrap interval for one arm's mean over questions, resampling whole question
+    families, as ``paired_bootstrap`` does for a difference. None with fewer than two families
+    (one family cannot give an interval). Questions with no value are left out."""
+    cases = sorted(c for c, v in values.items() if v is not None)
+    groups: dict[str, list[float]] = defaultdict(list)
+    for c in cases:
+        groups[(families or {}).get(c, c)].append(float(values[c]))  # type: ignore[arg-type]
+    if len(groups) < 2:
+        return None
+    rng = random.Random(seed)
+    keys = sorted(groups)
+    stats = sorted(mean([v for _k in keys for v in groups[keys[rng.randrange(len(keys))]]])
+                   for _ in range(iterations))
+    return _percentile(stats, (1 - level) / 2), _percentile(stats, 1 - (1 - level) / 2)

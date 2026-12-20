@@ -12,6 +12,7 @@ import type {
   ReliabilityView,
   RunListing,
   TraceView,
+  TransitionView,
 } from "./types";
 
 export const API_URL = process.env.EVAL_API_URL ?? "http://127.0.0.1:8765";
@@ -56,6 +57,7 @@ export type ViewOf = {
   overview: OverviewView;
   quality: QualityView;
   trace: TraceView;
+  transition: TransitionView;
   latency: LatencyView;
   cost: CostView;
   reliability: ReliabilityView;
