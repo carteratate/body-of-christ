@@ -617,6 +617,13 @@ def _outline(work: Work, locator: str) -> _Found:
                                     "be cited by its heading or by the divisions it numbers", locator_norm=loc.steps_text(cited))
     cited = tuple((None if k in missing else k, lo, hi) for k, lo, hi in cited)
     norm = loc.steps_text(cited)
+    # A lone Roman numeral ("Centesimus Annus IV") names a chapter or part. A work numbered
+    # only by paragraphs (§4) has no such division here: reading it as §4 would be wrong.
+    if (re.fullmatch(r"\s*[IVXLC]+\.?\s*", locator) and kinds and kinds <= loc.PARAGRAPH_KINDS
+            and all(steps[0][0] is not None for steps in work.places if isinstance(steps, tuple) and steps)):
+        return _by_label(work, locator) or _Found(
+            (), "ambiguous", f"'{locator.strip()}' reads as a chapter or part, but {work.title} in this corpus "
+                             "numbers only its paragraphs: cite the paragraph (§)", locator_norm=norm)
     if "ben" in kinds and len(cited) == 1 and cited[0][0] in (None, "sermon"):
         return _two_numberings(work, cited[0], locator)
     found, _ = _match(work, cited, locator)
