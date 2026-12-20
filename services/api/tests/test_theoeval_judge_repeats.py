@@ -41,7 +41,7 @@ def _draws(prep):
 def test_monitor_sample_and_influential_cards_are_brought_to_three_draws(judged):
     rp = _plan(judged, sample_rate=0.3, seed=1)
     assert rp.chosen[MONITOR] and rp.chosen[TARGETED]
-    assert all("influential" in why for _, _, why in rp.chosen[TARGETED])  # one draw each: none disagree yet
+    assert all(why == "influential: displayed" for _, _, why in rp.chosen[TARGETED])  # one draw each: none disagree yet
     groups = plan_groups(judged.run)
     assert {groups[j.job_id] for j in rp.jobs} == {MONITOR, TARGETED}
     assert {j.repetition for j in rp.jobs} == {1, 2}  # fresh draws after the first
@@ -84,3 +84,36 @@ def test_borderline_entries_are_targeted_to_five_draws(judged):
 def test_even_draws_are_refused(judged):
     with pytest.raises(ValueError, match="odd"):
         _plan(judged, draws=4)
+
+
+# --- Review round 1 regressions ---------------------------------------------------------------
+
+
+def test_every_displayed_card_is_influential_whatever_its_grade(judged):
+    rp = _plan(judged, sample_rate=0.0)
+    draws = _draws(judged)
+    grades = {draws[(c, s)].grade for c, s, _ in rp.chosen[TARGETED]}
+    assert any(g < 3 for g in grades) and any(g >= 3 for g in grades)
+
+
+def test_a_second_repeat_before_judging_adds_nothing(judged):
+    assert _plan(judged, sample_rate=0.3, seed=1).added > 0
+    assert _plan(judged, sample_rate=0.3, seed=1).added == 0
+
+
+def test_a_new_seed_samples_earlier_targeted_entries_as_monitor(judged):
+    from theoeval.hashing import sha256
+
+    first = _plan(judged, sample_rate=0.0)
+    _queue(judged.run, FakeJudge())
+    targeted = {(c, s) for c, s, _ in first.chosen[TARGETED]}
+    _plan(judged, sample_rate=0.5, seed=2, borderline=False, influential=False)
+    r = repeat_report(judged.run)
+    sampled = {(e.case_id, e.subject_hash) for e in judged.pool.entries
+               if int(sha256(f"2:{e.case_id}:{e.subject_hash}")[:8], 16) / 0xFFFFFFFF < 0.5}
+    assert targeted & sampled
+    from theoeval.judge.repeats import _members
+
+    members = _members(judged.run)
+    assert all(members[f"{c}\t{s}"] == MONITOR for c, s in targeted & sampled)
+    assert r.subjects[MONITOR] >= len(targeted & sampled)

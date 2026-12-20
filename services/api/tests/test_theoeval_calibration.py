@@ -549,3 +549,16 @@ def test_a_fixed_sample_extends_to_five_draws_and_is_reported_apart(manifest, so
     assert after.passage_repeat["passage:b1"] == before.passage_repeat["passage:b1"]
     assert after.passage_repeat["passage:b1:x5"].n == 8 * 10  # every pair of five draws
     assert "passage:b1:x5" not in after.passage_vs_single
+
+
+def test_extend_keeps_one_fixed_sample(manifest, source, cases):
+    from theoeval.calibration.plan import extend_repeats
+
+    run, _ = _prepare(manifest, source, cases, run_id="ext2", batch_sizes=(1,), repeats=3)
+    texts = JsonlTextStore(run.path / TEXTS)
+    with pytest.raises(ValueError, match="odd"):
+        extend_repeats(run, cases=cases, texts=texts, to=4)
+    extend_repeats(run, cases=cases, texts=texts, sample=4, seed=1, to=5)
+    with pytest.raises(ValueError, match="one fixed sample"):
+        extend_repeats(run, cases=cases, texts=texts, sample=4, seed=2, to=5)
+    assert extend_repeats(run, cases=cases, texts=texts, sample=4, seed=1, to=5)  # same sample: idempotent plan

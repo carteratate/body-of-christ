@@ -67,7 +67,9 @@ def _forecast_md(run: RunDir, pilot: str | None, tpw: int | None) -> str:
     book = JobBook.load(run)
     usage = pilot_usage(RunDir.open(pilot)) if pilot else None
     # What the queue would still send: before judging, every job; after, what is left.
-    open_jobs = [j for jid, j in book.jobs.items() if book.state(jid) not in TERMINAL and book.tries(jid) < Limits().max_tries]
+    # Unjudgeable jobs are closed when planned; they stay in so the forecast still counts them.
+    open_jobs = [j for jid, j in book.jobs.items() if not j.jobable or (
+        book.state(jid) not in TERMINAL and book.tries(jid) < Limits().max_tries)]
     md = render_forecast(forecast(open_jobs, plan["conditions"], pilot=usage, tokens_per_window=tpw))
     atomic_write_text(run.path / "forecast.md", md + "\n")
     return md

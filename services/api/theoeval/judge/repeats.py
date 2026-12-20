@@ -8,10 +8,12 @@ holds passage grades. It never replaces one; the pool's grade stays the median o
 - **monitor**: a seeded random sample of the judged entries, the same whatever their grades.
   Its agreement is an unbiased estimate of judge variance.
 - **targeted**: entries chosen *because* of their grades. They are borderline (draws that
-  disagree) or influential (displayed by this run's source and graded 3 or more, so they
-  drive the quality score). Their agreement is biased by the choice and is reported apart.
+  disagree) or influential (displayed by this run's source: every displayed card enters the
+  quality score, so all of them are re-drawn, not only the high ones, which would move their
+  grades one way). Their agreement is biased by the choice and is reported apart.
 
-An entry in both groups counts as monitor, so the sample stays unbiased. Each chosen entry
+An entry in both groups counts as monitor, and an entry once sampled stays monitor in later
+rounds (``repeat_members.json``), so the sample stays unbiased. Each chosen entry
 is brought up to ``draws`` valid draws (an odd number, so the median is a draw). Only the
 raw variant is repeated. :func:`repeat_report` computes agreement for each group.
 """
@@ -27,15 +29,16 @@ from theoeval.calibration.agreement import PairStats, _rep_pairs
 from theoeval.hashing import sha256
 from theoeval.judge.anonymity import TextStore
 from theoeval.judge.captured import PLAN, plan_groups
+from theoeval.judge.jobs import TERMINAL
 from theoeval.judge.jobs import JudgeJob, plan_passage_jobs
 from theoeval.judge.pools import Graded, PoolGrades, PoolStore
-from theoeval.judge.queue import JobBook, add_jobs
+from theoeval.judge.queue import JobBook, Limits, add_jobs
 from theoeval.judge.splitting import Budget
 from theoeval.records import Case, Judgment
 
 MONITOR, TARGETED = "repeat:monitor", "repeat:targeted"
 REPORT = "repeat_agreement"
-STRONG = 3  # a grade that drives the quality score when displayed
+MEMBERS = "repeat_members.json"  # "case<TAB>subject" -> group, across rounds
 
 
 @dataclass
@@ -77,6 +80,16 @@ def plan_repeats(
         raise ValueError("the run's passage jobs name more than one model and effort")
     model, effort = model_effort.pop()
 
+    # Draws still to come: items of open raw passage jobs that have tries left. A second
+    # `repeat` before judging must not plan them again.
+    cap = Limits().max_tries
+    pending: dict[tuple[str, str], int] = defaultdict(int)
+    for jid, j in book.jobs.items():
+        if (j.task == "passage" and j.context_variant == "raw" and book.state(jid) not in TERMINAL
+                and book.tries(jid) < cap):
+            for it in j.items:
+                pending[(j.case_id, it.subject_hash)] += 1
+    members = _members(run)
     chosen: dict[str, list[tuple[str, str, str]]] = {MONITOR: [], TARGETED: []}
     need: dict[tuple[str, str], dict[str, int]] = defaultdict(dict)  # (case, group) -> subject -> more draws
     for e in grades.pool.entries:
@@ -85,21 +98,27 @@ def plan_repeats(
         g = grades.grade(e.case_id, e.passage)
         if not isinstance(g, Graded):
             continue  # only judged entries are repeated; the rest await their first draw
-        more = draws - len(g.draws)
-        if more <= 0:
-            continue
-        sampled = int(sha256(f"{seed}:{e.case_id}:{e.subject_hash}")[:8], 16) / 0xFFFFFFFF < sample_rate
+        key = _key(e.case_id, e.subject_hash)
+        # The sample is drawn before anything about the entry is looked at, and an entry once
+        # sampled stays monitor, so the monitor figure never depends on grades.
+        if int(sha256(f"{seed}:{e.case_id}:{e.subject_hash}")[:8], 16) / 0xFFFFFFFF < sample_rate:
+            members[key] = MONITOR
         why = []
         if borderline and len(set(g.draws)) > 1:
             why.append("borderline: draws disagree")
-        shown = any(pv.displayed and (source is None or pv.run_id == source) for pv in e.provenance)
-        if influential and shown and g.grade >= STRONG:
-            why.append(f"influential: displayed, grade {g.grade}")
-        if sampled:
+        # Every displayed card enters the quality score, whatever its grade: re-drawing only
+        # the high ones would move displayed grades one way.
+        if influential and any(pv.displayed and (source is None or pv.run_id == source) for pv in e.provenance):
+            why.append("influential: displayed")
+        if members.get(key) == MONITOR:
             group, reason = MONITOR, "random sample"
         elif why:
             group, reason = TARGETED, "; ".join(why)
+            members[key] = TARGETED
         else:
+            continue
+        more = draws - len(g.draws) - pending[(e.case_id, e.subject_hash)]
+        if more <= 0:
             continue
         chosen[group].append((e.case_id, e.subject_hash, reason))
         need[(e.case_id, group)][e.subject_hash] = more
@@ -120,7 +139,18 @@ def plan_repeats(
     known = plan_groups(run)
     known.update(groups)
     atomic_write_text(run.path / PLAN, json.dumps(known, indent=0, sort_keys=True) + "\n")
+    atomic_write_text(run.path / MEMBERS, json.dumps(members, indent=0, sort_keys=True) + "\n")
     return RepeatPlan(jobs=jobs, chosen=chosen, added=added)
+
+
+def _key(case_id: str, subject: str) -> str:
+    return f"{case_id}\t{subject}"
+
+
+def _members(run: RunDir) -> dict[str, str]:
+    """Each repeated entry's group, kept across rounds (monitor wins once sampled)."""
+    path = run.path / MEMBERS
+    return json.loads(path.read_text()) if path.exists() else {}
 
 
 @dataclass
@@ -139,15 +169,7 @@ def repeat_report(run: RunDir) -> RepeatReport:
     """Agreement among the draws of each group's entries, all draws counted (first ones too),
     from completed tries only. Monitor first: it is the estimate to quote."""
     book = JobBook.load(run)
-    groups = plan_groups(run)
-    member: dict[tuple[str, str], str] = {}
-    for jid, g in groups.items():
-        job = book.jobs.get(jid)
-        if job is None or g not in (MONITOR, TARGETED):
-            continue
-        for it in job.items:
-            key = (job.case_id, it.subject_hash)
-            member[key] = MONITOR if MONITOR in (g, member.get(key)) else TARGETED
+    member = {tuple(k.split("\t", 1)): g for k, g in _members(run).items()}
     draws: dict[str, dict[tuple, dict[int, int]]] = {MONITOR: {}, TARGETED: {}}
     complete = book.complete_batches()
     for j in run.iter(Judgment):

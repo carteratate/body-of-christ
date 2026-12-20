@@ -70,7 +70,9 @@ def _forecast(run: RunDir, pilot: str | None, tokens_per_window: int | None) -> 
     groups = plan_groups(run)
     cap = Limits().max_tries  # the cap `judge` applies
     # What the queue would still send: not finished, not out of tries.
-    open_jobs = [j for jid, j in book.jobs.items() if book.state(jid) not in TERMINAL and book.tries(jid) < cap]
+    # Unjudgeable jobs are closed when planned; they stay in so the forecast still counts them.
+    open_jobs = [j for jid, j in book.jobs.items()
+                 if not j.jobable or (book.state(jid) not in TERMINAL and book.tries(jid) < cap)]
     conditions = {j.job_id: f"{j.task}:{groups.get(j.job_id, '?')}" for j in open_jobs}
     f = forecast(open_jobs, conditions, pilot=pilot_usage(RunDir.open(pilot)) if pilot else None,
                  tokens_per_window=tokens_per_window)

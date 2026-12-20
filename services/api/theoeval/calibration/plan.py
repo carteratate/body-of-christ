@@ -444,6 +444,11 @@ def extend_repeats(run: RunDir, *, cases: dict[str, Case], texts, sample: int = 
     repeats = int(plan["repeats"])
     if to <= repeats:
         raise ValueError(f"the run already plans {repeats} repeats")
+    if to % 2 == 0:
+        raise ValueError("to is odd, so the median is one of the draws")
+    recorded = plan.get("extended_with")
+    if recorded is not None and recorded != {"sample": sample, "seed": seed, "to": to}:
+        raise ValueError(f"the run was extended with {recorded}; one fixed sample per run")
     if 1 not in plan["batch_sizes"]:
         raise ValueError("the run judged no single passages to extend")
     pool = PoolStore(run.path.parent.parent).read(plan["pool"]["name"], plan["pool"]["version"])
@@ -460,6 +465,7 @@ def extend_repeats(run: RunDir, *, cases: dict[str, Case], texts, sample: int = 
                                   variants=("raw",), first_repetition=repeats)
     plan["conditions"].update({j.job_id: cond for j in jobs})
     plan.setdefault("extended", {})[cond] = sorted(chosen)
+    plan["extended_with"] = {"sample": sample, "seed": seed, "to": to}
     atomic_write_text(run.path / PLAN_FILE, json.dumps(plan, indent=1) + "\n")
     add_jobs(run, jobs)
     return jobs

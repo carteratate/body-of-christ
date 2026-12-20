@@ -246,13 +246,19 @@ an entry's grade stays the median of all of them.
   grades. Its agreement is the judge-variance figure to quote.
 - **Targeted** entries are chosen for their grades:
   - borderline: their draws disagree;
-  - influential: displayed by the source and graded 3 or more.
+  - influential: displayed by the source, whatever the grade. Every displayed card enters the
+    quality score, and re-drawing only the high grades would move displayed grades down.
 
   Their agreement is biased by that choice, so it is reported apart.
-- An entry in both groups counts as monitor.
+- An entry in both groups counts as monitor. Once sampled, an entry stays monitor in later
+  rounds, so the monitor figure never depends on grades.
 - Each chosen entry is brought up to `--draws` valid draws. The number must be odd, so
   the median is a draw.
-- Run `repeat --draws 5` later to give the borderline entries more draws.
+- Borderline needs at least two draws to disagree, so it first applies in a second round.
+  For a borderline-only round, run `repeat --draws 5 --sample 0 --no-influential`. The same
+  seed with `--draws 5` also brings earlier monitor and influential entries to five.
+- Planned draws that are not judged yet count, so running `repeat` twice before judging
+  adds nothing the second time.
 - `repeats` writes `derived/repeat_agreement.{md,json}`. It counts every draw of each
   group's entries, the first ones included, and only completed tries.
 
