@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Indicators } from "@/components/Indicators";
 import { Def } from "@/components/Def";
+import { Attached, placeAbove } from "@/components/Attached";
 import { CardText } from "@/components/CardText";
 import { Grade, Hist } from "@/components/Grade";
 import { LostPassages } from "@/components/LostPassages";
@@ -120,6 +121,7 @@ export default async function Inspector({
               <ol className="cards" data-testid={`displayed-${a.arm_id}`}>
                 {a.displayed.map((c) => (
                   <li key={`${c.rank}-${c.passage_id}`}>
+                    <Attached items={c.attached.filter(placeAbove)} rank={c.rank} where="above" />
                     <span className="muted small">{c.rank}.</span> <Grade g={c.grade} />{" "}
                     <span className="ref">{c.reference ?? c.document_title}</span>
                     <div className="meta">
@@ -127,28 +129,7 @@ export default async function Inspector({
                       {c.voice ? ` · voice ${c.voice}` : ""}
                     </div>
                     <CardText c={c} />
-                    {c.attached.length > 0 && (
-                      <ul className="attached" aria-label={`Context shown with card ${c.rank}`} data-testid="attached">
-                        {c.attached.map((x) => (
-                          <li key={x.passage_id}>
-                            <span className="relation">{x.relation ?? "attached"}</span>{" "}
-                            {x.missing ? (
-                              <span className="meta">{x.passage_id}: not in this run&apos;s passages</span>
-                            ) : (
-                              <>
-                                <Grade g={x.grade} /> <span className="ref">{x.reference ?? x.document_title}</span>
-                                <div className="meta">
-                                  {x.author ?? "—"} · {x.document_title}
-                                  {x.voice ? ` · voice ${x.voice}` : ""}
-                                  {x.lifecycle !== "live" ? ` · ${x.lifecycle}` : ""}
-                                </div>
-                                <CardText c={x} label={`${x.relation ?? "Context"} text`} />
-                              </>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    <Attached items={c.attached.filter((x) => !placeAbove(x))} rank={c.rank} where="below" />
                   </li>
                 ))}
               </ol>

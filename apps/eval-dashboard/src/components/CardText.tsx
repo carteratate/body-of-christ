@@ -4,7 +4,7 @@ import type { Card } from "@/lib/types";
 // excerpt-only passage shows its whole stored passage and says so, and anything withheld
 // says why.
 export function CardText({ c, label = "Text", open = false }: { c: Card; label?: string; open?: boolean }) {
-  if (c.text) {
+  if (typeof c.text === "string") {
     return (
       <details className="text" open={open}>
         <summary>

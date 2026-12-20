@@ -88,7 +88,9 @@ export type Card = {
 };
 
 // Context shown with a card: an objection or its reply (stage attach_context).
-export type AttachedCard = Card & { relation: string | null; stage?: string; missing?: boolean };
+export type AttachedCard =
+  | (Card & { relation: string | null; stage: string; missing?: undefined })
+  | { passage_id: string; relation: string | null; missing: true };
 
 export type Cut = {
   stage: string;

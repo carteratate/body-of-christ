@@ -60,8 +60,8 @@ definition, numerator, denominator, scope, version, exclusions and the records i
   passages it lost, its stage flow, and both profiles' scores. Click a lost passage (or
   focus it and press Enter; arrow keys move, Escape closes) to see the stage that removed
   it, the recorded reason and its path through every stage. A listwise omission says "not
-  selected" with no invented reason. Context attached to a card (an objection or its reply)
-  is shown beneath it. Text comes from the run's own `texts.jsonl`, then the fixtures', and
+  selected" with no invented reason. Context attached to a card is shown with it: an
+  objection card's answer below it, a reply card's objection above it. Text comes from the run's own `texts.jsonl`, then the fixtures', and
   only for live passages; an excerpt-only passage shows its stored passage and says so.
 
 Arms are compared only over the open questions every arm scored; every exclusion is listed

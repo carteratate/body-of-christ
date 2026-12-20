@@ -27,14 +27,13 @@ from collections import defaultdict
 from dataclasses import asdict
 from functools import cached_property
 from pathlib import Path
-
-from theoeval.hashing import sha256
 from statistics import median
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
+from theoeval.hashing import sha256
 from theoeval.artifacts import default_home
 from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
@@ -147,16 +146,16 @@ def _read_texts(path: Path, out: dict[str, str], bad: set[str]) -> None:
     """Add ``path``'s texts to ``out``. A line whose text does not match its hash is never
     used: its hash goes in ``bad``. A line that cannot be read is skipped."""
     try:
-        lines = path.read_text("utf-8").splitlines()
+        raw = path.read_bytes().splitlines()
     except OSError:
         return
-    for line in lines:
-        if not line:
+    for b in raw:
+        if not b:
             continue
         try:
-            row = json.loads(line)
+            row = json.loads(b.decode("utf-8"))
             h, text = row["content_sha256"], row["content"]
-        except (ValueError, KeyError, TypeError):
+        except (ValueError, KeyError, TypeError):  # bad UTF-8 or JSON is a ValueError: skip the line
             continue
         if not isinstance(h, str) or not isinstance(text, str):
             continue
@@ -438,14 +437,25 @@ class RunReader:
             out["excerpt_only"] = p["access"] == "excerpt"
         return out
 
+    @cached_property
+    def _attached_index(self) -> dict[tuple[str, str], list[StageEvent]]:
+        """(attempt, card) -> its ``attached`` events, built once per reader."""
+        out: dict[tuple[str, str], list[StageEvent]] = defaultdict(list)
+        for e in self.events:
+            if e.decision == "attached" and e.attached_to:
+                out[(e.attempt_id, e.attached_to)].append(e)
+        return out
+
     def attached(self, attempt_id: str, case_id: str, card_id: str,
                  passages: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-        """Context shown with a card (an objection or its reply): every ``attached`` event of the
-        attempt naming this card, in the order recorded, with the same text rules as the card."""
+        """Context shown with a card, under the same text rules as the card. ``relation`` says
+        what the CARD is (``stitch.attachment_relation``): ``answered_by`` (the card is an
+        objection; these parts are the article's answer, shown below it) or ``answers`` (the
+        card is a reply; this is the objection it answers, shown above it). Parts keep the order
+        the trace lists them in."""
         out, seen = [], set()
-        for e in self.events:
-            if (e.attempt_id != attempt_id or e.decision != "attached" or e.attached_to != card_id
-                    or e.passage_id in seen):
+        for e in self._attached_index.get((attempt_id, card_id), []):
+            if e.passage_id in seen:
                 continue
             seen.add(e.passage_id)
             p = passages.get(e.passage_id)
