@@ -47,6 +47,24 @@
   "range": "count",
   "scope": "Blocks promotion whatever Q says."
  },
+ "bypass_cost_delta": {
+  "formula": "Estimated cost per attempt minus the byp",
+  "name": "Cost of the stage",
+  "range": "usd",
+  "scope": "Unknown when either arm has no priced ca"
+ },
+ "bypass_path_delta": {
+  "formula": "Median critical path minus the bypass ar",
+  "name": "Delay of the stage",
+  "range": "ms",
+  "scope": "Difference of medians, not a paired medi"
+ },
+ "bypass_q_delta": {
+  "formula": "Mean over paired questions of this arm's",
+  "name": "Score gained by the stage",
+  "range": "-100 to 100",
+  "scope": "The bypass differs only in this stage."
+ },
  "cost_estimate": {
   "formula": "Σ usage × the run's pinned unit prices.",
   "name": "Estimated standalone cost",
@@ -191,6 +209,18 @@
   "range": "USD",
   "scope": "Actual dollars; fakes and subscription j"
  },
+ "stage_cost": {
+  "formula": "Estimated standalone cost of the stage's",
+  "name": "Stage cost",
+  "range": "usd",
+  "scope": "Provider-call stages (HyDE's embedding i"
+ },
+ "stage_critical_delay": {
+  "formula": "Duration of the stage's calls that lie o",
+  "name": "Time on the critical path",
+  "range": "ms",
+  "scope": "Parallel calls off the critical path add"
+ },
  "strong_precision": {
   "formula": "Cards graded 3+ ÷ cards shown.",
   "name": "Strong precision",
@@ -244,6 +274,12 @@
   "name": "n out",
   "range": "count",
   "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.redundant_out": {
+  "formula": "Kept passages whose text repeats another",
+  "name": "Repeats kept",
+  "range": "count",
+  "scope": "Summed across collections, then averaged"
  },
  "transition.strong_in": {
   "formula": "Count per question.",

@@ -99,6 +99,7 @@
   "date": null,
   "document_id": "syn-doc-bible-john",
   "document_title": "Synthetic work of John",
+  "excerpt_only": false,
   "genre": null,
   "grade": 3,
   "judgment_ids": [
@@ -109,6 +110,7 @@
   "reference": "Synthetic bible §0.5",
   "speaker": null,
   "text": null,
+  "text_withheld": "no stored text for this passage in the r",
   "voice": null
  },
  "run": {

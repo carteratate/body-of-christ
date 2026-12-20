@@ -19,6 +19,125 @@
  ],
  "attempts": 5,
  "baseline": "a111",
+ "bypass": {
+  "cohere": {
+   "bypass_arm": "a101",
+   "cost_delta_per_attempt": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_cost_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a101 over the 2 paired q",
+    "unit": "usd",
+    "value": -0.0028597799999999993,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_delta_ms": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_path_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a101 over the 2 paired q",
+    "unit": "ms",
+    "value": 529.0,
+    "version": "timing-v1"
+   },
+   "q_delta": {
+    "contributing": [],
+    "denominator": 2,
+    "exclusions": [],
+    "key": "bypass_q_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a101 over the 2 paired q",
+    "unit": null,
+    "value": 0.0,
+    "version": "scoring-v1/original-v1"
+   }
+  },
+  "hyde": {
+   "bypass_arm": "a011",
+   "cost_delta_per_attempt": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_cost_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a011 over the 2 paired q",
+    "unit": "usd",
+    "value": 0.003131789999999999,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_delta_ms": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_path_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a011 over the 2 paired q",
+    "unit": "ms",
+    "value": 218.0,
+    "version": "timing-v1"
+   },
+   "q_delta": {
+    "contributing": [],
+    "denominator": 2,
+    "exclusions": [],
+    "key": "bypass_q_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a011 over the 2 paired q",
+    "unit": null,
+    "value": 10.825934427175781,
+    "version": "scoring-v1/original-v1"
+   }
+  },
+  "listwise": {
+   "bypass_arm": "a110",
+   "cost_delta_per_attempt": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_cost_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a110 over the 2 paired q",
+    "unit": "usd",
+    "value": 0.01381029,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_delta_ms": {
+    "contributing": [],
+    "denominator": 4,
+    "exclusions": [],
+    "key": "bypass_path_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a110 over the 2 paired q",
+    "unit": "ms",
+    "value": 1949.0,
+    "version": "timing-v1"
+   },
+   "q_delta": {
+    "contributing": [],
+    "denominator": 2,
+    "exclusions": [],
+    "key": "bypass_q_delta",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "candidate minus a110 over the 2 paired q",
+    "unit": null,
+    "value": 1.5919327687818026,
+    "version": "scoring-v1/original-v1"
+   }
+  }
+ },
  "cohort": [
   "a000",
   "a100",
@@ -167,6 +286,252 @@
   "run_id": "contract-syn",
   "suite": "synthetic-5-seed0"
  },
+ "stage_costs": {
+  "cohere": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": 0.002,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 359.2,
+    "version": "timing-v1"
+   }
+  },
+  "embed": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": 4.3799999999999996e-06,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 125.4,
+    "version": "timing-v1"
+   }
+  },
+  "hyde": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": 0.0022811999999999997,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 941.2,
+    "version": "timing-v1"
+   }
+  },
+  "listwise": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": 0.013229399999999999,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 2150.8,
+    "version": "timing-v1"
+   }
+  },
+  "retrieve:fts": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [
+     "no priced spans"
+    ],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": null,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 0.0,
+    "version": "timing-v1"
+   }
+  },
+  "retrieve:hyde": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [
+     "no priced spans"
+    ],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": null,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 160.6,
+    "version": "timing-v1"
+   }
+  },
+  "retrieve:query": {
+   "cost_per_attempt": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [
+     "no priced spans"
+    ],
+    "key": "stage_cost",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "estimated standalone cost of this provid",
+    "unit": "usd",
+    "value": null,
+    "version": "fixture-2026-12-20"
+   },
+   "critical_path_ms": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "stage_critical_delay",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "time this provider-call stage spends on ",
+    "unit": "ms",
+    "value": 87.6,
+    "version": "timing-v1"
+   }
+  }
+ },
  "stages": [
   {
    "attempts": 5,
@@ -182,10 +547,10 @@
      "key": "transition.cap_cost",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "efficiency": {
      "contributing": [
@@ -198,10 +563,10 @@
      "key": "transition.efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_in": {
      "contributing": [
@@ -214,10 +579,10 @@
      "key": "transition.grade4_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_out": {
      "contributing": [
@@ -230,10 +595,10 @@
      "key": "transition.grade4_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 1.2,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_survival": {
      "contributing": [
@@ -246,10 +611,10 @@
      "key": "transition.grade4_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "low_removed": {
      "contributing": [
@@ -262,10 +627,10 @@
      "key": "transition.low_removed",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "n_in": {
      "contributing": [
@@ -278,10 +643,10 @@
      "key": "transition.n_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "n_out": {
      "contributing": [
@@ -294,10 +659,26 @@
      "key": "transition.n_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 7,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
+    },
+    "redundant_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.redundant_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
     },
     "strong_in": {
      "contributing": [
@@ -310,10 +691,10 @@
      "key": "transition.strong_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "strong_out": {
      "contributing": [
@@ -326,10 +707,10 @@
      "key": "transition.strong_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 2.6,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "strong_survival": {
      "contributing": [
@@ -342,10 +723,10 @@
      "key": "transition.strong_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "topk_efficiency": {
      "contributing": [
@@ -358,10 +739,10 @@
      "key": "transition.topk_efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "unjudged_in": {
      "contributing": [
@@ -374,10 +755,10 @@
      "key": "transition.unjudged_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "unjudged_out": {
      "contributing": [
@@ -390,13 +771,14 @@
      "key": "transition.unjudged_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     }
    },
    "in_grades": null,
+   "instances": 5,
    "out_grades": {
     "0": 4,
     "1": 10,
@@ -405,6 +787,7 @@
     "4": 6,
     "unjudged": 0
    },
+   "per_collection": {},
    "retrieval": true,
    "stage": "retrieve:fts"
   },
@@ -422,10 +805,10 @@
      "key": "transition.cap_cost",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "efficiency": {
      "contributing": [
@@ -438,10 +821,10 @@
      "key": "transition.efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_in": {
      "contributing": [
@@ -454,10 +837,10 @@
      "key": "transition.grade4_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_out": {
      "contributing": [
@@ -470,10 +853,10 @@
      "key": "transition.grade4_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 0.6,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_survival": {
      "contributing": [
@@ -486,10 +869,10 @@
      "key": "transition.grade4_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "low_removed": {
      "contributing": [
@@ -502,10 +885,10 @@
      "key": "transition.low_removed",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "n_in": {
      "contributing": [
@@ -518,10 +901,10 @@
      "key": "transition.n_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "n_out": {
      "contributing": [
@@ -534,10 +917,26 @@
      "key": "transition.n_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 6.6,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
+    },
+    "redundant_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.redundant_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
     },
     "strong_in": {
      "contributing": [
@@ -550,10 +949,10 @@
      "key": "transition.strong_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "strong_out": {
      "contributing": [
@@ -566,10 +965,10 @@
      "key": "transition.strong_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 2.4,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "strong_survival": {
      "contributing": [
@@ -582,10 +981,10 @@
      "key": "transition.strong_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "topk_efficiency": {
      "contributing": [
@@ -598,10 +997,10 @@
      "key": "transition.topk_efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "unjudged_in": {
      "contributing": [
@@ -614,10 +1013,10 @@
      "key": "transition.unjudged_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "unjudged_out": {
      "contributing": [
@@ -630,13 +1029,14 @@
      "key": "transition.unjudged_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     }
    },
    "in_grades": null,
+   "instances": 5,
    "out_grades": {
     "0": 3,
     "1": 12,
@@ -645,6 +1045,7 @@
     "4": 3,
     "unjudged": 0
    },
+   "per_collection": {},
    "retrieval": true,
    "stage": "retrieve:query"
   },
@@ -662,10 +1063,10 @@
      "key": "transition.cap_cost",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "efficiency": {
      "contributing": [
@@ -678,10 +1079,10 @@
      "key": "transition.efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_in": {
      "contributing": [
@@ -694,10 +1095,10 @@
      "key": "transition.grade4_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_out": {
      "contributing": [
@@ -710,10 +1111,10 @@
      "key": "transition.grade4_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 1.2,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_survival": {
      "contributing": [
@@ -726,10 +1127,10 @@
      "key": "transition.grade4_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "low_removed": {
      "contributing": [
@@ -742,10 +1143,10 @@
      "key": "transition.low_removed",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "n_in": {
      "contributing": [
@@ -758,10 +1159,10 @@
      "key": "transition.n_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "n_out": {
      "contributing": [
@@ -774,10 +1175,26 @@
      "key": "transition.n_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 9,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
+    },
+    "redundant_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 0,
+     "exclusions": [],
+     "key": "transition.redundant_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances averaged, ",
+     "unit": null,
+     "value": null,
+     "version": "transitions-v2"
     },
     "strong_in": {
      "contributing": [
@@ -790,10 +1207,10 @@
      "key": "transition.strong_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "strong_out": {
      "contributing": [
@@ -806,10 +1223,10 @@
      "key": "transition.strong_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 3.4,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "strong_survival": {
      "contributing": [
@@ -822,10 +1239,10 @@
      "key": "transition.strong_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "topk_efficiency": {
      "contributing": [
@@ -838,10 +1255,10 @@
      "key": "transition.topk_efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "unjudged_in": {
      "contributing": [
@@ -854,10 +1271,10 @@
      "key": "transition.unjudged_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 0 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": null,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "unjudged_out": {
      "contributing": [
@@ -870,13 +1287,14 @@
      "key": "transition.unjudged_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     }
    },
    "in_grades": null,
+   "instances": 5,
    "out_grades": {
     "0": 6,
     "1": 14,
@@ -885,6 +1303,7 @@
     "4": 6,
     "unjudged": 0
    },
+   "per_collection": {},
    "retrieval": true,
    "stage": "retrieve:hyde"
   },
@@ -902,10 +1321,10 @@
      "key": "transition.cap_cost",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 0.0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "efficiency": {
      "contributing": [
@@ -918,10 +1337,10 @@
      "key": "transition.efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 1.0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_in": {
      "contributing": [
@@ -934,10 +1353,10 @@
      "key": "transition.grade4_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances summed, th",
      "unit": null,
      "value": 2,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_out": {
      "contributing": [
@@ -950,10 +1369,10 @@
      "key": "transition.grade4_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances summed, th",
      "unit": null,
      "value": 2,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "grade4_survival": {
      "contributing": [
@@ -966,10 +1385,10 @@
      "key": "transition.grade4_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 4 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 1.0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "low_removed": {
      "contributing": [
@@ -982,10 +1401,10 @@
      "key": "transition.low_removed",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 0.0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "n_in": {
      "contributing": [
@@ -998,10 +1417,10 @@
      "key": "transition.n_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances summed, th",
      "unit": null,
      "value": 13.8,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "n_out": {
      "contributing": [
@@ -1014,10 +1433,26 @@
      "key": "transition.n_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances summed, th",
      "unit": null,
      "value": 13.8,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
+    },
+    "redundant_out": {
+     "contributing": [
+      "contract-syn:synthetic-00:a111:0",
+      "contract-syn:synthetic-01:a111:0",
+      "contract-syn:synthetic-02:a111:0"
+     ],
+     "denominator": 5,
+     "exclusions": [],
+     "key": "transition.redundant_out",
+     "n_contributing": 5,
+     "numerator": null,
+     "scope": "each question's own instances summed, th",
+     "unit": null,
+     "value": 0,
+     "version": "transitions-v2"
     },
     "strong_in": {
      "contributing": [
@@ -1030,10 +1465,10 @@
      "key": "transition.strong_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances summed, th",
      "unit": null,
      "value": 4.8,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "strong_out": {
      "contributing": [
@@ -1046,10 +1481,10 @@
      "key": "transition.strong_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances summed, th",
      "unit": null,
      "value": 4.8,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "strong_survival": {
      "contributing": [
@@ -1062,10 +1497,10 @@
      "key": "transition.strong_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 4 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 1.0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "topk_efficiency": {
      "contributing": [
@@ -1078,10 +1513,10 @@
      "key": "transition.topk_efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances averaged, ",
      "unit": null,
      "value": 1.0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "unjudged_in": {
      "contributing": [
@@ -1094,10 +1529,10 @@
      "key": "transition.unjudged_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances summed, th",
      "unit": null,
      "value": 0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     },
     "unjudged_out": {
      "contributing": [
@@ -1110,10 +1545,10 @@
      "key": "transition.unjudged_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "macro-average over 5 of 5 questions wher",
+     "scope": "each question's own instances summed, th",
      "unit": null,
      "value": 0,
-     "version": "transitions-v1"
+     "version": "transitions-v2"
     }
    },
    "in_grades": {
@@ -1124,6 +1559,7 @@
     "4": 10,
     "unjudged": 0
    },
+   "instances": 5,
    "out_grades": {
     "0": 10,
     "1": 21,
@@ -1132,6 +1568,7 @@
     "4": 10,
     "unjudged": 0
    },
+   "per_collection": {},
    "retrieval": false,
    "stage": "fuse"
   }

@@ -45,8 +45,7 @@
   "synthetic_judgments": true
  },
  "missing": [
-  "browser render",
-  "first grade 3+ displayed"
+  "browser render"
  ],
  "missing_reason": "In-process and fixture runs have no brow",
  "paired_cases": [
@@ -75,6 +74,40 @@
      "ms": 292.0
     }
    ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 261.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 331.0,
+    "version": "timing-v1"
+   },
    "max": 413.0,
    "median": {
     "contributing": [
@@ -121,6 +154,40 @@
      "ms": 2985.0
     }
    ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 239.5,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "2 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 3399.5,
+    "version": "timing-v1"
+   },
    "max": 32985.0,
    "median": {
     "contributing": [
@@ -167,6 +234,40 @@
      "ms": 823.0
     }
    ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 231.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 740.5,
+    "version": "timing-v1"
+   },
    "max": 823.0,
    "median": {
     "contributing": [
@@ -213,6 +314,40 @@
      "ms": 2630.0
     }
    ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a011:0",
+     "contract-syn:synthetic-01:a011:0",
+     "contract-syn:synthetic-02:a011:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 323.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a011:0",
+     "contract-syn:synthetic-01:a011:0",
+     "contract-syn:synthetic-02:a011:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 2994.0,
+    "version": "timing-v1"
+   },
    "max": 4165.0,
    "median": {
     "contributing": [
@@ -259,6 +394,40 @@
      "ms": 1724.0
     }
    ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 320.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 1377.5,
+    "version": "timing-v1"
+   },
    "max": 1724.0,
    "median": {
     "contributing": [
@@ -305,6 +474,40 @@
      "ms": 2801.0
     }
    ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a101:0",
+     "contract-syn:synthetic-01:a101:0",
+     "contract-syn:synthetic-02:a101:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 313.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a101:0",
+     "contract-syn:synthetic-01:a101:0",
+     "contract-syn:synthetic-02:a101:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 3405.5,
+    "version": "timing-v1"
+   },
    "max": 4555.0,
    "median": {
     "contributing": [
@@ -351,6 +554,40 @@
      "ms": 1694.0
     }
    ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a110:0",
+     "contract-syn:synthetic-01:a110:0",
+     "contract-syn:synthetic-02:a110:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 301.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a110:0",
+     "contract-syn:synthetic-01:a110:0",
+     "contract-syn:synthetic-02:a110:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 1666.5,
+    "version": "timing-v1"
+   },
    "max": 1800.0,
    "median": {
     "contributing": [
@@ -397,6 +634,40 @@
      "ms": 4003.0
     }
    ],
+   "first_backend_result": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "first_backend_result",
+    "n_contributing": 5,
+    "numerator": null,
+    "scope": "latency-eligible attempts with retrieval",
+    "unit": "ms",
+    "value": 275.0,
+    "version": "timing-v1"
+   },
+   "first_strong_displayed": {
+    "contributing": [
+     "contract-syn:synthetic-00:a111:0",
+     "contract-syn:synthetic-01:a111:0",
+     "contract-syn:synthetic-02:a111:0"
+    ],
+    "denominator": 4,
+    "exclusions": [
+     "1 attempt(s) displayed no grade 3+ card "
+    ],
+    "key": "first_strong_displayed",
+    "n_contributing": 4,
+    "numerator": null,
+    "scope": "latency-eligible attempts that displayed",
+    "unit": "ms",
+    "value": 3347.0,
+    "version": "timing-v1"
+   },
    "max": 5386.0,
    "median": {
     "contributing": [

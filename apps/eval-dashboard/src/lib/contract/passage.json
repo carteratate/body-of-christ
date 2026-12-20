@@ -121,6 +121,7 @@
   "date": "c. 393, early in his priesthood",
   "document_id": "9f9e37c9-cc43-53ee-82dc-c61b22151839",
   "document_title": "Our Lord’s Sermon on the Mount",
+  "excerpt_only": false,
   "genre": "commentary",
   "grade": 4,
   "judgment_ids": [
@@ -132,6 +133,7 @@
   "reference": "Our Lord’s Sermon on the Mount, Book II ",
   "speaker": null,
   "text": "13. But since, however few they may be, ",
+  "text_withheld": null,
   "voice": null
  },
  "run": {

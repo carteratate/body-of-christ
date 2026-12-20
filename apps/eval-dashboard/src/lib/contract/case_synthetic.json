@@ -8,12 +8,14 @@
    "displayed": [
     {
      "access": "full",
+     "attached": [],
      "author": "Paul",
      "collection": "bible",
      "content_sha256": "c1acd47ae4786b4664507bd4ff2268101d8b956c",
      "date": null,
      "document_id": "syn-doc-bible-paul",
      "document_title": "Synthetic work of Paul",
+     "excerpt_only": false,
      "genre": null,
      "grade": 1,
      "judgment_ids": [
@@ -25,16 +27,19 @@
      "reference": "Synthetic bible §0.8",
      "speaker": null,
      "text": null,
+     "text_withheld": "no stored text for this passage in the r",
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "John",
      "collection": "bible",
      "content_sha256": "c426c08713657bcb18dcfd56c01a18ffe21dd805",
      "date": null,
      "document_id": "syn-doc-bible-john",
      "document_title": "Synthetic work of John",
+     "excerpt_only": false,
      "genre": null,
      "grade": 2,
      "judgment_ids": [
@@ -46,16 +51,19 @@
      "reference": "Synthetic bible §0.13",
      "speaker": null,
      "text": null,
+     "text_withheld": "no stored text for this passage in the r",
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "Matthew",
      "collection": "bible",
      "content_sha256": "4ad64c1a3596f9a31dbc13fed8e8af07a681c263",
      "date": null,
      "document_id": "syn-doc-bible-matthew",
      "document_title": "Synthetic work of Matthew",
+     "excerpt_only": false,
      "genre": null,
      "grade": 3,
      "judgment_ids": [
@@ -67,6 +75,7 @@
      "reference": "Synthetic bible §0.11",
      "speaker": null,
      "text": null,
+     "text_withheld": "no stored text for this passage in the r",
      "voice": null
     }
    ],
@@ -280,12 +289,14 @@
    "displayed": [
     {
      "access": "full",
+     "attached": [],
      "author": "Paul",
      "collection": "bible",
      "content_sha256": "c1acd47ae4786b4664507bd4ff2268101d8b956c",
      "date": null,
      "document_id": "syn-doc-bible-paul",
      "document_title": "Synthetic work of Paul",
+     "excerpt_only": false,
      "genre": null,
      "grade": 1,
      "judgment_ids": [
@@ -297,16 +308,19 @@
      "reference": "Synthetic bible §0.8",
      "speaker": null,
      "text": null,
+     "text_withheld": "no stored text for this passage in the r",
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "John",
      "collection": "bible",
      "content_sha256": "7d89ab9696815c14658b91b1407e8fe626d6c1f4",
      "date": null,
      "document_id": "syn-doc-bible-john",
      "document_title": "Synthetic work of John",
+     "excerpt_only": false,
      "genre": null,
      "grade": 3,
      "judgment_ids": [
@@ -318,16 +332,19 @@
      "reference": "Synthetic bible §0.5",
      "speaker": null,
      "text": null,
+     "text_withheld": "no stored text for this passage in the r",
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "Matthew",
      "collection": "bible",
      "content_sha256": "4ad64c1a3596f9a31dbc13fed8e8af07a681c263",
      "date": null,
      "document_id": "syn-doc-bible-matthew",
      "document_title": "Synthetic work of Matthew",
+     "excerpt_only": false,
      "genre": null,
      "grade": 3,
      "judgment_ids": [
@@ -339,6 +356,7 @@
      "reference": "Synthetic bible §0.11",
      "speaker": null,
      "text": null,
+     "text_withheld": "no stored text for this passage in the r",
      "voice": null
     }
    ],
@@ -585,12 +603,14 @@
    "displayed": [
     {
      "access": "full",
+     "attached": [],
      "author": "John",
      "collection": "bible",
      "content_sha256": "c426c08713657bcb18dcfd56c01a18ffe21dd805",
      "date": null,
      "document_id": "syn-doc-bible-john",
      "document_title": "Synthetic work of John",
+     "excerpt_only": false,
      "genre": null,
      "grade": 2,
      "judgment_ids": [
@@ -602,16 +622,19 @@
      "reference": "Synthetic bible §0.13",
      "speaker": null,
      "text": null,
+     "text_withheld": "no stored text for this passage in the r",
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "Matthew",
      "collection": "bible",
      "content_sha256": "4ad64c1a3596f9a31dbc13fed8e8af07a681c263",
      "date": null,
      "document_id": "syn-doc-bible-matthew",
      "document_title": "Synthetic work of Matthew",
+     "excerpt_only": false,
      "genre": null,
      "grade": 3,
      "judgment_ids": [
@@ -623,16 +646,19 @@
      "reference": "Synthetic bible §0.11",
      "speaker": null,
      "text": null,
+     "text_withheld": "no stored text for this passage in the r",
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "Thomas Aquinas",
      "collection": "summa",
      "content_sha256": "6323208fcb4adc859349fbe58134aa955c8ca1b6",
      "date": null,
      "document_id": "syn-doc-summa-aquinas",
      "document_title": "Synthetic work of Thomas Aquinas",
+     "excerpt_only": false,
      "genre": null,
      "grade": 3,
      "judgment_ids": [
@@ -644,6 +670,7 @@
      "reference": "Synthetic summa §0.16",
      "speaker": null,
      "text": null,
+     "text_withheld": "no stored text for this passage in the r",
      "voice": null
     }
    ],

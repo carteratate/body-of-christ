@@ -41,6 +41,10 @@ VOLATILE = {"created_at": "2026-01-01T00:00:00+00:00", "exported_at": "2026-01-0
 # cannot produce them. Anything else always null or always empty fails the drift test,
 # because tsc cannot check a type it never sees a value of (an empty JSON list types as never[]).
 ALLOW_EMPTY = {
+    # the fixtures attach no objection or answer to a card
+    "case.arms[].displayed[].attached",
+    # the synthetic run's per-collection stages run once per question, so no split is reported
+    "trace.stages[].per_collection",
     # a reader record's optional fields: the fixtures have no speaker, voice, genre or category, no excluded arm and no merge
     "case.arms[].displayed[].voice",
     "case.arms[].excluded",

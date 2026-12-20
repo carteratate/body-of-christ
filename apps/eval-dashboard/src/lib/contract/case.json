@@ -8,12 +8,14 @@
    "displayed": [
     {
      "access": "full",
+     "attached": [],
      "author": null,
      "collection": "bible",
      "content_sha256": "caf4e3779480288299dd56b4a2520fb77c05dd73",
      "date": null,
      "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
      "document_title": "Matthew",
+     "excerpt_only": false,
      "genre": null,
      "grade": 3,
      "judgment_ids": [
@@ -26,16 +28,19 @@
      "reference": "Matthew 6:5–15",
      "speaker": null,
      "text": "“When you pray, you shall not be as the ",
+     "text_withheld": null,
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": null,
      "collection": "bible",
      "content_sha256": "eae7b73bec875c3f23d749ed46dc3b0ea1afc313",
      "date": null,
      "document_id": "f6c464a4-98e0-52be-9599-49d778fca15e",
      "document_title": "Philippians",
+     "excerpt_only": false,
      "genre": null,
      "grade": 3,
      "judgment_ids": [
@@ -48,16 +53,19 @@
      "reference": "Philippians 4:1–9",
      "speaker": null,
      "text": "Therefore, my brothers, beloved and long",
+     "text_withheld": null,
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "Thomas Aquinas",
      "collection": "summa",
      "content_sha256": "ea55b0d4473fad04708a0ec1325e33798246cc26",
      "date": "1265 to 1274",
      "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
      "document_title": "Summa Theologiae",
+     "excerpt_only": false,
      "genre": null,
      "grade": 4,
      "judgment_ids": [
@@ -70,16 +78,19 @@
      "reference": "Summa Theologiae II-II, q. 83, a. 2, ad ",
      "speaker": null,
      "text": "We need to pray to God, not in order to ",
+     "text_withheld": null,
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "Augustine",
      "collection": "church-fathers",
      "content_sha256": "20c5a5dd341bfff0e686781e779ca632a63137c3",
      "date": null,
      "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
      "document_title": "Letters of Augustine",
+     "excerpt_only": false,
      "genre": "letter",
      "grade": 4,
      "judgment_ids": [
@@ -91,16 +102,19 @@
      "reference": "Letters of Augustine, Letter CXXX · To P",
      "speaker": null,
      "text": "16. With the same design He added: “Ask,",
+     "text_withheld": null,
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "Thomas Aquinas (compiler)",
      "collection": "theologians",
      "content_sha256": "65fd155cd77a11a6a10d9a2af8b6140eb9709d8e",
      "date": "1264",
      "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
      "document_title": "Catena Aurea: Gospel of Matthew",
+     "excerpt_only": false,
      "genre": "commentary",
      "grade": 3,
      "judgment_ids": [
@@ -113,6 +127,7 @@
      "reference": "Catena Aurea: Gospel of Matthew, Chapter",
      "speaker": "Jerome",
      "text": "Or this there starts up a heresy of cert",
+     "text_withheld": null,
      "voice": null
     }
    ],
@@ -363,12 +378,14 @@
    "displayed": [
     {
      "access": "full",
+     "attached": [],
      "author": null,
      "collection": "bible",
      "content_sha256": "caf4e3779480288299dd56b4a2520fb77c05dd73",
      "date": null,
      "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
      "document_title": "Matthew",
+     "excerpt_only": false,
      "genre": null,
      "grade": 3,
      "judgment_ids": [
@@ -381,16 +398,19 @@
      "reference": "Matthew 6:5–15",
      "speaker": null,
      "text": "“When you pray, you shall not be as the ",
+     "text_withheld": null,
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": null,
      "collection": "bible",
      "content_sha256": "eae7b73bec875c3f23d749ed46dc3b0ea1afc313",
      "date": null,
      "document_id": "f6c464a4-98e0-52be-9599-49d778fca15e",
      "document_title": "Philippians",
+     "excerpt_only": false,
      "genre": null,
      "grade": 3,
      "judgment_ids": [
@@ -403,16 +423,19 @@
      "reference": "Philippians 4:1–9",
      "speaker": null,
      "text": "Therefore, my brothers, beloved and long",
+     "text_withheld": null,
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "Thomas Aquinas",
      "collection": "summa",
      "content_sha256": "ea55b0d4473fad04708a0ec1325e33798246cc26",
      "date": "1265 to 1274",
      "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
      "document_title": "Summa Theologiae",
+     "excerpt_only": false,
      "genre": null,
      "grade": 4,
      "judgment_ids": [
@@ -425,16 +448,19 @@
      "reference": "Summa Theologiae II-II, q. 83, a. 2, ad ",
      "speaker": null,
      "text": "We need to pray to God, not in order to ",
+     "text_withheld": null,
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "Augustine",
      "collection": "church-fathers",
      "content_sha256": "20c5a5dd341bfff0e686781e779ca632a63137c3",
      "date": null,
      "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
      "document_title": "Letters of Augustine",
+     "excerpt_only": false,
      "genre": "letter",
      "grade": 4,
      "judgment_ids": [
@@ -446,16 +472,19 @@
      "reference": "Letters of Augustine, Letter CXXX · To P",
      "speaker": null,
      "text": "16. With the same design He added: “Ask,",
+     "text_withheld": null,
      "voice": null
     },
     {
      "access": "full",
+     "attached": [],
      "author": "Thomas Aquinas (compiler)",
      "collection": "theologians",
      "content_sha256": "65fd155cd77a11a6a10d9a2af8b6140eb9709d8e",
      "date": "1264",
      "document_id": "6223b848-d680-53f9-b781-ecddad91aa39",
      "document_title": "Catena Aurea: Gospel of Matthew",
+     "excerpt_only": false,
      "genre": "commentary",
      "grade": 3,
      "judgment_ids": [
@@ -468,6 +497,7 @@
      "reference": "Catena Aurea: Gospel of Matthew, Chapter",
      "speaker": "Jerome",
      "text": "Or this there starts up a heresy of cert",
+     "text_withheld": null,
      "voice": null
     }
    ],

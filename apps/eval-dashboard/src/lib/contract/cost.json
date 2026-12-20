@@ -356,6 +356,21 @@
   "a010"
  ],
  "cohort_limited": false,
+ "explanations": {
+  "calls": 0,
+  "estimate": {
+   "contributing": [],
+   "denominator": null,
+   "exclusions": [],
+   "key": "cost_estimate",
+   "n_contributing": 0,
+   "numerator": null,
+   "scope": "optional explanations, outside every arm",
+   "unit": "usd",
+   "value": 0,
+   "version": "fixture-2026-12-20"
+  }
+ },
  "exploratory": false,
  "indicators": {
   "billing": [
@@ -388,6 +403,10 @@
    "output_tokens": 11958.0
   }
  },
+ "missing": [
+  "current repricing"
+ ],
+ "missing_reason": "Repricing needs each call's tokens or se",
  "note": "Estimates multiply recorded usage by the",
  "paired_cases": [
   "synthetic-00",
