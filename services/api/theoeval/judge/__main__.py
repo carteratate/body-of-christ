@@ -1,0 +1,125 @@
+"""Command line for the judge queue. Run from ``services/api``:
+
+    python -m theoeval.judge command                      print the exact judge command
+    python -m theoeval.judge preflight --extra-usage-off-confirmed 2026-12-21
+                                                          run the preflight (one canary call)
+    python -m theoeval.judge pilot --run RUN_ID --extra-usage-off-confirmed 2026-12-21
+                                  [--max-jobs N] [--max-tokens N] [--concurrency 1] [--dry-run]
+                                                          judge the prayer fixture; resumable
+    python -m theoeval.judge status --run RUN_ID          job states
+    python -m theoeval.judge export --run RUN_ID --out FILE
+                                                          write pending jobs as JSONL
+
+``preflight`` and ``pilot`` (without ``--dry-run``) use the subscription: Carter runs them.
+Every other command starts no process. Exit status 3 means refused or stopped early.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+import tempfile
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+from theoeval.artifacts import RunDir
+from theoeval.judge.backend import DEFAULT_EFFORT, DEFAULT_MODEL, ClaudeSubscriptionBackend, Invocation, SubprocessPort
+from theoeval.judge.preflight import describe_command, preflight, write_report
+
+
+def _fresh_workdir() -> Path:
+    return Path(tempfile.mkdtemp(prefix="theoeval-judge-", dir="/tmp"))
+
+
+def _invocation(a: argparse.Namespace) -> Invocation:
+    return Invocation(model=a.model, effort=a.effort or None)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m theoeval.judge")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("command", "preflight", "pilot"):
+        p = sub.add_parser(name)
+        p.add_argument("--model", default=DEFAULT_MODEL)
+        p.add_argument("--effort", default=DEFAULT_EFFORT)
+        if name != "command":
+            p.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
+    pilot = sub.choices["pilot"]
+    pilot.add_argument("--run", required=True)
+    pilot.add_argument("--fixture", default="prayer")
+    pilot.add_argument("--max-jobs", type=int, default=None)
+    pilot.add_argument("--max-tokens", type=int, default=None)
+    pilot.add_argument("--concurrency", type=int, default=1)
+    pilot.add_argument("--repetitions", type=int, default=1)
+    pilot.add_argument("--dry-run", action="store_true", help="plan and report jobs; start no process")
+    for name in ("status", "export"):
+        p = sub.add_parser(name)
+        p.add_argument("--run", required=True)
+        if name == "export":
+            p.add_argument("--out", required=True, type=Path)
+    a = ap.parse_args(argv)
+
+    if a.cmd == "command":
+        print(describe_command(_invocation(a)))
+        return 0
+    if a.cmd == "status":
+        from theoeval.judge.queue import JobBook
+
+        book = JobBook.load(RunDir.open(a.run))
+        for state, n in sorted(Counter(book.state(j) for j in book.jobs).items()):
+            print(f"{state:12} {n}")
+        return 0
+    if a.cmd == "export":
+        from theoeval.judge.queue import export_pending
+
+        print(f"{export_pending(RunDir.open(a.run), a.out)} pending jobs written to {a.out}")
+        return 0
+
+    inv = _invocation(a)
+    prep = None
+    if a.cmd == "pilot":
+        from theoeval.judge.pilot import prepare_fixture_run
+
+        prep = prepare_fixture_run(a.fixture, run_id=a.run, home=None, model=inv.model, effort=inv.effort,
+                                   repetitions=a.repetitions)
+        planned = Counter((j.task, j.jobable) for j in prep.jobs)
+        print(f"run {a.run}: pool {prep.pool.name} v{prep.pool.version} ({len(prep.pool.entries)} entries); "
+              f"jobs {dict(planned)}; worst-case tokens {sum(j.est_tokens for j in prep.jobs)}")
+        if a.dry_run:
+            return 0
+
+    workdir = _fresh_workdir()
+    port = SubprocessPort()
+    report = preflight(port, workdir, invocation=inv, parent_env=dict(os.environ),
+                       extra_usage_off_confirmed=a.extra_usage_off_confirmed)
+    for c in report.checks:
+        print(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
+    if a.cmd == "preflight":
+        return 0 if report.ok else 3
+    assert prep is not None
+    write_report(report, prep.run.path / "judge_preflight.json")
+    if not report.ok:
+        print("refused: jobs stay pending; `export` writes them out")
+        return 3
+
+    from theoeval.judge.queue import JudgeQueue, Limits
+
+    q = JudgeQueue(
+        run=prep.run, backend=ClaudeSubscriptionBackend(port, workdir, inv), cases={prep.fixture.case.case_id: prep.fixture.case},
+        passages=prep.fixture.passages, texts=prep.texts, preflight=report,
+        limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens),
+        should_pause=lambda: (prep.run.path / "PAUSE").exists(),
+    )
+    r = q.run_queue()
+    print(f"stopped: {r.stopped}; dispatched {r.dispatched}; tokens {r.tokens_used} "
+          f"({r.tokens_unknown_tries} tries with unknown usage); states {r.counts}; "
+          f"remaining {len(r.remaining)}; exhausted {len(r.exhausted)}")
+    if r.detail:
+        print(f"detail: {r.detail}")
+    return 0 if r.stopped == "done" else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())
