@@ -955,3 +955,72 @@ def test_repeated_backend_errors_stop_the_run(prep, tmp_path):
     cli = FakeCli(script=broken)
     r = _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path)).run_queue()
     assert r.stopped == "backend_errors" and cli.judge_calls == 3 and len(r.remaining) == len(prep.jobs)
+
+
+# --- Follow-ups from the final review of #702 ----------------------------------------------------
+
+
+def test_missing_inputs_refuse_instead_of_closing_jobs(prep, tmp_path):
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path))
+    q.cases = {}
+    with pytest.raises(QueueRefused, match="not given"):
+        q.run_queue()
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path))
+    q.passages = dict(list(prep.fixture.passages.items())[1:])
+    with pytest.raises(QueueRefused, match="not given"):
+        q.run_queue()
+    assert set(JobBook.load(prep.run).events) == {j.job_id for j in prep.jobs if not j.jobable}  # nothing closed
+    assert _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue().complete
+
+
+class _SwappedUsageCli(FakeCli):
+    def run(self, argv, *, env, cwd, stdin, timeout_s):
+        out = super().run(argv, env=env, cwd=cwd, stdin=stdin, timeout_s=timeout_s)
+        if "configuration check" in stdin:
+            return CliResult(0, out.stdout.replace(f'"modelUsage": {{"{MODEL}"', '"modelUsage": {"claude-haiku-5-5"'), "")
+        return out
+
+
+def test_canary_applies_the_per_call_model_checks(tmp_path):
+    r = preflight(_SwappedUsageCli(), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
+                  extra_usage_off_confirmed=date.today())
+    assert not r.ok and "no substitution" in next(c for c in r.checks if c.name == "canary").detail
+
+
+def test_a_resumed_pilot_keeps_its_pool_version(prep):
+    from theoeval.judge.pools import PoolStore
+
+    store = PoolStore()
+    extra = next(iter(prep.fixture.passages.values())).model_copy(update={"content_sha256": "e" * 64})
+    store.write(extend_pool(prep.pool, [Candidate(prep.fixture.case.case_id, extra, Provenance(
+        run_id="other", attempt_id="x", stage="fuse", passage_id="extra"))], created_at=AT))
+    again = prepare_fixture_run("prayer", run_id="judge-test", home=None, model=MODEL, effort="high", created_at=AT)
+    assert again.pool.version == prep.pool.version == 1
+    assert {j.job_id for j in again.jobs} == {j.job_id for j in prep.jobs}
+    fresh = prepare_fixture_run("prayer", run_id="judge-other", home=None, model=MODEL, effort="high", created_at=AT)
+    assert fresh.pool.version == 2
+
+
+def test_a_new_pool_version_keeps_every_context(prep):
+    from theoeval.judge.pools import PoolStore
+
+    p = next(iter(prep.fixture.passages.values())).model_copy(update={"context_sha256": "c" * 64})
+    v1 = build_pool("ctx", [_cand(p)], created_at=AT)
+    store = PoolStore()
+    store.write(v1)
+    narrowed = v1.model_copy(update={"version": 2, "parent_version": 1,
+                                     "entries": tuple(e.model_copy(update={"contexts": ()}) for e in v1.entries)})
+    with pytest.raises(Exception, match="contexts"):
+        store.write(narrowed)
+    with pytest.raises(Exception, match="frozen"):
+        store.write(v1)
+
+
+def test_a_crashed_pool_write_leaves_no_version(prep, tmp_path):
+    from theoeval.judge.pools import PoolStore
+
+    store = PoolStore()
+    d = Path(os.environ["THEOEVAL_HOME"]) / "pools" / prep.pool.name
+    (d / ".v2.json.crash.tmp").write_text('{"half')  # what a killed writer leaves
+    assert store.versions(prep.pool.name) == [1] and store.latest(prep.pool.name) == prep.pool
+    assert not list(d.glob(".v1.json.*.tmp"))  # the successful write cleaned up

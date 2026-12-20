@@ -136,6 +136,7 @@ def run_sample(fixture: str = "prayer", home: Path | None = None, run_id: str | 
             raise SampleError(f"{a.arm_id} called {sorted(called[a.attempt_id])}; the spec times {sorted(timed)}")
 
     rd = RunDir.create(manifest, home)
+    rd.append(fx.case)
     for p in fx.passages.values():
         rd.append(p)
     for a in attempts:
@@ -161,6 +162,7 @@ def run_sample(fixture: str = "prayer", home: Path | None = None, run_id: str | 
 
     for profile in PROFILES.values():
         rd.write_derived(f"scores-{profile.name}", score_run(manifest, attempts, records["stage_events.jsonl"],
-                                                              judgments, profile, fx.passages))
+                                                              judgments, profile, fx.passages,
+                                                              {fx.case.case_id: fx.case}))
     export_run(rd)
     return rd

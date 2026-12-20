@@ -41,6 +41,13 @@ def _home(args) -> Path | None:
 
 
 def cmd_sample(args) -> int:
+    if args.synthetic:
+        from theoeval.synthetic import run_synthetic
+
+        rd = run_synthetic(home=_home(args), run_id=args.run_id, n_cases=args.cases, seed=args.seed)
+        print(f"run {rd.path.name}: {args.cases} synthetic questions x 8 arms scored and exported to {rd.path / 'tables'}")
+        print("open it with: .venv/bin/python -m theoeval dashboard")
+        return 0
     from theoeval.sample import run_sample
 
     rd = run_sample(args.fixture, home=_home(args), run_id=args.run_id)
@@ -189,6 +196,10 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("sample", help="run a committed fixture's arms offline, score them and export the tables")
     s.add_argument("--fixture", default="prayer")
     s.add_argument("--run-id", help="default sample-<fixture>-<UTC time>")
+    s.add_argument("--synthetic", action="store_true",
+                   help="instead, a seeded synthetic run of all eight arms over several invented questions")
+    s.add_argument("--cases", type=int, default=10, help="--synthetic: how many questions (3-10)")
+    s.add_argument("--seed", type=int, default=0, help="--synthetic: the random seed")
     s.set_defaults(fn=cmd_sample)
 
     e = sub.add_parser("export", help="rewrite one run's Parquet tables from its records")

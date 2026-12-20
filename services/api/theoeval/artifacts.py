@@ -34,6 +34,7 @@ from pydantic import ValidationError
 from theoeval.records import (
     SchemaVersionError,
     Attempt,
+    Case,
     Judgment,
     Manifest,
     Passage,
@@ -45,6 +46,7 @@ from theoeval.records import (
 R = TypeVar("R", bound=Record)
 
 APPEND_ONLY: dict[type[Record], str] = {
+    Case: "cases.jsonl",  # the cases the run searched, as it read them (step 2D)
     Attempt: "attempts.jsonl",
     Passage: "passages.jsonl",
     StageEvent: "stage_events.jsonl",

@@ -28,7 +28,7 @@ from dataclasses import dataclass
 from statistics import mean, median_low
 
 from theoeval.artifacts import latest_attempts
-from theoeval.records import Attempt, Judgment, Manifest, Passage, Score, StageEvent
+from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, Score, StageEvent
 from theoeval.scoring import Components, IncompleteJudgments, Profile, score_open
 
 COMPONENTS = ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")
@@ -114,8 +114,10 @@ def case_pools(
 
 def score_attempts(
     attempts: Iterable[Attempt], events: Sequence[StageEvent], judgments: Sequence[Judgment], profile: Profile,
-    passages: Mapping[str, Passage],
+    passages: Mapping[str, Passage], cases: Mapping[str, Case] | None = None,
 ) -> list[AttemptScore]:
+    """``cases``, when given, leaves exact-lookup and gap cases out of Q: they have their own
+    profiles (``theoeval.metrics``). An attempt of one is listed with that reason."""
     latest = latest_attempts(attempts)
     grades = passage_grades(judgments)
     sets = set_grades(judgments)
@@ -130,6 +132,11 @@ def score_attempts(
         judged = [grades[(a.case_id, p)] for p in pool if (a.case_id, p) in grades]
         pool_grades = [g for g, _ in judged]
         base = dict(attempt=a, pool_size=len(pool), unjudged_in_pool=len(pool) - len(judged))
+        kind = cases[a.case_id].profile if cases and a.case_id in cases else "open"
+        if kind != "open":
+            out.append(AttemptScore(components=None, excluded=f"{kind} case: not scored by Q (it has its own profile)",
+                                    contributing=(), **base))
+            continue
         if not scorable(a):
             out.append(AttemptScore(components=None, excluded=f"attempt {a.completion}"
                                     + ("" if a.quality_eligible else ", not quality-eligible"), contributing=(), **base))
@@ -188,11 +195,13 @@ def _components(scored: list[AttemptScore], profile: Profile) -> dict[str, float
 def score_run(
     manifest: Manifest, attempts: Iterable[Attempt], events: Sequence[StageEvent],
     judgments: Sequence[Judgment], profile: Profile, passages: Mapping[str, Passage],
+    cases: Mapping[str, Case] | None = None,
 ) -> list[Score]:
     """One Score per (arm, case), repetitions averaged, then one per arm over the cases every
-    arm scored. ``missing`` on an arm's aggregate counts the cases left out of the pairing."""
+    arm scored. ``missing`` on an arm's aggregate counts the cases left out of the pairing.
+    With ``cases``, only open questions are scored here."""
     grades = passage_grades(judgments)
-    attempts = list(attempts)
+    attempts = [a for a in attempts if not cases or a.case_id not in cases or cases[a.case_id].profile == "open"]
     pools = case_pools(attempts, events, passages)
     scored = score_attempts(attempts, events, judgments, profile, passages)
     out: list[Score] = []
