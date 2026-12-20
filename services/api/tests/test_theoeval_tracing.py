@@ -117,6 +117,7 @@ async def test_tracing_off_records_nothing_and_leaves_no_active_trace():
 @pytest.mark.parametrize("scenario", SCENARIOS, ids=lambda s: s.name)
 async def test_every_event_is_a_valid_stage_event(scenario: Scenario):
     _, trace = await _traced(scenario.name)
+    assert not trace.errors, trace.errors  # a hook that raised dropped its stage
     events = stage_events(trace, attempt_id="att-1")
     assert all(isinstance(e, StageEvent) for e in events)
     assert {s.stage for s in trace.stages} <= set(STAGES)
@@ -310,6 +311,7 @@ def _count(snapshot: dict, port: str, label: str | None = None) -> int:
 async def test_every_arm_runs_offline_and_a_disabled_stage_makes_no_call(bits, scenario):
     snap, trace = await _traced(scenario, pipeline=FASTLANE_ARMS[bits])
     assert "error" not in snap, snap.get("error")
+    assert not trace.errors, trace.errors
     assert _ids(snap), "an arm returned nothing on a healthy script"
     hyde, cohere, llm = (b == "1" for b in bits)
     assert (_count(snap, "hyde") > 0) is hyde

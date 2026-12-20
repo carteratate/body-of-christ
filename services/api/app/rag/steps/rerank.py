@@ -304,7 +304,7 @@ def _trace_listwise(pool: list[RankedChunk], ranked: list[RankedChunk]) -> None:
     if trace is None or not pool:
         return
     trace.narrow(
-        "listwise", pool, ranked, reason="not_selected", opaque=True,
+        "listwise", pool, ranked, reason="", opaque=True,
         parents=tuple(s.stage_id for s in trace.stages if s.stage == "seat_trim"),
         info={"fallback": "upstream_order_used"} if ranked is pool else None,
     )
