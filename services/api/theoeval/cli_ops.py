@@ -234,13 +234,18 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     if worst is None:
         print(f"refused: the forecast is unbounded (no pinned price for {', '.join(f.unpriced)})", file=sys.stderr)
         return REFUSED
-    if worst > cap:
-        print(f"refused: the worst case with re-attempts is ${worst:,.2f}, above the ${cap} cap", file=sys.stderr)
-        return REFUSED
     live = _live()
     if live is None:
         return NOT_YET
-    _print({"approval": live.approval(plan, cached_keys=cached, cap_usd=cap)}, args.json)
+    sheet = live.approval(plan, cached_keys=cached, cap_usd=cap)
+    _print({"approval": sheet}, args.json)
+    if not sheet["can_start"]:
+        # The cap must cover the next search's worst case; below the whole plan's worst case
+        # the run starts and stops cleanly at the cap (live.approval, `cap_covers`).
+        print(f"refused: {'; '.join(sheet['refusals'])}", file=sys.stderr)
+        return REFUSED
+    if worst > cap:
+        print(f"note: the cap ${cap} covers {sheet['cap_covers']}", file=sys.stderr)
     try:
         rd = live.run_live(
             plan, cap_usd=cap, authorized_by=args.authorized_by.strip(), run_id=args.run_id,
@@ -250,8 +255,8 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
         print(f"refused: {exc}", file=sys.stderr)
         return REFUSED
     except getattr(live, "BudgetExhausted", BudgetExhausted) as exc:
-        print(f"stopped at the cap: {exc}\nRun {args.run_id} is resumable: repeat this command unchanged.",
-              file=sys.stderr)
+        # live.run_live's message says how far it got and how to go further.
+        print(f"stopped at the cap: {exc}", file=sys.stderr)
         return STOPPED_AT_CAP
     print(f"run {rd.path.name}: {len(plan.items)} items, live")
     return 0

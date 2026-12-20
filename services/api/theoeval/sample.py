@@ -137,6 +137,11 @@ def run_sample(fixture: str = "prayer", home: Path | None = None, run_id: str | 
 
     rd = RunDir.create(manifest, home)
     rd.append(fx.case)
+    # The fixture's public-domain text beside the records, as a live run writes its own:
+    # calibration takes only a source run that carries its texts (judging.md).
+    from theoeval.calibration.sources import TEXTS, write_texts
+
+    write_texts(rd.path / TEXTS, {p.content_sha256: fx.texts[p.content_sha256] for p in fx.passages.values()})
     for p in fx.passages.values():
         rd.append(p)
     for a in attempts:

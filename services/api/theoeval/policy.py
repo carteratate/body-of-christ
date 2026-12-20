@@ -40,6 +40,11 @@ class BudgetExhausted(RuntimeError):
     """The cap cannot cover the next request's worst case. Stop scheduling."""
 
 
+class WorstCaseExceeded(BudgetExhausted):
+    """A request cost more than its reserved worst case: the bound was wrong, and the money
+    is spent. Distinct from an ordinary stop at the cap, so it is reported plainly."""
+
+
 class Provider(Protocol):
     name: str
     billing: Billing
@@ -117,7 +122,7 @@ class SpendPolicy:
             self._reserved -= reserved
             self._spent += actual_usd
         if actual_usd > reserved:
-            raise BudgetExhausted(f"a request cost {actual_usd}, above its worst case {reserved}; stop the run")
+            raise WorstCaseExceeded(f"a request cost {actual_usd}, above its worst case {reserved}; stop the run")
 
     @property
     def spent(self) -> Decimal:
