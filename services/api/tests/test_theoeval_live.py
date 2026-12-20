@@ -9,6 +9,7 @@ arithmetic on fake calls.
 from __future__ import annotations
 
 import contextlib
+import json
 import dataclasses
 import socket
 from decimal import Decimal
@@ -455,16 +456,56 @@ def test_a_plan_whose_inputs_do_not_rebuild_their_keys_is_refused(home):
 # --- the run's own text store (judging.md: "A live capture must write it") ---------------
 
 
-def test_every_recorded_passage_has_its_text_beside_the_records(home):
+def _texts(rd):
     from theoeval.calibration.sources import JsonlTextStore
 
-    plan = make_plan(1)
-    rd, _ = run(plan, home)
-    store = JsonlTextStore(rd.path / live.TEXTS)  # hash-checks every line
+    return JsonlTextStore(rd.path / live.TEXTS)  # hash-checks every line
+
+
+def test_every_recorded_passage_has_its_text_beside_the_records(home):
+    rd, _ = run(make_plan(1), home)
+    store = _texts(rd)
     passages = list(rd.iter(Passage))
     assert passages and all(store.get(p.content_sha256) is not None for p in passages)
-    lines = (rd.path / live.TEXTS).read_text("utf-8").splitlines()
-    assert len(lines) == len(store.texts)  # each hash once
+    lines = (rd.path / live.TEXTS).read_text("ascii").split("\n")
+    assert lines[-1] == "" and len(lines) - 1 == len(store.texts)  # each hash once, ASCII
 
-    rd, _ = run(plan, home, run_id="again")  # a second run of the same plan writes its own
-    assert (rd.path / live.TEXTS).exists()
+
+def test_a_resumed_run_adds_its_new_texts_and_repeats_none(home, monkeypatch):
+    plan = make_plan()
+    real = live.item_budget
+    calls = {"n": 0}
+
+    def stop_second(*a, **kw):
+        calls["n"] += 1
+        b = real(*a, **kw)
+        return b if calls["n"] != 2 else dataclasses.replace(b, total=Decimal("1000000"))
+
+    s = script()
+    s.passages["summa-3"] = dataclasses.replace(s.passages["summa-3"], text="late\u2028line\x85end")
+    monkeypatch.setattr(live, "item_budget", stop_second)
+    with pytest.raises(BudgetExhausted):
+        run(plan, home, ports_script=s)
+    rd = RunDir.open("live-test", home)
+    # A crash left half a line, and the run resumes past it.
+    with (rd.path / live.TEXTS).open("ab") as f:
+        f.write(b'{"content_sha256": "abc", "cont')
+    monkeypatch.setattr(live, "item_budget", real)
+    rd, _ = run(plan, home, ports_script=s)
+    store = _texts(rd)
+    hashes = [json.loads(x)["content_sha256"]
+              for x in (rd.path / live.TEXTS).read_text("ascii").split("\n") if x]
+    assert len(hashes) == len(set(hashes)) == len(store.texts)
+    assert all(store.get(p.content_sha256) is not None for p in rd.iter(Passage))
+    assert any("\u2028" in t for t in store.texts.values())
+
+
+def test_the_text_store_reader_skips_a_torn_tail_and_odd_line_breaks(tmp_path):
+    from theoeval.calibration.sources import JsonlTextStore
+    from theoeval.hashing import sha256
+
+    text = "a\u2028b\x85c\u2029d"
+    path = tmp_path / "texts.jsonl"
+    body = json.dumps({"content_sha256": sha256(text), "content": text}, ensure_ascii=False)
+    path.write_text(body + "\n" + '{"content_sha256": "x", "con', "utf-8")
+    assert JsonlTextStore(path).get(sha256(text)) == text

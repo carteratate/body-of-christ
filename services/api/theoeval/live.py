@@ -500,25 +500,44 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
 TEXTS = "texts.jsonl"
 
 
-def _append_texts(rd: RunDir, texts: Mapping[str, str]) -> None:
-    """Add passage text to the run's ``texts.jsonl`` (``{"content_sha256", "content"}`` per
-    line, the shape calibration and the read API read), each hash once, flushed and fsynced
-    as the records are. It stays in the run's folder: local, never published."""
-    import json
-    import os
+class TextLog:
+    """The run's ``texts.jsonl``: ``{"content_sha256", "content"}`` per line, the shape
+    calibration and the read API read, each hash once. It stays in the run's folder: local,
+    never published.
 
-    path = rd.path / TEXTS
-    have: set[str] = set()
-    if path.exists():
-        have = {json.loads(line)["content_sha256"] for line in path.read_text("utf-8").splitlines() if line}
-    lines = [json.dumps({"content_sha256": h, "content": t}, ensure_ascii=False) + "\n"
-             for h, t in sorted(texts.items()) if h not in have]
-    if not lines:
-        return
-    with path.open("a", encoding="utf-8") as f:
-        f.writelines(lines)
-        f.flush()
-        os.fsync(f.fileno())
+    It follows the records' rules (``artifacts.py``): opening it cuts a line a crash left
+    half-written, and each append is flushed and fsynced. Lines are ASCII-escaped JSON, so a
+    passage holding U+2028, U+2029 or NEL never splits a line for a reader that splits on
+    every line break."""
+
+    def __init__(self, rd: RunDir) -> None:
+        import json
+
+        from theoeval.artifacts import _drop_torn_tail
+
+        self.path = rd.path / TEXTS
+        self.have: set[str] = set()
+        if self.path.exists():
+            with self.path.open("r+b") as f:
+                _drop_torn_tail(f)
+                f.seek(0)
+                for line in f.read().split(b"\n"):
+                    if line:
+                        self.have.add(json.loads(line)["content_sha256"])
+
+    def add(self, texts: Mapping[str, str]) -> None:
+        import json
+        import os
+
+        lines = [json.dumps({"content_sha256": h, "content": t}) + "\n"
+                 for h, t in sorted(texts.items()) if h not in self.have]
+        if not lines:
+            return
+        with self.path.open("a", encoding="ascii") as f:
+            f.writelines(lines)
+            f.flush()
+            os.fsync(f.fileno())
+        self.have.update(texts)
 
 
 def _keep_capture(cache: StageCache, inputs: Mapping[str, Any], seen: list[Any]):
@@ -538,6 +557,7 @@ async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_
     arms = {a.arm_id: a for a in plan.arms}
     questions = await asyncio.to_thread(_questions, plan)
     known: dict[str, Passage] = {p.passage_id: p for p in rd.iter(Passage)}
+    texts = TextLog(rd)
     session = PaidSession(policy)
     async with providers():
         for retry in retries:
@@ -547,10 +567,11 @@ async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_
                 raise BudgetExhausted(f"cap {policy.cap_usd} cannot cover {retry.item.item_id}'s worst case "
                                       f"{budget.total} (spent {policy.spent}); the run stops here, resumable")
             await _run_item(plan, rd, session, retry, budget, arms, questions, known, cache,
-                            capture_inputs, access)
+                            capture_inputs, access, texts)
 
 
-async def _run_item(plan, rd, session, retry, budget, arms, questions, known, cache, capture_inputs, access):
+async def _run_item(plan, rd, session, retry, budget, arms, questions, known, cache, capture_inputs, access,
+                    texts):
     """One attempt. Whatever happens after its first record, its spans and a settled
     record are written, so no dollar it spent goes unrecorded and the run stays resumable."""
     from app.rag.pipelines import runner
@@ -581,7 +602,8 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
             except runner.PipelineExecutionError as exc:
                 error = f"pipeline stage failed: {exc.stage}"
         if session.exhausted is None and result is not None:
-            final = await _record_result(plan, rd, base, item, result, trace, cached, seen, known, access)
+            final = await _record_result(plan, rd, base, item, result, trace, cached, seen, known, access,
+                                         texts)
     except BaseException as exc:  # recorded as the attempt's failure below, then re-raised
         error = f"{type(exc).__name__}: {exc}"[:300]
         raise
@@ -603,7 +625,7 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
         raise BudgetExhausted(f"{item.item_id}: {session.exhausted}; the run stops here, resumable")
 
 
-async def _record_result(plan, rd, base, item, result, trace, cached, seen, known, access) -> Attempt:
+async def _record_result(plan, rd, base, item, result, trace, cached, seen, known, access, texts) -> Attempt:
     """The attempt's passages and stage events, and its outcome (not yet settled)."""
     capture = cached if cached is not None else (seen[0] if seen else None)
     candidates = [c for pool in (capture.pre_enrichment.values() if capture else []) for c in pool]
@@ -612,7 +634,7 @@ async def _record_result(plan, rd, base, item, result, trace, cached, seen, know
     new = [c for c in candidates if c.chunk_id not in known]
     facts = _passages(new, await access(sorted({c.document_id for c in new})), plan.corpus.publication)
     # Text before the records that name it, so a crash never leaves a passage without one.
-    _append_texts(rd, {sha256(c.content): c.content for c in new if c.chunk_id in facts
+    texts.add({sha256(c.content): c.content for c in new if c.chunk_id in facts
                        and facts[c.chunk_id].content_sha256 == sha256(c.content)})
     for p in facts.values():
         rd.append(p)
