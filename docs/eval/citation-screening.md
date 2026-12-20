@@ -138,6 +138,9 @@ about $0.036 per question.
 - Production's retrieval runs once per question and repetition, and every setup in that run
   reuses it (the platform's capture). Each setup pays only for its own reranking, about
   $0.03 per question.
+- 2a changes the merge, which comes right after retrieval. The plan assumes eval2b redoes
+  only the merge on the stored retrieval. If 2a needs a retrieval of its own, it adds about
+  $0.006 a question.
 - Gates 1 to 3 use one run each. Gate 4's fresh runs share nothing, so each finalist pays
   for its whole search.
 - Gates 2 and 3 also assume that each proposer's answer is shared across the setups that
@@ -222,8 +225,9 @@ production's budget, so only the integration changes:
 - 2b, replacing candidates, with a cap of 5;
 - 2c, replacing candidates, with a cap of 5.
 
-The two controls run in whichever integration scores highest for the best survivor. That
-makes at most 14 setups on smoke-10, in one run.
+The two controls run in one integration chosen in advance: setup 1 with both rerankers.
+That shows most plainly what each help level finds. It makes at most 14 setups on smoke-10,
+in one run. The controls end at gate 2: they have answered their question by then.
 
 **What is measured:**
 - each setup's quality score against production on the same questions, with its interval;
@@ -254,7 +258,7 @@ new.
      is the "no fallback" case you asked to keep, and the fallback analysis reports it
      instead.
 
-Keep at most 4 setups, plus the two controls.
+Keep at most 4 setups. The controls do not go further.
 
 ## Gate 3: caps, bigger pools and reranking choices ($16 to $45, about 830 judge requests)
 
@@ -279,12 +283,14 @@ That makes at most 16 setups.
 
 **Rule to pass:** same-budget setups and bigger-pool setups are ranked apart, never in one
 list.
-- Same budget: keep the 2 best by quality score.
+- Same budget: keep the 2 best by quality score. Setup 1's reranking choices count here:
+  they never use more candidates than production does.
 - Bigger pool: compare each with its own same-budget version, question by question. Keep it
   only if its quality gain is "better", not "inconclusive". Its extra cost per question is
   shown beside it.
 
-Keep at most 3 finalists in all. When two setups tie, keep the cheaper and faster one.
+Keep at most 3 finalists in all. When the difference between two setups comes out "tie" or
+"inconclusive", keep the cheaper and faster one.
 
 ## Gate 4: finalists ($27 to $450, about 2,700 judge requests)
 
@@ -365,7 +371,7 @@ calibration apply to these passages unchanged.
    frontier finalist about $113 instead of $146. Either way, the frontier model is most of
    every dollar total.
 3. **How many frontier finalists.**
-   - At most one: gate 4 stays under about $230, and the plan under about $300.
+   - At most one: gate 4 comes to about $230, and the plan to about $300.
    - Up to three: about $450 and $520.
 4. **Spending.** Each gate is a separate paid run with its own cap and your name on it.
    Approving this plan approves no money.
