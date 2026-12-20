@@ -29,8 +29,9 @@ What the fixture does not record, this module derives, and says so here:
   0.95, 0.90, ... in selection order; the rest 0.10, under the include floor, which is
   how the real runner drops what the model did not choose.
 - No set judgments: the fixture graded only its own two arms' displayed sets. The scorer
-  needs one to score an attempt at all, so this run carries NO scores (every arm is
-  excluded with "no set judgment"); it is for traces, losses and calls, not a ranking.
+  needs one to score an attempt at all, so this run carries no scores (every arm that
+  displayed something is excluded with "no set judgment"; one that displayed nothing scores
+  zero); it is for traces, losses and calls, not a ranking.
 - Time is a fake clock: each provider call takes 1 ms, so an attempt's duration is its call
   count in milliseconds. Attempts are marked not latency-eligible. Spans of the embedding,
   HyDE, keyword and lookup calls name no stage instance, since one call serves several.

@@ -65,6 +65,16 @@ class TracedStage:
     decisions: list[TracedDecision] = field(default_factory=list)
     info: dict[str, Any] = field(default_factory=dict)
 
+    @classmethod
+    def from_json(cls, value: dict[str, Any]) -> TracedStage:
+        """The inverse of `dataclasses.asdict`, for a captured retrieval's stages."""
+        return cls(
+            stage=value["stage"], stage_id=value["stage_id"], parent_ids=tuple(value["parent_ids"]),
+            collection=value.get("collection"), path=value.get("path"),
+            path_label=value.get("path_label"), info=dict(value.get("info") or {}),
+            decisions=[TracedDecision(**d) for d in value.get("decisions", [])],
+        )
+
 
 def score_of(item: Any) -> tuple[float | None, str | None]:
     """A candidate's score and where it came from: RRF before reranking, the reranker's
@@ -205,6 +215,15 @@ class StageTrace:
             pid, col = _identity(part)
             traced.decisions.append(TracedDecision(
                 pid, "attached", col, attached_to=card_id, relation=relation))
+
+    def adopt(self, stages: Sequence[TracedStage]) -> None:
+        """Take stages recorded by another run of the same retrieval (a replayed
+        capture) as if this run had recorded them: same ids, counts and heads."""
+        for stage in stages:
+            self.stages.append(stage)
+            n = int(stage.stage_id.rsplit("#", 1)[1]) + 1
+            self._counts[stage.stage] = max(self._counts.get(stage.stage, 0), n)
+            self._heads[stage.collection] = stage.stage_id
 
     def note_reason(self, stage: str, passage_id: str, reason: str) -> None:
         self._pending.setdefault(stage, {})[passage_id] = reason

@@ -13,6 +13,8 @@ every arm scored. Exact-lookup and gap questions are reported under their own pr
 
 from __future__ import annotations
 
+import dataclasses
+import math
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import asdict
@@ -33,7 +35,7 @@ from theoeval.metrics import (
 )
 from theoeval.records import Attempt, ProviderSpan
 from theoeval.scoring import PROFILES, Profile
-from theoeval.scoring_run import displayed, score_attempts, score_run, scorable, set_grades
+from theoeval.scoring_run import POOL_JUDGED, displayed, score_attempts, score_run, scorable, set_grades
 from theoeval.transitions import TRANSITIONS_VERSION, contributions_for, macro_average, path_discovery, transitions
 
 # Resamples for the paired intervals the views and `theoeval compare` print, so both agree.
@@ -86,6 +88,18 @@ def critical_path(spans: Sequence[ProviderSpan]) -> tuple[list[str], int]:
         path.append(cur)
     path.reverse()
     return [s.span_id for s in path], max(s.end_ns for s in spans) - min(s.start_ns for s in spans)
+
+
+def _pct(fraction: float) -> str:
+    """A judged fraction as a percentage, rounded down: one unjudged entry in 300 is 99%."""
+    return f"{math.floor(fraction * 100)}%"
+
+
+def _incomplete(judged: float | None) -> list[str]:
+    if judged is None or judged >= 1:
+        return []
+    return [f"incomplete pool: as little as {_pct(judged)} of a question's pool is judged (or cannot be judged), "
+            "so Q is provisional and the arm is not ranked"]
 
 
 class Views:
@@ -211,6 +225,8 @@ class Views:
             ok_first = [a for a in first if a.completion == "completed"]
             cost = self._arm_cost(arm)
             excl = [s.excluded for s in self.scored if s.attempt.arm_id == arm and s.excluded] + self.unpaired_note()
+            judged = agg.components.get(POOL_JUDGED) if agg else None
+            excl += _incomplete(judged)
             lat_ids = [a.attempt_id for a in mine if a.latency_eligible and _ms(a) is not None]
             arms.append({
                 "arm_id": arm,
@@ -230,6 +246,7 @@ class Views:
                 "first_attempt_success": fig(len(ok_first) / len(first) if first else None, "reliability",
                                              numerator=len(ok_first), denominator=len(first), version="reliability-v1",
                                              scope="first attempts that completed", contributing=[a.attempt_id for a in first]),
+                "pool_judged": judged,
                 "blocks": fig(len(blocks[arm]), "blocks", denominator=None, version=METRICS_VERSION,
                               scope="promotion blocks across every displayed result of this arm, every question "
                                     "(not only the paired ones)",
@@ -252,6 +269,8 @@ class Views:
             a["dominated_by"] = dominated.get(a["arm_id"], [])
             missing = [k for k, f in (("Q", "Q"), ("median time", "latency_median"), ("cost", "cost_per_attempt"))
                        if a[f]["value"] is None]
+            if a["pool_judged"] is not None and a["pool_judged"] < 1:
+                missing.append(f"complete judging ({_pct(a['pool_judged'])} of a pool judged)")
             a["not_comparable"] = f"not comparable: no {', '.join(missing)}" if missing else None
         return {**self._head(), "view": "overview", "comparable_cases": n, "arms_data": arms,
                 "filters": {"exclude_blocked": exclude_blocked, "cost_cap": cost_cap, "latency_cap": latency_cap},
@@ -262,6 +281,8 @@ class Views:
     def _pareto(arms: list[dict[str, Any]]) -> tuple[set[str], dict[str, list[str]]]:
         def vec(a):
             q, t, c = a["Q"]["value"], a["latency_median"]["value"], a["cost_per_attempt"]["value"]
+            if a.get("pool_judged") is not None and a["pool_judged"] < 1:
+                return None  # a partly judged pool is not ranked as complete
             return None if q is None or t is None or c is None else (q, -t, -c)
         dominated: dict[str, list[str]] = defaultdict(list)
         pts = {a["arm_id"]: vec(a) for a in arms}
@@ -293,6 +314,7 @@ class Views:
         for arm in self.arm_ids:
             scored = self._open_scored(arm)
             agg = next((s for s in self.scores if s.arm_id == arm and s.case_id is None), None)
+            judged = agg.components.get(POOL_JUDGED) if agg else None
             hist = {str(g): 0 for g in range(5)}
             rank_sum: dict[int, list[int]] = defaultdict(list)
             per_case_diag = []
@@ -333,10 +355,10 @@ class Views:
                          denominator=n, scope=f"Σ per-question Q ÷ {n} paired open question(s)",
                          version=self.version, contributing=agg.contributing if agg else (),
                          exclusions=[s.excluded for s in self.scored if s.attempt.arm_id == arm and s.excluded]
-                         + self.unpaired_note()),
+                         + self.unpaired_note() + _incomplete(judged)),
                 "components": {k: fig(agg.components.get(k) if agg else None, k, denominator=n, version=self.version,
                                       scope=f"mean over {n} paired open question(s)",
-                                      exclusions=self.unpaired_note())
+                                      exclusions=self.unpaired_note() + _incomplete(judged))
                                for k in ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")},
                 "grade_histogram": {g: fig(v, "grade_histogram", denominator=sum(hist.values()), version=self.version,
                                            scope="displayed cards of paired attempts (repeats as 0)", contributing=ids)
@@ -356,6 +378,13 @@ class Views:
                                      {c: self.case_q[arm].get(c) for c in self.paired_cases}, families=families,
                                      baseline_name=self.baseline, candidate_name=arm,
                                      iterations=BOOTSTRAP_ITERATIONS)
+                base_agg = next((s for s in self.scores if s.arm_id == self.baseline and s.case_id is None), None)
+                least = min((x for x in (judged, base_agg.components.get(POOL_JUDGED) if base_agg else None)
+                             if x is not None), default=None)
+                if least is not None and least < 1:
+                    # Partly judged pools are not ranked as complete: the verdict is marked
+                    # provisional, which the dashboard shows without a win or loss colour.
+                    b = dataclasses.replace(b, verdict=f"provisional ({_pct(least)} of a pool judged): {b.verdict}")
                 entry["vs_baseline"] = {**asdict(b), "unpaired": self.unpaired_cases, "figure": fig(
                     b.mean_diff, "paired_diff", numerator=None, denominator=b.n_cases, version=BOOTSTRAP_VERSION,
                     exclusions=self.unpaired_note(),
@@ -554,7 +583,8 @@ class Views:
             first = [a for a in mine if a.parent_attempt_id is None]
             retries = [a for a in mine if a.parent_attempt_id is not None]
             unjudged = sum(1 for a in mine if scorable(a) for p in self.shown(a) if self.grade(a.case_id, p) is None)
-            no_set = [a.attempt_id for a in mine if scorable(a) and a.displayed_set_hash not in sets]
+            # An empty display has no set to judge (it scores zero), so it is never missing one.
+            no_set = [a.attempt_id for a in mine if scorable(a) and self.shown(a) and a.displayed_set_hash not in sets]
             arms.append({
                 "arm_id": arm,
                 "first_attempts": len(first),
