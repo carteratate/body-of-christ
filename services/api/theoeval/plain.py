@@ -114,6 +114,48 @@ PLAIN: dict[str, dict[str, str]] = {
     "first_strong_displayed": {"label": "Time to the first strong card",
                                "plain": "Typical time until a search could show a card graded 3 or 4: when ranking "
                                         "ends, since every card is sent at once. The page itself takes a little longer."},
+    "cite_proposed": {"label": "Citations named per question",
+                      "plain": "How many passages the AI named per question, such as \"Summa I, q. 2, a. 3\". "
+                               "Naming none is allowed: it never has to invent one."},
+    "cite_zero_share": {"label": "Questions where it named nothing",
+                        "plain": "Share of searches where the AI named no passage. Nothing stands in for it: "
+                                 "the fallback below only shows what one would have done."},
+    "cite_admitted": {"label": "Cited passages used per question",
+                      "plain": "Passages found from the AI's citations that went into the search: found in the "
+                               "corpus, allowed to be shown, inside the chosen collections, and within the limit."},
+    "cite_found_by_retrieval": {"label": "Also found by the normal search",
+                                "plain": "Share of the cited passages the normal search found on its own anyway. "
+                                         "High means the citations add little the search did not already have."},
+    "cite_new_strong": {"label": "New strong passages per question",
+                        "plain": "Cited passages graded 3 or 4 that production did not show for the same question: "
+                                 "either it never found them, or it found them and cut them."},
+    "cite_new_strong_shown": {"label": "New strong passages shown per question",
+                              "plain": "Of those new strong passages, the ones this setup actually showed the reader."},
+    "cite_new_exceptional": {"label": "New exceptional passages per question",
+                             "plain": "The new strong passages graded 4, the best grade, counted on their own."},
+    "cite_q_delta": {"label": "Score against production",
+                     "plain": "This setup's overall score minus production's, on the questions both answered. "
+                              "Above 0: better. The Quality view says how sure that is."},
+    "cite_fallback_q_delta": {"label": "Score against production, with a fallback",
+                              "plain": "The same, if the search had fallen back to production whenever fewer than "
+                                       "this many cited passages were found. No fallback ran: this is worked out "
+                                       "afterwards."},
+    "cite_added_cost": {"label": "Cost added by the citations",
+                        "plain": "What the AI's citation request and the lookup cost per search, at the run's fixed "
+                                 "prices. Unknown when none of those calls has a price."},
+    "cite_proposer_ms": {"label": "Time to name the passages",
+                         "plain": "Typical time the AI took to answer with its citations."},
+    "cite_time_delta": {"label": "Time against production",
+                        "plain": "How much longer this setup's typical search takes than production's (negative: "
+                                 "quicker)."},
+    "cite_cost_delta": {"label": "Cost against production",
+                        "plain": "How much more each search costs than production's, every call counted: a setup "
+                                 "that skips the normal search can come out cheaper."},
+    "cite_shown_share": {"label": "Cards that came from citations",
+                         "plain": "Share of the cards this setup showed that were passages the AI named (new or "
+                                  "not)."},
+    "cite_worked": {"label": "Searches that finished",
+                    "plain": "Share of this setup's searches that finished normally. 100% = all."},
     "transition.redundant_out": {"label": "Repeats kept",
                                  "plain": "Passages this step kept whose text repeats another one it kept, per "
                                           "question. On the cards shown, also the cards the judge called repeats."},
@@ -165,6 +207,10 @@ SWITCHES = (("hyde", "sample-answer search"), ("dedicated_rerank", "Cohere reord
 
 def arm_meaning(arm: ArmConfig) -> str:
     """A setup's switches in plain words; the production control and the all-on setup say so."""
+    from theoeval.citation_arms import parse
+
+    if (cite := parse(arm.pipeline)) is not None:
+        return cite.meaning()
     parts = " · ".join(f"{text} {'on' if getattr(arm, key) else 'off'}" for key, text in SWITCHES)
     if arm.pipeline and not arm.pipeline.startswith("fastlane_") and "production" in arm.label.lower():
         return f"today's production search, unchanged, as the yardstick ({parts})"
