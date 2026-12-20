@@ -8,6 +8,7 @@ import time
 import copy
 
 from app.config import settings
+from app.rag.pipelines import trace as stage_trace
 from app.rag.pipelines.registry import PipelineConfig, RetrievalConfig
 from app.rag.search_plan import SearchPlan
 from app.rag.steps import (
@@ -225,7 +226,7 @@ async def _stitching_context(final: list[RankedChunk], timed_async, timed_sync
         articles = await timed_async(
             "fetch_context", fetch_context.articles(stitch.articles_needed(final)),
         )
-        return timed_sync("stitch", lambda: _apply_stitching(final, articles))
+        context = timed_sync("stitch", lambda: _apply_stitching(final, articles))
     except Exception as exc:
         logger.warning("stitching failed (%s); results stay unattached",
                        exc.__class__.__name__)
@@ -234,6 +235,50 @@ async def _stitching_context(final: list[RankedChunk], timed_async, timed_sync
             scope="summa", details={"message": str(exc)[:300]},
         )
         return {}
+    _trace_attachments(final, context)
+    return context
+
+
+def _trace_attachments(final: list[RankedChunk], context: dict[str, AttachedContext]) -> None:
+    trace = stage_trace.current()
+    if trace is None:
+        return
+    for chunk in final:
+        attached = context.get(chunk.chunk_id)
+        if attached is not None:
+            trace.attach("attach_context", chunk.chunk_id, chunk.collection,
+                         attached.relation, attached.parts)
+
+
+def _trace_display(final: list[RankedChunk]) -> None:
+    trace = stage_trace.current()
+    if trace is not None:
+        trace.narrow("display", final, final, reason="not_displayed")
+
+
+def _trace_result_shaping(
+    ranked: list[RankedChunk], deduped: list[RankedChunk], guaranteed: list[RankedChunk],
+    capped: list[RankedChunk], final: list[RankedChunk], quota: int,
+) -> None:
+    """The run-wide stages after dedup: the guarantee, the quota cap, the floor."""
+    trace = stage_trace.current()
+    if trace is None:
+        return
+    trace.narrow("collection_guarantee", deduped, guaranteed,
+                 reason="not_guaranteed", added_reason="collection_guarantee")
+    trace.narrow("quota_cap", guaranteed, capped, reason="quota_cap", cutoff=quota)
+    if final is not capped:
+        # The floor reads the whole scored list, not the capped one, and its picks were
+        # already dropped upstream: it records only what it puts back.
+        stage = trace.open("min_floor", info={"read": len(ranked)})
+        floor_in = {c.chunk_id: n for n, c in enumerate(ranked, 1)}
+        for rank, chunk in enumerate(final, 1):
+            score, source = stage_trace.score_of(chunk)
+            stage.decisions.append(stage_trace.TracedDecision(
+                chunk.chunk_id, "added", chunk.collection,
+                input_rank=floor_in.get(chunk.chunk_id), output_rank=rank,
+                score=score, score_source=source, reason="minimum_floor",
+            ))
 
 
 async def run_from_candidates(
@@ -243,13 +288,31 @@ async def run_from_candidates(
     collections: list[str],
     quota: int,
     degradation_policy: degradation.DegradationPolicy = degradation.DegradationPolicy.ALLOW,
+    trace: stage_trace.StageTrace | None = None,
 ) -> PipelineResult:
     """Run only the pipeline-specific rerank and result-shaping stages.
 
     Evaluation uses this with a shared, captured candidate pool so reranker variants
     transform identical upstream evidence. Candidates are copied because downstream
-    stages may mutate their objects.
+    stages may mutate their objects. `trace` records each narrowing (`trace.py`).
     """
+    token = stage_trace.activate(trace)
+    try:
+        return await _run_from_candidates(
+            config, candidates, query, collections, quota, degradation_policy,
+        )
+    finally:
+        stage_trace.deactivate(token)
+
+
+async def _run_from_candidates(
+    config: PipelineConfig,
+    candidates: dict[str, list[ChunkCandidate]],
+    query: str,
+    collections: list[str],
+    quota: int,
+    degradation_policy: degradation.DegradationPolicy,
+) -> PipelineResult:
     tracker = CostTracker()
     rerank_cohere.begin_throttle_accounting()
     degradation.begin_degradation_accounting(degradation_policy)
@@ -277,9 +340,11 @@ async def run_from_candidates(
         "collection_guarantee",
         lambda: collection_guarantee.run(deduped, all_scored, collections),
     )
-    final = timed_sync("quota_cap", lambda: quota_cap.run(guaranteed, quota))
+    final = capped = timed_sync("quota_cap", lambda: quota_cap.run(guaranteed, quota))
     if not final and ranked:
         final = timed_sync("min_floor", lambda: min_floor.run(ranked, quota))
+    _trace_result_shaping(ranked, deduped, guaranteed, capped, final, quota)
+    _trace_display(final)
 
     total_duration = time.perf_counter() - t_total
     throttle_wait = rerank_cohere.throttle_wait_seconds()
@@ -301,6 +366,63 @@ async def run_from_candidates(
         latency_eligible=not bool(degraded) and throttle_wait <= 1.0,
     )
 
+
+
+def _trace_hyde(config: PipelineConfig, collections: list[str], hyde_vecs: dict) -> None:
+    """HyDE writes passages no corpus holds, so its stage names no passage: it records
+    how many vectors each collection got, and parents the HyDE retrieval paths."""
+    trace = stage_trace.current()
+    if trace is None or not config.retrieval.hyde:
+        return
+    for col in collections:
+        trace.open("hyde", collection=col, parents=(),
+                   info={"vectors": len(hyde_vecs.get(col, []))})
+
+
+def _trace_keyword(fts_raw: dict[str, list[dict]]) -> None:
+    trace = stage_trace.current()
+    if trace is None:
+        return
+    for col, rows in fts_raw.items():
+        trace.ranked("retrieve:fts", rows, collection=col, parents=(), path="fts",
+                     path_label="fts")
+
+
+def _trace_fusion(
+    vec_raw: dict, fts_raw: dict[str, list[dict]],
+    merged: dict[str, list[ChunkCandidate]], top_n: int,
+) -> None:
+    """Per collection, every passage any path returned: kept with its fused rank, or
+    dropped below the fusion cutoff (`top_n`, plus each path's top three)."""
+    trace = stage_trace.current()
+    if trace is None:
+        return
+    for col in sorted(set(vec_raw) | set(fts_raw), key=lambda c: list(merged).index(c)
+                      if c in merged else len(merged)):
+        rows = [row for path in vec_raw.get(col, []) for row in path.rows]
+        rows += fts_raw.get(col, [])
+        parents = trace.stage_ids("retrieve:", col)
+        # Inputs are ordered by best rank on any path, so input_rank is that best rank.
+        best: dict[str, int] = {}
+        for path_rows in [p.rows for p in vec_raw.get(col, [])] + [fts_raw.get(col, [])]:
+            for rank, row in enumerate(path_rows, 1):
+                best[str(row["id"])] = min(best.get(str(row["id"]), rank), rank)
+        rows.sort(key=lambda row: best[str(row["id"])])
+        trace.narrow("fuse", rows, merged.get(col, []), reason="fusion_cutoff",
+                     collection=col, parents=parents, cutoff=top_n,
+                     info={"paths": len(parents)})
+
+
+def _trace_eligibility(
+    before: dict[str, list[ChunkCandidate]], after: dict[str, list[ChunkCandidate]],
+) -> None:
+    trace = stage_trace.current()
+    if trace is None:
+        return
+    reasons = trace.pending_reasons("eligibility")
+    for col, chunks in before.items():
+        trace.narrow("eligibility", chunks, after.get(col, []), reason="not_in_corpus",
+                     collection=col, reasons=reasons)
 
 
 def hyde_overrides(retrieval: RetrievalConfig) -> dict[str, str]:
@@ -325,9 +447,34 @@ async def run(
     degradation_policy: degradation.DegradationPolicy = degradation.DegradationPolicy.ALLOW,
     search_plan: SearchPlan | None = None,
     cost_tracker: CostTracker | None = None,
+    trace: stage_trace.StageTrace | None = None,
 ) -> PipelineResult:
     """`cost_tracker` lets the caller keep what the run spent even if the run is
-    cancelled mid-way (a client leaving during ranking); a fresh one otherwise."""
+    cancelled mid-way (a client leaving during ranking); a fresh one otherwise.
+
+    `trace` records what each narrowing did to each passage, for evaluation
+    (`trace.py`). None, as every live search passes, records nothing and changes
+    nothing."""
+    token = stage_trace.activate(trace)
+    try:
+        return await _run(
+            config, query, collections, quota, user_id, degradation_policy,
+            search_plan, cost_tracker,
+        )
+    finally:
+        stage_trace.deactivate(token)
+
+
+async def _run(
+    config: PipelineConfig,
+    query: str,
+    collections: list[str],
+    quota: int,
+    user_id: str | None,
+    degradation_policy: degradation.DegradationPolicy,
+    search_plan: SearchPlan | None,
+    cost_tracker: CostTracker | None,
+) -> PipelineResult:
     if search_plan is not None:
         collections = list(search_plan.collections)
         quota = search_plan.quota
@@ -400,6 +547,7 @@ async def run(
             else hyde_module.run(query, collections, tracker, scopes=scopes, **overrides)
         )
         hyde_vecs = await _timed_async("hyde", hyde_call)
+        _trace_hyde(config, collections, hyde_vecs)
         vec_raw   = await _timed_async("retrieve_vector", retrieve_vector.run(
             query_vec, hyde_vecs, collections, quota, user_id, k=k,
             scopes=scopes,
@@ -414,6 +562,7 @@ async def run(
                     "retrieve_fts", tracker.breakdown(), tracker.cost_eligible,
                 ) from exc
             timings.append(StepTiming(step="retrieve_fts", duration_s=fts_s))
+            _trace_keyword(fts_raw)
         else:
             # Lexical ablation — dense only. RRF handles a missing path natively.
             fts_raw = {}
@@ -429,8 +578,10 @@ async def run(
     merged    = _timed_sync("rrf", lambda: rrf.run(
         vec_raw, fts_raw, quota, top_n=top_n, k=config.retrieval.rrf_k,
     ))
+    _trace_fusion(vec_raw, fts_raw, merged, top_n)
     pre_enrichment = {col: list(chunks) for col, chunks in merged.items()}
     merged    = await _timed_async("fetch_positions", fetch_positions.run(merged))
+    _trace_eligibility(pre_enrichment, merged)
     terminal_budget = (
         search_plan.terminal_candidate_budget
         if search_plan is not None and search_plan.focused
@@ -454,7 +605,7 @@ async def run(
     )
     deduped = await _timed_async("dedup", dedup_coro)
     guaranteed = _timed_sync("collection_guarantee", lambda: collection_guarantee.run(deduped, all_scored, collections))
-    final     = _timed_sync("quota_cap", lambda: quota_cap.run(guaranteed, quota))
+    final = capped = _timed_sync("quota_cap", lambda: quota_cap.run(guaranteed, quota))
 
     # Last-resort floor: if scoring excluded everything, surface best-effort
     # candidates rather than returning a silent "no results" (see min_floor).
@@ -465,6 +616,7 @@ async def run(
             focused=search_plan is not None and search_plan.focused,
         ))
         used_minimum_floor = bool(final)
+    _trace_result_shaping(ranked, deduped, guaranteed, capped, final, quota)
 
     # Attach the passage that completes each Summa result. AFTER quota_cap on purpose:
     # this is presentation attached to a result, not a result itself, so it must never
@@ -472,6 +624,7 @@ async def run(
     # query, and none at all for the majority of searches, which return no Summa
     # objection or reply.
     context = await _stitching_context(final, _timed_async, _timed_sync)
+    _trace_display(final)
 
 
     total_duration = time.perf_counter() - t_total
