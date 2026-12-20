@@ -684,12 +684,26 @@ async def _run(
         _trace_eligibility(pre_enrichment, merged)
         return merged, pre_enrichment
 
-    if retrieved is not None:
+    citation = getattr(config, "citation", None)  # evaluation only (#728); None in production
+    if citation is not None and citation.mode == "alone":
+        # Configuration 1: the citations are the only candidates, so nothing is retrieved.
+        merged, pre_enrichment = {}, {}
+    elif retrieved is not None:
         merged, pre_enrichment = _replay_retrieved(retrieved, timings)
     else:
         merged, pre_enrichment = await _retrieve()
         if on_retrieved is not None:
             on_retrieved(_capture_retrieved(merged, pre_enrichment, timings, tracker))
+    citation_hook = None
+    if citation is not None:
+        from app.rag.steps import citation_retrieval
+
+        merged, citation_hook = await _timed_async("citations", citation_retrieval.apply(
+            citation, merged, query=query, collections=collections,
+            top_n=_pool_sizes(config, quota)[1], rrf_k=config.retrieval.rrf_k,
+            cost_tracker=tracker,
+        ))
+    hook_kw = {} if citation_hook is None else {"citations": citation_hook}
     terminal_budget = (
         search_plan.terminal_candidate_budget
         if search_plan is not None and search_plan.focused
@@ -698,10 +712,10 @@ async def _run(
     rerank_coro = (
         rerank.run(
             config.rerank, merged, query, quota, tracker,
-            terminal_candidate_budget=terminal_budget,
+            terminal_candidate_budget=terminal_budget, **hook_kw,
         )
         if terminal_budget is not None
-        else rerank.run(config.rerank, merged, query, quota, tracker)
+        else rerank.run(config.rerank, merged, query, quota, tracker, **hook_kw)
     )
     ranked, all_scored = await _timed_async("rerank", rerank_coro)
     dedup_coro = (

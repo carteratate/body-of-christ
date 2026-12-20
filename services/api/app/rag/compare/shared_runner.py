@@ -104,6 +104,9 @@ async def capture(
     off = [config.name for config in configs if not config.retrieval.query]
     if off:
         raise ValueError(f"shared_runner cannot run arms without the direct-vector path: {off}")
+    cited = [config.name for config in configs if config.citation is not None]
+    if cited:  # #728's arms run through theoeval, with a citation source
+        raise ValueError(f"shared_runner cannot run citation arms: {cited}")
     sizes = {config.name: _pool_sizes(config, quota) for config in configs}
     effective_k = {name: k for name, (k, _top_n) in sizes.items()}
     max_k = max(effective_k.values())

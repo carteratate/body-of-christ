@@ -454,6 +454,69 @@ pinned control (`FASTLANE_CONTROL`) except for its paths:
 - **Not yet.** Budget sweeps (experiment 5) and native budgets for the arms without
   Cohere (C8) wait for Carter's choice of budgets.
 
+## Citation-directed retrieval arms (#728, evaluation only)
+
+A model proposes references, a deterministic resolver (eval2a's) maps each one to corpus
+passages, and those passages join the search. The code is in
+`app/rag/steps/citation_retrieval.py`; the arms are `registry.CITATION_ARMS`, resolved by
+`citation_arm` (`cite_...`) and `plan.registry_pipeline`, never in `PIPELINES`. Every arm
+is production's control except for its `PipelineConfig.citation`.
+
+- **Configuration 1** (`cite_alone_<none|cohere|llm|both>`): the citations are the only
+  candidates and nothing is retrieved. The four downstream choices are the Fastlane
+  arms' rerank configurations.
+- **2a** (`cite_rrf`): the citation list votes in fusion as one more family, applied to
+  the fused pool, so a replayed retrieval capture serves it.
+- **2b** (`cite_cohere_<expand|sub>`): with `expand`, one more Cohere call scores the
+  citation passages Cohere had not seen, and existing scores stand. With `sub`, they
+  lead each collection's list, so the one-unit trim drops the tail: the same Cohere
+  budget.
+- **2c** (`cite_seats_<expand|sub>`): reserved seats in the listwise pool past Cohere's
+  cut. With `expand`, they are added; with `sub`, they replace the lowest-scored seats one
+  for one, never a collection's only seat.
+
+`c<cap>` (default 25 for configuration 1, 8 otherwise) is the most citation passages a
+search admits, in citation order. The name's last two parts are the catalogue level
+(`A0`/`A1`/`A2`) and the proposer model.
+
+**Guards.** A passage is admitted only if:
+- the resolver calls it eligible;
+- its collection is one the search covers;
+- `fetch_positions` finds it visible, the same check every vector candidate passes.
+
+When that lookup is skipped, every citation passage is dropped (`visibility_unchecked`),
+since no Qdrant filter stands behind them. Excerpt-only documents stay eligible, as in
+search.
+
+**Port.** `CitationSource.retrieve(query, collections=, config=, cost_tracker=)` returns
+`CitationRetrieval`. Each `CitationRecord` mirrors eval2a's `Resolution`: `passage_ids` in
+reading order, `ineligible` with its reasons, and `collections`. It is set for a run with
+`citation_retrieval.use_source`. Without a source a citation arm fails at its `citations`
+stage. Offline runs use `theoeval.citations.FakeCitationSource`.
+
+**Trace.**
+- The `citations` stage lists the admitted passages. Its `info` holds:
+  - `lifecycle`: per citation, its rank, raw text, outcome, reason and resolver version,
+    plus each passage's status (`admitted`, `over_cap`, `duplicate`, `out_of_scope`,
+    `no_row`, `ineligible:<reason>`, `not_searchable`, `not_in_corpus`,
+    `visibility_unchecked`) and `found_by_retrieval`;
+  - `fallback`: `resolved_eligible` (distinct, before the cap), `admitted`,
+    `exact_reference`, and `below_threshold` for 1, 3, 5 and 8;
+  - `proposal`: model, level, usage, latency, catalogue version and prompt hash.
+- `citation_inject` records what injection did to a pool (`added` with
+  `citation`/`citation_expansion`/`citation_reserved_seat`, `dropped` with
+  `citation_substituted` or `fusion_cutoff`).
+- Survival at later stages is read by passage id, as for any passage.
+
+**Not yet** (the next PR, once eval2a's proposer lands):
+- the real source;
+- the proposer's forecast stage and paid seam (`live._pipeline` refuses citation arms
+  until then);
+- sharing one proposal across arms through the stage cache;
+- writing stage summaries (the lifecycle) into run records.
+
+`shared_runner` refuses citation arms.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored

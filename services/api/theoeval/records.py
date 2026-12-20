@@ -86,6 +86,8 @@ STAGES: tuple[str, ...] = (
     "eligibility", "collection_trim", "cohere", "seat_trim", "quota_cap", "listwise", "dedup",
     "source_cap", "collection_guarantee", "min_floor", "fetch_context", "attach_context", "display",
     "explain", "judge",
+    # #728, evaluation only: the citations a search admitted, and what injecting them did.
+    "citations", "citation_inject",
 )
 
 

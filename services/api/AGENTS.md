@@ -80,6 +80,9 @@ production: a hook may record but never change what a step decides, and
 `tests/test_theoeval_tracing.py` holds traced and untraced runs to master's golden runs.
 `runner.run`'s `retrieved` / `on_retrieved` (capture and replay of one search's retrieval)
 are for `theoeval/live.py` only; live search passes neither.
+`PipelineConfig.citation` and `rerank.run`'s `citations` hook are evaluation only
+(#728, `rag/steps/citation_retrieval.py`): None in every `PIPELINES` entry, so production
+takes none of their branches.
 
 ## Focused search details
 
