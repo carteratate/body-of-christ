@@ -251,12 +251,19 @@ an entry's grade stays the median of all of them.
 
   Their agreement is biased by that choice, so it is reported apart.
 - An entry in both groups counts as monitor. Once sampled, an entry stays monitor in later
-  rounds, so the monitor figure never depends on grades.
+  rounds, so the monitor figure never depends on grades. It gets more draws only in a round
+  whose sample takes it again (the same seed, at the same rate or higher); other rounds
+  leave it alone.
+- A new seed or a higher rate can sample an entry that was targeted earlier. Its targeted
+  draws then count in the monitor figure too, so keep one seed and rate for a run.
+- Draws count within this judging run. A pool judged by two runs (rare: `prepare` leaves a
+  subject another run holds to that run) is repeated in each run separately.
 - Each chosen entry is brought up to `--draws` valid draws. The number must be odd, so
   the median is a draw.
 - Borderline needs at least two draws to disagree, so it first applies in a second round.
-  For a borderline-only round, run `repeat --draws 5 --sample 0 --no-influential`. The same
-  seed with `--draws 5` also brings earlier monitor and influential entries to five.
+  For a borderline-only round, run `repeat --draws 5 --sample 0 --no-influential`. The
+  run's seed and rate with `--draws 5` also bring the monitor and influential entries to
+  five.
 - Planned draws that are not judged yet count, so running `repeat` twice before judging
   adds nothing the second time.
 - `repeats` writes `derived/repeat_agreement.{md,json}`. It counts every draw of each

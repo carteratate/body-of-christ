@@ -149,7 +149,8 @@ def main(argv: list[str] | None = None) -> int:
         run = RunDir.open(a.run)
         added = extend_repeats(run, cases=_cases(), texts=JsonlTextStore(run.path / TEXTS), sample=a.sample,
                                seed=a.seed, to=a.to)
-        print(f"{len(added)} jobs added for {a.sample} pairs up to {a.to} draws; nothing sent")
+        print(f"{len(added)} jobs planned (any already planned are kept, not added twice) for up to "
+              f"{a.sample} pairs, up to {a.to} draws; nothing sent")
         print(_forecast_md(run, a.pilot, a.tokens_per_window))
         return 0
     if a.cmd == "report":

@@ -100,9 +100,14 @@ def plan_repeats(
             continue  # only judged entries are repeated; the rest await their first draw
         key = _key(e.case_id, e.subject_hash)
         # The sample is drawn before anything about the entry is looked at, and an entry once
-        # sampled stays monitor, so the monitor figure never depends on grades.
-        if int(sha256(f"{seed}:{e.case_id}:{e.subject_hash}")[:8], 16) / 0xFFFFFFFF < sample_rate:
+        # sampled stays monitor, so the monitor figure never depends on grades. It gets draws
+        # only in a round whose sample takes it again; in any other round it is left alone,
+        # never targeted.
+        sampled_now = int(sha256(f"{seed}:{e.case_id}:{e.subject_hash}")[:8], 16) / 0x100000000 < sample_rate
+        if sampled_now:
             members[key] = MONITOR
+        elif members.get(key) == MONITOR:
+            continue
         why = []
         if borderline and len(set(g.draws)) > 1:
             why.append("borderline: draws disagree")

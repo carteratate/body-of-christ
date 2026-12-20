@@ -117,3 +117,12 @@ def test_a_new_seed_samples_earlier_targeted_entries_as_monitor(judged):
     members = _members(judged.run)
     assert all(members[f"{c}\t{s}"] == MONITOR for c, s in targeted & sampled)
     assert r.subjects[MONITOR] >= len(targeted & sampled)
+
+
+def test_a_borderline_only_round_leaves_earlier_monitor_entries_alone(judged):
+    assert _plan(judged, sample_rate=0.3, seed=1, influential=False).chosen[MONITOR]
+    _queue(judged.run, FakeJudge(noisy_every=2))
+    rp = _plan(judged, sample_rate=0.0, influential=False, draws=5)
+    assert rp.chosen[MONITOR] == []
+    monitor = {s for _, s, _ in _plan(judged, sample_rate=0.3, seed=1, influential=False, draws=5).chosen[MONITOR]}
+    assert monitor and not monitor & {s for _, s, _ in rp.chosen[TARGETED]}
