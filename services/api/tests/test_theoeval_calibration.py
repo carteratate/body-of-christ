@@ -532,3 +532,48 @@ def test_the_agreement_file_has_the_keys_judgeview_knows(manifest, source, cases
     doc = json.loads((run.path / "derived" / "calibration_agreement.json").read_text())
     assert set(doc) == set(AGREEMENT_KEYS)
     assert doc["version"] == "agreement-v1" and doc["reversal_rate"] == 1.0
+
+
+# --- Gap J9: the #707 review's follow-ups -------------------------------------------------------
+
+
+def test_two_digit_years_are_archaic_but_a_day_of_the_month_is_not():
+    from theoeval.calibration.manifest import _year
+
+    def year(date):
+        return _year(Passage.model_construct(date=date))
+
+    assert year("c. 95") == 95 and year("AD 50") == 50
+    assert year("15 May 1891") == 1891 and year("1265-1274") == 1265 and year("") is None
+
+
+def test_a_short_batch_25_is_reported(chosen, cases, capsys):
+    src = make_source("src-small", [c.case_id for c, _ in chosen], n_passages=20)
+    m = build_manifest("cal-small", chosen, [src], created_at=AT, seed=1)
+    run, plan = _prepare(m, src, cases, run_id="cal-small-run")
+    assert plan.short and all(n < 25 for n in plan.short.values())
+    assert "(short: a batch of" in (run.path / "calibration.md").read_text()
+
+
+def test_one_passage_id_with_two_texts_across_sources_is_refused(manifest, source, chosen, cases):
+    other = make_source("src-2", [c.case_id for c, _ in chosen])
+    first, second = manifest.pairs[0], next(p for p in manifest.pairs[1:] if p.case_id == manifest.pairs[0].case_id)
+    other.passages[first.passage_id] = other.passages[first.passage_id].model_copy(update={"content_sha256": "0" * 64})
+    pairs = list(manifest.pairs)
+    pairs[pairs.index(second)] = second.model_copy(update={"source_run": "src-2", "passage_id": first.passage_id})
+    with pytest.raises(ValueError, match="different text in two source runs"):
+        prepare_calibration_run(manifest.model_copy(update={"pairs": tuple(pairs)}), [source, other], cases,
+                                run_id="cal-clash", home=None, model=MODEL, effort="high", created_at=AT)
+
+
+def test_the_forecast_warns_when_the_pilot_judged_with_another_model(source, capsys):
+    from theoeval.calibration.__main__ import main
+
+    assert main(["select", "--name", "warn", "--sources", "src-1", "--seed", "1"]) == 0
+    assert main(["prepare", "--name", "warn", "--run", "warn-pilot", "--model", "claude-sonnet-5-5"]) == 0
+    assert main(["prepare", "--name", "warn", "--run", "warn-run", "--model", MODEL]) == 0
+    capsys.readouterr()
+    assert main(["forecast", "--run", "warn-run", "--pilot", "warn-pilot"]) == 0
+    assert "**Warning:** the pilot judged with" in capsys.readouterr().out
+    assert main(["forecast", "--run", "warn-run", "--pilot", "warn-run"]) == 0
+    assert "**Warning:**" not in capsys.readouterr().out

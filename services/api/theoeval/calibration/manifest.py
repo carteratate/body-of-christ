@@ -142,11 +142,12 @@ def select_questions(cases: Sequence[Case], *, n: int = 10, seed: int = 0, requi
 # --- Pair strata ----------------------------------------------------------------------
 
 _YEAR = re.compile(r"\b(\d{3,4})\b")
+_SHORT_YEAR = re.compile(r"\b(\d{1,2})\b")  # "c. 95", "AD 50": only when no longer number is there
 _REJECTED = ("objection", "heretic", "rejected", "opponent", "adversar", "interlocutor")
 
 
 def _year(p: Passage) -> int | None:
-    m = _YEAR.search(p.date or "")
+    m = _YEAR.search(p.date or "") or _SHORT_YEAR.search(p.date or "")
     return int(m.group(1)) if m else None
 
 
@@ -176,8 +177,8 @@ def _label(p: Passage) -> str:
 
 
 def choose_pairs(case_id: str, source: Source, *, n: int, rng: random.Random) -> list[CalPair]:
-    """Up to ``n`` passages of one question: first one for each stratum present (rarest
-    strata first), then an even mix of shown and cut passages."""
+    """Up to ``n`` passages of one question: first one for each stratum present, in
+    ``STRATA``'s fixed order, then an even mix of shown and cut passages."""
     sightings = [s for s in source.sightings(case_id).values() if source.has_text(s.passage)]
     sightings.sort(key=lambda s: s.passage.passage_id)
     rng.shuffle(sightings)
