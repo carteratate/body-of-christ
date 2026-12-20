@@ -20,7 +20,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import asdict
 from decimal import Decimal
 from functools import cached_property
-from statistics import mean, median
+from statistics import mean, median, median_low
 from typing import TYPE_CHECKING, Any
 
 from theoeval.bootstrap import BOOTSTRAP_VERSION, paired_bootstrap
@@ -657,6 +657,20 @@ class Views:
             "exact": mean(len(set(g)) == 1 for g in repeated),
             "within_one": mean(max(g) - min(g) <= 1 for g in repeated),
             "severe": sum(max(g) - min(g) >= 2 for g in repeated)}
+        both = [(c, p) for (c, p, v) in reps if v == "raw" and (c, p, "displayed") in reps]
+        differ = []
+        for c, p in sorted(both):
+            raw, shown = median_low(reps[(c, p, "raw")]), median_low(reps[(c, p, "displayed")])
+            if raw != shown:
+                rec = self.r.passage_records.get(p)
+                differ.append({"case_id": c, "passage_id": p, "reference": rec.reference if rec else None,
+                               "raw": raw, "displayed": shown})
+        context = {
+            "judged_both": len(both), "disagreements": differ,
+            "note": "Passages graded both alone (raw) and with the context the reader shows beside them "
+                    "(displayed). Scores use the raw grade; a disagreement shows where the attached context "
+                    "changes how the passage reads." if both else
+                    "No passage in this run was graded both alone and with its displayed context."}
         prefs = [j for j in self.r.judgments if j.task == "preference" and j.status == "valid"]
         statuses = defaultdict(int)
         for j in self.r.judgments:
@@ -666,7 +680,8 @@ class Views:
         return {**self._head(), "view": "reliability", "arms_data": arms, "stability": stability,
                 "judge": {"statuses": dict(statuses), "calibration": calibration,
                           "calibration_note": None if calibration else "No repeated judgments in this run.",
-                          "preferences": len(prefs), "swapped": sum(bool(j.swapped) for j in prefs)},
+                          "preferences": len(prefs), "swapped": sum(bool(j.swapped) for j in prefs),
+                          "context": context},
                 "judging": judging,
                 "quota_pauses": pauses,
                 "quota_note": (f"{len(pauses)} subscription limit(s) recorded by the judge queue." if pauses else

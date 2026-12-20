@@ -382,3 +382,29 @@ def test_latency_reports_first_result_and_first_strong_card(client):
         if first is not None and strong is not None:
             assert first <= strong + 1e-6
 
+
+
+# --- Gap audit (G6): raw against displayed-context grades ---------------------------------
+
+
+def test_reliability_lists_where_the_displayed_context_changes_a_grade(tmp_path):
+    from theoeval.artifacts import RunDir
+    from theoeval.export import export_run
+    from theoeval.records import Judgment
+
+    run_sample("prayer", home=tmp_path, run_id="ctx")
+    rd = RunDir.open("ctx", tmp_path)
+    raw = [j for j in rd.iter(Judgment) if j.task == "passage" and j.status == "valid"][:2]
+    for i, j in enumerate(raw):
+        rd.append(j.model_copy(update={"judgment_id": f"ctx-displayed-{i}", "context_variant": "displayed",
+                                       "grade": j.grade if i == 0 else (j.grade + 1) % 5}))
+    export_run(rd)
+    ctx = TestClient(make_app(tmp_path)).get("/api/runs/ctx/views/reliability").json()["judge"]["context"]
+    assert ctx["judged_both"] == 2
+    [d] = ctx["disagreements"]
+    assert d["passage_id"] == raw[1].passage_id and d["raw"] == raw[1].grade and d["displayed"] == (raw[1].grade + 1) % 5
+
+
+def test_reliability_says_when_no_passage_was_graded_both_ways(client):
+    ctx = client.get("/api/runs/views-prayer/views/reliability").json()["judge"]["context"]
+    assert ctx["judged_both"] == 0 and ctx["disagreements"] == [] and "No passage" in ctx["note"]
