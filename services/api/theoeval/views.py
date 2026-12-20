@@ -102,6 +102,29 @@ def _incomplete(judged: float | None) -> list[str]:
             "so Q is provisional and the arm is not ranked"]
 
 
+
+# Optional explanations stream after a search's results and are not part of what an arm is
+# evaluated on (plan #686, Dashboard 5): their cost is reported apart.
+OPTIONAL_STAGE = "explain"
+
+
+def _current_prices() -> dict[str, Any]:
+    from app.rag.steps.cost_tracker import pricing_snapshot
+
+    return pricing_snapshot()
+
+
+def _reprice(span: ProviderSpan, prices: dict[str, Any]) -> float | None:
+    """A span's usage at the given prices: tokens by model, Cohere by search unit. None when
+    the span's model or usage has no current price."""
+    usage = span.usage
+    if "search_units" in usage:
+        return usage["search_units"] * prices["cohere_rerank_per_search_unit"]
+    rates = prices["token_rates_per_million"].get(span.model or "")
+    if rates is None or not ({"input_tokens", "output_tokens"} & usage.keys()):
+        return None
+    return (usage.get("input_tokens", 0) * rates["input"] + usage.get("output_tokens", 0) * rates["output"]) / 1e6
+
 class Views:
     def __init__(self, r: RunReader, profile: Profile | None = None, baseline: str | None = None):
         self.r = r
@@ -459,21 +482,52 @@ class Views:
 
     # -- 4. Latency ------------------------------------------------------------------
 
+    def _milestones(self, a: Attempt) -> tuple[float | None, float | None]:
+        """(first backend result, first grade 3+ displayed) in ms from the attempt's first span.
+        The stream sends every card together once ranking completes, so a strong card is
+        displayed when the last ranking span ends (explanations and judging excluded); there is
+        no browser in these runs, so render time is not included."""
+        spans = [s for s in self.spans if s.attempt_id == a.attempt_id and s.stage not in (OPTIONAL_STAGE, "judge")]
+        if not spans:
+            return None, None
+        t0 = min(s.start_ns for s in spans)
+        retrieved = [s.end_ns for s in spans if s.stage.startswith("retrieve:")]
+        first = (min(retrieved) - t0) / 1e6 if retrieved else None
+        strong = any((self.grade(a.case_id, p) or 0) >= 3 for p in self.shown(a))
+        return first, (max(s.end_ns for s in spans) - t0) / 1e6 if strong else None
+
     def latency(self, attempt_id: str | None = None) -> dict[str, Any]:
         per_arm = {}
         for arm in self.arm_ids:
             mine = [a for a in self.latest if a.arm_id == arm]
+            timed = {a.attempt_id: self._milestones(a) for a in mine if a.latency_eligible}
+            firsts = sorted(m[0] for m in timed.values() if m[0] is not None)
+            strongs = sorted(m[1] for m in timed.values() if m[1] is not None)
             lat = sorted(m for a in mine if a.latency_eligible and (m := _ms(a)) is not None)
             per_arm[arm] = {"values": lat, "median": fig(median(lat) if lat else None, "latency", denominator=len(lat),
                                                          unit="ms", version="timing-v1", scope="latency-eligible attempts",
                                                          contributing=[a.attempt_id for a in mine
                                                                        if a.latency_eligible and _ms(a) is not None]),
+                            "first_backend_result": fig(
+                                median(firsts) if firsts else None, "first_backend_result", denominator=len(firsts),
+                                unit="ms", version="timing-v1",
+                                scope="latency-eligible attempts: first retrieval span's end after the first span",
+                                contributing=[k for k, m in timed.items() if m[0] is not None]),
+                            "first_strong_displayed": fig(
+                                median(strongs) if strongs else None, "first_strong_displayed", denominator=len(strongs),
+                                unit="ms", version="timing-v1",
+                                scope="latency-eligible attempts that displayed a grade 3+ card: the end of ranking, "
+                                      "when the stream sends every card (no browser render)",
+                                exclusions=[f"{len(timed) - len(strongs)} attempt(s) displayed no grade 3+ card"]
+                                if len(strongs) < len(timed) else [],
+                                contributing=[k for k, m in timed.items() if m[1] is not None]),
                             "p95": _p(lat, 0.95), "min": lat[0] if lat else None, "max": lat[-1] if lat else None,
                             "attempts": [{"attempt_id": a.attempt_id, "case_id": a.case_id, "ms": _ms(a),
                                           "completion": a.completion} for a in mine]}
         out = {**self._head(), "view": "latency", "per_arm": per_arm,
-               "missing": ["browser render", "first grade 3+ displayed"],
-               "missing_reason": "In-process and fixture runs have no browser; display time is not recorded per card."}
+               "missing": ["browser render"],
+               "missing_reason": "In-process and fixture runs have no browser. First grade 3+ displayed is the end "
+                                 "of ranking, when the stream sends every card together."}
         if attempt_id is not None:
             a = next((x for x in self.latest if x.attempt_id == attempt_id), None)
             if a is None:
@@ -502,8 +556,10 @@ class Views:
     # -- 5. Cost ---------------------------------------------------------------------
 
     def _arm_cost(self, arm: str) -> dict[str, Any]:
+        """An arm's evaluation cost. Optional explanations are not part of a search's result
+        and are reported apart (``cost()["explanations"]``)."""
         ids = {a.attempt_id for a in self.latest if a.arm_id == arm}
-        spans = [s for s in self.spans if s.attempt_id in ids]
+        spans = [s for s in self.spans if s.attempt_id in ids and s.stage != OPTIONAL_STAGE]
         est = sum((s.standalone_cost_usd or Decimal(0) for s in spans), Decimal(0))
         spend = sum((s.cost_usd or Decimal(0) for s in spans if s.billing == "paid"), Decimal(0))
         return {"estimate": float(est), "spend": float(spend), "per_attempt": float(est) / len(ids) if ids else None,
@@ -538,11 +594,13 @@ class Views:
                                          scope="usage × pinned unit prices over every attempt, failures included",
                                          contributing=c["span_ids"]),
                          "per_attempt": c["per_attempt"],
+                         "repriced": self._repriced(arm),
                          "per_success": fig(c["estimate"] / len(ok) if ok else None, "cost_per_success", unit="usd",
                                             numerator=c["estimate"], denominator=len(ok), version=c["pricing"],
                                             scope="all attempts' estimated cost / completed attempts",
                                             contributing=c["span_ids"])})
         judge = [s for s in self.spans if s.stage == "judge"]
+        explain = [s for s in self.spans if s.stage == OPTIONAL_STAGE]
         per_attempt = defaultdict(float)
         for s in self.spans:
             if s.attempt_id:
@@ -553,8 +611,36 @@ class Views:
                 "judge": {"calls": len(judge), "billing": sorted({s.billing for s in judge}),
                           "usage": _sum_usage(s.usage for s in judge),
                           "note": "Judge workload is subscription or fake, never production dollars."},
+                "explanations": {"calls": len(explain),
+                                 "estimate": fig(sum(float(s.standalone_cost_usd or 0) for s in explain),
+                                                 "cost_estimate", unit="usd",
+                                                 version=self.r.manifest.pricing_date or "no pricing date",
+                                                 scope="optional explanations, outside every arm's cost",
+                                                 contributing=[s.span_id for s in explain])},
                 "pricing_date": self.r.manifest.pricing_date,
-                "note": "Estimates multiply recorded usage by the run's pinned prices; spend counts only paid spans."}
+                "current_pricing_date": _current_prices()["effective_date"],
+                "note": "Estimates multiply recorded usage by the run's pinned prices; spend counts only paid spans. "
+                        "Optional explanations are counted apart from the arms. Repriced figures multiply the same "
+                        "usage by today's pinned production prices."}
+
+    def _repriced(self, arm: str) -> dict[str, Any]:
+        """The arm's recorded usage at today's pinned production prices (``cost_tracker``)."""
+        ids = {a.attempt_id for a in self.latest if a.arm_id == arm}
+        spans = [s for s in self.spans if s.attempt_id in ids and s.stage not in (OPTIONAL_STAGE, "judge")]
+        prices = _current_prices()
+        total, priced, unpriced = 0.0, [], []
+        for s in spans:
+            usd = _reprice(s, prices)
+            if usd is None:
+                unpriced.append(s.span_id)
+            else:
+                total += usd
+                priced.append(s.span_id)
+        return fig(total if spans and not unpriced else None, "cost_repriced", unit="usd",
+                   version=f"prices {prices['effective_date']}", denominator=len(spans),
+                   scope="recorded usage × today's pinned production prices, every attempt",
+                   exclusions=[f"{len(unpriced)} span(s) with no current price for their model or usage"]
+                   if unpriced else [], contributing=priced)
 
     # -- 6. Reliability --------------------------------------------------------------
 

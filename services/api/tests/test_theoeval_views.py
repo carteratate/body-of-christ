@@ -87,7 +87,7 @@ def test_a111s_critical_path_on_the_prayer_fixture_reconciles_by_hand(client):
     assert w["critical_path"]["numerator"] == "hyde + embed + retrieve:hyde + cohere + listwise"
     assert w["sum_of_durations_ms"] == 4660 and w["attempt_ms"] == 4150
     assert w["first_backend_result_ms"] == 310
-    assert lat["missing"] == ["browser render", "first grade 3+ displayed"]
+    assert lat["missing"] == ["browser render"]
 
 
 def test_parallel_spans_are_never_summed():
@@ -355,3 +355,45 @@ def test_the_trace_view_weighs_each_question_once_on_the_real_runners_trace(home
     assert len(seat["per_collection"]) > 1
     assert seat["figures"]["n_in"]["denominator"] <= seat["attempts"]
     assert all(not s["per_collection"] for s in t["stages"] if s["stage"] in ("dedup", "listwise", "display"))
+
+
+# --- Gap audit (G18, G19): latency milestones; explanations and repricing in Cost ----------
+
+
+def test_cost_keeps_explanations_apart_and_reprices_at_todays_prices(client):
+    c = client.get("/api/runs/views-synthetic/views/cost").json()
+    assert "explanations" in c and c["current_pricing_date"]
+    by_stage = c["by_stage"]
+    explain = by_stage.get("explain", {}).get("estimate", 0.0)
+    judge = by_stage.get("judge", {}).get("estimate", 0.0)
+    arms_total = sum(a["estimate"]["value"] for a in c["arms_data"])
+    attempts_total = sum(r["estimate"] for r in c["per_attempt"])
+    assert arms_total == pytest.approx(attempts_total - explain - judge, abs=1e-9)
+    assert c["explanations"]["estimate"]["value"] == pytest.approx(explain)
+    for a in c["arms_data"]:
+        r = a["repriced"]
+        assert r["value"] is None or r["value"] >= 0
+        assert r["value"] is not None or r["exclusions"]
+
+
+def test_latency_reports_first_result_and_first_strong_card(client):
+    lat = client.get("/api/runs/views-synthetic/views/latency").json()
+    assert lat["missing"] == ["browser render"]
+    for arm in lat["per_arm"].values():
+        first, strong = arm["first_backend_result"]["value"], arm["first_strong_displayed"]["value"]
+        if first is not None and strong is not None:
+            assert first <= strong <= arm["max"] + 1e-6
+
+
+def test_a_span_is_repriced_from_its_model_and_usage():
+    from theoeval.views import _current_prices, _reprice
+
+    prices = _current_prices()
+    rates = prices["token_rates_per_million"]["gpt-5.6-luna"]
+    span = ProviderSpan(span_id="s", stage="listwise", provider="openai", model="gpt-5.6-luna", billing="fake",
+                        start_ns=0, end_ns=1, usage={"input_tokens": 1_000_000, "output_tokens": 500_000})
+    assert _reprice(span, prices) == pytest.approx(rates["input"] + rates["output"] / 2)
+    cohere = span.model_copy(update={"stage": "cohere", "provider": "cohere", "model": None,
+                                     "usage": {"search_units": 4}})
+    assert _reprice(cohere, prices) == pytest.approx(4 * prices["cohere_rerank_per_search_unit"])
+    assert _reprice(span.model_copy(update={"model": "no-such-model"}), prices) is None
