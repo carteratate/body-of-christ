@@ -1,0 +1,168 @@
+# Evaluation platform: local setup and operator runbook
+
+Map issue #686, step 3 issue #693. The code is `services/api/theoeval/`, and the
+contracts are in `docs/eval/eval-platform-contracts.md`. Everything below runs offline
+and costs nothing unless a section says otherwise.
+
+## What needs Carter
+
+The platform does nothing paid or live on its own. Ask Carter first for:
+
+- **A live retrieval run** (real embeddings, Qdrant, Cohere, HyDE, listwise). This needs
+  an experiment budget Carter approves. The plan authorizes none. Show him the
+  `plan` output first (below): the manifest, the expected and worst-case spend, and what
+  the run can conclude.
+- **Judging with a real model.** It runs only on the Claude Code subscription, never on an
+  API key, overage or another provider. Confirm with him that subscription capacity can
+  be spent before a judge job starts.
+- **Production writes, migrations, deployments or a change to search defaults.** None of
+  these is ever part of an evaluation.
+
+## Local setup
+
+From a clean checkout, on Linux or macOS with Python 3.11+ and Node 20+:
+
+```sh
+cd services/api
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.lock   # the dev lock includes duckdb for theoeval
+```
+
+On the Lenovo, a fresh worktree also needs `~/.local/share/home-server/worktree-setup.sh`.
+The API's `.env` is **not** needed for anything offline. Never `source` it: its
+`ANTHROPIC_API_KEY` would switch Claude Code to billing that key.
+
+Runs, the cache and exported tables live under `$THEOEVAL_HOME`
+(default `~/.local/share/theoeval`). They are never in Git, and the code refuses a
+home inside a repository.
+
+## The two-command check (the exit test)
+
+```sh
+cd services/api
+.venv/bin/python -m theoeval sample      # builds the sample artifacts: fixture run, scores, Parquet
+.venv/bin/python -m theoeval dashboard   # read API + dashboard on http://localhost:3100
+```
+
+The first `dashboard` run installs the dashboard's packages with `npm ci`. That is the
+only network use, and it happens once (`dashboard --dev` also lets Next check for a newer version). To view the dashboard from a phone over Tailscale,
+add `--host 0.0.0.0` and open `http://lenovo:3100`. Ctrl-C stops both servers.
+
+## Commands
+
+All commands are `python -m theoeval <command>`; `--help` on any of them lists its options.
+
+| Command | What it does | Live calls |
+|---|---|---|
+| `validate` | Checks every case, suite, scenario and committed fixture, and that the recorded fresh-visitor search still matches the API | none |
+| `plan --suite S --scenario X` | The dry-run plan and budget forecast. Pick arms by code (`--arms 111 110`) or registry pipeline (`--pipelines NAME`). `--repetitions`, `--seed`, `--use-cache`, `--items`, `--json` | none |
+| `run --fixture prayer` | An offline fixture run, scored and exported (the same as `sample`) | none |
+| `run --fixture prayer --fastlane` | The eight Fastlane arms and production's control through the real runner on fakes (eval2b's acceptance run; refused until it merges) | none |
+| `run --suite S` | Refused: a live run needs the traced runner (#690) and an approved budget | none |
+| `compare --runs RUN [RUN2] --baseline ARM --candidate ARM` | Paired per-case score differences. Cases judged against different pools are listed, not compared | none |
+| `losses --run RUN [--stage S]` | Each passage a stage cut, at its first cut, with its grades | none |
+| `judge …` | The subscription judge queue, the same as `python -m theoeval.judge …` (see `docs/eval/judging.md`). `command`, `status`, `export` and `pilot --dry-run` start nothing; `preflight` and `pilot` use the subscription, so Carter runs them | subscription only, for `preflight` and `pilot` |
+| `export RUN`, `serve` | Re-export Parquet, the read API alone | none |
+| `dashboard` | The read API and the dashboard | `npm ci` on the first run only |
+
+`python -m theoeval.suites plan` is the same plan without the forecast.
+
+## Reading a plan and its forecast
+
+`plan` prints two blocks:
+
+- **`plan`:**
+  - the resolved fresh-visitor search;
+  - the arms;
+  - cases the scenario does not cover, and why;
+  - unique retrieval captures (arms with one retrieval shape share one per case and
+    repetition) and how many are already cached;
+  - provider requests by stage;
+  - the most judge work the plan could need.
+- **`forecast`:** dollars at the pinned production rates (`pricing_date`), per stage:
+  - `expected_usd` takes each request at a typical size (the `assumptions` block lists
+    the sizes);
+  - `worst_case_usd` takes each request at the largest size the code allows. Every HTTP
+    attempt each client can make is billed: embeddings 4, the LLM calls 3, and Cohere 15
+    (its 429 loop around the SDK's retries). It bounds one pass over the plan, with one
+    assumption. A listwise card carries a whole passage and its annotation, and the code
+    caps neither, so the bound assumes at most `max_listwise_card_tokens` (6,000) per
+    card. Before a paid run, check that against the corpus's largest passage, and raise it
+    with `--max-card-tokens` if needed;
+  - `worst_case_with_reattempts_usd` is that bound times the most attempts recovery
+    makes per item, with each retrieval capture that arms share charged once per item
+    (a failed item can leave it uncached). A paid run's cap should cover it; otherwise
+    the run stops when the cap cannot cover the next request;
+  - `bounded: false` means some model has no pinned price. Do not run paid until it has
+    one;
+  - the judge is listed in jobs, at $0 in production dollars, because it runs on the
+    subscription.
+
+Example: `plan --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch`.
+At the September 2026 rates this was about $0.36 expected, $21.09 worst case and $126.54
+with re-attempts. The worst case is dominated by the listwise call: production seats 90
+cards on a nine-collection search. Run it again for current figures rather than quoting these.
+
+## Suites and scenarios
+
+- **Cases.** The cases live in `theoeval/suites/cases.jsonl` (the 80 legacy questions,
+  never edited) and `new_cases.jsonl` (the 20 new ones, once merged).
+  - A reworded question is a new case with a new ID, never an edit.
+  - Change a case's tags or scenarios freely. Its question text changes only as a new case.
+- **Suites.** smoke-10 ⊂ development-30 ⊂ full-100 and legacy-80 ⊂ full-100.
+  `validate` fails if a manifest breaks that.
+- **Scenarios.** `scenarios.json` holds fresh visitor, quotas 3/4/5, focused, and work,
+  issuer and genre filters. One run measures one scenario.
+- **A new collection.** Adding or releasing a collection fails the fresh-visitor checks
+  until `theoeval/suites/fresh_visitor.json` lists it (root CLAUDE.md §8).
+
+## The legacy runner
+
+`scripts/run_eval_suite.py` still runs the 80 questions against the live services. It
+spends money: everything in "What needs Carter" applies to it.
+
+- **Default search.** It searches what a fresh visitor gets.
+- **The old benchmark.** `--collections legacy-5 --quota 4` reproduces the pre-#689
+  benchmark and reuses its saved retrieval captures (`--artifacts-dir`). Write results to
+  a new `--out`.
+- **Reports.** `scripts/analyze_eval.py` reads its reports.
+
+## Interruptions and resuming
+
+- **How a run records attempts.** A run appends each attempt as `running` when it starts
+  and again when it ends.
+- **After a crash, a usage limit or a kill.** `theoeval.suites.recovery.recover(plan,
+  attempts)` sorts every item:
+  - **done:** completed or degraded;
+  - **to run:** never tried, or failed below the retry cap;
+  - **orphaned:** still `running` with nothing reserved. Close it as `abandoned`/`interrupted`,
+    then retry it as a new attempt with the old one as parent;
+  - **blocked:** an open paid reservation. Settle it by hand; nothing resumes until then;
+  - **exhausted:** too many failures. Look at it.
+- **Resume under the same plan.** The run records its `plan_hash`, and resuming under a
+  changed suite, scenario, arm, seed, corpus or default is refused. Start a new run
+  instead.
+- **One writer.** Resume only when no other process is writing the run.
+- **The cache.** `$THEOEVAL_HOME/cache/` holds stage results keyed by their full inputs.
+  Deleting it only costs re-computation. A changed corpus, model, setting or code file
+  changes the key, so a stale entry is never read.
+
+## Proof of no live calls
+
+`services/api/tests/test_theoeval_offline.py` runs in the CI `api` job:
+
+- It runs every command above except `serve` and `dashboard` (which start servers) in
+  process, with provider credentials removed. It refuses socket connects, DNS, httpx (the
+  transport of the Anthropic, OpenAI and Cohere SDKs), gRPC channels and every
+  subprocess but local `git`. Any attempt fails the test.
+- It also checks that no `theoeval` module imports a provider SDK or a database client
+  directly. The API's step modules that `plan` imports for their constants do import the
+  SDKs, but nothing calls them.
+
+The contracts, slice and suites test files also refuse socket connects, but only this file refuses httpx, gRPC and subprocesses.
+
+## Stopping things
+
+`dashboard` and `serve` stop on Ctrl-C. A dashboard started in the background is a
+process group. Stop it by the PID on its port (`ss -ltnp | grep 3100`) rather than with
+`pkill -f`, which can match the shell that runs it.

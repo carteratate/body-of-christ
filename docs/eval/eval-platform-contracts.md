@@ -295,6 +295,15 @@ Modules in `services/api/theoeval/`; each figure carries its version.
 Known formula behaviour: nDCG's gain for grade 1 is 1, so a trailing grade-1 card raises R
 slightly. The negative controls use grade-0 junk; a test pins the grade-1 behaviour.
 
+## Operator commands and the forecast (step 3)
+
+Step 3 issue #693. `theoeval/cli_ops.py` adds `validate`, `plan`, `run`, `judge`, `compare`
+and `losses` to `python -m theoeval`, beside step 1's `sample`, `export`, `serve` and
+`dashboard`. `theoeval/forecast.py` prices a plan at the pinned production rates, giving an
+expected figure, a worst-case bound for one pass, and that bound times the most attempts
+per item, with each shared retrieval capture charged once per item. A model with no pinned price makes the forecast unbounded. `tests/test_theoeval_offline.py`
+proves the commands make no live call. The runbook is `docs/eval/runbook.md`.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored
