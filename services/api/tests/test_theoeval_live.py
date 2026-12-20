@@ -19,7 +19,7 @@ import pytest
 
 from theoeval import live
 from theoeval.artifacts import RunDir, latest_attempts
-from theoeval.policy import BudgetExhausted, PolicyRefused
+from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy, WorstCaseExceeded
 from theoeval.ports import FakePassage, PortScript, fake_ports
 from theoeval.records import ArmConfig, Attempt, Passage, ProviderSpan, StageEvent
 from theoeval.suites.cache import StageCache
@@ -264,8 +264,10 @@ def test_a_call_above_its_reservation_stops_the_run_after_recording_it(home, mon
         return dataclasses.replace(b, embed=Decimal("0.000001"))
 
     monkeypatch.setattr(live, "item_budget", tiny)
-    with pytest.raises(BudgetExhausted, match="above its worst case"):
+    with pytest.raises(WorstCaseExceeded, match="above its worst case") as stop:
         run(make_plan(), home)
+    assert "the bound the cap relies on was wrong" in str(stop.value)
+    assert "Stopped at the cap" not in str(stop.value)  # not reported as an ordinary stop
     rd = RunDir.open("live-test", home)
     (a,) = _latest(rd)
     assert a.completion == "abandoned" and a.reason == "budget_exhausted" and a.reserved_usd == 0
@@ -404,7 +406,7 @@ def test_a_cohere_reservation_refused_inside_its_gather_still_stops_the_run(home
         return dataclasses.replace(b, cohere=Decimal("10000"))  # the item check passes; a call cannot
 
     monkeypatch.setattr(live, "item_budget", budget)
-    with pytest.raises(BudgetExhausted, match="resumable"):
+    with pytest.raises(BudgetExhausted, match="Stopped at the cap"):
         _, ports = run(make_plan(1), home)
     rd = RunDir.open("live-test", home)
     (a,) = _latest(rd)
@@ -551,3 +553,94 @@ def test_the_forecast_says_where_each_worst_case_comes_from():
     notes = {s["stage"]: s["note"] for s in f["stages"]}
     assert "SDK tries" in notes["cohere"] and "6,000 tokens" in notes["listwise"]
     assert f["item_worst_max_usd"] and f["item_worst_max_usd"] < f["worst_case_usd"]
+
+
+def test_a_cap_stop_comes_where_the_next_search_no_longer_fits(home, monkeypatch):
+    """Every call settles at its whole reservation (as if each cost its worst case): the run
+    finishes exactly the searches the cap covers, never spends past it, and stops where the
+    next search's worst case no longer fits."""
+    monkeypatch.setattr(live._Meter, "retried", True)  # usage unknown: settle at the reservation
+    plan = make_plan()
+    needs = Decimal(live.approval(plan, cap_usd="500")["start_needs_usd"])
+    cap = needs + Decimal("0.0001")
+    with pytest.raises(BudgetExhausted, match="Stopped at the cap"):
+        run(plan, home, cap=str(cap))
+    rd = RunDir.open("live-test", home)
+    done = [a for a in _latest(rd) if a.completion == "completed"]
+    spent = sum((s.cost_usd or Decimal(0)) for s in rd.iter(ProviderSpan))
+    assert done and spent <= cap
+    nxt = plan.items[len(done)]
+    cached = StageCache(home).keys("retrieval")
+    assert cap - spent < live._ITEM_BUDGET(plan, nxt, cached_keys=cached).total
+
+
+# --- requests an SDK sends inside one call --------------------------------------------------
+
+
+def _session(cap: str) -> live.PaidSession:
+    s = live.PaidSession(SpendPolicy(mode="paid", cap_usd=Decimal(cap), authorized_by=AUTHORIZER))
+    s.begin("a-1", live.CallBudget(embed=Decimal("0.01"), requests={"embed": 4, "cohere": 3}))
+    return s
+
+
+def _call(session, stage, reservation, send):
+    import asyncio
+
+    async def go():
+        with live._metered_transport():
+            return await session.call(stage, Decimal(reservation), None, send, lambda e: False)
+
+    return asyncio.run(go())
+
+
+def test_an_sdk_retry_settles_the_call_at_its_whole_reservation():
+    """OpenAI retries a 500 inside the call; only the final response reports usage, so the
+    call is charged its whole reservation, not the usage it reports."""
+    import httpx
+    import openai
+
+    replies = iter([httpx.Response(500, json={"error": {"message": "x"}}),
+                    httpx.Response(200, json={"object": "list", "model": "m", "data": [
+                        {"object": "embedding", "index": 0, "embedding": [0.1]}],
+                        "usage": {"prompt_tokens": 1, "total_tokens": 1}})])
+    sent = []
+
+    def handler(request):
+        sent.append(request)
+        return next(replies)
+
+    client = openai.AsyncOpenAI(api_key="test", base_url="http://fake.invalid/v1", max_retries=2,
+                                http_client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+
+    async def send(tracker):
+        r = await client.embeddings.create(input="x", model="text-embedding-3-small")
+        tracker.record("embed", "text-embedding-3-small", r.usage.prompt_tokens, 0)
+        return r
+
+    session = _session("1")
+    _call(session, "embed", "0.01", send)
+    assert len(sent) == 2
+    (span,) = session.spans
+    assert span.cost_usd == Decimal("0.01") and not span.usage_known
+    assert session.policy.spent == Decimal("0.01") and session.policy.reserved == 0
+
+
+def test_requests_beyond_those_priced_are_reserved_first_or_never_sent():
+    """A loop around the SDK (Cohere's 429 loop, say) sends more requests than the call's
+    reservation was priced for: each extra one reserves the call's worst case again, and
+    the one the cap cannot cover is never sent."""
+    import httpx
+
+    sent = []
+    client = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: sent.append(r) or httpx.Response(429)))
+
+    async def storm(tracker):
+        for _ in range(10):
+            await client.get("http://fake.invalid/rerank")
+
+    session = _session("0.05")  # the call's 0.01 plus four more at most
+    with pytest.raises(BudgetExhausted):
+        _call(session, "cohere", "0.01", storm)
+    assert len(sent) == 3 + 4  # three priced, four reserved again, the eighth refused unsent
+    assert session.policy.spent <= Decimal("0.05") and session.policy.reserved == 0
+    assert session.exhausted is not None  # the attempt buys nothing more

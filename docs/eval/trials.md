@@ -35,7 +35,10 @@ folder, with stand-ins:
 - the dashboard step is checked by asking its read API for the run.
 
 It ends with `PASSED` or `FAILED` for each trial and touches nothing in your real runs
-folder. A pass means the commands, files and dashboard link up. It says nothing about
+folder. A passing trial's temporary folder is deleted; a failing one's is kept, and its path
+printed, so you can look inside. Trial 3's rehearsal reads the checkout's `.env` for
+settings (never a key it uses: every provider is a stand-in), so run it from your main
+checkout. A pass means the commands, files and dashboard link up. It says nothing about
 real grades or real provider answers: the stand-in's grades are fixed and meaningless.
 
 The two commands a first-time user runs, `sample` and `dashboard`, were also checked from
@@ -43,6 +46,13 @@ a fresh clone with `scripts/eval_clean_clone_check.sh` (it installs into a tempo
 folder and reads no `.env`).
 
 ## Trial 1: judge the prayer example for real, then score it
+
+**Words used here.**
+- A **pool** is the set of grades a score is computed from (here `prayer-pool`).
+- The **safety check** (the "canary") is one tiny request that confirms the judge runs
+  under your subscription, with the right model and no tools, before any real judging.
+- A request **fails validation** when the judge's answer is malformed or quotes text that
+  isn't in the passage; it is retried, and never counted as a grade.
 
 **What it is.** The prayer example ("Why do I need to pray if God already knows what I
 need?") is the dashboard's sample. Its grades today are made-up example grades. This
@@ -93,8 +103,9 @@ note today's date. You pass that date as `--extra-usage-off-confirmed`.
   facts are confirmed here for the first time:
   - the login reports `claude.ai` and your plan;
   - the session reports exactly `claude-opus-5-5`;
-  - no API key is in use;
-  - `--safe-mode` works with `-p`.
+  - no API key is in use, so nothing is billed to an account;
+  - `--safe-mode` works with `-p` (it is what stops the judge from using tools or your
+    files while it grades).
 
   If any of these differs, the preflight refuses rather than guessing.
 - **The grades.** On the dashboard's question page, read the judge's grade and reason for
@@ -108,9 +119,12 @@ request. Running the same `pilot` command again resumes where it stopped and nev
 a finished request. The queue also stops on its own at the subscription's limit, and
 reports when the limit resets.
 
-**How to undo.** Nothing outside `~/.local/share/theoeval` changes. Delete these and the
-trial is gone:
-- `runs/trial1-judge`, `runs/trial1-sample` and `pools/prayer-pool` under that folder.
+**How to undo.** Delete these under `~/.local/share/theoeval` and the trial is gone:
+- `runs/trial1-judge`, `runs/trial1-sample` and `pools/prayer-pool`.
+
+Outside that folder, each judging command leaves an empty working folder,
+`/tmp/theoeval-judge-…`, where the judge ran. It holds only the settings file the judge
+started with; delete it too if you like.
 
 Subscription requests already used can't be returned.
 
@@ -119,9 +133,10 @@ Subscription requests already used can't be returned.
 **What it is.** The judge will later grade thousands of passages, and grading them in
 batches is much cheaper than one at a time. Before relying on batches, we need to know
 whether batching changes the grades. This trial runs the calibration pilot on one
-question, the prayer question:
+question, the prayer question (`fixture-prayer` is that question's name in the sample run):
 - each of about ten passages is judged alone, and again in a batch of 25;
-- two result lists are judged, one of them again in reversed order;
+- two result lists are judged, one of them again in reversed order (to see whether the
+  order the judge reads them in changes its grade);
 - one side-by-side comparison is judged both ways round.
 
 The report then says how often the grades agree. Its request sizes also set the forecast
@@ -129,8 +144,10 @@ for the full calibration, which you will approve separately.
 
 **What it uses.** Your subscription only:
 - one safety check and 16 judging requests;
-- a request that fails is retried, up to three tries, so at most 48 requests;
-- about 147,000 reserved tokens.
+- a judging request that fails is retried, up to three tries in all, so at most 48 judging
+  requests and the safety check;
+- at most about 147,000 tokens. That is what the requests are allowed to use, the sum of
+  each one's limit; the real use is lower.
 
 **Needs** trial 1's first step (`sample --run-id trial1-sample`), which is offline.
 
@@ -161,14 +178,17 @@ a working report before approving the full calibration (about 570 requests).
 **How to stop.** Ctrl-C, or a `PAUSE` file in `runs/trial2-judge`. The same `judge`
 command resumes.
 
-**How to undo.** Delete `runs/trial2-judge` and `calibration/trial2-pilot` under
-`~/.local/share/theoeval`. `select` refuses to overwrite an existing choice, so delete
+**How to undo.** Delete `runs/trial2-judge`, `calibration/trial2-pilot` and
+`pools/calibration-trial2-pilot-trial2-judge` under `~/.local/share/theoeval`, and the
+`/tmp/theoeval-judge-…` working folder the judge command leaves. `select` refuses to overwrite an existing choice, so delete
 `calibration/trial2-pilot` before choosing again.
 
 ## Trial 3: one paid live search run on the ten smoke questions
 
-**What it is.** TheoCorpus's real search runs on its first ten benchmark questions, as a
-fresh visitor gets it: the default nine collections, three results each. Every step is
+**What it is.** TheoCorpus's real search (the setup named
+`hyde_cohere_luna_seats10t80_ftsminmatch` is today's production search) runs on the
+`smoke-10` suite, the first ten of the 80 benchmark questions, as a fresh visitor gets it:
+the default nine collections, three results each. Every step is
 recorded:
 - what each stage kept and dropped, and why;
 - how long each stage took;
@@ -176,6 +196,18 @@ recorded:
 
 It answers "does a live evaluation run work, and what does it really cost" before any
 larger paid experiment.
+
+**Words used here.**
+- **HyDE** writes a short imagined answer to the question and searches with it as well as
+  with the question.
+- **Cohere** reorders each collection's candidates; it bills in **search units** (about one
+  per call of up to 100 documents).
+- The **final rerank** is the language model that picks the results from the candidates;
+  each candidate is a **card** (the passage and its note).
+- A **retrieval capture** is the candidates a search found, saved so that another run can
+  reuse them without paying for the embedding and HyDE again.
+- A **try** is one HTTP request. Each provider's SDK retries a failed request a few times on
+  its own (3 tries in all for Cohere and the language models, 4 for embeddings).
 
 **What it touches.** It reads production's Qdrant and database, as a search does, and
 writes nothing to either. It calls OpenAI (the question embedding, HyDE and the final
@@ -194,27 +226,40 @@ only in your local runs folder.
 **Why the worst case is so far above the expected cost.** The worst case is not a
 prediction. It assumes everything at once, as large as the code allows:
 - **Cohere:** every document at its 1,500-token limit, so 5 search units per call instead
-  of the usual 1. Every one of the SDK's 3 tries is billed. A 429 "slow down" reply is
-  refused before Cohere does any work, and it isn't billed, so it doesn't count.
+  of the usual 1, and every one of the SDK's 3 tries billed.
 - **The final rerank:** every card at 6,000 tokens, the longest answer, 3 tries.
 - **HyDE and embeddings:** the longest prompts and outputs, with every retry billed.
 
 Step 1 prints each stage's expected and worst figure with this reason beside it.
 
-**The cap.** The cap is a ceiling, not a price, and the run never spends past it:
-- **Before each search**, it checks that the rest of the cap covers that search's worst
-  case ($0.76). If not, it stops there.
-- **Before each call**, it reserves the call's worst case. Afterwards it records what the
-  call actually cost.
+**The cap.** The cap is a ceiling, not a price. Three checks keep the run under it:
+- **Before each search**, the rest of the cap must cover that search's worst case (about
+  $0.76). If it doesn't, the run stops there.
+- **Before each call**, the call's worst case is set aside from the cap, priced for every
+  try the SDK may make.
+- **Every HTTP request is counted** as it leaves. If an SDK retried inside a call, the call
+  is charged its whole set-aside amount, because only the last reply reports what was used.
+  A request beyond the tries the call was priced for (a retry loop, say) must first set
+  aside the call's worst case again; if the cap can't cover that, the request is never
+  sent.
+
+What the run records is therefore never less than what the providers can bill, and it
+never passes the cap. The one thing that could break this is a provider charging more for a
+request than its published price for that request's size; if a call ever reports more than
+its worst case, the run stops at once and says so plainly ("the bound the cap relies on was
+wrong"), and you should check the provider's bill.
 
 So the cap only has to cover one search to start. A **$5 cap** covers at least six
 searches at their very worst. At the expected 4 cents each, all ten finish with almost all
 of the $5 unspent.
 
-If something costs far more than expected, the run stops cleanly at the cap. It prints how
-many of the ten searches it finished and what it spent, and exports those results for the
-dashboard. A cap is approved once per run: to go further, start a new `--run-id` with a
-higher cap, and the retrieval already bought is reused. These figures use the prices
+If something costs far more than expected, the run stops cleanly at the cap (exit code 4).
+It prints how many of the ten searches it finished and what it spent, and exports those
+results for the dashboard. A cap is approved once per run. To go further, start a new
+`--run-id` with a new cap. That run starts all ten searches again: it reuses the retrieval
+already bought, but pays again for Cohere and the final rerank (most of each search's
+cost), even for searches the first run finished. The total spent is the first run's spend
+plus whatever the second run spends. These figures use the prices
 pinned on 2026-09-23. Step 1 prints the current ones: read them before the run.
 
 ```
@@ -243,17 +288,21 @@ There are no quality scores yet: this trial runs no judging.
 **What to look for.**
 - **The cost.** The total should be near the expected figure, not the cap.
 - **Degraded searches.** Did any search come back "degraded" (a provider failed and the
-  search fell back)? The page says which provider failed.
+  search fell back, as production does)? The page says which provider failed.
+- **Provider calls.** Each one is recorded with its cost. A call whose usage is unknown
+  (`usage_known: false`: it was retried or cut off) is charged its whole worst case.
 - **The results.** Do they look like what TheoCorpus shows for the same question today?
 
-**How to stop.** Ctrl-C. The search in progress is recorded as failed, with what it had
-spent, and nothing is lost. Running the same `run` command (same `--run-id`, cap and name)
+**How to stop.** Ctrl-C. The search in progress is recorded as failed, and nothing is
+lost. A call cut off mid-flight is recorded at its whole set-aside amount, since its real
+cost is unknown, and that counts against the cap if you resume. Running the same `run` command (same `--run-id`, cap and name)
 resumes. Earlier spending counts against the cap, and searches already bought are reused,
 not bought again. If the cap runs out, the run stops on its own with exit code 4, saying
 how far it got.
 
-**How to undo.** Delete `runs/trial3-live` and the `cache` folder under
-`~/.local/share/theoeval`. Production was only read. Money spent can't be returned. The
+**How to undo.** Delete `runs/trial3-live` under `~/.local/share/theoeval`. The `cache`
+folder beside it holds the retrieval this run bought, shared with every other live run:
+delete it too only if no other live run needs it (today none does). Production was only read. Money spent can't be returned. The
 run records every dollar in its provider spans, and the dashboard shows them.
 
 ## What none of these trials do

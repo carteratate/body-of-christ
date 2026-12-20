@@ -149,8 +149,11 @@ class Rehearsal:
         lines.append("")
         for name, ok, detail in self.checks:
             lines.append(f"{'ok ' if ok else 'NO '} {name}: {detail}")
-        lines.append(f"\n{'PASSED' if self.ok else 'FAILED'}: every step ran through the real command code; "
-                     f"the judge stand-in answered {self.judge_calls} request(s).")
+        if self.ok:
+            lines.append(f"\nPASSED: every step ran through the real command code; "
+                         f"the judge stand-in answered {self.judge_calls} request(s).")
+        else:
+            lines.append(f"\nFAILED: the folder is kept for a look: {self.home}")
         return "\n".join(lines)
 
 
@@ -266,7 +269,14 @@ def rehearse(number: int, home: Path | None = None, *, cap: str = "5") -> Rehear
     trial = trials()[number]
     values = {"date": date.today().isoformat(), "cap": cap, "who": "rehearsal", "case": _prayer_case()}
     r = Rehearsal(trial, home)
-    with _stand_ins(home, number) as cli:
+    try:
+        stand_ins = _stand_ins(home, number)
+        cli = stand_ins.__enter__()
+    except Exception as exc:  # e.g. trial 3 without the checkout's .env: a failed step, not a traceback
+        r.checks = [("stand-ins set up", False, f"{type(exc).__name__}: {exc} (trial 3 reads the "
+                     f"checkout's .env for settings: run it from your main checkout)")]
+        return r
+    try:
         steps = list(trial.steps)
         if number == 2 and not (home / "runs" / SAMPLE_RUN).exists():
             steps.insert(0, trials()[1].steps[0])
@@ -290,6 +300,8 @@ def rehearse(number: int, home: Path | None = None, *, cap: str = "5") -> Rehear
             if code:
                 break
         r.judge_calls = cli.judge_calls
+    finally:
+        stand_ins.__exit__(None, None, None)
     r.checks = _checks(number, home)
     return r
 

@@ -3,6 +3,7 @@ real command code with stand-ins, and passes. Nothing real runs: the rehearsal b
 network and every process but git, and the judge's ``claude`` is a stand-in."""
 from __future__ import annotations
 
+import contextlib
 import os
 import socket
 
@@ -49,3 +50,14 @@ def test_show_prints_every_exact_command(capsys):
         for step in t.steps:
             assert step.args[0] in out
     assert "--extra-usage-off-confirmed YYYY-MM-DD" in out and "--authorized-by Carter" in out
+
+
+def test_a_rehearsal_that_cannot_set_up_fails_plainly(tmp_path, monkeypatch):
+    @contextlib.contextmanager
+    def broken(home, number):
+        raise RuntimeError("no settings")
+        yield
+
+    monkeypatch.setattr(trials, "_stand_ins", broken)
+    r = trials.rehearse(3, tmp_path / "home")
+    assert not r.ok and "FAILED" in r.render() and "main checkout" in r.render()

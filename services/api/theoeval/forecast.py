@@ -97,8 +97,9 @@ class Forecast:
     # may pay for it again on each of its own re-attempts.
     capture_worst_per_item_usd: float = 0.0
     capture_worst_shared_usd: float = 0.0
-    # The worst case of the single most expensive item, its capture bought (never shared):
-    # the least cap with which a paid run can start (live.approval).
+    # The worst case of the plan's dearest single item, its capture bought (never shared).
+    # live.approval counts the searches a cap covers with it; a run starts when the cap
+    # covers the next item's own worst case (`start_needs_usd`), which can be smaller.
     item_worst_max_usd: float | None = None
 
     @property

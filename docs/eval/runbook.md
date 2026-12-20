@@ -89,8 +89,11 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
     the sizes);
   - `worst_case_usd` takes each request at the largest size the code allows. Every HTTP
     attempt each client can make is billed: embeddings 4, the LLM calls 3, and Cohere 3
-    (the SDK's tries; its 429 loop adds none, because Cohere refuses a 429 unprocessed and
-    bills nothing). Each stage's `note` says where its worst case comes from. It bounds one pass over the plan, with one
+    (the SDK's tries). A paid run does not rely on that count: it meters every HTTP request
+    a call sends (`live._Meter`). A retry inside a call charges the call its whole
+    reservation, and a request beyond those the call was priced for (Cohere's own 429 loop,
+    say) reserves the call's worst case again first, or is never sent. Each stage's `note`
+    says where its worst case comes from. It bounds one pass over the plan, with one
     assumption. A listwise card carries a whole passage and its annotation, and the code
     caps neither, so the bound assumes at most `max_listwise_card_tokens` (6,000) per
     card. Before a paid run, check that against the corpus's largest passage, and raise it

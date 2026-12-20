@@ -52,6 +52,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import contextvars
 import dataclasses
 import logging
 import subprocess
@@ -67,7 +68,7 @@ from unittest import mock
 from theoeval.artifacts import RunDir, latest_attempts
 from theoeval.export import export_run
 from theoeval.hashing import passage_subject_hash, set_hash, sha256
-from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
+from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy, WorstCaseExceeded
 from theoeval.records import Access, Attempt, Manifest, ModelSnapshot, Passage, ProviderSpan
 from theoeval.suites.cache import StageCache
 from theoeval.suites.plan import ExecutionPlan, PlanItem
@@ -116,6 +117,9 @@ class CallBudget:
     listwise: Decimal = Decimal("0")
     total: Decimal = Decimal("0")
     models: Mapping[str, str | None] = field(default_factory=dict)
+    # HTTP requests each call's reservation was priced for (every try of every request).
+    # A call that sends more reserves its whole worst case again for each extra one.
+    requests: Mapping[str, int] = field(default_factory=dict)
 
 
 def item_budget(plan: ExecutionPlan, item: PlanItem, *, cached_keys: frozenset[str],
@@ -143,7 +147,19 @@ def item_budget(plan: ExecutionPlan, item: PlanItem, *, cached_keys: frozenset[s
     n_cohere = stages["cohere"].requests_max if "cohere" in stages else 0
     total = embed + hyde + cohere * n_cohere + listwise
     models = {stage: s.model for stage, s in stages.items()}
-    return CallBudget(embed=embed, hyde=hyde, cohere=cohere, listwise=listwise, total=total, models=models)
+    from theoeval.forecast import COHERE_SDK_TRIES, EMBED_TRIES, LLM_TRIES
+
+    def n(stage: str) -> int:
+        s = stages.get(stage)
+        return s.requests_max if s is not None else 0
+
+    requests = {
+        "embed": EMBED_TRIES, "cohere": COHERE_SDK_TRIES, "listwise": LLM_TRIES,
+        # hyde_s25 embeds each HyDE passage itself (one text per request), so those are its own.
+        "hyde": (n("hyde") + n("hyde_genre")) * LLM_TRIES + max(n("embed") - 1, 0) * EMBED_TRIES,
+    }
+    return CallBudget(embed=embed, hyde=hyde, cohere=cohere, listwise=listwise, total=total,
+                      models=models, requests=requests)
 
 
 # The approval's own reference, so the start check is the real item budget even where a
@@ -160,6 +176,60 @@ class _Paid:
 
     name: str
     billing: str = "paid"
+
+
+@dataclass
+class _Meter:
+    """The HTTP requests one paid call sends, counted at the transport.
+
+    An SDK retries inside a call (OpenAI and Anthropic on timeouts, 408/409/429 and 5xx;
+    Cohere's client likewise), and only the final response reports usage. So every request
+    is counted here, a retry marks the call's usage unknown (it settles at its whole
+    reservation), and a request beyond those the reservation was priced for is first
+    reserved again against the cap, at the call's whole worst case, or is never sent."""
+
+    policy: SpendPolicy
+    held: Decimal
+    allowed: int
+    single: bool = False  # one logical request per call: a second request is a retry
+    sent: int = 0
+    retried: bool = False
+    extra: Decimal = Decimal("0")
+    exhausted: BaseException | None = None
+
+    def before_send(self, request: Any) -> None:
+        self.sent += 1
+        if request.headers.get("x-stainless-retry-count", "0") != "0" or (self.single and self.sent > 1):
+            self.retried = True
+        if self.sent > self.allowed:
+            self.retried = True
+            try:
+                self.extra += self.policy.reserve(self.held)
+            except BudgetExhausted as exc:
+                self.exhausted = self.exhausted or exc
+                raise
+
+
+_METER: contextvars.ContextVar[_Meter | None] = contextvars.ContextVar("theoeval_paid_meter", default=None)
+_SINGLE_REQUEST = frozenset({"embed", "cohere", "listwise"})  # one logical request per call
+
+
+@contextlib.contextmanager
+def _metered_transport():
+    """Count every request httpx sends while a paid call's meter is set (all three SDKs
+    send through ``httpx.AsyncClient.send``)."""
+    import httpx
+
+    orig = httpx.AsyncClient.send
+
+    async def send(self, request, *a, **kw):
+        meter = _METER.get()
+        if meter is not None:
+            meter.before_send(request)
+        return await orig(self, request, *a, **kw)
+
+    with mock.patch.object(httpx.AsyncClient, "send", send):
+        yield
 
 
 @dataclass
@@ -198,17 +268,24 @@ class PaidSession:
         before = len(degradation.events())
         start = time.monotonic_ns()
         failed = False
+        meter = _Meter(self.policy, held, self.budget.requests.get(stage, 1), single=stage in _SINGLE_REQUEST)
+        token = _METER.set(meter)
         try:
             return await run(private)
         except BaseException:
             failed = True
             raise
         finally:
+            _METER.reset(token)
+            if meter.exhausted is not None:
+                self.exhausted = self.exhausted or meter.exhausted
+            held_all = held + meter.extra
             new = degradation.events()[before:]
-            unknown = failed or not private.cost_eligible or any(degraded(e) for e in new)
-            actual = held if unknown else _usd(private.total_cost())
+            unknown = (failed or meter.retried or not private.cost_eligible
+                       or any(degraded(e) for e in new))
+            actual = held_all if unknown else _usd(private.total_cost())
             try:
-                self.policy.settle(held, actual)
+                self.policy.settle(held_all, actual)
             except BudgetExhausted as exc:  # cost above its reservation: recorded, then stop
                 self.exhausted = self.exhausted or exc
             if outer_tracker is not None:
@@ -251,7 +328,7 @@ def paid_seams(session: PaidSession):
                                   lambda t: orig_listwise(pool, query, t, provider, step=step),
                                   lambda e: str(e.stage).startswith("rerank_listwise"))
 
-    with (mock.patch.object(embed, "run", embed_run), mock.patch.object(hyde_s25, "run", hyde_run),
+    with (_metered_transport(), mock.patch.object(embed, "run", embed_run), mock.patch.object(hyde_s25, "run", hyde_run),
           mock.patch.object(rerank_cohere, "_rerank_one_collection", cohere_one),
           mock.patch.object(listwise, "rerank_pool", listwise_pool)):
         yield session
@@ -337,9 +414,13 @@ def approval(plan: ExecutionPlan, *, cached_keys: frozenset[str] = frozenset(),
                        f"(plus {spent_usd} already spent)")
     elif worst is not None and plan_worst is not None and start_needs is not None:
         left = cap - spent_usd
+        # The count uses the dearest search in the plan, not the next one, so it holds for
+        # any order; each search's own check before it starts is what enforces the cap.
+        dearest = max(start_needs, _usd(fc.item_worst_max_usd or 0) + _ROUNDING * len(fc.stages))
         covers = ("the whole plan, even if every search were redone" if left >= worst
                   else "the whole plan at its worst, though not every possible re-attempt" if left >= plan_worst
-                  else (f"at least {int(left // start_needs) if start_needs else len(plan.items)} search(es) at their "
+                  else (f"at least {min(int(left // dearest), len(plan.items)) if dearest else len(plan.items)} "
+                        f"search(es) at their "
                         f"worst; the run stops cleanly at the cap if searches cost more than expected, "
                         f"and a new run with a higher cap reuses the retrieval already bought"))
     if plan.invalid_arms:
@@ -520,8 +601,14 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
     try:
         asyncio.run(_run_items(plan, rd, policy, rec.to_run, cache, capture_inputs, max_card_tokens,
                                access or documents_access, providers or production_providers))
+    except WorstCaseExceeded as exc:
+        export_run(rd)
+        raise WorstCaseExceeded(
+            f"{exc}. A call cost more than its worst case, so the bound the cap relies on was "
+            f"wrong: ${policy.spent} recorded against the ${policy.cap_usd} cap. Check the "
+            f"provider's bill before any further paid run") from exc
     except BudgetExhausted as exc:
-        # A clean stop: everything bought is recorded and exported, and the run resumes.
+        # A clean stop: everything bought is recorded and exported.
         export_run(rd)
         done = sum(1 for a in latest_attempts(rd.iter(Attempt)) if a.completion in ("completed", "degraded"))
         raise BudgetExhausted(f"{exc}. Stopped at the cap after {done} of {len(plan.items)} searches, "
@@ -658,7 +745,8 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
                 "reason": "budget_exhausted" if stopped else error,
                 "quality_eligible": False, "latency_eligible": False}))
     if session.exhausted is not None:
-        raise BudgetExhausted(f"{item.item_id}: {session.exhausted}; the run stops here, resumable")
+        kind = WorstCaseExceeded if isinstance(session.exhausted, WorstCaseExceeded) else BudgetExhausted
+        raise kind(f"{item.item_id}: {session.exhausted}")
 
 
 async def _record_result(plan, rd, base, item, result, trace, cached, seen, known, access, texts) -> Attempt:

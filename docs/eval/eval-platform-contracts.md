@@ -362,7 +362,11 @@ tracing on, against production's providers. eval2a's CLI calls both
   - a cap that, less what is already spent, does not cover the next search's worst case
     (`start_needs_usd`). A cap below the whole plan's worst case is allowed: the run
     stops cleanly at the cap, exports what it bought, and says how far it got
-    (`cap_covers`);
+    (`cap_covers`). Every HTTP request a paid call sends is counted at the transport: a
+    retry inside the call settles it at its whole reservation, and a request beyond those
+    the reservation was priced for reserves the call's worst case again or is never sent.
+    A call costing more than its reservation raises `WorstCaseExceeded`, reported apart
+    from an ordinary stop at the cap;
   - a plan with no `capture_inputs`;
   - a resume under another plan, cap or authorizer, or with an open reservation.
 - **The cap.** Before each item, an item the remaining cap cannot cover is not started,

@@ -89,6 +89,10 @@ def cmd_trial(args) -> int:
         r = rehearse(n, cap=args.cap)
         print(r.render() + "\n")
         failed += not r.ok
+        if r.ok:  # a passing rehearsal's throwaway folder goes; a failing one stays to look at
+            import shutil
+
+            shutil.rmtree(r.home, ignore_errors=True)
     return 1 if failed else 0
 
 
