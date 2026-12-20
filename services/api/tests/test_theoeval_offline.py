@@ -108,7 +108,13 @@ def test_every_offline_command_runs_without_the_network(no_network):
 
 def test_live_work_is_refused_not_attempted(no_network):
     code, out = run("run", "--suite", "smoke-10")
-    assert code == 2 and "approved" in out
+    assert code == 3 and "--authorized-by" in out
+    assert run("run", "--suite", "smoke-10", "--paid", "--cap", "5")[0] == 3  # no approver
+    assert run("run", "--suite", "smoke-10", "--paid", "--authorized-by", "x")[0] == 3  # no cap
+    # The forecast refuses a cap below the worst case before the live runner is imported.
+    code, out = run("run", "--suite", "smoke-10", "--paid", "--cap", "1", "--authorized-by", "x")
+    assert code == 3 and "above the $1 cap" in out
+    assert "theoeval.live" not in sys.modules or (THEOEVAL / "live.py").exists()
     if (THEOEVAL / "fastlane.py").exists():  # eval2b's acceptance run, under the same guard
         assert run("run", "--fixture", "prayer", "--fastlane", "--run-id", "fl-1")[0] == 0
     else:
@@ -124,11 +130,16 @@ def test_live_work_is_refused_not_attempted(no_network):
 
 FORBIDDEN = {"anthropic", "openai", "cohere", "qdrant_client", "asyncpg", "httpx", "requests", "aiohttp", "supabase"}
 FORBIDDEN_APP = {"app.db", "app.rag.qdrant_client", "app.rag.api_keys"}
+# The paid live runner (#695, eval2b) is the one module whose job is to reach the real
+# providers, behind `run --paid`, its cap and Carter's approval; every other module may not.
+LIVE_MODULES = {"live.py"}
 
 
 def test_no_theoeval_module_imports_a_provider_or_database_client():
     offenders = []
     for path in sorted(THEOEVAL.rglob("*.py")):
+        if path.relative_to(THEOEVAL).as_posix() in LIVE_MODULES:
+            continue
         tree = ast.parse(path.read_text("utf-8"))
         for node in ast.walk(tree):
             names = []
@@ -285,3 +296,87 @@ def test_judge_reads_runs_under_the_home_it_is_given(tmp_path, monkeypatch):
     home = tmp_path / "h"
     assert main(["--home", str(home), "judge", "pilot", "--run", "jh-1", "--dry-run"]) == 0
     assert (home / "runs" / "jh-1").is_dir()
+
+
+# --- The paid path's wiring, against a stand-in for eval2b's theoeval.live (#695) ---------
+
+
+class _FakeLive:
+    class PolicyRefused(Exception):
+        pass
+
+    class BudgetExhausted(Exception):
+        pass
+
+    def __init__(self, raises=None):
+        self.calls, self.raises = [], raises
+
+    def approval(self, plan, *, cached_keys, cap_usd=None):
+        return {"plan_hash": plan.plan_hash, "cap_usd": str(cap_usd)}
+
+    def run_live(self, plan, **kw):
+        self.calls.append((plan, kw))
+        if self.raises:
+            raise self.raises
+        rd = type("RD", (), {})()
+        rd.path = Path(kw["home"] or ".") / "runs" / (kw["run_id"] or "live-1")
+        return rd
+
+
+@pytest.fixture
+def fake_live(monkeypatch, tmp_path):
+    monkeypatch.setenv("THEOEVAL_HOME", str(tmp_path))
+
+    def install(raises=None):
+        fake = _FakeLive(raises)
+        mod = type(sys)("theoeval.live")
+        for name in ("approval", "run_live"):
+            setattr(mod, name, getattr(fake, name))
+        mod.PolicyRefused, mod.BudgetExhausted = _FakeLive.PolicyRefused, _FakeLive.BudgetExhausted
+        monkeypatch.setitem(sys.modules, "theoeval.live", mod)
+        return fake
+    return install
+
+
+PAID = ("run", "--suite", "smoke-10", "--pipelines", "hyde_cohere_luna_seats10t80_ftsminmatch",
+        "--paid", "--cap", "500", "--authorized-by", " Carter ", "--run-id", "live-1")
+
+
+def test_a_paid_run_hands_the_plan_and_cap_to_the_live_runner(fake_live):
+    from decimal import Decimal
+
+    fake = fake_live()
+    code, out = run(*PAID)
+    assert code == 0 and '"cap_usd": "500"' in out
+    (plan, kw), = fake.calls
+    assert kw["cap_usd"] == Decimal("500") and kw["authorized_by"] == "Carter" and kw["run_id"] == "live-1"
+    assert kw["cache"] is not None and plan.capture_inputs
+
+
+def test_a_paid_run_reports_a_refusal_and_a_stop_at_the_cap(fake_live):
+    fake_live(raises=_FakeLive.PolicyRefused("a different cap than the run's"))
+    code, out = run(*PAID)
+    assert code == 3 and "a different cap" in out
+    fake_live(raises=_FakeLive.BudgetExhausted("$500.00 spent"))
+    code, out = run(*PAID)
+    assert code == 4 and "--run-id" in out
+
+
+def test_plan_approval_prints_the_live_runners_approval(fake_live):
+    fake_live()
+    code, out = run("plan", "--suite", "smoke-10", "--approval", "--cap", "12.5", "--json")
+    assert code == 0 and '"approval"' in out and '"cap_usd": "12.5"' in out
+    with pytest.raises(SystemExit, match="positive"):
+        run("plan", "--suite", "smoke-10", "--cap", "-3")
+
+
+def test_capture_inputs_rebuild_every_capture_key():
+    from theoeval.suites.__main__ import EIGHT_ARMS
+    from theoeval.suites.fingerprints import stage_fingerprint
+
+    plan, _ = _forecast(arms=list(EIGHT_ARMS), repetitions=2)
+    assert {i.capture_key for i in plan.items} == set(plan.capture_inputs)
+    for key, inputs in plan.capture_inputs.items():
+        assert stage_fingerprint("retrieval", inputs) == key
+    again, _ = _forecast(arms=list(EIGHT_ARMS), repetitions=2)
+    assert again.plan_hash == plan.plan_hash and again == plan
