@@ -55,7 +55,7 @@ $THEOEVAL_HOME/runs/<run_id>/        default ~/.local/share/theoeval; refused in
     attempts.jsonl  passages.jsonl  stage_events.jsonl  provider_spans.jsonl  judgments.jsonl
                                      append-only, one validated record per line, fsynced
     derived/<name>.jsonl             recomputable outputs (scores per profile), replaced atomically
-    tables/                          reserved for Parquet exports queried with DuckDB (step 1)
+    tables/                          Parquet exports queried with DuckDB (theoeval/export.py), replaced whole
 ```
 
 A final line with no newline was left by a crash mid-write. A read skips it and reports
@@ -129,6 +129,40 @@ show the record shapes, not production's exact arithmetic.
 
 The tests are in `services/api/tests/test_theoeval_contracts.py`. They run with the
 network blocked and provider credentials removed.
+
+## Step 1: the vertical slice (#688)
+
+```
+cd services/api
+.venv/bin/python -m theoeval sample      # run, score and export the prayer fixture's two arms
+.venv/bin/python -m theoeval dashboard   # read API + apps/eval-dashboard at http://localhost:3100
+```
+
+- `theoeval/sample.py` runs a fixture's arms through `fixture_build.trace` with every answer
+  from a fake (`FakeProviders`), so each call passes the offline spend policy. It refuses to
+  write a run unless the stages each arm called are exactly the ones the spec times: a
+  disabled stage makes no call. `fixture_build.build` uses the same `trace` with
+  `SpecProviders`, so the committed fixture and a sample run cannot drift.
+- `theoeval/scoring_run.py` joins traces and judgments into `scoring.score_open`: a passage's
+  grade is the median (low) of its valid raw-context judgments; the pool is every live passage
+  an eligible event of a completed, quality-eligible attempt of the case saw, across arms,
+  without attached context; an attempt that failed, is not quality-eligible or shows an
+  unjudged card is excluded with its reason, never scored, and one whose pool holds nothing
+  relevant is flagged for gap analysis. It writes one `Score` per (arm, case) and one per arm,
+  averaged over the cases every arm scored (`missing` counts the rest), into
+  `derived/scores-<profile>.jsonl`. `pool_version` is `unfrozen:<hash>` until 2C/2D freeze pools.
+- `theoeval/export.py` writes one Parquet file per record type, typed from the schema (nested
+  values as JSON text, dollars as DECIMAL(38,12)), plus `export.json`. `attempts` holds each
+  attempt's last record. DuckDB runs with extension downloads off.
+- `theoeval/readapi.py` is the read-only API (GET only, 127.0.0.1, run ids checked against the
+  runs root). `/explore` rescores under a profile from the query string with the same code and
+  writes nothing. Passage text comes only from the committed fixtures' `texts.jsonl`.
+- The dashboard is `apps/eval-dashboard/` (its README covers what it shows). `dashboard` builds
+  and serves it, because `next dev` asks registry.npmjs.org for a newer Next whenever a
+  browser connects; `--dev` is for working on it, localhost only. CI's `eval-dashboard` job
+  lints, typechecks, tests and builds it.
+- A lost passage is shown at the first cut after which it was never kept or added again, so a
+  passage one retrieval path dropped and another kept is lost where it finally went.
 
 ## Suites, scenarios and plans (step 2A)
 

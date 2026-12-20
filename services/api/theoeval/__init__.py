@@ -10,6 +10,10 @@ the shared contracts every later step builds on:
 - ``fakes``      deterministic providers that serve a fixture and never touch the network;
 - ``fixture``    loads and checks a committed fixture (``fixtures/prayer``).
 
+Step 1 (#688) adds the vertical slice on top: ``sample`` (a fixture's arms through the
+fakes into a run), ``scoring_run`` (scores from a run's records), ``export`` (Parquet tables
+for DuckDB), ``readapi`` (the read-only API) and the CLI, ``python -m theoeval``. The
+dashboard is ``apps/eval-dashboard``.
 Step 2A (#689) adds ``suites``: the benchmark cases, named suites, search scenarios,
 execution plans, cache fingerprints and restart recovery.
 

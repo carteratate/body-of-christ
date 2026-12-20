@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Which CI jobs a pull request needs, from the paths it changes (one per line on stdin).
-# Prints `web=`, `tests=` and `image=` (each true or false) for $GITHUB_OUTPUT.
+# Prints `web=`, `tests=`, `image=` and `evaldash=` (each true or false) for $GITHUB_OUTPUT.
 #
 #   web    the web job: apps/web/, plus the four files outside it that web tests read
 #          (src/lib/collection-scopes.test.ts reads datapipeline/registry/works.json;
@@ -9,6 +9,7 @@
 #          src/lib/fresh-visitor-defaults.test.ts reads services/api/theoeval/suites/fresh_visitor.json)
 #   tests  the api and datapipeline jobs: anything that is not documentation
 #   image  the api-image job, which builds services/api/Dockerfile: services/api/
+#   evaldash  the eval-dashboard job: apps/eval-dashboard/ (the local theoeval dashboard)
 #
 # Documentation is docs/ and any *.md, except docs/adr/, which datapipeline tests read
 # (tests/test_papal_held.py checks ADR 0001's table). The workflow file counts for both.
@@ -20,6 +21,7 @@ set -euo pipefail
 web=false
 tests=false
 image=false
+evaldash=false
 while IFS= read -r path; do
   [ -z "$path" ] && continue
   case "$path" in
@@ -34,7 +36,11 @@ while IFS= read -r path; do
   case "$path" in
     services/api/*|.github/*|scripts/ci_changes.sh) image=true ;;
   esac
+  case "$path" in
+    apps/eval-dashboard/*|.github/*|scripts/ci_changes.sh) evaldash=true ;;
+  esac
 done
 echo "web=$web"
 echo "tests=$tests"
 echo "image=$image"
+echo "evaldash=$evaldash"

@@ -139,3 +139,10 @@ class FakeJudge(_Fake):
             if j.task == "passage" and j.passage_id == passage_id:
                 return j
         raise NotInFixture(passage_id)
+
+    def grade_set(self, question: str, set_hash: str) -> Judgment:
+        self._enter("judge", question)
+        for j in self.fixture.judgments:
+            if j.task == "set" and j.subject_hash == set_hash:
+                return j
+        raise NotInFixture(set_hash)

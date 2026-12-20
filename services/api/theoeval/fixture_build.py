@@ -15,8 +15,10 @@ from __future__ import annotations
 
 import json
 import sys
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
+from typing import Protocol
 
 from theoeval.artifacts import read_jsonl, write_jsonl_lines
 from theoeval.hashing import passage_subject_hash, request_hash, set_hash
@@ -61,14 +63,49 @@ def rrf(paths: dict[str, list[str]], k: int) -> list[tuple[str, float]]:
     return sorted(scores.items(), key=lambda kv: (-kv[1], first[kv[0]]))
 
 
-def build(name: str) -> dict[str, list]:
+class Providers(Protocol):
+    """Where a trace gets each provider's answer, in the spec's aliases (P1, P2, ...).
+
+    :class:`SpecProviders` reads the spec directly (the committed fixture);
+    ``theoeval.sample`` answers through the fakes, so a run exercises the spend policy and
+    a stage an arm disables is never called."""
+
+    def paths(self, arm: ArmConfig, attempt_id: str) -> dict[str, list[str]]: ...
+    def cohere(self, aliases: list[str], attempt_id: str) -> dict[str, float]: ...
+    def listwise(self, aliases: list[str], attempt_id: str) -> list[str]: ...
+
+
+@dataclass
+class SpecProviders:
+    spec: dict
+
+    def paths(self, arm: ArmConfig, attempt_id: str) -> dict[str, list[str]]:
+        return {p: ids for p, ids in self.spec["retrieval"]["paths"].items() if p != "hyde" or arm.hyde}
+
+    def cohere(self, aliases: list[str], attempt_id: str) -> dict[str, float]:
+        return {a: self.spec["cohere"]["scores"][a] for a in aliases}
+
+    def listwise(self, aliases: list[str], attempt_id: str) -> list[str]:
+        return [a for a in self.spec["listwise"]["selected"] if a in aliases]
+
+
+def load_spec(name: str) -> tuple[dict, dict[str, Passage]]:
     d = FIXTURES / name
     spec = json.loads((d / "spec.json").read_text("utf-8"))
-    alias = spec["aliases"]
     passages = {p.passage_id: p for p in read_jsonl(d / "passages.jsonl", Passage).records}
+    return spec, passages
+
+
+def build(name: str) -> dict[str, list]:
+    spec, passages = load_spec(name)
+    return trace(spec, passages, spec["manifest"]["run_id"], SpecProviders(spec))
+
+
+def trace(spec: dict, passages: dict[str, Passage], run_id: str, providers: Providers) -> dict[str, list]:
+    """Expand one spec into a run's records, asking ``providers`` for each answer."""
+    alias = spec["aliases"]
     collection = {a: passages[alias[a]].collection for a in alias}
     order = spec["manifest"]["collection_order"]
-    run_id = spec["manifest"]["run_id"]
     case_id = spec["case"]["case_id"]
     started = datetime.fromisoformat(spec["manifest"]["created_at"].replace("Z", "+00:00"))
 
@@ -97,7 +134,7 @@ def build(name: str) -> dict[str, list]:
             parents = (sid(previous),)
 
         # 1. Retrieval paths. HyDE's path exists only when the arm runs HyDE.
-        paths = {p: ids for p, ids in spec["retrieval"]["paths"].items() if p != "hyde" or arm.hyde}
+        paths = providers.paths(arm, att)
         for path, ids in paths.items():
             seq += 1
             for r, a in enumerate(ids, start=1):
@@ -129,7 +166,7 @@ def build(name: str) -> dict[str, list]:
         last = "collection_trim"
         if arm.dedicated_rerank:
             follows(last)
-            scores = spec["cohere"]["scores"]
+            scores = providers.cohere([a for c in order for a in survivors[c]], att)
             ranked: dict[str, list[str]] = {}
             for c in order:
                 ranked[c] = sorted(survivors[c], key=lambda a: -scores[a])
@@ -154,8 +191,8 @@ def build(name: str) -> dict[str, list]:
         # 5. Listwise selection over the pooled seats. Omissions carry no invented reason.
         if arm.listwise_rerank:
             follows(last)
-            selected = spec["listwise"]["selected"]
             pool = [a for c in order for a in survivors[c]]
+            selected = providers.listwise(pool, att)
             for i, a in enumerate(pool, start=1):
                 if a in selected:
                     emit("listwise", alias=a, collection=collection[a], input_rank=i,
