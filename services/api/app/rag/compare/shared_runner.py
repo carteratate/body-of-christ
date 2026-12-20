@@ -99,6 +99,11 @@ async def capture(
     degradation.begin_degradation_accounting(degradation.DegradationPolicy.QUARANTINE)
     started = time.perf_counter()
 
+    # The shared capture always searches the question's own vector: a path-subset arm
+    # (registry.PATH_ARMS, `retrieval.query` off) runs through theoeval, never here.
+    off = [config.name for config in configs if not config.retrieval.query]
+    if off:
+        raise ValueError(f"shared_runner cannot run arms without the direct-vector path: {off}")
     sizes = {config.name: _pool_sizes(config, quota) for config in configs}
     effective_k = {name: k for name, (k, _top_n) in sizes.items()}
     max_k = max(effective_k.values())

@@ -53,6 +53,9 @@ def weighted_kappa(pairs: Sequence[tuple[int, int]], k: int = GRADES) -> float |
     return 1 - observed / expected
 
 
+AGREEMENT_VERSION = "agreement-v1"
+
+
 @dataclass
 class PairStats:
     n: int
@@ -105,7 +108,10 @@ class AgreementReport:
         return self.side_reversals / self.side_pairs if self.side_pairs else None
 
     def to_json(self) -> str:
-        return json.dumps(asdict(self), indent=1, sort_keys=True, default=str)
+        """The report file the dashboard reads (``judgeview.AGREEMENT_KEYS``): bump
+        ``AGREEMENT_VERSION`` whenever a key changes meaning or goes away."""
+        doc = {"version": AGREEMENT_VERSION, **asdict(self), "reversal_rate": self.reversal_rate}
+        return json.dumps(doc, indent=1, sort_keys=True, default=str)
 
 
 def _runner_side(j: Judgment) -> str | None:

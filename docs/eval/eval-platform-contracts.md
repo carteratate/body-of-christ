@@ -236,9 +236,15 @@ no trace, and a run with one decides exactly what a run without one decides:
 | `display` | run | the results in order |
 
 The listwise model scores every card it is given, so no stage emits `not_selected`
-today; a low score is dropped at `dedup` under the include floor. Retrieval and fusion
-events carry no `raw_score` for now (the rows hold no similarity), and a recorder hook
-that raises is noted in `StageTrace.errors` without touching the run.
+today; a low score is dropped at `dedup` under the include floor. Raw scores (G10):
+- A vector list's events carry Qdrant's similarity (`score_source` `qdrant_similarity`).
+  `_search_vector` collects it only while a trace is active; production's call and rows
+  are master's.
+- Fusion and every stage after it carry RRF's or the reranker's score.
+- Keyword-search events carry ranks only. Reading `ts_rank` would change the SQL
+  production sends.
+
+A recorder hook that raises is noted in `StageTrace.errors` without touching the run.
 
 `theoeval/ports.py` fakes the runner's ports at their lowest seams and logs every call,
 which is how a test shows that a disabled stage made none. `tests/runner_scenarios.py`
@@ -375,6 +381,11 @@ tracing on, against production's providers. eval2a's CLI calls both
   - traced `StageEvent`s, including a replayed capture's retrieval stages;
   - `Passage` facts from the candidates, with access read from `documents.reader_access`
     (a document it cannot read counts as excerpt-only).
+  - every recorded passage's text in the run's own `texts.jsonl` (`{"content_sha256",
+    "content"}` per line, ASCII-escaped, each hash once), written before the records that
+    name it. That is what calibration's sources and the read API read. Like the records,
+    a half-written last line is cut on the next open and skipped by readers. It stays in
+    the run folder, local.
 
   Whatever ends an attempt (a crash included), its spans and a settled record are
   written, so no dollar goes unrecorded and the run stays resumable. Judging is a
@@ -394,6 +405,54 @@ Each displayed card lists its `attached` context (stage `attach_context`, decisi
 are the article's answer, shown below it) or `answers` (the card is a reply; the part is
 the objection it answers, shown above it). Scoring already leaves attached context out of
 the pool.
+
+## Scoring's acceptance checks (G4, G27)
+
+- **Preferences.** `tests/test_theoeval_scoring.py` asserts the plan's intended winner for
+  A, B, B reordered, C and D. position-v1 gives every one. original-v1 misses only B, by
+  0.23 points, as the plan says it would.
+- **Winner sensitivity.** `theoeval/sensitivity.py` reports it: every one-step
+  perturbation of either side (an adjacent swap, an appended junk card, the last card
+  dropped, or one grade moved by one), the share that flips the winner, and the share
+  among layout changes alone. Layout changes keep the pair's pool; a grade change
+  rebuilds it. Set grades stay fixed. The report for the plan's cases is pinned as a
+  regression detector:
+  - B under original-v1 and C under both profiles are fragile: half of all layout
+    changes flip them.
+  - position-v1 makes B robust to layout. A, B reordered and D never flip on layout.
+  - **C is a finding.** The plan calls it a "decisive right", but with its mock set
+    grades it wins by 2.9 points, and an added or dropped card flips it. The plan's next
+    step for that is to test discounting redundant yield before altering weights.
+  - On 300 seeded unseen pairs, layout flips fall as the margin widens. Below one point
+    more than 20% flip; at six points or more fewer than 2% do.
+- **Not tested here.** "Requested author scope" and whether two witnesses are really
+  independent are the set judge's calls. Scoring's part is tested: two distinct passages
+  both earn yield, and a repeated one earns once.
+- **Fastlane rules.** `tests/test_theoeval_fastlane_rules.py` runs all eight Fastlane arms
+  and the control, in a standard and a focused search. In every arm:
+  - a passage Postgres hides or lacks is never shown or attached, and the trace says why;
+  - voice and role survive reranking;
+  - a displayed objection carries its answer;
+  - the per-source cap (per work, and per chapter in a focused search), the quota and the
+    cosine-duplicate check hold. Each binds in the fixture, so the tests fail when the
+    rule does.
+
+## Path-subset arms (#695 experiment 3)
+
+`registry.PATH_ARMS` holds the seven non-empty subsets of production's three retrieval
+paths, named by bits for direct vector, HyDE and keyword: `paths_100` is direct vector
+alone, and `paths_111` is all three. Plans name them as `paths_<bits>`. Each arm is the
+pinned control (`FASTLANE_CONTROL`) except for its paths:
+- **Same depth.** Its per-path depth is pinned at the control's three-path value, so
+  removing a path never also deepens the others. `paths_111` therefore searches and
+  ranks exactly as the control does, which a test checks. Its pinned depth is part of
+  its retrieval shape, though, so a plan holding both captures each once. The depth is
+  fixed when the registry loads, from that moment's settings.
+- **The switch.** The direct-vector path is the new `RetrievalConfig.query` (default on).
+  With it off the question is not embedded, and `retrieve_vector.run` gets
+  `query_path=False`. Production never sets it, and its calls are master's.
+- **Not yet.** Budget sweeps (experiment 5) and native budgets for the arms without
+  Cohere (C8) wait for Carter's choice of budgets.
 
 ## Plain language in the read API
 

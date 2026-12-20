@@ -42,6 +42,12 @@ class NotScripted(KeyError):
     """The script holds no answer for this request."""
 
 
+def similarity(rank: int) -> float:
+    """The fake vector search's similarity for its ``rank``-th hit (1-based): falling with
+    rank, as Qdrant's does, and fixed so a test can name it."""
+    return round(0.9 - 0.01 * rank, 4)
+
+
 @dataclass
 class FakePassage:
     """One corpus passage as the ports see it."""
@@ -164,7 +170,7 @@ class FakePorts:
 
     # --- vector search ---------------------------------------------------------------
 
-    async def search_vector(self, scope, vec, limit, label, params=None):
+    async def search_vector(self, scope, vec, limit, label, params=None, scores=None):
         col = scope.collection
         self.calls.append(("vector", col, label, limit))
         answer = self.script.vector.get((col, label))
@@ -172,7 +178,10 @@ class FakePorts:
             raise NotScripted((col, label))
         if isinstance(answer, BaseException):
             raise answer
-        return [self.script.passages[i].vector_row() for i in answer[:limit]]
+        hits = answer[:limit]
+        if scores is not None:  # the real search fills it only while tracing; so does this
+            scores.update({i: similarity(rank) for rank, i in enumerate(hits, 1)})
+        return [self.script.passages[i].vector_row() for i in hits]
 
     # --- keyword search ----------------------------------------------------------------
 

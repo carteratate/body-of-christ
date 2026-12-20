@@ -104,6 +104,24 @@ PLAIN: dict[str, dict[str, str]] = {
     "transition.grade4_out": {"label": "Exceptional out", "plain": "Passages graded 4 going out, per question."},
     "transition.strong_in": {"label": "Strong in", "plain": "Passages graded 3 or 4 coming in, per question."},
     "transition.strong_out": {"label": "Strong out", "plain": "Passages graded 3 or 4 going out, per question."},
+    "transition.redundant_out": {"label": "Repeats kept",
+                                 "plain": "Passages this step kept whose text repeats another one it kept, per "
+                                          "question. On the cards shown, also the cards the judge called repeats."},
+    "stage_cost": {"label": "Cost of this step",
+                   "plain": "What this step's paid calls would cost per search, at the run's fixed prices. Unknown "
+                            "when none of its calls has a price."},
+    "stage_critical_delay": {"label": "Wait added by this step",
+                             "plain": "How long the reader waits on this step per search. Calls that run while "
+                                      "something slower runs alongside add nothing."},
+    "bypass_q_delta": {"label": "Score gained by this step",
+                       "plain": "This setup's overall score minus the score of the same setup with only this step "
+                                "skipped, on the same questions. Above 0: the step helps."},
+    "bypass_cost_delta": {"label": "Cost added by this step",
+                          "plain": "This setup's cost per search minus the same setup's with only this step "
+                                   "skipped. Unknown when either has no priced calls."},
+    "bypass_path_delta": {"label": "Wait added by this step, against skipping it",
+                          "plain": "This setup's typical wait minus the same setup's with only this step skipped "
+                                   "(the difference of the two middle values)."},
     "judge_done": {"label": "Grading done",
                    "plain": "Share of the planned grading jobs that have an answer."},
     "judge_left": {"label": "Grading left",

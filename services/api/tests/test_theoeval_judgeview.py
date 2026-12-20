@@ -51,7 +51,7 @@ def test_the_queue_state_is_rebuilt_from_jobs_and_events(run, home):
     assert len(q["limits"]["subscription"]) == 1 and q["limits"]["session_stop"] == "subscription_limit"
     assert q["limits"]["subscription"][0]["still_pending"] is True
     assert q["limits"]["backend_errors_stopped"] is False and q["limits"]["trailing_backend_errors"] == 0
-    assert q["retry_cap"] == {"value": 3, "known": True, "note": "each job gets at most 3 tries"}
+    assert q["retry_cap"] == {"value": 3, "known": True, "note": "each job gets at most 3 tries (from judge_queue.json, the grading queue's own report)"}
     left = [j for j in q["jobs"] if j["group"] == "left"]
     assert q["left_tokens"] == sum(j["est_tokens"] for j in left)
 

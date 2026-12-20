@@ -146,7 +146,7 @@ def queue_state(run: RunDir, book: JobBook) -> dict[str, Any]:
     n = len(jobs)
     ids = {g: [j["job_id"] for j in jobs if j["group"] == g] for g in ("done", "left", "exhausted", "in_flight", "unjudgeable")}
     left = [j for j in jobs if j["group"] in ("left", "in_flight")]
-    cap_note = (f"each job gets at most {cap} tries" if cap_known else
+    cap_note = (f"each job gets at most {cap} tries (from judge_queue.json, the grading queue's own report)" if cap_known else
                 f"how many tries each job gets was not recorded, so \"out of tries\" assumes the usual {cap}")
     by_task: dict[str, Counter[str]] = defaultdict(Counter)
     for j in jobs:
