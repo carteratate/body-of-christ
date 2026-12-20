@@ -1014,3 +1014,13 @@ def test_a_new_pool_version_keeps_every_context(prep):
         store.write(narrowed)
     with pytest.raises(Exception, match="frozen"):
         store.write(v1)
+
+
+def test_a_crashed_pool_write_leaves_no_version(prep, tmp_path):
+    from theoeval.judge.pools import PoolStore
+
+    store = PoolStore()
+    d = Path(os.environ["THEOEVAL_HOME"]) / "pools" / prep.pool.name
+    (d / ".v2.json.crash.tmp").write_text('{"half')  # what a killed writer leaves
+    assert store.versions(prep.pool.name) == [1] and store.latest(prep.pool.name) == prep.pool
+    assert not list(d.glob(".v1.json.*.tmp"))  # the successful write cleaned up

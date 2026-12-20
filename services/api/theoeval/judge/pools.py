@@ -21,6 +21,7 @@ from __future__ import annotations
 import json
 import os
 import statistics
+import tempfile
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
@@ -195,20 +196,21 @@ class PoolStore:
             if narrowed:
                 raise ArtifactError(f"pool {pool.name} v{pool.version} drops attached contexts from {len(narrowed)} entries")
         path.parent.mkdir(parents=True, exist_ok=True)
-        # Claim the version with an exclusive create, so two writers can never both write
-        # it: the loser is refused instead of replacing a frozen version.
-        try:
-            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
-        except FileExistsError as e:
-            raise ArtifactError(f"pool {pool.name} v{pool.version} is frozen; write a new version") from e
+        # Write a complete temp file, then link it into place. The link is atomic and fails
+        # if the version exists, so a crash never leaves a partial version and two writers
+        # can never both claim one. The temp name is outside the v*.json glob.
+        fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as f:
                 f.write(pool.model_dump_json(indent=1) + "\n")
                 f.flush()
                 os.fsync(f.fileno())
-        except BaseException:
-            path.unlink(missing_ok=True)
-            raise
+            try:
+                os.link(tmp, path)
+            except FileExistsError as e:
+                raise ArtifactError(f"pool {pool.name} v{pool.version} is frozen; write a new version") from e
+        finally:
+            Path(tmp).unlink(missing_ok=True)
         return path
 
     def read(self, name: str, version: int) -> Pool:

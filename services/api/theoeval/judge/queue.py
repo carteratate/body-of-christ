@@ -307,9 +307,10 @@ class JudgeQueue:
         since = datetime.fromisoformat(self.preflight.at)
         if any(e.state == "refused" and e.at >= since for evs in book.events.values() for e in evs):
             raise QueueRefused("a billing or isolation breach stopped this run after the preflight; run a new preflight")
+        self._reconcile(book)
         missing = sorted({
             job_id for job_id, job in book.jobs.items()
-            if book.state(job_id) not in TERMINAL and (
+            if book.state(job_id) not in TERMINAL and book.tries(job_id) < self.limits.max_tries and (
                 job.case_id not in self.cases
                 or any(it.passage_id not in self.passages for it in (*job.items, *job.items_b))
             )
@@ -317,7 +318,6 @@ class JudgeQueue:
         if missing:
             # The caller's inputs are incomplete: refuse, rather than close those jobs for good.
             raise QueueRefused(f"{len(missing)} open jobs name a case or passage this queue was not given")
-        self._reconcile(book)
         report = QueueReport(stopped="done")
         # The ceilings are per run: earlier sessions' dispatches and tokens count.
         prior_jobs = sum(1 for evs in book.events.values() for e in evs if e.state == "dispatched")
