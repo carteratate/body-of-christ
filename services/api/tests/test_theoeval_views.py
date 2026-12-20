@@ -454,3 +454,30 @@ def test_redundancy_counts_repeated_text_and_the_set_judges_repetition_labels():
     out = transitions("x", events, grades, {"p4": "repetition"}, same_text)
     assert out[-1].redundant_out == 2
     assert transitions("x", events, grades)[-1].redundant_out is None
+
+
+def test_stored_scores_carry_the_interval_the_quality_view_shows(client, synthetic):
+    """G5: with a baseline, each other arm's aggregate Score stores its paired interval, the
+    same 95% bootstrap the Quality view draws (same questions, families, draws and seed)."""
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import score_run
+
+    manifest, attempts, events, judgments, passages, cases = _records(synthetic)
+    q = client.get("/api/runs/views-synthetic/views/quality").json()
+    baseline = q["baseline"]
+    profile = PROFILES[q["profile"]["name"]]
+    scores = score_run(manifest, attempts, events, judgments, profile, passages, cases, baseline=baseline)
+    aggs = {s.arm_id: s for s in scores if s.case_id is None}
+    assert aggs[baseline].interval is None and aggs[baseline].baseline_arm_id is None
+    for entry in q["arms_data"]:
+        if entry["arm_id"] == baseline:
+            continue
+        stored = aggs[entry["arm_id"]]
+        assert stored.baseline_arm_id == baseline
+        assert stored.interval is not None
+        assert list(stored.interval) == pytest.approx(entry["vs_baseline"]["interval"])
+    assert all(s.interval is None for s in scores if s.case_id is not None)  # per question: no interval
+    without = score_run(manifest, attempts, events, judgments, profile, passages, cases)
+    assert all(s.interval is None and s.baseline_arm_id is None for s in without)
+    with pytest.raises(ValueError, match="not in the run"):
+        score_run(manifest, attempts, events, judgments, profile, passages, cases, baseline="nope")

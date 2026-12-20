@@ -24,7 +24,7 @@ from functools import cached_property
 from statistics import mean, median, median_low
 from typing import TYPE_CHECKING, Any
 
-from theoeval.bootstrap import BOOTSTRAP_VERSION, paired_bootstrap
+from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, BOOTSTRAP_VERSION, paired_bootstrap
 from theoeval.judgeview import judging as judge_state
 from theoeval.metrics import (
     METRICS_VERSION,
@@ -42,7 +42,6 @@ from theoeval.scoring_run import POOL_JUDGED, displayed, score_attempts, score_r
 from theoeval.transitions import COUNTS, TRANSITIONS_VERSION, contributions_for, macro_average, path_discovery, transitions
 
 # Resamples for the paired intervals the views and `theoeval compare` print, so both agree.
-BOOTSTRAP_ITERATIONS = 5000
 
 if TYPE_CHECKING:
     from theoeval.readapi import RunReader
@@ -152,7 +151,8 @@ class Views:
     @cached_property
     def scores(self):
         return score_run(self._manifest, self.r.attempts, self.r.events, self.r.judgments, self.profile,
-                         self.r.passage_records, self.r.cases)
+                         self.r.passage_records, self.r.cases,
+                         baseline=self.baseline if len(self.arm_ids) > 1 else None)
 
     @cached_property
     def case_q(self) -> dict[str, dict[str, float | None]]:

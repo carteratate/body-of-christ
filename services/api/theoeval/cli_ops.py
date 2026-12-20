@@ -460,8 +460,11 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
     attempts, events = list(rd.iter(Attempt)), list(rd.iter(StageEvent))
     passages = {p.passage_id: p for p in rd.iter(Passage)}
     cases = {c.case_id: c for c in rd.iter(Case)} or None
-    scored = {profile.name: score_run(rd.manifest(), attempts, events, judgments, profile, passages, cases,
-                                      frozen=frozen) for profile in PROFILES.values()}
+    manifest = rd.manifest()
+    # Each arm's stored interval is against the last arm, the views' default baseline.
+    baseline = manifest.arms[-1].arm_id if len(manifest.arms) > 1 else None
+    scored = {profile.name: score_run(manifest, attempts, events, judgments, profile, passages, cases,
+                                      frozen=frozen, baseline=baseline) for profile in PROFILES.values()}
     counts = {n: sum(1 for s in scores if s.value is not None) for n, scores in scored.items()}
     if not any(counts.values()):
         raise SystemExit(f"nothing in run {run_id} scores against {frozen.label}; its scores are left as they were")
