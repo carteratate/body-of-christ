@@ -33,7 +33,7 @@ from theoeval.metrics import (
 )
 from theoeval.records import Attempt, ProviderSpan
 from theoeval.scoring import PROFILES, Profile
-from theoeval.scoring_run import displayed, score_attempts, score_run, scorable, set_grades
+from theoeval.scoring_run import POOL_JUDGED, displayed, score_attempts, score_run, scorable, set_grades
 from theoeval.transitions import TRANSITIONS_VERSION, contributions_for, macro_average, path_discovery, transitions
 
 # Resamples for the paired intervals the views and `theoeval compare` print, so both agree.
@@ -194,6 +194,10 @@ class Views:
             ok_first = [a for a in first if a.completion == "completed"]
             cost = self._arm_cost(arm)
             excl = [s.excluded for s in self.scored if s.attempt.arm_id == arm and s.excluded] + self.unpaired_note()
+            judged = agg.components.get(POOL_JUDGED) if agg else None
+            if judged is not None and judged < 1:
+                excl.append(f"incomplete pool: as little as {judged:.0%} of a question's pool is judged, "
+                            "so Q is provisional and the arm is not ranked")
             lat_ids = [a.attempt_id for a in mine if a.latency_eligible and _ms(a) is not None]
             arms.append({
                 "arm_id": arm,
@@ -213,6 +217,7 @@ class Views:
                 "first_attempt_success": fig(len(ok_first) / len(first) if first else None, "reliability",
                                              numerator=len(ok_first), denominator=len(first), version="reliability-v1",
                                              scope="first attempts that completed", contributing=[a.attempt_id for a in first]),
+                "pool_judged": judged,
                 "blocks": fig(len(blocks[arm]), "blocks", denominator=None, version=METRICS_VERSION,
                               scope="promotion blocks across every displayed result of this arm, every question "
                                     "(not only the paired ones)",
@@ -224,6 +229,8 @@ class Views:
             a["dominated_by"] = dominated.get(a["arm_id"], [])
             missing = [k for k, f in (("Q", "Q"), ("median time", "latency_median"), ("cost", "cost_per_attempt"))
                        if a[f]["value"] is None]
+            if a["pool_judged"] is not None and a["pool_judged"] < 1:
+                missing.append(f"complete judging ({a['pool_judged']:.0%} of a pool judged)")
             a["not_comparable"] = f"not comparable: no {', '.join(missing)}" if missing else None
         return {**self._head(), "view": "overview", "comparable_cases": n, "arms_data": arms,
                 "frontier_note": "A dominates B when it is no worse on Q, median time and cost, and better on one. "
@@ -233,6 +240,8 @@ class Views:
     def _pareto(arms: list[dict[str, Any]]) -> tuple[set[str], dict[str, list[str]]]:
         def vec(a):
             q, t, c = a["Q"]["value"], a["latency_median"]["value"], a["cost_per_attempt"]["value"]
+            if a.get("pool_judged") is not None and a["pool_judged"] < 1:
+                return None  # a partly judged pool is not ranked as complete
             return None if q is None or t is None or c is None else (q, -t, -c)
         dominated: dict[str, list[str]] = defaultdict(list)
         pts = {a["arm_id"]: vec(a) for a in arms}

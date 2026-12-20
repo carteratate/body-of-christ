@@ -32,6 +32,9 @@ from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, Score, 
 from theoeval.scoring import Components, IncompleteJudgments, Profile, score_open
 
 COMPONENTS = ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")
+# Score.components key: the fraction of the case's eligible pool that is judged (an arm's
+# aggregate carries its least-judged paired case). Not a component of Q.
+POOL_JUDGED = "pool_judged"
 
 
 def passage_grades(judgments: Iterable[Judgment]) -> dict[tuple[str, str], tuple[int, list[str]]]:
@@ -181,6 +184,11 @@ def score_attempts(
                       for p in dict.fromkeys(shown) if p not in allowed)
         cards = [(p, grades.get((a.case_id, p), (None, []))[0] if p in allowed else 0) for p in shown]
         s = sets.get(a.displayed_set_hash or "")
+        if not shown:
+            # An empty successful search has no set to judge (judge/jobs.py plans none) and
+            # scores zero: no complementarity, no holistic value. Where the pool holds no
+            # relevant evidence R stays undefined and the case goes to gap analysis below.
+            s = (0, 0, [])
         try:
             comps = score_open(cards, pool_grades, profile,
                                complementarity=s[0] if s else None, holistic=s[1] if s else None)
@@ -239,6 +247,10 @@ def score_run(
             comps = _components(ok, profile) if ok else {}
             value = _avg([s.q(profile) for s in ok]) if ok else None
             contrib = tuple(c for s in ok for c in s.contributing)
+            if reps and reps[0].pool_size:
+                # How much of the pool that sets the case's nDCG ceiling is judged. Below 1 the
+                # case's R and Y are provisional, and views do not rank it as complete.
+                comps = {**comps, POOL_JUDGED: (reps[0].pool_size - reps[0].unjudged_in_pool) / reps[0].pool_size}
             out.append(Score(
                 score_id=f"{manifest.run_id}:{profile.name}:{arm.arm_id}:{case_id}", run_id=manifest.run_id,
                 arm_id=arm.arm_id, case_id=case_id, pool_version=pool_version(case_id, grades, pools.get(case_id, [])),
@@ -253,6 +265,9 @@ def score_run(
         rows = [per_case[arm.arm_id][c] for c in paired]
         agg = {k: (mean(r[1][k] for r in rows) if rows and all(r[1].get(k) is not None for r in rows) else None)
                for k in (*COMPONENTS, "base")}
+        judged = [r[1][POOL_JUDGED] for r in rows if r[1].get(POOL_JUDGED) is not None]
+        if judged:
+            agg[POOL_JUDGED] = min(judged)  # the least-judged paired case bounds the arm
         out.append(Score(
             score_id=f"{manifest.run_id}:{profile.name}:{arm.arm_id}:all", run_id=manifest.run_id, arm_id=arm.arm_id,
             pool_version=versions[0] if len(versions) == 1 else ("multiple:" + ",".join(versions) if versions else "none"),
