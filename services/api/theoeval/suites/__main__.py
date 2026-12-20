@@ -13,7 +13,7 @@ from theoeval.records import ArmConfig
 from theoeval.suites.defaults import fresh_visitor
 from theoeval.suites.plan import CorpusIdentity, build_plan
 from theoeval.suites.scenarios import NotApplicable, load_scenarios, resolve
-from theoeval.suites.suite import load_cases, load_suite, suite_names, validate
+from theoeval.suites.suite import SuiteUnavailable, load_cases, load_suite, suite_names, validate
 
 # The plan's eight architecture arms (HyDE, dedicated rerank, listwise): 000 to 111.
 EIGHT_ARMS = tuple(
@@ -46,8 +46,14 @@ def main(argv: list[str] | None = None) -> int:
                     resolve(case, sc, defaults)
             counts[sc.scenario_id] = sum(
                 1 for c in load_cases() if not isinstance(resolve(c, sc, defaults), NotApplicable))
+        sizes: dict[str, int | str] = {}
+        for n in suite_names():
+            try:
+                sizes[n] = len(load_suite(n).cases)
+            except SuiteUnavailable as exc:
+                sizes[n] = f"unavailable: {exc}"
         print(json.dumps({
-            "suites": {n: len(load_suite(n).cases) for n in suite_names()},
+            "suites": sizes,
             "scenario_cases": counts,
             "fresh_visitor": defaults.to_json(),
         }, indent=2))

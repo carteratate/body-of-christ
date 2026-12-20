@@ -136,11 +136,12 @@ Map issue #686, step 2A issue #689. The code is `theoeval/suites/`; `python -m
 theoeval.suites validate` checks it and `python -m theoeval.suites plan --suite smoke-10`
 prints a dry-run plan. Both call nothing.
 
-- **Cases.** `cases.jsonl` holds the 100 benchmark cases as `Case` records:
-  `legacy-000` to `legacy-079` are `run_eval_suite.py`'s questions with their text, index,
-  category and rationale unchanged (a test pins the runner's old query hash), and
-  `new-001` to `new-020` cover the plan's ten gaps, two each, tagged `draft` until Carter
-  has read them. `diagnostics.jsonl` holds the prayer example, outside the 100.
+- **Cases.** `cases.jsonl` holds `legacy-000` to `legacy-079`, `run_eval_suite.py`'s
+  questions with their text, index, category and rationale unchanged (a test pins the
+  runner's old query hash). `new_cases.jsonl` holds the 20 new cases for the plan's ten
+  gaps; it lands in its own PR once Carter has read them, and until then full-100, which
+  `requires` it, is unavailable. `diagnostics.jsonl` holds the prayer example, outside
+  the 100.
 - **Suites.** `manifests/` names smoke-10 ⊂ development-30 ⊂ full-100 and legacy-80 ⊂
   full-100, by explicit IDs or a selection by tags and profiles. A suite outside its
   declared parent does not load.
