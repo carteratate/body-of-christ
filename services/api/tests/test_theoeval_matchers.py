@@ -26,7 +26,7 @@ def test_a_matcher_reads_the_evaluations_passage_records():
     assert shows(Match(anchor="lumen-gentium/40"), CARDS).rank == 4   # a later piece of its unit
     assert shows(Match(cites="John 3:16"), CARDS).rank == 2           # the card's range opens with it
     assert not shows(Match(cites="John 3:1"), CARDS).ok               # never a prefix inside a number
-    assert shows(Match(role="objection", voice="rejected", author="Aquinas"), CARDS).rank == 3
+    assert shows(Match(voice="rejected", author="Aquinas"), CARDS).rank == 3
 
 
 def test_ranking_assertions_say_where():

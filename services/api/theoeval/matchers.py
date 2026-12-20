@@ -14,7 +14,10 @@ records. The matcher is the only thing they share.
 A matcher reads its facts by name from whatever it is given, so any object with these
 attributes works: the republish checks' ``Hit`` or a ``theoeval.records.Passage``. A fact the
 object does not carry counts as absent: a ``text`` condition never matches a ``Passage``,
-which holds no text.
+which holds no text. ``label``, ``text``, ``text_source``, ``text_status`` and ``work_key``
+read facts only the republish checks' corpus rows carry (a ``Passage`` has ``work_id``, not
+``work_key``); on the evaluation's records they never match. A speaker's role is not a
+condition yet: live runs do not record one.
 """
 from __future__ import annotations
 
@@ -60,8 +63,9 @@ class Match:
     what: str = ""                  # how --list names it; generated when empty
     # Added for the evaluation (G20):
     work: str | None = None         # regex on the document's title, any case
-    role: str | None = None         # the speaker's role, as recorded
-    cites: str | None = None        # a citation the passage's must equal or open: "John 3:16" meets "John 3:16-21"
+    # A citation the card's must equal or open with, metrics.reference_matches' rule: "John 3:16"
+    # meets "John 3:16-21", never "John 3:1-21". Containment in a range is not read yet.
+    cites: str | None = None
 
     def matches(self, hit: Any, registry: Any = None) -> bool:
         if self.document and _document(hit) != self.document:
@@ -76,7 +80,7 @@ class Match:
             return False
         if self.text and self.text.lower() not in (_get(hit, "content") or "").lower():
             return False
-        for name in ("voice", "text_source", "text_status", "work_key", "role"):
+        for name in ("voice", "text_source", "text_status", "work_key"):
             wanted = getattr(self, name)
             if wanted and _get(hit, name) != wanted:
                 return False
@@ -104,7 +108,7 @@ class Match:
             parts.append(f"label /{self.label}/")
         if self.text:
             parts.append(f'text "{self.text}"')
-        for name in ("voice", "role", "text_source", "text_status", "work_key", "collection"):
+        for name in ("voice", "text_source", "text_status", "work_key", "collection"):
             if getattr(self, name):
                 parts.append(f"{name} {getattr(self, name)}")
         if self.author:
