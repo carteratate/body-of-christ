@@ -41,8 +41,6 @@ from theoeval.scoring import PROFILES, Profile
 from theoeval.scoring_run import POOL_JUDGED, displayed, score_attempts, score_run, scorable, set_grades
 from theoeval.transitions import COUNTS, TRANSITIONS_VERSION, contributions_for, macro_average, path_discovery, transitions
 
-# Resamples for the paired intervals the views and `theoeval compare` print, so both agree.
-
 if TYPE_CHECKING:
     from theoeval.readapi import RunReader
 
@@ -151,8 +149,7 @@ class Views:
     @cached_property
     def scores(self):
         return score_run(self._manifest, self.r.attempts, self.r.events, self.r.judgments, self.profile,
-                         self.r.passage_records, self.r.cases,
-                         baseline=self.baseline if len(self.arm_ids) > 1 else None)
+                         self.r.passage_records, self.r.cases)
 
     @cached_property
     def case_q(self) -> dict[str, dict[str, float | None]]:

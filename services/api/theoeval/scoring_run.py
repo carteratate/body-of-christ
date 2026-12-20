@@ -331,7 +331,7 @@ def score_run(
     the paired questions, whole families redrawn, that the Quality view shows."""
     if baseline is not None and baseline not in {a.arm_id for a in manifest.arms}:
         raise ValueError(f"baseline arm {baseline!r} is not in the run")
-    families = {c.case_id: c.family_id for c in (cases or {}).values() if c.family_id}
+    families = {c.case_id: c.family_id for c in (cases or {}).values()}
     attempts = [a for a in attempts if not cases or a.case_id not in cases or cases[a.case_id].profile == "open"]
     grades: dict[tuple[str, str], tuple[int, list[str]]] = {}
     pools: dict[str, list[str]] = {}
