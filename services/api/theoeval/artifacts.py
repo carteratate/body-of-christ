@@ -66,7 +66,7 @@ def check_version(raw: object, kind: type[Record]) -> None:
     corruption error a damaged line gets."""
     if not isinstance(raw, dict) or "v" not in raw:
         raise SchemaVersionError(f"stored {kind.KIND} record has no schema version")
-    if raw["v"] != kind.VERSION:
+    if type(raw["v"]) is not int or raw["v"] != kind.VERSION:
         raise SchemaVersionError(f"{kind.KIND} record has schema version {raw['v']}; this code reads {kind.VERSION}")
 
 

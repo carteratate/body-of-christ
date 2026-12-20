@@ -30,5 +30,8 @@ def set_hash(case_id: str, passage_ids: list[str]) -> str:
 
 def request_hash(case_id: str, task: str, subject_hash: str, rubric_version: str, subject_hash_b: str | None = None) -> str:
     """One judge request. Equal hashes mean a cached judgment may be reused (same question,
-    text, context and rubric); a fresh repetition must still be drawn again."""
+    text, context and rubric); a fresh repetition must still be drawn again.
+
+    It hashes ``case_id``, not the question text: a case's question never changes under its
+    ID (a reworded question is a new case), which is what makes this "identical question"."""
     return sha256(json.dumps([case_id, task, subject_hash, subject_hash_b, rubric_version]))

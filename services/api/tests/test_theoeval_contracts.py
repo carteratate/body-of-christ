@@ -299,9 +299,12 @@ def test_a_resumed_paid_run_starts_from_what_it_already_spent(fx):
     assert p.spent == Decimal("0.70")
     with pytest.raises(BudgetExhausted):
         p.reserve(Decimal("0.40"))
-    hung = [fx.attempts[0].model_copy(update={"reserved_usd": Decimal("0.10")})]
+    opened = fx.attempts[0].model_copy(update={"reserved_usd": Decimal("0.10")})
     with pytest.raises(PolicyRefused, match="settle it first"):
-        SpendPolicy.from_manifest(m, hung)
+        SpendPolicy.from_manifest(m, [opened])
+    # Appended open, then settled: only the last record of an attempt counts.
+    settled = fx.attempts[0].model_copy(update={"spend_usd": Decimal("0.07")})
+    assert SpendPolicy.from_manifest(m, [opened, settled]).spent == Decimal("0.07")
 
 
 # --- Fakes ----------------------------------------------------------------------------

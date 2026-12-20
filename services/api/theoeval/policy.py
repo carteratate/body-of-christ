@@ -72,12 +72,16 @@ class SpendPolicy:
     def from_manifest(cls, manifest: Manifest, attempts: Iterable[Attempt] = ()) -> SpendPolicy:
         """The policy a run was started under, carrying the spend its attempts already settled.
 
-        A resumed paid run must not start again at $0. An attempt still holding a
-        reservation died mid-request, so what it spent is unknown: refuse until someone
-        settles it by hand.
+        A resumed paid run must not start again at $0. An attempt is appended once with its
+        reservation before dispatch and again when settled, so only its last record counts.
+        An attempt whose last record still holds a reservation died mid-request and what it
+        spent is unknown: refuse until someone settles it by hand.
         """
         policy = cls(manifest.mode, manifest.cap_usd, manifest.authorized_by)
+        last: dict[str, Attempt] = {}
         for a in attempts:
+            last[a.attempt_id] = a
+        for a in last.values():
             if a.reserved_usd:
                 raise PolicyRefused(f"attempt {a.attempt_id} still holds {a.reserved_usd} reserved; settle it first")
             if a.spend_usd:

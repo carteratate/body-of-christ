@@ -62,7 +62,8 @@ line anywhere else raises.
   request it reserves that request's worst-case cost, then settles the actual cost afterwards.
 
 `SpendPolicy.from_manifest(manifest, attempts)` rebuilds the policy for a resumed run. It
-carries over what the run's attempts already spent. It refuses to start while an attempt
+carries over what the run's attempts already spent. A paid attempt is appended twice: once
+with its reservation before dispatch, and again when settled. Only its last record counts. It refuses to start while an attempt
 still holds an open reservation, because that request's real cost is unknown.
 
 The plan authorizes no amount, so nothing runs in `paid` today.
