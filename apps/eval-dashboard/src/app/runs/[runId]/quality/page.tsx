@@ -71,6 +71,7 @@ export default async function QualityPage({ params, searchParams }: Props) {
     return <ErrorBox error={e} />;
   }
   const run = encodeURIComponent(v.run.run_id);
+  const qs = query ? `?${query}` : "";
   const allCats = [...new Set(v.arms_data.flatMap((a) => Object.keys(a.categories)))].sort();
   const allCols = [...new Set(v.arms_data.flatMap((a) => Object.keys(a.collections)))].sort();
   return (
@@ -147,7 +148,9 @@ export default async function QualityPage({ params, searchParams }: Props) {
                         ? "verdict-good"
                         : a.vs_baseline.verdict === "baseline better"
                           ? "verdict-bad"
-                          : "muted"
+                          : a.vs_baseline.verdict === "tie"
+                            ? "verdict-tie"
+                            : "muted"
                     }
                   >
                     {a.vs_baseline.verdict}
@@ -300,8 +303,10 @@ export default async function QualityPage({ params, searchParams }: Props) {
                 .regressions!.filter((r) => r.diff < -0.5)
                 .map((r) => (
                   <li key={r.case_id}>
-                    <Link href={`/runs/${run}/cases/${encodeURIComponent(r.case_id)}`}>{r.question ?? r.case_id}</Link>:{" "}
-                    {num(r.arm, 1)} vs {num(r.baseline, 1)} ({num(r.diff, 1)})
+                    <Link href={`/runs/${run}/cases/${encodeURIComponent(r.case_id)}${qs}`}>
+                      {r.question ?? r.case_id}
+                    </Link>
+                    : {num(r.arm, 1)} vs {num(r.baseline, 1)} ({num(r.diff, 1)})
                   </li>
                 ))}
             </ul>
@@ -339,6 +344,7 @@ export default async function QualityPage({ params, searchParams }: Props) {
                           {g.case_id}: {g.abstained ? "nothing useful shown" : "showed useful cards"}
                           {g.justified === true ? " (justified)" : g.justified === false ? " (evidence existed)" : ""}
                           {g.misleading.length ? ` · ${g.misleading.length} misleading` : ""}
+                          {g.approximate ? " · approximate: some cards unjudged" : ""}
                         </div>
                       ))
                     : "—"}
@@ -369,7 +375,7 @@ export default async function QualityPage({ params, searchParams }: Props) {
                   <tr key={`${a.arm_id}-${i}`}>
                     <td>{a.arm_id}</td>
                     <td>
-                      <Link href={`/runs/${run}/cases/${encodeURIComponent(b.case_id)}`}>{b.case_id}</Link>
+                      <Link href={`/runs/${run}/cases/${encodeURIComponent(b.case_id)}${qs}`}>{b.case_id}</Link>
                     </td>
                     <td>{b.kind}</td>
                     <td className="small">{b.detail}</td>

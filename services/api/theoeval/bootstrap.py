@@ -83,5 +83,13 @@ def paired_bootstrap(
         stats.append(mean(draw))
     stats.sort()
     lo, hi = _percentile(stats, (1 - level) / 2), _percentile(stats, 1 - (1 - level) / 2)
-    verdict = "candidate better" if lo > 0 else "baseline better" if hi < 0 else "inconclusive"
+    # "Better" only when the whole interval clears the tie margin; "tie" when it lies inside it.
+    if lo > tie_margin:
+        verdict = "candidate better"
+    elif hi < -tie_margin:
+        verdict = "baseline better"
+    elif -tie_margin <= lo and hi <= tie_margin:
+        verdict = "tie"
+    else:
+        verdict = "inconclusive"
     return PairedResult(mean_diff=observed, interval=(lo, hi), verdict=verdict, **base)

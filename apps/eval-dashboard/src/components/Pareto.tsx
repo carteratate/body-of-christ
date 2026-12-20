@@ -87,8 +87,9 @@ export function Pareto({ arms }: { arms: Arm[] }) {
         })}
       </svg>
       <p className="small muted">
-        Filled dark: on the frontier (no other arm is at least as good on Q, median time and cost, and better on one).
-        Bubble area: estimated cost per attempt. A frontier marker is not a significance claim.
+        Accent colour with a heavy outline: on the frontier (no other arm is at least as good on Q, median time and
+        cost, and better on one). Bubble area: estimated cost per attempt. A frontier marker is not a significance
+        claim.
       </p>
     </div>
   );

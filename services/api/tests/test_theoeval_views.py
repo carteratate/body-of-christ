@@ -206,3 +206,53 @@ def test_views_reproduce_on_the_same_seed(home, synthetic):
         a.close()
         b.close()
     assert qa == qb
+
+
+# --- Review round 1 regressions -------------------------------------------------------
+
+
+def test_zero_length_spans_at_one_instant_do_not_hang_the_critical_path():
+    s = [ProviderSpan(span_id=n, stage="retrieve:fts", provider="f", billing="fake", start_ns=a, end_ns=b)
+         for n, a, b in (("x", 10, 10), ("y", 10, 10), ("z", 10, 20))]
+    path, total = critical_path(s)
+    assert path[-1] == "z" and len(path) == len(set(path)) and total == 10
+
+
+def test_the_critical_path_is_named_in_path_order():
+    s = [ProviderSpan(span_id=n, stage=st, provider="f", billing="fake", start_ns=a, end_ns=b)
+         for n, st, a, b in (("b", "listwise", 100, 200), ("a", "hyde", 0, 100))]
+    assert critical_path(s)[0] == ["a", "b"]
+
+
+def test_a_non_finite_yield_scale_is_refused(client):
+    for bad in ("nan", "inf"):
+        assert client.get("/api/runs/views-synthetic/views/overview", params={"yield_scale": bad}).status_code == 422
+
+
+def test_a_question_one_arm_lost_is_disclosed_on_every_arm(synthetic):
+    r = RunReader(synthetic.path)
+    try:
+        v = Views(r)
+        q_by_arm = {arm: dict(cases) for arm, cases in v.case_q.items()}
+        victim = sorted(v.paired_cases)[0]
+        q_by_arm["a000"][victim] = None  # as if a000's attempt on it had failed
+        v = Views(r)
+        v.__dict__["case_q"] = q_by_arm
+        q = v.quality()
+        o = v.overview()
+    finally:
+        r.close()
+    assert victim not in q["paired_cases"]
+    a001 = next(a for a in q["arms_data"] if a["arm_id"] == "a001")
+    assert any(victim in x for x in a001["Q"]["exclusions"])
+    assert any(victim in x for x in a001["components"]["R"]["exclusions"])
+    assert victim in a001["vs_baseline"]["unpaired"] and "synthetic-03" in a001["vs_baseline"]["unpaired"]
+    assert any(victim in x for x in next(a for a in o["arms_data"] if a["arm_id"] == "a001")["Q"]["exclusions"])
+
+
+def test_a_gain_inside_the_tie_margin_is_a_tie_not_a_win():
+    from theoeval.bootstrap import paired_bootstrap
+
+    base = {f"q{i}": 50.0 for i in range(20)}
+    cand = {f"q{i}": 50.0 + 0.1 + (i % 3) * 0.09 for i in range(20)}
+    assert paired_bootstrap(base, cand, iterations=1000).verdict == "tie"

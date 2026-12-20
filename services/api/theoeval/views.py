@@ -69,11 +69,16 @@ def critical_path(spans: Sequence[ProviderSpan]) -> tuple[list[str], int]:
     by_end = sorted(spans, key=lambda s: (s.end_ns, s.start_ns))
     cur = by_end[-1]
     path = [cur]
+    seen = {id(cur)}
     while True:
-        prev = [s for s in by_end if s.end_ns <= cur.start_ns and s is not cur]
+        # Only spans strictly before the current one in (end, start) order, never one already
+        # on the path: zero-length spans at one instant must not send the walk round in circles.
+        prev = [s for s in by_end if s.end_ns <= cur.start_ns and id(s) not in seen
+                and (s.end_ns, s.start_ns) < (cur.end_ns, cur.start_ns)]
         if not prev:
             break
         cur = max(prev, key=lambda s: (s.end_ns, s.end_ns - s.start_ns))
+        seen.add(id(cur))
         path.append(cur)
     path.reverse()
     return [s.span_id for s in path], max(s.end_ns for s in spans) - min(s.start_ns for s in spans)
@@ -122,6 +127,15 @@ class Views:
     def paired_cases(self) -> list[str]:
         cases = {c for arm in self.case_q.values() for c in arm}
         return sorted(c for c in cases if all(self.case_q[a].get(c) is not None for a in self.arm_ids))
+
+    @cached_property
+    def unpaired_cases(self) -> list[str]:
+        """Open questions some arm scored but not every arm: left out of every comparison."""
+        cases = {c for arm in self.case_q.values() for c, v in arm.items() if v is not None}
+        return sorted(cases - set(self.paired_cases))
+
+    def unpaired_note(self) -> list[str]:
+        return [f"{c}: not scored by every arm, so left out of every arm's average" for c in self.unpaired_cases]
 
     @cached_property
     def latest(self) -> list[Attempt]:
@@ -175,7 +189,8 @@ class Views:
             first = [a for a in mine if a.parent_attempt_id is None]
             ok_first = [a for a in first if a.completion == "completed"]
             cost = self._arm_cost(arm)
-            excl = [s.excluded for s in self.scored if s.attempt.arm_id == arm and s.excluded]
+            excl = [s.excluded for s in self.scored if s.attempt.arm_id == arm and s.excluded] + self.unpaired_note()
+            lat_ids = [a.attempt_id for a in mine if a.latency_eligible and _ms(a) is not None]
             arms.append({
                 "arm_id": arm,
                 "Q": fig(agg.value if agg else None, "Q",
@@ -184,9 +199,9 @@ class Views:
                          version=self.version, exclusions=excl, contributing=agg.contributing if agg else ()),
                 "latency_median": fig(median(lat) if lat else None, "latency", numerator=None, denominator=len(lat),
                                       scope="latency-eligible attempts, finished minus started", unit="ms",
-                                      version="timing-v1", contributing=[a.attempt_id for a in mine]),
+                                      version="timing-v1", contributing=lat_ids),
                 "latency_p95": fig(_p(lat, 0.95), "latency_p95", denominator=len(lat), unit="ms", version="timing-v1",
-                                   scope="nearest-rank 95th percentile", contributing=[a.attempt_id for a in mine]),
+                                   scope="nearest-rank 95th percentile", contributing=lat_ids),
                 "cost_per_attempt": fig(cost["per_attempt"], "cost_per_attempt", numerator=cost["estimate"],
                                         denominator=len(mine), unit="usd", version=cost["pricing"],
                                         scope="estimated standalone cost (usage × pinned prices), all attempts",
@@ -195,13 +210,17 @@ class Views:
                                              numerator=len(ok_first), denominator=len(first), version="reliability-v1",
                                              scope="first attempts that completed", contributing=[a.attempt_id for a in first]),
                 "blocks": fig(len(blocks[arm]), "blocks", denominator=None, version=METRICS_VERSION,
-                              scope="promotion blocks across every displayed result",
+                              scope="promotion blocks across every displayed result of this arm, every question "
+                                    "(not only the paired ones)",
                               contributing=[b["case_id"] for b in blocks[arm]]),
             })
         frontier, dominated = self._pareto(arms)
         for a in arms:
             a["frontier"] = a["arm_id"] in frontier
             a["dominated_by"] = dominated.get(a["arm_id"], [])
+            missing = [k for k, f in (("Q", "Q"), ("median time", "latency_median"), ("cost", "cost_per_attempt"))
+                       if a[f]["value"] is None]
+            a["not_comparable"] = f"not comparable: no {', '.join(missing)}" if missing else None
         return {**self._head(), "view": "overview", "comparable_cases": n, "arms_data": arms,
                 "frontier_note": "A dominates B when it is no worse on Q, median time and cost, and better on one. "
                                  "The frontier is not a significance claim: see Quality for intervals."}
@@ -249,13 +268,15 @@ class Views:
             for s in scored:
                 a = s.attempt
                 cards = [(p, self.grade(a.case_id, p) or 0) for p in self.shown(a)]
-                for i, (p, g) in enumerate(cards, start=1):
+                d = diagnostics(cards, self.pool_grades(a.case_id))
+                # d.grades counts a repeated card as 0, as Q's P does.
+                for i, ((p, _raw), g) in enumerate(zip(cards, d.grades), start=1):
                     hist[str(g)] += 1
                     rank_sum[i].append(g)
                     col = self.r.passage_records[p].collection if p in self.r.passage_records else "?"
                     coverage[col]["cards"] += 1
                     coverage[col]["strong"] += g >= 3
-                per_case_diag.append(diagnostics(cards, self.pool_grades(a.case_id)))
+                per_case_diag.append(d)
                 ids.append(a.attempt_id)
 
             def avg(name, ds=per_case_diag):
@@ -277,9 +298,12 @@ class Views:
                 "Q": fig(agg.value if agg else None, "Q",
                          numerator=None if not agg or agg.value is None else agg.value * n,
                          denominator=n, scope=f"Σ per-question Q ÷ {n} paired open question(s)",
-                         version=self.version, contributing=agg.contributing if agg else ()),
+                         version=self.version, contributing=agg.contributing if agg else (),
+                         exclusions=[s.excluded for s in self.scored if s.attempt.arm_id == arm and s.excluded]
+                         + self.unpaired_note()),
                 "components": {k: fig(agg.components.get(k) if agg else None, k, denominator=n, version=self.version,
-                                      scope=f"mean over {n} paired open question(s)")
+                                      scope=f"mean over {n} paired open question(s)",
+                                      exclusions=self.unpaired_note())
                                for k in ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")},
                 "grade_histogram": {g: fig(v, "grade_histogram", denominator=sum(hist.values()), version=self.version,
                                            scope="displayed cards of paired attempts (repeats as 0)", contributing=ids)
@@ -298,8 +322,9 @@ class Views:
                 b = paired_bootstrap({c: self.case_q[self.baseline].get(c) for c in self.paired_cases},
                                      {c: self.case_q[arm].get(c) for c in self.paired_cases}, families=families,
                                      baseline_name=self.baseline, candidate_name=arm, iterations=5000)
-                entry["vs_baseline"] = {**asdict(b), "figure": fig(
+                entry["vs_baseline"] = {**asdict(b), "unpaired": self.unpaired_cases, "figure": fig(
                     b.mean_diff, "paired_diff", numerator=None, denominator=b.n_cases, version=BOOTSTRAP_VERSION,
+                    exclusions=self.unpaired_note(),
                     scope=f"Q({arm}) - Q({self.baseline}) over {b.n_cases} paired questions, "
                           f"{b.n_families} families resampled whole; 95% interval",
                     contributing=self.paired_cases)}
@@ -328,9 +353,12 @@ class Views:
             case = self.r.cases.get(a.case_id)
             if a.arm_id != arm or case is None or case.profile != "gap" or not scorable(a):
                 continue
-            cards = [(p, self.grade(a.case_id, p) or 0) for p in self.shown(a)]
+            shown = self.shown(a)
+            unjudged = [p for p in shown if self.grade(a.case_id, p) is None]
+            cards = [(p, self.grade(a.case_id, p) or 0) for p in shown]
             g = gap_report(cards, self.pool_grades(a.case_id), judge_flags(self.r.judgments, a.case_id))
-            out.append({"case_id": a.case_id, "attempt_id": a.attempt_id, **asdict(g)})
+            out.append({"case_id": a.case_id, "attempt_id": a.attempt_id, **asdict(g),
+                        "approximate": bool(unjudged), "unjudged": unjudged})
         return out
 
     # -- 3. Trace --------------------------------------------------------------------
@@ -392,7 +420,8 @@ class Views:
             lat = sorted(m for a in mine if a.latency_eligible and (m := _ms(a)) is not None)
             per_arm[arm] = {"values": lat, "median": fig(median(lat) if lat else None, "latency", denominator=len(lat),
                                                          unit="ms", version="timing-v1", scope="latency-eligible attempts",
-                                                         contributing=[a.attempt_id for a in mine]),
+                                                         contributing=[a.attempt_id for a in mine
+                                                                       if a.latency_eligible and _ms(a) is not None]),
                             "p95": _p(lat, 0.95), "min": lat[0] if lat else None, "max": lat[-1] if lat else None,
                             "attempts": [{"attempt_id": a.attempt_id, "case_id": a.case_id, "ms": _ms(a),
                                           "completion": a.completion} for a in mine]}
@@ -405,6 +434,7 @@ class Views:
                 raise ValueError(f"unknown attempt {attempt_id!r}")
             spans = [s for s in self.spans if s.attempt_id == attempt_id]
             path, total = critical_path(spans)
+            stage_of = {s.span_id: s.stage for s in spans}
             t0 = min((s.start_ns for s in spans), default=0)
             retrieval_end = [s.end_ns for s in spans if s.stage.startswith("retrieve:")]
             out["waterfall"] = {
@@ -414,7 +444,7 @@ class Views:
                            "queue_ms": s.queue_ns / 1e6, "throttle_ms": s.throttle_ns / 1e6, "retries": s.retries,
                            "critical": s.span_id in path} for s in sorted(spans, key=lambda s: (s.start_ns, s.end_ns))],
                 "critical_path": fig(total / 1e6, "critical_path", unit="ms", version="timing-v1",
-                                     numerator=" + ".join(s.stage for s in spans if s.span_id in path) or None,
+                                     numerator=" + ".join(stage_of[p] for p in path) or None,
                                      scope="last span end - first span start, along the chain of waits",
                                      contributing=path),
                 "sum_of_durations_ms": sum(s.end_ns - s.start_ns for s in spans) / 1e6,

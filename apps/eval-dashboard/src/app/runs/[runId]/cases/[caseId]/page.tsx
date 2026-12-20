@@ -11,8 +11,16 @@ import type { CaseView } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-export default async function Inspector({ params }: { params: Promise<{ runId: string; caseId: string }> }) {
+export default async function Inspector({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ runId: string; caseId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { runId, caseId } = await params;
+  const sp = await searchParams;
+  const reweighted = ["R", "Y", "P", "C", "H", "signal", "yield_scale", "base"].some((k) => typeof sp[k] === "string");
   let v: CaseView, defs;
   try {
     [v, defs] = await Promise.all([api.case(runId, caseId), api.definitions()]);
@@ -38,6 +46,12 @@ export default async function Inspector({ params }: { params: Promise<{ runId: s
         ))}
       </p>
 
+      {reweighted && (
+        <p className="small explore-label" data-testid="profile-not-applied">
+          The exploratory profile from the views is not applied on this page: the scores here are the frozen
+          profiles&apos;. Use the panel below to explore this question.
+        </p>
+      )}
       <ScoreExplorer
         runId={v.run.run_id}
         caseId={v.case.case_id}

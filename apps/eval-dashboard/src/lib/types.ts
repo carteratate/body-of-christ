@@ -244,6 +244,7 @@ export type OverviewView = ViewHead & {
     blocks: Figure;
     frontier: boolean;
     dominated_by: string[];
+    not_comparable: string | null;
   }[];
 };
 
@@ -289,6 +290,7 @@ export type QualityView = ViewHead & {
       justified: boolean | null;
       misleading: string[];
       weak_burden: number | null;
+      approximate: boolean;
     }[];
     vs_baseline?: Paired;
     regressions?: { case_id: string; question: string | null; baseline: number; arm: number; diff: number }[];

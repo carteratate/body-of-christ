@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Definition, Figure } from "@/lib/types";
 
 export function showFigure(f: Figure, digits = 2): string {
@@ -25,10 +25,20 @@ export function Fig({
   testid?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const opener = useRef<HTMLButtonElement>(null);
   const d = defs[f.key];
+  const close = () => {
+    setOpen(false);
+    opener.current?.focus(); // back to the number that opened it
+  };
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        opener.current?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -36,6 +46,7 @@ export function Fig({
     <>
       <button
         type="button"
+        ref={opener}
         className="fig"
         onClick={() => setOpen(true)}
         data-testid={testid}
@@ -47,10 +58,11 @@ export function Fig({
         <aside
           className="drawer"
           role="dialog"
+          aria-modal="false"
           aria-label={`How ${d?.name ?? f.key} was computed`}
           data-testid="fig-drawer"
         >
-          <button type="button" className="close" onClick={() => setOpen(false)} autoFocus>
+          <button type="button" className="close" onClick={close} autoFocus>
             Close <span className="kbd">Esc</span>
           </button>
           <h3>{d?.name ?? f.key}</h3>

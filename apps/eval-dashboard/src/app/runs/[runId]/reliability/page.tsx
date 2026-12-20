@@ -23,6 +23,7 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
     return <ErrorBox error={e} />;
   }
   const run = encodeURIComponent(v.run.run_id);
+  const qs = query ? `?${query}` : "";
   const events = v.arms_data.flatMap((a) => [
     ...a.failures.map((f) => ({
       arm: a.arm_id,
@@ -92,7 +93,7 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
           {events.map((e) => (
             <li key={`${e.kind}-${e.id}`}>
               <strong>{e.arm}</strong> {e.kind} on{" "}
-              <Link href={`/runs/${run}/cases/${encodeURIComponent(e.case_id)}`}>{e.case_id}</Link>: {e.detail}
+              <Link href={`/runs/${run}/cases/${encodeURIComponent(e.case_id)}${qs}`}>{e.case_id}</Link>: {e.detail}
             </li>
           ))}
         </ul>
@@ -117,7 +118,7 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
             {[...byCase.entries()].map(([c, rows]) => (
               <tr key={c}>
                 <td>
-                  <Link href={`/runs/${run}/cases/${encodeURIComponent(c)}`}>{c}</Link>
+                  <Link href={`/runs/${run}/cases/${encodeURIComponent(c)}${qs}`}>{c}</Link>
                 </td>
                 {v.arms
                   .filter((a) => a.arm_id !== v.baseline)

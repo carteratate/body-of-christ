@@ -15,6 +15,8 @@ and every answer says ``"exploratory": true``.
 
 from __future__ import annotations
 
+import math
+
 import json
 import logging
 import os
@@ -144,7 +146,7 @@ def profile_from(params: dict[str, Any]) -> Profile:
             weights[k] = v
     signal = params.get("signal") or base.signal
     yield_scale = float(params["yield_scale"]) if params.get("yield_scale") not in (None, "") else base.yield_scale
-    if yield_scale <= 0:
+    if not math.isfinite(yield_scale) or yield_scale <= 0:
         raise ValueError("yield_scale must be positive")
     return Profile(name="exploratory", weights=weights, signal=signal, yield_scale=yield_scale,
                    yield_values=base.yield_values, signal_values=base.signal_values, k=base.k)

@@ -25,6 +25,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   }
   const ranked = [...v.arms_data].sort((a, b) => (b.Q.value ?? -1) - (a.Q.value ?? -1));
   const run = encodeURIComponent(v.run.run_id);
+  const qs = query ? `?${query}` : "";
   const label = Object.fromEntries(v.arms.map((a) => [a.arm_id, a]));
   return (
     <ViewShell head={v} active="Overview" query={query}>
@@ -75,6 +76,8 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                 <td>
                   {a.frontier ? (
                     <span className="frontier">on frontier</span>
+                  ) : a.not_comparable ? (
+                    <span className="small muted">{a.not_comparable}</span>
                   ) : (
                     <span className="small muted">dominated by {a.dominated_by.join(", ")}</span>
                   )}
@@ -106,7 +109,9 @@ export default async function OverviewPage({ params, searchParams }: Props) {
             {o.cases.map((c) => (
               <tr key={c.case_id}>
                 <td style={{ minWidth: "14rem", whiteSpace: "normal" }}>
-                  <Link href={`/runs/${run}/cases/${encodeURIComponent(c.case_id)}`}>{c.question ?? c.case_id}</Link>
+                  <Link href={`/runs/${run}/cases/${encodeURIComponent(c.case_id)}${qs}`}>
+                    {c.question ?? c.case_id}
+                  </Link>
                   {!v.paired_cases.includes(c.case_id) && (
                     <div className="small muted">not in the paired comparison</div>
                   )}

@@ -35,6 +35,7 @@ export default async function TracePage({ params, searchParams }: Props) {
     return <ErrorBox error={e} />;
   }
   const run = encodeURIComponent(v.run.run_id);
+  const qs = query ? `?${query}` : "";
   const armQuery = (arm: string) => {
     const q = new URLSearchParams(query);
     q.set("arm", arm);
@@ -155,7 +156,7 @@ export default async function TracePage({ params, searchParams }: Props) {
               {v.lost_strong.map((l, i) => (
                 <tr key={i}>
                   <td>
-                    <Link href={`/runs/${run}/cases/${encodeURIComponent(l.case_id)}`}>{l.case_id}</Link>
+                    <Link href={`/runs/${run}/cases/${encodeURIComponent(l.case_id)}${qs}`}>{l.case_id}</Link>
                   </td>
                   <td>
                     {l.stage}
