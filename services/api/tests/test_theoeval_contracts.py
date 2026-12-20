@@ -139,6 +139,8 @@ def test_only_a_paid_manifest_records_a_cap_and_its_authorizer(fx):
     with pytest.raises(ValidationError):
         Manifest.model_validate({**raw, "mode": "paid"})
     with pytest.raises(ValidationError):
+        Manifest.model_validate({**raw, "mode": "paid", "cap_usd": "0", "authorized_by": "x"})
+    with pytest.raises(ValidationError):
         Manifest.model_validate({**raw, "cap_usd": "5", "authorized_by": "x"})
     with pytest.raises(ValidationError):
         Manifest.model_validate({**raw, "mode": "fake"})

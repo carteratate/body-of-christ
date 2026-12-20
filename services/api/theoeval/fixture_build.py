@@ -184,10 +184,11 @@ def build(name: str) -> dict[str, list]:
             emit("display", alias=a, collection=collection[a], output_rank=r, decision="kept")
         displayed[arm.arm_id] = [alias[a] for a in shown]
 
+        traced = {e.stage for e in events if e.attempt_id == att}
         timings = spec["timings_ms"][arm.arm_id]
         for stage, (s, e) in timings.items():
             spans.append(ProviderSpan(
-                span_id=f"{att}:{stage}", attempt_id=att, stage=stage, stage_id=sid(stage),
+                span_id=f"{att}:{stage}", attempt_id=att, stage=stage, stage_id=sid(stage) if stage in traced else None,
                 provider=_SPAN_PROVIDERS[stage],
                 billing="fake", start_ns=s * 1_000_000, end_ns=e * 1_000_000,
             ))

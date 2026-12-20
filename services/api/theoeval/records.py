@@ -222,7 +222,7 @@ class Manifest(Record):
         ids = [a.arm_id for a in self.arms]
         if len(ids) != len(set(ids)):
             raise ValueError("arm ids must be unique within a manifest")
-        if (self.mode == "paid") != (self.cap_usd is not None and bool(self.authorized_by)):
+        if (self.mode == "paid") != (self.cap_usd is not None and self.cap_usd > 0 and bool(self.authorized_by)):
             raise ValueError("a paid run records its cap and who authorized it; no other run has a cap")
         return self
 
@@ -487,13 +487,13 @@ class Score(Record):
     components: dict[str, float | None] = Field(default_factory=dict)
     value: float | None = None
     interval: tuple[float, float] | None = None
+    contributing: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def _paired(self) -> Score:
         if self.interval is not None and self.baseline_arm_id is None:
             raise ValueError("an interval is paired; name baseline_arm_id")
         return self
-    contributing: tuple[str, ...] = ()
 
 
 RECORD_TYPES: dict[str, type[Record]] = {

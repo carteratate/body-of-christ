@@ -172,7 +172,9 @@ class RunDir:
         return cls(path)
 
     def manifest(self) -> Manifest:
-        return Manifest.model_validate_json((self.path / "manifest.json").read_text("utf-8"))
+        return Manifest.model_validate_json(
+            (self.path / "manifest.json").read_text("utf-8"), context={"stored": True}
+        )
 
     def append(self, record: Record) -> None:
         name = APPEND_ONLY.get(type(record))
