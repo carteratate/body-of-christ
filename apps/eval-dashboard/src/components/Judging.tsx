@@ -306,7 +306,7 @@ function Calibration({ c }: { c: NonNullable<JudgingData["calibration"]> }) {
       ) : c.report ? (
         <>
           <p className="small">
-            Report {c.version ?? <span className="verdict-bad">with no version</span>}
+            Report {c.version ?? <span className="muted">(unversioned)</span>}
             {c.unknown_keys && c.unknown_keys.length
               ? ` · fields this view does not know: ${c.unknown_keys.join(", ")}`
               : ""}

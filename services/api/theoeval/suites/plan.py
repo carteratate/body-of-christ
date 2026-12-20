@@ -89,7 +89,7 @@ def retrieval_models() -> dict[str, Any]:
             settings.hyde_genre_luna_model if settings.hyde_genre_provider == "luna" else settings.hyde_model
         ),
         "hyde_genre_provider": settings.hyde_genre_provider,
-        "embedding": "text-embedding-3-large",
+        "embedding": settings.embedding_model,
     }
 
 
@@ -111,6 +111,17 @@ def retrieval_settings() -> dict[str, Any]:
     }
 
 
+def registry_pipeline(name: str):
+    """A pipeline by name: a registry entry, or a Fastlane arm (``fastlane_<code>``, which
+    the registry keeps out of PIPELINES on purpose). None when there is no such pipeline."""
+    from app.rag.pipelines.registry import FASTLANE_ARMS, PIPELINES
+
+    if name in PIPELINES:
+        return PIPELINES[name]
+    code = name.removeprefix("fastlane_")
+    return FASTLANE_ARMS.get(code) if code != name else None
+
+
 def retrieval_shape(arm: ArmConfig) -> dict[str, Any] | InvalidArm:
     """What decides an arm's candidates. Arms with equal shapes share one capture.
 
@@ -118,9 +129,7 @@ def retrieval_shape(arm: ArmConfig) -> dict[str, Any] | InvalidArm:
     every per-pipeline retrieval setting (RRF k, keyword mode, oversampling, the HyDE
     models and sample) is in the shape; otherwise the arm's ``settings["retrieval"]``."""
     if arm.pipeline is not None:
-        from app.rag.pipelines.registry import PIPELINES
-
-        config = PIPELINES.get(arm.pipeline)
+        config = registry_pipeline(arm.pipeline)
         if config is None:
             return InvalidArm(arm.arm_id, f"no registry pipeline {arm.pipeline!r}")
         actual = (config.retrieval.hyde, config.rerank.use_cohere, config.rerank.llm_provider is not None)

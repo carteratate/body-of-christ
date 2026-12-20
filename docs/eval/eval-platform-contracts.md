@@ -254,6 +254,18 @@ arm uses `FastlaneRerankConfig`: `x00` returns the fused candidates in RRF order
 `TerminalSeats(10, 80, 25)` in RRF order, with no score floor, for the listwise call.
 `111` equals the control apart from its name, and runs identically on the fakes.
 
+**The offline acceptance run** (`theoeval/fastlane.py`, `run_fastlane`; eval2a's step 3 CLI
+calls it as `python -m theoeval run --fixture prayer --fastlane`) runs all eight arms and the control
+through the real runner on the prayer fixture's ports, checks that every arm completes
+without degrading, that a disabled stage made no call and traced no stage, and that `f111`
+decided what the control decided (results, flags, calls, every traced decision), and
+only then writes a normal run (attempts, passages, traced stage events, fake spans, the
+fixture's synthetic passage grades, empty score records, Parquet tables) for the read API and the
+dashboard. What the fixture does not record (per-collection lists, unscored Cohere
+passages, listwise scores) is derived as its docstring says. No set judgments exist for
+these arms, so the run carries no scores: it shows traces, losses and calls. Its times
+come from a fake clock (1 ms a call), so no attempt is latency-eligible.
+
 ## Metrics, bootstrap and views (step 2D)
 
 Modules in `services/api/theoeval/`; each figure carries its version.
@@ -282,6 +294,15 @@ Modules in `services/api/theoeval/`; each figure carries its version.
 
 Known formula behaviour: nDCG's gain for grade 1 is 1, so a trailing grade-1 card raises R
 slightly. The negative controls use grade-0 junk; a test pins the grade-1 behaviour.
+
+## Operator commands and the forecast (step 3)
+
+Step 3 issue #693. `theoeval/cli_ops.py` adds `validate`, `plan`, `run`, `judge`, `compare`
+and `losses` to `python -m theoeval`, beside step 1's `sample`, `export`, `serve` and
+`dashboard`. `theoeval/forecast.py` prices a plan at the pinned production rates, giving an
+expected figure, a worst-case bound for one pass, and that bound times the most attempts
+per item, with each shared retrieval capture charged once per item. A model with no pinned price makes the forecast unbounded. `tests/test_theoeval_offline.py`
+proves the commands make no live call. The runbook is `docs/eval/runbook.md`.
 
 ## Judging in the dashboard
 

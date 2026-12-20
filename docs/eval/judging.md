@@ -181,3 +181,97 @@ the documented Agent SDK shapes:
 - the rate-limit event's field names.
 
 If any of these differs, the preflight refuses rather than proceeding.
+
+## Calibration (step 4a, #694)
+
+The code is `services/api/theoeval/calibration/`. It is offline except for `judge`, and the
+real run is Carter's. Every command is run from `services/api`.
+
+### What it judges
+
+`select` chooses ten varied questions: one per category family in turn, deterministic for
+a seed. `--require` names a case that must be included, such as the pilot's question. For
+each question it picks about ten passages from a captured run. Then it takes two displayed
+sets, the first of which is also judged reversed as an order probe, and one comparison
+between two arms' sets. That gives about 100 pairs, 20 sets and 10 comparisons.
+
+Pairs cover the strata the plan names:
+
+- `late`: shown at position 6 or lower, or cut after fusion;
+- `archaic`: dated before 1700, a proxy for archaic language;
+- `rejected_voice`: an objection or a reported voice;
+- `duplicate_translation`: shares a reference with different text;
+- `independent_testimony`: an early witness with another early author in the same question;
+- `displayed` and `cut`.
+
+Nothing is chosen by grade. The manifest page (`calibration.md`) lists every choice and its
+reason, and any shortfall.
+
+A source run is a captured run directory, and it is refused without `texts.jsonl` beside its records: one
+`{"content_sha256", "content"}` per line, checked against its hash. A live capture must
+write it; the fixtures already do.
+
+### The plan
+
+`prepare` creates a `subscription` run with every job pending. Each passage pair is judged
+alone and in batches of 5, 10 and 25, with three fresh repeats each. Batches never mix
+questions, so the b25 batches are filled with other passages from the same question's runs.
+Those fillers are judged too, but agreement uses the pairs only. Sets are judged in display
+order, and the probes reversed. Comparisons are judged with both sides, so side reversals
+are measured. Passages are judged raw, without attached context. That is about 570
+requests, each of which can be retried up to three times. `calibration.md` in the run lists
+the fillers.
+
+### Forecast first
+
+`prepare` prints `forecast.md`: requests, passages shown, and reserved tokens by condition.
+The reservation is the queue's per-job estimate, not a hard bound, because thinking is not
+budgeted.
+
+With `--pilot RUN`, expected tokens come from a per-task fit of the pilot's usage: a fixed
+cost per call plus a part that grows with the job, times the pilot's tries per job. The page
+says when a task was measured at one job size only, or not at all. In that case it uses
+the high end. It also says how many jobs fall outside the sizes the pilot measured. Their
+high end is the larger of the fit and the worst measured ratio. A pilot that judges single passages and batches, and a set, gives the best
+forecast. The plan gives the subscription no token allowance. Usage windows appear only when
+you pass `--tokens-per-window` from experience. The forecast also suggests a `--max-tokens`
+ceiling.
+
+### Runbook
+
+1. Capture the source runs (step 3), with `texts.jsonl`. Pilot one representative question
+   with a one-question calibration. Batch sizes 1 and 25 give the forecast both ends of
+   the job sizes it will predict, and the model and effort come from `prepare`:
+   ```
+   .venv/bin/python -m theoeval.calibration select --name pilot-1 --sources SRC --questions 1 --require CASE
+   .venv/bin/python -m theoeval.calibration prepare --name pilot-1 --run pilot-1-run --batch-sizes 1 25 --repeats 1
+   .venv/bin/python -m theoeval.calibration judge --run pilot-1-run --extra-usage-off-confirmed YYYY-MM-DD
+   ```
+2. Choose the calibration and read `$THEOEVAL_HOME/calibration/cal-1/calibration.md`:
+   ```
+   .venv/bin/python -m theoeval.calibration select --name cal-1 --sources SRC [SRC ...] --require CASE
+   ```
+3. Prepare the run and read the forecast. Nothing is sent yet.
+   ```
+   .venv/bin/python -m theoeval.calibration prepare --name cal-1 --run cal-1-run --pilot pilot-1-run
+   ```
+4. Judge, with the forecast's ceiling. The queue pauses at the subscription limit or when a
+   `PAUSE` file is in the run directory. Rerun the same command to resume.
+   ```
+   .venv/bin/python -m theoeval.calibration judge --run cal-1-run --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
+   ```
+5. Report:
+   ```
+   .venv/bin/python -m theoeval.calibration report --run cal-1-run
+   ```
+   This writes `derived/calibration_agreement.{md,json}`:
+   - exact and within-one agreement, severe disagreements and quadratic-weighted kappa,
+     for repeats under each batch size and for each batch size against b1;
+   - grade histograms and spread;
+   - set grades in display order against reversed;
+   - preference side reversals and repeat agreement;
+   - validity counts per condition.
+
+   Only completed tries count. Agreement measures consistency, not validity.
+6. Freeze the rubric, context policy, batch size and scoring profile from the report.
+   Choose the largest batch whose agreement with b1 holds. That decision is Carter's.

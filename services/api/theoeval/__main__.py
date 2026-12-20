@@ -8,6 +8,15 @@
     .venv/bin/python -m theoeval export RUN_ID   # re-export one run's Parquet tables
     .venv/bin/python -m theoeval serve           # only the read API, http://127.0.0.1:8765
 
+    .venv/bin/python -m theoeval validate        # check every case, suite, scenario and fixture
+    .venv/bin/python -m theoeval plan --suite smoke-10   # dry-run plan and budget forecast
+    .venv/bin/python -m theoeval run --fixture prayer    # an offline fixture run (= sample)
+    .venv/bin/python -m theoeval compare --runs RUN_ID --baseline a111 --candidate a110
+    .venv/bin/python -m theoeval losses --run RUN_ID --stage collection_trim
+    .venv/bin/python -m theoeval judge ...       # the judge queue (#691), as python -m theoeval.judge
+
+The operator runbook is docs/eval/runbook.md.
+
 Runs live under ``$THEOEVAL_HOME`` (default ``~/.local/share/theoeval``), never in Git.
 """
 
@@ -220,6 +229,12 @@ def main(argv: list[str] | None = None) -> int:
                         "it checks registry.npmjs.org for a newer Next)")
     d.set_defaults(fn=cmd_dashboard)
 
+    from theoeval.cli_ops import forward_judge, register
+
+    register(sub, _home)  # validate, plan, run, judge, compare, losses (#693)
+
+    if (forwarded := forward_judge(sys.argv[1:] if argv is None else argv)) is not None:
+        return forwarded
     args = ap.parse_args(argv)
     return args.fn(args)
 
