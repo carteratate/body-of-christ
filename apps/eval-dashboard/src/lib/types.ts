@@ -458,7 +458,13 @@ export type CitationArmData = {
   added_cost_per_search: Figure;
   proposer_ms: Figure;
   time_vs_production_ms: Figure;
-  proposer_tokens: Partial<Record<string, number>>;
+  proposer_tokens_per_search: Partial<Record<string, number>>;
+  cost_vs_production: Figure;
+  shown_from_citations: Figure;
+  // Questions that name their passage: searches, and those where a strong cited passage came back / was shown.
+  exact_reference: { searches: number; strong_cited: number; strong_shown: number };
+  // Problems that rule the setup out (the Overview's blocks), counted.
+  ruled_out: number;
   worked: Figure;
   lost_strong: {
     case_id: string;

@@ -103,6 +103,14 @@
   "range": "count",
   "scope": "Per search, then averaged."
  },
+ "cite_cost_delta": {
+  "formula": "Mean estimated cost per attempt (every s",
+  "label": "Cost against production",
+  "name": "Cost against production",
+  "plain": "How much more each search costs than pro",
+  "range": "usd",
+  "scope": "The run's fixed prices; unpriced calls c"
+ },
  "cite_fallback_q_delta": {
   "formula": "As cite_q_delta, with the baseline's Q s",
   "label": "Score against production, with a fallbac",
@@ -166,6 +174,14 @@
   "plain": "This setup's overall score minus product",
   "range": "-100 to 100",
   "scope": "No interval here; the Quality view gives"
+ },
+ "cite_shown_share": {
+  "formula": "Displayed cards that are admitted cited ",
+  "label": "Cards that came from citations",
+  "name": "Cards from citations",
+  "plain": "Share of the cards this setup showed tha",
+  "range": "0-1",
+  "scope": "Searches with a citation record."
  },
  "cite_time_delta": {
   "formula": "Median attempt time minus the baseline's",

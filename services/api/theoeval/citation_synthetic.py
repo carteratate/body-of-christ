@@ -45,8 +45,11 @@ ARMS = (
 OUTCOME_WEIGHTS = {"resolved": 60, "ambiguous": 7, "unsupported_form": 4, "edition_mismatch": 6, "corpus_gap": 8,
                    "not_found": 11, "ineligible": 4}
 # Where each mode's passages join the production trace (stage names of the synthetic tracer).
-JOIN = {"rrf": "fuse", "cohere_pool": "cohere", "listwise_seats": "listwise"}
+# 2a applies to the fused pool, so its first step after the citations is the shortlist.
+JOIN = {"rrf": "collection_trim", "cohere_pool": "cohere", "listwise_seats": "listwise"}
 AFTER = ("collection_trim", "cohere", "seat_trim", "listwise", "display")
+# The runner's own reason codes for a cut at each step (the dashboard's REASON names them).
+REASON_AT = {"collection_trim": "cohere_unit_budget", "seat_trim": "beyond_seats"}
 
 
 def arms() -> tuple[ArmConfig, ...]:
@@ -83,7 +86,7 @@ def _extend(c: _Case, records: dict[str, Any], rng: random.Random) -> list[Citat
         # The proposer: a few citations, most to a real passage, better-graded ones likelier.
         n_cit = 0 if gap and rng.random() < 0.6 else rng.choice((0, 2, 3, 4, 5, 6) if not gap else (1, 2))
         ranked = sorted(pids, key=lambda p: -(grades[p] + rng.gauss(0, 1.3 if cite.level != "A0" else 2.0)))
-        lifecycle, seen, admitted = [], set(), []
+        lifecycle, seen, admitted, eligible = [], set(), [], []
         for rank in range(1, n_cit + 1):
             outcome = rng.choices(list(OUTCOME_WEIGHTS), weights=list(OUTCOME_WEIGHTS.values()))[0]
             if gap and outcome == "resolved":
@@ -95,9 +98,11 @@ def _extend(c: _Case, records: dict[str, Any], rng: random.Random) -> list[Citat
                         status = "duplicate"
                     elif len(admitted) >= cite.cap:
                         status = "over_cap"
+                        eligible.append(pid)
                     else:
                         status = "admitted"
                         admitted.append(pid)
+                        eligible.append(pid)
                     seen.add(pid)
                     passages.append({"id": pid, "collection": c.passages[pid].collection, "status": status,
                                      "found_by_retrieval": None if cite.mode == "alone" else pid in retrieved})
@@ -120,11 +125,11 @@ def _extend(c: _Case, records: dict[str, Any], rng: random.Random) -> list[Citat
                 "displayed_set_hash": set_hash(c.case.case_id, [passage_subject_hash(c.passages[p]) for p in shown]),
                 "outcome": a.outcome if shown else "no_candidates"})
         _proposer_span(spans, a, cite, rng)
-        visible = len(admitted)
+        visible = len(eligible)  # eval2b counts these before the cap
         out.append(CitationSummary(
             attempt_id=a.attempt_id, case_id=c.case.case_id, arm_id=a.arm_id, mode=cite.mode,
             downstream=cite.downstream, placement=cite.placement, cap=cite.cap, lifecycle=lifecycle,
-            fallback={"resolved_eligible": len(set(admitted)), "resolved_visible": visible, "admitted": len(admitted),
+            fallback={"resolved_eligible": len(eligible), "resolved_visible": visible, "admitted": len(admitted),
                       "exact_reference": c.case.profile == "exact_lookup",
                       "below_threshold": {str(t): visible < t for t in THRESHOLDS},
                       "citations": n_cit, "zero_citations": n_cit == 0},
@@ -192,13 +197,13 @@ def _alone(events: list[StageEvent], a: Attempt, admitted: list[str], downstream
         ordered = _rank(cur, grades, rng, 0.8)
         stage("cohere", ordered, cur, "")
         cur = ordered[:8]
-        stage("seat_trim", cur, ordered, "seat_trim")
+        stage("seat_trim", cur, ordered, "beyond_seats")
     if downstream in ("llm", "both"):
         pick = _rank(cur, grades, rng, 0.6)[:5]
         stage("listwise", pick, cur, "", cut="not_selected")
         cur = pick
     else:
-        stage("quota_cap", cur[:5], cur, "quota_cap")
+        stage("seat_trim", cur[:5], cur, "beyond_seats")
         cur = cur[:5]
     stage("display", cur, cur, "")
     events.extend(new)
@@ -217,13 +222,14 @@ def _inject(events: list[StageEvent], a: Attempt, admitted: list[str], cite, gra
     id_of = {e.stage: e.stage_id for e in mine}
     for e in mine:  # room for the citation stages between the tracer's
         events[events.index(e)] = e.model_copy(update={"stage_seq": e.stage_seq * 10})
-    sid = f"{a.attempt_id}:citations"
-    for r, p in enumerate(admitted, 1):
-        events.append(_event(base, stage="citations", stage_seq=5, stage_id=sid, passage_id=p, output_rank=r,
-                             decision="kept"))
     join = JOIN[cite.mode]
     if join not in seq_of:
         return None
+    # As eval2b opens them: the citations stage, then the injection, just before the join step.
+    sid = f"{a.attempt_id}:citations"
+    for r, p in enumerate(admitted, 1):
+        events.append(_event(base, stage="citations", stage_seq=seq_of[join] * 10 - 7, stage_id=sid, passage_id=p,
+                             output_rank=r, decision="kept"))
     # A cited passage already shown changes nothing. Any other one is re-decided from where the
     # citations join: one the normal search never found enters there, and one it found but cut
     # is brought back there (its later events are replaced).
@@ -244,7 +250,7 @@ def _inject(events: list[StageEvent], a: Attempt, admitted: list[str], cite, gra
     shown = [e.passage_id for e in display]
     started = False
     for st in AFTER:
-        if st == ("collection_trim" if join == "fuse" else join):
+        if st == join:
             started = True
         if not started or st not in seq_of:
             continue
@@ -266,7 +272,8 @@ def _inject(events: list[StageEvent], a: Attempt, admitted: list[str], cite, gra
             keep = st == "cohere" or (g >= 3 and rng.random() < 0.75) or (g == 2 and rng.random() < 0.3)
             events.append(_event(base, stage=st, stage_seq=seq_of[st] * 10, stage_id=id_of[st], passage_id=p,
                                  output_rank=50 + new.index(p) if keep else None,
-                                 decision="kept" if keep else "dropped", reason=None if keep else st))
+                                 decision="kept" if keep else "dropped",
+                                 reason=None if keep else REASON_AT.get(st, "global_cap")))
             if not keep:
                 new.remove(p)
     return shown

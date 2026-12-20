@@ -144,6 +144,12 @@ PLAIN: dict[str, dict[str, str]] = {
     "cite_time_delta": {"label": "Time against production",
                         "plain": "How much longer this setup's typical search takes than production's (negative: "
                                  "quicker)."},
+    "cite_cost_delta": {"label": "Cost against production",
+                        "plain": "How much more each search costs than production's, every call counted: a setup "
+                                 "that skips the normal search can come out cheaper."},
+    "cite_shown_share": {"label": "Cards that came from citations",
+                         "plain": "Share of the cards this setup showed that were passages the AI named (new or "
+                                  "not)."},
     "cite_worked": {"label": "Searches that finished",
                     "plain": "Share of this setup's searches that finished normally. 100% = all."},
     "transition.redundant_out": {"label": "Repeats kept",

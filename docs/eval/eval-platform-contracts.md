@@ -502,9 +502,10 @@ citation-directed retrieval added, lost and cost. The dashboard's Citations tab 
 It holds eval2b's `citations` stage `info` unchanged: `lifecycle`, `fallback` and `proposal`,
 plus the arm's `mode`, `downstream`, `placement` and `cap`. Later stages are read from the
 stage events by passage id, and grades from the judgments. A citation arm is any arm whose
-`pipeline` parses as one of eval2b's `cite_...` names (`theoeval/citation_arms.py`). Until the
-runner writes these records, `python -m theoeval sample --citations` builds a synthetic run
-that does.
+`pipeline` parses as one of eval2b's `cite_...` names (`theoeval/citation_arms.py`).
+`summary_from_info(info, attempt_id=, case_id=, arm_id=)` builds the record from that `info`.
+The runner should call it wherever it writes stage summaries out. Nothing does yet, so
+`python -m theoeval sample --citations` builds a synthetic run that has these records.
 
 **What it counts.**
 - **Reference.** "New" and "against production" compare with the comparison setup when it is
@@ -517,15 +518,21 @@ that does.
 - **Outcomes.** Each lookup outcome is counted apart: resolved, ambiguous, unsupported form,
   edition mismatch, corpus gap, not found, ineligible, other. So is each passage status
   before the search used it. Nothing is counted as "hallucinated".
-- **Survival.** Each step from where the arm's citations join (2a: fuse; 2b: cohere; 2c:
-  listwise; configuration 1: its whole trace), with reached, kept and cut counts, and
+- **Survival.** Each step after the attempt's `citations` stage. eval2b opens that stage where
+  the citations join: 2a after fusion, 2b before Cohere, 2c before the final pick, and
+  configuration 1 as its head. `citation_inject` is included, because it is where the
+  passages the pool lacked come in. Every admitted passage is counted, graded or not, with
   strong passages counted apart.
 - **Fallback.** For 1, 3, 5 and 8 visible resolved passages: the questions below each
   threshold, with exact-reference questions counted apart, and the score against
-  production with production's score substituted on those questions. It is worked out
-  afterwards; no fallback ran.
-- **Breakdowns and costs.** Results by collection and by question category, the added cost
-  (the `citations` and `citation_inject` spans), the proposer's time, the time against
-  production, and the share of searches that finished.
+  production if production's score stood in, weighted by the share of a question's
+  repetitions that fell below. It is worked out afterwards; no fallback ran.
+  Exact-reference questions are also reported on their own: whether a strong cited passage
+  came back, and whether it was shown.
+- **Breakdowns and costs.** Results by collection and by question category. The cost
+  against production covers every span per search, so a setup that skips retrieval is
+  credited for it. The view also reports the proposer's own cost and time, its tokens per
+  search, the time against production, the share of shown cards that came from
+  citations, and the share of searches that finished.
 - **Budgets.** Same-budget arms (configuration 1, 2a and `sub`) and bigger-pool arms
   (`expand`) are listed apart, in `budget_groups`, and never ranked together.

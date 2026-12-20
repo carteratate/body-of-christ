@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 from theoeval.artifacts import RunDir, read_jsonl
 from theoeval.citation_arms import BIGGER_POOL, SAME_BUDGET, parse
 from theoeval.citation_synthetic import run_citation_synthetic
-from theoeval.citation_view import JOIN, THRESHOLDS, CitationSummary
+from theoeval.citation_view import THRESHOLDS, CitationSummary, summary_from_info
 from theoeval.readapi import DEFINITIONS, make_app
 from theoeval.records import StageEvent
 from theoeval.synthetic import run_synthetic
@@ -47,16 +47,17 @@ def test_every_registry_arm_name_parses_with_its_budget():
     a = parse("cite_alone_both")
     assert (a.mode, a.downstream, a.cap, a.level, a.model, a.budget) == ("alone", "both", 25, "A2", "luna", SAME_BUDGET)
     assert parse("cite_cohere_sub_c5_A1_haiku").budget == SAME_BUDGET
-    b = parse("cite_seats_expand_c10_A0_claude_opus")
+    b = parse("cite_seats_expand_c10_A0_frontier")
     assert (b.mode, b.placement, b.cap, b.level, b.model, b.budget) == (
-        "listwise_seats", "expand", 10, "A0", "claude_opus", BIGGER_POOL)
-    for bad in (None, "", "production", "fastlane_x", "cite_alone", "cite_cohere", "cite_nope", "cite_seats_c8"):
+        "listwise_seats", "expand", 10, "A0", "frontier", BIGGER_POOL)
+    for bad in (None, "", "production", "fastlane_x", "cite_alone", "cite_cohere", "cite_nope", "cite_seats_c8",
+                "cite_rrf_c8_A2_luna_extra"):
         assert parse(bad) is None, bad
 
 
 def test_a_citation_setup_says_what_it_does_wherever_it_is_named(view):
     arms = {a["arm_id"]: a for a in view["arms"]}
-    assert arms["alone_both"]["meaning"].startswith("setup 1: luna names passages with a list of our works and")
+    assert arms["alone_both"]["meaning"].startswith("setup 1: the luna AI model names passages with a list of our works and")
     assert "Cohere, then picked by the AI final pick" in arms["alone_both"]["meaning"]
     assert "replacing the same number" in arms["cohere_sub"]["meaning"]
     assert "added on top" in arms["cohere_exp"]["meaning"] and "(bigger pool)" in arms["cohere_exp"]["meaning"]
@@ -120,9 +121,12 @@ def test_outcomes_are_kept_apart_never_one_hallucination_count(view):
 def test_survival_starts_where_the_citations_join(view, home):
     arms = {a["arm_id"]: a for a in view["arms_data"]}
     first = {k: a["survival"][0]["stage"] for k, a in arms.items() if a["survival"]}
-    assert first["seats_sub"] == JOIN["listwise_seats"]
-    assert first["cohere_sub"] == JOIN["cohere_pool"] and first["cohere_exp"] == JOIN["cohere_pool"]
-    assert first["rrf"] in (JOIN["rrf"], "collection_trim")
+    # Counted from the citations stage on: nothing before it (no fusion, no retrieval) counts;
+    # a passage the pool lacked starts at "citation_inject", just before the join step.
+    assert first["seats_sub"] in ("listwise", "citation_inject")
+    assert first["cohere_sub"] in ("cohere", "citation_inject")
+    assert first["rrf"] in ("collection_trim", "citation_inject")
+    assert not any(r["stage"] == "fuse" for k in ("rrf", "cohere_sub", "seats_sub") for r in arms[k]["survival"])
     assert not any(r["stage"].startswith("retrieve:") for a in arms.values() for r in a["survival"])
     # Configuration 1 has no retrieval at all, and the AI final pick only when asked for.
     assert "listwise" not in [r["stage"] for r in arms["alone_none"]["survival"]]
@@ -196,3 +200,43 @@ def test_every_citation_figure_has_a_definition_and_plain_words(view):
     keys |= set(re.findall(r'"(cite_[a-z_]+)"', src))
     assert keys and keys <= set(DEFINITIONS)
     assert all(DEFINITIONS[k]["plain"] and DEFINITIONS[k]["label"] for k in keys)
+
+
+def test_ungraded_passages_still_show_how_far_they_got(home, monkeypatch):
+    """How far a passage got does not depend on its grade; only the strong counts do."""
+    from theoeval.views import Views
+
+    client = TestClient(make_app(home))
+    graded = client.get("/api/runs/cites/views/citations").json()
+    monkeypatch.setattr(Views, "grade", lambda self, case_id, pid: None)
+    v = TestClient(make_app(home)).get("/api/runs/cites/views/citations").json()
+    for a, b in zip(v["arms_data"], graded["arms_data"]):
+        assert [(r["stage"], r["entered"]) for r in a["survival"]] == [(r["stage"], r["entered"]) for r in b["survival"]]
+        assert a["new_strong_per_question"]["numerator"] == 0 and a["ungraded"] == a["admitted"]
+        assert not any(r.get("strong_entered") for r in a["survival"])
+
+
+def test_counts_are_per_question_and_shown_share_and_exact_reference(view):
+    for a in view["arms_data"]:
+        assert a["questions_with_new"] <= 10
+        s = a["shown_from_citations"]
+        assert s["denominator"] and 0 <= s["value"] <= 1
+        assert a["exact_reference"]["searches"] == 1
+        assert a["exact_reference"]["strong_shown"] <= a["exact_reference"]["strong_cited"]
+    alone = next(a for a in view["arms_data"] if a["arm_id"] == "alone_none")
+    assert alone["shown_from_citations"]["value"] in (None, 1)  # every card it shows is a cited one
+    assert alone["cost_vs_production"]["value"] < 0  # it skips the normal search
+
+
+def test_the_record_is_the_citations_stage_info_unchanged():
+    info = {"mode": "listwise_seats", "downstream": None, "placement": "substitute", "cap": 8,
+            "lifecycle": [{"rank": 1, "raw": "ST I q2 a3", "outcome": "resolved", "reason": None, "version": "r1",
+                           "passages": [{"id": "p1", "collection": "summa", "status": "admitted",
+                                         "found_by_retrieval": False}]}],
+            "fallback": {"resolved_eligible": 1, "resolved_visible": 1, "admitted": 1, "exact_reference": False,
+                         "below_threshold": {"1": False, "3": True, "5": True, "8": True}, "citations": 1,
+                         "zero_citations": False},
+            "proposal": {"model": "m", "level": "A2", "usage": {"input": 9}, "latency_ms": 5.0}}
+    s = summary_from_info(info, attempt_id="a", case_id="c", arm_id="x")
+    assert (s.mode, s.placement, s.cap) == ("listwise_seats", "substitute", 8)
+    assert s.lifecycle == info["lifecycle"] and s.fallback == info["fallback"] and s.proposal == info["proposal"]

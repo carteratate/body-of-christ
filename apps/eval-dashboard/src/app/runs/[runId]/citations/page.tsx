@@ -18,11 +18,27 @@ type Props = {
 
 const BUDGET_INTRO: Record<string, string> = {
   "same budget":
-    "These read no more candidates than production does, so a gain here comes from better candidates, not more of them.",
+    "These read no more candidates than production does, so a gain here comes from better candidates, not more of " +
+    "them. Setup 1 reads only the cited passages (at most 25), fewer than production's search reads, so it counts " +
+    "here too.",
   "bigger pool":
     "These add candidates on top of production's, so they cost more. Judge them on what they add for that cost, " +
     "never against the same-budget list.",
 };
+
+function plural(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+function tokens(t: Partial<Record<string, number>>): string {
+  const parts = Object.entries(t)
+    .filter(([, v]) => typeof v === "number")
+    .map(
+      ([k, v]) =>
+        `${Math.round(v as number).toLocaleString()} ${k === "input" ? "read" : k === "output" ? "written" : k}`,
+    );
+  return parts.length ? `, using ${parts.join(" and ")} tokens a search` : "";
+}
 
 function num(v: number | null | undefined, digits = 1): string {
   return v === null || v === undefined ? "—" : Number.isInteger(v) ? String(v) : v.toFixed(digits);
@@ -43,16 +59,14 @@ function ArmsTable({
         <thead>
           <tr>
             <th>Setup</th>
-            <th className="n">Score against production</th>
+            <th className="n">Score against production (points out of 100)</th>
             <th className="n">New strong passages per question</th>
             <th className="n">…of them shown</th>
-            <th className="n">New exceptional per question</th>
+            <th className="n">Cards that came from citations</th>
             <th className="n">Citations named per question</th>
-            <th className="n">Questions where it named nothing</th>
             <th className="n">Cited passages used per question</th>
-            <th className="n">Also found by the normal search</th>
             <th className="n">Time against production</th>
-            <th className="n">Cost added per search</th>
+            <th className="n">Cost against production</th>
             <th className="n">Searches that finished</th>
           </tr>
         </thead>
@@ -62,48 +76,65 @@ function ArmsTable({
               <td>
                 <strong>{a.arm_id}</strong>
                 <div className="small muted arm-meaning">{a.meaning}</div>
+                {a.ruled_out > 0 && (
+                  <div className="small verdict-bad">
+                    ruled out on the Overview: {plural(a.ruled_out, "problem")} in what it showed (see Quality)
+                  </div>
+                )}
                 {a.missing_records.length > 0 && (
                   <div className="small verdict-bad">
-                    {a.missing_records.length} search(es) recorded nothing about their citations
+                    {plural(a.missing_records.length, "search", "searches")} recorded nothing about their citations
                   </div>
                 )}
               </td>
               <td className="n">
                 <Fig f={a.q_delta} defs={defs} />
               </td>
-              <td className="n">
+              <td className="n wrap">
                 <Fig f={a.new_strong_per_question} defs={defs} />
                 <div className="small muted">
-                  never found {a.new_never_seen} · found but cut {a.new_seen_not_shown}
+                  production never found {a.new_never_seen}; found but cut {a.new_seen_not_shown}
+                </div>
+                <div className="small muted">
+                  graded 4: <Fig f={a.new_exceptional_per_question} defs={defs} />
                 </div>
               </td>
               <td className="n">
                 <Fig f={a.new_strong_shown_per_question} defs={defs} />
               </td>
               <td className="n">
-                <Fig f={a.new_exceptional_per_question} defs={defs} />
+                <Fig f={a.shown_from_citations} defs={defs} />
               </td>
-              <td className="n">
+              <td className="n wrap">
                 <Fig f={a.proposed_per_question} defs={defs} />
+                <div className="small muted">
+                  named none on <Fig f={a.zero_citation_share} defs={defs} /> of questions
+                </div>
               </td>
-              <td className="n">
-                <Fig f={a.zero_citation_share} defs={defs} />
-              </td>
-              <td className="n">
+              <td className="n wrap">
                 <Fig f={a.admitted_per_question} defs={defs} />
+                <div className="small muted">
+                  {a.mode === "alone" ? (
+                    "no normal search in this setup"
+                  ) : (
+                    <>
+                      the normal search found <Fig f={a.found_by_retrieval_share} defs={defs} /> of them too
+                    </>
+                  )}
+                </div>
               </td>
-              <td className="n">
-                {a.mode === "alone" ? (
-                  <span className="small muted">no normal search in this setup</span>
-                ) : (
-                  <Fig f={a.found_by_retrieval_share} defs={defs} />
-                )}
-              </td>
-              <td className="n">
+              <td className="n wrap">
                 <Fig f={a.time_vs_production_ms} defs={defs} />
+                <div className="small muted">
+                  the AI took <Fig f={a.proposer_ms} defs={defs} />
+                  {tokens(a.proposer_tokens_per_search)}
+                </div>
               </td>
-              <td className="n">
-                <Fig f={a.added_cost_per_search} defs={defs} />
+              <td className="n wrap">
+                <Fig f={a.cost_vs_production} defs={defs} />
+                <div className="small muted">
+                  the AI&apos;s request alone: <Fig f={a.added_cost_per_search} defs={defs} />
+                </div>
               </td>
               <td className="n">
                 <Fig f={a.worked} defs={defs} />
@@ -171,6 +202,7 @@ export default async function CitationsPage({ params, searchParams }: Props) {
     return <ErrorBox error={e} />;
   }
   const byId = Object.fromEntries(v.arms_data.map((a) => [a.arm_id, a]));
+  const refMeaning = v.arms.find((a) => a.arm_id === v.reference_arm)?.meaning ?? "";
   const order = (ids: string[]) =>
     ids.map((id) => byId[id]).sort((a, b) => (b.q_delta.value ?? -Infinity) - (a.q_delta.value ?? -Infinity));
   const caseHref = (c: string) => `/runs/${encodeURIComponent(runId)}/cases/${encodeURIComponent(c)}`;
@@ -192,8 +224,10 @@ export default async function CitationsPage({ params, searchParams }: Props) {
       ) : (
         <>
           <p className="small">
-            &quot;New&quot; and &quot;against production&quot; compare with setup <strong>{v.reference_arm}</strong> on
-            the same questions. Within each list, setups are ordered by score against production.
+            Citation setups have their own names (such as rrf or seats_sub), each explained under it. &quot;New&quot;
+            and &quot;against production&quot; compare with setup <strong>{v.reference_arm}</strong> ({refMeaning}) on
+            the same questions. Within each list, setups are ordered by score against production. Wide tables scroll
+            sideways.
           </p>
           {Object.entries(v.budget_groups)
             .filter(([, ids]) => ids.length)
@@ -208,7 +242,9 @@ export default async function CitationsPage({ params, searchParams }: Props) {
           <h2>What became of each citation</h2>
           <p className="small muted">
             Every citation the AI named, by what the lookup found. A citation that was not found is not assumed to be
-            made up: a real work we do not hold, or one numbered for another edition, is counted apart.
+            made up: a real work we do not hold, or one numbered for another edition, is counted apart. One citation can
+            bring several passages (a whole chapter, say), so the next table can count more passages than there were
+            citations found.
           </p>
           <CountTable
             arms={v.arms_data}
@@ -229,7 +265,8 @@ export default async function CitationsPage({ params, searchParams }: Props) {
           <h2>How far the cited passages got</h2>
           <p className="small muted">
             Each step from where the setup&apos;s cited passages join the search. Reached: passages that arrived at the
-            step; kept and cut: what it did with them. Strong: graded 3 or 4.
+            step; kept and cut: what it did with them. Strong: graded 3 or 4. &quot;Named passages added&quot; is where
+            cited passages the normal search had not brought join, so a later step can reach more than the one before.
           </p>
           {v.arms_data.map((a) => (
             <details key={a.arm_id} data-testid={`cite-survival-${a.arm_id}`}>
@@ -271,8 +308,9 @@ export default async function CitationsPage({ params, searchParams }: Props) {
 
           <h2>If it had fallen back to production</h2>
           <p className="small muted">
-            No fallback ran. For each limit, how many questions found fewer cited passages than that, and what the score
-            against production would have been had production answered those questions instead.
+            No fallback ran. For each limit: how many of the questions searched found fewer cited passages than that (in
+            brackets, of the questions that name their passage outright), and the score against production had
+            production answered those questions instead. The score uses only questions both answered.
           </p>
           <div className="scroll">
             <table data-testid="cite-fallback">
@@ -291,10 +329,10 @@ export default async function CitationsPage({ params, searchParams }: Props) {
                   <tr key={a.arm_id}>
                     <td>{a.arm_id}</td>
                     {a.fallback.map((f) => (
-                      <td className="n" key={f.threshold}>
+                      <td className="n wrap" key={f.threshold}>
                         <span className="small">
-                          {f.questions_below} of {f.questions} questions
-                          {f.exact > 0 ? ` (${f.exact_below} of ${f.exact} that name their passage)` : ""}
+                          {f.questions_below} of {f.questions}
+                          {f.exact > 0 ? ` (${f.exact_below} of ${f.exact})` : ""}
                         </span>
                         <div>
                           <Fig f={f.q_delta_with_fallback} defs={defs} />
@@ -307,10 +345,35 @@ export default async function CitationsPage({ params, searchParams }: Props) {
             </table>
           </div>
 
+          <h3>Questions that name their passage</h3>
+          <div className="scroll">
+            <table data-testid="cite-exact">
+              <thead>
+                <tr>
+                  <th>Setup</th>
+                  <th className="n">Searches</th>
+                  <th className="n">A strong cited passage came back</th>
+                  <th className="n">…and was shown</th>
+                </tr>
+              </thead>
+              <tbody>
+                {v.arms_data.map((a) => (
+                  <tr key={a.arm_id}>
+                    <td>{a.arm_id}</td>
+                    <td className="n">{a.exact_reference.searches}</td>
+                    <td className="n">{a.exact_reference.strong_cited}</td>
+                    <td className="n">{a.exact_reference.strong_shown}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
           <h2>By collection and by kind of question</h2>
           <p className="small muted">
             Where the cited passages came from, and how each kind of question fared. The kinds are the benchmark&apos;s
-            own categories; grouping them is still to be agreed.
+            own categories, one by one; with few questions each, read them as hints. A dash means no question of that
+            kind was answered by both this setup and production.
           </p>
           {v.arms_data.map((a) => (
             <details key={a.arm_id}>
@@ -366,9 +429,10 @@ export default async function CitationsPage({ params, searchParams }: Props) {
                 </table>
               </div>
               <p className="small muted">
-                Strong passages came from {a.works_strong} work(s); new strong ones from {a.works_new}.{" "}
-                {a.already_shown_by_production} cited passage(s) were ones production already showed, and {a.duplicates}{" "}
-                were named twice.
+                Strong cited passages came from {plural(a.works_strong, "work")}; new strong ones from{" "}
+                {plural(a.works_new, "work")}. Production already showed{" "}
+                {plural(a.already_shown_by_production, "cited passage")};{" "}
+                {plural(a.duplicates, "passage was", "passages were")} named by two citations.
               </p>
             </details>
           ))}

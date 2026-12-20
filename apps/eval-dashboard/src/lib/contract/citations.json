@@ -4,19 +4,19 @@
    "arm_id": "alone_none",
    "code": "000",
    "label": "citations: cite_alone_none_c25_A1_luna",
-   "meaning": "setup 1: luna names passages with a list"
+   "meaning": "setup 1: the luna AI model names passage"
   },
   {
    "arm_id": "alone_both",
    "code": "011",
    "label": "citations: cite_alone_both_c25_A2_luna",
-   "meaning": "setup 1: luna names passages with a list"
+   "meaning": "setup 1: the luna AI model names passage"
   },
   {
    "arm_id": "rrf",
    "code": "111",
    "label": "citations: cite_rrf_c8_A2_luna",
-   "meaning": "setup 2a: luna names passages with a lis"
+   "meaning": "setup 2a: the luna AI model names passag"
   }
  ],
  "arms_data": [
@@ -100,8 +100,29 @@
    },
    "cap": 25,
    "configuration": "1",
+   "cost_vs_production": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_cost_delta",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "estimated cost per search of this setup ",
+    "unit": "usd",
+    "value": -0.005638829999999999,
+    "version": "citations-v1"
+   },
    "downstream": "none",
    "duplicates": 1,
+   "exact_reference": {
+    "searches": 1,
+    "strong_cited": 1,
+    "strong_shown": 1
+   },
    "fallback": [
     {
      "exact": 1,
@@ -191,7 +212,7 @@
    },
    "level": "A1",
    "lost_strong": [],
-   "meaning": "setup 1: luna names passages with a list",
+   "meaning": "setup 1: the luna AI model names passage",
    "missing_records": [],
    "mode": "alone",
    "model": "luna",
@@ -285,9 +306,9 @@
     "value": 1056.5,
     "version": "citations-v1"
    },
-   "proposer_tokens": {
-    "input": 152250,
-    "output": 1830
+   "proposer_tokens_per_search": {
+    "input": 25375.0,
+    "output": 305.0
    },
    "q_delta": {
     "contributing": [
@@ -306,7 +327,24 @@
     "version": "citations-v1"
    },
    "questions_with_new": 0,
+   "ruled_out": 0,
    "searches": 6,
+   "shown_from_citations": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_none:0",
+     "contract-cites:synthetic-01:alone_none:0",
+     "contract-cites:synthetic-02:alone_none:0"
+    ],
+    "denominator": 10,
+    "exclusions": [],
+    "key": "cite_shown_share",
+    "n_contributing": 6,
+    "numerator": 10,
+    "scope": "the 10 card(s) this setup showed",
+    "unit": null,
+    "value": 1.0,
+    "version": "citations-v1"
+   },
    "statuses": {
     "admitted": 10,
     "duplicate": 1
@@ -315,7 +353,7 @@
     {
      "entered": 10,
      "kept": 10,
-     "stage": "quota_cap",
+     "stage": "seat_trim",
      "strong_entered": 7,
      "strong_kept": 7
     },
@@ -461,8 +499,29 @@
    },
    "cap": 25,
    "configuration": "1",
+   "cost_vs_production": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_cost_delta",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "estimated cost per search of this setup ",
+    "unit": "usd",
+    "value": 0.0007431033333333351,
+    "version": "citations-v1"
+   },
    "downstream": "both",
    "duplicates": 3,
+   "exact_reference": {
+    "searches": 1,
+    "strong_cited": 0,
+    "strong_shown": 0
+   },
    "fallback": [
     {
      "exact": 1,
@@ -552,7 +611,7 @@
    },
    "level": "A2",
    "lost_strong": [],
-   "meaning": "setup 1: luna names passages with a list",
+   "meaning": "setup 1: the luna AI model names passage",
    "missing_records": [],
    "mode": "alone",
    "model": "luna",
@@ -647,9 +706,9 @@
     "value": 887.5,
     "version": "citations-v1"
    },
-   "proposer_tokens": {
-    "input": 482104,
-    "output": 2301
+   "proposer_tokens_per_search": {
+    "input": 80350.66666666667,
+    "output": 383.5
    },
    "q_delta": {
     "contributing": [
@@ -668,7 +727,24 @@
     "version": "citations-v1"
    },
    "questions_with_new": 1,
+   "ruled_out": 1,
    "searches": 6,
+   "shown_from_citations": {
+    "contributing": [
+     "contract-cites:synthetic-00:alone_both:0",
+     "contract-cites:synthetic-01:alone_both:0",
+     "contract-cites:synthetic-02:alone_both:0"
+    ],
+    "denominator": 12,
+    "exclusions": [],
+    "key": "cite_shown_share",
+    "n_contributing": 6,
+    "numerator": 12,
+    "scope": "the 12 card(s) this setup showed",
+    "unit": null,
+    "value": 1.0,
+    "version": "citations-v1"
+   },
    "statuses": {
     "admitted": 12,
     "duplicate": 3,
@@ -832,8 +908,29 @@
    },
    "cap": 8,
    "configuration": "2a",
+   "cost_vs_production": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_cost_delta",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "estimated cost per search of this setup ",
+    "unit": "usd",
+    "value": 0.00895096,
+    "version": "citations-v1"
+   },
    "downstream": null,
    "duplicates": 1,
+   "exact_reference": {
+    "searches": 1,
+    "strong_cited": 1,
+    "strong_shown": 1
+   },
    "fallback": [
     {
      "exact": 1,
@@ -943,12 +1040,12 @@
      "grade": 3,
      "new_vs_production": true,
      "passage_id": "syn-03-11",
-     "reason": "collection_trim",
+     "reason": "cohere_unit_budget",
      "reference": "Synthetic theologians §3.11",
      "stage": "collection_trim"
     }
    ],
-   "meaning": "setup 2a: luna names passages with a lis",
+   "meaning": "setup 2a: the luna AI model names passag",
    "missing_records": [],
    "mode": "rrf",
    "model": "luna",
@@ -1041,9 +1138,9 @@
     "value": 741.0,
     "version": "citations-v1"
    },
-   "proposer_tokens": {
-    "input": 483784,
-    "output": 1943
+   "proposer_tokens_per_search": {
+    "input": 80630.66666666667,
+    "output": 323.8333333333333
    },
    "q_delta": {
     "contributing": [
@@ -1062,7 +1159,24 @@
     "version": "citations-v1"
    },
    "questions_with_new": 3,
+   "ruled_out": 1,
    "searches": 6,
+   "shown_from_citations": {
+    "contributing": [
+     "contract-cites:synthetic-00:rrf:0",
+     "contract-cites:synthetic-01:rrf:0",
+     "contract-cites:synthetic-02:rrf:0"
+    ],
+    "denominator": 31,
+    "exclusions": [],
+    "key": "cite_shown_share",
+    "n_contributing": 6,
+    "numerator": 9,
+    "scope": "the 31 card(s) this setup showed",
+    "unit": null,
+    "value": 0.2903225806451613,
+    "version": "citations-v1"
+   },
    "statuses": {
     "admitted": 13,
     "duplicate": 1,
@@ -1070,11 +1184,11 @@
    },
    "survival": [
     {
-     "entered": 8,
-     "kept": 8,
-     "stage": "fuse",
-     "strong_entered": 8,
-     "strong_kept": 8
+     "entered": 5,
+     "kept": 5,
+     "stage": "citation_inject",
+     "strong_entered": 3,
+     "strong_kept": 3
     },
     {
      "cut": 3,
@@ -1226,8 +1340,29 @@
    },
    "cap": 8,
    "configuration": "2b",
+   "cost_vs_production": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 6,
+    "exclusions": [],
+    "key": "cite_cost_delta",
+    "n_contributing": 6,
+    "numerator": null,
+    "scope": "estimated cost per search of this setup ",
+    "unit": "usd",
+    "value": 0.010590743333333333,
+    "version": "citations-v1"
+   },
    "downstream": null,
    "duplicates": 1,
+   "exact_reference": {
+    "searches": 1,
+    "strong_cited": 1,
+    "strong_shown": 1
+   },
    "fallback": [
     {
      "exact": 1,
@@ -1317,7 +1452,7 @@
    },
    "level": "A2",
    "lost_strong": [],
-   "meaning": "setup 2b: luna names passages with a lis",
+   "meaning": "setup 2b: the luna AI model names passag",
    "missing_records": [],
    "mode": "cohere_pool",
    "model": "luna",
@@ -1411,9 +1546,9 @@
     "value": 849.0,
     "version": "citations-v1"
    },
-   "proposer_tokens": {
-    "input": 483035,
-    "output": 2124
+   "proposer_tokens_per_search": {
+    "input": 80505.83333333333,
+    "output": 354.0
    },
    "q_delta": {
     "contributing": [
@@ -1432,13 +1567,37 @@
     "version": "citations-v1"
    },
    "questions_with_new": 0,
+   "ruled_out": 1,
    "searches": 6,
+   "shown_from_citations": {
+    "contributing": [
+     "contract-cites:synthetic-00:cohere_sub:0",
+     "contract-cites:synthetic-01:cohere_sub:0",
+     "contract-cites:synthetic-02:cohere_sub:0"
+    ],
+    "denominator": 31,
+    "exclusions": [],
+    "key": "cite_shown_share",
+    "n_contributing": 6,
+    "numerator": 11,
+    "scope": "the 31 card(s) this setup showed",
+    "unit": null,
+    "value": 0.3548387096774194,
+    "version": "citations-v1"
+   },
    "statuses": {
     "admitted": 12,
     "duplicate": 1,
     "ineligible": 1
    },
    "survival": [
+    {
+     "entered": 1,
+     "kept": 1,
+     "stage": "citation_inject",
+     "strong_entered": 0,
+     "strong_kept": 0
+    },
     {
      "entered": 12,
      "kept": 12,
@@ -1452,13 +1611,6 @@
      "kept": 11,
      "stage": "seat_trim",
      "strong_cut": 0,
-     "strong_entered": 11,
-     "strong_kept": 11
-    },
-    {
-     "entered": 11,
-     "kept": 11,
-     "stage": "listwise",
      "strong_entered": 11,
      "strong_kept": 11
     }
@@ -1565,7 +1717,7 @@
   "ambiguous": "could mean more than one passage",
   "corpus_gap": "a real work we do not hold",
   "edition_mismatch": "numbered for another edition or translat",
-  "ineligible": "found, but not allowed to be shown",
+  "ineligible": "found, but none of its passages may be s",
   "not_found": "not found (it may not exist)",
   "other": "other problem",
   "resolved": "found in the corpus",
@@ -1617,7 +1769,7 @@
   "admitted": "went into the search",
   "duplicate": "already brought by an earlier citation",
   "excluded_by_scope": "outside the chosen kinds of document or ",
-  "ineligible": "not allowed to be shown",
+  "ineligible": "may not be shown (retired, hidden, or ri",
   "no_row": "the lookup returned no passage details",
   "not_in_corpus": "no longer in the corpus",
   "not_searchable": "hidden from search",

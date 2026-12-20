@@ -43,6 +43,7 @@ VOLATILE = {"created_at": "2026-01-01T00:00:00+00:00", "exported_at": "2026-01-0
 ALLOW_EMPTY = {
     # every citation search in the sample writes its citation record; the list names those that did not
     "citations.arms_data[].missing_records",
+    # the citations sample's setups all answer some question production answered, so it compares
     "citations.no_comparison",
     # every sample run can compare its setups, so the reason they can't is always null (a string otherwise)
     "cost.no_comparison",

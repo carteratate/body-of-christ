@@ -60,7 +60,8 @@ class CitationArm:
         }[self.mode]
         help_ = {"A0": "from its own memory", "A1": "with a list of our works",
                  "A2": "with a list of our works and their contents"}[self.level]
-        return (f"setup {self.configuration}: {self.model} names passages {help_}; {where}; at most {self.cap} "
+        return (f"setup {self.configuration}: the {self.model} AI model names passages {help_}; {where}; at most "
+                f"{self.cap} "
                 f"cited passages ({self.budget})")
 
 
@@ -86,5 +87,7 @@ def parse(name: str | None) -> CitationArm | None:
     level = "A2"
     if rest and rest[0] in LEVELS:
         level, rest = rest[0], rest[1:]
-    model = "_".join(rest) or "luna"
+    if len(rest) > 1:
+        return None  # the registry refuses anything after the model (one token, no underscore)
+    model = rest[0] if rest else "luna"
     return CitationArm(mode=mode, downstream=downstream, placement=placement, cap=cap, level=level, model=model)

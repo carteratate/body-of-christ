@@ -203,6 +203,11 @@ DEFINITIONS.update({
     "cite_time_delta": {"name": "Time against production", "formula": "Median attempt time minus the baseline's "
                         "median attempt time.", "scope": "Latency-eligible attempts; difference of medians.",
                         "range": "ms"},
+    "cite_cost_delta": {"name": "Cost against production", "formula": "Mean estimated cost per attempt (every span) "
+                        "minus the baseline's.", "scope": "The run's fixed prices; unpriced calls count as $0.",
+                        "range": "usd"},
+    "cite_shown_share": {"name": "Cards from citations", "formula": "Displayed cards that are admitted cited "
+                         "passages ÷ displayed cards.", "scope": "Searches with a citation record.", "range": "0-1"},
     "cite_worked": {"name": "Searches that finished", "formula": "Completed attempts ÷ attempts.",
                     "scope": "Latest attempt per question and repetition.", "range": "0-1"},
 })

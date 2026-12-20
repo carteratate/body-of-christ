@@ -36,7 +36,7 @@
   "a010"
  ],
  "cohort_limited": false,
- "empty": "This run has no citation setups, so ther",
+ "empty": "This run has no citation setups (setups ",
  "exploratory": false,
  "indicators": {
   "billing": [
@@ -63,7 +63,7 @@
   "ambiguous": "could mean more than one passage",
   "corpus_gap": "a real work we do not hold",
   "edition_mismatch": "numbered for another edition or translat",
-  "ineligible": "found, but not allowed to be shown",
+  "ineligible": "found, but none of its passages may be s",
   "not_found": "not found (it may not exist)",
   "other": "other problem",
   "resolved": "found in the corpus",
@@ -113,7 +113,7 @@
   "admitted": "went into the search",
   "duplicate": "already brought by an earlier citation",
   "excluded_by_scope": "outside the chosen kinds of document or ",
-  "ineligible": "not allowed to be shown",
+  "ineligible": "may not be shown (retired, hidden, or ri",
   "no_row": "the lookup returned no passage details",
   "not_in_corpus": "no longer in the corpus",
   "not_searchable": "hidden from search",

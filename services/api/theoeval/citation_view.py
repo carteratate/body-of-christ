@@ -40,9 +40,10 @@ THRESHOLDS = (1, 3, 5, 8)
 CITATION_STAGES = ("citations", "citation_inject")
 MAX_LOST = 40
 CUT = ("dropped", "merged", "not_selected")
-# Where each mode's passages join the search (eval2b's step): survival is counted from there.
-# Configuration 1 starts at its own citations stage, which is the whole trace.
-JOIN = {"rrf": "fuse", "cohere_pool": "cohere", "listwise_seats": "listwise"}
+# Survival is counted from the attempt's ``citations`` stage on. eval2b opens that stage where
+# the citations join (2a after fusion and eligibility, 2b before Cohere, 2c before the final
+# pick; configuration 1 as the head of its trace), so every later stage is one the citations
+# went through, and ``citation_inject`` is where the passages the pool lacked came in.
 
 
 class CitationSummary(Record):
@@ -77,7 +78,7 @@ OUTCOMES = {
     "edition_mismatch": "numbered for another edition or translation",
     "corpus_gap": "a real work we do not hold",
     "not_found": "not found (it may not exist)",
-    "ineligible": "found, but not allowed to be shown",
+    "ineligible": "found, but none of its passages may be shown (retired, hidden, or rights not cleared)",
     "other": "other problem",
 }
 # What became of each resolved passage before any later step (eval2b's lifecycle status).
@@ -92,8 +93,17 @@ STATUSES = {
     "scope_unchecked": "left out: could not check it is inside the chosen kinds",
     "not_searchable": "hidden from search",
     "not_in_corpus": "no longer in the corpus",
-    "ineligible": "not allowed to be shown",
+    "ineligible": "may not be shown (retired, hidden, or rights not cleared)",
 }
+
+
+def summary_from_info(info: dict[str, Any], *, attempt_id: str, case_id: str, arm_id: str) -> CitationSummary:
+    """The record for one attempt, from the ``citations`` stage's ``info`` exactly as eval2b's
+    ``trace_admitted`` writes it. The runner calls this when it writes stage summaries out."""
+    return CitationSummary(attempt_id=attempt_id, case_id=case_id, arm_id=arm_id, mode=info["mode"],
+                           downstream=info.get("downstream"), placement=info.get("placement"), cap=info["cap"],
+                           lifecycle=list(info.get("lifecycle") or []), fallback=dict(info.get("fallback") or {}),
+                           proposal=dict(info.get("proposal") or {}))
 
 
 def status_key(s: str) -> str:
@@ -164,11 +174,12 @@ def build(views: Views) -> dict[str, Any]:
     categories = sorted({c.category or "uncategorised" for c in cases.values()})
     empty = None
     if not arms:
-        empty = ("This run has no citation setups, so there is nothing to show here. Citation setups are the "
-                 "ones whose name starts with \"cite\"; a run of them fills this view.")
+        empty = ("This run has no citation setups (setups where an AI names the passages it thinks answer the "
+                 "question), so there is nothing to show here. The citations sample run shows what this view "
+                 "looks like.")
     elif not summaries:
         empty = ("This run's citation setups recorded nothing about their citations, so their outcomes cannot be "
-                 "shown. The runner writes one citation record per search; this run predates that or lost them.")
+                 "shown. The search runner does not write these records yet; the citations sample run has them.")
     elif base is None or not prod_cases:
         empty = ("There is no production search on these questions to compare with, so nothing can be called new. "
                  "Add the production control to the run.")
@@ -202,6 +213,9 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
     admitted_total = 0
     ungraded = 0
     strong_docs: set[str] = set()
+    new_cases: set[str] = set()
+    shown_cited = shown_total = 0
+    exact_q: Counter[str] = Counter()
     new_docs: set[str] = set()
     by_id = {a.attempt_id: a for a in mine}
     for s in summ:
@@ -211,9 +225,7 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
         cat = (case.category if case else None) or "uncategorised"
         shown = set(views.shown(a)) if a is not None else set()
         events = views.by_attempt_events.get(s.attempt_id, [])
-        join = JOIN.get(s.mode)
-        entry = min((e.stage_seq for e in events if e.stage == join or e.stage == "citation_inject"), default=None) \
-            if join else None
+        entry = min((e.stage_seq for e in events if e.stage == "citations"), default=None)
         proposed.append(len(s.lifecycle))
         zero += not s.lifecycle
         admitted: list[str] = []
@@ -242,41 +254,53 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
             if g is None:
                 ungraded += 1
                 by_coll[coll]["ungraded"] += 1
-                continue
-            if g >= 3:
+            strong = g is not None and g >= 3
+            if pid in shown:
+                shown_cited += 1
+            if strong:
                 by_coll[coll]["strong"] += 1
                 if passage:
                     strong_docs.add(passage.document_id)
-            if g >= 3 and case_id in prod_cases and pid not in prod_shown[case_id]:
+            if strong and case_id in prod_cases and pid not in prod_shown[case_id]:
                 (new_never if pid not in prod_seen[case_id] else new_unshown).add((case_id, pid))
                 n_new += 1
                 n_g4 += g == 4
+                new_cases.add(case_id)
                 n_new_shown += pid in shown
                 by_coll[coll]["new_strong"] += 1
                 if passage:
                     new_docs.add(passage.document_id)
-            # How far it got: each later stage it reached, in order.
-            mine_ev = sorted((e for e in events if e.passage_id == pid and e.stage not in CITATION_STAGES
-                              and (entry is None or e.stage_seq >= entry)), key=lambda e: e.stage_seq)
+            # How far it got: each stage after the citations joined, in order, whatever its grade.
+            # The citation_inject step stays in: it is where a passage the pool lacked came in,
+            # so the counts after it add up.
+            mine_ev = sorted((e for e in events if e.passage_id == pid and e.stage != "citations"
+                              and (entry is None or e.stage_seq > entry)), key=lambda e: e.stage_seq)
             cut = None
             for e in mine_ev:
                 stage_seq[e.stage].append(e.stage_seq)
                 stage_rows[e.stage]["entered"] += 1
-                stage_rows[e.stage]["strong_entered"] += g >= 3
+                stage_rows[e.stage]["strong_entered"] += strong
                 if e.decision in ("kept", "added"):
                     stage_rows[e.stage]["kept"] += 1
-                    stage_rows[e.stage]["strong_kept"] += g >= 3
+                    stage_rows[e.stage]["strong_kept"] += strong
                 elif e.decision in CUT:
                     stage_rows[e.stage]["cut"] += 1
-                    stage_rows[e.stage]["strong_cut"] += g >= 3
+                    stage_rows[e.stage]["strong_cut"] += strong
                     cut = cut or e
-            if g >= 3 and pid not in shown and len(lost) < MAX_LOST:
+            if strong and pid not in shown and len(lost) < MAX_LOST:
                 lost.append({"case_id": case_id, "passage_id": pid, "attempt_id": s.attempt_id, "grade": g,
                              "reference": passage.reference if passage else None,
                              "document_title": passage.document_title if passage else None,
                              "stage": cut.stage if cut else None, "decision": cut.decision if cut else None,
                              "reason": cut.reason if cut else None,
                              "new_vs_production": case_id in prod_cases and pid not in prod_shown[case_id]})
+        shown_total += len(shown)
+        # Questions that name their passage: did a strong cited passage come back, and was it shown?
+        if s.fallback.get("exact_reference") or (case is not None and case.profile == "exact_lookup"):
+            exact_q["searches"] += 1
+            exact_q["strong_cited"] += any((grade(case_id, p) or 0) >= 3 for p in admitted)
+            exact_q["strong_shown"] += any((grade(case_id, p) or 0) >= 3 and p in shown for p in admitted)
+        by_cat[cat]["cases"].append(case_id)
         per_attempt_new.append(n_new)
         per_attempt_new_shown.append(n_new_shown)
         per_attempt_g4_new.append(n_g4)
@@ -303,8 +327,10 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
                 below[s.case_id][t].append(bool(v))
     fallback = []
     for t in THRESHOLDS:
-        fires = {c for c, d in below.items() if d.get(t) and sum(d[t]) * 2 >= len(d[t])}
-        with_fb = [qb[c] if c in fires else q[c] for c in paired]
+        # A question's repetitions can differ: production stands in for the share of them below.
+        share = {c: sum(d[t]) / len(d[t]) for c, d in below.items() if d.get(t)}
+        fires = {c for c, f in share.items() if f > 0}
+        with_fb = [share.get(c, 0) * qb[c] + (1 - share.get(c, 0)) * q[c] for c in paired]
         fallback.append({
             "threshold": t,
             "questions_below": len(fires), "questions": len(below),
@@ -312,7 +338,7 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
             "q_delta_with_fallback": _f(_avg([w - qb[c] for w, c in zip(with_fb, paired)]), "cite_fallback_q_delta",
                                         f"questions both this setup and production answered ({len(paired)}); on "
                                         f"the {len(fires & set(paired))} with fewer than {t} cited passages found, "
-                                        "production's score stands in",
+                                        "production's score stands in (for the share of repetitions below it)",
                                         denominator=len(paired), contributing=paired),
         })
 
@@ -330,6 +356,12 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
         for k, v in (s.proposal.get("usage") or {}).items():
             if isinstance(v, (int, float)):
                 tokens[k] += v
+    total: dict[str, float] = defaultdict(float)
+    for sp in views.spans:
+        if sp.attempt_id is not None and sp.standalone_cost_usd is not None:
+            total[sp.attempt_id] += float(sp.standalone_cost_usd)
+    cost_arm = [total[a.attempt_id] for a in mine if a.attempt_id in total]
+    cost_base = [total[a.attempt_id] for a in views.latest if a.arm_id == base and a.attempt_id in total]
     ms_arm = [m for a in mine if a.latency_eligible and (m := _ms(a)) is not None]
     ms_base = [m for a in views.latest if a.arm_id == base and a.latency_eligible
                and (m := _ms(a)) is not None]
@@ -359,7 +391,7 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
                                             numerator=sum(per_attempt_new_shown), denominator=n, contributing=ids),
         "new_exceptional_per_question": _f(_avg(per_attempt_g4_new), "cite_new_exceptional", attempt_scope,
                                            numerator=sum(per_attempt_g4_new), denominator=n, contributing=ids),
-        "questions_with_new": sum(1 for x in per_attempt_new if x),
+        "questions_with_new": len(new_cases),
         "new_never_seen": len(new_never), "new_seen_not_shown": len(new_unshown),
         "already_shown_by_production": already_shown, "admitted": admitted_total, "ungraded": ungraded,
         "duplicates": statuses.get("duplicate", 0),
@@ -371,7 +403,7 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
         "survival": [{"stage": st, **dict(c)} for st, c in
                      sorted(stage_rows.items(), key=lambda kv: median(stage_seq[kv[0]]))],
         "by_collection": {k: dict(v) for k, v in sorted(by_coll.items())},
-        "by_category": {k: {"questions": len(v["new_strong"]) or len(v["q_delta"]),
+        "by_category": {k: {"questions": len(set(v["cases"])) or len(v["q_delta"]),
                             "new_strong_per_question": _avg(v["new_strong"]),
                             "new_shown_per_question": _avg(v["new_shown"]),
                             "q_delta": _avg(v["q_delta"])} for k, v in sorted(by_cat.items())},
@@ -386,7 +418,17 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
         "time_vs_production_ms": _f(median(ms_arm) - median(ms_base) if ms_arm and ms_base else None,
                                     "cite_time_delta", "typical time of this setup's searches minus production's",
                                     unit="ms", denominator=len(ms_arm), contributing=[a.attempt_id for a in mine]),
-        "proposer_tokens": dict(tokens),
+        "proposer_tokens_per_search": {k: v / n for k, v in tokens.items()} if n else {},
+        "cost_vs_production": _f(mean(cost_arm) - mean(cost_base) if cost_arm and cost_base else None,
+                                 "cite_cost_delta", "estimated cost per search of this setup minus production's, every "
+                                 "call included (a skipped search step counts as saved)", unit="usd",
+                                 denominator=len(cost_arm), contributing=[a.attempt_id for a in mine]),
+        "shown_from_citations": _f(shown_cited / shown_total if shown_total else None, "cite_shown_share",
+                                   f"the {shown_total} card(s) this setup showed", numerator=shown_cited,
+                                   denominator=shown_total, contributing=ids),
+        "exact_reference": {"searches": exact_q["searches"], "strong_cited": exact_q["strong_cited"],
+                            "strong_shown": exact_q["strong_shown"]},
+        "ruled_out": len(views._blocks().get(arm_id, [])),
         "worked": _f(completed / len(mine) if mine else None, "cite_worked",
                      f"this setup's {len(mine)} search(es)", numerator=completed, denominator=len(mine),
                      contributing=[a.attempt_id for a in mine]),
