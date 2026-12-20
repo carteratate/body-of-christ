@@ -357,7 +357,7 @@ def _checks(number: int, home: Path) -> list[tuple[str, bool, str]]:
         cap = rd.manifest().cap_usd if rd else None
         out.append(("spend stayed under the cap", rd is not None and cap is not None and spent <= cap,
                     f"${spent} of ${cap} (stand-in prices: the providers' real rates on fake usage)"))
-        spans = list(rd.iter(ProviderSpan)) if rd else []
+        spans = [s for s in rd.iter(ProviderSpan) if not s.cache_hit] if rd else []  # copies are no calls
         out.append(("every paid call recorded", bool(spans) and all(s.billing == "paid" for s in spans),
                     f"{len(spans)} provider calls"))
     return out

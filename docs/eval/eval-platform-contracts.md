@@ -391,13 +391,20 @@ tracing on, against production's providers. eval2a's CLI calls both
   and its retrieval spend sits with the arm that bought the capture.
 - **Shared work counted once (gap O5).** Each paid span records `standalone_cost_usd`
   equal to `cost_usd`. A cached capture also stores the spans that bought it (key
-  `theoeval_bought_spans` in its `retrieval` entry). A replaying attempt writes them as
-  its own shared copies: `cache_hit` true, `parent_span_id` the paid span, `cost_usd` 0,
-  the same usage and `standalone_cost_usd`, and no time of their own. The Cost view counts
-  a call once in its stage and provider totals (`reused` counts the copies), while each
-  setup's estimate includes the retrieval it reused (`shared`), as if it ran alone. Money
-  spent counts only paid, non-copied calls. Latency views leave the copies out. A capture
-  cached before this change has no spans to copy.
+  `theoeval_bought_spans` in its `retrieval` entry, with the buying run in
+  `theoeval_bought_run`). A replaying attempt, even one that fails later, writes them as
+  its own shared copies: `cache_hit` true, `cost_usd` 0, the same usage and
+  `standalone_cost_usd`, and no time of their own. `parent_span_id` is the paid span's id
+  when this run bought it, else `<run>/<span id>`.
+
+  The Cost view counts a call once in its stage and provider totals: the paid span, or,
+  when that span is not among the view's (an earlier run, a cohort without the buyer),
+  the first copy of it. `reused` counts the other copies. Each setup's estimate includes
+  the retrieval it reused (`shared`, figure `cost_shared`), as if it ran alone. Money
+  spent counts only paid calls. Latency views leave the copies out, and so does the
+  overview's call count. A cached span that no longer validates is skipped with a
+  warning, never stopping the run. A capture cached before this change has no spans to
+  copy.
 - **Records.** A run records:
   - attempts with `spend_usd`;
   - paid `ProviderSpan`s with their dollars;

@@ -111,6 +111,14 @@
   "range": "USD",
   "scope": "Failures' cost counts; their results do "
  },
+ "cost_shared": {
+  "formula": "Σ standalone cost of the arm's shared co",
+  "label": "Reused retrieval",
+  "name": "Reused retrieval in the estimate",
+  "plain": "The part of this setup's estimated cost ",
+  "range": "USD",
+  "scope": "Retrieval bought once and replayed by th"
+ },
  "critical_path": {
   "formula": "Last span end − first span start, follow",
   "label": "Waiting chain",

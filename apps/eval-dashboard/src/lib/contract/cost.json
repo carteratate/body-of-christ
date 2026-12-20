@@ -56,15 +56,11 @@
     "version": "fixture-2026-12-20"
    },
    "shared": {
-    "contributing": [
-     "contract-syn:synthetic-00:a000:0:embed",
-     "contract-syn:synthetic-01:a000:0:embed",
-     "contract-syn:synthetic-02:a000:0:embed"
-    ],
+    "contributing": [],
     "denominator": null,
     "exclusions": [],
-    "key": "cost_estimate",
-    "n_contributing": 5,
+    "key": "cost_shared",
+    "n_contributing": 0,
     "numerator": null,
     "scope": "the part of the estimate that is retriev",
     "unit": "usd",
@@ -124,15 +120,11 @@
     "version": "fixture-2026-12-20"
    },
    "shared": {
-    "contributing": [
-     "contract-syn:synthetic-00:a100:0:hyde",
-     "contract-syn:synthetic-00:a100:0:embed",
-     "contract-syn:synthetic-01:a100:0:hyde"
-    ],
+    "contributing": [],
     "denominator": null,
     "exclusions": [],
-    "key": "cost_estimate",
-    "n_contributing": 10,
+    "key": "cost_shared",
+    "n_contributing": 0,
     "numerator": null,
     "scope": "the part of the estimate that is retriev",
     "unit": "usd",
@@ -192,15 +184,11 @@
     "version": "fixture-2026-12-20"
    },
    "shared": {
-    "contributing": [
-     "contract-syn:synthetic-00:a010:0:embed",
-     "contract-syn:synthetic-00:a010:0:cohere",
-     "contract-syn:synthetic-01:a010:0:embed"
-    ],
+    "contributing": [],
     "denominator": null,
     "exclusions": [],
-    "key": "cost_estimate",
-    "n_contributing": 10,
+    "key": "cost_shared",
+    "n_contributing": 0,
     "numerator": null,
     "scope": "the part of the estimate that is retriev",
     "unit": "usd",

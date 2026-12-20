@@ -751,16 +751,29 @@ class Views:
         return {"estimate": float(est), "spend": float(spend), "shared": float(shared),
                 "per_attempt": float(est) / len(ids) if ids else None,
                 "span_ids": [s.span_id for s in spans if s.standalone_cost_usd is not None],
+                "shared_ids": [s.span_id for s in spans if s.cache_hit],
                 "pricing": self.r.manifest.pricing_date or "no pricing date"}
+
+    def _counted_once(self) -> set[str]:
+        """The shared copies (`cache_hit`) that stand for their purchase in this view: the
+        first copy of each paid call that is not among the view's spans itself (bought in
+        an earlier run, or by a setup the view leaves out). Every other copy is reuse."""
+        present = {s.span_id for s in self.spans if not s.cache_hit}
+        out: dict[str, str] = {}
+        for s in self.spans:
+            if s.cache_hit and s.parent_span_id not in present:
+                out.setdefault(s.parent_span_id or s.span_id, s.span_id)
+        return set(out.values())
 
     def cost(self) -> dict[str, Any]:
         attempt_arm = {a.attempt_id: a.arm_id for a in self.latest}
         by: dict[str, dict[str, dict[str, Any]]] = {"stage": {}, "provider": {}}
+        stands_for = self._counted_once()
         for s in self.spans:
             for dim, k in (("stage", s.stage), ("provider", s.provider)):
                 row = by[dim].setdefault(k, {"calls": 0, "estimate": 0.0, "spend": 0.0, "usage": defaultdict(float),
                                              "billing": set(), "reused": 0})
-                if s.cache_hit:  # shared work is counted once, where it was bought
+                if s.cache_hit and s.span_id not in stands_for:  # counted once, where it was bought
                     row["reused"] += 1
                     continue
                 row["calls"] += 1
@@ -784,9 +797,9 @@ class Views:
                                          scope="what every search used, at the run's fixed prices, failed ones included",
                                          contributing=c["span_ids"]),
                          "per_attempt": c["per_attempt"],
-                         "shared": fig(c["shared"], "cost_estimate", unit="usd", version=c["pricing"],
-                                       scope="the part of the estimate that is retrieval another setup bought "
-                                             "and this one reused", contributing=c["span_ids"]),
+                         "shared": fig(c["shared"], "cost_shared", unit="usd", version=c["pricing"],
+                                       scope="the part of the estimate that is retrieval bought once and reused "
+                                             "here", contributing=c["shared_ids"]),
                          "per_success": fig(c["estimate"] / len(ok) if ok else None, "cost_per_success", unit="usd",
                                             numerator=c["estimate"], denominator=len(ok), version=c["pricing"],
                                             scope="the estimated cost of all searches divided by the ones that finished",
@@ -816,9 +829,10 @@ class Views:
                                   "dollars per step and practice runs record usage without a model, so only the "
                                   "run's fixed prices apply.",
                 "note": "Estimates multiply what each call used (tokens, searches) by the run's fixed prices. Money spent "
-                        "counts only calls that were actually paid for. Retrieval that setups share is bought once: "
-                        "the stage and provider totals count it once (\"reused\" says how often it was reused), "
-                        "and each setup's estimate includes it, as if that setup ran alone. The optional explanations are counted apart "
+                        "counts only calls that were actually paid for. Retrieval that searches share is bought once "
+                        "and reused: the step and provider totals count it once (\"Reused\" says how many more "
+                        "times it served), and each setup's estimate includes it, as if that setup ran alone. A "
+                        "call whose usage was not recorded is estimated at the most it could have cost. The optional explanations are counted apart "
                         "from the setups (no runner records them yet)."}
 
 
