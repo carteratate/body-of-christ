@@ -433,3 +433,70 @@ def test_an_opaque_omission_is_not_selected():
     assert (gone.passage_id, gone.decision, gone.reason) == ("B", "not_selected", None)
     (event,) = [e for e in stage_events(trace, "a") if e.passage_id == "B"]
     assert event.decision == "not_selected"
+
+
+# --- G10: a vector list's raw similarity ------------------------------------------------------
+
+
+async def test_a_traced_vector_list_carries_qdrant_similarity():
+    from theoeval.ports import similarity
+
+    _, trace = await _traced("healthy")
+    for st in trace.stages:
+        if st.stage in ("retrieve:query", "retrieve:hyde") and st.decisions:
+            assert [(d.score, d.score_source) for d in st.decisions] == [
+                (similarity(d.output_rank), "qdrant_similarity") for d in st.decisions], st.stage_id
+    # Keyword search's rank is ordinal only: reading ts_rank would change production's SQL.
+    assert all(d.score is None for st in trace.stage_named("retrieve:fts") for d in st.decisions)
+    events = [e for e in stage_events(trace, "a") if e.stage == "retrieve:query"]
+    assert events and all(e.raw_score is not None and e.score_source == "qdrant_similarity" for e in events)
+
+
+async def test_an_untraced_search_asks_qdrant_exactly_as_before():
+    """Production passes no `scores`: the call is master's, argument for argument."""
+    from unittest import mock
+
+    from theoeval.ports import FakePorts
+
+    seen: list[dict] = []
+    real = FakePorts.search_vector
+
+    async def spy(self, *args, **kwargs):
+        seen.append(kwargs)
+        return await real(self, *args, **kwargs)
+
+    with mock.patch.object(FakePorts, "search_vector", spy):
+        await run_scenario(_BY_NAME["healthy"])
+        untraced = list(seen)
+        seen.clear()
+        await run_scenario(_BY_NAME["healthy"], trace=StageTrace())
+    assert untraced and all("scores" not in kw for kw in untraced)
+    assert seen and all("scores" in kw for kw in seen)  # the spy is on the right seam
+
+
+async def test_the_real_vector_search_reports_similarity_without_changing_its_rows(monkeypatch):
+    from types import SimpleNamespace
+
+    from app.rag.collection_scope import CollectionScope
+    from app.rag.steps import retrieve_vector
+
+    payload = {"content": "c", "collection": "summa", "document_id": "d", "document_title": "t"}
+    points = [SimpleNamespace(id="p1", score=0.91, payload=payload),
+              SimpleNamespace(id="bad", score=0.80, payload={"content": "c"}),  # incomplete: skipped
+              SimpleNamespace(id="p2", score=0.52, payload=payload)]
+
+    async def query_points(**_):
+        return SimpleNamespace(points=points)
+
+    async def not_indexed():
+        return False
+
+    monkeypatch.setattr(retrieve_vector, "get_qdrant_client", lambda: SimpleNamespace(query_points=query_points))
+    monkeypatch.setattr(retrieve_vector, "searchable_indexed", not_indexed)
+    monkeypatch.setattr(retrieve_vector, "read_collection", lambda: "chunks_test")
+    scope = CollectionScope("summa")
+    plain = await retrieve_vector._search_vector(scope, [0.0], 5, "query")
+    scores: dict[str, float] = {}
+    traced = await retrieve_vector._search_vector(scope, [0.0], 5, "query", scores=scores)
+    assert traced == plain and [r["id"] for r in plain] == ["p1", "p2"]
+    assert scores == {"p1": 0.91, "p2": 0.52}  # a skipped point leaves no score

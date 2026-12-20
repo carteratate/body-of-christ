@@ -11,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from theoeval.readapi import RunReader, make_app
-from theoeval.records import ProviderSpan
+from theoeval.records import ProviderSpan, StageEvent
 from theoeval.sample import run_sample
 from theoeval.synthetic import PRICES, run_synthetic
 from theoeval.views import Views, critical_path
@@ -87,7 +87,7 @@ def test_a111s_critical_path_on_the_prayer_fixture_reconciles_by_hand(client):
     assert w["critical_path"]["numerator"] == "hyde + embed + retrieve:hyde + cohere + listwise"
     assert w["sum_of_durations_ms"] == 4660 and w["attempt_ms"] == 4150
     assert w["first_backend_result_ms"] == 310
-    assert lat["missing"] == ["browser render", "first grade 3+ displayed"]
+    assert lat["missing"] == ["browser render"]
 
 
 def test_parallel_spans_are_never_summed():
@@ -341,3 +341,83 @@ def test_quality_marks_a_partly_judged_verdict_provisional(home, synthetic):
     assert other["vs_baseline"]["verdict"].startswith("provisional (")
     assert any(x.startswith("incomplete pool") for x in other["Q"]["exclusions"])
     assert not any(a["frontier"] for a in v.overview()["arms_data"])
+
+
+def test_the_trace_view_weighs_each_question_once_on_the_real_runners_trace(home):
+    from theoeval.fastlane import run_fastlane
+    from theoeval.readapi import RunReader
+
+    rd = run_fastlane(home=home, run_id="views-fastlane")
+    v = Views(RunReader(rd.path))
+    t = v.trace("control")
+    seat = next(s for s in t["stages"] if s["stage"] == "seat_trim")
+    assert seat["instances"] > seat["attempts"] == t["attempts"]  # one instance per collection
+    assert len(seat["per_collection"]) > 1
+    assert seat["figures"]["n_in"]["denominator"] <= seat["attempts"]
+    assert all(not s["per_collection"] for s in t["stages"] if s["stage"] in ("dedup", "listwise", "display"))
+
+
+# --- Gap audit (G18, G19): latency milestones; explanations and repricing in Cost ----------
+
+
+def test_cost_keeps_explanations_apart_and_names_repricing_missing(client):
+    c = client.get("/api/runs/views-synthetic/views/cost").json()
+    assert "explanations" in c and c["missing"] == ["current repricing"]
+    by_stage = c["by_stage"]
+    explain = by_stage.get("explain", {}).get("estimate", 0.0)
+    judge = by_stage.get("judge", {}).get("estimate", 0.0)
+    arms_total = sum(a["estimate"]["value"] for a in c["arms_data"])
+    attempts_total = sum(r["estimate"] for r in c["per_attempt"])
+    assert arms_total == pytest.approx(attempts_total - explain - judge, abs=1e-9)
+    assert c["explanations"]["estimate"]["value"] == pytest.approx(explain)
+
+
+def test_latency_reports_first_result_and_first_strong_card(client):
+    lat = client.get("/api/runs/views-synthetic/views/latency").json()
+    assert lat["missing"] == ["browser render"]
+    for arm in lat["per_arm"].values():
+        first, strong = arm["first_backend_result"]["value"], arm["first_strong_displayed"]["value"]
+        if strong is not None:
+            assert arm["min"] - 1e-6 <= strong <= arm["max"] + 1e-6
+        if first is not None and strong is not None:
+            assert first <= strong + 1e-6
+
+
+
+# --- Gap audit (G9): redundancy, stage cost and delay, the matched bypass ----------------
+
+
+def test_trace_reports_stage_costs_and_the_matched_bypass(client):
+    t = client.get("/api/runs/views-synthetic/views/trace", params={"arm": "a111"}).json()
+    costs = t["stage_costs"]
+    assert costs and all(v["critical_path_ms"]["value"] >= 0 for v in costs.values())
+    assert any(v["cost_per_attempt"]["value"] is not None for v in costs.values())
+    bypass = t["bypass"]
+    assert {b["bypass_arm"] for b in bypass.values()} == {"a011", "a101", "a110"}
+    for b in bypass.values():
+        assert b["q_delta"]["denominator"] > 0
+        assert b["cost_delta_per_attempt"]["value"] is not None
+        # Q counts paired questions; cost counts both arms' attempts on those questions.
+        assert b["cost_delta_per_attempt"]["denominator"] == 2 * b["q_delta"]["denominator"]
+
+
+def test_a_fixture_without_prices_reports_cost_unknown_not_zero(client):
+    t = client.get("/api/runs/views-prayer/views/trace", params={"arm": "a111"}).json()
+    assert all(v["cost_per_attempt"]["value"] is None for v in t["stage_costs"].values())
+    assert t["bypass"]["listwise"]["bypass_arm"] == "a110"
+    assert t["bypass"]["hyde"] == {"bypass_arm": None, "reason": "no arm differs from this one only in this stage"}
+
+
+def test_redundancy_counts_repeated_text_and_the_set_judges_repetition_labels():
+    from theoeval.transitions import transitions
+
+    events = [
+        StageEvent(attempt_id="x", stage="display", stage_id="d", stage_seq=1,
+                   passage_id=p, decision="kept", input_rank=i, output_rank=i, eligible=True)
+        for i, p in enumerate(["p1", "p2", "p3", "p4"], 1)
+    ]
+    grades = {"p1": 4, "p2": 4, "p3": 3, "p4": 2}
+    same_text = {"p1": "h1", "p2": "h1", "p3": "h3", "p4": "h4"}
+    out = transitions("x", events, grades, {"p4": "repetition"}, same_text)
+    assert out[-1].redundant_out == 2
+    assert transitions("x", events, grades)[-1].redundant_out is None

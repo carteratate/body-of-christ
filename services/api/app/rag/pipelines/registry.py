@@ -14,6 +14,7 @@ unenriched collections works without a separate pipeline.
 """
 from __future__ import annotations
 
+import dataclasses
 import math
 from dataclasses import dataclass
 
@@ -67,8 +68,14 @@ class RetrievalConfig:
     # off; they change nothing against a collection without quantization.
     qdrant_oversampling: float | None = None
     qdrant_rescore: bool | None = None
+    # The direct-vector path: the question's own embedding searched in Qdrant. Like
+    # `fts`, an ablation control for the path-subset arms (#695 experiment 3), not a
+    # production option. Off, the question is not embedded at all.
+    query: bool = True
 
     def __post_init__(self) -> None:
+        if not (self.query or self.hyde or self.fts):
+            raise ValueError("a retrieval needs at least one path (query, hyde or fts)")
         # `settings.rrf_k` is validated by pydantic and no request field reaches
         # rrf_k, so a hand-edited literal here is the only way a bad value gets in
         # — and it fails silently: `_rrf_merge` takes a per-family `max` against
@@ -239,6 +246,37 @@ FASTLANE_ARMS: dict[str, PipelineConfig] = {
     bits: _fastlane(bits)
     for bits in (f"{n:03b}" for n in range(8))
 }
+
+
+def _path_arm(bits: str) -> PipelineConfig:
+    """Production's control with only the paths ``bits`` names (direct vector, HyDE,
+    keyword), every other setting kept. k stays pinned at the control's three-path depth,
+    so removing a path does not also deepen the others (`retrieval_k_override`)."""
+    from app.config import settings
+    from app.rag.steps.budget import retrieval_k
+
+    query, hyde, fts = (b == "1" for b in bits)
+    retrieval = dataclasses.replace(
+        FASTLANE_CONTROL.retrieval, query=query, hyde=hyde, fts=fts,
+        retrieval_k_override=retrieval_k(settings.cohere_max_pool, 3),
+    )
+    return dataclasses.replace(FASTLANE_CONTROL, name=f"paths_{bits}", retrieval=retrieval)
+
+
+# The seven non-empty subsets of (direct vector, HyDE, keyword), named by those bits,
+# e.g. "101" is direct vector and keyword without HyDE. "111" is the control with k
+# pinned at the depth the control already uses. Kept out of PIPELINES like the Fastlane
+# arms; resolve one with `path_arm`.
+PATH_ARMS: dict[str, PipelineConfig] = {
+    bits: _path_arm(bits) for bits in (f"{n:03b}" for n in range(1, 8))
+}
+
+
+def path_arm(bits: str) -> PipelineConfig:
+    try:
+        return PATH_ARMS[bits]
+    except KeyError:
+        raise ValueError(f"unknown path arm {bits!r}; expected one of {sorted(PATH_ARMS)}") from None
 
 
 def fastlane_arm(bits: str) -> PipelineConfig:

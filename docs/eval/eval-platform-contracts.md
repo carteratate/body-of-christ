@@ -236,9 +236,15 @@ no trace, and a run with one decides exactly what a run without one decides:
 | `display` | run | the results in order |
 
 The listwise model scores every card it is given, so no stage emits `not_selected`
-today; a low score is dropped at `dedup` under the include floor. Retrieval and fusion
-events carry no `raw_score` for now (the rows hold no similarity), and a recorder hook
-that raises is noted in `StageTrace.errors` without touching the run.
+today; a low score is dropped at `dedup` under the include floor. Raw scores (G10):
+- A vector list's events carry Qdrant's similarity (`score_source` `qdrant_similarity`).
+  `_search_vector` collects it only while a trace is active; production's call and rows
+  are master's.
+- Fusion and every stage after it carry RRF's or the reranker's score.
+- Keyword-search events carry ranks only. Reading `ts_rank` would change the SQL
+  production sends.
+
+A recorder hook that raises is noted in `StageTrace.errors` without touching the run.
 
 `theoeval/ports.py` fakes the runner's ports at their lowest seams and logs every call,
 which is how a test shows that a disabled stage made none. `tests/runner_scenarios.py`
@@ -282,7 +288,7 @@ Modules in `services/api/theoeval/`; each figure carries its version.
   efficiency: gain kept ÷ the best gain reachable from the same input under the same
   per-collection limits (gain 2^g − 1); also the keep-incoming-top-k bypass, the
   unconstrained best and the cap cost. Each lost strong passage is paired with what was
-  kept in its place. Figures are macro-averaged over questions where defined.
+  kept in its place. Each figure is averaged over a question's own instances of the stage (one per collection for a per-collection stage), then macro-averaged over questions where defined; per-collection stages also get per-collection figures. `dedup` and `source_cap` are labelled approximate: their best reachable gain ignores near-duplicate pairs and the per-source allowance (`transitions-v2`).
 - **`bootstrap.py`**: a seeded paired bootstrap that resamples whole question families.
   Verdict "candidate better" / "baseline better" only when the interval clears the tie
   margin (0.5 points); otherwise "inconclusive" or "tie".
@@ -303,6 +309,18 @@ and `losses` to `python -m theoeval`, beside step 1's `sample`, `export`, `serve
 expected figure, a worst-case bound for one pass, and that bound times the most attempts
 per item, with each shared retrieval capture charged once per item. A model with no pinned price makes the forecast unbounded. `tests/test_theoeval_offline.py`
 proves the commands make no live call. The runbook is `docs/eval/runbook.md`.
+
+`theoeval score --run RUN [--pool NAME --pool-version K --rubric R]` rescores a run's open
+questions against a written pool version (`scoring_run.FrozenPool`: the version's entries,
+keyed by subject so exact equivalents are one, live and eligible as this run recorded them,
+graded by `judge.pools.PoolGrades`). Grades come from the judgments of every run under the
+home whose passage jobs judged that pool, completed tries only; the pool, version and rubric
+default to the only ones those jobs used. Every Score then names `<name>/v<k>+<digest>`, the
+digest covering the judgments counted, so `compare` pairs only runs graded from the same
+version and judgments. An attempt that displayed a passage the version does not hold is
+excluded until a new version takes it in. Without a frozen pool, scores keep the run-local
+`unfrozen:<hash>` pool. The dashboard's views still score against the run-local pool; once a
+run is rescored, `compare` and its derived scores are the frozen figures.
 
 ## Judging in the dashboard
 
@@ -363,10 +381,78 @@ tracing on, against production's providers. eval2a's CLI calls both
   - traced `StageEvent`s, including a replayed capture's retrieval stages;
   - `Passage` facts from the candidates, with access read from `documents.reader_access`
     (a document it cannot read counts as excerpt-only).
+  - every recorded passage's text in the run's own `texts.jsonl` (`{"content_sha256",
+    "content"}` per line, ASCII-escaped, each hash once), written before the records that
+    name it. That is what calibration's sources and the read API read. Like the records,
+    a half-written last line is cut on the next open and skipped by readers. It stays in
+    the run folder, local.
 
   Whatever ends an attempt (a crash included), its spans and a settled record are
   written, so no dollar goes unrecorded and the run stays resumable. Judging is a
   separate step.
+
+## Text and attached context in the dashboard
+
+The read API resolves passage text locally by exact hash: the run's own `texts.jsonl`
+first (`{"content_sha256", "content"}` per line, the shape calibration writes), then the
+committed fixtures'. A line whose text does not match its hash is never used. Text is shown
+only for a `live` passage; an excerpt-only passage shows its whole stored passage and says
+so. Anything withheld carries `text_withheld`, the reason. Lifecycle and access are the
+passage's as the run recorded them: offline, a passage retired after the run still shows.
+Each displayed card lists its `attached` context (stage `attach_context`, decision
+`attached`) under the same text rules. `relation` names what the card is, as the runner's
+`stitch.attachment_relation` sets it: `answered_by` (the card is an objection; the parts
+are the article's answer, shown below it) or `answers` (the card is a reply; the part is
+the objection it answers, shown above it). Scoring already leaves attached context out of
+the pool.
+
+## Scoring's acceptance checks (G4, G27)
+
+- **Preferences.** `tests/test_theoeval_scoring.py` asserts the plan's intended winner for
+  A, B, B reordered, C and D. position-v1 gives every one. original-v1 misses only B, by
+  0.23 points, as the plan says it would.
+- **Winner sensitivity.** `theoeval/sensitivity.py` reports it: every one-step
+  perturbation of either side (an adjacent swap, an appended junk card, the last card
+  dropped, or one grade moved by one), the share that flips the winner, and the share
+  among layout changes alone. Layout changes keep the pair's pool; a grade change
+  rebuilds it. Set grades stay fixed. The report for the plan's cases is pinned as a
+  regression detector:
+  - B under original-v1 and C under both profiles are fragile: half of all layout
+    changes flip them.
+  - position-v1 makes B robust to layout. A, B reordered and D never flip on layout.
+  - **C is a finding.** The plan calls it a "decisive right", but with its mock set
+    grades it wins by 2.9 points, and an added or dropped card flips it. The plan's next
+    step for that is to test discounting redundant yield before altering weights.
+  - On 300 seeded unseen pairs, layout flips fall as the margin widens. Below one point
+    more than 20% flip; at six points or more fewer than 2% do.
+- **Not tested here.** "Requested author scope" and whether two witnesses are really
+  independent are the set judge's calls. Scoring's part is tested: two distinct passages
+  both earn yield, and a repeated one earns once.
+- **Fastlane rules.** `tests/test_theoeval_fastlane_rules.py` runs all eight Fastlane arms
+  and the control, in a standard and a focused search. In every arm:
+  - a passage Postgres hides or lacks is never shown or attached, and the trace says why;
+  - voice and role survive reranking;
+  - a displayed objection carries its answer;
+  - the per-source cap (per work, and per chapter in a focused search), the quota and the
+    cosine-duplicate check hold. Each binds in the fixture, so the tests fail when the
+    rule does.
+
+## Path-subset arms (#695 experiment 3)
+
+`registry.PATH_ARMS` holds the seven non-empty subsets of production's three retrieval
+paths, named by bits for direct vector, HyDE and keyword: `paths_100` is direct vector
+alone, and `paths_111` is all three. Plans name them as `paths_<bits>`. Each arm is the
+pinned control (`FASTLANE_CONTROL`) except for its paths:
+- **Same depth.** Its per-path depth is pinned at the control's three-path value, so
+  removing a path never also deepens the others. `paths_111` therefore searches and
+  ranks exactly as the control does, which a test checks. Its pinned depth is part of
+  its retrieval shape, though, so a plan holding both captures each once. The depth is
+  fixed when the registry loads, from that moment's settings.
+- **The switch.** The direct-vector path is the new `RetrievalConfig.query` (default on).
+  With it off the question is not embedded, and `retrieve_vector.run` gets
+  `query_path=False`. Production never sets it, and its calls are master's.
+- **Not yet.** Budget sweeps (experiment 5) and native budgets for the arms without
+  Cohere (C8) wait for Carter's choice of budgets.
 
 ## Overview filters and the dashboard's type contract
 

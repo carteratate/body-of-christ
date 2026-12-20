@@ -1,5 +1,6 @@
 "use client";
 
+import { CardText } from "./CardText";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Grade } from "./Grade";
 import type { CaseArm, PassageTrace } from "@/lib/types";
@@ -151,12 +152,7 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
               </tbody>
             </table>
           )}
-          {trace?.passage.text && (
-            <details className="text" open>
-              <summary>Passage text</summary>
-              <p>{trace.passage.text}</p>
-            </details>
-          )}
+          {trace && <CardText c={trace.passage} label="Passage text" open />}
         </aside>
       )}
     </div>

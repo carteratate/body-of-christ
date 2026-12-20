@@ -132,5 +132,10 @@ button.fig:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px
 .strip span { position: absolute; width: 3px; top: 0.15rem; bottom: 0.15rem; background: var(--accent); opacity: 0.7; }
 .scroll td code, .scroll .nowrap { overflow-wrap: normal; white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+ul.attached { list-style: none; margin: 0.35rem 0 0.2rem 0.6rem; padding: 0 0 0 0.6rem; border-left: 3px solid var(--line); }
+ul.attached li { margin: 0.25rem 0; }
+ul.attached.above { margin: 0 0 0.35rem 0.6rem; }
+.relation { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; border: 1px solid var(--line); border-radius: 3px; padding: 0 0.3rem; color: var(--muted); }
+
 fieldset.cohort { border: none; padding: 0; margin: 0.35rem 0 0; }
 fieldset.cohort legend { padding: 0; margin-bottom: 0.2rem; }

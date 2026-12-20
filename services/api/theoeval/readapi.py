@@ -3,7 +3,9 @@
     cd services/api && .venv/bin/python -m theoeval serve     # http://127.0.0.1:8765
 
 It reads only ``$THEOEVAL_HOME/runs/<run_id>/tables/*.parquet`` (``theoeval.export``) with
-DuckDB, plus passage text from the committed fixtures' ``texts.jsonl``. Every route is a
+DuckDB, plus passage text: the run's own ``texts.jsonl`` first, then the committed fixtures'
+(each line checked against its hash). Text is shown only for a ``live`` passage; an
+excerpt-only passage shows its whole stored passage, never more. Every route is a
 GET; nothing is written, nothing calls a model or the network, and a run id must match the
 run-id pattern and name a directory under the runs root, so no request reaches another
 file. It binds to 127.0.0.1 unless told otherwise.
@@ -31,6 +33,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
+from theoeval.hashing import sha256
 from theoeval.artifacts import default_home
 from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
@@ -127,6 +130,27 @@ DEFINITIONS.update({
 for _k in ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in", "strong_out"):
     DEFINITIONS[f"transition.{_k}"] = {"name": _k.replace("_", " "), "formula": "Count per question.",
                                        "scope": "Macro-averaged over questions where defined.", "range": "count"}
+DEFINITIONS.update({
+    "transition.redundant_out": {
+        "name": "Repeats kept", "formula": "Kept passages whose text repeats another kept passage; at display also "
+        "the cards the set judge labelled repetition.", "scope": "Summed across collections, then averaged over "
+        "questions. Not reported for retrieval.", "range": "count"},
+    "stage_cost": {"name": "Stage cost", "formula": "Estimated standalone cost of the stage's provider calls ÷ "
+                   "attempts with provider calls.", "scope": "Provider-call stages (HyDE's embedding is under "
+                   "embed). Unknown when no call is priced.", "range": "usd"},
+    "stage_critical_delay": {"name": "Time on the critical path", "formula": "Duration of the stage's calls that "
+                             "lie on the attempt's critical path ÷ attempts with provider calls.",
+                             "scope": "Parallel calls off the critical path add nothing.", "range": "ms"},
+    "bypass_q_delta": {"name": "Score gained by the stage", "formula": "Mean over paired questions of this arm's "
+                       "Q minus the matched bypass arm's Q.", "scope": "The bypass differs only in this stage.",
+                       "range": "-100 to 100"},
+    "bypass_cost_delta": {"name": "Cost of the stage", "formula": "Estimated cost per attempt minus the bypass "
+                          "arm's, on the same questions.", "scope": "Unknown when either arm has no priced "
+                          "calls.", "range": "usd"},
+    "bypass_path_delta": {"name": "Delay of the stage", "formula": "Median critical path minus the bypass arm's, "
+                          "on the same questions.", "scope": "Difference of medians, not a paired median.",
+                          "range": "ms"},
+})
 for _k in (1, 3, 5, 10):
     DEFINITIONS[f"hit@{_k}"] = {"name": f"Hit@{_k}", "formula": f"Share of attempts with a card graded 3+ in the first {_k}.",
                                 "scope": "Paired open questions.", "range": "0-1"}
@@ -136,14 +160,51 @@ class NotFound(LookupError):
     pass
 
 
-def _texts() -> dict[str, str]:
+TEXTS_FILE = "texts.jsonl"
+
+
+def _read_texts(path: Path, out: dict[str, str], bad: set[str]) -> None:
+    """Add ``path``'s texts to ``out``. A line whose text does not match its hash is never
+    used: its hash goes in ``bad``. A line that cannot be read is skipped."""
+    try:
+        raw = path.read_bytes().splitlines()
+    except OSError:
+        return
+    for b in raw:
+        if not b:
+            continue
+        try:
+            row = json.loads(b.decode("utf-8"))
+            h, text = row["content_sha256"], row["content"]
+        except (ValueError, KeyError, TypeError):  # bad UTF-8 or JSON is a ValueError: skip the line
+            continue
+        if not isinstance(h, str) or not isinstance(text, str):
+            continue
+        if sha256(text) != h:
+            bad.add(h)
+            continue
+        out.setdefault(h, text)
+
+
+def _fixture_texts() -> tuple[dict[str, str], set[str]]:
     out: dict[str, str] = {}
-    for path in FIXTURES.glob("*/texts.jsonl"):
-        for line in path.read_text("utf-8").splitlines():
-            if line:
-                row = json.loads(line)
-                out[row["content_sha256"]] = row["content"]
-    return out
+    bad: set[str] = set()
+    for path in sorted(FIXTURES.glob(f"*/{TEXTS_FILE}")):
+        _read_texts(path, out, bad)
+    return out, bad
+
+
+def text_for(p: dict[str, Any], texts: dict[str, str], bad: set[str]) -> tuple[str | None, str | None]:
+    """(text, why it is withheld). Text is resolved locally by exact hash, shown only for a live
+    passage, and for an excerpt-only passage is the whole stored passage (never more)."""
+    if p.get("lifecycle") != "live":
+        return None, f"{p.get('lifecycle')} passage: its text is never shown"
+    h = p.get("content_sha256")
+    if h in texts:
+        return texts[h], None
+    if h in bad:
+        return None, "the stored text does not match its hash"
+    return None, "no stored text for this passage in the run or the fixtures"
 
 
 def profile_from(params: dict[str, Any]) -> Profile:
@@ -366,8 +427,19 @@ class RunReader:
     # -- question inspector ----------------------------------------------------------
 
     @cached_property
+    def _text_store(self) -> tuple[dict[str, str], set[str]]:
+        """The run's own texts.jsonl first, then the committed fixtures'."""
+        out: dict[str, str] = {}
+        bad: set[str] = set()
+        _read_texts(self.path / TEXTS_FILE, out, bad)
+        fx, fx_bad = _fixture_texts()
+        for h, t in fx.items():
+            out.setdefault(h, t)
+        return out, (bad | fx_bad) - set(out)
+
+    @property
     def texts(self) -> dict[str, str]:
-        return _texts()
+        return self._text_store[0]
 
     def passages(self, ids: list[str] | None = None) -> dict[str, dict[str, Any]]:
         rows = self.rows("SELECT * FROM passages" + (" WHERE passage_id IN (SELECT unnest(?))" if ids is not None else ""),
@@ -381,14 +453,46 @@ class RunReader:
         out["grade"] = g[0] if g else None
         out["judgment_ids"] = g[1] if g else []
         if with_text:
-            out["text"] = self.texts.get(p["content_sha256"]) if p["access"] == "full" else None
+            texts, bad = self._text_store
+            out["text"], out["text_withheld"] = text_for(p, texts, bad)
+            out["excerpt_only"] = p["access"] == "excerpt"
+        return out
+
+    @cached_property
+    def _attached_index(self) -> dict[tuple[str, str], list[StageEvent]]:
+        """(attempt, card) -> its ``attached`` events, built once per reader."""
+        out: dict[tuple[str, str], list[StageEvent]] = defaultdict(list)
+        for e in self.events:
+            if e.decision == "attached" and e.attached_to:
+                out[(e.attempt_id, e.attached_to)].append(e)
+        return out
+
+    def attached(self, attempt_id: str, case_id: str, card_id: str,
+                 passages: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+        """Context shown with a card, under the same text rules as the card. ``relation`` says
+        what the CARD is (``stitch.attachment_relation``): ``answered_by`` (the card is an
+        objection; these parts are the article's answer, shown below it) or ``answers`` (the
+        card is a reply; this is the objection it answers, shown above it). Parts keep the order
+        the trace lists them in."""
+        out, seen = [], set()
+        for e in self._attached_index.get((attempt_id, card_id), []):
+            if e.passage_id in seen:
+                continue
+            seen.add(e.passage_id)
+            p = passages.get(e.passage_id)
+            if p is None:
+                out.append({"passage_id": e.passage_id, "relation": e.relation, "missing": True})
+                continue
+            out.append({"relation": e.relation, "stage": e.stage, **self._card(p, case_id)})
         return out
 
     def case(self, case_id: str, profile: Profile | None = None) -> dict[str, Any]:
         attempts = [a for a in self.attempts if a.case_id == case_id]
         if not attempts:
             raise NotFound(f"no case {case_id} in run {self.manifest.run_id}")
-        ids = list({e.passage_id for e in self.events if e.attempt_id in {a.attempt_id for a in attempts}})
+        mine = {a.attempt_id for a in attempts}
+        ids = list({e.passage_id for e in self.events if e.attempt_id in mine}
+                   | {e.attached_to for e in self.events if e.attempt_id in mine and e.attached_to})
         passages = self.passages(ids)
         sets = set_grades(self.judgments)
         excluded: dict[str, list[str]] = defaultdict(list)
@@ -406,7 +510,9 @@ class RunReader:
                 "arm_id": a.arm_id, "label": arms_by_id[a.arm_id].label, "code": arms_by_id[a.arm_id].code,
                 "attempt_id": a.attempt_id, "repetition": a.repetition, "completion": a.completion, "source": a.source,
                 "excluded": "; ".join(excluded[a.attempt_id]) or None,
-                "displayed": [{"rank": i, **self._card(passages[p], case_id)} for i, p in enumerate(shown, start=1)],
+                "displayed": [{"rank": i, **self._card(passages[p], case_id),
+                               "attached": self.attached(a.attempt_id, case_id, p, passages)}
+                              for i, p in enumerate(shown, start=1)],
                 "lost": self.losses(a.attempt_id, case_id, passages),
                 "stages": self.stage_flow(a.attempt_id, case_id),
                 "set": None if s is None else {"complementarity": s[0], "holistic": s[1], "judgment_ids": s[2]},
