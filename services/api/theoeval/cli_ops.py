@@ -156,12 +156,33 @@ def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
 # --- judge -------------------------------------------------------------------------------
 
 
-def cmd_judge(args: argparse.Namespace, home: HomeFn) -> int:
-    """The judge queue's own CLI (``python -m theoeval.judge``, step 2C), under this one.
-    Its refusals stand: the subscription runs need Carter's confirmation flags."""
+def forward_judge(argv: list[str]) -> int | None:
+    """``[--home H] judge ARGS…`` runs the judge queue's own CLI (``python -m theoeval.judge``,
+    step 2C) on ARGS, help included; None for any other command. Its refusals stand: the
+    subscription runs need Carter's confirmation flags. The judge CLI reads its runs from
+    $THEOEVAL_HOME, so ``--home`` is passed on that way."""
+    rest = list(argv)
+    home: str | None = None
+    if rest[:1] == ["--home"] and len(rest) >= 2:
+        home, rest = rest[1], rest[2:]
+    elif rest and rest[0].startswith("--home="):
+        home, rest = rest[0].split("=", 1)[1], rest[1:]
+    if not rest or rest[0] != "judge":
+        return None
+    import os
+
     from theoeval.judge.__main__ import main as judge_main
 
-    return judge_main(args.judge_args or ["--help"])
+    if home is not None:
+        os.environ["THEOEVAL_HOME"] = str(Path(home).expanduser())
+    try:
+        return judge_main(rest[1:] or ["--help"])
+    except SystemExit as exc:  # argparse's --help and usage errors
+        return exc.code if isinstance(exc.code, int) else 1
+
+
+def cmd_judge(args: argparse.Namespace, home: HomeFn) -> int:  # reached only through --help listings
+    return forward_judge(["judge"]) or 0
 
 
 # --- compare -----------------------------------------------------------------------------

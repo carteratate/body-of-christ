@@ -116,6 +116,8 @@ def test_live_work_is_refused_not_attempted(no_network):
     code, out = run("judge", "command")  # the judge queue (#691): prints, starts nothing
     assert code == 0 and "claude -p" in out
     assert run("judge", "pilot", "--run", "jd-1", "--dry-run")[0] == 0
+    code, out = run("judge", "--help")
+    assert code == 0 and "preflight" in out
     if not (THEOEVAL / "suites/new_cases.jsonl").exists():  # until the drafted cases (#700) merge
         assert run("plan", "--suite", "full-100")[0] == 2
 
@@ -274,3 +276,12 @@ def test_the_seated_pool_takes_the_most_any_active_count_seats():
 
     # TerminalSeats(10, 80, 25): 7 collections seat 77, but 4 active of them seat 80.
     assert _listwise_pool(_prod_arm(), 7, 3, focused=False) == 80
+
+
+def test_judge_reads_runs_under_the_home_it_is_given(tmp_path, monkeypatch):
+    from theoeval.__main__ import main
+
+    monkeypatch.setenv("THEOEVAL_HOME", str(tmp_path / "elsewhere"))
+    home = tmp_path / "h"
+    assert main(["--home", str(home), "judge", "pilot", "--run", "jh-1", "--dry-run"]) == 0
+    assert (home / "runs" / "jh-1").is_dir()

@@ -209,10 +209,12 @@ def main(argv: list[str] | None = None) -> int:
                         "it checks registry.npmjs.org for a newer Next)")
     d.set_defaults(fn=cmd_dashboard)
 
-    from theoeval.cli_ops import register
+    from theoeval.cli_ops import forward_judge, register
 
     register(sub, _home)  # validate, plan, run, judge, compare, losses (#693)
 
+    if (forwarded := forward_judge(sys.argv[1:] if argv is None else argv)) is not None:
+        return forwarded
     args = ap.parse_args(argv)
     return args.fn(args)
 
