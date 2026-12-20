@@ -206,7 +206,12 @@ def test_a_rerun_rebuys_no_retrieval(home):
     assert all(a.completion == "completed" for a in _latest(rd))
     for port in ("embed", "hyde", "vector", "fts", "positions"):
         assert ports.count(port) == 0, port
-    assert {s.stage for s in rd.iter(ProviderSpan)} == {"cohere", "listwise"}
+    paid = [s for s in rd.iter(ProviderSpan) if not s.cache_hit]
+    assert {s.stage for s in paid} == {"cohere", "listwise"}
+    # The retrieval each attempt reused is there as shared work: nothing spent again.
+    shared = [s for s in rd.iter(ProviderSpan) if s.cache_hit]
+    assert shared and {s.stage for s in shared} <= {"embed", "hyde"}
+    assert all(s.cost_usd == 0 and s.standalone_cost_usd is not None and s.parent_span_id for s in shared)
     # A replayed capture still traces its retrieval stages.
     stages = {e.stage for e in rd.iter(StageEvent)}
     assert {"retrieve:query", "fuse", "eligibility"} <= stages
@@ -667,3 +672,155 @@ def test_requests_beyond_those_priced_are_reserved_first_or_never_sent():
     assert len(sent) == 3 + 4  # three priced, four reserved again, the eighth refused unsent
     assert session.policy.spent <= Decimal("0.05") and session.policy.reserved == 0
     assert session.exhausted is not None  # the attempt buys nothing more
+
+
+# --- shared work counted once (gap O5) ------------------------------------------------------
+
+
+def test_shared_retrieval_is_paid_once_and_carried_by_every_attempt_that_reused_it(home):
+    plan = make_plan()
+    rd, _ = run(plan, home)
+    spans = list(rd.iter(ProviderSpan))
+    paid = {s.span_id: s for s in spans if not s.cache_hit}
+    shared = [s for s in spans if s.cache_hit]
+    assert all(s.standalone_cost_usd == s.cost_usd for s in paid.values())  # live calls price themselves
+    assert shared, "f110 replays f111's capture"
+    for s in shared:
+        bought = paid[s.parent_span_id]
+        assert bought.attempt_id != s.attempt_id and bought.stage == s.stage
+        assert s.standalone_cost_usd == bought.standalone_cost_usd and s.cost_usd == 0
+        assert s.start_ns == s.end_ns  # no time of its own
+    # Money: each attempt's spend is its own paid calls; the total counts shared work once.
+    attempts = _latest(rd)
+    assert sum(a.spend_usd or 0 for a in attempts) == sum(s.cost_usd or 0 for s in paid.values())
+    reusers = {s.attempt_id for s in shared}
+    replayed = {a.attempt_id for a in attempts if a.reason == "retrieval replayed from a shared capture"}
+    assert reusers == replayed
+
+
+def test_the_cost_view_counts_shared_work_once_and_each_setup_standalone(home):
+    from theoeval.export import export_run
+    from theoeval.readapi import RunReader
+    from theoeval.views import Views
+
+    plan = make_plan()
+    rd, _ = run(plan, home)
+    export_run(rd)
+    cost = Views(RunReader(rd.path)).cost()
+    spans = list(rd.iter(ProviderSpan))
+    paid = [s for s in spans if not s.cache_hit]
+    shared = [s for s in spans if s.cache_hit]
+    assert sum(row["calls"] for row in cost["by_stage"].values()) == len(paid)
+    assert sum(row["reused"] for row in cost["by_stage"].values()) == len(shared)
+    assert sum(row["estimate"] for row in cost["by_stage"].values()) == pytest.approx(
+        float(sum(s.standalone_cost_usd or 0 for s in paid)))
+    by_arm = {a["arm_id"]: a for a in cost["arms_data"]}
+    # Each setup's estimate carries the retrieval it reused, as if it ran alone.
+    arms = {a.arm_id for a in plan.arms}
+    assert sum(by_arm[a]["shared"]["value"] for a in arms) == pytest.approx(
+        float(sum(s.standalone_cost_usd or 0 for s in shared))) and shared
+    assert sum(by_arm[a]["estimate"]["value"] for a in arms) == pytest.approx(
+        float(sum(s.standalone_cost_usd or 0 for s in spans)))
+    total_spend = sum(by_arm[a]["spend"]["value"] for a in arms)
+    assert total_spend == pytest.approx(float(sum(s.cost_usd or 0 for s in paid)))
+
+
+def _cost(rd, cohort=None):
+    from theoeval.export import export_run
+    from theoeval.readapi import RunReader
+    from theoeval.views import Views
+
+    export_run(rd)
+    return Views(RunReader(rd.path), cohort=cohort)
+
+
+def test_a_second_run_counts_the_retrieval_it_reused_once_with_a_parent_naming_the_first_run(home):
+    plan = make_plan()
+    run(plan, home, run_id="first")
+    rd, _ = run(plan, home, run_id="second")
+    shared = [s for s in rd.iter(ProviderSpan) if s.cache_hit]
+    own = {s.span_id for s in rd.iter(ProviderSpan) if not s.cache_hit}
+    assert shared and all(s.parent_span_id.startswith("first/") for s in shared)
+    assert not {s.parent_span_id for s in shared} & own  # never a link to an unrelated call
+    by_stage = _cost(rd).cost()["by_stage"]
+    first_paid = {s.span_id: s for s in RunDir.open("first", home).iter(ProviderSpan) if not s.cache_hit}
+    bought = {p.split("/", 1)[1] for p in {s.parent_span_id for s in shared}}
+    for stage in ("embed", "hyde"):
+        assert by_stage[stage]["calls"] == sum(1 for b in bought if first_paid[b].stage == stage)
+        assert by_stage[stage]["calls"] + by_stage[stage]["reused"] == sum(1 for s in shared if s.stage == stage)
+
+
+def test_a_cohort_without_the_buyer_still_counts_the_retrieval_once(home):
+    plan = make_plan()
+    rd, _ = run(plan, home)
+    shared = [s for s in rd.iter(ProviderSpan) if s.cache_hit]
+    reuser_arms = {a.arm_id for a in _latest(rd) if a.attempt_id in {s.attempt_id for s in shared}}
+    arm = sorted(reuser_arms)[0]
+    attempts = {a.attempt_id for a in _latest(rd) if a.arm_id == arm}
+    mine = [s for s in shared if s.attempt_id in attempts]
+    stages = _cost(rd, cohort=[arm]).cost()["by_stage"]
+    for stage in {s.stage for s in mine}:
+        parents = {s.parent_span_id for s in mine if s.stage == stage}
+        paid_here = sum(1 for s in rd.iter(ProviderSpan)
+                        if not s.cache_hit and s.attempt_id in attempts and s.stage == stage)
+        assert stages[stage]["calls"] == paid_here + len(parents)
+
+
+def _tamper_cache(home, change):
+    """Rewrite every cached retrieval entry's value in place (the key checks only inputs)."""
+    import json
+
+    files = list((home / "cache").rglob("*.json"))
+    assert files
+    for f in files:
+        entry = json.loads(f.read_text("utf-8"))
+        if entry.get("stage") == "retrieval":
+            change(entry["value"])
+            f.write_text(json.dumps(entry, sort_keys=True) + "\n", "utf-8")
+
+
+@pytest.mark.parametrize("damage", ["old_cache", "bad_span"])
+def test_an_old_cache_or_a_bad_cached_span_never_stops_the_run(home, damage):
+    plan = make_plan()
+    run(plan, home, run_id="first")
+
+    def change(value):
+        if damage == "old_cache":
+            value.pop(live.BOUGHT_SPANS, None)
+            value.pop(live.BOUGHT_RUN, None)
+        else:
+            value[live.BOUGHT_SPANS] = [{"stage": "no-such-stage"}]
+
+    _tamper_cache(home, change)
+    rd, ports = run(plan, home, run_id="second")
+    assert all(a.completion == "completed" for a in _latest(rd))
+    assert ports.count("embed") == 0  # the captures were replayed, not rebought
+    assert not [s for s in rd.iter(ProviderSpan) if s.cache_hit]  # nothing to copy, nothing stopped
+
+
+def test_a_replay_that_fails_later_still_carries_the_retrieval_it_used(home, monkeypatch):
+    from app.rag.steps import rerank
+
+    plan = make_plan()
+    run(plan, home, run_id="first")
+
+    async def broken(*a, **kw):
+        raise RuntimeError("rerank down")
+
+    monkeypatch.setattr(rerank, "run", broken)
+    rd, _ = run(plan, home, run_id="second")
+    failed = [a for a in rd.iter(Attempt) if a.completion == "failed"]
+    copies = {s.attempt_id for s in rd.iter(ProviderSpan) if s.cache_hit}
+    assert failed and {a.attempt_id for a in failed} <= copies
+
+
+def test_shared_copies_take_no_place_in_any_timing(home):
+    plan = make_plan()
+    rd, _ = run(plan, home)
+    views = _cost(rd)
+    shared = [s for s in rd.iter(ProviderSpan) if s.cache_hit]
+    aid = shared[0].attempt_id
+    waterfall = views.latency(attempt_id=aid)["waterfall"]
+    assert not {s.span_id for s in shared} & {sp["span_id"] for sp in waterfall["spans"]}
+    path_ids, _ = views._paths[aid]
+    assert not path_ids & {s.span_id for s in shared}

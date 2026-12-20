@@ -50,6 +50,10 @@ PLAIN: dict[str, dict[str, str]] = {
     "cost_estimate": {"label": "Estimated cost",
                       "plain": "What all of this setup's searches would cost at the run's fixed prices. Not money "
                                "spent."},
+    "cost_shared": {"label": "Reused retrieval",
+                    "plain": "The part of this setup's estimated cost that is retrieval bought once and reused "
+                             "here: another setup (or an earlier run, or an earlier try) paid for it. It counts in "
+                             "the estimate because this setup alone would have had to buy it."},
     "cost_per_success": {"label": "Cost per good search",
                          "plain": "The estimated cost of every search divided by the ones that finished: failures "
                                   "still cost money."},

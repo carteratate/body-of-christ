@@ -87,6 +87,10 @@ DEFINITIONS: dict[str, dict[str, str]] = {
                          "scope": "Every attempt, failures included; an estimate, not spend.", "range": "USD"},
     "cost_estimate": {"name": "Estimated standalone cost", "formula": "Σ usage × the run's pinned unit prices.",
                       "scope": "Every span of the arm's attempts.", "range": "USD"},
+    "cost_shared": {"name": "Reused retrieval in the estimate",
+                    "formula": "Σ standalone cost of the arm's shared copies (cache_hit spans).",
+                    "scope": "Retrieval bought once and replayed by this arm's attempts; no money spent.",
+                    "range": "USD"},
     "cost_per_success": {"name": "Cost per success", "formula": "Estimated cost of all attempts ÷ completed attempts.",
                          "scope": "Failures' cost counts; their results do not.", "range": "USD"},
     "spend": {"name": "Spend", "formula": "Σ cost of paid spans.", "scope": "Actual dollars; fakes and subscription "
@@ -422,7 +426,8 @@ class RunReader:
             FROM attempts GROUP BY arm_id
         """)}
         spend = {r["arm_id"]: r for r in self.rows("""
-            SELECT a.arm_id, sum(coalesce(s.cost_usd, 0)) AS spend_usd, count(s.span_id) AS calls,
+            SELECT a.arm_id, sum(coalesce(s.cost_usd, 0)) AS spend_usd,
+                   count(s.span_id) FILTER (WHERE NOT coalesce(s.cache_hit, false)) AS calls,
                    list(DISTINCT s.billing) FILTER (WHERE s.billing IS NOT NULL) AS billing
             FROM attempts a LEFT JOIN provider_spans s ON s.attempt_id = a.attempt_id GROUP BY a.arm_id
         """)}

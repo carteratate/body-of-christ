@@ -545,6 +545,8 @@ class Views:
     def _spans_by_attempt(self) -> dict[str, list[ProviderSpan]]:
         out: dict[str, list[ProviderSpan]] = defaultdict(list)
         for s in self.spans:
+            # Costs read these whole; a shared copy (`cache_hit`, a replayed capture's calls)
+            # took no time here, so every timing below leaves it out.
             if s.attempt_id and s.stage != OPTIONAL_STAGE:
                 out[s.attempt_id].append(s)
         return out
@@ -554,7 +556,7 @@ class Views:
         """Each attempt's critical path (span ids) and its length in ms."""
         out = {}
         for aid, spans in self._spans_by_attempt.items():
-            path, total = critical_path(spans)
+            path, total = critical_path([s for s in spans if not s.cache_hit])
             out[aid] = (set(path), total / 1e6)
         return out
 
@@ -573,7 +575,7 @@ class Views:
             for s in self._spans_by_attempt[aid]:
                 cost[s.stage] += float(s.standalone_cost_usd or 0)
                 priced[s.stage] |= s.standalone_cost_usd is not None
-                if aid in timed:
+                if aid in timed and not s.cache_hit:
                     delay[s.stage] += (s.end_ns - s.start_ns) / 1e6 if s.span_id in on_path else 0.0
         n = len(ids)
         no_spans = len(attempts) - n
@@ -665,7 +667,8 @@ class Views:
         An in-process attempt ends when ranking returns, and the stream sends every card
         together after ranking, so this is a lower bound: it leaves out the card lookups
         before the first card is sent and the browser."""
-        spans = [s for s in self.spans if s.attempt_id == a.attempt_id and s.stage not in (OPTIONAL_STAGE, "judge")]
+        spans = [s for s in self.spans if s.attempt_id == a.attempt_id and s.stage not in (OPTIONAL_STAGE, "judge")
+                 and not s.cache_hit]
         retrieved = [s.end_ns for s in spans if s.stage.startswith("retrieve:")]
         first = (min(retrieved) - min(s.start_ns for s in spans)) / 1e6 if retrieved else None
         strong = any((self.grade(a.case_id, p) or 0) >= 3 for p in self.shown(a))
@@ -708,7 +711,7 @@ class Views:
             a = next((x for x in self.latest if x.attempt_id == attempt_id), None)
             if a is None:
                 raise ValueError(f"unknown attempt {attempt_id!r}")
-            spans = [s for s in self.spans if s.attempt_id == attempt_id]
+            spans = [s for s in self.spans if s.attempt_id == attempt_id and not s.cache_hit]
             path, total = critical_path(spans)
             stage_of = {s.span_id: s.stage for s in spans}
             t0 = min((s.start_ns for s in spans), default=0)
@@ -736,19 +739,40 @@ class Views:
         and are reported apart (``cost()["explanations"]``)."""
         ids = {a.attempt_id for a in self.latest if a.arm_id == arm}
         spans = [s for s in self.spans if s.attempt_id in ids and s.stage != OPTIONAL_STAGE]
+        # The estimate is standalone: an attempt that replayed a shared capture carries that
+        # capture's calls as `cache_hit` copies, so it costs what it would alone. Spend counts
+        # only what was paid, and a copy paid nothing.
         est = sum((s.standalone_cost_usd or Decimal(0) for s in spans), Decimal(0))
-        spend = sum((s.cost_usd or Decimal(0) for s in spans if s.billing == "paid"), Decimal(0))
-        return {"estimate": float(est), "spend": float(spend), "per_attempt": float(est) / len(ids) if ids else None,
+        spend = sum((s.cost_usd or Decimal(0) for s in spans if s.billing == "paid" and not s.cache_hit), Decimal(0))
+        shared = sum((s.standalone_cost_usd or Decimal(0) for s in spans if s.cache_hit), Decimal(0))
+        return {"estimate": float(est), "spend": float(spend), "shared": float(shared),
+                "per_attempt": float(est) / len(ids) if ids else None,
                 "span_ids": [s.span_id for s in spans if s.standalone_cost_usd is not None],
+                "shared_ids": [s.span_id for s in spans if s.cache_hit],
                 "pricing": self.r.manifest.pricing_date or "no pricing date"}
+
+    def _counted_once(self) -> set[str]:
+        """The shared copies (`cache_hit`) that stand for their purchase in this view: the
+        first copy of each paid call that is not among the view's spans itself (bought in
+        an earlier run, or by a setup the view leaves out). Every other copy is reuse."""
+        present = {s.span_id for s in self.spans if not s.cache_hit}
+        out: dict[str, str] = {}
+        for s in self.spans:
+            if s.cache_hit and s.parent_span_id not in present:
+                out.setdefault(s.parent_span_id or s.span_id, s.span_id)
+        return set(out.values())
 
     def cost(self) -> dict[str, Any]:
         attempt_arm = {a.attempt_id: a.arm_id for a in self.latest}
         by: dict[str, dict[str, dict[str, Any]]] = {"stage": {}, "provider": {}}
+        stands_for = self._counted_once()
         for s in self.spans:
             for dim, k in (("stage", s.stage), ("provider", s.provider)):
                 row = by[dim].setdefault(k, {"calls": 0, "estimate": 0.0, "spend": 0.0, "usage": defaultdict(float),
-                                             "billing": set()})
+                                             "billing": set(), "reused": 0})
+                if s.cache_hit and s.span_id not in stands_for:  # counted once, where it was bought
+                    row["reused"] += 1
+                    continue
                 row["calls"] += 1
                 row["estimate"] += float(s.standalone_cost_usd or 0)
                 row["spend"] += float(s.cost_usd or 0) if s.billing == "paid" else 0.0
@@ -770,6 +794,9 @@ class Views:
                                          scope="what every search used, at the run's fixed prices, failed ones included",
                                          contributing=c["span_ids"]),
                          "per_attempt": c["per_attempt"],
+                         "shared": fig(c["shared"], "cost_shared", unit="usd", version=c["pricing"],
+                                       scope="the part of the estimate that is retrieval bought once and reused "
+                                             "here", contributing=c["shared_ids"]),
                          "per_success": fig(c["estimate"] / len(ok) if ok else None, "cost_per_success", unit="usd",
                                             numerator=c["estimate"], denominator=len(ok), version=c["pricing"],
                                             scope="the estimated cost of all searches divided by the ones that finished",
@@ -778,7 +805,7 @@ class Views:
         explain = [s for s in self.spans if s.stage == OPTIONAL_STAGE]
         per_attempt = defaultdict(float)
         for s in self.spans:
-            if s.attempt_id:
+            if s.attempt_id:  # standalone: a shared copy counts toward each attempt that reused it
                 per_attempt[s.attempt_id] += float(s.standalone_cost_usd or 0)
         return {**self._head(), "view": "cost", "by_stage": by["stage"], "by_provider": by["provider"], "arms_data": arms,
                 "per_attempt": [{"attempt_id": k, "arm_id": attempt_arm.get(k), "estimate": v}
@@ -799,7 +826,10 @@ class Views:
                                   "dollars per step and practice runs record usage without a model, so only the "
                                   "run's fixed prices apply.",
                 "note": "Estimates multiply what each call used (tokens, searches) by the run's fixed prices. Money spent "
-                        "counts only calls that were actually paid for. The optional explanations are counted apart "
+                        "counts only calls that were actually paid for. Retrieval that searches share is bought once "
+                        "and reused: the step and provider totals count it once (\"Reused\" says how many more "
+                        "times it served), and each setup's estimate includes it, as if that setup ran alone. A "
+                        "call whose usage was not recorded is estimated at the most it could have cost. The optional explanations are counted apart "
                         "from the setups (no runner records them yet)."}
 
 
