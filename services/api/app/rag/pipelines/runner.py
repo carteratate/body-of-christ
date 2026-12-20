@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import asyncio
+import copy
+import dataclasses
 import logging
 import time
-import copy
+from collections.abc import Callable
 
 from app.config import settings
 from app.rag.pipelines import trace as stage_trace
@@ -441,6 +443,73 @@ def _trace_eligibility(
                      collection=col, reasons=reasons)
 
 
+@dataclasses.dataclass
+class Retrieved:
+    """One search's retrieval, as evaluation captures and replays it (`run`'s
+    `retrieved` / `on_retrieved`): the candidates after the corpus lookup and before it,
+    retrieval's step timings, the degradations and recoveries it recorded, what it
+    cost, and, when the run was traced, its stages (`trace.TracedStage`)."""
+
+    merged: dict[str, list[ChunkCandidate]]
+    pre_enrichment: dict[str, list[ChunkCandidate]]
+    timings: list[StepTiming]
+    degradation_events: list[dict]
+    recovery_events: list[dict]
+    cost_breakdown: dict[str, float]
+    trace_stages: list[stage_trace.TracedStage] = dataclasses.field(default_factory=list)
+
+    def to_json(self) -> dict:
+        def pools(p: dict[str, list[ChunkCandidate]]) -> dict:
+            return {col: [dataclasses.asdict(c) for c in cs] for col, cs in p.items()}
+        return {
+            "merged": pools(self.merged), "pre_enrichment": pools(self.pre_enrichment),
+            "timings": [dataclasses.asdict(t) for t in self.timings],
+            "degradation_events": self.degradation_events, "recovery_events": self.recovery_events,
+            "cost_breakdown": self.cost_breakdown,
+            "trace_stages": [dataclasses.asdict(s) for s in self.trace_stages],
+        }
+
+    @classmethod
+    def from_json(cls, value: dict) -> Retrieved:
+        def pools(p: dict) -> dict[str, list[ChunkCandidate]]:
+            return {col: [ChunkCandidate(**c) for c in cs] for col, cs in p.items()}
+        return cls(
+            merged=pools(value["merged"]), pre_enrichment=pools(value["pre_enrichment"]),
+            timings=[StepTiming(**t) for t in value["timings"]],
+            degradation_events=list(value["degradation_events"]),
+            recovery_events=list(value["recovery_events"]),
+            cost_breakdown=dict(value["cost_breakdown"]),
+            trace_stages=[stage_trace.TracedStage.from_json(s) for s in value["trace_stages"]],
+        )
+
+
+def _capture_retrieved(
+    merged: dict[str, list[ChunkCandidate]], pre_enrichment: dict[str, list[ChunkCandidate]],
+    timings: list[StepTiming], tracker: CostTracker,
+) -> Retrieved:
+    trace = stage_trace.current()
+    return Retrieved(
+        merged=copy.deepcopy(merged), pre_enrichment=copy.deepcopy(pre_enrichment),
+        timings=list(timings), degradation_events=degradation.event_dicts(),
+        recovery_events=degradation.recovery_event_dicts(), cost_breakdown=tracker.breakdown(),
+        trace_stages=copy.deepcopy(trace.stages) if trace is not None else [],
+    )
+
+
+def _replay_retrieved(
+    retrieved: Retrieved, timings: list[StepTiming],
+) -> tuple[dict[str, list[ChunkCandidate]], dict[str, list[ChunkCandidate]]]:
+    """Put a capture back where a fresh retrieval would have left the run: its timings,
+    its degradations and recoveries (so outcomes and eligibility match), its traced
+    stages. Its cost is not recorded again: nothing was bought."""
+    timings.extend(retrieved.timings)
+    degradation.restore(retrieved.degradation_events, retrieved.recovery_events)
+    trace = stage_trace.current()
+    if trace is not None:
+        trace.adopt(copy.deepcopy(retrieved.trace_stages))
+    return copy.deepcopy(retrieved.merged), copy.deepcopy(retrieved.pre_enrichment)
+
+
 def hyde_overrides(retrieval: RetrievalConfig) -> dict[str, str]:
     """HyDE model overrides a pipeline pins, as `hyde_s25.run` keyword arguments.
 
@@ -464,18 +533,25 @@ async def run(
     search_plan: SearchPlan | None = None,
     cost_tracker: CostTracker | None = None,
     trace: stage_trace.StageTrace | None = None,
+    retrieved: Retrieved | None = None,
+    on_retrieved: Callable[[Retrieved], None] | None = None,
 ) -> PipelineResult:
     """`cost_tracker` lets the caller keep what the run spent even if the run is
     cancelled mid-way (a client leaving during ranking); a fresh one otherwise.
 
     `trace` records what each narrowing did to each passage, for evaluation
     (`trace.py`). None, as every live search passes, records nothing and changes
-    nothing."""
+    nothing.
+
+    `retrieved` and `on_retrieved` are for evaluation only (`theoeval.live`), and live
+    search passes neither. `on_retrieved` receives what retrieval produced, before
+    reranking. A run given `retrieved` skips retrieval, makes none of its provider calls,
+    and reranks that capture exactly as a fresh run would rerank its own."""
     token = stage_trace.activate(trace)
     try:
         return await _run(
             config, query, collections, quota, user_id, degradation_policy,
-            search_plan, cost_tracker,
+            search_plan, cost_tracker, retrieved, on_retrieved,
         )
     finally:
         stage_trace.deactivate(token)
@@ -490,6 +566,8 @@ async def _run(
     degradation_policy: degradation.DegradationPolicy,
     search_plan: SearchPlan | None,
     cost_tracker: CostTracker | None,
+    retrieved: Retrieved | None = None,
+    on_retrieved: Callable[[Retrieved], None] | None = None,
 ) -> PipelineResult:
     if search_plan is not None:
         collections = list(search_plan.collections)
@@ -523,81 +601,92 @@ async def _run(
         timings.append(StepTiming(step=step, duration_s=time.perf_counter() - t0))
         return result
 
-    hyde_module = hyde_s25 if config.retrieval.hyde else hyde_none
-    focused_bible_hyde = bool(
-        search_plan is not None
-        and search_plan.focused
-        and collections == ["bible"]
-        and config.retrieval.hyde
-    )
-
-    k, top_n = _pool_sizes(config, quota)
-    # Genre and issuer scopes (5.1a); None when nothing is narrowed, so retrieval runs
-    # as it did before scopes existed.
-    scopes = (
-        {scope.collection: scope for scope in search_plan.scopes}
-        if search_plan is not None and search_plan.scopes
-        else None
-    )
-    # Keyword search needs only the question, so it runs alongside embed, HyDE and
-    # vector retrieval rather than after them, and is awaited where RRF needs it. Its
-    # StepTiming is its own run time. If an earlier step fails (or the run is
-    # cancelled), the finally below cancels it, so no query is left running.
-    fts_task: asyncio.Task | None = None
-    if config.retrieval.fts:
-        async def _keyword_search() -> tuple[dict, float]:
-            t0 = time.perf_counter()
-            found = await retrieve_fts.run(
-                query, collections, quota, user_id, k=k, mode=config.retrieval.fts_mode,
-                scopes=scopes,
-            )
-            return found, time.perf_counter() - t0
-
-        fts_task = asyncio.create_task(_keyword_search())
-    try:
-        query_vec = await _timed_async("embed", embed.run(query, tracker))
-        overrides = hyde_overrides(config.retrieval) if config.retrieval.hyde else {}
-        hyde_call = (
-            hyde_s25.run(query, collections, tracker, all_bible_genres=True, **overrides)
-            if focused_bible_hyde
-            else hyde_module.run(query, collections, tracker, scopes=scopes, **overrides)
+    async def _retrieve() -> tuple[dict[str, list[ChunkCandidate]], dict[str, list[ChunkCandidate]]]:
+        """Embed, HyDE, both searches, fusion and the corpus lookup: everything a
+        retrieval capture holds (`Retrieved`)."""
+        hyde_module = hyde_s25 if config.retrieval.hyde else hyde_none
+        focused_bible_hyde = bool(
+            search_plan is not None
+            and search_plan.focused
+            and collections == ["bible"]
+            and config.retrieval.hyde
         )
-        hyde_vecs = await _timed_async("hyde", hyde_call)
-        _trace_hyde(config, collections, hyde_vecs)
-        vec_raw   = await _timed_async("retrieve_vector", retrieve_vector.run(
-            query_vec, hyde_vecs, collections, quota, user_id, k=k,
-            scopes=scopes,
-            oversampling=config.retrieval.qdrant_oversampling,
-            rescore=config.retrieval.qdrant_rescore,
+
+        k, top_n = _pool_sizes(config, quota)
+        # Genre and issuer scopes (5.1a); None when nothing is narrowed, so retrieval runs
+        # as it did before scopes existed.
+        scopes = (
+            {scope.collection: scope for scope in search_plan.scopes}
+            if search_plan is not None and search_plan.scopes
+            else None
+        )
+        # Keyword search needs only the question, so it runs alongside embed, HyDE and
+        # vector retrieval rather than after them, and is awaited where RRF needs it. Its
+        # StepTiming is its own run time. If an earlier step fails (or the run is
+        # cancelled), the finally below cancels it, so no query is left running.
+        fts_task: asyncio.Task | None = None
+        if config.retrieval.fts:
+            async def _keyword_search() -> tuple[dict, float]:
+                t0 = time.perf_counter()
+                found = await retrieve_fts.run(
+                    query, collections, quota, user_id, k=k, mode=config.retrieval.fts_mode,
+                    scopes=scopes,
+                )
+                return found, time.perf_counter() - t0
+
+            fts_task = asyncio.create_task(_keyword_search())
+        try:
+            query_vec = await _timed_async("embed", embed.run(query, tracker))
+            overrides = hyde_overrides(config.retrieval) if config.retrieval.hyde else {}
+            hyde_call = (
+                hyde_s25.run(query, collections, tracker, all_bible_genres=True, **overrides)
+                if focused_bible_hyde
+                else hyde_module.run(query, collections, tracker, scopes=scopes, **overrides)
+            )
+            hyde_vecs = await _timed_async("hyde", hyde_call)
+            _trace_hyde(config, collections, hyde_vecs)
+            vec_raw   = await _timed_async("retrieve_vector", retrieve_vector.run(
+                query_vec, hyde_vecs, collections, quota, user_id, k=k,
+                scopes=scopes,
+                oversampling=config.retrieval.qdrant_oversampling,
+                rescore=config.retrieval.qdrant_rescore,
+            ))
+            if fts_task is not None:
+                try:
+                    fts_raw, fts_s = await fts_task
+                except Exception as exc:
+                    raise PipelineExecutionError(
+                        "retrieve_fts", tracker.breakdown(), tracker.cost_eligible,
+                    ) from exc
+                timings.append(StepTiming(step="retrieve_fts", duration_s=fts_s))
+                _trace_keyword(fts_raw)
+            else:
+                # Lexical ablation — dense only. RRF handles a missing path natively.
+                fts_raw = {}
+        finally:
+            if fts_task is not None:
+                if not fts_task.done():
+                    fts_task.cancel()
+                    await asyncio.wait({fts_task})
+                if not fts_task.cancelled():
+                    # Retrieves a failure an earlier step's exception superseded, so
+                    # asyncio does not log it as never retrieved.
+                    fts_task.exception()
+        merged    = _timed_sync("rrf", lambda: rrf.run(
+            vec_raw, fts_raw, quota, top_n=top_n, k=config.retrieval.rrf_k,
         ))
-        if fts_task is not None:
-            try:
-                fts_raw, fts_s = await fts_task
-            except Exception as exc:
-                raise PipelineExecutionError(
-                    "retrieve_fts", tracker.breakdown(), tracker.cost_eligible,
-                ) from exc
-            timings.append(StepTiming(step="retrieve_fts", duration_s=fts_s))
-            _trace_keyword(fts_raw)
-        else:
-            # Lexical ablation — dense only. RRF handles a missing path natively.
-            fts_raw = {}
-    finally:
-        if fts_task is not None:
-            if not fts_task.done():
-                fts_task.cancel()
-                await asyncio.wait({fts_task})
-            if not fts_task.cancelled():
-                # Retrieves a failure an earlier step's exception superseded, so
-                # asyncio does not log it as never retrieved.
-                fts_task.exception()
-    merged    = _timed_sync("rrf", lambda: rrf.run(
-        vec_raw, fts_raw, quota, top_n=top_n, k=config.retrieval.rrf_k,
-    ))
-    _trace_fusion(vec_raw, fts_raw, merged, top_n)
-    pre_enrichment = {col: list(chunks) for col, chunks in merged.items()}
-    merged    = await _timed_async("fetch_positions", fetch_positions.run(merged))
-    _trace_eligibility(pre_enrichment, merged)
+        _trace_fusion(vec_raw, fts_raw, merged, top_n)
+        pre_enrichment = {col: list(chunks) for col, chunks in merged.items()}
+        merged    = await _timed_async("fetch_positions", fetch_positions.run(merged))
+        _trace_eligibility(pre_enrichment, merged)
+        return merged, pre_enrichment
+
+    if retrieved is not None:
+        merged, pre_enrichment = _replay_retrieved(retrieved, timings)
+    else:
+        merged, pre_enrichment = await _retrieve()
+        if on_retrieved is not None:
+            on_retrieved(_capture_retrieved(merged, pre_enrichment, timings, tracker))
     terminal_budget = (
         search_plan.terminal_candidate_budget
         if search_plan is not None and search_plan.focused

@@ -1,0 +1,535 @@
+"""The paid live run (#695, step 4b). Built and tested on fakes; NEVER run without a cap
+Carter approved.
+
+    python -m theoeval plan --suite S --scenario X --arms ... --approval --cap USD
+    python -m theoeval run  --suite S --scenario X --arms ... --paid --cap USD --authorized-by NAME
+
+(eval2a's CLI calls :func:`approval` and :func:`run_live`.)
+
+One :class:`~theoeval.suites.plan.ExecutionPlan` (a suite under a scenario, crossed with arms
+and repetitions) runs through the REAL runner (``runner.run``), tracing on, against the
+real providers. Every request that costs production dollars passes four seams, where it
+is checked, reserved and settled through :class:`~theoeval.policy.SpendPolicy`:
+
+| Seam | One reservation covers |
+|---|---|
+| ``embed.run`` | the question's embedding |
+| ``hyde_s25.run`` | every HyDE generation, the genre pick and the HyDE passages' embeddings of one search |
+| ``rerank_cohere._rerank_one_collection`` | one collection's Cohere call |
+| ``listwise.rerank_pool`` | the listwise call |
+
+A reservation is that call's worst case from eval2a's forecast (``theoeval.forecast``) on
+the one-item plan: a stage's ``worst_usd / requests_max`` per call, every retry billed. It
+is settled at the cost the run's ``CostTracker`` recorded for the call, except when the
+call failed, recorded a degradation (a retried, timed-out or malformed call may still have
+billed) or used an unpriced model: then it settles at the full reservation. Our own
+Postgres and Qdrant cost nothing per request and are not reserved.
+
+Refusals, all before any call: a run with no cap or no authorizer (``PolicyRefused``, from
+the policy itself), an unbounded forecast (a model with no pinned price), a cap below
+what the remaining work can cost in the worst case with re-attempts, a plan carrying no
+capture inputs, and a resume under another plan, cap or authorizer. During the run, an
+item whose worst case the cap cannot cover is not started: the run stops with
+``BudgetExhausted`` and stays resumable. A call that costs more than its reservation also
+stops the run; its cost is recorded first.
+
+**Captures.** Arms with one retrieval shape share a capture per case and repetition
+(``ExecutionPlan``'s ``capture_key``, eval2a's fingerprints). The first arm to need one
+buys it and stores it in the stage cache (``StageCache``, stage ``retrieval``) the
+moment retrieval finishes; every later arm, and every resumed run, replays it through
+``runner.run(retrieved=...)`` and buys nothing. A capture that recorded a degradation is
+not cached, so a broken retrieval is never shared.
+
+**Records.** Each attempt is appended ``running`` with its item's full worst case reserved
+before its first call and again when it ends, settled (``reserved_usd`` 0, ``spend_usd``
+what it cost); recovery (``suites.recovery``) treats a crash between the two as blocked
+until someone settles it by hand. Its traced stages become StageEvents, its paid calls
+ProviderSpans with their dollars, and every passage it saw a Passage record (corpus facts
+from the candidates, access from ``documents.reader_access``). Judging is a separate step.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import dataclasses
+import subprocess
+import time
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterable, Mapping
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from decimal import ROUND_CEILING, Decimal
+from pathlib import Path
+from typing import Any
+from unittest import mock
+
+from theoeval.artifacts import RunDir, latest_attempts
+from theoeval.export import export_run
+from theoeval.hashing import passage_subject_hash, set_hash, sha256
+from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
+from theoeval.records import Access, Attempt, Manifest, ModelSnapshot, Passage, ProviderSpan
+from theoeval.suites.cache import StageCache
+from theoeval.suites.plan import ExecutionPlan, PlanItem
+from theoeval.suites.recovery import check_resume, interrupted, recover
+from theoeval.trace_adapter import stage_events
+
+_CENT = Decimal("0.000001")
+# The degradation stages each seam's call records; any of them during the call settles it
+# at its reservation.
+_HYDE_STAGES = frozenset({"hyde", "hyde_embed", "hyde_genre_select"})
+
+AccessLookup = Callable[[list[str]], Awaitable[dict[str, Access]]]
+
+
+def _forecast(plan: ExecutionPlan, cached_keys: frozenset[str], max_card_tokens: int | None):
+    from theoeval import forecast as fc
+
+    return fc.forecast(plan, cached_keys=cached_keys,
+                       max_card_tokens=fc.MAX_CARD_TOKENS if max_card_tokens is None else max_card_tokens)
+
+
+def _usd(value: float | Decimal | None) -> Decimal:
+    return Decimal(str(value or 0)).quantize(_CENT, rounding=ROUND_CEILING)
+
+
+# --- what a call may cost ----------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class CallBudget:
+    """One plan item's per-call worst cases, and their sum (the item's reservation)."""
+
+    embed: Decimal = Decimal("0")
+    hyde: Decimal = Decimal("0")
+    cohere: Decimal = Decimal("0")
+    listwise: Decimal = Decimal("0")
+    total: Decimal = Decimal("0")
+
+
+def item_budget(plan: ExecutionPlan, item: PlanItem, *, cached_keys: frozenset[str],
+                max_card_tokens: int | None = None) -> CallBudget:
+    """Per-call worst cases for ``item``, from the forecast of the plan holding only it."""
+    one = dataclasses.replace(plan, items=(item,))
+    fc = _forecast(one, cached_keys, max_card_tokens)
+    if not fc.bounded:
+        raise PolicyRefused(f"no pinned price for {fc.unpriced}: a paid run needs every price")
+    stages = {s.stage: s for s in fc.stages}
+
+    def worst(stage: str) -> Decimal:
+        s = stages.get(stage)
+        return _usd(s.worst_usd) if s is not None else Decimal("0")
+
+    def per_call(stage: str) -> Decimal:
+        s = stages.get(stage)
+        if s is None or not s.requests_max:
+            return Decimal("0")
+        return (_usd(s.worst_usd) / s.requests_max).quantize(_CENT, rounding=ROUND_CEILING)
+
+    embed = per_call("embed")
+    hyde = worst("hyde") + worst("hyde_genre") + max(worst("embed") - embed, Decimal("0"))
+    cohere, listwise = per_call("cohere"), per_call("listwise")
+    n_cohere = stages["cohere"].requests_max if "cohere" in stages else 0
+    total = embed + hyde + cohere * n_cohere + listwise
+    return CallBudget(embed=embed, hyde=hyde, cohere=cohere, listwise=listwise, total=total)
+
+
+# --- the paid seams ------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class _Paid:
+    """A paid provider as SpendPolicy.check sees it."""
+
+    name: str
+    billing: str = "paid"
+
+
+@dataclass
+class PaidSession:
+    """Reserves and settles every paid call of one attempt; collects its spans."""
+
+    policy: SpendPolicy
+    attempt_id: str = ""
+    budget: CallBudget = field(default_factory=CallBudget)
+    spans: list[ProviderSpan] = field(default_factory=list)
+    spent: Decimal = Decimal("0")
+    exhausted: BaseException | None = None
+
+    def begin(self, attempt_id: str, budget: CallBudget) -> None:
+        self.attempt_id, self.budget = attempt_id, budget
+        self.spans, self.spent, self.exhausted = [], Decimal("0"), None
+
+    async def call(self, stage: str, reservation: Decimal, outer_tracker: Any,
+                   run: Callable[[Any], Awaitable[Any]], degraded: Callable[[Any], bool]) -> Any:
+        from app.rag.steps import degradation
+        from app.rag.steps.cost_tracker import CostTracker
+
+        self.policy.check(_Paid(f"live-{stage}"))  # type: ignore[arg-type]
+        try:
+            held = self.policy.reserve(reservation)
+        except BudgetExhausted as exc:
+            # A step may absorb this (Cohere falls back per collection): the flag is what
+            # stops the run once the attempt returns.
+            self.exhausted = self.exhausted or exc
+            raise
+        private = CostTracker()
+        before = len(degradation.events())
+        start = time.monotonic_ns()
+        failed = False
+        try:
+            return await run(private)
+        except BaseException:
+            failed = True
+            raise
+        finally:
+            new = degradation.events()[before:]
+            unknown = failed or not private.cost_eligible or any(degraded(e) for e in new)
+            actual = held if unknown else _usd(private.total_cost())
+            try:
+                self.policy.settle(held, actual)
+            except BudgetExhausted as exc:  # cost above its reservation: recorded, then stop
+                self.exhausted = self.exhausted or exc
+            if outer_tracker is not None:
+                outer_tracker.merge(private)
+            self.spent += actual
+            self.spans.append(ProviderSpan(
+                span_id=f"{self.attempt_id}:paid-{len(self.spans)}", attempt_id=self.attempt_id,
+                stage=stage, provider=f"live-{stage}", billing="paid", start_ns=start,
+                end_ns=max(time.monotonic_ns(), start), usage={k: float(v) for k, v in private.breakdown().items()},
+                usage_known=not unknown, cost_usd=actual,
+            ))
+
+
+@contextlib.contextmanager
+def paid_seams(session: PaidSession):
+    """Route every paid call through ``session`` for the duration (see the module table)."""
+    from app.rag.steps import embed, hyde_s25, rerank_cohere
+    from app.rag.steps.llm_rerank import listwise
+
+    orig_embed, orig_hyde = embed.run, hyde_s25.run
+    orig_cohere, orig_listwise = rerank_cohere._rerank_one_collection, listwise.rerank_pool
+
+    async def embed_run(query, cost_tracker, *a, **kw):
+        return await session.call("embed", session.budget.embed, cost_tracker,
+                                  lambda t: orig_embed(query, t, *a, **kw), lambda e: False)
+
+    async def hyde_run(query, collections, cost_tracker, *a, **kw):
+        return await session.call("hyde", session.budget.hyde, cost_tracker,
+                                  lambda t: orig_hyde(query, collections, t, *a, **kw),
+                                  lambda e: e.stage in _HYDE_STAGES)
+
+    async def cohere_one(collection, candidates, query, cost_tracker, semaphore):
+        return await session.call("cohere", session.budget.cohere, cost_tracker,
+                                  lambda t: orig_cohere(collection, candidates, query, t, semaphore),
+                                  lambda e: e.stage == "rerank_cohere" and e.scope == collection)
+
+    async def listwise_pool(pool, query, cost_tracker, provider, step="rerank_listwise"):
+        return await session.call("listwise", session.budget.listwise, cost_tracker,
+                                  lambda t: orig_listwise(pool, query, t, provider, step=step),
+                                  lambda e: str(e.stage).startswith("rerank_listwise"))
+
+    with (mock.patch.object(embed, "run", embed_run), mock.patch.object(hyde_s25, "run", hyde_run),
+          mock.patch.object(rerank_cohere, "_rerank_one_collection", cohere_one),
+          mock.patch.object(listwise, "rerank_pool", listwise_pool)):
+        yield session
+
+
+# --- the manifest and the approval -----------------------------------------------------------
+
+
+def _git_sha() -> str:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True,
+                              cwd=Path(__file__).parent).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def manifest_for(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_by: str,
+                 run_id: str, now: datetime | None = None,
+                 max_card_tokens: int | None = None) -> Manifest:
+    """The manifest a paid run of ``plan`` records (and the approval shows)."""
+    from app.rag.steps.cost_tracker import pricing_snapshot
+    from theoeval.suites.plan import retrieval_models
+
+    models = {k: ModelSnapshot(provider="production", model=str(v)) for k, v in retrieval_models().items()}
+    scope = {**plan.manifest_scope(), "max_card_tokens": max_card_tokens}
+    return Manifest(
+        run_id=run_id, created_at=now or datetime.now(UTC), mode="paid", cap_usd=Decimal(str(cap_usd)),
+        authorized_by=authorized_by, git_sha=_git_sha(), suite=plan.suite, dataset_hash=plan.dataset_hash,
+        subset_hash=plan.subset_hash, corpus_publication=plan.corpus.publication,
+        vector_index=plan.corpus.vector_index, embedding_version=plan.corpus.embedding_version,
+        collection_order=tuple(plan.defaults.collections), scope=scope, arms=plan.arms,
+        models=models, seeds={"plan": plan.seed}, pricing_date=pricing_snapshot()["effective_date"],
+    )
+
+
+def _remaining_plan(plan: ExecutionPlan, items: Iterable[PlanItem]) -> ExecutionPlan:
+    return dataclasses.replace(plan, items=tuple(items))
+
+
+def approval(plan: ExecutionPlan, *, cached_keys: frozenset[str] = frozenset(),
+             cap_usd: Decimal | str | float | None = None, max_card_tokens: int | None = None,
+             spent_usd: Decimal = Decimal("0")) -> dict[str, Any]:
+    """What Carter approves before a paid run: the plan, the forecast and its worst case,
+    the manifest the run would record, and whether ``cap_usd`` covers the worst case.
+
+    ``can_start`` is exactly the check :func:`run_live` makes before its first call."""
+    fc = _forecast(plan, cached_keys, max_card_tokens)
+    worst = fc.worst_with_reattempts_usd
+    cap = Decimal(str(cap_usd)) if cap_usd is not None else None
+    reasons: list[str] = []
+    if not fc.bounded:
+        reasons.append(f"unbounded: no pinned price for {fc.unpriced}")
+    if cap is None:
+        reasons.append("no cap given")
+    elif worst is not None and spent_usd + _usd(worst) > cap:
+        reasons.append(f"the cap {cap} is below the worst case with re-attempts "
+                       f"{_usd(worst)} (plus {spent_usd} already spent)")
+    if plan.invalid_arms:
+        reasons.append(f"invalid arms: {[a.arm_id for a in plan.invalid_arms]}")
+    sheet = {
+        "what": "a PAID evaluation run against production providers; nothing runs until approved",
+        "dry_run": plan.dry_run(cached_keys),
+        "forecast": fc.to_json(),
+        "worst_case_usd": None if worst is None else str(_usd(worst)),
+        "already_spent_usd": str(spent_usd),
+        "cap_usd": None if cap is None else str(cap),
+        "can_start": not reasons,
+        "refusals": reasons,
+    }
+    if cap is not None:
+        sheet["manifest"] = manifest_for(
+            plan, cap_usd=cap, authorized_by="<who approves>", run_id="<run id>",
+            max_card_tokens=max_card_tokens).model_dump(mode="json")
+    return sheet
+
+
+# --- records -----------------------------------------------------------------------------------
+
+
+async def documents_access(document_ids: list[str]) -> dict[str, Access]:
+    """``documents.reader_access`` for each document (read-only). A document the lookup
+    cannot answer for counts as excerpt-only: its text is never treated as clearable."""
+    from app.db import get_pool
+
+    pool = get_pool()
+    if pool is None or not document_ids:
+        return {}
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(
+            "SELECT id::text AS id, reader_access FROM documents WHERE id = ANY($1::uuid[])", document_ids)
+    return {r["id"]: ("full" if r["reader_access"] == "full" else "excerpt") for r in rows}
+
+
+def _passages(candidates: Iterable[Any], access: Mapping[str, Access], corpus: str) -> dict[str, Passage]:
+    out: dict[str, Passage] = {}
+    for c in candidates:
+        if c.chunk_id in out:
+            continue
+        out[c.chunk_id] = Passage(
+            passage_id=c.chunk_id, document_id=c.document_id, corpus_version=corpus, anchor=c.anchor,
+            chapter_key=c.chapter_key, reference=c.reference, content_sha256=sha256(c.content),
+            collection=c.collection, document_title=c.document_title, author=c.author,
+            voice=getattr(c, "voice", None), access=access.get(c.document_id, "excerpt"),
+        )
+    return out
+
+
+# --- the run -------------------------------------------------------------------------------------
+
+
+@contextlib.asynccontextmanager
+async def production_providers() -> AsyncIterator[None]:
+    """Start and stop the clients a search uses, as ``scripts/run_eval_suite.py`` does."""
+    from app.db import close_pool, init_pool
+    from app.rag.api_keys import close_api_keys, init_api_keys
+    from app.rag.qdrant_client import close_qdrant, init_qdrant
+    from app.rag.steps.embed import close_embed, init_embed
+    from app.rag.steps.hyde_luna import close as close_hyde_luna
+    from app.rag.steps.hyde_luna import init as init_hyde_luna
+    from app.rag.steps.llm_rerank.openai_provider import close as close_luna
+    from app.rag.steps.llm_rerank.openai_provider import init as init_luna
+    from app.rag.steps.rerank_cohere import close_cohere, init_cohere
+    from app.rag.steps.rerank_haiku import close_rerank, init_rerank
+
+    await init_pool()
+    init_embed(); init_qdrant(); init_api_keys(); init_hyde_luna()
+    init_rerank(); init_cohere(); init_luna()
+    try:
+        yield
+    finally:
+        await close_luna(); await close_hyde_luna(); await close_cohere(); await close_rerank()
+        await close_api_keys(); await close_embed(); await close_qdrant()
+        await close_pool()
+
+
+def _pipeline(arm):
+    from app.rag.pipelines.registry import fastlane_arm
+    from theoeval.suites import plan as plan_module
+
+    if arm.pipeline is None:
+        return fastlane_arm(arm.code)
+    lookup = getattr(plan_module, "registry_pipeline", None)
+    if lookup is not None:
+        config = lookup(arm.pipeline)
+    else:
+        from app.rag.pipelines.registry import PIPELINES
+        config = PIPELINES.get(arm.pipeline)
+    if config is None:
+        raise PolicyRefused(f"arm {arm.arm_id}: no pipeline {arm.pipeline!r}")
+    return config
+
+
+def _search_plan(item: PlanItem):
+    from app.rag.search_plan import resolve_search_plan
+
+    scopes = item.search.scopes
+    return resolve_search_plan(list(item.search.collections), item.search.quota,
+                               {c: dict(s) for c, s in scopes.items()} if scopes else None)
+
+
+def _open_or_create(plan: ExecutionPlan, run_id: str, cap: Decimal, authorized_by: str,
+                    home: Path | None, max_card_tokens: int | None) -> tuple[RunDir, bool]:
+    try:
+        rd = RunDir.open(run_id, home)
+    except Exception:
+        return RunDir.create(manifest_for(plan, cap_usd=cap, authorized_by=authorized_by, run_id=run_id,
+                                          max_card_tokens=max_card_tokens), home), False
+    m = rd.manifest()
+    if m.mode != "paid":
+        raise PolicyRefused(f"run {run_id} is a {m.mode} run; a paid run cannot resume it")
+    if m.cap_usd != cap or m.authorized_by != authorized_by:
+        raise PolicyRefused(f"run {run_id} was approved at {m.cap_usd} by {m.authorized_by}; "
+                            "a different cap or authorizer is a new approval and a new run")
+    check_resume(m, plan)
+    return rd, True
+
+
+def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_by: str,
+             run_id: str | None = None, home: Path | None = None, cache: StageCache | None = None,
+             max_card_tokens: int | None = None, access: AccessLookup | None = None,
+             providers: Callable[[], contextlib.AbstractAsyncContextManager[Any]] | None = None) -> RunDir:
+    """Run ``plan`` paid, or resume it; see the module docstring for every refusal.
+
+    ``access`` and ``providers`` default to production's (``documents_access``,
+    ``production_providers``); tests pass fakes."""
+    cap = Decimal(str(cap_usd))
+    SpendPolicy("paid", cap, authorized_by)  # refuses a missing cap or authorizer first
+    capture_inputs: Mapping[str, Mapping[str, Any]] | None = getattr(plan, "capture_inputs", None)
+    if capture_inputs is None:
+        raise PolicyRefused("this plan carries no capture inputs, so captures cannot be cached "
+                            "under their keys (needs ExecutionPlan.capture_inputs)")
+    if plan.invalid_arms:
+        raise PolicyRefused(f"invalid arms: {[a.arm_id for a in plan.invalid_arms]}")
+    cache = cache or StageCache(home)
+    run_id = run_id or f"live-{plan.suite}-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}"
+
+    rd, resumed = _open_or_create(plan, run_id, cap, authorized_by, home, max_card_tokens)
+    attempts = list(rd.iter(Attempt))
+    policy = SpendPolicy.from_manifest(rd.manifest(), attempts)  # refuses an open reservation
+    rec = recover(plan, attempts)
+    sheet = approval(_remaining_plan(plan, [r.item for r in rec.to_run]),
+                     cached_keys=cache.keys("retrieval"), cap_usd=cap,
+                     max_card_tokens=max_card_tokens, spent_usd=policy.spent)
+    if not sheet["can_start"]:
+        raise PolicyRefused("; ".join(sheet["refusals"]))
+    now = datetime.now(UTC)
+    for orphan in rec.orphaned:
+        rd.append(interrupted(orphan, now))
+
+    asyncio.run(_run_items(plan, rd, policy, rec.to_run, cache, capture_inputs, max_card_tokens,
+                           access or documents_access, providers or production_providers))
+    export_run(rd)
+    return rd
+
+
+async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_tokens, access, providers):
+    from app.rag.pipelines import runner
+    from app.rag.pipelines.trace import StageTrace
+
+    arms = {a.arm_id: a for a in plan.arms}
+    questions = await asyncio.to_thread(_questions, plan)
+    known: set[str] = {p.passage_id for p in rd.iter(Passage)}
+    session = PaidSession(policy)
+    async with providers():
+        for retry in retries:
+            item: PlanItem = retry.item
+            budget = item_budget(plan, item, cached_keys=cache.keys("retrieval"),
+                                 max_card_tokens=max_card_tokens)
+            if policy.spent + policy.reserved + budget.total > policy.cap_usd:
+                raise BudgetExhausted(f"cap {policy.cap_usd} cannot cover {item.item_id}'s worst case "
+                                      f"{budget.total} (spent {policy.spent}); the run stops here, resumable")
+            started = datetime.now(UTC)
+            base = Attempt(attempt_id=retry.attempt_id, run_id=rd.manifest().run_id, case_id=item.case_id,
+                           arm_id=item.arm_id, repetition=item.repetition,
+                           parent_attempt_id=retry.parent_attempt_id, source="live", started_at=started,
+                           completion="running", quota=item.search.quota,
+                           collections=tuple(item.search.collections), reserved_usd=budget.total)
+            rd.append(base)
+
+            inputs = capture_inputs[item.capture_key]
+            raw = cache.get("retrieval", inputs)
+            cached = runner.Retrieved.from_json(raw) if raw is not None else None
+            seen: list[Any] = []
+
+            def keep(captured: runner.Retrieved, inputs=inputs) -> None:
+                seen.append(captured)
+                if not captured.degradation_events:
+                    cache.put("retrieval", inputs, captured.to_json())
+
+            trace = StageTrace()
+            session.begin(retry.attempt_id, budget)
+            config = _pipeline(arms[item.arm_id])
+            search = _search_plan(item)
+            result, error = None, None
+            with paid_seams(session):
+                try:
+                    result = await runner.run(
+                        config, questions[item.case_id], list(search.collections), search.quota,
+                        search_plan=search, trace=trace, retrieved=cached,
+                        on_retrieved=None if cached is not None else keep)
+                except runner.PipelineExecutionError as exc:
+                    error = f"pipeline stage failed: {exc.stage}"
+            for s in session.spans:
+                rd.append(s)
+            settled = {"reserved_usd": Decimal("0"), "spend_usd": session.spent, "finished_at": datetime.now(UTC)}
+            if session.exhausted is not None:
+                rd.append(base.model_copy(update={**settled, "completion": "failed", "reason": "budget_exhausted",
+                                                  "quality_eligible": False, "latency_eligible": False}))
+                raise BudgetExhausted(f"{item.item_id}: {session.exhausted}; the run stops here, resumable")
+            if result is None:
+                rd.append(base.model_copy(update={**settled, "completion": "failed", "reason": error,
+                                                  "quality_eligible": False, "latency_eligible": False}))
+                continue
+
+            events = stage_events(trace, retry.attempt_id)
+            capture = cached if cached is not None else (seen[0] if seen else None)
+            candidates = [c for pool in (capture.pre_enrichment.values() if capture else []) for c in pool]
+            candidates += [p for ctx in result.context.values() for p in ctx.parts]
+            candidates += list(result.chunks)
+            new = [c for c in candidates if c.chunk_id not in known]
+            docs = sorted({c.document_id for c in new})
+            facts = _passages(new, await access(docs), plan.corpus.publication)
+            for p in facts.values():
+                rd.append(p)
+                known.add(p.passage_id)
+            for e in events:
+                rd.append(e)
+            all_facts = {p.passage_id: p for p in rd.iter(Passage)}
+            shown = [all_facts[c.chunk_id] for c in result.chunks if c.chunk_id in all_facts]
+            rd.append(base.model_copy(update={
+                **settled, "completion": "degraded" if result.degradations else "completed",
+                "degradations": tuple(result.degradations), "outcome": result.outcome,
+                "collection_outcomes": dict(result.collection_outcomes),
+                "delivery_outcome": result.delivery_outcome, "used_minimum_floor": result.used_minimum_floor,
+                "quality_eligible": result.quality_eligible, "latency_eligible": result.latency_eligible,
+                "cost_eligible": result.cost_eligible,
+                "displayed_set_hash": set_hash(item.case_id, [passage_subject_hash(p) for p in shown]),
+            }))
+
+
+def _questions(plan: ExecutionPlan) -> dict[str, str]:
+    from theoeval.suites.suite import load_suite
+
+    return {c.case_id: c.question for c in load_suite(plan.suite).cases}
