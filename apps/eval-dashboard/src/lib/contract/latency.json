@@ -3,17 +3,20 @@
   {
    "arm_id": "a000",
    "code": "000",
-   "label": "keyword + vector only"
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
   },
   {
    "arm_id": "a100",
    "code": "100",
-   "label": "HyDE"
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
   },
   {
    "arm_id": "a010",
    "code": "010",
-   "label": "Cohere"
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
   }
  ],
  "baseline": "a111",
@@ -34,9 +37,9 @@
   ],
   "mode": "offline",
   "notes": [
-   "Fixture run: retrieval lists, scores and",
-   "Synthetic judgments: no model produced t",
-   "Every provider call was a fake; no money"
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
   ],
   "replay": false,
   "sources": [
@@ -45,9 +48,10 @@
   "synthetic_judgments": true
  },
  "missing": [
-  "browser render"
+  "the time the browser takes to draw the p"
  ],
- "missing_reason": "In-process and fixture runs have no brow",
+ "missing_reason": "These runs have no browser. The time unt",
+ "no_comparison": null,
  "paired_cases": [
   "synthetic-00",
   "synthetic-02"
@@ -120,7 +124,7 @@
     "key": "latency",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "latency-eligible attempts",
+    "scope": "searches with a usable time",
     "unit": "ms",
     "value": 356.0,
     "version": "timing-v1"
@@ -200,7 +204,7 @@
     "key": "latency",
     "n_contributing": 6,
     "numerator": null,
-    "scope": "latency-eligible attempts",
+    "scope": "searches with a usable time",
     "unit": "ms",
     "value": 4129.0,
     "version": "timing-v1"
@@ -280,7 +284,7 @@
     "key": "latency",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "latency-eligible attempts",
+    "scope": "searches with a usable time",
     "unit": "ms",
     "value": 711.0,
     "version": "timing-v1"
@@ -360,7 +364,7 @@
     "key": "latency",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "latency-eligible attempts",
+    "scope": "searches with a usable time",
     "unit": "ms",
     "value": 3216.0,
     "version": "timing-v1"
@@ -440,7 +444,7 @@
     "key": "latency",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "latency-eligible attempts",
+    "scope": "searches with a usable time",
     "unit": "ms",
     "value": 1180.0,
     "version": "timing-v1"
@@ -520,7 +524,7 @@
     "key": "latency",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "latency-eligible attempts",
+    "scope": "searches with a usable time",
     "unit": "ms",
     "value": 3439.0,
     "version": "timing-v1"
@@ -600,7 +604,7 @@
     "key": "latency",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "latency-eligible attempts",
+    "scope": "searches with a usable time",
     "unit": "ms",
     "value": 1639.0,
     "version": "timing-v1"
@@ -680,7 +684,7 @@
     "key": "latency",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "latency-eligible attempts",
+    "scope": "searches with a usable time",
     "unit": "ms",
     "value": 3466.0,
     "version": "timing-v1"
@@ -705,6 +709,13 @@
    "Y": 0.25
   },
   "yield_scale": 4.0
+ },
+ "questions": {
+  "synthetic-00": "Why do I need to pray if God already kno",
+  "synthetic-01": "Where does Paul say to have no anxiety a",
+  "synthetic-02": "What did the early Church teach about fa",
+  "synthetic-03": "Why did the Fathers fast on Wednesdays a",
+  "synthetic-04": "What did Pope Gregory XX teach about pri"
  },
  "run": {
   "collection_order": [
@@ -739,7 +750,7 @@
    "key": "critical_path",
    "n_contributing": 5,
    "numerator": "hyde + embed + retrieve:hyde + cohere + ",
-   "scope": "last span end - first span start, along ",
+   "scope": "from the first call's start to the last ",
    "unit": "ms",
    "value": 3228.0,
    "version": "timing-v1"

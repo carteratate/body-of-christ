@@ -4,17 +4,20 @@
   {
    "arm_id": "a000",
    "code": "000",
-   "label": "keyword + vector only"
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
   },
   {
    "arm_id": "a100",
    "code": "100",
-   "label": "HyDE"
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
   },
   {
    "arm_id": "a010",
    "code": "010",
-   "label": "Cohere"
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
   }
  ],
  "attempts": 5,
@@ -155,9 +158,9 @@
   ],
   "mode": "offline",
   "notes": [
-   "Fixture run: retrieval lists, scores and",
-   "Synthetic judgments: no model produced t",
-   "Every provider call was a fake; no money"
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
   ],
   "replay": false,
   "sources": [
@@ -220,6 +223,7 @@
   }
  ],
  "missing_known_strong": 0,
+ "no_comparison": null,
  "overlap": {
   "fts": {
    "fts": 35,
@@ -269,6 +273,13 @@
    "Y": 0.25
   },
   "yield_scale": 4.0
+ },
+ "questions": {
+  "synthetic-00": "Why do I need to pray if God already kno",
+  "synthetic-01": "Where does Paul say to have no anxiety a",
+  "synthetic-02": "What did the early Church teach about fa",
+  "synthetic-03": "Why did the Fathers fast on Wednesdays a",
+  "synthetic-04": "What did Pope Gregory XX teach about pri"
  },
  "run": {
   "collection_order": [
@@ -547,7 +558,7 @@
      "key": "transition.cap_cost",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -563,7 +574,7 @@
      "key": "transition.efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -579,7 +590,7 @@
      "key": "transition.grade4_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -595,7 +606,7 @@
      "key": "transition.grade4_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 1.2,
      "version": "transitions-v2"
@@ -611,7 +622,7 @@
      "key": "transition.grade4_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -627,7 +638,7 @@
      "key": "transition.low_removed",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -643,7 +654,7 @@
      "key": "transition.n_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -659,7 +670,7 @@
      "key": "transition.n_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 7,
      "version": "transitions-v2"
@@ -675,7 +686,7 @@
      "key": "transition.redundant_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -691,7 +702,7 @@
      "key": "transition.strong_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -707,7 +718,7 @@
      "key": "transition.strong_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 2.6,
      "version": "transitions-v2"
@@ -723,7 +734,7 @@
      "key": "transition.strong_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -739,7 +750,7 @@
      "key": "transition.topk_efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -755,7 +766,7 @@
      "key": "transition.unjudged_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -771,7 +782,7 @@
      "key": "transition.unjudged_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 0,
      "version": "transitions-v2"
@@ -805,7 +816,7 @@
      "key": "transition.cap_cost",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -821,7 +832,7 @@
      "key": "transition.efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -837,7 +848,7 @@
      "key": "transition.grade4_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -853,7 +864,7 @@
      "key": "transition.grade4_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 0.6,
      "version": "transitions-v2"
@@ -869,7 +880,7 @@
      "key": "transition.grade4_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -885,7 +896,7 @@
      "key": "transition.low_removed",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -901,7 +912,7 @@
      "key": "transition.n_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -917,7 +928,7 @@
      "key": "transition.n_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 6.6,
      "version": "transitions-v2"
@@ -933,7 +944,7 @@
      "key": "transition.redundant_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -949,7 +960,7 @@
      "key": "transition.strong_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -965,7 +976,7 @@
      "key": "transition.strong_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 2.4,
      "version": "transitions-v2"
@@ -981,7 +992,7 @@
      "key": "transition.strong_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -997,7 +1008,7 @@
      "key": "transition.topk_efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1013,7 +1024,7 @@
      "key": "transition.unjudged_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1029,7 +1040,7 @@
      "key": "transition.unjudged_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 0,
      "version": "transitions-v2"
@@ -1063,7 +1074,7 @@
      "key": "transition.cap_cost",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1079,7 +1090,7 @@
      "key": "transition.efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1095,7 +1106,7 @@
      "key": "transition.grade4_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1111,7 +1122,7 @@
      "key": "transition.grade4_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 1.2,
      "version": "transitions-v2"
@@ -1127,7 +1138,7 @@
      "key": "transition.grade4_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1143,7 +1154,7 @@
      "key": "transition.low_removed",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1159,7 +1170,7 @@
      "key": "transition.n_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1175,7 +1186,7 @@
      "key": "transition.n_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 9,
      "version": "transitions-v2"
@@ -1191,7 +1202,7 @@
      "key": "transition.redundant_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1207,7 +1218,7 @@
      "key": "transition.strong_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1223,7 +1234,7 @@
      "key": "transition.strong_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 3.4,
      "version": "transitions-v2"
@@ -1239,7 +1250,7 @@
      "key": "transition.strong_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1255,7 +1266,7 @@
      "key": "transition.topk_efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1271,7 +1282,7 @@
      "key": "transition.unjudged_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1287,7 +1298,7 @@
      "key": "transition.unjudged_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 0,
      "version": "transitions-v2"
@@ -1321,7 +1332,7 @@
      "key": "transition.cap_cost",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 0.0,
      "version": "transitions-v2"
@@ -1337,7 +1348,7 @@
      "key": "transition.efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 1.0,
      "version": "transitions-v2"
@@ -1353,7 +1364,7 @@
      "key": "transition.grade4_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances summed, th",
+     "scope": "for each question, the step's runs added",
      "unit": null,
      "value": 2,
      "version": "transitions-v2"
@@ -1369,7 +1380,7 @@
      "key": "transition.grade4_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances summed, th",
+     "scope": "for each question, the step's runs added",
      "unit": null,
      "value": 2,
      "version": "transitions-v2"
@@ -1385,7 +1396,7 @@
      "key": "transition.grade4_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 1.0,
      "version": "transitions-v2"
@@ -1401,7 +1412,7 @@
      "key": "transition.low_removed",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 0.0,
      "version": "transitions-v2"
@@ -1417,7 +1428,7 @@
      "key": "transition.n_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances summed, th",
+     "scope": "for each question, the step's runs added",
      "unit": null,
      "value": 13.8,
      "version": "transitions-v2"
@@ -1433,7 +1444,7 @@
      "key": "transition.n_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances summed, th",
+     "scope": "for each question, the step's runs added",
      "unit": null,
      "value": 13.8,
      "version": "transitions-v2"
@@ -1449,7 +1460,7 @@
      "key": "transition.redundant_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances summed, th",
+     "scope": "for each question, the step's runs added",
      "unit": null,
      "value": 0,
      "version": "transitions-v2"
@@ -1465,7 +1476,7 @@
      "key": "transition.strong_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances summed, th",
+     "scope": "for each question, the step's runs added",
      "unit": null,
      "value": 4.8,
      "version": "transitions-v2"
@@ -1481,7 +1492,7 @@
      "key": "transition.strong_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances summed, th",
+     "scope": "for each question, the step's runs added",
      "unit": null,
      "value": 4.8,
      "version": "transitions-v2"
@@ -1497,7 +1508,7 @@
      "key": "transition.strong_survival",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 1.0,
      "version": "transitions-v2"
@@ -1513,7 +1524,7 @@
      "key": "transition.topk_efficiency",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances averaged, ",
+     "scope": "for each question, the step's runs avera",
      "unit": null,
      "value": 1.0,
      "version": "transitions-v2"
@@ -1529,7 +1540,7 @@
      "key": "transition.unjudged_in",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances summed, th",
+     "scope": "for each question, the step's runs added",
      "unit": null,
      "value": 0,
      "version": "transitions-v2"
@@ -1545,7 +1556,7 @@
      "key": "transition.unjudged_out",
      "n_contributing": 5,
      "numerator": null,
-     "scope": "each question's own instances summed, th",
+     "scope": "for each question, the step's runs added",
      "unit": null,
      "value": 0,
      "version": "transitions-v2"

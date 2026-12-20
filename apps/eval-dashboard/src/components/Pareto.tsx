@@ -6,10 +6,10 @@ import type { OverviewView } from "@/lib/types";
 
 type Arm = OverviewView["arms_data"][number];
 const AXES = {
-  latency_median: "median time",
-  latency_p95: "P95 time",
-  cost_per_attempt: "cost per attempt",
-  first_attempt_success: "first-attempt success",
+  latency_median: "typical time",
+  latency_p95: "slow-case time",
+  cost_per_attempt: "cost per search",
+  first_attempt_success: "worked first time",
 } as const;
 type Axis = keyof typeof AXES;
 
@@ -19,7 +19,8 @@ export function Pareto({ arms }: { arms: Arm[] }) {
   const pts = arms
     .map((a) => ({ a, x: a[x].value, y: a.Q.value, c: a.cost_per_attempt.value ?? 0 }))
     .filter((p): p is { a: Arm; x: number; y: number; c: number } => p.x !== null && p.y !== null);
-  if (!pts.length) return <p className="muted">No scored arms.</p>;
+  if (!pts.length)
+    return <p className="muted">No setup has an overall score in this run, so there is nothing to plot.</p>;
   const W = 640,
     H = 300,
     L = 46,
@@ -37,8 +38,12 @@ export function Pareto({ arms }: { arms: Arm[] }) {
   return (
     <div className="svgwrap">
       <label className="small">
-        x axis{" "}
-        <select value={x} onChange={(e) => setX(e.target.value as Axis)} aria-label="x axis">
+        Across the bottom{" "}
+        <select
+          value={x}
+          onChange={(e) => setX(e.target.value as Axis)}
+          aria-label="What the chart shows across the bottom"
+        >
           {Object.entries(AXES).map(([k, v]) => (
             <option key={k} value={k}>
               {v}
@@ -49,7 +54,7 @@ export function Pareto({ arms }: { arms: Arm[] }) {
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Q against ${AXES[x]} per arm; the leaderboard above lists the same values`}
+        aria-label={`Overall score against ${AXES[x]} for each setup; the table above lists the same values`}
       >
         {ticks.map((t) => (
           <g key={t}>
@@ -63,7 +68,7 @@ export function Pareto({ arms }: { arms: Arm[] }) {
           {AXES[x]} (right edge {showFigure({ ...pts[0].a[x], value: xmax })})
         </text>
         <text x={12} y={H / 2} transform={`rotate(-90 12 ${H / 2})`} textAnchor="middle">
-          Q
+          overall score
         </text>
         {pts.map((p) => {
           const r = 4 + 10 * Math.sqrt(p.c / cmax);
@@ -88,9 +93,9 @@ export function Pareto({ arms }: { arms: Arm[] }) {
         })}
       </svg>
       <p className="small muted">
-        Accent colour with a heavy outline: on the frontier (no other arm is at least as good on Q, median time and
-        cost, and better on one). Bubble area: estimated cost per attempt. Hollow, dashed: set aside by a filter. A
-        frontier marker is not a significance claim.
+        Coloured with a heavy outline: a best trade-off (no other setup is at least as good on score, time and cost, and
+        better on one). A bigger bubble costs more per search. Hollow and dashed: set aside by a filter above. A best
+        trade-off is not proof the difference is real.
       </p>
     </div>
   );

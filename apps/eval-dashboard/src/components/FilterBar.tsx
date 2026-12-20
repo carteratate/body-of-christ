@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Explain } from "./Explain";
 
 // Filters applied before the frontier (correctness, budget) and the compared arms (cohort).
 // Kept in the URL like the profile; the cohort follows you to every tab, the filters are the
@@ -12,8 +13,11 @@ export function FilterBar({
   arms,
   filters,
   cohort,
+  meanings = {},
 }: {
   arms: string[];
+  // Each setup's switches in words, by setup id.
+  meanings?: Record<string, string>;
   filters: { exclude_blocked: boolean; cost_cap: number | null; latency_cap: number | null };
   cohort: string[];
 }) {
@@ -67,9 +71,9 @@ export function FilterBar({
   const active = ["blocked", "cost_cap", "latency_cap", "arms"].some((k) => params.get(k));
   const num = (v: string) => v === "" || (Number.isFinite(Number(v)) && Number(v) >= 0);
   return (
-    <section className="explore off" aria-label="Filters before the frontier" data-testid="filter-bar">
+    <section className="explore off" aria-label="Set setups aside" data-testid="filter-bar">
       <div className="controls">
-        <strong>Filters</strong>
+        <strong>Set setups aside</strong>
         <label>
           <input
             type="checkbox"
@@ -80,17 +84,17 @@ export function FilterBar({
             }}
             data-testid="filter-blocked"
           />{" "}
-          set aside arms with promotion blocks
+          set aside setups with a problem that rules them out
         </label>
         <label>
-          cost cap $
+          dearer than $
           <input
             type="number"
             min={0}
             step="any"
             inputMode="decimal"
             value={cost}
-            aria-label="Cost cap per attempt in dollars"
+            aria-label="Set aside setups whose cost per search is above this many dollars"
             data-testid="filter-cost"
             onChange={(e) => setCost(e.target.value)}
             onFocus={() => setEditing("cost")}
@@ -105,14 +109,14 @@ export function FilterBar({
           />
         </label>
         <label>
-          median time cap ms
+          slower than (ms)
           <input
             type="number"
             min={0}
             step="any"
             inputMode="numeric"
             value={latency}
-            aria-label="Median time cap in milliseconds"
+            aria-label="Set aside setups whose typical time is above this many milliseconds"
             data-testid="filter-latency"
             onChange={(e) => setLatency(e.target.value)}
             onFocus={() => setEditing("latency")}
@@ -142,9 +146,17 @@ export function FilterBar({
         >
           Clear
         </button>
+        <Explain label="What do these do?">
+          A setup set aside stays in the table with the reason, but it is never a best trade-off and never counts as
+          beating another. &quot;Dearer than&quot; uses the cost per search; &quot;slower than&quot; uses the typical
+          (middle) time. Clear puts everything back.
+        </Explain>
       </div>
       <fieldset className="controls cohort">
-        <legend className="small">Compared arms (questions are paired over these)</legend>
+        <legend className="small">
+          Setups to compare. Untick one to leave it out of every view; setups are then compared on the questions the
+          ticked ones all answered, so the list of shared questions can grow. Grades stay the same.
+        </legend>
         {arms.map((a) => (
           <label key={a}>
             <input
@@ -154,6 +166,7 @@ export function FilterBar({
               data-testid={`cohort-${a}`}
             />{" "}
             {a}
+            {meanings[a] ? <span className="small muted"> ({meanings[a]})</span> : null}
           </label>
         ))}
       </fieldset>

@@ -33,7 +33,7 @@ export function Attached({ items, rank, where }: { items: AttachedCard[]; rank: 
               <>
                 <Grade g={x.grade} /> <span className="ref">{x.reference ?? x.document_title}</span>
                 <div className="meta">
-                  {x.author ?? "—"} · {x.document_title}
+                  {[x.author, x.document_title].filter(Boolean).join(" · ")}
                   {x.voice ? ` · voice ${x.voice}` : ""}
                   {x.lifecycle !== "live" ? ` · ${x.lifecycle}` : ""}
                 </div>
