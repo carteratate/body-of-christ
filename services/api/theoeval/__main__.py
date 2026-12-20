@@ -107,6 +107,12 @@ def _port_free(host: str, port: int) -> bool:
             s.bind((host, port))
         except OSError:
             return False
+    # On macOS and the BSDs, SO_REUSEADDR lets a specific-address bind succeed beside a wildcard
+    # listener: a server that answers means the port is taken.
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as c:
+        c.settimeout(0.5)
+        if c.connect_ex(("127.0.0.1" if host in ("0.0.0.0", "") else host, port)) == 0:
+            return False
     return True
 
 

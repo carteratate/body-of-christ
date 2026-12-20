@@ -1,12 +1,13 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Filters applied before the frontier (correctness, budget) and the compared arms (cohort).
 // Kept in the URL like the profile; the cohort follows you to every tab, the filters are the
-// Overview's. Clear drops them all. The checkboxes answer at once (local state); the page
-// remounts this bar with the server's values when the URL changes (key={query}).
+// Overview's. Clear drops them all. The controls answer at once (local state) and follow the
+// URL when it changes (back, forward, Clear) except a box being typed in. Edits made before the
+// last one has reached the URL build on it (`pending`), so a quick second edit never drops one.
 export function FilterBar({
   arms,
   filters,
@@ -23,10 +24,28 @@ export function FilterBar({
   const [latency, setLatency] = useState(filters.latency_cap === null ? "" : String(filters.latency_cap));
   const [blocked, setBlocked] = useState(filters.exclude_blocked);
   const [chosen, setChosen] = useState<string[]>(cohort);
-  const go = (next: URLSearchParams) =>
+  const [editing, setEditing] = useState<"cost" | "latency" | null>(null);
+  const shown = params.toString();
+  const [seen, setSeen] = useState(shown);
+  if (seen !== shown) {
+    // The URL moved: show what the server applied, but never overwrite a box mid-edit.
+    setSeen(shown);
+    setBlocked(filters.exclude_blocked);
+    setChosen(cohort);
+    if (editing !== "cost") setCost(filters.cost_cap === null ? "" : String(filters.cost_cap));
+    if (editing !== "latency") setLatency(filters.latency_cap === null ? "" : String(filters.latency_cap));
+  }
+  const pending = useRef<URLSearchParams | null>(null);
+  useEffect(() => {
+    pending.current = null;
+  }, [shown]);
+  const current = () => new URLSearchParams((pending.current ?? params).toString());
+  const go = (next: URLSearchParams) => {
+    pending.current = next;
     router.replace(`${path}${next.toString() ? `?${next}` : ""}`, { scroll: false });
+  };
   const set = (k: string, v: string | null) => {
-    const next = new URLSearchParams(params.toString());
+    const next = current();
     if (v === null || v === "") next.delete(k);
     else next.set(k, v);
     go(next);
@@ -38,7 +57,7 @@ export function FilterBar({
     const list = arms.filter((a) => now.has(a));
     setChosen(list.length ? list : arms);
     // Every arm (or none) is no cohort at all; a baseline outside the cohort is dropped.
-    const next = new URLSearchParams(params.toString());
+    const next = current();
     if (list.length === 0 || list.length === arms.length) next.delete("arms");
     else next.set("arms", list.join(","));
     const b = next.get("baseline");
@@ -74,7 +93,12 @@ export function FilterBar({
             aria-label="Cost cap per attempt in dollars"
             data-testid="filter-cost"
             onChange={(e) => setCost(e.target.value)}
-            onBlur={() => (num(cost) ? set("cost_cap", cost) : setCost(params.get("cost_cap") ?? ""))}
+            onFocus={() => setEditing("cost")}
+            onBlur={() => {
+              setEditing(null);
+              if (num(cost)) set("cost_cap", cost);
+              else setCost(current().get("cost_cap") ?? "");
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter") (e.target as HTMLInputElement).blur();
             }}
@@ -91,7 +115,12 @@ export function FilterBar({
             aria-label="Median time cap in milliseconds"
             data-testid="filter-latency"
             onChange={(e) => setLatency(e.target.value)}
-            onBlur={() => (num(latency) ? set("latency_cap", latency) : setLatency(params.get("latency_cap") ?? ""))}
+            onFocus={() => setEditing("latency")}
+            onBlur={() => {
+              setEditing(null);
+              if (num(latency)) set("latency_cap", latency);
+              else setLatency(current().get("latency_cap") ?? "");
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter") (e.target as HTMLInputElement).blur();
             }}
@@ -104,7 +133,9 @@ export function FilterBar({
           onClick={() => {
             setCost("");
             setLatency("");
-            const next = new URLSearchParams(params.toString());
+            setBlocked(false);
+            setChosen(arms);
+            const next = current();
             for (const k of ["blocked", "cost_cap", "latency_cap", "arms"]) next.delete(k);
             go(next);
           }}

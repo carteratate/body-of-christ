@@ -630,6 +630,8 @@ def make_app(home: Path | None = None) -> FastAPI:
                     raise HTTPException(422, f"{k} must be a number") from None
                 if not math.isfinite(caps[k]) or caps[k] < 0:
                     raise HTTPException(422, f"{k} must be a finite number, 0 or more")
+        if q.get("blocked") not in (None, "", "exclude"):
+            raise HTTPException(422, "blocked takes only the value exclude")
         exclude_blocked = q.get("blocked") == "exclude"
 
         def go(r: RunReader):

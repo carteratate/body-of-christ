@@ -7,7 +7,7 @@ import { Pareto } from "@/components/Pareto";
 import { Suspense } from "react";
 import { toQuery } from "@/components/RunNav";
 import { ViewShell } from "@/components/ViewShell";
-import { num } from "@/lib/format";
+import { cohortArms, num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +32,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   return (
     <ViewShell head={v} active="Overview" query={query}>
       <Suspense>
-        <FilterBar key={query} arms={v.arms.map((a) => a.arm_id)} filters={v.filters} cohort={v.cohort} />
+        <FilterBar arms={v.arms.map((a) => a.arm_id)} filters={v.filters} cohort={v.cohort} />
       </Suspense>
       <h2>Leaderboard</h2>
       <div className="scroll">
@@ -110,7 +110,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           <thead>
             <tr>
               <th>Question</th>
-              {v.arms.map((a) => (
+              {cohortArms(v).map((a) => (
                 <th className="n" key={a.arm_id}>
                   {a.arm_id}
                 </th>
@@ -128,7 +128,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                     <div className="small muted">not in the paired comparison</div>
                   )}
                 </td>
-                {v.arms.map((a) => (
+                {cohortArms(v).map((a) => (
                   <td className="n" key={a.arm_id}>
                     {num(c.scores["original-v1"]?.[a.arm_id], 1)}
                   </td>

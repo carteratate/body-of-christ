@@ -170,7 +170,12 @@ class Views:
 
     @cached_property
     def latest(self) -> list[Attempt]:
-        return self.r.attempts
+        """The attempts every view reads: the cohort's arms only, when one is set. Scoring still
+        builds the pool from every attempt (``score_attempts`` reads the reader directly)."""
+        if not self.cohort_limited:
+            return self.r.attempts
+        keep = set(self.arm_ids)
+        return [a for a in self.r.attempts if a.arm_id in keep]
 
     @cached_property
     def by_attempt_events(self):
@@ -191,7 +196,13 @@ class Views:
 
     @cached_property
     def spans(self) -> list[ProviderSpan]:
-        return self.r.records("provider_spans", ProviderSpan)
+        """Provider calls; with a cohort, only those of its arms' attempts and those tied to no
+        attempt (the judge's), so cost totals follow the cohort."""
+        spans = self.r.records("provider_spans", ProviderSpan)
+        if not self.cohort_limited:
+            return spans
+        ids = {a.attempt_id for a in self.latest}
+        return [s for s in spans if s.attempt_id is None or s.attempt_id in ids]
 
     def _head(self) -> dict[str, Any]:
         return {"run": self.r.run_summary(), "indicators": self.r.indicators(), "exploratory": self.exploratory,
