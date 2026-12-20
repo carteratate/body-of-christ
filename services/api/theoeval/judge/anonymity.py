@@ -8,8 +8,9 @@ passage or document ID, hash or filename. The anonymous ID is assigned per job, 
 back to the real passage stays in the job record, which never reaches the judge.
 
 Before a prompt is sent, :func:`assert_no_leaks` scans it for every identity the runner
-holds (IDs, hashes, arm and pipeline names, run and attempt IDs, file names) as a second
-line of defence.
+holds (passage and document IDs, text and context hashes, the run ID, arm and pipeline
+names, anything shaped like a file name) as a second line of defence. Attempt and case IDs
+are never rendered into a prompt, so they are not scanned for.
 """
 
 from __future__ import annotations

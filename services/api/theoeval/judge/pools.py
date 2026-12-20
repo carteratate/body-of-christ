@@ -19,7 +19,9 @@ evidence", and scoring must treat unknown as missing.
 from __future__ import annotations
 
 import json
+import os
 import statistics
+import tempfile
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
@@ -28,7 +30,7 @@ from typing import ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from theoeval.artifacts import ArtifactError, atomic_write_text, check_version, default_home
+from theoeval.artifacts import ArtifactError, check_version, default_home
 from theoeval.hashing import passage_subject_hash, sha256
 from theoeval.records import ContextVariant, Judgment, Passage, Record, StageEvent
 
@@ -184,14 +186,31 @@ class PoolStore:
 
     def write(self, pool: Pool) -> Path:
         path = self._dir(pool.name) / f"v{pool.version}.json"
-        if path.exists():
-            raise ArtifactError(f"pool {pool.name} v{pool.version} is frozen; write a new version")
         if pool.parent_version is not None:
             parent = self.read(pool.name, pool.parent_version)
-            missing = {(e.case_id, e.subject_hash) for e in parent.entries} - {(e.case_id, e.subject_hash) for e in pool.entries}
+            mine = {(e.case_id, e.subject_hash): e for e in pool.entries}
+            missing = [k for k in ((e.case_id, e.subject_hash) for e in parent.entries) if k not in mine]
             if missing:
                 raise ArtifactError(f"pool {pool.name} v{pool.version} drops {len(missing)} entries of v{pool.parent_version}")
-        atomic_write_text(path, pool.model_dump_json(indent=1) + "\n")
+            narrowed = [e for e in parent.entries if not set(e.contexts) <= set(mine[(e.case_id, e.subject_hash)].contexts)]
+            if narrowed:
+                raise ArtifactError(f"pool {pool.name} v{pool.version} drops attached contexts from {len(narrowed)} entries")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Write a complete temp file, then link it into place. The link is atomic and fails
+        # if the version exists, so a crash never leaves a partial version and two writers
+        # can never both claim one. The temp name is outside the v*.json glob.
+        fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(pool.model_dump_json(indent=1) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+            try:
+                os.link(tmp, path)
+            except FileExistsError as e:
+                raise ArtifactError(f"pool {pool.name} v{pool.version} is frozen; write a new version") from e
+        finally:
+            Path(tmp).unlink(missing_ok=True)
         return path
 
     def read(self, name: str, version: int) -> Pool:

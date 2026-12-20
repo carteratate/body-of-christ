@@ -56,14 +56,22 @@ def prepare_fixture_run(
     )
     store = PoolStore(home)
     pool_name = f"{name}-pool"
-    latest = store.latest(pool_name)
-    if latest is None:
-        pool = build_pool(pool_name, cands, created_at=at)
-        store.write(pool)
+    # A resumed run keeps judging the pool version it started on: re-planning against a
+    # newer version would reshuffle its batches and judge passages it already judged.
+    planned = {j.pool_version for j in run.iter(JudgeJob) if j.pool_name == pool_name and j.pool_version}
+    if len(planned) > 1:
+        raise ArtifactError(f"run {run_id} has jobs for several versions of {pool_name}")
+    if planned:
+        pool = store.read(pool_name, planned.pop())
     else:
-        pool = extend_pool(latest, cands, created_at=at)
-        if pool is not latest:
+        latest = store.latest(pool_name)
+        if latest is None:
+            pool = build_pool(pool_name, cands, created_at=at)
             store.write(pool)
+        else:
+            pool = extend_pool(latest, cands, created_at=at)
+            if pool is not latest:
+                store.write(pool)
 
     texts = DictTextStore(fx.texts)
     jobs = plan_passage_jobs(
