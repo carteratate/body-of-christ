@@ -341,3 +341,17 @@ def test_quality_marks_a_partly_judged_verdict_provisional(home, synthetic):
     assert other["vs_baseline"]["verdict"].startswith("provisional (")
     assert any(x.startswith("incomplete pool") for x in other["Q"]["exclusions"])
     assert not any(a["frontier"] for a in v.overview()["arms_data"])
+
+
+def test_the_trace_view_weighs_each_question_once_on_the_real_runners_trace(home):
+    from theoeval.fastlane import run_fastlane
+    from theoeval.readapi import RunReader
+
+    rd = run_fastlane(home=home, run_id="views-fastlane")
+    v = Views(RunReader(rd.path))
+    t = v.trace("control")
+    seat = next(s for s in t["stages"] if s["stage"] == "seat_trim")
+    assert seat["instances"] > seat["attempts"] == t["attempts"]  # one instance per collection
+    assert len(seat["per_collection"]) > 1
+    assert seat["figures"]["n_in"]["denominator"] <= seat["attempts"]
+    assert all(not s["per_collection"] for s in t["stages"] if s["stage"] in ("dedup", "listwise", "display"))

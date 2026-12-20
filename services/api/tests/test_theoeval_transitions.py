@@ -112,9 +112,12 @@ def test_a_question_with_many_collections_weighs_one_question():
     grades = {"bible-good": 4, "papal-good": 4, "summa-good": 4, "good": 4,
               "bible-bad": 0, "papal-bad": 0, "summa-bad": 0, "bad": 0}
     ts = transitions("q1", events, grades) + transitions("q2", events, grades)
-    assert len(ts) == 4 and {t.collection for t in ts} == {"bible", "papal", "summa"}
-    m = macro_average(ts)["efficiency"]
-    assert m == {"mean": pytest.approx(0.5), "n": 2, "of": 2}  # not (1+1+1+0)/4
+    assert len(ts) == 4
+    assert {t.collection for t in ts if t.attempt_id == "q1"} == {"bible", "papal", "summa"}
+    assert [t.collection for t in ts if t.attempt_id == "q2"] == [None]  # one instance: not per collection
+    m = macro_average(ts)
+    assert m["efficiency"] == {"mean": pytest.approx(0.5), "n": 2, "of": 2}  # not (1+1+1+0)/4
+    assert m["n_in"]["mean"] == pytest.approx((6 + 2) / 2)  # q1's three collections sum to 6
 
 
 def test_dedup_and_source_cap_are_labelled_approximate():

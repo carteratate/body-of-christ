@@ -36,7 +36,7 @@ from theoeval.metrics import (
 from theoeval.records import Attempt, ProviderSpan
 from theoeval.scoring import PROFILES, Profile
 from theoeval.scoring_run import POOL_JUDGED, displayed, score_attempts, score_run, scorable, set_grades
-from theoeval.transitions import TRANSITIONS_VERSION, contributions_for, macro_average, path_discovery, transitions
+from theoeval.transitions import COUNTS, TRANSITIONS_VERSION, contributions_for, macro_average, path_discovery, transitions
 
 # Resamples for the paired intervals the views and `theoeval compare` print, so both agree.
 BOOTSTRAP_ITERATIONS = 5000
@@ -430,13 +430,13 @@ class Views:
             missing_known += len(d.missing_known_strong)
         stages = []
         for stage, ts in sorted(per_stage.items(), key=lambda kv: mean(seq[kv[0]])):
-            notes = list(dict.fromkeys(n for t in ts for n in t.approximations))
             contributing = list(dict.fromkeys(t.attempt_id for t in ts))
 
             def figures(group: list) -> dict[str, Any]:
+                notes = list(dict.fromkeys(n for t in group for n in t.approximations))
                 return {k: fig(v["mean"], f"transition.{k}", numerator=None, denominator=v["n"],
-                               scope=f"each question's own instances averaged, then the macro-average over "
-                                     f"{v['n']} of {v['of']} questions where defined",
+                               scope=f"each question's own instances {'summed' if k in COUNTS else 'averaged'}, "
+                                     f"then the macro-average over {v['n']} of {v['of']} questions where defined",
                                version=TRANSITIONS_VERSION, exclusions=notes,
                                contributing=list(dict.fromkeys(t.attempt_id for t in group)))
                         for k, v in macro_average(group).items()}

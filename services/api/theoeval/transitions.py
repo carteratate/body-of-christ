@@ -120,12 +120,16 @@ def transitions(
     for e in events:
         if e.attempt_id == attempt_id and e.decision != "attached":
             by_stage[(e.stage_seq, e.stage, e.stage_id)].append(e)
+    instances: dict[str, int] = defaultdict(int)
+    for _seq, stage, _sid in by_stage:
+        instances[stage] += 1
     out: list[Transition] = []
     for (seq, stage, sid), evs in sorted(by_stage.items()):
         retrieval = stage.startswith("retrieve:")
         kept = [e for e in evs if e.decision in ("kept", "added")]
+        # A stage the attempt ran once per collection: name the instance's collection.
         cols = {e.collection for e in evs}
-        collection = next(iter(cols)) if len(cols) == 1 else None
+        collection = next(iter(cols)) if instances[stage] > 1 and len(cols) == 1 else None
         kept_ids = list(dict.fromkeys(e.passage_id for e in kept))
         strong_out = sum(1 for p in kept_ids if (grades.get(p) or 0) >= 3)
         g4_out = sum(1 for p in kept_ids if grades.get(p) == 4)
@@ -233,13 +237,17 @@ def contributions_for(judgments: Iterable[Judgment], set_hash: str | None) -> di
     return {}
 
 
+# Counts a question's per-collection instances split between them: its figure is their sum.
+COUNTS = frozenset({"n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in",
+                    "strong_out"})
 NUMERIC = ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in", "strong_out",
            "grade4_survival", "strong_survival", "low_removed", "efficiency", "topk_efficiency", "cap_cost")
 
 
 def macro_average(per_case: Sequence[Transition]) -> dict[str, dict[str, float | int | None]]:
-    """One stage's transitions across questions: each figure first averaged over a question's
-    own instances of the stage (one per collection for a per-collection stage), then over the
+    """One stage's transitions across questions: each figure first taken over a question's own
+    instances of the stage (one per collection for a per-collection stage: counts summed,
+    ratios averaged), then averaged over the
     questions where it is defined, with how many that was (``n``) out of how many questions
     (attempts) reached the stage (``of``). A question with nine collections weighs one."""
     by_attempt: dict[str, list[Transition]] = defaultdict(list)
@@ -251,6 +259,6 @@ def macro_average(per_case: Sequence[Transition]) -> dict[str, dict[str, float |
         for ts in by_attempt.values():
             mine = [getattr(t, name) for t in ts if getattr(t, name) is not None]
             if mine:
-                vals.append(mean(mine))
+                vals.append(sum(mine) if name in COUNTS else mean(mine))
         out[name] = {"mean": mean(vals) if vals else None, "n": len(vals), "of": len(by_attempt)}
     return out
