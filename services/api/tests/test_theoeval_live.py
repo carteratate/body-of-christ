@@ -11,8 +11,6 @@ from __future__ import annotations
 import contextlib
 import dataclasses
 import socket
-from collections.abc import Mapping
-from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
 
@@ -25,9 +23,9 @@ from theoeval.ports import FakePassage, PortScript, fake_ports
 from theoeval.records import ArmConfig, Attempt, Passage, ProviderSpan, StageEvent
 from theoeval.suites.cache import StageCache
 from theoeval.suites.defaults import recorded
-from theoeval.suites.fingerprints import code_hashes, stage_fingerprint
+from theoeval.suites.fingerprints import stage_fingerprint
 from theoeval.suites.plan import (
-    CorpusIdentity, ExecutionPlan, build_plan, retrieval_models, retrieval_settings, retrieval_shape,
+    CorpusIdentity, ExecutionPlan, build_plan,
 )
 from theoeval.suites.suite import load_suite
 
@@ -54,14 +52,7 @@ def offline(monkeypatch):
     monkeypatch.setattr(socket, "create_connection", refuse)
 
 
-# --- a plan that carries its capture inputs ---------------------------------------------------
-# eval2a's follow-up adds ExecutionPlan.capture_inputs; until it lands, this test builds the
-# same mapping and proves every input rebuilds its item's key, so the two cannot drift.
-
-
-@dataclass(frozen=True)
-class _PlanWithInputs(ExecutionPlan):
-    capture_inputs: Mapping[str, dict] = field(default_factory=dict)
+# --- the plan -----------------------------------------------------------------------------------
 
 
 def _arms() -> list[ArmConfig]:
@@ -72,23 +63,13 @@ def _arms() -> list[ArmConfig]:
             arm("f011", "011", "fastlane_011")]
 
 
-def make_plan(n_cases: int = 2) -> _PlanWithInputs:
+def make_plan(n_cases: int = 2) -> ExecutionPlan:
     suite = load_suite("smoke-10")
     suite = dataclasses.replace(suite, cases=suite.cases[:n_cases])
-    impl = code_hashes("retrieval")
-    plan = build_plan(suite, "fresh-visitor", _arms(), corpus=CORPUS, implementation=impl)
-    models, settings = retrieval_models(), retrieval_settings()
-    questions = {c.case_id: c.question for c in suite.cases}
-    arms = {a.arm_id: a for a in plan.arms}
-    inputs: dict[str, dict] = {}
-    for item in plan.items:
-        value = {"question": questions[item.case_id], "search": item.search, "corpus": CORPUS,
-                 "retrieval_shape": retrieval_shape(arms[item.arm_id]), "settings": settings,
-                 "models": models, "prompts": {}, "implementation": impl, "draw": item.repetition}
-        assert stage_fingerprint("retrieval", value) == item.capture_key
-        inputs[item.capture_key] = value
-    fields = {f.name: getattr(plan, f.name) for f in dataclasses.fields(ExecutionPlan)}
-    return _PlanWithInputs(**fields, capture_inputs=inputs)
+    plan = build_plan(suite, "fresh-visitor", _arms(), corpus=CORPUS)
+    assert all(stage_fingerprint("retrieval", plan.capture_inputs[i.capture_key]) == i.capture_key
+               for i in plan.items)
+    return plan
 
 
 # --- providers ---------------------------------------------------------------------------------
@@ -166,10 +147,8 @@ def test_an_unpriced_model_refuses_a_paid_run(home, monkeypatch):
 
 
 def test_a_plan_without_capture_inputs_is_refused(home):
-    plan = make_plan()
-    fields = {f.name: getattr(plan, f.name) for f in dataclasses.fields(ExecutionPlan)}
     with pytest.raises(PolicyRefused, match="capture inputs"):
-        run(ExecutionPlan(**fields), home)
+        run(dataclasses.replace(make_plan(), capture_inputs={}), home)
 
 
 def test_the_approval_shows_the_worst_case_and_the_manifest(home):

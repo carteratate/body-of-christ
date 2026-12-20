@@ -428,10 +428,11 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
     ``production_providers``); tests pass fakes."""
     cap = _cap(cap_usd)
     SpendPolicy("paid", cap, authorized_by)  # refuses a missing cap or authorizer first
-    capture_inputs: Mapping[str, Mapping[str, Any]] | None = getattr(plan, "capture_inputs", None)
-    if capture_inputs is None:
-        raise PolicyRefused("this plan carries no capture inputs, so captures cannot be cached "
-                            "under their keys (needs ExecutionPlan.capture_inputs)")
+    capture_inputs: Mapping[str, Mapping[str, Any]] = getattr(plan, "capture_inputs", None) or {}
+    missing = sorted({i.capture_key for i in plan.items} - set(capture_inputs))
+    if missing:
+        raise PolicyRefused(f"this plan carries no capture inputs for {len(missing)} capture key(s), so "
+                            "captures cannot be cached under their keys (ExecutionPlan.capture_inputs)")
     if plan.invalid_arms:
         raise PolicyRefused(f"invalid arms: {[a.arm_id for a in plan.invalid_arms]}")
     cache = cache or StageCache(home)
