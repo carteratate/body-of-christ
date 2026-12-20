@@ -113,8 +113,9 @@ def test_live_work_is_refused_not_attempted(no_network):
         assert run("run", "--fixture", "prayer", "--fastlane", "--run-id", "fl-1")[0] == 0
     else:
         assert run("run", "--fixture", "prayer", "--fastlane")[0] == 2
-    code, out = run("judge", "--run", "x", "--resume")
-    assert code == 2 and "nothing was judged" in out
+    code, out = run("judge", "command")  # the judge queue (#691): prints, starts nothing
+    assert code == 0 and "claude -p" in out
+    assert run("judge", "pilot", "--run", "jd-1", "--dry-run")[0] == 0
     if not (THEOEVAL / "suites/new_cases.jsonl").exists():  # until the drafted cases (#700) merge
         assert run("plan", "--suite", "full-100")[0] == 2
 

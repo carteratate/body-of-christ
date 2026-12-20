@@ -13,7 +13,7 @@
     .venv/bin/python -m theoeval run --fixture prayer    # an offline fixture run (= sample)
     .venv/bin/python -m theoeval compare --runs RUN_ID --baseline a111 --candidate a110
     .venv/bin/python -m theoeval losses --run RUN_ID --stage collection_trim
-    .venv/bin/python -m theoeval judge ...       # step 2C (#691); not merged yet
+    .venv/bin/python -m theoeval judge ...       # the judge queue (#691), as python -m theoeval.judge
 
 The operator runbook is docs/eval/runbook.md.
 

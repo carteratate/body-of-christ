@@ -4,7 +4,7 @@
     plan       a dry-run execution plan and its budget forecast (calls nothing)
     run        an offline fixture run; a live run is refused until the traced runner
                (#690) and an approved budget exist
-    judge      the judge queue (#691); not here yet, and says so
+    judge      the judge queue (#691): python -m theoeval.judge's commands
     compare    paired per-case score differences between two arms or runs
     losses     the passages a stage cut, with their grades
 
@@ -157,13 +157,11 @@ def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
 
 
 def cmd_judge(args: argparse.Namespace, home: HomeFn) -> int:
-    print(
-        "The judge queue is step 2C (#691) and is not merged yet; nothing was judged.\n"
-        "When it lands it runs only on the Claude Code subscription, refuses any API key or\n"
-        "paid fallback, and resumes missing jobs only.",
-        file=sys.stderr,
-    )
-    return NOT_YET
+    """The judge queue's own CLI (``python -m theoeval.judge``, step 2C), under this one.
+    Its refusals stand: the subscription runs need Carter's confirmation flags."""
+    from theoeval.judge.__main__ import main as judge_main
+
+    return judge_main(args.judge_args or ["--help"])
 
 
 # --- compare -----------------------------------------------------------------------------
@@ -325,10 +323,10 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     r.add_argument("--scenario", default="fresh-visitor")
     r.set_defaults(fn=bind(cmd_run))
 
-    j = sub.add_parser("judge", help="the subscription judge queue (step 2C, #691; not merged yet)")
-    j.add_argument("--run", dest="run_id")
-    j.add_argument("--backend", default="claude-subscription", choices=["claude-subscription"])
-    j.add_argument("--resume", action="store_true")
+    j = sub.add_parser("judge", add_help=False,
+                       help="the subscription judge queue: python -m theoeval.judge's commands (#691)")
+    j.add_argument("judge_args", nargs=argparse.REMAINDER,
+                   help="command, preflight, pilot, status or export, and their options")
     j.set_defaults(fn=bind(cmd_judge))
 
     c = sub.add_parser("compare", help="paired per-case score differences between two arms or runs")

@@ -61,7 +61,7 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
 | `run --suite S` | Refused: a live run needs the traced runner (#690) and an approved budget | none |
 | `compare --runs RUN [RUN2] --baseline ARM --candidate ARM` | Paired per-case score differences. Cases judged against different pools are listed, not compared | none |
 | `losses --run RUN [--stage S]` | Each passage a stage cut, at its first cut, with its grades | none |
-| `judge` | The subscription judge queue. Not here yet: step 2C (#691) adds it | none |
+| `judge …` | The subscription judge queue, the same as `python -m theoeval.judge …` (see `docs/eval/judging.md`). `command`, `status`, `export` and `pilot --dry-run` start nothing; `preflight` and `pilot` use the subscription, so Carter runs them | subscription only, for `preflight` and `pilot` |
 | `export RUN`, `serve` | Re-export Parquet, the read API alone | none |
 | `dashboard` | The read API and the dashboard | `npm ci` on the first run only |
 
