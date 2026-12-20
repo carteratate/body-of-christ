@@ -1,0 +1,221 @@
+"""Generate a fixture's records from its hand-written ``spec.json``.
+
+The spec says what each stage kept, in the fewest facts that determine it (path lists,
+Cohere scores, the listwise choice, cut-offs). This module expands that into the records a
+real traced run writes (StageEvent, Attempt, ProviderSpan, Judgment), so the fixture
+exercises the same schemas 2B's tracer and 2C's judge will write, and the two cannot
+drift: ``tests/test_theoeval_contracts.py`` rebuilds and compares with the committed files.
+
+Rebuild after editing a spec:
+
+    cd services/api && .venv/bin/python -m theoeval.fixture_build prayer
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from theoeval.artifacts import write_jsonl_lines
+from theoeval.records import (
+    ArmConfig,
+    Attempt,
+    Judgment,
+    Passage,
+    ProviderSpan,
+    StageEvent,
+)
+
+FIXTURES = Path(__file__).parent / "fixtures"
+RUBRIC_VERSION = "synthetic-0"
+
+_SPAN_PROVIDERS = {
+    "fts": "fake-fts",
+    "hyde": "fake-hyde",
+    "embed": "fake-embed",
+    "vector_query": "fake-qdrant",
+    "vector_hyde": "fake-qdrant",
+    "cohere": "fake-cohere",
+    "listwise": "fake-listwise",
+}
+
+
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def attempt_id(run_id: str, arm_id: str, repetition: int = 0) -> str:
+    return f"{run_id}:{arm_id}:{repetition}"
+
+
+def set_hash(case_id: str, passage_ids: list[str]) -> str:
+    return sha256(json.dumps([case_id, passage_ids]))
+
+
+def rrf(paths: dict[str, list[str]], k: int) -> list[tuple[str, float]]:
+    """Reciprocal-rank fusion, ties broken by first appearance across the paths."""
+    scores: dict[str, float] = {}
+    first: dict[str, int] = {}
+    n = 0
+    for ids in paths.values():
+        for rank, pid in enumerate(ids, start=1):
+            scores[pid] = scores.get(pid, 0.0) + 1.0 / (k + rank)
+            if pid not in first:
+                first[pid] = n
+                n += 1
+    return sorted(scores.items(), key=lambda kv: (-kv[1], first[kv[0]]))
+
+
+def build(name: str) -> dict[str, list]:
+    d = FIXTURES / name
+    spec = json.loads((d / "spec.json").read_text("utf-8"))
+    alias = spec["aliases"]
+    passages = {
+        p.passage_id: p
+        for p in (Passage.model_validate_json(line) for line in (d / "passages.jsonl").read_text("utf-8").splitlines() if line)
+    }
+    collection = {a: passages[alias[a]].collection for a in alias}
+    order = spec["manifest"]["collection_order"]
+    run_id = spec["manifest"]["run_id"]
+    case_id = spec["case"]["case_id"]
+    started = datetime.fromisoformat(spec["manifest"]["created_at"].replace("Z", "+00:00"))
+
+    events: list[StageEvent] = []
+    attempts: list[Attempt] = []
+    spans: list[ProviderSpan] = []
+    displayed: dict[str, list[str]] = {}
+
+    for arm_raw in spec["arms"]:
+        arm = ArmConfig.model_validate(arm_raw)
+        att = attempt_id(run_id, arm.arm_id)
+        seq = 0
+
+        def emit(stage: str, **kw) -> None:
+            pid = kw.pop("alias")
+            events.append(StageEvent(attempt_id=att, stage=stage, stage_seq=seq, passage_id=alias[pid], **kw))
+
+        # 1. Retrieval paths. HyDE's path exists only when the arm runs HyDE.
+        paths = {p: ids for p, ids in spec["retrieval"]["paths"].items() if p != "hyde" or arm.hyde}
+        for path, ids in paths.items():
+            seq += 1
+            for r, a in enumerate(ids, start=1):
+                emit(f"retrieve:{path}", alias=a, path=path, collection=collection[a], output_rank=r, decision="kept")
+
+        # 2. Fusion.
+        seq += 1
+        fused = rrf(paths, spec["retrieval"]["rrf_k"])
+        for r, (a, score) in enumerate(fused, start=1):
+            emit("fuse", alias=a, collection=collection[a], input_rank=None, output_rank=r, raw_score=round(score, 6), decision="kept")
+
+        # 3. Per-collection trim by fused rank.
+        seq += 1
+        cut = spec["retrieval"]["collection_trim"]
+        survivors: dict[str, list[str]] = {c: [] for c in order}
+        for c in order:
+            in_c = [a for a, _ in fused if collection[a] == c]
+            for r, a in enumerate(in_c, start=1):
+                if r <= cut:
+                    survivors[c].append(a)
+                    emit("collection_trim", alias=a, collection=c, input_rank=r, output_rank=r, cutoff=cut, decision="kept")
+                else:
+                    emit("collection_trim", alias=a, collection=c, input_rank=r, cutoff=cut, decision="dropped",
+                         reason=f"rank {r} in {c} is past the collection trim of {cut}")
+
+        # 4. Cohere, per collection, then its seat cut (listwise arm) or the quota cap.
+        if arm.dedicated_rerank:
+            seq += 1
+            scores = spec["cohere"]["scores"]
+            ranked: dict[str, list[str]] = {}
+            for c in order:
+                ranked[c] = sorted(survivors[c], key=lambda a: -scores[a])
+                for r, a in enumerate(ranked[c], start=1):
+                    emit("cohere", alias=a, collection=c, input_rank=survivors[c].index(a) + 1, output_rank=r,
+                         raw_score=scores[a], decision="kept")
+            seq += 1
+            seats = spec["cohere"]["seats_per_collection"]
+            stage = "seat_trim" if arm.listwise_rerank else "quota_cap"
+            for c in order:
+                kept = []
+                for r, a in enumerate(ranked[c], start=1):
+                    if r <= seats:
+                        kept.append(a)
+                        emit(stage, alias=a, collection=c, input_rank=r, output_rank=r, cutoff=seats, decision="kept")
+                    else:
+                        emit(stage, alias=a, collection=c, input_rank=r, cutoff=seats, decision="dropped",
+                             reason=f"Cohere rank {r} in {c} is past the {stage.replace('_', ' ')} of {seats}")
+                survivors[c] = kept
+
+        # 5. Listwise selection over the pooled seats. Omissions carry no invented reason.
+        if arm.listwise_rerank:
+            seq += 1
+            selected = spec["listwise"]["selected"]
+            pool = [a for c in order for a in survivors[c]]
+            for i, a in enumerate(pool, start=1):
+                if a in selected:
+                    emit("listwise", alias=a, collection=collection[a], input_rank=i,
+                         output_rank=selected.index(a) + 1, decision="kept")
+                else:
+                    emit("listwise", alias=a, collection=collection[a], input_rank=i, decision="not_selected")
+            for c in order:
+                survivors[c] = sorted((a for a in survivors[c] if a in selected), key=selected.index)
+
+        # 6. Display: collection order, then the last stage's order within each.
+        seq += 1
+        shown = [a for c in order for a in survivors[c]]
+        for r, a in enumerate(shown, start=1):
+            emit("display", alias=a, collection=collection[a], output_rank=r, decision="kept")
+        displayed[arm.arm_id] = [alias[a] for a in shown]
+
+        timings = spec["timings_ms"][arm.arm_id]
+        for stage, (s, e) in timings.items():
+            spans.append(ProviderSpan(
+                span_id=f"{att}:{stage}", attempt_id=att, stage=stage, provider=_SPAN_PROVIDERS[stage],
+                billing="fake", start_ns=s * 1_000_000, end_ns=e * 1_000_000,
+            ))
+        attempts.append(Attempt(
+            attempt_id=att, run_id=run_id, case_id=case_id, arm_id=arm.arm_id, source="fixture",
+            started_at=started, finished_at=started + timedelta(milliseconds=max(e for _, e in timings.values())),
+            completion="completed",
+        ))
+
+    # Judgments: one per pooled passage (arm-independent), one set judgment per display.
+    judgments: list[Judgment] = []
+    for a, grade in spec["grades"].items():
+        p = passages[alias[a]]
+        judgments.append(Judgment(
+            judgment_id=f"synthetic:passage:{p.passage_id}",
+            request_hash=sha256(json.dumps([case_id, p.content_sha256, RUBRIC_VERSION])),
+            case_id=case_id, task="passage", subject_hash=p.content_sha256, passage_id=p.passage_id,
+            rubric_version=RUBRIC_VERSION, backend="synthetic", grade=grade,
+            justification="Synthetic fixture grade; no model produced it.",
+        ))
+    for arm_id, g in spec["set_grades"].items():
+        h = set_hash(case_id, displayed[arm_id])
+        judgments.append(Judgment(
+            judgment_id=f"synthetic:set:{h[:16]}",
+            request_hash=sha256(json.dumps([case_id, h, RUBRIC_VERSION])),
+            case_id=case_id, task="set", subject_hash=h, rubric_version=RUBRIC_VERSION, backend="synthetic",
+            complementarity=g["complementarity"], holistic=g["holistic"],
+            justification="Synthetic fixture grade; no model produced it.",
+        ))
+
+    return {
+        "stage_events.jsonl": events,
+        "attempts.jsonl": attempts,
+        "provider_spans.jsonl": spans,
+        "judgments.jsonl": judgments,
+    }
+
+
+def write(name: str) -> None:
+    for fname, records in build(name).items():
+        write_jsonl_lines(FIXTURES / name / fname, records)
+
+
+if __name__ == "__main__":
+    for n in sys.argv[1:] or ["prayer"]:
+        write(n)
+        print(f"rebuilt fixtures/{n}")

@@ -1,0 +1,167 @@
+"""The run-directory layout: where a run's records live and how they are written.
+
+    $THEOEVAL_HOME/runs/<run_id>/       (default ~/.local/share/theoeval; never inside Git)
+        manifest.json                   written once, atomically
+        attempts.jsonl                  append-only
+        passages.jsonl                  append-only
+        stage_events.jsonl              append-only
+        provider_spans.jsonl            append-only
+        judgments.jsonl                 append-only
+        derived/<name>.jsonl            recomputable (scores per profile); replaced atomically
+        tables/                         reserved for Parquet exports (DuckDB), step 1
+
+Append-only files get one validated record per line, flushed and fsynced, so a crash loses
+at most the line being written. The reader skips a torn final line and reports it; a torn
+line anywhere else is corruption and raises. Records are validated on write and on read,
+so a file never holds something the schema refuses.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from pathlib import Path
+from typing import TypeVar
+
+from pydantic import ValidationError
+
+from theoeval.records import (
+    Attempt,
+    Judgment,
+    Manifest,
+    Passage,
+    ProviderSpan,
+    Record,
+    StageEvent,
+)
+
+R = TypeVar("R", bound=Record)
+
+APPEND_ONLY: dict[type[Record], str] = {
+    Attempt: "attempts.jsonl",
+    Passage: "passages.jsonl",
+    StageEvent: "stage_events.jsonl",
+    ProviderSpan: "provider_spans.jsonl",
+    Judgment: "judgments.jsonl",
+}
+
+
+class ArtifactError(RuntimeError):
+    pass
+
+
+def default_home() -> Path:
+    env = os.environ.get("THEOEVAL_HOME")
+    return Path(env) if env else Path.home() / ".local" / "share" / "theoeval"
+
+
+def _inside_git(path: Path) -> Path | None:
+    for parent in (path, *path.parents):
+        if (parent / ".git").exists():
+            return parent
+    return None
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+
+
+def write_jsonl_lines(path: Path, records: Iterable[Record]) -> None:
+    """Replace a whole JSONL file atomically (derived outputs, fixture files)."""
+    atomic_write_text(path, "".join(r.model_dump_json() + "\n" for r in records))
+
+
+@dataclass
+class ReadResult:
+    records: list
+    torn_tail: bool = False
+
+
+def read_jsonl(path: Path, kind: type[R]) -> ReadResult:
+    """Read and validate a JSONL file of ``kind``; tolerate only a torn final line."""
+    if not path.exists():
+        return ReadResult([])
+    raw = path.read_text(encoding="utf-8")
+    lines = raw.split("\n")
+    complete_tail = raw.endswith("\n") or raw == ""
+    out: list[R] = []
+    torn = False
+    for i, line in enumerate(lines):
+        if not line:
+            continue
+        last = i == len(lines) - 1
+        try:
+            out.append(kind.model_validate(json.loads(line)))
+        except (json.JSONDecodeError, ValidationError) as e:
+            if last and not complete_tail:
+                torn = True
+                break
+            raise ArtifactError(f"{path}:{i + 1}: {e}") from e
+    return ReadResult(out, torn)
+
+
+@dataclass
+class RunDir:
+    """One run's directory. Create it with :meth:`create`, reopen it with :meth:`open`."""
+
+    path: Path
+
+    @classmethod
+    def create(cls, manifest: Manifest, home: Path | None = None) -> RunDir:
+        root = (home or default_home()).resolve()
+        repo = _inside_git(root)
+        if repo is not None:
+            raise ArtifactError(f"runs stay outside Git; {root} is inside {repo}")
+        path = root / "runs" / manifest.run_id
+        if path.exists():
+            raise ArtifactError(f"run {manifest.run_id} already exists; runs are immutable")
+        path.mkdir(parents=True)
+        atomic_write_text(path / "manifest.json", manifest.model_dump_json(indent=2) + "\n")
+        return cls(path)
+
+    @classmethod
+    def open(cls, run_id: str, home: Path | None = None) -> RunDir:
+        path = (home or default_home()).resolve() / "runs" / run_id
+        if not (path / "manifest.json").exists():
+            raise ArtifactError(f"no run {run_id} under {path.parent}")
+        return cls(path)
+
+    def manifest(self) -> Manifest:
+        return Manifest.model_validate_json((self.path / "manifest.json").read_text("utf-8"))
+
+    def append(self, record: Record) -> None:
+        name = APPEND_ONLY.get(type(record))
+        if name is None:
+            raise ArtifactError(f"{type(record).__name__} is not an append-only record")
+        line = type(record).model_validate(record.model_dump()).model_dump_json() + "\n"
+        with open(self.path / name, "a", encoding="utf-8") as f:
+            f.write(line)
+            f.flush()
+            os.fsync(f.fileno())
+
+    def read(self, kind: type[R]) -> ReadResult:
+        name = APPEND_ONLY.get(kind)
+        if name is None:
+            raise ArtifactError(f"{kind.__name__} is not an append-only record")
+        return read_jsonl(self.path / name, kind)
+
+    def iter(self, kind: type[R]) -> Iterator[R]:
+        yield from self.read(kind).records
+
+    def write_derived(self, name: str, records: Iterable[Record]) -> None:
+        if "/" in name or name.startswith("."):
+            raise ArtifactError(f"bad derived name {name!r}")
+        write_jsonl_lines(self.path / "derived" / f"{name}.jsonl", records)

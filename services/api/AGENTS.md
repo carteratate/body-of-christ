@@ -68,6 +68,12 @@ part of that key: leave one out and two arms that differ only in it silently sha
 `hyde_cohere_luna_seats10t80_ftsminmatch_hydesample` is production with its own HyDE draw, the
 noise floor any HyDE change must clear. Record cost against the model actually called.
 
+**The evaluation platform (#686) is being built in `theoeval/`**, beside `app/` and outside the
+image. Its records, run layout, spend policy and fakes are in `docs/eval/eval-platform-contracts.md`.
+It is offline by default: a fake refuses a request its fixture lacks, and nothing runs paid
+without a cap Carter authorized. Its fixture records are generated (`python -m
+theoeval.fixture_build`), so edit `spec.json` and rebuild rather than editing them by hand.
+
 ## Focused search details
 
 `rag/search_plan.py` validates a focused plan and sets its budgets: one collection, a terminal

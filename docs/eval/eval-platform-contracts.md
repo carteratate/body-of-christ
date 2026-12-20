@@ -1,0 +1,96 @@
+# Evaluation platform: shared contracts (step 0)
+
+Map issue #686, step 0 issue #687. The code is `services/api/theoeval/`. It is offline
+tooling: the API image copies only `app/`, so none of this is deployed.
+
+## Records
+
+`theoeval/records.py` defines eight record types. Each has a schema version `v`, and a
+record from another version is refused on load. Each record is frozen and refuses unknown
+fields.
+
+| Record | What it holds |
+|---|---|
+| `Case` | A question and how it is searched. When `collections`, `quota` or `scopes` is left `None`, the run resolves the production default |
+| `Manifest` | A run's identity and everything that decides whether two runs are comparable, including its `ArmConfig`s |
+| `Attempt` | One case under one arm and repetition. A retry is a new attempt with a parent |
+| `Passage` | A passage's identity and facts at one corpus version. It holds a content hash, never the text |
+| `StageEvent` | What one stage did to one passage: `kept` (with a rank), `dropped` (with a reason), `merged` (into another passage) or `not_selected` (an opaque model omission, with no invented reason) |
+| `ProviderSpan` | One provider call: monotonic times, retries, usage, and a `billing` of `fake`, `subscription` or `paid`. Only a `paid` span carries dollars |
+| `Judgment` | One judge output, with the grades its task needs. `backend: synthetic` marks a grade no model produced |
+| `Score` | A derived score. It can be recomputed from judgments and is never the source of truth |
+
+`ArmConfig` covers the plan's eight architecture arms: `hyde`, `dedicated_rerank` and
+`listwise_rerank`, so `code` runs from `000` to `111`. A `pipeline` field can pin a
+registry entry, such as production as its own control arm.
+
+## Run directories
+
+`theoeval/artifacts.py` lays out a run like this:
+
+```
+$THEOEVAL_HOME/runs/<run_id>/        default ~/.local/share/theoeval; refused inside Git
+    manifest.json                    written once, atomically; a run id is never reused
+    attempts.jsonl  passages.jsonl  stage_events.jsonl  provider_spans.jsonl  judgments.jsonl
+                                     append-only, one validated record per line, fsynced
+    derived/<name>.jsonl             recomputable outputs (scores per profile), replaced atomically
+    tables/                          reserved for Parquet exports queried with DuckDB (step 1)
+```
+
+A torn final line, left by a crash mid-write, is skipped and reported. A bad line anywhere
+else raises.
+
+## Spending policy
+
+`theoeval/policy.py` defines three run modes:
+
+- **`offline`** (the default) allows only fakes.
+- **`subscription`** adds the Claude Code subscription judge, and never a paid provider.
+- **`paid`** needs a positive cap and the name of whoever authorized it. Before each paid
+  request it reserves that request's worst-case cost, then settles the actual cost afterwards.
+
+The plan authorizes no amount, so nothing runs in `paid` today.
+
+## Fakes
+
+`theoeval/fakes.py` has one fake for each provider:
+
+- keyword search;
+- Qdrant, for both the query path and the HyDE path;
+- HyDE;
+- embeddings;
+- Cohere;
+- the listwise model;
+- the judge.
+
+Each fake checks the spend policy, records a fake span, and returns only what the fixture
+recorded. Asked anything the fixture doesn't hold, it raises `NotInFixture`. None of them
+imports a client library or opens a socket.
+
+## The prayer fixture
+
+`theoeval/fixtures/prayer/` holds the fixture's files:
+
+- `spec.json` is written by hand. It holds the case, two arms (`a111`, the production
+  shape, and `a110`, with no listwise step), the three retrieval lists, the Cohere scores,
+  the listwise choice, the timings and the grades. **All of it is synthetic.**
+- `passages.jsonl` and `texts.jsonl` hold twelve real passages, all from public-domain
+  documents with full reader access. They are the curated example's passages without the
+  excerpt-only Compendium, plus six found by keyword search. They come from a read-only
+  query of the corpus on 20 Dec 2026.
+- `stage_events.jsonl`, `attempts.jsonl`, `provider_spans.jsonl` and `judgments.jsonl` are
+  generated from the spec:
+
+  ```
+  cd services/api && .venv/bin/python -m theoeval.fixture_build prayer
+  ```
+
+  A test fails if the committed files differ from what the spec builds.
+
+`theoeval.fixture.load_fixture("prayer")` validates every record and the links between
+them, and offers `displayed(attempt)`, `losses(attempt)` (the first stage that cut each
+passage), `text(passage)` and `passage_grade(passage)`. One example: in both arms the
+per-collection trim cuts Augustine's commentary on the Sermon on the Mount, which is graded 4.
+
+The tests are in `services/api/tests/test_theoeval_contracts.py`. They run with the
+network blocked and provider credentials removed.
