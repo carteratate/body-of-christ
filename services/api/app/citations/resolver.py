@@ -499,7 +499,8 @@ def _outline(work: Work, locator: str) -> _Found:
         return found
     # Finer than this edition divides ("Confessions 10.27.38" where the corpus stops at
     # book 10, chapter 27): the enclosing place, when nothing inside it is numbered further.
-    for n in range(len(cited) - 1, 0, -1):
+    # Never for chapter:verse, which is Scripture's form, not a division of this work.
+    for n in range(len(cited) - 1, 0, -1) if not re.fullmatch(r"\s*\d+\s*:\s*\d+.*", locator) else ():
         coarse, deepest = _match(work, cited[:n], loc.steps_text(cited[:n]))
         if coarse.rows:
             if deepest:
@@ -534,10 +535,14 @@ def resolve(citation: Citation, index: CitationIndex, *, scope: frozenset[str] |
     if bib.VULGATE_FORM.search(citation.work):  # "Psalms (Vulgate)": the numbering goes with the place
         citation = Citation(citation.rank, bib.VULGATE_FORM.sub(" ", citation.work).strip(),
                             f"{citation.locator or ''} (Vulgate)".strip(), citation.author, citation.raw)
-    match = index.find(citation)
-    if not match.works and (book := bib.book(citation.work)) and (
-            not citation.author or _author_words(citation.author) & _BIBLICAL_AUTHORS):
-        match = index.find(Citation(citation.rank, book, citation.locator, None, citation.raw))
+    scripture = (book := bib.book(citation.work)) is not None and (
+        not citation.author or bool(_author_words(citation.author) & _BIBLICAL_AUTHORS))
+    # A Bible book named with no author, or by its own author, is the Bible, even when a
+    # Father's letter or a commentary shares the name ("Letter to the Romans 8:28").
+    match = index.find(Citation(citation.rank, book, citation.locator, None, citation.raw)) \
+        if scripture and book else WorkMatch(())
+    if not match.works:
+        match = index.find(citation)
     works: tuple[Work, ...] = match.works
     if not works:
         if match.by_title:

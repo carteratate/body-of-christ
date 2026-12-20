@@ -93,6 +93,7 @@ ROWS = [
         passage_id="trent-13-ref-4"),
     # Review r2: Fathers' letters named like Bible books, and a Retractations row.
     row("bible", "Romans", "Romans 4:1–25", passage_id="rom-4"),
+    row("bible", "1 Corinthians", "1 Corinthians 13:1–13", passage_id="1cor-13"),
     row("church-fathers", "Epistle to the Romans", "Epistle to the Romans, Chapter IV", "Ignatius",
         passage_id="ign-rom-4"),
     row("church-fathers", "First Epistle to the Corinthians", "First Epistle to the Corinthians, Chapter XIII",
@@ -420,3 +421,27 @@ def test_a_numbering_tag_on_the_work_and_a_misattributed_standard_work(index):
     res = r(index, "Summa Theologiae", "II-II, q. 83, a. 2", "Bonaventure")
     assert res.outcome == "not_found" and "Thomas Aquinas" in res.reason
     assert r(index, "Summa Theologiae", "II-II, q. 83, a. 2, co.", "Aquinas").outcome == "resolved"
+
+
+# --- review r3 ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("work, locator, expected", [
+    ("Letter to the Romans", "8:28", ("rom-8-18",)),
+    ("Epistle to the Romans", "4:3", ("rom-4",)),
+    ("The First Epistle of Saint Paul to the Corinthians", "13", ("1cor-13",)),  # the Bible's, not Clement's
+])
+def test_a_bible_book_by_its_long_name_is_the_bible(index, work, locator, expected):
+    res = r(index, work, locator)
+    assert res.passage_ids == expected and "clem-13" not in res.passage_ids and "ign-rom-4" not in res.passage_ids
+    assert bib.book(work) in ("Romans", "1 Corinthians")
+
+
+def test_chapter_and_verse_never_fall_back_to_a_chapter_of_another_work(index):
+    # Ignatius has a chapter IV; "4:3" is Scripture's form, so it is not that chapter.
+    assert r(index, "Epistle to the Romans", "4:3", "Ignatius").outcome == "not_found"
+
+
+def test_a_roman_five_is_never_a_verse(index):
+    assert outline("V.9") == ((None, 5, 5), (None, 9, 9)) and outline("Book V") == (("book", 5, 5),)
+    assert outline("vv. 3-5") == (("verse", 3, 5),) and outline("ver. 3") == (("verse", 3, 3),)

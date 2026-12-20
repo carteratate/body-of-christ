@@ -38,7 +38,7 @@ for _canon, _words in {
     "discourse": ("discourse", "disc"),
     "oration": ("oration", "orat"),
     "treatise": ("treatise",),
-    "verse": ("ver", "verse", "verses", "v", "vv"),
+    "verse": ("ver", "verse", "verses", "vv"),  # never a bare "v": "V.1" is book five
     "mansion": ("mansion", "mansions"),
 }.items():
     for _w in _words:

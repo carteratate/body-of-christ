@@ -59,10 +59,30 @@ for _book, _names in BOOKS.items():
             ALIASES.setdefault(_v, _book)
 
 
+# Long forms of a book's name: "The First Letter of Saint Paul to the Corinthians",
+# "Epistle of James", "Gospel according to Saint John", "Book of Genesis".
+_ORDINAL = {"first": "1", "second": "2", "third": "3", "i": "1", "ii": "2", "iii": "3", "1": "1", "2": "2", "3": "3"}
+_LONG = (  # on title keys, where "the", "of", "to" and "saint" are already gone
+    re.compile(r"^(?:(first|second|third|i{1,3}|[123]) )?(?:epistle|letter)s?(?: paul(?: apostle)?)? (.+)$"),
+    re.compile(r"^(?:holy )?gospel (?:according )?(.+)$"),
+    re.compile(r"^(?:book|prophecy|prophet) (.+)$"),
+)
+
+
 def book(name: str) -> str | None:
     """The corpus title of the book a citation names, or None."""
     k = title_key(name.rstrip("."))
-    return ALIASES.get(k) or ALIASES.get(k.replace(" ", ""))
+    found = ALIASES.get(k) or ALIASES.get(k.replace(" ", ""))
+    if found or not k:
+        return found
+    spaced = " ".join(re.findall(r"[a-z0-9]+", k.replace("'", "")))
+    for pat in _LONG:
+        if m := pat.match(spaced):
+            ordinal, rest = (m.group(1), m.group(2)) if pat.groups == 2 else (None, m.group(1))
+            cand = f"{_ORDINAL[ordinal]} {rest}" if ordinal else rest
+            if hit := ALIASES.get(cand) or ALIASES.get(cand.replace(" ", "")):
+                return hit
+    return None
 
 
 # Rows of datapipeline/bible_versification.csv: (book, source range, target range). The
