@@ -87,7 +87,8 @@ export type Card = {
   excerpt_only?: boolean;
 };
 
-// Context shown with a card: an objection or its reply (stage attach_context).
+// Context shown with a card (stage attach_context). relation names the card: answered_by (an
+// objection; the parts are its answer) or answers (a reply; the part is its objection).
 export type AttachedCard =
   | (Card & { relation: string | null; stage: string; missing?: undefined })
   | { passage_id: string; relation: string | null; missing: true };
