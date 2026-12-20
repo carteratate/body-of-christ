@@ -112,13 +112,18 @@ def retrieval_settings() -> dict[str, Any]:
 
 
 def registry_pipeline(name: str):
-    """A pipeline by name: a registry entry, a Fastlane arm (``fastlane_<code>``) or a
-    path-subset arm (``paths_<bits>``), the last two kept out of PIPELINES on purpose.
-    None when there is no such pipeline."""
-    from app.rag.pipelines.registry import FASTLANE_ARMS, PATH_ARMS, PIPELINES
+    """A pipeline by name: a registry entry, a Fastlane arm (``fastlane_<code>``), a
+    path-subset arm (``paths_<bits>``) or a citation arm (``cite_...``, #728), the last
+    three kept out of PIPELINES on purpose. None when there is no such pipeline."""
+    from app.rag.pipelines.registry import FASTLANE_ARMS, PATH_ARMS, PIPELINES, citation_arm
 
     if name in PIPELINES:
         return PIPELINES[name]
+    if name.startswith("cite_"):
+        try:
+            return citation_arm(name)
+        except ValueError:
+            return None
     for prefix, arms in (("fastlane_", FASTLANE_ARMS), ("paths_", PATH_ARMS)):
         if name.startswith(prefix):
             return arms.get(name.removeprefix(prefix))
@@ -140,6 +145,10 @@ def retrieval_shape(arm: ArmConfig) -> dict[str, Any] | InvalidArm:
         if actual != claimed:
             code = "".join("1" if b else "0" for b in actual)
             return InvalidArm(arm.arm_id, f"{arm.pipeline} is arm {code}, the arm says {arm.code}")
+        citation = getattr(config, "citation", None)
+        if citation is not None and citation.mode == "alone":
+            # #728 configuration 1 retrieves nothing: its candidates are its citations.
+            return {"citation_alone": dataclasses.asdict(citation)}
         return {"pipeline_retrieval": dataclasses.asdict(config.retrieval)}
     return {"hyde": arm.hyde, "retrieval": dict(arm.settings.get("retrieval", {}))}
 
