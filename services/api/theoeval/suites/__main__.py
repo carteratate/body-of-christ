@@ -60,8 +60,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     arms = EIGHT_ARMS if not args.arms else tuple(a for a in EIGHT_ARMS if a.code in args.arms)
+    try:
+        suite = load_suite(args.suite)
+    except SuiteUnavailable as exc:
+        print(exc, file=sys.stderr)
+        return 2
     plan = build_plan(
-        load_suite(args.suite), args.scenario, arms,
+        suite, args.scenario, arms,
         corpus=CorpusIdentity(args.corpus, "unresolved", "unresolved"),
         repetitions=args.repetitions, seed=args.seed,
     )

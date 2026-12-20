@@ -9,7 +9,8 @@ kill, :func:`recover` sorts every plan item into one of:
 - **orphaned**: its latest attempt is still ``running`` with nothing reserved, so the
   process died mid-attempt. The resume appends that attempt again as ``abandoned``
   (reason ``interrupted``), then runs a new attempt with it as parent;
-- **blocked**: its latest attempt still holds a paid reservation, whatever its state. That request's real cost
+- **blocked**: its latest attempt is not completed or degraded and still holds a paid
+  reservation (the spend policy refuses to start while any reservation is open). That request's real cost
   is unknown, so nothing resumes until an operator settles it (the spend policy refuses
   too);
 - **to_run**: never attempted, or its last attempt failed or was abandoned and the retry

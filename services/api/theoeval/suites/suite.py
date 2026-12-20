@@ -144,6 +144,9 @@ def _manifest(name: str) -> dict[str, Any]:
     if not path.exists():
         raise SuiteError(f"no suite {name!r}; known: {suite_names()}")
     raw = json.loads(path.read_text("utf-8"))
+    unknown = set(raw) - {"name", "description", "source", "subset_of", "expect_count", "requires", "case_ids", "select"}
+    if unknown:
+        raise SuiteError(f"{path.name}: unknown keys {sorted(unknown)}")
     if raw.get("name") != name:
         raise SuiteError(f"{path.name} names itself {raw.get('name')!r}")
     if ("case_ids" in raw) == ("select" in raw):
