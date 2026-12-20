@@ -1,14 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  COMPONENT_KEYS,
-  DEFAULT_EXPLORE,
-  type ExploreParams,
-  exploreQuery,
-  isDefault,
-  num,
-} from "@/lib/format";
+import { COMPONENT_KEYS, DEFAULT_EXPLORE, type ExploreParams, exploreQuery, isDefault, num } from "@/lib/format";
 import type { Explore } from "@/lib/types";
 
 type Frozen = { arm_id: string; label: string; original: number | null; position: number | null };
@@ -129,32 +122,34 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
         </label>
       </div>
       {error && <p className="error">{error}</p>}
-      <table>
-        <thead>
-          <tr>
-            <th>Arm</th>
-            <th className="n">Q original-v1</th>
-            <th className="n">Q position-v1</th>
-            <th className="n">{exploring ? "Q exploratory" : ""}</th>
-            <th className="n">{exploring ? "Rank" : ""}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {frozen.map((f) => (
-            <tr key={f.arm_id}>
-              <td>
-                {f.arm_id} <span className="muted small">{f.label}</span>
-              </td>
-              <td className="n">{num(f.original, 2)}</td>
-              <td className="n">{num(f.position, 2)}</td>
-              <td className="n" data-testid={`explore-q-${f.arm_id}`}>
-                {exploring ? num(value(f.arm_id), 2) : ""}
-              </td>
-              <td className="n">{exploring && result ? ranked.findIndex((r) => r.arm_id === f.arm_id) + 1 : ""}</td>
+      <div className="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Arm</th>
+              <th className="n">Q original-v1</th>
+              <th className="n">Q position-v1</th>
+              <th className="n">{exploring ? "Q exploratory" : ""}</th>
+              <th className="n">{exploring ? "Rank" : ""}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {frozen.map((f) => (
+              <tr key={f.arm_id}>
+                <td>
+                  {f.arm_id} <span className="muted small">{f.label}</span>
+                </td>
+                <td className="n">{num(f.original, 2)}</td>
+                <td className="n">{num(f.position, 2)}</td>
+                <td className="n" data-testid={`explore-q-${f.arm_id}`}>
+                  {exploring ? num(value(f.arm_id), 2) : ""}
+                </td>
+                <td className="n">{exploring && result ? ranked.findIndex((r) => r.arm_id === f.arm_id) + 1 : ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

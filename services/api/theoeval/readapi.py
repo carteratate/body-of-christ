@@ -61,7 +61,59 @@ DEFINITIONS: dict[str, dict[str, str]] = {
              "scope": "As Q.", "range": "0-75 at the default weights"},
     "latency": {"name": "End-to-end time", "formula": "Attempt finished_at − started_at.",
                 "scope": "Fixture runs carry the spec's hand-written timings, not measurements.", "range": "ms"},
+    "latency_p95": {"name": "95th-percentile time", "formula": "Nearest-rank 95th percentile of end-to-end times.",
+                    "scope": "Latency-eligible attempts of the arm.", "range": "ms"},
+    "critical_path": {"name": "Critical path", "formula": "Last span end − first span start, following the chain of "
+                      "spans each waited on. Parallel durations are never summed.", "scope": "One attempt.", "range": "ms"},
+    "cost_per_attempt": {"name": "Estimated cost per attempt", "formula": "Σ usage × pinned unit price ÷ attempts.",
+                         "scope": "Every attempt, failures included; an estimate, not spend.", "range": "USD"},
+    "cost_estimate": {"name": "Estimated standalone cost", "formula": "Σ usage × the run's pinned unit prices.",
+                      "scope": "Every span of the arm's attempts.", "range": "USD"},
+    "cost_per_success": {"name": "Cost per success", "formula": "Estimated cost of all attempts ÷ completed attempts.",
+                         "scope": "Failures' cost counts; their results do not.", "range": "USD"},
+    "spend": {"name": "Spend", "formula": "Σ cost of paid spans.", "scope": "Actual dollars; fakes and subscription "
+              "judging are never production dollars.", "range": "USD"},
+    "reliability": {"name": "First-attempt success", "formula": "Completed first attempts ÷ first attempts.",
+                    "scope": "Retries and fallbacks are reported, never hidden.", "range": "0-1"},
+    "experienced_success": {"name": "Experienced success", "formula": "Questions with a completed attempt ÷ questions.",
+                            "scope": "What a user got, retries included.", "range": "0-1"},
+    "blocks": {"name": "Promotion blocks", "formula": "Count of attribution, voice, citation, access, rights and scope "
+               "failures on display.", "scope": "Blocks promotion whatever Q says.", "range": "count"},
+    "grade_histogram": {"name": "Displayed grades", "formula": "Cards shown at each grade; a repeat counts as 0.",
+                        "scope": "Paired open questions.", "range": "count"},
+    "strong_precision": {"name": "Strong precision", "formula": "Cards graded 3+ ÷ cards shown.",
+                         "scope": "Per attempt, then averaged.", "range": "0-1"},
+    "weak_burden": {"name": "Weak burden", "formula": "Cards graded 0-1 (or repeated) ÷ cards shown.",
+                    "scope": "Per attempt, then averaged.", "range": "0-1"},
+    "first_strong_rank": {"name": "First strong rank", "formula": "Position of the first card graded 3+.",
+                          "scope": "Attempts that showed one.", "range": "1-"},
+    "reciprocal_rank": {"name": "Reciprocal rank", "formula": "1 ÷ first strong rank; 0 when none.",
+                        "scope": "Per attempt, then averaged.", "range": "0-1"},
+    "known_recall": {"name": "Known recall", "formula": "Strong passages shown ÷ strong passages in the judged pool.",
+                     "scope": "Recall against known judged evidence only.", "range": "0-1"},
+    "paired_diff": {"name": "Paired difference", "formula": "Mean of Q(arm) − Q(baseline) over paired questions, with "
+                    "a 95% bootstrap interval resampling whole families.", "scope": "Paired open questions.",
+                    "range": "points"},
+    "transition.efficiency": {"name": "Selection efficiency", "formula": "Gain kept ÷ best gain reachable from the same "
+                              "input under the same per-collection limits (gain 2^g − 1).",
+                              "scope": "Macro-averaged over questions where defined.", "range": "0-1"},
+    "transition.topk_efficiency": {"name": "Keep-incoming-top-k efficiency", "formula": "Gain of the incoming top k "
+                                   "by rank ÷ the same legal best.", "scope": "The bypass to compare with.", "range": "0-1"},
+    "transition.cap_cost": {"name": "Cap cost", "formula": "1 − legal best ÷ unconstrained best k.",
+                            "scope": "What the per-collection limit cost.", "range": "0-1"},
+    "transition.strong_survival": {"name": "Strong survival", "formula": "Grade 3+ passages kept ÷ grade 3+ in.",
+                                   "scope": "Macro-averaged.", "range": "0-1"},
+    "transition.grade4_survival": {"name": "Grade-4 survival", "formula": "Grade 4 kept ÷ grade 4 in.",
+                                   "scope": "Macro-averaged.", "range": "0-1"},
+    "transition.low_removed": {"name": "Low grades removed", "formula": "Grade 0-1 cut ÷ grade 0-1 in.",
+                               "scope": "Macro-averaged.", "range": "0-1"},
 }
+for _k in ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in", "strong_out"):
+    DEFINITIONS[f"transition.{_k}"] = {"name": _k.replace("_", " "), "formula": "Count per question.",
+                                       "scope": "Macro-averaged over questions where defined.", "range": "count"}
+for _k in (1, 3, 5, 10):
+    DEFINITIONS[f"hit@{_k}"] = {"name": f"Hit@{_k}", "formula": f"Share of attempts with a card graded 3+ in the first {_k}.",
+                                "scope": "Paired open questions.", "range": "0-1"}
 
 
 class NotFound(LookupError):

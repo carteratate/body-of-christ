@@ -178,8 +178,9 @@ class Views:
             excl = [s.excluded for s in self.scored if s.attempt.arm_id == arm and s.excluded]
             arms.append({
                 "arm_id": arm,
-                "Q": fig(agg.value if agg else None, "Q", numerator=agg.components.get("base") if agg else None,
-                         denominator=n, scope=f"{n} paired open question(s), each weighted equally",
+                "Q": fig(agg.value if agg else None, "Q",
+                         numerator=None if not agg or agg.value is None else agg.value * n,
+                         denominator=n, scope=f"Σ per-question Q ÷ {n} paired open question(s), each weighted equally",
                          version=self.version, exclusions=excl, contributing=agg.contributing if agg else ()),
                 "latency_median": fig(median(lat) if lat else None, "latency", numerator=None, denominator=len(lat),
                                       scope="latency-eligible attempts, finished minus started", unit="ms",
@@ -273,7 +274,9 @@ class Views:
                     categories[self.r.cases[c].category or "uncategorised" if c in self.r.cases else "?"].append(q)
             entry = {
                 "arm_id": arm,
-                "Q": fig(agg.value if agg else None, "Q", denominator=n, scope=f"{n} paired open question(s)",
+                "Q": fig(agg.value if agg else None, "Q",
+                         numerator=None if not agg or agg.value is None else agg.value * n,
+                         denominator=n, scope=f"Σ per-question Q ÷ {n} paired open question(s)",
                          version=self.version, contributing=agg.contributing if agg else ()),
                 "components": {k: fig(agg.components.get(k) if agg else None, k, denominator=n, version=self.version,
                                       scope=f"mean over {n} paired open question(s)")
@@ -390,7 +393,9 @@ class Views:
             per_arm[arm] = {"values": lat, "median": fig(median(lat) if lat else None, "latency", denominator=len(lat),
                                                          unit="ms", version="timing-v1", scope="latency-eligible attempts",
                                                          contributing=[a.attempt_id for a in mine]),
-                            "p95": _p(lat, 0.95), "min": lat[0] if lat else None, "max": lat[-1] if lat else None}
+                            "p95": _p(lat, 0.95), "min": lat[0] if lat else None, "max": lat[-1] if lat else None,
+                            "attempts": [{"attempt_id": a.attempt_id, "case_id": a.case_id, "ms": _ms(a),
+                                          "completion": a.completion} for a in mine]}
         out = {**self._head(), "view": "latency", "per_arm": per_arm,
                "missing": ["browser render", "first grade 3+ displayed"],
                "missing_reason": "In-process and fixture runs have no browser; display time is not recorded per card."}

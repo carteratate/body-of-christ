@@ -44,11 +44,11 @@ export default async function Inspector({ params }: { params: Promise<{ runId: s
         frozen={v.arms
           .filter((a, i) => v.arms.findIndex((b) => b.arm_id === a.arm_id) === i)
           .map((a) => ({
-          arm_id: a.arm_id,
-          label: a.label,
-          original: a.scores["original-v1"]?.value ?? null,
-          position: a.scores["position-v1"]?.value ?? null,
-        }))}
+            arm_id: a.arm_id,
+            label: a.label,
+            original: a.scores["original-v1"]?.value ?? null,
+            position: a.scores["position-v1"]?.value ?? null,
+          }))}
       />
 
       <div className="grid">
@@ -67,32 +67,34 @@ export default async function Inspector({ params }: { params: Promise<{ runId: s
                   Not scored: {a.excluded}
                 </p>
               )}
-              <table style={{ margin: "0.5rem 0" }}>
-                <thead>
-                  <tr>
-                    <th className="n">
-                      <Def k="Q" defs={defs} />
-                    </th>
-                    {(["R", "Y", "P", "C", "H", "ndcg3", "ndcg5"] as const).map((k) => (
-                      <th className="n" key={k}>
-                        <Def k={k} defs={defs} label={k.replace("ndcg", "@")} />
+              <div className="scroll">
+                <table style={{ margin: "0.5rem 0" }}>
+                  <thead>
+                    <tr>
+                      <th className="n">
+                        <Def k="Q" defs={defs} />
                       </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td className="n">
-                      <strong>{num(s?.value, 2)}</strong>
-                    </td>
-                    {(["R", "Y", "P", "C", "H", "ndcg3", "ndcg5"] as const).map((k) => (
-                      <td className="n" key={k}>
-                        {num(s?.components[k])}
+                      {(["R", "Y", "P", "C", "H", "ndcg3", "ndcg5"] as const).map((k) => (
+                        <th className="n" key={k}>
+                          <Def k={k} defs={defs} label={k.replace("ndcg", "@")} />
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="n">
+                        <strong>{num(s?.value, 2)}</strong>
                       </td>
-                    ))}
-                  </tr>
-                </tbody>
-              </table>
+                      {(["R", "Y", "P", "C", "H", "ndcg3", "ndcg5"] as const).map((k) => (
+                        <td className="n" key={k}>
+                          {num(s?.components[k])}
+                        </td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               <div className="small muted">
                 Position-sensitive P: {num(a.scores["position-v1"]?.components.P)} (Q{" "}
                 {num(a.scores["position-v1"]?.value, 2)}) · set judge: complementarity {a.set?.complementarity ?? "—"},
@@ -125,34 +127,39 @@ export default async function Inspector({ params }: { params: Promise<{ runId: s
               <LostPassages runId={v.run.run_id} arm={a} />
 
               <h3>Stage flow</h3>
-              <table data-testid={`stages-${a.arm_id}`}>
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Stage</th>
-                    <th className="n">Events</th>
-                    <th className="n">Out</th>
-                    <th className="n">Cut</th>
-                    <th>Surviving grades</th>
-                    <th>Cut grades</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {a.stages.map((st) => (
-                    <tr key={st.stage_id}>
-                      <td>{st.stage_seq}</td>
-                      <td>{st.stage}</td>
-                      <td className="n">{st.events}</td>
-                      <td className="n">{st.out}</td>
-                      <td className="n">{st.dropped + st.merged + st.not_selected || ""}</td>
-                      <td>
-                        <Hist h={st.out_grades} />
-                      </td>
-                      <td>{st.dropped + st.merged + st.not_selected ? <Hist h={st.cut_grades} /> : null}</td>
+              <div className="scroll">
+                <table data-testid={`stages-${a.arm_id}`}>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Stage</th>
+                      <th className="n">Events</th>
+                      <th className="n">Out</th>
+                      <th className="n">Cut</th>
+                      <th>Surviving grades</th>
+                      <th>Cut grades</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {a.stages.map((st) => (
+                      <tr key={st.stage_id}>
+                        <td>{st.stage_seq}</td>
+                        <td>{st.stage}</td>
+                        <td className="n">{st.events}</td>
+                        <td className="n">{st.out}</td>
+                        <td className="n">{st.dropped + st.merged + st.not_selected || ""}</td>
+                        <td>
+                          <Hist h={st.out_grades} />
+                        </td>
+                        <td>{st.dropped + st.merged + st.not_selected ? <Hist h={st.cut_grades} /> : null}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="small">
+                <a href={`/runs/${run}/latency?attempt=${encodeURIComponent(a.attempt_id)}`}>Timing of this attempt</a>
+              </p>
             </section>
           );
         })}

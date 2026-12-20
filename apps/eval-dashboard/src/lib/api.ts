@@ -1,6 +1,18 @@
 // Server-side reads from the Python read API. The browser never calls it directly: client
 // components go through the GET-only proxy at /api/[...path].
-import type { CaseView, Definition, Overview, PassageTrace, RunListing } from "./types";
+import type {
+  CaseView,
+  CostView,
+  Definition,
+  LatencyView,
+  Overview,
+  OverviewView,
+  PassageTrace,
+  QualityView,
+  ReliabilityView,
+  RunListing,
+  TraceView,
+} from "./types";
 
 export const API_URL = process.env.EVAL_API_URL ?? "http://127.0.0.1:8765";
 
@@ -36,4 +48,16 @@ export const api = {
   case: (run: string, caseId: string) => get<CaseView>(`/api/runs/${enc(run)}/cases/${enc(caseId)}`),
   passage: (run: string, attempt: string, passage: string) =>
     get<PassageTrace>(`/api/runs/${enc(run)}/attempts/${enc(attempt)}/passages/${enc(passage)}`),
+  view: <T extends ViewName>(run: string, name: T, query: string) =>
+    get<ViewOf[T]>(`/api/runs/${enc(run)}/views/${name}${query ? `?${query}` : ""}`),
 };
+
+export type ViewOf = {
+  overview: OverviewView;
+  quality: QualityView;
+  trace: TraceView;
+  latency: LatencyView;
+  cost: CostView;
+  reliability: ReliabilityView;
+};
+export type ViewName = keyof ViewOf;

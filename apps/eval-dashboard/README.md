@@ -30,26 +30,52 @@ connects, with no switch to stop it).
 
 ## What it shows
 
-- **Runs**: every exported run, with what in it is synthetic.
-- **Overview**: the leaderboard (Q and its five components per arm, median and P95
-  end-to-end time, spend, completion), Q against time, and the questions.
-- **Question inspector**: per arm, the displayed cards with their grades and text, the
-  passages it lost, its stage flow with the grades surviving and cut at each stage, and
-  both profiles' scores. Click a lost passage (or focus it and press Enter; arrow keys
-  move, Escape closes) to see the stage that removed it, the recorded reason, and its path
-  through every stage. A listwise omission says "not selected" with no invented reason.
+Every run page has six views, one tab each. Every number is a button: it opens the figure's
+definition, numerator, denominator, scope, version, exclusions and the records it came from.
 
-Every exclusion is listed with its reason: a failed attempt, an unjudged card, a missing
-set judgment, or a pool with nothing relevant (flagged for gap analysis). Arms are averaged
-only over the questions every arm scored.
+- **Overview**: the leaderboard (Q, median and P95 time, cost per attempt, first-attempt
+  success, promotion blocks, frontier), Q against a chosen axis with cost as bubble area,
+  and the questions.
+- **Quality**: Q's components and nDCG@3/@5, the paired bootstrap against the baseline
+  (whole question families resampled, seeded), diagnostics (strong precision, weak burden,
+  first strong rank, reciprocal rank, known recall, hit@k), displayed grades and mean grade
+  by position, categories, collections, regressions, exact-lookup and gap questions under
+  their own profiles, and promotion blocks.
+- **Trace**: per arm, each stage's survival by grade, selection efficiency against the
+  best legal choice, the keep-incoming-top-k bypass and the cost of per-collection caps;
+  retrieval paths with their overlap; each strong passage lost beside what was kept in its
+  place and what the set judge said of it.
+- **Latency**: each arm's distribution, and one attempt's waterfall with its critical path
+  (never a sum of parallel spans). What is not recorded is named.
+- **Cost**: spend and the estimate at pinned prices, by arm, stage and provider, cost per
+  success (failures' cost counts), and the judge's workload kept apart.
+- **Reliability**: first-attempt and experienced success, retries, failures, degradations,
+  unjudged cards, stability against the baseline, and judge agreement.
+- **Question inspector**: per arm, the displayed cards with their grades and text, the
+  passages it lost, its stage flow, and both profiles' scores. Click a lost passage (or
+  focus it and press Enter; arrow keys move, Escape closes) to see the stage that removed
+  it, the recorded reason and its path through every stage. A listwise omission says "not
+  selected" with no invented reason.
+
+Arms are compared only over the open questions every arm scored; every exclusion is listed
+with its reason. Exact-lookup and gap questions are never folded into Q.
 
 Every view starts with the run's indicators (fixture, replay, synthetic judgments, fake
-providers, mode). Every score heading opens its definition.
+providers, mode).
 
-**Scoring profile**: change a weight, the signal variant or the yield scale and both arms
-are rescored at once by the read API, from the same judgments with the same code as the
-frozen scores, with no model call. The panel says EXPLORATORY while it differs from the
-frozen profile; nothing is saved, and Reset (or a reload) returns to it.
+**Scoring profile**: change a weight, the signal variant or the baseline and every view is
+recomputed by the read API from the same judgments with the same code, with no model call:
+rankings, intervals and the frontier move together. The profile lives in the URL, so it
+follows you between tabs; the panel says EXPLORATORY while it differs from a frozen profile.
+Nothing is saved; Reset returns to the frozen profile.
+
+**Phones**: every view fits a 430 px screen. Wide tables scroll sideways inside their own
+box; the page never does.
+
+**Several arms**: `python -m theoeval sample --synthetic [--cases N] [--seed S]` builds a
+seeded run of all eight arms over invented questions, with an exact lookup, a gap question,
+a failure and its retry, a degraded attempt and a misleading attribution, so every view has
+something to show. Its judgments and timings are random and say so.
 
 ## Development
 
