@@ -38,3 +38,24 @@ def test_a_wrong_expectation_fails_the_run(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(citation_suite, "SUITE_PATH", path)
     assert main(["run"]) == 1
     assert "FAIL" in capsys.readouterr().out
+
+
+def test_a_case_that_holds_only_on_the_slice_is_reported():
+    # A work the full corpus holds but the slice left out: the frozen answer is not_found.
+    from dataclasses import replace
+
+    from theoeval.citation_suite import differences
+
+    suite = load()
+    case = next(c for c in suite.cases if c.outcome == "resolved")
+    missing = replace(suite, cases=(case,), rows=tuple(r for r in suite.rows if r.title != suite_title(suite, case)))
+    frozen, full = run(missing), run(replace(suite, cases=(case,)))
+    assert frozen[0].outcome != "resolved" and differences(frozen, full)
+    assert differences(full, full) == []
+
+
+def suite_title(suite, case):
+    from app.citations import Citation, CitationIndex, resolve
+
+    res = resolve(Citation(1, case.work, case.locator, case.author), CitationIndex.from_rows(suite.rows))
+    return next(r.title for r in suite.rows if r.passage_id == res.passage_ids[0])

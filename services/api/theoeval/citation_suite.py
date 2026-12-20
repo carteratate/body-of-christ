@@ -11,7 +11,7 @@ also the references of the passages it must return, exactly. The suite stays out
 100-question benchmark: it measures the resolver, not search.
 
     python -m theoeval.citation_suite run                  # the frozen corpus; exit 1 on a failure
-    python -m theoeval.citation_suite run --snapshots D..  # the same cases on a snapshot corpus (a report)
+    python -m theoeval.citation_suite run --snapshots D..  # also on the snapshots; exit 1 where they differ
     python -m theoeval.citation_suite freeze --snapshots D..  # retake the frozen rows from snapshots
 """
 from __future__ import annotations
@@ -56,6 +56,7 @@ class Suite:
     cases: tuple[Case, ...]
     select: tuple[dict, ...]        # how ``freeze`` takes the rows: work key and a reference pattern
     snapshots: tuple[str, ...]      # the snapshot folders the rows were taken from, in order
+    synthetic: tuple[PassageRow, ...] = ()  # the rows that stand in for what snapshots do not keep
 
 
 @dataclass(frozen=True)
@@ -92,9 +93,10 @@ def load(path: Path | None = None) -> Suite:
                        tuple(c["scope"]) if c.get("scope") is not None else None, c["outcome"],
                        tuple(c.get("references", ())), c.get("note", "")) for c in data["cases"])
     version = f"citation-resolver-v{data['version']}:{hashlib.sha256(raw).hexdigest()[:16]}"
-    rows = [*data["corpus"]["rows"], *data["corpus"].get("synthetic_rows", [])]
-    return Suite(version, tuple(_row(r) for r in rows), cases,
-                 tuple(data["corpus"]["select"]), tuple(data["corpus"].get("snapshots", ())))
+    synthetic = tuple(_row(r) for r in data["corpus"].get("synthetic_rows", []))
+    rows = (*(_row(r) for r in data["corpus"]["rows"]), *synthetic)
+    return Suite(version, rows, cases, tuple(data["corpus"]["select"]),
+                 tuple(data["corpus"].get("snapshots", ())), synthetic)
 
 
 def check(suite: Suite) -> list[str]:
@@ -102,6 +104,9 @@ def check(suite: Suite) -> list[str]:
     expected reference not in its corpus, a category with no case."""
     problems = []
     refs = {r.reference for r in suite.rows}
+    if len(refs) != len(suite.rows):  # cases name passages by reference: each must be one passage
+        twice = [r for r, n in Counter(r.reference for r in suite.rows).items() if n > 1]
+        problems.append(f"references name more than one row: {twice[:3]}")
     seen: set[str] = set()
     for c in suite.cases:
         if c.id in seen:
@@ -129,6 +134,16 @@ def run(suite: Suite, rows: Sequence[PassageRow] | None = None) -> list[Result]:
                       scope=frozenset(c.scope) if c.scope is not None else None)
         out.append(Result(c, res.outcome, tuple(ref[p] for p in res.passage_ids), res.reason))
     return out
+
+
+def differences(frozen: Sequence[Result], full: Sequence[Result]) -> list[str]:
+    """Cases whose outcome or passages on the full corpus differ from the frozen slice: a
+    case that passes only because the slice left rows out (a work the corpus does hold, a
+    gap the slice made)."""
+    return [f"{a.case.id} ({a.case.work!r}, {a.case.locator!r}): frozen {a.outcome} {sorted(a.references)[:3]}, "
+            f"full {b.outcome} {sorted(b.references)[:3]}"
+            for a, b in zip(frozen, full, strict=True)
+            if a.outcome != b.outcome or set(a.references) != set(b.references)]
 
 
 def report(results: Iterable[Result]) -> str:
@@ -185,7 +200,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m theoeval.citation_suite", description=(__doc__ or "").split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="run the cases; exit 1 when one fails")
-    r.add_argument("--snapshots", nargs="*", type=Path, help="run on these snapshot folders instead (a report)")
+    r.add_argument("--snapshots", nargs="*", type=Path,
+                   help="also run on these snapshot folders; fail where a case's answer differs from the frozen corpus")
     f = sub.add_parser("freeze", help="retake the suite's corpus rows from snapshot folders")
     f.add_argument("--snapshots", nargs="+", type=Path, required=True)
     a = ap.parse_args(argv)
@@ -196,14 +212,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     if problems := check(suite):
         print("\n".join(problems), file=sys.stderr)
         return 2
-    rows = None
+    results = run(suite)
+    print(f"{suite.version}  {len(suite.cases)} cases on the frozen corpus")
+    print(report(results))
+    failed = not all(r.passed for r in results)
     if a.snapshots:
         from theoeval.citation_rows import from_snapshot_dirs
-        rows = from_snapshot_dirs(a.snapshots)
-    results = run(suite, rows)
-    print(f"{suite.version}  {len(suite.cases)} cases on " + ("the snapshots" if rows else "the frozen corpus"))
-    print(report(results))
-    return 0 if rows is not None or all(r.passed for r in results) else 1
+        diff = differences(results, run(suite, [*from_snapshot_dirs(a.snapshots), *suite.synthetic]))
+        print(f"on the snapshots: {len(suite.cases) - len(diff)} of {len(suite.cases)} cases give the same answer")
+        print("\n".join(f"DIFFERS {d}" for d in diff))
+        failed = failed or bool(diff)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

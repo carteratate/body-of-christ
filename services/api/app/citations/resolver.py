@@ -105,12 +105,24 @@ def _label(text: str) -> str:
     return title_key(loc.PART_OF.sub(" ", text))
 
 
+# A label segment that is the scripture a homily treats ("Homily XLIX · Matt. XIV. 13",
+# "Homily I · Rom. I. 1, 2"): the text's place, not a division of the work.
+_SCRIPTURE_SEGMENT = re.compile(r"^((?:[1-3] )?[A-Z][a-z]+)\.?\s+[IVXLC\d]+\b")
+
+
+def _without_scripture(text: str) -> str:
+    parts = text.split(" · ")
+    kept = [p for i, p in enumerate(parts)
+            if i == 0 or not ((m := _SCRIPTURE_SEGMENT.match(p.strip())) and bib.book(m.group(1)))]
+    return " · ".join(kept)
+
+
 def _parse(scheme: str, text: str) -> object:
     if scheme == "summa":
         return loc.summa(text.split(":")[0])
     if scheme == "bible":
         return loc.bible(text) if text else loc.BiblePlace(1, 10**6, None, None)
-    return loc.outline(text)
+    return loc.outline(_without_scripture(text))
 
 
 _NOT_A_NAME = frozenset({"apostle", "evangelist", "prophet", "king", "the", "holy"})
@@ -302,7 +314,7 @@ class CitationIndex:
                 if key not in mine and re.fullmatch(rf"{re.escape(k)} \d{{4}}", tk)]
         if same and not citation.author:
             return f"other works are also titled '{citation.work}' ({', '.join(same[:3])}): name the author"
-        if len(k.split()) == 1 and not citation.author:
+        if len(k.split()) == 1 and not citation.author and k not in OTHER_NAMES:  # an alias decides ("Trent")
             word = _same_words(k)
             others = [key for key, tk, _ in self._title_keys if word in tk.split() and key not in mine]
             if others:
@@ -365,6 +377,9 @@ class _Found:
 def _in_work(work: Work, citation: Citation) -> _Found:
     locator = (citation.locator or "").strip()
     if work.key in NUMBERING_RISK:  # "ANF 62": the tag names the numbering, not a place
+        if re.search(r"\bHartel\b", " ".join(x for x in (locator, citation.raw or "") if x), re.I):
+            return _Found((), "unsupported_form", f"{work.title} in this corpus follows the ANF (Oxford) numbering; "
+                                                  "a Hartel number is not mapped to it: cite the ANF number")
         locator = NUMBERING_RISK[work.key][1].sub(" ", locator).strip()
     if locator and loc.UNSUPPORTED.search(locator):
         return _Found((), "unsupported_form", f"'{locator}' is an edition's page or column, not a place in the text")
@@ -558,12 +573,16 @@ def _match(work: Work, cited: tuple[loc.Step, ...], locator: str) -> tuple[_Foun
         hits, paths, deepest = [hits[i] for i in named_kinds], [paths[i] for i in named_kinds], \
             [deepest[i] for i in named_kinds]
     exact = [i for i, path in enumerate(paths) if all(any(c[1:] == s[1:] for s in path) for c in cited)]
-    # An exact match search never shows does not outrank a live passage holding the place:
-    # "CCC 2267" is the current text in §2263-2267, not the superseded 1997 §2267.
+    # An exact match search never shows does not outrank a live passage that holds the whole
+    # place: "CCC 2267" is the current text in §2263-2267, not the superseded 1997 §2267. A
+    # live passage that only overlaps the place ("§2814-2815" for "§2807-2814") never does.
     def live(r: PassageRow) -> bool:
         return r.searchable and not r.retired and not r.document_retired
-    if not any(live(hits[i]) for i in exact) and any(live(h) for h in hits):
-        exact = []
+    if exact and not any(live(hits[i]) for i in exact):
+        holding = [i for i, (h, path) in enumerate(zip(hits, paths, strict=True))
+                   if live(h) and all(any(st[1] <= c[1] and c[2] <= st[2] for st in path) for c in cited)]
+        if holding:
+            exact = sorted({*holding, *exact})  # the dead ones stay, to be reported as not shown
     if exact and len(exact) < len(hits):  # "Ver. 1-6" means that passage, not one that touches verse 6
         hits, paths, deepest = [hits[i] for i in exact], [paths[i] for i in exact], [deepest[i] for i in exact]
     if not hits:
@@ -660,10 +679,12 @@ def _outline(work: Work, locator: str) -> _Found:
     kind, n, _ = cited[0]
     kind = loc.canon(kind) if kind is not None else top
     known = sorted({lo for steps in work.places if isinstance(steps, tuple) and steps
-                    for k, lo, _hi in steps[:1] if k is not None and loc.canon(k) == kind})
-    if kind is not None and known and known[0] < n < known[-1] and n not in known:
-        return _Found((), "corpus_gap", f"{work.title} in the corpus has {kind} {known[0]} to {known[-1]} "
-                                        f"but not {kind} {n}", locator_norm=norm)
+                    for k, lo, _hi in steps[:1]
+                    if (k is None and kind is None) or (k is not None and loc.canon(k) == kind)})
+    if known and known[0] < n < known[-1] and n not in known:
+        what = kind or "number"
+        return _Found((), "corpus_gap", f"{work.title} in the corpus has {what} {known[0]} to {known[-1]} "
+                                        f"but not {what} {n}", locator_norm=norm)
     return _Found((), "not_found", f"no {norm} in {work.title}", locator_norm=norm)
 
 
