@@ -122,6 +122,17 @@ ROWS = [
         "Sermons on Selected Lessons of the New Testament, Sermon XXI (Ben. 71)", "Augustine", passage_id="aug-s21"),
     row("church-fathers", "Sermons on Selected Lessons of the New Testament",
         "Sermons on Selected Lessons of the New Testament, Sermon LXXI (Ben. 121)", "Augustine", passage_id="aug-s71"),
+    # Fresh review r2: Catena excerpts numbered per commentator; Cyprian's ANF numbering.
+    row("theologians", "Catena Aurea: Gospel of Mark", "Catena Aurea: Gospel of Mark, Chapter 16, Ver. 1–8, Bede",
+        "Thomas Aquinas", passage_id="cat-16-1-bede"),
+    row("theologians", "Catena Aurea: Gospel of Mark",
+        "Catena Aurea: Gospel of Mark, Chapter 16, Ver. 1–8, Gregory the Great (2)", "Thomas Aquinas",
+        passage_id="cat-16-1-greg"),
+    row("theologians", "Catena Aurea: Gospel of Mark",
+        "Catena Aurea: Gospel of Mark, Chapter 16, Ver. 14–18, Gregory the Great (5)", "Thomas Aquinas",
+        passage_id="cat-16-14-greg5"),
+    row("church-fathers", "The Epistles of Cyprian", "The Epistles of Cyprian, Epistle LXII", "Cyprian",
+        passage_id="cyp-62"),
     # Church law, councils and papal documents.
     row("church-law", "Code of Canon Law (1983)", "Code of Canon Law, Can. 1055", passage_id="can-1055"),
     row("councils", "Council of Trent", "Council of Trent, Session 6, Decree on Reformation, Chapter IV", passage_id="trent-6-4"),
@@ -532,3 +543,33 @@ def test_summa_dotted_parts_and_single_letters():
     assert summa("I.II q. 94 a. 2").part == "I-II" and summa("II.II q. 83").part == "II-II"
     assert outline("Ms C") == () and outline("Section C") == () and outline("L. 233") == ((None, 233, 233),)
     assert outline("Homily L") == (("homily", 50, 50),)
+
+
+# --- fresh review r2 ----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("locator", ["II-II, q. 83, a. 2, Reply Obj. 1", "II-II q. 83 a. 2 reply to obj. 1",
+                                     "II-II q. 83 a. 2, ad obj. 1", "II-II q. 83 a. 2 resp. ad 1",
+                                     "II-II q. 83 a. 2, response to objection 1", "II-II q. 83 a. 2, ad 1"])
+def test_every_form_of_a_reply_is_the_reply(index, locator):
+    assert r(index, "summa", locator).passage_ids == ("st-ii-ii-83-2-3",)
+
+
+def test_an_objection_and_the_body_are_still_themselves(index):
+    assert r(index, "summa", "II-II q. 83 a. 2, obj. 1").passage_ids == ("st-ii-ii-83-2-0",)
+    assert r(index, "summa", "II-II q. 83 a. 2, resp.").passage_ids == ("st-ii-ii-83-2-2",)
+
+
+@pytest.mark.parametrize("locator", ["16.5", "16:5", "16, 5", "ch. 16, v. 5"])
+def test_a_catena_verse_is_its_verse_range_never_an_excerpt_counter(index, locator):
+    assert r(index, "Catena Aurea: Gospel of Mark", locator).passage_ids == ("cat-16-1-bede", "cat-16-1-greg")
+
+
+def test_cyprians_letters_need_the_numbering_named(index):
+    res = r(index, "Epistles", "62", "Cyprian")
+    assert res.outcome == "ambiguous" and "Hartel" in res.reason
+    assert r(index, "Epistles", "ANF 62", "Cyprian").passage_ids == ("cyp-62",)
+
+
+def test_dotted_bible_ranges_span_chapters(index):
+    assert set(r(index, "Rom", "4.3-8.30").passage_ids) == {"rom-4", "rom-8-18"}  # fixture positions follow creation order

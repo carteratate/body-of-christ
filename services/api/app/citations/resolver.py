@@ -80,10 +80,22 @@ def _key(collection: str, title: str) -> str:
     return f"{collection}/{slug(title)}"
 
 
+# The Catena Aurea numbers each commentator's excerpts: "Chapter 16, Ver. 14–18, Gregory the
+# Great (5)". The counter is not a place.
+_EXCERPT = re.compile(r"\s\(\d+\)\s*$")
+# Works whose translation numbers its parts differently from the editions people cite: a
+# bare number there is ambiguous unless the citation names the translation's numbering.
+NUMBERING_RISK: dict[str, tuple[str, re.Pattern[str]]] = {
+    "church-fathers/the-epistles-of-cyprian": (
+        "Cyprian's letters are numbered one way in this translation (ANF, after the Oxford edition) and "
+        "another in modern editions (Hartel): cite the ANF number with 'ANF'", re.compile(r"\b(ANF|Oxford)\b", re.I)),
+}
+
+
 def _place_text(row: PassageRow) -> str:
     """The reference without the work's title: "Summa Theologiae II-II, q. 83" -> "II-II, q.
     83"; "CCC §27-30" -> "§27-30"; "Augustine — City of God, Book XVI" -> "Book XVI"."""
-    ref = row.reference
+    ref = _EXCERPT.sub("", row.reference)
     i = ref.find(row.title)
     rest = ref[i + len(row.title):] if i >= 0 else re.sub(r"^(CCC|Code of Canon Law)\b", "", ref)
     return rest.lstrip(" ,.:;—-–")
@@ -352,6 +364,8 @@ class _Found:
 
 def _in_work(work: Work, citation: Citation) -> _Found:
     locator = (citation.locator or "").strip()
+    if work.key in NUMBERING_RISK:  # "ANF 62": the tag names the numbering, not a place
+        locator = NUMBERING_RISK[work.key][1].sub(" ", locator).strip()
     if locator and loc.UNSUPPORTED.search(locator):
         return _Found((), "unsupported_form", f"'{locator}' is an edition's page or column, not a place in the text")
     if work.scheme == "summa":
@@ -468,6 +482,14 @@ def _by_label(work: Work, locator: str) -> _Found | None:
     return _Found(tuple(groups.get(want) or next(iter(groups.values()))), reason=want, locator_norm=want)
 
 
+def _to_last_number(label: str) -> str:
+    """A label up to its last number: the words that name a place ("session 13 decree
+    reformation chapter iv"), without a tail after it (a Catena excerpt's commentator)."""
+    words = label.split()
+    last = max((i for i, w in enumerate(words) if w.isdigit() or number(w) is not None), default=-1)
+    return " ".join(words[:last + 1])
+
+
 def _head(label: str) -> tuple[str, ...]:
     """The words of a place's label before its first number: "sixth mansions chapter" in
     "The Sixth Mansions · Chapter VII", "book" in "Book XIX · Chapter 13"."""
@@ -549,7 +571,7 @@ def _match(work: Work, cited: tuple[loc.Step, ...], locator: str) -> tuple[_Foun
         # The same numbers under different headings ("Session 13 ... Chapter IV" of two decrees).
         heads: dict[frozenset[str], str] = {}
         for r in hits:
-            heads.setdefault(frozenset(_residual_words(label[r.passage_id])), label[r.passage_id])
+            heads.setdefault(frozenset(_residual_words(_to_last_number(label[r.passage_id]))), label[r.passage_id])
         if len(heads) > 1 and not words:
             return _Found((), "ambiguous", f"'{locator}' fits {len(heads)} differently named places in {work.title}",
                           candidates=tuple(list(heads.values())[:MAX_CANDIDATES]), locator_norm=norm), True
@@ -692,6 +714,9 @@ def resolve(citation: Citation, index: CitationIndex, *, scope: frozenset[str] |
     else:
         work = next(iter(works))
         f = _in_work(work, citation)
+    if f.rows and (risk := NUMBERING_RISK.get(work.key)) and not risk[1].search(
+            " ".join(x for x in (citation.locator, citation.raw, citation.work) if x)):
+        return Resolution("ambiguous", risk[0], work_key=work.key, locator_norm=f.locator_norm, version=index.version)
     collections = {r.passage_id: r.collection for r in f.rows}
     if not f.rows:
         return Resolution(f.outcome, f.reason, work_key=work.key, candidates=f.candidates,  # type: ignore[arg-type]

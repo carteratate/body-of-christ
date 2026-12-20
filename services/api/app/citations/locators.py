@@ -169,7 +169,11 @@ _PART_WORDS = [
     (r"(?:iii[a]?|3a|tertia(?: pars)?|third part)", "III"),
     (r"(?:i[a]?|1a|prima(?: pars)?|first part)", "I"),
 ]
-_SECTION = re.compile(r"\b(?:ad\s*(\d+)|(?:obj(?:ection)?|arg)\.?\s*(\d+)|reply to objection\s*(\d+)|objection\s*(\d+)"
+# A reply to an objection, in any of its forms ("ad 2", "Reply Obj. 2", "reply to objection 2",
+# "resp. ad 2", "ad obj. 2"): read before anything else, since it holds "obj" and "resp".
+_REPLY = re.compile(r"\b(?:(?:reply|rep|resp(?:onse)?|answer)\.?(?:\s+to)?\s*(?:ad\s*)?(?:obj(?:ection)?\.?)?|ad\s*(?:obj(?:ection)?\.?)?)"
+                    r"\s*(\d+)", re.I)
+_SECTION = re.compile(r"\b(?:(?:obj(?:ection)?|arg)\.?\s*(\d+)"
                       r"|(sed contra|on the contrary)|(co\.?|corpus|respondeo|resp\.?|i answer that)|(prologue|prol\.?))", re.I)
 
 
@@ -196,7 +200,8 @@ def summa(locator: str) -> SummaPlace | None:
     ad 1", "ST I-II 90.1", "Ia IIae q.90 a.1 co.", "1a2ae q90 a1", "III q. 60"."""
     s = fold(locator)
     s = re.sub(r"\b(summa theologiae|summa theologica|summa|s\.?\s*th\.?|st)\b", " ", s)
-    sec = _SECTION.search(s)  # first: "i answer that" must not read as the First Part
+    reply = _REPLY.search(s)  # first: "i answer that" must not read as the First Part
+    sec = reply or _SECTION.search(s)
     if sec:
         s = s[:sec.start()] + " " + s[sec.end():]
     part = None
@@ -218,16 +223,16 @@ def summa(locator: str) -> SummaPlace | None:
     if question is None:
         return None
     section = None
-    if sec:
-        if sec.group(1) or sec.group(3):
-            section = f"ad {sec.group(1) or sec.group(3)}"
-        elif sec.group(2) or sec.group(4):
-            section = f"obj {sec.group(2) or sec.group(4)}"
-        elif sec.group(5):
+    if reply:
+        section = f"ad {reply.group(1)}"
+    elif sec:
+        if sec.group(1):
+            section = f"obj {sec.group(1)}"
+        elif sec.group(2):
             section = "sed contra"
-        elif sec.group(6):
+        elif sec.group(3):
             section = "co"
-        elif sec.group(7):
+        elif sec.group(4):
             section = "prologue"
     return SummaPlace(part, question, article, section)
 
@@ -272,7 +277,9 @@ class BiblePlace:
 def bible(locator: str) -> BiblePlace | None:
     """"6:8", "6:8-10", "6:8–7:2", "16.18", "2", "2-3". The place must open the locator:
     a Roman or lettered chapter ("v. 3", "xvi. 18", "C:1") is not read, never guessed."""
-    text = re.sub(r"^(\s*\d+)\s*\.\s*(?=\d)", r"\1:", locator)  # "16.18" is 16:18
+    text = locator
+    if re.match(r"\s*\d+\s*\.\s*\d", locator):  # "16.18" is 16:18, "5.3-7.29" is 5:3-7:29
+        text = re.sub(r"(\d+)\s*\.\s*(?=\d)", r"\1:", locator)
     m = _CV.match(text.strip())
     if not m:
         return None
