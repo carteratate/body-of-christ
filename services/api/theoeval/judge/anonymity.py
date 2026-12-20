@@ -116,7 +116,7 @@ def assert_no_leaks(prompt: str, forbidden: Iterable[str]) -> None:
     for token in forbidden:
         if len(token) < 3:
             continue  # too short to test meaningfully; IDs this short are not used
-        if re.search(rf"(?<![\w-]){re.escape(token)}(?![\w-])", prompt):
+        if token in prompt and re.search(rf"(?<![\w-]){re.escape(token)}(?![\w-])", prompt):
             hits.append(token)
     m = _FILENAME.search(prompt)
     if m:

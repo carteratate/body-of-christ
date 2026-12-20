@@ -1,0 +1,387 @@
+"""Step 4a of the evaluation platform (#694): calibration tooling, on synthetic data only.
+
+Source runs are built here from synthetic passages; the judge is a fake backend whose
+biases are known, so the agreement report's numbers can be checked exactly. The network
+is blocked and starting a process is refused: nothing here judges for real.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import socket
+import subprocess
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pytest
+
+from theoeval.artifacts import RunDir
+from theoeval.calibration.agreement import PairStats, agreement, render_report, run_agreement, weighted_kappa
+from theoeval.calibration.manifest import build_manifest, render_markdown, select_questions
+from theoeval.calibration.plan import (
+    forecast,
+    load_plan,
+    pilot_usage,
+    prepare_calibration_run,
+    render_forecast,
+)
+from theoeval.calibration.sources import TEXTS, JsonlTextStore, Source, write_texts
+from theoeval.fixture import load_fixture
+from theoeval.hashing import passage_subject_hash, set_hash, sha256
+from theoeval.judge.backend import CallResult, Invocation
+from theoeval.judge.jobs import displayed_subjects
+from theoeval.judge.preflight import PreflightReport
+from theoeval.judge.queue import JobBook, JudgeQueue, Limits
+from theoeval.records import Attempt, Judgment, Passage, StageEvent
+from theoeval.suites.suite import load_cases
+
+MODEL = "claude-opus-5-5"
+AT = datetime(2026, 12, 21, tzinfo=UTC)
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch, tmp_path):
+    for key in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "COHERE_API_KEY", "DATABASE_URL"):
+        monkeypatch.delenv(key, raising=False)
+
+    def refuse(*_a, **_k):
+        raise AssertionError("calibration tests must not touch the network or start a process")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+    monkeypatch.setattr(subprocess, "Popen", refuse)
+    monkeypatch.setattr(subprocess, "run", refuse)
+    monkeypatch.setenv("THEOEVAL_HOME", str(tmp_path / "home"))
+
+
+# --- Synthetic source runs ----------------------------------------------------------------
+
+AUTHORS = ["Augustine", "John Chrysostom", "Thomas Aquinas", "Alphonsus Liguori", "Blaise Pascal", None]
+DATES = ["c. 393", "c. 391", "1265 to 1274", "1759", "1662", None]
+
+
+def _passage(case_id: str, i: int) -> tuple[Passage, str]:
+    grade = i % 5
+    # Passages 0 and 1 share a reference: two translations of one witness.
+    ref = f"{case_id} reference {0 if i < 2 else i}"
+    text = f"Synthetic passage {i} for {case_id}. [g{grade}] " + "Words of the witness on the question. " * (3 + i % 4)
+    p = Passage(
+        passage_id=f"{case_id}-p{i:02d}", document_id=f"doc-{case_id}-{i % 7}", corpus_version="syn-1",
+        reference=ref, content_sha256=sha256(text), collection="church-fathers",
+        document_title=f"Work {i % 7}", author=AUTHORS[i % len(AUTHORS)], date=DATES[i % len(DATES)],
+        role="Objection 2" if i % 9 == 4 else None, access="full",
+    )
+    return p, text
+
+
+def make_source(run_id: str, case_ids: list[str], *, n_passages: int = 30) -> Source:
+    fx = load_fixture("prayer")
+    manifest = fx.manifest.model_copy(update={"run_id": run_id, "created_at": AT})
+    run = RunDir.create(manifest)
+    texts: dict[str, str] = {}
+    for case_id in case_ids:
+        ps = []
+        for i in range(n_passages):
+            p, t = _passage(case_id, i)
+            texts[p.content_sha256] = t
+            run.append(p)
+            ps.append(p)
+        for arm, shown_ids in (("a111", list(range(0, 8))), ("a110", [0, 2, 3, 5, 9, 11, 12, 14])):
+            aid = f"{run_id}:{case_id}:{arm}"
+            shown = [ps[i] for i in shown_ids if i < len(ps)]
+            seq = 0
+            for r, p in enumerate(ps, start=1):
+                run.append(StageEvent(attempt_id=aid, stage="fuse", stage_seq=seq, stage_id="fuse#0",
+                                      passage_id=p.passage_id, output_rank=r, decision="kept"))
+                seq += 1
+            for r, p in enumerate(ps, start=1):
+                if p in shown:
+                    continue
+                late = r <= 20
+                run.append(StageEvent(attempt_id=aid, stage="cohere" if late else "collection_trim", stage_seq=seq,
+                                      stage_id="cut#0", passage_id=p.passage_id, decision="dropped", reason="cutoff"))
+                seq += 1
+            for r, p in enumerate(shown, start=1):
+                run.append(StageEvent(attempt_id=aid, stage="display", stage_seq=seq, stage_id="display#0",
+                                      passage_id=p.passage_id, output_rank=r, decision="kept"))
+                seq += 1
+            run.append(Attempt(attempt_id=aid, run_id=run_id, case_id=case_id, arm_id=arm, source="replay",
+                               started_at=AT, finished_at=AT, completion="completed", outcome="success",
+                               displayed_set_hash=set_hash(case_id, displayed_subjects(shown))))
+    write_texts(run.path / TEXTS, texts)
+    return Source.load(run_id)
+
+
+@pytest.fixture
+def cases():
+    return {c.case_id: c for c in load_cases("cases")}
+
+
+@pytest.fixture
+def chosen(cases):
+    return select_questions(list(cases.values()), n=10, seed=1)
+
+
+@pytest.fixture
+def source(chosen):
+    return make_source("src-1", [c.case_id for c, _ in chosen])
+
+
+@pytest.fixture
+def manifest(chosen, source):
+    return build_manifest("cal-test", chosen, [source], created_at=AT, seed=1)
+
+
+# --- A fake judge with known biases --------------------------------------------------------
+
+
+class FakeJudge:
+    """A backend that grades from the ``[gN]`` marker in each passage's text.
+
+    ``noisy_every``: every n-th passage answer is one grade higher (judge variance).
+    ``position_bias``: preferences always pick the side shown first.
+    ``first_card_holistic``: a set's holistic grade is its first card's grade (order effect).
+    """
+
+    name = "claude-subscription"
+    billing = "subscription"
+    model = MODEL
+    effort = "high"
+    fingerprint = Invocation().fingerprint
+
+    def __init__(self, *, noisy_every: int = 0, position_bias: bool = False, first_card_holistic: bool = False,
+                 limit_after: int | None = None):
+        self.noisy_every = noisy_every
+        self.position_bias = position_bias
+        self.first_card_holistic = first_card_holistic
+        self.limit_after = limit_after
+        self.calls = 0
+        self.answers = 0
+
+    def call(self, prompt: str) -> CallResult:
+        self.calls += 1
+        if self.limit_after is not None and self.calls > self.limit_after:
+            return CallResult("limit", detail="subscription limit reached (five_hour)")
+        cards = re.findall(r'<(?:item|card) id="(\w+)">\n(?:attribution: [^\n]*\n)?<passage>\n(.*?)\n</passage>', prompt, re.S)
+        grade = {i: int(re.search(r"\[g(\d)\]", t).group(1)) for i, t in cards}
+        if "\nPassages:\n" in prompt:
+            rows = []
+            for i, t in cards:
+                self.answers += 1
+                g = grade[i]
+                if self.noisy_every and self.answers % self.noisy_every == 0:
+                    g = min(4, g + 1)
+                rows.append({"id": i, "status": "graded", "grade": g, "justification": "j",
+                             "supporting_quote": t[:30] if g >= 2 else None, "span_location": None,
+                             "context_sufficient": True, "historical_authority_fit": "n/a", "voice_risk": False,
+                             "misleading_attribution": False})
+            body = {"judgments": rows}
+        elif "Set A, in display order" in prompt:
+            a = sum(g for i, g in grade.items() if i.startswith("A"))
+            b = sum(g for i, g in grade.items() if i.startswith("B"))
+            pref = "A" if self.position_bias or a > b else "B" if b > a else "tie"
+            body = {"status": "graded", "preference": pref, "decisive": [], "justification": "j"}
+        else:
+            ids = [i for i, _ in cards]
+            hol = grade[ids[0]] if self.first_card_holistic else 3
+            body = {"cards": [{"id": i, "label": "distinct" if n == 0 else "elaboration", "reason": "r", "insight": None}
+                              for n, i in enumerate(ids)], "status": "graded", "complementarity": 3, "holistic": hol,
+                    "justification": "j"}
+        return CallResult("ok", text=json.dumps(body), usage={"input_tokens": 1000.0, "output_tokens": 200.0},
+                          usage_known=True, resolved_model=MODEL)
+
+
+def _report():
+    return PreflightReport(ok=True, at=datetime.now(UTC).isoformat(), fingerprint=FakeJudge.fingerprint,
+                           model=MODEL, effort="high")
+
+
+def _prepare(manifest, source, cases, run_id="cal-run", **kw):
+    return prepare_calibration_run(manifest, [source], cases, run_id=run_id, home=None, model=MODEL, effort="high",
+                                   created_at=AT, **kw)
+
+
+def _judge(run, cases, backend, **kw):
+    q = JudgeQueue(run=run, backend=backend, cases=cases, passages={p.passage_id: p for p in run.iter(Passage)},
+                   texts=JsonlTextStore(run.path / TEXTS), preflight=_report(), **kw)
+    return q.run_queue()
+
+
+# --- Selection -----------------------------------------------------------------------------
+
+
+def test_ten_varied_questions(cases, chosen):
+    assert len(chosen) == 10 and len({c.case_id for c, _ in chosen}) == 10
+    families = [(c.category or "").split("_")[0] for c, _ in chosen]
+    assert len(set(families)) == 10  # no family repeats while others are unused
+    assert select_questions(list(cases.values()), n=10, seed=1) == chosen  # deterministic
+    req = select_questions(list(cases.values()), n=10, seed=1, require=["legacy-000"])
+    assert req[0][0].case_id == "legacy-000" and len(req) == 10
+
+
+def test_manifest_meets_its_targets_with_reasons(manifest):
+    assert (len(manifest.questions), len(manifest.pairs), len(manifest.sets), len(manifest.comparisons)) == (10, 100, 20, 10)
+    assert not manifest.shortfalls
+    strata = {s for p in manifest.pairs for s in p.strata}
+    for wanted in ("late", "archaic", "rejected_voice", "duplicate_translation", "independent_testimony", "displayed", "cut"):
+        assert wanted in strata, wanted
+    assert sum(s.reversed_probe for s in manifest.sets) == 10
+    for c in manifest.comparisons:
+        assert c.first.set_hash != c.second.set_hash and c.first.arm_id != c.second.arm_id
+
+
+def test_manifest_page_is_readable_without_hashes(manifest):
+    md = render_markdown(manifest)
+    assert "| Target | 10 | 100 | 20 | 10 |" in md and "| Chosen | 10 | 100 | 20 | 10 |" in md
+    for q in manifest.questions:
+        assert q.question in md
+    for p in manifest.pairs[:5]:
+        assert p.subject_hash not in md and p.passage_id not in md
+
+
+def test_shortfalls_are_reported_not_hidden(chosen):
+    thin = make_source("src-thin", [chosen[0][0].case_id], n_passages=6)
+    m = build_manifest("thin", chosen, [thin], created_at=AT)
+    assert any("no source run holds it" in s for s in m.shortfalls)
+    assert any("6 of 10 pairs" in s for s in m.shortfalls)
+
+
+# --- Plan and forecast -----------------------------------------------------------------------
+
+
+def test_plan_covers_every_condition_without_mixing_questions(manifest, source, cases):
+    run, plan = _prepare(manifest, source, cases)
+    by_cond: dict[str, list] = {}
+    for j in plan.jobs:
+        by_cond.setdefault(plan.conditions[j.job_id], []).append(j)
+    assert set(by_cond) == {"passage:b1", "passage:b5", "passage:b10", "passage:b25", "set", "set:reversed",
+                            "preference:ab", "preference:ba"}
+    assert len(by_cond["passage:b1"]) == 100 * 3 and all(len(j.items) == 1 for j in by_cond["passage:b1"])
+    assert all(len(j.items) == 5 for j in by_cond["passage:b5"]) and len(by_cond["passage:b5"]) == 20 * 3
+    assert all(len(j.items) == 10 for j in by_cond["passage:b10"])
+    assert all(len(j.items) == 25 for j in by_cond["passage:b25"])  # pairs plus same-question fillers
+    assert len(by_cond["set"]) == 20 * 3 and len(by_cond["set:reversed"]) == 10 * 3
+    assert len(by_cond["preference:ab"]) == len(by_cond["preference:ba"]) == 10 * 3
+    assert all(not j.swapped for j in by_cond["preference:ab"]) and all(j.swapped for j in by_cond["preference:ba"])
+    assert {j.repetition for j in plan.jobs} == {0, 1, 2}
+    for j in plan.jobs:
+        assert all(it.passage_id.startswith(j.case_id) for it in (*j.items, *j.items_b))
+    # Every b25 batch holds all ten of its question's pairs.
+    for j in by_cond["passage:b25"]:
+        assert sum(it.subject_hash in plan.pair_subjects for it in j.items) == 10
+    stored = load_plan(run)
+    assert stored["conditions"] == plan.conditions and len(JobBook.load(run).jobs) == len(plan.jobs)
+    assert (run.path / "calibration.md").exists() and run.manifest().mode == "subscription"
+
+
+def test_forecast_before_any_pilot_and_after_one(manifest, source, cases):
+    run, plan = _prepare(manifest, source, cases)
+    f = forecast(plan.jobs, plan.conditions)
+    assert f.total_jobs == len(plan.jobs) and f.expected_tokens is None and f.windows is None
+    md = render_forecast(f)
+    assert "No pilot measured yet" in md and "no token allowance" in md and f"{f.total_reserved:,}" in md
+
+    pilot_run, _ = _prepare(manifest, source, cases, run_id="pilot", batch_sizes=(1,), repeats=1)
+    _judge(pilot_run, cases, FakeJudge(), limits=Limits(max_jobs=6))
+    usage = pilot_usage(pilot_run)
+    assert usage.tries == 6 and usage.unknown == 0 and usage.ratio("passage") is not None
+    f2 = forecast(plan.jobs, plan.conditions, pilot=usage, tokens_per_window=2_000_000)
+    lo, mid, hi = f2.expected_tokens or (0, 0, 0)
+    assert 0 < lo <= mid <= hi < f2.total_reserved and f2.windows is not None
+    assert "scaled by pilot `pilot`" in render_forecast(f2)
+
+
+# --- Agreement -------------------------------------------------------------------------------
+
+
+def test_weighted_kappa_known_values():
+    assert weighted_kappa([(0, 0), (1, 1), (2, 2), (3, 3), (4, 4)]) == pytest.approx(1.0)
+    assert weighted_kappa([]) is None
+    assert weighted_kappa([(2, 2), (2, 2)]) is None  # one category: chance disagreement is zero
+    # Hand-computed: pairs (0,1),(1,0),(2,2),(4,4), quadratic weights /16.
+    k = weighted_kappa([(0, 1), (1, 0), (2, 2), (4, 4)])
+    observed = (1 / 16 + 1 / 16) / 4
+    rows = cols = [1, 1, 1, 0, 1]
+    expected = sum(((i - j) ** 2 / 16) * rows[i] * cols[j] for i in range(5) for j in range(5)) / 16
+    assert k == pytest.approx(1 - observed / expected)
+    assert weighted_kappa([(0, 4), (4, 0)]) < 0
+    s = PairStats.of([(0, 0), (1, 2), (3, 1)])
+    assert (s.n, s.exact, s.within_one, s.severe) == (3, 1 / 3, 2 / 3, 1)
+
+
+def test_perfectly_consistent_judge(manifest, source, cases):
+    run, plan = _prepare(manifest, source, cases)
+    r0 = _judge(run, cases, FakeJudge())
+    assert r0.complete
+    r = run_agreement(run)
+    for cond in ("passage:b1", "passage:b5", "passage:b10", "passage:b25"):
+        s = r.passage_repeat[cond]
+        assert s.exact == 1 and s.severe == 0 and s.kappa == pytest.approx(1.0)
+    b1 = r.passage_repeat["passage:b1"]
+    assert b1.n == 100 * 3  # three repetitions give three pairs per passage
+    for cond in ("passage:b5", "passage:b10", "passage:b25"):
+        assert r.passage_vs_single[cond].n == 100 and r.passage_vs_single[cond].exact == 1
+    assert r.side_reversals == 0 and r.side_pairs == 30
+    assert r.set_order["holistic"].exact == 1
+    assert sum(r.histograms["passage:b1"].values()) == 300
+
+
+def test_biased_judge_shows_up_in_every_figure(manifest, source, cases):
+    run, _ = _prepare(manifest, source, cases)
+    _judge(run, cases, FakeJudge(noisy_every=4, position_bias=True, first_card_holistic=True))
+    r = run_agreement(run)
+    b1 = r.passage_repeat["passage:b1"]
+    assert b1.exact is not None and b1.exact < 1 and b1.within_one == 1 and b1.severe == 0
+    assert r.side_reversals == r.side_pairs == 30  # always picks the first side shown: every pair reverses
+    assert r.reversal_rate == 1
+    assert r.set_order["holistic"].exact is not None and r.set_order["holistic"].exact < 1
+    md = render_report(r)
+    assert "Side reversals: 30 of 30" in md and "Weighted κ" in md and "undefined" not in md.split("## Set")[0]
+
+
+def test_only_completed_tries_count(manifest, source, cases):
+    run, plan = _prepare(manifest, source, cases)
+    _judge(run, cases, FakeJudge())
+    plan_file = load_plan(run)
+    judgments = list(run.iter(Judgment))
+    complete = JobBook.load(run).complete_batches()
+    some = next(iter(complete))
+    partial = {k: v for k, v in complete.items() if k != some}
+    full = agreement(judgments, plan_file["conditions"], complete, set(plan_file["pair_subjects"]),
+                     set_origin=plan_file["set_origin"])
+    cut = agreement(judgments, plan_file["conditions"], partial, set(plan_file["pair_subjects"]),
+                    set_origin=plan_file["set_origin"])
+    total = sum(s.n for s in full.passage_repeat.values()) + sum(s.n for s in full.set_repeat.values())
+    assert sum(s.n for s in cut.passage_repeat.values()) + sum(s.n for s in cut.set_repeat.values()) < total \
+        or cut.side_pairs < full.side_pairs
+
+
+def test_a_limit_pauses_and_resume_finishes(manifest, source, cases):
+    run, plan = _prepare(manifest, source, cases)
+    first = _judge(run, cases, FakeJudge(limit_after=40))
+    assert first.stopped == "subscription_limit" and first.remaining
+    second = _judge(run, cases, FakeJudge())
+    assert second.complete and second.dispatched == len(first.remaining)
+    r = run_agreement(run)
+    assert r.passage_repeat["passage:b1"].n == 300
+
+
+def test_texts_are_hash_checked(tmp_path):
+    path = tmp_path / "texts.jsonl"
+    path.write_text(json.dumps({"content_sha256": "0" * 64, "content": "changed"}) + "\n")
+    with pytest.raises(Exception, match="does not match"):
+        JsonlTextStore(path)
+
+
+def test_subject_hashes_line_up_with_pools(manifest, source):
+    p = source.passages[manifest.pairs[0].passage_id]
+    assert manifest.pairs[0].subject_hash == passage_subject_hash(p)
+    assert os.environ["THEOEVAL_HOME"] and not Path(os.environ["THEOEVAL_HOME"]).joinpath(".git").exists()
+
+
+@pytest.fixture(autouse=True)
+def _no_fsync(monkeypatch):
+    # Durability is the artifacts tests' concern; here it only slows hundreds of appends.
+    monkeypatch.setattr(os, "fsync", lambda _fd: None)
