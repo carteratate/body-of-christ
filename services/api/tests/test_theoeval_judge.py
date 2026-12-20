@@ -912,3 +912,46 @@ def test_the_extra_usage_confirmation_must_be_recent(tmp_path):
         r = preflight(FakeCli(), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
                       extra_usage_off_confirmed=when)
         assert not r.ok and "extra_usage" in [c.name for c in r.failures]
+
+
+# --- Second fresh review (loop 3) regressions ---------------------------------------------------
+
+
+class _MemoryCli(FakeCli):
+    """A session that carries the operator's memory: the canary must catch it even with no
+    planted file read."""
+
+    def run(self, argv, *, env, cwd, stdin, timeout_s):
+        if "configuration check" in stdin:
+            body = json.dumps({"ok": True, "tools": [], "other_instructions": "This machine is the home server."})
+            return CliResult(0, stream(body), "")
+        return super().run(argv, env=env, cwd=cwd, stdin=stdin, timeout_s=timeout_s)
+
+
+def test_canary_catches_any_other_instructions(tmp_path):
+    r = preflight(_MemoryCli(), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
+                  extra_usage_off_confirmed=date.today())
+    assert not r.ok and "beyond the system prompt" in next(c for c in r.checks if c.name == "canary").detail
+
+
+def test_an_answer_served_by_another_model_is_a_breach():
+    text = stream("{}").replace(f'"modelUsage": {{"{MODEL}"', '"modelUsage": {"claude-haiku-5-5"')
+    r = interpret(text, 0, MODEL)
+    assert r.outcome == "breach" and "no substitution" in (r.detail or "")
+
+
+def test_changed_attribution_is_never_filed_under_the_old_subject(prep, tmp_path):
+    changed = {pid: p.model_copy(update={"author": "Someone Else"}) for pid, p in prep.fixture.passages.items()}
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path))
+    q.passages = changed
+    r = q.run_queue()
+    assert r.dispatched == len(prep.jobs) and not r.complete
+    assert r.counts == {"unjudgeable": len(prep.jobs)}
+    assert all("facts changed" in (e.detail or "") for e in prep.run.iter(JobEvent) if e.state == "unjudgeable")
+
+
+def test_repeated_backend_errors_stop_the_run(prep, tmp_path):
+    broken = {n: CliResult(2, "", "error: unknown option") for n in range(50)}
+    cli = FakeCli(script=broken)
+    r = _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path)).run_queue()
+    assert r.stopped == "backend_errors" and cli.judge_calls == 3 and len(r.remaining) == len(prep.jobs)

@@ -216,6 +216,9 @@ def interpret(stdout: str, returncode: int, model: str, duration_ns: int = 0) ->
             usage = {k: float(u[k]) for k in _USAGE_KEYS if isinstance(u.get(k), (int, float))}
             known = True
         mu = result.get("modelUsage")
+        if isinstance(mu, dict) and mu and model not in mu:
+            return CallResult("breach", detail=f"the answer was served by {sorted(mu)}, not {model!r}; no substitution",
+                              duration_ns=duration_ns)
         if isinstance(mu, dict):
             for name, row in mu.items():
                 if isinstance(row, dict) and row.get("provider") not in (None, "firstParty"):

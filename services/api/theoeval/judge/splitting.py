@@ -86,5 +86,8 @@ def fits_whole(sizes: Sequence[int], budget: Budget) -> bool:
 
 
 def job_tokens(sizes: Sequence[int], budget: Budget) -> int:
-    """The worst-case tokens one job may use: what a queue reserves before dispatch."""
+    """The tokens a queue reserves before dispatching one job: input plus output headroom.
+
+    Not a hard bound: thinking at high effort is not budgeted separately, so one job can
+    exceed it. Actual usage settles the reservation when the CLI reports it."""
     return budget.fixed_overhead_tokens + budget.output_base_tokens + sum(budget.cost(s) for s in sizes)

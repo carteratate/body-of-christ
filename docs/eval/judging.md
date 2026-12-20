@@ -26,7 +26,7 @@ prompt, so no machine, repo or memory section is sent.
 
 The judge checks each session's `system/init` event before it uses the answer. The session
 must have no tools and no MCP servers. Its `apiKeySource` must be `"none"`, which is the
-subscription login. It must be on the requested model, with no substitution. Any
+subscription login. It must be on the requested model, with no substitution, and its `modelUsage` must name that model. Any
 `modelUsage` provider other than `firstParty` stops the queue.
 
 ## Preflight
@@ -53,7 +53,8 @@ The queue won't dispatch without a passing report for the same command, model an
 7. **Canary.** One short judge call goes through the exact judge command. Its workdir holds
    a CLAUDE.md with a random token. The call passes only if the session reports no tools, no
    MCP servers, the subscription login and the requested model, and the token appears
-   nowhere in the output. This is the only check that uses subscription capacity.
+   nowhere in the output. The model must also report no instructions beyond the system
+   prompt and the canary, which catches user-level memory as well as the planted file. This is the only check that uses subscription capacity.
 
 A failed check changes nothing: planned jobs stay pending, and
 `python -m theoeval.judge export --run RUN --out FILE` writes them out.
@@ -81,6 +82,8 @@ A failed check changes nothing: planned jobs stay pending, and
   an interrupted try count against the cap. Every try's judgments are kept, so `invalid`,
   `uncertain` and `abstained` stay distinct.
 - **One queue per run.** A second queue on the same run is refused.
+- **Backend errors.** Three errors in a row (`Limits.max_consecutive_errors`) stop the run,
+  so a CLI that fails fast isn't called for every job.
 - **Restart.** A job is done once it has a terminal event. If a job was dispatched but has
   no outcome when the queue restarts, it is recorded `interrupted` and retried. If all of
   its judgments were written but its event was not, the event is rebuilt from those

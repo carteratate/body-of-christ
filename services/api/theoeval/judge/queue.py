@@ -44,6 +44,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from theoeval.artifacts import RunDir, atomic_write_text
+from theoeval.hashing import passage_subject_hash
 from theoeval.judge.anonymity import Ineligible, LeakError, TextStore, assert_no_leaks, identities, judge_item
 from theoeval.judge.backend import CallResult, JudgeBackend
 from theoeval.judge.jobs import COUNTS_AS_TRY, TERMINAL, JobEvent, JudgeJob
@@ -70,6 +71,7 @@ class Limits:
     max_jobs: int | None = None
     max_tokens: int | None = None
     max_tries: int = 3
+    max_consecutive_errors: int = 3  # a CLI that fails fast (bad flag, logged out) stops the run
 
     def __post_init__(self) -> None:
         if self.concurrency < 1 or self.max_tries < 1:
@@ -78,7 +80,7 @@ class Limits:
 
 @dataclass
 class QueueReport:
-    stopped: str  # done | paused | subscription_limit | billing | isolation_breach | job_ceiling | token_ceiling
+    stopped: str  # done | paused | subscription_limit | billing | isolation_breach | backend_errors | job_ceiling | token_ceiling
     counts: dict[str, int] = field(default_factory=dict)
     remaining: list[str] = field(default_factory=list)
     exhausted: list[str] = field(default_factory=list)
@@ -221,16 +223,23 @@ class JudgeQueue:
     # -- prompt --
 
     def _shown(self, job: JudgeJob) -> tuple[str, dict[str, Shown]]:
-        case = self.cases[job.case_id]
+        case = self.cases.get(job.case_id)
+        if case is None:
+            raise Ineligible("the job's case is not in this run")
         variant = job.context_variant or "displayed"
 
         def build(items):
             out = []
             for it in items:
-                p = self.passages[it.passage_id]
+                p = self.passages.get(it.passage_id)
+                if p is None:
+                    raise Ineligible("the passage is not in this run")
                 if p.content_sha256 != it.content_sha256:
                     raise Ineligible("passage text changed since the job was planned")
                 p = p.model_copy(update={"context_sha256": it.context_sha256})
+                # The judgment is filed under the item's subject: the judge must see exactly it.
+                if passage_subject_hash(p, it.context_sha256) != it.subject_hash:
+                    raise Ineligible("the passage's judge-visible facts changed since the job was planned")
                 out.append(judge_item(p, it.anon_id, self.texts, variant, self.recheck))
             return out
 
@@ -325,8 +334,14 @@ class JudgeQueue:
             self.run.append(ev)
             book.events.setdefault(ev.job_id, []).append(ev)
 
+        errors_in_row = 0
+
         def finish(job: JudgeJob, try_no: int, held: int, state: str, res: CallResult | None, detail: str | None) -> None:
-            nonlocal reserved
+            nonlocal reserved, errors_in_row
+            errors_in_row = errors_in_row + 1 if state == "error" else 0
+            if errors_in_row >= self.limits.max_consecutive_errors and "backend_errors" not in stop:
+                stop.append("backend_errors")
+                report.detail = report.detail or f"{errors_in_row} backend errors in a row: {detail}"
             used = int(sum(res.usage.values())) if res is not None and res.usage_known else None
             # A try that never reached the backend spent nothing; unknown usage counts as the
             # whole reservation, so a ceiling never under-counts.
@@ -404,12 +419,16 @@ class JudgeQueue:
 
     def _reconcile(self, book: JobBook) -> None:
         """Close tries a crash left open: judged but unrecorded, or dispatched and lost."""
+        by_batch: dict[str, list[Judgment]] = {}
+        for jd in self.run.iter(Judgment):
+            if jd.batch_id:
+                by_batch.setdefault(jd.batch_id, []).append(jd)
         for job_id, evs in book.events.items():
             last = evs[-1]
             if last.state != "dispatched":
                 continue
             job = book.jobs[job_id]
-            stored = [jd for jd in self.run.iter(Judgment) if jd.batch_id == f"{job_id}#{last.try_no}"]
+            stored = by_batch.get(f"{job_id}#{last.try_no}", [])
             expected = len(job.items) if job.task == "passage" else 1
             if len(stored) == expected:
                 states = {jd.status for jd in stored}

@@ -37,7 +37,7 @@ from __future__ import annotations
 
 import json
 import secrets
-import subprocess
+import shlex
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -260,6 +260,11 @@ def preflight(
         answer = parse_object(text)
         if answer.get("tools"):
             problems.append("the model reports tools it can call")
+        other = answer.get("other_instructions")
+        if not isinstance(other, str) or other.strip():
+            # Anything beyond the system prompt and the canary (user CLAUDE.md, memory,
+            # injected context) means the session is not clean, whatever it says.
+            problems.append("the model reports instructions beyond the system prompt")
     except OutputInvalid:
         problems.append("the canary answer was not the JSON asked for")
     add(Check("canary", not problems, "; ".join(problems) or "isolated: no tools, no MCP, no CLAUDE.md, subscription login"))
@@ -276,4 +281,4 @@ def write_report(report: PreflightReport, path: Path) -> None:
 
 def describe_command(invocation: Invocation = Invocation()) -> str:
     """The judge command as a shell line, for the operator to read before a run."""
-    return subprocess.list2cmdline(judge_argv(invocation, "<rubrics.SYSTEM_PROMPT>"))
+    return shlex.join(judge_argv(invocation, "<rubrics.SYSTEM_PROMPT>"))
