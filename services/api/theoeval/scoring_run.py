@@ -205,7 +205,10 @@ def score_attempts(
             contributing += s[2]
         excluded = None
         if comps.R is None:
-            excluded = "no relevant evidence in the judged pool: R undefined (flagged for gap analysis)"
+            excluded = ("no relevant evidence in the judged pool: R undefined (flagged for gap analysis)"
+                        if len(judged) == len(pool) else
+                        f"no relevant evidence among the judged {len(judged)} of {len(pool)} pool entries: "
+                        "R undefined until the pool is judged")
         elif not s:
             excluded = "no set judgment: C, H and Q undefined"
         out.append(AttemptScore(components=comps, excluded=excluded, contributing=tuple(contributing), flags=flags,

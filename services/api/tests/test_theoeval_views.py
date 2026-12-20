@@ -314,3 +314,30 @@ def test_the_overview_does_not_rank_an_arm_with_a_partly_judged_pool():
              "pool_judged": j} for a, q, j in (("a", 60.0, 1.0), ("b", 70.0, 0.9))]
     frontier, dominated = Views._pareto(rows)
     assert frontier == {"a"} and not dominated
+
+
+def test_quality_marks_a_partly_judged_verdict_provisional(home, synthetic):
+    from theoeval.artifacts import RunDir
+    from theoeval.records import Judgment
+
+    # A copy of the synthetic run with one unshown pool passage's judgments removed.
+    rd = run_synthetic(home=home, run_id="views-partial", n_cases=10, seed=0)
+    judgments = list(rd.iter(Judgment))
+    from theoeval.records import StageEvent
+
+    events = list(rd.iter(StageEvent))
+    shown = {e.passage_id for e in events if e.stage == "display"}
+    target = next(j for j in judgments if j.task == "passage" and j.passage_id and j.passage_id not in shown)
+    path = rd.path / "judgments.jsonl"
+    lines = [ln for ln in path.read_text("utf-8").splitlines()
+             if not (f'"{target.passage_id}"' in ln and f'"{target.case_id}"' in ln and '"passage"' in ln)]
+    path.write_text("\n".join(lines) + "\n", "utf-8")
+    from theoeval.export import export_run
+
+    export_run(RunDir.open("views-partial", home))
+    v = Views(RunReader(rd.path), baseline="a111")
+    q = v.quality()
+    other = next(a for a in q["arms_data"] if a["arm_id"] != "a111")
+    assert other["vs_baseline"]["verdict"].startswith("provisional (")
+    assert any(x.startswith("incomplete pool") for x in other["Q"]["exclusions"])
+    assert not any(a["frontier"] for a in v.overview()["arms_data"])
