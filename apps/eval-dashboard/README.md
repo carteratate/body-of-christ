@@ -51,6 +51,11 @@ definition, numerator, denominator, scope, version, exclusions and the records i
   success (failures' cost counts), and the judge's workload kept apart.
 - **Reliability**: first-attempt and experienced success, retries, failures, degradations,
   unjudged cards, stability against the baseline, and judge agreement.
+- **Judging** (in Reliability): the judge queue (jobs done, left, out of tries and
+  unjudgeable, by task; failed tries; subscription limits, refusals and backend-error
+  streaks; tokens used), the preflight, every version of every pool under
+  `$THEOEVAL_HOME/pools` with what it added and this run's coverage, and the calibration
+  agreement report with its forecast. All of it is read from files; nothing starts a judge.
 - **Question inspector**: per arm, the displayed cards with their grades and text, the
   passages it lost, its stage flow, and both profiles' scores. Click a lost passage (or
   focus it and press Enter; arrow keys move, Escape closes) to see the stage that removed
@@ -68,6 +73,13 @@ recomputed by the read API from the same judgments with the same code, with no m
 rankings, intervals and the frontier move together. The profile lives in the URL, so it
 follows you between tabs; the panel says EXPLORATORY while it differs from a frozen profile.
 Nothing is saved; Reset returns to the frozen profile.
+
+**Judging sample**: `python -m theoeval sample --judging` builds the prayer sample with
+step 2C's real job plan and pool, and writes by hand what a queue session could leave: an
+invalid try then a valid one, a backend error then a subscription limit, jobs never
+dispatched, a second pool version nothing has judged, and a calibration report in the
+agreed shape. Its judgments are `synthetic` and repeat the fixture's grades, so scores do
+not move.
 
 **Phones**: every view fits a 430 px screen. Wide tables scroll sideways inside their own
 box; the page never does.

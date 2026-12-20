@@ -304,6 +304,20 @@ expected figure, a worst-case bound for one pass, and that bound times the most 
 per item, with each shared retrieval capture charged once per item. A model with no pinned price makes the forecast unbounded. `tests/test_theoeval_offline.py`
 proves the commands make no live call. The runbook is `docs/eval/runbook.md`.
 
+## Judging in the dashboard
+
+`theoeval/judgeview.py` (`judgeview-v1`) reads, never writes: a run's `judge_jobs.jsonl`,
+`judge_events.jsonl`, `judge_preflight.json` and (when the queue writes it)
+`judge_queue.json`; every `$THEOEVAL_HOME/pools/<name>/v<k>.json`; and the run's
+`derived/calibration_agreement.json` and `forecast.md`. It never imports
+`theoeval.calibration`: the report is read by its keys (`version`, `validity`,
+`passage_repeat`, `passage_vs_single`, `histograms`, `spread`, `set_repeat`, `set_order`,
+`preference_repeat`, `side_reversals`, `side_pairs`, `preference_counts`,
+`reversal_rate`; agreement tables are `n`, `exact`, `within_one`, `severe`, `kappa`).
+Unknown keys are shown by name; a missing `reversal_rate` is computed from its counts.
+Without `judge_queue.json` the retry cap is unknown, and "out of tries" is an estimate at
+the queue's default, labelled as one. Pool coverage counts only the run's completed tries.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored

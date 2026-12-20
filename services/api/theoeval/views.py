@@ -22,6 +22,7 @@ from statistics import mean, median
 from typing import TYPE_CHECKING, Any
 
 from theoeval.bootstrap import BOOTSTRAP_VERSION, paired_bootstrap
+from theoeval.judgeview import judging as judge_state
 from theoeval.metrics import (
     METRICS_VERSION,
     diagnostics,
@@ -545,6 +546,9 @@ class Views:
         stability = self._stability()
         reps = defaultdict(list)
         for j in self.r.judgments:
+            # A synthetic queue judgment (the judging sample) copies a fixture grade: not a draw.
+            if j.backend == "synthetic" and j.batch_id is not None:
+                continue
             if j.task == "passage" and j.status == "valid" and j.grade is not None:
                 reps[(j.case_id, j.passage_id, j.context_variant)].append(j.grade)
         repeated = [g for g in reps.values() if len(g) > 1]
@@ -557,11 +561,16 @@ class Views:
         statuses = defaultdict(int)
         for j in self.r.judgments:
             statuses[j.status] += 1
+        judging = judge_state(self.r.path, self.r.path.parent.parent)
+        pauses = (judging["queue"] or {}).get("limits", {}).get("subscription", []) if judging["queue"] else []
         return {**self._head(), "view": "reliability", "arms_data": arms, "stability": stability,
                 "judge": {"statuses": dict(statuses), "calibration": calibration,
                           "calibration_note": None if calibration else "No repeated judgments in this run.",
                           "preferences": len(prefs), "swapped": sum(bool(j.swapped) for j in prefs)},
-                "quota_pauses": [], "quota_note": "No judge quota pause is recorded in this run."}
+                "judging": judging,
+                "quota_pauses": pauses,
+                "quota_note": (f"{len(pauses)} subscription limit(s) recorded by the judge queue." if pauses else
+                               "No judge quota pause is recorded in this run.")}
 
     def _stability(self) -> list[dict[str, Any]]:
         """Per question and arm, against the baseline: displayed-set overlap (Jaccard),

@@ -35,6 +35,7 @@ class PreparedRun:
 def prepare_fixture_run(
     name: str, *, run_id: str, home: Path | None, model: str, effort: str | None,
     budget: Budget = Budget(), repetitions: int = 1, created_at: datetime | None = None,
+    pool_name: str | None = None,
 ) -> PreparedRun:
     fx = load_fixture(name)
     at = created_at or datetime.now(timezone.utc)
@@ -55,7 +56,8 @@ def prepare_fixture_run(
         fx.stage_events, fx.passages,
     )
     store = PoolStore(home)
-    pool_name = f"{name}-pool"
+    # A synthetic sample passes its own name, so it never adds versions to the real pilot's pool.
+    pool_name = pool_name or f"{name}-pool"
     # A resumed run keeps judging the pool version it started on: re-planning against a
     # newer version would reshuffle its batches and judge passages it already judged.
     planned = {j.pool_version for j in run.iter(JudgeJob) if j.pool_name == pool_name and j.pool_version}
