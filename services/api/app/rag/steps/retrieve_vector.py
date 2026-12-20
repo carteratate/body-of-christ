@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from typing import Mapping
+from collections.abc import Coroutine
+from typing import Any, Mapping
 
 from app.config import settings
 from app.rag.pipelines import trace as stage_trace
@@ -39,7 +40,10 @@ async def _search_vector(
     limit: int,
     label: str,
     params=None,
+    scores: dict[str, float] | None = None,
 ) -> list[dict]:
+    """One Qdrant search. `scores`, given only while a stage trace is active, receives
+    each returned point's similarity by id; the rows themselves never change."""
     from qdrant_client.models import FieldCondition, MatchValue
 
     collection = scope.collection
@@ -77,6 +81,8 @@ async def _search_vector(
                 scope=collection, details={"point_id": str(r.id), "strategy": label},
             )
             continue
+        if scores is not None and getattr(r, "score", None) is not None:
+            scores[str(r.id)] = r.score  # as Qdrant gave it: nothing here may raise
         results.append({
             "id": str(r.id),
             "content": payload["content"],
@@ -127,6 +133,14 @@ async def run(
     # Each path's outcome, recorded once every collection is done so the trace lists
     # them in the order the collections were asked for, not the order they finished.
     path_log: dict[str, list[tuple[str, object]]] = {}
+    # Each list's similarities by (collection, label), kept only while tracing.
+    similarity: dict[tuple[str, str], dict[str, float]] = {}
+
+    def _search(col: str, scope: CollectionScope, vec: list[float], label: str) -> Coroutine[Any, Any, list[dict]]:
+        if trace is None:
+            return _search_vector(scope, vec, n, label, params)
+        scores = similarity.setdefault((col, label), {})
+        return _search_vector(scope, vec, n, label, params, scores=scores)
 
     async def _search_collection(col: str) -> tuple[str, list[RetrievalPath]]:
         scope = (scopes or {}).get(col) or CollectionScope(col)
@@ -135,9 +149,9 @@ async def run(
         labels = []
         for i, vec in enumerate(col_vecs):
             label = "hyde" if i == 0 else f"hyde_{i}"
-            coros.append(_search_vector(scope, vec, n, label, params))
+            coros.append(_search(col, scope, vec, label))
             labels.append(label)
-        coros.append(_search_vector(scope, query_vec, n, "query", params))
+        coros.append(_search(col, scope, query_vec, "query"))
         labels.append("query")
 
         raw = await asyncio.gather(*coros, return_exceptions=True)
@@ -162,7 +176,7 @@ async def run(
         return_exceptions=True,
     )
     if trace is not None:
-        _trace_paths(trace, collections, path_log)
+        _trace_paths(trace, collections, path_log, similarity)
     output: dict[str, list[RetrievalPath]] = {}
     for item in results:
         if isinstance(item, BaseException):
@@ -182,6 +196,7 @@ async def run(
 def _trace_paths(
     trace: stage_trace.StageTrace, collections: list[str],
     path_log: dict[str, list[tuple[str, object]]],
+    similarity: dict[tuple[str, str], dict[str, float]] | None = None,
 ) -> None:
     """One stage per vector list: `retrieve:hyde` (labels hyde, hyde_1, ...) under the
     collection's HyDE stage, or `retrieve:query`. A failed list is a stage with no
@@ -197,4 +212,6 @@ def _trace_paths(
                            info={"failed": type(result).__name__})
             else:
                 trace.ranked(f"retrieve:{family}", result, collection=col,  # type: ignore[arg-type]
-                             parents=parents, path=family, path_label=label)
+                             parents=parents, path=family, path_label=label,
+                             scores=(similarity or {}).get((col, label)),
+                             score_source="qdrant_similarity")
