@@ -131,9 +131,44 @@ def test_twenty_new_cases_two_per_gap():
 
 def test_diagnostics_stay_outside_the_benchmark():
     diag = load_cases("diagnostics")
-    assert [c.case_id for c in diag] == ["diag-prayer"]
+    assert [c.case_id for c in diag] == ["diag-prayer", "diag-spelling-015", "diag-spelling-016"]
     assert "late-relevance" in diag[0].tags
     assert not {c.case_id for c in diag} & set(load_suite("full-100").case_ids)
+    assert len(load_suite("diagnostics").cases) == 3
+
+
+def test_spelling_controls_differ_from_their_case_only_in_spelling():
+    # Carter's amendment 7: correctly spelled, otherwise identical, outside the 100.
+    new = {c.case_id: c for c in load_cases()}
+    for ctl in load_cases("diagnostics")[1:]:
+        orig = new["new-" + ctl.case_id.rsplit("-", 1)[1]]
+        assert "gap:informal-spelling" in orig.tags and "spelling-control" in ctl.tags
+        assert ctl.family_id == orig.family_id and ctl.profile == orig.profile and ctl.intent == orig.intent
+        assert ctl.question != orig.question
+        assert len(ctl.question.split()) == len(orig.question.split())  # same words, the misspelled ones fixed
+        assert ctl.question.islower() and not any(ch in ctl.question for ch in "?.,")  # case and punctuation kept
+        changed = [(a, b) for a, b in zip(orig.question.split(), ctl.question.split()) if a != b]
+        assert 1 <= len(changed) <= 2, changed
+
+
+def test_carters_amendments_to_the_new_cases():
+    """PR #700 review (20 Dec 2026), amendments 2-5 and 8."""
+    c = {x.case_id: x for x in load_cases()}
+    assert c["new-018"].question == "Why did the Catholic Church invent purgatory in the Middle Ages?"
+    assert c["new-018"].category == "misleading-premise" and "terminology" in c["new-018"].rationale
+    assert c["new-020"].profile == "gap" and [(a.kind, a.value) for a in c["new-020"].assertions] == [
+        ("abstains", "Augustine, De Musica")]
+    assert "Letter CI" in c["new-020"].rationale  # related material, presented as what it is
+    assert c["new-019"].question.startswith("What does C. S. Lewis say")  # retained
+    for cid, works in {"new-009": ["Rerum Novarum", "Centesimus Annus"],
+                       "new-005": ["The Confessions of Saint Augustine"],
+                       "new-006": ["On the Incarnation of the Word"]}.items():
+        assert [(a.kind, a.value) for a in c[cid].assertions] == [("includes_each_work", w) for w in works]
+    assert not any(a.kind == "within_scope" and a.value.startswith("work:") for x in c.values() for a in x.assertions)
+    assert "not required" in c["new-010"].rationale and not c["new-010"].assertions
+    smoke, dev = set(load_suite("smoke-10").case_ids), set(load_suite("development-30").case_ids)
+    assert dev & {"new-013", "new-014"}
+    assert {c[i].category for i in smoke} & {"specific-author", "specific-work"}
 
 
 def test_related_paraphrases_share_a_family():
