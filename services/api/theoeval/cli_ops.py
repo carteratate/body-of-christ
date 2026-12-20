@@ -123,6 +123,13 @@ def _live():
         return None
 
 
+def _positive_int(text: str) -> int:
+    value = int(text)
+    if value <= 0:
+        raise argparse.ArgumentTypeError(f"must be a positive number of tokens, got {text}")
+    return value
+
+
 def _cap(text: str | None):
     from decimal import Decimal, InvalidOperation
 
@@ -131,9 +138,10 @@ def _cap(text: str | None):
     try:
         cap = Decimal(text)
     except InvalidOperation:
-        raise SystemExit(f"--cap takes dollars, e.g. 25 or 12.50; got {text!r}") from None
-    if not cap.is_finite() or cap <= 0:
-        raise SystemExit(f"--cap must be a positive amount of dollars; got {text!r}")
+        cap = None
+    if cap is None or not cap.is_finite() or cap <= 0:
+        print(f"refused: --cap takes a positive amount of dollars, e.g. 25 or 12.50; got {text!r}", file=sys.stderr)
+        raise SystemExit(REFUSED)
     return cap
 
 
@@ -141,6 +149,9 @@ def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
     from theoeval.forecast import forecast
     from theoeval.suites.cache import StageCache
 
+    if args.cap is not None and not args.approval:
+        print("--cap is checked by the approval: add --approval", file=sys.stderr)
+        return REFUSED
     cap = _cap(args.cap)
     plan = _plan(args)
     if plan is None:
@@ -165,6 +176,10 @@ def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
 
 
 def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
+    if (args.fixture or args.fastlane) and (args.paid or args.cap is not None or args.authorized_by):
+        print("refused: --fixture and --fastlane run offline; --paid, --cap and --authorized-by are for a suite",
+              file=sys.stderr)
+        return REFUSED
     if args.fastlane:
         import importlib
 
@@ -204,11 +219,19 @@ def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
 
 def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     from theoeval.forecast import forecast
+    from theoeval.policy import BudgetExhausted, PolicyRefused
     from theoeval.suites.cache import StageCache
 
+    from theoeval.forecast import MAX_CARD_TOKENS
+
     cap = _cap(args.cap)
-    if cap is None or not (args.authorized_by or "").strip():
-        print("refused: a paid run needs both --cap USD and --authorized-by NAME", file=sys.stderr)
+    if cap is None or not (args.authorized_by or "").strip() or not args.run_id:
+        # The run id is required so a run stopped at its cap can be resumed, never restarted.
+        print("refused: a paid run needs --cap USD, --authorized-by NAME and --run-id ID", file=sys.stderr)
+        return REFUSED
+    if args.max_card_tokens < MAX_CARD_TOKENS:
+        # The card bound is an assumption about the corpus: a paid run may raise it, never lower it.
+        print(f"refused: a paid run cannot lower --max-card-tokens below {MAX_CARD_TOKENS}", file=sys.stderr)
         return REFUSED
     plan = _plan(args)
     if plan is None:
@@ -232,16 +255,13 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
             plan, cap_usd=cap, authorized_by=args.authorized_by.strip(), run_id=args.run_id,
             home=home(args), cache=cache, max_card_tokens=args.max_card_tokens,
         )
-    except Exception as exc:  # live.PolicyRefused, live.BudgetExhausted
-        name = type(exc).__name__
-        if name == "PolicyRefused":
-            print(f"refused: {exc}", file=sys.stderr)
-            return REFUSED
-        if name == "BudgetExhausted":
-            print(f"stopped at the cap: {exc}\nThe run is resumable: repeat this command with its --run-id.",
-                  file=sys.stderr)
-            return STOPPED_AT_CAP
-        raise
+    except getattr(live, "PolicyRefused", PolicyRefused) as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return REFUSED
+    except getattr(live, "BudgetExhausted", BudgetExhausted) as exc:
+        print(f"stopped at the cap: {exc}\nRun {args.run_id} is resumable: repeat this command unchanged.",
+              file=sys.stderr)
+        return STOPPED_AT_CAP
     print(f"run {rd.path.name}: {len(plan.items)} items, live")
     return 0
 
@@ -421,7 +441,7 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
         p.add_argument("--corpus", default="unresolved", help="corpus publication id (part of every capture key)")
         p.add_argument("--vector-index", default="unresolved")
         p.add_argument("--embedding-version", default="unresolved")
-        p.add_argument("--max-card-tokens", type=int, default=MAX_CARD_TOKENS,
+        p.add_argument("--max-card-tokens", type=_positive_int, default=MAX_CARD_TOKENS,
                        help="the largest listwise card the worst case assumes (the code sends whole passages)")
         p.add_argument("--cap", metavar="USD", help="the spend cap in dollars")
 
