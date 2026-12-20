@@ -12,7 +12,9 @@ const ORDER = ["4", "3", "2", "1", "0", "unjudged"] as const;
 
 export function Hist({ h }: { h: Record<string, number> }) {
   const max = Math.max(1, ...ORDER.map((k) => h[k] ?? 0));
-  const text = ORDER.filter((k) => h[k]).map((k) => `${h[k]}×${k === "unjudged" ? "?" : k}`).join(" ");
+  const text = ORDER.filter((k) => h[k])
+    .map((k) => `${h[k]}×${k === "unjudged" ? "?" : k}`)
+    .join(" ");
   return (
     <span title={text || "none"} aria-label={text || "none"}>
       <span className="hist" aria-hidden>

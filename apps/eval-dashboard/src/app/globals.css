@@ -91,3 +91,42 @@ details.def[open] > div { position: absolute; z-index: 5; top: 1.3rem; left: 0; 
 .svgwrap { max-width: 640px; }
 .svgwrap text { fill: var(--fg); font-size: 11px; }
 .kbd { font-family: ui-monospace, monospace; font-size: 0.75rem; border: 1px solid var(--line); border-radius: 3px; padding: 0 0.25rem; }
+
+/* Phone first: nothing may widen the page. Wide tables scroll inside their own box. */
+html, body { max-width: 100%; }
+@media (max-width: 600px) {
+  /* A definition opened inside a sideways-scrolling table must not be cut off by it. */
+  details.def[open] > div { position: fixed; top: auto; bottom: 0.75rem; left: 0.75rem; right: 0.75rem; width: auto; z-index: 20; }
+}
+.verdict-tie { color: var(--muted); font-weight: 600; }
+main { padding: 0.75rem 0.75rem 4rem; }
+@media (min-width: 700px) { main { padding: 1rem 1.25rem 4rem; } }
+.scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+td.n, th.n { white-space: nowrap; }
+@media (max-width: 600px) { .svgwrap text { font-size: 16px; } }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.grid > * { min-width: 0; }
+svg { max-width: 100%; height: auto; }
+.svgwrap { max-width: min(640px, 100%); }
+.drawer { width: min(560px, 100vw); }
+code, .ref, .meta { overflow-wrap: anywhere; }
+.top { flex-wrap: wrap; }
+.tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; margin: 0.25rem 0 0.75rem; border-bottom: 1px solid var(--line); }
+.tabs a { padding: 0.35rem 0.6rem; text-decoration: none; border-radius: 6px 6px 0 0; }
+.tabs a.on { background: var(--card); border: 1px solid var(--line); border-bottom-color: var(--card); margin-bottom: -1px; font-weight: 600; }
+button.fig { font: inherit; background: none; border: none; border-bottom: 1px dotted var(--accent); color: inherit; padding: 0; cursor: pointer; font-variant-numeric: tabular-nums; }
+button.fig:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.75rem; font-size: 0.88rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.big { font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0; }
+.ids { max-height: 14rem; overflow: auto; }
+.bar { display: inline-block; height: 0.7rem; background: var(--accent); border-radius: 2px; vertical-align: middle; }
+.frontier { color: var(--accent); font-weight: 700; }
+.verdict-good { color: #2f7d32; font-weight: 600; }
+.verdict-bad { color: var(--explore-line); font-weight: 600; }
+.wf { position: relative; height: 1.1rem; background: color-mix(in srgb, var(--line) 50%, transparent); border-radius: 2px; }
+.wf span { position: absolute; top: 0; bottom: 0; background: var(--g2); border-radius: 2px; }
+.wf span.crit { background: var(--accent); }
+.strip { position: relative; height: 1.1rem; border-bottom: 1px solid var(--line); }
+.strip span { position: absolute; width: 3px; top: 0.15rem; bottom: 0.15rem; background: var(--accent); opacity: 0.7; }
