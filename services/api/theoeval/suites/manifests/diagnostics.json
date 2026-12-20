@@ -1,8 +1,8 @@
 {
   "name": "diagnostics",
-  "description": "Diagnostic cases outside the 100: the prayer example (late relevance) and the correctly spelled controls for the two misspelled cases. Never averaged with a benchmark suite.",
+  "description": "Diagnostic cases outside the 100: the prayer example (late relevance), the correctly spelled controls for the two misspelled cases, and the known retrieval failures (known-failures). Never averaged with a benchmark suite.",
   "subset_of": [],
-  "expect_count": 3,
+  "expect_count": 10,
   "source": "diagnostics",
   "select": {
     "all": true

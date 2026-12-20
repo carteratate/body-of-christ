@@ -131,16 +131,24 @@ def test_twenty_new_cases_two_per_gap():
 
 def test_diagnostics_stay_outside_the_benchmark():
     diag = load_cases("diagnostics")
-    assert [c.case_id for c in diag] == ["diag-prayer", "diag-spelling-015", "diag-spelling-016"]
+    assert [c.case_id for c in diag][:3] == ["diag-prayer", "diag-spelling-015", "diag-spelling-016"]
     assert "late-relevance" in diag[0].tags
     assert not {c.case_id for c in diag} & set(load_suite("full-100").case_ids)
-    assert len(load_suite("diagnostics").cases) == 3
+    assert len(load_suite("diagnostics").cases) == len(diag) == 10
+
+
+def test_known_failures_are_diagnostics_naming_their_source():
+    # G21: the RF list's known retrieval failures, carried forward as cases outside the 100.
+    kf = load_suite("known-failures").cases
+    assert len(kf) == 7 and all(c.case_id.startswith("kf-") for c in kf)
+    assert all("known-failure" in c.tags and any(t.startswith("rf:") for t in c.tags) for c in kf)
+    assert all("known failure" in (c.rationale or "") for c in kf)
 
 
 def test_spelling_controls_differ_from_their_case_only_in_spelling():
     # Carter's amendment 7: correctly spelled, otherwise identical, outside the 100.
     new = {c.case_id: c for c in load_cases()}
-    for ctl in load_cases("diagnostics")[1:]:
+    for ctl in [c for c in load_cases("diagnostics") if "spelling-control" in c.tags]:
         orig = new["new-" + ctl.case_id.rsplit("-", 1)[1]]
         assert "gap:informal-spelling" in orig.tags and "spelling-control" in ctl.tags
         assert ctl.family_id == orig.family_id and ctl.profile == orig.profile and ctl.intent == orig.intent
