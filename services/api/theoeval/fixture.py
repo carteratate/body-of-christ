@@ -14,7 +14,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from theoeval.artifacts import read_jsonl
-from theoeval.fixture_build import FIXTURES, sha256
+from theoeval.fixture_build import FIXTURES
+from theoeval.hashing import sha256
 from theoeval.records import (
     ArmConfig,
     Attempt,
@@ -29,6 +30,9 @@ from theoeval.records import (
 
 class FixtureError(ValueError):
     pass
+
+
+_CUTS = frozenset({"dropped", "merged", "not_selected"})
 
 
 @dataclass(frozen=True)
@@ -70,13 +74,18 @@ class Fixture:
         return [self.passages[e.passage_id] for e in sorted(shown, key=lambda e: e.output_rank or 0)]
 
     def losses(self, attempt_id: str) -> list[Loss]:
-        """Every passage the attempt saw but did not display, with its first cutting event."""
+        """Every passage the attempt saw but did not display, with its first cutting event.
+
+        Only ``dropped``, ``merged`` and ``not_selected`` cut. A passage ``added`` by a later
+        stage was not lost there, and ``attached`` context shown with a card was never a
+        candidate to lose.
+        """
         shown = {p.passage_id for p in self.displayed(attempt_id)}
         out: dict[str, Loss] = {}
         for e in self.events(attempt_id):
             if e.passage_id in shown or e.passage_id in out:
                 continue
-            if e.decision != "kept":
+            if e.decision in _CUTS:
                 out[e.passage_id] = Loss(self.passages[e.passage_id], e)
         return list(out.values())
 
@@ -84,8 +93,11 @@ class Fixture:
         return self.texts[self.passages[passage_id].content_sha256]
 
     def passage_grade(self, passage_id: str) -> int | None:
+        """The fixture's one synthetic raw-context grade. Not a pool lookup: a real pool holds
+        repetitions and both context variants, which 2D aggregates."""
         for j in self.judgments:
-            if j.task == "passage" and j.passage_id == passage_id and j.status == "valid":
+            if (j.task == "passage" and j.passage_id == passage_id and j.status == "valid"
+                    and j.context_variant == "raw" and j.repetition == 0):
                 return j.grade
         return None
 

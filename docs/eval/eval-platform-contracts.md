@@ -14,12 +14,18 @@ current version.
 |---|---|
 | `Case` | A question, how it is searched, and its scoring `profile` (`open`, `exact_lookup` or `gap`). When `collections`, `quota` or `scopes` is left `None`, the run resolves the production default. `focused` follows from quota 10, which requires exactly one collection |
 | `Manifest` | A run's identity and everything that decides whether two runs are comparable, including its `ArmConfig`s. A `paid` run also records its cap and who authorized it |
-| `Attempt` | One case under one arm and repetition. A retry is a new attempt with a parent |
+| `Attempt` | One case under one arm and repetition. A retry is a new attempt with a parent. It keeps the runner's terminal facts (`outcome`, `collection_outcomes`, `delivery_outcome`, and quality, latency and cost eligibility as separate flags) and the `displayed_set_hash` that set judgments join on |
 | `Passage` | A passage's identity and facts at one corpus version. It holds a content hash, never the text |
 | `StageEvent` | What one stage did to one passage. The decision is one of: `kept` (with a rank); `added` (put in by a later stage, such as the collection guarantee, with a reason); `dropped` (with a reason); `merged` (into another passage); `not_selected` (an opaque model omission, with no invented reason); or `attached` (context shown with a card, with its `relation`). `stage_id` and `parent_stage_ids` link stage instances, so fusion names every path it read. `path_label` tells apart the lists within one family (`hyde`, `hyde_1`) |
 | `ProviderSpan` | One provider call: monotonic times, retries, usage, and a `billing` of `fake`, `subscription` or `paid`. Only a `paid` span carries dollars |
 | `Judgment` | One judge output, with the grades its task needs. `status` keeps valid, invalid, uncertain, unjudgeable and abstained outputs apart, and only a valid one has grades. `context_variant` says whether the judge saw the raw candidate or the displayed card. A set judgment carries per-card `contributions`. A preference judgment names both sets and whether the sides were swapped. `backend: synthetic` marks a grade no model produced |
 | `Score` | A derived score. It can be recomputed from judgments and is never the source of truth. An `interval` is paired against `baseline_arm_id` |
+
+Hashes that join records are built only by `theoeval/hashing.py`: a passage as judged, an
+ordered displayed set, and a judge request.
+
+A record from another schema version raises `SchemaVersionError`, which is distinct from
+the error for a damaged file.
 
 Stage names come from one list, `records.STAGES`, which `StageEvent` and `ProviderSpan`
 both check against. A span's `stage_id` names the stage instance it served, so cost and
@@ -54,6 +60,10 @@ line anywhere else raises.
 - **`subscription`** adds the Claude Code subscription judge, and never a paid provider.
 - **`paid`** needs a positive cap and the name of whoever authorized it. Before each paid
   request it reserves that request's worst-case cost, then settles the actual cost afterwards.
+
+`SpendPolicy.from_manifest(manifest, attempts)` rebuilds the policy for a resumed run. It
+carries over what the run's attempts already spent. It refuses to start while an attempt
+still holds an open reservation, because that request's real cost is unknown.
 
 The plan authorizes no amount, so nothing runs in `paid` today.
 
@@ -108,3 +118,9 @@ show the record shapes, not production's exact arithmetic.
 
 The tests are in `services/api/tests/test_theoeval_contracts.py`. They run with the
 network blocked and provider credentials removed.
+
+## Open for later steps
+
+- **Judgment pools.** `Score.pool_version` names a frozen pool, but no Pool record or pool
+  location exists yet. Pools span runs and arms, so they don't belong in one run's
+  directory. 2C and 2D settle this before either writes one.

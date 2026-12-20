@@ -42,7 +42,7 @@
     "judge_version": "synthetic"
   },
   "arms": [
-    {"arm_id": "a111", "label": "Production shape: HyDE, Cohere, listwise", "hyde": true, "dedicated_rerank": true, "listwise_rerank": true, "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch"},
+    {"arm_id": "a111", "label": "Production shape: HyDE, Cohere, listwise", "hyde": true, "dedicated_rerank": true, "listwise_rerank": true},
     {"arm_id": "a110", "label": "No listwise: HyDE, Cohere", "hyde": true, "dedicated_rerank": true, "listwise_rerank": false}
   ],
   "retrieval": {

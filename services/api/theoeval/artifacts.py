@@ -19,8 +19,10 @@ so a file never holds something the schema refuses.
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
+import re
 import tempfile
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
@@ -30,6 +32,7 @@ from typing import TypeVar
 from pydantic import ValidationError
 
 from theoeval.records import (
+    SchemaVersionError,
     Attempt,
     Judgment,
     Manifest,
@@ -52,6 +55,19 @@ APPEND_ONLY: dict[type[Record], str] = {
 
 class ArtifactError(RuntimeError):
     pass
+
+
+_RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
+
+
+def check_version(raw: object, kind: type[Record]) -> None:
+    """Refuse a stored record from another schema version before validating it, so the
+    caller gets SchemaVersionError ("needs a migration or a newer reader"), never the
+    corruption error a damaged line gets."""
+    if not isinstance(raw, dict) or "v" not in raw:
+        raise SchemaVersionError(f"stored {kind.KIND} record has no schema version")
+    if raw["v"] != kind.VERSION:
+        raise SchemaVersionError(f"{kind.KIND} record has schema version {raw['v']}; this code reads {kind.VERSION}")
 
 
 def default_home() -> Path:
@@ -111,8 +127,13 @@ def read_jsonl(path: Path, kind: type[R]) -> ReadResult:
             torn = True
             break
         try:
-            out.append(kind.model_validate(json.loads(line), context={"stored": True}))
-        except (json.JSONDecodeError, ValidationError) as e:
+            raw = json.loads(line)
+        except json.JSONDecodeError as e:
+            raise ArtifactError(f"{path}:{i + 1}: {e}") from e
+        check_version(raw, kind)
+        try:
+            out.append(kind.model_validate(raw, context={"stored": True}))
+        except ValidationError as e:
             raise ArtifactError(f"{path}:{i + 1}: {e}") from e
     return ReadResult(out, torn)
 
@@ -151,13 +172,19 @@ class RunDir:
 
     path: Path
 
-    @classmethod
-    def create(cls, manifest: Manifest, home: Path | None = None) -> RunDir:
+    @staticmethod
+    def _root(home: Path | None, run_id: str) -> Path:
+        if not _RUN_ID.match(run_id):
+            raise ArtifactError(f"bad run id {run_id!r}")
         root = (home or default_home()).resolve()
         repo = _inside_git(root)
         if repo is not None:
             raise ArtifactError(f"runs stay outside Git; {root} is inside {repo}")
-        path = root / "runs" / manifest.run_id
+        return root
+
+    @classmethod
+    def create(cls, manifest: Manifest, home: Path | None = None) -> RunDir:
+        path = cls._root(home, manifest.run_id) / "runs" / manifest.run_id
         if path.exists():
             raise ArtifactError(f"run {manifest.run_id} already exists; runs are immutable")
         path.mkdir(parents=True)
@@ -166,15 +193,15 @@ class RunDir:
 
     @classmethod
     def open(cls, run_id: str, home: Path | None = None) -> RunDir:
-        path = (home or default_home()).resolve() / "runs" / run_id
+        path = cls._root(home, run_id) / "runs" / run_id
         if not (path / "manifest.json").exists():
             raise ArtifactError(f"no run {run_id} under {path.parent}")
         return cls(path)
 
     def manifest(self) -> Manifest:
-        return Manifest.model_validate_json(
-            (self.path / "manifest.json").read_text("utf-8"), context={"stored": True}
-        )
+        raw = json.loads((self.path / "manifest.json").read_text("utf-8"))
+        check_version(raw, Manifest)
+        return Manifest.model_validate(raw, context={"stored": True})
 
     def append(self, record: Record) -> None:
         name = APPEND_ONLY.get(type(record))
@@ -183,10 +210,16 @@ class RunDir:
         line = (type(record).model_validate(record.model_dump()).model_dump_json() + "\n").encode("utf-8")
         path = self.path / name
         with open(path, "a+b") as f:
-            _drop_torn_tail(f)
-            f.write(line)
-            f.flush()
-            os.fsync(f.fileno())
+            # Concurrent workers append to one file; cutting a torn tail must not race a
+            # whole record another process is writing.
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+            try:
+                _drop_torn_tail(f)
+                f.write(line)
+                f.flush()
+                os.fsync(f.fileno())
+            finally:
+                fcntl.flock(f.fileno(), fcntl.LOCK_UN)
 
     def read(self, kind: type[R]) -> ReadResult:
         name = APPEND_ONLY.get(kind)

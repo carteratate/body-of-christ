@@ -81,9 +81,10 @@ Contribution = Literal["distinct", "corroboration", "elaboration", "repetition",
 # events of the stage it served use the same name, so cost and latency join the trace.
 # Adding a name is how 2B registers a stage it traces.
 STAGES: tuple[str, ...] = (
-    "hyde", "embed", "retrieve:fts", "retrieve:query", "retrieve:hyde", "fuse", "eligibility",
-    "collection_trim", "cohere", "seat_trim", "quota_cap", "listwise", "dedup", "source_cap",
-    "collection_guarantee", "min_floor", "attach_context", "display", "judge",
+    "hyde", "embed", "retrieve:fts", "retrieve:query", "retrieve:hyde", "fuse", "fetch_positions",
+    "eligibility", "collection_trim", "cohere", "seat_trim", "quota_cap", "listwise", "dedup",
+    "source_cap", "collection_guarantee", "min_floor", "fetch_context", "attach_context", "display",
+    "explain", "judge",
 )
 
 
@@ -127,7 +128,7 @@ class Case(Record):
     difficulty: Literal["easy", "medium", "hard"] | None = None
     profile: ScoringProfile = "open"
     collections: tuple[str, ...] | None = None
-    scopes: dict[str, dict[str, tuple[str, ...]]] = Field(default_factory=dict)
+    scopes: dict[str, dict[str, tuple[str, ...]]] | None = None
     quota: int | None = None
     assertions: tuple[Assertion, ...] = ()
     split: Split
@@ -248,6 +249,17 @@ class Attempt(Record):
     degradations: tuple[str, ...] = ()
     fallback: str | None = None
     reason: str | None = None
+    # The runner's own terminal facts (app/rag/steps/types.py PipelineResult), kept apart:
+    # an empty healthy search, a degraded one and a failure score differently.
+    outcome: Literal["success", "degraded_success", "no_candidates"] | None = None
+    collection_outcomes: dict[str, str] = Field(default_factory=dict)
+    delivery_outcome: Literal["complete", "underfilled", "minimum_floor"] | None = None
+    used_minimum_floor: bool = False
+    quality_eligible: bool = True
+    latency_eligible: bool = True
+    cost_eligible: bool = True
+    # hashing.set_hash of the cards displayed, in order: how set judgments join back.
+    displayed_set_hash: str | None = None
     spend_usd: Decimal | None = None
     reserved_usd: Decimal = Decimal("0")
 
@@ -319,6 +331,9 @@ class StageEvent(Record):
     input_rank: int | None = None
     output_rank: int | None = None
     raw_score: float | None = None
+    # Where raw_score came from, in the runner's vocabulary (RankedChunk.score_source):
+    # "rrf_fallback" is an ordering stand-in, never a measured relevance.
+    score_source: str | None = None
     eligible: bool = True
     decision: Decision
     reason: str | None = None
@@ -371,7 +386,9 @@ class ProviderSpan(Record):
     queue_ns: int = 0
     throttle_ns: int = 0
     retries: int = 0
+    batch_id: str | None = None
     usage: dict[str, float] = Field(default_factory=dict)
+    usage_known: bool = False
     cache_hit: bool = False
     cost_usd: Decimal | None = None
     standalone_cost_usd: Decimal | None = None
@@ -429,6 +446,7 @@ class Judgment(Record):
     effort: str | None = None
     batch_id: str | None = None
     batch_position: int | None = None
+    span_id: str | None = None
     repetition: int = 0
     grade: int | None = Field(default=None, ge=0, le=4)
     complementarity: int | None = Field(default=None, ge=0, le=4)

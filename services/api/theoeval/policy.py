@@ -20,9 +20,10 @@ from __future__ import annotations
 import threading
 from dataclasses import dataclass, field
 from decimal import Decimal
+from collections.abc import Iterable
 from typing import Protocol
 
-from theoeval.records import Billing, RunMode
+from theoeval.records import Attempt, Billing, Manifest, RunMode
 
 _ALLOWED: dict[RunMode, frozenset[Billing]] = {
     "offline": frozenset({"fake"}),
@@ -67,10 +68,28 @@ class SpendPolicy:
                 f"only {sorted(_ALLOWED[self.mode])}"
             )
 
+    @classmethod
+    def from_manifest(cls, manifest: Manifest, attempts: Iterable[Attempt] = ()) -> SpendPolicy:
+        """The policy a run was started under, carrying the spend its attempts already settled.
+
+        A resumed paid run must not start again at $0. An attempt still holding a
+        reservation died mid-request, so what it spent is unknown: refuse until someone
+        settles it by hand.
+        """
+        policy = cls(manifest.mode, manifest.cap_usd, manifest.authorized_by)
+        for a in attempts:
+            if a.reserved_usd:
+                raise PolicyRefused(f"attempt {a.attempt_id} still holds {a.reserved_usd} reserved; settle it first")
+            if a.spend_usd:
+                policy._spent += a.spend_usd
+        return policy
+
     def reserve(self, worst_case_usd: Decimal) -> Decimal:
         """Hold the worst case of one paid request before dispatching it."""
         if self.mode != "paid":
             raise PolicyRefused(f"a {self.mode} run reserves no dollars")
+        if worst_case_usd <= 0:
+            raise PolicyRefused("a paid request's worst case must be positive")
         assert self.cap_usd is not None
         with self._lock:
             if self._spent + self._reserved + worst_case_usd > self.cap_usd:

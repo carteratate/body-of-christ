@@ -13,13 +13,13 @@ Rebuild after editing a spec:
 
 from __future__ import annotations
 
-import hashlib
 import json
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from theoeval.artifacts import write_jsonl_lines
+from theoeval.hashing import passage_subject_hash, request_hash, set_hash
 from theoeval.records import (
     ArmConfig,
     Attempt,
@@ -43,16 +43,8 @@ _SPAN_PROVIDERS = {
 }
 
 
-def sha256(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
 def attempt_id(run_id: str, arm_id: str, repetition: int = 0) -> str:
     return f"{run_id}:{arm_id}:{repetition}"
-
-
-def set_hash(case_id: str, passage_ids: list[str]) -> str:
-    return sha256(json.dumps([case_id, passage_ids]))
 
 
 def rrf(paths: dict[str, list[str]], k: int) -> list[tuple[str, float]]:
@@ -195,7 +187,8 @@ def build(name: str) -> dict[str, list]:
         attempts.append(Attempt(
             attempt_id=att, run_id=run_id, case_id=case_id, arm_id=arm.arm_id, source="fixture",
             started_at=started, finished_at=started + timedelta(milliseconds=max(e for _, e in timings.values())),
-            completion="completed",
+            completion="completed", outcome="success", collection_outcomes={c: "results" for c in order},
+            displayed_set_hash=set_hash(case_id, displayed[arm.arm_id]),
         ))
 
     # Judgments: one per pooled passage (arm-independent), one set judgment per display.
@@ -204,8 +197,8 @@ def build(name: str) -> dict[str, list]:
         p = passages[alias[a]]
         judgments.append(Judgment(
             judgment_id=f"synthetic:passage:{p.passage_id}",
-            request_hash=sha256(json.dumps([case_id, p.content_sha256, RUBRIC_VERSION])),
-            case_id=case_id, task="passage", subject_hash=p.content_sha256, passage_id=p.passage_id,
+            request_hash=request_hash(case_id, "passage", passage_subject_hash(p.content_sha256), RUBRIC_VERSION),
+            case_id=case_id, task="passage", subject_hash=passage_subject_hash(p.content_sha256), passage_id=p.passage_id,
             context_variant="raw",
             rubric_version=RUBRIC_VERSION, backend="synthetic", grade=grade,
             justification="Synthetic fixture grade; no model produced it.",
@@ -214,7 +207,7 @@ def build(name: str) -> dict[str, list]:
         h = set_hash(case_id, displayed[arm_id])
         judgments.append(Judgment(
             judgment_id=f"synthetic:set:{h[:16]}",
-            request_hash=sha256(json.dumps([case_id, h, RUBRIC_VERSION])),
+            request_hash=request_hash(case_id, "set", h, RUBRIC_VERSION),
             case_id=case_id, task="set", subject_hash=h, rubric_version=RUBRIC_VERSION, backend="synthetic",
             complementarity=g["complementarity"], holistic=g["holistic"],
             justification="Synthetic fixture grade; no model produced it.",

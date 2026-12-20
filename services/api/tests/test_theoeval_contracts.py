@@ -6,6 +6,7 @@ the exit test: all workstreams load the same fixture with no credentials and no 
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import socket
 from datetime import datetime, timezone
@@ -31,6 +32,7 @@ from theoeval.fixture import load_fixture
 from theoeval.fixture_build import FIXTURES, build
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
 from theoeval.records import (
+    SchemaVersionError,
     Attempt,
     Case,
     Judgment,
@@ -91,6 +93,26 @@ def test_a_lost_passage_names_the_stage_that_removed_it(fx):
     assert listwise["P8"].decision == "not_selected" and listwise["P8"].reason is None
 
 
+def test_only_a_cut_is_a_loss_not_a_passage_added_later_or_shown_as_context(fx):
+    att = fx.attempt_for("a111").attempt_id
+    al = fx.spec["aliases"]
+    extra = [
+        # P12 was trimmed, then put back by the collection guarantee and displayed.
+        StageEvent(attempt_id=att, stage="collection_guarantee", stage_seq=90, stage_id=f"{att}:collection_guarantee",
+                   passage_id=al["P12"], output_rank=7, decision="added", reason="collection guarantee"),
+        StageEvent(attempt_id=att, stage="display", stage_seq=99, stage_id=f"{att}:display",
+                   passage_id=al["P12"], output_rank=7, decision="kept"),
+        # P9 only ever appears as context stitched to a card.
+        StageEvent(attempt_id=att, stage="attach_context", stage_seq=95, stage_id=f"{att}:attach_context",
+                   passage_id=al["P9"], decision="attached", attached_to=al["P1"], relation="answered_by"),
+    ]
+    events = [e for e in fx.stage_events if not (e.attempt_id == att and e.passage_id == al["P9"])]
+    traced = dataclasses.replace(fx, stage_events=events + extra)
+    lost = {loss.passage.passage_id for loss in traced.losses(att)}
+    assert al["P12"] not in lost and al["P9"] not in lost
+    assert al["P7"] in lost
+
+
 def test_the_committed_records_are_what_the_spec_builds():
     for fname, records in build("prayer").items():
         committed = (FIXTURES / "prayer" / fname).read_text("utf-8")
@@ -120,8 +142,22 @@ def test_a_stored_record_without_a_version_is_refused(tmp_path, fx):
     raw = fx.attempts[0].model_dump(mode="json")
     del raw["v"]
     path.write_text(json.dumps(raw) + "\n")
-    with pytest.raises(ArtifactError, match="no schema version"):
+    with pytest.raises(SchemaVersionError, match="no schema version"):
         read_jsonl(path, Attempt)
+
+
+def test_a_newer_record_in_a_run_says_it_needs_a_newer_reader_not_that_it_is_corrupt(tmp_path, fx):
+    run = RunDir.create(_manifest(fx), home=tmp_path)
+    run.append(fx.attempts[0])
+    raw = fx.attempts[1].model_dump(mode="json") | {"v": Attempt.VERSION + 1}
+    with open(run.path / "attempts.jsonl", "a") as f:
+        f.write(json.dumps(raw) + "\n")
+    with pytest.raises(SchemaVersionError, match="this code reads"):
+        run.read(Attempt)
+    manifest = json.loads((run.path / "manifest.json").read_text()) | {"v": 99}
+    (run.path / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(SchemaVersionError):
+        run.manifest()
 
 
 def test_a_focused_case_is_quota_ten_on_one_collection(fx):
@@ -252,6 +288,20 @@ def test_a_paid_run_needs_an_authorized_cap_and_reserves_the_worst_case_first():
     with pytest.raises(BudgetExhausted, match="above its worst case"):
         p.settle(held, Decimal("0.85"))
     assert p.spent == Decimal("1.05")  # what was spent is still recorded
+    with pytest.raises(PolicyRefused):
+        SpendPolicy("paid", cap_usd=Decimal("1"), authorized_by="t").reserve(Decimal("0"))
+
+
+def test_a_resumed_paid_run_starts_from_what_it_already_spent(fx):
+    m = fx.manifest.model_copy(update={"mode": "paid", "cap_usd": Decimal("1.00"), "authorized_by": "test"})
+    done = [a.model_copy(update={"spend_usd": Decimal("0.70")}) for a in fx.attempts[:1]]
+    p = SpendPolicy.from_manifest(m, done)
+    assert p.spent == Decimal("0.70")
+    with pytest.raises(BudgetExhausted):
+        p.reserve(Decimal("0.40"))
+    hung = [fx.attempts[0].model_copy(update={"reserved_usd": Decimal("0.10")})]
+    with pytest.raises(PolicyRefused, match="settle it first"):
+        SpendPolicy.from_manifest(m, hung)
 
 
 # --- Fakes ----------------------------------------------------------------------------
@@ -304,6 +354,8 @@ def test_a_run_appends_validated_records_and_is_immutable(tmp_path, fx):
     with pytest.raises(ArtifactError, match="not an append-only"):
         run.append(fx.case)
     assert RunDir.open("r1", home=tmp_path).manifest().run_id == "r1"
+    with pytest.raises(ArtifactError, match="bad run id"):
+        RunDir.open("../r1", home=tmp_path)
 
 
 def test_a_torn_last_line_is_skipped_but_corruption_elsewhere_raises(tmp_path, fx):
