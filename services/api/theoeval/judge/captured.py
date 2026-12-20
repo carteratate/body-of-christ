@@ -76,25 +76,31 @@ def pool_version_for(run: RunDir, store: PoolStore, name: str, cands, at: dateti
     return pool
 
 
-def _judged_elsewhere(run: RunDir, pool_name: str) -> set[tuple[str, str]]:
-    """(case, raw subject) of every raw passage job of this pool in other runs under the home
-    that is judged or can still be judged: not unjudgeable, not out of tries."""
-    out: set[tuple[str, str]] = set()
+def _held(book: JobBook, pool_name: str) -> set[tuple[str, str]]:
+    """(case, raw subject) of every raw passage job of this pool in one run that is judged or
+    can still be judged: not unjudgeable, not out of tries."""
     cap = Limits().max_tries
+    out: set[tuple[str, str]] = set()
+    for jid, j in book.jobs.items():
+        if j.task != "passage" or j.context_variant != "raw" or j.pool_name != pool_name:
+            continue
+        state = book.state(jid)
+        if state == "unjudgeable" or (state not in TERMINAL and book.tries(jid) >= cap):
+            continue
+        out |= {(j.case_id, it.subject_hash) for it in j.items}
+    return out
+
+
+def _judged_elsewhere(run: RunDir, pool_name: str) -> set[tuple[str, str]]:
+    """What other judging runs of this pool under the home hold (:func:`_held`)."""
+    out: set[tuple[str, str]] = set()
     for path in sorted(p for p in run.path.parent.iterdir() if p.is_dir() and p != run.path):
         if not (path / "judge_jobs.jsonl").exists():
             continue
         try:
-            book = JobBook.load(RunDir(path))
+            out |= _held(JobBook.load(RunDir(path)), pool_name)
         except (ArtifactError, OSError, ValueError):
             continue
-        for jid, j in book.jobs.items():
-            if j.task != "passage" or j.context_variant != "raw" or j.pool_name != pool_name:
-                continue
-            state = book.state(jid)
-            if state == "unjudgeable" or (state not in TERMINAL and book.tries(jid) >= cap):
-                continue
-            out |= {(j.case_id, it.subject_hash) for it in j.items}
     return out
 
 
@@ -151,15 +157,19 @@ def prepare_captured_run(
             shown_subjects.setdefault(c.case_id, set()).add(h)
     # Each unique input is judged once per draw: a subject another judging run of this pool has
     # graded or still has planned is left to it (its draws count here too, through the pool).
+    # This run's own jobs are left alone too: a later `prepare` plans only subjects nothing
+    # holds, so a changed hold elsewhere never re-batches (and re-judges) what is planned here.
     elsewhere = _judged_elsewhere(run, name)
+    own = _held(JobBook.load(run), name)
     taken = 0
     for case_id, subjects in mine.items():
-        drop = {h for h in subjects if (case_id, h) in elsewhere}
+        drop = {h for h in subjects if (case_id, h) in elsewhere and (case_id, h) not in own}
         taken += len(drop)
-        subjects -= drop
-        shown_subjects.get(case_id, set()).difference_update(drop)
+        subjects -= {h for h in subjects if (case_id, h) in elsewhere or (case_id, h) in own}
+        shown_subjects.get(case_id, set()).intersection_update(subjects)
     if taken:
-        skipped.append(f"{taken} passages already judged or planned by another judging run of {name}")
+        skipped.append(f"{taken} passages already judged or planned by another judging run of {name} "
+                       "(its draws count here; --repetitions adds none for them)")
     # The judging run holds what it shows: each planned entry's representative passage (its id
     # may be another run's chunk with the same subject) and its text, so it judges alone.
     have = {p.passage_id for p in run.iter(Passage)}
@@ -242,4 +252,5 @@ def prepare_captured_run(
     known = json.loads((run.path / PLAN).read_text()) if (run.path / PLAN).exists() else {}
     known.update(groups)
     atomic_write_text(run.path / PLAN, json.dumps(known, indent=0, sort_keys=True) + "\n")
-    return PreparedJudging(run=run, pool=pool, jobs=jobs, groups=groups, added=added, skipped=sorted(set(skipped)))
+    # Every job's group, this call's and earlier ones'.
+    return PreparedJudging(run=run, pool=pool, jobs=jobs, groups=known, added=added, skipped=sorted(set(skipped)))

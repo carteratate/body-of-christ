@@ -218,3 +218,38 @@ def test_a_subject_another_judging_run_holds_is_not_planned_again(source, cases)
     assert any("already judged or planned by another judging run" in s for s in second.skipped)
     # Sets are per run: the second run still judges its own displayed sets.
     assert any(j.task == "set" for j in second.jobs)
+
+
+# --- Final fresh review (loop 3) regressions --------------------------------------------------
+
+
+def test_a_released_hold_never_replans_what_this_run_holds(source, cases):
+    import shutil
+
+    make_source("cap-src-b", list(cases), n_passages=6)
+    b = prepare_captured_run("cap-src-b", run_id="cap-judge-b", home=None, model=MODEL, effort="high",
+                             suite_cases=cases, pool_name="shared")
+    a = _prepare(cases, pool_name="shared", scope="displayed")
+    shutil.rmtree(b.run.path)  # B's hold goes away
+    _prepare(cases, pool_name="shared", scope="displayed")
+    book = JobBook.load(a.run)
+    seen: dict[tuple[str, str], int] = {}
+    for j in book.jobs.values():
+        if j.task == "passage":
+            for it in j.items:
+                seen[(j.case_id, it.subject_hash)] = seen.get((j.case_id, it.subject_hash), 0) + 1
+    assert seen and max(seen.values()) == 1  # every subject in one job only
+
+
+def test_a_judging_run_of_only_sets_still_scores(source, cases):
+    from theoeval.cli_ops import score_against_pool
+
+    a = _prepare(cases, pool_name="shared")
+    assert _queue(a.run, FakeJudge()).complete
+    make_source("cap-src-b", list(cases), n_passages=6)  # sees only passages A's run judged
+    b = prepare_captured_run("cap-src-b", run_id="cap-judge-b", home=None, model=MODEL, effort="high",
+                             suite_cases=cases, pool_name="shared", scope="displayed")
+    assert {j.task for j in JobBook.load(b.run).jobs.values()} == {"set"}
+    assert _queue(b.run, FakeJudge()).complete
+    _, counts = score_against_pool("cap-src-b", None, pool="shared", version=b.pool.version)
+    assert all(n > 0 for n in counts.values())

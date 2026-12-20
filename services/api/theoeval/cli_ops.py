@@ -429,6 +429,14 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
                             f"rubric for {name} v{frozen_pool.version}", "--rubric") or RUBRICS["passage"].version
     names = {o.path.name for o, book in judged_in if any(j.pool_name == name for j in book.jobs.values())}
     names.add(rd.path.name)  # its own judgments too (set judgments, a fixture's grades)
+    # Its judging runs too, even one that holds only set and preference jobs (every passage it
+    # saw was judged by another run of the pool).
+    for path in sorted(p for p in runs.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()):
+        try:
+            if RunDir.open(path.name, home).manifest().parent_run_id == run_id:
+                names.add(path.name)
+        except (ArtifactError, OSError, ValueError):
+            continue
     judgments, batches, ids = [], {}, set()
     for o, book in judged_in:
         if o.path.name in names:
