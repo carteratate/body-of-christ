@@ -227,7 +227,9 @@ production's budget, so only the integration changes:
 
 The two controls run in one integration chosen in advance: setup 1 with both rerankers.
 That shows most plainly what each help level finds. It makes at most 14 setups on smoke-10,
-in one run. The controls end at gate 2: they have answered their question by then.
+in one run. A control that is the same setup as a survivor's (its A0 or A1 survived gate 1
+on its own) runs once. The controls end at gate 2: they have answered their question by
+then.
 
 **What is measured:**
 - each setup's quality score against production on the same questions, with its interval;
@@ -290,7 +292,7 @@ list.
   shown beside it.
 
 Keep at most 3 finalists in all. When the difference between two setups comes out "tie" or
-"inconclusive", keep the cheaper and faster one.
+"inconclusive", keep the cheaper one, and the faster one only when they cost the same.
 
 ## Gate 4: finalists ($27 to $450, about 2,700 judge requests)
 
