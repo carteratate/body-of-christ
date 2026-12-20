@@ -16,12 +16,13 @@ Related documents:
 
 ## What needs you
 
-1. **Read the 20 new questions** in PR #700. Until it merges, the full set of 100 questions
-   can't be used.
+1. **The 20 new questions are merged** (PR #700, with your amendments). The full set of 100
+   questions can be used.
 2. **Trial 1.** Confirm on claude.ai that extra usage is off, then run the judge on the prayer
    example. This uses 6 subscription requests.
-3. **Set a budget for trial 3,** the first paid search run. The cap must cover the worst case
-   (about $127 for production on 10 questions), although about $0.36 is expected.
+3. **Set a budget for trial 3,** the first paid search run. A **$5 cap** is enough: about $0.36
+   is expected, and the cap only has to cover the worst case of one search ($0.76) to start.
+   The run stops cleanly if the cap runs out. Details in `docs/eval/trials.md`.
 4. **Decide the targets before any final comparison:**
    - how much quality loss you'd accept for a faster or cheaper setup;
    - how fast is fast enough;
@@ -141,7 +142,7 @@ one-time setup in `docs/eval/runbook.md` ("Local setup").
     - smoke-10: a quick check;
     - development-30: for comparing setups;
     - legacy-80: the old benchmark;
-    - full-100: everything, once #700 merges.
+    - full-100: everything.
   - **Search situations:** a new visitor's default, the 3, 4 and 5 result settings, focused
     search, and the work, issuer and genre filters.
   - **A dry-run plan** lists every request before anything is spent. An interrupted run
@@ -173,16 +174,17 @@ one-time setup in `docs/eval/runbook.md` ("Local setup").
     worked scoring examples.
 - **The commands, the forecast and the paid-run path (step 3).**
   - A paid run refuses to start without a cap you approved, the approver's name and a run
-    name, and it refuses when the worst case is above the cap.
+    name, and it refuses when the cap can't cover one search at its worst. During the run,
+    each call's worst case is set aside before it is sent, so the run never passes the cap.
   - A test blocks the network and runs every offline command except `score`, to prove nothing calls out.
   - Check: `.venv/bin/python -m theoeval --help`.
   - Check: `.venv/bin/python -m pytest -q tests/test_theoeval_offline.py`.
 - **The live runner and the calibration tools (step 4 code, not yet run).**
   - The live runner is what trial 3 uses.
   - The calibration tools measure how consistent the judge is, which is what trial 2 starts.
-  - Check: add `--approval --cap 130` to the `plan` command above. It prints the approval
-    sheet a paid run would record, and `can_start: true`. With `--cap 5` it prints the
-    refusal.
+  - Check: add `--approval --cap 5` to the `plan` command above. It prints the approval
+    sheet a paid run would record, `can_start: true`, and how many searches the cap covers at
+    their worst. With `--cap 0.5` it prints the refusal.
 
 **Gap fixes.** An audit of the plan against the code found about 30 gaps, listed with their
 status in `~/overnight/lanes/eval-gaps.md` on the Lenovo. The code fixes go in small PRs.
@@ -204,9 +206,10 @@ Open:
   not checked against real grades.
 - **The judge is not calibrated.** The calibration run (about 570 subscription requests)
   measures whether it grades consistently. Until then, treat judge grades as provisional.
-- **There is no command yet to judge a captured live run** (gap G23). The judge can grade the
-  prayer example and calibration runs only. So trial 3 can record searches, but scoring them
-  waits on this.
+- **Judging a captured live run** (gap G23) is built but not yet tried on a real run:
+  `python -m theoeval.judge prepare --source RUN --run JUDGE_RUN` plans the judging of a run's
+  passages, displayed cards first; `python -m theoeval.judge judge` runs it, and
+  `python -m theoeval score --run RUN` then scores the run.
 - **Only a real session can confirm some judge facts:**
   - that the login is your subscription with no API key;
   - that the model is exactly the one requested;
@@ -215,7 +218,7 @@ Open:
 
   The preflight refuses if any of them differs.
 - **Questions.**
-  - The 20 new ones wait for you in PR #700.
+  - The 20 new ones are merged with your amendments (PR #700).
   - There are no unseen holdout questions.
   - The 80 old questions have no intent, difficulty or expected answers recorded.
 - **The dashboard's plain-language pass** (eval1) is not merged yet. Until it is, the screens
@@ -336,16 +339,18 @@ The figures below are the platform's own forecasts, at the pinned production pri
 
 **Trial 3: one paid live search run**
 - **What runs:** production's setup on the 10 smoke-10 questions.
-- **Cost:** about **$0.36** expected. The cap must cover the worst case, **$126.54**, with
-  every request retried as often as the code allows, or the run refuses to start. Only what
-  is used is spent.
+- **Cost:** about **$0.36** expected, under a **$5 cap**. The worst case is $0.76 for one
+  search and $7.59 for all ten, with every request retried as often as the code allows. The
+  cap has to cover only one search's worst case to start; the run stops cleanly at the cap,
+  so $5 covers at least six searches at their worst. Only what is used is spent.
 - **It tells us:** that live search runs through the platform, and whether its costs match
-  the forecast. Its searches are kept for trial 2 and later judging. Scoring them waits on
-  the missing judge command (G23).
+  the forecast. Its searches are kept for trial 2 and later judging, which the captured-run
+  judging command (G23) prepares.
 
 **For later, for comparison:**
-- All eight setups on smoke-10: about $1.25 expected, and a cap of at least $507. Judging:
-  about 2,160 passages and 80 sets.
+- All eight setups on smoke-10: about $1.25 expected. The cap only has to cover one search at
+  its worst; `plan --approval` prints how far a given cap goes. Judging: about 2,160 passages
+  and 80 sets.
 - Production on development-30: about $1.07 expected.
 
 None of these runs until you say so: a paid run refuses to start without your cap and your
