@@ -57,6 +57,8 @@ class PassageRow:
     document_retired: bool = False
     access: str = "full"  # "excerpt" stays eligible: the reader refuses it, search does not
     position: int = 0
+    genre: str | None = None   # for the caller's genre and issuer scopes; None is never excluded
+    issuer: str | None = None
 
 
 @dataclass(frozen=True)

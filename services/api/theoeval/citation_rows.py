@@ -5,6 +5,8 @@
   ``documents.jsonl.gz``). Later directories replace earlier ones document by document,
   so a full snapshot followed by later batch snapshots gives each document's newest rows.
   Text is never kept.
+  A tombstone (``superseded_by``) counts as retired. Genre and issuer come from documents
+  that carry them (the batch snapshots); a document known only from the full snapshot has none.
 - ``from_passages``: a run's or fixture's ``Passage`` records.
 
 Nothing here reads the database; a read-only live loader can sit beside these later.
@@ -36,6 +38,10 @@ def _bool(v, default: bool) -> bool:
     return bool(v)
 
 
+def _set(x: dict, key: str) -> bool:
+    return x.get(key) not in (None, "None", "")
+
+
 def _snapshot(d: Path) -> dict[str, list[PassageRow]]:
     docs_path = d / "documents.jsonl.gz" if (d / "documents.jsonl.gz").exists() else d / "documents.jsonl"
     docs = {x["id"]: x for x in _jsonl(docs_path)}
@@ -50,9 +56,11 @@ def _snapshot(d: Path) -> dict[str, list[PassageRow]]:
             title=doc["title"], author=None if doc.get("author") in (None, "None") else doc["author"],
             reference=c.get("reference") or "", position=int(c.get("position") or 0),
             chapter_label=c.get("chapter_label"), unit_label=None if c.get("unit_label") in (None, "None") else c["unit_label"],
-            searchable=_bool(c.get("searchable"), True), retired=c.get("retired_at") not in (None, "None"),
-            document_retired=doc.get("retired_at") not in (None, "None"),
-            access=doc.get("reader_access") or "full"))
+            searchable=_bool(c.get("searchable"), True), retired=_set(c, "retired_at") or _set(c, "superseded_by"),
+            document_retired=_set(doc, "retired_at") or _set(doc, "superseded_by"),
+            access=doc.get("reader_access") or "full",
+            genre=doc.get("genre") if _set(doc, "genre") else None,
+            issuer=doc.get("issuer") if _set(doc, "issuer") else None))
     return out
 
 
