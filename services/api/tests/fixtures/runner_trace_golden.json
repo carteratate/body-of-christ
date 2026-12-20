@@ -1,0 +1,4141 @@
+{
+ "embed_fails": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ]
+  ],
+  "error": {
+   "cost_breakdown": {},
+   "cost_eligible": true,
+   "stage": "embed"
+  }
+ },
+ "failures": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "summa",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "s1",
+     "s3",
+     "s4",
+     "s2",
+     "b1",
+     "b3",
+     "b2"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "summa",
+    [
+     "s1",
+     "s3",
+     "s5",
+     "s4"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b4",
+     "b3"
+    ]
+   ],
+   [
+    "listwise",
+    [
+     "b1",
+     "b3",
+     "s4",
+     "f1",
+     "f5",
+     "f2",
+     "f3",
+     "f6",
+     "s1",
+     "s3",
+     "f4"
+    ]
+   ],
+   [
+    "dedup_vectors",
+    [
+     "f1",
+     "f2",
+     "s1",
+     "s3",
+     "s4"
+    ]
+   ],
+   [
+    "context",
+    [
+     "ST.I.Q1.A1"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s1",
+     "collection": "summa",
+     "content": "\u27e6s1\u27e7 summa passage 1",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 1,
+     "reference": "ST I q.1 a.1 Objection 1",
+     "reranker_score": 0.81,
+     "score_source": "cohere",
+     "unit_label": "Objection 1",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s3",
+     "collection": "summa",
+     "content": "\u27e6s3\u27e7 summa passage 3",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 3,
+     "reference": "ST I q.1 a.1 I answer that",
+     "reranker_score": 0.81,
+     "score_source": "cohere",
+     "unit_label": "I answer that",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-1",
+     "chunk_id": "b1",
+     "collection": "bible",
+     "content": "\u27e6b1\u27e7 bible passage 1",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 110,
+     "reference": "Ps 1",
+     "reranker_score": 0.6,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.2",
+     "chunk_id": "f2",
+     "collection": "church-fathers",
+     "content": "\u27e6f2\u27e7 fathers passage 2",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 11,
+     "reference": null,
+     "reranker_score": 0.4,
+     "score_source": "rrf_fallback",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.3",
+     "chunk_id": "f3",
+     "collection": "church-fathers",
+     "content": "\u27e6f3\u27e7 fathers passage 3",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 30,
+     "reference": null,
+     "reranker_score": 0.38,
+     "score_source": "rrf_fallback",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "city.5",
+     "chunk_id": "f5",
+     "collection": "church-fathers",
+     "content": "\u27e6f5\u27e7 fathers passage 5",
+     "document_id": "doc-city",
+     "document_title": "Work city",
+     "include": true,
+     "position": 50,
+     "reference": null,
+     "reranker_score": 0.36000000000000004,
+     "score_source": "rrf_fallback",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 130,
+     "reference": "Ps 3",
+     "reranker_score": 0.31,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results_degraded",
+    "church-fathers": "results_degraded",
+    "summa": "results_degraded"
+   },
+   "context": {
+    "s1": {
+     "parts": [
+      {
+       "anchor": null,
+       "annotation": null,
+       "author": "Thomas Aquinas",
+       "chapter_key": "ST.I.Q1.A1",
+       "chunk_id": "s3",
+       "collection": "summa",
+       "content": "\u27e6s3\u27e7 summa passage 3",
+       "document_id": "doc-summa",
+       "document_title": "Summa Theologiae",
+       "include": true,
+       "position": 3,
+       "reference": "ST I q.1 a.1 I answer that",
+       "reranker_score": 0.0,
+       "score_source": "stitched",
+       "unit_label": "I answer that",
+       "voice": null
+      }
+     ],
+     "relation": "answered_by"
+    }
+   },
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.005,
+    "rerank_listwise_luna": 3.2e-05
+   },
+   "cost_eligible": true,
+   "degradation_events": [
+    {
+     "action": "path_omitted",
+     "details": {
+      "message": "qdrant timed out"
+     },
+     "reason": "TimeoutError",
+     "scope": "bible/hyde_1",
+     "stage": "retrieve_vector"
+    },
+    {
+     "action": "candidates_omitted",
+     "details": {
+      "count": 1
+     },
+     "reason": "orphaned_candidates",
+     "scope": "bible",
+     "stage": "fetch_positions"
+    },
+    {
+     "action": "rrf_fallback_used",
+     "details": {
+      "message": "cohere 500"
+     },
+     "reason": "RuntimeError",
+     "scope": "church-fathers",
+     "stage": "rerank_cohere"
+    },
+    {
+     "action": "upstream_order_used",
+     "details": {
+      "expected": 11,
+      "message": "Expecting value: line 1 column 14 (char 13)"
+     },
+     "reason": "structured_decode_failed",
+     "scope": null,
+     "stage": "rerank_listwise_luna"
+    }
+   ],
+   "degradations": [
+    "retrieve_vector:bible/hyde_1:TimeoutError",
+    "fetch_positions:bible:orphaned_candidates",
+    "rerank_cohere:church-fathers:RuntimeError",
+    "rerank_listwise_luna:structured_decode_failed"
+   ],
+   "delivery_outcome": "complete",
+   "latency_eligible": false,
+   "outcome": "degraded_success",
+   "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch",
+   "quality_eligible": false,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00503304,
+   "used_minimum_floor": false
+  }
+ },
+ "focused": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "church-fathers"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "church-fathers"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "listwise",
+    [
+     "f2",
+     "f3",
+     "f5",
+     "f1",
+     "f4"
+    ]
+   ],
+   [
+    "dedup_vectors",
+    [
+     "f1",
+     "f2"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.1",
+     "chunk_id": "f1",
+     "collection": "church-fathers",
+     "content": "\u27e6f1\u27e7 fathers passage 1",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 10,
+     "reference": null,
+     "reranker_score": 0.85,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.3",
+     "chunk_id": "f3",
+     "collection": "church-fathers",
+     "content": "\u27e6f3\u27e7 fathers passage 3",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 30,
+     "reference": null,
+     "reranker_score": 0.7,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.4",
+     "chunk_id": "f4",
+     "collection": "church-fathers",
+     "content": "\u27e6f4\u27e7 fathers passage 4",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 40,
+     "reference": null,
+     "reranker_score": 0.7,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "city.5",
+     "chunk_id": "f5",
+     "collection": "church-fathers",
+     "content": "\u27e6f5\u27e7 fathers passage 5",
+     "document_id": "doc-city",
+     "document_title": "Work city",
+     "include": true,
+     "position": 50,
+     "reference": null,
+     "reranker_score": 0.4,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "church-fathers": "results"
+   },
+   "context": {},
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0025,
+    "rerank_listwise_luna": 0.00016
+   },
+   "cost_eligible": true,
+   "degradation_events": [],
+   "degradations": [],
+   "delivery_outcome": "underfilled",
+   "latency_eligible": true,
+   "outcome": "success",
+   "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch",
+   "quality_eligible": true,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00266104,
+   "used_minimum_floor": false
+  }
+ },
+ "focused_bible": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "bible"
+    ],
+    true
+   ],
+   [
+    "fts",
+    [
+     "bible"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "b1",
+     "b3",
+     "b2"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
+    ]
+   ],
+   [
+    "listwise",
+    [
+     "b3",
+     "b1",
+     "b2"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-1",
+     "chunk_id": "b1",
+     "collection": "bible",
+     "content": "\u27e6b1\u27e7 bible passage 1",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 110,
+     "reference": "Ps 1",
+     "reranker_score": 0.6,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-2",
+     "chunk_id": "b2",
+     "collection": "bible",
+     "content": "\u27e6b2\u27e7 bible passage 2",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 120,
+     "reference": "Ps 2",
+     "reranker_score": 0.6,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 130,
+     "reference": "Ps 3",
+     "reranker_score": 0.31,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results"
+   },
+   "context": {},
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0025,
+    "rerank_listwise_luna": 9.6e-05
+   },
+   "cost_eligible": true,
+   "degradation_events": [],
+   "degradations": [],
+   "delivery_outcome": "underfilled",
+   "latency_eligible": true,
+   "outcome": "success",
+   "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch",
+   "quality_eligible": true,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00259704,
+   "used_minimum_floor": false
+  }
+ },
+ "healthy": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "summa",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "s1",
+     "s3",
+     "s4",
+     "s2",
+     "b1",
+     "b3",
+     "b2"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "summa",
+    [
+     "s1",
+     "s3",
+     "s5",
+     "s4",
+     "s2"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
+    ]
+   ],
+   [
+    "listwise",
+    [
+     "f1",
+     "f2",
+     "s4",
+     "f3",
+     "b3",
+     "b1",
+     "f4",
+     "s2",
+     "f5",
+     "s1",
+     "s3",
+     "b2"
+    ]
+   ],
+   [
+    "dedup_vectors",
+    [
+     "f1",
+     "f2",
+     "s1",
+     "s3",
+     "s4"
+    ]
+   ],
+   [
+    "context",
+    [
+     "ST.I.Q1.A1"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s1",
+     "collection": "summa",
+     "content": "\u27e6s1\u27e7 summa passage 1",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 1,
+     "reference": "ST I q.1 a.1 Objection 1",
+     "reranker_score": 0.9,
+     "score_source": "luna",
+     "unit_label": "Objection 1",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s3",
+     "collection": "summa",
+     "content": "\u27e6s3\u27e7 summa passage 3",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 3,
+     "reference": "ST I q.1 a.1 I answer that",
+     "reranker_score": 0.9,
+     "score_source": "luna",
+     "unit_label": "I answer that",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.1",
+     "chunk_id": "f1",
+     "collection": "church-fathers",
+     "content": "\u27e6f1\u27e7 fathers passage 1",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 10,
+     "reference": null,
+     "reranker_score": 0.85,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.3",
+     "chunk_id": "f3",
+     "collection": "church-fathers",
+     "content": "\u27e6f3\u27e7 fathers passage 3",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 30,
+     "reference": null,
+     "reranker_score": 0.7,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-1",
+     "chunk_id": "b1",
+     "collection": "bible",
+     "content": "\u27e6b1\u27e7 bible passage 1",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 110,
+     "reference": "Ps 1",
+     "reranker_score": 0.6,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-2",
+     "chunk_id": "b2",
+     "collection": "bible",
+     "content": "\u27e6b2\u27e7 bible passage 2",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 120,
+     "reference": "Ps 2",
+     "reranker_score": 0.6,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "city.5",
+     "chunk_id": "f5",
+     "collection": "church-fathers",
+     "content": "\u27e6f5\u27e7 fathers passage 5",
+     "document_id": "doc-city",
+     "document_title": "Work city",
+     "include": true,
+     "position": 50,
+     "reference": null,
+     "reranker_score": 0.4,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 130,
+     "reference": "Ps 3",
+     "reranker_score": 0.31,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results",
+    "church-fathers": "results",
+    "summa": "results"
+   },
+   "context": {
+    "s1": {
+     "parts": [
+      {
+       "anchor": null,
+       "annotation": null,
+       "author": "Thomas Aquinas",
+       "chapter_key": "ST.I.Q1.A1",
+       "chunk_id": "s3",
+       "collection": "summa",
+       "content": "\u27e6s3\u27e7 summa passage 3",
+       "document_id": "doc-summa",
+       "document_title": "Summa Theologiae",
+       "include": true,
+       "position": 3,
+       "reference": "ST I q.1 a.1 I answer that",
+       "reranker_score": 0.0,
+       "score_source": "stitched",
+       "unit_label": "I answer that",
+       "voice": null
+      }
+     ],
+     "relation": "answered_by"
+    }
+   },
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0075,
+    "rerank_listwise_luna": 0.000384
+   },
+   "cost_eligible": true,
+   "degradation_events": [],
+   "degradations": [],
+   "delivery_outcome": "complete",
+   "latency_eligible": true,
+   "outcome": "success",
+   "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch",
+   "quality_eligible": true,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00788504,
+   "used_minimum_floor": false
+  }
+ },
+ "healthy_cohere_only": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    50,
+    "and"
+   ],
+   [
+    "vector",
+    "summa",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "s1",
+     "s3",
+     "s4",
+     "s2",
+     "b1",
+     "b3",
+     "b2"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "summa",
+    [
+     "s1",
+     "s3",
+     "s5",
+     "s4",
+     "s2"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
+    ]
+   ],
+   [
+    "dedup_vectors",
+    [
+     "f1",
+     "f2",
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ]
+   ],
+   [
+    "context",
+    [
+     "ST.I.Q1.A1"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s1",
+     "collection": "summa",
+     "content": "\u27e6s1\u27e7 summa passage 1",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 1,
+     "reference": "ST I q.1 a.1 Objection 1",
+     "reranker_score": 0.81,
+     "score_source": "cohere",
+     "unit_label": "Objection 1",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s3",
+     "collection": "summa",
+     "content": "\u27e6s3\u27e7 summa passage 3",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 3,
+     "reference": "ST I q.1 a.1 I answer that",
+     "reranker_score": 0.81,
+     "score_source": "cohere",
+     "unit_label": "I answer that",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.1",
+     "chunk_id": "f1",
+     "collection": "church-fathers",
+     "content": "\u27e6f1\u27e7 fathers passage 1",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 10,
+     "reference": null,
+     "reranker_score": 0.77,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.3",
+     "chunk_id": "f3",
+     "collection": "church-fathers",
+     "content": "\u27e6f3\u27e7 fathers passage 3",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 30,
+     "reference": null,
+     "reranker_score": 0.7,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-1",
+     "chunk_id": "b1",
+     "collection": "bible",
+     "content": "\u27e6b1\u27e7 bible passage 1",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 110,
+     "reference": "Ps 1",
+     "reranker_score": 0.6,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-2",
+     "chunk_id": "b2",
+     "collection": "bible",
+     "content": "\u27e6b2\u27e7 bible passage 2",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 120,
+     "reference": "Ps 2",
+     "reranker_score": 0.6,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "city.5",
+     "chunk_id": "f5",
+     "collection": "church-fathers",
+     "content": "\u27e6f5\u27e7 fathers passage 5",
+     "document_id": "doc-city",
+     "document_title": "Work city",
+     "include": true,
+     "position": 50,
+     "reference": null,
+     "reranker_score": 0.35,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 130,
+     "reference": "Ps 3",
+     "reranker_score": 0.31,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results",
+    "church-fathers": "results",
+    "summa": "results"
+   },
+   "context": {
+    "s1": {
+     "parts": [
+      {
+       "anchor": null,
+       "annotation": null,
+       "author": "Thomas Aquinas",
+       "chapter_key": "ST.I.Q1.A1",
+       "chunk_id": "s3",
+       "collection": "summa",
+       "content": "\u27e6s3\u27e7 summa passage 3",
+       "document_id": "doc-summa",
+       "document_title": "Summa Theologiae",
+       "include": true,
+       "position": 3,
+       "reference": "ST I q.1 a.1 I answer that",
+       "reranker_score": 0.0,
+       "score_source": "stitched",
+       "unit_label": "I answer that",
+       "voice": null
+      }
+     ],
+     "relation": "answered_by"
+    }
+   },
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0075
+   },
+   "cost_eligible": true,
+   "degradation_events": [],
+   "degradations": [],
+   "delivery_outcome": "complete",
+   "latency_eligible": true,
+   "outcome": "success",
+   "pipeline": "hyde_cohere",
+   "quality_eligible": true,
+   "recovery_events": [],
+   "rerank_contract_version": "cohere-doc-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00750104,
+   "used_minimum_floor": false
+  }
+ },
+ "healthy_nohyde": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    60,
+    "and"
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    60
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    60
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    60
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f4",
+     "f6",
+     "s1",
+     "s3",
+     "s4",
+     "b1",
+     "b3"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f3",
+     "f1",
+     "f4",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "summa",
+    [
+     "s1",
+     "s5",
+     "s3",
+     "s4"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b4",
+     "b3"
+    ]
+   ],
+   [
+    "dedup_vectors",
+    [
+     "f1",
+     "f2",
+     "s1",
+     "s3",
+     "s4"
+    ]
+   ],
+   [
+    "context",
+    [
+     "ST.I.Q1.A1"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s1",
+     "collection": "summa",
+     "content": "\u27e6s1\u27e7 summa passage 1",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 1,
+     "reference": "ST I q.1 a.1 Objection 1",
+     "reranker_score": 0.81,
+     "score_source": "cohere",
+     "unit_label": "Objection 1",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s3",
+     "collection": "summa",
+     "content": "\u27e6s3\u27e7 summa passage 3",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 3,
+     "reference": "ST I q.1 a.1 I answer that",
+     "reranker_score": 0.81,
+     "score_source": "cohere",
+     "unit_label": "I answer that",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.1",
+     "chunk_id": "f1",
+     "collection": "church-fathers",
+     "content": "\u27e6f1\u27e7 fathers passage 1",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 10,
+     "reference": null,
+     "reranker_score": 0.77,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.3",
+     "chunk_id": "f3",
+     "collection": "church-fathers",
+     "content": "\u27e6f3\u27e7 fathers passage 3",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 30,
+     "reference": null,
+     "reranker_score": 0.7,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-1",
+     "chunk_id": "b1",
+     "collection": "bible",
+     "content": "\u27e6b1\u27e7 bible passage 1",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 110,
+     "reference": "Ps 1",
+     "reranker_score": 0.6,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 130,
+     "reference": "Ps 3",
+     "reranker_score": 0.31,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results_degraded",
+    "church-fathers": "results_degraded",
+    "summa": "results_degraded"
+   },
+   "context": {
+    "s1": {
+     "parts": [
+      {
+       "anchor": null,
+       "annotation": null,
+       "author": "Thomas Aquinas",
+       "chapter_key": "ST.I.Q1.A1",
+       "chunk_id": "s3",
+       "collection": "summa",
+       "content": "\u27e6s3\u27e7 summa passage 3",
+       "document_id": "doc-summa",
+       "document_title": "Summa Theologiae",
+       "include": true,
+       "position": 3,
+       "reference": "ST I q.1 a.1 I answer that",
+       "reranker_score": 0.0,
+       "score_source": "stitched",
+       "unit_label": "I answer that",
+       "voice": null
+      }
+     ],
+     "relation": "answered_by"
+    }
+   },
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0075
+   },
+   "cost_eligible": true,
+   "degradation_events": [
+    {
+     "action": "upstream_order_used",
+     "details": null,
+     "reason": "provider_not_ready",
+     "scope": null,
+     "stage": "rerank_listwise_haiku"
+    }
+   ],
+   "degradations": [
+    "rerank_listwise_haiku:provider_not_ready"
+   ],
+   "delivery_outcome": "complete",
+   "latency_eligible": false,
+   "outcome": "degraded_success",
+   "pipeline": "nohyde_cohere_haiku",
+   "quality_eligible": false,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00750104,
+   "used_minimum_floor": false
+  }
+ },
+ "healthy_quota_seats": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    50,
+    "and"
+   ],
+   [
+    "vector",
+    "summa",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "s1",
+     "s3",
+     "s4",
+     "s2",
+     "b1",
+     "b3",
+     "b2"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "summa",
+    [
+     "s1",
+     "s3",
+     "s5",
+     "s4",
+     "s2"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
+    ]
+   ],
+   [
+    "listwise",
+    [
+     "f1",
+     "f2",
+     "s4",
+     "f3",
+     "b3",
+     "b1",
+     "f4",
+     "s2",
+     "f5",
+     "s1",
+     "s3",
+     "b2"
+    ]
+   ],
+   [
+    "dedup_vectors",
+    [
+     "f1",
+     "f2",
+     "s1",
+     "s3",
+     "s4"
+    ]
+   ],
+   [
+    "context",
+    [
+     "ST.I.Q1.A1"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s1",
+     "collection": "summa",
+     "content": "\u27e6s1\u27e7 summa passage 1",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 1,
+     "reference": "ST I q.1 a.1 Objection 1",
+     "reranker_score": 0.9,
+     "score_source": "luna",
+     "unit_label": "Objection 1",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s3",
+     "collection": "summa",
+     "content": "\u27e6s3\u27e7 summa passage 3",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 3,
+     "reference": "ST I q.1 a.1 I answer that",
+     "reranker_score": 0.9,
+     "score_source": "luna",
+     "unit_label": "I answer that",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.1",
+     "chunk_id": "f1",
+     "collection": "church-fathers",
+     "content": "\u27e6f1\u27e7 fathers passage 1",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 10,
+     "reference": null,
+     "reranker_score": 0.85,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.3",
+     "chunk_id": "f3",
+     "collection": "church-fathers",
+     "content": "\u27e6f3\u27e7 fathers passage 3",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 30,
+     "reference": null,
+     "reranker_score": 0.7,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-1",
+     "chunk_id": "b1",
+     "collection": "bible",
+     "content": "\u27e6b1\u27e7 bible passage 1",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 110,
+     "reference": "Ps 1",
+     "reranker_score": 0.6,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-2",
+     "chunk_id": "b2",
+     "collection": "bible",
+     "content": "\u27e6b2\u27e7 bible passage 2",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 120,
+     "reference": "Ps 2",
+     "reranker_score": 0.6,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "city.5",
+     "chunk_id": "f5",
+     "collection": "church-fathers",
+     "content": "\u27e6f5\u27e7 fathers passage 5",
+     "document_id": "doc-city",
+     "document_title": "Work city",
+     "include": true,
+     "position": 50,
+     "reference": null,
+     "reranker_score": 0.4,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 130,
+     "reference": "Ps 3",
+     "reranker_score": 0.31,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results",
+    "church-fathers": "results",
+    "summa": "results"
+   },
+   "context": {
+    "s1": {
+     "parts": [
+      {
+       "anchor": null,
+       "annotation": null,
+       "author": "Thomas Aquinas",
+       "chapter_key": "ST.I.Q1.A1",
+       "chunk_id": "s3",
+       "collection": "summa",
+       "content": "\u27e6s3\u27e7 summa passage 3",
+       "document_id": "doc-summa",
+       "document_title": "Summa Theologiae",
+       "include": true,
+       "position": 3,
+       "reference": "ST I q.1 a.1 I answer that",
+       "reranker_score": 0.0,
+       "score_source": "stitched",
+       "unit_label": "I answer that",
+       "voice": null
+      }
+     ],
+     "relation": "answered_by"
+    }
+   },
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0075,
+    "rerank_listwise_luna": 0.000384
+   },
+   "cost_eligible": true,
+   "degradation_events": [],
+   "degradations": [],
+   "delivery_outcome": "complete",
+   "latency_eligible": true,
+   "outcome": "success",
+   "pipeline": "hyde_cohere_luna",
+   "quality_eligible": true,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00788504,
+   "used_minimum_floor": false
+  }
+ },
+ "keyword_fails": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "summa",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ]
+  ],
+  "error": {
+   "cost_breakdown": {
+    "embed": 1.04e-06
+   },
+   "cost_eligible": true,
+   "stage": "retrieve_fts"
+  }
+ },
+ "listwise_down": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "summa",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "s1",
+     "s3",
+     "s4",
+     "s2",
+     "b1",
+     "b3",
+     "b2"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "summa",
+    [
+     "s1",
+     "s3",
+     "s5",
+     "s4",
+     "s2"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
+    ]
+   ],
+   [
+    "dedup_vectors",
+    [
+     "f1",
+     "f2",
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ]
+   ],
+   [
+    "context",
+    [
+     "ST.I.Q1.A1"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s1",
+     "collection": "summa",
+     "content": "\u27e6s1\u27e7 summa passage 1",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 1,
+     "reference": "ST I q.1 a.1 Objection 1",
+     "reranker_score": 0.81,
+     "score_source": "cohere",
+     "unit_label": "Objection 1",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s3",
+     "collection": "summa",
+     "content": "\u27e6s3\u27e7 summa passage 3",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 3,
+     "reference": "ST I q.1 a.1 I answer that",
+     "reranker_score": 0.81,
+     "score_source": "cohere",
+     "unit_label": "I answer that",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.1",
+     "chunk_id": "f1",
+     "collection": "church-fathers",
+     "content": "\u27e6f1\u27e7 fathers passage 1",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 10,
+     "reference": null,
+     "reranker_score": 0.77,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.3",
+     "chunk_id": "f3",
+     "collection": "church-fathers",
+     "content": "\u27e6f3\u27e7 fathers passage 3",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 30,
+     "reference": null,
+     "reranker_score": 0.7,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-1",
+     "chunk_id": "b1",
+     "collection": "bible",
+     "content": "\u27e6b1\u27e7 bible passage 1",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 110,
+     "reference": "Ps 1",
+     "reranker_score": 0.6,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-2",
+     "chunk_id": "b2",
+     "collection": "bible",
+     "content": "\u27e6b2\u27e7 bible passage 2",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 120,
+     "reference": "Ps 2",
+     "reranker_score": 0.6,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "city.5",
+     "chunk_id": "f5",
+     "collection": "church-fathers",
+     "content": "\u27e6f5\u27e7 fathers passage 5",
+     "document_id": "doc-city",
+     "document_title": "Work city",
+     "include": true,
+     "position": 50,
+     "reference": null,
+     "reranker_score": 0.35,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 130,
+     "reference": "Ps 3",
+     "reranker_score": 0.31,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results_degraded",
+    "church-fathers": "results_degraded",
+    "summa": "results_degraded"
+   },
+   "context": {
+    "s1": {
+     "parts": [
+      {
+       "anchor": null,
+       "annotation": null,
+       "author": "Thomas Aquinas",
+       "chapter_key": "ST.I.Q1.A1",
+       "chunk_id": "s3",
+       "collection": "summa",
+       "content": "\u27e6s3\u27e7 summa passage 3",
+       "document_id": "doc-summa",
+       "document_title": "Summa Theologiae",
+       "include": true,
+       "position": 3,
+       "reference": "ST I q.1 a.1 I answer that",
+       "reranker_score": 0.0,
+       "score_source": "stitched",
+       "unit_label": "I answer that",
+       "voice": null
+      }
+     ],
+     "relation": "answered_by"
+    }
+   },
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0075
+   },
+   "cost_eligible": true,
+   "degradation_events": [
+    {
+     "action": "upstream_order_used",
+     "details": null,
+     "reason": "provider_not_ready",
+     "scope": null,
+     "stage": "rerank_listwise_luna"
+    }
+   ],
+   "degradations": [
+    "rerank_listwise_luna:provider_not_ready"
+   ],
+   "delivery_outcome": "complete",
+   "latency_eligible": false,
+   "outcome": "degraded_success",
+   "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch",
+   "quality_eligible": false,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00750104,
+   "used_minimum_floor": false
+  }
+ },
+ "listwise_raises": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "summa",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "s1",
+     "s3",
+     "s4",
+     "s2",
+     "b1",
+     "b3",
+     "b2"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "summa",
+    [
+     "s1",
+     "s3",
+     "s5",
+     "s4",
+     "s2"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
+    ]
+   ],
+   [
+    "listwise",
+    [
+     "f1",
+     "f2",
+     "s4",
+     "f3",
+     "b3",
+     "b1",
+     "f4",
+     "s2",
+     "f5",
+     "s1",
+     "s3",
+     "b2"
+    ]
+   ],
+   [
+    "dedup_vectors",
+    [
+     "f1",
+     "f2",
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ]
+   ],
+   [
+    "context",
+    [
+     "ST.I.Q1.A1"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s1",
+     "collection": "summa",
+     "content": "\u27e6s1\u27e7 summa passage 1",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 1,
+     "reference": "ST I q.1 a.1 Objection 1",
+     "reranker_score": 0.81,
+     "score_source": "cohere",
+     "unit_label": "Objection 1",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s3",
+     "collection": "summa",
+     "content": "\u27e6s3\u27e7 summa passage 3",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 3,
+     "reference": "ST I q.1 a.1 I answer that",
+     "reranker_score": 0.81,
+     "score_source": "cohere",
+     "unit_label": "I answer that",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.1",
+     "chunk_id": "f1",
+     "collection": "church-fathers",
+     "content": "\u27e6f1\u27e7 fathers passage 1",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 10,
+     "reference": null,
+     "reranker_score": 0.77,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.3",
+     "chunk_id": "f3",
+     "collection": "church-fathers",
+     "content": "\u27e6f3\u27e7 fathers passage 3",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 30,
+     "reference": null,
+     "reranker_score": 0.7,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-1",
+     "chunk_id": "b1",
+     "collection": "bible",
+     "content": "\u27e6b1\u27e7 bible passage 1",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 110,
+     "reference": "Ps 1",
+     "reranker_score": 0.6,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-2",
+     "chunk_id": "b2",
+     "collection": "bible",
+     "content": "\u27e6b2\u27e7 bible passage 2",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 120,
+     "reference": "Ps 2",
+     "reranker_score": 0.6,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "city.5",
+     "chunk_id": "f5",
+     "collection": "church-fathers",
+     "content": "\u27e6f5\u27e7 fathers passage 5",
+     "document_id": "doc-city",
+     "document_title": "Work city",
+     "include": true,
+     "position": 50,
+     "reference": null,
+     "reranker_score": 0.35,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": 130,
+     "reference": "Ps 3",
+     "reranker_score": 0.31,
+     "score_source": "cohere",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results_degraded",
+    "church-fathers": "results_degraded",
+    "summa": "results_degraded"
+   },
+   "context": {
+    "s1": {
+     "parts": [
+      {
+       "anchor": null,
+       "annotation": null,
+       "author": "Thomas Aquinas",
+       "chapter_key": "ST.I.Q1.A1",
+       "chunk_id": "s3",
+       "collection": "summa",
+       "content": "\u27e6s3\u27e7 summa passage 3",
+       "document_id": "doc-summa",
+       "document_title": "Summa Theologiae",
+       "include": true,
+       "position": 3,
+       "reference": "ST I q.1 a.1 I answer that",
+       "reranker_score": 0.0,
+       "score_source": "stitched",
+       "unit_label": "I answer that",
+       "voice": null
+      }
+     ],
+     "relation": "answered_by"
+    }
+   },
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0075
+   },
+   "cost_eligible": true,
+   "degradation_events": [
+    {
+     "action": "upstream_order_used",
+     "details": {
+      "expected": 12,
+      "message": "listwise unreachable"
+     },
+     "reason": "provider_call_failed",
+     "scope": null,
+     "stage": "rerank_listwise_luna"
+    }
+   ],
+   "degradations": [
+    "rerank_listwise_luna:provider_call_failed"
+   ],
+   "delivery_outcome": "complete",
+   "latency_eligible": false,
+   "outcome": "degraded_success",
+   "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch",
+   "quality_eligible": false,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00750104,
+   "used_minimum_floor": false
+  }
+ },
+ "long_documents": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "church-fathers"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "church-fathers"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "L0",
+     "L1",
+     "L2",
+     "L3",
+     "L4",
+     "L29",
+     "L28",
+     "L27",
+     "L26",
+     "L25",
+     "L5",
+     "L24",
+     "L23",
+     "L6",
+     "L22",
+     "L7",
+     "L8",
+     "L21",
+     "L9",
+     "L20",
+     "L19",
+     "L10",
+     "L11",
+     "L18",
+     "L17",
+     "L12",
+     "L16",
+     "L13",
+     "L14",
+     "L15"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "L0",
+     "L1",
+     "L2",
+     "L3",
+     "L4",
+     "L29",
+     "L28",
+     "L27",
+     "L26",
+     "L25",
+     "L5",
+     "L24",
+     "L23",
+     "L6",
+     "L22",
+     "L7",
+     "L8",
+     "L21",
+     "L9",
+     "L20",
+     "L19",
+     "L10"
+    ]
+   ],
+   [
+    "listwise",
+    [
+     "L6",
+     "L24",
+     "L8",
+     "L9",
+     "L25",
+     "L29",
+     "L4",
+     "L7",
+     "L21",
+     "L10",
+     "L19",
+     "L27",
+     "L23",
+     "L5",
+     "L20",
+     "L28",
+     "L26",
+     "L1",
+     "L2",
+     "L0",
+     "L3",
+     "L22"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "l.0",
+     "chunk_id": "L0",
+     "collection": "church-fathers",
+     "content": "\u27e6L0\u27e7 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "document_id": "doc-l0",
+     "document_title": "Long 0",
+     "include": true,
+     "position": 0,
+     "reference": null,
+     "reranker_score": 0.95,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "l.1",
+     "chunk_id": "L1",
+     "collection": "church-fathers",
+     "content": "\u27e6L1\u27e7 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "document_id": "doc-l1",
+     "document_title": "Long 1",
+     "include": true,
+     "position": 1,
+     "reference": null,
+     "reranker_score": 0.92,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "l.2",
+     "chunk_id": "L2",
+     "collection": "church-fathers",
+     "content": "\u27e6L2\u27e7 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "document_id": "doc-l2",
+     "document_title": "Long 2",
+     "include": true,
+     "position": 2,
+     "reference": null,
+     "reranker_score": 0.89,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "l.3",
+     "chunk_id": "L3",
+     "collection": "church-fathers",
+     "content": "\u27e6L3\u27e7 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "document_id": "doc-l3",
+     "document_title": "Long 3",
+     "include": true,
+     "position": 3,
+     "reference": null,
+     "reranker_score": 0.86,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "l.4",
+     "chunk_id": "L4",
+     "collection": "church-fathers",
+     "content": "\u27e6L4\u27e7 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "document_id": "doc-l4",
+     "document_title": "Long 4",
+     "include": true,
+     "position": 4,
+     "reference": null,
+     "reranker_score": 0.83,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "church-fathers": "results"
+   },
+   "context": {},
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0025,
+    "rerank_listwise_luna": 0.000704
+   },
+   "cost_eligible": true,
+   "degradation_events": [],
+   "degradations": [],
+   "delivery_outcome": "complete",
+   "latency_eligible": true,
+   "outcome": "success",
+   "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch",
+   "quality_eligible": true,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00320504,
+   "used_minimum_floor": false
+  }
+ },
+ "lookup_fails": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "summa",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "s1",
+     "s3",
+     "s4",
+     "s2",
+     "b1",
+     "b3",
+     "b2"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "summa",
+    [
+     "s1",
+     "s3",
+     "s5",
+     "s4",
+     "s2"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
+    ]
+   ],
+   [
+    "listwise",
+    [
+     "f1",
+     "f2",
+     "s4",
+     "f3",
+     "b3",
+     "b1",
+     "f4",
+     "s2",
+     "f5",
+     "s1",
+     "s3",
+     "b2"
+    ]
+   ],
+   [
+    "context",
+    [
+     "ST.I.Q1.A1"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s1",
+     "collection": "summa",
+     "content": "\u27e6s1\u27e7 summa passage 1",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": null,
+     "reference": "ST I q.1 a.1 Objection 1",
+     "reranker_score": 0.9,
+     "score_source": "luna",
+     "unit_label": "Objection 1",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s3",
+     "collection": "summa",
+     "content": "\u27e6s3\u27e7 summa passage 3",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": null,
+     "reference": "ST I q.1 a.1 I answer that",
+     "reranker_score": 0.9,
+     "score_source": "luna",
+     "unit_label": "I answer that",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.1",
+     "chunk_id": "f1",
+     "collection": "church-fathers",
+     "content": "\u27e6f1\u27e7 fathers passage 1",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": null,
+     "reference": null,
+     "reranker_score": 0.85,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.2",
+     "chunk_id": "f2",
+     "collection": "church-fathers",
+     "content": "\u27e6f2\u27e7 fathers passage 2",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": null,
+     "reference": null,
+     "reranker_score": 0.84,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-1",
+     "chunk_id": "b1",
+     "collection": "bible",
+     "content": "\u27e6b1\u27e7 bible passage 1",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": null,
+     "reference": "Ps 1",
+     "reranker_score": 0.6,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-2",
+     "chunk_id": "b2",
+     "collection": "bible",
+     "content": "\u27e6b2\u27e7 bible passage 2",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": null,
+     "reference": "Ps 2",
+     "reranker_score": 0.6,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "city.5",
+     "chunk_id": "f5",
+     "collection": "church-fathers",
+     "content": "\u27e6f5\u27e7 fathers passage 5",
+     "document_id": "doc-city",
+     "document_title": "Work city",
+     "include": true,
+     "position": null,
+     "reference": null,
+     "reranker_score": 0.4,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": true,
+     "position": null,
+     "reference": "Ps 3",
+     "reranker_score": 0.31,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results_degraded",
+    "church-fathers": "results_degraded",
+    "summa": "results_degraded"
+   },
+   "context": {
+    "s1": {
+     "parts": [
+      {
+       "anchor": null,
+       "annotation": null,
+       "author": "Thomas Aquinas",
+       "chapter_key": "ST.I.Q1.A1",
+       "chunk_id": "s3",
+       "collection": "summa",
+       "content": "\u27e6s3\u27e7 summa passage 3",
+       "document_id": "doc-summa",
+       "document_title": "Summa Theologiae",
+       "include": true,
+       "position": 3,
+       "reference": "ST I q.1 a.1 I answer that",
+       "reranker_score": 0.0,
+       "score_source": "stitched",
+       "unit_label": "I answer that",
+       "voice": null
+      }
+     ],
+     "relation": "answered_by"
+    }
+   },
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0075,
+    "rerank_listwise_luna": 0.000384
+   },
+   "cost_eligible": true,
+   "degradation_events": [
+    {
+     "action": "enrichment_skipped",
+     "details": {
+      "candidate_count": 13,
+      "message": "pool exhausted"
+     },
+     "reason": "OSError",
+     "scope": "church-fathers",
+     "stage": "fetch_positions"
+    },
+    {
+     "action": "enrichment_skipped",
+     "details": {
+      "candidate_count": 13,
+      "message": "pool exhausted"
+     },
+     "reason": "OSError",
+     "scope": "summa",
+     "stage": "fetch_positions"
+    },
+    {
+     "action": "enrichment_skipped",
+     "details": {
+      "candidate_count": 13,
+      "message": "pool exhausted"
+     },
+     "reason": "OSError",
+     "scope": "bible",
+     "stage": "fetch_positions"
+    }
+   ],
+   "degradations": [
+    "fetch_positions:church-fathers:OSError",
+    "fetch_positions:summa:OSError",
+    "fetch_positions:bible:OSError"
+   ],
+   "delivery_outcome": "complete",
+   "latency_eligible": false,
+   "outcome": "degraded_success",
+   "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch",
+   "quality_eligible": false,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00788504,
+   "used_minimum_floor": false
+  }
+ },
+ "nothing_passes": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "summa",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "s1",
+     "s3",
+     "s4",
+     "s2",
+     "b1",
+     "b3",
+     "b2"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "summa",
+    [
+     "s1",
+     "s3",
+     "s5",
+     "s4",
+     "s2"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
+    ]
+   ],
+   [
+    "listwise",
+    [
+     "f1",
+     "f2",
+     "s4",
+     "f3",
+     "b3",
+     "b1",
+     "f4",
+     "s2",
+     "f5",
+     "s1",
+     "s3",
+     "b2"
+    ]
+   ],
+   [
+    "context",
+    [
+     "ST.I.Q1.A1"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.1",
+     "chunk_id": "f1",
+     "collection": "church-fathers",
+     "content": "\u27e6f1\u27e7 fathers passage 1",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": false,
+     "position": 10,
+     "reference": null,
+     "reranker_score": 0.1,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s4",
+     "collection": "summa",
+     "content": "\u27e6s4\u27e7 summa passage 4",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": false,
+     "position": 4,
+     "reference": "ST I q.1 a.1 Reply to Objection 1",
+     "reranker_score": 0.1,
+     "score_source": "luna",
+     "unit_label": "Reply to Objection 1",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-3",
+     "chunk_id": "b3",
+     "collection": "bible",
+     "content": "\u27e6b3\u27e7 bible passage 3",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": false,
+     "position": 130,
+     "reference": "Ps 3",
+     "reranker_score": 0.1,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results",
+    "church-fathers": "results",
+    "summa": "results"
+   },
+   "context": {
+    "s4": {
+     "parts": [
+      {
+       "anchor": null,
+       "annotation": null,
+       "author": "Thomas Aquinas",
+       "chapter_key": "ST.I.Q1.A1",
+       "chunk_id": "s1",
+       "collection": "summa",
+       "content": "\u27e6s1\u27e7 summa passage 1",
+       "document_id": "doc-summa",
+       "document_title": "Summa Theologiae",
+       "include": true,
+       "position": 1,
+       "reference": "ST I q.1 a.1 Objection 1",
+       "reranker_score": 0.0,
+       "score_source": "stitched",
+       "unit_label": "Objection 1",
+       "voice": null
+      }
+     ],
+     "relation": "answers"
+    }
+   },
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0075,
+    "rerank_listwise_luna": 0.000384
+   },
+   "cost_eligible": true,
+   "degradation_events": [],
+   "degradations": [],
+   "delivery_outcome": "minimum_floor",
+   "latency_eligible": true,
+   "outcome": "success",
+   "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch",
+   "quality_eligible": true,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "min_floor",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00788504,
+   "used_minimum_floor": true
+  }
+ },
+ "one_collection_below": {
+  "calls": [
+   [
+    "embed",
+    "why pray if God knows everything"
+   ],
+   [
+    "hyde",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    false
+   ],
+   [
+    "fts",
+    [
+     "summa",
+     "church-fathers",
+     "bible"
+    ],
+    50,
+    "min_match"
+   ],
+   [
+    "vector",
+    "summa",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "summa",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "church-fathers",
+    "query",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "hyde_1",
+    50
+   ],
+   [
+    "vector",
+    "bible",
+    "query",
+    50
+   ],
+   [
+    "positions",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "s1",
+     "s3",
+     "s4",
+     "s2",
+     "b1",
+     "b3",
+     "b2"
+    ]
+   ],
+   [
+    "cohere",
+    "church-fathers",
+    [
+     "f2",
+     "f1",
+     "f3",
+     "f4",
+     "f5",
+     "f6"
+    ]
+   ],
+   [
+    "cohere",
+    "summa",
+    [
+     "s1",
+     "s3",
+     "s5",
+     "s4",
+     "s2"
+    ]
+   ],
+   [
+    "cohere",
+    "bible",
+    [
+     "b1",
+     "b3",
+     "b4",
+     "b2"
+    ]
+   ],
+   [
+    "listwise",
+    [
+     "f1",
+     "f2",
+     "s4",
+     "f3",
+     "b3",
+     "b1",
+     "f4",
+     "s2",
+     "f5",
+     "s1",
+     "s3",
+     "b2"
+    ]
+   ],
+   [
+    "dedup_vectors",
+    [
+     "f1",
+     "f2",
+     "s1",
+     "s3",
+     "s4"
+    ]
+   ],
+   [
+    "context",
+    [
+     "ST.I.Q1.A1"
+    ]
+   ]
+  ],
+  "result": {
+   "chunks": [
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s1",
+     "collection": "summa",
+     "content": "\u27e6s1\u27e7 summa passage 1",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 1,
+     "reference": "ST I q.1 a.1 Objection 1",
+     "reranker_score": 0.9,
+     "score_source": "luna",
+     "unit_label": "Objection 1",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Thomas Aquinas",
+     "chapter_key": "ST.I.Q1.A1",
+     "chunk_id": "s3",
+     "collection": "summa",
+     "content": "\u27e6s3\u27e7 summa passage 3",
+     "document_id": "doc-summa",
+     "document_title": "Summa Theologiae",
+     "include": true,
+     "position": 3,
+     "reference": "ST I q.1 a.1 I answer that",
+     "reranker_score": 0.9,
+     "score_source": "luna",
+     "unit_label": "I answer that",
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.1",
+     "chunk_id": "f1",
+     "collection": "church-fathers",
+     "content": "\u27e6f1\u27e7 fathers passage 1",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 10,
+     "reference": null,
+     "reranker_score": 0.85,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "conf.3",
+     "chunk_id": "f3",
+     "collection": "church-fathers",
+     "content": "\u27e6f3\u27e7 fathers passage 3",
+     "document_id": "doc-conf",
+     "document_title": "Work conf",
+     "include": true,
+     "position": 30,
+     "reference": null,
+     "reranker_score": 0.7,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": "Augustine",
+     "chapter_key": "city.5",
+     "chunk_id": "f5",
+     "collection": "church-fathers",
+     "content": "\u27e6f5\u27e7 fathers passage 5",
+     "document_id": "doc-city",
+     "document_title": "Work city",
+     "include": true,
+     "position": 50,
+     "reference": null,
+     "reranker_score": 0.4,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    },
+    {
+     "anchor": null,
+     "annotation": null,
+     "author": null,
+     "chapter_key": "psalms-1",
+     "chunk_id": "b1",
+     "collection": "bible",
+     "content": "\u27e6b1\u27e7 bible passage 1",
+     "document_id": "doc-psalms",
+     "document_title": "Psalms",
+     "include": false,
+     "position": 110,
+     "reference": "Ps 1",
+     "reranker_score": 0.28,
+     "score_source": "luna",
+     "unit_label": null,
+     "voice": null
+    }
+   ],
+   "collection_outcomes": {
+    "bible": "results",
+    "church-fathers": "results",
+    "summa": "results"
+   },
+   "context": {
+    "s1": {
+     "parts": [
+      {
+       "anchor": null,
+       "annotation": null,
+       "author": "Thomas Aquinas",
+       "chapter_key": "ST.I.Q1.A1",
+       "chunk_id": "s3",
+       "collection": "summa",
+       "content": "\u27e6s3\u27e7 summa passage 3",
+       "document_id": "doc-summa",
+       "document_title": "Summa Theologiae",
+       "include": true,
+       "position": 3,
+       "reference": "ST I q.1 a.1 I answer that",
+       "reranker_score": 0.0,
+       "score_source": "stitched",
+       "unit_label": "I answer that",
+       "voice": null
+      }
+     ],
+     "relation": "answered_by"
+    }
+   },
+   "cost_breakdown": {
+    "embed": 1.04e-06,
+    "rerank_cohere": 0.0075,
+    "rerank_listwise_luna": 0.000384
+   },
+   "cost_eligible": true,
+   "degradation_events": [],
+   "degradations": [],
+   "delivery_outcome": "complete",
+   "latency_eligible": true,
+   "outcome": "success",
+   "pipeline": "hyde_cohere_luna_seats10t80_ftsminmatch",
+   "quality_eligible": true,
+   "recovery_events": [],
+   "rerank_contract_version": "structured-positional-v4-condemned-voice",
+   "step_timings": [
+    "embed",
+    "hyde",
+    "retrieve_vector",
+    "retrieve_fts",
+    "rrf",
+    "fetch_positions",
+    "rerank",
+    "dedup",
+    "collection_guarantee",
+    "quota_cap",
+    "fetch_context",
+    "stitch"
+   ],
+   "throttle_wait_s": 0.0,
+   "total_cost": 0.00788504,
+   "used_minimum_floor": false
+  }
+ }
+}
