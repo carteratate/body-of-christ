@@ -83,6 +83,14 @@ dispatched, a second pool version nothing has judged, and a calibration report i
 agreed shape. Its judgments are `synthetic` and repeat the fixture's grades, so scores do
 not move.
 
+**Plain words**: the dashboard is read by people who know TheoCorpus but not evaluation
+jargon. Every view opens with the question it answers; every figure has a plain `label` and a
+one-line `plain` meaning from the read API's definitions (`services/api/theoeval/plain.py`);
+the dashboard's own prose (view intros, the setup switches, grades, step names, reasons) is in
+`src/lib/plain.ts`. Explanations sit in tap-to-open "What is this?" boxes, never only in a
+tooltip. A new figure needs its plain text in `plain.py`, or the read API refuses to start; a
+new view, step or control needs its words in `plain.ts`.
+
 **Phones**: every view fits a 430 px screen. Wide tables scroll sideways inside their own
 box; the page never does.
 

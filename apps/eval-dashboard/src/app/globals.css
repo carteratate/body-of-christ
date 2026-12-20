@@ -144,3 +144,6 @@ details.explain > summary { cursor: pointer; color: var(--accent); font-size: 0.
 details.explain[open] { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.6rem; margin: 0.4rem 0; }
 details.explain ul { padding-left: 1.1rem; margin: 0.3rem 0; }
 p.empty { border-left: 4px solid var(--warn-line); background: var(--card); padding: 0.5rem 0.75rem; margin: 0.75rem 0; }
+.arm-meaning { min-width: 13rem; white-space: normal; }
+.drawer { text-align: left; white-space: normal; overflow-wrap: anywhere; font-weight: 400; }
+.wrap-head th { white-space: normal; min-width: 6rem; vertical-align: bottom; }

@@ -296,7 +296,7 @@ class RunReader:
             lacking = [a for a in arms if a not in has_q[case_id]]
             if lacking and len(lacking) < len(arms):
                 out.append({"attempt_id": None, "arm_id": None, "case_id": case_id,
-                            "reason": f"left out of every arm's average: no score for {', '.join(lacking)}"})
+                            "reason": f"left out for every setup, because these have no score for it: {', '.join(lacking)}"})
         return out
 
     @cached_property

@@ -114,7 +114,7 @@ export function ProfileBar({
           >
             {arms.map((a) => (
               <option key={a} value={a}>
-                {a}
+                {a === "control" ? "control (today's production)" : a}
               </option>
             ))}
           </select>

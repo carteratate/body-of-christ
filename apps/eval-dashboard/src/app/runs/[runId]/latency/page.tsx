@@ -3,7 +3,7 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
 import { toQuery } from "@/components/RunNav";
-import { stageName } from "@/lib/plain";
+import { COMPLETION, questionText, stageName } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import { ms } from "@/lib/format";
 
@@ -36,6 +36,11 @@ export default async function LatencyPage({ params, searchParams }: Props) {
   return (
     <ViewShell head={v} active="Latency" query={query}>
       <h2>How long searches took</h2>
+      {Object.values(v.per_arm).every((a) => a.values.length === 0) && (
+        <p className="empty">
+          No search in this run has a usable time: its clock was simulated, so its times say nothing about real speed.
+        </p>
+      )}
       <p className="small muted">
         Typical time: the middle search, half were faster. Slow-case time: 19 searches in 20 were at least this fast.
         Each tick in the last column is one search, left is faster.
@@ -96,8 +101,8 @@ export default async function LatencyPage({ params, searchParams }: Props) {
                     {a.attempts.map((x) => (
                       <span key={x.attempt_id}>
                         <Link href={pick(x.attempt_id)} title={x.attempt_id}>
-                          {x.case_id.replace(/^synthetic-/, "q")}
-                          {x.completion !== "completed" ? ` (${x.completion})` : ""}
+                          {questionText(v, x.case_id)}
+                          {x.completion !== "completed" ? ` (${COMPLETION[x.completion] ?? x.completion})` : ""}
                         </Link>{" "}
                       </span>
                     ))}

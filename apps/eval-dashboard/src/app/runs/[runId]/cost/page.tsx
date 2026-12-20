@@ -2,7 +2,7 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
 import { toQuery } from "@/components/RunNav";
-import { stageName } from "@/lib/plain";
+import { providerName, stageName } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import type { CostView } from "@/lib/types";
 
@@ -49,12 +49,12 @@ function Rows({ rows, label }: { rows: CostView["by_stage"]; label: string }) {
             .sort((a, b) => b[1].estimate - a[1].estimate)
             .map(([k, r]) => (
               <tr key={k}>
-                <td>{label === "Step" ? stageName(k) : k}</td>
+                <td>{label === "Step" ? stageName(k) : providerName(k)}</td>
                 <td className="n">{r.calls}</td>
                 <td className="n">{usd(r.estimate)}</td>
                 <td className="n">{usd(r.spend)}</td>
                 <td>{r.billing.map((b) => BILLING[b] ?? b).join(", ")}</td>
-                <td className="small">{usage(r.usage)}</td>
+                <td className="small">{usage(r.usage) || "not recorded"}</td>
               </tr>
             ))}
         </tbody>
@@ -75,7 +75,14 @@ export default async function CostPage({ params, searchParams }: Props) {
   return (
     <ViewShell head={v} active="Cost" query={query}>
       <p className="small">
-        Prices fixed as of <strong>{v.pricing_date ?? "no date recorded"}</strong>. {v.note}
+        {v.pricing_date ? (
+          <>
+            Prices fixed as of <strong>{v.pricing_date}</strong>.{" "}
+          </>
+        ) : (
+          "No price list was recorded for this run, so estimates may be $0. "
+        )}
+        {v.note}
       </p>
       <h2>By setup</h2>
       <div className="scroll">
@@ -114,8 +121,8 @@ export default async function CostPage({ params, searchParams }: Props) {
       <Rows rows={v.by_provider} label="Provider" />
       <h2>Grading</h2>
       <p className="small">
-        {v.judge.calls} call(s) to the judge, paid {v.judge.billing.map((b) => BILLING[b] ?? b).join(", ") || "—"}; used{" "}
-        {usage(v.judge.usage) || "nothing recorded"}. {v.judge.note}
+        {v.judge.calls} call(s) to the judge, paid {v.judge.billing.map((b) => BILLING[b] ?? b).join(", ") || "—"};{" "}
+        {usage(v.judge.usage) ? `used ${usage(v.judge.usage)}` : "usage not recorded"}. {v.judge.note}
       </p>
       <details>
         <summary>Each search&apos;s estimated cost ({v.per_attempt.length})</summary>

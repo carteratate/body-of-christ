@@ -110,7 +110,7 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
           </select>
         </label>
         <label>
-          Strong passages needed for most of the useful-passages points
+          Useful passages: strong passages that earn most of the points
           <input
             type="number"
             min={0.5}
@@ -135,7 +135,7 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
             <tr>
               <th>Setup</th>
               <th className="n">Overall score</th>
-              <th className="n">If top cards count more</th>
+              <th className="n">Overall, if top cards count more</th>
               <th className="n">{exploring ? "With your weights" : ""}</th>
               <th className="n">{exploring ? "Place" : ""}</th>
             </tr>
@@ -144,7 +144,8 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
             {frozen.map((f) => (
               <tr key={f.arm_id}>
                 <td>
-                  {f.arm_id} <span className="muted small">{f.label}</span>
+                  {f.arm_id}
+                  <div className="muted small arm-meaning">{f.label}</div>
                 </td>
                 <td className="n">{num(f.original, 2)}</td>
                 <td className="n">{num(f.position, 2)}</td>
@@ -157,6 +158,11 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
           </tbody>
         </table>
       </div>
+      <p className="small muted">
+        &quot;Overall, if top cards count more&quot; is the score with &quot;Precision counts&quot; set to top cards
+        count more. The useful-passages control sets how many strong passages earn most of that part&apos;s points (4 as
+        standard): lower it and a setup that shows a few strong passages scores higher. Nothing here is saved.
+      </p>
     </section>
   );
 }

@@ -395,6 +395,16 @@ are the article's answer, shown below it) or `answers` (the card is a reply; the
 the objection it answers, shown above it). Scoring already leaves attached context out of
 the pool.
 
+## Plain language in the read API
+
+Every definition from `GET /api/definitions` also carries `label` (words, not letters) and
+`plain` (what the figure tells you), from `theoeval/plain.py`; `add_plain` raises at import
+when a definition has none. Every view's head adds each arm's `meaning` (its three switches
+in words; the production control says so) and `no_comparison`: why no quality can be
+compared, in plain words, or null when it can. The question payload's arms carry `meaning`
+too. Indicator notes, the frontier note, transition approximations, latency's missing list
+and the judging notes are plain sentences.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored

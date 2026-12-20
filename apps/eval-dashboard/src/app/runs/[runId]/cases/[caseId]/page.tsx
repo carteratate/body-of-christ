@@ -34,7 +34,7 @@ export default async function Inspector({
   return (
     <>
       <p className="small">
-        <Link href="/">Runs</Link> / <Link href={`/runs/${run}`}>{v.run.run_id}</Link> / {v.case.case_id}
+        <Link href="/">Runs</Link> / <Link href={`/runs/${run}`}>{v.run.run_id}</Link> / this question
       </p>
       <h1>{v.case.question ?? v.case.case_id}</h1>
       <Indicators ind={v.indicators} />
@@ -68,7 +68,7 @@ export default async function Inspector({
           .filter((a, i) => v.arms.findIndex((b) => b.arm_id === a.arm_id) === i)
           .map((a) => ({
             arm_id: a.arm_id,
-            label: a.label,
+            label: a.meaning ?? a.label,
             original: a.scores["original-v1"]?.value ?? null,
             position: a.scores["position-v1"]?.value ?? null,
           }))}
@@ -79,9 +79,7 @@ export default async function Inspector({
           const s = a.scores["original-v1"];
           return (
             <section className="panel" key={a.attempt_id} data-testid={`arm-${a.arm_id}`}>
-              <h2 style={{ marginTop: 0 }}>
-                {a.arm_id} <span className="muted small">{a.code}</span>
-              </h2>
+              <h2 style={{ marginTop: 0 }}>{a.arm_id}</h2>
               <div className="small muted">
                 {a.meaning ?? a.label} · {COMPLETION[a.completion] ?? a.completion}
                 {a.repetition ? ` · repeat ${a.repetition}` : ""}
@@ -92,7 +90,7 @@ export default async function Inspector({
                 </p>
               )}
               <div className="scroll">
-                <table style={{ margin: "0.5rem 0" }}>
+                <table style={{ margin: "0.5rem 0" }} className="wrap-head">
                   <thead>
                     <tr>
                       <th className="n">
@@ -133,7 +131,7 @@ export default async function Inspector({
                     <span className="muted small">{c.rank}.</span> <Grade g={c.grade} />{" "}
                     <span className="ref">{c.reference ?? c.document_title}</span>
                     <div className="meta">
-                      {c.author ?? "—"} · {c.document_title} · {c.collection}
+                      {[c.author, c.document_title, c.collection].filter(Boolean).join(" · ")}
                       {c.voice ? ` · voice ${c.voice}` : ""}
                     </div>
                     <CardText c={c} />
@@ -143,12 +141,14 @@ export default async function Inspector({
               </ol>
 
               <h3>Found but dropped ({a.lost.length})</h3>
-              <p className="small muted">Tap one to see which step dropped it and why.</p>
+              <p className="small muted">
+                Tap one for the step that dropped it, its path through every step, and its text.
+              </p>
               <LostPassages runId={v.run.run_id} arm={a} />
 
               <h3>Each step</h3>
               <div className="scroll">
-                <table data-testid={`stages-${a.arm_id}`}>
+                <table data-testid={`stages-${a.arm_id}`} className="wrap-head">
                   <thead>
                     <tr>
                       <th>#</th>
@@ -167,7 +167,7 @@ export default async function Inspector({
                         <td>{stageName(st.stage)}</td>
                         <td className="n">{st.events}</td>
                         <td className="n">{st.out}</td>
-                        <td className="n">{st.dropped + st.merged + st.not_selected || ""}</td>
+                        <td className="n">{st.dropped + st.merged + st.not_selected}</td>
                         <td>
                           <Hist h={st.out_grades} />
                         </td>

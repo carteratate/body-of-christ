@@ -1,6 +1,7 @@
 import { Fig } from "./Fig";
 import type { Definition, Judging as JudgingData, PairStats } from "@/lib/types";
 import { num } from "@/lib/format";
+import { conditionName } from "@/lib/plain";
 
 const GROUP_LABEL = {
   done: "done",
@@ -16,6 +17,15 @@ const TASK: Record<string, string> = {
   preference: "compare two sets",
 };
 const GROUPS = Object.keys(GROUP_LABEL) as (keyof typeof GROUP_LABEL)[];
+
+// A grade's status in plain words (Judgment.status).
+const STATUS: Record<string, string> = {
+  valid: "usable",
+  invalid: "answer could not be read",
+  uncertain: "judge unsure",
+  abstained: "judge declined",
+  unjudgeable: "could not be graded",
+};
 
 function pct(v: number | null | undefined): string {
   return v === null || v === undefined ? "—" : `${num(v * 100, 0)}%`;
@@ -51,7 +61,7 @@ function PairTable({ title, data, testid }: { title: string; data: unknown; test
           <tbody>
             {rows.map(([k, p]) => (
               <tr key={k}>
-                <td>{k}</td>
+                <td>{conditionName(k)}</td>
                 <td className="n">{p.n}</td>
                 <td className="n">{pct(p.exact)}</td>
                 <td className="n">{pct(p.within_one)}</td>
@@ -83,10 +93,11 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
       </p>
       <p>
         <strong>
-          <Fig f={q.figures.done} defs={defs} testid="judge-done" />
+          {Math.round((q.figures.done.value ?? 0) * q.n_jobs)} of {q.n_jobs} job(s) done
         </strong>{" "}
-        of {q.n_jobs} job(s) done · <Fig f={q.figures.left} defs={defs} testid="judge-left" /> left (at most about{" "}
-        {q.left_tokens.toLocaleString()} tokens of usage) · <Fig f={q.figures.failed_tries} defs={defs} /> failed tr
+        (<Fig f={q.figures.done} defs={defs} testid="judge-done" />) ·{" "}
+        <Fig f={q.figures.left} defs={defs} testid="judge-left" /> left (at most about {q.left_tokens.toLocaleString()}{" "}
+        tokens of usage) · <Fig f={q.figures.failed_tries} defs={defs} /> failed tr
         {q.figures.failed_tries.value === 1 ? "y" : "ies"}
         {Object.keys(q.failed_tries).length
           ? ` (${Object.entries(q.failed_tries)
@@ -132,7 +143,7 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
         {q.limits.subscription.length > 0 ? (
           q.limits.subscription.map((l, i) => (
             <li key={i}>
-              Paused at the subscription&apos;s usage limit at {when(l.at)} on <code>{l.job_id}</code>:{" "}
+              Paused at the subscription&apos;s usage limit at {when(l.at)} on one grading job:{" "}
               {l.detail ?? "no detail"}. {l.still_pending ? "The job is still waiting" : "The job was graded later"}; a
               pause does not count as a failed try.
             </li>
@@ -142,7 +153,7 @@ function Queue({ q, defs }: { q: NonNullable<JudgingData["queue"]>; defs: Record
         )}
         {q.limits.refused.map((l, i) => (
           <li key={`r${i}`} className="verdict-bad">
-            Refused at {when(l.at)} on <code>{l.job_id}</code>: grading would have been billed or left its sandbox (
+            Refused at {when(l.at)} on one grading job: grading would have been billed or left its sandbox (
             {l.detail ?? "no detail"}). Grading stays stopped until the safety check is run again.
           </li>
         ))}
@@ -215,8 +226,8 @@ function Preflight({ p }: { p: NonNullable<JudgingData["preflight"]> }) {
       <summary>
         Safety check before grading {p.ok ? "passed" : <span className="verdict-bad">did not pass</span>} {when(p.at)} ·
         judge model {p.model}
-        {p.effort ? ` (${p.effort})` : ""} · plan {p.subscription_type ?? "—"} · paid extra usage confirmed off{" "}
-        {p.extra_usage_off_confirmed ?? "—"}
+        {p.effort ? ` (${p.effort})` : ""} · subscription plan {p.subscription_type ?? "—"} · paid extra usage confirmed
+        off {p.extra_usage_off_confirmed ?? "—"}
       </summary>
       <ul>
         {(p.checks ?? []).map((c, i) => (
@@ -237,6 +248,8 @@ function Pools({ pools, defs }: { pools: JudgingData["pools"]; defs: Record<stri
       <p className="small muted">
         A grade list holds, for each question, every passage any setup showed, with the judge&apos;s grades. It is saved
         in numbered versions, so later runs are scored against exactly the same grades and stay comparable.
+        &quot;Context passages&quot; are passages shown with a card (such as the answer to an objection), graded but not
+        scored on their own. The fingerprint is a short code that changes if the list&apos;s contents change.
       </p>
       {pools.pools.length === 0 ? (
         <p className="muted small">No grade list has been saved yet.</p>
@@ -282,7 +295,7 @@ function Pools({ pools, defs }: { pools: JudgingData["pools"]; defs: Record<stri
                       <td className="small">
                         {v.unknown && Object.keys(v.unknown).length
                           ? Object.entries(v.unknown)
-                              .map(([k, n]) => `${n} ${k.replace(/_/g, " ")}`)
+                              .map(([k, n]) => `${n} ${k.replace(/_/g, " ").replace("unjudged", "not graded")}`)
                               .join(", ")
                           : "—"}
                       </td>
@@ -327,7 +340,7 @@ function Calibration({ c }: { c: NonNullable<JudgingData["calibration"]> }) {
       ) : c.report ? (
         <>
           <p className="small">
-            Check {c.version ?? <span className="muted">(no version recorded)</span>}
+            Method version {c.version ?? <span className="muted">(not recorded)</span>}
             {c.unknown_keys && c.unknown_keys.length
               ? ` · fields this view does not know: ${c.unknown_keys.join(", ")}`
               : ""}
@@ -344,7 +357,7 @@ function Calibration({ c }: { c: NonNullable<JudgingData["calibration"]> }) {
                       <th>Test</th>
                       {statuses.map((s) => (
                         <th className="n" key={s}>
-                          {s}
+                          {STATUS[s] ?? s}
                         </th>
                       ))}
                     </tr>
@@ -352,7 +365,7 @@ function Calibration({ c }: { c: NonNullable<JudgingData["calibration"]> }) {
                   <tbody>
                     {validity.map(([k, v]) => (
                       <tr key={k}>
-                        <td>{k}</td>
+                        <td>{conditionName(k)}</td>
                         {statuses.map((s) => (
                           <td className="n" key={s}>
                             {String(asRecord(v)[s] ?? 0)}
@@ -401,7 +414,11 @@ export function Judging({ j, defs }: { j: JudgingData; defs: Record<string, Defi
       {j.queue ? (
         <Queue q={j.queue} defs={defs} />
       ) : (
-        !j.error && <p className="muted small">No grading has been planned for this run.</p>
+        !j.error && (
+          <p className="muted small">
+            This run has no grading job list: its grades came with it, so there is no grading work to track.
+          </p>
+        )
       )}
       {j.preflight && <Preflight p={j.preflight} />}
       <Pools pools={j.pools} defs={defs} />

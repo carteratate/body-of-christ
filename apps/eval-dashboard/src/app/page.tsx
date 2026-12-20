@@ -34,6 +34,11 @@ export default async function Home() {
         practice data or made-up grades are for testing the dashboard, not results.
       </p>
       <RunsTable runs={runs} />
+      <p className="small muted">
+        A setup&apos;s code lists its three switches in order, 1 for on and 0 for off: sample-answer search, Cohere
+        reorder, AI final pick. The letter in front only tells one run&apos;s setups from another&apos;s;
+        &quot;control&quot; is today&apos;s production search.
+      </p>
     </>
   );
 }

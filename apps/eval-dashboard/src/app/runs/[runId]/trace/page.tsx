@@ -5,7 +5,7 @@ import { Fig } from "@/components/Fig";
 import { Grade, Hist } from "@/components/Grade";
 import { toQuery } from "@/components/RunNav";
 import { Explain } from "@/components/Explain";
-import { STAGE, stageName } from "@/lib/plain";
+import { pathName, questionText, STAGE, stageName } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 
 export const dynamic = "force-dynamic";
@@ -123,8 +123,9 @@ export default async function TracePage({ params, searchParams }: Props) {
       </div>
       <p className="small muted">
         &quot;How well it chose&quot; near 1 means the step kept the best it could. If &quot;Just keeping the top&quot;
-        is as high, the step adds little over keeping the list in the order it arrived. A dash: the figure does not
-        apply to a step that finds passages.
+        is as high, the step adds little over keeping the list in the order it arrived. &quot;Cost of the limit&quot;
+        near 0 means the limit on passages per collection cost nothing. A dash: the figure does not apply to a step that
+        finds passages.
       </p>
 
       <h2>Which searches found what</h2>
@@ -142,7 +143,7 @@ export default async function TracePage({ params, searchParams }: Props) {
               <th className="n">Strong, found only here</th>
               {paths.map((p) => (
                 <th className="n" key={p}>
-                  shared with {p}
+                  shared with {pathName(p)}
                 </th>
               ))}
             </tr>
@@ -150,7 +151,7 @@ export default async function TracePage({ params, searchParams }: Props) {
           <tbody>
             {paths.map((p) => (
               <tr key={p}>
-                <td>{p}</td>
+                <td>{pathName(p)}</td>
                 <td className="n">{v.paths[p].returned}</td>
                 <td className="n">{v.paths[p].strong}</td>
                 <td className="n">{v.paths[p].unique_strong}</td>
@@ -192,7 +193,9 @@ export default async function TracePage({ params, searchParams }: Props) {
               {v.lost_strong.map((l, i) => (
                 <tr key={i}>
                   <td>
-                    <Link href={`/runs/${run}/cases/${encodeURIComponent(l.case_id)}${qs}`}>{l.case_id}</Link>
+                    <Link href={`/runs/${run}/cases/${encodeURIComponent(l.case_id)}${qs}`}>
+                      {questionText(v, l.case_id)}
+                    </Link>
                   </td>
                   <td>
                     {stageName(l.stage)}

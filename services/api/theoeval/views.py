@@ -154,7 +154,8 @@ class Views:
         return sorted(cases - set(self.paired_cases))
 
     def unpaired_note(self) -> list[str]:
-        return [f"{c}: not scored by every arm, so left out of every arm's average" for c in self.unpaired_cases]
+        return [f"\"{self.r.cases[c].question if c in self.r.cases else c}\": not every setup has a score for it, "
+                "so it is left out for all of them" for c in self.unpaired_cases]
 
     @cached_property
     def latest(self) -> list[Attempt]:
@@ -187,7 +188,9 @@ class Views:
                             "yield_scale": self.profile.yield_scale},
                 "baseline": self.baseline, "arms": [{"arm_id": a.arm_id, "label": a.label, "code": a.code,
                                                      "meaning": arm_meaning(a)} for a in self.r.manifest.arms],
-                "paired_cases": self.paired_cases, "no_comparison": self.no_comparison()}
+                "paired_cases": self.paired_cases, "no_comparison": self.no_comparison(),
+                # Question text by id, so every view can show the question rather than its id.
+                "questions": {c: case.question for c, case in self.r.cases.items()}}
 
     def no_comparison(self) -> str | None:
         """Why no quality can be compared in this run, in plain words, or None when it can."""
@@ -234,24 +237,24 @@ class Views:
                 "arm_id": arm,
                 "Q": fig(agg.value if agg else None, "Q",
                          numerator=None if not agg or agg.value is None else agg.value * n,
-                         denominator=n, scope=f"Σ per-question Q ÷ {n} paired open question(s), each weighted equally",
+                         denominator=n, scope=f"the average of this setup's scores on the {n} question(s) every setup answered, each counting the same",
                          version=self.version, exclusions=excl, contributing=agg.contributing if agg else ()),
                 "latency_median": fig(median(lat) if lat else None, "latency", numerator=None, denominator=len(lat),
-                                      scope="latency-eligible attempts, finished minus started", unit="ms",
+                                      scope="searches with a usable time, from start to finish", unit="ms",
                                       version="timing-v1", contributing=lat_ids),
                 "latency_p95": fig(_p(lat, 0.95), "latency_p95", denominator=len(lat), unit="ms", version="timing-v1",
-                                   scope="nearest-rank 95th percentile", contributing=lat_ids),
+                                   scope="searches with a usable time; 19 in 20 were at least this fast", contributing=lat_ids),
                 "cost_per_attempt": fig(cost["per_attempt"], "cost_per_attempt", numerator=cost["estimate"],
                                         denominator=len(mine), unit="usd", version=cost["pricing"],
-                                        scope="estimated standalone cost (usage × pinned prices), all attempts",
+                                        scope="what each search used, at the run's fixed prices, averaged over all searches, failed ones included",
                                         contributing=cost["span_ids"]),
                 "first_attempt_success": fig(len(ok_first) / len(first) if first else None, "reliability",
                                              numerator=len(ok_first), denominator=len(first), version="reliability-v1",
-                                             scope="first attempts that completed", contributing=[a.attempt_id for a in first]),
+                                             scope="searches that finished on their first try", contributing=[a.attempt_id for a in first]),
                 "pool_judged": judged,
                 "blocks": fig(len(blocks[arm]), "blocks", denominator=None, version=METRICS_VERSION,
-                              scope="promotion blocks across every displayed result of this arm, every question "
-                                    "(not only the paired ones)",
+                              scope="problems in any result this setup showed, on every question (not only the ones every setup "
+                                    "answered)",
                               contributing=[b["case_id"] for b in blocks[arm]]),
             })
         frontier, dominated = self._pareto(arms)
@@ -328,11 +331,11 @@ class Views:
             def avg(name, ds=per_case_diag):
                 vals = [getattr(d, name) for d in ds if getattr(d, name) is not None]
                 return fig(mean(vals) if vals else None, name, numerator=sum(vals) if vals else None,
-                           denominator=len(vals), scope=f"mean over {len(vals)} of {len(ds)} paired attempts where defined",
+                           denominator=len(vals), scope=f"the average over {len(vals)} of {len(ds)} searches, those where it applies",
                            version=METRICS_VERSION, contributing=ids)
             hits = {k: fig(mean(d.hit[k] for d in per_case_diag) if per_case_diag else None, f"hit@{k}",
                            numerator=sum(d.hit[k] for d in per_case_diag), denominator=len(per_case_diag),
-                           scope="paired attempts with a strong card in the first k", version=METRICS_VERSION,
+                           scope="searches with a card graded 3 or 4 among the first cards shown", version=METRICS_VERSION,
                            contributing=ids) for k in (1, 3, 5, 10)}
             categories: dict[str, list[float]] = defaultdict(list)
             for c in self.paired_cases:
@@ -343,16 +346,16 @@ class Views:
                 "arm_id": arm,
                 "Q": fig(agg.value if agg else None, "Q",
                          numerator=None if not agg or agg.value is None else agg.value * n,
-                         denominator=n, scope=f"Σ per-question Q ÷ {n} paired open question(s)",
+                         denominator=n, scope=f"the average of this setup's scores on the {n} question(s) every setup answered",
                          version=self.version, contributing=agg.contributing if agg else (),
                          exclusions=[s.excluded for s in self.scored if s.attempt.arm_id == arm and s.excluded]
                          + self.unpaired_note() + _incomplete(judged)),
                 "components": {k: fig(agg.components.get(k) if agg else None, k, denominator=n, version=self.version,
-                                      scope=f"mean over {n} paired open question(s)",
+                                      scope=f"the average over the {n} question(s) every setup answered",
                                       exclusions=self.unpaired_note() + _incomplete(judged))
                                for k in ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")},
                 "grade_histogram": {g: fig(v, "grade_histogram", denominator=sum(hist.values()), version=self.version,
-                                           scope="displayed cards of paired attempts (repeats as 0)", contributing=ids)
+                                           scope="cards shown on the questions every setup answered (a repeated card counts as 0)", contributing=ids)
                                     for g, v in hist.items()},
                 "rank_curve": [{"rank": i, "mean_grade": mean(gs), "n": len(gs)} for i, gs in sorted(rank_sum.items())],
                 "diagnostics": {name: avg(name) for name in ("strong_precision", "weak_burden", "first_strong_rank",
@@ -375,12 +378,12 @@ class Views:
                 if least is not None and least < 1:
                     # Partly judged pools are not ranked as complete: the verdict is marked
                     # provisional, which the dashboard shows without a win or loss colour.
-                    b = dataclasses.replace(b, verdict=f"provisional ({_pct(least)} of a pool judged): {b.verdict}")
+                    b = dataclasses.replace(b, verdict=f"provisional ({_pct(least)} of the passages graded): {b.verdict}")
                 entry["vs_baseline"] = {**asdict(b), "unpaired": self.unpaired_cases, "figure": fig(
                     b.mean_diff, "paired_diff", numerator=None, denominator=b.n_cases, version=BOOTSTRAP_VERSION,
                     exclusions=self.unpaired_note(),
-                    scope=f"Q({arm}) - Q({self.baseline}) over {b.n_cases} paired questions, "
-                          f"{b.n_families} families resampled whole; 95% interval",
+                    scope=f"{arm}'s score minus {self.baseline}'s, averaged over {b.n_cases} shared question(s) in "
+                          f"{b.n_families} related group(s); the range comes from re-drawing whole groups at random",
                     contributing=self.paired_cases)}
                 entry["regressions"] = sorted(
                     ({"case_id": c, "question": self.r.cases[c].question if c in self.r.cases else None,
@@ -455,9 +458,10 @@ class Views:
             def figures(group: list) -> dict[str, Any]:
                 notes = list(dict.fromkeys(n for t in group for n in t.approximations))
                 return {k: fig(v["mean"], f"transition.{k}", numerator=None, denominator=v["n"],
-                               scope=f"each question's own instances "
-                                     f"{'summed' if k in COUNTS and not group[0].retrieval else 'averaged'}, "
-                                     f"then the macro-average over {v['n']} of {v['of']} questions where defined",
+                               scope=f"for each question, the step's runs "
+                                     f"{'added up' if k in COUNTS and not group[0].retrieval else 'averaged'} "
+                                     f"(one per collection where it runs per collection), then the average over "
+                                     f"{v['n']} of {v['of']} questions, those where it applies",
                                version=TRANSITIONS_VERSION, exclusions=notes,
                                contributing=list(dict.fromkeys(t.attempt_id for t in group)))
                         for k, v in macro_average(group).items()}
@@ -485,7 +489,7 @@ class Views:
             mine = [a for a in self.latest if a.arm_id == arm]
             lat = sorted(m for a in mine if a.latency_eligible and (m := _ms(a)) is not None)
             per_arm[arm] = {"values": lat, "median": fig(median(lat) if lat else None, "latency", denominator=len(lat),
-                                                         unit="ms", version="timing-v1", scope="latency-eligible attempts",
+                                                         unit="ms", version="timing-v1", scope="searches with a usable time",
                                                          contributing=[a.attempt_id for a in mine
                                                                        if a.latency_eligible and _ms(a) is not None]),
                             "p95": _p(lat, 0.95), "min": lat[0] if lat else None, "max": lat[-1] if lat else None,
@@ -511,7 +515,7 @@ class Views:
                            "critical": s.span_id in path} for s in sorted(spans, key=lambda s: (s.start_ns, s.end_ns))],
                 "critical_path": fig(total / 1e6, "critical_path", unit="ms", version="timing-v1",
                                      numerator=" + ".join(stage_of[p] for p in path) or None,
-                                     scope="last span end - first span start, along the chain of waits",
+                                     scope="from the first call's start to the last call's end, following only the calls the search waited on",
                                      contributing=path),
                 "sum_of_durations_ms": sum(s.end_ns - s.start_ns for s in spans) / 1e6,
                 "first_backend_result_ms": (min(retrieval_end) - t0) / 1e6 if retrieval_end else None,
@@ -553,14 +557,14 @@ class Views:
             mine = [a for a in self.latest if a.arm_id == arm]
             ok = [a for a in mine if a.completion == "completed"]
             arms.append({"arm_id": arm, "spend": fig(c["spend"], "spend", unit="usd", version="spend-v1",
-                                                     scope="paid spans only (actual dollars)", contributing=c["span_ids"]),
+                                                     scope="calls that were actually paid for", contributing=c["span_ids"]),
                          "estimate": fig(c["estimate"], "cost_estimate", unit="usd", version=c["pricing"],
-                                         scope="usage × pinned unit prices over every attempt, failures included",
+                                         scope="what every search used, at the run's fixed prices, failed ones included",
                                          contributing=c["span_ids"]),
                          "per_attempt": c["per_attempt"],
                          "per_success": fig(c["estimate"] / len(ok) if ok else None, "cost_per_success", unit="usd",
                                             numerator=c["estimate"], denominator=len(ok), version=c["pricing"],
-                                            scope="all attempts' estimated cost / completed attempts",
+                                            scope="the estimated cost of all searches divided by the ones that finished",
                                             contributing=c["span_ids"])})
         judge = [s for s in self.spans if s.stage == "judge"]
         per_attempt = defaultdict(float)
@@ -595,7 +599,7 @@ class Views:
                 "first_attempt_success": fig(sum(a.completion == "completed" for a in first) / len(first) if first else None,
                                              "reliability", numerator=sum(a.completion == "completed" for a in first),
                                              denominator=len(first), version="reliability-v1",
-                                             scope="first attempts that completed", contributing=[a.attempt_id for a in first]),
+                                             scope="searches that finished on their first try", contributing=[a.attempt_id for a in first]),
                 "retries": [{"attempt_id": a.attempt_id, "parent": a.parent_attempt_id, "case_id": a.case_id,
                              "completion": a.completion} for a in retries],
                 "failures": [{"attempt_id": a.attempt_id, "case_id": a.case_id, "completion": a.completion,
@@ -607,7 +611,7 @@ class Views:
                     len({a.case_id for a in mine if a.completion == "completed"}) / len({a.case_id for a in mine})
                     if mine else None, "experienced_success", version="reliability-v1",
                     numerator=len({a.case_id for a in mine if a.completion == "completed"}),
-                    denominator=len({a.case_id for a in mine}), scope="questions answered, retries and fallbacks included",
+                    denominator=len({a.case_id for a in mine}), scope="questions where the reader got results in the end, after any second try; a fallback does not count",
                     contributing=[a.attempt_id for a in mine]),
             })
         stability = self._stability()

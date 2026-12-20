@@ -5,6 +5,7 @@ import { Fig } from "@/components/Fig";
 import { Pareto } from "@/components/Pareto";
 import { toQuery } from "@/components/RunNav";
 import { Explain } from "@/components/Explain";
+import { plainExclusion, questionText } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import { num } from "@/lib/format";
 
@@ -30,7 +31,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   const label = Object.fromEntries(v.arms.map((a) => [a.arm_id, a]));
   return (
     <ViewShell head={v} active="Overview" query={query}>
-      <h2>Setups ranked</h2>
+      <h2>{v.no_comparison ? "Setups (not ranked: no overall scores)" : "Setups ranked"}</h2>
       <Explain label="What do the columns mean?" testid="leaderboard-help">
         <ul>
           <li>
@@ -56,11 +57,17 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           </li>
         </ul>
       </Explain>
+      {v.arms_data.length > 0 && v.arms_data.every((a) => (a.blocks.value ?? 0) > 0) && (
+        <p className="empty" data-testid="all-ruled-out">
+          Every setup showed at least one problem that rules it out (the Quality view lists them), so none could be
+          chosen as it is. The order below is shown for reference only.
+        </p>
+      )}
       <div className="scroll">
         <table data-testid="leaderboard">
           <thead>
             <tr>
-              <th>#</th>
+              {v.no_comparison ? null : <th>#</th>}
               <th>Setup</th>
               <th className="n">Overall score</th>
               <th className="n">Typical time</th>
@@ -74,10 +81,10 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           <tbody>
             {ranked.map((a, i) => (
               <tr key={a.arm_id}>
-                <td>{i + 1}</td>
+                {v.no_comparison ? null : <td>{i + 1}</td>}
                 <td>
                   <strong>{a.arm_id}</strong>
-                  <div className="small muted">{label[a.arm_id]?.meaning}</div>
+                  <div className="small muted arm-meaning">{label[a.arm_id]?.meaning}</div>
                 </td>
                 <td className="n">
                   <strong>
@@ -100,7 +107,9 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                   <Fig f={a.blocks} defs={defs} />
                 </td>
                 <td>
-                  {a.frontier ? (
+                  {(a.blocks.value ?? 0) > 0 ? (
+                    <span className="small verdict-bad">ruled out: it showed a problem (see Quality)</span>
+                  ) : a.frontier ? (
                     <span className="frontier">yes</span>
                   ) : a.not_comparable ? (
                     <span className="small muted">{a.not_comparable}</span>
@@ -113,11 +122,16 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="small muted">{v.frontier_note} The Quality view lists each problem.</p>
+      {v.no_comparison ? null : <p className="small muted">{v.frontier_note} The Quality view lists each problem.</p>}
 
       <h2>Score against time and cost</h2>
       <p className="small muted">
-        Each dot is a setup: higher is better results, further left is faster. Filled dots are the best trade-offs.
+        Each dot is a setup: higher is better results, further left is faster. Coloured dots with a heavy outline are
+        the best trade-offs
+        {v.arms_data.length > 0 && v.arms_data.every((a) => (a.blocks.value ?? 0) > 0)
+          ? " (here every setup is ruled out; see above)"
+          : ""}
+        .
       </p>
       <Pareto arms={v.arms_data} />
 
@@ -161,7 +175,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
       </div>
       <p className="small muted">
         These per-question scores always use the standard weights. A dash means the setup could not be scored on that
-        question; the list below says why.
+        question{o.exclusions.length > 0 ? "; the list below says why" : ""}.
       </p>
       {o.exclusions.length > 0 && (
         <details data-testid="exclusions">
@@ -171,7 +185,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           <ul className="small">
             {o.exclusions.map((x, i) => (
               <li key={i}>
-                {x.arm_id ?? "every setup"} · {x.case_id}: {x.reason}
+                {x.arm_id ?? "every setup"} · {questionText(v, x.case_id)}: {plainExclusion(x.reason)}
               </li>
             ))}
           </ul>

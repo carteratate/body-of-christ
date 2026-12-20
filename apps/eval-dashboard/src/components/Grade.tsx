@@ -13,8 +13,8 @@ const ORDER = ["4", "3", "2", "1", "0", "unjudged"] as const;
 export function Hist({ h }: { h: Record<string, number> }) {
   const max = Math.max(1, ...ORDER.map((k) => h[k] ?? 0));
   const text = ORDER.filter((k) => h[k])
-    .map((k) => `${h[k]}×${k === "unjudged" ? "?" : k}`)
-    .join(" ");
+    .map((k) => (k === "unjudged" ? `${h[k]} not graded` : `${h[k]} graded ${k}`))
+    .join(", ");
   return (
     <span title={text || "none"} aria-label={text || "none"}>
       <span className="hist" aria-hidden>
@@ -29,7 +29,16 @@ export function Hist({ h }: { h: Record<string, number> }) {
           />
         ))}
       </span>{" "}
-      <span className="small muted">{text || "—"}</span>
+      <span className="small muted">
+        {text
+          ? text.split(", ").map((t, i) => (
+              <span key={t} style={{ whiteSpace: "nowrap" }}>
+                {i ? ", " : ""}
+                {t}
+              </span>
+            ))
+          : "—"}
+      </span>
     </span>
   );
 }

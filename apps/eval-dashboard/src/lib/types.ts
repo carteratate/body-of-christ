@@ -242,6 +242,8 @@ export type ViewHead = {
   paired_cases: string[];
   // Why no quality can be compared in this run, in plain words; null when it can.
   no_comparison: string | null;
+  // Question text by id.
+  questions: Record<string, string>;
 };
 
 export type OverviewView = ViewHead & {

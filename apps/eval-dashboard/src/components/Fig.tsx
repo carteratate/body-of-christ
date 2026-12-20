@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { plainExclusion } from "@/lib/plain";
 import type { Definition, Figure } from "@/lib/types";
 
-export function showFigure(f: Figure, digits = 2): string {
+// `share`: a 0-1 figure (its definition's range is "0-1") shows as a percentage.
+export function showFigure(f: Figure, digits = 2, share = false): string {
   const v = f.value;
   if (v === null || v === undefined) return "—";
+  if (share) return `${Math.round(v * 100)}%`;
   if (f.unit === "usd") return `$${v.toFixed(v !== 0 && v < 0.01 ? 5 : 4)}`;
   if (f.unit === "ms") return v >= 1000 ? `${(v / 1000).toFixed(2)} s` : `${Math.round(v)} ms`;
   return Number.isInteger(v) ? String(v) : v.toFixed(digits);
@@ -27,6 +30,7 @@ export function Fig({
   const [open, setOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
   const d = defs[f.key];
+  const share = d?.range === "0-1";
   const close = () => {
     setOpen(false);
     opener.current?.focus(); // back to the number that opened it
@@ -52,7 +56,7 @@ export function Fig({
         data-testid={testid}
         title="Open its definition and sources"
       >
-        {showFigure(f, digits)}
+        {showFigure(f, digits, share)}
       </button>
       {open && (
         <aside
@@ -66,52 +70,49 @@ export function Fig({
             Close <span className="kbd">Esc</span>
           </button>
           <h3>{d?.label ?? f.key}</h3>
-          <p className="big">{showFigure(f, 4)}</p>
+          <p className="big">{showFigure(f, 4, share)}</p>
           {d && <p data-testid="fig-plain">{d.plain}</p>}
-          <h4>How it was worked out</h4>
-          {d && (
-            <p className="small">
-              {d.name}: {d.formula}
-            </p>
-          )}
-          <dl className="facts">
-            <dt>Counted</dt>
-            <dd>{f.numerator ?? "—"}</dd>
-            <dt>Out of</dt>
-            <dd>{f.denominator ?? "—"}</dd>
-            <dt>Over</dt>
-            <dd>{f.scope}</dd>
-            {d && (
-              <>
-                <dt>Possible values</dt>
-                <dd>{d.range}</dd>
-              </>
-            )}
-            <dt>Method version</dt>
-            <dd>{f.version}</dd>
-          </dl>
+          <h4>What it covers</h4>
+          <p className="small">
+            {f.scope.charAt(0).toUpperCase() + f.scope.slice(1)}
+            {share && typeof f.numerator === "number" && f.denominator !== null
+              ? ` (${f.numerator} of ${f.denominator})`
+              : ""}
+            .
+          </p>
           <h4>Left out ({f.exclusions.length})</h4>
           {f.exclusions.length ? (
             <ul className="small">
               {f.exclusions.map((x, i) => (
-                <li key={i}>{x}</li>
+                <li key={i}>{plainExclusion(x)}</li>
               ))}
             </ul>
           ) : (
             <p className="small muted">Nothing was left out.</p>
           )}
-          <h4>Records it was worked out from ({f.n_contributing})</h4>
-          <p className="small muted">The searches, grades and calls behind this number, by their ids.</p>
-          <ul className="small ids">
-            {f.contributing.map((c) => (
-              <li key={c}>
-                <code>{c}</code>
-              </li>
-            ))}
-          </ul>
-          {f.n_contributing > f.contributing.length && (
-            <p className="small muted">First {f.contributing.length} shown.</p>
+          {d && (
+            <details className="small">
+              <summary>The exact formula</summary>
+              <p>
+                {d.name}: {d.formula}
+              </p>
+              <p className="muted">
+                Possible values: {d.range}. Method version {f.version}.
+              </p>
+            </details>
           )}
+          <details className="small">
+            <summary>The records it was worked out from ({f.n_contributing})</summary>
+            <p className="muted">The searches, grades and calls behind this number, by their ids.</p>
+            <ul className="ids">
+              {f.contributing.map((c) => (
+                <li key={c}>
+                  <code>{c}</code>
+                </li>
+              ))}
+            </ul>
+            {f.n_contributing > f.contributing.length && <p className="muted">First {f.contributing.length} shown.</p>}
+          </details>
         </aside>
       )}
     </>

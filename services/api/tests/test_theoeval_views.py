@@ -244,10 +244,11 @@ def test_a_question_one_arm_lost_is_disclosed_on_every_arm(synthetic):
         r.close()
     assert victim not in q["paired_cases"]
     a001 = next(a for a in q["arms_data"] if a["arm_id"] == "a001")
-    assert any(victim in x for x in a001["Q"]["exclusions"])
-    assert any(victim in x for x in a001["components"]["R"]["exclusions"])
+    asked = r.cases[victim].question  # the note names the question in words
+    assert any(asked in x for x in a001["Q"]["exclusions"])
+    assert any(asked in x for x in a001["components"]["R"]["exclusions"])
     assert victim in a001["vs_baseline"]["unpaired"] and "synthetic-03" in a001["vs_baseline"]["unpaired"]
-    assert any(victim in x for x in next(a for a in o["arms_data"] if a["arm_id"] == "a001")["Q"]["exclusions"])
+    assert any(asked in x for x in next(a for a in o["arms_data"] if a["arm_id"] == "a001")["Q"]["exclusions"])
 
 
 def test_a_gain_inside_the_tie_margin_is_a_tie_not_a_win():

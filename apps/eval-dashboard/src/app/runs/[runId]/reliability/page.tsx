@@ -5,6 +5,7 @@ import { Fig } from "@/components/Fig";
 import { Judging } from "@/components/Judging";
 import { toQuery } from "@/components/RunNav";
 import { Explain } from "@/components/Explain";
+import { degradationText, plainReason, questionText } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import { num } from "@/lib/format";
 
@@ -46,21 +47,21 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
       arm: a.arm_id,
       kind: f.completion,
       case_id: f.case_id,
-      detail: f.reason ?? "",
+      detail: f.reason ? plainReason(f.reason) : "",
       id: f.attempt_id,
     })),
     ...a.retries.map((r) => ({
       arm: a.arm_id,
       kind: "retried",
       case_id: r.case_id,
-      detail: `second try of ${r.parent}: ${COMPLETION[r.completion] ?? r.completion}`,
+      detail: `the second try ${COMPLETION[r.completion] ?? r.completion}`,
       id: r.attempt_id,
     })),
     ...a.degraded.map((d) => ({
       arm: a.arm_id,
       kind: "fell back",
       case_id: d.case_id,
-      detail: `${d.degradations.join(", ")}${d.reason ? `: ${d.reason}` : ""}`,
+      detail: d.degradations.map(degradationText).join("; "),
       id: d.attempt_id,
     })),
   ]);
@@ -75,7 +76,8 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
             <strong>Worked first time</strong>: {defs.reliability?.plain}
           </li>
           <li>
-            <strong>Worked in the end</strong>: {defs.experienced_success?.plain}
+            <strong>Worked in the end</strong>: {defs.experienced_success?.plain} A search that fell back does not count
+            as worked; one that failed and then worked on a second try does.
           </li>
           <li>
             <strong>Retried</strong>: searches run a second time after a failure.
@@ -131,7 +133,10 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
           {events.map((e) => (
             <li key={`${e.kind}-${e.id}`}>
               <strong>{e.arm}</strong> {COMPLETION[e.kind] ?? e.kind} on{" "}
-              <Link href={`/runs/${run}/cases/${encodeURIComponent(e.case_id)}${qs}`}>{e.case_id}</Link>: {e.detail}
+              <Link href={`/runs/${run}/cases/${encodeURIComponent(e.case_id)}${qs}`}>
+                {questionText(v, e.case_id)}
+              </Link>
+              {e.detail ? `: ${e.detail}` : ""}
             </li>
           ))}
         </ul>
@@ -161,7 +166,7 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
             {[...byCase.entries()].map(([c, rows]) => (
               <tr key={c}>
                 <td>
-                  <Link href={`/runs/${run}/cases/${encodeURIComponent(c)}${qs}`}>{c}</Link>
+                  <Link href={`/runs/${run}/cases/${encodeURIComponent(c)}${qs}`}>{questionText(v, c)}</Link>
                 </td>
                 {v.arms
                   .filter((a) => a.arm_id !== v.baseline)
@@ -191,8 +196,8 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
         {v.judge.calibration
           ? `${v.judge.calibration.items} passages were graded twice to check the judge is consistent: the same grade ${num(v.judge.calibration.exact * 100, 0)}% of the time, within one grade ${num(v.judge.calibration.within_one * 100, 0)}%, and ${v.judge.calibration.severe} big disagreement(s).`
           : v.judge.calibration_note}{" "}
-        Head-to-head comparisons: {v.judge.preferences} ({v.judge.swapped} shown with the two sides swapped, to check
-        the judge does not favour one side). {v.quota_note}
+        Head-to-head comparisons among this run&apos;s grades: {v.judge.preferences} ({v.judge.swapped} shown with the
+        two sides swapped, to check the judge does not favour one side). {v.quota_note}
       </p>
       <Judging j={v.judging} defs={defs} />
     </ViewShell>

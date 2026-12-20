@@ -1,6 +1,17 @@
 import Link from "next/link";
 import type { RunListing } from "@/lib/types";
 
+// The question set a run used, in words (Manifest.suite).
+function suiteText(suite: string): string {
+  let m = /^synthetic-(\d+)-seed\d+$/.exec(suite);
+  if (m) return `${m[1]} made-up questions`;
+  m = /^fastlane-(.+)$/.exec(suite);
+  if (m) return `practice question (${m[1]}), run through the real search code`;
+  m = /^fixture-(.+)$/.exec(suite);
+  if (m) return `practice question (${m[1]})`;
+  return suite;
+}
+
 export function RunsTable({ runs }: { runs: RunListing[] }) {
   return (
     <div className="scroll">
@@ -30,9 +41,12 @@ export function RunsTable({ runs }: { runs: RunListing[] }) {
                   <Link href={`/runs/${encodeURIComponent(r.run_id)}`}>{r.run_id}</Link>
                 </td>
                 <td>{new Date(r.created_at).toLocaleString()}</td>
-                <td>{r.suite}</td>
+                <td>{suiteText(r.suite)}</td>
                 <td>{r.mode === "offline" ? "offline, on this machine" : r.mode}</td>
-                <td>{r.arms.join(", ")}</td>
+                <td>
+                  {r.arms.length} setup{r.arms.length === 1 ? "" : "s"}
+                  <div className="small muted">{r.arms.join(", ")}</div>
+                </td>
                 <td data-testid="run-indicators">
                   {[
                     r.indicators.fixture && "practice data",

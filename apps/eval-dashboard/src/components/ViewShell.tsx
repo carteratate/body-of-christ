@@ -7,6 +7,9 @@ import { RunNav, type Tab } from "./RunNav";
 import { GRADE_HELP, SAME_QUESTIONS_HELP, SETUP_HELP, SWITCH_HELP, TAB_LABEL, VIEW_INTRO } from "@/lib/plain";
 import type { ViewHead } from "@/lib/types";
 
+// The views the score's weights and the comparison setup change; the others hide the controls.
+const WEIGHTED = new Set<Tab>(["Overview", "Quality", "Reliability"]);
+
 // What every view starts with: where you are, what the view is for, what in the run is not
 // real, the six tabs, the scoring controls, and which questions the setups are compared on.
 export function ViewShell({
@@ -44,9 +47,11 @@ export function ViewShell({
       </Explain>
       <Indicators ind={head.indicators} />
       <RunNav runId={head.run.run_id} active={active} query={query} />
-      <Suspense>
-        <ProfileBar exploratory={head.exploratory} arms={head.arms.map((a) => a.arm_id)} baseline={head.baseline} />
-      </Suspense>
+      {WEIGHTED.has(active) ? (
+        <Suspense>
+          <ProfileBar exploratory={head.exploratory} arms={head.arms.map((a) => a.arm_id)} baseline={head.baseline} />
+        </Suspense>
+      ) : null}
       {head.no_comparison ? (
         <p className="empty" data-testid="no-comparison">
           {head.no_comparison}
