@@ -573,3 +573,47 @@ under `services/api/theoeval/` too.
   once per version at `$THEOEVAL_HOME/pools/<name>/v<k>.json`, outside any run. A version
   only adds entries to its parent. `PoolGrades` returns a median grade or `Unknown`, never 0.
   `Score.pool_version` names `<name>/v<k>`. See `docs/eval/judging.md`.
+
+## The citation view (#728, evaluation only)
+
+`GET /api/runs/{run}/views/citations` (`theoeval/citation_view.py`) reports what
+citation-directed retrieval added, lost and cost. The dashboard's Citations tab shows it.
+
+**Input.** One `CitationSummary` per citation-arm attempt, in `citation_summaries.jsonl`.
+It holds eval2b's `citations` stage `info` unchanged: `lifecycle`, `fallback` and `proposal`,
+plus the arm's `mode`, `downstream`, `placement` and `cap`. Later stages are read from the
+stage events by passage id, and grades from the judgments. A citation arm is any arm whose
+`pipeline` parses as one of eval2b's `cite_...` names (`theoeval/citation_arms.py`).
+`summary_from_info(info, attempt_id=, case_id=, arm_id=)` builds the record from that `info`.
+The runner should call it wherever it writes stage summaries out. Nothing does yet, so
+`python -m theoeval sample --citations` builds a synthetic run that has these records.
+
+**What it counts.**
+- **Reference.** "New" and "against production" compare with the comparison setup when it is
+  not a citation setup. Otherwise they compare with production's control among the compared
+  setups.
+- **New strong passages.** Admitted passages graded 3–4 that production did not display for
+  the same question. They are split into *never seen* (production's trace never names them)
+  and *seen, not shown* (production found and cut them). Each counts once per question.
+  Grade-4 passages, and those this setup displayed, are also counted on their own.
+- **Outcomes.** Each lookup outcome is counted apart: resolved, ambiguous, unsupported form,
+  edition mismatch, corpus gap, not found, ineligible, other. So is each passage status
+  before the search used it. Nothing is counted as "hallucinated".
+- **Survival.** Each step after the attempt's `citations` stage. eval2b opens that stage
+  once, right after fusion and eligibility, for 2a, 2b and 2c, and as the head of
+  configuration 1. `citation_inject`, at each mode's own step, is included, because it is
+  where the passages the pool lacked come in. Every admitted passage is counted, graded or not, with
+  strong passages counted apart.
+- **Fallback.** For 1, 3, 5 and 8 visible resolved passages: the questions below each
+  threshold, with exact-reference questions counted apart, and the score against
+  production if production's score stood in, weighted by the share of a question's
+  repetitions that fell below. It is worked out afterwards; no fallback ran.
+  Exact-reference questions are also reported on their own: whether a strong cited passage
+  came back, and whether it was shown.
+- **Breakdowns and costs.** Results by collection and by question category. The cost
+  against production covers every span per search, so a setup that skips retrieval is
+  credited for it. The view also reports the proposer's own cost and time, its tokens per
+  search, the time against production, the share of shown cards that came from
+  citations, and the share of searches that finished.
+- **Budgets.** Same-budget arms (configuration 1, 2a and `sub`) and bigger-pool arms
+  (`expand`) are listed apart, in `budget_groups`, and never ranked together.

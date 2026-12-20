@@ -12,7 +12,10 @@ export function showFigure(f: Figure, digits = 2, share = false): string {
   const v = f.value;
   if (v === null || v === undefined) return "—";
   if (share) return `${Math.round(v * 100)}%`;
-  if (f.unit === "usd") return `$${v.toFixed(v !== 0 && v < 0.01 ? 5 : 4)}`;
+  if (f.unit === "usd") {
+    const m = Math.abs(v);
+    return `${v < 0 ? "−" : ""}$${m.toFixed(m !== 0 && m < 0.01 ? 5 : 4)}`;
+  }
   if (f.unit === "ms") return v >= 1000 ? `${(v / 1000).toFixed(2)} s` : `${Math.round(v)} ms`;
   return Number.isInteger(v) ? String(v) : v.toFixed(digits);
 }

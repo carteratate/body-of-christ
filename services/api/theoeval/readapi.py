@@ -167,6 +167,51 @@ DEFINITIONS.update({
 for _k in (1, 3, 5, 10):
     DEFINITIONS[f"hit@{_k}"] = {"name": f"Hit@{_k}", "formula": f"Share of attempts with a card graded 3+ in the first {_k}.",
                                 "scope": "Paired open questions.", "range": "0-1"}
+# Citation-directed retrieval (#728, evaluation only): theoeval/citation_view.py.
+DEFINITIONS.update({
+    "cite_proposed": {"name": "Citations proposed", "formula": "Citations the proposer named ÷ searches with a "
+                      "citation record.", "scope": "Zero citations is a normal answer.", "range": "count"},
+    "cite_zero_share": {"name": "Searches with no citation", "formula": "Searches whose proposer named none ÷ "
+                        "searches with a citation record.", "scope": "No fallback runs (Carter, #728).",
+                        "range": "0-1"},
+    "cite_admitted": {"name": "Cited passages admitted", "formula": "Distinct passages with status admitted (passed "
+                      "the resolver, collections, scopes, visibility and cap) ÷ searches.",
+                      "scope": "Per search, then averaged.", "range": "count"},
+    "cite_found_by_retrieval": {"name": "Also found by retrieval", "formula": "Admitted passages a retrieval path "
+                                "found too ÷ admitted passages with found_by_retrieval known.",
+                                "scope": "Unknown for configuration 1, which retrieves nothing.", "range": "0-1"},
+    "cite_new_strong": {"name": "New strong passages", "formula": "Admitted passages graded 3-4 that production did "
+                        "not display for the question (never seen, or seen and cut) ÷ searches.",
+                        "scope": "Against the baseline arm on the same question; ungraded passages excluded.",
+                        "range": "count"},
+    "cite_new_strong_shown": {"name": "New strong passages shown", "formula": "New strong passages this setup "
+                              "displayed ÷ searches.", "scope": "As cite_new_strong, displayed only.",
+                              "range": "count"},
+    "cite_new_exceptional": {"name": "New exceptional passages", "formula": "New strong passages graded 4 ÷ "
+                             "searches.", "scope": "As cite_new_strong, grade 4 only.", "range": "count"},
+    "cite_q_delta": {"name": "Score against production", "formula": "Mean over questions both answered of this "
+                     "arm's Q minus the baseline's Q.", "scope": "No interval here; the Quality view gives it.",
+                     "range": "-100 to 100"},
+    "cite_fallback_q_delta": {"name": "Score against production, with a fallback", "formula": "As cite_q_delta, "
+                              "with the baseline's Q standing in where fewer than N visible passages resolved.",
+                              "scope": "Retrospective: no fallback ran.", "range": "-100 to 100"},
+    "cite_added_cost": {"name": "Cost added by citations", "formula": "Estimated cost of the citations and "
+                        "citation_inject stages' calls ÷ searches with a priced call.",
+                        "scope": "The run's fixed prices; unknown with no priced call.", "range": "usd"},
+    "cite_proposer_ms": {"name": "Proposer time", "formula": "Median of the proposal's latency_ms.",
+                         "scope": "The proposer's own time, as recorded.", "range": "ms"},
+    "cite_time_delta": {"name": "Time against production", "formula": "Median attempt time minus the baseline's "
+                        "median attempt time.", "scope": "Latency-eligible attempts; difference of medians.",
+                        "range": "ms"},
+    "cite_cost_delta": {"name": "Cost against production", "formula": "Mean estimated cost per attempt (every span) "
+                        "minus the baseline's.", "scope": "The run's fixed prices; unpriced calls count as $0.",
+                        "range": "usd"},
+    "cite_shown_share": {"name": "Cards from citations", "formula": "Displayed cards that are admitted cited "
+                         "passages ÷ displayed cards.", "scope": "Searches with a citation record.", "range": "0-1"},
+    "cite_worked": {"name": "Searches that finished", "formula": "Completed attempts ÷ attempts.",
+                    "scope": "Latest attempt per question and repetition.", "range": "0-1"},
+})
+
 add_plain(DEFINITIONS)  # every definition also says, in plain words, what it tells you
 
 
@@ -738,7 +783,7 @@ def make_app(home: Path | None = None) -> FastAPI:
     def view(run_id: str, name: str, request: Request):
         from theoeval.views import Views
 
-        if name not in ("overview", "quality", "trace", "latency", "cost", "reliability"):
+        if name not in ("overview", "quality", "trace", "latency", "cost", "reliability", "citations"):
             raise HTTPException(404, "no such view")
         q = dict(request.query_params)
 

@@ -606,3 +606,5 @@ fieldset.cohort legend {
   padding: 0;
   margin-bottom: 0.2rem;
 }
+/* A number cell with notes under it wraps instead of widening the table. */
+td.n.wrap { white-space: normal; min-width: 7rem; max-width: 10rem; }
