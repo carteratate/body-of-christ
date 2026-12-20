@@ -59,6 +59,17 @@ class ArtifactError(RuntimeError):
     pass
 
 
+def register_append_only(kind: type[Record], filename: str) -> None:
+    """Let a workstream's own record type live in a run directory (the judge queue's jobs
+    and events). The file name must be new, flat and ``.jsonl``."""
+    if "/" in filename or not filename.endswith(".jsonl"):
+        raise ArtifactError(f"bad append-only file name {filename!r}")
+    taken = {v: k for k, v in APPEND_ONLY.items()}
+    if taken.get(filename, kind) is not kind:
+        raise ArtifactError(f"{filename} already holds {taken[filename].__name__}")
+    APPEND_ONLY[kind] = filename
+
+
 _RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
 
 

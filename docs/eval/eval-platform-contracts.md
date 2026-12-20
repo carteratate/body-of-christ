@@ -209,6 +209,51 @@ prints a dry-run plan. Both call nothing.
   `check_resume` refuses a run recorded under another plan. It assumes one process
   writes the run at a time.
 
+## Tracing the real runner (step 2B)
+
+`runner.run(..., trace=StageTrace())` records what each narrowing did to each passage
+(`app/rag/pipelines/trace.py`); `theoeval/trace_adapter.py` turns the trace into
+`StageEvent`s (`stage_events`) and a row per stage instance (`stage_summaries`, which
+also carries what no passage can: HyDE's vector count, a failed path). Production passes
+no trace, and a run with one decides exactly what a run without one decides:
+`tests/test_theoeval_tracing.py` holds both to runs recorded from master's runner.
+
+| Stage | Per | Drops (reason) or other decision |
+|---|---|---|
+| `hyde` | collection | names no passage; `info.vectors` |
+| `retrieve:hyde`, `retrieve:query`, `retrieve:fts` | path (`path_label` `hyde`, `hyde_1`, ...) | ranked list; a failed path has `info.failed` |
+| `fuse` | collection | `fusion_cutoff` (`cutoff` = RRF top-n) |
+| `eligibility` | collection | `not_in_corpus`, `not_searchable` (`eligible` false) |
+| `collection_trim` | collection | `cohere_unit_budget` (`cutoff` = documents sent) |
+| `cohere` | collection | reorders; on failure `info.fallback` and `rrf_fallback` scores |
+| `seat_trim` | collection | `below_keep_floor`, `beyond_seats`, `global_cap` |
+| `listwise` | run | reorders; an omitted card would be `not_selected`; `info.fallback` when the upstream order stood |
+| `dedup` | run | `below_include_floor`; a near-duplicate is `merged` into the survivor of its pairs |
+| `source_cap` | run | `per_source_cap` (`source_cap` = allowance) |
+| `collection_guarantee`, `min_floor` | run | `added` with a reason; `min_floor` records only its picks, not the whole list it read |
+| `quota_cap` | run | `quota_cap` (`cutoff` = quota) |
+| `attach_context` | card | `attached`, with `attached_to` and `relation` |
+| `display` | run | the results in order |
+
+The listwise model scores every card it is given, so no stage emits `not_selected`
+today; a low score is dropped at `dedup` under the include floor. Retrieval and fusion
+events carry no `raw_score` for now (the rows hold no similarity), and a recorder hook
+that raises is noted in `StageTrace.errors` without touching the run.
+
+`theoeval/ports.py` fakes the runner's ports at their lowest seams and logs every call,
+which is how a test shows that a disabled stage made none. `tests/runner_scenarios.py`
+holds the fixed scenarios (ties, failures, partial results, focused search); regenerate
+the golden file only from master's runner, as its `__main__` says.
+
+**Fastlane arms.** `registry.FASTLANE_ARMS` holds `000` to `111` (HyDE, Cohere,
+listwise) and `registry.FASTLANE_CONTROL` pins production; `fastlane_arm(code)` reads
+either. They are not in `PIPELINES`, so nothing outside evaluation can name them. All run
+keyword search in `min_match` mode with production's other settings. Without Cohere an
+arm uses `FastlaneRerankConfig`: `x00` returns the fused candidates in RRF order
+(contract `rrf-order-v1`), and `x01` seats each collection's first
+`TerminalSeats(10, 80, 25)` in RRF order, with no score floor, for the listwise call.
+`111` equals the control apart from its name, and runs identically on the fakes.
+
 ## Metrics, bootstrap and views (step 2D)
 
 Modules in `services/api/theoeval/`; each figure carries its version.
@@ -240,6 +285,7 @@ slightly. The negative controls use grade-0 junk; a test pins the grade-1 behavi
 
 ## Open for later steps
 
-- **Judgment pools.** `Score.pool_version` names a frozen pool, but no Pool record or pool
-  location exists yet. Pools span runs and arms, so they don't belong in one run's
-  directory. 2C and 2D settle this before either writes one.
+- **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored
+  once per version at `$THEOEVAL_HOME/pools/<name>/v<k>.json`, outside any run. A version
+  only adds entries to its parent. `PoolGrades` returns a median grade or `Unknown`, never 0.
+  `Score.pool_version` names `<name>/v<k>`. See `docs/eval/judging.md`.
