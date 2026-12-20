@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import dataclasses
 import math
+import re
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import asdict
@@ -487,6 +488,7 @@ class Views:
         estimated cost and the time its calls spend on the critical path, averaged over the
         attempts that recorded spans. Cost is unknown when no span of the stage is priced."""
         ids = [a.attempt_id for a in attempts if self._spans_by_attempt.get(a.attempt_id)]
+        timed = {a.attempt_id for a in attempts if a.latency_eligible and a.attempt_id in ids}
         cost: dict[str, float] = defaultdict(float)
         priced: dict[str, bool] = defaultdict(bool)
         delay: dict[str, float] = defaultdict(float)
@@ -495,7 +497,8 @@ class Views:
             for s in self._spans_by_attempt[aid]:
                 cost[s.stage] += float(s.standalone_cost_usd or 0)
                 priced[s.stage] |= s.standalone_cost_usd is not None
-                delay[s.stage] += (s.end_ns - s.start_ns) / 1e6 if s.span_id in on_path else 0.0
+                if aid in timed:
+                    delay[s.stage] += (s.end_ns - s.start_ns) / 1e6 if s.span_id in on_path else 0.0
         n = len(ids)
         no_spans = len(attempts) - n
         excl = [f"{no_spans} attempt(s) recorded no provider calls"] if no_spans else []
@@ -505,10 +508,12 @@ class Views:
                                     scope="estimated standalone cost of this provider-call stage, per attempt",
                                     exclusions=excl + ([] if priced[stage] else ["no priced spans"]),
                                     contributing=ids),
-            "critical_path_ms": fig(delay[stage] / n if n else None, "stage_critical_delay", unit="ms", denominator=n,
-                                    version="timing-v1", exclusions=excl,
+            "critical_path_ms": fig(delay[stage] / len(timed) if timed else None, "stage_critical_delay",
+                                    unit="ms", denominator=len(timed), version="timing-v1",
+                                    exclusions=[f"{n - len(timed)} attempt(s) with no counted timing "
+                                                "(fake clock or not latency-eligible)"] if n > len(timed) else [],
                                     scope="time this provider-call stage spends on the attempt's critical path, "
-                                          "per attempt", contributing=ids),
+                                          "per latency-eligible attempt", contributing=sorted(timed)),
         } for stage in sorted(set(cost) | set(delay))}
 
     def _bypass(self, arm: str) -> dict[str, Any]:
@@ -520,35 +525,35 @@ class Views:
         me = arms.get(arm)
         if me is None:
             return {}
-        flags = ("hyde", "dedicated_rerank", "listwise_rerank")
         out: dict[str, Any] = {}
         for i, (stage, field) in enumerate((("hyde", "hyde"), ("cohere", "dedicated_rerank"),
                                             ("listwise", "listwise_rerank"))):
             if not getattr(me, field):
                 continue
             code = me.code[:i] + "0" + me.code[i + 1:]
-            if me.pipeline is not None and me.code not in me.pipeline:
+            if me.pipeline is not None and not re.search(rf"_{me.code}$", me.pipeline):
                 out[stage] = {"bypass_arm": None, "reason": f"pipeline {me.pipeline} has no family of variants"}
                 continue
-            want_pipeline = None if me.pipeline is None else me.pipeline.replace(me.code, code)
+            want_pipeline = None if me.pipeline is None else me.pipeline[:-3] + code
             matches = sorted(a.arm_id for a in arms.values()
-                             if a.code == code and a.settings == me.settings and a.pipeline == want_pipeline
-                             and all(getattr(a, f) == getattr(me, f) for f in flags if f != field))
+                             if a.code == code and a.settings == me.settings and a.pipeline == want_pipeline)
             if len(matches) != 1:
                 out[stage] = {"bypass_arm": None,
                               "reason": "no arm differs from this one only in this stage" if not matches
                               else f"several arms qualify ({', '.join(matches)})"}
                 continue
             other = matches[0]
-            cases = [c for c in self.paired_cases]
+            cases = self.paired_cases
+            case_set = set(cases)
             q = [self.case_q[arm][c] - self.case_q[other][c] for c in cases]
 
             def totals(a_id: str) -> tuple[float | None, float | None]:
-                atts = [a for a in self.latest if a.arm_id == a_id and a.case_id in set(cases)]
-                spans = [s for a in atts for s in self._spans_by_attempt.get(a.attempt_id, [])]
+                atts = [a for a in self.latest if a.arm_id == a_id and a.case_id in case_set
+                        and self._spans_by_attempt.get(a.attempt_id)]
+                spans = [s for a in atts for s in self._spans_by_attempt[a.attempt_id]]
                 cost = (sum(float(s.standalone_cost_usd or 0) for s in spans) / len(atts)
                         if atts and any(s.standalone_cost_usd is not None for s in spans) else None)
-                ms = [self._paths[a.attempt_id][1] for a in atts if a.attempt_id in self._paths]
+                ms = [self._paths[a.attempt_id][1] for a in atts if a.latency_eligible]
                 return cost, median(ms) if ms else None
 
             (c1, p1), (c2, p2) = totals(arm), totals(other)
@@ -558,13 +563,18 @@ class Views:
                 "q_delta": fig(mean(q) if q else None, "bypass_q_delta", denominator=len(q), version=self.version,
                                scope=scope),
                 "cost_delta_per_attempt": fig(None if c1 is None or c2 is None else c1 - c2, "bypass_cost_delta",
-                                              unit="usd", denominator=len(cases), scope=scope,
+                                              unit="usd", denominator=len(cases),
+                                              scope=scope + "; per attempt with provider calls, an unpriced "
+                                                            "(free) call counting $0",
                                               version=self.r.manifest.pricing_date or "no pricing date",
                                               exclusions=[] if c1 is not None and c2 is not None
-                                              else ["no priced spans"]),
+                                              else ["no priced provider calls"]),
                 "critical_path_delta_ms": fig(None if p1 is None or p2 is None else p1 - p2, "bypass_path_delta",
                                               unit="ms", denominator=len(cases), version="timing-v1",
-                                              scope=scope + " (difference of medians)"),
+                                              scope=scope + " (difference of medians over latency-eligible "
+                                                            "attempts)",
+                                              exclusions=[] if p1 is not None and p2 is not None
+                                              else ["no latency-eligible attempts"]),
             }
         return out
 
