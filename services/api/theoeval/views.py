@@ -661,6 +661,8 @@ class Views:
         # subject: compare each displayed subject with the passage's raw grade, never a pool of them.
         shown_draws: dict[tuple[str, str, str], list[int]] = defaultdict(list)
         for j in self.r.judgments:
+            if j.backend == "synthetic" and j.batch_id is not None:
+                continue  # a synthetic queue's copy, as in the calibration counts above
             if (j.task == "passage" and j.status == "valid" and j.grade is not None and j.passage_id
                     and j.context_variant == "displayed"):
                 shown_draws[(j.case_id, j.passage_id, j.subject_hash)].append(j.grade)
