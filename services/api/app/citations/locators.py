@@ -56,7 +56,8 @@ PARAGRAPH_KINDS = frozenset({"para", "art", "section"})
 
 _NUM = r"(?:\d+|[ivxlcdm]+|[IVXLCDM]+)"
 _RANGE = rf"({_NUM})(?:\s*[-–]\s*({_NUM}))?"
-_WORD_STEP = re.compile(rf"(§§|§|\b[a-z]+)\.?\s*{_RANGE}\b", re.I)
+# A kind word, then a dot, space or digit, then the number: "VI" is six, never "v. I".
+_WORD_STEP = re.compile(rf"(§§|§|\b[a-z]+)(?:\.\s*|\s+|(?=\d)){_RANGE}\b", re.I)
 _BARE_STEP = re.compile(rf"(?<![\w§]){_RANGE}(?![\w])")
 PART_OF = re.compile(r"\(part \d+ of \d+\)", re.I)
 UNSUPPORTED = re.compile(r"\b(PL|PG|CSEL|CCSL|CCL|SC|GCS|PLS|Migne|p|pp|col|cols|fol|folio)\b\.?\s*\d", re.I)

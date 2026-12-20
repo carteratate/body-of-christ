@@ -91,6 +91,16 @@ ROWS = [
         passage_id="trent-13-euch-4"),
     row("councils", "Council of Trent", "Council of Trent, Session 13, Decree on Reformation, Chapter IV",
         passage_id="trent-13-ref-4"),
+    # Review r2: Fathers' letters named like Bible books, and a Retractations row.
+    row("bible", "Romans", "Romans 4:1–25", passage_id="rom-4"),
+    row("church-fathers", "Epistle to the Romans", "Epistle to the Romans, Chapter IV", "Ignatius",
+        passage_id="ign-rom-4"),
+    row("church-fathers", "First Epistle to the Corinthians", "First Epistle to the Corinthians, Chapter XIII",
+        "Clement of Rome", passage_id="clem-13"),
+    row("church-fathers", "On the Holy Trinity", "On the Holy Trinity, Retractations II.15", "Augustine",
+        passage_id="trin-retr"),
+    row("church-fathers", "On the Holy Trinity", "On the Holy Trinity, Book II · Chapter 15", "Augustine",
+        passage_id="trin-2-15"),
     # Church law, councils and papal documents.
     row("church-law", "Code of Canon Law (1983)", "Code of Canon Law, Can. 1055", passage_id="can-1055"),
     row("councils", "Council of Trent", "Council of Trent, Session 6, Decree on Reformation, Chapter IV", passage_id="trent-6-4"),
@@ -271,6 +281,8 @@ def test_locator_readers():
     assert outline("Letter CXXXIII · To Ctesiphon (part 13 of 13)") == (("letter", 133, 133),)
     assert outline("III, 4") == ((None, 3, 3), (None, 4, 4))
     assert outline("Tome II, §§1–10") == (("tome", 2, 2), ("para", 1, 10))
+    assert outline("VI, 4") == ((None, 6, 6), (None, 4, 4)) and outline("Lourdes, VI") == ((None, 6, 6),)
+    assert outline("q83") == (("question", 83, 83),) and outline("Can.519") == (("can", 519, 519),)
     assert summa("III q. 60").part == "III" and summa("I-II q. 3").part == "I-II"
     assert summa("q. 2 a. 3 I answer that").part is None
 
@@ -383,3 +395,28 @@ def test_a_question_about_the_summa_is_not_a_summa_reference(index, question):
 def test_summa_references_parse(index, question):
     c = parse_reference(question, index)
     assert c is not None and c.work == "summa"
+
+
+# --- review r2 ---------------------------------------------------------------------------
+
+
+def test_a_fathers_letter_named_like_a_bible_book_is_his_letter(index):
+    assert r(index, "Romans", "4", "Ignatius").passage_ids == ("ign-rom-4",)
+    assert r(index, "Letter to the Romans", "4", "Ignatius").passage_ids == ("ign-rom-4",)
+    assert r(index, "1 Corinthians", "13", "Clement of Rome").passage_ids == ("clem-13",)
+    assert r(index, "Romans", "4:3", "Paul").passage_ids == ("rom-4",)  # Scripture's own author
+    assert r(index, "Romans", "4:3").passage_ids == ("rom-4",)
+    # A commentary is never picked by a bare book name, and the Bible is not the Father's text.
+    assert r(index, "Matthew", "5", "John Chrysostom").outcome == "not_found"
+
+
+def test_a_numbered_book_and_chapter_beat_a_heading_of_bare_numbers(index):
+    assert r(index, "On the Holy Trinity", "2.15").passage_ids == ("trin-2-15",)
+    assert r(index, "De Trinitate", "II.15", "Augustine").passage_ids == ("trin-2-15",)
+
+
+def test_a_numbering_tag_on_the_work_and_a_misattributed_standard_work(index):
+    assert r(index, "Psalms (Vulgate)", "50").passage_ids == ("ps-51",)
+    res = r(index, "Summa Theologiae", "II-II, q. 83, a. 2", "Bonaventure")
+    assert res.outcome == "not_found" and "Thomas Aquinas" in res.reason
+    assert r(index, "Summa Theologiae", "II-II, q. 83, a. 2, co.", "Aquinas").outcome == "resolved"

@@ -36,7 +36,7 @@ OTHER_NAMES: dict[str, tuple[str, ...]] = {
     "adversus haereses": ("against heresies",), "contra faustum": ("reply faustus manichaean",),
     "imitatione christi": ("imitation christ",), "consolatione philosophiae": ("consolation philosophy",),
     "confessions": ("confessions augustine",), "epistles": ("letters",), "epistulae": ("letters",),
-    "epistolae": ("letters",), "sermones": ("sermons",),
+    "epistolae": ("letters",), "sermones": ("sermons",), "trent": ("council trent",),
 }
 # Words an author's name shares with other authors' names: never enough to tell them apart.
 _AUTHOR_FILLER = {"pope", "bishop", "blessed", "doctor", "father", "fr", "abbot", "deacon", "priest"}
@@ -117,7 +117,27 @@ def author_matches(cited: str, held: str | None) -> bool:
 
 # Words a cited title may leave out of the held one: "Homilies on John" for "Homilies on
 # the Gospel of Saint John", never for "Ten Homilies on the First Epistle of John".
-_TITLE_FILLER = frozenset({"gospel", "blessed", "holy", "apostle", "according", "sermons", "book", "books"})
+_TITLE_FILLER = frozenset({"gospel", "blessed", "holy", "apostle", "according", "sermons", "book", "books",
+                           "epistle", "epistles"})
+# Titles that comment on another text: a bare book name never picks one ("Matthew 5" by
+# Chrysostom is his comment on Matthew 5, not his fifth homily).
+_COMMENTARY_WORDS = frozenset({"homilies", "homily", "commentary", "commentaries", "sermons", "tractates",
+                               "lectures", "exposition", "expositions", "catena", "notes", "questions", "on"})
+# Authors of Scripture: a citation of a Bible book by one of them is the Bible.
+_BIBLICAL_AUTHORS = frozenset({"paul", "peter", "john", "james", "jude", "moses", "david", "solomon", "luke",
+                               "mark", "matthew", "isaiah", "jeremiah", "ezekiel", "daniel", "apostle",
+                               "evangelist", "psalmist", "prophet"})
+
+
+# Words that name a kind of work, not a work: one of them alone never picks a title.
+_GENERIC_TITLE_WORDS = frozenset({"epistle", "epistles", "homily", "homilies", "sermon", "sermons", "book",
+                                  "books", "treatise", "letter", "letters", "life", "first", "second", "third"})
+
+
+def _same_words(key: str) -> str:
+    """A title key with "letter" and "epistle" made one word, as translations use both."""
+    same = {"letter": "epistle", "letters": "epistles", "1": "first", "2": "second", "3": "third"}
+    return " ".join(same.get(w, w) for w in key.split())
 
 
 def _in_order(want: list[str], have: list[str]) -> bool:
@@ -147,8 +167,9 @@ class CitationIndex:
         for w in works:
             for n in w.names:
                 self._by_name[n].append(w.key)
+        self._authors: tuple[str, ...] = tuple(sorted({w.author for w in works if w.author}))
         self._title_keys: tuple[tuple[str, str, re.Pattern[str]], ...] = tuple(
-            (w.key, tk, re.compile(rf"(?:^| ){re.escape(tk)}(?: |$)")) for w in works if (tk := title_key(w.title)))
+            (w.key, tk, re.compile(rf"(?:^| ){re.escape(tk)}(?: |$)")) for w in works if (tk := _same_words(title_key(w.title))))
 
     @classmethod
     def from_rows(cls, rows: Iterable[PassageRow]) -> CitationIndex:
@@ -202,12 +223,24 @@ class CitationIndex:
         Summa, Catechism or Code); another name for it (OTHER_NAMES); then a looser title
         match: the cited words inside a title, when they are two or more words or open it
         ("Letters" for "Letters of Jerome", never "Letter" for "The Spirit and the Letter")."""
+        # An author the corpus holds rules out works with no author: "Romans" by Ignatius is
+        # his letter, never the Bible's book.
+        held = bool(citation.author) and any(author_matches(citation.author, a) for a in self._authors)
+
+        def fits(w: Work) -> bool:
+            if not citation.author:
+                return True
+            return author_matches(citation.author, w.author) and (w.author is not None or not held)
+
+        def direct(w: Work) -> WorkMatch:
+            return WorkMatch((w,)) if fits(w) else WorkMatch((), (w,))
+
         if citation.work in self.works:
-            return WorkMatch((self.works[citation.work],))
+            return direct(self.works[citation.work])
         raw = re.sub(r"[^a-z0-9 ]", "", fold(citation.work)).strip()
         for key, names in SPECIAL.items():
             if raw in names and key in self.works:
-                return WorkMatch((self.works[key],))
+                return direct(self.works[key])
         k = title_key(citation.work)
         if not k:
             return WorkMatch(())
@@ -216,9 +249,7 @@ class CitationIndex:
         def keep(keys: Iterable[str]) -> tuple[Work, ...] | None:
             ws = [self.works[x] for x in dict.fromkeys(keys) if self.works[x] not in tried]
             tried.extend(ws)
-            if citation.author:
-                ws = [w for w in ws if author_matches(citation.author, w.author)]
-            return tuple(ws) or None
+            return tuple(w for w in ws if fits(w)) or None
 
         by_author = bool(citation.author)
         stages = [
@@ -236,6 +267,7 @@ class CitationIndex:
         """Titles the cited words sit inside (two or more words), or open: one word opens a
         title only when an author is cited ("Letters" by Jerome for "Letters of Jerome";
         never "Faith" alone for "The Faith of Our Fathers")."""
+        k = _same_words(k)
         words = k.split()
         inside = re.compile(rf"(?:^| ){re.escape(k)}(?: |$)")
         out = []
@@ -244,10 +276,13 @@ class CitationIndex:
                 out.append(key)
             elif tk.startswith(k + " ") and (len(words) >= 2 or by_author):
                 out.append(key)
+            elif (by_author and len(words) == 1 and k not in _GENERIC_TITLE_WORDS and tk.split()[-1] == k
+                  and not set(tk.split()) & _COMMENTARY_WORDS):
+                out.append(key)  # "Smyrnaeans" or "Romans" by Ignatius: the author decides
             elif len(tk.split()) >= 2 and whole.search(k):
                 out.append(key)  # the cited name holds the whole title: "Augustine's City of God"
-            elif by_author and len(words) >= 2 and _in_order(words, tk.split()):
-                out.append(key)  # "Homilies on John" by Chrysostom: "Homilies on the Gospel of Saint John"
+            elif len(words) >= 2 and _in_order(words, tk.split()):
+                out.append(key)  # "Homilies on John": "Homilies on the Gospel of Saint John"
         return out
 
 
@@ -320,7 +355,7 @@ def _bible(work: Work, citation: Citation, locator: str) -> _Found:
     if place is None:
         return _Found((), "unsupported_form", f"no chapter could be read in '{locator}'")
     norm = f"{work.title} {place.text()}"
-    if work.title == "Psalms" and (bib.VULGATE_FORM.search(locator) or bib.VULGATE_FORM.search(citation.work)):
+    if work.title == "Psalms" and bib.VULGATE_FORM.search(locator):
         mapped = bib.vulgate_psalm(place.chapter)
         if place.verse is None or place.chapter != place.chapter_end:
             target = loc.BiblePlace(mapped[0], mapped[-1], None, None)
@@ -416,6 +451,10 @@ def _match(work: Work, cited: tuple[loc.Step, ...], locator: str) -> tuple[_Foun
         named = [i for i, r in enumerate(hits) if words <= set(label[r.passage_id].split())]
         if named:
             hits, paths, deepest = [hits[i] for i in named], [paths[i] for i in named], [deepest[i] for i in named]
+    named_kinds = [i for i, path in enumerate(paths) if any(k is not None for k, _, _ in path)]
+    if named_kinds and len(named_kinds) < len(hits):  # "2.15": Book II, chapter 15, not "Retractations II.15"
+        hits, paths, deepest = [hits[i] for i in named_kinds], [paths[i] for i in named_kinds], \
+            [deepest[i] for i in named_kinds]
     exact = [i for i, path in enumerate(paths) if all(any(c[1:] == s[1:] for s in path) for c in cited)]
     if exact and len(exact) < len(hits):  # "Ver. 1-6" means that passage, not one that touches verse 6
         hits, paths, deepest = [hits[i] for i in exact], [paths[i] for i in exact], [deepest[i] for i in exact]
@@ -492,8 +531,12 @@ def resolve(citation: Citation, index: CitationIndex, *, scope: frozenset[str] |
         m = re.match(r"\s*((?:[1-4]\s*)?[A-Za-z][A-Za-z .]*?)\.?\s+(\d.*)$", citation.locator or "")
         if m and bib.book(m.group(1)):
             citation = Citation(citation.rank, m.group(1), m.group(2), citation.author, citation.raw)
+    if bib.VULGATE_FORM.search(citation.work):  # "Psalms (Vulgate)": the numbering goes with the place
+        citation = Citation(citation.rank, bib.VULGATE_FORM.sub(" ", citation.work).strip(),
+                            f"{citation.locator or ''} (Vulgate)".strip(), citation.author, citation.raw)
     match = index.find(citation)
-    if not match.works and (book := bib.book(citation.work)):
+    if not match.works and (book := bib.book(citation.work)) and (
+            not citation.author or _author_words(citation.author) & _BIBLICAL_AUTHORS):
         match = index.find(Citation(citation.rank, book, citation.locator, None, citation.raw))
     works: tuple[Work, ...] = match.works
     if not works:
