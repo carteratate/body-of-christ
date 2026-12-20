@@ -31,6 +31,7 @@ from theoeval.metrics import (
     diagnostics,
     gap_report,
     judge_flags,
+    missing_works,
     promotion_blocks,
     score_exact,
 )
@@ -365,6 +366,7 @@ class Views:
             hist = {str(g): 0 for g in range(5)}
             rank_sum: dict[int, list[int]] = defaultdict(list)
             per_case_diag = []
+            works_missing = []
             coverage: dict[str, dict[str, int]] = defaultdict(lambda: {"cards": 0, "strong": 0})
             ids = []
             for s in scored:
@@ -380,6 +382,11 @@ class Views:
                     coverage[col]["strong"] += g >= 3
                 per_case_diag.append(d)
                 ids.append(a.attempt_id)
+                case = self.r.cases.get(a.case_id)
+                missing = missing_works(case, [self.r.passage_records[p] for p in self.shown(a)
+                                               if p in self.r.passage_records]) if case else []
+                if missing:
+                    works_missing.append({"case_id": a.case_id, "attempt_id": a.attempt_id, "works": missing})
 
             def avg(name, ds=per_case_diag):
                 vals = [getattr(d, name) for d in ds if getattr(d, name) is not None]
@@ -411,6 +418,7 @@ class Views:
                                            scope="cards shown on the questions every setup answered (a repeated card counts as 0)", contributing=ids)
                                     for g, v in hist.items()},
                 "rank_curve": [{"rank": i, "mean_grade": mean(gs), "n": len(gs)} for i, gs in sorted(rank_sum.items())],
+                "requested_works_missing": works_missing,
                 "diagnostics": {name: avg(name) for name in ("strong_precision", "weak_burden", "first_strong_rank",
                                                              "reciprocal_rank", "known_recall")},
                 "hit": hits,

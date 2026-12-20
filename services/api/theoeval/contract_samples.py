@@ -48,6 +48,8 @@ ALLOW_EMPTY = {
     "quality.no_comparison",
     "reliability.no_comparison",
     "trace.no_comparison",
+    # the synthetic and sample runs' cases assert no includes_each_work, so no work is reported missing
+    "quality.arms_data[].requested_works_missing",
     # the fixtures attach no objection or answer to a card
     "case.arms[].displayed[].attached",
     # the synthetic run's per-collection stages run once per question, so no split is reported
