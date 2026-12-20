@@ -503,7 +503,7 @@ class Views:
                                 unit="ms", version="timing-v1",
                                 scope="latency-eligible attempts that displayed a grade 3+ card: the attempt's time, "
                                       "which ends with ranking; a lower bound (no card lookups, no browser render)",
-                                exclusions=[f"{len(timed) - len(strongs)} attempt(s) displayed no grade 3+ card"]
+                                exclusions=[f"{len(timed) - len(strongs)} attempt(s) displayed no grade 3+ card or have no finish time"]
                                 if len(strongs) < len(timed) else [],
                                 contributing=[k for k, m in timed.items() if m[1] is not None]),
                             "p95": _p(lat, 0.95), "min": lat[0] if lat else None, "max": lat[-1] if lat else None,
@@ -603,8 +603,9 @@ class Views:
                                                  contributing=[s.span_id for s in explain])},
                 "pricing_date": self.r.manifest.pricing_date,
                 "missing": ["current repricing"],
-                "missing_reason": "Repricing needs each call's tokens or search units by model; spans record the "
-                                  "pipeline's dollar estimate per step, so only the run's pinned prices apply.",
+                "missing_reason": "Repricing needs each call's tokens or search units by model; live spans record "
+                                  "dollars per step and fixture spans tokens without a model, so only the run's "
+                                  "pinned prices apply.",
                 "note": "Estimates multiply recorded usage by the run's pinned prices; spend counts only paid spans. "
                         "Optional explanations are counted apart from the arms (no runner records them yet)."}
 
