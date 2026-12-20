@@ -66,8 +66,8 @@ def test_blocked_arms_and_a_latency_cap(client):
     _, arms = _ov(client, blocked="exclude", latency_cap=1500)
     for k, a in arms.items():
         reasons = " ".join(a["filtered_out"])
-        assert ("promotion block" in reasons) == (k in blocked)
-        assert ("over the 1500 ms cap" in reasons) == (a["latency_median"]["value"] > 1500)
+        assert ("rule it out" in reasons) == (k in blocked)
+        assert ("above 1500 ms" in reasons) == (a["latency_median"]["value"] > 1500)
 
 
 def test_a_cohort_repairs_questions_over_its_own_arms(client):

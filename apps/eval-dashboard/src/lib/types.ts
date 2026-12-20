@@ -127,6 +127,7 @@ export type CaseArm = {
   arm_id: string;
   label: string;
   code: string;
+  meaning: string;
   attempt_id: string;
   repetition: number;
   completion: string;
@@ -212,7 +213,9 @@ export type RunListing =
   | (RunSummary & { indicators: Indicators; arms: string[]; error?: undefined })
   | { run_id: string; created_at: string; error: string };
 
-export type Definition = { name: string; formula: string; scope: string; range: string };
+// `label` and `plain` say in plain words what the figure is and what it tells you
+// (services/api/theoeval/plain.py); `name` and `formula` are the technical definition.
+export type Definition = { name: string; formula: string; scope: string; range: string; label: string; plain: string };
 
 // --- Step 2D views (services/api/theoeval/views.py) ------------------------------------
 
@@ -235,8 +238,12 @@ export type ViewHead = {
   exploratory: boolean;
   profile: { name: string; weights: Record<string, number>; signal: string; yield_scale: number };
   baseline: string | null;
-  arms: { arm_id: string; label: string; code: string }[];
+  arms: { arm_id: string; label: string; code: string; meaning: string }[];
   paired_cases: string[];
+  // Why no quality can be compared in this run, in plain words; null when it can.
+  no_comparison: string | null;
+  // Question text by id.
+  questions: Record<string, string>;
   cohort: string[];
   cohort_limited: boolean;
 };

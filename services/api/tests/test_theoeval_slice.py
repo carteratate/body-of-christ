@@ -560,5 +560,5 @@ def test_a_question_one_arm_could_not_score_is_disclosed(home, fx):
     e0 = [e.model_copy(update={"attempt_id": e.attempt_id.replace(rid, "slice-unpaired")}) for e in e0]
     _write_run(home, fx, "slice-unpaired", a0 + a1, e0 + e1, j0 + j1)
     ex = TestClient(make_app(home)).get("/api/runs/slice-unpaired/overview").json()["exclusions"]
-    assert any(x["case_id"] == "second" and "every arm's average" in x["reason"] for x in ex)
+    assert any(x["case_id"] == "second" and "left out for every setup" in x["reason"] for x in ex)
     assert any(x["arm_id"] == "a111" and x["case_id"] == "second" and "set judgment" in x["reason"] for x in ex)

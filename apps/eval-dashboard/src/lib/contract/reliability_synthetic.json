@@ -3,17 +3,20 @@
   {
    "arm_id": "a000",
    "code": "000",
-   "label": "keyword + vector only"
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
   },
   {
    "arm_id": "a100",
    "code": "100",
-   "label": "HyDE"
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
   },
   {
    "arm_id": "a010",
    "code": "010",
-   "label": "Cohere"
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
   }
  ],
  "arms_data": [
@@ -31,7 +34,7 @@
     "key": "experienced_success",
     "n_contributing": 5,
     "numerator": 5,
-    "scope": "questions answered, retries and fallback",
+    "scope": "questions where the reader got results i",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -48,7 +51,7 @@
     "key": "reliability",
     "n_contributing": 5,
     "numerator": 5,
-    "scope": "first attempts that completed",
+    "scope": "searches that finished on their first tr",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -81,7 +84,7 @@
     "key": "experienced_success",
     "n_contributing": 5,
     "numerator": 4,
-    "scope": "questions answered, retries and fallback",
+    "scope": "questions where the reader got results i",
     "unit": null,
     "value": 0.8,
     "version": "reliability-v1"
@@ -98,7 +101,7 @@
     "key": "reliability",
     "n_contributing": 5,
     "numerator": 4,
-    "scope": "first attempts that completed",
+    "scope": "searches that finished on their first tr",
     "unit": null,
     "value": 0.8,
     "version": "reliability-v1"
@@ -122,7 +125,7 @@
     "key": "experienced_success",
     "n_contributing": 5,
     "numerator": 5,
-    "scope": "questions answered, retries and fallback",
+    "scope": "questions where the reader got results i",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -139,7 +142,7 @@
     "key": "reliability",
     "n_contributing": 5,
     "numerator": 5,
-    "scope": "first attempts that completed",
+    "scope": "searches that finished on their first tr",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -163,7 +166,7 @@
     "key": "experienced_success",
     "n_contributing": 6,
     "numerator": 5,
-    "scope": "questions answered, retries and fallback",
+    "scope": "questions where the reader got results i",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -187,7 +190,7 @@
     "key": "reliability",
     "n_contributing": 5,
     "numerator": 4,
-    "scope": "first attempts that completed",
+    "scope": "searches that finished on their first tr",
     "unit": null,
     "value": 0.8,
     "version": "reliability-v1"
@@ -223,9 +226,9 @@
   ],
   "mode": "offline",
   "notes": [
-   "Fixture run: retrieval lists, scores and",
-   "Synthetic judgments: no model produced t",
-   "Every provider call was a fake; no money"
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
   ],
   "replay": false,
   "sources": [
@@ -235,7 +238,7 @@
  },
  "judge": {
   "calibration": null,
-  "calibration_note": "No repeated judgments in this run.",
+  "calibration_note": "No passage was graded twice in this run,",
   "context": {
    "disagreements": [],
    "judged_both": 0,
@@ -253,7 +256,7 @@
   "error": null,
   "pools": {
    "errors": [],
-   "note": "A version is written once and only adds ",
+   "note": "A saved version never changes; a new one",
    "pools": [
     {
      "name": "synthetic-prayer-pool",
@@ -295,6 +298,7 @@
   "queue": null,
   "version": "judgeview-v1"
  },
+ "no_comparison": null,
  "paired_cases": [
   "synthetic-00",
   "synthetic-02"
@@ -311,7 +315,14 @@
   },
   "yield_scale": 4.0
  },
- "quota_note": "No judge quota pause is recorded in this",
+ "questions": {
+  "synthetic-00": "Why do I need to pray if God already kno",
+  "synthetic-01": "Where does Paul say to have no anxiety a",
+  "synthetic-02": "What did the early Church teach about fa",
+  "synthetic-03": "Why did the Fathers fast on Wednesdays a",
+  "synthetic-04": "What did Pope Gregory XX teach about pri"
+ },
+ "quota_note": "Grading never had to pause for the subsc",
  "quota_pauses": [],
  "run": {
   "collection_order": [

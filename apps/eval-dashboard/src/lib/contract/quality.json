@@ -3,17 +3,20 @@
   {
    "arm_id": "a000",
    "code": "000",
-   "label": "keyword + vector only"
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
   },
   {
    "arm_id": "a100",
    "code": "100",
-   "label": "HyDE"
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
   },
   {
    "arm_id": "a010",
    "code": "010",
-   "label": "Cohere"
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
   }
  ],
  "arms_data": [
@@ -28,12 +31,12 @@
     "exclusions": [
      "exact_lookup case: not scored by Q (it h",
      "gap case: not scored by Q (it has its ow",
-     "synthetic-03: not scored by every arm, s"
+     "\"Why did the Fathers fast on Wednesdays "
     ],
     "key": "Q",
     "n_contributing": 22,
     "numerator": 98.76731519014513,
-    "scope": "Σ per-question Q ÷ 2 paired open questio",
+    "scope": "the average of this setup's scores on th",
     "unit": null,
     "value": 49.38365759507256,
     "version": "scoring-v1/original-v1"
@@ -81,12 +84,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "C",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 50.0,
      "version": "scoring-v1/original-v1"
@@ -95,12 +98,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "H",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 62.5,
      "version": "scoring-v1/original-v1"
@@ -109,12 +112,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "P",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 52.27272727272727,
      "version": "scoring-v1/original-v1"
@@ -123,12 +126,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "R",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 40.750825211548175,
      "version": "scoring-v1/original-v1"
@@ -137,12 +140,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "Y",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 51.815458308250605,
      "version": "scoring-v1/original-v1"
@@ -151,12 +154,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "ndcg3",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 29.24611459827645,
      "version": "scoring-v1/original-v1"
@@ -165,12 +168,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "ndcg5",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 36.53432543402994,
      "version": "scoring-v1/original-v1"
@@ -187,7 +190,7 @@
      "key": "first_strong_rank",
      "n_contributing": 2,
      "numerator": 5,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 2.5,
      "version": "metrics-v1"
@@ -202,7 +205,7 @@
      "key": "known_recall",
      "n_contributing": 2,
      "numerator": 1.125,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.5625,
      "version": "metrics-v1"
@@ -217,7 +220,7 @@
      "key": "reciprocal_rank",
      "n_contributing": 2,
      "numerator": 0.8333333333333333,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.41666666666666663,
      "version": "metrics-v1"
@@ -232,7 +235,7 @@
      "key": "strong_precision",
      "n_contributing": 2,
      "numerator": 0.7402597402597402,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.3701298701298701,
      "version": "metrics-v1"
@@ -247,7 +250,7 @@
      "key": "weak_burden",
      "n_contributing": 2,
      "numerator": 0.6493506493506493,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.3246753246753247,
      "version": "metrics-v1"
@@ -291,7 +294,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 1,
      "version": "scoring-v1/original-v1"
@@ -306,7 +309,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 5,
      "version": "scoring-v1/original-v1"
@@ -321,7 +324,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 5,
      "version": "scoring-v1/original-v1"
@@ -336,7 +339,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 5,
      "version": "scoring-v1/original-v1"
@@ -351,7 +354,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 2,
      "version": "scoring-v1/original-v1"
@@ -368,7 +371,7 @@
      "key": "hit@1",
      "n_contributing": 2,
      "numerator": 0,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 0,
      "version": "metrics-v1"
@@ -383,7 +386,7 @@
      "key": "hit@10",
      "n_contributing": 2,
      "numerator": 2,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -398,7 +401,7 @@
      "key": "hit@3",
      "n_contributing": 2,
      "numerator": 2,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -413,7 +416,7 @@
      "key": "hit@5",
      "n_contributing": 2,
      "numerator": 2,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -463,12 +466,12 @@
      ],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "paired_diff",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "Q(a000) - Q(a111) over 2 paired question",
+     "scope": "a000's score minus a111's, averaged over",
      "unit": null,
      "value": -26.151217902831462,
      "version": "paired-bootstrap-v1"
@@ -510,7 +513,7 @@
     "key": "Q",
     "n_contributing": 24,
     "numerator": 129.77958291539497,
-    "scope": "Σ per-question Q ÷ 2 paired open questio",
+    "scope": "the average of this setup's scores on th",
     "unit": null,
     "value": 64.88979145769748,
     "version": "scoring-v1/original-v1"
@@ -558,12 +561,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "C",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 62.5,
      "version": "scoring-v1/original-v1"
@@ -572,12 +575,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "H",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 87.5,
      "version": "scoring-v1/original-v1"
@@ -586,12 +589,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "P",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 60.101010101010104,
      "version": "scoring-v1/original-v1"
@@ -600,12 +603,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "R",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 63.17691364855392,
      "version": "scoring-v1/original-v1"
@@ -614,12 +617,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "Y",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 63.16606137171718,
      "version": "scoring-v1/original-v1"
@@ -628,12 +631,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "ndcg3",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 43.657121941836685,
      "version": "scoring-v1/original-v1"
@@ -642,12 +645,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "ndcg5",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 48.22981868037472,
      "version": "scoring-v1/original-v1"
@@ -664,7 +667,7 @@
      "key": "first_strong_rank",
      "n_contributing": 2,
      "numerator": 3,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 1.5,
      "version": "metrics-v1"
@@ -679,7 +682,7 @@
      "key": "known_recall",
      "n_contributing": 2,
      "numerator": 1.75,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.875,
      "version": "metrics-v1"
@@ -694,7 +697,7 @@
      "key": "reciprocal_rank",
      "n_contributing": 2,
      "numerator": 1.5,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.75,
      "version": "metrics-v1"
@@ -709,7 +712,7 @@
      "key": "strong_precision",
      "n_contributing": 2,
      "numerator": 0.9898989898989898,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.4949494949494949,
      "version": "metrics-v1"
@@ -724,7 +727,7 @@
      "key": "weak_burden",
      "n_contributing": 2,
      "numerator": 0.5858585858585859,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.29292929292929293,
      "version": "metrics-v1"
@@ -768,7 +771,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 1,
      "version": "scoring-v1/original-v1"
@@ -783,7 +786,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 5,
      "version": "scoring-v1/original-v1"
@@ -798,7 +801,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 4,
      "version": "scoring-v1/original-v1"
@@ -813,7 +816,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 7,
      "version": "scoring-v1/original-v1"
@@ -828,7 +831,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 3,
      "version": "scoring-v1/original-v1"
@@ -845,7 +848,7 @@
      "key": "hit@1",
      "n_contributing": 2,
      "numerator": 1,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 0.5,
      "version": "metrics-v1"
@@ -860,7 +863,7 @@
      "key": "hit@10",
      "n_contributing": 2,
      "numerator": 2,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -875,7 +878,7 @@
      "key": "hit@3",
      "n_contributing": 2,
      "numerator": 2,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -890,7 +893,7 @@
      "key": "hit@5",
      "n_contributing": 2,
      "numerator": 2,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -940,12 +943,12 @@
      ],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "paired_diff",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "Q(a100) - Q(a111) over 2 paired question",
+     "scope": "a100's score minus a111's, averaged over",
      "unit": null,
      "value": -10.645084040206541,
      "version": "paired-bootstrap-v1"
@@ -982,12 +985,12 @@
     "exclusions": [
      "exact_lookup case: not scored by Q (it h",
      "gap case: not scored by Q (it has its ow",
-     "synthetic-03: not scored by every arm, s"
+     "\"Why did the Fathers fast on Wednesdays "
     ],
     "key": "Q",
     "n_contributing": 17,
     "numerator": 119.49981215854388,
-    "scope": "Σ per-question Q ÷ 2 paired open questio",
+    "scope": "the average of this setup's scores on th",
     "unit": null,
     "value": 59.74990607927194,
     "version": "scoring-v1/original-v1"
@@ -1035,12 +1038,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "C",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 62.5,
      "version": "scoring-v1/original-v1"
@@ -1049,12 +1052,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "H",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 75.0,
      "version": "scoring-v1/original-v1"
@@ -1063,12 +1066,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "P",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 67.5,
      "version": "scoring-v1/original-v1"
@@ -1077,12 +1080,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "R",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 55.969340396203734,
      "version": "scoring-v1/original-v1"
@@ -1091,12 +1094,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "Y",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 50.336415841643266,
      "version": "scoring-v1/original-v1"
@@ -1105,12 +1108,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "ndcg3",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 53.72531777593507,
      "version": "scoring-v1/original-v1"
@@ -1119,12 +1122,12 @@
      "contributing": [],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "ndcg5",
      "n_contributing": 0,
      "numerator": null,
-     "scope": "mean over 2 paired open question(s)",
+     "scope": "the average over the 2 question(s) every",
      "unit": null,
      "value": 54.43974704673367,
      "version": "scoring-v1/original-v1"
@@ -1141,7 +1144,7 @@
      "key": "first_strong_rank",
      "n_contributing": 2,
      "numerator": 3,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 1.5,
      "version": "metrics-v1"
@@ -1156,7 +1159,7 @@
      "key": "known_recall",
      "n_contributing": 2,
      "numerator": 1.125,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.5625,
      "version": "metrics-v1"
@@ -1171,7 +1174,7 @@
      "key": "reciprocal_rank",
      "n_contributing": 2,
      "numerator": 1.5,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.75,
      "version": "metrics-v1"
@@ -1186,7 +1189,7 @@
      "key": "strong_precision",
      "n_contributing": 2,
      "numerator": 1.025,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.5125,
      "version": "metrics-v1"
@@ -1201,7 +1204,7 @@
      "key": "weak_burden",
      "n_contributing": 2,
      "numerator": 0.325,
-     "scope": "mean over 2 of 2 paired attempts where d",
+     "scope": "the average over 2 of 2 searches, those ",
      "unit": null,
      "value": 0.1625,
      "version": "metrics-v1"
@@ -1245,7 +1248,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 0,
      "version": "scoring-v1/original-v1"
@@ -1260,7 +1263,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 2,
      "version": "scoring-v1/original-v1"
@@ -1275,7 +1278,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 4,
      "version": "scoring-v1/original-v1"
@@ -1290,7 +1293,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 5,
      "version": "scoring-v1/original-v1"
@@ -1305,7 +1308,7 @@
      "key": "grade_histogram",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "displayed cards of paired attempts (repe",
+     "scope": "cards shown on the questions every setup",
      "unit": null,
      "value": 2,
      "version": "scoring-v1/original-v1"
@@ -1322,7 +1325,7 @@
      "key": "hit@1",
      "n_contributing": 2,
      "numerator": 1,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 0.5,
      "version": "metrics-v1"
@@ -1337,7 +1340,7 @@
      "key": "hit@10",
      "n_contributing": 2,
      "numerator": 2,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -1352,7 +1355,7 @@
      "key": "hit@3",
      "n_contributing": 2,
      "numerator": 2,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -1367,7 +1370,7 @@
      "key": "hit@5",
      "n_contributing": 2,
      "numerator": 2,
-     "scope": "paired attempts with a strong card in th",
+     "scope": "searches with a card graded 3 or 4 among",
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -1417,12 +1420,12 @@
      ],
      "denominator": 2,
      "exclusions": [
-      "synthetic-03: not scored by every arm, s"
+      "\"Why did the Fathers fast on Wednesdays "
      ],
      "key": "paired_diff",
      "n_contributing": 2,
      "numerator": null,
-     "scope": "Q(a010) - Q(a111) over 2 paired question",
+     "scope": "a010's score minus a111's, averaged over",
      "unit": null,
      "value": -15.784969418632087,
      "version": "paired-bootstrap-v1"
@@ -1467,9 +1470,9 @@
   ],
   "mode": "offline",
   "notes": [
-   "Fixture run: retrieval lists, scores and",
-   "Synthetic judgments: no model produced t",
-   "Every provider call was a fake; no money"
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
   ],
   "replay": false,
   "sources": [
@@ -1477,6 +1480,7 @@
   ],
   "synthetic_judgments": true
  },
+ "no_comparison": null,
  "paired_cases": [
   "synthetic-00",
   "synthetic-02"
@@ -1492,6 +1496,13 @@
    "Y": 0.25
   },
   "yield_scale": 4.0
+ },
+ "questions": {
+  "synthetic-00": "Why do I need to pray if God already kno",
+  "synthetic-01": "Where does Paul say to have no anxiety a",
+  "synthetic-02": "What did the early Church teach about fa",
+  "synthetic-03": "Why did the Fathers fast on Wednesdays a",
+  "synthetic-04": "What did Pope Gregory XX teach about pri"
  },
  "run": {
   "collection_order": [

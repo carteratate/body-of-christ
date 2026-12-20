@@ -3,17 +3,20 @@
   {
    "arm_id": "a000",
    "code": "000",
-   "label": "keyword + vector only"
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
   },
   {
    "arm_id": "a100",
    "code": "100",
-   "label": "HyDE"
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
   },
   {
    "arm_id": "a010",
    "code": "010",
-   "label": "Cohere"
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
   }
  ],
  "arms_data": [
@@ -30,7 +33,7 @@
     "key": "cost_estimate",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "usage × pinned unit prices over every at",
+    "scope": "what every search used, at the run's fix",
     "unit": "usd",
     "value": 3.282e-05,
     "version": "fixture-2026-12-20"
@@ -47,7 +50,7 @@
     "key": "cost_per_success",
     "n_contributing": 5,
     "numerator": 3.282e-05,
-    "scope": "all attempts' estimated cost / completed",
+    "scope": "the estimated cost of all searches divid",
     "unit": "usd",
     "value": 6.564e-06,
     "version": "fixture-2026-12-20"
@@ -63,7 +66,7 @@
     "key": "spend",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "paid spans only (actual dollars)",
+    "scope": "calls that were actually paid for",
     "unit": "usd",
     "value": 0.0,
     "version": "spend-v1"
@@ -82,7 +85,7 @@
     "key": "cost_estimate",
     "n_contributing": 10,
     "numerator": null,
-    "scope": "usage × pinned unit prices over every at",
+    "scope": "what every search used, at the run's fix",
     "unit": "usd",
     "value": 0.01102612,
     "version": "fixture-2026-12-20"
@@ -99,7 +102,7 @@
     "key": "cost_per_success",
     "n_contributing": 10,
     "numerator": 0.01102612,
-    "scope": "all attempts' estimated cost / completed",
+    "scope": "the estimated cost of all searches divid",
     "unit": "usd",
     "value": 0.00275653,
     "version": "fixture-2026-12-20"
@@ -115,7 +118,7 @@
     "key": "spend",
     "n_contributing": 10,
     "numerator": null,
-    "scope": "paid spans only (actual dollars)",
+    "scope": "calls that were actually paid for",
     "unit": "usd",
     "value": 0.0,
     "version": "spend-v1"
@@ -134,7 +137,7 @@
     "key": "cost_estimate",
     "n_contributing": 10,
     "numerator": null,
-    "scope": "usage × pinned unit prices over every at",
+    "scope": "what every search used, at the run's fix",
     "unit": "usd",
     "value": 0.0100372,
     "version": "fixture-2026-12-20"
@@ -151,7 +154,7 @@
     "key": "cost_per_success",
     "n_contributing": 10,
     "numerator": 0.0100372,
-    "scope": "all attempts' estimated cost / completed",
+    "scope": "the estimated cost of all searches divid",
     "unit": "usd",
     "value": 0.00200744,
     "version": "fixture-2026-12-20"
@@ -167,7 +170,7 @@
     "key": "spend",
     "n_contributing": 10,
     "numerator": null,
-    "scope": "paid spans only (actual dollars)",
+    "scope": "calls that were actually paid for",
     "unit": "usd",
     "value": 0.0,
     "version": "spend-v1"
@@ -365,7 +368,7 @@
    "key": "cost_estimate",
    "n_contributing": 0,
    "numerator": null,
-   "scope": "optional explanations, outside every arm",
+   "scope": "the optional explanations shown under th",
    "unit": "usd",
    "value": 0,
    "version": "fixture-2026-12-20"
@@ -382,9 +385,9 @@
   ],
   "mode": "offline",
   "notes": [
-   "Fixture run: retrieval lists, scores and",
-   "Synthetic judgments: no model produced t",
-   "Every provider call was a fake; no money"
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
   ],
   "replay": false,
   "sources": [
@@ -397,17 +400,18 @@
    "fake"
   ],
   "calls": 99,
-  "note": "Judge workload is subscription or fake, ",
+  "note": "Grading runs on a subscription or is sim",
   "usage": {
    "input_tokens": 97032.0,
    "output_tokens": 11958.0
   }
  },
  "missing": [
-  "current repricing"
+  "costs at today's prices"
  ],
- "missing_reason": "Repricing needs each call's tokens or se",
- "note": "Estimates multiply recorded usage by the",
+ "missing_reason": "Working out today's prices needs each ca",
+ "no_comparison": null,
+ "note": "Estimates multiply what each call used (",
  "paired_cases": [
   "synthetic-00",
   "synthetic-02"
@@ -441,6 +445,13 @@
    "Y": 0.25
   },
   "yield_scale": 4.0
+ },
+ "questions": {
+  "synthetic-00": "Why do I need to pray if God already kno",
+  "synthetic-01": "Where does Paul say to have no anxiety a",
+  "synthetic-02": "What did the early Church teach about fa",
+  "synthetic-03": "Why did the Fathers fast on Wednesdays a",
+  "synthetic-04": "What did Pope Gregory XX teach about pri"
  },
  "run": {
   "collection_order": [
