@@ -508,6 +508,27 @@ def test_a_retired_passage_on_display_earns_nothing_and_is_flagged(fx):
         assert any("retired" in f for f in out[arm].flags)
 
 
+def test_an_unjudged_retired_card_on_display_scores_zero_instead_of_crashing(fx):
+    attempts, events, judgments = _base(fx, fx.manifest.run_id)
+    shown = fx.displayed(fx.attempt_for("a111").attempt_id)[0].passage_id
+    retired = {**fx.passages, shown: fx.passages[shown].model_copy(update={"lifecycle": "retired"})}
+    unjudged = [j for j in judgments if j.passage_id != shown]
+    out = {s.attempt.arm_id: s for s in score_attempts(attempts, events, unjudged, ORIGINAL, retired)}
+    assert out["a111"].components is not None and out["a111"].flags
+
+
+def test_a_card_marked_ineligible_on_its_own_display_scores_zero(fx):
+    attempts, events, judgments = _base(fx, fx.manifest.run_id)
+    a111 = fx.attempt_for("a111").attempt_id
+    shown = fx.displayed(a111)[0].passage_id
+    marked = [e.model_copy(update={"eligible": False}) if e.attempt_id == a111 and e.stage == "display"
+              and e.passage_id == shown else e for e in events]
+    out = {s.attempt.arm_id: s for s in score_attempts(attempts, marked, judgments, ORIGINAL, fx.passages)}
+    base = {s.attempt.arm_id: s for s in score_attempts(attempts, events, judgments, ORIGINAL, fx.passages)}
+    assert "ineligible" in out["a111"].flags[0] and out["a111"].components.Y < base["a111"].components.Y
+    assert not out["a110"].flags
+
+
 def test_a_card_outside_the_pool_can_never_push_ranked_quality_past_100():
     with pytest.raises(ValueError):
         score_open([("x", 4), ("y", 3)], [3], ORIGINAL)

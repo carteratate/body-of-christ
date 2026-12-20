@@ -104,9 +104,9 @@ export default async function RunOverview({ params }: { params: Promise<{ runId:
             {o.exclusions.length} attempt(s) excluded from a score (profile {PROFILE})
           </summary>
           <ul className="small">
-            {o.exclusions.map((x) => (
-              <li key={x.attempt_id}>
-                {x.arm_id} · {x.case_id}: {x.reason}
+            {o.exclusions.map((x, i) => (
+              <li key={i}>
+                {x.arm_id ?? "all arms"} · {x.case_id}: {x.reason}
               </li>
             ))}
           </ul>

@@ -135,14 +135,20 @@ def score_attempts(
                                     + ("" if a.quality_eligible else ", not quality-eligible"), contributing=(), **base))
             continue
         shown = displayed(by_attempt[a.attempt_id], a.attempt_id)
-        # A card that should never have been shown (not live, or ineligible where it was
-        # displayed) earns nothing, and the attempt is flagged; it is outside the pool, so
-        # scoring its grade would push R past 100.
-        in_pool = set(pool)
-        flags = tuple(f"displayed {p} although it is outside the eligible pool "
-                      f"({passages[p].lifecycle if p in passages else 'unknown passage'}); scored as 0"
-                      for p in dict.fromkeys(shown) if p not in in_pool)
-        cards = [(p, grades.get((a.case_id, p), (None, []))[0] if p in in_pool else 0) for p in shown]
+        # A card that should never have been shown earns nothing and flags the attempt: one
+        # outside the eligible pool (not live, or never eligible anywhere), or one whose own
+        # display event says it was ineligible. Scoring an off-pool grade would push R past 100.
+        ineligible_here = {e.passage_id for e in by_attempt[a.attempt_id] if e.stage == "display" and not e.eligible}
+        allowed = set(pool) - ineligible_here
+
+        def why(p: str) -> str:
+            if p in ineligible_here:
+                return "marked ineligible where it was displayed"
+            return passages[p].lifecycle if p in passages else "unknown passage"
+
+        flags = tuple(f"displayed {p} although it may not be shown ({why(p)}); scored as 0"
+                      for p in dict.fromkeys(shown) if p not in allowed)
+        cards = [(p, grades.get((a.case_id, p), (None, []))[0] if p in allowed else 0) for p in shown]
         s = sets.get(a.displayed_set_hash or "")
         try:
             comps = score_open(cards, pool_grades, profile,
@@ -154,7 +160,8 @@ def score_attempts(
             continue
         contributing = [a.attempt_id]
         for p in dict.fromkeys(shown):
-            contributing += grades[(a.case_id, p)][1]
+            if p in allowed:
+                contributing += grades[(a.case_id, p)][1]
         if s:
             contributing += s[2]
         excluded = None

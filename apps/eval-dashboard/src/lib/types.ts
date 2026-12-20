@@ -56,7 +56,7 @@ export type Overview = {
   indicators: Indicators;
   profiles: string[];
   arms: ArmOverview[];
-  exclusions: { attempt_id: string; arm_id: string; case_id: string; reason: string }[];
+  exclusions: { attempt_id: string | null; arm_id: string | null; case_id: string; reason: string }[];
   cases: {
     case_id: string;
     question: string | null;
