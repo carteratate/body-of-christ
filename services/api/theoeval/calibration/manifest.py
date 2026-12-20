@@ -178,7 +178,7 @@ def _label(p: Passage) -> str:
 def choose_pairs(case_id: str, source: Source, *, n: int, rng: random.Random) -> list[CalPair]:
     """Up to ``n`` passages of one question: first one for each stratum present (rarest
     strata first), then an even mix of shown and cut passages."""
-    sightings = list(source.sightings(case_id).values())
+    sightings = [s for s in source.sightings(case_id).values() if source.has_text(s.passage)]
     sightings.sort(key=lambda s: s.passage.passage_id)
     rng.shuffle(sightings)
     tagged = [(s, _strata(s, [o for o in sightings if o is not s])) for s in sightings]
@@ -212,6 +212,8 @@ def _set_refs(case: Case, sources: Sequence[Source]) -> list[SetRef]:
     for src in sources:
         for a in src.case_attempts(case.case_id):
             shown = src.displayed(a.attempt_id)
+            if not all(src.has_text(p) for p in shown):
+                continue  # a set the judge cannot be shown whole
             h = set_hash(case.case_id, displayed_subjects(shown))
             if a.displayed_set_hash is not None and a.displayed_set_hash != h:
                 continue  # stale capture: the recorded hash does not match what it shows
@@ -251,6 +253,9 @@ def build_manifest(
             shortfalls.append(f"{case.case_id}: no source run holds it")
             continue
         got = choose_pairs(case.case_id, holders[0], n=counts.pairs_per_question, rng=rng)
+        textless = sum(not holders[0].has_text(s.passage) for s in holders[0].sightings(case.case_id).values())
+        if textless:
+            shortfalls.append(f"{case.case_id}: {textless} passages have no stored text and were not considered")
         if len(got) < counts.pairs_per_question:
             shortfalls.append(f"{case.case_id}: {len(got)} of {counts.pairs_per_question} pairs")
         pairs += got
@@ -268,6 +273,8 @@ def build_manifest(
         for k in range(counts.comparisons_per_question):
             if len(refs) >= 2 + k:
                 comps.append(CalComparison(case_id=case.case_id, first=refs[0], second=refs[1 + k]))
+                if refs[0].arm_id == refs[1 + k].arm_id:
+                    shortfalls.append(f"{case.case_id}: comparison {k + 1} is between two sets of one arm")
             else:
                 shortfalls.append(f"{case.case_id}: no second distinct set for comparison {k + 1}")
     return CalibrationManifest(

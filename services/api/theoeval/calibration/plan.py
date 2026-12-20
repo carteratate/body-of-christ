@@ -133,6 +133,9 @@ def plan_calibration(
 
     def add(js: Sequence[JudgeJob], cond: str, origin: str | None = None) -> None:
         for j in js:
+            if j.job_id in conditions and conditions[j.job_id] != cond:
+                raise ValueError(f"one job would serve both {conditions[j.job_id]} and {cond}: the manifest holds a "
+                                 "set and its own reverse; choose another set")
             if j.job_id not in conditions:
                 jobs.append(j)
                 conditions[j.job_id] = cond
@@ -236,8 +239,8 @@ class PilotUsage:
     def tries_per_job(self) -> float:
         return self.tries / self.jobs if self.jobs else 1.0
 
-    def model(self, task: str) -> tuple[float, float, float, float, str] | None:
-        """(a, b, low factor, high factor, basis) for a task, or None with no data at all."""
+    def model(self, task: str) -> UsageModel | None:
+        """The task's usage model, or None with no data at all."""
         pts = self.points.get(task)
         basis = "measured"
         if not pts:
@@ -262,7 +265,32 @@ class PilotUsage:
         lo, hi = min(factors), max(factors)
         if basis.startswith("no pilot"):
             lo = hi
-        return a, b, lo, hi, basis
+        return UsageModel(a, b, lo, hi, basis, min(xs), max(xs), max(y / x for x, y in zip(xs, ys)))
+
+
+@dataclass(frozen=True)
+class UsageModel:
+    a: float
+    b: float
+    low: float  # factors on the fit's prediction
+    high: float
+    basis: str
+    x_min: float  # the reservations the pilot measured
+    x_max: float
+    worst_ratio: float  # the highest used/reserved the pilot saw
+
+    def predict(self, reserved: int) -> tuple[float, float, float, bool]:
+        """(low, median, high, extrapolated) tokens for one job. Outside the measured range a
+        line fitted on a narrow span can bend the wrong way, so the high end is the larger of
+        the fit and the worst measured ratio applied to this job."""
+        pred = max(self.a + self.b * reserved, 1.0)
+        unmeasured = self.basis.startswith("no pilot")
+        out = not (self.x_min <= reserved <= self.x_max)
+        high = pred * max(self.high, 1.0)
+        if out or unmeasured:
+            high = max(high, reserved * self.worst_ratio)
+        mid = high if unmeasured else pred
+        return pred * self.low, mid, high, out
 
 
 # Only tries that reached an outcome measure usage: a limit or a refused try barely ran.
@@ -329,7 +357,8 @@ def forecast(plan_jobs: Sequence[JudgeJob], conditions: dict[str, str], *, pilot
     reserved: Counter[str] = Counter()
     low = mid = high = 0.0
     bases: dict[str, str] = {}
-    models = {}
+    models: dict[str, UsageModel | None] = {}
+    extrapolated: Counter[str] = Counter()
     unjudgeable = 0
     for j in plan_jobs:
         if not j.jobable:
@@ -341,18 +370,22 @@ def forecast(plan_jobs: Sequence[JudgeJob], conditions: dict[str, str], *, pilot
         reserved[cond] += j.est_tokens
         if pilot is not None:
             if j.task not in models:
-                models[j.task] = pilot.model(j.task)
-                if models[j.task] is not None:
-                    bases[j.task] = models[j.task][4]
+                fitted = pilot.model(j.task)
+                models[j.task] = fitted
+                if fitted is not None:
+                    bases[j.task] = fitted.basis
             m = models[j.task]
             if m is not None:
-                a, b, lo_f, hi_f, basis = m
-                pred = max(a + b * j.est_tokens, 1.0)
-                low += pred * lo_f
-                mid += pred * (hi_f if basis.startswith("no pilot") else 1.0)
-                high += pred * max(hi_f, 1.0)
+                lo_j, mid_j, hi_j, out = m.predict(j.est_tokens)
+                low += lo_j
+                mid += mid_j
+                high += hi_j
+                extrapolated[j.task] += out
     tpj = pilot.tries_per_job if pilot is not None else 1.0
-    measured = pilot is not None and all(models.get(t) is not None for t in {j.task for j in plan_jobs})
+    measured = pilot is not None and all(models.get(t) is not None for t in {j.task for j in plan_jobs if j.jobable})
+    for task, n in extrapolated.items():
+        if n:
+            bases[task] = f"{bases.get(task, '')}; {n} jobs are outside the sizes the pilot measured (high end widened)"
     expected = (int(low * tpj), int(mid * tpj), int(high * tpj)) if measured and models else None
     basis = expected[1:] if expected else (sum(reserved.values()), sum(reserved.values()) * max_tries)
     windows = (basis[0] / tokens_per_window, basis[1] / tokens_per_window) if tokens_per_window else None

@@ -89,10 +89,8 @@ def main(argv: list[str] | None = None) -> int:
         q.add_argument("--pilot", default=None)
         q.add_argument("--tokens-per-window", type=int, default=None)
     f.add_argument("--run", required=True)
-    j = sub.add_parser("judge")
+    j = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
     j.add_argument("--run", required=True)
-    j.add_argument("--model", default=DEFAULT_MODEL)
-    j.add_argument("--effort", default=DEFAULT_EFFORT)
     j.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
     j.add_argument("--max-jobs", type=int, default=None)
     j.add_argument("--max-tokens", type=int, default=None)
@@ -146,9 +144,16 @@ def main(argv: list[str] | None = None) -> int:
     from theoeval.judge.queue import JudgeQueue, Limits
     from theoeval.records import Passage
 
+    from theoeval.judge.queue import JobBook
+
     run = RunDir.open(a.run)
     load_plan(run)
-    inv = Invocation(model=a.model, effort=a.effort or None)
+    planned = {(job.model, job.effort) for job in JobBook.load(run).jobs.values()}
+    if len(planned) != 1:
+        print(f"refused: the run's jobs name {len(planned)} model and effort pairs; judge one at a time", file=sys.stderr)
+        return 3
+    model, effort = planned.pop()
+    inv = Invocation(model=model, effort=effort)
     workdir = Path(tempfile.mkdtemp(prefix="theoeval-judge-", dir="/tmp"))
     port = SubprocessPort()
     report = preflight(port, workdir, invocation=inv, parent_env=dict(os.environ),

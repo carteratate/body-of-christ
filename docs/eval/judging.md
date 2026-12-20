@@ -207,7 +207,7 @@ Pairs cover the strata the plan names:
 Nothing is chosen by grade. The manifest page (`calibration.md`) lists every choice and its
 reason, and any shortfall.
 
-A source run is a captured run directory with `texts.jsonl` beside its records: one
+A source run is a captured run directory, and it is refused without `texts.jsonl` beside its records: one
 `{"content_sha256", "content"}` per line, checked against its hash. A live capture must
 write it; the fixtures already do.
 
@@ -231,7 +231,8 @@ budgeted.
 With `--pilot RUN`, expected tokens come from a per-task fit of the pilot's usage: a fixed
 cost per call plus a part that grows with the job, times the pilot's tries per job. The page
 says when a task was measured at one job size only, or not at all. In that case it uses
-the high end. A pilot that judges single passages and batches, and a set, gives the best
+the high end. It also says how many jobs fall outside the sizes the pilot measured. Their
+high end is the larger of the fit and the worst measured ratio. A pilot that judges single passages and batches, and a set, gives the best
 forecast. The plan gives the subscription no token allowance. Usage windows appear only when
 you pass `--tokens-per-window` from experience. The forecast also suggests a `--max-tokens`
 ceiling.
@@ -239,10 +240,11 @@ ceiling.
 ### Runbook
 
 1. Capture the source runs (step 3), with `texts.jsonl`. Pilot one representative question
-   with the judge pilot (above) or a one-question calibration:
+   with a one-question calibration. Batch sizes 1 and 25 give the forecast both ends of
+   the job sizes it will predict, and the model and effort come from `prepare`:
    ```
    .venv/bin/python -m theoeval.calibration select --name pilot-1 --sources SRC --questions 1 --require CASE
-   .venv/bin/python -m theoeval.calibration prepare --name pilot-1 --run pilot-1-run --batch-sizes 1 --repeats 1
+   .venv/bin/python -m theoeval.calibration prepare --name pilot-1 --run pilot-1-run --batch-sizes 1 25 --repeats 1
    .venv/bin/python -m theoeval.calibration judge --run pilot-1-run --extra-usage-off-confirmed YYYY-MM-DD
    ```
 2. Choose the calibration and read `$THEOEVAL_HOME/calibration/cal-1/calibration.md`:

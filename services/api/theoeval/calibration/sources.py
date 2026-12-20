@@ -86,6 +86,8 @@ class Source:
         for evs in events.values():
             evs.sort(key=lambda e: e.stage_seq)
         passages = {p.passage_id: p for p in run.iter(Passage)}
+        if not (run.path / TEXTS).exists():
+            raise ArtifactError(f"run {run_id} has no {TEXTS}: calibration cannot show the judge its passages")
         return cls(run_id=run_id, manifest=run.manifest(), attempts=latest_attempts(run.iter(Attempt)),
                    events=dict(events), passages=passages, texts=JsonlTextStore(run.path / TEXTS))
 
@@ -96,6 +98,10 @@ class Source:
         """Completed attempts of one case that displayed something, in run order."""
         return [a for a in self.attempts if a.case_id == case_id and a.completion in ("completed", "degraded")
                 and self.displayed(a.attempt_id)]
+
+    def has_text(self, p: Passage) -> bool:
+        return self.texts.get(p.content_sha256) is not None and (
+            p.context_sha256 is None or self.texts.get(p.context_sha256) is not None)
 
     def displayed(self, attempt_id: str) -> list[Passage]:
         shown = [e for e in self.events.get(attempt_id, ()) if e.stage == "display" and e.decision == "kept"]

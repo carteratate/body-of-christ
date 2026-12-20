@@ -450,3 +450,57 @@ def test_the_page_lists_the_fillers(manifest, source, cases):
     run, plan = _prepare(manifest, source, cases)
     md = (run.path / "calibration.md").read_text()
     assert "Batch-25 fillers" in md and all(f"`{c}`: 15 fillers" in md for c in plan.fillers)
+
+
+# --- Fresh review (loop 2) regressions ---------------------------------------------------------
+
+
+def test_cli_select_prepare_forecast_report(source, capsys):
+    from theoeval.calibration.__main__ import main
+
+    assert main(["select", "--name", "cli", "--sources", "src-1", "--seed", "1"]) == 0
+    assert "10 questions, 100 pairs, 20 sets, 10 comparisons" in capsys.readouterr().out
+    assert main(["select", "--name", "cli", "--sources", "src-1"]) == 3  # chosen once
+    assert main(["prepare", "--name", "cli", "--run", "cli-run", "--model", "claude-sonnet-5-5"]) == 0
+    out = capsys.readouterr().out
+    assert "Calibration forecast" in out and "nothing sent" in out
+    run = RunDir.open("cli-run")
+    assert {j.model for j in JobBook.load(run).jobs.values()} == {"claude-sonnet-5-5"}
+    assert main(["forecast", "--run", "cli-run", "--tokens-per-window", "1000000"]) == 0
+    assert main(["report", "--run", "cli-run"]) == 0
+    assert (run.path / "derived" / "calibration_agreement.md").exists()
+
+
+def test_a_source_without_texts_is_refused(chosen):
+    make_source("src-notext", [chosen[0][0].case_id])
+    (Path(os.environ["THEOEVAL_HOME"]) / "runs" / "src-notext" / TEXTS).unlink()
+    with pytest.raises(Exception, match="texts.jsonl"):
+        Source.load("src-notext")
+
+
+def test_passages_without_text_are_not_chosen(chosen):
+    src = make_source("src-gaps", [c.case_id for c, _ in chosen])
+    for p in list(src.passages.values())[::3]:
+        src.texts.texts.pop(p.content_sha256, None)
+    m = build_manifest("gaps", chosen, [src], created_at=AT)
+    assert all(src.has_text(src.passages[p.passage_id]) for p in m.pairs)
+    assert any("no stored text" in s for s in m.shortfalls)
+
+
+def test_extrapolated_jobs_widen_the_high_end(manifest, source, cases):
+    from theoeval.calibration.plan import PilotUsage
+
+    run, plan = _prepare(manifest, source, cases)
+    # A pilot of single passages only: a narrow range of sizes.
+    narrow = PilotUsage(run_id="p", points={"passage": [(5_500, 4_000.0), (6_000, 4_100.0), (7_000, 4_200.0)],
+                                            "set": [(9_000, 5_000.0), (10_000, 5_500.0)],
+                                            "preference": [(14_000, 6_000.0), (15_000, 6_500.0)]},
+                        tries=7, jobs=7, unknown=0)
+    f = forecast(plan.jobs, plan.conditions, pilot=narrow)
+    assert "outside the sizes the pilot measured" in f.bases["passage"]
+    b25 = [j for j in plan.jobs if plan.conditions[j.job_id] == "passage:b25"]
+    m = narrow.model("passage")
+    assert m is not None
+    for j in b25:
+        _, _, hi, out = m.predict(j.est_tokens)
+        assert out and hi >= j.est_tokens * m.worst_ratio
