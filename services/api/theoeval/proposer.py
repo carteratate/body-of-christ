@@ -23,11 +23,14 @@ from app.citations import Citation, CitationIndex
 from app.citations.catalogue import Catalogue, Level, build, estimate_tokens
 
 PROMPT_VERSION = "proposer-v1"
-PROPOSER_MAX_TOKENS = 800       # output cap: MAX_CITATIONS short JSON objects fit well inside it
+# Output cap: MAX_CITATIONS short JSON objects fit well inside it. A reasoning model (Luna)
+# spends reasoning tokens from the same cap: settle the cap and effort with its live port.
+PROPOSER_MAX_TOKENS = 800
 MAX_CITATIONS = 8
 QUESTION_MAX_TOKENS = 300       # the longest question budgeted for in worst_case_tokens
 # Model aliases. A frontier model is named by its id; there is no default to spend on.
-PROPOSER_MODELS: dict[str, str] = {"luna": "gpt-5.6-luna", "haiku": "claude-haiku-5-5"}
+# Production's: Luna for HyDE, Haiku as config.py's hyde/rerank default (priced in cost_tracker).
+PROPOSER_MODELS: dict[str, str] = {"luna": "gpt-5.6-luna", "haiku": "claude-haiku-4-5"}
 
 INSTRUCTIONS = f"""You help a search engine over a Catholic theology library. Given a question, name the \
 passages of this library most worth reading to answer it: places a theologian would cite.
@@ -35,9 +38,10 @@ passages of this library most worth reading to answer it: places a theologian wo
 Answer with JSON only, in this form:
 {{"citations": [{{"work": "...", "locator": "...", "author": "..."}}]}}
 
-- "work": a key or title from the catalogue below when it lists works, otherwise the work's usual title.
-- "locator": the place in the work, as the conventions below describe; "" for a short work.
-- "author": the author when the title alone is ambiguous, else "".
+- "work": when the catalogue below lists works, the title as listed, or the key in work="..." where the \
+line starts with one; otherwise the work's usual title.
+- "locator": the place in the work, as the catalogue or the conventions show it; "" for a short work.
+- "author": the author as listed, else "".
 - Order the citations from most to least useful. At most {MAX_CITATIONS}.
 - Cite only what you expect this library to hold. If nothing fits, answer {{"citations": []}}: \
 an empty list is better than a guess.
@@ -55,7 +59,11 @@ class ProposerPort(Protocol):
     def complete(self, *, model: str, system: str, user: str, max_tokens: int) -> Completion: ...
 
 
-class NotScripted(KeyError):
+class PortError(RuntimeError):
+    """A port's call failed (network, refusal, limit). ``propose`` records it as the error."""
+
+
+class NotScripted(PortError):
     """The fake holds no answer for this question."""
 
 
@@ -72,7 +80,7 @@ class FakeProposer:
     def complete(self, *, model: str, system: str, user: str, max_tokens: int) -> Completion:
         self.calls.append({"model": model, "system": system, "user": user, "max_tokens": max_tokens})
         if user not in self.script:
-            raise NotScripted(user)
+            raise NotScripted(f"no scripted answer for {user!r}")
         answer = self.script[user]
         text = answer if isinstance(answer, str) else json.dumps({"citations": answer})
         sys_tokens = estimate_tokens(system)
@@ -92,8 +100,10 @@ class Proposal:
     prompt_hash: str            # hash of the system prompt and the question
     catalogue_version: str
     level: Level
-    error: str | None = None    # why the answer could not be read; citations are then empty
+    error: str | None = None    # why there are no citations: the call failed or the answer was unreadable
     dropped: int = 0            # citations past MAX_CITATIONS or without a work
+    text: str = ""              # the model's answer as given, to diagnose a parse error
+    system_hash: str = ""       # hash of the system prompt alone: calls sharing a prompt cache entry
 
 
 def model_id(model: str) -> str:
@@ -127,6 +137,8 @@ def parse(text: str) -> tuple[list[Citation], str | None, int]:
             continue
         def text_of(key: str) -> str | None:
             v = item.get(key)
+            if isinstance(v, (int, float)) and not isinstance(v, bool):  # a bare 2559 is "2559"
+                v = str(v)
             return v.strip() or None if isinstance(v, str) else None
         out.append(Citation(rank=len(out) + 1, work=work.strip(), locator=text_of("locator"),
                             author=text_of("author"), raw=json.dumps(item, ensure_ascii=False, sort_keys=True)))
@@ -152,18 +164,30 @@ class Proposer:
 
     def worst_case_tokens(self, level: Level, collections) -> tuple[int, int]:
         """(input, output) tokens a call can use at most, for spending caps: the whole system
-        prompt uncached plus the longest budgeted question, and the output cap."""
+        prompt uncached plus the longest budgeted question, and the output cap. A question
+        longer than the budget adds its own estimate (``question_tokens``)."""
         return estimate_tokens(system_prompt(self.catalogue(level, collections))) + QUESTION_MAX_TOKENS, \
             PROPOSER_MAX_TOKENS
+
+    @staticmethod
+    def question_tokens(question: str) -> int:
+        """The input a question adds to ``worst_case_tokens``: the budget, or more for a longer one."""
+        return max(QUESTION_MAX_TOKENS, estimate_tokens(question))
 
     def propose(self, question: str, *, collections, level: Level, model: str) -> Proposal:
         cat = self.catalogue(level, collections)
         system = system_prompt(cat)
         mid = model_id(model)
+        digest = hashlib.sha256(f"{PROMPT_VERSION}\n{system}\n{question}".encode()).hexdigest()[:16]
+        sys_digest = hashlib.sha256(f"{PROMPT_VERSION}\n{system}".encode()).hexdigest()[:16]
+        hashes = {"prompt_hash": f"{PROMPT_VERSION}:{digest}", "system_hash": f"{PROMPT_VERSION}:{sys_digest}"}
         started = time.perf_counter()
-        done = self.port.complete(model=mid, system=system, user=question, max_tokens=PROPOSER_MAX_TOKENS)
+        try:
+            done = self.port.complete(model=mid, system=system, user=question, max_tokens=PROPOSER_MAX_TOKENS)
+        except PortError as e:
+            return Proposal((), {}, mid, (time.perf_counter() - started) * 1000, catalogue_version=cat.version,
+                            level=level, error=f"the call failed: {e}", **hashes)
         latency = done.latency_ms or (time.perf_counter() - started) * 1000
         citations, error, dropped = parse(done.text)
-        digest = hashlib.sha256(f"{PROMPT_VERSION}\n{system}\n{question}".encode()).hexdigest()[:16]
-        return Proposal(tuple(citations), dict(done.usage), mid, latency, f"{PROMPT_VERSION}:{digest}",
-                        cat.version, level, error, dropped)
+        return Proposal(tuple(citations), dict(done.usage), mid, latency, catalogue_version=cat.version,
+                        level=level, error=error, dropped=dropped, text=done.text, **hashes)
