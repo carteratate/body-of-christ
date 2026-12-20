@@ -346,10 +346,10 @@ def forecast(plan_jobs: Sequence[JudgeJob], conditions: dict[str, str], *, pilot
                     bases[j.task] = models[j.task][4]
             m = models[j.task]
             if m is not None:
-                a, b, lo_f, hi_f, _ = m
+                a, b, lo_f, hi_f, basis = m
                 pred = max(a + b * j.est_tokens, 1.0)
                 low += pred * lo_f
-                mid += pred
+                mid += pred * (hi_f if basis.startswith("no pilot") else 1.0)
                 high += pred * max(hi_f, 1.0)
     tpj = pilot.tries_per_job if pilot is not None else 1.0
     measured = pilot is not None and all(models.get(t) is not None for t in {j.task for j in plan_jobs})
