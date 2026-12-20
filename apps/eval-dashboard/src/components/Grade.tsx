@@ -32,9 +32,9 @@ export function Hist({ h }: { h: Record<string, number> }) {
       <span className="small muted">
         {text
           ? text.split(", ").map((t, i) => (
-              <span key={t} style={{ whiteSpace: "nowrap" }}>
-                {i ? ", " : ""}
+              <span key={t} style={{ display: "block", whiteSpace: "nowrap" }}>
                 {t}
+                {i < text.split(", ").length - 1 ? "," : ""}
               </span>
             ))
           : "—"}

@@ -76,8 +76,10 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
             >
               <Grade g={l.grade} />
               <span>
-                <span className="ref">{l.reference ?? l.document_title}</span>
-                <span className="meta"> {[l.author, l.collection].filter(Boolean).map((t) => ` · ${t}`)}</span>
+                {(l.reference ?? l.document_title) ? (
+                  <span className="ref">{l.reference ?? l.document_title}</span>
+                ) : null}
+                <span className="meta"> {[l.author, l.collection].filter(Boolean).join(" · ")}</span>
                 <div className="cutby">
                   dropped at <b>{stageName(l.cut.stage)}</b>
                   {l.cut.decision === "not_selected" ? " (the AI did not choose it; it gives no reason)" : ""}

@@ -146,4 +146,4 @@ details.explain ul { padding-left: 1.1rem; margin: 0.3rem 0; }
 p.empty { border-left: 4px solid var(--warn-line); background: var(--card); padding: 0.5rem 0.75rem; margin: 0.75rem 0; }
 .arm-meaning { min-width: 13rem; white-space: normal; }
 .drawer { text-align: left; white-space: normal; overflow-wrap: anywhere; font-weight: 400; }
-.wrap-head th { white-space: normal; min-width: 6rem; vertical-align: bottom; }
+.wrap-head th { white-space: normal; min-width: 4.5rem; vertical-align: bottom; }
