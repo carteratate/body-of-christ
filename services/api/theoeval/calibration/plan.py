@@ -108,7 +108,8 @@ def plan_calibration(
         if pairs:
             src = _source(sources, pairs[0].source_run)
             others = sorted((s for pid, s in src.sightings(q.case_id).items()
-                             if pid not in {p.passage_id for p in pairs}), key=lambda s: s.passage.passage_id)
+                             if pid not in {p.passage_id for p in pairs} and src.has_text(s.passage)),
+                            key=lambda s: s.passage.passage_id)
             rng.shuffle(others)
             for s in others[: max(0, want - len(pairs))]:
                 subjects.add(take(src, q.case_id, s.passage, "fuse"))
