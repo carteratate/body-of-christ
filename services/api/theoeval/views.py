@@ -24,7 +24,7 @@ from functools import cached_property
 from statistics import mean, median, median_low
 from typing import TYPE_CHECKING, Any
 
-from theoeval.bootstrap import BOOTSTRAP_VERSION, paired_bootstrap
+from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, BOOTSTRAP_VERSION, paired_bootstrap
 from theoeval.judgeview import judging as judge_state
 from theoeval.metrics import (
     METRICS_VERSION,
@@ -40,9 +40,6 @@ from theoeval.records import Attempt, ProviderSpan
 from theoeval.scoring import PROFILES, Profile
 from theoeval.scoring_run import POOL_JUDGED, displayed, score_attempts, score_run, scorable, set_grades
 from theoeval.transitions import COUNTS, TRANSITIONS_VERSION, contributions_for, macro_average, path_discovery, transitions
-
-# Resamples for the paired intervals the views and `theoeval compare` print, so both agree.
-BOOTSTRAP_ITERATIONS = 5000
 
 if TYPE_CHECKING:
     from theoeval.readapi import RunReader

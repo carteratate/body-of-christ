@@ -536,6 +536,9 @@ def _pipeline(arm):
         config = PIPELINES.get(arm.pipeline)
     if config is None:
         raise PolicyRefused(f"arm {arm.arm_id}: no pipeline {arm.pipeline!r}")
+    if getattr(config, "citation", None) is not None:
+        # #728: offline on fixtures until its proposer is priced and Carter approves.
+        raise PolicyRefused(f"arm {arm.arm_id}: citation arms do not run paid yet")
     return config
 
 
