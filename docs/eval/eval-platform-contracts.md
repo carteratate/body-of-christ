@@ -253,6 +253,16 @@ arm uses `FastlaneRerankConfig`: `x00` returns the fused candidates in RRF order
 `TerminalSeats(10, 80, 25)` in RRF order, with no score floor, for the listwise call.
 `111` equals the control apart from its name, and runs identically on the fakes.
 
+**The offline acceptance run** (`theoeval/fastlane.py`, `run_fastlane`; on the command line
+`python -m theoeval run --fixture prayer --fastlane`) runs all eight arms and the control
+through the real runner on the prayer fixture's ports, checks that every arm completes,
+that a disabled stage made no call and that `f111` decided what the control decided, and
+only then writes a normal run (attempts, passages, traced stage events, fake spans, the
+fixture's synthetic passage grades, scores, Parquet tables) for the read API and the
+dashboard. What the fixture does not record (per-collection lists, unscored Cohere
+passages, listwise scores) is derived as its docstring says; no set judgments exist for
+these arms, so set components stay undefined.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored
