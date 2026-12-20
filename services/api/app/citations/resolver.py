@@ -107,7 +107,7 @@ def _label(text: str) -> str:
 
 # A label segment that is the scripture a homily treats ("Homily XLIX · Matt. XIV. 13",
 # "Homily I · Rom. I. 1, 2"): the text's place, not a division of the work.
-_SCRIPTURE_SEGMENT = re.compile(r"^((?:[1-3] )?[A-Z][a-z]+)\.?\s+[IVXLC\d]+\b")
+_SCRIPTURE_SEGMENT = re.compile(r"^((?:[1-3] )?[A-Z][a-z]+)\.?\s+[IVXLCivxlc\d]+\b")
 
 
 def _without_scripture(text: str) -> str:
@@ -759,6 +759,13 @@ def resolve(citation: Citation, index: CitationIndex, *, scope: frozenset[str] |
             " ".join(x for x in (citation.locator, citation.raw, citation.work) if x)):
         return Resolution("ambiguous", risk[0], work_key=work.key, locator_norm=f.locator_norm, version=index.version)
     collections = {r.passage_id: r.collection for r in f.rows}
+    if not f.rows and not citation.author and (other := _alias_holding(index, citation, work)) is not None:
+        # "De Trinitate XV.2": the work titled exactly so (Hilary's) has no book XV; the work the
+        # Latin title also names (Augustine's On the Holy Trinity) does. Either may be meant.
+        return Resolution("ambiguous", f"'{citation.work}' is the title of {work.title} ({work.author or 'no author'}), "
+                                       f"which has no {f.locator_norm or citation.locator}, and also names "
+                                       f"{other.title} ({other.author or 'no author'}), which does: name the author",
+                          candidates=(work.key, other.key), version=index.version)
     if not f.rows:
         return Resolution(f.outcome, f.reason, work_key=work.key, candidates=f.candidates,  # type: ignore[arg-type]
                           locator_norm=f.locator_norm, version=index.version)
@@ -770,6 +777,17 @@ def resolve(citation: Citation, index: CitationIndex, *, scope: frozenset[str] |
     return Resolution(f.outcome, f.reason, passage_ids=tuple(ok), ineligible=bad,  # type: ignore[arg-type]
                       collections=collections, work_key=work.key, locator_norm=f.locator_norm,
                       version=index.version)
+
+
+def _alias_holding(index: CitationIndex, citation: Citation, work: Work) -> Work | None:
+    """Another held work an alias of the cited title names, when it holds the cited place."""
+    k = title_key(citation.work)
+    for alt in OTHER_NAMES.get(k, ()):
+        for key in index._by_name.get(alt, []):
+            other = index.works[key]
+            if other.key != work.key and _in_work(other, citation).rows:
+                return other
+    return None
 
 
 # --- exact-reference questions ------------------------------------------------------------
