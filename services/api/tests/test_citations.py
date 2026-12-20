@@ -137,6 +137,11 @@ ROWS = [
     row("church-law", "Code of Canon Law (1983)", "Code of Canon Law, Can. 1055", passage_id="can-1055"),
     row("councils", "Council of Trent", "Council of Trent, Session 6, Decree on Reformation, Chapter IV", passage_id="trent-6-4"),
     row("councils", "Lumen Gentium", "Lumen Gentium, §8", passage_id="lg-8"),
+    row("councils", "Lumen Gentium", "Lumen Gentium, §9", passage_id="lg-9"),
+    row("councils", "Lumen Gentium", "Lumen Gentium, §10", passage_id="lg-10"),
+    row("councils", "Lumen Gentium", "Lumen Gentium, §52", passage_id="lg-52"),
+    row("councils", "Lumen Gentium", "Lumen Gentium, §53", passage_id="lg-53"),
+    row("councils", "Lumen Gentium", "Lumen Gentium, Preliminary Note of Explanation, 1", passage_id="lg-note-1"),
     row("papal", "Rerum Novarum", "Rerum Novarum, §15", "Pope Leo XIII", passage_id="rn-15"),
     # Rows that may not be shown.
     row("papal", "Rerum Novarum", "Rerum Novarum, §16", "Pope Leo XIII", passage_id="rn-16-retired", retired=True),
@@ -581,3 +586,10 @@ def test_a_lone_roman_numeral_is_not_a_paragraph_of_a_paragraph_numbered_work(in
     assert res.outcome == "ambiguous" and not res.passage_ids
     assert r(index, "Rerum Novarum", "15").passage_ids == ("rn-15",)
     assert r(index, "Rerum Novarum", "§15").passage_ids == ("rn-15",)
+
+
+def test_a_lone_roman_numeral_in_a_mostly_paragraph_work_is_not_a_paragraph(index):
+    # Fresh review r4: Lumen Gentium's few bare-numbered notes must not let "VIII" (the chapter
+    # on Mary) read as §8.
+    assert r(index, "Lumen Gentium", "VIII").outcome == "ambiguous"
+    assert r(index, "Lumen Gentium", "8").passage_ids == ("lg-8",)

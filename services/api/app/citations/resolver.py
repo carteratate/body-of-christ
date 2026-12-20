@@ -511,6 +511,14 @@ def _residual_words(locator: str) -> set[str]:
     return out
 
 
+def _mostly_paragraphs(work: Work) -> bool:
+    """Whether the work's main numbering is paragraphs or canons: at least four in five of its
+    numbered places open with one (Lumen Gentium's §§, beside its bare-numbered notes)."""
+    opens = [steps[0][0] for steps in work.places if isinstance(steps, tuple) and steps]
+    para = sum(1 for k in opens if k is not None and loc.canon(k) in loc.PARAGRAPH_KINDS | {"can"})
+    return bool(opens) and para * 5 >= len(opens) * 4
+
+
 def _kinds(work: Work) -> tuple[set[str], str | None]:
     """The kinds of division the work numbers, and the one most passages start with."""
     seen: set[str] = set()
@@ -619,11 +627,10 @@ def _outline(work: Work, locator: str) -> _Found:
     norm = loc.steps_text(cited)
     # A lone Roman numeral ("Centesimus Annus IV") names a chapter or part. A work numbered
     # only by paragraphs (§4) has no such division here: reading it as §4 would be wrong.
-    if (re.fullmatch(r"\s*[IVXLC]+\.?\s*", locator) and kinds and kinds <= loc.PARAGRAPH_KINDS
-            and all(steps[0][0] is not None for steps in work.places if isinstance(steps, tuple) and steps)):
+    if re.fullmatch(r"\s*[IVXLC]+\.?\s*", locator) and _mostly_paragraphs(work):
         return _by_label(work, locator) or _Found(
             (), "ambiguous", f"'{locator.strip()}' reads as a chapter or part, but {work.title} in this corpus "
-                             "numbers only its paragraphs: cite the paragraph (§)", locator_norm=norm)
+                             "numbers its paragraphs or canons, not its chapters: cite that number", locator_norm=norm)
     if "ben" in kinds and len(cited) == 1 and cited[0][0] in (None, "sermon"):
         return _two_numberings(work, cited[0], locator)
     found, _ = _match(work, cited, locator)
