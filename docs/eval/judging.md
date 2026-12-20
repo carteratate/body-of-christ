@@ -218,7 +218,9 @@ alone and in batches of 5, 10 and 25, with three fresh repeats each. Batches nev
 questions, so the b25 batches are filled with other passages from the same question's runs.
 Those fillers are judged too, but agreement uses the pairs only. Sets are judged in display
 order, and the probes reversed. Comparisons are judged with both sides, so side reversals
-are measured. About 570 requests in all.
+are measured. Passages are judged raw, without attached context. That is about 570
+requests, each of which can be retried up to three times. `calibration.md` in the run lists
+the fillers.
 
 ### Forecast first
 
@@ -226,8 +228,11 @@ are measured. About 570 requests in all.
 The reservation is the queue's per-job estimate, not a hard bound, because thinking is not
 budgeted.
 
-With `--pilot RUN`, expected tokens scale each job by the pilot's measured actual-to-reserved
-ratio. The plan gives the subscription no token allowance. Usage windows appear only when
+With `--pilot RUN`, expected tokens come from a per-task fit of the pilot's usage: a fixed
+cost per call plus a part that grows with the job, times the pilot's tries per job. The page
+says when a task was measured at one job size only, or not at all. In that case it uses
+the high end. A pilot that judges single passages and batches, and a set, gives the best
+forecast. The plan gives the subscription no token allowance. Usage windows appear only when
 you pass `--tokens-per-window` from experience. The forecast also suggests a `--max-tokens`
 ceiling.
 

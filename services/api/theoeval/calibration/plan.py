@@ -37,6 +37,7 @@ from theoeval.calibration.sources import TEXTS, Source, write_texts
 from theoeval.hashing import passage_subject_hash
 from theoeval.judge.jobs import JudgeJob, plan_passage_jobs, plan_preference_job, plan_set_job
 from theoeval.judge.pools import Candidate, Pool, PoolStore, Provenance, build_pool
+from theoeval.judge.jobs import COUNTS_AS_TRY, TERMINAL
 from theoeval.judge.queue import JobBook, add_jobs
 from theoeval.judge.rubrics import RUBRICS
 from theoeval.judge.splitting import Budget
@@ -55,6 +56,7 @@ class CalibrationPlan:
     set_origin: dict[str, str]  # set job_id -> the displayed set it judges (reversed probes too)
     pool: Pool
     pair_subjects: set[str]  # raw subject hashes of the manifest's pairs (not fillers)
+    fillers: dict[str, int] = field(default_factory=dict)  # case -> b25 fillers judged
     passages: dict[str, Passage] = field(default_factory=dict)
     texts: dict[str, str] = field(default_factory=dict)
 
@@ -81,6 +83,7 @@ def plan_calibration(
     cands: list[Candidate] = []
     pair_subjects = {p.subject_hash for p in manifest.pairs}
     per_case: dict[str, set[str]] = {}  # case -> raw subjects to plan (pairs + fillers)
+    fillers: dict[str, int] = {}
 
     def take(src: Source, case_id: str, p: Passage, stage: str) -> str:
         text = src.texts.get(p.content_sha256)
@@ -91,7 +94,7 @@ def plan_calibration(
             if ctx is not None:
                 texts[p.context_sha256] = ctx
         passages[p.passage_id] = p
-        cands.append(Candidate(case_id, p, Provenance(run_id=src.run_id, attempt_id="calibration", stage=stage,
+        cands.append(Candidate(case_id, p, Provenance(run_id=src.run_id, attempt_id="calibration", stage="calibration",
                                                       passage_id=p.passage_id)))
         return passage_subject_hash(p.model_copy(update={"context_sha256": None}))
 
@@ -109,6 +112,7 @@ def plan_calibration(
             rng.shuffle(others)
             for s in others[: max(0, want - len(pairs))]:
                 subjects.add(take(src, q.case_id, s.passage, "fuse"))
+            fillers[q.case_id] = len(subjects) - len(pairs)
         per_case[q.case_id] = subjects
     for s in manifest.sets:
         for p in _displayed(sources, s.set):
@@ -142,7 +146,8 @@ def plan_calibration(
             only = per_case.get(q.case_id, set()) if b > len(pairs_only) else pairs_only
             sized = dataclasses.replace(budget, max_batch=b)
             add(plan_passage_jobs(run_id=run_id, case=case, pool=pool, texts=store, model=model, effort=effort,
-                                  budget=sized, repetitions=repeats, only=only, plan_tag=f":b{b}"), f"passage:b{b}")
+                                  budget=sized, repetitions=repeats, only=only, plan_tag=f":b{b}",
+                                  variants=("raw",)), f"passage:b{b}")
     for s in manifest.sets:
         shown = _displayed(sources, s.set)
         for rep in range(repeats):
@@ -161,6 +166,7 @@ def plan_calibration(
                                          second=second, second_hash=c.second.set_hash, texts=store, model=model,
                                          effort=effort, budget=budget, repetition=rep, swap=swap)], cond)
     return CalibrationPlan(jobs=jobs, conditions=conditions, set_origin=set_origin, pool=pool, pair_subjects=pair_subjects,
+                           fillers=fillers,
                            passages=passages, texts=texts)
 
 
@@ -185,7 +191,11 @@ def prepare_calibration_run(
         run.append(p)
     write_texts(run.path / TEXTS, plan.texts)
     atomic_write_text(run.path / MANIFEST_FILE, manifest.model_dump_json(indent=1) + "\n")
-    atomic_write_text(run.path / "calibration.md", render_markdown(manifest) + "\n")
+    filler_note = ["", "## Batch-25 fillers", "",
+                   "Batches never mix questions, so each question's 25-passage batches are filled with other "
+                   "passages its runs saw. They are judged too; agreement uses the pairs above only.", ""]
+    filler_note += [f"- `{cid}`: {n} fillers" for cid, n in sorted(plan.fillers.items())]
+    atomic_write_text(run.path / "calibration.md", render_markdown(manifest) + "\n" + "\n".join(filler_note) + "\n")
     atomic_write_text(run.path / PLAN_FILE, json.dumps({
         "conditions": plan.conditions, "set_origin": plan.set_origin, "pair_subjects": sorted(plan.pair_subjects),
         "pool": {"name": plan.pool.name, "version": plan.pool.version},
@@ -207,38 +217,78 @@ def load_plan(run: RunDir) -> dict:
 
 @dataclass
 class PilotUsage:
-    """What a pilot run measured: actual tokens as a share of the queue's reservation."""
+    """What a pilot run measured, per task: actual tokens per try against the reservation.
+
+    A call's usage is mostly a fixed overhead (the CLI's own prompt, cache reads) plus a part
+    that grows with the batch, so it is modelled as ``a + b * reserved`` per task, fitted by
+    least squares when the pilot judged at least two job sizes. With one size only, the fit
+    degenerates to a ratio and the forecast says so: a pilot at one batch size can understate
+    other sizes.
+    """
 
     run_id: str
-    tries: int
-    ratios: dict[str, list[float]]  # task -> actual/reserved per try with known usage
+    points: dict[str, list[tuple[int, float]]]  # task -> (reserved, used) per measured try
+    tries: int  # tries with an outcome (terminal or counted), measured or not
+    jobs: int  # distinct jobs those tries belonged to
     unknown: int
 
-    def ratio(self, task: str) -> tuple[float, float, float] | None:
-        r = self.ratios.get(task) or [x for v in self.ratios.values() for x in v]
-        if not r:
+    @property
+    def tries_per_job(self) -> float:
+        return self.tries / self.jobs if self.jobs else 1.0
+
+    def model(self, task: str) -> tuple[float, float, float, float, str] | None:
+        """(a, b, low factor, high factor, basis) for a task, or None with no data at all."""
+        pts = self.points.get(task)
+        basis = "measured"
+        if not pts:
+            pts = [x for v in self.points.values() for x in v]
+            basis = "no pilot measurement for this task; using every task's, at its high end"
+        if not pts:
             return None
-        return min(r), statistics.median(r), max(r)
+        xs = [float(r) for r, _ in pts]
+        ys = [u for _, u in pts]
+        if len(set(xs)) >= 2:
+            mx, my = statistics.fmean(xs), statistics.fmean(ys)
+            b = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+            a = my - b * mx
+            if b < 0:  # noise; never let a bigger job forecast fewer tokens
+                a, b = 0.0, my / mx
+        else:
+            a, b = 0.0, statistics.fmean(ys) / xs[0]
+            if basis == "measured":
+                basis = "measured at one job size only; other sizes may be understated"
+        preds = [max(a + b * x, 1.0) for x in xs]
+        factors = [y / p for y, p in zip(ys, preds)]
+        lo, hi = min(factors), max(factors)
+        if basis.startswith("no pilot"):
+            lo = hi
+        return a, b, lo, hi, basis
+
+
+# Only tries that reached an outcome measure usage: a limit or a refused try barely ran.
+_MEASURED = TERMINAL | COUNTS_AS_TRY
 
 
 def pilot_usage(run: RunDir) -> PilotUsage:
     """Read a judged run's spans and events: tokens used per try against the reservation."""
     book = JobBook.load(run)
     spans = {s.span_id: s for s in run.iter(ProviderSpan) if s.stage == "judge"}
-    ratios: dict[str, list[float]] = {}
+    points: dict[str, list[tuple[int, float]]] = {}
     unknown = tries = 0
+    jobs: set[str] = set()
     for job_id, evs in book.events.items():
         job = book.jobs.get(job_id)
         for e in evs:
-            if job is None or e.state == "dispatched" or e.try_no < 1 or not e.span_id:
+            if job is None or e.state not in _MEASURED or e.try_no < 1 or not e.span_id:
                 continue
             tries += 1
+            jobs.add(job_id)
             span = spans.get(e.span_id)
             if span is None or not span.usage_known or not e.reserved_tokens:
                 unknown += 1
                 continue
-            ratios.setdefault(job.task, []).append(sum(span.usage.values()) / e.reserved_tokens)
-    return PilotUsage(run_id=run.manifest().run_id, tries=tries, ratios=ratios, unknown=unknown)
+            points.setdefault(job.task, []).append((e.reserved_tokens, sum(span.usage.values())))
+    return PilotUsage(run_id=run.manifest().run_id, points=points, tries=tries, jobs=len(jobs), unknown=unknown)
 
 
 @dataclass
@@ -246,11 +296,14 @@ class Forecast:
     jobs: dict[str, int]
     items: dict[str, int]
     reserved_tokens: dict[str, int]
-    expected_tokens: tuple[int, int, int] | None  # low, median, high
+    expected_tokens: tuple[int, int, int] | None  # low, median, high, retries included
     pilot: str | None
     windows: tuple[float, float] | None  # 5-hour windows (median, high), if a window size is given
     tokens_per_window: int | None
     unjudgeable: int
+    max_tries: int = 3
+    tries_per_job: float = 1.0
+    bases: dict[str, str] = field(default_factory=dict)  # task -> how its expectation was made
 
     @property
     def total_jobs(self) -> int:
@@ -262,21 +315,21 @@ class Forecast:
 
 
 def forecast(plan_jobs: Sequence[JudgeJob], conditions: dict[str, str], *, pilot: PilotUsage | None = None,
-             tokens_per_window: int | None = None) -> Forecast:
+             tokens_per_window: int | None = None, max_tries: int = 3) -> Forecast:
     """Requests and tokens the calibration will use, before anything is sent.
 
-    Without a pilot, only the reservation (the queue's per-job upper estimate) is known.
-    With one, expected tokens scale each job's reservation by the pilot's measured
-    actual-to-reserved ratios for its task (low, median, high). The plan gives no token
-    allowance for the subscription, so windows are shown only when the operator supplies
-    ``tokens_per_window`` from experience; otherwise the impact is stated in requests and
-    tokens alone.
+    Without a pilot, only the reservation (the queue's per-job estimate) is known, and every
+    job can be tried up to ``max_tries`` times. With one, each job's expected tokens come
+    from the pilot's per-task model (``PilotUsage.model``), scaled by the pilot's tries per
+    job. The plan gives the subscription no token allowance, so windows are shown only when
+    the operator supplies ``tokens_per_window`` from experience.
     """
     jobs: Counter[str] = Counter()
     items: Counter[str] = Counter()
     reserved: Counter[str] = Counter()
     low = mid = high = 0.0
-    have_pilot = pilot is not None and pilot.ratio("passage") is not None
+    bases: dict[str, str] = {}
+    models = {}
     unjudgeable = 0
     for j in plan_jobs:
         if not j.jobable:
@@ -286,19 +339,26 @@ def forecast(plan_jobs: Sequence[JudgeJob], conditions: dict[str, str], *, pilot
         jobs[cond] += 1
         items[cond] += len(j.items) + len(j.items_b)
         reserved[cond] += j.est_tokens
-        if have_pilot:
-            assert pilot is not None
-            r = pilot.ratio(j.task)
-            assert r is not None
-            low += j.est_tokens * r[0]
-            mid += j.est_tokens * r[1]
-            high += j.est_tokens * r[2]
-    expected = (int(low), int(mid), int(high)) if have_pilot else None
-    basis = expected[1:] if expected else (sum(reserved.values()), sum(reserved.values()))
+        if pilot is not None:
+            if j.task not in models:
+                models[j.task] = pilot.model(j.task)
+                if models[j.task] is not None:
+                    bases[j.task] = models[j.task][4]
+            m = models[j.task]
+            if m is not None:
+                a, b, lo_f, hi_f, _ = m
+                pred = max(a + b * j.est_tokens, 1.0)
+                low += pred * lo_f
+                mid += pred
+                high += pred * max(hi_f, 1.0)
+    tpj = pilot.tries_per_job if pilot is not None else 1.0
+    measured = pilot is not None and all(models.get(t) is not None for t in {j.task for j in plan_jobs})
+    expected = (int(low * tpj), int(mid * tpj), int(high * tpj)) if measured and models else None
+    basis = expected[1:] if expected else (sum(reserved.values()), sum(reserved.values()) * max_tries)
     windows = (basis[0] / tokens_per_window, basis[1] / tokens_per_window) if tokens_per_window else None
     return Forecast(jobs=dict(jobs), items=dict(items), reserved_tokens=dict(reserved), expected_tokens=expected,
                     pilot=pilot.run_id if pilot else None, windows=windows, tokens_per_window=tokens_per_window,
-                    unjudgeable=unjudgeable)
+                    unjudgeable=unjudgeable, max_tries=max_tries, tries_per_job=tpj, bases=bases)
 
 
 def render_forecast(f: Forecast) -> str:
@@ -308,23 +368,28 @@ def render_forecast(f: Forecast) -> str:
              "| Condition | Requests | Passages shown | Reserved tokens |", "|---|---|---|---|"]
     for cond in sorted(f.jobs):
         lines.append(f"| {cond} | {f.jobs[cond]} | {f.items[cond]} | {f.reserved_tokens[cond]:,} |")
-    lines += [f"| **Total** | **{f.total_jobs}** | **{sum(f.items.values())}** | **{f.total_reserved:,}** |", ""]
+    lines += [f"| **Total** | **{f.total_jobs}** | **{sum(f.items.values())}** | **{f.total_reserved:,}** |", "",
+              f"Each request can be retried: up to {f.max_tries} tries per job, so at most "
+              f"{f.total_jobs * f.max_tries:,} requests.", ""]
     if f.unjudgeable:
         lines += [f"{f.unjudgeable} planned jobs are unjudgeable (too large or ineligible) and will not be sent.", ""]
     if f.expected_tokens:
         lo, mid, hi = f.expected_tokens
-        lines.append(f"Expected tokens, scaled by pilot `{f.pilot}`: {mid:,} (range {lo:,} to {hi:,}).")
+        lines.append(f"Expected tokens, from pilot `{f.pilot}` at {f.tries_per_job:.2f} tries per job: {mid:,} "
+                     f"(range {lo:,} to {hi:,}).")
+        for task, basis in sorted(f.bases.items()):
+            lines.append(f"- {task}: {basis}")
     else:
-        lines.append("No pilot measured yet: expected tokens are unknown. The reservation above is an upper "
-                     "estimate per job, not a hard bound (thinking is not budgeted). Run the pilot first.")
+        lines.append("No usable pilot measurement: expected tokens are unknown. The reservation is a per-job "
+                     "estimate, not a hard bound (thinking is not budgeted), and retries can multiply it. "
+                     "Run the pilot first.")
     if f.windows:
         lines.append(f"At {f.tokens_per_window:,} tokens per 5-hour window (operator's figure): about "
                      f"{f.windows[0]:.1f} windows, up to {f.windows[1]:.1f}.")
     else:
         lines.append("The plan gives the subscription no token allowance, so the number of usage windows "
                      "is not forecast. Pass --tokens-per-window from experience to see one.")
-    lines += ["", "Suggested ceiling: `--max-tokens "
-              f"{(f.expected_tokens[2] if f.expected_tokens else f.total_reserved):,}`".replace(",", "")
-              + " (the queue stops cleanly before passing it)."]
+    ceiling = f.expected_tokens[2] if f.expected_tokens else f.total_reserved * f.max_tries
+    lines += ["", f"Suggested ceiling: `--max-tokens {ceiling}` (the queue stops cleanly before passing it; "
+              "rerun with a higher one to continue)."]
     return "\n".join(lines)
-

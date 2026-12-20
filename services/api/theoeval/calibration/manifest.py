@@ -255,8 +255,14 @@ def build_manifest(
             shortfalls.append(f"{case.case_id}: {len(got)} of {counts.pairs_per_question} pairs")
         pairs += got
         refs = _set_refs(case, sources)
-        for n, r in enumerate(refs[: counts.sets_per_question]):
-            sets.append(CalSet(case_id=case.case_id, set=r, reversed_probe=n == 0))
+        probe_given = False
+        for r in refs[: counts.sets_per_question]:
+            # Reversing a one-card set changes nothing: probe the first set with two or more.
+            probe = not probe_given and r.n_cards >= 2
+            probe_given |= probe
+            sets.append(CalSet(case_id=case.case_id, set=r, reversed_probe=probe))
+        if refs[: counts.sets_per_question] and not probe_given:
+            shortfalls.append(f"{case.case_id}: no set of two or more cards to judge reversed")
         if len(refs) < counts.sets_per_question:
             shortfalls.append(f"{case.case_id}: {len(refs)} of {counts.sets_per_question} distinct sets")
         for k in range(counts.comparisons_per_question):

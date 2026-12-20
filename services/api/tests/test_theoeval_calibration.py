@@ -281,16 +281,16 @@ def test_forecast_before_any_pilot_and_after_one(manifest, source, cases):
     f = forecast(plan.jobs, plan.conditions)
     assert f.total_jobs == len(plan.jobs) and f.expected_tokens is None and f.windows is None
     md = render_forecast(f)
-    assert "No pilot measured yet" in md and "no token allowance" in md and f"{f.total_reserved:,}" in md
+    assert "No usable pilot measurement" in md and "no token allowance" in md and f"{f.total_reserved:,}" in md
 
     pilot_run, _ = _prepare(manifest, source, cases, run_id="pilot", batch_sizes=(1,), repeats=1)
     _judge(pilot_run, cases, FakeJudge(), limits=Limits(max_jobs=6))
     usage = pilot_usage(pilot_run)
-    assert usage.tries == 6 and usage.unknown == 0 and usage.ratio("passage") is not None
+    assert usage.tries == 6 and usage.unknown == 0 and usage.model("passage") is not None
     f2 = forecast(plan.jobs, plan.conditions, pilot=usage, tokens_per_window=2_000_000)
     lo, mid, hi = f2.expected_tokens or (0, 0, 0)
     assert 0 < lo <= mid <= hi < f2.total_reserved and f2.windows is not None
-    assert "scaled by pilot `pilot`" in render_forecast(f2)
+    assert "from pilot `pilot`" in render_forecast(f2)
 
 
 # --- Agreement -------------------------------------------------------------------------------
@@ -385,3 +385,68 @@ def test_subject_hashes_line_up_with_pools(manifest, source):
 def _no_fsync(monkeypatch):
     # Durability is the artifacts tests' concern; here it only slows hundreds of appends.
     monkeypatch.setattr(os, "fsync", lambda _fd: None)
+
+
+# --- Review round 1 regressions ---------------------------------------------------------------
+
+
+def test_forecast_models_a_fixed_cost_per_call(manifest, source, cases):
+    from theoeval.calibration.plan import PilotUsage
+
+    run, plan = _prepare(manifest, source, cases)
+    # Every call costs 1200 tokens whatever its size: a ratio fitted on big batches would
+    # forecast single-passage jobs far below that.
+    pilot = PilotUsage(run_id="p", points={"passage": [(5_000, 1200.0), (20_000, 1200.0)],
+                                           "set": [(9_000, 1200.0)], "preference": [(9_000, 1200.0), (12_000, 1200.0)]},
+                       tries=5, jobs=5, unknown=0)
+    f = forecast(plan.jobs, plan.conditions, pilot=pilot)
+    assert f.expected_tokens is not None
+    lo, mid, hi = f.expected_tokens
+    assert mid == pytest.approx(1200 * f.total_jobs, rel=0.01)
+    assert "one job size only" in f.bases["set"]
+
+
+def test_forecast_counts_retries_and_flags_unmeasured_tasks(manifest, source, cases):
+    from theoeval.calibration.plan import PilotUsage
+
+    run, plan = _prepare(manifest, source, cases)
+    base = forecast(plan.jobs, plan.conditions)
+    assert f"at most {base.total_jobs * 3:,} requests" in render_forecast(base)
+    assert f"--max-tokens {base.total_reserved * 3}" in render_forecast(base)
+    pilot = PilotUsage(run_id="p", points={"passage": [(5_000, 1000.0), (10_000, 1500.0)]}, tries=6, jobs=3, unknown=0)
+    f = forecast(plan.jobs, plan.conditions, pilot=pilot)
+    assert f.tries_per_job == 2
+    assert "no pilot measurement" in f.bases["set"] and "no pilot measurement" in f.bases["preference"]
+    one_try = forecast(plan.jobs, plan.conditions, pilot=PilotUsage(run_id="p", points=pilot.points, tries=3, jobs=3,
+                                                                     unknown=0))
+    assert f.expected_tokens and one_try.expected_tokens
+    assert f.expected_tokens[1] == pytest.approx(2 * one_try.expected_tokens[1], rel=0.01)
+
+
+def test_pilot_usage_ignores_limited_tries(manifest, source, cases):
+    pilot_run, _ = _prepare(manifest, source, cases, run_id="pilot-lim", batch_sizes=(1,), repeats=1)
+    _judge(pilot_run, cases, FakeJudge(limit_after=3))
+    u = pilot_usage(pilot_run)
+    assert u.tries == 3 and u.jobs == 3  # the limited fourth try is not a measurement
+
+
+def test_calibration_judges_passages_raw_only(manifest, source, cases):
+    run, plan = _prepare(manifest, source, cases)
+    assert {j.context_variant for j in plan.jobs if j.task == "passage"} == {"raw"}
+
+
+def test_a_tie_on_one_side_is_not_a_reversal():
+    def pref(rep, swapped, choice, n):
+        return Judgment(judgment_id=f"j{n}", request_hash="r", case_id="c", task="preference", subject_hash="x",
+                        subject_hash_b="y", swapped=swapped, rubric_version="p", backend="claude-subscription",
+                        repetition=rep, preference=choice, batch_id=f"job{n}#1")
+    js = [pref(0, False, "A", 1), pref(0, True, "tie", 2), pref(1, False, "A", 3), pref(1, True, "A", 4)]
+    cond = {"job1": "preference:ab", "job2": "preference:ba", "job3": "preference:ab", "job4": "preference:ba"}
+    r = agreement(js, cond, {f"job{n}#1": 1 for n in range(1, 5)}, set())
+    assert (r.side_reversals, r.side_pairs, r.tie_mismatches) == (1, 1, 1)
+
+
+def test_the_page_lists_the_fillers(manifest, source, cases):
+    run, plan = _prepare(manifest, source, cases)
+    md = (run.path / "calibration.md").read_text()
+    assert "Batch-25 fillers" in md and all(f"`{c}`: 15 fillers" in md for c in plan.fillers)

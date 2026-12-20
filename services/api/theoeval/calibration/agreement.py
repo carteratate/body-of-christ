@@ -95,8 +95,9 @@ class AgreementReport:
     set_repeat: dict[str, PairStats]
     set_order: dict[str, PairStats]
     preference_repeat: dict[str, float | None]
-    side_reversals: int
-    side_pairs: int
+    side_reversals: int  # both orientations chose a side, and they chose different ones
+    side_pairs: int  # pairs where both orientations chose a side
+    tie_mismatches: int  # one orientation chose a side, the other called it a tie
     preference_counts: dict[str, int] = field(default_factory=dict)
 
     @property
@@ -176,13 +177,17 @@ def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complet
                 agree += by_rep[r1] == by_rep[r2]
         pref_repeat[c] = agree / total if total else None
     ab, ba = prefs.get("preference:ab", {}), prefs.get("preference:ba", {})
-    reversals = pairs_n = 0
+    reversals = pairs_n = tie_mismatch = 0
     for k, by_rep in ab.items():
         for rep, side in by_rep.items():
             other = ba.get(k, {}).get(rep)
-            if other is not None:
-                pairs_n += 1
-                reversals += side != other
+            if other is None:
+                continue
+            if "tie" in (side, other):
+                tie_mismatch += side != other
+                continue
+            pairs_n += 1
+            reversals += side != other
     counts = Counter(s for d in prefs.values() for by in d.values() for s in by.values())
 
     return AgreementReport(
@@ -190,7 +195,7 @@ def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complet
         passage_repeat=passage_repeat, passage_vs_single=vs_single,
         histograms={c: {g: h[g] for g in range(GRADES)} for c, h in sorted(hist.items())},
         spread=spread, set_repeat=set_repeat, set_order=set_order, preference_repeat=pref_repeat,
-        side_reversals=reversals, side_pairs=pairs_n, preference_counts=dict(counts),
+        side_reversals=reversals, side_pairs=pairs_n, tie_mismatches=tie_mismatch, preference_counts=dict(counts),
     )
 
 
@@ -231,7 +236,8 @@ def render_report(r: AgreementReport) -> str:
     lines += [_row(f"order: {g} shown vs reversed", s) for g, s in r.set_order.items()]
     lines += ["", "## Preferences", "",
               f"Side reversals: {r.side_reversals} of {r.side_pairs} paired judgments ({_pct(r.reversal_rate)}), "
-              "after mapping both orientations back to the runner's order.", ""]
+              "after mapping both orientations back to the runner's order. Pairs where both orientations chose a "
+              f"side count; {r.tie_mismatches} more had a tie in one orientation only.", ""]
     lines += [f"- Repeat agreement, {c}: {_pct(v)}" for c, v in sorted(r.preference_repeat.items())]
     if r.preference_counts:
         lines.append("- Choices (runner's order): " + ", ".join(f"{k} {v}" for k, v in sorted(r.preference_counts.items())))
