@@ -417,7 +417,8 @@ class Views:
         for a in attempts:
             grades = self.pool_grades(a.case_id)
             contrib = contributions_for(self.r.judgments, a.displayed_set_hash)
-            for t in transitions(a.attempt_id, self.by_attempt_events[a.attempt_id], grades, contrib):
+            documents = {p: rec.document_id for p, rec in self.r.passage_records.items()}
+            for t in transitions(a.attempt_id, self.by_attempt_events[a.attempt_id], grades, contrib, documents):
                 per_stage[t.stage].append(t)
                 seq[t.stage].append(t.stage_seq)
                 for s in t.lost_strong:
@@ -461,7 +462,71 @@ class Views:
         lost.sort(key=lambda x: (-x["lost_grade"], x["case_id"], x["stage"]))
         return {**self._head(), "view": "trace", "arm": arm, "attempts": len(attempts), "stages": stages,
                 "lost_strong": lost, "paths": dict(discovery), "overlap": {k: dict(v) for k, v in overlap.items()},
-                "missing_known_strong": missing_known}
+                "missing_known_strong": missing_known,
+                "stage_costs": self._stage_costs(attempts), "bypass": self._bypass(arm)}
+
+    def _stage_costs(self, attempts: list[Attempt]) -> dict[str, Any]:
+        """Per stage of the trace: estimated cost and the time it adds to the critical path, each
+        averaged over the attempts (a stage an attempt did not run counts as zero for it)."""
+        ids = [a.attempt_id for a in attempts]
+        cost: dict[str, float] = defaultdict(float)
+        delay: dict[str, float] = defaultdict(float)
+        for aid in ids:
+            spans = [s for s in self.spans if s.attempt_id == aid and s.stage not in (OPTIONAL_STAGE, "judge")]
+            path, _ = critical_path(spans)
+            on_path = set(path)
+            for s in spans:
+                cost[s.stage] += float(s.standalone_cost_usd or 0)
+                if s.span_id in on_path:
+                    delay[s.stage] += (s.end_ns - s.start_ns) / 1e6
+        n = len(ids)
+        return {stage: {
+            "cost_per_attempt": fig(cost[stage] / n if n else None, "stage_cost", unit="usd", denominator=n,
+                                    version=self.r.manifest.pricing_date or "no pricing date",
+                                    scope="estimated standalone cost of this stage's provider calls, per attempt",
+                                    contributing=ids),
+            "critical_path_ms": fig(delay[stage] / n if n else None, "stage_critical_delay", unit="ms", denominator=n,
+                                    version="timing-v1",
+                                    scope="time this stage's calls spend on the attempt's critical path, per attempt",
+                                    contributing=ids),
+        } for stage in sorted(set(cost) | set(delay))}
+
+    def _bypass(self, arm: str) -> dict[str, Any]:
+        """For each optional stage this arm runs, the matched bypass: the arm whose architecture
+        differs only in that stage. Candidate minus bypass on Q (paired questions), estimated
+        cost per attempt and median critical path; what the stage buys, and at what price."""
+        arms = {a.arm_id: a for a in self.r.manifest.arms}
+        me = arms.get(arm)
+        if me is None:
+            return {}
+        out: dict[str, Any] = {}
+        for stage, field in (("hyde", "hyde"), ("cohere", "dedicated_rerank"), ("listwise", "listwise_rerank")):
+            if not getattr(me, field):
+                continue
+            want = {**{f: getattr(me, f) for f in ("hyde", "dedicated_rerank", "listwise_rerank")}, field: False}
+            matches = sorted(a.arm_id for a in arms.values()
+                             if all(getattr(a, f) == v for f, v in want.items()) and a.arm_id in self.arm_ids)
+            if not matches:
+                continue
+            other = matches[0]
+            q = [self.case_q[arm][c] - self.case_q[other][c] for c in self.paired_cases
+                 if self.case_q[arm].get(c) is not None and self.case_q[other].get(c) is not None]
+            mine, theirs = self._arm_cost(arm)["per_attempt"], self._arm_cost(other)["per_attempt"]
+            paths = {}
+            for a_id in (arm, other):
+                ms = [critical_path([s for s in self.spans if s.attempt_id == a.attempt_id
+                                     and s.stage not in (OPTIONAL_STAGE, "judge")])[1] / 1e6
+                      for a in self.latest if a.arm_id == a_id and a.latency_eligible]
+                paths[a_id] = median(ms) if ms else None
+            out[stage] = {
+                "bypass_arm": other, "other_matches": matches[1:],
+                "q_delta": fig(mean(q) if q else None, "bypass_q_delta", denominator=len(q), version=self.version,
+                               scope="candidate minus bypass Q over the paired questions both scored"),
+                "cost_delta_per_attempt": None if mine is None or theirs is None else mine - theirs,
+                "critical_path_delta_ms": None if paths[arm] is None or paths[other] is None
+                else paths[arm] - paths[other],
+            }
+        return out
 
     # -- 4. Latency ------------------------------------------------------------------
 

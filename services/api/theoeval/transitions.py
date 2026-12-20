@@ -99,6 +99,7 @@ class Transition:
     approximate: bool
     lost_strong: list[Substitute] = field(default_factory=list)
     collection: str | None = None  # the one collection a per-collection instance covers
+    redundant_out: int | None = None  # kept passages from a document already kept
     approximations: tuple[str, ...] = ()  # why the figures are approximate, in words
 
     def as_dict(self) -> dict:
@@ -111,11 +112,20 @@ def _best(ids: Sequence[str], k: int, grades: Mapping[str, int]) -> float:
 
 def transitions(
     attempt_id: str, events: Sequence[StageEvent], grades: Mapping[str, int],
-    contributions: Mapping[str, str] | None = None,
+    contributions: Mapping[str, str] | None = None, documents: Mapping[str, str] | None = None,
 ) -> list[Transition]:
     """``grades`` maps passage id to its pool grade (unjudged passages are absent);
-    ``contributions`` maps a displayed passage to the set judge's label for it."""
+    ``contributions`` maps a displayed passage to the set judge's label for it; ``documents``
+    maps a passage to its document, for the redundancy count (``redundant_out``)."""
     contributions = contributions or {}
+    documents = documents or {}
+
+    def redundant(ids: Sequence[str]) -> int | None:
+        """Kept passages that repeat a document another kept passage already brings."""
+        if not documents:
+            return None
+        docs = [documents.get(p, p) for p in ids]
+        return len(docs) - len(set(docs))
     by_stage: dict[tuple[int, str, str], list[StageEvent]] = defaultdict(list)
     for e in events:
         if e.attempt_id == attempt_id and e.decision != "attached":
@@ -142,6 +152,7 @@ def transitions(
                 k=None, retained_gain=None, legal_best_gain=None, topk_incoming_gain=None,
                 unconstrained_best_gain=None, efficiency=None, topk_efficiency=None, cap_cost=None,
                 approximate=any(p not in grades for p in kept_ids), collection=collection,
+                redundant_out=redundant(kept_ids),
                 approximations=(UNJUDGED,) if any(p not in grades for p in kept_ids) else (),
             ))
             continue
@@ -196,6 +207,7 @@ def transitions(
             topk_efficiency=None if legal == 0 else topk / legal,
             cap_cost=None if unconstrained == 0 else 1 - legal / unconstrained,
             approximate=any(p not in grades for p in in_ids), lost_strong=lost, collection=collection,
+            redundant_out=redundant(kept_ids),
             approximations=((UNJUDGED,) if any(p not in grades for p in in_ids) else ())
             + ((UNMODELLED[stage],) if stage in UNMODELLED else ()),
         ))
@@ -239,9 +251,10 @@ def contributions_for(judgments: Iterable[Judgment], set_hash: str | None) -> di
 
 # Counts a question's per-collection instances split between them: its figure is their sum.
 COUNTS = frozenset({"n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in",
-                    "strong_out"})
+                    "strong_out", "redundant_out"})
 NUMERIC = ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in", "strong_out",
-           "grade4_survival", "strong_survival", "low_removed", "efficiency", "topk_efficiency", "cap_cost")
+           "grade4_survival", "strong_survival", "low_removed", "efficiency", "topk_efficiency", "cap_cost",
+           "redundant_out")
 
 
 def macro_average(per_case: Sequence[Transition]) -> dict[str, dict[str, float | int | None]]:
