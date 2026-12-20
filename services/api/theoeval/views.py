@@ -36,6 +36,9 @@ from theoeval.scoring import PROFILES, Profile
 from theoeval.scoring_run import displayed, score_attempts, score_run, scorable, set_grades
 from theoeval.transitions import TRANSITIONS_VERSION, contributions_for, macro_average, path_discovery, transitions
 
+# Resamples for the paired intervals the views and `theoeval compare` print, so both agree.
+BOOTSTRAP_ITERATIONS = 5000
+
 if TYPE_CHECKING:
     from theoeval.readapi import RunReader
 
@@ -322,7 +325,8 @@ class Views:
             if self.baseline and arm != self.baseline:
                 b = paired_bootstrap({c: self.case_q[self.baseline].get(c) for c in self.paired_cases},
                                      {c: self.case_q[arm].get(c) for c in self.paired_cases}, families=families,
-                                     baseline_name=self.baseline, candidate_name=arm, iterations=5000)
+                                     baseline_name=self.baseline, candidate_name=arm,
+                                     iterations=BOOTSTRAP_ITERATIONS)
                 entry["vs_baseline"] = {**asdict(b), "unpaired": self.unpaired_cases, "figure": fig(
                     b.mean_diff, "paired_diff", numerator=None, denominator=b.n_cases, version=BOOTSTRAP_VERSION,
                     exclusions=self.unpaired_note(),
