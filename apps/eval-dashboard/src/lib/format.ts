@@ -41,3 +41,10 @@ export function exploreQuery(p: ExploreParams): string {
 export function gradeLabel(g: number | null): string {
   return g === null ? "unjudged" : ["0 irrelevant", "1 tangential", "2 supporting", "3 strong", "4 exceptional"][g];
 }
+
+// The arms a view compares: the cohort's, when one is set (`arms=` in the URL). The full list
+// stays in `head.arms` for the cohort picker itself.
+export function cohortArms<A extends { arm_id: string }>(head: { arms: A[]; cohort: string[] }): A[] {
+  const keep = new Set(head.cohort);
+  return head.arms.filter((a) => keep.has(a.arm_id));
+}

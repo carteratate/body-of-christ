@@ -2,12 +2,14 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
+import { FilterBar } from "@/components/FilterBar";
 import { Pareto } from "@/components/Pareto";
+import { Suspense } from "react";
 import { toQuery } from "@/components/RunNav";
 import { Explain } from "@/components/Explain";
 import { plainExclusion, questionText } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
-import { num } from "@/lib/format";
+import { cohortArms, num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -31,13 +33,24 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   const label = Object.fromEntries(v.arms.map((a) => [a.arm_id, a]));
   // A setup with a problem that rules it out is never shown as a best trade-off, nor as one
   // that beats another.
-  const ruledOut = new Set(v.arms_data.filter((a) => (a.blocks.value ?? 0) > 0).map((a) => a.arm_id));
+  // Set aside by a filter counts the same way.
+  const ruledOut = new Set(
+    v.arms_data.filter((a) => (a.blocks.value ?? 0) > 0 || a.filtered_out.length > 0).map((a) => a.arm_id),
+  );
   const beatenBy = (a: (typeof v.arms_data)[number]) => a.dominated_by.filter((d) => !ruledOut.has(d));
   const best = (a: (typeof v.arms_data)[number]) =>
     !ruledOut.has(a.arm_id) && !a.not_comparable && (a.frontier || beatenBy(a).length === 0);
   const chartArms = v.arms_data.map((a) => ({ ...a, frontier: best(a) }));
   return (
     <ViewShell head={v} active="Overview" query={query}>
+      <Suspense>
+        <FilterBar
+          arms={v.arms.map((a) => a.arm_id)}
+          meanings={Object.fromEntries(v.arms.map((a) => [a.arm_id, a.meaning]))}
+          filters={v.filters}
+          cohort={v.cohort}
+        />
+      </Suspense>
       <h2>{v.no_comparison ? "Setups (not ranked: no overall scores)" : "Setups ranked"}</h2>
       <Explain label="What do the columns mean?" testid="leaderboard-help">
         <ul>
@@ -115,7 +128,11 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                   <Fig f={a.blocks} defs={defs} />
                 </td>
                 <td>
-                  {(a.blocks.value ?? 0) > 0 ? (
+                  {a.filtered_out.length ? (
+                    <span className="small muted" data-testid={`filtered-${a.arm_id}`}>
+                      set aside by a filter: {a.filtered_out.join("; ")}
+                    </span>
+                  ) : (a.blocks.value ?? 0) > 0 ? (
                     <span className="small verdict-bad">ruled out: it showed a problem (see Quality)</span>
                   ) : best(a) ? (
                     <span className="frontier">yes</span>
@@ -130,7 +147,12 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      {v.no_comparison ? null : <p className="small muted">{v.frontier_note} The Quality view lists each problem.</p>}
+      {v.no_comparison ? null : (
+        <p className="small muted">
+          {v.frontier_note} The filters apply first: a setup set aside stays in the table but is never a best trade-off
+          and never counts as beating another. The Quality view lists each problem.
+        </p>
+      )}
 
       <h2>Score against time and cost</h2>
       <p className="small muted">
@@ -153,7 +175,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           <thead>
             <tr>
               <th>Question</th>
-              {v.arms.map((a) => (
+              {cohortArms(v).map((a) => (
                 <th className="n" key={a.arm_id} title={a.meaning}>
                   {a.arm_id}
                 </th>
@@ -171,7 +193,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                     <div className="small muted">not used to compare setups (some setup has no score for it)</div>
                   )}
                 </td>
-                {v.arms.map((a) => (
+                {cohortArms(v).map((a) => (
                   <td className="n" key={a.arm_id}>
                     {num(c.scores["original-v1"]?.[a.arm_id], 1)}
                   </td>

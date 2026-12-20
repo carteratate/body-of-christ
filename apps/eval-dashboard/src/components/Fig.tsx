@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { plainExclusion } from "@/lib/plain";
+
+const OPENED = "theoeval-fig-open";
+const DOUBLE_MS = 220;
 import type { Definition, Figure } from "@/lib/types";
 
 // `share`: a 0-1 figure (its definition's range is "0-1") shows as a percentage.
@@ -16,6 +19,8 @@ export function showFigure(f: Figure, digits = 2, share = false): string {
 
 // Every number opens its drill-down: definition, numerator, denominator, scope, version,
 // exclusions and the records it came from. A button, so it works by keyboard; Escape closes.
+// Double-click is the shortcut to the records: the drawer opens with them in view and focused.
+// Opening one drawer closes any other, so there is never a stack of them.
 export function Fig({
   f,
   defs,
@@ -28,6 +33,37 @@ export function Fig({
   testid?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [toRecords, setToRecords] = useState(false);
+  // Counts double-clicks, so a second one on an open drawer scrolls to the records again.
+  const [jumps, setJumps] = useState(0);
+  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const records = useRef<HTMLElement>(null);
+  const id = useId();
+  const show = (jump: boolean) => {
+    setToRecords(jump);
+    if (jump) setJumps((n) => n + 1);
+    setOpen(true);
+    window.dispatchEvent(new CustomEvent(OPENED, { detail: id }));
+  };
+  useEffect(
+    () => () => {
+      if (pending.current) clearTimeout(pending.current);
+    },
+    [],
+  );
+  useEffect(() => {
+    const onOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== id) setOpen(false);
+    };
+    window.addEventListener(OPENED, onOther);
+    return () => window.removeEventListener(OPENED, onOther);
+  }, [id]);
+  useEffect(() => {
+    if (open && toRecords && records.current) {
+      records.current.scrollIntoView({ block: "start" });
+      records.current.focus();
+    }
+  }, [open, toRecords, jumps]);
   const opener = useRef<HTMLButtonElement>(null);
   const d = defs[f.key];
   const share = d?.range === "0-1";
@@ -52,9 +88,17 @@ export function Fig({
         type="button"
         ref={opener}
         className="fig"
-        onClick={() => setOpen(true)}
+        onClick={(e) => {
+          // A keyboard press (detail 0) opens at once. A mouse click waits a moment for a
+          // second click, because the open drawer would cover the number (full width on a
+          // phone) and swallow the double-click.
+          if (pending.current) clearTimeout(pending.current);
+          if (e.detail === 0) return show(false);
+          if (e.detail >= 2) return show(true);
+          pending.current = setTimeout(() => show(false), DOUBLE_MS);
+        }}
         data-testid={testid}
-        title="Open its definition and sources"
+        title="Open what it means and how it was worked out (double-click: straight to its records)"
       >
         {showFigure(f, digits, share)}
       </button>
@@ -66,7 +110,7 @@ export function Fig({
           aria-label={`How ${d?.label ?? f.key} was worked out`}
           data-testid="fig-drawer"
         >
-          <button type="button" className="close" onClick={close} autoFocus>
+          <button type="button" className="close" onClick={close} autoFocus={!toRecords}>
             Close <span className="kbd">Esc</span>
           </button>
           <h3>{d?.label ?? f.key}</h3>
@@ -101,8 +145,11 @@ export function Fig({
               </p>
             </details>
           )}
-          <details className="small">
-            <summary>The records it was worked out from ({f.n_contributing})</summary>
+          {/* Keyed by the jump count, so a double-click opens it again after the reader closed it. */}
+          <details className="small" open={toRecords} key={jumps}>
+            <summary ref={records} data-testid="fig-records">
+              The records it was worked out from ({f.n_contributing})
+            </summary>
             <p className="muted">The searches, grades and calls behind this number, by their ids.</p>
             <ul className="ids">
               {f.contributing.map((c) => (

@@ -1,0 +1,450 @@
+{
+ "C": {
+  "formula": "25 × the set judge's complementarity gra",
+  "label": "Variety",
+  "name": "Complementarity",
+  "plain": "Do the passages add different things rat",
+  "range": "0-100",
+  "scope": "The ordered displayed set."
+ },
+ "H": {
+  "formula": "25 × the set judge's holistic grade (0-4",
+  "label": "Usefulness as a whole",
+  "name": "Holistic usefulness",
+  "plain": "The judge's grade of the whole set as a ",
+  "range": "0-100",
+  "scope": "The ordered displayed set."
+ },
+ "P": {
+  "formula": "Original: 100 × mean signal value [0,0,0",
+  "label": "Precision",
+  "name": "Signal",
+  "plain": "How much of what it shows is worth readi",
+  "range": "0-100",
+  "scope": "All displayed cards."
+ },
+ "Q": {
+  "formula": "Q = wR·R + wY·Y + wP·P + wC·C + wH·H",
+  "label": "Overall score",
+  "name": "Composite quality",
+  "plain": "One number out of 100 for how good the r",
+  "range": "0-100; undefined without a set judgment ",
+  "scope": "One displayed result; repetitions averag"
+ },
+ "R": {
+  "formula": "100 × nDCG@10: Σ(2^r − 1)/log2(i+1) over",
+  "label": "Ranking",
+  "name": "Ranked quality",
+  "plain": "Are the best passages near the top? 100 ",
+  "range": "0-100; undefined when the pool holds no ",
+  "scope": "Display order as shown; missing slots ea"
+ },
+ "Y": {
+  "formula": "V = Σ yield value of each card's grade [",
+  "label": "Useful passages",
+  "name": "Valuable yield",
+  "plain": "How much valuable material it shows. Eac",
+  "range": "0-100",
+  "scope": "A repeated passage earns nothing after i"
+ },
+ "base": {
+  "formula": "wR·R + wY·Y + wP·P: the part set judgmen",
+  "label": "Points from the passages alone",
+  "name": "First-three points",
+  "plain": "Ranking, useful passages and precision t",
+  "range": "0-75 at the default weights",
+  "scope": "As Q."
+ },
+ "blocks": {
+  "formula": "Count of attribution, voice, citation, a",
+  "label": "Problems that rule it out",
+  "name": "Promotion blocks",
+  "plain": "Problems in what it showed: a wrong auth",
+  "range": "count",
+  "scope": "Blocks promotion whatever Q says."
+ },
+ "bypass_cost_delta": {
+  "formula": "Estimated cost per attempt minus the byp",
+  "label": "Cost added by this step",
+  "name": "Cost of the stage",
+  "plain": "This setup's cost per search minus the s",
+  "range": "usd",
+  "scope": "Unknown when either arm has no priced ca"
+ },
+ "bypass_path_delta": {
+  "formula": "Median critical path minus the bypass ar",
+  "label": "Wait added by this step, against skippin",
+  "name": "Delay of the stage",
+  "plain": "This setup's typical wait minus the same",
+  "range": "ms",
+  "scope": "Difference of medians, not a paired medi"
+ },
+ "bypass_q_delta": {
+  "formula": "Mean over paired questions of this arm's",
+  "label": "Score gained by this step",
+  "name": "Score gained by the stage",
+  "plain": "This setup's overall score minus the sco",
+  "range": "-100 to 100",
+  "scope": "The bypass differs only in this stage."
+ },
+ "cost_estimate": {
+  "formula": "Σ usage × the run's pinned unit prices.",
+  "label": "Estimated cost",
+  "name": "Estimated standalone cost",
+  "plain": "What all of this setup's searches would ",
+  "range": "USD",
+  "scope": "Every span of the arm's attempts."
+ },
+ "cost_per_attempt": {
+  "formula": "Σ usage × pinned unit price ÷ attempts.",
+  "label": "Cost per search",
+  "name": "Estimated cost per attempt",
+  "plain": "What one search would cost at the run's ",
+  "range": "USD",
+  "scope": "Every attempt, failures included; an est"
+ },
+ "cost_per_success": {
+  "formula": "Estimated cost of all attempts ÷ complet",
+  "label": "Cost per good search",
+  "name": "Cost per success",
+  "plain": "The estimated cost of every search divid",
+  "range": "USD",
+  "scope": "Failures' cost counts; their results do "
+ },
+ "critical_path": {
+  "formula": "Last span end − first span start, follow",
+  "label": "Waiting chain",
+  "name": "Critical path",
+  "plain": "The chain of steps the search actually w",
+  "range": "ms",
+  "scope": "One attempt."
+ },
+ "experienced_success": {
+  "formula": "Questions with a completed attempt ÷ que",
+  "label": "Worked in the end",
+  "name": "Experienced success",
+  "plain": "Share of questions where a search finish",
+  "range": "0-1",
+  "scope": "What a user got, retries included."
+ },
+ "first_backend_result": {
+  "formula": "Median, over latency-eligible attempts w",
+  "label": "Time to the first passages found",
+  "name": "Time to first retrieval result",
+  "plain": "Typical time from the start of a search ",
+  "range": "ms",
+  "scope": "Live runs record paid calls only, so it "
+ },
+ "first_strong_displayed": {
+  "formula": "Median attempt time over attempts that d",
+  "label": "Time to the first strong card",
+  "name": "Time to first strong card",
+  "plain": "Typical time until a search could show a",
+  "range": "ms",
+  "scope": "A lower bound: no card lookups, no brows"
+ },
+ "first_strong_rank": {
+  "formula": "Position of the first card graded 3+.",
+  "label": "First strong card at",
+  "name": "First strong rank",
+  "plain": "The position of the first card graded 3 ",
+  "range": "1-",
+  "scope": "Attempts that showed one."
+ },
+ "grade_histogram": {
+  "formula": "Cards shown at each grade; a repeat coun",
+  "label": "Cards by grade",
+  "name": "Displayed grades",
+  "plain": "How many shown cards got each grade, 4 (",
+  "range": "count",
+  "scope": "Paired open questions."
+ },
+ "hit@1": {
+  "formula": "Share of attempts with a card graded 3+ ",
+  "label": "Strong card in the first 1",
+  "name": "Hit@1",
+  "plain": "Share of searches with a card graded 3 o",
+  "range": "0-1",
+  "scope": "Paired open questions."
+ },
+ "hit@10": {
+  "formula": "Share of attempts with a card graded 3+ ",
+  "label": "Strong card in the first 10",
+  "name": "Hit@10",
+  "plain": "Share of searches with a card graded 3 o",
+  "range": "0-1",
+  "scope": "Paired open questions."
+ },
+ "hit@3": {
+  "formula": "Share of attempts with a card graded 3+ ",
+  "label": "Strong card in the first 3",
+  "name": "Hit@3",
+  "plain": "Share of searches with a card graded 3 o",
+  "range": "0-1",
+  "scope": "Paired open questions."
+ },
+ "hit@5": {
+  "formula": "Share of attempts with a card graded 3+ ",
+  "label": "Strong card in the first 5",
+  "name": "Hit@5",
+  "plain": "Share of searches with a card graded 3 o",
+  "range": "0-1",
+  "scope": "Paired open questions."
+ },
+ "judge_done": {
+  "formula": "Jobs whose last try ended valid, uncerta",
+  "label": "Grading done",
+  "name": "Judge jobs done",
+  "plain": "Share of the planned grading jobs that h",
+  "range": "0-1",
+  "scope": "This run's judge queue (judge_jobs.jsonl"
+ },
+ "judge_failed_tries": {
+  "formula": "Tries that ended invalid, in a backend e",
+  "label": "Failed grading tries",
+  "name": "Failed tries",
+  "plain": "Tries that gave unusable output, hit an ",
+  "range": "count",
+  "scope": "A subscription limit is not a failed try"
+ },
+ "judge_left": {
+  "formula": "Jobs never tried, stopped by a subscript",
+  "label": "Grading left",
+  "name": "Judge jobs left",
+  "plain": "Grading jobs not done yet: never tried, ",
+  "range": "count",
+  "scope": "Exhausted jobs (out of tries) are counte"
+ },
+ "known_recall": {
+  "formula": "Strong passages shown ÷ strong passages ",
+  "label": "Strong passages found",
+  "name": "Known recall",
+  "plain": "Of the strong passages any setup found f",
+  "range": "0-1",
+  "scope": "Recall against known judged evidence onl"
+ },
+ "latency": {
+  "formula": "Attempt finished_at − started_at.",
+  "label": "Typical time",
+  "name": "End-to-end time",
+  "plain": "How long a search took from start to fin",
+  "range": "ms",
+  "scope": "Fixture runs carry the spec's hand-writt"
+ },
+ "latency_p95": {
+  "formula": "Nearest-rank 95th percentile of end-to-e",
+  "label": "Slow-case time",
+  "name": "95th-percentile time",
+  "plain": "19 searches in 20 were at least this fas",
+  "range": "ms",
+  "scope": "Latency-eligible attempts of the arm."
+ },
+ "ndcg3": {
+  "formula": "R's formula cut at three cards.",
+  "label": "Ranking, top 3",
+  "name": "nDCG@3",
+  "plain": "The ranking score counting only the firs",
+  "range": "0-100",
+  "scope": "Display order."
+ },
+ "ndcg5": {
+  "formula": "R's formula cut at five cards.",
+  "label": "Ranking, top 5",
+  "name": "nDCG@5",
+  "plain": "The ranking score counting only the firs",
+  "range": "0-100",
+  "scope": "Display order."
+ },
+ "paired_diff": {
+  "formula": "Mean of Q(arm) − Q(baseline) over paired",
+  "label": "Difference from the comparison setup",
+  "name": "Paired difference",
+  "plain": "Average score gap against the setup you ",
+  "range": "points",
+  "scope": "Paired open questions."
+ },
+ "pool_coverage": {
+  "formula": "Pool entries with a valid raw grade ÷ po",
+  "label": "Passages graded",
+  "name": "Pool coverage",
+  "plain": "Of the passages that need a grade for th",
+  "range": "0-1",
+  "scope": "Only this run's completed tries under th"
+ },
+ "reciprocal_rank": {
+  "formula": "1 ÷ first strong rank; 0 when none.",
+  "label": "How soon the first strong card comes",
+  "name": "Reciprocal rank",
+  "plain": "1 when it is the first card, 0.5 when se",
+  "range": "0-1 (1 = the first card; not a share)",
+  "scope": "Per attempt, then averaged."
+ },
+ "reliability": {
+  "formula": "Completed first attempts ÷ first attempt",
+  "label": "Worked first time",
+  "name": "First-attempt success",
+  "plain": "Share of searches that finished on the f",
+  "range": "0-1",
+  "scope": "Retries and fallbacks are reported, neve"
+ },
+ "spend": {
+  "formula": "Σ cost of paid spans.",
+  "label": "Money spent",
+  "name": "Spend",
+  "plain": "Dollars actually paid to providers. Fake",
+  "range": "USD",
+  "scope": "Actual dollars; fakes and subscription j"
+ },
+ "stage_cost": {
+  "formula": "Estimated standalone cost of the stage's",
+  "label": "Cost of this step",
+  "name": "Stage cost",
+  "plain": "What this step's paid calls would cost p",
+  "range": "usd",
+  "scope": "Provider-call stages (HyDE's embedding i"
+ },
+ "stage_critical_delay": {
+  "formula": "Duration of the stage's calls that lie o",
+  "label": "Wait added by this step",
+  "name": "Time on the critical path",
+  "plain": "How long the reader waits on this step p",
+  "range": "ms",
+  "scope": "Parallel calls off the critical path add"
+ },
+ "strong_precision": {
+  "formula": "Cards graded 3+ ÷ cards shown.",
+  "label": "Share of cards that are strong",
+  "name": "Strong precision",
+  "plain": "Of the cards shown, the share graded 3 o",
+  "range": "0-1",
+  "scope": "Per attempt, then averaged."
+ },
+ "transition.cap_cost": {
+  "formula": "1 − legal best ÷ unconstrained best k.",
+  "label": "Cost of the per-collection limit",
+  "name": "Cap cost",
+  "plain": "How much the limit on passages per colle",
+  "range": "0-1",
+  "scope": "What the per-collection limit cost."
+ },
+ "transition.efficiency": {
+  "formula": "Gain kept ÷ best gain reachable from the",
+  "label": "How well it chose",
+  "name": "Selection efficiency",
+  "plain": "Of the best it could have kept from what",
+  "range": "0-1",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.grade4_in": {
+  "formula": "Count per question.",
+  "label": "Exceptional in",
+  "name": "grade4 in",
+  "plain": "Passages graded 4 coming in, per questio",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.grade4_out": {
+  "formula": "Count per question.",
+  "label": "Exceptional out",
+  "name": "grade4 out",
+  "plain": "Passages graded 4 going out, per questio",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.grade4_survival": {
+  "formula": "Grade 4 kept ÷ grade 4 in.",
+  "label": "Exceptional passages kept",
+  "name": "Grade-4 survival",
+  "plain": "Of the passages graded 4 coming in, the ",
+  "range": "0-1",
+  "scope": "Macro-averaged."
+ },
+ "transition.low_removed": {
+  "formula": "Grade 0-1 cut ÷ grade 0-1 in.",
+  "label": "Weak passages removed",
+  "name": "Low grades removed",
+  "plain": "Of the passages graded 0 or 1 coming in,",
+  "range": "0-1",
+  "scope": "Macro-averaged."
+ },
+ "transition.n_in": {
+  "formula": "Count per question.",
+  "label": "Passages in",
+  "name": "n in",
+  "plain": "How many passages the step was given, pe",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.n_out": {
+  "formula": "Count per question.",
+  "label": "Passages out",
+  "name": "n out",
+  "plain": "How many it passed on, per question.",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.redundant_out": {
+  "formula": "Kept passages whose text repeats another",
+  "label": "Repeats kept",
+  "name": "Repeats kept",
+  "plain": "Passages this step kept whose text repea",
+  "range": "count",
+  "scope": "Summed across collections, then averaged"
+ },
+ "transition.strong_in": {
+  "formula": "Count per question.",
+  "label": "Strong in",
+  "name": "strong in",
+  "plain": "Passages graded 3 or 4 coming in, per qu",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.strong_out": {
+  "formula": "Count per question.",
+  "label": "Strong out",
+  "name": "strong out",
+  "plain": "Passages graded 3 or 4 going out, per qu",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.strong_survival": {
+  "formula": "Grade 3+ passages kept ÷ grade 3+ in.",
+  "label": "Strong passages kept",
+  "name": "Strong survival",
+  "plain": "Of the passages graded 3 or 4 coming in,",
+  "range": "0-1",
+  "scope": "Macro-averaged."
+ },
+ "transition.topk_efficiency": {
+  "formula": "Gain of the incoming top k by rank ÷ the",
+  "label": "Just keeping the top",
+  "name": "Keep-incoming-top-k efficiency",
+  "plain": "The same, if the step had simply kept th",
+  "range": "0-1",
+  "scope": "The bypass to compare with."
+ },
+ "transition.unjudged_in": {
+  "formula": "Count per question.",
+  "label": "Ungraded in",
+  "name": "unjudged in",
+  "plain": "Passages coming in that the judge never ",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "transition.unjudged_out": {
+  "formula": "Count per question.",
+  "label": "Ungraded out",
+  "name": "unjudged out",
+  "plain": "Passages going out that the judge never ",
+  "range": "count",
+  "scope": "Macro-averaged over questions where defi"
+ },
+ "weak_burden": {
+  "formula": "Cards graded 0-1 (or repeated) ÷ cards s",
+  "label": "Share of cards that waste time",
+  "name": "Weak burden",
+  "plain": "Of the cards shown, the share graded 0 o",
+  "range": "0-1",
+  "scope": "Per attempt, then averaged."
+ }
+}

@@ -32,6 +32,7 @@ connects, with no switch to stop it).
 
 Every run page has six views, one tab each. Every number is a button: it opens the figure's
 definition, numerator, denominator, scope, version, exclusions and the records it came from.
+Double-click a number to open it straight at its records.
 
 - **Overview**: the leaderboard (Q, median and P95 time, cost per attempt, first-attempt
   success, promotion blocks, frontier), Q against a chosen axis with cost as bubble area,
@@ -90,6 +91,19 @@ the dashboard's own prose (view intros, the setup switches, grades, step names, 
 `src/lib/plain.ts`. Explanations sit in tap-to-open "What is this?" boxes, never only in a
 tooltip. A new figure needs its plain text in `plain.py`, or the read API refuses to start; a
 new view, step or control needs its words in `plain.ts`.
+
+**Filters before the frontier**: on the Overview, set aside arms with promotion blocks,
+over a cost cap per attempt, or over a median-time cap. A set-aside arm stays in the table
+with its reason but neither joins the frontier nor dominates an arm on it. **Compared
+arms** limits every view to a cohort: questions are paired over those arms only, while the
+judged pool still holds every arm's evidence, so a score does not move with the cohort.
+Both live in the URL; Clear drops them.
+
+**Types against the API**: `src/lib/contract/*.json` are samples of the read API's JSON, and
+`src/lib/contract.test.ts` checks `types.ts` against them with `tsc`. A Python test fails
+when a view's shape drifts from the samples. After changing a view, refresh them:
+`cd services/api && .venv/bin/python -m theoeval.contract_samples --write`, then
+`npm run typecheck` here.
 
 **Phones**: every view fits a 430 px screen. Wide tables scroll sideways inside their own
 box; the page never does.

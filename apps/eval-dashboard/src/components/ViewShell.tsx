@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cohortArms } from "@/lib/format";
 import { Suspense } from "react";
 import { Explain } from "./Explain";
 import { Indicators } from "./Indicators";
@@ -49,7 +50,11 @@ export function ViewShell({
       <RunNav runId={head.run.run_id} active={active} query={query} />
       {WEIGHTED.has(active) ? (
         <Suspense>
-          <ProfileBar exploratory={head.exploratory} arms={head.arms.map((a) => a.arm_id)} baseline={head.baseline} />
+          <ProfileBar
+            exploratory={head.exploratory}
+            arms={cohortArms(head).map((a) => a.arm_id)}
+            baseline={head.baseline}
+          />
         </Suspense>
       ) : null}
       {head.no_comparison ? (

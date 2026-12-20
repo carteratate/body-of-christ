@@ -79,9 +79,10 @@ export function Pareto({ arms }: { arms: Arm[] }) {
                 cx={sx(p.x)}
                 cy={sy(p.y)}
                 r={r}
-                fill={p.a.frontier ? "var(--accent)" : "var(--g2)"}
+                fill={p.a.filtered_out.length ? "none" : p.a.frontier ? "var(--accent)" : "var(--g2)"}
                 fillOpacity={0.7}
                 stroke="var(--fg)"
+                strokeDasharray={p.a.filtered_out.length ? "3 2" : undefined}
                 strokeWidth={p.a.frontier ? 1.5 : 0.5}
               />
               <text x={right ? sx(p.x) - r - 3 : sx(p.x) + r + 3} y={sy(p.y) + 4} textAnchor={right ? "end" : "start"}>
@@ -93,7 +94,8 @@ export function Pareto({ arms }: { arms: Arm[] }) {
       </svg>
       <p className="small muted">
         Coloured with a heavy outline: a best trade-off (no other setup is at least as good on score, time and cost, and
-        better on one). A bigger bubble costs more per search. A best trade-off is not proof the difference is real.
+        better on one). A bigger bubble costs more per search. Hollow and dashed: set aside by a filter above. A best
+        trade-off is not proof the difference is real.
       </p>
     </div>
   );
