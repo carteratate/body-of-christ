@@ -2,7 +2,7 @@
 recovery (#689, step 2A of #686).
 
 - ``suite``         the benchmark cases (legacy-80 migrated exactly; the 20 new ones in
-                    ``new_cases.jsonl`` once Carter has read them) and the named suites
+                    ``new_cases.jsonl``) and the named suites
                     smoke-10 ⊂ development-30 ⊂ full-100, legacy-80 ⊂ full-100;
 - ``defaults``      the fresh visitor's search, checked against the API (and, by the web's
                     own test, against the web's request);
