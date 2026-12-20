@@ -83,3 +83,18 @@ def test_bad_filters_are_refused(client):
     for params in ({"cost_cap": "x"}, {"cost_cap": "-1"}, {"latency_cap": "nan"}, {"arms": "a000,zzz"},
                    {"arms": "a000", "baseline": "a111"}):
         assert client.get("/api/runs/flt/views/overview", params=params).status_code == 422, params
+
+
+def test_a_port_left_in_time_wait_is_free_but_a_listener_is_not():
+    import socket as so
+
+    from theoeval.__main__ import _port_free
+
+    srv = so.socket()
+    srv.setsockopt(so.SOL_SOCKET, so.SO_REUSEADDR, 1)
+    srv.bind(("127.0.0.1", 0))
+    port = srv.getsockname()[1]
+    srv.listen()
+    assert not _port_free("127.0.0.1", port)
+    srv.close()
+    assert _port_free("127.0.0.1", port)

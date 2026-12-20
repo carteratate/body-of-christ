@@ -5,7 +5,8 @@ import { useState } from "react";
 
 // Filters applied before the frontier (correctness, budget) and the compared arms (cohort).
 // Kept in the URL like the profile; the cohort follows you to every tab, the filters are the
-// Overview's. Clear drops them all.
+// Overview's. Clear drops them all. The checkboxes answer at once (local state); the page
+// remounts this bar with the server's values when the URL changes (key={query}).
 export function FilterBar({
   arms,
   filters,
@@ -20,6 +21,8 @@ export function FilterBar({
   const params = useSearchParams();
   const [cost, setCost] = useState(filters.cost_cap === null ? "" : String(filters.cost_cap));
   const [latency, setLatency] = useState(filters.latency_cap === null ? "" : String(filters.latency_cap));
+  const [blocked, setBlocked] = useState(filters.exclude_blocked);
+  const [chosen, setChosen] = useState<string[]>(cohort);
   const go = (next: URLSearchParams) =>
     router.replace(`${path}${next.toString() ? `?${next}` : ""}`, { scroll: false });
   const set = (k: string, v: string | null) => {
@@ -29,10 +32,11 @@ export function FilterBar({
     go(next);
   };
   const toggleArm = (arm: string) => {
-    const now = new Set(cohort);
+    const now = new Set(chosen);
     if (now.has(arm)) now.delete(arm);
     else now.add(arm);
     const list = arms.filter((a) => now.has(a));
+    setChosen(list.length ? list : arms);
     // Every arm (or none) is no cohort at all; a baseline outside the cohort is dropped.
     const next = new URLSearchParams(params.toString());
     if (list.length === 0 || list.length === arms.length) next.delete("arms");
@@ -50,8 +54,11 @@ export function FilterBar({
         <label>
           <input
             type="checkbox"
-            checked={filters.exclude_blocked}
-            onChange={(e) => set("blocked", e.target.checked ? "exclude" : null)}
+            checked={blocked}
+            onChange={(e) => {
+              setBlocked(e.target.checked);
+              set("blocked", e.target.checked ? "exclude" : null);
+            }}
             data-testid="filter-blocked"
           />{" "}
           set aside arms with promotion blocks
@@ -111,7 +118,7 @@ export function FilterBar({
           <label key={a}>
             <input
               type="checkbox"
-              checked={cohort.includes(a)}
+              checked={chosen.includes(a)}
               onChange={() => toggleArm(a)}
               data-testid={`cohort-${a}`}
             />{" "}

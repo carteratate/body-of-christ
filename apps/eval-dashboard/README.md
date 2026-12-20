@@ -32,6 +32,7 @@ connects, with no switch to stop it).
 
 Every run page has six views, one tab each. Every number is a button: it opens the figure's
 definition, numerator, denominator, scope, version, exclusions and the records it came from.
+Double-click a number to open it straight at its records.
 
 - **Overview**: the leaderboard (Q, median and P95 time, cost per attempt, first-attempt
   success, promotion blocks, frontier), Q against a chosen axis with cost as bubble area,
@@ -80,6 +81,19 @@ invalid try then a valid one, a backend error then a subscription limit, jobs ne
 dispatched, a second pool version nothing has judged, and a calibration report in the
 agreed shape. Its judgments are `synthetic` and repeat the fixture's grades, so scores do
 not move.
+
+**Filters before the frontier**: on the Overview, set aside arms with promotion blocks,
+over a cost cap per attempt, or over a median-time cap. A set-aside arm stays in the table
+with its reason but neither joins the frontier nor dominates an arm on it. **Compared
+arms** limits every view to a cohort: questions are paired over those arms only, while the
+judged pool still holds every arm's evidence, so a score does not move with the cohort.
+Both live in the URL; Clear drops them.
+
+**Types against the API**: `src/lib/contract/*.json` are samples of the read API's JSON, and
+`src/lib/contract.test.ts` checks `types.ts` against them with `tsc`. A Python test fails
+when a view's shape drifts from the samples. After changing a view, refresh them:
+`cd services/api && .venv/bin/python -m theoeval.contract_samples --write`, then
+`npm run typecheck` here.
 
 **Phones**: every view fits a 430 px screen. Wide tables scroll sideways inside their own
 box; the page never does.

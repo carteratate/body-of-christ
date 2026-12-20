@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 
 const OPENED = "theoeval-fig-open";
+const DOUBLE_MS = 220;
 import type { Definition, Figure } from "@/lib/types";
 
 export function showFigure(f: Figure, digits = 2): string {
@@ -31,13 +32,20 @@ export function Fig({
   const [open, setOpen] = useState(false);
   const [toRecords, setToRecords] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
+  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
   const records = useRef<HTMLHeadingElement>(null);
   const id = useId();
-  const show = (records: boolean) => {
-    setToRecords(records);
+  const show = (jump: boolean) => {
+    setToRecords(jump);
     setOpen(true);
     window.dispatchEvent(new CustomEvent(OPENED, { detail: id }));
   };
+  useEffect(
+    () => () => {
+      if (pending.current) clearTimeout(pending.current);
+    },
+    [],
+  );
   useEffect(() => {
     const onOther = (e: Event) => {
       if ((e as CustomEvent<string>).detail !== id) setOpen(false);
@@ -73,8 +81,15 @@ export function Fig({
         type="button"
         ref={opener}
         className="fig"
-        onClick={() => show(false)}
-        onDoubleClick={() => show(true)}
+        onClick={(e) => {
+          // A keyboard press (detail 0) opens at once. A mouse click waits a moment for a
+          // second click, because the open drawer would cover the number (full width on a
+          // phone) and swallow the double-click.
+          if (pending.current) clearTimeout(pending.current);
+          if (e.detail === 0) return show(false);
+          if (e.detail >= 2) return show(true);
+          pending.current = setTimeout(() => show(false), DOUBLE_MS);
+        }}
         data-testid={testid}
         title="Open its definition and sources (double-click: straight to its records)"
       >

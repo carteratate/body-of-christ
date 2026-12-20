@@ -32,7 +32,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   return (
     <ViewShell head={v} active="Overview" query={query}>
       <Suspense>
-        <FilterBar arms={v.arms.map((a) => a.arm_id)} filters={v.filters} cohort={v.cohort} />
+        <FilterBar key={query} arms={v.arms.map((a) => a.arm_id)} filters={v.filters} cohort={v.cohort} />
       </Suspense>
       <h2>Leaderboard</h2>
       <div className="scroll">
