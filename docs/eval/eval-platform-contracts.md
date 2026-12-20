@@ -174,6 +174,49 @@ prints a dry-run plan. Both call nothing.
   `check_resume` refuses a run recorded under another plan. It assumes one process
   writes the run at a time.
 
+## Tracing the real runner (step 2B)
+
+`runner.run(..., trace=StageTrace())` records what each narrowing did to each passage
+(`app/rag/pipelines/trace.py`); `theoeval/trace_adapter.py` turns the trace into
+`StageEvent`s (`stage_events`) and a row per stage instance (`stage_summaries`, which
+also carries what no passage can: HyDE's vector count, a failed path). Production passes
+no trace, and a run with one decides exactly what a run without one decides:
+`tests/test_theoeval_tracing.py` holds both to runs recorded from master's runner.
+
+| Stage | Per | Drops (reason) or other decision |
+|---|---|---|
+| `hyde` | collection | names no passage; `info.vectors` |
+| `retrieve:hyde`, `retrieve:query`, `retrieve:fts` | path (`path_label` `hyde`, `hyde_1`, ...) | ranked list; a failed path has `info.failed` |
+| `fuse` | collection | `fusion_cutoff` (`cutoff` = RRF top-n) |
+| `eligibility` | collection | `not_in_corpus`, `not_searchable` (`eligible` false) |
+| `collection_trim` | collection | `cohere_unit_budget` (`cutoff` = documents sent) |
+| `cohere` | collection | reorders; on failure `info.fallback` and `rrf_fallback` scores |
+| `seat_trim` | collection | `below_keep_floor`, `beyond_seats`, `global_cap` |
+| `listwise` | run | reorders; `info.fallback` when the upstream order stood |
+| `dedup` | run | `below_include_floor`; a near-duplicate is `merged` |
+| `source_cap` | run | `per_source_cap` (`source_cap` = allowance) |
+| `collection_guarantee`, `min_floor` | run | `added` with a reason |
+| `quota_cap` | run | `quota_cap` (`cutoff` = quota) |
+| `attach_context` | card | `attached`, with `attached_to` and `relation` |
+| `display` | run | the results in order |
+
+The listwise model scores every card it is given, so no stage emits `not_selected`
+today; a low score is dropped at `dedup` under the include floor.
+
+`theoeval/ports.py` fakes the runner's ports at their lowest seams and logs every call,
+which is how a test shows that a disabled stage made none. `tests/runner_scenarios.py`
+holds the fixed scenarios (ties, failures, partial results, focused search); regenerate
+the golden file only from master's runner, as its `__main__` says.
+
+**Fastlane arms.** `registry.FASTLANE_ARMS` holds `000` to `111` (HyDE, Cohere,
+listwise) and `registry.FASTLANE_CONTROL` pins production; `fastlane_arm(code)` reads
+either. They are not in `PIPELINES`, so nothing outside evaluation can name them. All run
+keyword search in `min_match` mode with production's other settings. Without Cohere an
+arm uses `FastlaneRerankConfig`: `x00` returns the fused candidates in RRF order
+(contract `rrf-order-v1`), and `x01` seats each collection's first
+`TerminalSeats(10, 80, 25)` in RRF order, with no score floor, for the listwise call.
+`111` equals the control apart from its name, and runs identically on the fakes.
+
 ## Open for later steps
 
 - **Judgment pools.** `Score.pool_version` names a frozen pool, but no Pool record or pool

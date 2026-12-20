@@ -6,6 +6,9 @@ Two modes, selected by whether a pipeline adds an LLM after Cohere:
 - `both`         — Cohere per collection keeping `quota + extra`, merged and trimmed
                    to a global cap, then ONE listwise LLM call over the whole pool.
 
+Evaluation's Fastlane arms add two routes without Cohere, `fusion_only` and
+`listwise_only`, which only `FastlaneRerankConfig` selects (see it).
+
 `both` returns two lists. The second is every Cohere-scored candidate, which
 `collection_guarantee` needs: it injects a result for any selected collection missing
 after dedup, and a collection whose candidates all fell below the keep floor
