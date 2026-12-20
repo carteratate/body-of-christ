@@ -32,7 +32,7 @@ from pydantic import BaseModel
 from theoeval.artifacts import default_home
 from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
-from theoeval.records import Attempt, Judgment, Manifest, Passage, StageEvent
+from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, StageEvent
 from theoeval.scoring import ORIGINAL, PROFILES, Profile
 from theoeval.scoring_run import case_pools, displayed, passage_grades, score_attempts, score_run, set_grades
 
@@ -107,8 +107,13 @@ class RunReader:
         self.con = connect()
         try:
             self.export = json.loads((tables / "export.json").read_text("utf-8"))
-            for name in TABLES:
-                self.con.execute(f"CREATE VIEW {name} AS SELECT * FROM read_parquet({sql_path(tables / (name + '.parquet'))})")
+            for name, model in TABLES.items():
+                path = tables / (name + ".parquet")
+                if path.exists():
+                    self.con.execute(f"CREATE VIEW {name} AS SELECT * FROM read_parquet({sql_path(path)})")
+                else:  # exported before this table existed (cases, 2D): empty, with its columns
+                    cols = ", ".join(f"{k} {'VARCHAR' if t == 'JSON' else t}" for k, t in columns(model).items())
+                    self.con.execute(f"CREATE TABLE {name} ({cols})")
         except BaseException:
             self.con.close()
             raise
@@ -161,7 +166,7 @@ class RunReader:
         """Everything left out of a score or scored with a penalty, with its reason (the plan:
         disclose every exclusion): excluded attempts, flagged attempts, and questions left out of
         every arm's average because some arm has no score for them."""
-        scored = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records)
+        scored = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records, self.cases)
         out = [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
                 "reason": s.excluded} for s in scored if s.excluded]
         out += [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
@@ -269,20 +274,26 @@ class RunReader:
                       for c in cases],
         }
 
-    def _questions(self) -> dict[str, str]:
-        """Case questions come from the committed fixture specs (a run stores only case ids)."""
-        out = {}
-        for spec in FIXTURES.glob("*/spec.json"):
-            case = json.loads(spec.read_text("utf-8"))["case"]
-            out[case["case_id"]] = case["question"]
+    @cached_property
+    def cases(self) -> dict[str, Case]:
+        """The run's own Case records; a run exported before they were stored falls back to
+        the committed fixture specs."""
+        out = {c.case_id: c for c in self.records("cases", Case)}
+        if not out:
+            for spec in FIXTURES.glob("*/spec.json"):
+                c = Case.model_validate(json.loads(spec.read_text("utf-8"))["case"])
+                out[c.case_id] = c
         return out
 
+    def _questions(self) -> dict[str, str]:
+        return {k: c.question for k, c in self.cases.items()}
+
     def _case(self, case_id: str) -> dict[str, Any]:
-        for spec in FIXTURES.glob("*/spec.json"):
-            case = json.loads(spec.read_text("utf-8"))["case"]
-            if case["case_id"] == case_id:
-                return {k: case.get(k) for k in ("case_id", "question", "intent", "profile", "tags", "difficulty")}
-        return {"case_id": case_id, "question": None}
+        c = self.cases.get(case_id)
+        if c is None:
+            return {"case_id": case_id, "question": None}
+        return {"case_id": c.case_id, "question": c.question, "intent": c.intent, "profile": c.profile,
+                "tags": list(c.tags), "difficulty": c.difficulty, "category": c.category, "family_id": c.family_id}
 
     # -- question inspector ----------------------------------------------------------
 
@@ -419,8 +430,10 @@ class RunReader:
     # -- exploratory rescoring -------------------------------------------------------
 
     def explore(self, profile: Profile) -> dict[str, Any]:
-        per_attempt = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records)
-        scores = score_run(self.manifest, self.attempts, self.events, self.judgments, profile, self.passage_records)
+        per_attempt = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records,
+                                     self.cases)
+        scores = score_run(self.manifest, self.attempts, self.events, self.judgments, profile, self.passage_records,
+                           self.cases)
         return {
             "exploratory": True,
             "profile": {"weights": profile.weights, "signal": profile.signal, "yield_scale": profile.yield_scale,

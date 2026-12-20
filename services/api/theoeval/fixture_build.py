@@ -45,8 +45,9 @@ _SPAN_PROVIDERS = {
 }
 
 
-def attempt_id(run_id: str, arm_id: str, repetition: int = 0) -> str:
-    return f"{run_id}:{arm_id}:{repetition}"
+def attempt_id(run_id: str, arm_id: str, repetition: int = 0, case_key: str | None = None) -> str:
+    """``case_key`` keeps attempt ids unique when one run holds several cases."""
+    return f"{run_id}:{arm_id}:{repetition}" if case_key is None else f"{run_id}:{case_key}:{arm_id}:{repetition}"
 
 
 def rrf(paths: dict[str, list[str]], k: int) -> list[tuple[str, float]]:
@@ -101,7 +102,8 @@ def build(name: str) -> dict[str, list]:
     return trace(spec, passages, spec["manifest"]["run_id"], SpecProviders(spec))
 
 
-def trace(spec: dict, passages: dict[str, Passage], run_id: str, providers: Providers) -> dict[str, list]:
+def trace(spec: dict, passages: dict[str, Passage], run_id: str, providers: Providers,
+          case_key: str | None = None) -> dict[str, list]:
     """Expand one spec into a run's records, asking ``providers`` for each answer."""
     alias = spec["aliases"]
     collection = {a: passages[alias[a]].collection for a in alias}
@@ -116,7 +118,7 @@ def trace(spec: dict, passages: dict[str, Passage], run_id: str, providers: Prov
 
     for arm_raw in spec["arms"]:
         arm = ArmConfig.model_validate(arm_raw)
-        att = attempt_id(run_id, arm.arm_id)
+        att = attempt_id(run_id, arm.arm_id, case_key=case_key)
         seq = 0
         parents: tuple[str, ...] = ()
 

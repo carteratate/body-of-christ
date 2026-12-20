@@ -33,6 +33,7 @@ from theoeval.artifacts import RunDir, latest_attempts, read_jsonl
 from theoeval.records import (
     ArmConfig,
     Attempt,
+    Case,
     Judgment,
     Manifest,
     Passage,
@@ -46,6 +47,7 @@ EXPORT_VERSION = 1
 TABLES: dict[str, type[BaseModel]] = {
     "manifest": Manifest,
     "arms": ArmConfig,
+    "cases": Case,
     "attempts": Attempt,
     "passages": Passage,
     "stage_events": StageEvent,
@@ -119,6 +121,7 @@ def export_run(rd: RunDir) -> Path:
     tables: dict[str, list[BaseModel]] = {
         "manifest": [manifest],
         "arms": list(manifest.arms),
+        "cases": list(rd.iter(Case)),
         "attempts": latest_attempts(rd.iter(Attempt)),
         "passages": list(rd.iter(Passage)),
         "stage_events": list(rd.iter(StageEvent)),

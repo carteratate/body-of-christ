@@ -52,8 +52,9 @@ registry entry, such as production as its own control arm.
 ```
 $THEOEVAL_HOME/runs/<run_id>/        default ~/.local/share/theoeval; refused inside Git
     manifest.json                    written once, atomically; a run id is never reused
-    attempts.jsonl  passages.jsonl  stage_events.jsonl  provider_spans.jsonl  judgments.jsonl
-                                     append-only, one validated record per line, fsynced
+    cases.jsonl  attempts.jsonl  passages.jsonl  stage_events.jsonl  provider_spans.jsonl  judgments.jsonl
+                                     append-only, one validated record per line, fsynced;
+                                     cases.jsonl (2D) holds each case as the run read it
     derived/<name>.jsonl             recomputable outputs (scores per profile), replaced atomically
     tables/                          Parquet exports queried with DuckDB (theoeval/export.py), replaced whole
 ```
