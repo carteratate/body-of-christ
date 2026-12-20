@@ -534,6 +534,18 @@ async def guest_search(body: GuestSearchRequest, request: Request) -> StreamingR
     )
 
 
+_PREFERENCE_COLUMNS = ("preferred_translation, default_collections, default_quota, "
+                       "last_standard_quota, theme")
+_CLAIM_PREFERENCES_SQL = f"""INSERT INTO user_preferences
+           (user_id, preferred_translation, default_collections,
+            default_quota, last_standard_quota)
+       VALUES ($1,$2,$3,$4,$5)
+       ON CONFLICT (user_id) DO NOTHING
+       RETURNING {_PREFERENCE_COLUMNS}"""
+_ACCOUNT_PREFERENCES_SQL = (
+    f"SELECT {_PREFERENCE_COLUMNS} FROM user_preferences WHERE user_id=$1")
+
+
 @router.post("/guest/claim", response_model=ClaimGuestSessionResponse)
 async def claim_guest_session(
     body: ClaimGuestSessionRequest,
@@ -663,25 +675,21 @@ async def claim_guest_session(
                     )
                 saved_preferences = None
                 if body.preferences is not None:
+                    # The guest's draft seeds an account that has no saved settings
+                    # yet; an existing account keeps its own (Carter, 20 Dec 2026).
+                    # Either way the account's settings are returned: the web treats
+                    # a claim without them as failed.
                     saved_preferences = await conn.fetchrow(
-                        """INSERT INTO user_preferences
-                               (user_id, preferred_translation, default_collections,
-                                default_quota, last_standard_quota)
-                           VALUES ($1,$2,$3,$4,$5)
-                           ON CONFLICT (user_id) DO UPDATE SET
-                               preferred_translation=EXCLUDED.preferred_translation,
-                               default_collections=EXCLUDED.default_collections,
-                               default_quota=EXCLUDED.default_quota,
-                               last_standard_quota=EXCLUDED.last_standard_quota,
-                               updated_at=now()
-                           RETURNING preferred_translation, default_collections,
-                                     default_quota, last_standard_quota, theme""",
+                        _CLAIM_PREFERENCES_SQL,
                         uuid.UUID(user.user_id),
                         body.preferences.preferred_translation,
                         body.preferences.default_collections,
                         body.preferences.default_quota,
                         body.preferences.last_standard_quota,
                     )
+                    if saved_preferences is None:
+                        saved_preferences = await conn.fetchrow(
+                            _ACCOUNT_PREFERENCES_SQL, uuid.UUID(user.user_id))
                 if trials:
                     await conn.execute(
                         """UPDATE guest_trials SET claimed_by=$2, claimed_at=now()

@@ -851,6 +851,53 @@ async def test_claim_saves_and_confirms_the_complete_guest_preference_draft():
     )
 
 
+@pytest.mark.asyncio
+async def test_claim_keeps_an_existing_accounts_saved_preferences():
+    """Signing in to an account that already has settings keeps them; the guest's
+    draft only seeds an account with none (Carter, 20 Dec 2026). The claim still
+    returns the account's settings, which the web needs to finish the transfer."""
+    from app.routes.guest_search import claim_guest_session
+
+    current_user = "00000000-0000-0000-0000-000000000789"
+    account_preferences = {
+        "preferred_translation": "CPDV",
+        "default_collections": ["catechism", "summa"],
+        "default_quota": 5,
+        "last_standard_quota": 5,
+        "theme": "light",
+    }
+    conn = AsyncMock()
+    conn.fetchval.side_effect = [False, None]
+    conn.fetch.return_value = []
+    conn.fetchrow.side_effect = [None, account_preferences]  # the insert found a row
+    conn.transaction = MagicMock(return_value=AsyncMock(
+        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
+    pool = MagicMock()
+    pool.acquire = MagicMock(return_value=AsyncMock(
+        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+
+    with patch("app.routes.guest_search.get_pool", return_value=pool):
+        result = await claim_guest_session(
+            ClaimGuestSessionRequest(
+                session_token=GUEST_TOKEN,
+                preferences=GuestDraftPreferences(
+                    preferred_translation="CPDV",
+                    default_collections=["bible"],
+                    default_quota=10,
+                    last_standard_quota=3,
+                ),
+            ),
+            AuthUser(user_id=current_user),
+        )
+
+    assert result.preferences is not None
+    assert result.preferences.default_collections == ["catechism", "summa"]
+    assert result.preferences.default_quota == 5
+    insert, select = conn.fetchrow.await_args_list
+    assert "ON CONFLICT (user_id) DO NOTHING" in insert.args[0]
+    assert select.args[0].startswith("SELECT") and select.args[1:] == (uuid.UUID(current_user),)
+
+
 def test_claim_public_route_saves_and_confirms_guest_preferences(client):
     current_user = "00000000-0000-0000-0000-000000000789"
     conn = AsyncMock()
