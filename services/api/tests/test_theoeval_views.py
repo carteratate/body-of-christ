@@ -1,0 +1,208 @@
+"""Step 2D (#692): the six views, and the exit test's three hand reconciliations: one quality
+score, one critical path and one bill, each worked out here without the code under test."""
+
+from __future__ import annotations
+
+import math
+import socket
+from decimal import Decimal
+
+import pytest
+from fastapi.testclient import TestClient
+
+from theoeval.readapi import RunReader, make_app
+from theoeval.records import ProviderSpan
+from theoeval.sample import run_sample
+from theoeval.synthetic import PRICES, run_synthetic
+from theoeval.views import Views, critical_path
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    def refuse(*_a, **_k):
+        raise AssertionError("the views must not touch the network")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+
+
+@pytest.fixture(scope="module")
+def home(tmp_path_factory):
+    return tmp_path_factory.mktemp("views-home")
+
+
+@pytest.fixture(scope="module")
+def prayer(home):
+    return run_sample("prayer", home=home, run_id="views-prayer")
+
+
+@pytest.fixture(scope="module")
+def synthetic(home):
+    return run_synthetic(home=home, run_id="views-synthetic", n_cases=10, seed=0)
+
+
+@pytest.fixture(scope="module")
+def client(home, prayer, synthetic):
+    return TestClient(make_app(home))
+
+
+def _w(i):
+    return 1 / math.log2(i + 1)
+
+
+# --- Hand reconciliation 1: a quality score --------------------------------------------
+
+
+def test_a111s_q_on_the_prayer_fixture_reconciles_by_hand(client):
+    # a111 displays grades 3 3 4 3 4 3 (Matthew, Philippians, ST ad 1, ST ad 3, Augustine to
+    # Proba, Catena). The pool holds every passage either arm saw: 4 4 4 3 3 3 3 2 2 1 1 0.
+    shown = [3, 3, 4, 3, 4, 3]
+    pool = sorted([4, 4, 4, 3, 3, 3, 3, 2, 2, 1, 1, 0], reverse=True)
+    dcg = sum((2**g - 1) * _w(i) for i, g in enumerate(shown, start=1))
+    ideal = sum((2**g - 1) * _w(i) for i, g in enumerate(pool[:10], start=1))
+    R = 100 * dcg / ideal
+    Y = 100 * (1 - math.exp(-(0.6 * 4 + 1.0 * 2) / 4))  # four 3s (0.6), two 4s (1.0)
+    P = 100.0  # every card is 3+, signal value 1
+    C, H = 25 * 3, 25 * 3  # the set judge: complementarity 3, holistic 3
+    Q = 0.30 * R + 0.25 * Y + 0.20 * P + 0.15 * C + 0.10 * H
+    q = client.get("/api/runs/views-prayer/views/quality").json()
+    a111 = next(a for a in q["arms_data"] if a["arm_id"] == "a111")
+    assert a111["Q"]["value"] == pytest.approx(Q)
+    assert a111["components"]["R"]["value"] == pytest.approx(R)
+    assert a111["components"]["Y"]["value"] == pytest.approx(Y)
+    assert a111["Q"]["denominator"] == 1 and a111["Q"]["n_contributing"] > 0
+
+
+# --- Hand reconciliation 2: a critical path --------------------------------------------
+
+
+def test_a111s_critical_path_on_the_prayer_fixture_reconciles_by_hand(client):
+    # Spec timings (ms): fts 0-310, hyde 0-880, embed 880-1030, query 880-1080,
+    # retrieve:hyde 1030-1240, cohere 1240-1650, listwise 1650-4150. The chain of waits that
+    # ends last: hyde -> embed -> retrieve:hyde -> cohere -> listwise, 0 to 4150 ms. Summing
+    # every duration (310+880+150+200+210+410+2500 = 4660) would overstate it.
+    lat = client.get("/api/runs/views-prayer/views/latency", params={"attempt": "views-prayer:a111:0"}).json()
+    w = lat["waterfall"]
+    assert w["critical_path"]["value"] == 4150
+    assert w["critical_path"]["numerator"] == "hyde + embed + retrieve:hyde + cohere + listwise"
+    assert w["sum_of_durations_ms"] == 4660 and w["attempt_ms"] == 4150
+    assert w["first_backend_result_ms"] == 310
+    assert lat["missing"] == ["browser render", "first grade 3+ displayed"]
+
+
+def test_parallel_spans_are_never_summed():
+    s = [ProviderSpan(span_id=n, stage="retrieve:fts", provider="f", billing="fake", start_ns=a, end_ns=b)
+         for n, a, b in (("a", 0, 100), ("b", 0, 90), ("c", 100, 150))]
+    assert critical_path(s) == (["a", "c"], 150)
+
+
+# --- Hand reconciliation 3: a bill -----------------------------------------------------
+
+
+def test_one_synthetic_attempts_bill_reconciles_by_hand(synthetic, client):
+    r = RunReader(synthetic.path)
+    try:
+        att = "views-synthetic:synthetic-00:a111:0"
+        spans = [s for s in r.records("provider_spans", ProviderSpan) if s.attempt_id == att]
+    finally:
+        r.close()
+    u = {s.stage: s.usage for s in spans}
+    # Pinned prices: HyDE $1/M in, $5/M out; embedding $0.02/M; Cohere $0.002 per search unit;
+    # listwise $3/M in, $15/M out. Retrieval calls are unpriced.
+    hand = (Decimal(str(u["hyde"]["input_tokens"])) * Decimal("1") / 10**6
+            + Decimal(str(u["hyde"]["output_tokens"])) * Decimal("5") / 10**6
+            + Decimal(str(u["embed"]["input_tokens"])) * Decimal("0.02") / 10**6
+            + Decimal(str(u["cohere"]["search_units"])) * Decimal("0.002")
+            + Decimal(str(u["listwise"]["input_tokens"])) * Decimal("3") / 10**6
+            + Decimal(str(u["listwise"]["output_tokens"])) * Decimal("15") / 10**6)
+    assert PRICES["cohere"]["search_units"] == Decimal("0.002")
+    cost = client.get("/api/runs/views-synthetic/views/cost").json()
+    got = next(x for x in cost["per_attempt"] if x["attempt_id"] == att)["estimate"]
+    assert got == pytest.approx(float(hand), abs=1e-9)
+    assert all(a["spend"]["value"] == 0 for a in cost["arms_data"])  # fakes spend nothing
+
+
+# --- The views ------------------------------------------------------------------------
+
+
+def test_every_view_answers_with_indicators_and_drill_down(client):
+    for name in ("overview", "quality", "trace", "latency", "cost", "reliability"):
+        v = client.get(f"/api/runs/views-synthetic/views/{name}").json()
+        assert v["indicators"]["fixture"] and v["indicators"]["synthetic_judgments"], name
+        assert v["exploratory"] is False
+    o = client.get("/api/runs/views-synthetic/views/overview").json()
+    q = o["arms_data"][0]["Q"]
+    assert set(q) >= {"value", "numerator", "denominator", "scope", "version", "exclusions", "contributing"}
+    assert client.get("/api/runs/views-synthetic/views/nope").status_code == 404
+    assert client.get("/api/runs/views-synthetic/views/trace", params={"arm": "zzz"}).status_code == 422
+
+
+def test_the_frontier_holds_no_dominated_arm(client):
+    arms = client.get("/api/runs/views-synthetic/views/overview").json()["arms_data"]
+    vals = {a["arm_id"]: (a["Q"]["value"], a["latency_median"]["value"], a["cost_per_attempt"]["value"]) for a in arms}
+    for a in arms:
+        for d in a["dominated_by"]:
+            qa, ta, ca = vals[a["arm_id"]]
+            qd, td, cd = vals[d]
+            assert qd >= qa and td <= ta and cd <= ca and (qd > qa or td < ta or cd < ca)
+        assert a["frontier"] == (not a["dominated_by"])
+
+
+def test_a_local_reweighting_is_labelled_exploratory_and_reranks(client):
+    base = client.get("/api/runs/views-synthetic/views/overview").json()
+    moved = client.get("/api/runs/views-synthetic/views/overview", params={"R": 1, "Y": 0, "P": 0, "C": 0, "H": 0}).json()
+    assert moved["exploratory"] is True and moved["profile"]["name"] == "exploratory"
+    assert [a["Q"]["value"] for a in moved["arms_data"]] != [a["Q"]["value"] for a in base["arms_data"]]
+    same = client.get("/api/runs/views-synthetic/views/overview", params={"R": 0.3}).json()
+    assert same["exploratory"] is False  # the frozen weights, typed again, are not exploratory
+
+
+def test_quality_compares_arms_only_on_paired_open_questions(client, synthetic):
+    q = client.get("/api/runs/views-synthetic/views/quality").json()
+    r = RunReader(synthetic.path)
+    try:
+        open_cases = {c for c, case in r.cases.items() if case.profile == "open"}
+    finally:
+        r.close()
+    assert set(q["paired_cases"]) < open_cases  # the degraded a100 attempt drops its question for every arm
+    a000 = next(a for a in q["arms_data"] if a["arm_id"] == "a000")
+    assert a000["vs_baseline"]["n_cases"] == len(q["paired_cases"])
+    assert a000["exact"] and a000["gap"]  # reported under their own profiles
+
+
+def test_reliability_shows_the_failure_its_retry_and_the_degradation(client):
+    rel = {a["arm_id"]: a for a in client.get("/api/runs/views-synthetic/views/reliability").json()["arms_data"]}
+    assert rel["a001"]["failures"][0]["reason"] == "listwise timed out (synthetic)"
+    assert rel["a001"]["retries"][0]["parent"] == rel["a001"]["failures"][0]["attempt_id"]
+    assert rel["a001"]["first_attempt_success"]["value"] == pytest.approx(9 / 10)
+    assert rel["a001"]["experienced_success"]["value"] == 1
+    assert rel["a100"]["degraded"][0]["degradations"] == ["hyde_partial"]
+
+
+def test_cost_per_success_counts_the_failed_attempts_spend(client):
+    cost = {a["arm_id"]: a for a in client.get("/api/runs/views-synthetic/views/cost").json()["arms_data"]}
+    a001 = cost["a001"]
+    assert a001["per_success"]["numerator"] == pytest.approx(a001["estimate"]["value"])
+    assert a001["per_success"]["denominator"] == 10
+
+
+def test_trace_macro_averages_and_names_what_replaced_each_lost_strong_passage(client):
+    t = client.get("/api/runs/views-synthetic/views/trace", params={"arm": "a111"}).json()
+    stages = [s["stage"] for s in t["stages"]]
+    assert stages.index("collection_trim") < stages.index("listwise") < stages.index("display")
+    eff = next(s for s in t["stages"] if s["stage"] == "collection_trim")["figures"]["efficiency"]
+    assert 0 < eff["value"] <= 1 and eff["denominator"] <= 10
+    assert all(x["lost_grade"] >= 3 for x in t["lost_strong"])
+    assert t["lost_strong"] and all("kept_grade" in x for x in t["lost_strong"])
+
+
+def test_views_reproduce_on_the_same_seed(home, synthetic):
+    other = run_synthetic(home=home, run_id="views-synthetic-again", n_cases=10, seed=0)
+    a, b = RunReader(synthetic.path), RunReader(other.path)
+    try:
+        qa = [x["Q"]["value"] for x in Views(a).overview()["arms_data"]]
+        qb = [x["Q"]["value"] for x in Views(b).overview()["arms_data"]]
+    finally:
+        a.close()
+        b.close()
+    assert qa == qb

@@ -544,6 +544,23 @@ def make_app(home: Path | None = None) -> FastAPI:
     def passage(run_id: str, attempt_id: str, passage_id: str):
         return with_reader(run_id, lambda r: r.passage_trace(attempt_id, passage_id))
 
+    @app.get("/api/runs/{run_id}/views/{name}")
+    def view(run_id: str, name: str, request: Request):
+        from theoeval.views import Views
+
+        if name not in ("overview", "quality", "trace", "latency", "cost", "reliability"):
+            raise HTTPException(404, "no such view")
+        q = dict(request.query_params)
+
+        def go(r: RunReader):
+            v = Views(r, profile_from(q), baseline=q.get("baseline") or None)
+            if name == "trace":
+                return v.trace(q.get("arm") or v.arm_ids[-1])
+            if name == "latency":
+                return v.latency(q.get("attempt") or None)
+            return getattr(v, name)()
+        return with_reader(run_id, go)
+
     @app.get("/api/runs/{run_id}/explore")
     def explore(run_id: str, request: Request):
         def go(r: RunReader):
