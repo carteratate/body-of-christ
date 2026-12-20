@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+
+const OPENED = "theoeval-fig-open";
+const DOUBLE_MS = 220;
 import type { Definition, Figure } from "@/lib/types";
 
 export function showFigure(f: Figure, digits = 2): string {
@@ -13,6 +16,8 @@ export function showFigure(f: Figure, digits = 2): string {
 
 // Every number opens its drill-down: definition, numerator, denominator, scope, version,
 // exclusions and the records it came from. A button, so it works by keyboard; Escape closes.
+// Double-click is the shortcut to the records: the drawer opens with them in view and focused.
+// Opening one drawer closes any other, so there is never a stack of them.
 export function Fig({
   f,
   defs,
@@ -25,7 +30,38 @@ export function Fig({
   testid?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [toRecords, setToRecords] = useState(false);
+  // Counts double-clicks, so a second one on an open drawer scrolls to the records again.
+  const [jumps, setJumps] = useState(0);
   const opener = useRef<HTMLButtonElement>(null);
+  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const records = useRef<HTMLHeadingElement>(null);
+  const id = useId();
+  const show = (jump: boolean) => {
+    setToRecords(jump);
+    if (jump) setJumps((n) => n + 1);
+    setOpen(true);
+    window.dispatchEvent(new CustomEvent(OPENED, { detail: id }));
+  };
+  useEffect(
+    () => () => {
+      if (pending.current) clearTimeout(pending.current);
+    },
+    [],
+  );
+  useEffect(() => {
+    const onOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== id) setOpen(false);
+    };
+    window.addEventListener(OPENED, onOther);
+    return () => window.removeEventListener(OPENED, onOther);
+  }, [id]);
+  useEffect(() => {
+    if (open && toRecords && records.current) {
+      records.current.scrollIntoView({ block: "start" });
+      records.current.focus();
+    }
+  }, [open, toRecords, jumps]);
   const d = defs[f.key];
   const close = () => {
     setOpen(false);
@@ -48,9 +84,17 @@ export function Fig({
         type="button"
         ref={opener}
         className="fig"
-        onClick={() => setOpen(true)}
+        onClick={(e) => {
+          // A keyboard press (detail 0) opens at once. A mouse click waits a moment for a
+          // second click, because the open drawer would cover the number (full width on a
+          // phone) and swallow the double-click.
+          if (pending.current) clearTimeout(pending.current);
+          if (e.detail === 0) return show(false);
+          if (e.detail >= 2) return show(true);
+          pending.current = setTimeout(() => show(false), DOUBLE_MS);
+        }}
         data-testid={testid}
-        title="Open its definition and sources"
+        title="Open its definition and sources (double-click: straight to its records)"
       >
         {showFigure(f, digits)}
       </button>
@@ -62,7 +106,7 @@ export function Fig({
           aria-label={`How ${d?.name ?? f.key} was computed`}
           data-testid="fig-drawer"
         >
-          <button type="button" className="close" onClick={close} autoFocus>
+          <button type="button" className="close" onClick={close} autoFocus={!toRecords}>
             Close <span className="kbd">Esc</span>
           </button>
           <h3>{d?.name ?? f.key}</h3>
@@ -94,7 +138,9 @@ export function Fig({
           ) : (
             <p className="small muted">None.</p>
           )}
-          <h4>Contributing records ({f.n_contributing})</h4>
+          <h4 ref={records} tabIndex={-1} data-testid="fig-records">
+            Contributing records ({f.n_contributing})
+          </h4>
           <ul className="small ids">
             {f.contributing.map((c) => (
               <li key={c}>

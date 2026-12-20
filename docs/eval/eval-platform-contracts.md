@@ -461,6 +461,19 @@ pinned control (`FASTLANE_CONTROL`) except for its paths:
 - **Not yet.** Budget sweeps (experiment 5) and native budgets for the arms without
   Cohere (C8) wait for Carter's choice of budgets.
 
+## Overview filters and the dashboard's type contract
+
+`GET /api/runs/{run}/views/{name}` takes `arms=a,b,…`, a cohort: questions are paired over
+those arms only (`score_run` gets a manifest limited to them), while the pool that sets
+the ideal still holds every arm's evidence. The Overview also takes `blocked=exclude`,
+`cost_cap` (USD per attempt) and `latency_cap` (median ms). Filters apply before the
+frontier: each arm carries `filtered_out` (reasons) and a set-aside arm neither joins the
+frontier nor dominates. `theoeval.contract_samples` writes samples of every payload the
+dashboard reads to `apps/eval-dashboard/src/lib/contract/`; `contract.test.ts` checks the
+dashboard's types against them with `tsc`, and `tests/test_theoeval_contract_samples.py`
+fails when the API's shape drifts from them. The eval-dashboard CI job runs on changes
+under `services/api/theoeval/` too.
+
 ## Open for later steps
 
 - **Judgment pools.** Settled by 2C: a `Pool` record (`theoeval/judge/pools.py`) stored

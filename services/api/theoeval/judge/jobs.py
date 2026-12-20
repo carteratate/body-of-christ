@@ -168,6 +168,7 @@ def plan_passage_jobs(
     variants: Sequence[ContextVariant] = ("raw", "displayed"),
     only: Collection[str] | None = None,
     plan_tag: str = "",
+    first_repetition: int = 0,
 ) -> list[JudgeJob]:
     """Jobs to grade every entry of a frozen pool for one case, each variant it has.
 
@@ -178,6 +179,7 @@ def plan_passage_jobs(
     ``only`` limits planning to entries with those raw subject hashes. ``plan_tag`` names a
     planning condition (calibration's batch sizes): it goes into every job ID and shuffle
     seed, so the same passages planned under two conditions are two sets of jobs.
+    ``first_repetition`` numbers the draws from there: more draws of passages already judged.
     """
     rubric = RUBRICS["passage"]
     entries = [e for e in pool.entries if e.case_id == case.case_id and (only is None or e.subject_hash in only)]
@@ -186,7 +188,7 @@ def plan_passage_jobs(
         passages = [e.passage for e in entries] if variant == "raw" else [d for e in entries for d in e.displayed()]
         if not passages:
             continue
-        for rep in range(repetitions):
+        for rep in range(first_repetition, first_repetition + repetitions):
             order = list(passages)
             random.Random(f"{pool.name}:{pool.version}:{case.case_id}:{variant}:{rep}{plan_tag}").shuffle(order)
             sizes = _sizes(order, texts, variant)

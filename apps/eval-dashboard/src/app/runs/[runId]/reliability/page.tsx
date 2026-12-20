@@ -5,7 +5,7 @@ import { Fig } from "@/components/Fig";
 import { Judging } from "@/components/Judging";
 import { toQuery } from "@/components/RunNav";
 import { ViewShell } from "@/components/ViewShell";
-import { num } from "@/lib/format";
+import { cohortArms, num } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -106,7 +106,7 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
           <thead>
             <tr>
               <th>Question</th>
-              {v.arms
+              {cohortArms(v)
                 .filter((a) => a.arm_id !== v.baseline)
                 .map((a) => (
                   <th key={a.arm_id} className="n">
@@ -121,7 +121,7 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
                 <td>
                   <Link href={`/runs/${run}/cases/${encodeURIComponent(c)}${qs}`}>{c}</Link>
                 </td>
-                {v.arms
+                {cohortArms(v)
                   .filter((a) => a.arm_id !== v.baseline)
                   .map((a) => {
                     const s = rows.find((r) => r.arm_id === a.arm_id);

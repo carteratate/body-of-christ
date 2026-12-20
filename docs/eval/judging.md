@@ -186,6 +186,51 @@ the documented Agent SDK shapes:
 
 If any of these differs, the preflight refuses rather than proceeding.
 
+## Judging a captured run
+
+A traced run (live or replayed) holds no grades. It is judged in a judging run of its own,
+which `theoeval score` then reads. From `services/api`:
+
+```
+.venv/bin/python -m theoeval.judge prepare --source RUN --run RUN-judge --scope displayed --prefer a111 a110
+.venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
+.venv/bin/python -m theoeval score --run RUN --pool RUN-pool --pool-version N
+```
+
+`prepare` prints the exact `score` command, with the pool version it chose. Name the pool
+and version: once a calibration run, a pilot or a second captured run exists under the
+home, `score` cannot choose one alone.
+
+- `prepare` makes the pool from every passage any arm, stage or repetition of the source
+  saw. It is version 1 of `RUN-pool`, or a new version of the pool `--pool` names, adding
+  this run's discoveries. It plans only what this run saw: a shared pool's other entries are
+  left to the runs that saw them. A passage another judging run of the pool has graded or
+  still has planned is not planned again; its grades count here through the pool. It copies the cases, passages and texts the judge needs
+  into the judging run. It plans jobs in this order:
+  1. every displayed card;
+  2. one set job per displayed set of a completed, quality-eligible attempt (the sets
+     scoring reads);
+  3. the `--prefer` comparisons;
+  4. the rest of the pool.
+- The queue runs jobs in planning order, and a retried job goes back to its planned place.
+  So a ceiling or the subscription limit leaves
+  intermediate passages unjudged, never displayed ones, and scoring labels the
+  incomplete pool.
+- `--scope displayed` stops after the third group. Running `prepare` again with
+  `--scope all` adds the rest to the same run and keeps the same pool version. Jobs a later
+  `prepare` adds (new `--prefer` pairs, more repetitions) go after everything already
+  planned, so ask for preferences in the first call.
+- Attached context is not judged for captured runs yet. A live run records no
+  `context_sha256`, so only the raw variant is planned.
+- `prepare` and `forecast --run RUN-judge` print the open jobs' forecast by group, and
+  write it to `forecast.md`. Jobs out of tries are left out, because the queue will not
+  send them. `--pilot` scales the forecast by a judged run's measured usage.
+  Nothing is sent until `judge`.
+- `judge` runs the preflight, then the queue, with the model and effort the jobs were
+  planned with. A `PAUSE` file in the run directory pauses it. Rerun the same command to
+  resume.
+- The source run must have `texts.jsonl` beside its records; a live run writes one.
+
 ## Calibration (step 4a, #694)
 
 The code is `services/api/theoeval/calibration/`. It is offline except for `judge`, and the

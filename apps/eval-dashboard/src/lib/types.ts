@@ -148,7 +148,7 @@ export type CaseView = {
     intent?: string;
     profile?: string;
     tags?: string[];
-    difficulty?: string;
+    difficulty?: string | null;
   };
   pool: { passage_id: string; grade: number | null; reference: string | null; document_title: string }[];
   arms: CaseArm[];
@@ -237,10 +237,13 @@ export type ViewHead = {
   baseline: string | null;
   arms: { arm_id: string; label: string; code: string }[];
   paired_cases: string[];
+  cohort: string[];
+  cohort_limited: boolean;
 };
 
 export type OverviewView = ViewHead & {
   comparable_cases: number;
+  filters: { exclude_blocked: boolean; cost_cap: number | null; latency_cap: number | null };
   frontier_note: string;
   arms_data: {
     arm_id: string;
@@ -253,6 +256,7 @@ export type OverviewView = ViewHead & {
     frontier: boolean;
     dominated_by: string[];
     not_comparable: string | null;
+    filtered_out: string[];
   }[];
 };
 

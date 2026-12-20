@@ -164,9 +164,13 @@ def queue_state(run: RunDir, book: JobBook) -> dict[str, Any]:
                          "or dispatched with no outcome", contributing=[j["job_id"] for j in left],
                          exclusions=[f"{len(ids['exhausted'])} exhausted job(s): out of tries ({cap_note})"]
                          if ids["exhausted"] else []),
+            # A figure's numerator is a number or text (the drawer prints it): the breakdown
+            # goes in the scope, never as an object.
             "failed_tries": _fig(sum(failed_tries.values()), "judge_failed_tries",
                                  scope="tries that count against the retry cap: invalid output, backend error, "
-                                       "interrupted", numerator=dict(failed_tries)),
+                                       "interrupted" + (f" ({', '.join(f'{n} {k}' for k, n in sorted(failed_tries.items()))})"
+                                                        if failed_tries else ""),
+                                 numerator=sum(failed_tries.values())),
         },
         "left_tokens": sum(j["est_tokens"] for j in left),
         "failed_tries": dict(failed_tries),
