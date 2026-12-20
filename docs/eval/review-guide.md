@@ -12,16 +12,18 @@ Related documents:
 - the plan: issue #686;
 - the commands: `docs/eval/runbook.md`;
 - the judge's rules: `docs/eval/judging.md`;
-- the trial kit, coming in eval2b's PR: `docs/eval/trials.md`.
+- the trial kit (merged in #730): `docs/eval/trials.md`.
 
 ## What needs you
 
-1. **Read the 20 new questions** in PR #700. Until it merges, the full set of 100 questions
-   can't be used.
+1. **The 20 new questions are merged** (PR #700, with your amendments). The full set of 100
+   questions can be used.
 2. **Trial 1.** Confirm on claude.ai that extra usage is off, then run the judge on the prayer
-   example. This uses 6 subscription requests.
-3. **Set a budget for trial 3,** the first paid search run. The cap must cover the worst case
-   (about $127 for production on 10 questions), although about $0.36 is expected.
+   example. This uses 7 subscription requests: a safety check, the pilot's repeat of it, and
+   5 judging requests.
+3. **Set a budget for trial 3,** the first paid search run. A **$5 cap** is enough: about $0.36
+   is expected, and the cap only has to cover the worst case of one search ($0.76) to start.
+   The run stops cleanly if the cap runs out. Details in `docs/eval/trials.md`.
 4. **Decide the targets before any final comparison:**
    - how much quality loss you'd accept for a faster or cheaper setup;
    - how fast is fast enough;
@@ -103,8 +105,8 @@ the dashboard: compare, then drill down
    - **Useful passages (25%).** How many strong passages it shows. Each extra one adds less
      than the last.
    - **Precision (20%).** How much of what it shows is worth reading.
-   - **Complement (15%).** The set grade for covering different sides, scaled to 100.
-   - **Overall (10%).** The set grade for overall usefulness, scaled to 100.
+   - **Variety (15%).** The set grade for covering different sides, scaled to 100.
+   - **Usefulness as a whole (10%).** The set grade for overall usefulness, scaled to 100.
 
    The prayer scores, in the dashboard's standard scoring:
    - **Production (`a111`): 75.7.** It shows fewer cards, all worth reading, and its
@@ -141,7 +143,7 @@ one-time setup in `docs/eval/runbook.md` ("Local setup").
     - smoke-10: a quick check;
     - development-30: for comparing setups;
     - legacy-80: the old benchmark;
-    - full-100: everything, once #700 merges.
+    - full-100: everything.
   - **Search situations:** a new visitor's default, the 3, 4 and 5 result settings, focused
     search, and the work, issuer and genre filters.
   - **A dry-run plan** lists every request before anything is spent. An interrupted run
@@ -173,16 +175,17 @@ one-time setup in `docs/eval/runbook.md` ("Local setup").
     worked scoring examples.
 - **The commands, the forecast and the paid-run path (step 3).**
   - A paid run refuses to start without a cap you approved, the approver's name and a run
-    name, and it refuses when the worst case is above the cap.
+    name, and it refuses when the cap can't cover one search at its worst. During the run,
+    each call's worst case is set aside before it is sent, so the run never passes the cap.
   - A test blocks the network and runs every offline command except `score`, to prove nothing calls out.
   - Check: `.venv/bin/python -m theoeval --help`.
   - Check: `.venv/bin/python -m pytest -q tests/test_theoeval_offline.py`.
 - **The live runner and the calibration tools (step 4 code, not yet run).**
   - The live runner is what trial 3 uses.
   - The calibration tools measure how consistent the judge is, which is what trial 2 starts.
-  - Check: add `--approval --cap 130` to the `plan` command above. It prints the approval
-    sheet a paid run would record, and `can_start: true`. With `--cap 5` it prints the
-    refusal.
+  - Check: add `--approval --cap 5` to the `plan` command above. It prints the approval
+    sheet a paid run would record, `can_start: true`, and how many searches the cap covers at
+    their worst. With `--cap 0.5` it prints the refusal.
 
 **Gap fixes.** An audit of the plan against the code found about 30 gaps, listed with their
 status in `~/overnight/lanes/eval-gaps.md` on the Lenovo. The code fixes go in small PRs.
@@ -192,10 +195,9 @@ Merged:
 - a partly judged question is flagged;
 - the trace figures count each question once;
 - `theoeval score` scores a run against a saved, versioned set of grades, so every run you
-  compare is scored against the same grades.
-
-Open:
-- time to the first strong card, separated in Latency (PR #720).
+  compare is scored against the same grades;
+- time to the first strong card, separated in Speed (PR #720);
+- judging a captured run (G23, PR #724).
 
 ## What is not built, or not yet proven
 
@@ -204,9 +206,15 @@ Open:
   not checked against real grades.
 - **The judge is not calibrated.** The calibration run (about 570 subscription requests)
   measures whether it grades consistently. Until then, treat judge grades as provisional.
-- **There is no command yet to judge a captured live run** (gap G23). The judge can grade the
-  prayer example and calibration runs only. So trial 3 can record searches, but scoring them
-  waits on this.
+- **Judging a captured live run** (gap G23) is built but not yet tried on a real run. Three
+  commands, the second of which uses your subscription and is yours to run:
+  - `.venv/bin/python -m theoeval.judge prepare --source RUN --run JUDGE_RUN` plans the
+    judging of the run's passages. The cards searchers actually saw come first, so that if
+    the subscription limit is reached, those are the ones already graded (`--scope displayed`
+    plans only them);
+  - `.venv/bin/python -m theoeval.judge judge --run JUDGE_RUN --extra-usage-off-confirmed
+    YYYY-MM-DD` runs the judging, after the same safety check as trial 1;
+  - `.venv/bin/python -m theoeval score --run RUN` then scores the run.
 - **Only a real session can confirm some judge facts:**
   - that the login is your subscription with no API key;
   - that the model is exactly the one requested;
@@ -215,18 +223,18 @@ Open:
 
   The preflight refuses if any of them differs.
 - **Questions.**
-  - The 20 new ones wait for you in PR #700.
+  - The 20 new ones are merged with your amendments (PR #700).
   - There are no unseen holdout questions.
   - The 80 old questions have no intent, difficulty or expected answers recorded.
-- **The dashboard's plain-language pass** (eval1) is not merged yet. Until it is, the screens
-  use the short labels listed in the tour.
 - **Dashboard gaps:**
   - it scores each run against its own grades, not the saved set that `score` and `compare`
     use;
-  - the leaderboard still gives a rank number to a setup marked "not comparable";
+  - the leaderboard still gives a rank number to a setup that can't be compared (one missing
+    a score, a time, a cost or complete grades);
   - browser render time and repricing at today's prices are not measured.
 - **Experiments not yet possible:**
-  - the plan's tests of individual retrieval paths have no switch yet; PR #721 adds one;
+  - the plan's tests of individual retrieval paths have a switch now (PR #721), not yet used
+    in a real run;
   - there are no saved experiment definitions;
   - setups without Cohere use production's step sizes (10, 80 and 25 passages), not sizes
     suited to them.
@@ -257,95 +265,101 @@ cd services/api
 
 Then open `http://lenovo:3100`.
 
-**Labels on the screens today:**
-- **Q:** the score out of 100.
-- **R, Y, P, C, H:** its five parts, in the order above (Ranking, Useful passages,
-  Precision, Complement, Overall).
-- **Median and P95:** the typical time, and the time 95% of searches beat.
-- **Frontier:** setups that no other setup beats on score, time and cost together.
-  "Dominated by" names a setup that does.
-- **Blocks:** rule failures, such as rights or attribution, that would stop a setup on their
+**Words on the screens.** Every view opens with the question it answers, and every number
+has a "What is this?" box. The ones the tour uses:
+- **Overall score:** the score out of 100. Its five parts are named as above: Ranking,
+  Useful passages, Precision, Variety, Usefulness as a whole.
+- **Typical time and slow-case time:** the median time, and the time 95% of searches beat.
+- **Best trade-off?:** yes when no other setup is at least as good on score, time and cost
+  and better on one; otherwise it names the setups that are.
+- **Problems:** rule failures, such as rights or attribution, that rule a setup out on their
   own.
+- **Compare with:** the setup every other setup is measured against.
 
 **The tour:**
 
 1. **Runs (1 minute).** The home page lists every run. All three carry the same labels
-   ("fixture", "synthetic judgments", "fake providers"), so tell them apart by the start of
+   ("Practice data", "Made-up grades", "No real calls"), so tell them apart by the start of
    the name:
    - `sample-prayer-…` is the prayer example;
    - `synthetic-…` is the invented questions;
    - `fastlane-prayer-…` is the run through the real search code.
 
    Open the synthetic run first: it is the only one with enough questions to compare setups.
-2. **Overview (3 minutes).** The leaderboard ranks the setups by Q. The chart plots Q against
-   time, with cost as the size of each dot.
-   - Tap any number to see how it was computed.
-   - "Not comparable" means a setup is missing a score, a time, a cost or complete grades.
-   - In the Fastlane run every setup is "not comparable". That run has passage grades but no
-     set grades, so it has no scores: it only checks that every setup runs.
-3. **Quality (3 minutes).** The five parts for each setup.
-   - "Against the baseline" shows each setup's difference from the setup named in the
-     heading. That is production (`a111`) in the synthetic run.
+2. **Overview (3 minutes).** The leaderboard ranks the setups by overall score. The chart
+   plots the score against time, with cost as the size of each dot.
+   - Tap any number to see what it means and how it was computed.
+   - A setup missing a score, a time, a cost or complete grades says why in place of an answer
+     under "Best trade-off?".
+   - The Fastlane run opens with a message saying why its setups can't be compared: it has
+     passage grades but no grades for the sets of cards, so it shows what each step did and
+     cost, not which setup is better. Its Quality view shows only that message.
+3. **Quality (3 minutes).** "The score and its parts" for each setup.
+   - "Compared with setup …" shows each setup's difference from the setup chosen in "Compare
+     with". That is production (`a111`) in the synthetic run.
    - A range that includes zero means the difference may be chance.
-   - The weight boxes at the top of every view let you see what would change if you cared
-     more about one part. Nothing is saved, and Reset puts the standard weights back.
-4. **Trace (3 minutes).** One setup's steps, in order, with how many strong passages went in
-   and came out of each.
-   - "Strong passages lost" lists each good passage a step cut, beside what was kept instead.
+   - The bar "How the overall score is weighted" (on Overview, Quality and Reliability) lets
+     you try other weights as a what-if. Nothing is saved, and Reset puts the standard
+     weights back.
+4. **Search steps (3 minutes).** One setup's steps, in order, with how many strong passages
+   went in and came out of each ("What each step did").
+   - "Strong passages a step threw away" lists each good passage a step cut, beside what was
+     kept instead.
    - In the prayer run, pick `a111` to see the Augustine passage cut at the collection trim.
 5. **A question (2 minutes).** Open a question from the Overview's list. You see each setup's
    cards in the order shown, with their grades and text, and every cut passage, with where it
    was cut.
-6. **Latency and Cost (2 minutes).**
-   - Latency shows how long each setup takes. Open one attempt to see its timeline: steps
-     that run at the same time overlap, and the critical path is the chain that sets the
-     total.
+6. **Speed and Cost (2 minutes).**
+   - Speed shows how long each setup takes. Open one search to see its timeline: steps that
+     run at the same time overlap, and the steps marked ★ are the chain that sets the total.
    - Cost shows estimated dollars by setup, step and provider. The judge is listed apart: it
      runs on the subscription, never production dollars.
 7. **Reliability (1 minute).**
-   - Failed and retried attempts.
-   - "Stability against" the baseline: for each setup, how many passages it shares with the
-     baseline, whether its first strong card is the same, and the score difference.
-   - The judging status.
+   - "Did the searches finish?": failed and retried searches.
+   - "How close each setup's results are to …" the compared setup: how many passages it
+     shares with it, whether its first strong card is the same, and the score difference.
+   - "Grading": the judging status.
 
 If any screen leaves you unsure what a number means, that is a bug in the dashboard: please
 say which one.
 
 ## The trials: cost, and what each tells us
 
-The numbers follow eval2b's trial kit. Trial 3 runs before trial 2, because trial 2 needs its
-searches. The kit gives the exact commands, a rehearsal on fakes, and how to stop and undo.
-The figures below are the platform's own forecasts, at the pinned production prices of
-23 September 2026.
+The numbers follow eval2b's trial kit (`docs/eval/trials.md`). Trials 1 and 2 use the offline
+sample run's prayer question; trial 3 is independent of them. The kit gives the exact
+commands, a rehearsal on fakes, and how to stop and undo. The figures below are the
+platform's own forecasts, at the pinned production prices of 23 September 2026.
 
 **Trial 1: the judge on the prayer example**
-- **What runs:** the preflight (1 short test call), then 5 judge requests: 2 batches of
-  passages, 2 sets and 1 comparison.
-- **Cost:** subscription only. 6 requests, at most about 62,000 tokens. $0.
+- **What runs:** the safety check (1 short test call), which the pilot repeats, then 5 judge
+  requests: 2 batches of passages, 2 sets and 1 comparison.
+- **Cost:** subscription only. 7 requests, at most about 62,000 tokens. $0.
 - **It tells us:** whether real judging works on your subscription. Then `theoeval score`
   scores the prayer example against the judge's grades, so you can read them beside the
   hand-written ones.
 
-**Trial 2: the calibration pilot, first question (runs after trial 3)**
-- **What runs:** one question from trial 3. Its passages are judged one at a time and in a
-  batch of 25, plus its sets.
-- **Cost:** subscription only, about 16 requests. The kit prints the exact count before
-  anything runs.
+**Trial 2: the calibration pilot, first question**
+- **What runs:** the prayer question from the offline sample run (trial 1's first step).
+  About ten passages are judged one at a time and again in a batch of 25, plus two result
+  lists (one again in reversed order) and one comparison both ways round.
+- **Cost:** subscription only: a safety check and 16 judging requests, at most 48 with
+  retries. The kit prints the exact count before anything runs.
 - **It tells us:** how long real judge requests take and how many tokens they use, so the
   full calibration (about 570 requests) can be forecast.
 
 **Trial 3: one paid live search run**
 - **What runs:** production's setup on the 10 smoke-10 questions.
-- **Cost:** about **$0.36** expected. The cap must cover the worst case, **$126.54**, with
-  every request retried as often as the code allows, or the run refuses to start. Only what
-  is used is spent.
+- **Cost:** about **$0.36** expected, under a **$5 cap**. The worst case is $0.76 for one
+  search and $7.59 for all ten, with every request retried as often as the code allows. The
+  cap has to cover only one search's worst case to start; the run stops cleanly at the cap,
+  so $5 covers at least six searches at their worst. Only what is used is spent.
 - **It tells us:** that live search runs through the platform, and whether its costs match
-  the forecast. Its searches are kept for trial 2 and later judging. Scoring them waits on
-  the missing judge command (G23).
+  the forecast. Its searches are kept so they can be judged later (see G23 above).
 
 **For later, for comparison:**
-- All eight setups on smoke-10: about $1.25 expected, and a cap of at least $507. Judging:
-  about 2,160 passages and 80 sets.
+- All eight setups on smoke-10: about $1.25 expected. The cap only has to cover one search at
+  its worst; `plan --approval` prints how far a given cap goes. Judging: about 2,160 passages
+  and 80 sets.
 - Production on development-30: about $1.07 expected.
 
 None of these runs until you say so: a paid run refuses to start without your cap and your
