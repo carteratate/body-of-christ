@@ -321,6 +321,7 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
     from dataclasses import asdict
 
     from theoeval.bootstrap import paired_bootstrap
+    from theoeval.views import BOOTSTRAP_ITERATIONS
 
     base = {s.case_id: s for s in baseline if s.case_id is not None and s.value is not None}
     cand = {s.case_id: s for s in candidate if s.case_id is not None and s.value is not None}
@@ -340,7 +341,7 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
         "per_case": deltas,
         "bootstrap": asdict(paired_bootstrap(
             {c: base[c].value for c in paired}, {c: cand[c].value for c in paired},
-            families=families, seed=seed)),
+            families=families, seed=seed, iterations=BOOTSTRAP_ITERATIONS)),
     }
 
 
