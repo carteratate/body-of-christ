@@ -381,6 +381,11 @@ tracing on, against production's providers. eval2a's CLI calls both
   - traced `StageEvent`s, including a replayed capture's retrieval stages;
   - `Passage` facts from the candidates, with access read from `documents.reader_access`
     (a document it cannot read counts as excerpt-only).
+  - every recorded passage's text in the run's own `texts.jsonl` (`{"content_sha256",
+    "content"}` per line, ASCII-escaped, each hash once), written before the records that
+    name it. That is what calibration's sources and the read API read. Like the records,
+    a half-written last line is cut on the next open and skipped by readers. It stays in
+    the run folder, local.
 
   Whatever ends an attempt (a crash included), its spans and a settled record are
   written, so no dollar goes unrecorded and the run stays resumable. Judging is a
