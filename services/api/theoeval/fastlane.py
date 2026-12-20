@@ -41,10 +41,10 @@ from __future__ import annotations
 import asyncio
 import random
 from dataclasses import dataclass
-from unittest import mock
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 from theoeval.artifacts import RunDir
 from theoeval.export import export_run
@@ -211,6 +211,8 @@ def _decided(run: ArmRun) -> dict[str, Any]:
                                                      r.cost_eligible),
         "context": r.context, "contract": r.rerank_contract_version,
         "steps": [t.step for t in r.step_timings], "calls": run.calls,
+        # `info` holds counts and fallback labels; a step that ever records wall-clock
+        # values there must be left out of this comparison, or 111 and the control differ.
         "trace": [(s.stage, s.stage_id, s.parent_ids, s.info, s.decisions)
                   for s in run.trace.stages],
     }

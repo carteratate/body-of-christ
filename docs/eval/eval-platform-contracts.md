@@ -259,7 +259,7 @@ through the real runner on the prayer fixture's ports, checks that every arm com
 without degrading, that a disabled stage made no call and traced no stage, and that `f111`
 decided what the control decided (results, flags, calls, every traced decision), and
 only then writes a normal run (attempts, passages, traced stage events, fake spans, the
-fixture's synthetic passage grades, scores, Parquet tables) for the read API and the
+fixture's synthetic passage grades, empty score records, Parquet tables) for the read API and the
 dashboard. What the fixture does not record (per-collection lists, unscored Cohere
 passages, listwise scores) is derived as its docstring says. No set judgments exist for
 these arms, so the run carries no scores: it shows traces, losses and calls. Its times
