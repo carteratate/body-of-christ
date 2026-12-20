@@ -134,6 +134,7 @@ def test_a_cap_below_the_worst_case_refuses_to_start(home):
     assert not sheet["can_start"] and "below the worst case" in sheet["refusals"][0]
     with pytest.raises(PolicyRefused, match="below the worst case"):
         run(plan, home, cap="0.01")
+    assert not (home / "runs" / "live-test").exists()  # a refused run writes nothing
 
 
 def test_an_unpriced_model_refuses_a_paid_run(home, monkeypatch):
@@ -268,6 +269,8 @@ def test_a_call_above_its_reservation_stops_the_run_after_recording_it(home, mon
     (a,) = _latest(rd)
     assert a.completion == "failed" and a.reason == "budget_exhausted" and a.reserved_usd == 0
     assert a.spend_usd and a.spend_usd > Decimal("0.000001")
+    # It bought nothing after the call that overshot.
+    assert {sp.stage for sp in rd.iter(ProviderSpan)} == {"embed"}
 
 
 def test_a_stopped_run_resumes_and_carries_its_spend(home, monkeypatch):
@@ -376,3 +379,74 @@ def test_a_resume_counts_the_earlier_spend_against_the_cap(home, monkeypatch):
     with pytest.raises(BudgetExhausted, match=f"spent {spent}"):
         run(plan, home)
     assert len(_latest(RunDir.open("live-test", home))) == 1  # nothing new started
+
+
+# --- review round 1 ---------------------------------------------------------------------------
+
+
+def test_a_replayed_attempt_claims_no_latency_or_cost_comparison(home):
+    plan = make_plan(1)
+    rd, _ = run(plan, home)
+    attempts = {a.arm_id: a for a in _latest(rd)}
+    buyer_first = min((i for i in plan.items if i.arm_id in ("f111", "f110")), key=lambda i: i.seq)
+    buyer, replayer = attempts[buyer_first.arm_id], attempts[({"f111", "f110"} - {buyer_first.arm_id}).pop()]
+    assert buyer.latency_eligible and buyer.reason is None
+    assert not replayer.latency_eligible and not replayer.cost_eligible
+    assert replayer.reason == "retrieval replayed from a shared capture"
+
+
+def test_a_cohere_reservation_refused_inside_its_gather_still_stops_the_run(home, monkeypatch):
+    real = live.item_budget
+
+    def budget(*a, **kw):
+        b = real(*a, **kw)
+        return dataclasses.replace(b, cohere=Decimal("10000"))  # the item check passes; a call cannot
+
+    monkeypatch.setattr(live, "item_budget", budget)
+    with pytest.raises(BudgetExhausted, match="resumable"):
+        _, ports = run(make_plan(1), home)
+    rd = RunDir.open("live-test", home)
+    (a,) = _latest(rd)
+    assert a.completion == "failed" and a.reason == "budget_exhausted" and a.reserved_usd == 0
+    stages = {sp.stage for sp in rd.iter(ProviderSpan)}
+    assert "cohere" not in stages and "listwise" not in stages
+
+
+def test_a_crash_outside_the_pipeline_records_the_spend_and_stays_resumable(home):
+    async def broken(document_ids):
+        raise RuntimeError("documents lookup down")
+
+    plan = make_plan(1)
+    with fake_ports(script()), pytest.raises(RuntimeError, match="lookup down"):
+        live.run_live(plan, cap_usd="500", authorized_by=AUTHORIZER, run_id="live-test", home=home,
+                      access=broken, providers=no_clients)
+    rd = RunDir.open("live-test", home)
+    (a,) = _latest(rd)
+    assert a.completion == "failed" and a.reserved_usd == 0 and a.reason.startswith("RuntimeError")
+    assert a.spend_usd and a.spend_usd == sum(sp.cost_usd or 0 for sp in rd.iter(ProviderSpan))
+    rd, _ = run(plan, home)  # not blocked: the resume retries it, as a new attempt
+    latest = {(x.case_id, x.arm_id): x for x in _latest(rd)}
+    assert len(latest) == len(plan.items) and all(x.completion == "completed" for x in latest.values())
+    retry = next(x for x in _latest(rd) if x.parent_attempt_id == a.attempt_id)
+    assert retry.completion == "completed"
+
+
+def test_a_cache_failure_does_not_abort_a_paid_search(home, monkeypatch):
+    from theoeval.suites.cache import CacheError
+
+    def refuse(self, stage, inputs, value):
+        raise CacheError("entries never change")
+
+    monkeypatch.setattr(StageCache, "put", refuse)
+    plan = make_plan(1)
+    rd, ports = run(plan, home)
+    assert all(a.completion == "completed" for a in _latest(rd))
+    assert ports.count("embed") == len(plan.items)  # nothing cached, so nothing shared
+
+
+def test_a_plan_whose_inputs_do_not_rebuild_their_keys_is_refused(home):
+    plan = make_plan(1)
+    key = plan.items[0].capture_key
+    bad = {**plan.capture_inputs, key: {**plan.capture_inputs[key], "draw": 99}}
+    with pytest.raises(PolicyRefused, match="do not match"):
+        run(dataclasses.replace(plan, capture_inputs=bad), home)

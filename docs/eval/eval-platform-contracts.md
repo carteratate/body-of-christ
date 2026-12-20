@@ -330,8 +330,10 @@ tracing on, against production's providers. eval2a's CLI calls both
 
 - **Spend.** Every paid call goes through one of four seams: `embed.run`, `hyde_s25.run`,
   `rerank_cohere._rerank_one_collection` and `listwise.rerank_pool`.
-  - Each call is checked and reserved at its worst case first: the forecast's
-    `worst_usd / requests_max` for that stage, with every retry billed.
+  - Each call is checked and reserved at its worst case first, from eval2a's forecast with
+    every retry billed: `worst_usd / requests_max` per call for embedding, Cohere and
+    listwise. The one HyDE call per search holds HyDE's whole stage, the genre pick and the
+    HyDE passages' embeddings.
   - It is then settled at the cost the tracker recorded. A call that failed, degraded or
     used an unpriced model settles at its full reservation.
   - Each attempt is appended `running`, holding its item's whole worst case, before its
@@ -344,13 +346,15 @@ tracing on, against production's providers. eval2a's CLI calls both
   - a resume under another plan, cap or authorizer, or with an open reservation.
 - **The cap.** Before each item, an item the remaining cap cannot cover is not started,
   and the run raises `BudgetExhausted`. A call that costs more than its reservation is
-  recorded and also stops the run. Either way the run stays resumable, and a resume counts
+  recorded; that attempt buys nothing more, and the run stops when it ends. Either way the run stays resumable, and a resume counts
   what was already spent.
 - **Captures.** `runner.run(retrieved=, on_retrieved=)` (evaluation only) captures one
   search's retrieval and replays it, so the rest of the run is production's path either
   way. The first arm that needs a capture buys it and stores it in `StageCache` under the
   plan's `capture_key`. Every later arm sharing the retrieval shape, and every resume,
-  replays it and buys nothing. A capture that recorded a degradation is not cached.
+  replays it and buys nothing. A capture that recorded a degradation is not cached. A
+  replaying attempt is not latency- or cost-eligible: it skipped retrieval's wall clock,
+  and its retrieval spend sits with the arm that bought the capture.
 - **Records.** A run records:
   - attempts with `spend_usd`;
   - paid `ProviderSpan`s with their dollars;
@@ -358,7 +362,9 @@ tracing on, against production's providers. eval2a's CLI calls both
   - `Passage` facts from the candidates, with access read from `documents.reader_access`
     (a document it cannot read counts as excerpt-only).
 
-  Judging is a separate step.
+  Whatever ends an attempt (a crash included), its spans and a settled record are
+  written, so no dollar goes unrecorded and the run stays resumable. Judging is a
+  separate step.
 
 ## Open for later steps
 
