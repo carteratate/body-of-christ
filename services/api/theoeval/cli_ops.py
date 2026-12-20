@@ -394,8 +394,12 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
     used: set[tuple[str, int | None, str]] = set()
     runs = rd.path.parent
     for path in sorted(p for p in runs.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()):
-        other = RunDir.open(path.name, home)
-        book = JobBook.load(other)
+        try:
+            other = RunDir.open(path.name, home)
+            book = JobBook.load(other)
+        except (ArtifactError, OSError, ValueError) as exc:
+            print(f"skipping run {path.name}: its judge jobs cannot be read ({exc})", file=sys.stderr)
+            continue
         mine = {(j.pool_name, j.pool_version, j.rubric_version) for j in book.jobs.values()
                 if j.task == "passage" and j.pool_name}
         if mine:
@@ -424,13 +428,16 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
     rubric = rubric or only({u[2] for u in used if u[0] == name and u[1] == frozen_pool.version},
                             f"rubric for {name} v{frozen_pool.version}", "--rubric") or RUBRICS["passage"].version
     names = {o.path.name for o, book in judged_in if any(j.pool_name == name for j in book.jobs.values())}
-    names.add(rd.path.name)
-    judgments, batches = [], {}
+    names.add(rd.path.name)  # its own judgments too (set judgments, a fixture's grades)
+    judgments, batches, ids = [], {}, set()
     for o, book in judged_in:
         if o.path.name in names:
             batches.update(book.complete_batches())
     for n in sorted(names):
-        judgments += list(RunDir.open(n, home).iter(Judgment))
+        for j in RunDir.open(n, home).iter(Judgment):
+            if j.judgment_id not in ids:  # a judgment copied into two runs is one draw
+                ids.add(j.judgment_id)
+                judgments.append(j)
     subjects = {(e.case_id, e.subject_hash) for e in frozen_pool.entries}
     counted = sorted(j.judgment_id for j in judgments
                      if j.task == "passage" and j.rubric_version == rubric and (j.case_id, j.subject_hash) in subjects
@@ -580,9 +587,9 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
 
     sc = sub.add_parser("score", help="rescore a run against a frozen judgment pool version (compare then pairs it)")
     sc.add_argument("--run", dest="run_id", required=True)
-    sc.add_argument("--pool", help="pool name (default: the one the run's judge jobs used)")
-    sc.add_argument("--pool-version", type=int, help="pool version (default: the newest the run's jobs used)")
-    sc.add_argument("--rubric", help="passage rubric version (default: the one the run's jobs used)")
+    sc.add_argument("--pool", help="pool name (default: the only pool any judging run under the home used)")
+    sc.add_argument("--pool-version", type=int, help="pool version (default: the only version of it judged)")
+    sc.add_argument("--rubric", help="passage rubric version (default: the only rubric its passage jobs used)")
     sc.set_defaults(fn=bind(cmd_score))
 
     lo = sub.add_parser("losses", help="passages a stage cut, with their grades")
