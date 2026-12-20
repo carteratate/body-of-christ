@@ -59,35 +59,59 @@ def passage_grades(judgments: Iterable[Judgment]) -> dict[tuple[str, str], tuple
 
 @dataclass(frozen=True)
 class FrozenPool:
-    """One written pool version and its grades (``judge.pools.Pool`` and ``PoolGrades``)."""
+    """One written pool version and its grades (``judge.pools.Pool`` and ``PoolGrades``).
+
+    Pool entries are keyed by subject (``sub:<raw subject hash>``), so a run's exact
+    equivalents under different passage ids are one entry, as the pool merges them.
+    ``judgments_digest`` names the judgments the grades were read from: two runs scored
+    against one version with different judgments get different labels, and ``compare``
+    keeps them apart."""
 
     pool: Any
     grades: Any
+    judgments_digest: str = ""
 
     @property
     def label(self) -> str:
-        return f"{self.pool.name}/v{self.pool.version}"
+        base = f"{self.pool.name}/v{self.pool.version}"
+        return f"{base}+{self.judgments_digest[:12]}" if self.judgments_digest else base
 
-    def inputs(self, passages: Mapping[str, Passage]) -> tuple[dict[str, list[str]],
-                                                             dict[tuple[str, str], tuple[int, list[str]]]]:
-        """(case pools, grades) in the shape ``case_pools`` and ``passage_grades`` give, keyed
-        by this run's passage id where the run holds the entry's subject, else by
-        ``pool:<subject hash>``. Only live entries count, as in ``case_pools``."""
+    @staticmethod
+    def key(p: Passage) -> str:
+        return "sub:" + raw_subject(p)
+
+    def inputs(self, passages: Mapping[str, Passage], events: Iterable[StageEvent]) -> tuple[
+            dict[str, list[str]], dict[tuple[str, str], tuple[int, list[str]]]]:
+        """(case pools, grades) in the shape ``case_pools`` and ``passage_grades`` give, keyed by
+        subject. As in ``case_pools``, an entry counts only while live (by this run's record
+        of the passage when the run holds it, else by the pool's) and eligible (an entry this
+        run saw only on ineligible events is left out)."""
         from theoeval.judge.pools import Graded
 
-        run_ids: dict[str, str] = {}
-        for pid, p in passages.items():
-            run_ids.setdefault(raw_subject(p), pid)
+        run_live: dict[str, bool] = {}
+        for p in passages.values():
+            k = self.key(p)
+            run_live[k] = run_live.get(k, False) or p.lifecycle == "live"
+        seen: set[str] = set()
+        eligible: set[str] = set()
+        for e in events:
+            p = passages.get(e.passage_id)
+            if p is None or e.decision == "attached":
+                continue
+            seen.add(self.key(p))
+            if e.eligible:
+                eligible.add(self.key(p))
         pools: dict[str, list[str]] = defaultdict(list)
         grades: dict[tuple[str, str], tuple[int, list[str]]] = {}
-        for e in self.pool.entries:
-            if e.passage.lifecycle != "live":
+        for entry in self.pool.entries:
+            k = "sub:" + entry.subject_hash
+            live = run_live[k] if k in run_live else entry.passage.lifecycle == "live"
+            if not live or (k in seen and k not in eligible):
                 continue
-            key = run_ids.get(e.subject_hash, f"pool:{e.subject_hash}")
-            pools[e.case_id].append(key)
-            g = self.grades.grade(e.case_id, e.passage)
+            pools[entry.case_id].append(k)
+            g = self.grades.grade(entry.case_id, entry.passage)
             if isinstance(g, Graded):
-                grades[(e.case_id, key)] = (g.grade, [f"pool:{self.label}:{e.subject_hash[:12]}"])
+                grades[(entry.case_id, k)] = (g.grade, [f"pool:{self.label}:{entry.subject_hash[:12]}"])
         return dict(pools), grades
 
 
@@ -200,8 +224,14 @@ def score_attempts(
     if frozen is None:
         grades = passage_grades(judgments)
         pools = case_pools(latest, events, passages)
+
+        def kf(pid: str) -> str:
+            return pid
     else:
-        pools, grades = frozen.inputs(passages)
+        pools, grades = frozen.inputs(passages, events)
+
+        def kf(pid: str) -> str:
+            return frozen.key(passages[pid]) if pid in passages else pid
 
     out: list[AttemptScore] = []
     for a in latest:
@@ -219,29 +249,30 @@ def score_attempts(
                                     + ("" if a.quality_eligible else ", not quality-eligible"), contributing=(), **base))
             continue
         shown = displayed(by_attempt[a.attempt_id], a.attempt_id)
+        # A card that should never have been shown earns nothing and flags the attempt: one
+        # outside the eligible pool (not live, or never eligible anywhere), or one whose own
+        # display event says it was ineligible. Scoring an off-pool grade would push R past 100.
+        ineligible_here = {kf(e.passage_id) for e in by_attempt[a.attempt_id]
+                           if e.stage == "display" and not e.eligible}
         if frozen is not None:
-            outside = [p for p in dict.fromkeys(shown) if p not in set(pool) and p in passages
-                       and passages[p].lifecycle == "live"]
+            outside = {kf(p) for p in shown if kf(p) not in set(pool) and kf(p) not in ineligible_here
+                       and p in passages and passages[p].lifecycle == "live"}
             if outside:
                 out.append(AttemptScore(
                     components=None, contributing=(), **base,
                     excluded=f"{len(outside)} displayed passage(s) not in pool {frozen.label}: "
                              "extend the pool to a new version and rescore every arm"))
                 continue
-        # A card that should never have been shown earns nothing and flags the attempt: one
-        # outside the eligible pool (not live, or never eligible anywhere), or one whose own
-        # display event says it was ineligible. Scoring an off-pool grade would push R past 100.
-        ineligible_here = {e.passage_id for e in by_attempt[a.attempt_id] if e.stage == "display" and not e.eligible}
         allowed = set(pool) - ineligible_here
 
         def why(p: str) -> str:
-            if p in ineligible_here:
+            if kf(p) in ineligible_here:
                 return "marked ineligible where it was displayed"
             return passages[p].lifecycle if p in passages else "unknown passage"
 
         flags = tuple(f"displayed {p} although it may not be shown ({why(p)}); scored as 0"
-                      for p in dict.fromkeys(shown) if p not in allowed)
-        cards = [(p, grades.get((a.case_id, p), (None, []))[0] if p in allowed else 0) for p in shown]
+                      for p in dict.fromkeys(shown) if kf(p) not in allowed)
+        cards = [(kf(p), grades.get((a.case_id, kf(p)), (None, []))[0] if kf(p) in allowed else 0) for p in shown]
         s = sets.get(a.displayed_set_hash or "")
         if not shown:
             # An empty successful search has no set to judge (judge/jobs.py plans none) and
@@ -257,9 +288,9 @@ def score_attempts(
                                     contributing=(), **base))
             continue
         contributing = [a.attempt_id]
-        for p in dict.fromkeys(shown):
-            if p in allowed:
-                contributing += grades[(a.case_id, p)][1]
+        for k in dict.fromkeys(kf(p) for p in shown):
+            if k in allowed:
+                contributing += grades[(a.case_id, k)][1]
         if s:
             contributing += s[2]
         excluded = None
@@ -296,11 +327,11 @@ def score_run(
     With ``cases``, only open questions are scored here. With ``frozen``, every score is
     against that pool version and names it."""
     attempts = [a for a in attempts if not cases or a.case_id not in cases or cases[a.case_id].profile == "open"]
-    if frozen is None:
+    grades: dict[tuple[str, str], tuple[int, list[str]]] = {}
+    pools: dict[str, list[str]] = {}
+    if frozen is None:  # the run-local pool's version is a hash of its members and judgments
         grades = passage_grades(judgments)
         pools = case_pools(attempts, events, passages)
-    else:
-        pools, grades = frozen.inputs(passages)
     scored = score_attempts(attempts, events, judgments, profile, passages, frozen=frozen)
     out: list[Score] = []
     per_case: dict[str, dict[str, tuple[float, dict[str, float | None], tuple[str, ...]]]] = defaultdict(dict)

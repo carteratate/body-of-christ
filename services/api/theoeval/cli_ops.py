@@ -373,46 +373,80 @@ def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
 def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = None, version: int | None = None,
                        rubric: str | None = None) -> tuple[str, dict[str, int]]:
     """Rescore a run's open questions against a written pool version, for every profile, and
-    re-export its tables. The pool, version and rubric default to the ones the run's judge
-    jobs used. Returns the pool label and, per profile, how many scores have a value."""
-    from theoeval.artifacts import RunDir
+    re-export its tables. Grades come from the judgments of every run under the home whose
+    passage judge jobs judged that pool (judging usually runs in its own run), counted from
+    their completed tries only. The pool, version and rubric default to the only ones those
+    jobs used; when there is more than one, name it. Returns the pool label and, per
+    profile, how many scores have a value. Writes nothing when no score would have one."""
+    from theoeval.artifacts import ArtifactError, RunDir
     from theoeval.export import export_run
+    from theoeval.hashing import sha256
     from theoeval.judge.pools import PoolGrades, PoolStore
     from theoeval.judge.queue import JobBook
+    from theoeval.judge.rubrics import RUBRICS
     from theoeval.records import Attempt, Case, Judgment, Passage, StageEvent
     from theoeval.scoring import PROFILES
     from theoeval.scoring_run import FrozenPool, score_run
 
     rd = RunDir.open(run_id, home)
-    book = JobBook.load(rd)
-    used = sorted({(j.pool_name, j.pool_version, j.rubric_version) for j in book.jobs.values()
-                   if j.task == "passage" and j.pool_name})
-    name = pool or (used[-1][0] if used else None)
+    # Every run's passage jobs: which pools, versions and rubrics were judged, and where.
+    judged_in: list[tuple[RunDir, JobBook]] = []
+    used: set[tuple[str, int | None, str]] = set()
+    runs = rd.path.parent
+    for path in sorted(p for p in runs.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()):
+        other = RunDir.open(path.name, home)
+        book = JobBook.load(other)
+        mine = {(j.pool_name, j.pool_version, j.rubric_version) for j in book.jobs.values()
+                if j.task == "passage" and j.pool_name}
+        if mine:
+            judged_in.append((other, book))
+            used |= mine
+
+    def only(values: set, what: str, flag: str):
+        if len(values) == 1:
+            return next(iter(values))
+        if not values:
+            return None
+        raise SystemExit(f"judge jobs used more than one {what} ({', '.join(map(str, sorted(values)))}): name one with {flag}")
+
+    name = pool or only({u[0] for u in used}, "pool", "--pool")
     if name is None:
-        raise SystemExit(f"run {run_id} has no passage judge jobs naming a pool: name one with --pool")
+        raise SystemExit("no judge jobs under this home name a pool: name one with --pool")
     store = PoolStore(home)
-    mine = [u for u in used if u[0] == name]
-    k = version if version is not None else (max(u[1] for u in mine if u[1] is not None) if mine else None)
-    frozen_pool = store.read(name, k) if k is not None else store.latest(name)
+    k = version if version is not None else only({u[1] for u in used if u[0] == name and u[1] is not None},
+                                                  f"version of pool {name}", "--pool-version")
+    try:
+        frozen_pool = store.read(name, k) if k is not None else store.latest(name)
+    except ArtifactError as exc:
+        raise SystemExit(f"pool {name} v{k}: {exc}") from None
     if frozen_pool is None:
         raise SystemExit(f"no written pool {name!r}")
-    rubrics = sorted({u[2] for u in mine if u[1] == frozen_pool.version})
-    rubric = rubric or (rubrics[-1] if rubrics else None)
-    if rubric is None:
-        from theoeval.judge.rubrics import RUBRICS
-
-        rubric = RUBRICS["passage"].version
-    judgments = list(rd.iter(Judgment))
-    frozen = FrozenPool(frozen_pool, PoolGrades(frozen_pool, judgments, rubric_version=rubric,
-                                                batches=book.complete_batches()))
+    rubric = rubric or only({u[2] for u in used if u[0] == name and u[1] == frozen_pool.version},
+                            f"rubric for {name} v{frozen_pool.version}", "--rubric") or RUBRICS["passage"].version
+    names = {o.path.name for o, book in judged_in if any(j.pool_name == name for j in book.jobs.values())}
+    names.add(rd.path.name)
+    judgments, batches = [], {}
+    for o, book in judged_in:
+        if o.path.name in names:
+            batches.update(book.complete_batches())
+    for n in sorted(names):
+        judgments += list(RunDir.open(n, home).iter(Judgment))
+    subjects = {(e.case_id, e.subject_hash) for e in frozen_pool.entries}
+    counted = sorted(j.judgment_id for j in judgments
+                     if j.task == "passage" and j.rubric_version == rubric and (j.case_id, j.subject_hash) in subjects
+                     and (j.batch_id is None or j.batch_id in batches))
+    frozen = FrozenPool(frozen_pool, PoolGrades(frozen_pool, judgments, rubric_version=rubric, batches=batches),
+                        judgments_digest=sha256("\n".join(counted)))
     attempts, events = list(rd.iter(Attempt)), list(rd.iter(StageEvent))
     passages = {p.passage_id: p for p in rd.iter(Passage)}
     cases = {c.case_id: c for c in rd.iter(Case)} or None
-    counts = {}
-    for profile in PROFILES.values():
-        scores = score_run(rd.manifest(), attempts, events, judgments, profile, passages, cases, frozen=frozen)
-        rd.write_derived(f"scores-{profile.name}", scores)
-        counts[profile.name] = sum(1 for s in scores if s.value is not None)
+    scored = {profile.name: score_run(rd.manifest(), attempts, events, judgments, profile, passages, cases,
+                                      frozen=frozen) for profile in PROFILES.values()}
+    counts = {n: sum(1 for s in scores if s.value is not None) for n, scores in scored.items()}
+    if not any(counts.values()):
+        raise SystemExit(f"nothing in run {run_id} scores against {frozen.label}; its scores are left as they were")
+    for n, scores in scored.items():
+        rd.write_derived(f"scores-{n}", scores)
     export_run(rd)
     return frozen.label, counts
 

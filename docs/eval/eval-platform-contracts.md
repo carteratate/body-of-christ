@@ -305,12 +305,16 @@ per item, with each shared retrieval capture charged once per item. A model with
 proves the commands make no live call. The runbook is `docs/eval/runbook.md`.
 
 `theoeval score --run RUN [--pool NAME --pool-version K --rubric R]` rescores a run's open
-questions against a written pool version (`scoring_run.FrozenPool`: the version's live
-entries, graded by `judge.pools.PoolGrades`, matched by subject hash). By default it uses the
-pool, version and rubric the run's passage judge jobs used. Every Score then names
-`<name>/v<k>`, so `compare` pairs runs scored against the same version and lists the rest. An
-attempt that displayed a passage the version does not hold is excluded until a new version
-takes it in. Without a frozen pool, scores keep the run-local `unfrozen:<hash>` pool.
+questions against a written pool version (`scoring_run.FrozenPool`: the version's entries,
+keyed by subject so exact equivalents are one, live and eligible as this run recorded them,
+graded by `judge.pools.PoolGrades`). Grades come from the judgments of every run under the
+home whose passage jobs judged that pool, completed tries only; the pool, version and rubric
+default to the only ones those jobs used. Every Score then names `<name>/v<k>+<digest>`, the
+digest covering the judgments counted, so `compare` pairs only runs graded from the same
+version and judgments. An attempt that displayed a passage the version does not hold is
+excluded until a new version takes it in. Without a frozen pool, scores keep the run-local
+`unfrozen:<hash>` pool. The dashboard's views still score against the run-local pool; once a
+run is rescored, `compare` and its derived scores are the frozen figures.
 
 ## Judging in the dashboard
 
