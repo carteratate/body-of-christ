@@ -444,8 +444,10 @@ paths, named by bits for direct vector, HyDE and keyword: `paths_100` is direct 
 alone, and `paths_111` is all three. Plans name them as `paths_<bits>`. Each arm is the
 pinned control (`FASTLANE_CONTROL`) except for its paths:
 - **Same depth.** Its per-path depth is pinned at the control's three-path value, so
-  removing a path never also deepens the others. `paths_111` is therefore the control
-  exactly, which a test checks.
+  removing a path never also deepens the others. `paths_111` therefore searches and
+  ranks exactly as the control does, which a test checks. Its pinned depth is part of
+  its retrieval shape, though, so a plan holding both captures each once. The depth is
+  fixed when the registry loads, from that moment's settings.
 - **The switch.** The direct-vector path is the new `RetrievalConfig.query` (default on).
   With it off the question is not embedded, and `retrieve_vector.run` gets
   `query_path=False`. Production never sets it, and its calls are master's.
