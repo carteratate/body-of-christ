@@ -59,8 +59,9 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           </li>
           <li>
             <strong>Best trade-off?</strong> Yes when no other setup is at least as good on score, time and cost and
-            better on one of them. Otherwise it names the setups that are. This is not a claim that the difference is
-            real: the Quality view gives the ranges.
+            better on one of them. Otherwise it names the setups that are. A ruled-out setup is never a best trade-off
+            and never counts as beating another. This is not a claim that the difference is real: the Quality view gives
+            the ranges.
           </li>
         </ul>
       </Explain>

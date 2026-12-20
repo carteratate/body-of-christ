@@ -73,6 +73,12 @@ DEFINITIONS: dict[str, dict[str, str]] = {
              "scope": "As Q.", "range": "0-75 at the default weights"},
     "latency": {"name": "End-to-end time", "formula": "Attempt finished_at − started_at.",
                 "scope": "Fixture runs carry the spec's hand-written timings, not measurements.", "range": "ms"},
+    "first_backend_result": {"name": "Time to first retrieval result", "formula": "Median, over latency-eligible "
+                             "attempts with retrieval spans, of the first retrieval span's end after the first span.",
+                             "scope": "Live runs record paid calls only, so it is unknown there.", "range": "ms"},
+    "first_strong_displayed": {"name": "Time to first strong card", "formula": "Median attempt time over attempts "
+                               "that displayed a grade 3+ card; ranking's end, when every card is sent together.",
+                               "scope": "A lower bound: no card lookups, no browser drawing.", "range": "ms"},
     "latency_p95": {"name": "95th-percentile time", "formula": "Nearest-rank 95th percentile of end-to-end times.",
                     "scope": "Latency-eligible attempts of the arm.", "range": "ms"},
     "critical_path": {"name": "Critical path", "formula": "Last span end − first span start, following the chain of "

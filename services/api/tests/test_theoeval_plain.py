@@ -63,3 +63,14 @@ def test_an_empty_comparison_says_why_in_plain_words():
     graded = passage_only + [J(task="set", status="valid")]
     assert "could be scored" in _views(graded, scores=[J(case_id="q1", value=None)]).no_comparison()
     assert "every setup" in _views(graded, scores=[J(case_id="q1", value=50.0)]).no_comparison()
+
+
+def test_every_figure_the_views_build_has_a_definition():
+    import re
+    from pathlib import Path
+
+    from theoeval.readapi import DEFINITIONS
+
+    src = (Path(__file__).resolve().parents[1] / "theoeval" / "views.py").read_text("utf-8")
+    keys = set(re.findall(r'fig\(\s*[^,()]*(?:\([^()]*\))?[^,()]*,\s*"([^"]+)"', src))
+    assert keys and not keys - set(DEFINITIONS), sorted(keys - set(DEFINITIONS))

@@ -104,6 +104,12 @@ PLAIN: dict[str, dict[str, str]] = {
     "transition.grade4_out": {"label": "Exceptional out", "plain": "Passages graded 4 going out, per question."},
     "transition.strong_in": {"label": "Strong in", "plain": "Passages graded 3 or 4 coming in, per question."},
     "transition.strong_out": {"label": "Strong out", "plain": "Passages graded 3 or 4 going out, per question."},
+    "first_backend_result": {"label": "Time to the first passages found",
+                             "plain": "Typical time from the start of a search until the first search path returns "
+                                      "passages. Unknown for live runs, which time only paid calls."},
+    "first_strong_displayed": {"label": "Time to the first strong card",
+                               "plain": "Typical time until a search could show a card graded 3 or 4: when ranking "
+                                        "ends, since every card is sent at once. The page itself takes a little longer."},
     "transition.redundant_out": {"label": "Repeats kept",
                                  "plain": "Passages this step kept whose text repeats another one it kept, per "
                                           "question. On the cards shown, also the cards the judge called repeats."},
