@@ -16,7 +16,11 @@ export type ComponentKey = (typeof COMPONENT_KEYS)[number];
 
 export const DEFAULT_WEIGHTS: Record<ComponentKey, number> = { R: 0.3, Y: 0.25, P: 0.2, C: 0.15, H: 0.1 };
 
-export type ExploreParams = { weights: Record<ComponentKey, number>; signal: "original" | "position"; yieldScale: number };
+export type ExploreParams = {
+  weights: Record<ComponentKey, number>;
+  signal: "original" | "position";
+  yieldScale: number;
+};
 
 export const DEFAULT_EXPLORE: ExploreParams = { weights: DEFAULT_WEIGHTS, signal: "original", yieldScale: 4 };
 

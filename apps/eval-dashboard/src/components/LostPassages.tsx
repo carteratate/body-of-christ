@@ -75,7 +75,10 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
               <Grade g={l.grade} />
               <span>
                 <span className="ref">{l.reference ?? l.document_title}</span>
-                <span className="meta"> · {l.author ?? "—"} · {l.collection}</span>
+                <span className="meta">
+                  {" "}
+                  · {l.author ?? "—"} · {l.collection}
+                </span>
                 <div className="cutby">
                   cut at <b>{l.cut.stage}</b>
                   {l.cut.decision === "not_selected" ? " (not selected by the model; no reason recorded)" : ""}
@@ -104,9 +107,7 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
             <div>
               Reason:{" "}
               {selected.cut.reason ?? (
-                <em>
-                  none recorded{selected.cut.decision === "not_selected" ? ": an opaque model omission" : ""}
-                </em>
+                <em>none recorded{selected.cut.decision === "not_selected" ? ": an opaque model omission" : ""}</em>
               )}
             </div>
             <div className="small muted">

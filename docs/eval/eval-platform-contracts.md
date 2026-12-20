@@ -52,8 +52,9 @@ registry entry, such as production as its own control arm.
 ```
 $THEOEVAL_HOME/runs/<run_id>/        default ~/.local/share/theoeval; refused inside Git
     manifest.json                    written once, atomically; a run id is never reused
-    attempts.jsonl  passages.jsonl  stage_events.jsonl  provider_spans.jsonl  judgments.jsonl
-                                     append-only, one validated record per line, fsynced
+    cases.jsonl  attempts.jsonl  passages.jsonl  stage_events.jsonl  provider_spans.jsonl  judgments.jsonl
+                                     append-only, one validated record per line, fsynced;
+                                     cases.jsonl (2D) holds each case as the run read it
     derived/<name>.jsonl             recomputable outputs (scores per profile), replaced atomically
     tables/                          Parquet exports queried with DuckDB (theoeval/export.py), replaced whole
 ```
@@ -264,6 +265,35 @@ dashboard. What the fixture does not record (per-collection lists, unscored Cohe
 passages, listwise scores) is derived as its docstring says. No set judgments exist for
 these arms, so the run carries no scores: it shows traces, losses and calls. Its times
 come from a fake clock (1 ms a call), so no attempt is latency-eligible.
+
+## Metrics, bootstrap and views (step 2D)
+
+Modules in `services/api/theoeval/`; each figure carries its version.
+
+- **`metrics.py`** (`metrics-v1`): diagnostics beside Q (strong precision, weak burden,
+  first strong rank, reciprocal rank, hit@1/3/5/10, known recall); the `exact-v1` profile
+  for exact lookups (success 0.5, rank 0.3, citation 0.2, references matched after
+  normalising dashes and accents); the gap report; promotion blocks (attribution, voice,
+  citation, access, rights, scope), which stop promotion whatever Q says.
+- **Only open questions are scored by Q.** `score_run(..., cases=)` excludes the others
+  with the reason "{kind} case: not scored by Q (it has its own profile)". Runs now store
+  their cases in `cases.jsonl` (append-only).
+- **`transitions.py`**: per stage, survival by grade, low grades removed, and selection
+  efficiency: gain kept ÷ the best gain reachable from the same input under the same
+  per-collection limits (gain 2^g − 1); also the keep-incoming-top-k bypass, the
+  unconstrained best and the cap cost. Each lost strong passage is paired with what was
+  kept in its place. Figures are macro-averaged over questions where defined.
+- **`bootstrap.py`**: a seeded paired bootstrap that resamples whole question families.
+  Verdict "candidate better" / "baseline better" only when the interval clears the tie
+  margin (0.5 points); otherwise "inconclusive" or "tie".
+- **`views.py`**: the six views' data, served at `GET /api/runs/{run}/views/{name}` with
+  the profile and baseline as query parameters. Every number is a figure object: value,
+  numerator, denominator, scope, version, exclusions, contributing record ids. A latency
+  waterfall's critical path follows the chain of waits; parallel spans are never summed.
+- **`synthetic.py`**: a seeded all-arm run for the dashboard and tests, never a result.
+
+Known formula behaviour: nDCG's gain for grade 1 is 1, so a trailing grade-1 card raises R
+slightly. The negative controls use grade-0 junk; a test pins the grade-1 behaviour.
 
 ## Open for later steps
 

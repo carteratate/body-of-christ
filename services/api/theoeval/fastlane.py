@@ -340,6 +340,7 @@ def run_fastlane(fixture: str = "prayer", home: Path | None = None, run_id: str 
         "seeds": {"listwise_shuffle": LISTWISE_SEED},
     })
     rd = RunDir.create(manifest, home)
+    rd.append(fx.case)
     for p in fx.passages.values():
         rd.append(p)
     attempts: list[Attempt] = []
@@ -370,6 +371,7 @@ def run_fastlane(fixture: str = "prayer", home: Path | None = None, run_id: str 
         rd.append(a)
     for profile in PROFILES.values():
         rd.write_derived(f"scores-{profile.name}",
-                         score_run(manifest, attempts, all_events, judgments, profile, fx.passages))
+                         score_run(manifest, attempts, all_events, judgments, profile, fx.passages,
+                                   {fx.case.case_id: fx.case}))
     export_run(rd)
     return rd

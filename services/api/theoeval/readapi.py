@@ -15,6 +15,8 @@ and every answer says ``"exploratory": true``.
 
 from __future__ import annotations
 
+import math
+
 import json
 import logging
 import os
@@ -32,7 +34,7 @@ from pydantic import BaseModel
 from theoeval.artifacts import default_home
 from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
-from theoeval.records import Attempt, Judgment, Manifest, Passage, StageEvent
+from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, StageEvent
 from theoeval.scoring import ORIGINAL, PROFILES, Profile
 from theoeval.scoring_run import case_pools, displayed, passage_grades, score_attempts, score_run, set_grades
 
@@ -61,7 +63,59 @@ DEFINITIONS: dict[str, dict[str, str]] = {
              "scope": "As Q.", "range": "0-75 at the default weights"},
     "latency": {"name": "End-to-end time", "formula": "Attempt finished_at − started_at.",
                 "scope": "Fixture runs carry the spec's hand-written timings, not measurements.", "range": "ms"},
+    "latency_p95": {"name": "95th-percentile time", "formula": "Nearest-rank 95th percentile of end-to-end times.",
+                    "scope": "Latency-eligible attempts of the arm.", "range": "ms"},
+    "critical_path": {"name": "Critical path", "formula": "Last span end − first span start, following the chain of "
+                      "spans each waited on. Parallel durations are never summed.", "scope": "One attempt.", "range": "ms"},
+    "cost_per_attempt": {"name": "Estimated cost per attempt", "formula": "Σ usage × pinned unit price ÷ attempts.",
+                         "scope": "Every attempt, failures included; an estimate, not spend.", "range": "USD"},
+    "cost_estimate": {"name": "Estimated standalone cost", "formula": "Σ usage × the run's pinned unit prices.",
+                      "scope": "Every span of the arm's attempts.", "range": "USD"},
+    "cost_per_success": {"name": "Cost per success", "formula": "Estimated cost of all attempts ÷ completed attempts.",
+                         "scope": "Failures' cost counts; their results do not.", "range": "USD"},
+    "spend": {"name": "Spend", "formula": "Σ cost of paid spans.", "scope": "Actual dollars; fakes and subscription "
+              "judging are never production dollars.", "range": "USD"},
+    "reliability": {"name": "First-attempt success", "formula": "Completed first attempts ÷ first attempts.",
+                    "scope": "Retries and fallbacks are reported, never hidden.", "range": "0-1"},
+    "experienced_success": {"name": "Experienced success", "formula": "Questions with a completed attempt ÷ questions.",
+                            "scope": "What a user got, retries included.", "range": "0-1"},
+    "blocks": {"name": "Promotion blocks", "formula": "Count of attribution, voice, citation, access, rights and scope "
+               "failures on display.", "scope": "Blocks promotion whatever Q says.", "range": "count"},
+    "grade_histogram": {"name": "Displayed grades", "formula": "Cards shown at each grade; a repeat counts as 0.",
+                        "scope": "Paired open questions.", "range": "count"},
+    "strong_precision": {"name": "Strong precision", "formula": "Cards graded 3+ ÷ cards shown.",
+                         "scope": "Per attempt, then averaged.", "range": "0-1"},
+    "weak_burden": {"name": "Weak burden", "formula": "Cards graded 0-1 (or repeated) ÷ cards shown.",
+                    "scope": "Per attempt, then averaged.", "range": "0-1"},
+    "first_strong_rank": {"name": "First strong rank", "formula": "Position of the first card graded 3+.",
+                          "scope": "Attempts that showed one.", "range": "1-"},
+    "reciprocal_rank": {"name": "Reciprocal rank", "formula": "1 ÷ first strong rank; 0 when none.",
+                        "scope": "Per attempt, then averaged.", "range": "0-1"},
+    "known_recall": {"name": "Known recall", "formula": "Strong passages shown ÷ strong passages in the judged pool.",
+                     "scope": "Recall against known judged evidence only.", "range": "0-1"},
+    "paired_diff": {"name": "Paired difference", "formula": "Mean of Q(arm) − Q(baseline) over paired questions, with "
+                    "a 95% bootstrap interval resampling whole families.", "scope": "Paired open questions.",
+                    "range": "points"},
+    "transition.efficiency": {"name": "Selection efficiency", "formula": "Gain kept ÷ best gain reachable from the same "
+                              "input under the same per-collection limits (gain 2^g − 1).",
+                              "scope": "Macro-averaged over questions where defined.", "range": "0-1"},
+    "transition.topk_efficiency": {"name": "Keep-incoming-top-k efficiency", "formula": "Gain of the incoming top k "
+                                   "by rank ÷ the same legal best.", "scope": "The bypass to compare with.", "range": "0-1"},
+    "transition.cap_cost": {"name": "Cap cost", "formula": "1 − legal best ÷ unconstrained best k.",
+                            "scope": "What the per-collection limit cost.", "range": "0-1"},
+    "transition.strong_survival": {"name": "Strong survival", "formula": "Grade 3+ passages kept ÷ grade 3+ in.",
+                                   "scope": "Macro-averaged.", "range": "0-1"},
+    "transition.grade4_survival": {"name": "Grade-4 survival", "formula": "Grade 4 kept ÷ grade 4 in.",
+                                   "scope": "Macro-averaged.", "range": "0-1"},
+    "transition.low_removed": {"name": "Low grades removed", "formula": "Grade 0-1 cut ÷ grade 0-1 in.",
+                               "scope": "Macro-averaged.", "range": "0-1"},
 }
+for _k in ("n_in", "n_out", "unjudged_in", "unjudged_out", "grade4_in", "grade4_out", "strong_in", "strong_out"):
+    DEFINITIONS[f"transition.{_k}"] = {"name": _k.replace("_", " "), "formula": "Count per question.",
+                                       "scope": "Macro-averaged over questions where defined.", "range": "count"}
+for _k in (1, 3, 5, 10):
+    DEFINITIONS[f"hit@{_k}"] = {"name": f"Hit@{_k}", "formula": f"Share of attempts with a card graded 3+ in the first {_k}.",
+                                "scope": "Paired open questions.", "range": "0-1"}
 
 
 class NotFound(LookupError):
@@ -92,7 +146,7 @@ def profile_from(params: dict[str, Any]) -> Profile:
             weights[k] = v
     signal = params.get("signal") or base.signal
     yield_scale = float(params["yield_scale"]) if params.get("yield_scale") not in (None, "") else base.yield_scale
-    if yield_scale <= 0:
+    if not math.isfinite(yield_scale) or yield_scale <= 0:
         raise ValueError("yield_scale must be positive")
     return Profile(name="exploratory", weights=weights, signal=signal, yield_scale=yield_scale,
                    yield_values=base.yield_values, signal_values=base.signal_values, k=base.k)
@@ -107,8 +161,13 @@ class RunReader:
         self.con = connect()
         try:
             self.export = json.loads((tables / "export.json").read_text("utf-8"))
-            for name in TABLES:
-                self.con.execute(f"CREATE VIEW {name} AS SELECT * FROM read_parquet({sql_path(tables / (name + '.parquet'))})")
+            for name, model in TABLES.items():
+                path = tables / (name + ".parquet")
+                if path.exists():
+                    self.con.execute(f"CREATE VIEW {name} AS SELECT * FROM read_parquet({sql_path(path)})")
+                else:  # exported before this table existed (cases, 2D): empty, with its columns
+                    cols = ", ".join(f"{k} {'VARCHAR' if t == 'JSON' else t}" for k, t in columns(model).items())
+                    self.con.execute(f"CREATE TABLE {name} ({cols})")
         except BaseException:
             self.con.close()
             raise
@@ -161,7 +220,7 @@ class RunReader:
         """Everything left out of a score or scored with a penalty, with its reason (the plan:
         disclose every exclusion): excluded attempts, flagged attempts, and questions left out of
         every arm's average because some arm has no score for them."""
-        scored = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records)
+        scored = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records, self.cases)
         out = [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
                 "reason": s.excluded} for s in scored if s.excluded]
         out += [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
@@ -269,20 +328,26 @@ class RunReader:
                       for c in cases],
         }
 
-    def _questions(self) -> dict[str, str]:
-        """Case questions come from the committed fixture specs (a run stores only case ids)."""
-        out = {}
-        for spec in FIXTURES.glob("*/spec.json"):
-            case = json.loads(spec.read_text("utf-8"))["case"]
-            out[case["case_id"]] = case["question"]
+    @cached_property
+    def cases(self) -> dict[str, Case]:
+        """The run's own Case records; a run exported before they were stored falls back to
+        the committed fixture specs."""
+        out = {c.case_id: c for c in self.records("cases", Case)}
+        if not out:
+            for spec in FIXTURES.glob("*/spec.json"):
+                c = Case.model_validate(json.loads(spec.read_text("utf-8"))["case"])
+                out[c.case_id] = c
         return out
 
+    def _questions(self) -> dict[str, str]:
+        return {k: c.question for k, c in self.cases.items()}
+
     def _case(self, case_id: str) -> dict[str, Any]:
-        for spec in FIXTURES.glob("*/spec.json"):
-            case = json.loads(spec.read_text("utf-8"))["case"]
-            if case["case_id"] == case_id:
-                return {k: case.get(k) for k in ("case_id", "question", "intent", "profile", "tags", "difficulty")}
-        return {"case_id": case_id, "question": None}
+        c = self.cases.get(case_id)
+        if c is None:
+            return {"case_id": case_id, "question": None}
+        return {"case_id": c.case_id, "question": c.question, "intent": c.intent, "profile": c.profile,
+                "tags": list(c.tags), "difficulty": c.difficulty, "category": c.category, "family_id": c.family_id}
 
     # -- question inspector ----------------------------------------------------------
 
@@ -419,8 +484,10 @@ class RunReader:
     # -- exploratory rescoring -------------------------------------------------------
 
     def explore(self, profile: Profile) -> dict[str, Any]:
-        per_attempt = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records)
-        scores = score_run(self.manifest, self.attempts, self.events, self.judgments, profile, self.passage_records)
+        per_attempt = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records,
+                                     self.cases)
+        scores = score_run(self.manifest, self.attempts, self.events, self.judgments, profile, self.passage_records,
+                           self.cases)
         return {
             "exploratory": True,
             "profile": {"weights": profile.weights, "signal": profile.signal, "yield_scale": profile.yield_scale,
@@ -530,6 +597,23 @@ def make_app(home: Path | None = None) -> FastAPI:
     @app.get("/api/runs/{run_id}/attempts/{attempt_id}/passages/{passage_id}")
     def passage(run_id: str, attempt_id: str, passage_id: str):
         return with_reader(run_id, lambda r: r.passage_trace(attempt_id, passage_id))
+
+    @app.get("/api/runs/{run_id}/views/{name}")
+    def view(run_id: str, name: str, request: Request):
+        from theoeval.views import Views
+
+        if name not in ("overview", "quality", "trace", "latency", "cost", "reliability"):
+            raise HTTPException(404, "no such view")
+        q = dict(request.query_params)
+
+        def go(r: RunReader):
+            v = Views(r, profile_from(q), baseline=q.get("baseline") or None)
+            if name == "trace":
+                return v.trace(q.get("arm") or v.arm_ids[-1])
+            if name == "latency":
+                return v.latency(q.get("attempt") or None)
+            return getattr(v, name)()
+        return with_reader(run_id, go)
 
     @app.get("/api/runs/{run_id}/explore")
     def explore(run_id: str, request: Request):
