@@ -267,7 +267,7 @@ def test_a_call_above_its_reservation_stops_the_run_after_recording_it(home, mon
         run(make_plan(), home)
     rd = RunDir.open("live-test", home)
     (a,) = _latest(rd)
-    assert a.completion == "failed" and a.reason == "budget_exhausted" and a.reserved_usd == 0
+    assert a.completion == "abandoned" and a.reason == "budget_exhausted" and a.reserved_usd == 0
     assert a.spend_usd and a.spend_usd > Decimal("0.000001")
     # It bought nothing after the call that overshot.
     assert {sp.stage for sp in rd.iter(ProviderSpan)} == {"embed"}
@@ -407,7 +407,7 @@ def test_a_cohere_reservation_refused_inside_its_gather_still_stops_the_run(home
         _, ports = run(make_plan(1), home)
     rd = RunDir.open("live-test", home)
     (a,) = _latest(rd)
-    assert a.completion == "failed" and a.reason == "budget_exhausted" and a.reserved_usd == 0
+    assert a.completion == "abandoned" and a.reason == "budget_exhausted" and a.reserved_usd == 0
     stages = {sp.stage for sp in rd.iter(ProviderSpan)}
     assert "cohere" not in stages and "listwise" not in stages
 

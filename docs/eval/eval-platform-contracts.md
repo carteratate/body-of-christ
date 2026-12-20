@@ -346,7 +346,9 @@ tracing on, against production's providers. eval2a's CLI calls both
   - a resume under another plan, cap or authorizer, or with an open reservation.
 - **The cap.** Before each item, an item the remaining cap cannot cover is not started,
   and the run raises `BudgetExhausted`. A call that costs more than its reservation is
-  recorded; that attempt buys nothing more, and the run stops when it ends. Either way the run stays resumable, and a resume counts
+  recorded; that attempt buys nothing more, and the run stops when it ends. A stopped
+  attempt is recorded `abandoned` (reason `budget_exhausted`), so it never counts toward
+  recovery's failure limit. Either way the run stays resumable, and a resume counts
   what was already spent.
 - **Captures.** `runner.run(retrieved=, on_retrieved=)` (evaluation only) captures one
   search's retrieval and replays it, so the rest of the run is production's path either

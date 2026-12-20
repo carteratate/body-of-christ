@@ -568,9 +568,13 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
         if final is not None and session.exhausted is None:
             rd.append(final.model_copy(update=settled))
         else:
-            reason = "budget_exhausted" if session.exhausted is not None else error
-            rd.append(base.model_copy(update={**settled, "completion": "failed", "reason": reason,
-                                              "quality_eligible": False, "latency_eligible": False}))
+            # A stop at the cap is not the item's failure: abandoned, it does not count
+            # toward recovery's failure limit, and the resume retries it.
+            stopped = session.exhausted is not None
+            rd.append(base.model_copy(update={
+                **settled, "completion": "abandoned" if stopped else "failed",
+                "reason": "budget_exhausted" if stopped else error,
+                "quality_eligible": False, "latency_eligible": False}))
     if session.exhausted is not None:
         raise BudgetExhausted(f"{item.item_id}: {session.exhausted}; the run stops here, resumable")
 
