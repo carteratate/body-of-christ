@@ -701,7 +701,10 @@ async def claim_guest_session(
         return ClaimGuestSessionResponse(
             searches_imported=imported,
             passages_saved=len(requested),
-            preferences=(PreferencesResponse(**dict(saved_preferences)) if saved_preferences else None),
+            # An existing account's stored row may predate today's collection keys
+            # (0046 changed only the default): read it as GET /preferences does.
+            preferences=(PreferencesResponse.from_stored(saved_preferences)
+                         if saved_preferences else None),
         )
     except HTTPException:
         raise
