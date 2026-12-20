@@ -40,6 +40,9 @@ function Rows({ rows, label }: { rows: CostView["by_stage"]; label: string }) {
             <th className="n">Calls</th>
             <th className="n">Estimated cost</th>
             <th className="n">Money spent</th>
+            <th className="n" title="Calls bought once by one setup and reused by another. They are counted once, under Calls.">
+              Reused
+            </th>
             <th>Paid how</th>
             <th>What was used</th>
           </tr>
@@ -53,6 +56,7 @@ function Rows({ rows, label }: { rows: CostView["by_stage"]; label: string }) {
                 <td className="n">{r.calls}</td>
                 <td className="n">{usd(r.estimate)}</td>
                 <td className="n">{usd(r.spend)}</td>
+                <td className="n">{r.reused || "—"}</td>
                 <td>{r.billing.map((b) => BILLING[b] ?? b).join(", ")}</td>
                 <td className="small">{usage(r.usage) || "not recorded"}</td>
               </tr>
@@ -92,6 +96,9 @@ export default async function CostPage({ params, searchParams }: Props) {
               <th>Setup</th>
               <th className="n">Money spent</th>
               <th className="n">Estimated cost</th>
+              <th className="n" title="Retrieval another setup bought and this one reused. It is part of the estimate, as if this setup ran alone, but it was paid for only once.">
+                Of it, reused retrieval
+              </th>
               <th className="n">Per search</th>
               <th className="n">Per search that finished</th>
             </tr>
@@ -105,6 +112,9 @@ export default async function CostPage({ params, searchParams }: Props) {
                 </td>
                 <td className="n">
                   <Fig f={a.estimate} defs={defs} />
+                </td>
+                <td className="n">
+                  <Fig f={a.shared} defs={defs} />
                 </td>
                 <td className="n">{a.per_attempt === null ? "—" : usd(a.per_attempt)}</td>
                 <td className="n">

@@ -382,12 +382,28 @@ export type LatencyView = ViewHead & {
   };
 };
 
-type CostRow = { calls: number; estimate: number; spend: number; usage: Record<string, number>; billing: string[] };
+type CostRow = {
+  calls: number;
+  estimate: number;
+  spend: number;
+  usage: Record<string, number>;
+  billing: string[];
+  /** Calls another setup paid for and this step reused (counted once, in `calls`, where bought). */
+  reused: number;
+};
 
 export type CostView = ViewHead & {
   by_stage: Record<string, CostRow>;
   by_provider: Record<string, CostRow>;
-  arms_data: { arm_id: string; spend: Figure; estimate: Figure; per_attempt: number | null; per_success: Figure }[];
+  arms_data: {
+    arm_id: string;
+    spend: Figure;
+    estimate: Figure;
+    /** The part of `estimate` that is retrieval another setup bought and this one reused. */
+    shared: Figure;
+    per_attempt: number | null;
+    per_success: Figure;
+  }[];
   per_attempt: { attempt_id: string; arm_id: string | null; estimate: number }[];
   judge: { calls: number; billing: string[]; usage: Record<string, number>; note: string };
   pricing_date: string | null;
