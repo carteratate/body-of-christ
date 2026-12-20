@@ -21,14 +21,19 @@ What the fixture does not record, this module derives, and says so here:
 
 - The fixture's retrieval lists are global; each collection gets its own passages from
   them, in the same order, as production retrieves per collection.
-- Cohere: the fixture scores ten of twelve passages. An unscored passage gets 0.0, so a
-  collection's call never fails for want of a score (a failure would fall back to RRF and
-  hide the arm's difference). With the fixture's trim at three, those two were never sent.
+- Cohere: the fixture scores ten of twelve passages. The other two are sent to Cohere
+  here, and this module scores them 0.0, an invented value that puts each last in its
+  collection on the Cohere arms. Without a score the fake call would fail, and the arm
+  would fall back to RRF, which the acceptance check refuses as a degradation.
 - Listwise: the fixture records a selection, not scores. The selected passages score
   0.95, 0.90, ... in selection order; the rest 0.10, under the include floor, which is
   how the real runner drops what the model did not choose.
-- No set judgments: the fixture graded only its own two arms' displayed sets, so set
-  components (C, H, Q) stay undefined, and the scorer says so on every attempt.
+- No set judgments: the fixture graded only its own two arms' displayed sets. The scorer
+  needs one to score an attempt at all, so this run carries NO scores (every arm is
+  excluded with "no set judgment"); it is for traces, losses and calls, not a ranking.
+- Time is a fake clock: each provider call takes 1 ms, so an attempt's duration is its call
+  count in milliseconds. Attempts are marked not latency-eligible. Spans of the embedding,
+  HyDE, keyword and lookup calls name no stage instance, since one call serves several.
 """
 
 from __future__ import annotations
@@ -36,6 +41,7 @@ from __future__ import annotations
 import asyncio
 import random
 from dataclasses import dataclass
+from unittest import mock
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -100,6 +106,19 @@ def _pipeline(arm: ArmConfig):
     return fastlane_arm(CONTROL if arm.arm_id == CONTROL else arm.code)
 
 
+def _collections(fx: Fixture) -> tuple[str, ...]:
+    """The case's collections, or the fresh visitor's when the case leaves them open."""
+    from theoeval.suites.defaults import recorded
+
+    return tuple(fx.case.collections or recorded()["collections"])
+
+
+def search_quota(fx: Fixture) -> int:
+    from theoeval.suites.defaults import recorded
+
+    return fx.case.quota or int(recorded()["quota"])
+
+
 # --- the fixture as a port script --------------------------------------------------------
 
 
@@ -117,7 +136,7 @@ def port_script(fx: Fixture) -> PortScript:
             chapter_key=p.chapter_key, voice=p.voice,
         ))
     by_id = {p.chunk_id: p for p in passages}
-    collections = list(fx.case.collections or ())
+    collections = list(_collections(fx))
     paths = spec["retrieval"]["paths"]
 
     def per_collection(path: str) -> dict[str, list[str]]:
@@ -152,10 +171,12 @@ async def _run_arm(arm: ArmConfig, fx: Fixture, quota: int) -> ArmRun:
     from app.rag.search_plan import resolve_search_plan
 
     pipeline = _pipeline(arm)
-    plan = resolve_search_plan(list(fx.case.collections or ()), quota)
+    plan = resolve_search_plan(list(_collections(fx)), quota)
     trace = StageTrace()
-    random.seed(LISTWISE_SEED)
-    with fake_ports(port_script(fx)) as ports:
+    # The listwise shuffle, seeded on a private generator: the process's `random` is
+    # left as it was.
+    shuffle = mock.patch("app.rag.steps.llm_rerank.listwise.random", random.Random(LISTWISE_SEED))
+    with shuffle, fake_ports(port_script(fx)) as ports:
         try:
             result = await runner.run(pipeline, fx.case.question, list(plan.collections),
                                       plan.quota, search_plan=plan, trace=trace)
@@ -179,15 +200,25 @@ def _ports_called(run: ArmRun) -> set[str]:
 
 
 def _decided(run: ArmRun) -> dict[str, Any]:
-    """What a run decided, minus its name and wall-clock durations."""
+    """What a run decided, minus its name and wall-clock durations: its results, flags,
+    context, every provider call and every traced decision."""
     r = run.result
     return {
         "chunks": [(c.chunk_id, c.reranker_score, c.score_source, c.include) for c in r.chunks],
         "outcome": r.outcome, "collection_outcomes": r.collection_outcomes,
-        "delivery_outcome": r.delivery_outcome, "degradations": r.degradations,
-        "contract": r.rerank_contract_version, "steps": [t.step for t in r.step_timings],
-        "calls": run.calls,
+        "delivery_outcome": r.delivery_outcome, "used_minimum_floor": r.used_minimum_floor,
+        "degradations": r.degradations, "eligible": (r.quality_eligible, r.latency_eligible,
+                                                     r.cost_eligible),
+        "context": r.context, "contract": r.rerank_contract_version,
+        "steps": [t.step for t in r.step_timings], "calls": run.calls,
+        "trace": [(s.stage, s.stage_id, s.parent_ids, s.info, s.decisions)
+                  for s in run.trace.stages],
     }
+
+
+# A toggle's trace stages: a disabled one may not appear even without a port call.
+_TOGGLED_STAGES = {"hyde": {"hyde", "retrieve:hyde"}, "dedicated_rerank": {"collection_trim", "cohere"},
+                   "listwise_rerank": {"seat_trim", "listwise"}}
 
 
 def check_acceptance(runs: list[ArmRun]) -> list[str]:
@@ -200,6 +231,10 @@ def check_acceptance(runs: list[ArmRun]) -> list[str]:
             continue
         if not r.result.chunks:
             problems.append(f"{r.arm.arm_id}: displayed nothing")
+        if r.result.degradations or r.result.outcome != "success":
+            # A failed stage falls back and still "ran": that is not an acceptance.
+            problems.append(f"{r.arm.arm_id}: degraded ({r.result.outcome}): "
+                            f"{list(r.result.degradations)}")
         if r.trace.errors:
             problems.append(f"{r.arm.arm_id}: trace hooks failed: {r.trace.errors}")
         called = _ports_called(r)
@@ -207,6 +242,10 @@ def check_acceptance(runs: list[ArmRun]) -> list[str]:
             on = getattr(r.arm, toggle)
             if (port in called) is not on:
                 problems.append(f"{r.arm.arm_id}: {port} {'never called' if on else 'called while disabled'}")
+        traced = {s.stage for s in r.trace.stages}
+        for toggle, stages in _TOGGLED_STAGES.items():
+            if not getattr(r.arm, toggle) and traced & stages:
+                problems.append(f"{r.arm.arm_id}: traced {sorted(traced & stages)} while disabled")
         if ("vector:hyde" in called) is not r.arm.hyde:
             problems.append(f"{r.arm.arm_id}: HyDE vector search does not match its HyDE toggle")
     a111, control = by_id.get("f111"), by_id.get(CONTROL)
@@ -253,7 +292,7 @@ def _attempt(run: ArmRun, run_id: str, fx: Fixture, quota: int, started: datetim
     attempt_id = f"{run_id}:{run.arm.arm_id}:0"
     common: dict[str, Any] = dict(
         attempt_id=attempt_id, run_id=run_id, case_id=fx.case.case_id, arm_id=run.arm.arm_id,
-        source="fixture", started_at=started, quota=quota, collections=tuple(fx.case.collections or ()),
+        source="fixture", started_at=started, quota=quota, collections=_collections(fx),
     )
     r = run.result
     if r is None:
@@ -268,7 +307,8 @@ def _attempt(run: ArmRun, run_id: str, fx: Fixture, quota: int, started: datetim
         degradations=tuple(r.degradations), outcome=r.outcome,
         collection_outcomes=dict(r.collection_outcomes), delivery_outcome=r.delivery_outcome,
         used_minimum_floor=r.used_minimum_floor, quality_eligible=r.quality_eligible,
-        latency_eligible=r.latency_eligible, cost_eligible=r.cost_eligible,
+        # The fake clock measures calls, not time (module docstring).
+        latency_eligible=False, cost_eligible=r.cost_eligible,
         displayed_set_hash=set_hash(fx.case.case_id,
                                     [passage_subject_hash(fx.passages[e.passage_id]) for e in shown]),
     )
@@ -281,10 +321,9 @@ def default_run_id(fixture: str, now: datetime) -> str:
 def run_fastlane(fixture: str = "prayer", home: Path | None = None, run_id: str | None = None) -> RunDir:
     """Run, check and write the acceptance run; AcceptanceError before writing if it fails."""
     from theoeval.sample import _git_sha
-    from theoeval.suites.defaults import recorded
 
     fx = load_fixture(fixture)
-    quota = fx.case.quota or int(recorded()["quota"])
+    quota = search_quota(fx)
     runs = run_arms(fx, quota)
     problems = check_acceptance(runs)
     if problems:
@@ -311,7 +350,9 @@ def run_fastlane(fixture: str = "prayer", home: Path | None = None, run_id: str 
         if unknown:
             raise AcceptanceError(f"{r.arm.arm_id} traced passages the fixture lacks: {sorted(unknown)}")
         attempt = _attempt(r, run_id, fx, quota, now, events)
-        rd.append(attempt.model_copy(update={"completion": "running", "finished_at": None}))
+        rd.append(attempt.model_copy(update={
+            "completion": "running", "finished_at": None, "outcome": None,
+            "collection_outcomes": {}, "displayed_set_hash": None}))
         for e in events:
             rd.append(e)
         for s in _spans(r, attempt_id, clock):
