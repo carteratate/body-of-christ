@@ -101,6 +101,15 @@ def record(
         raise RuntimeError(f"pipeline degraded: {event.legacy_label}")
 
 
+def restore(events: list[dict[str, Any]], recoveries: list[dict[str, Any]]) -> None:
+    """Put back events a captured retrieval recorded, for evaluation's replay of it
+    (`runner.Retrieved`). They were recorded once already, so this never raises, whatever
+    the policy; live search never calls it."""
+    for box, rows in ((_events.get(), events), (_recoveries.get(), recoveries)):
+        if box is not None:
+            box.extend(DegradationEvent(**row) for row in rows)
+
+
 def events() -> list[DegradationEvent]:
     return list(_events.get() or [])
 
