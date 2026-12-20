@@ -99,8 +99,8 @@ def _pct(fraction: float) -> str:
 def _incomplete(judged: float | None) -> list[str]:
     if judged is None or judged >= 1:
         return []
-    return [f"incomplete pool: as little as {_pct(judged)} of a question's pool is judged (or cannot be judged), "
-            "so Q is provisional and the arm is not ranked"]
+    return [f"grading incomplete: as little as {_pct(judged)} of a question's passages are graded (or can be), "
+            "so the overall score is provisional and the setup is not ranked"]
 
 
 class Views:
@@ -196,17 +196,22 @@ class Views:
         """Why no quality can be compared in this run, in plain words, or None when it can."""
         if self.paired_cases:
             return None
-        has_grades = any(j.task == "passage" for j in self.r.judgments)
+        has_grades = any(j.task == "passage" and j.status == "valid" for j in self.r.judgments)
         has_set = any(j.task == "set" and j.status == "valid" for j in self.r.judgments)
+        open_cases = [c for c in self.r.cases.values() if c.profile == "open"]
+        if self.r.cases and not open_cases:
+            return ("Every question in this run is a known-answer or no-answer question. Those are scored on their "
+                    "own (see Quality), so there is no overall score to compare setups by.")
         if not has_grades:
-            return ("This run has no grades yet: it only checks that every setup runs. With nothing graded there "
-                    "are no quality scores to compare. Open a synthetic or judged run to compare quality.")
+            return ("This run has no grades yet, so there are no quality scores to compare. A run that only checks "
+                    "that every setup runs never gets them; a judged run gets them once grading is done.")
         if not has_set:
             return ("The passages here have grades, but no setup's results were graded as a whole set, which the "
                     "overall score needs. So this run shows what each step kept and dropped, and what it cost, "
                     "but not which setup is better. Open a synthetic or judged run to compare quality.")
         if not any(s.value is not None for s in self.scores if s.case_id is not None):
-            return "No setup's results could be scored: each was missing a grade it needed (see the exclusions)."
+            return ("No setup's results could be scored on a question: each was missing a grade it needed (the "
+                    "Overview's list of left-out questions says which).")
         return ("No question was scored for every setup, and setups are compared only on questions all of them "
                 "answered. See the exclusions for what each setup is missing.")
 

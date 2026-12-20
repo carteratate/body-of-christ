@@ -24,7 +24,8 @@ PLAIN: dict[str, dict[str, str]] = {
           "plain": "Are the best passages near the top? 100 means the best possible order of everything any setup "
                    "found for the question."},
     "Y": {"label": "Useful passages",
-          "plain": "How much strong material it shows. Each strong passage adds, with diminishing returns."},
+          "plain": "How much valuable material it shows. Each strong passage adds, a supporting one adds a "
+                   "little, and each adds less than the one before."},
     "P": {"label": "Precision",
           "plain": "How much of what it shows is worth reading: weak or repeated cards pull it down."},
     "C": {"label": "Variety",
@@ -44,8 +45,8 @@ PLAIN: dict[str, dict[str, str]] = {
                       "plain": "The chain of steps the search actually waited on, start to finish. Steps that ran "
                                "at the same time are not added up."},
     "cost_per_attempt": {"label": "Cost per search",
-                         "plain": "What one search would cost at today's prices, failed ones included. An estimate, "
-                                  "not money spent."},
+                         "plain": "What one search would cost at the run's fixed prices, failed ones included. An "
+                                  "estimate, not money spent."},
     "cost_estimate": {"label": "Estimated cost",
                       "plain": "What all of this setup's searches would cost at the run's fixed prices. Not money "
                                "spent."},
@@ -55,12 +56,15 @@ PLAIN: dict[str, dict[str, str]] = {
     "spend": {"label": "Money spent",
               "plain": "Dollars actually paid to providers. Fake calls and judging on a subscription count as $0."},
     "reliability": {"label": "Worked first time",
-                    "plain": "Share of searches that finished on the first try, without a retry or fallback. 1 = all."},
+                    "plain": "Share of searches that finished on the first try, without a retry or fallback. "
+                             "100% = all."},
     "experienced_success": {"label": "Worked in the end",
-                            "plain": "Share of questions where the reader got results, retries included. 1 = all."},
+                            "plain": "Share of questions where a search finished normally, after any second try. A "
+                                     "search that fell back to a simpler step does not count. 100% = all."},
     "blocks": {"label": "Problems that rule it out",
-               "plain": "Shown results with a wrong author, voice, citation, access or rights. Any one rules the "
-                        "setup out, whatever its score."},
+               "plain": "Problems in what it showed: a wrong author or speaker, a passage that should be hidden "
+                        "or is not cleared to show, one outside the chosen collections, or an asked-for passage "
+                        "not shown. Any one rules the setup out, whatever its score."},
     "grade_histogram": {"label": "Cards by grade",
                         "plain": "How many shown cards got each grade, 4 (exceptional) down to 0 (irrelevant). A "
                                  "repeated card counts as 0."},

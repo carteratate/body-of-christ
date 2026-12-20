@@ -340,7 +340,7 @@ def test_quality_marks_a_partly_judged_verdict_provisional(home, synthetic):
     q = v.quality()
     other = next(a for a in q["arms_data"] if a["arm_id"] != "a111")
     assert other["vs_baseline"]["verdict"].startswith("provisional (")
-    assert any(x.startswith("incomplete pool") for x in other["Q"]["exclusions"])
+    assert any(x.startswith("grading incomplete") for x in other["Q"]["exclusions"])
     assert not any(a["frontier"] for a in v.overview()["arms_data"])
 
 

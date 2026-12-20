@@ -100,7 +100,7 @@ DEFINITIONS: dict[str, dict[str, str]] = {
     "first_strong_rank": {"name": "First strong rank", "formula": "Position of the first card graded 3+.",
                           "scope": "Attempts that showed one.", "range": "1-"},
     "reciprocal_rank": {"name": "Reciprocal rank", "formula": "1 ÷ first strong rank; 0 when none.",
-                        "scope": "Per attempt, then averaged.", "range": "0-1"},
+                        "scope": "Per attempt, then averaged.", "range": "0-1 (1 = the first card; not a share)"},
     "known_recall": {"name": "Known recall", "formula": "Strong passages shown ÷ strong passages in the judged pool.",
                      "scope": "Recall against known judged evidence only.", "range": "0-1"},
     "paired_diff": {"name": "Paired difference", "formula": "Mean of Q(arm) − Q(baseline) over paired questions, with "

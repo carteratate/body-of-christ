@@ -380,98 +380,98 @@ export default async function QualityPage({ params, searchParams }: Props) {
                 </ul>
               </details>
             ))}
+        </>
+      )}
+      <>
+        <h2>Questions with a known answer, and questions with none</h2>
+        <p className="small muted">
+          A known-answer question asks for one passage (for example a named canon): did the setup find it, and where? A
+          no-answer question has no good passage in the corpus: the right result is to show nothing misleading.
+        </p>
+        {v.arms_data.every((a) => !a.exact.length && !a.gap.length) ? (
+          <p className="muted">This run has no known-answer or no-answer questions.</p>
+        ) : null}
+        <div className="scroll" hidden={v.arms_data.every((a) => !a.exact.length && !a.gap.length)}>
+          <table data-testid="exact-gap">
+            <thead>
+              <tr>
+                <th>Setup</th>
+                <th>Known-answer questions</th>
+                <th>No-answer questions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {v.arms_data.map((a) => (
+                <tr key={a.arm_id}>
+                  <td>{a.arm_id}</td>
+                  <td>
+                    {a.exact.length
+                      ? a.exact.map((e) => (
+                          <div key={e.case_id} className="small">
+                            {questionText(v, e.case_id)}: score {num(e.value, 1)}/100 ·{" "}
+                            {e.success ? `found at card ${e.rank}` : "not found"}
+                            {e.citation_correct === false ? " · credited to the wrong source" : ""}
+                          </div>
+                        ))
+                      : "—"}
+                  </td>
+                  <td>
+                    {a.gap.length
+                      ? a.gap.map((g) => (
+                          <div key={g.case_id} className="small">
+                            {questionText(v, g.case_id)}: {g.abstained ? "nothing useful shown" : "showed useful cards"}
+                            {g.justified === true
+                              ? " (right: there was nothing to find)"
+                              : g.justified === false
+                                ? " (wrong: good evidence existed)"
+                                : ""}
+                            {g.misleading.length ? ` · ${g.misleading.length} misleading` : ""}
+                            {g.approximate ? " · approximate: some cards not graded" : ""}
+                          </div>
+                        ))
+                      : "—"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
 
-          <h2>Questions with a known answer, and questions with none</h2>
-          <p className="small muted">
-            A known-answer question asks for one passage (for example a named canon): did the setup find it, and where?
-            A no-answer question has no good passage in the corpus: the right result is to show nothing misleading.
-          </p>
-          {v.arms_data.every((a) => !a.exact.length && !a.gap.length) ? (
-            <p className="muted">This run has no known-answer or no-answer questions.</p>
-          ) : null}
-          <div className="scroll" hidden={v.arms_data.every((a) => !a.exact.length && !a.gap.length)}>
-            <table data-testid="exact-gap">
+        <h2>Problems that rule a setup out</h2>
+        <p className="small muted">{defs.blocks?.plain}</p>
+        {v.arms_data.every((a) => !a.blocks.length) ? (
+          <p className="muted">No setup showed any of these problems.</p>
+        ) : (
+          <div className="scroll">
+            <table data-testid="blocks">
               <thead>
                 <tr>
                   <th>Setup</th>
-                  <th>Known-answer questions</th>
-                  <th>No-answer questions</th>
+                  <th>Question</th>
+                  <th>Problem</th>
+                  <th>Detail</th>
                 </tr>
               </thead>
               <tbody>
-                {v.arms_data.map((a) => (
-                  <tr key={a.arm_id}>
-                    <td>{a.arm_id}</td>
-                    <td>
-                      {a.exact.length
-                        ? a.exact.map((e) => (
-                            <div key={e.case_id} className="small">
-                              {questionText(v, e.case_id)}: score {num(e.value, 1)}/100 ·{" "}
-                              {e.success ? `found at card ${e.rank}` : "not found"}
-                              {e.citation_correct === false ? " · credited to the wrong source" : ""}
-                            </div>
-                          ))
-                        : "—"}
-                    </td>
-                    <td>
-                      {a.gap.length
-                        ? a.gap.map((g) => (
-                            <div key={g.case_id} className="small">
-                              {questionText(v, g.case_id)}:{" "}
-                              {g.abstained ? "nothing useful shown" : "showed useful cards"}
-                              {g.justified === true
-                                ? " (right: there was nothing to find)"
-                                : g.justified === false
-                                  ? " (wrong: good evidence existed)"
-                                  : ""}
-                              {g.misleading.length ? ` · ${g.misleading.length} misleading` : ""}
-                              {g.approximate ? " · approximate: some cards not graded" : ""}
-                            </div>
-                          ))
-                        : "—"}
-                    </td>
-                  </tr>
-                ))}
+                {v.arms_data.flatMap((a) =>
+                  a.blocks.map((b, i) => (
+                    <tr key={`${a.arm_id}-${i}`}>
+                      <td>{a.arm_id}</td>
+                      <td>
+                        <Link href={`/runs/${run}/cases/${encodeURIComponent(b.case_id)}${qs}`}>
+                          {questionText(v, b.case_id)}
+                        </Link>
+                      </td>
+                      <td>{BLOCK_KIND[b.kind] ?? b.kind}</td>
+                      <td className="small">{plainReason(b.detail)}</td>
+                    </tr>
+                  )),
+                )}
               </tbody>
             </table>
           </div>
-
-          <h2>Problems that rule a setup out</h2>
-          <p className="small muted">{defs.blocks?.plain}</p>
-          {v.arms_data.every((a) => !a.blocks.length) ? (
-            <p className="muted">No setup showed any of these problems.</p>
-          ) : (
-            <div className="scroll">
-              <table data-testid="blocks">
-                <thead>
-                  <tr>
-                    <th>Setup</th>
-                    <th>Question</th>
-                    <th>Problem</th>
-                    <th>Detail</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {v.arms_data.flatMap((a) =>
-                    a.blocks.map((b, i) => (
-                      <tr key={`${a.arm_id}-${i}`}>
-                        <td>{a.arm_id}</td>
-                        <td>
-                          <Link href={`/runs/${run}/cases/${encodeURIComponent(b.case_id)}${qs}`}>
-                            {questionText(v, b.case_id)}
-                          </Link>
-                        </td>
-                        <td>{BLOCK_KIND[b.kind] ?? b.kind}</td>
-                        <td className="small">{plainReason(b.detail)}</td>
-                      </tr>
-                    )),
-                  )}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </>
-      )}
+        )}
+      </>
     </ViewShell>
   );
 }

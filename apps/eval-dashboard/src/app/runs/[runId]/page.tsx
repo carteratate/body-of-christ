@@ -29,6 +29,13 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   const run = encodeURIComponent(v.run.run_id);
   const qs = query ? `?${query}` : "";
   const label = Object.fromEntries(v.arms.map((a) => [a.arm_id, a]));
+  // A setup with a problem that rules it out is never shown as a best trade-off, nor as one
+  // that beats another.
+  const ruledOut = new Set(v.arms_data.filter((a) => (a.blocks.value ?? 0) > 0).map((a) => a.arm_id));
+  const beatenBy = (a: (typeof v.arms_data)[number]) => a.dominated_by.filter((d) => !ruledOut.has(d));
+  const best = (a: (typeof v.arms_data)[number]) =>
+    !ruledOut.has(a.arm_id) && !a.not_comparable && (a.frontier || beatenBy(a).length === 0);
+  const chartArms = v.arms_data.map((a) => ({ ...a, frontier: best(a) }));
   return (
     <ViewShell head={v} active="Overview" query={query}>
       <h2>{v.no_comparison ? "Setups (not ranked: no overall scores)" : "Setups ranked"}</h2>
@@ -109,12 +116,12 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                 <td>
                   {(a.blocks.value ?? 0) > 0 ? (
                     <span className="small verdict-bad">ruled out: it showed a problem (see Quality)</span>
-                  ) : a.frontier ? (
+                  ) : best(a) ? (
                     <span className="frontier">yes</span>
                   ) : a.not_comparable ? (
                     <span className="small muted">{a.not_comparable}</span>
                   ) : (
-                    <span className="small muted">no: {a.dominated_by.join(", ")} at least as good on all three</span>
+                    <span className="small muted">no: {beatenBy(a).join(", ")} at least as good on all three</span>
                   )}
                 </td>
               </tr>
@@ -133,7 +140,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           : ""}
         .
       </p>
-      <Pareto arms={v.arms_data} />
+      <Pareto arms={chartArms} />
 
       <h2>Questions</h2>
       <p className="small muted">

@@ -139,7 +139,10 @@ export const STAGE: Record<string, { name: string; help: string }> = {
     help: "keeps the best few passages of each collection after reordering.",
   },
   listwise: { name: "AI final pick", help: "an AI model reads the shortlist and picks the cards to show, in order." },
-  dedup: { name: "Duplicates removed", help: "drops near-duplicate passages, such as two translations of one text." },
+  dedup: {
+    name: "Duplicates removed",
+    help: "drops a passage that nearly repeats a neighbouring passage of the same document.",
+  },
   source_cap: { name: "Limit per source", help: "keeps at most a few passages from one chapter or work." },
   collection_guarantee: {
     name: "One per collection",
@@ -217,11 +220,16 @@ export function providerName(p: string): string {
 }
 
 // A recorded reason with the runner's words for its steps replaced by the dashboard's.
+// Only whole phrases the runner and samples are known to write; anything else is shown as
+// recorded, never half-rewritten.
+const REASON_PHRASES: [string, string][] = [
+  ["listwise timed out", "the AI final pick timed out"],
+  ["one HyDE draw failed", "one sample-answer search failed"],
+  ["judge: misleading attribution", "the judge says a card names the wrong author or speaker"],
+];
+
 export function plainReason(r: string): string {
-  return r
-    .replace(/\blistwise\b/gi, "the AI final pick")
-    .replace(/\bHyDE\b/g, "the sample-answer search")
-    .replace(/judge: misleading attribution/g, "the judge says a card names the wrong author or speaker");
+  return REASON_PHRASES.reduce((s, [from, to]) => s.split(from).join(to), r);
 }
 
 // The kinds of problem that rule a setup out (theoeval/metrics.py Block.kind).
@@ -257,10 +265,14 @@ export function plainExclusion(x: string): string {
       "a no-answer question: scored separately, not in the overall score",
     )
     .replace(
-      /: not scored by every arm, so left out of every arm's average/,
-      ": not every setup has a score for it, so it is left out for all of them",
+      /no set judgment: C, H and Q undefined/g,
+      "the set of cards was not graded as a whole, so there is no overall score",
     )
     .replace(/no set judgment/g, "the set of cards was not graded as a whole")
+    .replace(
+      /displayed passage\(s\) not in pool ([^:]+):.*$/,
+      "card(s) shown are not in the saved grade list $1, which needs a new version",
+    )
     .replace(/displayed card\(s\) unjudged/g, "card(s) shown were not graded")
     .replace(/^attempt (\w+)/, (_, c: string) => `the search ${COMPLETION[c] ?? c}`)
     .replace(/not quality-eligible/g, "not counted for quality");

@@ -38,14 +38,16 @@ def test_a_setup_says_what_its_switches_do():
     assert arm_meaning(control).startswith("today's production search")
 
 
-def _views(judgments, scores=(), paired=()):
+def _views(judgments, scores=(), paired=(), profiles=("open",)):
     """A Views with only what ``no_comparison`` reads."""
     from types import SimpleNamespace
 
     from theoeval.views import Views
 
     v = Views.__new__(Views)
-    v.__dict__.update(r=SimpleNamespace(judgments=list(judgments)), scores=list(scores), paired_cases=list(paired))
+    cases = {f"q{i}": SimpleNamespace(profile=p) for i, p in enumerate(profiles)}
+    v.__dict__.update(r=SimpleNamespace(judgments=list(judgments), cases=cases), scores=list(scores),
+                      paired_cases=list(paired))
     return v
 
 
@@ -54,6 +56,8 @@ def test_an_empty_comparison_says_why_in_plain_words():
 
     assert _views([], paired=["q1"]).no_comparison() is None
     assert "no grades yet" in _views([]).no_comparison()
+    assert "no grades yet" in _views([J(task="passage", status="invalid")]).no_comparison()  # unusable is not graded
+    assert "known-answer or no-answer" in _views([], profiles=("exact_lookup", "gap")).no_comparison()
     passage_only = [J(task="passage", status="valid")]
     assert "graded as a whole set" in _views(passage_only).no_comparison()
     graded = passage_only + [J(task="set", status="valid")]

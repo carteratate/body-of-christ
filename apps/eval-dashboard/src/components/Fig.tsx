@@ -75,7 +75,7 @@ export function Fig({
           <h4>What it covers</h4>
           <p className="small">
             {f.scope.charAt(0).toUpperCase() + f.scope.slice(1)}
-            {share && typeof f.numerator === "number" && f.denominator !== null
+            {share && typeof f.numerator === "number" && Number.isInteger(f.numerator) && f.denominator !== null
               ? ` (${f.numerator} of ${f.denominator})`
               : ""}
             .
