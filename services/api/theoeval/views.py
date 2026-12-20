@@ -21,7 +21,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import asdict
 from decimal import Decimal
 from functools import cached_property
-from statistics import mean, median
+from statistics import mean, median, median_low
 from typing import TYPE_CHECKING, Any
 
 from theoeval.bootstrap import BOOTSTRAP_VERSION, paired_bootstrap
@@ -773,6 +773,29 @@ class Views:
             "exact": mean(len(set(g)) == 1 for g in repeated),
             "within_one": mean(max(g) - min(g) <= 1 for g in repeated),
             "severe": sum(max(g) - min(g) >= 2 for g in repeated)}
+        # One passage can be displayed with several attached contexts, each its own judged
+        # subject: compare each displayed subject with the passage's raw grade, never a pool of them.
+        shown_draws: dict[tuple[str, str, str], list[int]] = defaultdict(list)
+        for j in self.r.judgments:
+            if j.backend == "synthetic" and j.batch_id is not None:
+                continue  # a synthetic queue's copy, as in the calibration counts above
+            if (j.task == "passage" and j.status == "valid" and j.grade is not None and j.passage_id
+                    and j.context_variant == "displayed"):
+                shown_draws[(j.case_id, j.passage_id, j.subject_hash)].append(j.grade)
+        compared = [(k, g) for k, g in sorted(shown_draws.items()) if (k[0], k[1], "raw") in reps]
+        differ = []
+        for (c, p, subject), grades in compared:
+            raw, shown = median_low(reps[(c, p, "raw")]), median_low(grades)
+            if raw != shown:
+                rec = self.r.passage_records.get(p)
+                differ.append({"case_id": c, "passage_id": p, "subject_hash": subject,
+                               "reference": rec.reference if rec else None, "raw": raw, "displayed": shown})
+        context = {
+            "judged_both": len(compared), "disagreements": differ,
+            "note": "Each passage graded alone (raw) and with an attached context the reader shows beside it "
+                    "(displayed), one row per context. Scores use the raw grade; a disagreement shows where "
+                    "that context changes how the passage reads." if compared else
+                    "No passage in this run was graded both alone and with its displayed context."}
         prefs = [j for j in self.r.judgments if j.task == "preference" and j.status == "valid"]
         statuses = defaultdict(int)
         for j in self.r.judgments:
@@ -782,7 +805,8 @@ class Views:
         return {**self._head(), "view": "reliability", "arms_data": arms, "stability": stability,
                 "judge": {"statuses": dict(statuses), "calibration": calibration,
                           "calibration_note": None if calibration else "No repeated judgments in this run.",
-                          "preferences": len(prefs), "swapped": sum(bool(j.swapped) for j in prefs)},
+                          "preferences": len(prefs), "swapped": sum(bool(j.swapped) for j in prefs),
+                          "context": context},
                 "judging": judging,
                 "quota_pauses": pauses,
                 "quota_note": (f"{len(pauses)} subscription limit(s) recorded by the judge queue." if pauses else
