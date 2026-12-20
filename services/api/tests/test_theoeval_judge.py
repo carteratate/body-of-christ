@@ -864,6 +864,12 @@ def test_displayed_grade_of_a_context_free_card_is_its_raw_grade(prep, tmp_path)
     assert grades.coverage() == (len(prep.pool.entries), len(prep.pool.entries))
 
 
+def test_queue_judgments_need_the_completed_tries(prep, tmp_path):
+    assert _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue().complete
+    with pytest.raises(ValueError, match="batches="):
+        PoolGrades(prep.pool, prep.run.iter(Judgment), rubric_version=RUBRICS["passage"].version)
+
+
 def test_a_partial_try_is_never_a_draw(prep, tmp_path):
     job = next(j for j in JobBook.load(prep.run).jobs.values() if j.task == "passage" and len(j.items) > 1)
     prep.run.append(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=1, state="dispatched",

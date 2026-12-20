@@ -261,6 +261,8 @@ class PoolGrades:
             if j.status in ("invalid", "unjudgeable"):
                 self._seen.setdefault(key, set()).add(j.status)
                 continue
+            if j.batch_id is not None and batches is None:
+                raise ValueError("queue judgments need batches= (JobBook.complete_batches()) to tell completed tries")
             if j.batch_id is not None and j.batch_id not in sizes:
                 continue  # from a try that never completed
             self._seen.setdefault(key, set()).add(j.status)
