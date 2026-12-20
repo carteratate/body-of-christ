@@ -488,7 +488,8 @@ class Views:
         estimated cost and the time its calls spend on the critical path, averaged over the
         attempts that recorded spans. Cost is unknown when no span of the stage is priced."""
         ids = [a.attempt_id for a in attempts if self._spans_by_attempt.get(a.attempt_id)]
-        timed = {a.attempt_id for a in attempts if a.latency_eligible and a.attempt_id in ids}
+        with_spans = set(ids)
+        timed = {a.attempt_id for a in attempts if a.latency_eligible and a.attempt_id in with_spans}
         cost: dict[str, float] = defaultdict(float)
         priced: dict[str, bool] = defaultdict(bool)
         delay: dict[str, float] = defaultdict(float)
@@ -547,30 +548,30 @@ class Views:
             case_set = set(cases)
             q = [self.case_q[arm][c] - self.case_q[other][c] for c in cases]
 
-            def totals(a_id: str) -> tuple[float | None, float | None]:
+            def totals(a_id: str) -> tuple[float | None, float | None, int]:
                 atts = [a for a in self.latest if a.arm_id == a_id and a.case_id in case_set
                         and self._spans_by_attempt.get(a.attempt_id)]
                 spans = [s for a in atts for s in self._spans_by_attempt[a.attempt_id]]
                 cost = (sum(float(s.standalone_cost_usd or 0) for s in spans) / len(atts)
                         if atts and any(s.standalone_cost_usd is not None for s in spans) else None)
                 ms = [self._paths[a.attempt_id][1] for a in atts if a.latency_eligible]
-                return cost, median(ms) if ms else None
+                return cost, median(ms) if ms else None, len(atts)
 
-            (c1, p1), (c2, p2) = totals(arm), totals(other)
+            (c1, p1, n1), (c2, p2, n2) = totals(arm), totals(other)
             scope = f"candidate minus {other} over the {len(cases)} paired questions both scored"
             out[stage] = {
                 "bypass_arm": other,
                 "q_delta": fig(mean(q) if q else None, "bypass_q_delta", denominator=len(q), version=self.version,
                                scope=scope),
                 "cost_delta_per_attempt": fig(None if c1 is None or c2 is None else c1 - c2, "bypass_cost_delta",
-                                              unit="usd", denominator=len(cases),
+                                              unit="usd", denominator=n1 + n2,
                                               scope=scope + "; per attempt with provider calls, an unpriced "
                                                             "(free) call counting $0",
                                               version=self.r.manifest.pricing_date or "no pricing date",
                                               exclusions=[] if c1 is not None and c2 is not None
                                               else ["no priced provider calls"]),
                 "critical_path_delta_ms": fig(None if p1 is None or p2 is None else p1 - p2, "bypass_path_delta",
-                                              unit="ms", denominator=len(cases), version="timing-v1",
+                                              unit="ms", denominator=n1 + n2, version="timing-v1",
                                               scope=scope + " (difference of medians over latency-eligible "
                                                             "attempts)",
                                               exclusions=[] if p1 is not None and p2 is not None

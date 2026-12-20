@@ -397,7 +397,8 @@ def test_trace_reports_stage_costs_and_the_matched_bypass(client):
     for b in bypass.values():
         assert b["q_delta"]["denominator"] > 0
         assert b["cost_delta_per_attempt"]["value"] is not None
-        assert b["q_delta"]["denominator"] == b["cost_delta_per_attempt"]["denominator"]
+        # Q counts paired questions; cost counts both arms' attempts on those questions.
+        assert b["cost_delta_per_attempt"]["denominator"] == 2 * b["q_delta"]["denominator"]
 
 
 def test_a_fixture_without_prices_reports_cost_unknown_not_zero(client):
