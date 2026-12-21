@@ -57,6 +57,7 @@ class CalibrationPlan:
     pool: Pool
     pair_subjects: set[str]  # raw subject hashes of the manifest's pairs (not fillers)
     fillers: dict[str, int] = field(default_factory=dict)  # case -> b25 fillers judged
+    short: dict[str, int] = field(default_factory=dict)  # case -> passages in a largest batch below its size
     passages: dict[str, Passage] = field(default_factory=dict)
     texts: dict[str, str] = field(default_factory=dict)
 
@@ -84,6 +85,7 @@ def plan_calibration(
     pair_subjects = {p.subject_hash for p in manifest.pairs}
     per_case: dict[str, set[str]] = {}  # case -> raw subjects to plan (pairs + fillers)
     fillers: dict[str, int] = {}
+    short: dict[str, int] = {}
 
     def take(src: Source, case_id: str, p: Passage, stage: str) -> str:
         text = src.texts.get(p.content_sha256)
@@ -93,6 +95,10 @@ def plan_calibration(
             ctx = src.texts.get(p.context_sha256)
             if ctx is not None:
                 texts[p.context_sha256] = ctx
+        known = passages.get(p.passage_id)
+        if known is not None and known.content_sha256 != p.content_sha256:
+            raise ValueError(f"passage {p.passage_id} has different text in two source runs (the second is {src.run_id}): "
+                             "calibrate from one corpus version")
         passages[p.passage_id] = p
         cands.append(Candidate(case_id, p, Provenance(run_id=src.run_id, attempt_id="calibration", stage="calibration",
                                                       passage_id=p.passage_id)))
@@ -114,6 +120,8 @@ def plan_calibration(
             for s in others[: max(0, want - len(pairs))]:
                 subjects.add(take(src, q.case_id, s.passage, "fuse"))
             fillers[q.case_id] = len(subjects) - len(pairs)
+            if len(subjects) < want:
+                short[q.case_id] = len(subjects)
         per_case[q.case_id] = subjects
     for s in manifest.sets:
         for p in _displayed(sources, s.set):
@@ -170,7 +178,7 @@ def plan_calibration(
                                          second=second, second_hash=c.second.set_hash, texts=store, model=model,
                                          effort=effort, budget=budget, repetition=rep, swap=swap)], cond)
     return CalibrationPlan(jobs=jobs, conditions=conditions, set_origin=set_origin, pool=pool, pair_subjects=pair_subjects,
-                           fillers=fillers,
+                           fillers=fillers, short=short,
                            passages=passages, texts=texts)
 
 
@@ -198,7 +206,9 @@ def prepare_calibration_run(
     filler_note = ["", "## Batch-25 fillers", "",
                    "Batches never mix questions, so each question's 25-passage batches are filled with other "
                    "passages its runs saw. They are judged too; agreement uses the pairs above only.", ""]
-    filler_note += [f"- `{cid}`: {n} fillers" for cid, n in sorted(plan.fillers.items())]
+    big = max(batch_sizes)
+    filler_note += [f"- `{cid}`: {n} fillers" + (f" (short: a batch of {plan.short[cid]}, not {big})" if cid in plan.short else "")
+                    for cid, n in sorted(plan.fillers.items())]
     atomic_write_text(run.path / "calibration.md", render_markdown(manifest) + "\n" + "\n".join(filler_note) + "\n")
     atomic_write_text(run.path / PLAN_FILE, json.dumps({
         "conditions": plan.conditions, "set_origin": plan.set_origin, "pair_subjects": sorted(plan.pair_subjects),
