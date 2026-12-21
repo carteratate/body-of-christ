@@ -59,8 +59,11 @@ class RehearsalCli:
         if args == ["--version"]:
             return CliResult(0, "2.1.353 (Claude Code)\n", "")
         if args[:3] == ["auth", "status", "--json"]:
+            # Like the real CLI: the account's email and the directory CLAUDE_CONFIG_DIR named.
             return CliResult(0, json.dumps({"loggedIn": True, "authMethod": "claude.ai", "apiProvider": "firstParty",
-                                            "subscriptionType": "max", "orgId": "rehearsal-org"}), "")
+                                            "subscriptionType": "max", "orgId": "rehearsal-org",
+                                            "email": "rehearsal@example.invalid",
+                                            "configDirectory": env.get("CLAUDE_CONFIG_DIR")}), "")
         model = args[args.index("--model") + 1] if "--model" in args else DEFAULT_MODEL
         if "configuration check" in stdin:
             # The canary: report no tools and no instructions beyond the prompt. The planted

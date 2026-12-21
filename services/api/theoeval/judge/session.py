@@ -37,7 +37,8 @@ def judge_session(
     inv = Invocation(model=model, effort=effort)
     workdir = workdir or Path(tempfile.mkdtemp(prefix="theoeval-judge-", dir="/tmp"))
     port = port or SubprocessPort()
-    report = preflight(port, workdir, invocation=inv, parent_env=dict(os.environ),
+    env = dict(os.environ)  # one copy: the account the preflight checks is the one the backend uses
+    report = preflight(port, workdir, invocation=inv, parent_env=env,
                        extra_usage_off_confirmed=extra_usage_off_confirmed)
     for c in report.checks:
         out(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
@@ -46,7 +47,7 @@ def judge_session(
         out("refused: jobs stay pending; `python -m theoeval.judge export` writes them out")
         return 3
     q = JudgeQueue(
-        run=run, backend=ClaudeSubscriptionBackend(port, workdir, inv), cases=cases,
+        run=run, backend=ClaudeSubscriptionBackend(port, workdir, inv, parent_env=env), cases=cases,
         passages={p.passage_id: p for p in run.iter(Passage)}, texts=texts, preflight=report, limits=limits,
         should_pause=lambda: (run.path / "PAUSE").exists(),
     )
