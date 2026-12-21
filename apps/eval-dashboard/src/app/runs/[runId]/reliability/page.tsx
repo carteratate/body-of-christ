@@ -190,7 +190,7 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
 
       <h2>Grading</h2>
       <p className="small">
-        Grades by outcome (the grades with context below included):{" "}
+        Grades by outcome (this count includes the grades made with context, shown below):{" "}
         {Object.entries(v.judge.statuses)
           .map(([k, n]) => `${n} ${STATUS[k] ?? k}`)
           .join(", ") || "none yet"}
@@ -250,9 +250,9 @@ function ContextGrades({ v, run }: { v: ReliabilityView; run: string }) {
       ) : (
         <>
           <p className="small">
-            {c.judged_both} passage{c.judged_both === 1 ? " was" : "s were"} graded alone and with its context (counting
-            a passage once for each context it was shown with): {same} got the same grade, {c.higher} a higher grade
-            with the context and {c.lower} a lower one. Grades run from 0 (irrelevant) to 4 (exceptional).{" "}
+            {c.judged_both} passage{c.judged_both === 1 ? " was" : "s were"} graded alone and with their context
+            (counting a passage once for each context it was shown with): {same} got the same grade, {c.higher} a higher
+            grade with the context and {c.lower} a lower one. Grades run from 0 (irrelevant) to 4 (exceptional).{" "}
             {c.higher !== c.lower &&
               (c.lower > c.higher
                 ? `Here the context lowered more grades than it raised (${c.lower} against ${c.higher}): cards shown with context may read worse than their scores say.`
@@ -260,8 +260,9 @@ function ContextGrades({ v, run }: { v: ReliabilityView; run: string }) {
           </p>
           {c.disagreements.length > 0 && (
             <p className="small">
-              The table lists only the {c.disagreements.length} passage{c.disagreements.length === 1 ? "" : "s"} whose
-              two grades differ.
+              The table has one row per passage and context, and lists only the {c.disagreements.length}{" "}
+              {c.disagreements.length === 1 ? "one" : "ones"} whose two grades differ; ↑ means the grade with the
+              context is higher, ↓ lower.
             </p>
           )}
           {c.disagreements.length > 0 && (
@@ -273,7 +274,6 @@ function ContextGrades({ v, run }: { v: ReliabilityView; run: string }) {
                     <th>Passage</th>
                     <th>Alone</th>
                     <th>As shown</th>
-                    <th>Change</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -289,9 +289,12 @@ function ContextGrades({ v, run }: { v: ReliabilityView; run: string }) {
                         <Grade g={d.raw} />
                       </td>
                       <td>
-                        <Grade g={d.displayed} />
+                        <Grade g={d.displayed} />{" "}
+                        <span title={d.displayed > d.raw ? "higher with the context" : "lower with the context"}>
+                          {d.displayed > d.raw ? "↑" : "↓"}
+                        </span>
+                        <span className="sr-only">{d.displayed > d.raw ? "higher" : "lower"}</span>
                       </td>
-                      <td className="nowrap">{d.displayed > d.raw ? "↑ higher" : "↓ lower"}</td>
                     </tr>
                   ))}
                 </tbody>
