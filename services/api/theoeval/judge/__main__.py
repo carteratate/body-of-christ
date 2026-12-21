@@ -143,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     me = sub.add_parser("measure", help="what a judging run used: time, tokens, requests, batching, reuse, "
                                         "and the account's /usage before and after")
     me.add_argument("--run", required=True)
-    me.add_argument("--account", default=None, help="a or b (default: the preflight's config directory)")
+    me.add_argument("--account", default=None, choices=("a", "b"), help="a or b (default: the preflight's config directory)")
     me.add_argument("--usage-log", type=Path, default=None,
                     help="the hourly /usage log (time,acct,session_pct,week_pct), e.g. ~/overnight/usage/log.csv")
     me.add_argument("--before", default=None, help="/usage before the run as SESSION/WEEK percent, e.g. 12/30")
@@ -154,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
         from theoeval.judge.measure import UsageReading, account_of, measure, readings_from_log, render, write
 
         run = RunDir.open(a.run)
-        account = a.account or account_of(run)
+        account = a.account or account_of(run)  # for the hourly log
         before = UsageReading.parse(a.before) if a.before else None
         after = UsageReading.parse(a.after) if a.after else None
         if a.usage_log is not None and (before is None or after is None):
@@ -169,7 +169,9 @@ def main(argv: list[str] | None = None) -> int:
             if before is None or after is None:
                 print("note: the hourly log has no reading " + ("before" if before is None else "after")
                       + " the run yet; give it with --before/--after", file=sys.stderr)
-        report = measure(run, before=before, after=after, account=account)
+        # Only what the operator typed: measure names the preflight's account itself, and says so
+        # when the two differ.
+        report = measure(run, before=before, after=after, account=a.account)
         write(run, report)
         print(render(report))
         return 0

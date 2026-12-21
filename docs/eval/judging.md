@@ -350,9 +350,12 @@ this one gives none.
   another judging run of the same pool, so this run did not judge them. `prepare` records
   it when it plans the run (`judging_reuse.json`). A calibration or pilot run builds its
   own pool, so it has none. "Graded here" counts only passages whose request finished.
+- **The account.** The one the preflight checked: its letter (`a` for `.claude-a`), its
+  email masked as on the dashboard, and its folder. `--account` overrides the letter, and the
+  report says so when it differs from the preflight's.
 - **The account's usage.** The `/usage` readings (this 5-hour session and the week) before
   and after, pasted with `--before` and `--after` as `SESSION/WEEK`, or taken from the
-  hourly log (`--usage-log ~/overnight/usage/log.csv --account a`). They are account-wide:
+  hourly log (`--usage-log ~/overnight/usage/log.csv`, for the preflight's account unless `--account` names another). They are account-wide:
   other work on the account between the readings counts too. A figure that went down means
   the session or week reset in between, and the report says that figure tells nothing. The
   hourly log is too coarse for a run of minutes: paste readings for the trials.
