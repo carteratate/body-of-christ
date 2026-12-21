@@ -50,9 +50,10 @@ settings (never a key it uses: every provider is a stand-in), so run it from you
 checkout. A pass means the commands, files and dashboard link up. It says nothing about
 real grades or real provider answers: the stand-in's grades are fixed and meaningless.
 
-The two commands a first-time user runs, `sample` and `dashboard`, were also checked from
-a fresh clone with `scripts/eval_clean_clone_check.sh` (it installs into a temporary
-folder and reads no `.env`).
+The first commands a new user runs (`validate`, `plan`, `plan --approval`, `sample` and
+`dashboard`) are checked from a fresh clone with `scripts/eval_clean_clone_check.sh` (it
+installs into a temporary folder and reads no `.env`). Offline commands need no `.env`; a
+paid run refuses without the real one.
 
 ## Trial 1: judge the prayer example for real, then score it
 
