@@ -56,13 +56,14 @@ DEFINITIONS: dict[str, dict[str, str]] = {
     "Q": {"name": "Composite quality", "formula": "Q = wR·R + wY·Y + wP·P + wC·C + wH·H",
           "scope": "One displayed result; repetitions averaged, then questions weighted equally.",
           "range": "0-100; undefined without a set judgment or with an unjudged displayed card."},
-    "R": {"name": "Ranked quality", "formula": "100 × nDCG@10: Σ(2^r − 1)/log2(i+1) over the first ten cards, "
+    "R": {"name": "Ranked quality", "formula": "100 × nDCG@10: Σ(2^r − 1)/log2(i+1) over the first ten cards' raw grades, "
           "divided by the best such sum from the case's judged pool (every passage any arm saw).",
           "scope": "Display order as shown; missing slots earn zero.", "range": "0-100; undefined when the pool holds no relevant passage."},
-    "Y": {"name": "Valuable yield", "formula": "V = Σ yield value of each card's grade [0,0,0.2,0.6,1]; Y = 100 × (1 − e^(−V/4)).",
+    "Y": {"name": "Valuable yield", "formula": "V = Σ yield value of each card's grade [0,0,0.2,0.6,1]; Y = 100 × (1 − e^(−V/4)). "
+          "A card shown with attached material uses its grade as shown (displayed-context), in place of its raw grade.",
           "scope": "A repeated passage earns nothing after its first card.", "range": "0-100"},
     "P": {"name": "Signal", "formula": "Original: 100 × mean signal value [0,0,0.5,1,1]. Position: 100 × Σ w(i)·value / Σ w(i), "
-          "w(i) = 1/log2(i+1).", "scope": "All displayed cards.", "range": "0-100"},
+          "w(i) = 1/log2(i+1). A card shown with attached material uses its grade as shown, in place of its raw grade.", "scope": "All displayed cards.", "range": "0-100"},
     "C": {"name": "Complementarity", "formula": "25 × the set judge's complementarity grade (0-4).",
           "scope": "The ordered displayed set.", "range": "0-100"},
     "H": {"name": "Holistic usefulness", "formula": "25 × the set judge's holistic grade (0-4).",

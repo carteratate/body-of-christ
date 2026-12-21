@@ -960,8 +960,9 @@ class Views:
             "lower": sum(d["displayed"] < d["raw"] for d in differ),
             "note": "Each passage graded alone (raw: the quality of what the search found) and with an attached "
                     "context the reader sees beside it (displayed: the quality of the card the reader gets), one "
-                    "row per context. The two are kept apart and never added together; scores use the raw "
-                    "grade. A disagreement shows where the context changes what the passage means."
+                    "row per context. The two are kept apart and never added together: R and nDCG use the raw "
+                    "grade; Y and P use the displayed grade in its place. A disagreement shows where the context "
+                    "changes what the passage means."
                     if compared else
                     "No passage in this run was graded both alone and with its displayed context."}
         prefs = [j for j in self.judgments if j.task == "preference" and j.status == "valid"]

@@ -428,7 +428,7 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
     under the home whose passage judge jobs judged that pool, counted from their completed tries
     only. The pool, version and rubric default to the only ones those jobs used."""
     from theoeval.artifacts import ArtifactError, RunDir
-    from theoeval.hashing import sha256
+    from theoeval.hashing import passage_subject_hash, sha256
     from theoeval.judge.pools import PoolGrades, PoolStore
     from theoeval.judge.queue import JobBook
     from theoeval.judge.rubrics import RUBRICS
@@ -494,6 +494,8 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
                 ids.add(j.judgment_id)
                 judgments.append(j)
     subjects = {(e.case_id, e.subject_hash) for e in frozen_pool.entries}
+    # Y and P read displayed-context grades: they name the label too.
+    subjects |= {(e.case_id, passage_subject_hash(d, d.context_sha256)) for e in frozen_pool.entries for d in e.displayed()}
     counted = sorted(j.judgment_id for j in judgments
                      if j.task == "passage" and j.rubric_version == rubric and (j.case_id, j.subject_hash) in subjects
                      and (j.batch_id is None or j.batch_id in batches))
