@@ -230,3 +230,54 @@ def test_a_job_closed_as_unjudgeable_at_dispatch_sent_nothing(run):
     _send(run, passage, 1, 0)
     _end(run, passage, 1, "unjudgeable", 1, span=False)
     assert measure(run)["tokens"]["requests_without_usage"] == 0
+
+
+def _preflight(run, cfg="/home/op/.claude-b", email="carter.example@example.com"):
+    (run.path / "judge_preflight.json").write_text(json.dumps({"config_dir": cfg, "account_email": email}))
+
+
+def test_the_report_names_the_account_the_preflight_checked_with_the_email_masked(run):
+    _preflight(run)
+    r = measure(run)
+    assert r["account"] == "b"
+    assert r["account_named"]["email"] == "c***@example.com" and r["account_named"]["config_dir"] == "/home/op/.claude-b"
+    text = render(r)
+    assert "on account b (c***@example.com, /home/op/.claude-b, as the preflight checked it)" in text
+    assert "carter.example" not in text and "carter.example" not in json.dumps(r)
+    assert "Note:" not in text
+
+
+def test_a_preflight_on_another_folder_is_named_but_has_no_letter(run):
+    _preflight(run, cfg="/srv/claude-work")
+    r = measure(run)
+    assert r["account"] is None and "(c***@example.com, /srv/claude-work, as the preflight checked it)" in render(r)
+
+
+def test_an_account_given_that_differs_from_the_preflight_is_said(run):
+    _preflight(run)
+    text = render(measure(run, account="a"))
+    assert "on account a" in text and "--account a is not the account the preflight checked (b)" in text
+
+
+def test_the_cli_takes_the_hourly_log_account_from_the_preflight(run, tmp_path):
+    from theoeval.judge.__main__ import main
+
+    _judge(run)
+    _preflight(run)
+    log = tmp_path / "log.csv"
+    log.write_text("time,acct,session_pct,week_pct\n"
+                   "2026-12-21T03:58:00-05:00,a,90,90\n"
+                   "2026-12-21T03:58:00-05:00,b,10,30\n"
+                   "2026-12-21T04:10:00-05:00,a,95,95\n"
+                   "2026-12-21T04:10:00-05:00,b,14,31\n")
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert main(["measure", "--run", "measure-test", "--usage-log", str(log)]) == 0  # no --account
+    assert "on account b (c***@example.com" in out.getvalue() and "10% -> 14%" in out.getvalue()
+    assert json.loads((run.path / OUT).read_text())["account"] == "b"
+
+
+def test_a_damaged_preflight_names_nothing(run):
+    (run.path / "judge_preflight.json").write_text("[not an object")
+    r = measure(run)
+    assert r["account"] is None and r["account_named"]["email"] is None
