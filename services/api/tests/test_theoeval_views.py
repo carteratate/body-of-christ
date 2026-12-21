@@ -404,8 +404,12 @@ def test_reliability_lists_where_the_displayed_context_changes_a_grade(tmp_path)
     rd.append(raw[0].model_copy(update={"judgment_id": "ctx-displayed-b", "context_variant": "displayed",
                                         "subject_hash": "ctx-b-0", "grade": (raw[0].grade + 2) % 5}))
     export_run(rd)
-    ctx = TestClient(make_app(tmp_path)).get("/api/runs/ctx/views/reliability").json()["judge"]["context"]
+    judge = TestClient(make_app(tmp_path)).get("/api/runs/ctx/views/reliability").json()["judge"]
+    ctx = judge["context"]
     assert ctx["judged_both"] == 3
+    # The first passage's two contexts are two requests, not one passage graded twice: the
+    # judge-consistency check has nothing to compare.
+    assert judge["calibration"] is None
     by_subject = {d["subject_hash"]: d for d in ctx["disagreements"]}
     assert set(by_subject) == {"ctx-a-1", "ctx-b-0"}  # context A of the first passage agrees with raw
     assert by_subject["ctx-a-1"]["raw"] == raw[1].grade

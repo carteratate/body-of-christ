@@ -305,8 +305,9 @@ def run_synthetic(home: Path | None = None, run_id: str | None = None, n_cases: 
                 judge.grade_set(c.case.question, j.subject_hash)
 
         # G6: a third of the displayed cards are also graded as shown, with an attached context
-        # (invented here); every other one of those reads a grade differently. No rng draw and no
-        # judge call (added after the judge below), so every other synthetic number stays as it was.
+        # (invented here); about half of those read a grade differently. No rng draw and no judge
+        # call (added after the judge above), so no score, time or cost moves; the grade counts by
+        # outcome include them, and the judge cost leaves them out.
         displayed_judgments: list[Judgment] = []
         displayed = sorted({e.passage_id for e in events if e.stage == "display"})
         for p in (p for p in displayed if int(sha256(p)[:8], 16) % 3 == 0):
