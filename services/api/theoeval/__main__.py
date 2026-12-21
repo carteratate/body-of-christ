@@ -297,6 +297,11 @@ def main(argv: list[str] | None = None) -> int:
     if (forwarded := forward_judge(sys.argv[1:] if argv is None else argv)) is not None:
         return forwarded
     args = ap.parse_args(argv)
+    if not getattr(args, "paid", False):
+        # Offline commands work from a checkout with no .env (G-new-2); a paid run reads the real one.
+        from theoeval import offline_settings
+
+        offline_settings.load()
     return args.fn(args)
 
 
