@@ -6,7 +6,8 @@ it uses, what you should see, how to stop it and how to undo it. Every step was 
 just before writing this, with stand-ins for the judge and the search providers (see
 "Rehearse first" below).
 
-All commands run from `services/api` in your main checkout. Its `.env` link gives the API
+All commands run from `services/api` in your main checkout, on current master (`git switch
+master && git pull` first: the main checkout on the Lenovo is on an old branch). Its `.env` link gives the API
 its settings, and the code reads that file itself, so never `source` it. `python -m theoeval
 trial show N` prints a trial's commands again.
 
@@ -68,7 +69,8 @@ Then it rescores the example with those real grades.
 - the pilot runs that check again, then makes five judging requests: two passage
   batches, two result lists, one comparison.
 
-That is 7 requests, at most about 62,000 tokens.
+That is 7 requests. The plan sets aside about 62,000 tokens for them: an estimate, not a
+ceiling, since a request may be tried up to three times and thinking is not counted.
 
 **Before you start.** On claude.ai, confirm that extra usage (paid overage) is off, and
 note today's date. You pass that date as `--extra-usage-off-confirmed`.
@@ -120,7 +122,11 @@ a finished request. The queue also stops on its own at the subscription's limit,
 reports when the limit resets.
 
 **How to undo.** Delete these under `~/.local/share/theoeval` and the trial is gone:
-- `runs/trial1-judge`, `runs/trial1-sample` and `pools/prayer-pool`.
+- `runs/trial1-judge`, `runs/trial1-sample`, `runs/pilot-prayer-1` (left by the review guide's
+  dry-run check) and `pools/prayer-pool`.
+
+Delete all of them together: a pool's planned but unrun requests make a later `prepare`
+skip those passages.
 
 Outside that folder, each judging command leaves an empty working folder,
 `/tmp/theoeval-judge-…`, where the judge ran. It holds only the settings file the judge
@@ -187,7 +193,8 @@ command resumes.
 
 **What it is.** TheoCorpus's real search (the setup named
 `hyde_cohere_luna_seats10t80_ftsminmatch` is today's production search) runs on the
-`smoke-10` suite, the first ten of the 80 benchmark questions, as a fresh visitor gets it:
+`smoke-10` suite, ten varied questions (five of the 80 old benchmark questions and five
+of the new ones), as a fresh visitor gets it:
 the default nine collections, three results each. Every step is
 recorded:
 - what each stage kept and dropped, and why;

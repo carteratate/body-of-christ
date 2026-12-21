@@ -15,17 +15,18 @@ Related documents:
 - the trial kit (merged in #730): `docs/eval/trials.md`;
 - the citation screening plan (#728): `docs/eval/citation-screening.md`.
 
-*Updated 20 Dec 2026 to the merged work, including your reviews of #744 and #745. No paid
+*Updated 20 Dec 2026 to the merged work, including your reviews of #744 and #745, and the
+whole-platform review's corrections. No paid
 run or real subscription trial is approved by this guide: each one waits for you.*
 
 ## What needs you
 
-1. **The questions are settled:**
-   - the 20 new questions are merged (PR #700, with your amendments), so the full set of 100
-     can be used;
-   - the known-failure cases (#744) and the legacy questions' intents, difficulties and
-     expected-work checks (#745) are merged as you approved them. Their "draft" tags are
-     still in the files; a small follow-up clears them.
+The questions need nothing more from you: the 20 new ones (#700, with your amendments), the
+known-failure cases (#744) and the old questions' intents, difficulties and expected-work
+checks (#745) are merged as you approved them, and their draft tags are cleared (#756).
+
+1. **Read the final wording of new-018 and new-020** (`services/api/theoeval/suites/new_cases.jsonl`).
+   They were rewritten to your amendments, and you haven't seen the final text.
 2. **Trial 1.** Confirm on claude.ai that extra usage is off, then run the judge on the prayer
    example. This uses 7 subscription requests: a safety check, the pilot's repeat of it, and
    5 judging requests.
@@ -38,10 +39,13 @@ run or real subscription trial is approved by this guide: each one waits for you
    - how cheap is cheap enough.
 
    Today the only rule is a fixed tie margin of half a point out of 100.
-5. **Three smaller decisions**, listed with their options in the gap list:
+5. **Four smaller decisions**, listed with their options in the gap list:
    - retire the old benchmark's judge;
    - who writes the 20 unseen "holdout" questions;
-   - what budgets to test for the setups without Cohere.
+   - what budgets to test for the setups without Cohere;
+   - when a batch of passages is judged reliably enough (question 10). The proposed default:
+     the largest batch whose grades agree within one point with one-at-a-time judging at
+     least 95% of the time. The calibration report then names that batch, and you confirm it.
 
 ## What it is for
 
@@ -131,8 +135,17 @@ the dashboard: compare, then drill down
 
 ## What was built, and how to check it
 
-Every check runs offline and costs nothing. Run the commands from `services/api` after the
-one-time setup in `docs/eval/runbook.md` ("Local setup").
+Every check runs offline and costs nothing. Run the commands from `services/api` of a
+checkout on current master, after the one-time setup in `docs/eval/runbook.md` ("Local
+setup"). Your main checkout on the Lenovo is on an old branch with no `theoeval`, so first:
+
+```sh
+git switch master && git pull
+cd services/api && .venv/bin/pip install -r requirements-dev.lock
+.venv/bin/python -m theoeval --help
+```
+
+None of the offline commands needs the `.env` (#762).
 
 - **Shared formats and the prayer example (step 0).** These are the record formats every
   part uses, the spending rules (nothing paid unless a run is approved and capped), and the
@@ -154,7 +167,9 @@ one-time setup in `docs/eval/runbook.md` ("Local setup").
     - full-100: everything.
   - **Search situations:** a new visitor's default, the 3, 4 and 5 result settings, focused
     search, and the work, issuer and genre filters.
-  - **A dry-run plan** lists every request before anything is spent. An interrupted run
+  - **A dry-run plan** counts every request before anything is spent: `estimated_provider_requests`
+    is the calls a run makes when nothing fails, and each stage's `requests_max` the most it
+    can make, before the providers' own retries. An interrupted run
     resumes without repeating paid work.
   - Check: `.venv/bin/python -m theoeval plan --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch`.
     That pipeline name is production's search setup. The command prints the plan and its cost
@@ -171,7 +186,8 @@ one-time setup in `docs/eval/runbook.md` ("Local setup").
 
   Judging stops at the subscription limit and continues when you rerun the command; it never
   buys capacity. The judge never sees setup names or reranker scores.
-  - Check: `.venv/bin/python -m theoeval.judge command` prints the exact `claude` command.
+  - Check: `.venv/bin/python -m theoeval.judge command` prints the `claude` command, with the
+    judge's instructions as a placeholder.
   - Check: `.venv/bin/python -m theoeval.judge pilot --run pilot-prayer-1 --dry-run` plans
     trial 1's five requests. It writes the plan under `$THEOEVAL_HOME` and starts nothing.
 - **Scores and the dashboard (step 2D).**
@@ -182,10 +198,14 @@ one-time setup in `docs/eval/runbook.md` ("Local setup").
   - Check: `.venv/bin/python -m pytest -q tests/test_theoeval_scoring.py` tests the plan's
     worked scoring examples.
 - **The commands, the forecast and the paid-run path (step 3).**
-  - A paid run refuses to start without a cap you approved, the approver's name and a run
-    name, and it refuses when the cap can't cover one search at its worst. During the run,
-    each call's worst case is set aside before it is sent, so the run never passes the cap.
-  - A test blocks the network and runs every offline command except `score`, to prove nothing calls out.
+  - A paid run refuses to start without a cap, an approver's name and a run name. The name
+    is recorded as given; what makes it your approval is that only you run paid commands. It also refuses when the cap can't cover one search at its
+    worst. During the run, each call's worst case is set aside before it is sent, so the run never passes the cap.
+  - A test blocks the network and runs the offline commands (`validate`, `plan`, `run` with a
+    fixture, `compare`, `losses`, `judge command` and `judge pilot --dry-run`, and every
+    paid-run refusal) to prove nothing calls out. `serve` and `dashboard` start servers and
+    are left out; `sample`, `judge prepare`, calibration and the trial rehearsals have tests
+    of their own.
   - Check: `.venv/bin/python -m theoeval --help`.
   - Check: `.venv/bin/python -m pytest -q tests/test_theoeval_offline.py`.
 - **The live runner and the calibration tools (step 4 code, not yet run).**
@@ -202,8 +222,10 @@ Merged:
 - an empty result list scores zero instead of being skipped;
 - a partly judged question is flagged;
 - the trace figures count each question once;
-- `theoeval score` scores a run against a saved, versioned set of grades, so every run you
-  compare is scored against the same grades;
+- `theoeval score` scores a run against a saved, versioned set of grades. Runs are compared on
+  the same grades only when they are judged into the same set: each judged run gets its own
+  set by default (`RUN-pool`), so for a comparison pass the same `--pool NAME` to `judge
+  prepare` for every run, then score each run with that pool;
 - time to the first strong card, separated in Speed (PR #720);
 - judging a captured run (G23, PR #724);
 - each stored score carries its chance range (G5, #738);
@@ -212,7 +234,12 @@ Merged:
 - the corpus checks' passage matcher shared with the evaluation (G20, #741);
 - shared work counted once in cost (#740);
 - calibration: steady and targeted repeats, and a fixed sample extended to five draws
-  (#733); the review's follow-ups (#746; #747 in review).
+  (#733); the review's follow-ups (#746, #747), and a proposed batch size (#750);
+- a subscription limit always stops the judging queue, even when a record fails to write
+  (#754, your item 4);
+- each passage keeps two grades where attached material changes how it reads: the grade alone
+  for how well the search ranked it, and the grade as shown for what the reader got. They are
+  never added together (#752, your item 3).
 
 - **Citation-directed retrieval (#728), offline only.** A model names passages it thinks
   answer the question, and a fixed resolver looks each one up. Nothing here has called a
@@ -249,7 +276,7 @@ Merged:
 - **Expected-work checks (#745)** follow your ruling. A check that a named work appears is
   recorded in the Quality view's data, not yet shown on screen. It never lowers the score,
   never adds a problem, never reaches the judge, and is never shown as a retrieval failure.
-  PR #751 adds tests that hold each of these.
+  Tests hold each of these (#751).
 
 ## What is not built, or not yet proven
 
@@ -266,14 +293,18 @@ Merged:
     plans only them);
   - `.venv/bin/python -m theoeval.judge judge --run JUDGE_RUN --extra-usage-off-confirmed
     YYYY-MM-DD` runs the judging, after the same safety check as trial 1;
-  - `.venv/bin/python -m theoeval score --run RUN` then scores the run.
+  - `.venv/bin/python -m theoeval score --run RUN --pool POOL --pool-version N` then scores
+    the run. `judge prepare` prints this command with the right pool and version; copy it
+    from there, because once there is more than one pool, `score` without `--pool` refuses.
 - **Only a real session can confirm some judge facts:**
   - that the login is your subscription with no API key;
   - that the model is exactly the one requested;
   - that the judge's lockdown flag works in non-interactive mode;
   - the wording of the usage-limit message.
 
-  The preflight refuses if any of them differs.
+  The preflight refuses on the first three. It can't see the limit message: an unrecognised
+  one is treated as a judge error, retried, and the queue stops after three in a row. That
+  is safe, but trial 1 is where the real wording is learned.
 - **Questions.**
   - The 20 new ones are merged with your amendments (PR #700).
   - There are no unseen holdout questions.
@@ -285,11 +316,10 @@ Merged:
   - the leaderboard still gives a rank number to a setup that can't be compared (one missing
     a score, a time, a cost or complete grades);
   - browser render time and repricing at today's prices are not measured.
-- **Citation-directed retrieval** is offline only. Not built yet (eval2b, in progress):
-  - the live connection from the proposer to a real model, and its price;
-  - one proposal shared across the setups that use it;
-  - writing each citation's life into the run's records;
-  - running the setups from the run command.
+- **Citation-directed retrieval** has never called a real model. The live connection, one
+  proposal shared across the setups that use it, and running the setups from the run command
+  are built (#757); a paid citation run is refused until gate 1 of the screening plan has your
+  budget.
 - **Experiments not yet possible:**
   - the plan's tests of individual retrieval paths have a switch now (PR #721), not yet used
     in a real run;
@@ -324,7 +354,8 @@ cd services/api
 .venv/bin/python -m theoeval dashboard --host 0.0.0.0
 ```
 
-Then open `http://lenovo:3100`.
+Then open `http://lenovo:3100`. If another session already uses port 3100 or 8765, add
+`--port 3101 --api-port 8766` (any free pair) and open that port instead.
 
 **Words on the screens.** Every view opens with the question it answers, and every number
 has a "What is this?" box. The ones the tour uses:
@@ -370,8 +401,8 @@ has a "What is this?" box. The ones the tour uses:
      kept instead.
    - In the prayer run, pick `a111` to see the Augustine passage cut at the collection trim.
 5. **A question (2 minutes).** Open a question from the Overview's list. You see each setup's
-   cards in the order shown, with their grades and text, and every cut passage, with where it
-   was cut.
+   cards in the order shown, with their grades, and every cut passage, with where it was cut.
+   The invented questions' cards have no text; the prayer run's cards show theirs.
 6. **Speed and Cost (2 minutes).**
    - Speed shows how long each setup takes. Open one search to see its timeline: steps that
      run at the same time overlap, and the steps marked ★ are the chain that sets the total.
@@ -404,7 +435,9 @@ platform's own forecasts, at the pinned production prices of 23 September 2026.
 **Trial 1: the judge on the prayer example**
 - **What runs:** the safety check (1 short test call), which the pilot repeats, then 5 judge
   requests: 2 batches of passages, 2 sets and 1 comparison.
-- **Cost:** subscription only. 7 requests, at most about 62,000 tokens. $0.
+- **Cost:** subscription only. 7 requests, $0. The plan sets aside about 62,000 tokens for
+  them; that is an estimate, not a ceiling, since a request may be tried up to three times
+  and the judge's thinking is not counted.
 - **It tells us:** whether real judging works on your subscription. Then `theoeval score`
   scores the prayer example against the judge's grades, so you can read them beside the
   hand-written ones.
@@ -421,8 +454,9 @@ platform's own forecasts, at the pinned production prices of 23 September 2026.
 **Trial 3: one paid live search run**
 - **What runs:** production's setup on the 10 smoke-10 questions.
 - **Cost:** about **$0.36** expected, under a **$5 cap**. The worst case is $0.76 for one
-  search and $7.59 for all ten, with every request retried as often as the code allows. The
-  cap has to cover only one search's worst case to start; the run stops cleanly at the cap,
+  search and $7.59 for all ten, with every provider call's own retries billed; if every search
+  were also redone up to five times it would be $45.54, the figure the approval sheet prints
+  as `worst_case_usd`. The cap has to cover only one search's worst case to start; the run stops cleanly at the cap,
   so $5 covers at least six searches at their worst. Only what is used is spent.
 - **It tells us:** that live search runs through the platform, and whether its costs match
   the forecast. Its searches are kept so they can be judged later (see G23 above).
@@ -430,6 +464,7 @@ platform's own forecasts, at the pinned production prices of 23 September 2026.
 **For later, for comparison:**
 - All eight setups on smoke-10: about $1.25 expected. The cap only has to cover one search at
   its worst; `plan --approval` prints how far a given cap goes. Judging: about 2,160 passages
+  if only the cards shown are judged (`--scope displayed`), more with every stage's passages,
   and 80 sets.
 - Production on development-30: about $1.07 expected.
 
