@@ -138,3 +138,18 @@ def test_a_pool_entry_only_another_run_found_still_counts_in_the_diagnostics(tmp
     v = Views(reader)
     assert v.pool_grades(case)["sub:elsewhere"] == 4  # the ideal the diagnostics measure against keeps it
     assert reader.case(case)["pool"]  # the case page lists it without a passage record
+
+
+def test_the_made_up_grades_label_follows_the_saved_list_a_run_is_scored_against(tmp_path):
+    # Trial 1: a run whose own grades are stand-ins, rescored against grades a judge made in a
+    # judging run. Before the rescore the banner says the grades are made up; after it, it names
+    # what made the grades the scores now use.
+    rd, judge, passage = _split(tmp_path)
+    (judge.path / "judgments.jsonl").write_text(
+        "".join(j.model_copy(update={"backend": "claude-subscription"}).model_dump_json() + "\n" for j in passage),
+        "utf-8")
+    assert RunReader(rd.path).indicators()["synthetic_judgments"] is True
+    score_against_pool("capture", tmp_path)
+    ind = RunReader(rd.path).indicators()
+    assert ind["judge_backends"] == ["claude-subscription"] and ind["synthetic_judgments"] is False
+    assert not any(n.startswith("Made-up grades") for n in ind["notes"])

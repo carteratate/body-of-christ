@@ -232,7 +232,10 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                     {c.question ?? c.case_id}
                   </Link>
                   {!v.paired_cases.includes(c.case_id) && (
-                    <div className="small muted">not used to compare setups (some setup has no score for it)</div>
+                    <div className="small muted">
+                      not used to compare setups: not every setup has an overall score for it (a known-answer or
+                      no-answer question is scored separately)
+                    </div>
                   )}
                 </td>
                 {cohortArms(v).map((a) => (

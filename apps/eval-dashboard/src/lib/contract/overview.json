@@ -118,7 +118,7 @@
     "key": "latency_p95",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "searches with a usable time; 19 in 20 we",
+    "scope": "searches with a usable time; 19 in 20 to",
     "unit": "ms",
     "value": 413.0,
     "version": "timing-v1"
@@ -226,7 +226,7 @@
     "key": "latency_p95",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "searches with a usable time; 19 in 20 we",
+    "scope": "searches with a usable time; 19 in 20 to",
     "unit": "ms",
     "value": 1724.0,
     "version": "timing-v1"
@@ -334,7 +334,7 @@
     "key": "latency_p95",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "searches with a usable time; 19 in 20 we",
+    "scope": "searches with a usable time; 19 in 20 to",
     "unit": "ms",
     "value": 823.0,
     "version": "timing-v1"
@@ -445,7 +445,7 @@
     "key": "latency_p95",
     "n_contributing": 6,
     "numerator": null,
-    "scope": "searches with a usable time; 19 in 20 we",
+    "scope": "searches with a usable time; 19 in 20 to",
     "unit": "ms",
     "value": 32985.0,
     "version": "timing-v1"

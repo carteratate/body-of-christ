@@ -27,8 +27,8 @@ export const VIEW_INTRO: Record<Tab, { question: string; read: string }> = {
     question: "How good are each setup's results, and is the difference from the comparison setup real?",
     read:
       "The overall score splits into five parts (ranking, useful passages, precision, variety, usefulness as a " +
-      "whole). The difference column says how far each setup is from the comparison setup, with a range: when the " +
-      "range crosses 0, the difference may be chance.",
+      "whole). The Average gap says how far each setup is from the comparison setup, and the Likely range how " +
+      "sure that is: when the range crosses 0, or comes within half a point of it, the difference may be chance.",
   },
   Trace: {
     question: "At which step of the search are good passages found, kept or lost?",
@@ -96,7 +96,7 @@ export const CITATION_HELP: { term: string; text: string }[] = [
   {
     term: "Fallback",
     text:
-      "No fallback runs. The fallback table works out afterwards what would have happened if the search had used " +
+      "Nothing is run again for a fallback. The fallback table works out afterwards what would have happened if the search had used " +
       "production instead whenever fewer than 1, 3, 5 or 8 cited passages were found. Questions that name their " +
       'passage outright (such as "What does John 3:16 say?") are counted apart.',
   },
@@ -116,7 +116,8 @@ export const SETUP_HELP =
   "A setup is one way of running the search. Its name, like a101, lists its three switches in order, 1 for on " +
   "and 0 for off: a101 has the sample-answer search on, the Cohere reorder off and the AI final pick on. " +
   '"control" (called production on the Citations page) is today\'s production search, kept unchanged as a ' +
-  "yardstick. Citation setups have their own names instead, explained under each.";
+  "yardstick. In a run through the real search code the names start with f instead (f101). Citation setups " +
+  "have their own names instead, explained under each.";
 
 export const GRADE_HELP =
   "A judge grades each passage for the question, from 4 down to 0: 4 exceptional (decisive or central), " +
@@ -149,8 +150,9 @@ export const PRECISION_VARIANT_HELP =
   'How precision counts the cards: "every card the same" (standard) or "top cards count more".';
 
 export const COMPARE_WITH_HELP =
-  "The setup every other one is measured against in the difference columns. Standard: the last setup listed, " +
-  "usually production's switches.";
+  "The setup every other one is measured against in the Quality tab's Average gap and Likely range columns. " +
+  "Standard: the last setup in the run's list, which is not always the one with production's switches (each " +
+  "setup's description says which one is).";
 
 export const SAME_QUESTIONS_HELP =
   "Setups are compared only on questions every setup answered and that could be scored, so a setup is never " +
@@ -330,7 +332,10 @@ export function plainExclusion(x: string): string {
       "card(s) shown are not in the saved grade list $1, which needs a new version",
     )
     .replace(/displayed card\(s\) unjudged/g, "card(s) shown were not graded")
-    .replace(/^attempt (\w+)/, (_, c: string) => `the search ${COMPLETION[c] ?? c}`)
+    .replace(
+      /^attempt (\w+)/,
+      (_, c: string) => `one try ${COMPLETION[c] ?? c} and is left out (a retry, if any, counts)`,
+    )
     .replace(/not quality-eligible/g, "not counted for quality");
 }
 

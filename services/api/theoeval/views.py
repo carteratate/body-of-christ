@@ -303,7 +303,7 @@ class Views:
                                       scope="searches with a usable time, from start to finish", unit="ms",
                                       version="timing-v1", contributing=lat_ids),
                 "latency_p95": fig(_p(lat, 0.95), "latency_p95", denominator=len(lat), unit="ms", version="timing-v1",
-                                   scope="searches with a usable time; 19 in 20 were at least this fast", contributing=lat_ids),
+                                   scope="searches with a usable time; 19 in 20 took this long or less", contributing=lat_ids),
                 "cost_per_attempt": fig(cost["per_attempt"], "cost_per_attempt", numerator=cost["estimate"],
                                         denominator=len(mine), unit="usd", version=cost["pricing"],
                                         scope="what each search used, at the run's fixed prices, averaged over all searches, failed ones included",
@@ -338,7 +338,8 @@ class Views:
                                       ("cost", "cost_per_attempt")) if a[f]["value"] is None]
             if a["pool_judged"] is not None and a["pool_judged"] < 1:
                 missing.append(f"complete grading (only {_pct(a['pool_judged'])} of the passages graded)")
-            a["not_comparable"] = f"can't tell: no {', '.join(missing)}" if missing else None
+            a["not_comparable"] = (f"can't tell: no {', '.join(missing[:-1])} or {missing[-1]}" if len(missing) > 1
+                                   else f"can't tell: no {missing[0]}" if missing else None)
         return {**self._head(), "view": "overview", "comparable_cases": n, "arms_data": arms,
                 "filters": {"exclude_blocked": exclude_blocked, "cost_cap": cost_cap, "latency_cap": latency_cap},
                 "frontier_note": "A setup is beaten when another is at least as good on score, typical time and "
@@ -875,7 +876,7 @@ class Views:
                         "and reused: the step and provider totals count it once (\"Reused\" says how many more "
                         "times it served), and each setup's estimate includes it, as if that setup ran alone. A "
                         "call whose usage was not recorded is estimated at the most it could have cost. The optional explanations are counted apart "
-                        "from the setups (no runner records them yet)."}
+                        "from the setups (this run does not record them yet)."}
 
 
     # -- 6. Reliability --------------------------------------------------------------

@@ -40,7 +40,8 @@ PLAIN: dict[str, dict[str, str]] = {
     "latency": {"label": "Typical time",
                 "plain": "How long a search took from start to finish. The middle value: half were faster."},
     "latency_p95": {"label": "Slow-case time",
-                    "plain": "19 searches in 20 were at least this fast: how long the slow ones take."},
+                    "plain": "19 searches in 20 took this long or less: how long the slow ones take. With "
+                             "few searches it is close to the slowest one."},
     "critical_path": {"label": "Waiting chain",
                       "plain": "The chain of steps the search actually waited on, start to finish. Steps that ran "
                                "at the same time are not added up."},

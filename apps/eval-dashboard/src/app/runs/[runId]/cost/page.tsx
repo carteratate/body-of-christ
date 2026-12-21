@@ -122,22 +122,24 @@ export default async function CostPage({ params, searchParams }: Props) {
         </table>
       </div>
       <p className="small">
-        <strong>Of it, reused retrieval</strong>: searches that share the same retrieval buy it once
-        and reuse it. Each setup&apos;s estimate still includes the retrieval it reused, as if it had
-        run alone; the money for it was spent only once.
+        <strong>Of it, reused retrieval</strong>: searches that share the same retrieval buy it once and reuse it. Each
+        setup&apos;s estimate still includes the retrieval it reused, as if it had run alone; the money for it was spent
+        only once.
       </p>
       <h2>By step of the search</h2>
       <p className="small">
-        <strong>Calls</strong> counts each call once, where it was bought. <strong>Reused</strong> counts
-        how many more times other searches used that same call&apos;s result without paying again.
+        <strong>Calls</strong> counts each call once, where it was bought. <strong>Reused</strong> counts how many more
+        times other searches used that same call&apos;s result without paying again.
       </p>
       <Rows rows={v.by_stage} label="Step" />
-      <h2>By provider (the company called)</h2>
+      <h2>By service called</h2>
       <Rows rows={v.by_provider} label="Provider" />
       <h2>Grading</h2>
       <p className="small">
-        {v.judge.calls} call(s) to the judge, paid {v.judge.billing.map((b) => BILLING[b] ?? b).join(", ") || "—"};{" "}
-        {usage(v.judge.usage) ? `used ${usage(v.judge.usage)}` : "usage not recorded"}. {v.judge.note}
+        {v.judge.calls
+          ? `${v.judge.calls} call(s) to the judge, billed as: ${v.judge.billing.map((b) => BILLING[b] ?? b).join(", ") || "not recorded"}; ${usage(v.judge.usage) ? `used ${usage(v.judge.usage)}` : "usage not recorded"}.`
+          : "No calls to the judge in this run, so grading cost nothing here."}{" "}
+        {v.judge.note}
       </p>
       <details>
         <summary>Each search&apos;s estimated cost ({v.per_attempt.length})</summary>

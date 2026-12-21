@@ -418,9 +418,8 @@ class RunReader:
                 basis = (frozen, judgments, {
                     "frozen": True, "label": frozen.label,
                     "note": f"Scored against a fixed set of graded passages, '{choice['pool']}' (version "
-                            f"{choice['version']}). Every run scored against the same set can be compared fairly, "
-                            "so the theoeval compare command, which compares setups and runs, ranks this run on "
-                            "the same set."})
+                            f"{choice['version']}). Any other run scored against this same set can be compared with "
+                            "this one fairly (the theoeval compare command does it)."})
             _BASIS_CACHE[key] = basis
         return _BASIS_CACHE[key]
 
@@ -478,10 +477,22 @@ class RunReader:
                    (SELECT list(DISTINCT billing) FILTER (WHERE billing IS NOT NULL) FROM provider_spans) AS billing
         """)[0]
         sources, backends, billing = (sorted(r[k] or []) for k in ("sources", "backends", "billing"))
+        frozen, basis, _ = self.scoring_basis
+        if frozen:
+            # Scored against a saved grade list: say what made the passage grades that list counts
+            # (its rubric, its passages), not the run's own stand-in grades.
+            from theoeval.cli_ops import read_frozen_choice
+
+            rubric = (read_frozen_choice(self.path) or {}).get("rubric")
+            pool = getattr(frozen, "pool", None)
+            held = {e.subject_hash for e in pool.entries} if pool is not None else None
+            backends = sorted({str(j.backend) for j in basis if j.task == "passage" and j.rubric_version == rubric
+                               and (held is None or j.subject_hash in held)})
         notes = []
         if "fixture" in sources:
-            notes.append("Practice data: the passages found, their scores and the timings were written by hand to "
-                         "test with, not measured from a real search.")
+            notes.append("Practice data: the passages found, their scores and the timings are test data (written "
+                         "for testing, or returned by stand-ins for the search services), not measured from a "
+                         "real search.")
         if "replay" in sources:
             notes.append("Replayed: the searches repeat a recorded run, so the times do not show real speed.")
         if "synthetic" in backends:

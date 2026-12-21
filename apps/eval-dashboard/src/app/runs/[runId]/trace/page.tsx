@@ -62,7 +62,8 @@ export default async function TracePage({ params, searchParams }: Props) {
       </nav>
       <p className="small muted">
         Setup {v.arm}: {v.arms.find((a) => a.arm_id === v.arm)?.meaning} · {v.attempts} finished search(es). Each figure
-        is an average over the questions; tap one to see how many questions it covers.
+        is an average over the questions (and over each time a step ran within one); tap one to see what it covers. The
+        small grey name under each step is its name in the code.
       </p>
 
       <h2>What each step did</h2>
@@ -223,7 +224,8 @@ export default async function TracePage({ params, searchParams }: Props) {
       )}
       <p className="small muted">
         A drop is not always harm: read it beside what was kept instead and the judge&apos;s note on that card
-        (&quot;distinct&quot; adds something new; &quot;repetition&quot; repeats an earlier card).
+        (&quot;distinct&quot; adds something new; &quot;elaboration&quot; expands on an earlier card;
+        &quot;repetition&quot; repeats one; a dash means no note).
       </p>
     </ViewShell>
   );
