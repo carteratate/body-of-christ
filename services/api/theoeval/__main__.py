@@ -70,6 +70,20 @@ def cmd_sample(args) -> int:
     return 0
 
 
+def _account(text: str) -> str:
+    """``trial show --account``: ``a`` or ``b`` for Carter's two accounts, or a full path
+    (``/...`` or ``$HOME/...``). Anything else would print a CLAUDE_CONFIG_DIR the preflight
+    refuses, so it is refused here."""
+    import argparse
+
+    if text in ("a", "b"):
+        return f"$HOME/.claude-{text}"
+    if text.startswith("/") or text.startswith("$HOME/"):
+        return text
+    raise argparse.ArgumentTypeError(f"{text!r} is not an account: give a or b ($HOME/.claude-a or "
+                                     "$HOME/.claude-b) or a full path, which the judge's preflight needs")
+
+
 def cmd_trial(args) -> int:
     from datetime import date
 
@@ -285,9 +299,9 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("action", choices=("list", "show", "rehearse"))
     t.add_argument("number", nargs="?", default="all", help="1, 2, 3 or all (default)")
     t.add_argument("--cap", default="5", help="rehearse/show: the dollar cap trial 3 uses (default 5)")
-    t.add_argument("--account", default="$HOME/.claude-a",
-                   help="show: the CLAUDE_CONFIG_DIR the judging steps name (default $HOME/.claude-a; "
-                        "Carter's other account is $HOME/.claude-b)")
+    t.add_argument("--account", default="$HOME/.claude-a", type=_account,
+                   help="show: the account the judging steps name in CLAUDE_CONFIG_DIR: a or b (Carter's "
+                        "$HOME/.claude-a or $HOME/.claude-b), or a full path (default a)")
     t.set_defaults(fn=cmd_trial)
 
     from theoeval.cli_ops import forward_judge, register
