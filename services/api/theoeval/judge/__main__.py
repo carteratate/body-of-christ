@@ -1,10 +1,10 @@
 """Command line for the judge queue. Run from ``services/api``:
 
     python -m theoeval.judge command                      print the exact judge command
-    python -m theoeval.judge preflight --extra-usage-off-confirmed 2026-12-21
+    CLAUDE_CONFIG_DIR=$HOME/.claude-a python -m theoeval.judge preflight --extra-usage-off-confirmed 2026-12-21
                                                           run the preflight (one canary call)
-    python -m theoeval.judge pilot --run RUN_ID --extra-usage-off-confirmed 2026-12-21
-                                  [--max-jobs N] [--max-tokens N] [--concurrency 1] [--dry-run]
+    CLAUDE_CONFIG_DIR=$HOME/.claude-a python -m theoeval.judge pilot --run RUN_ID --extra-usage-off-confirmed 2026-12-21
+                                                                    [--max-jobs N] [--max-tokens N] [--concurrency 1] [--dry-run]
                                                           judge the prayer fixture; resumable
     python -m theoeval.judge prepare --source RUN_ID --run JUDGE_RUN [--scope displayed|all]
                                   [--prefer ARM_A ARM_B ...] [--repetitions N] [--pool NAME]
@@ -12,7 +12,7 @@
                                                           plan judging a captured run; forecast
     python -m theoeval.judge forecast --run JUDGE_RUN [--pilot PILOT_RUN] [--tokens-per-window N]
                                                           what the open jobs would use
-    python -m theoeval.judge judge --run JUDGE_RUN --extra-usage-off-confirmed 2026-12-21
+    CLAUDE_CONFIG_DIR=$HOME/.claude-a python -m theoeval.judge judge --run JUDGE_RUN --extra-usage-off-confirmed 2026-12-21
                                   [--max-jobs N] [--max-tokens N] [--concurrency 1]
                                                           preflight, then judge; resumable
     python -m theoeval.judge repeat --run JUDGE_RUN [--sample 0.1] [--seed 0] [--draws 3]
@@ -220,7 +220,8 @@ def main(argv: list[str] | None = None) -> int:
 
     workdir = _fresh_workdir()
     port = SubprocessPort()
-    report = preflight(port, workdir, invocation=inv, parent_env=dict(os.environ),
+    env = dict(os.environ)  # one copy: the account the preflight checks is the one the backend uses
+    report = preflight(port, workdir, invocation=inv, parent_env=env,
                        extra_usage_off_confirmed=a.extra_usage_off_confirmed)
     for c in report.checks:
         print(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
@@ -235,7 +236,7 @@ def main(argv: list[str] | None = None) -> int:
     from theoeval.judge.queue import JudgeQueue, Limits
 
     q = JudgeQueue(
-        run=prep.run, backend=ClaudeSubscriptionBackend(port, workdir, inv), cases={prep.fixture.case.case_id: prep.fixture.case},
+        run=prep.run, backend=ClaudeSubscriptionBackend(port, workdir, inv, parent_env=env), cases={prep.fixture.case.case_id: prep.fixture.case},
         passages=prep.fixture.passages, texts=prep.texts, preflight=report,
         limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens),
         should_pause=lambda: (prep.run.path / "PAUSE").exists(),
