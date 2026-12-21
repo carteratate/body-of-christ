@@ -152,6 +152,7 @@ def test_the_made_up_grades_label_follows_the_grades_the_scores_use(tmp_path):
     score_against_pool("capture", tmp_path)
     ind = RunReader(rd.path).indicators()
     assert ind["judge_backends"] == ["claude-subscription", "synthetic"] and ind["synthetic_judgments"] is True
+    assert any(n.startswith("Made-up grades, in part") for n in ind["notes"])
     own = list(rd.iter(Judgment))
     assert own and all(j.task == "set" and j.backend == "synthetic" for j in own)
     # Once the set grades are real too, the banner goes.

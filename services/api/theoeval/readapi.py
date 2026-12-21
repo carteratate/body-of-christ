@@ -491,8 +491,11 @@ class RunReader:
                          "real search.")
         if "replay" in sources:
             notes.append("Replayed: the searches repeat a recorded run, so the times do not show real speed.")
-        if "synthetic" in backends:
+        if backends == ["synthetic"]:
             notes.append("Made-up grades: no judge read these passages; the grades were generated to test with.")
+        elif "synthetic" in backends:
+            notes.append("Made-up grades, in part: a judge made some of the grades the scores use, but others (such "
+                         "as the grades of a whole set of cards) were generated to test with.")
         if billing == ["fake"]:
             notes.append("No real calls: every call to an AI or search service was simulated, and no money was spent.")
         return {"fixture": "fixture" in sources, "replay": "replay" in sources,

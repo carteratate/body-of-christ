@@ -5,7 +5,7 @@ export function Indicators({ ind }: { ind: I }) {
   const chips: string[] = [];
   if (ind.fixture) chips.push("Practice data");
   if (ind.replay) chips.push("Replayed");
-  if (ind.synthetic_judgments) chips.push("Made-up grades");
+  if (ind.synthetic_judgments) chips.push(ind.judge_backends.length > 1 ? "Partly made-up grades" : "Made-up grades");
   if (ind.billing.length === 1 && ind.billing[0] === "fake") chips.push("No real calls");
   chips.push(ind.mode === "offline" ? "Offline" : `Mode: ${ind.mode}`);
   return (
