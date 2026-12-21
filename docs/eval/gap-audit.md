@@ -49,7 +49,7 @@ run here; CI runs them.
 | Click a lost passage to see the stage that removed it | offline-tested | contracts.py `test_a_lost_passage_names_the_stage_that_removed_it`, slice.py `test_the_losses_the_api_reports_are_the_fixtures_losses`; `components/LostPassages.tsx` (#698) | |
 | Change the scoring profile locally; both scores recompute with no model call | offline-tested | slice.py `test_exploring_a_profile_recomputes_both_arms_and_writes_nothing` (#698) | |
 | Offline, no network, zero spend by default | offline-tested | offline.py `test_every_offline_command_runs_without_the_network`, `test_live_work_is_refused_not_attempted` (#706) | |
-| Never source or export an env file | implemented | judge env allowlist: judge.py `test_env_allowlist_drops_billing_variables` covers the judge only | No check that the live runner never reads `.env`; a rule for operators |
+| Never source or export an env file | implemented | judge env allowlist: judge.py `test_env_allowlist_drops_billing_variables` covers the judge only | A rule for operators: never source `.env` into the shell; the code reads it itself |
 | No production writes, migrations, deployments or search-default changes | offline-tested | offline.py `test_no_theoeval_module_imports_a_provider_or_database_client`; tracing.py `test_traced_and_untraced_runs_match_master_golden` | |
 | No automatic model promotion or public Fastlane switch | implemented | Fastlane arms live only in `registry.fastlane_arm`; tracing.py `test_production_still_refuses_a_pipeline_without_cohere` | No promotion code exists, by design |
 | User search histories kept out of fixtures and logs | implemented | fixtures are hand-written (`fixtures/prayer/spec.json`) | No test checks it |
@@ -93,7 +93,7 @@ run here; CI runs them.
 | 3. CLI help, budget forecast, runbook; existing tests stay green | offline-tested | `docs/eval/runbook.md`; offline.py `test_the_worst_case_bounds_the_expected_cost_stage_by_stage` | |
 | 4. Subscription pilot | outstanding | Code and kit on master: `judge/pilot.py`, `docs/eval/trials.md` Trial 1, trials.py `test_a_trials_rehearsal_passes_end_to_end` (#730) | Never run. Carter item 1: Carter confirms extra usage is off, then runs it |
 | 4. Judge calibration | outstanding | Tooling: `theoeval/calibration/`, calibration.py (#707, #733, #746, #747, #750) | Never run (Trial 2, then about 570 requests) |
-| 4. Approved paid baseline | outstanding | Live path: `theoeval/live.py`, live.py (38 tests) (#712) | No budget approved; Trial 3 asks for a $5 cap |
+| 4. Approved paid baseline | outstanding | Live path: `theoeval/live.py`, live.py (39 tests) (#712) | No budget approved; Trial 3 asks for a $5 cap |
 | 4. Controlled comparisons; report uncertainty, failures, examples, Pareto candidates | outstanding | Tools exist (`compare`, `bootstrap.py`, the Overview) | No real data |
 
 ## Data contracts and storage
@@ -101,13 +101,13 @@ run here; CI runs them.
 | Capability | Status | Evidence | What's missing |
 |---|---|---|---|
 | Typed Python models near the evaluation code | offline-tested | `theoeval/records.py`; contracts.py `test_records_refuse_unknown_fields` | |
-| Versioned YAML experiment definitions | outstanding | not found: `plan` builds arms from flags (`cli_ops.py:553-566`), no `--experiment` | Experiment files and `plan --experiment NAME` (old G25) |
+| Versioned YAML experiment definitions | outstanding | not found: `plan` builds arms from flags (the `--arms`/`--pipelines` flags in `cli_ops.register`), no `--experiment` | Experiment files and `plan --experiment NAME` (old G25) |
 | JSONL question sets | offline-tested | `suites/cases.jsonl`, `new_cases.jsonl`, `diagnostics.jsonl`; suites.py `test_suite_order_is_file_order_and_hashes_are_stable` | |
 | Append-only attempts and atomic validated outputs | offline-tested | contracts.py `test_a_run_appends_validated_records_and_is_immutable`, `test_a_torn_last_line_is_skipped_but_corruption_elsewhere_raises` | |
 | Parquet tables queried with DuckDB | offline-tested | `theoeval/export.py`; slice.py `test_every_table_reads_back_as_the_records_it_was_exported_from`, `test_a_failed_swap_puts_the_previous_export_back` | |
 | Generated runs outside Git; no production database dependency | offline-tested | contracts.py `test_a_run_directory_refuses_to_live_inside_git`; suites.py `test_the_cache_stays_outside_git`; offline.py `test_no_theoeval_module_imports_a_provider_or_database_client` | |
 | Case record (ID, question, legacy index, intent, tags, difficulty, mode, scopes, quota, assertions, split, family) | offline-tested | `records.Case`; contracts.py `test_a_focused_case_is_quota_ten_on_one_collection`; suites.py `test_related_paraphrases_share_a_family`; legacy metadata #745, approved (#756) | |
-| Manifest record (run, parent, SHA, dirty digest, dataset hashes, corpus, index, embedding, models, prompts, code, seeds, pricing date, versions) | offline-tested | `records.Manifest`; contracts.py `test_only_a_paid_manifest_records_a_cap_and_its_authorizer` | `--corpus`, `--vector-index`, `--embedding-version` default to "unresolved" (`cli_ops.py:561-563`); nothing reads them from the live corpus |
+| Manifest record (run, parent, SHA, dirty digest, dataset hashes, corpus, index, embedding, models, prompts, code, seeds, pricing date, versions) | offline-tested | `records.Manifest`; contracts.py `test_only_a_paid_manifest_records_a_cap_and_its_authorizer` | `--corpus`, `--vector-index`, `--embedding-version` default to "unresolved" (the `--corpus`, `--vector-index` and `--embedding-version` defaults in `cli_ops.register`); nothing reads them from the live corpus |
 | Attempt record (live/replay/fixture, completion, degradation, fallback, spend, reservations) | offline-tested | `records.Attempt`; contracts.py `test_an_attempt_record_round_trips_through_json`; live.py `test_every_paid_call_is_reserved_and_settled` | |
 | Passage record (versioned IDs, anchor, span, reference, content and context hashes, voice, access, lifecycle) | offline-tested | `records.Passage` (`content_sha256`, `context_sha256`); contracts.py `test_a_corrected_attribution_or_changed_card_changes_what_a_judgment_joins_to` | |
 | Stage event (ranks, raw score, eligibility, reason, representative, source cap, cutoff) | offline-tested | `records.StageEvent`; contracts.py `test_a_stage_event_says_what_happened_in_the_shape_its_decision_needs`; tracing.py `test_every_event_is_a_valid_stage_event` | Keyword-search events carry ranks only, no raw score (contracts doc "Raw scores (G10)"), by choice: reading `ts_rank` would change production's SQL |
@@ -119,7 +119,7 @@ run here; CI runs them.
 | Held, retired or restricted material never exposed; excerpt-only shows the whole stored passage | offline-tested | judge.py `test_ineligible_passages_never_reach_a_judge`; cardtext.py `test_a_passage_that_is_not_live_never_shows_text_even_when_stored`, `test_an_excerpt_only_passage_shows_its_whole_stored_text` (#711) | |
 | Changed or unavailable inputs marked; no silent substitution of new text | offline-tested | judge.py `test_a_stale_capture_is_refused`, `test_missing_inputs_refuse_instead_of_closing_jobs`; cardtext.py `test_a_text_that_matches_no_hash_says_so` | |
 | Caching: stage-specific fingerprints with defaults, corpus, order, shape, prompts, model, settings, code | offline-tested | suites.py `test_a_fingerprint_needs_exactly_its_declared_inputs`, `test_a_changed_retrieval_model_changes_every_capture_key`, `test_every_stage_code_file_exists` | |
-| A weight change invalidates only derived scores; a republish invalidates retrieval | offline-tested | suites.py `test_invalidation_follows_the_stage_chain`, `test_a_plan_changes_with_corpus_defaults_or_suite` | The corpus identity is never resolved: `plan` and `run` default it to "unresolved" (`cli_ops.py:561-563`), so in real use a cached capture would survive a republish unless the operator passes `--corpus` |
+| A weight change invalidates only derived scores; a republish invalidates retrieval | offline-tested | suites.py `test_invalidation_follows_the_stage_chain`, `test_a_plan_changes_with_corpus_defaults_or_suite` | The corpus identity is never resolved: `plan` and `run` default it to "unresolved" (the `--corpus`, `--vector-index` and `--embedding-version` defaults in `cli_ops.register`), so in real use a cached capture would survive a republish unless the operator passes `--corpus` |
 | Judgment reuse needs identical question, text, attribution, context and rubric | offline-tested | suites.py `test_judgment_reuse_depends_on_what_was_judged_not_how_it_was_retrieved`; judge.py `test_changed_attribution_is_never_filed_under_the_old_subject` | |
 | Batch provenance kept; independent vs batched judgments distinguished | offline-tested | `Judgment.batch_id`, `batch_position`; calibration.py `test_plan_covers_every_condition_without_mixing_questions` | |
 | A fresh repetition never reuses the cached draw | offline-tested | suites.py `test_arms_are_interleaved_and_repetitions_are_fresh_draws`; live.py `test_a_degraded_capture_is_not_cached` | |
@@ -187,7 +187,7 @@ run here; CI runs them.
 | 3. Reserve capacity before dispatch; persist validated jobs atomically | offline-tested | judge.py `test_unknown_usage_counts_the_whole_reservation`, `test_a_partly_stored_try_is_judged_again` | |
 | 3. On a limit: stop scheduling, drain in-flight jobs, report the rest, resume missing only | offline-tested | judge.py `test_subscription_limit_stops_drains_and_resumes_missing_jobs_only`, `test_limit_with_concurrency_drains_in_flight_jobs` (made deterministic in #749), `test_a_dispatch_that_fails_to_record_stops_and_the_try_in_flight_drains` (#754: a limit always wins, Carter item 4) | The limit message's real wording is unconfirmed until a real session |
 | 3. Invalid and uncertain tries kept apart; retries capped; no capacity bought | offline-tested | judge.py `test_invalid_output_is_retried_within_the_cap_and_kept`, `test_repeated_backend_errors_stop_the_run` | |
-| 3. Actual usage recorded, else unknown; kept out of production dollars | offline-tested | judge.py `test_interpret_ok_with_usage`; offline forecast prices judge jobs at $0 (`forecast.py:125`) | |
+| 3. Actual usage recorded, else unknown; kept out of production dollars | offline-tested | judge.py `test_interpret_ok_with_usage`; offline forecast prices judge jobs at $0 (`forecast.py:126`) | |
 | 4. Never mix questions or truncate text | offline-tested | judge.py `test_questions_never_mix`, `test_passage_text_is_never_truncated` | |
 | 4. Split oversized batches between intact passages; unjudgeable blocks complete scoring | offline-tested | judge.py `test_split_between_intact_passages_and_mark_oversize_unjudgeable`, `test_oversize_passage_and_set_jobs_are_unjudgeable_and_block_completeness` | |
 | 4. Validate ID coverage, uniqueness, ranges, order mapping and quotations | offline-tested | judge.py `test_valid_passage_output`, `test_set_validation_checks_order_and_first_card`, `test_quote_matching_tolerates_typography_and_elision` | |
@@ -239,7 +239,7 @@ run here; CI runs them.
 |---|---|---|---|
 | Results shown per collection: per-collection metrics and the order assumption documented | outstanding | not found: `views.py` reports transitions per collection, not R/Y/P/Q | Per-collection scores, and a note on how cards from separate collection lists are ordered for scoring |
 | Raw observations immutable; versioned, reversible profiles | offline-tested | slice.py `test_an_exploratory_profile_starts_from_the_named_base`; views.py `test_a_local_reweighting_is_labelled_exploratory_and_reranks` | |
-| R = 100 × nDCG@10 in display order, ideal from the eligible judged pool; @3 and @5 too | offline-tested | `scoring.py:121-145` (`ndcg3`, `ndcg5`); scoring.py `test_the_first_three_components_match_the_plan`; metrics.py `test_no_permutation_of_a_display_beats_the_ideal_order` | |
+| R = 100 × nDCG@10 in display order, ideal from the eligible judged pool; @3 and @5 too | offline-tested | `ndcg` in `scoring.score_open` (`ndcg3`, `ndcg5`); scoring.py `test_the_first_three_components_match_the_plan`; metrics.py `test_no_permutation_of_a_display_beats_the_ideal_order` | |
 | Y: yield with exact duplicates earning nothing more | offline-tested | scoring.py `test_an_exact_duplicate_card_earns_nothing_more` | |
 | P: original and position-sensitive, both shown | offline-tested | scoring.py `test_position_sensitive_signal_lets_trailing_noise_cost_less_than_interrupting_noise`; slice.py `test_the_position_profile_changes_only_the_signal_component` | |
 | C and H from the set judge, with contribution labels | offline-tested | scoring.py `test_set_grades_decide_case_c_for_the_three_distinct_arguments` | |
@@ -276,17 +276,17 @@ run here; CI runs them.
 | Capability | Status | Evidence | What's missing |
 |---|---|---|---|
 | Local read-only Next.js UI with a small Python read API | offline-tested | `apps/eval-dashboard/`, `theoeval/readapi.py`; slice.py `test_the_api_reads_only_runs_and_only_by_get` | |
-| Binds locally; no credentials, arbitrary file access, telemetry, run controls or edits | offline-tested | `__main__.py:270-275` (127.0.0.1); `next.config.ts:3`; slice.py `test_a_run_id_cannot_lead_out_of_the_home` | |
+| Binds locally; no credentials, arbitrary file access, telemetry, run controls or edits | offline-tested | `LOCAL = 127.0.0.1`, the `--host` default in `theoeval/__main__.py`; `next.config.ts:3`; slice.py `test_a_run_id_cannot_lead_out_of_the_home` | |
 | Synthetic fixtures from day one; fixture and replay indicators | offline-tested | slice.py `test_every_view_carries_the_fixture_indicators`; judgeview.py `test_the_judging_sample_keeps_the_plain_samples_indicators` | |
 | Click, double-click shortcut and keyboard navigation | implemented | `components/Fig.tsx:25,79-100`, `LostPassages.tsx` (#718) | No frontend test of the clicks |
 | Every number opens definition, numerator, denominator, scope, version, exclusions, observations | offline-tested | views.py `test_every_view_answers_with_indicators_and_drill_down`; plain.py `test_every_figure_the_views_build_has_a_definition` (#727) | |
 | Every number shows its uncertainty | outstanding | only the vs-baseline block carries an interval | G15, #766 (open) |
 | View types checked against the API's JSON | offline-tested | contract_samples.py `test_every_sample_is_committed_and_keeps_the_apis_shape`; `src/lib/contract.test.ts` (#718) | |
 | 1 Overview: leaderboard; Pareto of median latency vs Q, cost as bubble area | offline-tested | views.py `test_the_frontier_holds_no_dominated_arm`; `components/Pareto.tsx` | |
-| 1 Overview: accessible table, configurable axes, P95 and reliability | implemented | `Pareto.tsx` x-axis selector, `latency_p95` (`views.py:284`), table in `runs/[runId]/page.tsx` | Only the x-axis is configurable; no test of the page |
+| 1 Overview: accessible table, configurable axes, P95 and reliability | implemented | `Pareto.tsx` x-axis selector, `latency_p95` (`latency_p95` in `views.py`), table in `runs/[runId]/page.tsx` | Only the x-axis is configurable; no test of the page |
 | 1 Overview: filter by correctness, budget and cohort before the frontier | offline-tested | overview_filters.py `test_a_cost_cap_sets_arms_aside_before_the_frontier`, `test_blocked_arms_and_a_latency_cap`, `test_a_cohort_repairs_questions_over_its_own_arms` | |
 | 1 Overview: an incomparable arm gets no rank | offline-tested | comparable.py `test_every_setup_scored_the_same_way_is_ranked_by_overall_score`, `test_a_partly_graded_setup_gets_no_rank_and_is_never_on_the_frontier` (#755) | |
-| 2 Quality: grade histogram, rank curves, components, categories, coverage, regressions | implemented | `views.py:367-446` | No test names the histogram, rank curve, categories, collections or regressions |
+| 2 Quality: grade histogram, rank curves, components, categories, coverage, regressions | implemented | the Quality view in `views.py` | No test names the histogram, rank curve, categories, collections or regressions |
 | 2 Quality: anonymized passages and cited evidence | outstanding | the Quality view shows no passages; the question inspector shows them with arm IDs | Unclear whether the plan means a blind review mode |
 | 2 Quality: local weights recompute rankings and frontier, labelled exploratory, with reset; frozen results kept | offline-tested | views.py `test_a_local_reweighting_is_labelled_exploratory_and_reranks`; `components/ProfileBar.tsx` | |
 | 3 Trace: stage flow with grade counts, path overlaps, lost high-grade cards | offline-tested | views.py `test_trace_macro_averages_and_names_what_replaced_each_lost_strong_passage`; `trace/page.tsx` | |
@@ -298,7 +298,7 @@ run here; CI runs them.
 | 5 Cost: usage × pinned prices by stage, provider, request and attempt | offline-tested | views.py `test_one_synthetic_attempts_bill_reconciles_by_hand` | |
 | 5 Cost: shared work once, standalone production cost, per attempt, per success incl. failures | offline-tested | live.py `test_the_cost_view_counts_shared_work_once_and_each_setup_standalone`; views.py `test_cost_per_success_counts_the_failed_attempts_spend` (#740) | |
 | 5 Cost: explanations, judge workload and fixture estimates apart | offline-tested | views.py `test_cost_keeps_explanations_apart_and_names_repricing_missing`, `test_a_fixture_without_prices_reports_cost_unknown_not_zero` | |
-| 5 Cost: recorded usage repriced at current prices | outstanding | `views.py:824` lists "costs at today's prices" as missing | Repricing from usage by model |
+| 5 Cost: recorded usage repriced at current prices | outstanding | the Cost view in `views.py` lists "costs at today's prices" as missing | Repricing from usage by model |
 | 6 Reliability: first attempts, retries, degradations, missing judgments | offline-tested | views.py `test_reliability_shows_the_failure_its_retry_and_the_degradation` | |
 | 6 Reliability: quota pauses, judge queue, calibration, position reversals | offline-tested | judgeview.py `test_the_reliability_view_carries_judging_and_reads_nothing_it_writes`, `test_the_calibration_report_is_read_in_the_agreed_shape`, `test_a_report_without_reversal_rate_gets_it_from_its_counts` (#708, #723) | |
 | 6 Reliability: overlap, decisive-hit stability, paired differences by question | implemented | `views.py` `_stability`: passage overlap, same first strong card, paired score difference, per question and arm; a table on the Reliability page | No test names stability directly |
@@ -307,13 +307,13 @@ run here; CI runs them.
 
 | Capability | Status | Evidence | What's missing |
 |---|---|---|---|
-| `theoeval validate --suite full-100` | offline-tested | `validate` checks every suite at once, no `--suite` (`cli_ops.py:547`); offline.py `test_every_offline_command_runs_without_the_network` | |
+| `theoeval validate --suite full-100` | offline-tested | `validate` checks every suite at once, no `--suite` (`validate` in `cli_ops.register`); offline.py `test_every_offline_command_runs_without_the_network` | |
 | `theoeval run --fixture prayer --offline` | offline-tested | `run --fixture` is offline by default; fastlane.py `test_the_read_api_lists_and_serves_the_run` | |
 | `theoeval dashboard --local` | offline-tested | `dashboard` binds to 127.0.0.1 by default; slice.py `test_the_dashboard_command_stops_every_process_it_started` | |
 | `theoeval plan --experiment architecture-v1 --suite development-30` | outstanding | `plan --suite --arms --pipelines` works (suites.py `test_registry_arms_are_resolved_and_bad_ones_reported`) | No `--experiment` and no experiment files (old G25) |
 | `theoeval judge --run RUN_ID --backend claude-subscription --resume` | offline-tested | `theoeval judge prepare/judge --run` (subscription is the only backend; re-running resumes); judge_captured.py `test_judge_then_score_the_captured_run` (#724) | |
-| `theoeval compare --runs BASELINE CANDIDATE --profile position-v1` | offline-tested | `cli_ops.py:594-600`; offline.py `test_every_offline_command_runs_without_the_network`; bootstrap.py `test_a_consistent_gain_gets_an_interval_above_zero` (#710) | |
-| `theoeval losses --run RUN_ID --stage cohere` | offline-tested | `cli_ops.py:610-615`; offline.py `test_a_passage_added_back_is_lost_at_its_later_cut` | |
+| `theoeval compare --runs BASELINE CANDIDATE --profile position-v1` | offline-tested | `compare` in `cli_ops.register`; offline.py `test_every_offline_command_runs_without_the_network`; bootstrap.py `test_a_consistent_gain_gets_an_interval_above_zero` (#710) | |
+| `theoeval losses --run RUN_ID --stage cohere` | offline-tested | `losses` in `cli_ops.register`; offline.py `test_a_passage_added_back_is_lost_at_its_later_cut` | |
 | Dry run by default: arms, invalid combinations, unique captures, live calls, usage range, worst case, cache savings, judge jobs | offline-tested | offline.py `test_the_worst_case_bounds_the_expected_cost_stage_by_stage`, `test_cached_captures_cost_nothing_to_retrieve_but_still_rerank`; suites.py `test_registry_arms_are_resolved_and_bad_ones_reported`; `forecast.py:78` judge jobs | |
 | Paid runs need a spend flag, an authorized cap, known prices, bounded calls incl. retries | offline-tested | live.py `test_a_paid_run_refuses_without_a_cap_and_an_authorizer`, `test_an_unpriced_model_refuses_a_paid_run`, `test_an_sdk_retry_settles_the_call_at_its_whole_reservation` | |
 | Worst case reserved across concurrent workers before dispatch; stop when the cap can't cover the next request | offline-tested | live.py `test_every_paid_call_is_reserved_and_settled`, `test_an_item_the_cap_cannot_cover_is_not_started`, `test_a_cap_stop_comes_where_the_next_search_no_longer_fits` (#730) | |
@@ -400,26 +400,30 @@ only way to learn the facts named:
   with no API key, the exact model, extra usage off, and the lockdown flag (`--safe-mode`)
   working with `-p`;
 - a clean judge session (no tools, files, memory or project settings) and the env allowlist;
-- the judge queue sending real requests: valid output, retries, pause and resume;
+- the judge queue sending real requests and checking their output (retries, pause and
+  resume only if they happen);
 - the real wording of the usage-limit message, if the limit is met;
 - `judge measure` on real time, tokens and subscription use (Carter item 5);
 - `theoeval score` against a real judged pool, and the dashboard showing those grades (#759).
 
-**Trial 2, the first calibration question** (subscription, 17 requests, at most 48):
+**Trial 2, the first calibration question** (subscription, 17 requests including the safety check; at most 48
+judging requests with retries):
 - passages judged one at a time and in a batch of 25, so the batch-size rule (#750, Carter's
   question 10) sees real agreement figures;
 - set and preference judging both ways round, for order effects;
 - the forecast for the full calibration (about 570 requests), from real request sizes.
 
 **Trial 3, one paid live search run** (production on smoke-10, about $0.36, $5 cap):
-- the approval sheet and the cap on real money: each call's worst case reserved before it is
-  sent, and the run stopping cleanly at the cap;
-- the real search through the platform's recording (stage events, provider spans, latency),
-  with recording leaving production's results unchanged;
+- the approval sheet on real money, and each call's worst case reserved before it is sent.
+  At about $0.36 against $5 the run won't reach the cap, so the stop at the cap stays
+  offline-tested unless costs surprise;
+- the real search through the platform's recording (stage events, provider spans, latency).
+  That recording leaves production's results unchanged stays offline-tested (the tracing
+  golden tests); Trial 3 adds only Carter's look at whether the results match TheoCorpus;
 - the cost meter against the forecast, at real prices;
-- the capture cache keeping the searches for later judging (G23). Pass `--corpus` and the
-  index and embedding versions, or the capture keys record "unresolved" (see "What blocks
-  real use").
+- the capture cache keeping the searches for later judging (G23). Trial 3 runs as written:
+  its capture keys record the corpus as "unresolved", which matters only when a cached
+  capture is reused after a republish (see "What blocks real use").
 
 ## What blocks real use
 
@@ -441,11 +445,13 @@ Steps marked **Carter** are his.
    batch size and the scoring profile.
 
 **Retrieval (paid live search):**
-1. Pass the corpus identity (`--corpus`, the vector index and embedding version) to `plan`
-   and `run`, or resolve it automatically. Today it defaults to "unresolved", so a cached
-   capture would survive a republish.
-2. **Carter:** a budget for Trial 3, which can be approved now: a $5 cap for one paid run of
-   production on smoke-10 (about $0.36 expected). Nothing paid can start without it.
+1. **Carter:** a budget for Trial 3, which can be approved now: a $5 cap for one paid run of
+   production on smoke-10 (about $0.36 expected). Nothing paid can start without it, and
+   Trial 3 runs as `trials.md` writes it.
+2. Before cached searches are reused across a corpus republish (agent work, not Carter's):
+   record the corpus identity, by passing `--corpus`, `--vector-index` and
+   `--embedding-version` to `plan` and `run` or by resolving them automatically. Today they
+   default to "unresolved", so a cached capture would survive a republish.
 
 **Before any real comparison of setups:**
 1. Done: the dashboard scores on the frozen pool and gives no rank to a setup that can't be
@@ -455,7 +461,16 @@ Steps marked **Carter** are his.
    latency and cost targets; budgets for setups without Cohere and the budget sweep; who
    writes the 20 holdout questions; whether the old API-key judge is retired; whether to add
    the OpenAI comparator.
-3. Code still to build for later experiments: experiment definition files
-   (`plan --experiment`), the trace drill-down and figure uncertainty
-   (#766, open), repricing at today's prices, budget-sweep and native-budget
-   setups. The citation run is built (#757); gate 1 needs Carter's budget.
+3. Code still to build for later experiments (the outstanding rows above list every gap;
+   these are the ones experiments 2–7 need):
+   - experiment definition files (`plan --experiment`);
+   - the trace drill-down and figure uncertainty (#766, open);
+   - repricing at today's prices;
+   - budget-sweep and native-budget setups;
+   - per-collection scores and the order assumption they rest on;
+   - known evidence that no setup returned;
+   - the requested-author-scope acceptance case;
+   - a reranker alternative to Cohere, and model and effort comparisons per stage;
+   - prompt, collection-specific and dynamic-stopping experiments.
+
+   The citation run is built (#757); gate 1 needs Carter's budget.
