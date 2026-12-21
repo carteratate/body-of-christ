@@ -535,6 +535,21 @@ export type ReliabilityView = ViewHead & {
     calibration_note: string | null;
     preferences: number;
     swapped: number;
+    // G6: passages graded both alone (raw) and as shown with an attached context (displayed).
+    context: {
+      judged_both: number;
+      disagreements: {
+        case_id: string;
+        passage_id: string;
+        subject_hash: string;
+        reference: string | null;
+        raw: number;
+        displayed: number;
+      }[];
+      higher: number;
+      lower: number;
+      note: string;
+    };
   };
   judging: Judging;
   quota_pauses: { job_id: string; at: string; detail: string | null; still_pending: boolean }[];
