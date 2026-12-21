@@ -117,19 +117,23 @@ worst case, and, to finish, enough above the expected figure for the last search
 - For production's searches, one search is about $0.76 at its worst (at the September
   prices). A whole smoke-10 run is at most $7.59, or $45.54 if every search were also redone
   up to five times. Trial 3 expects $0.36 and runs under a $5 cap.
-- To finish a gate, its cap must cover the gate's expected cost plus one search's worst
-  case, with a margin for searches that cost more than expected.
+- To finish a gate, its cap must cover the gate's expected cost plus the worst case of its
+  most expensive search, not just the first one's. Add a margin: a search with a retried or
+  failed call is charged the whole amount set aside for it. Trial 3 is the template: $5 is
+  $0.36 expected plus room for about six searches at their worst.
 - The proposer's worst case is not known until eval2b prices it. It adds to each search's
   worst case, and so to the cap a gate needs.
-- Going on after a stop means a new run, and it pays again for most of each search's cost
-  (the reranking). A cap set too low therefore costs money, not just time.
+- Going on after a stop at the cap means a new run, with a new name and cap, and it pays
+  again for most of each search's cost (the reranking), even for searches the first run
+  finished. A cap set too low therefore costs money, not just time. (After an interruption
+  or a failure, the same run resumes and keeps what it bought.)
 
 Once a gate's setups can be named as a plan and the proposer is priced,
 `python -m theoeval plan --suite … --pipelines … --approval --cap USD` prints for that plan:
 the expected cost, the least a cap needs to start, whether this cap can start (and why not),
-and how far it reaches. That last count assumes every search costs its worst, so a cap that
-finishes at the expected cost shows fewer searches than the plan has: set the cap by the
-rule above, not by that count.
+and how far it reaches. That last count assumes every search costs its worst. So a cap that
+is enough at the expected cost may still show a count below the plan's number of searches.
+That is normal: set the cap by the rule above.
 
 ## How the figures were estimated
 
@@ -458,7 +462,8 @@ calibration apply to them as to any pooled passage, since neither looks at the p
 3. **How many frontier finalists.**
    - At most one: gate 4 comes to about $230, and the plan to about $300.
    - Up to three: about $450 and $520.
-4. **Spending.** Each gate is a separate paid run with its own cap and your name on it.
+4. **Spending.** Each gate is at least one paid run of its own, with its own cap and your
+   name on it. Going on after a stop at the cap is a new approval.
    Approving this plan approves no money.
 5. **How far the controls go.** Proposed: they stop at gate 2, once they have shown
    whether the catalogue helps. Carrying them to gate 4 would add up to two setups at
