@@ -1,6 +1,6 @@
 # Gap audit: the evaluation platform against its plan (#686)
 
-Audited 20 Dec 2026 (US time) against `origin/master` c0f3854e (after #757). Every capability the plan
+Audited 20 Dec 2026 (US time) against `origin/master` 7d3b3c4a (after #764). Every capability the plan
 asks for has one status:
 
 - **implemented**: the code is on master, but no test exercises it (or the row is a rule
@@ -22,14 +22,8 @@ earlier gap list (`~/overnight/lanes/eval-gaps.md`); eval1, eval2b and eval2c ar
 lanes building the platform.
 
 **Still open, not counted as done** (each PR's row says what it adds):
-- #752: Carter item 3, which grade feeds which measure (raw vs displayed-context);
-- #755 and #759: Carter item 2, no rank for a setup that can't be compared, and the
-  dashboard scored on the frozen pool;
-- #758: Carter item 1, Trial 1 readiness (the preflight names the judging account).
-
-Branches with no PR yet: `feat/eval-judge-measure` (Carter item 5, a measurement report for
-each judging run) and `feat/eval-trace-drill` (the trace's transition drill-down, and the
-uncertainty on every figure).
+- #761: Carter item 5, a measurement report for each judging run;
+- #766: the trace's transition drill-down (G11) and the uncertainty on every figure (G15).
 
 **Tests run for this audit:** every `test_theoeval_*` file this audit cites, plus the old
 runner's guard tests, on master: all passed. The dashboard's own (vitest) tests were not
@@ -40,9 +34,9 @@ run here; CI runs them.
 | Status | Rows |
 |---|---:|
 | implemented | 16 |
-| offline-tested | 216 |
+| offline-tested | 218 |
 | real-provider-tested | 0 |
-| outstanding | 34 |
+| outstanding | 32 |
 | **Total** | 266 |
 
 ---
@@ -179,7 +173,7 @@ run here; CI runs them.
 | Capability | Status | Evidence | What's missing |
 |---|---|---|---|
 | Question-isolated jobs from the CLI | offline-tested | judge.py `test_questions_never_mix` | |
-| 1. Preflight subscription identity and model without logging secrets | offline-tested | judge.py `test_preflight_passes_and_logs_no_secret`, `test_preflight_refuses_non_subscription_auth` | Real run is Trial 1 (Carter item 1); #758 (open) adds the account name |
+| 1. Preflight subscription identity and model without logging secrets | offline-tested | judge.py `test_preflight_passes_and_logs_no_secret`, `test_preflight_refuses_non_subscription_auth`, `test_preflight_refuses_when_claude_reads_another_account`, `test_the_judges_child_never_gets_a_key_whatever_the_operator_set` (#758) | Real run is Trial 1 (Carter item 1). The preflight names the account and refuses another (#758) |
 | 1. Opus 5.5 by default | implemented | `judge/backend.py:43` `DEFAULT_MODEL = "claude-opus-5-5"` | Availability unconfirmed until Trial 1 |
 | 1. Clean process outside the repo, allowlisted env, no billing variables or project settings | offline-tested | judge.py `test_env_allowlist_drops_billing_variables`, `test_preflight_refuses_a_workdir_inside_git_or_not_empty`, `test_preflight_refuses_billing_settings_before_any_process` | |
 | 1. Check for paid extra usage and linked billing | offline-tested | judge.py `test_preflight_needs_the_extra_usage_attestation_and_a_recent_cli`, `test_the_extra_usage_confirmation_must_be_recent` | An operator attestation, not detected: Carter confirms extra usage is off on claude.ai |
@@ -199,7 +193,7 @@ run here; CI runs them.
 | 4. Validate ID coverage, uniqueness, ranges, order mapping and quotations | offline-tested | judge.py `test_valid_passage_output`, `test_set_validation_checks_order_and_first_card`, `test_quote_matching_tolerates_typography_and_elision` | |
 | 5. OpenAI flagship as an independent calibration comparator, if a subscription route exists | outstanding | not found: `records.JudgeBackend` is `synthetic \| claude-subscription` (`records.py:75`) | Deferred, as the plan allows; Carter's call (old C9) |
 | 5. No automatic paid judging | offline-tested | contracts.py `test_a_subscription_run_never_reaches_a_paid_provider` | |
-| Carter item 5: measure real subscription use, time, tokens, batching and cache reuse from the pilots | outstanding | forecasts scale from a pilot (`judge forecast --pilot`; calibration.py `test_forecast_before_any_pilot_and_after_one`) | The measurement report is on `feat/eval-judge-measure` (eval2b, no PR yet); real numbers come from Trials 1–2 |
+| Carter item 5: measure real subscription use, time, tokens, batching and cache reuse from the pilots | outstanding | forecasts scale from a pilot (`judge forecast --pilot`; calibration.py `test_forecast_before_any_pilot_and_after_one`) | The measurement report is #761 (open); real numbers come from Trials 1–2 |
 
 ## The three rubrics
 
@@ -208,7 +202,7 @@ run here; CI runs them.
 | Passage judge: 0–4 grades for the exact intent, independent of other candidates | offline-tested | `judge/rubrics.py`; judge.py `test_rubric_versions_follow_their_text`, `test_valid_passage_output` | Whether real judges grade defensibly is unknown until calibration |
 | Passage judge records justification, span, context sufficiency, authority fit, voice risk, span location | offline-tested | `records.Judgment` fields; judge.py `test_invalid_passage_output_invalidates_the_whole_try` | |
 | Misleading attribution recorded separately | offline-tested | `Judgment.misleading_attribution`; metrics.py `test_a_misattributed_exact_hit_loses_the_citation_component_and_blocks_promotion` | |
-| Raw and displayed context judged separately where stitching changes interpretation | offline-tested | judge.py `test_displayed_grade_of_a_context_free_card_is_its_raw_grade`, `test_a_new_pool_version_keeps_every_context`; views.py `test_reliability_lists_where_the_displayed_context_changes_a_grade` (#726) | Carter item 3: which grade feeds which measure, never counted twice, is #752 (open). The Reliability page shows where the two grades differ (#748) |
+| Raw and displayed context judged separately where stitching changes interpretation | offline-tested | judge.py `test_displayed_grade_of_a_context_free_card_is_its_raw_grade`, `test_a_new_pool_version_keeps_every_context`; views.py `test_reliability_lists_where_the_displayed_context_changes_a_grade` (#726); scoring.py `test_reader_grades_move_yield_and_signal_never_ranked_quality`, `test_a_card_this_attempt_showed_alone_keeps_its_raw_grade` (#752) | R and nDCG use the raw grade, Y and P the displayed one, never both (#752, Carter item 3); the Reliability page shows where they differ (#748). No live run gives a passage a context hash yet, so the displayed grade is unused in practice |
 | Set judge: a contribution label per card, with reason and insight | offline-tested | `records.CardContribution`; judge.py `test_set_validation_checks_order_and_first_card` | |
 | Set judge: two 0–4 grades, complementarity and holistic | offline-tested | contracts.py `test_a_judgment_carries_the_grades_its_task_needs` | |
 | Preference judge: anonymous A/B in display order; A, B or tie with decisive passages | offline-tested | judge.py `test_preference_validation_maps_decisive_cards` | |
@@ -221,7 +215,7 @@ run here; CI runs them.
 |---|---|---|---|
 | Pool = union across arms, stages and repetitions per question | offline-tested | judge_captured.py `test_a_shared_pool_plans_only_this_runs_sightings`, `test_every_source_passage_is_held_for_the_set_jobs` | |
 | Exact equivalents deduplicated with provenance; independent witnesses never merged by similarity | offline-tested | judge.py `test_pool_dedupes_exact_equivalents_keeps_translations_apart`; scoring.py `test_an_exact_duplicate_under_another_id_is_one_pool_entry` | |
-| Freeze a pool version; new finds make a new version; every arm rescored on the same pool | offline-tested | judge.py `test_pools_are_versioned_frozen_and_only_grow`; scoring.py `test_judgments_from_the_judging_run_grade_the_capture_run` (#716) | The dashboard still scores each run on its own pool (Carter item 2, eval1) |
+| Freeze a pool version; new finds make a new version; every arm rescored on the same pool | offline-tested | judge.py `test_pools_are_versioned_frozen_and_only_grow`; scoring.py `test_judgments_from_the_judging_run_grade_the_capture_run` (#716); views_frozen.py `test_grades_from_a_judging_run_reach_the_views_once_the_run_is_rescored` (#759) | |
 | Recall against known judged evidence; an unknown passage is never grade zero | offline-tested | metrics.py `test_known_recall_is_undefined_without_known_strong_evidence`; judge.py `test_an_unknown_passage_is_never_grade_zero` | |
 | Pilot one representative question; estimate job sizes, limits, subscription impact | outstanding | Trial 2 kit (`trials.md:131`); calibration.py `test_forecast_before_any_pilot_and_after_one` | Never run (Carter) |
 | Calibration set: ten questions, ~100 pairs, 20 sets, ten comparisons | offline-tested | calibration.py `test_ten_varied_questions`, `test_manifest_meets_its_targets_with_reasons`, `test_a_short_batch_25_is_reported` | |
@@ -236,7 +230,7 @@ run here; CI runs them.
 | Repeat a random sample plus borderline and influential cases; targeted apart from monitoring | offline-tested | judge_repeats.py `test_monitor_sample_and_influential_cards_are_brought_to_three_draws`, `test_report_keeps_monitor_and_targeted_apart` (#733) | |
 | Model agreement stated as consistency, not human validity | implemented | `calibration/agreement.py:16-17` docstring; review guide | |
 | Displayed cards judged first; remaining stages labelled incomplete with judged fractions | offline-tested | judge_captured.py `test_displayed_cards_then_sets_then_preferences_then_the_rest`, `test_a_limit_leaves_the_intermediate_passages_unjudged`; views.py `test_a_partly_judged_pool_is_flagged_and_not_ranked` (#713, #724) | |
-| Partly judged pools never ranked as complete | offline-tested | views.py `test_the_overview_does_not_rank_an_arm_with_a_partly_judged_pool` | The leaderboard still numbers an arm that is "not comparable" (Carter item 2, eval1) |
+| Partly judged pools never ranked as complete | offline-tested | views.py `test_the_overview_does_not_rank_an_arm_with_a_partly_judged_pool`; comparable.py `test_a_partly_graded_setup_gets_no_rank_and_is_never_on_the_frontier` (#755) | |
 | Forecast remaining jobs before extending coverage | offline-tested | judge_captured.py `test_forecast_names_the_groups`; calibration.py `test_after_judging_the_suggested_ceiling_covers_the_whole_run` | |
 
 ## Scoring specification
@@ -251,7 +245,7 @@ run here; CI runs them.
 | C and H from the set judge, with contribution labels | offline-tested | scoring.py `test_set_grades_decide_case_c_for_the_three_distinct_arguments` | |
 | Q weights; average repetitions per question, then questions equally | offline-tested | slice.py `test_arms_are_averaged_only_over_the_questions_every_arm_scored` | |
 | Every exclusion disclosed | offline-tested | views.py `test_a_question_one_arm_lost_is_disclosed_on_every_arm`; slice.py `test_a_question_one_arm_could_not_score_is_disclosed` | |
-| Profiles, pool versions and unequal question sets never compared directly | outstanding | `compare` pairs on a frozen pool (`theoeval score`, #716) | Carter item 2 (eval1): the dashboard compares on each run's own pool and gives incomparable arms a rank |
+| Profiles, pool versions and unequal question sets never compared directly | offline-tested | comparable.py `test_setups_scored_against_different_pools_are_none_of_them_ranked_nor_best`, `test_the_cli_pairs_only_questions_scored_against_the_same_pool_and_says_when_none_are`, `test_the_cli_refuses_another_profile_or_another_scoring_version` (#755); views_frozen.py (#759) | |
 | Diagnostics: raw grades, strong precision, weak burden, first strong rank, hit@k, RR, known recall | offline-tested | metrics.py `test_diagnostics_of_a_mixed_display`, `test_an_empty_display_has_no_precision_and_no_hit` | |
 | Exact lookup: separate success, rank and citation-correctness profile, no yield | offline-tested | metrics.py `test_exact_lookup_rewards_the_right_card_at_the_top_and_nothing_for_volume` | |
 | Gap cases report justified abstention and misleading results separately | offline-tested | metrics.py `test_a_gap_reports_abstention_and_misleading_results_separately` | |
@@ -286,17 +280,17 @@ run here; CI runs them.
 | Synthetic fixtures from day one; fixture and replay indicators | offline-tested | slice.py `test_every_view_carries_the_fixture_indicators`; judgeview.py `test_the_judging_sample_keeps_the_plain_samples_indicators` | |
 | Click, double-click shortcut and keyboard navigation | implemented | `components/Fig.tsx:25,79-100`, `LostPassages.tsx` (#718) | No frontend test of the clicks |
 | Every number opens definition, numerator, denominator, scope, version, exclusions, observations | offline-tested | views.py `test_every_view_answers_with_indicators_and_drill_down`; plain.py `test_every_figure_the_views_build_has_a_definition` (#727) | |
-| Every number shows its uncertainty | outstanding | only the vs-baseline block carries an interval | G15, on `feat/eval-trace-drill` (no PR) |
+| Every number shows its uncertainty | outstanding | only the vs-baseline block carries an interval | G15, #766 (open) |
 | View types checked against the API's JSON | offline-tested | contract_samples.py `test_every_sample_is_committed_and_keeps_the_apis_shape`; `src/lib/contract.test.ts` (#718) | |
 | 1 Overview: leaderboard; Pareto of median latency vs Q, cost as bubble area | offline-tested | views.py `test_the_frontier_holds_no_dominated_arm`; `components/Pareto.tsx` | |
 | 1 Overview: accessible table, configurable axes, P95 and reliability | implemented | `Pareto.tsx` x-axis selector, `latency_p95` (`views.py:284`), table in `runs/[runId]/page.tsx` | Only the x-axis is configurable; no test of the page |
 | 1 Overview: filter by correctness, budget and cohort before the frontier | offline-tested | overview_filters.py `test_a_cost_cap_sets_arms_aside_before_the_frontier`, `test_blocked_arms_and_a_latency_cap`, `test_a_cohort_repairs_questions_over_its_own_arms` | |
-| 1 Overview: an incomparable arm gets no rank | outstanding | arms carry `not_comparable` (`views.py:314-318`) | Carter item 2 (eval1): no rank for it; same frozen pool and profile |
+| 1 Overview: an incomparable arm gets no rank | offline-tested | comparable.py `test_every_setup_scored_the_same_way_is_ranked_by_overall_score`, `test_a_partly_graded_setup_gets_no_rank_and_is_never_on_the_frontier` (#755) | |
 | 2 Quality: grade histogram, rank curves, components, categories, coverage, regressions | implemented | `views.py:367-446` | No test names the histogram, rank curve, categories, collections or regressions |
 | 2 Quality: anonymized passages and cited evidence | outstanding | the Quality view shows no passages; the question inspector shows them with arm IDs | Unclear whether the plan means a blind review mode |
 | 2 Quality: local weights recompute rankings and frontier, labelled exploratory, with reset; frozen results kept | offline-tested | views.py `test_a_local_reweighting_is_labelled_exploratory_and_reranks`; `components/ProfileBar.tsx` | |
 | 3 Trace: stage flow with grade counts, path overlaps, lost high-grade cards | offline-tested | views.py `test_trace_macro_averages_and_names_what_replaced_each_lost_strong_passage`; `trace/page.tsx` | |
-| 3 Trace: select a transition to see input/output ranks, substitutes, reason, ceiling | outstanding | the API serves it; `trace/page.tsx` shows aggregates only | G11 on `feat/eval-trace-drill` (no PR); the page also omits `per_collection`, `stage_costs`, `bypass` |
+| 3 Trace: select a transition to see input/output ranks, substitutes, reason, ceiling | outstanding | the API serves it; `trace/page.tsx` shows aggregates only | G11, #766 (open); the page also omits `per_collection`, `stage_costs`, `bypass` |
 | 3 Trace: merges shown once, source paths kept, read beside card context | offline-tested | cardtext.py `test_attached_context_sits_beside_its_own_card_in_order`; slice.py `test_a_passage_dropped_on_one_path_but_kept_on_another_is_lost_where_it_finally_went` (#711) | |
 | 4 Latency: distribution and per-attempt waterfall, overlapping spans, critical path, queue and throttling | offline-tested | views.py `test_a111s_critical_path_on_the_prayer_fixture_reconciles_by_hand`, `test_parallel_spans_are_never_summed`, `test_the_critical_path_is_named_in_path_order` | |
 | 4 Latency: first backend result, first grade 3+ displayed, completion; browser render missing | offline-tested | views.py `test_latency_reports_first_result_and_first_strong_card` (#720) | Browser render is missing by design (in-process runs) |
@@ -401,17 +395,16 @@ Two tracks, independent of each other (`trials.md`: Trial 3 does not need Trials
 Steps marked **Carter** are his.
 
 **Judging (the subscription judge):**
-1. Merge #758 (Trial 1 readiness).
-2. **Carter:** confirm on claude.ai that extra usage is off, then run Trial 1: the preflight
+1. **Carter:** choose the judging account (`CLAUDE_CONFIG_DIR`, #758), confirm on claude.ai that its extra usage is off, then run Trial 1: the preflight
    and the prayer pilot (`trials.md:48`, 7 subscription requests). Only this can confirm
    four facts: the login is the subscription with no API key, the model is exactly the one
    requested, the lockdown flag works non-interactively, and the wording of the usage-limit
    message.
-3. **Carter:** run Trial 2, the first calibration question. The judging measurement report
-   (Carter item 5, on `feat/eval-judge-measure`, no PR yet) reads Trials 1 and 2:
+2. **Carter:** run Trial 2, the first calibration question. The judging measurement report
+   (Carter item 5, #761, open) reads Trials 1 and 2:
    subscription use, time, tokens, batching and cache reuse. Carter weighs it against his
    own development use.
-4. **Carter:** approve the full calibration (about 570 requests; he sees the forecast
+3. **Carter:** approve the full calibration (about 570 requests; he sees the forecast
    first). Afterwards he freezes the rubric, the context policy (#752, Carter item 3), the
    batch size and the scoring profile.
 
@@ -423,14 +416,14 @@ Steps marked **Carter** are his.
    production on smoke-10 (about $0.36 expected). Nothing paid can start without it.
 
 **Before any real comparison of setups:**
-1. Merge #755 and #759 (Carter item 2): the dashboard scores on the frozen pool and gives no
-   rank to a setup that can't be compared. Until then its leaderboard can mislead on real
-   data.
+1. Done: the dashboard scores on the frozen pool and gives no rank to a setup that can't be
+   compared (#755, #759, Carter item 2). Score every run to be compared on one shared pool
+   version (`docs/eval/review-guide.md`).
 2. **Carter:** decide the targets before experiments 2–7: the quality loss he would accept,
    latency and cost targets; budgets for setups without Cohere and the budget sweep; who
    writes the 20 holdout questions; whether the old API-key judge is retired; whether to add
    the OpenAI comparator.
 3. Code still to build for later experiments: experiment definition files
    (`plan --experiment`), the trace drill-down and figure uncertainty
-   (`feat/eval-trace-drill`), repricing at today's prices, budget-sweep and native-budget
+   (#766, open), repricing at today's prices, budget-sweep and native-budget
    setups. The citation run is built (#757); gate 1 needs Carter's budget.
