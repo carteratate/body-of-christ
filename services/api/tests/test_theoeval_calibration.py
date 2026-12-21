@@ -653,11 +653,14 @@ def test_the_largest_batch_that_holds_is_proposed_and_none_is_skipped_over():
     # A planned size with no valid grade at all (every output invalid) stops the proposal too.
     vs = {"passage:b5": _ps(100, 0.98, 1, 0.81), "passage:b25": _ps(100, 0.99, 0, 0.82)}
     got = recommend_batch(rep, vs, planned=["passage:b1", "passage:b5", "passage:b10", "passage:b25", "set"])
-    assert got["batch"] == "passage:b5" and got["checked"][1]["why"] == "no valid judgments yet"
-    # A size compared on only some of the pairs is partly judged: it does not hold yet.
+    assert got["batch"] == "passage:b5" and got["checked"][1]["why"] == "no valid judgments"
+    # A size with jobs still to judge does not hold yet, whatever its figures so far.
     vs = {"passage:b5": _ps(100, 0.98, 1, 0.81), "passage:b10": _ps(3, 1.0, 0, 0.82)}
-    got = recommend_batch(rep, vs, pairs=100)
-    assert got["batch"] == "passage:b5" and got["checked"][1]["why"] == "partly judged (3 of 100 pairs)"
+    got = recommend_batch(rep, vs, unfinished={"passage:b10"})
+    assert got["batch"] == "passage:b5" and got["checked"][1]["why"] == "still being judged"
+    assert recommend_batch(rep, vs, unfinished={"passage:b1"})["batch"] == "passage:b1"
+    # Finished, but on fewer pairs (one was unjudgeable): compared on the pairs it has.
+    assert recommend_batch(rep, {"passage:b5": _ps(97, 0.98, 1, 0.81)})["batch"] == "passage:b5"
 
 
 def test_the_report_proposes_a_batch(manifest, source, cases):
@@ -667,3 +670,11 @@ def test_the_report_proposes_a_batch(manifest, source, cases):
     assert r.batch_choice["batch"] == "passage:b5"  # the fake judge grades the same alone and in a batch
     md = (run.path / "derived" / "calibration_agreement.md").read_text()
     assert "## Batch size" in md and "You confirm it" in md
+
+
+def test_a_report_during_judging_proposes_nothing_past_what_is_finished(manifest, source, cases):
+    run, _ = _prepare(manifest, source, cases, run_id="j8-part", batch_sizes=(1, 5), repeats=2)
+    _judge(run, cases, FakeJudge(), limits=Limits(max_jobs=3))
+    r = write_report(run)
+    assert r.batch_choice["batch"] in {None, "passage:b1"}
+    assert all(not c["holds"] for c in r.batch_choice["checked"])

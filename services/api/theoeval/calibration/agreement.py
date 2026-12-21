@@ -28,7 +28,8 @@ from dataclasses import asdict, dataclass, field
 
 from theoeval.artifacts import RunDir, atomic_write_text
 from theoeval.calibration.plan import load_plan
-from theoeval.judge.queue import JobBook
+from theoeval.judge.jobs import TERMINAL
+from theoeval.judge.queue import JobBook, Limits
 from theoeval.records import Judgment
 
 GRADES = 5  # 0-4
@@ -129,28 +130,31 @@ def _size(cond: str) -> int | None:
 
 
 def recommend_batch(passage_repeat: dict[str, PairStats], vs_single: dict[str, PairStats],
-                    planned: Iterable[str] = (), pairs: int | None = None) -> dict:
+                    planned: Iterable[str] = (), unfinished: Iterable[str] = ()) -> dict:
     """The largest batch size that holds, with every smaller one holding too, so one bad
     size is never skipped over. Single-passage judging (b1) is the floor and always holds.
     A size with no pairs, or an undefined kappa, does not hold: nothing shows it agrees.
     ``planned`` names every batch condition the run planned, so a size with no valid grade
     at all (every output invalid, or not judged yet) is checked too, and stops the proposal.
-    ``pairs`` is how many manifest pairs there are: a size compared on fewer of them, or a
-    b1 baseline judged on fewer, is only partly judged and does not hold yet."""
+    ``unfinished`` names the conditions with jobs still to judge (open, tries left): such a
+    size does not hold yet, and while b1 is unfinished no size does. A finished size is
+    compared on the pairs it has: a pair that is unjudgeable or never drew a valid grade
+    does not keep it waiting."""
     base = passage_repeat.get("passage:b1")
     rule = {"within_one_min": WITHIN_ONE_MIN, "severe_max": SEVERE_MAX, "kappa_gap_max": KAPPA_GAP_MAX,
             "b1_repeat_kappa": base.kappa if base else None}
+    waiting = set(unfinished)
     checked = []
     sizes = {c for c in (*vs_single, *planned) if _size(c) is not None and c != "passage:b1"}
     for cond in sorted(sizes, key=lambda c: _size(c) or 0):
         s = vs_single.get(cond)
         why = []
-        if s is None:
-            why.append("no valid judgments yet")
+        if cond in waiting or "passage:b1" in waiting:
+            why.append("still being judged" if cond in waiting else "single-passage judging still running")
+        elif s is None:
+            why.append("no valid judgments")
         elif not s.n:
             why.append("no pairs judged both ways")
-        elif pairs is not None and s.n < pairs:
-            why.append(f"partly judged ({s.n} of {pairs} pairs)")
         else:
             if s.within_one is None or s.within_one < WITHIN_ONE_MIN:
                 why.append(f"within one grade {_pct(s.within_one)}, below {_pct(WITHIN_ONE_MIN)}")
@@ -183,7 +187,8 @@ def _runner_side(j: Judgment) -> str | None:
 
 
 def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complete: dict[str, int],
-              pair_subjects: set[str], *, set_origin: dict[str, str] | None = None, run_id: str = "") -> AgreementReport:
+              pair_subjects: set[str], *, set_origin: dict[str, str] | None = None, run_id: str = "",
+              unfinished: Iterable[str] = ()) -> AgreementReport:
     validity: dict[str, Counter[str]] = defaultdict(Counter)
     passage: dict[str, dict[tuple, dict[int, int]]] = defaultdict(lambda: defaultdict(dict))
     sets: dict[str, dict[str, dict[tuple, dict[int, int]]]] = {
@@ -266,15 +271,18 @@ def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complet
         histograms={c: {g: h[g] for g in range(GRADES)} for c, h in sorted(hist.items())},
         spread=spread, set_repeat=set_repeat, set_order=set_order, preference_repeat=pref_repeat,
         side_reversals=reversals, side_pairs=pairs_n, tie_mismatches=tie_mismatch, preference_counts=dict(counts),
-        batch_choice=recommend_batch(passage_repeat, vs_single, planned=conditions.values(), pairs=len(pair_subjects)),
+        batch_choice=recommend_batch(passage_repeat, vs_single, planned=conditions.values(), unfinished=unfinished),
     )
 
 
 def run_agreement(run: RunDir) -> AgreementReport:
     plan = load_plan(run)
     book = JobBook.load(run)
+    cap = Limits().max_tries
+    unfinished = {plan["conditions"][jid] for jid in book.jobs if jid in plan["conditions"]
+                  and book.state(jid) not in TERMINAL and book.tries(jid) < cap}
     return agreement(run.iter(Judgment), plan["conditions"], book.complete_batches(), set(plan["pair_subjects"]),
-                     set_origin=plan.get("set_origin", {}), run_id=run.manifest().run_id)
+                     set_origin=plan.get("set_origin", {}), run_id=run.manifest().run_id, unfinished=unfinished)
 
 
 def _pct(x: float | None) -> str:
