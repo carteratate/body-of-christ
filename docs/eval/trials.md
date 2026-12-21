@@ -6,7 +6,16 @@ it uses, what you should see, how to stop it and how to undo it. Every step was 
 just before writing this, with stand-ins for the judge and the search providers (see
 "Rehearse first" below).
 
-All commands run from `services/api` in your main checkout. Its `.env` link gives the API
+All commands run from `services/api` in your main checkout, on current master. The main
+checkout on the Lenovo is on an old branch, and another worktree holds `master`, so first:
+
+```
+git fetch origin && git switch --detach origin/master
+cd services/api && .venv/bin/pip install -r requirements-dev.lock
+.venv/bin/python -m theoeval --help
+```
+
+The main checkout's `.env` link gives the API
 its settings, and the code reads that file itself, so never `source` it. `python -m theoeval
 trial show N` prints a trial's commands again.
 
@@ -41,9 +50,10 @@ settings (never a key it uses: every provider is a stand-in), so run it from you
 checkout. A pass means the commands, files and dashboard link up. It says nothing about
 real grades or real provider answers: the stand-in's grades are fixed and meaningless.
 
-The two commands a first-time user runs, `sample` and `dashboard`, were also checked from
-a fresh clone with `scripts/eval_clean_clone_check.sh` (it installs into a temporary
-folder and reads no `.env`).
+The first commands a new user runs (`validate`, `plan`, `plan --approval`, `sample` and
+`dashboard`) are checked from a fresh clone with `scripts/eval_clean_clone_check.sh` (it
+installs into a temporary folder and reads no `.env`). Offline commands need no `.env`; a
+paid run refuses without the real one.
 
 ## Trial 1: judge the prayer example for real, then score it
 
@@ -68,7 +78,8 @@ Then it rescores the example with those real grades.
 - the pilot runs that check again, then makes five judging requests: two passage
   batches, two result lists, one comparison.
 
-That is 7 requests, at most about 62,000 tokens.
+That is 7 requests. The plan sets aside about 62,000 tokens for them: an estimate, not a
+ceiling, since a request may be tried up to three times and thinking is not counted.
 
 **Before you start.**
 - **Choose the account.** Every judging command starts with `CLAUDE_CONFIG_DIR=`, naming
@@ -87,7 +98,7 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
 .venv/bin/python -m theoeval.judge status --run trial1-judge
 .venv/bin/python -m theoeval.judge measure --run trial1-judge --before S/W --after S/W
 .venv/bin/python -m theoeval score --run trial1-sample --pool prayer-pool
-.venv/bin/python -m theoeval dashboard
+.venv/bin/python -m theoeval dashboard --host 0.0.0.0
 ```
 
 **What you should see.**
@@ -109,8 +120,11 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
    while the trial runs.
 6. **`score`** prints `run trial1-sample rescored against pool prayer-pool/v1+…:
    original-v1 4 score(s), position-v1 4 score(s)`.
-7. **The dashboard** (http://localhost:3100): open run `trial1-sample`. Its scores now
-   come from the real grades.
+7. **The dashboard** (`dashboard --host 0.0.0.0`, then http://lenovo:3100 from your phone or
+   laptop): open run `trial1-sample`. It still shows the example's hand-written grades and
+   scores each run on its own grades, until #759 merges; the `score` line above is the
+   score on the judge's grades. If port 3100 or 8765 is taken by another session, add
+   `--port 3101 --api-port 8766` (any free pair) and open that port instead.
 
 **What to look for.**
 - **The preflight.** If any line starts with `NO`, stop there: nothing was judged, and the
@@ -123,8 +137,9 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
     files while it grades).
 
   If any of these differs, the preflight refuses rather than guessing.
-- **The grades.** On the dashboard's question page, read the judge's grade and reason for
-  each passage. Do they match your own reading of the passages?
+- **The grades.** The dashboard doesn't show the judge's grades yet. Read them, with each
+  reason, in `runs/trial1-judge/judgments.jsonl` under `~/.local/share/theoeval`. Do they
+  match your own reading of the passages?
 - **The two lists.** Did the scores between the two lists change from the example grades,
   and does the new order seem right to you?
 
@@ -135,7 +150,11 @@ a finished request. The queue also stops on its own at the subscription's limit,
 reports when the limit resets.
 
 **How to undo.** Delete these under `~/.local/share/theoeval` and the trial is gone:
-- `runs/trial1-judge`, `runs/trial1-sample` and `pools/prayer-pool`.
+- `runs/trial1-judge`, `runs/trial1-sample`, `runs/pilot-prayer-1` (left by the review guide's
+  dry-run check) and `pools/prayer-pool`.
+
+Delete all of them together: a pool's planned but unrun requests make a later `prepare`
+skip those passages.
 
 Outside that folder, each judging command leaves an empty working folder,
 `/tmp/theoeval-judge-…`, where the judge ran. It holds only the settings file the judge
@@ -206,7 +225,8 @@ command resumes.
 
 **What it is.** TheoCorpus's real search (the setup named
 `hyde_cohere_luna_seats10t80_ftsminmatch` is today's production search) runs on the
-`smoke-10` suite, the first ten of the 80 benchmark questions, as a fresh visitor gets it:
+`smoke-10` suite, ten varied questions (five of the 80 old benchmark questions and five
+of the new ones), as a fresh visitor gets it:
 the default nine collections, three results each. Every step is
 recorded:
 - what each stage kept and dropped, and why;
@@ -284,7 +304,7 @@ pinned on 2026-09-23. Step 1 prints the current ones: read them before the run.
 ```
 .venv/bin/python -m theoeval plan --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch --approval --cap 5
 .venv/bin/python -m theoeval run --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch --paid --cap 5 --authorized-by Carter --run-id trial3-live
-.venv/bin/python -m theoeval dashboard
+.venv/bin/python -m theoeval dashboard --host 0.0.0.0
 ```
 
 **What you should see.**

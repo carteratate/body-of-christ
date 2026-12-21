@@ -171,7 +171,8 @@ class Rehearsal:
             lines.append(f"\nPASSED: every step ran through the real command code; "
                          f"the judge stand-in answered {self.judge_calls} request(s).")
         else:
-            lines.append(f"\nFAILED: the folder is kept for a look: {self.home}")
+            lines.append(f"\nFAILED: the folder is kept for a look: {self.home}" if self.home.exists()
+                         else "\nFAILED: nothing was run and no folder was made.")
         return "\n".join(lines)
 
 
@@ -302,8 +303,15 @@ def rehearse(number: int, home: Path | None = None, *, cap: str = "5") -> Rehear
     """Run every step of trial ``number`` with stand-ins, in ``home`` (a new temporary
     folder by default, never the real runs folder). Trial 2 and 3 need trial 1's sample
     run, so a rehearsal of either runs that first."""
-    home = home or Path(tempfile.mkdtemp(prefix=f"theoeval-rehearsal-{number}-"))
+    from theoeval import offline_settings
+
     trial = trials()[number]
+    if number == 3 and offline_settings.filled:  # refuse before making a folder
+        r = Rehearsal(trial, home or Path("(no folder made)"))
+        r.checks = [("stand-ins set up", False, "trial 3's rehearsal goes through the paid-run path, which needs "
+                     "the real settings: run it from your main checkout, which has services/api/.env")]
+        return r
+    home = home or Path(tempfile.mkdtemp(prefix=f"theoeval-rehearsal-{number}-"))
     # The rehearsal's stand-in judge uses no subscription, so its /usage readings are equal.
     values = {"date": date.today().isoformat(), "cap": cap, "who": "rehearsal", "case": _prayer_case(),
               "usage_before": "0/0", "usage_after": "0/0"}
