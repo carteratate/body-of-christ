@@ -545,6 +545,8 @@ def test_two_digit_years_are_archaic_but_a_day_of_the_month_is_not():
 
     assert year("c. 95") == 95 and year("AD 50") == 50
     assert year("15 May 1891") == 1891 and year("1265-1274") == 1265 and year("") is None
+    assert year("15 May") is None and year("Epiphany, 6 January") is None
+    assert year("3 April 33") == 33 and year("May 15, 33") == 33
 
 
 def test_a_short_batch_25_is_reported(chosen, cases, capsys):

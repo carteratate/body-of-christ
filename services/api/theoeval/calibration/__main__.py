@@ -73,7 +73,7 @@ def _forecast_md(run: RunDir, pilot: str | None, tpw: int | None) -> str:
         theirs = {(j.model, j.effort) for j in JobBook.load(RunDir.open(pilot)).jobs.values()}
         ours = {(j.model, j.effort) for j in book.jobs.values()}
         if theirs != ours:
-            md = (f"**Warning:** the pilot judged with {sorted(theirs)}, this run with {sorted(ours)}. "
+            md = (f"**Warning:** the pilot judged with {sorted(theirs, key=str)}, this run with {sorted(ours, key=str)}. "
                   "Its token figures may not fit this run.\n\n" + md)
     atomic_write_text(run.path / "forecast.md", md + "\n")
     return md

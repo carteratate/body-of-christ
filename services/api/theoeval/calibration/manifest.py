@@ -143,12 +143,18 @@ def select_questions(cases: Sequence[Case], *, n: int = 10, seed: int = 0, requi
 
 _YEAR = re.compile(r"\b(\d{3,4})\b")
 _SHORT_YEAR = re.compile(r"\b(\d{1,2})\b")  # "c. 95", "AD 50": only when no longer number is there
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+_DAY = re.compile(rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+{_MONTH}|{_MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?\b,?", re.I)
 _REJECTED = ("objection", "heretic", "rejected", "opponent", "adversar", "interlocutor")
 
 
 def _year(p: Passage) -> int | None:
-    m = _YEAR.search(p.date or "") or _SHORT_YEAR.search(p.date or "")
-    return int(m.group(1)) if m else None
+    date = p.date or ""
+    m = _YEAR.search(date)
+    if m:
+        return int(m.group(1))
+    short = _SHORT_YEAR.findall(_DAY.sub(" ", date))  # a day beside its month is not a year
+    return int(short[-1]) if short else None
 
 
 def _strata(s: Sighting, others: Sequence[Sighting]) -> tuple[str, ...]:
