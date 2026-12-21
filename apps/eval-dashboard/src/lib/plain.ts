@@ -351,5 +351,6 @@ export const POOL_HELP =
   'Every score is measured against passages a judge has graded for each question. A fixed ("frozen") set is ' +
   "one saved version of those grades: it does not change when more grading happens later, so two setups or two " +
   "runs scored against the same set are measured with the same ruler. A run scored only against its own grades " +
-  "can rank its own setups, but its numbers may not line up with another run's. theoeval score and theoeval " +
-  "compare are the command-line tools that rescore a run against a fixed set and compare two setups.";
+  "can rank its own setups, but its numbers may not line up with another run's. The theoeval score and " +
+  "theoeval compare commands are the command-line tools that rescore a run against a fixed set and compare " +
+  "setups and runs.";
