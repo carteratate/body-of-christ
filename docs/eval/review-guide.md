@@ -27,8 +27,9 @@ checks (#745) are merged as you approved them, and their draft tags are cleared 
 
 1. **Read the final wording of new-018 and new-020** (`services/api/theoeval/suites/new_cases.jsonl`).
    They were rewritten to your amendments, and you haven't seen the final text.
-2. **Trial 1.** Confirm on claude.ai that extra usage is off, then run the judge on the prayer
-   example. This uses 7 subscription requests: a safety check, the pilot's repeat of it, and
+2. **Trial 1.** Choose the account whose subscription usage you can spare (`.claude-a` or
+   `.claude-b`), confirm on claude.ai that its extra usage is off, then run the judge on the
+   prayer example (#758). This uses 7 subscription requests: a safety check, the pilot's repeat of it, and
    5 judging requests.
 3. **Set a budget for trial 3,** the first paid search run. A **$5 cap** is enough: about $0.36
    is expected, and the cap only has to cover the worst case of one search ($0.76) to start.
@@ -189,6 +190,8 @@ None of the offline commands needs the `.env` (#762).
   - Check: `.venv/bin/python -m theoeval run --fixture prayer --fastlane`.
 - **The judge (step 2C).** Judging runs on your subscription only. Before judging, a
   preflight checks:
+  - which account it runs on: every judging command starts with `CLAUDE_CONFIG_DIR=` naming
+    it, and the preflight refuses without it (#758);
   - that no API key or billing setting is present;
   - that the judge session has no tools, files or memory;
   - that you confirmed extra usage is off.
@@ -301,8 +304,9 @@ Merged:
     judging of the run's passages. The cards searchers actually saw come first, so that if
     the subscription limit is reached, those are the ones already graded (`--scope displayed`
     plans only them);
-  - `.venv/bin/python -m theoeval.judge judge --run JUDGE_RUN --extra-usage-off-confirmed
-    YYYY-MM-DD` runs the judging, after the same safety check as trial 1;
+  - `CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge judge --run
+    JUDGE_RUN --extra-usage-off-confirmed YYYY-MM-DD` runs the judging on the account you
+    name, after the same safety check as trial 1;
   - `.venv/bin/python -m theoeval score --run RUN --pool POOL --pool-version N` then scores
     the run. `judge prepare` prints this command with the right pool and version; copy it
     from there, because once there is more than one pool, `score` without `--pool` refuses.
