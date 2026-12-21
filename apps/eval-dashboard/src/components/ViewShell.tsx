@@ -67,6 +67,11 @@ export function ViewShell({
           <strong>{head.baseline ?? "—"}</strong>. <Explain label="Why only these?">{SAME_QUESTIONS_HELP}</Explain>
         </div>
       )}
+      {WEIGHTED.has(active) && (
+        <p className="small muted" data-testid="pool-note">
+          {head.pool.note}
+        </p>
+      )}
       {children}
     </>
   );

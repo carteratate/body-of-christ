@@ -142,14 +142,47 @@ class Views:
             " (exploratory)" if self.exploratory else "")
 
     @cached_property
+    def frozen(self) -> tuple[Any, list[Any], dict[str, Any]]:
+        """Carter's review item 2: the views score against the frozen pool the run's stored scores
+        used (``theoeval score`` records it), so the dashboard and ``theoeval compare`` agree.
+        (FrozenPool or None, the judgments that grade, what the page says about the pool.)"""
+        from theoeval.cli_ops import frozen_pool_for, read_frozen_choice
+
+        choice = read_frozen_choice(self.r.path)
+        if choice is None:
+            return None, list(self.r.judgments), {
+                "frozen": False, "label": None,
+                "note": "Scored against this run's own grades: no frozen set of graded passages has been chosen "
+                        "for it (theoeval score does that)."}
+        try:
+            frozen, judgments, _ = frozen_pool_for(self.r.path.name, self.r.path.parent.parent, pool=choice["pool"],
+                                                   version=choice["version"], rubric=choice["rubric"])
+        except (SystemExit, OSError, ValueError, KeyError) as exc:
+            # Never a silent fallback: no setup is scored, and the page says why.
+            return False, [], {"frozen": True, "label": choice.get("label"),
+                               "note": f"The frozen set of graded passages this run was scored against "
+                                       f"({choice.get('pool')} v{choice.get('version')}) cannot be read ({exc}), so "
+                                       "nothing is scored."}
+        return frozen, judgments, {
+            "frozen": True, "label": frozen.label,
+            "note": f"Scored against the frozen set of graded passages {choice['pool']} version {choice['version']}, "
+                    "the same one theoeval compare uses for this run."}
+
+    @cached_property
     def scored(self):
-        return score_attempts(self.r.attempts, self.r.events, self.r.judgments, self.profile, self.r.passage_records,
-                              self.r.cases)
+        frozen, judgments, _ = self.frozen
+        if frozen is False:
+            return []
+        return score_attempts(self.r.attempts, self.r.events, judgments, self.profile, self.r.passage_records,
+                              self.r.cases, frozen=frozen)
 
     @cached_property
     def scores(self):
-        return score_run(self._manifest, self.r.attempts, self.r.events, self.r.judgments, self.profile,
-                         self.r.passage_records, self.r.cases)
+        frozen, judgments, _ = self.frozen
+        if frozen is False:
+            return []
+        return score_run(self._manifest, self.r.attempts, self.r.events, judgments, self.profile,
+                         self.r.passage_records, self.r.cases, frozen=frozen)
 
     @cached_property
     def case_q(self) -> dict[str, dict[str, float | None]]:
@@ -220,7 +253,8 @@ class Views:
                 "paired_cases": self.paired_cases, "cohort": self.arm_ids, "cohort_limited": self.cohort_limited,
                 "no_comparison": self.no_comparison(),
                 # Question text by id, so every view can show the question rather than its id.
-                "questions": {c: case.question for c, case in self.r.cases.items()}}
+                "questions": {c: case.question for c, case in self.r.cases.items()},
+                "pool": self.frozen[2]}
 
     def no_comparison(self) -> str | None:
         """Why no quality can be compared in this run, in plain words, or None when it can."""

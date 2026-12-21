@@ -1735,6 +1735,11 @@
   "synthetic-02",
   "synthetic-03"
  ],
+ "pool": {
+  "frozen": false,
+  "label": null,
+  "note": "Scored against this run's own grades: no"
+ },
  "profile": {
   "name": "original-v1",
   "signal": "original",

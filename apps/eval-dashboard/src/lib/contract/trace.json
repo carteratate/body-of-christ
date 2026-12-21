@@ -262,6 +262,11 @@
    "unique_strong": 3
   }
  },
+ "pool": {
+  "frozen": false,
+  "label": null,
+  "note": "Scored against this run's own grades: no"
+ },
  "profile": {
   "name": "original-v1",
   "signal": "original",

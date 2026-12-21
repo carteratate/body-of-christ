@@ -244,6 +244,8 @@ export type ViewHead = {
   no_comparison: string | null;
   // Question text by id.
   questions: Record<string, string>;
+  // Carter's review item 2: which graded passages the scores are measured against.
+  pool: { frozen: boolean; label: string | null; note: string };
   cohort: string[];
   cohort_limited: boolean;
 };

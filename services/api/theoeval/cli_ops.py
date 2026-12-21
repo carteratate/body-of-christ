@@ -374,23 +374,20 @@ def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
 # --- score -------------------------------------------------------------------------------
 
 
-def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = None, version: int | None = None,
-                       rubric: str | None = None) -> tuple[str, dict[str, int]]:
-    """Rescore a run's open questions against a written pool version, for every profile, and
-    re-export its tables. Grades come from the judgments of every run under the home whose
-    passage judge jobs judged that pool (judging usually runs in its own run), counted from
-    their completed tries only. The pool, version and rubric default to the only ones those
-    jobs used; when there is more than one, name it. Returns the pool label and, per
-    profile, how many scores have a value. Writes nothing when no score would have one."""
+def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, version: int | None = None,
+                    rubric: str | None = None) -> tuple[Any, list[Any], dict[str, Any]]:
+    """The frozen pool a run is scored against and the judgments that grade it: (FrozenPool,
+    judgments, choice), where ``choice`` names the pool, version and rubric so the views can
+    rebuild the same pool (``frozen_pool.json``). Grades come from the judgments of every run
+    under the home whose passage judge jobs judged that pool, counted from their completed tries
+    only. The pool, version and rubric default to the only ones those jobs used."""
     from theoeval.artifacts import ArtifactError, RunDir
-    from theoeval.export import export_run
     from theoeval.hashing import sha256
     from theoeval.judge.pools import PoolGrades, PoolStore
     from theoeval.judge.queue import JobBook
     from theoeval.judge.rubrics import RUBRICS
-    from theoeval.records import Attempt, Case, Judgment, Passage, StageEvent
-    from theoeval.scoring import PROFILES
-    from theoeval.scoring_run import FrozenPool, score_run
+    from theoeval.records import Judgment
+    from theoeval.scoring_run import FrozenPool
 
     rd = RunDir.open(run_id, home)
     # Every run's passage jobs: which pools, versions and rubrics were judged, and where.
@@ -456,6 +453,23 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
                      and (j.batch_id is None or j.batch_id in batches))
     frozen = FrozenPool(frozen_pool, PoolGrades(frozen_pool, judgments, rubric_version=rubric, batches=batches),
                         judgments_digest=sha256("\n".join(counted)))
+    return frozen, judgments, {"pool": name, "version": frozen_pool.version, "rubric": rubric, "label": frozen.label}
+
+
+def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = None, version: int | None = None,
+                       rubric: str | None = None) -> tuple[str, dict[str, int]]:
+    """Rescore a run's open questions against a written pool version (:func:`frozen_pool_for`),
+    for every profile, record the choice in ``derived/frozen_pool.json`` so the dashboard scores
+    against the same version, and re-export its tables. Returns the pool label and, per
+    profile, how many scores have a value. Writes nothing when no score would have one."""
+    from theoeval.artifacts import RunDir
+    from theoeval.export import export_run
+    from theoeval.records import Attempt, Case, Passage, StageEvent
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import score_run
+
+    rd = RunDir.open(run_id, home)
+    frozen, judgments, choice = frozen_pool_for(run_id, home, pool=pool, version=version, rubric=rubric)
     attempts, events = list(rd.iter(Attempt)), list(rd.iter(StageEvent))
     passages = {p.passage_id: p for p in rd.iter(Passage)}
     cases = {c.case_id: c for c in rd.iter(Case)} or None
@@ -469,8 +483,25 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
         raise SystemExit(f"nothing in run {run_id} scores against {frozen.label}; its scores are left as they were")
     for n, scores in scored.items():
         rd.write_derived(f"scores-{n}", scores)
+    write_frozen_choice(rd.path, choice)
     export_run(rd)
     return frozen.label, counts
+
+
+FROZEN_CHOICE = "frozen_pool.json"
+
+
+def write_frozen_choice(run_path: Path, choice: dict[str, Any]) -> None:
+    """Record which frozen pool a run's stored scores used, atomically, beside them."""
+    path = run_path / "derived" / FROZEN_CHOICE
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(choice, sort_keys=True) + "\n", "utf-8")
+    tmp.replace(path)
+
+
+def read_frozen_choice(run_path: Path) -> dict[str, Any] | None:
+    path = run_path / "derived" / FROZEN_CHOICE
+    return json.loads(path.read_text("utf-8")) if path.exists() else None
 
 
 def cmd_score(args: argparse.Namespace, home: HomeFn) -> int:
