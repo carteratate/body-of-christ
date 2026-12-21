@@ -116,7 +116,7 @@ export const SETUP_HELP =
   "A setup is one way of running the search. Its name, like a101, lists its three switches in order, 1 for on " +
   "and 0 for off: a101 has the sample-answer search on, the Cohere reorder off and the AI final pick on. " +
   '"control" (called production on the Citations page) is today\'s production search, kept unchanged as a ' +
-  "yardstick. In a run through the real search code the names start with f instead (f101). Citation setups " +
+  "yardstick. In the Fastlane check run the names start with f instead (f101). Citation setups " +
   "have their own names instead, explained under each.";
 
 export const GRADE_HELP =
@@ -183,8 +183,8 @@ export const STAGE: Record<string, { name: string; help: string }> = {
   },
   cohere: { name: "Cohere reorder", help: "Cohere's reranker scores the shortlist and reorders it." },
   seat_trim: {
-    name: "Top few per collection",
-    help: "keeps the best few passages of each collection after reordering.",
+    name: "Top few per collection, for the AI pick",
+    help: 'keeps the best few passages of each collection after reordering, for the AI final pick to read (a setup without the AI pick uses "Limit per collection" instead).',
   },
   listwise: { name: "AI final pick", help: "an AI model reads the shortlist and picks the cards to show, in order." },
   citations: {
@@ -334,7 +334,8 @@ export function plainExclusion(x: string): string {
     .replace(/displayed card\(s\) unjudged/g, "card(s) shown were not graded")
     .replace(
       /^attempt (\w+)/,
-      (_, c: string) => `one try ${COMPLETION[c] ?? c} and is left out (a retry, if any, counts)`,
+      (_, c: string) =>
+        `a search that ${{ running: "was still running", completed: "finished", degraded: "finished with a fallback", failed: "failed", abandoned: "was given up" }[c] ?? c} is left out`,
     )
     .replace(/not quality-eligible/g, "not counted for quality");
 }

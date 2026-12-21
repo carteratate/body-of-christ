@@ -138,7 +138,7 @@ export default async function CostPage({ params, searchParams }: Props) {
       <p className="small">
         {v.judge.calls
           ? `${v.judge.calls} call(s) to the judge, billed as: ${v.judge.billing.map((b) => BILLING[b] ?? b).join(", ") || "not recorded"}; ${usage(v.judge.usage) ? `used ${usage(v.judge.usage)}` : "usage not recorded"}.`
-          : "No calls to the judge in this run, so grading cost nothing here."}{" "}
+          : "No judge calls are recorded in this run (a separate judging run records its own calls)."}{" "}
         {v.judge.note}
       </p>
       <details>

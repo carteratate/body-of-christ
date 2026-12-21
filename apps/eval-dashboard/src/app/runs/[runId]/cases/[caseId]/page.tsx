@@ -9,7 +9,7 @@ import { Grade, Hist } from "@/components/Grade";
 import { LostPassages } from "@/components/LostPassages";
 import { ScoreExplorer } from "@/components/ScoreExplorer";
 import { num } from "@/lib/format";
-import { COMPLETION, stageName } from "@/lib/plain";
+import { COMPLETION, plainExclusion, stageName } from "@/lib/plain";
 import type { CaseView } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -86,7 +86,7 @@ export default async function Inspector({
               </div>
               {a.excluded && (
                 <p className="small explore-label" data-testid={`excluded-${a.arm_id}`}>
-                  No score: {a.excluded}
+                  No score: {plainExclusion(a.excluded)}
                 </p>
               )}
               <div className="scroll">
@@ -147,6 +147,7 @@ export default async function Inspector({
               <LostPassages runId={v.run.run_id} arm={a} />
 
               <h3>Each step</h3>
+              <p className="small muted">A step that runs once per collection has one row per collection.</p>
               <div className="scroll">
                 <table data-testid={`stages-${a.arm_id}`} className="wrap-head">
                   <thead>

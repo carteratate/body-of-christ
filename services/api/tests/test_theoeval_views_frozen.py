@@ -140,16 +140,26 @@ def test_a_pool_entry_only_another_run_found_still_counts_in_the_diagnostics(tmp
     assert reader.case(case)["pool"]  # the case page lists it without a passage record
 
 
-def test_the_made_up_grades_label_follows_the_saved_list_a_run_is_scored_against(tmp_path):
-    # Trial 1: a run whose own grades are stand-ins, rescored against grades a judge made in a
-    # judging run. Before the rescore the banner says the grades are made up; after it, it names
-    # what made the grades the scores now use.
+def test_the_made_up_grades_label_follows_the_grades_the_scores_use(tmp_path):
+    # Trial 1: a run whose own grades are stand-ins, rescored against passage grades a judge made
+    # in a judging run. The banner names what made the grades the scores now use: the judge's
+    # passage grades, and the set grades, which still come from every basis judgment (here the
+    # capture's own made-up ones), so "Made-up grades" stays until those are real too.
     rd, judge, passage = _split(tmp_path)
     (judge.path / "judgments.jsonl").write_text(
         "".join(j.model_copy(update={"backend": "claude-subscription"}).model_dump_json() + "\n" for j in passage),
         "utf-8")
-    assert RunReader(rd.path).indicators()["synthetic_judgments"] is True
     score_against_pool("capture", tmp_path)
+    ind = RunReader(rd.path).indicators()
+    assert ind["judge_backends"] == ["claude-subscription", "synthetic"] and ind["synthetic_judgments"] is True
+    own = list(rd.iter(Judgment))
+    assert own and all(j.task == "set" and j.backend == "synthetic" for j in own)
+    # Once the set grades are real too, the banner goes.
+    (rd.path / "judgments.jsonl").write_text(
+        "".join(j.model_copy(update={"backend": "claude-subscription"}).model_dump_json() + "\n" for j in own), "utf-8")
+    from theoeval import readapi
+
+    readapi._BASIS_CACHE.clear()
     ind = RunReader(rd.path).indicators()
     assert ind["judge_backends"] == ["claude-subscription"] and ind["synthetic_judgments"] is False
     assert not any(n.startswith("Made-up grades") for n in ind["notes"])

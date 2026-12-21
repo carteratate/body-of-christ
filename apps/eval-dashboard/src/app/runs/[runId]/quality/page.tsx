@@ -152,7 +152,8 @@ export default async function QualityPage({ params, searchParams }: Props) {
               <li>
                 <strong>Likely range</strong>: where the true gap probably lies (95% confidence), worked out by
                 re-drawing the questions at random 5,000 times. Related questions are drawn together, so a cluster of
-                similar questions cannot count several times. If the range includes 0, the gap may be chance.
+                similar questions cannot count several times. If the range crosses 0, or comes within half a point of
+                it, the gap may be chance.
               </li>
               <li>
                 <strong>Better / same / worse</strong>: on how many questions it scored more than half a point higher,

@@ -124,7 +124,7 @@ def test_the_runs_own_text_is_read_and_a_missing_text_says_why(built, tmp_path):
         p = r.passages([first])[first]
         missing = {**p, "content_sha256": sha256(RUN_ONLY)}
         out = r._card(missing, "fixture-prayer")
-        assert out["text"] is None and "no stored text" in out["text_withheld"]
+        assert out["text"] is None and "no passage text was saved" in out["text_withheld"]
     finally:
         r.close()
 

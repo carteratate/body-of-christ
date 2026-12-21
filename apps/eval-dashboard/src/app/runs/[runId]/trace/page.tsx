@@ -62,8 +62,8 @@ export default async function TracePage({ params, searchParams }: Props) {
       </nav>
       <p className="small muted">
         Setup {v.arm}: {v.arms.find((a) => a.arm_id === v.arm)?.meaning} · {v.attempts} finished search(es). Each figure
-        is an average over the questions (and over each time a step ran within one); tap one to see what it covers. The
-        small grey name under each step is its name in the code.
+        is an average over the questions (when a step ran more than once within one, its counts are added up and its
+        rates averaged); tap one to see what it covers. The small grey name under each step is its name in the code.
       </p>
 
       <h2>What each step did</h2>
@@ -124,10 +124,10 @@ export default async function TracePage({ params, searchParams }: Props) {
         </table>
       </div>
       <p className="small muted">
-        &quot;How well it chose&quot; near 1 means the step kept the best it could. If &quot;Just keeping the top&quot;
-        is as high, the step adds little over keeping the list in the order it arrived. &quot;Cost of the limit&quot;
-        near 0 means the limit on passages per collection cost nothing. A dash: the figure does not apply to a step that
-        finds passages.
+        &quot;How well it chose&quot; near 100% means the step kept the best it could. If &quot;Just keeping the
+        top&quot; is as high, the step adds little over keeping the list in the order it arrived. &quot;Cost of the
+        limit&quot; near 0% means the limit on passages per collection cost nothing. A dash: the figure does not apply
+        to a step that finds passages, or no passage of that kind came in (none graded 4, or none weak).
       </p>
 
       <h2>Which searches found what</h2>

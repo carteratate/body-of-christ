@@ -701,7 +701,7 @@
  "pool": {
   "frozen": false,
   "label": null,
-  "note": "Scored against this run's own grades. Th"
+  "note": "Scores use this run's own grades (when i"
  },
  "profile": {
   "name": "original-v1",

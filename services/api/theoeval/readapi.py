@@ -268,7 +268,7 @@ def text_for(p: dict[str, Any], texts: dict[str, str], bad: set[str]) -> tuple[s
         return texts[h], None
     if h in bad:
         return None, "the stored text does not match its hash"
-    return None, "no stored text for this passage in the run or the fixtures"
+    return None, "no passage text was saved for this passage in this run"
 
 
 def profile_from(params: dict[str, Any]) -> Profile:
@@ -389,7 +389,7 @@ class RunReader:
         if choice is None:
             return None, own, {
                 "frozen": False, "label": None,
-                "note": "Scored against this run's own grades. The ranking holds within this run; comparing its "
+                "note": "Scores use this run's own grades (when it has any). A ranking holds within this run; comparing its "
                         "scores with another run's may mislead, because each run's grades differ. To compare runs, "
                         "rescore them against one fixed set of graded passages (the theoeval score command)."}
         runs = self.path.parent
@@ -479,15 +479,11 @@ class RunReader:
         sources, backends, billing = (sorted(r[k] or []) for k in ("sources", "backends", "billing"))
         frozen, basis, _ = self.scoring_basis
         if frozen:
-            # Scored against a saved grade list: say what made the passage grades that list counts
-            # (its rubric, its passages), not the run's own stand-in grades.
-            from theoeval.cli_ops import read_frozen_choice
-
-            rubric = (read_frozen_choice(self.path) or {}).get("rubric")
-            pool = getattr(frozen, "pool", None)
-            held = {e.subject_hash for e in pool.entries} if pool is not None else None
-            backends = sorted({str(j.backend) for j in basis if j.task == "passage" and j.rubric_version == rubric
-                               and (held is None or j.subject_hash in held)})
+            # Scored against a saved grade list: say what made the grades the scores use: the
+            # passage grades that list counts, and every set grade (scoring reads set grades from
+            # all the basis judgments, the run's own included), not the run's other own grades.
+            counted = set(getattr(frozen, "counted", ()))
+            backends = sorted({str(j.backend) for j in basis if j.judgment_id in counted or j.task == "set"})
         notes = []
         if "fixture" in sources:
             notes.append("Practice data: the passages found, their scores and the timings are test data (written "

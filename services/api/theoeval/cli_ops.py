@@ -513,7 +513,7 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
                      if j.task == "passage" and j.rubric_version == rubric and (j.case_id, j.subject_hash) in subjects
                      and (j.batch_id is None or j.batch_id in batches))
     frozen = FrozenPool(frozen_pool, PoolGrades(frozen_pool, judgments, rubric_version=rubric, batches=batches),
-                        judgments_digest=sha256("\n".join(counted)))
+                        judgments_digest=sha256("\n".join(counted)), counted=tuple(counted))
     return frozen, judgments, {"pool": name, "version": frozen_pool.version, "rubric": rubric, "label": frozen.label}
 
 
