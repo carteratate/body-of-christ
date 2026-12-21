@@ -593,3 +593,22 @@ def test_a_lone_roman_numeral_in_a_mostly_paragraph_work_is_not_a_paragraph(inde
     # on Mary) read as §8.
     assert r(index, "Lumen Gentium", "VIII").outcome == "ambiguous"
     assert r(index, "Lumen Gentium", "8").passage_ids == ("lg-8",)
+
+
+def test_a_superseded_exact_match_does_not_hide_the_current_text():
+    # #729 suite: CCC 2267's current text is in §2263-2267; the 1997 §2267 is unsearchable.
+    rows = [row("catechism", "Catechism of the Catholic Church", "CCC §2263–2267", passage_id="ccc-2263"),
+            row("catechism", "Catechism of the Catholic Church", "CCC §2267 (1997 text, in force until 2 August 2018)",
+                passage_id="ccc-2267-1997", searchable=False)]
+    res = resolve(Citation(1, "ccc", "2267"), CitationIndex.from_rows(rows))
+    assert res.outcome == "resolved" and res.passage_ids == ("ccc-2263",)
+    assert res.ineligible == {"ccc-2267-1997": "unsearchable"}
+
+
+def test_a_dead_exact_match_gives_way_only_to_a_passage_holding_the_whole_place():
+    # #729 review: a live neighbour that merely overlaps the range is not the cited place.
+    rows = [row("catechism", "Catechism of the Catholic Church", "CCC §2807–2814", passage_id="ccc-2807-dead",
+                searchable=False),
+            row("catechism", "Catechism of the Catholic Church", "CCC §2814–2815", passage_id="ccc-2814")]
+    res = resolve(Citation(1, "ccc", "2807-2814"), CitationIndex.from_rows(rows))
+    assert res.outcome == "ineligible" and not res.passage_ids

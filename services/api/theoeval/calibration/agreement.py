@@ -156,8 +156,14 @@ def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complet
                 prefs[cond][(j.case_id, pair)][j.repetition] = side
 
     passage_repeat = {c: PairStats.of(_rep_pairs(d)) for c, d in sorted(passage.items())}
+    # A fixed sample extended to more single-passage draws (plan.extend_repeats): its figure
+    # counts all of the sample's draws, the first three too; b1's own figure is unchanged.
+    extended = sorted(c for c in passage if c.startswith("passage:b1:x"))
+    for c in extended:
+        b1 = passage.get("passage:b1", {})
+        passage_repeat[c] = PairStats.of(_rep_pairs({k: {**b1.get(k, {}), **v} for k, v in passage[c].items()}))
     medians = {c: {k: int(statistics.median_low(v.values())) for k, v in d.items() if k[1] in pair_subjects}
-               for c, d in passage.items()}
+               for c, d in passage.items() if c not in extended}
     single = medians.get("passage:b1", {})
     vs_single = {}
     for c, m in sorted(medians.items()):
