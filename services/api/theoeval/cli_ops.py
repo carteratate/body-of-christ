@@ -335,7 +335,7 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
     mismatched = [c for c in common if base[c].pool_version != cand[c].pool_version]
     # A question whose pool is not wholly graded is not compared (Carter's review item 2).
     partly = [c for c in common if c not in mismatched
-              and any((s.components.get(POOL_JUDGED) or 1) < 1 for s in (base[c], cand[c]))]
+              and any((j := s.components.get(POOL_JUDGED)) is not None and j < 1 for s in (base[c], cand[c]))]
     paired = [c for c in common if c not in mismatched and c not in partly]
     deltas = {c: round(cand[c].value - base[c].value, 4) for c in paired}
     return {

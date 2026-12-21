@@ -112,8 +112,8 @@ export default async function OverviewPage({ params, searchParams }: Props) {
         <p className="empty" data-testid="none-ranked">
           This run cannot be ranked yet. A setup is ranked only against setups scored the same way: against the same set
           of passages a judge has graded, with the same scoring, and with a grade for every result shown. Here none can
-          be: {reasons.join("; ")}. To get a ranking, finish what is missing (for incomplete grading, grade the
-          remaining passages; the list &quot;things left out or flagged&quot; at the bottom names the questions) and
+          be: {reasons.join("; ")}. To get a ranking, finish what is missing: for incomplete grading, grade the
+          remaining passages (the list &quot;things left out or flagged&quot; at the bottom names the questions), then
           reload. Rows are in setup-name order; the scores are for reference.
         </p>
       )}

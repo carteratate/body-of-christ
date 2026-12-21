@@ -76,6 +76,8 @@ def test_the_cli_pairs_only_questions_scored_against_the_same_pool_and_says_when
     partly = cli_ops.compare(base, [_score("b", "c1", 60.0, judged=0.8), _score("b", "c2", 30.0)])
     assert partly["partly_graded"] == ["c1"] and partly["cases_paired"] == 1
     assert partly["per_case"] == {"c2": -10.0}
+    ungraded = cli_ops.compare(base, [_score("b", "c1", 60.0, judged=0.0), _score("b", "c2", 30.0)])
+    assert ungraded["partly_graded"] == ["c1"]  # nothing graded at all is the most partly graded
 
 
 def test_the_cli_refuses_another_profile_or_another_scoring_version(monkeypatch):
