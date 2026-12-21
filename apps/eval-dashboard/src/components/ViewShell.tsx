@@ -5,7 +5,15 @@ import { Explain } from "./Explain";
 import { Indicators } from "./Indicators";
 import { ProfileBar } from "./ProfileBar";
 import { RunNav, type Tab } from "./RunNav";
-import { GRADE_HELP, SAME_QUESTIONS_HELP, SETUP_HELP, SWITCH_HELP, TAB_LABEL, VIEW_INTRO } from "@/lib/plain";
+import {
+  GRADE_HELP,
+  POOL_HELP,
+  SAME_QUESTIONS_HELP,
+  SETUP_HELP,
+  SWITCH_HELP,
+  TAB_LABEL,
+  VIEW_INTRO,
+} from "@/lib/plain";
 import type { ViewHead } from "@/lib/types";
 
 // The views the score's weights and the comparison setup change; the others hide the controls.
@@ -68,9 +76,9 @@ export function ViewShell({
         </div>
       )}
       {WEIGHTED.has(active) && (
-        <p className="small muted" data-testid="pool-note">
-          {head.pool.note}
-        </p>
+        <div className="small muted" data-testid="pool-note">
+          {head.pool.note} <Explain label="What does this mean?">{POOL_HELP}</Explain>
+        </div>
       )}
       {children}
     </>

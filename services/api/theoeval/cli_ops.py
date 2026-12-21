@@ -374,6 +374,10 @@ def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
 # --- score -------------------------------------------------------------------------------
 
 
+class PoolChoiceError(ValueError):
+    """No usable frozen pool: none named or used, more than one, or one that cannot be read."""
+
+
 def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, version: int | None = None,
                     rubric: str | None = None) -> tuple[Any, list[Any], dict[str, Any]]:
     """The frozen pool a run is scored against and the judgments that grade it: (FrozenPool,
@@ -412,20 +416,20 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
             return next(iter(values))
         if not values:
             return None
-        raise SystemExit(f"judge jobs used more than one {what} ({', '.join(map(str, sorted(values)))}): name one with {flag}")
+        raise PoolChoiceError(f"judge jobs used more than one {what} ({', '.join(map(str, sorted(values)))}): name one with {flag}")
 
     name = pool or only({u[0] for u in used}, "pool", "--pool")
     if name is None:
-        raise SystemExit("no judge jobs under this home name a pool: name one with --pool")
+        raise PoolChoiceError("no judge jobs under this home name a pool: name one with --pool")
     store = PoolStore(home)
     k = version if version is not None else only({u[1] for u in used if u[0] == name and u[1] is not None},
                                                   f"version of pool {name}", "--pool-version")
     try:
         frozen_pool = store.read(name, k) if k is not None else store.latest(name)
     except ArtifactError as exc:
-        raise SystemExit(f"pool {name} v{k}: {exc}") from None
+        raise PoolChoiceError(f"pool {name} v{k}: {exc}") from None
     if frozen_pool is None:
-        raise SystemExit(f"no written pool {name!r}")
+        raise PoolChoiceError(f"no written pool {name!r}")
     rubric = rubric or only({u[2] for u in used if u[0] == name and u[1] == frozen_pool.version},
                             f"rubric for {name} v{frozen_pool.version}", "--rubric") or RUBRICS["passage"].version
     names = {o.path.name for o, book in judged_in if any(j.pool_name == name for j in book.jobs.values())}
@@ -469,7 +473,10 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
     from theoeval.scoring_run import score_run
 
     rd = RunDir.open(run_id, home)
-    frozen, judgments, choice = frozen_pool_for(run_id, home, pool=pool, version=version, rubric=rubric)
+    try:
+        frozen, judgments, choice = frozen_pool_for(run_id, home, pool=pool, version=version, rubric=rubric)
+    except PoolChoiceError as exc:
+        raise SystemExit(str(exc)) from None
     attempts, events = list(rd.iter(Attempt)), list(rd.iter(StageEvent))
     passages = {p.passage_id: p for p in rd.iter(Passage)}
     cases = {c.case_id: c for c in rd.iter(Case)} or None
@@ -493,10 +500,9 @@ FROZEN_CHOICE = "frozen_pool.json"
 
 def write_frozen_choice(run_path: Path, choice: dict[str, Any]) -> None:
     """Record which frozen pool a run's stored scores used, atomically, beside them."""
-    path = run_path / "derived" / FROZEN_CHOICE
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(choice, sort_keys=True) + "\n", "utf-8")
-    tmp.replace(path)
+    from theoeval.artifacts import atomic_write_text
+
+    atomic_write_text(run_path / "derived" / FROZEN_CHOICE, json.dumps(choice, sort_keys=True) + "\n")
 
 
 def read_frozen_choice(run_path: Path) -> dict[str, Any] | None:

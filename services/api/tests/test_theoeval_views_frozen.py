@@ -1,14 +1,18 @@
 """Carter's review item 2, part B: after `theoeval score` rescores a run against a frozen pool,
-the dashboard's views score against that same pool version, so they and `theoeval compare`
-rank setups on the same graded passages. Offline: sample runs and a written pool."""
+the dashboard's views (and /explore, the exclusions and the case page) score against that same
+pool version, so they and `theoeval compare` rank setups on the same graded passages. A pool
+that cannot be read, or whose grades changed since, scores nothing and says why. Offline."""
 from __future__ import annotations
 
 import json
+import shutil
 
 from theoeval.artifacts import read_jsonl
 from theoeval.cli_ops import FROZEN_CHOICE, score_against_pool
+from theoeval.judge.jobs import JobItem, JudgeJob
 from theoeval.readapi import RunReader
-from theoeval.records import Score
+from theoeval.records import Judgment, Score
+from theoeval.scoring import PROFILES
 from theoeval.views import Views
 
 from tests.test_theoeval_scoring import _pooled_sample
@@ -16,6 +20,29 @@ from tests.test_theoeval_scoring import _pooled_sample
 
 def _views(rd) -> Views:
     return Views(RunReader(rd.path))
+
+
+def _split(tmp_path):
+    """A capture run that holds only its set judgments, and a judging run that holds the passage
+    judgments and a job naming the pool: frozen scores differ from the capture's own grades."""
+    rd = _pooled_sample(tmp_path, "capture", "split-pool")
+    judgments = list(rd.iter(Judgment))
+    passage = [j for j in judgments if j.task == "passage"]
+    (rd.path / "judgments.jsonl").write_text(
+        "".join(j.model_dump_json() + "\n" for j in judgments if j.task != "passage"), "utf-8")
+    judge = _pooled_sample(tmp_path, "judging", "unused-pool")
+    (judge.path / "judgments.jsonl").write_text("".join(j.model_dump_json() + "\n" for j in passage), "utf-8")
+    first = passage[0]
+    judge.append(JudgeJob(
+        job_id="judging:p0", run_id="judging", case_id=first.case_id, task="passage", rubric_version="synthetic-0",
+        model="m", context_variant="raw",
+        items=(JobItem(anon_id="A", passage_id=first.passage_id or "p", content_sha256="0" * 64,
+                       subject_hash=first.subject_hash, request_hash="r" * 64),),
+        pool_name="split-pool", pool_version=1, est_tokens=1))
+    from theoeval.export import export_run
+
+    export_run(rd)
+    return rd, judge, passage
 
 
 def test_before_a_frozen_rescore_the_views_say_they_use_the_runs_own_grades(tmp_path):
@@ -26,30 +53,56 @@ def test_before_a_frozen_rescore_the_views_say_they_use_the_runs_own_grades(tmp_
     assert all(s.pool_version.startswith("unfrozen:") for s in v.scores)
 
 
-def test_after_a_frozen_rescore_the_views_and_the_stored_scores_use_the_same_pool(tmp_path):
-    rd = _pooled_sample(tmp_path, "pooled", "prayer-frozen")
-    label, _ = score_against_pool("pooled", tmp_path, pool="prayer-frozen", version=1, rubric="synthetic-0")
+def test_grades_from_a_judging_run_reach_the_views_once_the_run_is_rescored(tmp_path):
+    rd, _, _ = _split(tmp_path)
+    before = _views(rd)
+    assert all(a["Q"]["value"] is None for a in before.overview()["arms_data"])  # its own grades: none
+    label, _ = score_against_pool("capture", tmp_path)
     choice = json.loads((rd.path / "derived" / FROZEN_CHOICE).read_text())
-    assert choice == {"pool": "prayer-frozen", "version": 1, "rubric": "synthetic-0", "label": label}
+    assert choice == {"pool": "split-pool", "version": 1, "rubric": "synthetic-0", "label": label}
     v = _views(rd)
     head = v.overview()["pool"]
-    assert head == {"frozen": True, "label": label, "note": head["note"]} and "prayer-frozen version 1" in head["note"]
+    assert head["frozen"] is True and head["label"] == label and "'split-pool' (version 1)" in head["note"]
     stored = {(s.arm_id, s.case_id): s for s in
               read_jsonl(rd.path / "derived" / "scores-original-v1.jsonl", Score).records}
     live = {(s.arm_id, s.case_id): s for s in v.scores}
-    assert set(live) == set(stored)
-    for k, s in live.items():  # the same pool label and the same values as `compare` reads
-        assert s.pool_version == stored[k].pool_version == label
-        assert s.value == stored[k].value
+    assert set(live) == set(stored) and any(s.value is not None for s in live.values())
+    for k, s in live.items():  # the same pool and the same values as `compare` reads
+        assert s.pool_version == stored[k].pool_version == label and s.value == stored[k].value
+    # The per-passage displays grade from the same pool: every displayed card has a grade.
+    a = next(a for a in v.latest if a.completion == "completed")
+    assert all(v.grade(a.case_id, p) is not None for p in v.shown(a))
+    # /explore and the exclusions use it too.
+    reader = RunReader(rd.path)
+    explored = {(x["arm_id"], x["case_id"]): x["value"] for x in reader.explore(PROFILES["original-v1"])["cases"]}
+    assert explored == {k: s.value for k, s in stored.items() if k[1] is not None}
+    assert not any("not graded" in (x["reason"] or "") for x in reader.exclusions())
 
 
-def test_an_unreadable_frozen_pool_scores_nothing_and_says_why(tmp_path):
+def test_grades_changed_since_the_rescore_score_nothing_and_say_so(tmp_path):
+    rd, judge, passage = _split(tmp_path)
+    score_against_pool("capture", tmp_path)
+    extra = passage[0].model_copy(update={"judgment_id": "late-draw", "grade": (passage[0].grade + 1) % 5})
+    judge.append(extra)
+    v = _views(rd)
+    head = v.overview()["pool"]
+    assert "have changed since" in head["note"] and "run theoeval score" in head["note"]
+    assert v.scores == [] and all(a["Q"]["value"] is None and not a["frontier"] for a in v.overview()["arms_data"])
+
+
+def test_a_deleted_pool_scores_nothing_and_says_why(tmp_path):
     rd = _pooled_sample(tmp_path, "gone", "gone-pool")
     score_against_pool("gone", tmp_path, pool="gone-pool", version=1, rubric="synthetic-0")
-    path = rd.path / "derived" / FROZEN_CHOICE
-    path.write_text(json.dumps({**json.loads(path.read_text()), "version": 7}))  # a version never written
+    shutil.rmtree(tmp_path / "pools" / "gone-pool")
     v = _views(rd)
     head = v.overview()["pool"]
     assert head["frozen"] is True and "cannot be read" in head["note"] and "nothing is scored" in head["note"]
-    assert v.scores == [] and all(a["rank"] is None if "rank" in a else True for a in v.overview()["arms_data"])
-    assert all(a["Q"]["value"] is None for a in v.overview()["arms_data"])
+    assert v.scores == [] and all(a["Q"]["value"] is None and not a["frontier"] for a in v.overview()["arms_data"])
+
+
+def test_a_corrupt_choice_record_scores_nothing_instead_of_failing(tmp_path):
+    rd = _pooled_sample(tmp_path, "bad", "bad-pool")
+    score_against_pool("bad", tmp_path, pool="bad-pool", version=1, rubric="synthetic-0")
+    (rd.path / "derived" / FROZEN_CHOICE).write_text("{not json")
+    v = _views(rd)
+    assert "cannot be read" in v.overview()["pool"]["note"] and v.scores == []

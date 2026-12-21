@@ -529,7 +529,7 @@
  "pool": {
   "frozen": false,
   "label": null,
-  "note": "Scored against this run's own grades: no"
+  "note": "Scored against this run's own grades. Th"
  },
  "profile": {
   "name": "original-v1",

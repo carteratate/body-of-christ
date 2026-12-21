@@ -141,32 +141,17 @@ class Views:
         return f"{self.r.manifest.metric_version or 'scoring-v1'}/{self.profile.name}" + (
             " (exploratory)" if self.exploratory else "")
 
-    @cached_property
+    @property
     def frozen(self) -> tuple[Any, list[Any], dict[str, Any]]:
-        """Carter's review item 2: the views score against the frozen pool the run's stored scores
-        used (``theoeval score`` records it), so the dashboard and ``theoeval compare`` agree.
-        (FrozenPool or None, the judgments that grade, what the page says about the pool.)"""
-        from theoeval.cli_ops import frozen_pool_for, read_frozen_choice
+        """The run's scoring basis (``RunReader.scoring_basis``): the frozen pool ``theoeval
+        score`` recorded, or the run's own grades, so the views and ``compare`` agree."""
+        return self.r.scoring_basis
 
-        choice = read_frozen_choice(self.r.path)
-        if choice is None:
-            return None, list(self.r.judgments), {
-                "frozen": False, "label": None,
-                "note": "Scored against this run's own grades: no frozen set of graded passages has been chosen "
-                        "for it (theoeval score does that)."}
-        try:
-            frozen, judgments, _ = frozen_pool_for(self.r.path.name, self.r.path.parent.parent, pool=choice["pool"],
-                                                   version=choice["version"], rubric=choice["rubric"])
-        except (SystemExit, OSError, ValueError, KeyError) as exc:
-            # Never a silent fallback: no setup is scored, and the page says why.
-            return False, [], {"frozen": True, "label": choice.get("label"),
-                               "note": f"The frozen set of graded passages this run was scored against "
-                                       f"({choice.get('pool')} v{choice.get('version')}) cannot be read ({exc}), so "
-                                       "nothing is scored."}
-        return frozen, judgments, {
-            "frozen": True, "label": frozen.label,
-            "note": f"Scored against the frozen set of graded passages {choice['pool']} version {choice['version']}, "
-                    "the same one theoeval compare uses for this run."}
+    @property
+    def judgments(self) -> list[Any]:
+        """The judgments the scores are graded by: the run's own, or those of every run that
+        judged its frozen pool."""
+        return self.r.scoring_basis[1]
 
     @cached_property
     def scored(self):
@@ -228,11 +213,11 @@ class Views:
         return displayed(self.by_attempt_events[a.attempt_id], a.attempt_id)
 
     def grade(self, case_id: str, pid: str) -> int | None:
-        g = self.r.grades.get((case_id, pid))
+        g = self.r.basis_grades[0].get((case_id, pid))
         return None if g is None else g[0]
 
     def pool_grades(self, case_id: str) -> dict[str, int]:
-        return {p: g for p in self.r.pools.get(case_id, []) if (g := self.grade(case_id, p)) is not None}
+        return {p: g for p in self.r.basis_grades[1].get(case_id, []) if (g := self.grade(case_id, p)) is not None}
 
     @cached_property
     def spans(self) -> list[ProviderSpan]:
@@ -260,8 +245,8 @@ class Views:
         """Why no quality can be compared in this run, in plain words, or None when it can."""
         if self.paired_cases:
             return None
-        has_grades = any(j.task == "passage" and j.status == "valid" for j in self.r.judgments)
-        has_set = any(j.task == "set" and j.status == "valid" for j in self.r.judgments)
+        has_grades = any(j.task == "passage" and j.status == "valid" for j in self.judgments)
+        has_set = any(j.task == "set" and j.status == "valid" for j in self.judgments)
         open_cases = [c for c in self.r.cases.values() if c.profile == "open"]
         if self.r.cases and not open_cases:
             return ("Every question in this run is a known-answer or no-answer question. Those are scored on their "
@@ -381,7 +366,7 @@ class Views:
                 continue
             shown = [self.r.passage_records[p] for p in self.shown(a) if p in self.r.passage_records]
             eligible = {e.passage_id: e.eligible for e in self.by_attempt_events[a.attempt_id] if e.stage == "display"}
-            for b in promotion_blocks(case, shown, eligible, judge_flags(self.r.judgments, a.case_id)):
+            for b in promotion_blocks(case, shown, eligible, judge_flags(self.judgments, a.case_id)):
                 out[a.arm_id].append({"case_id": a.case_id, "attempt_id": a.attempt_id, **asdict(b)})
         return out
 
@@ -505,7 +490,7 @@ class Views:
             shown = self.shown(a)
             unjudged = [p for p in shown if self.grade(a.case_id, p) is None]
             cards = [(p, self.grade(a.case_id, p) or 0) for p in shown]
-            g = gap_report(cards, self.pool_grades(a.case_id), judge_flags(self.r.judgments, a.case_id))
+            g = gap_report(cards, self.pool_grades(a.case_id), judge_flags(self.judgments, a.case_id))
             out.append({"case_id": a.case_id, "attempt_id": a.attempt_id, **asdict(g),
                         "approximate": bool(unjudged), "unjudged": unjudged})
         return out
@@ -526,7 +511,7 @@ class Views:
         contents = {p: rec.content_sha256 for p, rec in self.r.passage_records.items()}
         for a in attempts:
             grades = self.pool_grades(a.case_id)
-            contrib = contributions_for(self.r.judgments, a.displayed_set_hash)
+            contrib = contributions_for(self.judgments, a.displayed_set_hash)
             for t in transitions(a.attempt_id, self.by_attempt_events[a.attempt_id], grades, contrib, contents):
                 per_stage[t.stage].append(t)
                 seq[t.stage].append(t.stage_seq)
@@ -876,7 +861,7 @@ class Views:
         return build(self)
 
     def reliability(self) -> dict[str, Any]:
-        sets = set_grades(self.r.judgments)
+        sets = set_grades(self.judgments)
         arms = []
         for arm in self.arm_ids:
             mine = [a for a in self.latest if a.arm_id == arm]
@@ -908,7 +893,7 @@ class Views:
             })
         stability = self._stability()
         reps = defaultdict(list)
-        for j in self.r.judgments:
+        for j in self.judgments:
             # A synthetic queue judgment (the judging sample) copies a fixture grade: not a draw.
             if j.backend == "synthetic" and j.batch_id is not None:
                 continue
@@ -923,7 +908,7 @@ class Views:
         # One passage can be displayed with several attached contexts, each its own judged
         # subject: compare each displayed subject with the passage's raw grade, never a pool of them.
         shown_draws: dict[tuple[str, str, str], list[int]] = defaultdict(list)
-        for j in self.r.judgments:
+        for j in self.judgments:
             if j.backend == "synthetic" and j.batch_id is not None:
                 continue  # a synthetic queue's copy, as in the calibration counts above
             if (j.task == "passage" and j.status == "valid" and j.grade is not None and j.passage_id
@@ -943,9 +928,9 @@ class Views:
                     "(displayed), one row per context. Scores use the raw grade; a disagreement shows where "
                     "that context changes how the passage reads." if compared else
                     "No passage in this run was graded both alone and with its displayed context."}
-        prefs = [j for j in self.r.judgments if j.task == "preference" and j.status == "valid"]
+        prefs = [j for j in self.judgments if j.task == "preference" and j.status == "valid"]
         statuses = defaultdict(int)
-        for j in self.r.judgments:
+        for j in self.judgments:
             statuses[j.status] += 1
         judging = judge_state(self.r.path, self.r.path.parent.parent)
         pauses = (judging["queue"] or {}).get("limits", {}).get("subscription", []) if judging["queue"] else []
