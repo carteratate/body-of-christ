@@ -1456,3 +1456,27 @@ def test_the_most_serious_backend_stop_is_reported_whatever_the_order(prep, tmp_
     r = g.result()
     assert r.stopped == "billing" and r.detail == "billing from the backend"
     assert r.resets_at == 66  # the limit's reset time is kept too
+
+
+def test_a_second_limit_without_a_reset_time_keeps_the_first_one(prep, tmp_path):
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2))
+    g = _Gated(q)
+    resets = {}
+    gated = g._try
+
+    def try_(job, try_no):
+        state, res, detail = gated(job, try_no)
+        if state == "limit":
+            res = CallResult(outcome="limit", resets_at=resets[job.job_id])
+        return state, res, detail
+
+    q._try = try_  # type: ignore[method-assign]
+    g.worker.start()
+    g.wait_started(2)
+    a, b = g.started
+    resets[a], resets[b] = 66, None
+    g.release(a, "limit")
+    g.until(lambda: any(e.state == "limit" for e in prep.run.iter(JobEvent)))
+    g.release(b, "limit")
+    r = g.result()
+    assert r.stopped == "subscription_limit" and r.resets_at == 66
