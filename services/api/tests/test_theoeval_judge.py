@@ -23,6 +23,7 @@ from theoeval.artifacts import RunDir
 from theoeval.hashing import passage_subject_hash
 from theoeval.judge.anonymity import DictTextStore, Ineligible, LeakError, assert_no_leaks, judge_item
 from theoeval.judge.backend import (
+    CallResult,
     CliResult,
     ClaudeSubscriptionBackend,
     Invocation,
@@ -758,15 +759,72 @@ def test_subscription_limit_stops_drains_and_resumes_missing_jobs_only(prep, tmp
 
 
 def test_limit_with_concurrency_drains_in_flight_jobs(prep, tmp_path):
-    limited = CliResult(0, stream("", limits=[{"status": "rejected"}]), "")
-    cli = FakeCli(script={0: limited})
-    r = _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=3)).run_queue()
-    assert r.stopped == "subscription_limit"
-    events = list(prep.run.iter(JobEvent))
-    dispatched = [e for e in events if e.state == "dispatched"]
-    assert len(dispatched) <= 3  # nothing scheduled after the limit beyond what was in flight
-    finished = {(e.job_id, e.try_no) for e in events if e.state != "dispatched"}
-    assert {(e.job_id, e.try_no) for e in dispatched} == finished  # every in-flight job drained
+    """The order of finishing is held by the test, not left to threads.
+
+    This test once failed on CI (run 50671850742): it scripted the limit onto "CLI call 0" and
+    asserted at most three dispatches. With three workers, another try can finish before the
+    limited one does; until the scheduler sees the limit, starting a fourth is right. The rule
+    is narrower: no try starts after the scheduler has recorded a limit, and every try in
+    flight then still finishes and is recorded.
+    """
+    import threading
+
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=3))
+    started: list[str] = []
+    gates: dict[str, threading.Event] = {}
+    outcome: dict[str, str] = {}
+    cond = threading.Condition()
+
+    def gated_try(job, try_no):
+        with cond:
+            started.append(job.job_id)
+            gates[job.job_id] = threading.Event()
+            cond.notify_all()
+        gates[job.job_id].wait(10)
+        state = outcome[job.job_id]
+        return state, CallResult(outcome="limit" if state == "limit" else "ok", resets_at=77), None
+
+    q._try = gated_try  # type: ignore[method-assign]
+
+    def until(test):
+        with cond:
+            assert cond.wait_for(test, 10)
+
+    def release(job_id, state):
+        outcome[job_id] = state
+        gates[job_id].set()
+
+    def events(state):
+        return [e for e in prep.run.iter(JobEvent) if e.state == state]
+
+    out: list = []
+    worker = threading.Thread(target=lambda: out.append(q.run_queue()), daemon=True)
+    worker.start()
+    until(lambda: len(started) == 3)
+    a, b, c = started
+    release(b, "valid")  # finishes first: no limit seen yet, so a fourth try starts
+    until(lambda: len(started) == 4)
+    d = started[3]
+    release(a, "limit")
+    for _ in range(1000):  # the scheduler records the limit before anything else finishes
+        if events("limit"):
+            break
+        threading.Event().wait(0.01)
+    assert [e.job_id for e in events("limit")] == [a]
+    release(c, "valid")  # two slots open after the limit: neither may start a try
+    release(d, "valid")
+    worker.join(10)
+    assert not worker.is_alive()
+    (r,) = out
+    assert r.stopped == "subscription_limit" and r.resets_at == 77
+    assert len(started) == 4 and r.dispatched == 4  # nothing started after the limit
+    dispatched = {(e.job_id, e.try_no) for e in events("dispatched")}
+    finished = {(e.job_id, e.try_no) for e in prep.run.iter(JobEvent) if e.state != "dispatched"}
+    assert dispatched == finished  # every try in flight drained and is recorded
+    assert {e.job_id for e in events("valid")} == {b, c, d}
+    book = JobBook.load(prep.run)
+    assert book.state(a) == "limit" and book.tries(a) == 0  # a limited try is not a failed try
+    assert set(r.remaining) == set(book.jobs) - {b, c, d}  # the limited job and the one never started
 
 
 def test_invalid_output_is_retried_within_the_cap_and_kept(prep, tmp_path):

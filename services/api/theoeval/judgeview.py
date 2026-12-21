@@ -39,7 +39,7 @@ FORECAST_MAX_CHARS = 20_000
 AGREEMENT_KEYS = (
     "version", "run_id", "validity", "passage_repeat", "passage_vs_single", "histograms", "spread", "set_repeat",
     "set_order", "preference_repeat", "side_reversals", "side_pairs", "tie_mismatches", "preference_counts",
-    "reversal_rate",
+    "reversal_rate", "batch_choice",
 )
 SYNTHETIC_POOL_PREFIX = "synthetic-"
 
