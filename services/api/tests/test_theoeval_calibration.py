@@ -581,3 +581,47 @@ def test_the_forecast_warns_when_the_pilot_judged_with_another_model(source, cap
     assert "**Warning:** the pilot judged with" in capsys.readouterr().out
     assert main(["forecast", "--run", "warn-run", "--pilot", "warn-run"]) == 0
     assert "**Warning:**" not in capsys.readouterr().out
+
+def test_a_fixed_sample_extends_to_five_draws_and_is_reported_apart(manifest, source, cases):
+    from theoeval.calibration.plan import extend_repeats
+
+    run, plan = _prepare(manifest, source, cases, run_id="ext", batch_sizes=(1,), repeats=3)
+    _judge(run, cases, FakeJudge())
+    before = run_agreement(run)
+    jobs = extend_repeats(run, cases=cases, texts=JsonlTextStore(run.path / TEXTS), sample=8, seed=2, to=5)
+    assert len(jobs) == 8 * 2 and {j.repetition for j in jobs} == {3, 4}
+    with pytest.raises(ValueError, match="already plans"):
+        extend_repeats(run, cases=cases, texts=JsonlTextStore(run.path / TEXTS), to=3)
+    _judge(run, cases, FakeJudge())
+    after = run_agreement(run)
+    assert after.passage_repeat["passage:b1"] == before.passage_repeat["passage:b1"]
+    assert after.passage_repeat["passage:b1:x5"].n == 8 * 10  # every pair of five draws
+    assert "passage:b1:x5" not in after.passage_vs_single
+
+
+def test_extend_keeps_one_fixed_sample(manifest, source, cases):
+    from theoeval.calibration.plan import extend_repeats
+
+    run, _ = _prepare(manifest, source, cases, run_id="ext2", batch_sizes=(1,), repeats=3)
+    texts = JsonlTextStore(run.path / TEXTS)
+    with pytest.raises(ValueError, match="odd"):
+        extend_repeats(run, cases=cases, texts=texts, to=4)
+    extend_repeats(run, cases=cases, texts=texts, sample=4, seed=1, to=5)
+    with pytest.raises(ValueError, match="one fixed sample"):
+        extend_repeats(run, cases=cases, texts=texts, sample=4, seed=2, to=5)
+    assert extend_repeats(run, cases=cases, texts=texts, sample=4, seed=1, to=5)  # same sample: idempotent plan
+
+
+def test_after_judging_the_suggested_ceiling_covers_the_whole_run(manifest, source, cases):
+    from theoeval.calibration.__main__ import _forecast_md
+    from theoeval.calibration.plan import extend_repeats
+
+    run, _ = _prepare(manifest, source, cases, run_id="ceil", batch_sizes=(1,), repeats=3)
+    _judge(run, cases, FakeJudge())
+    used = JobBook.load(run).tokens_used()
+    extend_repeats(run, cases=cases, texts=JsonlTextStore(run.path / TEXTS), sample=8, seed=2, to=5)
+    md = _forecast_md(run, None, None)
+    ceiling = int(re.search(r"--max-tokens (\d+)", md).group(1))
+    assert used > 0 and ceiling > used and f"{used:,} tokens this run has already used" in md
+    report = _judge(run, cases, FakeJudge(), limits=Limits(max_tokens=ceiling))
+    assert report.complete
