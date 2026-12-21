@@ -41,7 +41,7 @@ from pathlib import Path
 
 from theoeval.artifacts import RunDir
 from theoeval.judge.backend import DEFAULT_EFFORT, DEFAULT_MODEL, ClaudeSubscriptionBackend, Invocation, SubprocessPort
-from theoeval.judge.preflight import describe_command, preflight, write_report
+from theoeval.judge.preflight import describe_command, preflight
 
 
 def _fresh_workdir() -> Path:
@@ -98,6 +98,8 @@ def main(argv: list[str] | None = None) -> int:
     pilot = sub.choices["pilot"]
     pilot.add_argument("--run", required=True)
     pilot.add_argument("--fixture", default="prayer")
+    pilot.add_argument("--refusal-checked", action="store_true",
+                       help="after a billing or isolation stop: you checked extra usage is off and the session isolated")
     pilot.add_argument("--max-jobs", type=int, default=None)
     pilot.add_argument("--max-tokens", type=int, default=None)
     pilot.add_argument("--concurrency", type=int, default=1)
@@ -132,6 +134,8 @@ def main(argv: list[str] | None = None) -> int:
     jr = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
     jr.add_argument("--run", required=True)
     jr.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
+    jr.add_argument("--refusal-checked", action="store_true",
+                    help="after a billing or isolation stop: you checked extra usage is off and the session isolated")
     jr.add_argument("--max-jobs", type=int, default=None)
     jr.add_argument("--max-tokens", type=int, default=None)
     jr.add_argument("--concurrency", type=int, default=1)
@@ -235,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
 
         run = RunDir.open(a.run)
         return judge_session(run, cases={c.case_id: c for c in run.iter(Case)}, texts=JsonlTextStore(run.path / TEXTS),
-                             extra_usage_off_confirmed=a.extra_usage_off_confirmed,
+                             extra_usage_off_confirmed=a.extra_usage_off_confirmed, refusal_checked=a.refusal_checked,
                              limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens))
 
     inv = _invocation(a)
@@ -261,9 +265,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "preflight":
         return 0 if report.ok else 3
     assert prep is not None
-    write_report(report, prep.run.path / "judge_preflight.json")
-    if not report.ok:
-        print("refused: jobs stay pending; `export` writes them out")
+    from theoeval.judge.session import record_preflight
+
+    refused = record_preflight(prep.run.path, report)
+    if refused:
+        print(f"refused: {refused}")
         return 3
 
     from theoeval.judge.queue import JudgeQueue, Limits
@@ -272,7 +278,7 @@ def main(argv: list[str] | None = None) -> int:
         run=prep.run, backend=ClaudeSubscriptionBackend(port, workdir, inv, parent_env=env), cases={prep.fixture.case.case_id: prep.fixture.case},
         passages=prep.fixture.passages, texts=prep.texts, preflight=report,
         limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens),
-        should_pause=lambda: (prep.run.path / "PAUSE").exists(),
+        should_pause=lambda: (prep.run.path / "PAUSE").exists(), refusal_checked=a.refusal_checked,
     )
     r = q.run_queue()
     print(f"stopped: {r.stopped}; dispatched {r.dispatched}; tokens {r.tokens_used} "

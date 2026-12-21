@@ -118,6 +118,8 @@ def main(argv: list[str] | None = None) -> int:
     j = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
     j.add_argument("--run", required=True)
     j.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
+    j.add_argument("--refusal-checked", action="store_true",
+                   help="after a billing or isolation stop: you checked extra usage is off and the session isolated")
     j.add_argument("--max-jobs", type=int, default=None)
     j.add_argument("--max-tokens", type=int, default=None)
     j.add_argument("--concurrency", type=int, default=1)
@@ -186,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
     run = RunDir.open(a.run)
     load_plan(run)
     return judge_session(run, cases=_cases(run), texts=JsonlTextStore(run.path / TEXTS),
-                         extra_usage_off_confirmed=a.extra_usage_off_confirmed,
+                         extra_usage_off_confirmed=a.extra_usage_off_confirmed, refusal_checked=a.refusal_checked,
                          limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens))
 
 

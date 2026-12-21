@@ -848,6 +848,47 @@ def test_retry_recovers_after_one_bad_answer(prep, tmp_path):
     assert "invalid" in statuses and "valid" in statuses
 
 
+def test_a_billing_stop_is_not_resumed_on_a_new_preflight_alone(prep, tmp_path):
+    billing = CliResult(0, stream("{}", limits=[{"status": "allowed", "isUsingOverage": True}]), "")
+    first = _queue(prep, _backend(FakeCli(script={0: billing}), tmp_path), passing_preflight(tmp_path)).run_queue()
+    assert first.stopped == "billing"
+    # The same command again: a fresh preflight passes on the same attestation, which cannot
+    # show that extra usage was turned off since.
+    cli = FakeCli()
+    with pytest.raises(QueueRefused, match="--refusal-checked"):
+        _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path)).run_queue()
+    assert cli.judge_calls == 0
+    checked = _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path), refusal_checked=True).run_queue()
+    assert checked.stopped == "done" and cli.judge_calls > 0
+    # Recorded: the same stop does not need it twice.
+    again = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue()
+    assert again.stopped == "done"
+
+
+def test_a_run_is_judged_on_one_account(prep, tmp_path):
+    import json as _json
+
+    from theoeval.judge.session import PREFLIGHT, PREFLIGHT_FAILED, record_preflight
+
+    def checked_on(folder, ok=True):
+        env = {**good_env(tmp_path), "CLAUDE_CONFIG_DIR": str(tmp_path / "operator" / folder)}
+        (tmp_path / "operator" / folder).mkdir(parents=True, exist_ok=True)
+        return preflight(FakeCli(), workdir(tmp_path, "pf"), parent_env=env, managed_settings=(),
+                         extra_usage_off_confirmed=date.today() if ok else None)
+
+    path = prep.run.path
+    assert record_preflight(path, checked_on(".claude-a")) is None
+    # A failed preflight on the other account is kept apart and never renames the account.
+    assert record_preflight(path, checked_on(".claude-b", ok=False))
+    assert (path / PREFLIGHT_FAILED).exists()
+    assert _json.loads((path / PREFLIGHT).read_text())["config_dir"].endswith(".claude-a")
+    # A passing one on the other account is refused, and the run keeps its account.
+    why = record_preflight(path, checked_on(".claude-b"))
+    assert why and "finish it there" in why
+    assert _json.loads((path / PREFLIGHT).read_text())["config_dir"].endswith(".claude-a")
+    assert record_preflight(path, checked_on(".claude-a")) is None
+
+
 @pytest.mark.parametrize("bad, stopped", [
     (stream("{}", limits=[{"status": "allowed_warning", "overageEnabled": True}]), "billing"),
     (stream("{}", key="ANTHROPIC_API_KEY"), "isolation_breach"),
@@ -966,7 +1007,9 @@ def test_a_breach_needs_a_new_preflight(prep, tmp_path):
     assert _queue(prep, _backend(cli, tmp_path), report).run_queue().stopped == "isolation_breach"
     with pytest.raises(QueueRefused, match="new preflight"):
         _queue(prep, _backend(FakeCli(), tmp_path), report).run_queue()
-    assert _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path)).run_queue().complete
+    # A new preflight, and the operator's check that the session is isolated again.
+    assert _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path),
+                  refusal_checked=True).run_queue().complete
 
 
 def test_each_elided_piece_must_be_substantial():

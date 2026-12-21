@@ -69,6 +69,7 @@ class _ProviderView:
 
 
 QUEUE_SESSION = "judge_queue.json"  # the last session's report and limits (judgeview reads it)
+REFUSAL_CHECKED = "judge_refusal_checked.json"  # the last billing or isolation stop the operator checked
 
 
 @dataclass(frozen=True)
@@ -214,6 +215,10 @@ class JudgeQueue:
     should_pause: Callable[[], bool] = lambda: False
     recheck: Callable[[Passage], bool] | None = None
     extra_forbidden: tuple[str, ...] = ()
+    # The operator checked, after a billing or isolation stop, that extra usage is off and the
+    # session is isolated. A new preflight cannot see that: its attestation is a date, and the
+    # stop may be the same day.
+    refusal_checked: bool = False
 
     def _refuse_unless_safe(self) -> None:
         manifest = self.run.manifest()
@@ -345,6 +350,7 @@ class JudgeQueue:
         since = datetime.fromisoformat(self.preflight.at)
         if any(e.state == "refused" and e.at >= since for evs in book.events.values() for e in evs):
             raise QueueRefused("a billing or isolation breach stopped this run after the preflight; run a new preflight")
+        self._refuse_past_an_unchecked_refusal(book)
         self._reconcile(book)
         missing = sorted({
             job_id for job_id, job in book.jobs.items()
@@ -499,6 +505,30 @@ class JudgeQueue:
         report.exhausted = sorted(exhausted)
         report.remaining = sorted(j for j in final.jobs if final.state(j) not in TERMINAL and j not in exhausted)
         return report
+
+    def _refuse_past_an_unchecked_refusal(self, book: JobBook) -> None:
+        """A session never resumes past a billing or isolation stop on the same attestation that
+        let it happen: the operator reruns with ``refusal_checked`` once they have looked, and
+        that is recorded, so each stop needs it once."""
+        refusals = [e for evs in book.events.values() for e in evs if e.state == "refused"]
+        if not refusals:
+            return
+        last = max(refusals, key=lambda e: e.at)
+        ack = self.run.path / REFUSAL_CHECKED
+        through = None
+        if ack.exists():
+            try:
+                through = datetime.fromisoformat(json.loads(ack.read_text("utf-8"))["through"])
+            except (OSError, ValueError, KeyError, TypeError) as e:
+                raise QueueRefused(f"{REFUSAL_CHECKED} is unreadable ({type(e).__name__}); rerun with --refusal-checked") from e
+        if through is not None and last.at <= through:
+            return
+        if not self.refusal_checked:
+            raise QueueRefused(
+                f"a billing or isolation stop ended an earlier session ({last.at:%Y-%m-%d %H:%M} UTC: "
+                f"{last.detail or 'refused'}). Check at claude.ai that extra usage is off, and that the judge "
+                "session has no tools or API key, then rerun with --refusal-checked")
+        atomic_write_text(ack, json.dumps({"through": last.at.isoformat(), "at": _now().isoformat()}) + "\n")
 
     def _write_session(self, report: QueueReport) -> None:
         """The last session's report and limits, for the dashboard (``judgeview``): overwritten

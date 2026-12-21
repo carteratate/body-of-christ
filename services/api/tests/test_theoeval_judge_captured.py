@@ -118,7 +118,9 @@ def test_a_failed_preflight_leaves_every_job_pending(source, cases, tmp_path):
                          texts=JsonlTextStore(prep.run.path / TEXTS), extra_usage_off_confirmed=None,
                          port=_FailingPort(), workdir=tmp_path, out=lines.append)
     assert code == 3 and any(line.startswith("refused") for line in lines)
-    assert (prep.run.path / "judge_preflight.json").exists()
+    # kept apart: a failed preflight never replaces the account that judged
+    assert (prep.run.path / "judge_preflight_failed.json").exists()
+    assert not (prep.run.path / "judge_preflight.json").exists()
     book = JobBook.load(prep.run)
     assert not any(book.state(j) in TERMINAL for j in book.jobs)
 
