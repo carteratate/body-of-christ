@@ -326,6 +326,40 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge judge --run
 - `repeats` writes `derived/repeat_agreement.{md,json}`. It counts every draw of each
   group's entries, the first ones included, and only completed tries.
 
+## Measuring a judging run
+
+`python -m theoeval.judge measure --run RUN` reads the run's records only and prints what
+its judging used (`theoeval/judge/measure.py`). It saves the report to
+`derived/judge_measure.json`, keeping the `/usage` readings an earlier call recorded when
+this one gives none.
+
+- **Time.** The judging's active time, split into sessions wherever nothing was sent for 10
+  minutes (a stop at a subscription limit, then a resume), with the waiting between
+  sessions shown apart; and the time the requests themselves took. Planning-time records
+  are left out.
+- **Tokens.** Input, output, prompt-cache writes and reads over this run's own requests,
+  and how many requests reported no usage (a try that died mid-call counts here).
+- **Requests.** How many were sent for how many jobs and how each ended. A **retry** is a
+  request sent again because the previous try failed (invalid output, a backend error, an
+  interrupted try); a request stopped at a subscription limit and sent again later is
+  counted apart, as waiting.
+- **Batching.** Passages per request: for a calibration run by condition (a batch of 1, a
+  batch of 25), otherwise by kind of request. A comparison shows two result lists, and
+  both count.
+- **Reuse.** How many passages this run's searches saw were already graded, or planned, by
+  another judging run of the same pool, so this run did not judge them. `prepare` records
+  it when it plans the run (`judging_reuse.json`). A calibration or pilot run builds its
+  own pool, so it has none. "Graded here" counts only passages whose request finished.
+- **The account's usage.** The `/usage` readings (this 5-hour session and the week) before
+  and after, pasted with `--before` and `--after` as `SESSION/WEEK`, or taken from the
+  hourly log (`--usage-log ~/overnight/usage/log.csv --account a`). They are account-wide:
+  other work on the account between the readings counts too. A figure that went down means
+  the session or week reset in between, and the report says that figure tells nothing. The
+  hourly log is too coarse for a run of minutes: paste readings for the trials.
+
+Trials 1 and 2 end with this step, so the smallest pilots give the first real figures for
+what judging costs the subscription.
+
 ## Calibration (step 4a, #694)
 
 The code is `services/api/theoeval/calibration/`. It is offline except for `judge`, and the

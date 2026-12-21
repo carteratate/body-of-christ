@@ -6,18 +6,24 @@ it uses, what you should see, how to stop it and how to undo it. Every step was 
 just before writing this, with stand-ins for the judge and the search providers (see
 "Rehearse first" below).
 
-All commands run from `services/api` in your main checkout, on current master. The main
-checkout on the Lenovo is on an old branch, and another worktree holds `master`, so first:
+All commands run from `services/api` in a worktree of your own for the trials, on current
+master. Leave the main checkout where it is: other threads link their `.env` from it, and its
+branch may be in use. Once:
 
-```
-git fetch origin && git switch --detach origin/master
+```sh
+git -C ~/repos/body-of-christ fetch origin
+git -C ~/repos/body-of-christ worktree add --detach ~/repos/body-of-christ/.claude/worktrees/trials origin/master
+cd ~/repos/body-of-christ/.claude/worktrees/trials
+~/.local/share/home-server/worktree-setup.sh      # links services/api/.env, makes the venv
 cd services/api && .venv/bin/pip install -r requirements-dev.lock
 .venv/bin/python -m theoeval --help
 ```
 
-The main checkout's `.env` link gives the API
-its settings, and the code reads that file itself, so never `source` it. `python -m theoeval
-trial show N` prints a trial's commands again.
+The setup script also installs the web app's packages, which takes a few minutes. To bring
+the worktree up to date later: `git -C ~/repos/body-of-christ fetch origin`, then
+`git -C ~/repos/body-of-christ/.claude/worktrees/trials switch --detach origin/master`. Its `.env` link gives the API its settings,
+and the code reads that file itself, so never `source` it. `python -m theoeval trial show N`
+prints a trial's commands again.
 
 | Trial | What it tells us | What it uses | Rough size |
 |---|---|---|---|
@@ -46,8 +52,8 @@ folder, with stand-ins:
 It ends with `PASSED` or `FAILED` for each trial and touches nothing in your real runs
 folder. A passing trial's temporary folder is deleted; a failing one's is kept, and its path
 printed, so you can look inside. Trial 3's rehearsal reads the checkout's `.env` for
-settings (never a key it uses: every provider is a stand-in), so run it from your main
-checkout. A pass means the commands, files and dashboard link up. It says nothing about
+settings (never a key it uses: every provider is a stand-in), so run it from the trials
+worktree, whose `.env` is linked. A pass means the commands, files and dashboard link up. It says nothing about
 real grades or real provider answers: the stand-in's grades are fixed and meaningless.
 
 The first commands a new user runs (`validate`, `plan`, `plan --approval`, `sample` and
@@ -96,6 +102,7 @@ ceiling, since a request may be tried up to three times and thinking is not coun
 CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge preflight --extra-usage-off-confirmed YYYY-MM-DD
 CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run trial1-judge --extra-usage-off-confirmed YYYY-MM-DD
 .venv/bin/python -m theoeval.judge status --run trial1-judge
+.venv/bin/python -m theoeval.judge measure --run trial1-judge --before S/W --after S/W
 .venv/bin/python -m theoeval score --run trial1-sample --pool prayer-pool
 .venv/bin/python -m theoeval dashboard --host 0.0.0.0
 ```
@@ -111,12 +118,20 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
 4. **`pilot`** prints the same eight checks, then `stopped: done; dispatched 5 …;
    states {'valid': 5}`.
 5. **`status`** prints `valid 5`.
+5a. **`measure`** prints what the judging used, one line each: time, tokens, requests and
+   retries, passages per request, reuse, and the account's usage before and after. For
+   `--before` and `--after`, type `/usage` in a Claude session on the same account just
+   before step 4 and just after it, and give each reading as `SESSION/WEEK` percent (for
+   example `12/30`). The readings are account-wide, so keep other work off that account
+   while the trial runs.
 6. **`score`** prints `run trial1-sample rescored against pool prayer-pool/v1+…:
    original-v1 4 score(s), position-v1 4 score(s)`.
 7. **The dashboard** (`dashboard --host 0.0.0.0`, then http://lenovo:3100 from your phone or
-   laptop): open run `trial1-sample`. It still shows the example's hand-written grades and
-   scores each run on its own grades, until #759 merges; the `score` line above is the
-   score on the judge's grades. If port 3100 or 8765 is taken by another session, add
+   laptop): open run `trial1-sample`. After `score`, the dashboard grades from the judge's
+   pool (#759). Overview, Quality, Reliability and Citations each say, in a line under the
+   tabs, "Scored against a fixed set of graded passages, 'prayer-pool' (version 1)" (before
+   `score` it says the run's own grades), and the question page shows the judge's grades in
+   place of the hand-written ones. If port 3100 or 8765 is taken by another session, add
    `--port 3101 --api-port 8766` (any free pair) and open that port instead.
 
 **What to look for.**
@@ -130,8 +145,9 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
     files while it grades).
 
   If any of these differs, the preflight refuses rather than guessing.
-- **The grades.** The dashboard doesn't show the judge's grades yet. Read them, with each
-  reason, in `runs/trial1-judge/judgments.jsonl` under `~/.local/share/theoeval`. Do they
+- **The grades.** On the dashboard's question page, read the judge's grade for each passage;
+  each grade's reason is in `runs/trial1-judge/judgments.jsonl` under
+  `~/.local/share/theoeval` (the `justification` field). Do they
   match your own reading of the passages?
 - **The two lists.** Did the scores between the two lists change from the example grades,
   and does the new order seem right to you?
@@ -183,6 +199,7 @@ for the full calibration, which you will approve separately.
 .venv/bin/python -m theoeval.calibration prepare --name trial2-pilot --run trial2-judge --batch-sizes 1 25 --repeats 1
 CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.calibration judge --run trial2-judge --extra-usage-off-confirmed YYYY-MM-DD
 .venv/bin/python -m theoeval.calibration report --run trial2-judge
+.venv/bin/python -m theoeval.judge measure --run trial2-judge --before S/W --after S/W
 ```
 
 **What you should see.**
@@ -194,6 +211,9 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.calibration judge
 3. **`judge`** prints the eight `ok` checks (check the `auth` line's email again), then `stopped: done; dispatched 16 …`.
 4. **`report`** prints the agreement tables and writes them to
    `runs/trial2-judge/derived/calibration_agreement.md`.
+5. **`measure`** prints the same usage report as in trial 1 (take the `/usage` readings
+   around step 3). These two reports are the first real numbers for what judging costs the
+   subscription, before any larger calibration or citation experiment.
 
 **What to look for.** Two things in the report:
 - whether a passage's grade alone matches its grade in the batch of 25;

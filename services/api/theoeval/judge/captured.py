@@ -39,6 +39,7 @@ from theoeval.records import Case, Manifest, Passage
 
 Scope = Literal["displayed", "all"]
 PLAN = "judging_plan.json"  # job_id -> group, for the forecast
+REUSE = "judging_reuse.json"  # passages needed and left to earlier judging, at planning time
 
 
 def plan_groups(run: RunDir) -> dict[str, str]:
@@ -164,6 +165,7 @@ def prepare_captured_run(
     own_at = _held(JobBook.load(run), name)
     own = {(c, h) for c, h, _ in own_at}
     taken = 0
+    sighted = sum(len(subjects) for subjects in mine.values())
     for case_id, subjects in mine.items():
         drop = {h for h in subjects if (case_id, h) in elsewhere and (case_id, h) not in own}
         taken += len(drop)
@@ -253,6 +255,10 @@ def prepare_captured_run(
         for case_id in by_case:
             passages_for(case_id, mine[case_id] - shown_subjects.get(case_id, set()), "rest")
     added = add_jobs(run, jobs)
+    # For the measurement report (judge/measure.py): how many passages this run's questions
+    # needed, and how many it left to another judging run of the pool that had them.
+    atomic_write_text(run.path / REUSE, json.dumps({"pool": pool.name, "version": pool.version,
+                                                     "needed": sighted, "reused": taken}, indent=1) + "\n")
     known = json.loads((run.path / PLAN).read_text()) if (run.path / PLAN).exists() else {}
     known.update(groups)
     atomic_write_text(run.path / PLAN, json.dumps(known, indent=0, sort_keys=True) + "\n")

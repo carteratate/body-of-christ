@@ -60,7 +60,7 @@ def test_a_rehearsal_that_cannot_set_up_fails_plainly(tmp_path, monkeypatch):
 
     monkeypatch.setattr(trials, "_stand_ins", broken)
     r = trials.rehearse(3, tmp_path / "home")
-    assert not r.ok and "FAILED" in r.render() and "main checkout" in r.render()
+    assert not r.ok and "FAILED" in r.render() and "trials worktree" in r.render()
 
 
 def test_no_module_keeps_the_real_claude_port_during_a_rehearsal(tmp_path):
@@ -97,7 +97,7 @@ def test_trial_show_names_the_account_on_judging_steps_only():
 
 
 def _values():
-    return {"date": "D", "cap": "5", "who": "w", "case": "c"}
+    return {"date": "D", "cap": "5", "who": "w", "case": "c", "usage_before": "S/W", "usage_after": "S/W"}
 
 
 def test_trial_show_takes_a_or_b_as_shorthand_and_refuses_what_the_preflight_would():
