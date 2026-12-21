@@ -209,6 +209,17 @@ def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
 
 
 def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval import offline_settings
+
+    if (why := offline_settings.refuse_placeholders()) is not None:
+        print(why, file=sys.stderr)
+        return REFUSED
+    try:
+        import app.config  # noqa: F401  (the real settings, or a plain refusal)
+    except Exception as e:  # pydantic's ValidationError: a required setting is missing
+        print("refused: a paid run needs the real settings in services/api/.env "
+              f"({type(e).__name__}: {str(e).splitlines()[0]})", file=sys.stderr)
+        return REFUSED
     from theoeval.forecast import forecast
     from theoeval.policy import BudgetExhausted, PolicyRefused
     from theoeval.suites.cache import StageCache
