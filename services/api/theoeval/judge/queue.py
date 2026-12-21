@@ -12,7 +12,9 @@
 - **Pause**: ``should_pause()`` is polled before every dispatch; in-flight jobs finish.
 - **Subscription limit**: the first ``limit`` stops scheduling, in-flight jobs drain, and
   the report lists what is left. A limited try is not a failed try. Nothing ever buys
-  capacity or switches backend.
+  capacity or switches backend. The limit wins over anything that fails after the backend
+  reported it (writing its span), and the session reports ``subscription_limit`` (or
+  ``billing``, ``isolation_breach``) even when a pause or a ceiling stopped dispatch first.
 - **One queue per run**: a second ``run_queue`` on the same run is refused (a lock file),
   so it cannot mark the first one's in-flight tries interrupted and judge them again.
 - **Billing or isolation breach**: stops at once, like a limit, and the report says why.
@@ -104,6 +106,9 @@ class QueueReport:
 
 def _now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+_HARD_STOPS = ("subscription_limit", "billing", "isolation_breach")
 
 
 @dataclass
@@ -279,11 +284,19 @@ class JudgeQueue:
         result = self.backend.call(prompt)
         t1 = time.monotonic_ns()
         span_id = f"{job.job_id}#{try_no}"
-        self.run.append(ProviderSpan(
-            span_id=span_id, stage="judge", provider=self.backend.name, model=result.resolved_model or job.model,
-            billing="subscription", start_ns=t0, end_ns=max(t1, t0), batch_id=span_id,
-            usage=result.usage, usage_known=result.usage_known,
-        ))
+        try:
+            self.run.append(ProviderSpan(
+                span_id=span_id, stage="judge", provider=self.backend.name, model=result.resolved_model or job.model,
+                billing="subscription", start_ns=t0, end_ns=max(t1, t0), batch_id=span_id,
+                usage=result.usage, usage_known=result.usage_known,
+            ))
+        except Exception as e:  # noqa: BLE001 - what the backend said must still reach the scheduler
+            # A limit, billing or breach outcome wins over anything that fails after it:
+            # recorded as an error, it would not stop the queue.
+            lost = f"span not written: {type(e).__name__}"
+            if result.outcome != "ok":
+                return result.outcome, result, "; ".join(x for x in (result.detail, lost) if x)
+            return "error", result, lost
         if result.outcome != "ok":
             return result.outcome, result, result.detail
         try:
@@ -371,6 +384,9 @@ class JudgeQueue:
                 report.tokens_used += spent
                 report.run_tokens_used += spent
                 report.tokens_unknown_tries += res is not None and used is None
+            if state in self._STOPS:
+                # Stop first: if recording the try fails below, nothing is dispatched after it.
+                stop.append(self._STOPS[state])
             if state == "unjudgeable":
                 closed = job.model_copy(update={"unjudgeable_reason": f"at dispatch: {detail}"})
                 for jd in unjudgeable(closed, self.backend.name):
@@ -382,8 +398,10 @@ class JudgeQueue:
                 span_id=f"{job.job_id}#{try_no}" if res is not None else None, detail=detail,
             ))
             if state in self._STOPS:
-                stop.append(self._STOPS[state])
-                report.detail = report.detail or detail
+                if not any(x in _HARD_STOPS for x in stop[:-1]):
+                    report.detail = detail  # the backend's own stop explains the session, over a pause or ceiling
+                else:
+                    report.detail = report.detail or detail
                 if state == "limit" and res is not None:
                     report.resets_at = res.resets_at
                 queue.insert(0, job)  # not the job's fault: it stays pending
@@ -434,7 +452,10 @@ class JudgeQueue:
                     finish(job, try_no, held, state, res, detail)
 
         if stop:
-            report.stopped = stop[0]
+            # A stop the backend imposed (a limit, billing, a breach) is what the session reports,
+            # even when a pause or a ceiling came first: resuming needs to know it.
+            hard = [x for x in stop if x in _HARD_STOPS]
+            report.stopped = hard[0] if hard else stop[0]
         final = JobBook.load(self.run)
         report.counts = dict(Counter(final.state(j) for j in final.jobs))
         exhausted = set(report.exhausted)
