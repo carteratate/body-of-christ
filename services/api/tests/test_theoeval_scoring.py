@@ -334,3 +334,130 @@ def test_on_unseen_pairs_a_wider_margin_is_a_steadier_winner():
     means = [sum(b) / len(b) for b in bands.values()]
     assert all(bands.values()) and means == sorted(means, reverse=True)
     assert means[0] > 0.2 and means[3] < 0.02
+
+
+# --- Raw and displayed-context grades (Carter's review, item 3) --------------------------------
+
+
+def test_reader_grades_move_yield_and_signal_never_ranked_quality():
+    cards = [("a", 3), ("b", 1)]
+    pool = [4, 3, 1]
+    raw = score_open(cards, pool, POSITION)
+    shown = score_open(cards, pool, POSITION, reader=[4, 1])
+    assert (shown.R, shown.ndcg3, shown.ndcg5) == (raw.R, raw.ndcg3, raw.ndcg5)
+    assert shown.Y > raw.Y and shown.P >= raw.P
+    assert score_open(cards, pool, POSITION, reader=[3, 1]) == raw  # same grades, same scores
+    with pytest.raises(IncompleteJudgments):
+        score_open(cards, pool, POSITION, reader=[4, None])
+
+
+def _context_case(tmp_path, with_displayed: bool, frozen_pool: bool = False, attach_elsewhere: bool = False):
+    from theoeval.hashing import passage_subject_hash
+    from theoeval.records import Attempt, Judgment, Passage, StageEvent
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import displayed, score_attempts
+
+    rd = _pooled_sample(tmp_path, "ctx", "ctx-pool")
+    judgments = list(rd.iter(Judgment))
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    events = list(rd.iter(StageEvent))
+    attempts = list(rd.iter(Attempt))
+    profile = PROFILES["position-v1"]
+    before = {s.attempt.attempt_id: s for s in score_attempts(attempts, events, judgments, profile, passages)}
+    a = next(s for s in before.values() if s.excluded is None and s.components is not None).attempt
+    pid = displayed([e for e in events if e.attempt_id == a.attempt_id], a.attempt_id)[0]
+    raw = next(j for j in judgments if j.task == "passage" and j.passage_id == pid and j.context_variant == "raw"
+               and j.case_id == a.case_id)
+    shown_with = passages[pid].model_copy(update={"context_sha256": "c" * 64})
+    passages[pid] = shown_with
+    extra = []
+    if with_displayed:
+        extra = [raw.model_copy(update={
+            "judgment_id": "displayed-1", "context_variant": "displayed", "grade": 0 if (raw.grade or 0) > 0 else 4,
+            "subject_hash": passage_subject_hash(shown_with, shown_with.context_sha256)})]
+    frozen = None
+    if frozen_pool:
+        from theoeval.judge.pools import PoolGrades, PoolStore
+        from theoeval.scoring_run import FrozenPool
+
+        pool = PoolStore(tmp_path).read("ctx-pool", 1)
+        frozen = FrozenPool(pool, PoolGrades(pool, judgments + extra, rubric_version="synthetic-0"))
+        before = {s.attempt.attempt_id: s for s in score_attempts(
+            attempts, events, judgments, profile, {**passages, pid: passages[pid].model_copy(
+                update={"context_sha256": None})}, frozen=FrozenPool(pool, PoolGrades(
+                    pool, judgments, rubric_version="synthetic-0")))}
+    if attach_elsewhere:  # the attempt attached material to another card, and showed this one alone
+        mine = [e for e in events if e.attempt_id == a.attempt_id]
+        cards = displayed(mine, a.attempt_id)
+        events = events + [StageEvent.model_construct(**{
+            **mine[-1].model_dump(), "passage_id": next(p for p in passages if p not in cards), "stage": "display",
+            "stage_seq": max(e.stage_seq for e in mine) + 1, "decision": "attached", "attached_to": cards[1],
+            "relation": "objection", "output_rank": None})]
+    after = {s.attempt.attempt_id: s for s in score_attempts(attempts, events, judgments + extra, profile, passages,
+                                                              frozen=frozen)}
+    _context_case.grades = (raw.grade, extra[0].grade if extra else None)  # type: ignore[attr-defined]
+    return before[a.attempt_id], after[a.attempt_id]
+
+
+def test_a_card_shown_with_its_context_is_graded_as_shown_for_the_reader_only(tmp_path):
+    import math
+
+    before, after = _context_case(tmp_path, with_displayed=True)
+    b, c = before.components, after.components
+    assert (c.R, c.ndcg3, c.ndcg5) == (b.R, b.ndcg3, b.ndcg5)  # retrieval measures keep the raw grade
+    assert (c.Y, c.P) != (b.Y, b.P)  # reader-facing measures take the displayed grade instead
+    # Exactly the swap of one card's yield value, raw for displayed: never added, never averaged.
+    yv = [0, 0, 0.2, 0.6, 1]
+    raw_g, shown_g = _context_case.grades  # type: ignore[attr-defined]
+    v_before = -4 * math.log(1 - b.Y / 100)
+    assert c.Y == pytest.approx(100 * (1 - math.exp(-(v_before - yv[raw_g] + yv[shown_g]) / 4)))
+    assert "displayed-1" in after.contributing and not after.flags
+
+
+def test_a_card_this_attempt_showed_alone_keeps_its_raw_grade(tmp_path):
+    # #752 review: whether a card was shown with context is the attempt's own record when it
+    # has one, not the passage's: another arm's stitching never changes this arm's score.
+    before, after = _context_case(tmp_path, with_displayed=True, attach_elsewhere=True)
+    assert "displayed-1" not in after.contributing
+    assert (after.components.Y, after.components.P) == (before.components.Y, before.components.P)
+
+
+def test_a_missing_displayed_grade_falls_back_to_raw_and_says_so(tmp_path):
+    before, after = _context_case(tmp_path, with_displayed=False)
+    assert after.components == before.components
+    assert any("no displayed-context grade" in f for f in after.flags)
+
+
+def test_against_a_frozen_pool_the_displayed_grade_comes_from_the_pool(tmp_path):
+    before, after = _context_case(tmp_path, with_displayed=True, frozen_pool=True)
+    b, c = before.components, after.components
+    assert (c.R, c.ndcg3, c.ndcg5) == (b.R, b.ndcg3, b.ndcg5)
+    assert (c.Y, c.P) != (b.Y, b.P) and not after.flags
+    assert any(":displayed:" in x for x in after.contributing)
+
+
+def test_a_live_card_with_attached_material_but_no_context_hash_is_flagged(tmp_path):
+    """Live runs record attached material as an event, with no context hash on the passage."""
+    from theoeval.records import Attempt, Judgment, Passage, StageEvent
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import displayed, score_attempts
+
+    rd = _pooled_sample(tmp_path, "live-ctx", "live-ctx-pool")
+    judgments, events = list(rd.iter(Judgment)), list(rd.iter(StageEvent))
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    attempts = list(rd.iter(Attempt))
+    profile = PROFILES["position-v1"]
+    before = {s.attempt.attempt_id: s for s in score_attempts(attempts, events, judgments, profile, passages)}
+    a = next(s for s in before.values() if s.excluded is None and s.components is not None).attempt
+    mine = [e for e in events if e.attempt_id == a.attempt_id]
+    card = displayed(mine, a.attempt_id)[0]
+    other = next(p for p in passages if p != card)
+    seq = max(e.stage_seq for e in mine) + 1
+    attached = StageEvent.model_construct(**{**mine[-1].model_dump(), "passage_id": other, "stage": "display",
+                                             "stage_seq": seq, "decision": "attached", "attached_to": card,
+                                             "relation": "objection", "output_rank": None})
+    after = {s.attempt.attempt_id: s for s in score_attempts(attempts, events + [attached], judgments, profile,
+                                                              passages)}
+    s = after[a.attempt_id]
+    assert s.components == before[a.attempt_id].components  # raw stands in
+    assert any("no displayed-context grade" in f for f in s.flags)
