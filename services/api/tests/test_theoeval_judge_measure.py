@@ -88,7 +88,7 @@ def test_a_comparison_counts_both_result_lists(run):
     _try(run, pref, 1, "valid", 0, {"input_tokens": 1, "output_tokens": 1})
     g = measure(run)["batching"]["groups"]["preference"]
     assert g["passages_per_request"] == len(pref.items) + len(pref.items_b) and pref.items_b
-    assert "two result lists side by side" in render(measure(run))
+    assert "comparisons (two result lists side by side): 1 request," in render(measure(run))
 
 
 def test_a_calibration_run_is_batched_by_condition(run):
@@ -215,3 +215,18 @@ def test_a_bad_reading_is_refused_in_plain_words():
 def test_write_is_recomputable_under_derived(run):
     path = write(run, measure(run))
     assert path == run.path / OUT and json.loads(path.read_text())["run"] == "measure-test"
+
+
+def test_calibration_conditions_read_in_plain_words():
+    from theoeval.judge.measure import _group_words
+
+    assert _group_words("passage:b25", "passage") == "passages judged in batches of 25"
+    assert _group_words("preference:ba", "preference").endswith("sides swapped)")
+    assert _group_words("passage", "passage") == "passages"
+
+
+def test_a_job_closed_as_unjudgeable_at_dispatch_sent_nothing(run):
+    passage, _, _ = _jobs(run)
+    _send(run, passage, 1, 0)
+    _end(run, passage, 1, "unjudgeable", 1, span=False)
+    assert measure(run)["tokens"]["requests_without_usage"] == 0

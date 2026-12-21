@@ -148,7 +148,10 @@ def measure(run: RunDir, *, before: UsageReading | None = None, after: UsageRead
 
     durations = [(s.end_ns - s.start_ns) / 1e9 for s in spans]
     tokens = {label: int(sum(s.usage.get(key, 0) for s in spans)) for key, label in _TOKENS}
-    no_usage = sum(1 for s in spans if not s.usage_known) + max(len(sent) - len(spans), 0)
+    # A try that died mid-call left no span; one closed as unjudgeable at dispatch sent nothing.
+    closed = sum(1 for e in sent if outcome_of.get((e.job_id, e.try_no)) == "unjudgeable"
+                 and f"{e.job_id}#{e.try_no}" not in {s.span_id for s in spans})
+    no_usage = sum(1 for s in spans if not s.usage_known) + max(len(sent) - len(spans) - closed, 0)
 
     conditions = _conditions(run)
     groups: dict[str, dict[str, Any]] = {}
@@ -214,6 +217,19 @@ def _usage(before: UsageReading | None, after: UsageReading | None) -> dict[str,
     return out
 
 
+def _group_words(name: str, task: str) -> str:
+    """A batching group in plain words: a calibration condition (``passage:b25``,
+    ``preference:ba``...) or a kind of request."""
+    kind, _, cond = name.partition(":")
+    if kind == "passage":
+        return f"passages judged in batches of {cond[1:]}" if cond.startswith("b") else "passages"
+    if kind == "preference":
+        return "comparisons (two result lists side by side" + (", sides swapped)" if cond == "ba" else ")")
+    if kind == "set":
+        return "result lists" + (f" ({cond})" if cond else "")
+    return name if task == name else f"{name} ({task})"
+
+
 def _signed(x: float) -> str:
     return f"{x:+g}"
 
@@ -240,9 +256,8 @@ def render(r: dict[str, Any]) -> str:
                      + (f". Requests stopped at a subscription limit and sent again later: {q['limits']} (waiting, "
                         "not a retry)" if q["limits"] else "") + ".")
         per = ", ".join(
-            f"{name} {g['requests']} request(s), {g['passages_per_request']:g} passages each"
-            + (" (two result lists side by side)" if g["task"] == "preference" else
-               " (one result list)" if g["task"] == "set" else "")
+            f"{_group_words(name, g['task'])}: {g['requests']} request{'s' if g['requests'] != 1 else ''}, "
+            f"{g['passages_per_request']:g} passage{'s' if g['passages_per_request'] != 1 else ''} each"
             for name, g in b["groups"].items())
         lines.append(f"- Batching, by {b['by']}: {per}.")
     if re.get("reused") is None:
