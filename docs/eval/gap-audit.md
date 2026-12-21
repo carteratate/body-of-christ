@@ -1,6 +1,6 @@
 # Gap audit: the evaluation platform against its plan (#686)
 
-Audited 20 Dec 2026 (US time) against `origin/master` 981789e4 (after #756). Every capability the plan
+Audited 20 Dec 2026 (US time) against `origin/master` 7860bb65 (after #754). Every capability the plan
 asks for has one status:
 
 - **implemented**: the code is on master, but no test exercises it (or the row is a rule
@@ -23,7 +23,6 @@ lanes building the platform.
 
 **Still open, not counted as done** (each PR's row says what it adds):
 - #752: Carter item 3, which grade feeds which measure (raw vs displayed-context);
-- #754: Carter item 4, a subscription limit always stops the queue;
 - #755 and #759: Carter item 2, no rank for a setup that can't be compared, and the
   dashboard scored on the frozen pool;
 - #757: #728 PR B, citation setups on the real proposer;
@@ -193,7 +192,7 @@ run here; CI runs them.
 | 2. Display order kept only for set and preference tasks | offline-tested | judge.py `test_set_and_preference_keep_display_order_passages_are_shuffled` | |
 | 3. Concurrency one by default; configurable limits, job and token ceilings, pause and resume | offline-tested | judge.py `test_job_and_token_ceilings_and_pause`, `test_ceilings_count_earlier_sessions` | |
 | 3. Reserve capacity before dispatch; persist validated jobs atomically | offline-tested | judge.py `test_unknown_usage_counts_the_whole_reservation`, `test_a_partly_stored_try_is_judged_again` | |
-| 3. On a limit: stop scheduling, drain in-flight jobs, report the rest, resume missing only | offline-tested | judge.py `test_subscription_limit_stops_drains_and_resumes_missing_jobs_only`, `test_limit_with_concurrency_drains_in_flight_jobs` (made deterministic in #749, Carter item 4) | The limit message's real wording is unconfirmed until a real session |
+| 3. On a limit: stop scheduling, drain in-flight jobs, report the rest, resume missing only | offline-tested | judge.py `test_subscription_limit_stops_drains_and_resumes_missing_jobs_only`, `test_limit_with_concurrency_drains_in_flight_jobs` (made deterministic in #749), `test_a_dispatch_that_fails_to_record_stops_and_the_try_in_flight_drains` (#754: a limit always wins, Carter item 4) | The limit message's real wording is unconfirmed until a real session |
 | 3. Invalid and uncertain tries kept apart; retries capped; no capacity bought | offline-tested | judge.py `test_invalid_output_is_retried_within_the_cap_and_kept`, `test_repeated_backend_errors_stop_the_run` | |
 | 3. Actual usage recorded, else unknown; kept out of production dollars | offline-tested | judge.py `test_interpret_ok_with_usage`; offline forecast prices judge jobs at $0 (`forecast.py:125`) | |
 | 4. Never mix questions or truncate text | offline-tested | judge.py `test_questions_never_mix`, `test_passage_text_is_never_truncated` | |
@@ -403,7 +402,7 @@ Two tracks, independent of each other (`trials.md`: Trial 3 does not need Trials
 Steps marked **Carter** are his.
 
 **Judging (the subscription judge):**
-1. Merge #758 (Trial 1 readiness) and #754 (a limit always stops the queue).
+1. Merge #758 (Trial 1 readiness).
 2. **Carter:** confirm on claude.ai that extra usage is off, then run Trial 1: the preflight
    and the prayer pilot (`trials.md:48`, 7 subscription requests). Only this can confirm
    four facts: the login is the subscription with no API key, the model is exactly the one
