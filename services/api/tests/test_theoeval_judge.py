@@ -292,6 +292,25 @@ def test_canary_catches_a_session_that_reads_claude_md(tmp_path):
     assert not r.ok and "CLAUDE.md" in next(c for c in r.checks if c.name == "canary").detail
 
 
+def test_canary_refuses_a_rate_limit_event_in_an_unknown_shape(tmp_path):
+    class Renamed(FakeCli):
+        def run(self, argv, *, env, cwd, stdin, timeout_s):
+            out = super().run(argv, env=env, cwd=cwd, stdin=stdin, timeout_s=timeout_s)
+            if "configuration check" not in stdin:
+                return out
+            from theoeval.judge.backend import CliResult
+
+            event = json.dumps({"type": "rate_limit_event",
+                                "rate_limit_info": {"overage_status": "allowed", "is_using_overage": True}})
+            return CliResult(out.returncode, event + "\n" + out.stdout, out.stderr)
+
+    r = preflight(Renamed(), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
+                  extra_usage_off_confirmed=date.today())
+    assert not r.ok and "cannot tell whether paid usage is off" in next(c for c in r.checks if c.name == "canary").detail
+    # No event at all is the usual case and passes.
+    assert passing_preflight(tmp_path).ok
+
+
 def test_canary_catches_tools_and_api_key_sessions(tmp_path):
     r = preflight(FakeCli(judge_tools=("Bash",)), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
                   extra_usage_off_confirmed=date.today())
@@ -317,6 +336,9 @@ def test_interpret_ok_with_usage():
     ({"limits": [{"status": "allowed_warning", "overageEnabled": True}]}, "billing"),
     ({"limits": [{"status": "allowed", "isUsingOverage": True}]}, "billing"),
     ({"limits": [{"status": "allowed", "overageStatus": "allowed"}]}, "billing"),
+    ({"limits": [{"status": "allowed"}]}, "ok"),  # the usual shape: no overage fields at all
+    ({"limits": [{"overage_status": "allowed", "is_using_overage": True}]}, "billing"),  # unknown names
+    ({"limits": [{"status": "throttled"}]}, "billing"),
     ({"ok": False}, "error"),
 ])
 def test_interpret_classifies(kw, outcome):
@@ -1520,3 +1542,27 @@ def test_the_most_serious_backend_stop_is_reported_whatever_the_order(prep, tmp_
     r = g.result()
     assert r.stopped == "billing" and r.detail == "billing from the backend"
     assert r.resets_at == 66  # the limit's reset time is kept too
+
+
+def test_a_second_limit_without_a_reset_time_keeps_the_first_one(prep, tmp_path):
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2))
+    g = _Gated(q)
+    resets = {}
+    gated = g._try
+
+    def try_(job, try_no):
+        state, res, detail = gated(job, try_no)
+        if state == "limit":
+            res = CallResult(outcome="limit", resets_at=resets[job.job_id])
+        return state, res, detail
+
+    q._try = try_  # type: ignore[method-assign]
+    g.worker.start()
+    g.wait_started(2)
+    a, b = g.started
+    resets[a], resets[b] = 66, None
+    g.release(a, "limit")
+    g.until(lambda: any(e.state == "limit" for e in prep.run.iter(JobEvent)))
+    g.release(b, "limit")
+    r = g.result()
+    assert r.stopped == "subscription_limit" and r.resets_at == 66
