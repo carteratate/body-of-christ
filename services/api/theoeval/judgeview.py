@@ -194,7 +194,7 @@ def _masked(text: str | None) -> str | None:
     may be served on the tailnet, and the terminal's preflight line already named it whole."""
     import re
 
-    return None if text is None else re.sub(r"\b([A-Za-z0-9])[A-Za-z0-9._%+-]*@", r"\1***@", text)
+    return None if text is None else re.sub(r"(?<![\w.%+-])([\w%+-])[\w.%+-]*@", r"\1***@", text)
 
 
 def preflight_state(run: RunDir) -> dict[str, Any] | None:

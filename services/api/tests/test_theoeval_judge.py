@@ -1132,13 +1132,23 @@ def test_judging_code_reaches_no_sdk_no_paid_judge_and_no_key():
                      else [node.module or ""] if isinstance(node, ast.ImportFrom) else [])
             for name in names:
                 assert not any(name == m or name.startswith(m + ".") for m in _PAID_MODULES), f"{rel} imports {name}"
-                assert name not in ("importlib", "builtins"), f"{rel} imports {name}: no dynamic imports here"
-                if name == "subprocess":
+                assert not any(name == m or name.startswith(m + ".") for m in ("importlib", "builtins")), \
+                    f"{rel} imports {name}: no dynamic imports here"
+                if name == "subprocess" or name.startswith("subprocess."):
+                    process_sites.add(str(rel))
+            if isinstance(node, ast.ImportFrom) and node.module == "os":
+                taken = {a.name for a in node.names}
+                if taken & {"environ", "environb", "getenv", "putenv"}:
+                    env_sites.add(str(rel))
+                if taken & {"system", "popen"} or any(n.startswith(("spawn", "exec", "fork")) for n in taken):
                     process_sites.add(str(rel))
             if isinstance(node, ast.Name) and node.id == "__import__":
                 raise AssertionError(f"{rel} calls __import__")
             if isinstance(node, ast.Attribute) and node.attr in ("environ", "getenv", "putenv", "environb"):
                 env_sites.add(str(rel))
+            if isinstance(node, ast.Attribute) and (node.attr in ("system", "popen")
+                                                    or node.attr.startswith(("spawn", "execv", "execl", "fork"))):
+                process_sites.add(str(rel))
             if isinstance(node, ast.Constant) and isinstance(node.value, str):
                 assert "--api-key" not in node.value and "--fallback-model" not in node.value, rel
     assert env_sites <= _ENV_SITES, env_sites - _ENV_SITES
@@ -1197,6 +1207,7 @@ def test_the_dashboard_shows_the_account_email_masked(tmp_path):
 
     line = "claude.ai login carter.example@icloud.com (/home/c/.claude-a), max plan"
     assert _masked(line) == "claude.ai login c***@icloud.com (/home/c/.claude-a), max plan"
+    assert _masked("login _x.y@d.com (dir)") == "login _***@d.com (dir)"
 
 
 def test_the_judges_child_never_gets_a_key_whatever_the_operator_set(tmp_path):
