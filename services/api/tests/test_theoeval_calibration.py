@@ -562,3 +562,18 @@ def test_extend_keeps_one_fixed_sample(manifest, source, cases):
     with pytest.raises(ValueError, match="one fixed sample"):
         extend_repeats(run, cases=cases, texts=texts, sample=4, seed=2, to=5)
     assert extend_repeats(run, cases=cases, texts=texts, sample=4, seed=1, to=5)  # same sample: idempotent plan
+
+
+def test_after_judging_the_suggested_ceiling_covers_the_whole_run(manifest, source, cases):
+    from theoeval.calibration.__main__ import _forecast_md
+    from theoeval.calibration.plan import extend_repeats
+
+    run, _ = _prepare(manifest, source, cases, run_id="ceil", batch_sizes=(1,), repeats=3)
+    _judge(run, cases, FakeJudge())
+    used = JobBook.load(run).tokens_used()
+    extend_repeats(run, cases=cases, texts=JsonlTextStore(run.path / TEXTS), sample=8, seed=2, to=5)
+    md = _forecast_md(run, None, None)
+    ceiling = int(re.search(r"--max-tokens (\d+)", md).group(1))
+    assert used > 0 and ceiling > used and f"{used:,} tokens this run has already used" in md
+    report = _judge(run, cases, FakeJudge(), limits=Limits(max_tokens=ceiling))
+    assert report.complete

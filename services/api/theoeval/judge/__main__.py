@@ -76,6 +76,7 @@ def _forecast(run: RunDir, pilot: str | None, tokens_per_window: int | None) -> 
     conditions = {j.job_id: f"{j.task}:{groups.get(j.job_id, '?')}" for j in open_jobs}
     f = forecast(open_jobs, conditions, pilot=pilot_usage(RunDir.open(pilot)) if pilot else None,
                  tokens_per_window=tokens_per_window)
+    f.used_tokens = book.tokens_used()
     text = render_forecast(f).replace("# Calibration forecast", f"# Judging forecast: {run.path.name} (open jobs)", 1)
     tried = sum(1 for j in open_jobs if book.tries(j.job_id))
     if tried:

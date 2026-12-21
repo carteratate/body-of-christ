@@ -333,6 +333,7 @@ class Forecast:
     max_tries: int = 3
     tries_per_job: float = 1.0
     bases: dict[str, str] = field(default_factory=dict)  # task -> how its expectation was made
+    used_tokens: int = 0  # what earlier sessions of the run used: --max-tokens counts it too
 
     @property
     def total_jobs(self) -> int:
@@ -423,9 +424,11 @@ def render_forecast(f: Forecast) -> str:
     else:
         lines.append("The plan gives the subscription no token allowance, so the number of usage windows "
                      "is not forecast. Pass --tokens-per-window from experience to see one.")
-    ceiling = f.expected_tokens[2] if f.expected_tokens else f.total_reserved * f.max_tries
+    ceiling = f.used_tokens + (f.expected_tokens[2] if f.expected_tokens else f.total_reserved * f.max_tries)
+    spent = (f" It includes the {f.used_tokens:,} tokens this run has already used: the ceiling is for the "
+             "whole run." if f.used_tokens else "")
     lines += ["", f"Suggested ceiling: `--max-tokens {ceiling}` (the queue stops cleanly before passing it; "
-              "rerun with a higher one to continue)."]
+              f"rerun with a higher one to continue).{spent}"]
     return "\n".join(lines)
 
 

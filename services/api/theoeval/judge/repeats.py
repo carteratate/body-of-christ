@@ -199,7 +199,8 @@ def render_repeats(r: RepeatReport) -> str:
     return "\n".join([
         f"# Repeat agreement: `{r.run_id}`", "",
         "Monitor is a random sample: quote it as the judge's variance. Targeted entries were chosen for "
-        "their grades (disagreeing or influential), so their agreement is biased low and is shown apart. "
+        "disagreeing draws or for being displayed; the disagreeing ones bias their agreement low, so it is "
+        "shown apart. "
         "Agreement measures consistency, not whether the grades are right.", "",
         "| Group | Entries | Pairs | Exact | Within one | Severe (≥2) | Weighted κ |", "|---|---|---|---|---|---|---|",
         row("monitor", r.monitor, r.subjects[MONITOR]), row("targeted", r.targeted, r.subjects[TARGETED]),

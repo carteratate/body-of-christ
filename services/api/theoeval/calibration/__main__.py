@@ -75,7 +75,9 @@ def _forecast_md(run: RunDir, pilot: str | None, tpw: int | None) -> str:
     # Unjudgeable jobs are closed when planned; they stay in so the forecast still counts them.
     open_jobs = [j for jid, j in book.jobs.items() if not j.jobable or (
         book.state(jid) not in TERMINAL and book.tries(jid) < Limits().max_tries)]
-    md = render_forecast(forecast(open_jobs, plan["conditions"], pilot=usage, tokens_per_window=tpw))
+    f = forecast(open_jobs, plan["conditions"], pilot=usage, tokens_per_window=tpw)
+    f.used_tokens = book.tokens_used()
+    md = render_forecast(f)
     atomic_write_text(run.path / "forecast.md", md + "\n")
     return md
 
