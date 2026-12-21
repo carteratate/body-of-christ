@@ -143,16 +143,20 @@ the dashboard: compare, then drill down
 ## What was built, and how to check it
 
 Every check runs offline and costs nothing. Run the commands from `services/api` of a
-checkout on current master, after the one-time setup in `docs/eval/runbook.md` ("Local
-setup"). Your main checkout on the Lenovo is on an old branch with no `theoeval`, so first
-move it to current master. (`git switch master` fails there: another worktree holds
-`master`, so check out the latest master commit directly.)
+checkout on current master. Use a worktree of your own for this and the trials, and leave the
+main checkout where it is (other threads link their `.env` from it, and its branch may be in
+use). Once:
 
 ```sh
-git fetch origin && git switch --detach origin/master
+git -C ~/repos/body-of-christ fetch origin
+git -C ~/repos/body-of-christ worktree add --detach ~/repos/body-of-christ/.claude/worktrees/trials origin/master
+cd ~/repos/body-of-christ/.claude/worktrees/trials
+~/.local/share/home-server/worktree-setup.sh      # links services/api/.env, makes the venv
 cd services/api && .venv/bin/pip install -r requirements-dev.lock
 .venv/bin/python -m theoeval --help
 ```
+
+The same worktree serves the trials (`docs/eval/trials.md`).
 
 None of the offline commands needs the `.env` (#762).
 
@@ -325,12 +329,9 @@ Merged:
   - There are no unseen holdout questions.
   - The 80 old questions now have an intent and a difficulty, and 11 have an expected-work
     check (#745). None has a full list of expected passages.
-- **Dashboard gaps:**
-  - it scores each run against its own grades, not the saved set that `score` and `compare`
-    use;
-  - the leaderboard still gives a rank number to a setup that can't be compared (one missing
-    a score, a time, a cost or complete grades);
-  - browser render time and repricing at today's prices are not measured.
+- **Dashboard gaps:** browser render time and repricing at today's prices are not measured.
+  (Since #755 and #759, a setup that can't be compared gets no rank, only a reason, and after
+  `theoeval score` every view grades from the same saved pool as `compare`.)
 - **Citation-directed retrieval** has never called a real model. The paid path for a proposer
   call, its price, and one proposal shared across the setups that use it are built (#757).
   There is no live proposer yet, so the run command refuses citation setups until you approve
@@ -398,6 +399,8 @@ has a "What is this?" box. The ones the tour uses:
 2. **Overview (3 minutes).** The leaderboard ranks the setups by overall score. The chart
    plots the score against time, with cost as the size of each dot.
    - Tap any number to see what it means and how it was computed.
+   - A setup that can't be compared (scored on a different set of grades, or not wholly
+     graded) gets no rank: it shows "–" with its reason and comes last (#755).
    - A setup missing a score, a time, a cost or complete grades says why in place of an answer
      under "Best trade-off?".
    - The Fastlane run opens with a message saying why its setups can't be compared: it has
@@ -454,8 +457,9 @@ platform's own forecasts, at the pinned production prices of 23 September 2026.
   them; that is an estimate, not a ceiling, since a request may be tried up to three times
   and the judge's thinking is not counted.
 - **It tells us:** whether real judging works on your subscription. Then `theoeval score`
-  scores the prayer example against the judge's grades, so you can read them beside the
-  hand-written ones.
+  scores the prayer example against the judge's grades, and the dashboard shows the judge's
+  grades in place of the hand-written ones (#759). To see the hand-written ones beside them,
+  open a fresh `sample` run.
 
 **Trial 2: the calibration pilot, first question**
 - **What runs:** the prayer question from the offline sample run (trial 1's first step).
