@@ -161,6 +161,36 @@ is its raw grade. It returns the median of the valid draws, keeping every draw. 
 it returns `Unknown(not_in_pool | unjudged | no_valid_draw | unjudgeable)`, never 0.
 `coverage()` gives the judged fraction.
 
+## Raw and displayed-context grades
+
+Some cards show a passage with attached material, such as an objection beside its reply.
+Such a passage can have two grades:
+
+- **Raw:** the passage alone, as retrieval found it.
+- **Displayed-context:** the passage as the reader saw it, with what was attached.
+
+Both are judged blind and stored as separate judgments. Each is the median of its own
+draws. Which one a measure uses:
+
+| Measure | Grade | Why |
+|---|---|---|
+| The pool, R, nDCG@3 and @5, stage and trace figures, recall | raw | They measure retrieval and ranking. The pool's ideal ordering is built from raw grades, so the cards are ranked on the same kind of grade. |
+| Y (yield) and P (signal) | displayed-context, when the card had attached material | They measure what the reader got from the cards shown. |
+| C and H | set grades | The judge reads the displayed set as shown. |
+
+The rules:
+- A card counts once in each measure, so the two grades are never added together or
+  averaged into one.
+- A card with no attached material has one grade: its raw grade serves everywhere.
+- If a card shown with attached material has no valid displayed-context grade (not judged
+  yet, or no valid draw), its raw grade stands in for Y and P. The attempt is flagged with
+  how many cards this happened to, so the figure is never silently mixed.
+- The displayed-context judgments that a score uses are listed among its contributing
+  judgments. The Reliability page lists where the two grades differ
+  (`judge.context`, #726).
+
+Today's live runs record no attached material, so their cards have raw grades only.
+
 ## First real run (Carter)
 
 From `services/api`:

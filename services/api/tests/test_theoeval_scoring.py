@@ -334,3 +334,80 @@ def test_on_unseen_pairs_a_wider_margin_is_a_steadier_winner():
     means = [sum(b) / len(b) for b in bands.values()]
     assert all(bands.values()) and means == sorted(means, reverse=True)
     assert means[0] > 0.2 and means[3] < 0.02
+
+
+# --- Raw and displayed-context grades (Carter's review, item 3) --------------------------------
+
+
+def test_reader_grades_move_yield_and_signal_never_ranked_quality():
+    cards = [("a", 3), ("b", 1)]
+    pool = [4, 3, 1]
+    raw = score_open(cards, pool, POSITION)
+    shown = score_open(cards, pool, POSITION, reader=[4, 1])
+    assert (shown.R, shown.ndcg3, shown.ndcg5) == (raw.R, raw.ndcg3, raw.ndcg5)
+    assert shown.Y > raw.Y and shown.P >= raw.P
+    assert score_open(cards, pool, POSITION, reader=[3, 1]) == raw  # same grades, same scores
+    with pytest.raises(IncompleteJudgments):
+        score_open(cards, pool, POSITION, reader=[4, None])
+
+
+def _context_case(tmp_path, with_displayed: bool, frozen_pool: bool = False):
+    from theoeval.hashing import passage_subject_hash
+    from theoeval.records import Attempt, Judgment, Passage, StageEvent
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import displayed, score_attempts
+
+    rd = _pooled_sample(tmp_path, "ctx", "ctx-pool")
+    judgments = list(rd.iter(Judgment))
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    events = list(rd.iter(StageEvent))
+    attempts = list(rd.iter(Attempt))
+    profile = PROFILES["position-v1"]
+    before = {s.attempt.attempt_id: s for s in score_attempts(attempts, events, judgments, profile, passages)}
+    a = next(s for s in before.values() if s.excluded is None and s.components is not None).attempt
+    pid = displayed([e for e in events if e.attempt_id == a.attempt_id], a.attempt_id)[0]
+    raw = next(j for j in judgments if j.task == "passage" and j.passage_id == pid and j.context_variant == "raw"
+               and j.case_id == a.case_id)
+    shown_with = passages[pid].model_copy(update={"context_sha256": "c" * 64})
+    passages[pid] = shown_with
+    extra = []
+    if with_displayed:
+        extra = [raw.model_copy(update={
+            "judgment_id": "displayed-1", "context_variant": "displayed", "grade": 0 if (raw.grade or 0) > 0 else 4,
+            "subject_hash": passage_subject_hash(shown_with, shown_with.context_sha256)})]
+    frozen = None
+    if frozen_pool:
+        from theoeval.judge.pools import PoolGrades, PoolStore
+        from theoeval.scoring_run import FrozenPool
+
+        pool = PoolStore(tmp_path).read("ctx-pool", 1)
+        frozen = FrozenPool(pool, PoolGrades(pool, judgments + extra, rubric_version="synthetic-0"))
+        before = {s.attempt.attempt_id: s for s in score_attempts(
+            attempts, events, judgments, profile, {**passages, pid: passages[pid].model_copy(
+                update={"context_sha256": None})}, frozen=FrozenPool(pool, PoolGrades(
+                    pool, judgments, rubric_version="synthetic-0")))}
+    after = {s.attempt.attempt_id: s for s in score_attempts(attempts, events, judgments + extra, profile, passages,
+                                                              frozen=frozen)}
+    return before[a.attempt_id], after[a.attempt_id]
+
+
+def test_a_card_shown_with_its_context_is_graded_as_shown_for_the_reader_only(tmp_path):
+    before, after = _context_case(tmp_path, with_displayed=True)
+    b, c = before.components, after.components
+    assert (c.R, c.ndcg3, c.ndcg5) == (b.R, b.ndcg3, b.ndcg5)  # retrieval measures keep the raw grade
+    assert (c.Y, c.P) != (b.Y, b.P)  # reader-facing measures take the displayed grade instead
+    assert "displayed-1" in after.contributing and not after.flags
+
+
+def test_a_missing_displayed_grade_falls_back_to_raw_and_says_so(tmp_path):
+    before, after = _context_case(tmp_path, with_displayed=False)
+    assert after.components == before.components
+    assert any("no displayed-context grade" in f for f in after.flags)
+
+
+def test_against_a_frozen_pool_the_displayed_grade_comes_from_the_pool(tmp_path):
+    before, after = _context_case(tmp_path, with_displayed=True, frozen_pool=True)
+    b, c = before.components, after.components
+    assert (c.R, c.ndcg3, c.ndcg5) == (b.R, b.ndcg3, b.ndcg5)
+    assert (c.Y, c.P) != (b.Y, b.P) and not after.flags
+    assert any(":displayed:" in x for x in after.contributing)

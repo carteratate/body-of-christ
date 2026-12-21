@@ -6,7 +6,12 @@ rescores the exported tables when the dashboard explores another profile; the tw
 disagree. Nothing here calls a model.
 
 - A passage's grade is the median (low) of its valid judgments on the raw candidate, over
-  repetitions. Displayed-context judgments are not mixed in.
+  repetitions. That raw grade is the retrieval-stage grade: the pool, R and nDCG use it.
+- A displayed card shown with attached context (an objection beside its reply) also has a
+  displayed-context grade, the median of its valid judgments with that context. It is the
+  reader-facing grade: Y and P use it in place of the raw one, never beside it. A card
+  with no attached context has one grade, its raw one. A card whose displayed-context
+  grade is missing falls back to its raw grade, and the attempt is flagged.
 - A case's pool (:func:`case_pools`) is every passage an eligible stage event of a completed,
   quality-eligible attempt of the case saw, across arms, minus attached context and any
   passage that is not live: the "same eligible judged pool" that sets the nDCG ceiling for
@@ -43,6 +48,17 @@ COMPONENTS = ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")
 # Score.components key: the fraction of the case's eligible pool that is judged (an arm's
 # aggregate carries its least-judged paired case). Not a component of Q.
 POOL_JUDGED = "pool_judged"
+
+
+def displayed_grades(judgments: Iterable[Judgment]) -> dict[tuple[str, str], tuple[int, list[str]]]:
+    """(case_id, displayed subject hash) -> (median-low grade, contributing judgment ids), from
+    valid displayed-context judgments: the grade of a passage as shown with its context."""
+    draws: dict[tuple[str, str], list[Judgment]] = defaultdict(list)
+    for j in judgments:
+        if j.task == "passage" and j.status == "valid" and j.context_variant == "displayed" and j.grade is not None:
+            draws[(j.case_id, j.subject_hash)].append(j)
+    return {k: (median_low([j.grade for j in js if j.grade is not None]), [j.judgment_id for j in js])
+            for k, js in draws.items()}
 
 
 def passage_grades(judgments: Iterable[Judgment]) -> dict[tuple[str, str], tuple[int, list[str]]]:
@@ -222,6 +238,7 @@ def score_attempts(
     by_attempt: dict[str, list[StageEvent]] = defaultdict(list)
     for e in events:
         by_attempt[e.attempt_id].append(e)
+    shown_with_context = displayed_grades(judgments) if frozen is None else {}
     if frozen is None:
         grades = passage_grades(judgments)
         pools = case_pools(latest, events, passages)
@@ -274,6 +291,32 @@ def score_attempts(
         flags = tuple(f"displayed {p} although it may not be shown ({why(p)}); scored as 0"
                       for p in dict.fromkeys(shown) if kf(p) not in allowed)
         cards = [(kf(p), grades.get((a.case_id, kf(p)), (None, []))[0] if kf(p) in allowed else 0) for p in shown]
+        # The reader-facing grade: a card shown with attached context is graded as shown.
+        reader: list[int | None] = []
+        reader_ids: list[str] = []
+        no_displayed: list[str] = []
+        for p, (_, g) in zip(shown, cards):
+            ps = passages.get(p)
+            if g is None or kf(p) not in allowed or ps is None or ps.context_sha256 is None:
+                reader.append(g)
+                continue
+            if frozen is not None:
+                from theoeval.judge.pools import Graded
+
+                dg = frozen.grades.grade(a.case_id, ps, "displayed")
+                got = (dg.grade, [f"pool:{frozen.label}:displayed:{passage_subject_hash(ps, ps.context_sha256)[:12]}"]) \
+                    if isinstance(dg, Graded) else None
+            else:
+                got = shown_with_context.get((a.case_id, passage_subject_hash(ps, ps.context_sha256)))
+            if got is None:
+                reader.append(g)
+                no_displayed.append(p)
+            else:
+                reader.append(got[0])
+                reader_ids += got[1]
+        if no_displayed:
+            flags += (f"{len(set(no_displayed))} card(s) shown with attached context have no displayed-context "
+                      "grade; their raw grade stands in for Y and P",)
         s = sets.get(a.displayed_set_hash or "")
         if not shown:
             # An empty successful search has no set to judge (judge/jobs.py plans none) and
@@ -282,7 +325,7 @@ def score_attempts(
             s = (0, 0, [])
         try:
             comps = score_open(cards, pool_grades, profile,
-                               complementarity=s[0] if s else None, holistic=s[1] if s else None)
+                               complementarity=s[0] if s else None, holistic=s[1] if s else None, reader=reader)
         except IncompleteJudgments:
             missing = sum(1 for _, g in cards if g is None)
             out.append(AttemptScore(components=None, excluded=f"{missing} displayed card(s) unjudged",
@@ -292,6 +335,7 @@ def score_attempts(
         for k in dict.fromkeys(kf(p) for p in shown):
             if k in allowed:
                 contributing += grades[(a.case_id, k)][1]
+        contributing += list(dict.fromkeys(reader_ids))
         if s:
             contributing += s[2]
         excluded = None
