@@ -1,50 +1,51 @@
 # Gap audit: the evaluation platform against its plan (#686)
 
-Audited 20 Dec 2026 (US time) against `origin/master` eb594c3d (after #751). Every capability the plan
+Audited 20 Dec 2026 (US time) against `origin/master` 981789e4 (after #756). Every capability the plan
 asks for has one status:
 
 - **implemented**: the code is on master, but no test exercises it (or the row is a rule
   that needs no code);
 - **offline-tested**: the code is on master and a named test runs it on fakes or fixtures,
-  with no live call;
+  with no live call. When part of the capability is still to build (usually the dashboard page
+  that shows it), "What's missing" says so;
 - **real-provider-tested**: it has run against a real provider or the real Claude
-  subscription. **No row qualifies.** `docs/eval/review-guide.md:7` and `:204` say nothing
-  has run for real, `docs/eval/trials.md` holds instructions and no results, and no merged
-  PR body reports a real run;
+  subscription. **No row qualifies.** `docs/eval/review-guide.md:7` and `:256` say nothing
+  of the new platform has run for real, `docs/eval/trials.md` holds instructions and no
+  results, and no merged PR body reports a real run. (The old runner and its API-key judge
+  did run for real before this plan: `docs/eval/ROUND3_REPORT.md`.)
 - **outstanding**: not built, or only partly built. The row says what is missing.
 
 Test names are in `services/api/tests/`. "judge.py" means `test_theoeval_judge.py`, and so on
 for the other `test_theoeval_*` files. Carter's 20 Dec decisions are "Carter item N"
-(`~/overnight/lanes/carter-review-20dec.md`).
+(`~/overnight/lanes/carter-review-20dec.md`). Codes such as G11 or J7 are entries in the
+earlier gap list (`~/overnight/lanes/eval-gaps.md`); eval1, eval2b and eval2c are the agent
+lanes building the platform.
 
 **Still open, not counted as done** (each PR's row says what it adds):
-- #752: Carter item 3, raw vs displayed-context grades;
-- #754: Carter item 4, a limit always wins;
-- #755 and #759: Carter item 2, no rank for an incomparable setup, and the dashboard on the frozen pool;
-- #756: clears the draft tags;
+- #752: Carter item 3, which grade feeds which measure (raw vs displayed-context);
+- #754: Carter item 4, a subscription limit always stops the queue;
+- #755 and #759: Carter item 2, no rank for a setup that can't be compared, and the
+  dashboard scored on the frozen pool;
 - #757: #728 PR B, citation setups on the real proposer;
-- #758: Carter item 1, Trial 1 readiness;
-- #748: J7/G6 on the Reliability page.
+- #758: Carter item 1, Trial 1 readiness (the preflight names the judging account).
 
-`feat/eval-trace-drill` (G11 transition drill-down, G15 uncertainty) has no PR yet.
+Branches with no PR yet: `feat/eval-judge-measure` (Carter item 5, a measurement report for
+each judging run) and `feat/eval-trace-drill` (the trace's transition drill-down, and the
+uncertainty on every figure).
 
-**Tests run for this audit** (master snapshot, `-n 2`): scoring, offline, fastlane,
-fastlane_rules, path_arms, tracing, suites, views and slice: 290 passed, 3 skipped, 2 failed.
-Both failures came from the snapshot lacking `.git` and `apps/web`, and both pass in the
-eval2a-docs worktree, whose `services/api` matches master. In that worktree the judge,
-judge_captured, judge_repeats, calibration, citation (5 files), live, metrics, transitions,
-bootstrap, cardtext, matchers, judgeview, trials and contracts files, with shared_eval_runner
-and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
+**Tests run for this audit:** every `test_theoeval_*` file this audit cites, plus the old
+runner's guard tests, on master: all passed. The dashboard's own (vitest) tests were not
+run here; CI runs them.
 
 ## Summary
 
 | Status | Rows |
 |---|---:|
-| implemented | 14 |
-| offline-tested | 216 |
+| implemented | 16 |
+| offline-tested | 214 |
 | real-provider-tested | 0 |
-| outstanding | 35 |
-| **Total** | 265 |
+| outstanding | 36 |
+| **Total** | 266 |
 
 ---
 
@@ -79,11 +80,11 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | Verify actual judge payloads, including overlap metadata | offline-tested | judge.py `test_no_evaluation_only_field_reaches_a_judge`, `test_prompts_carry_no_identity_score_or_rank` | Covers the new judge only |
 | Trace stage boundaries, focused budgets, source caps, reranker choice, fallback | offline-tested | tracing.py `test_healthy_run_traces_each_stage_in_order`, `test_a_cohere_failure_keeps_rrf_order_and_says_so`, `test_seat_trim_names_the_keep_floor` (#701) | |
 | A terminal fusion-only route and an LLM-only route, with tests | offline-tested | tracing.py `test_fusion_only_returns_rrf_order_unscored`, `test_listwise_only_seats_each_collection_in_rrf_order`, `test_listwise_only_failure_keeps_rrf_order_as_results` | |
-| Extract the republish checks' work/anchor, role, voice and range matchers | offline-tested | `theoeval/matchers.py`; matchers.py `test_a_matcher_reads_the_evaluations_passage_records`, `test_ranking_assertions_say_where` (#741) | |
+| Extract the republish checks' work/anchor, role, voice and range matchers | offline-tested | `theoeval/matchers.py`; matchers.py `test_a_matcher_reads_the_evaluations_passage_records`, `test_ranking_assertions_say_where` (#741). Corpus integrity (the republish checks) stays apart from ranking quality (the evaluation's assertions), `matchers.py:1-9` | |
 | Keep the existing republish checks | offline-tested | `tests/test_republish_checks.py` still on master (#741) | |
 | Extend the legacy tests (`eval_suite_guards`, `shared_eval_runner`, `analyze_eval`) | offline-tested | all three files on master, passing | |
 | Old reports are historical context only | implemented | `docs/eval/ROUND3_REPORT.md` and the others untouched; no code compares old totals | |
-| Known retrieval failures carried forward as fixtures | offline-tested | `suites/diagnostics.jsonl` (9 `known-failure` cases), suites.py `test_known_failures_are_diagnostics_naming_their_source` (#744) | Still tagged `draft` until #756 merges; `docs/2026-10-12-dual-lane-retrieval-plan.md` is not on master |
+| Known retrieval failures carried forward as fixtures | offline-tested | `suites/diagnostics.jsonl` (9 `known-failure` cases), suites.py `test_known_failures_are_diagnostics_naming_their_source` (#744) | `docs/2026-10-12-dual-lane-retrieval-plan.md` is not on master |
 
 ## Delivery sequence: steps and exit tests
 
@@ -126,7 +127,7 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | Held, retired or restricted material never exposed; excerpt-only shows the whole stored passage | offline-tested | judge.py `test_ineligible_passages_never_reach_a_judge`; cardtext.py `test_a_passage_that_is_not_live_never_shows_text_even_when_stored`, `test_an_excerpt_only_passage_shows_its_whole_stored_text` (#711) | |
 | Changed or unavailable inputs marked; no silent substitution of new text | offline-tested | judge.py `test_a_stale_capture_is_refused`, `test_missing_inputs_refuse_instead_of_closing_jobs`; cardtext.py `test_a_text_that_matches_no_hash_says_so` | |
 | Caching: stage-specific fingerprints with defaults, corpus, order, shape, prompts, model, settings, code | offline-tested | suites.py `test_a_fingerprint_needs_exactly_its_declared_inputs`, `test_a_changed_retrieval_model_changes_every_capture_key`, `test_every_stage_code_file_exists` | |
-| A weight change invalidates only derived scores; a republish invalidates retrieval | offline-tested | suites.py `test_invalidation_follows_the_stage_chain`, `test_a_plan_changes_with_corpus_defaults_or_suite` | |
+| A weight change invalidates only derived scores; a republish invalidates retrieval | offline-tested | suites.py `test_invalidation_follows_the_stage_chain`, `test_a_plan_changes_with_corpus_defaults_or_suite` | The corpus identity is never resolved: `plan` and `run` default it to "unresolved" (`cli_ops.py:561-563`), so in real use a cached capture would survive a republish unless the operator passes `--corpus` |
 | Judgment reuse needs identical question, text, attribution, context and rubric | offline-tested | suites.py `test_judgment_reuse_depends_on_what_was_judged_not_how_it_was_retrieved`; judge.py `test_changed_attribution_is_never_filed_under_the_old_subject` | |
 | Batch provenance kept; independent vs batched judgments distinguished | offline-tested | `Judgment.batch_id`, `batch_position`; calibration.py `test_plan_covers_every_condition_without_mixing_questions` | |
 | A fresh repetition never reuses the cached draw | offline-tested | suites.py `test_arms_are_interleaved_and_repetitions_are_fresh_draws`; live.py `test_a_degraded_capture_is_not_cached` | |
@@ -136,7 +137,7 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | Capability | Status | Evidence | What's missing |
 |---|---|---|---|
 | Legacy 80 kept as a named suite | offline-tested | `manifests/legacy-80.json`; suites.py `test_the_80_legacy_questions_migrate_exactly` | |
-| 20 new questions, two per gap, across the ten gaps listed | offline-tested | `suites/new_cases.jsonl`; suites.py `test_twenty_new_cases_two_per_gap`, `test_carters_amendments_to_the_new_cases` (#700) | `draft` tags still on until #756 merges |
+| 20 new questions, two per gap, across the ten gaps listed | offline-tested | `suites/new_cases.jsonl`; suites.py `test_twenty_new_cases_two_per_gap`, `test_carters_amendments_to_the_new_cases` (#700) | |
 | Nested smoke-10 ⊂ development-30 ⊂ full-100, legacy-80 ⊂ full-100 | offline-tested | suites.py `test_named_suites_nest`, `test_a_suite_outside_its_parent_is_refused` | |
 | Selection by explicit IDs, tags and modes | offline-tested | suites.py `test_selection_by_ids_tags_and_profiles` | |
 | 20 genuinely unseen holdout questions, paraphrases kept together | outstanding | every case is `split: "development"` (112 of 112) | Carter decides who writes them (old C7) |
@@ -148,7 +149,7 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | Focus, work, issuer and genre filters, quotas 3/4/5 tested separately | offline-tested | `suites/scenarios.json`; suites.py `test_scenarios_cover_focus_filters_and_quotas`, `test_every_scenario_resolves_to_a_search_the_api_accepts` | |
 | Scenarios never silently mixed | offline-tested | suites.py `test_per_case_scenarios_plan_only_their_cases`, `test_a_case_that_fixes_its_quota_is_not_run_at_another` | |
 | Repeated variants don't overweight a question | implemented | repetitions averaged per case (`scoring_run.py`); families resampled whole in the bootstrap | Q weighs each paraphrase as one question; the plan doesn't say whether to weigh per family |
-| Open questions: no mandatory authors; strong expected references diagnostic only | offline-tested | metrics.py `test_includes_each_work_reports_missing_works_without_penalizing_others` (#745) | Carter's #745 ruling (never lowers Q, never reaches a judge, never shown as a retrieval failure): lock-in tests are #751, open |
+| Open questions: no mandatory authors; strong expected references diagnostic only | offline-tested | metrics.py `test_includes_each_work_reports_missing_works_without_penalizing_others` (#745; locked in by #751, expected_works.py) | |
 | Strict assertions: exact citation, scope, attribution, lifecycle, access | offline-tested | metrics.py `test_blocks_are_raised_independently_of_any_score`, `test_an_exact_case_needs_its_reference` | |
 | Known gaps: abstention and misleading claims tested separately | offline-tested | metrics.py `test_a_gap_reports_abstention_and_misleading_results_separately` | |
 | An empty healthy response differs from an infrastructure failure | offline-tested | views.py `test_an_empty_successful_display_scores_zero_not_excluded`; slice.py `test_a_failed_attempt_with_no_provider_call_is_shown_and_disclosed_not_a_500` | |
@@ -168,7 +169,7 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | Per case and collection, then macro-averaged across questions | offline-tested | transitions.py `test_a_question_with_many_collections_weighs_one_question`; views.py `test_the_trace_view_weighs_each_question_once_on_the_real_runners_trace` (#714) | The trace page doesn't show the per-collection rows the view serves |
 | Grade histograms, pool sizes, unjudged counts, grade 4 / 3+ surviving, share of 0–1 removed; undefined at zero | offline-tested | transitions.py `test_a_stage_with_nothing_to_choose_has_undefined_ratios_not_zero`, `test_an_unjudged_passage_marks_the_figure_approximate_and_counts_as_unjudged` | |
 | Discovery by path, unique useful finds, overlap | offline-tested | transitions.py `test_path_discovery_finds_what_only_hyde_returned` | |
-| Known evidence absent from every returning arm | outstanding | `missing_known_strong` reports pool evidence one attempt missed (views.py `test_trace_macro_averages_and_names_what_replaced_each_lost_strong_passage`) | Evidence outside the union of arms has no source; the plan doesn't say where it comes from |
+| Known evidence absent from every returning arm | outstanding | `missing_known_strong` reports pool evidence one attempt missed (views.py `test_trace_macro_averages_and_names_what_replaced_each_lost_strong_passage`) | Not computed: evidence an earlier run found (a shared, growing pool) but no arm of this run returned; the plan doesn't say where else it comes from |
 | A true ablation reruns dependent fusion and selection | offline-tested | path arms: path_arms.py `test_an_arm_asks_for_exactly_its_paths`, `test_each_arm_has_its_own_capture` (#721) | |
 | Selection efficiency at k, vs keeping the incoming top k, unconstrained ceiling, approximations labelled | offline-tested | transitions.py `test_listwise_chose_as_well_as_the_best_six_and_better_than_keeping_cohere_order`, `test_dedup_and_source_cap_are_labelled_approximate` | |
 | Raw relevance ceiling and redundancy diagnostics | offline-tested | views.py `test_redundancy_counts_repeated_text_and_the_set_judges_repetition_labels` (#725) | |
@@ -180,10 +181,10 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | Capability | Status | Evidence | What's missing |
 |---|---|---|---|
 | Question-isolated jobs from the CLI | offline-tested | judge.py `test_questions_never_mix` | |
-| 1. Preflight subscription identity and model without logging secrets | offline-tested | judge.py `test_preflight_passes_and_logs_no_secret`, `test_preflight_refuses_non_subscription_auth` | Real run is Trial 1 (Carter item 1); `feat/eval-trial1-account` adds the account name, no PR yet |
+| 1. Preflight subscription identity and model without logging secrets | offline-tested | judge.py `test_preflight_passes_and_logs_no_secret`, `test_preflight_refuses_non_subscription_auth` | Real run is Trial 1 (Carter item 1); #758 (open) adds the account name |
 | 1. Opus 5.5 by default | implemented | `judge/backend.py:43` `DEFAULT_MODEL = "claude-opus-5-5"` | Availability unconfirmed until Trial 1 |
 | 1. Clean process outside the repo, allowlisted env, no billing variables or project settings | offline-tested | judge.py `test_env_allowlist_drops_billing_variables`, `test_preflight_refuses_a_workdir_inside_git_or_not_empty`, `test_preflight_refuses_billing_settings_before_any_process` | |
-| 1. Check for paid extra usage and linked billing | offline-tested | judge.py `test_preflight_needs_the_extra_usage_attestation_and_a_recent_cli`, `test_the_extra_usage_confirmation_must_be_recent` | Carter confirms extra usage is off on claude.ai |
+| 1. Check for paid extra usage and linked billing | offline-tested | judge.py `test_preflight_needs_the_extra_usage_attestation_and_a_recent_cli`, `test_the_extra_usage_confirmation_must_be_recent` | An operator attestation, not detected: Carter confirms extra usage is off on claude.ai |
 | 1. Refuse when subscription-only can't be established; jobs left exportable; no substitution | offline-tested | judge.py `test_queue_refuses_without_preflight_and_leaves_jobs_exportable`, `test_an_answer_served_by_another_model_is_a_breach` | |
 | 2. Fresh sessions: no history, instructions, memory, hooks, MCP, files or tools | offline-tested | judge.py `test_judge_command_is_isolated`, `test_preflight_refuses_managed_hooks` | Whether `--safe-mode` works with `-p` is only confirmed by a real session (judging.md) |
 | 2. Isolation tested with harmless canaries | offline-tested | judge.py `test_canary_catches_a_session_that_reads_claude_md`, `test_canary_catches_tools_and_api_key_sessions`, `test_canary_catches_any_other_instructions` | |
@@ -200,7 +201,7 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | 4. Validate ID coverage, uniqueness, ranges, order mapping and quotations | offline-tested | judge.py `test_valid_passage_output`, `test_set_validation_checks_order_and_first_card`, `test_quote_matching_tolerates_typography_and_elision` | |
 | 5. OpenAI flagship as an independent calibration comparator, if a subscription route exists | outstanding | not found: `records.JudgeBackend` is `synthetic \| claude-subscription` (`records.py:75`) | Deferred, as the plan allows; Carter's call (old C9) |
 | 5. No automatic paid judging | offline-tested | contracts.py `test_a_subscription_run_never_reaches_a_paid_provider` | |
-| Carter item 5: measure real subscription use, time, tokens, batching and cache reuse from the pilots | outstanding | forecasts scale from a pilot (`judge forecast --pilot`; calibration.py `test_forecast_before_any_pilot_and_after_one`) | The measurement report (eval2b); real numbers come from Trials 1–2 |
+| Carter item 5: measure real subscription use, time, tokens, batching and cache reuse from the pilots | outstanding | forecasts scale from a pilot (`judge forecast --pilot`; calibration.py `test_forecast_before_any_pilot_and_after_one`) | The measurement report is on `feat/eval-judge-measure` (eval2b, no PR yet); real numbers come from Trials 1–2 |
 
 ## The three rubrics
 
@@ -209,7 +210,7 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | Passage judge: 0–4 grades for the exact intent, independent of other candidates | offline-tested | `judge/rubrics.py`; judge.py `test_rubric_versions_follow_their_text`, `test_valid_passage_output` | Whether real judges grade defensibly is unknown until calibration |
 | Passage judge records justification, span, context sufficiency, authority fit, voice risk, span location | offline-tested | `records.Judgment` fields; judge.py `test_invalid_passage_output_invalidates_the_whole_try` | |
 | Misleading attribution recorded separately | offline-tested | `Judgment.misleading_attribution`; metrics.py `test_a_misattributed_exact_hit_loses_the_citation_component_and_blocks_promotion` | |
-| Raw and displayed context judged separately where stitching changes interpretation | offline-tested | judge.py `test_displayed_grade_of_a_context_free_card_is_its_raw_grade`, `test_a_new_pool_version_keeps_every_context`; views.py `test_reliability_lists_where_the_displayed_context_changes_a_grade` (#726) | Carter item 3: which grade feeds which measure, never counted twice, is #752 (open); the Reliability page shows it in #748 (open) |
+| Raw and displayed context judged separately where stitching changes interpretation | offline-tested | judge.py `test_displayed_grade_of_a_context_free_card_is_its_raw_grade`, `test_a_new_pool_version_keeps_every_context`; views.py `test_reliability_lists_where_the_displayed_context_changes_a_grade` (#726) | Carter item 3: which grade feeds which measure, never counted twice, is #752 (open). The Reliability page shows where the two grades differ (#748) |
 | Set judge: a contribution label per card, with reason and insight | offline-tested | `records.CardContribution`; judge.py `test_set_validation_checks_order_and_first_card` | |
 | Set judge: two 0–4 grades, complementarity and holistic | offline-tested | contracts.py `test_a_judgment_carries_the_grades_its_task_needs` | |
 | Preference judge: anonymous A/B in display order; A, B or tie with decisive passages | offline-tested | judge.py `test_preference_validation_maps_decisive_cards` | |
@@ -244,6 +245,7 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 
 | Capability | Status | Evidence | What's missing |
 |---|---|---|---|
+| Results shown per collection: per-collection metrics and the order assumption documented | outstanding | not found: `views.py` reports transitions per collection, not R/Y/P/Q | Per-collection scores, and a note on how cards from separate collection lists are ordered for scoring |
 | Raw observations immutable; versioned, reversible profiles | offline-tested | slice.py `test_an_exploratory_profile_starts_from_the_named_base`; views.py `test_a_local_reweighting_is_labelled_exploratory_and_reranks` | |
 | R = 100 × nDCG@10 in display order, ideal from the eligible judged pool; @3 and @5 too | offline-tested | `scoring.py:121-145` (`ndcg3`, `ndcg5`); scoring.py `test_the_first_three_components_match_the_plan`; metrics.py `test_no_permutation_of_a_display_beats_the_ideal_order` | |
 | Y: yield with exact duplicates earning nothing more | offline-tested | scoring.py `test_an_exact_duplicate_card_earns_nothing_more` | |
@@ -292,7 +294,7 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | 1 Overview: accessible table, configurable axes, P95 and reliability | implemented | `Pareto.tsx` x-axis selector, `latency_p95` (`views.py:284`), table in `runs/[runId]/page.tsx` | Only the x-axis is configurable; no test of the page |
 | 1 Overview: filter by correctness, budget and cohort before the frontier | offline-tested | overview_filters.py `test_a_cost_cap_sets_arms_aside_before_the_frontier`, `test_blocked_arms_and_a_latency_cap`, `test_a_cohort_repairs_questions_over_its_own_arms` | |
 | 1 Overview: an incomparable arm gets no rank | outstanding | arms carry `not_comparable` (`views.py:314-318`) | Carter item 2 (eval1): no rank for it; same frozen pool and profile |
-| 2 Quality: grade histogram, rank curves, components, categories, coverage, regressions | offline-tested | views.py `test_quality_compares_arms_only_on_paired_open_questions`, `test_quality_marks_a_partly_judged_verdict_provisional` | |
+| 2 Quality: grade histogram, rank curves, components, categories, coverage, regressions | implemented | `views.py:367-446` | No test names the histogram, rank curve, categories, collections or regressions |
 | 2 Quality: anonymized passages and cited evidence | outstanding | the Quality view shows no passages; the question inspector shows them with arm IDs | Unclear whether the plan means a blind review mode |
 | 2 Quality: local weights recompute rankings and frontier, labelled exploratory, with reset; frozen results kept | offline-tested | views.py `test_a_local_reweighting_is_labelled_exploratory_and_reranks`; `components/ProfileBar.tsx` | |
 | 3 Trace: stage flow with grade counts, path overlaps, lost high-grade cards | offline-tested | views.py `test_trace_macro_averages_and_names_what_replaced_each_lost_strong_passage`; `trace/page.tsx` | |
@@ -307,7 +309,7 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | 5 Cost: recorded usage repriced at current prices | outstanding | `views.py:824` lists "costs at today's prices" as missing | Repricing from usage by model |
 | 6 Reliability: first attempts, retries, degradations, missing judgments | offline-tested | views.py `test_reliability_shows_the_failure_its_retry_and_the_degradation` | |
 | 6 Reliability: quota pauses, judge queue, calibration, position reversals | offline-tested | judgeview.py `test_the_reliability_view_carries_judging_and_reads_nothing_it_writes`, `test_the_calibration_report_is_read_in_the_agreed_shape`, `test_a_report_without_reversal_rate_gets_it_from_its_counts` (#708, #723) | |
-| 6 Reliability: overlap, decisive-hit stability, paired differences by question | implemented | `views.py` `_stability` (Jaccard overlap per question and arm) | No test names stability directly |
+| 6 Reliability: overlap, decisive-hit stability, paired differences by question | implemented | `views.py` `_stability`: passage overlap, same first strong card, paired score difference, per question and arm; a table on the Reliability page | No test names stability directly |
 
 ## Experiment runner: CLI contract
 
@@ -340,7 +342,7 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 | 2 Production fusion order for bypasses; deterministic seats for LLM-only | offline-tested | tracing.py `test_fusion_only_returns_rrf_order_unscored`, `test_listwise_only_seats_each_collection_in_rrf_order` | |
 | 2 Access, voice, dedup and display rules kept across arms | offline-tested | fastlane_rules.py `test_every_arm_keeps_the_readers_rules`, `test_every_arm_keeps_the_focused_rules` (#715) | |
 | 2 Raw candidates kept upstream of every cut; no larger budget replayed from a smaller capture | offline-tested | capture keys carry the retrieval shape: suites.py `test_arms_with_one_retrieval_shape_share_a_capture`, `test_a_changed_retrieval_default_changes_every_capture_key` | |
-| 2 Matched-budget comparison | offline-tested | Fastlane arms share production's seats (`registry.py:223`) | Not run |
+| 2 Matched-budget comparison | implemented | Fastlane arms share production's seats (`registry.py:223`) | No test; not run |
 | 2 Realistic native budgets for arms without Cohere | outstanding | not found: `FASTLANE_LLM_SEATS = TerminalSeats(10, 80, 25)` | Carter picks the budgets (old C8; contracts doc "Not yet") |
 | 3 Seven path combinations, fusion recomputed per subset | offline-tested | path_arms.py `test_there_are_seven_arms_each_the_control_but_for_its_paths`, `test_all_three_paths_at_the_pinned_depth_is_the_control` (#721) | Not run |
 | 4 Provider models and effort settings compared per surviving stage | outstanding | registry has older model and effort arms (`hyde6_cohere_luna6_low` and others) | No plan of these comparisons; no dedicated reranker alternative to Cohere |
@@ -397,29 +399,40 @@ and eval_suite_guards: 551 passed. The dashboard's vitest suite was not run.
 
 ## What blocks real use
 
-In order. Each step needs the one before it.
+Two tracks, independent of each other (`trials.md`: Trial 3 does not need Trials 1 and 2).
+Steps marked **Carter** are his.
 
-1. **Trial 1: the subscription judge, for real (Carter item 1).** Carter confirms on claude.ai
-   that extra usage is off, then runs the preflight and the prayer pilot (`trials.md:48`, 7
-   subscription requests). This is the only way to confirm four facts: the login is the
-   subscription with no API key, the model is exactly the one requested, the lockdown flag
-   works non-interactively, and the usage-limit message's wording. #758
-   should merge first.
-2. **Measure what judging costs (Carter item 5).** The report built by eval2b, filled from
-   Trials 1–2: subscription use, time, tokens, batching and cache reuse. Carter weighs it
-   against his own development use before larger judging runs.
-3. **Trial 2, then calibration.** The tooling is merged. The full run is about 570
-   requests, and Carter sees the forecast first. Afterwards Carter freezes the rubric, the
-   context policy (#752, Carter item 3), the batch size and the scoring profile.
-4. **The dashboard compares like with like (Carter item 2, eval1; #755 and #759 open).** Score views on the
-   frozen pool; no rank for an incomparable arm. Until then the dashboard's leaderboard can
-   mislead on real data.
-5. **A budget for Trial 3 (Carter).** A $5 cap for one paid run of production on smoke-10
-   (about $0.36 expected). Nothing paid can start without it.
-6. **Decisions before experiments 2–7 (Carter):** tolerance and latency/cost targets; native
-   budgets for arms without Cohere and the budget sweep; who writes the 20 holdout questions;
-   whether the legacy API-key judge is retired; whether to add the OpenAI comparator.
-7. **Code still to build for later experiments:** experiment definition files
-   (`plan --experiment`), the trace drill-down and figure uncertainty (`feat/eval-trace-drill`),
-   repricing at today's prices, budget-sweep and native-budget arms, and the live citation
-   run (#757).
+**Judging (the subscription judge):**
+1. Merge #758 (Trial 1 readiness) and #754 (a limit always stops the queue).
+2. **Carter:** confirm on claude.ai that extra usage is off, then run Trial 1: the preflight
+   and the prayer pilot (`trials.md:48`, 7 subscription requests). Only this can confirm
+   four facts: the login is the subscription with no API key, the model is exactly the one
+   requested, the lockdown flag works non-interactively, and the wording of the usage-limit
+   message.
+3. **Carter:** run Trial 2, the first calibration question. The judging measurement report
+   (Carter item 5, on `feat/eval-judge-measure`, no PR yet) reads Trials 1 and 2:
+   subscription use, time, tokens, batching and cache reuse. Carter weighs it against his
+   own development use.
+4. **Carter:** approve the full calibration (about 570 requests; he sees the forecast
+   first). Afterwards he freezes the rubric, the context policy (#752, Carter item 3), the
+   batch size and the scoring profile.
+
+**Retrieval (paid live search):**
+1. Pass the corpus identity (`--corpus`, the vector index and embedding version) to `plan`
+   and `run`, or resolve it automatically. Today it defaults to "unresolved", so a cached
+   capture would survive a republish.
+2. **Carter:** a budget for Trial 3, which can be approved now: a $5 cap for one paid run of
+   production on smoke-10 (about $0.36 expected). Nothing paid can start without it.
+
+**Before any real comparison of setups:**
+1. Merge #755 and #759 (Carter item 2): the dashboard scores on the frozen pool and gives no
+   rank to a setup that can't be compared. Until then its leaderboard can mislead on real
+   data.
+2. **Carter:** decide the targets before experiments 2–7: the quality loss he would accept,
+   latency and cost targets; budgets for setups without Cohere and the budget sweep; who
+   writes the 20 holdout questions; whether the old API-key judge is retired; whether to add
+   the OpenAI comparator.
+3. Code still to build for later experiments: experiment definition files
+   (`plan --experiment`), the trace drill-down and figure uncertainty
+   (`feat/eval-trace-drill`), repricing at today's prices, budget-sweep and native-budget
+   setups, and the live citation run (#757).
