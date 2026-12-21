@@ -77,7 +77,8 @@ export function ViewShell({
       )}
       {WEIGHTED.has(active) && (
         <div className="small muted" data-testid="pool-note">
-          {head.pool.note} <Explain label="What does this mean?">{POOL_HELP}</Explain>
+          {head.pool.note.replace(/'[^']*'/g, (m) => m.replace(/-/g, "\u2011"))}{" "}
+          <Explain label="What does this mean?">{POOL_HELP}</Explain>
         </div>
       )}
       {children}

@@ -412,8 +412,9 @@ class RunReader:
                 basis = (frozen, judgments, {
                     "frozen": True, "label": frozen.label,
                     "note": f"Scored against a fixed set of graded passages, '{choice['pool']}' (version "
-                            f"{choice['version']}). Every run scored against the same set can be compared fairly; "
-                            "the theoeval compare command uses this same set for this run."})
+                            f"{choice['version']}). Every run scored against the same set can be compared fairly, "
+                            "so the theoeval compare command, which compares setups and runs, ranks this run on "
+                            "the same set."})
             _BASIS_CACHE[key] = basis
         return _BASIS_CACHE[key]
 
