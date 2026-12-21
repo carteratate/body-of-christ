@@ -52,3 +52,4 @@ docs/eval/*
 !docs/eval/review-guide.md
 !docs/eval/trials.md
 !docs/eval/citation-screening.md
+!docs/eval/gap-audit.md
