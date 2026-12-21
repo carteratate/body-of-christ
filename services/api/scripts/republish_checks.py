@@ -174,68 +174,8 @@ class Registry:
 
 # --------------------------------------------------------------------------- matchers
 
-@dataclass(frozen=True)
-class Match:
-    """A passage, described by the facts that identify it. Every field set must hold."""
-
-    document: str | None = None
-    collection: str | None = None
-    # The unit and its later pieces: "nostra-aetate/4" matches "nostra-aetate/4" and
-    # "nostra-aetate/4/from-e18", not "nostra-aetate/40".
-    anchor: str | None = None
-    reference: str | None = None    # regex, searched
-    label: str | None = None        # regex on unit_label, searched
-    text: str | None = None         # substring of the text, any case
-    voice: str | None = None
-    text_source: str | None = None
-    text_status: str | None = None
-    work_key: str | None = None
-    author: str | None = None       # regex on the author the card shows
-    what: str = ""                  # how --list names it; generated when empty
-
-    def matches(self, hit: Hit, registry: Registry | None = None) -> bool:
-        if self.document and hit.document_id != self.document:
-            return False
-        if self.collection and hit.collection != self.collection:
-            return False
-        if self.anchor and not (
-            hit.anchor == self.anchor or (hit.anchor or "").startswith(self.anchor + "/")
-        ):
-            return False
-        if self.reference and not re.search(self.reference, hit.reference or ""):
-            return False
-        if self.label and not re.search(self.label, hit.unit_label or ""):
-            return False
-        if self.text and self.text.lower() not in hit.content.lower():
-            return False
-        for name in ("voice", "text_source", "text_status", "work_key"):
-            wanted = getattr(self, name)
-            if wanted and getattr(hit, name) != wanted:
-                return False
-        if self.author and not re.search(self.author, hit.author or ""):
-            return False
-        return True
-
-    def describe(self) -> str:
-        if self.what:
-            return self.what
-        parts = []
-        if self.anchor:
-            parts.append(f"anchor {self.anchor}")
-        if self.reference:
-            parts.append(f"citation /{self.reference}/")
-        if self.label:
-            parts.append(f"label /{self.label}/")
-        if self.text:
-            parts.append(f'text "{self.text}"')
-        for name in ("voice", "text_source", "text_status", "work_key", "collection"):
-            if getattr(self, name):
-                parts.append(f"{name} {getattr(self, name)}")
-        if self.author:
-            parts.append(f"author /{self.author}/")
-        if self.document:
-            parts.append(f"in document {self.document[:8]}")
-        return "a passage with " + ", ".join(parts)
+# The passage matcher is shared with the evaluation (theoeval/matchers.py, gap G20).
+from theoeval.matchers import Match  # noqa: E402
 
 
 @dataclass(frozen=True)
