@@ -122,7 +122,10 @@ class SubprocessPort:
         t0 = time.monotonic_ns()
         try:
             p = subprocess.run(
-                list(argv), input=stdin, capture_output=True, text=True, env=dict(env), cwd=cwd,
+                # Decoded as UTF-8 whatever the parent's locale: an undecodable byte must not lose
+                # a limit or billing signal in the rest of the output.
+                list(argv), input=stdin, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                env=dict(env), cwd=cwd,
                 timeout=timeout_s, check=False,
             )
         except subprocess.TimeoutExpired as e:
@@ -208,10 +211,18 @@ def check_limits(infos: list[dict[str, Any]]) -> tuple[Outcome | None, str | Non
     return None, None, None
 
 
-_LIMIT_TEXT = ("usage limit", "rate limit", "limit reached", "hit your limit", "credits_required", "out of extra usage")
+_LIMIT_TEXT = ("usage limit", "rate limit", "rate_limit_error", "limit reached", "hit your limit", "credits_required",
+               "out of extra usage")
 
 
-def interpret(stdout: str, returncode: int, model: str, duration_ns: int = 0) -> CallResult:
+def _says_limit(text: str) -> bool:
+    low = text.lower()
+    return any(s in low for s in _LIMIT_TEXT)
+
+
+def interpret(stdout: str, returncode: int, model: str, duration_ns: int = 0, stderr: str = "") -> CallResult:
+    """What one CLI call came to. A limit the CLI reports only as text (in the result, on
+    stdout with no result event, or on stderr) is a limit, not an error: it stops the queue."""
     init, limits, result = parse_stream(stdout)
     breach = check_init(init, model)
     if init is not None and breach:
@@ -240,11 +251,13 @@ def interpret(stdout: str, returncode: int, model: str, duration_ns: int = 0) ->
     if outcome == "limit":
         return CallResult("limit", detail=detail, usage=usage, usage_known=known, duration_ns=duration_ns, resets_at=resets)
     if result is None:
+        if _says_limit(stdout) or _says_limit(stderr):
+            return CallResult("limit", detail="subscription limit reported outside a result event", duration_ns=duration_ns)
         return CallResult("error", detail=f"no result event (exit {returncode})", duration_ns=duration_ns)
     text = result.get("result") if isinstance(result.get("result"), str) else None
     if result.get("is_error") or result.get("subtype") != "success":
-        low = (text or "").lower() + " " + " ".join(str(e) for e in result.get("errors") or []).lower()
-        if any(s in low for s in _LIMIT_TEXT) or result.get("api_error_status") == 429:
+        said = (text or "") + " " + " ".join(str(e) for e in result.get("errors") or []) + " " + stderr
+        if _says_limit(said) or result.get("api_error_status") == 429:
             return CallResult("limit", detail="subscription limit reported in the result", usage=usage,
                               usage_known=known, duration_ns=duration_ns)
         return CallResult("error", detail=f"result {result.get('subtype')!r}", usage=usage, usage_known=known,
@@ -298,4 +311,4 @@ class ClaudeSubscriptionBackend:
             judge_argv(self.invocation), env=clean_env(self.parent_env), cwd=self.workdir, stdin=prompt,
             timeout_s=self.invocation.timeout_s,
         )
-        return interpret(r.stdout, r.returncode, self.invocation.model, r.duration_ns)
+        return interpret(r.stdout, r.returncode, self.invocation.model, r.duration_ns, r.stderr)
