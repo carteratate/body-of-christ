@@ -127,14 +127,14 @@ export function Fig({
               : ""}
             .
           </p>
-          <h4>Left out ({f.exclusions.length})</h4>
           <h4>How sure is it?</h4>
           <p className="small" data-testid="fig-uncertainty">
             {f.uncertainty?.interval
-              ? `With 95 chances in 100, the true value lies between ${showFigure({ ...f, value: f.uncertainty.interval[0] }, 4, share)} and ${showFigure({ ...f, value: f.uncertainty.interval[1] }, 4, share)}. `
+              ? `With 95 chances in 100, the true value lies between ${showFigure({ ...f, value: f.uncertainty.interval[0] }, 2, share)} and ${showFigure({ ...f, value: f.uncertainty.interval[1] }, 2, share)}. `
               : ""}
             {f.uncertainty?.note ?? "Not worked out for this figure."}
           </p>
+          <h4>Left out ({f.exclusions.length})</h4>
           {f.exclusions.length ? (
             <ul className="small">
               {f.exclusions.map((x, i) => (
