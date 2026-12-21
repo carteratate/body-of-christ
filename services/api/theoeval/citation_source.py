@@ -105,6 +105,9 @@ class ProposerCitationSource:
     setup: CitationSetup
     propose: ProposeFn | None = None
     proposals: list[Proposal] = field(default_factory=list)
+    # Every row handed to the runner, by passage id: the run records a Passage for each, so a
+    # cited passage a later stage cut is still judged (the pool reads every passage seen).
+    rows_seen: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     async def retrieve(self, query: str, *, collections: Sequence[str], config: CitationConfig,
                        cost_tracker: CostTracker, scopes: Any = None) -> CitationRetrieval:
@@ -135,6 +138,7 @@ class ProposerCitationSource:
             if known is not None and known.scope_fields_known:
                 out.update(genre=known.genre, issuer=known.issuer)
             rows[pid] = out
+        self.rows_seen.update(rows)
         return CitationRetrieval(
             citations=records, rows=rows, exact_reference=is_exact_reference(query, index),
             model=proposal.model, latency_ms=proposal.latency_ms, usage=dict(proposal.usage),

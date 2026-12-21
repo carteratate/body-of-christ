@@ -434,3 +434,37 @@ def test_the_cli_refuses_a_paid_citation_run_in_plain_words(home):
                      "--cap", "5", "--authorized-by", "x", "--run-id", "p"])
     assert code == 3 and "no live citation proposer" in err.getvalue()
     assert not (home / "runs" / "p").exists()
+
+
+# --- judging a citation run --------------------------------------------------------------------
+
+
+def test_a_cited_passage_a_later_stage_cut_is_still_pooled_for_judging(home):
+    """Every passage any stage saw is a judge-pool candidate, so each needs its Passage
+    record, including a cited passage Cohere ranked below the cut."""
+    from datetime import UTC, datetime
+
+    from theoeval.judge.pools import build_pool, candidates_from_run
+    from theoeval.records import Passage, StageEvent
+
+    whole_article = {"work": "Summa Theologiae", "locator": "II-II, q. 83, a. 2", "author": "Thomas Aquinas"}
+    plan = make_plan(arms=("cite_rrf",), n_cases=1)
+    setup, _ = setup_for({q: [whole_article] for q in questions(plan)})
+    low = corpus_script()
+    for r in ROWS:  # the cited passages rank last, so Cohere's cut drops them
+        if r.collection in low.cohere and isinstance(low.cohere[r.collection], dict):
+            low.cohere[r.collection][r.passage_id] = 0.001
+    with fake_ports(low):
+        rd = live.run_live(plan, cap_usd="500", authorized_by=AUTHORIZER, run_id="judge", home=home,
+                           cache=StageCache(home), access=full_access, providers=no_clients, citations=setup)
+    events = list(rd.iter(StageEvent))
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    cited = {e.passage_id for e in events if e.stage == "citations"}
+    shown = {e.passage_id for e in events if e.stage == "display" and e.decision in ("kept", "added")}
+    assert len(cited) == 4 and cited - shown, "some cited passage must be cut for this to test anything"
+    assert {e.passage_id for e in events if e.decision != "attached"} <= set(passages)
+    attempts = [a for a in rd.iter(Attempt) if a.finished_at]
+    cands = candidates_from_run("judge", {a.attempt_id: a.case_id for a in attempts},
+                                {a.attempt_id: a.arm_id for a in attempts}, events, passages)
+    pool = build_pool("cite-judge", cands, created_at=datetime(2026, 12, 21, tzinfo=UTC))
+    assert cited <= {e.passage.passage_id for e in pool.entries}

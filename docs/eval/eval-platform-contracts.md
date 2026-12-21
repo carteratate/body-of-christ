@@ -604,7 +604,10 @@ until Carter approves one, so `run --paid` refuses a plan naming a citation arm,
   collections. A search stopped at the cap during the proposer call is abandoned without a
   summary; its resume writes one.
 - **Records.** Each citation search writes eval1's `CitationSummary` (the `citations`
-  stage's `info`) to `citation_summaries.jsonl`, which the Citations view reads.
+  stage's `info`) to `citation_summaries.jsonl`, which the Citations view reads. Every passage the citations brought in gets its `Passage` record (and its text), even
+  when a later stage cut it: its stage events name it, and the judge pool takes every passage
+  any stage saw, so a cited passage is pooled and judged blind like the rest
+  (`tests/test_theoeval_judge_citations.py`, `test_theoeval_citation_run.py`).
 
 ## Plain language in the read API
 

@@ -909,14 +909,16 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
         search = _search_plan(item)
         config = _pipeline(arms[item.arm_id], citations)
         source = None
+        cited_source = None
         proposal_state: dict[str, Any] = {}
         if getattr(config, "citation", None) is not None:
             from app.rag.steps.citation_retrieval import use_source
             from theoeval.citation_source import ProposerCitationSource
 
             assert citations is not None  # _pipeline refused otherwise
-            source = use_source(ProposerCitationSource(citations, propose=_paid_proposer(
-                session, cache, citations, item, rd.manifest().run_id, retry.attempt_id, proposal_state)))
+            cited_source = ProposerCitationSource(citations, propose=_paid_proposer(
+                session, cache, citations, item, rd.manifest().run_id, retry.attempt_id, proposal_state))
+            source = use_source(cited_source)
         with paid_seams(session), source or contextlib.nullcontext():
             try:
                 result = await runner.run(
@@ -931,7 +933,7 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
         _write_citation_summaries(rd, trace, retry.attempt_id, item)
         if session.exhausted is None and result is not None:
             final = await _record_result(plan, rd, base, item, result, trace, cached, seen, known, access,
-                                         texts)
+                                         texts, _cited_candidates(cited_source))
             if proposal_state.get("replayed"):
                 # The proposer call was another arm's: this wall clock left it out.
                 why = "citation proposal replayed from a shared draw"
@@ -959,10 +961,23 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
         raise kind(f"{item.item_id}: {session.exhausted}")
 
 
-async def _record_result(plan, rd, base, item, result, trace, cached, seen, known, access, texts) -> Attempt:
-    """The attempt's passages and stage events, and its outcome (not yet settled)."""
+def _cited_candidates(source: Any) -> list[Any]:
+    """The passages a citation source handed the runner, as candidates (#728)."""
+    if source is None:
+        return []
+    from app.rag.steps.citation_retrieval import _candidate
+
+    return [_candidate(row, 0.0) for row in source.rows_seen.values()]
+
+
+async def _record_result(plan, rd, base, item, result, trace, cached, seen, known, access, texts,
+                         cited=()) -> Attempt:
+    """The attempt's passages and stage events, and its outcome (not yet settled). ``cited``:
+    the passages its citations brought in, recorded even when a later stage cut them, since
+    their stage events name them and the judge pool reads every passage any stage saw."""
     capture = cached if cached is not None else (seen[0] if seen else None)
     candidates = [c for pool in (capture.pre_enrichment.values() if capture else []) for c in pool]
+    candidates += list(cited)
     candidates += [p for ctx in result.context.values() for p in ctx.parts]
     candidates += list(result.chunks)
     new = [c for c in candidates if c.chunk_id not in known]
