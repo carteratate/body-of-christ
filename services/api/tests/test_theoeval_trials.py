@@ -125,15 +125,18 @@ def test_trial_show_takes_a_or_b_as_shorthand_and_refuses_what_the_preflight_wou
 
 def test_the_doc_gives_exactly_the_commands_trial_show_prints():
     """docs/eval/trials.md is followed word for word: each trial's command lines there must be
-    the ones `trial show` prints (YYYY-MM-DD, S/W and the cap's placeholders aside), in order."""
+    exactly the ones `trial show` prints, in order (both keep YYYY-MM-DD and S/W as typed)."""
     import io
     import re
     from pathlib import Path
 
     doc = (Path(__file__).resolve().parents[3] / "docs" / "eval" / "trials.md").read_text("utf-8")
-    sections = re.split(r"^## Trial (\d)", doc, flags=re.M)
+    sections = re.split(r"^## Trial (\d+)", doc, flags=re.M)
+    assert {int(n) for n in sections[1::2]} == set(trials.trials())  # a renamed heading fails, not skips
     for number, body in zip(sections[1::2], sections[2::2]):
-        documented = [ln for ln in body.splitlines() if ln.startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR="))]
+        body = re.split(r"^## ", body, flags=re.M)[0]  # up to the next section, not the end of the file
+        documented = [ln.strip() for ln in body.splitlines()
+                      if ln.strip().startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR="))]
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             assert main(["trial", "show", number]) == 0

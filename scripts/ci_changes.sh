@@ -14,8 +14,8 @@
 #          (src/lib/contract.test.ts reads the samples theoeval.contract_samples writes)
 #
 # Documentation is docs/ and any *.md, except docs/adr/, which datapipeline tests read
-# (tests/test_papal_held.py checks ADR 0001's table), and docs/eval/trials.md, whose commands
-# services/api/tests/test_theoeval_trials.py holds equal to `trial show`. The workflow file counts for both.
+# (tests/test_papal_held.py checks ADR 0001's table), and docs/eval/trials.md, whose
+# commands services/api/tests/test_theoeval_trials.py holds equal to `trial show`. The workflow file counts for both.
 # When a test starts reading a file outside these rules, add it here.
 #
 #   git diff --name-only HEAD^1 HEAD | scripts/ci_changes.sh

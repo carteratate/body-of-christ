@@ -132,9 +132,9 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
    tabs, "Scored against a fixed set of graded passages, 'prayer-pool' (version 1)" (before
    `score` it says the run's own grades), and the question page shows the judge's grades in
    place of the hand-written ones. If port 3100 or 8765 is taken by another session, add
-   `--port 3101 --api-port 8766` (any free pair) and open that port instead. The first time,
-   the command installs and builds the dashboard before it starts, which takes a minute or
-   two; the link works once it prints `Ready`.
+   `--port 3101 --api-port 8766` (any free pair) and open that port instead. Each time, the
+   command builds the dashboard before serving it (the first time it also installs its
+   packages), which takes a minute or two; the link works once it prints `Ready`.
 
 **What to look for.**
 - **The preflight.** If any line starts with `NO`, stop there: nothing was judged, and the
@@ -327,7 +327,8 @@ pinned on 2026-09-23. Step 1 prints the current ones: read them before the run.
 
    Nothing is sent.
 2. **`run`** prints the same approval sheet, then `run trial3-live: 10 items, live`.
-3. **The dashboard:** open run `trial3-live`. You will see:
+3. **The dashboard** (http://lenovo:3100 from your phone or laptop, not the `0.0.0.0`
+   address it prints): open run `trial3-live`. You will see:
    - each question's results;
    - the trace of what each stage kept;
    - the cost of every provider call.
