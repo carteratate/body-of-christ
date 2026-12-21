@@ -231,6 +231,44 @@ home, `score` cannot choose one alone.
   resume.
 - The source run must have `texts.jsonl` beside its records; a live run writes one.
 
+### More draws: monitoring and targeted repeats
+
+After a judging run's first draws, `repeat` adds fresh draws. It never replaces a draw:
+an entry's grade stays the median of all of them.
+
+```
+.venv/bin/python -m theoeval.judge repeat --run RUN-judge --sample 0.1 --draws 3
+.venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD
+.venv/bin/python -m theoeval.judge repeats --run RUN-judge
+```
+
+- **Monitor** is a seeded random share of the judged entries, chosen without looking at
+  grades. Its agreement is the judge-variance figure to quote.
+- **Targeted** entries are chosen for their grades:
+  - borderline: their draws disagree;
+  - influential: displayed by the source, whatever the grade. Every displayed card enters the
+    quality score, and re-drawing only the high grades would move displayed grades down.
+
+  Their agreement is biased by that choice, so it is reported apart.
+- An entry in both groups counts as monitor. Once sampled, an entry stays monitor in later
+  rounds, so the monitor figure never depends on grades. It gets more draws only in a round
+  whose sample takes it again (the same seed, at the same rate or higher); other rounds
+  leave it alone.
+- A new seed or a higher rate can sample an entry that was targeted earlier. Its targeted
+  draws then count in the monitor figure too, so keep one seed and rate for a run.
+- Draws count within this judging run. A pool judged by two runs (rare: `prepare` leaves a
+  subject another run holds to that run) is repeated in each run separately.
+- Each chosen entry is brought up to `--draws` valid draws. The number must be odd, so
+  the median is a draw.
+- Borderline needs at least two draws to disagree, so it first applies in a second round.
+  For a borderline-only round, run `repeat --draws 5 --sample 0 --no-influential`. The
+  run's seed and rate with `--draws 5` also bring the monitor and influential entries to
+  five.
+- Planned draws that are not judged yet count, so running `repeat` twice before judging
+  adds nothing the second time.
+- `repeats` writes `derived/repeat_agreement.{md,json}`. It counts every draw of each
+  group's entries, the first ones included, and only completed tries.
+
 ## Calibration (step 4a, #694)
 
 The code is `services/api/theoeval/calibration/`. It is offline except for `judge`, and the
@@ -323,5 +361,21 @@ ceiling.
    - validity counts per condition.
 
    Only completed tries count. Agreement measures consistency, not validity.
-6. Freeze the rubric, context policy, batch size and scoring profile from the report.
+6. If capacity allows, extend a fixed sample to five draws. The plan asks for it, and the
+   sample is chosen without looking at grades:
+   ```
+   .venv/bin/python -m theoeval.calibration extend --run cal-1-run --sample 20 --to 5
+   ```
+   Judge again, then report. The sample's figure (`passage:b1:x5`) counts all five draws.
+   Every other figure keeps its three repeats.
+7. Freeze the rubric, context policy, batch size and scoring profile from the report.
    Choose the largest batch whose agreement with b1 holds. That decision is Carter's.
+   The report's "Batch size" section proposes one (`batch_choice` in the JSON). A size holds
+   when, against b1, within-one agreement is at least 95%, severe disagreements are at most
+   2%, and its kappa is at most 0.05 below b1's repeat kappa. The proposal is the largest
+   size that holds with every smaller size holding too. A size with jobs still to judge does
+   not hold yet, and while b1 is unfinished no size does. A finished size is compared on
+   the pairs it has, so an unjudgeable pair does not keep it waiting. A size with jobs
+   that ran out of tries without a valid result does not hold: the judge failed there. The kappa baseline is b1's
+   own three-draw repeat kappa. These are the defaults of Carter question 10, to be
+   confirmed.

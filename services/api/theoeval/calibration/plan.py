@@ -57,6 +57,7 @@ class CalibrationPlan:
     pool: Pool
     pair_subjects: set[str]  # raw subject hashes of the manifest's pairs (not fillers)
     fillers: dict[str, int] = field(default_factory=dict)  # case -> b25 fillers judged
+    short: dict[str, int] = field(default_factory=dict)  # case -> passages in a largest batch below its size
     passages: dict[str, Passage] = field(default_factory=dict)
     texts: dict[str, str] = field(default_factory=dict)
 
@@ -84,6 +85,7 @@ def plan_calibration(
     pair_subjects = {p.subject_hash for p in manifest.pairs}
     per_case: dict[str, set[str]] = {}  # case -> raw subjects to plan (pairs + fillers)
     fillers: dict[str, int] = {}
+    short: dict[str, int] = {}
 
     def take(src: Source, case_id: str, p: Passage, stage: str) -> str:
         text = src.texts.get(p.content_sha256)
@@ -93,6 +95,10 @@ def plan_calibration(
             ctx = src.texts.get(p.context_sha256)
             if ctx is not None:
                 texts[p.context_sha256] = ctx
+        known = passages.get(p.passage_id)
+        if known is not None and known.content_sha256 != p.content_sha256:
+            raise ValueError(f"passage {p.passage_id} has different text in two source runs (the second is {src.run_id}): "
+                             "calibrate from one corpus version")
         passages[p.passage_id] = p
         cands.append(Candidate(case_id, p, Provenance(run_id=src.run_id, attempt_id="calibration", stage="calibration",
                                                       passage_id=p.passage_id)))
@@ -114,6 +120,8 @@ def plan_calibration(
             for s in others[: max(0, want - len(pairs))]:
                 subjects.add(take(src, q.case_id, s.passage, "fuse"))
             fillers[q.case_id] = len(subjects) - len(pairs)
+            if len(subjects) < want:
+                short[q.case_id] = len(subjects)
         per_case[q.case_id] = subjects
     for s in manifest.sets:
         for p in _displayed(sources, s.set):
@@ -170,7 +178,7 @@ def plan_calibration(
                                          second=second, second_hash=c.second.set_hash, texts=store, model=model,
                                          effort=effort, budget=budget, repetition=rep, swap=swap)], cond)
     return CalibrationPlan(jobs=jobs, conditions=conditions, set_origin=set_origin, pool=pool, pair_subjects=pair_subjects,
-                           fillers=fillers,
+                           fillers=fillers, short=short,
                            passages=passages, texts=texts)
 
 
@@ -198,7 +206,9 @@ def prepare_calibration_run(
     filler_note = ["", "## Batch-25 fillers", "",
                    "Batches never mix questions, so each question's 25-passage batches are filled with other "
                    "passages its runs saw. They are judged too; agreement uses the pairs above only.", ""]
-    filler_note += [f"- `{cid}`: {n} fillers" for cid, n in sorted(plan.fillers.items())]
+    big = max(batch_sizes)
+    filler_note += [f"- `{cid}`: {n} fillers" + (f" (short: a batch of {plan.short[cid]}, not {big})" if cid in plan.short else "")
+                    for cid, n in sorted(plan.fillers.items())]
     atomic_write_text(run.path / "calibration.md", render_markdown(manifest) + "\n" + "\n".join(filler_note) + "\n")
     atomic_write_text(run.path / PLAN_FILE, json.dumps({
         "conditions": plan.conditions, "set_origin": plan.set_origin, "pair_subjects": sorted(plan.pair_subjects),
@@ -333,6 +343,7 @@ class Forecast:
     max_tries: int = 3
     tries_per_job: float = 1.0
     bases: dict[str, str] = field(default_factory=dict)  # task -> how its expectation was made
+    used_tokens: int = 0  # what earlier sessions of the run used: --max-tokens counts it too
 
     @property
     def total_jobs(self) -> int:
@@ -423,7 +434,51 @@ def render_forecast(f: Forecast) -> str:
     else:
         lines.append("The plan gives the subscription no token allowance, so the number of usage windows "
                      "is not forecast. Pass --tokens-per-window from experience to see one.")
-    ceiling = f.expected_tokens[2] if f.expected_tokens else f.total_reserved * f.max_tries
+    ceiling = f.used_tokens + (f.expected_tokens[2] if f.expected_tokens else f.total_reserved * f.max_tries)
+    spent = (f" It includes the {f.used_tokens:,} tokens this run has already used: the ceiling is for the "
+             "whole run." if f.used_tokens else "")
     lines += ["", f"Suggested ceiling: `--max-tokens {ceiling}` (the queue stops cleanly before passing it; "
-              "rerun with a higher one to continue)."]
+              f"rerun with a higher one to continue).{spent}"]
     return "\n".join(lines)
+
+
+# --- Extending a fixed sample to more repeats ------------------------------------------------
+
+EXTENDED = "passage:b1:x"  # + the draw count: the fixed sample's condition
+
+
+def extend_repeats(run: RunDir, *, cases: dict[str, Case], texts, sample: int = 20, seed: int = 0, to: int = 5,
+                   budget: Budget = Budget()) -> list[JudgeJob]:
+    """Bring a fixed, seeded sample of the manifest's pairs to ``to`` single-passage draws
+    ("extend a fixed sample to five if capacity allows"). The sample is chosen without looking
+    at grades. Its extra draws carry the condition ``passage:b1:x<to>`` so the agreement
+    report shows the sample's draws apart and every other figure keeps its three repeats."""
+    plan = load_plan(run)
+    repeats = int(plan["repeats"])
+    if to <= repeats:
+        raise ValueError(f"the run already plans {repeats} repeats")
+    if to % 2 == 0:
+        raise ValueError("to is odd, so the median is one of the draws")
+    recorded = plan.get("extended_with")
+    if recorded is not None and recorded != {"sample": sample, "seed": seed, "to": to}:
+        raise ValueError(f"the run was extended with {recorded}; one fixed sample per run")
+    if 1 not in plan["batch_sizes"]:
+        raise ValueError("the run judged no single passages to extend")
+    pool = PoolStore(run.path.parent.parent).read(plan["pool"]["name"], plan["pool"]["version"])
+    subjects = sorted(plan["pair_subjects"])
+    chosen = set(random.Random(f"extend:{seed}").sample(subjects, min(sample, len(subjects))))
+    model, effort = next((j.model, j.effort) for j in run.iter(JudgeJob))
+    cond = f"{EXTENDED}{to}"
+    single = dataclasses.replace(budget, max_batch=1)
+    jobs: list[JudgeJob] = []
+    for case_id in sorted({e.case_id for e in pool.entries if e.subject_hash in chosen}):
+        only = {e.subject_hash for e in pool.entries if e.case_id == case_id and e.subject_hash in chosen}
+        jobs += plan_passage_jobs(run_id=run.manifest().run_id, case=cases[case_id], pool=pool, texts=texts, model=model,
+                                  effort=effort, budget=single, repetitions=to - repeats, only=only, plan_tag=":b1",
+                                  variants=("raw",), first_repetition=repeats)
+    plan["conditions"].update({j.job_id: cond for j in jobs})
+    plan.setdefault("extended", {})[cond] = sorted(chosen)
+    plan["extended_with"] = {"sample": sample, "seed": seed, "to": to}
+    atomic_write_text(run.path / PLAN_FILE, json.dumps(plan, indent=1) + "\n")
+    add_jobs(run, jobs)
+    return jobs
