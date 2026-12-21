@@ -879,7 +879,13 @@ class Views:
             if j.backend == "synthetic" and j.batch_id is not None:
                 continue
             if j.task == "passage" and j.status == "valid" and j.grade is not None:
-                reps[(j.case_id, j.passage_id, j.context_variant)].append(j.grade)
+                # One group per request: a passage shown with two contexts is two subjects, never
+                # one passage "graded twice".
+                reps[(j.case_id, j.passage_id, j.context_variant, j.subject_hash)].append(j.grade)
+        raw_grades: dict[tuple[str, str | None], list[int]] = defaultdict(list)
+        for (c, p, variant, _), gs in reps.items():
+            if variant == "raw":
+                raw_grades[(c, p)] += gs
         repeated = [g for g in reps.values() if len(g) > 1]
         calibration = None if not repeated else {
             "items": len(repeated),
@@ -895,19 +901,24 @@ class Views:
             if (j.task == "passage" and j.status == "valid" and j.grade is not None and j.passage_id
                     and j.context_variant == "displayed"):
                 shown_draws[(j.case_id, j.passage_id, j.subject_hash)].append(j.grade)
-        compared = [(k, g) for k, g in sorted(shown_draws.items()) if (k[0], k[1], "raw") in reps]
+        compared = [(k, g) for k, g in sorted(shown_draws.items()) if (k[0], k[1]) in raw_grades]
         differ = []
         for (c, p, subject), grades in compared:
-            raw, shown = median_low(reps[(c, p, "raw")]), median_low(grades)
+            raw, shown = median_low(raw_grades[(c, p)]), median_low(grades)
             if raw != shown:
                 rec = self.r.passage_records.get(p)
                 differ.append({"case_id": c, "passage_id": p, "subject_hash": subject,
                                "reference": rec.reference if rec else None, "raw": raw, "displayed": shown})
         context = {
             "judged_both": len(compared), "disagreements": differ,
-            "note": "Each passage graded alone (raw) and with an attached context the reader shows beside it "
-                    "(displayed), one row per context. R and nDCG use the raw grade; Y and P use the displayed "
-                    "grade. A disagreement shows where that context changes how the passage reads." if compared else
+            "higher": sum(d["displayed"] > d["raw"] for d in differ),
+            "lower": sum(d["displayed"] < d["raw"] for d in differ),
+            "note": "Each passage graded alone (raw: the quality of what the search found) and with an attached "
+                    "context the reader sees beside it (displayed: the quality of the card the reader gets), one "
+                    "row per context. The two are kept apart and never added together: R and nDCG use the raw "
+                    "grade; Y and P use the displayed grade in its place. A disagreement shows where the context "
+                    "changes what the passage means."
+                    if compared else
                     "No passage in this run was graded both alone and with its displayed context."}
         prefs = [j for j in self.r.judgments if j.task == "preference" and j.status == "valid"]
         statuses = defaultdict(int)
