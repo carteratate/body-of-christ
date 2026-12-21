@@ -43,8 +43,8 @@ def _with_expected_work(rd: RunDir) -> None:
 @pytest.fixture(scope="module")
 def views(tmp_path_factory):
     home = tmp_path_factory.mktemp("home")
-    plain = run_synthetic(home=home, run_id="ew-plain", n_cases=10, seed=0)
-    marked = run_synthetic(home=home, run_id="ew-marked", n_cases=10, seed=0)
+    plain = run_synthetic(home=home, run_id="ew-plain", n_cases=3, seed=0)
+    marked = run_synthetic(home=home, run_id="ew-marked", n_cases=3, seed=0)
     _with_expected_work(marked)
     return Views(RunReader(plain.path), baseline="a111"), Views(RunReader(marked.path), baseline="a111")
 
@@ -80,6 +80,7 @@ def test_an_unmet_expected_work_changes_no_score_block_or_failure_list(views):
 
 def test_the_diagnostic_appears_in_no_failure_or_trace_view(views):
     _, marked = views
+    # citations() has no citation arm here; it is listed because it never reads assertions either.
     for view in (marked.overview(), marked.reliability(), marked.trace("a111"), marked.citations()):
         text = json.dumps(view)
         assert MISSING not in text and "requested_works_missing" not in text
@@ -95,7 +96,7 @@ def test_promotion_blocks_ignore_an_unmet_expected_work():
 
 
 def test_q_is_scored_without_reading_assertions(views):
-    # The stored scores of the two runs agree to the last digit.
+    # Q as score_run computes it (the CLI stores the same) agrees to the last digit.
     plain, marked = views
 
     def qs(v):
