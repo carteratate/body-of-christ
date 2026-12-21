@@ -347,8 +347,8 @@ has a "What is this?" box. The ones the tour uses:
      start with `cite_` is the citation run, used in step 7;
    - `fastlane-prayer-…` is the run through the real search code.
 
-   Open the synthetic run without `cite_` setups first: it has the most questions for
-   comparing setups.
+   Open the synthetic run without `cite_` setups first: it compares the eight standard
+   setups.
 2. **Overview (3 minutes).** The leaderboard ranks the setups by overall score. The chart
    plots the score against time, with cost as the size of each dot.
    - Tap any number to see what it means and how it was computed.
