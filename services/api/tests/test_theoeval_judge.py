@@ -184,7 +184,8 @@ def test_preflight_passes_and_logs_no_secret(tmp_path):
 
 def test_preflight_refuses_an_unnamed_or_missing_account_before_any_process(tmp_path):
     env = good_env(tmp_path)
-    for bad, expect in ((None, "CLAUDE_CONFIG_DIR is unset"), (str(tmp_path / "nowhere"), "not a directory")):
+    for bad, expect in ((None, "CLAUDE_CONFIG_DIR is unset"), (str(tmp_path / "nowhere"), "not a directory"),
+                        (".claude-a", "not a full path"), ("~/.claude-a", "not a full path")):
         e = {k: v for k, v in env.items() if k != "CLAUDE_CONFIG_DIR"}
         if bad:
             e["CLAUDE_CONFIG_DIR"] = bad
@@ -197,12 +198,17 @@ def test_preflight_refuses_an_unnamed_or_missing_account_before_any_process(tmp_
 @pytest.mark.parametrize("change, expect", [
     ({"configDirectory": "/home/someone/.claude"}, "claude read /home/someone/.claude"),
     ({"email": None}, "names no account email"),
+    ({"email": ""}, "names no account email"),
+    ({"configDirectory": ""}, "does not say which config directory"),
 ])
 def test_preflight_refuses_when_claude_reads_another_account(tmp_path, change, expect):
     auth = {**FakeCli().auth, **change}
     r = preflight(FakeCli(auth=auth), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
                   extra_usage_off_confirmed=date.today())
     assert not r.ok and expect in next(c for c in r.checks if c.name == "auth").detail
+
+
+def test_judge_command_is_isolated():
     argv = judge_argv(Invocation())
     for flag in ("-p", "--safe-mode", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"):
         assert flag in argv
@@ -1105,23 +1111,38 @@ def _judging_modules():
             yield path.relative_to(root), ast.parse(path.read_text("utf-8"))
 
 
+# Where the judging code may touch the environment or start a process: each hands the
+# operator's environment to the preflight or the backend, which pass the allowlist alone.
+_ENV_SITES = {"theoeval/judge/backend.py", "theoeval/judge/session.py", "theoeval/judge/__main__.py"}
+_PROCESS_SITES = {"theoeval/judge/backend.py"}
+
+
 def test_judging_code_reaches_no_sdk_no_paid_judge_and_no_key():
-    """Judging runs only through the `claude` CLI on the subscription: no module in it
-    imports a provider SDK, an HTTP client, the API-billed benchmark judge
-    (app.rag.compare.judge) or the paid run path, and none reads an environment variable
-    (the child's environment is built from backend.ENV_ALLOWLIST alone)."""
+    """Judging runs only through the `claude` CLI on the subscription. In the judging modules:
+    no provider SDK, HTTP client, the API-billed benchmark judge (app.rag.compare.judge) or
+    the paid search path is imported, statically or through importlib or __import__; only
+    backend.py starts a process; and os.environ is read only where it is handed to the
+    preflight or the backend (each passes backend.ENV_ALLOWLIST alone to the child)."""
     import ast
 
+    env_sites, process_sites = set(), set()
     for rel, tree in _judging_modules():
         for node in ast.walk(tree):
             names = ([a.name for a in node.names] if isinstance(node, ast.Import)
                      else [node.module or ""] if isinstance(node, ast.ImportFrom) else [])
             for name in names:
                 assert not any(name == m or name.startswith(m + ".") for m in _PAID_MODULES), f"{rel} imports {name}"
-            if isinstance(node, ast.Attribute) and node.attr in ("getenv", "putenv"):
-                raise AssertionError(f"{rel} reads the environment ({node.attr})")
+                assert name not in ("importlib", "builtins"), f"{rel} imports {name}: no dynamic imports here"
+                if name == "subprocess":
+                    process_sites.add(str(rel))
+            if isinstance(node, ast.Name) and node.id == "__import__":
+                raise AssertionError(f"{rel} calls __import__")
+            if isinstance(node, ast.Attribute) and node.attr in ("environ", "getenv", "putenv", "environb"):
+                env_sites.add(str(rel))
             if isinstance(node, ast.Constant) and isinstance(node.value, str):
                 assert "--api-key" not in node.value and "--fallback-model" not in node.value, rel
+    assert env_sites <= _ENV_SITES, env_sites - _ENV_SITES
+    assert process_sites <= _PROCESS_SITES, process_sites - _PROCESS_SITES
 
 
 def test_the_only_judge_backend_anything_builds_bills_the_subscription():
@@ -1151,6 +1172,31 @@ def test_the_queue_refuses_a_backend_that_would_bill_anything_but_the_subscripti
     with pytest.raises(QueueRefused, match="paid|subscription"):
         _queue(prep, paid, ok).run_queue()
     assert not list((prep.run.path).glob("judgments.jsonl"))  # nothing judged
+
+
+def test_the_queue_refuses_a_judge_on_another_account_than_the_preflight_checked(prep, tmp_path):
+    cli = FakeCli()
+    env = good_env(tmp_path)
+    report = preflight(cli, workdir(tmp_path, "pf"), parent_env=env, managed_settings=(),
+                       extra_usage_off_confirmed=date.today())
+    assert report.ok and report.config_dir == env["CLAUDE_CONFIG_DIR"]
+    other = Path(env["HOME"]) / ".claude-b"
+    other.mkdir()
+    for wrong in ({**env, "CLAUDE_CONFIG_DIR": str(other)}, {k: v for k, v in env.items() if k != "CLAUDE_CONFIG_DIR"}):
+        backend = ClaudeSubscriptionBackend(cli, workdir(tmp_path, "jobs"), parent_env=wrong)
+        with pytest.raises(QueueRefused, match="the preflight checked the account"):
+            _queue(prep, backend, report).run_queue()
+    assert cli.judge_calls == 0
+    same = ClaudeSubscriptionBackend(cli, workdir(tmp_path, "jobs"), parent_env=env)
+    _queue(prep, same, report, limits=Limits(max_jobs=1)).run_queue()  # the same account judges
+    assert cli.judge_calls == 1
+
+
+def test_the_dashboard_shows_the_account_email_masked(tmp_path):
+    from theoeval.judgeview import _masked
+
+    line = "claude.ai login carter.example@icloud.com (/home/c/.claude-a), max plan"
+    assert _masked(line) == "claude.ai login c***@icloud.com (/home/c/.claude-a), max plan"
 
 
 def test_the_judges_child_never_gets_a_key_whatever_the_operator_set(tmp_path):

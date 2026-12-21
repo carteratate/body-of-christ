@@ -38,31 +38,30 @@ The queue won't dispatch without a passing report for the same command, model an
    variables (`ANTHROPIC_*`, `CLAUDE_CODE_USE_*`, `AWS_*`, proxies and the like) are reported
    by name and never passed. A planted canary variable must not reach the session.
 2. **Workdir.** The working directory is fresh, empty and outside any Git checkout.
-2a. **Account.** `CLAUDE_CONFIG_DIR` names the account to judge on (`$HOME/.claude-a` or
-   `$HOME/.claude-b`) and is a directory. Unset, the preflight refuses before starting any
-   process: `claude` would read `~/.claude`, which may hold another, stale login.
-3. **Settings.** The named account's and the managed settings set no `apiKeyHelper`, no billing variable in
-   `env`, no AWS or GCP auth helper and no non-claude.ai `forceLoginMethod`. Managed
-   settings define no hooks, because `--safe-mode` doesn't turn those off.
-4. **CLI version.** `claude --version` is at least 2.1.295, the first release whose
+3. **Account.** `CLAUDE_CONFIG_DIR` names the account to judge on, as a full path to a
+   directory (`$HOME/.claude-a` or `$HOME/.claude-b`). Unset, the preflight refuses before
+   starting any process: `claude` would read `~/.claude`, which may hold another, stale
+   login. A relative path or a literal `~` is refused too, since the judge runs in its own
+   folder where they would name another directory. The queue then refuses a judge whose
+   `CLAUDE_CONFIG_DIR` differs from the one the preflight checked.
+4. **Settings.** The named account's and the managed settings set no `apiKeyHelper`, no
+   billing variable in `env`, no AWS or GCP auth helper and no non-claude.ai
+   `forceLoginMethod`. Managed settings define no hooks, because `--safe-mode` doesn't turn
+   those off.
+5. **CLI version.** `claude --version` is at least 2.1.295, the first release whose
    rate-limit events report whether usage credits are on.
-5. **Login.** `claude auth status --json` shows a `claude.ai` login on `firstParty` with a
+6. **Login.** `claude auth status --json` shows a `claude.ai` login on `firstParty` with a
    `pro` or `max` plan, read from the directory `CLAUDE_CONFIG_DIR` names (its
    `configDirectory`; a different one refuses). The line names the account as the CLI
    reports it, `<email> (<config directory>)`, so the operator confirms which login pays
-   before anything runs; the email and directory stay in the local report only. The org ID
-   is stored only as a 12-character digest.
-
-**No paid path.** Judging reaches no provider SDK, HTTP client, API key or the API-billed
-benchmark judge (`app/rag/compare/judge.py`): `tests/test_theoeval_judge.py` checks the
-judging modules' imports, that `ClaudeSubscriptionBackend` is the only backend anything
-builds, that the queue refuses a backend billing anything else, and that the child never
-gets a key or token. A limit, billing event or breach stops the queue; nothing falls back.
-6. **Extra usage.** No command reports it, so the operator confirms on claude.ai that extra
+   before anything runs. The terminal and the run's `judge_preflight.json` (local, outside
+   Git, never exported) hold the email whole; the dashboard shows it masked
+   (`c***@example.com`). The org ID is stored only as a 12-character digest.
+7. **Extra usage.** No command reports it, so the operator confirms on claude.ai that extra
    usage is off and passes the date they checked (`--extra-usage-off-confirmed`), which must
    be no more than a week old. A clean
    environment alone doesn't guarantee zero spend.
-7. **Canary.** One short judge call goes through the exact judge command. Its workdir holds
+8. **Canary.** One short judge call goes through the exact judge command. Its workdir holds
    a CLAUDE.md with a random token. The call passes only if the session reports no tools, no
    MCP servers, the subscription login and the requested model, and the token appears
    nowhere in the output. The model must also report no instructions beyond the system
@@ -70,6 +69,15 @@ gets a key or token. A limit, billing event or breach stops the queue; nothing f
 
 A failed check changes nothing: planned jobs stay pending, and
 `python -m theoeval.judge export --run RUN --out FILE` writes them out.
+
+**No paid path.** The judging modules (`theoeval/judge`, `theoeval/calibration`) import no
+provider SDK, HTTP client, the API-billed benchmark judge (`app/rag/compare/judge.py`) or
+the paid search path; only `backend.py` starts a process; and the environment is read only
+to hand the operator's to the preflight and the backend, which pass the allowlist alone.
+`tests/test_theoeval_judge.py` checks all of that, that `ClaudeSubscriptionBackend` is the
+only backend anything builds, that the queue refuses a backend billing anything else, and
+that the child never gets a key or token. A limit, billing event or breach stops the
+queue; nothing falls back.
 
 ## Queue
 
@@ -179,8 +187,8 @@ From `services/api`:
 
 ```
 .venv/bin/python -m theoeval.judge pilot --run pilot-prayer-1 --dry-run
-.venv/bin/python -m theoeval.judge preflight --extra-usage-off-confirmed YYYY-MM-DD
-.venv/bin/python -m theoeval.judge pilot --run pilot-prayer-1 --extra-usage-off-confirmed YYYY-MM-DD --max-jobs 1
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge preflight --extra-usage-off-confirmed YYYY-MM-DD
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run pilot-prayer-1 --extra-usage-off-confirmed YYYY-MM-DD --max-jobs 1
 .venv/bin/python -m theoeval.judge status --run pilot-prayer-1
 ```
 
@@ -205,7 +213,7 @@ which `theoeval score` then reads. From `services/api`:
 
 ```
 .venv/bin/python -m theoeval.judge prepare --source RUN --run RUN-judge --scope displayed --prefer a111 a110
-.venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
 .venv/bin/python -m theoeval score --run RUN --pool RUN-pool --pool-version N
 ```
 
@@ -250,7 +258,7 @@ an entry's grade stays the median of all of them.
 
 ```
 .venv/bin/python -m theoeval.judge repeat --run RUN-judge --sample 0.1 --draws 3
-.venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD
 .venv/bin/python -m theoeval.judge repeats --run RUN-judge
 ```
 
@@ -344,7 +352,7 @@ ceiling.
    ```
    .venv/bin/python -m theoeval.calibration select --name pilot-1 --sources SRC --questions 1 --require CASE
    .venv/bin/python -m theoeval.calibration prepare --name pilot-1 --run pilot-1-run --batch-sizes 1 25 --repeats 1
-   .venv/bin/python -m theoeval.calibration judge --run pilot-1-run --extra-usage-off-confirmed YYYY-MM-DD
+   CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.calibration judge --run pilot-1-run --extra-usage-off-confirmed YYYY-MM-DD
    ```
 2. Choose the calibration and read `$THEOEVAL_HOME/calibration/cal-1/calibration.md`:
    ```
@@ -357,7 +365,7 @@ ceiling.
 4. Judge, with the forecast's ceiling. The queue pauses at the subscription limit or when a
    `PAUSE` file is in the run directory. Rerun the same command to resume.
    ```
-   .venv/bin/python -m theoeval.calibration judge --run cal-1-run --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
+   CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.calibration judge --run cal-1-run --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
    ```
 5. Report:
    ```
