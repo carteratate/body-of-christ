@@ -143,16 +143,20 @@ the dashboard: compare, then drill down
 ## What was built, and how to check it
 
 Every check runs offline and costs nothing. Run the commands from `services/api` of a
-checkout on current master, after the one-time setup in `docs/eval/runbook.md` ("Local
-setup"). Your main checkout on the Lenovo is on an old branch with no `theoeval`, so first
-move it to current master. (`git switch master` fails there: another worktree holds
-`master`, so check out the latest master commit directly.)
+checkout on current master. Use a worktree of your own for this and the trials, and leave the
+main checkout where it is (other threads link their `.env` from it, and its branch may be in
+use). Once:
 
 ```sh
-git fetch origin && git switch --detach origin/master
+git -C ~/repos/body-of-christ fetch origin
+git -C ~/repos/body-of-christ worktree add --detach ~/repos/body-of-christ/.claude/worktrees/trials origin/master
+cd ~/repos/body-of-christ/.claude/worktrees/trials
+~/.local/share/home-server/worktree-setup.sh      # links services/api/.env, makes the venv
 cd services/api && .venv/bin/pip install -r requirements-dev.lock
 .venv/bin/python -m theoeval --help
 ```
+
+The same worktree serves the trials (`docs/eval/trials.md`).
 
 None of the offline commands needs the `.env` (#762).
 
