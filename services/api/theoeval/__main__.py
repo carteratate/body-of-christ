@@ -83,7 +83,8 @@ def cmd_trial(args) -> int:
         print("details: docs/eval/trials.md; steps: python -m theoeval trial show N")
         return 0
     if args.action == "show":
-        values = {"date": "YYYY-MM-DD", "cap": args.cap, "who": "Carter", "case": _prayer_case()}
+        values = {"date": "YYYY-MM-DD", "cap": args.cap, "who": "Carter", "case": _prayer_case(),
+                  "usage_before": "S/W", "usage_after": "S/W"}
         for n in chosen:
             tr = trials()[n]
             print(f"trial {n}: {tr.title}  (run from services/api)")
