@@ -108,7 +108,9 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-_HARD_STOPS = ("subscription_limit", "billing", "isolation_breach")
+# Stops the backend (or the record) imposed, most serious first: the session reports the first
+# of these that happened, over a pause or a ceiling, since resuming depends on it.
+_HARD_STOPS = ("isolation_breach", "billing", "subscription_limit", "record_failed")
 
 
 @dataclass
@@ -368,6 +370,7 @@ class JudgeQueue:
             book.events.setdefault(ev.job_id, []).append(ev)
 
         errors_in_row = 0
+        hard_detail: dict[str, str | None] = {}
 
         def finish(job: JudgeJob, try_no: int, held: int, state: str, res: CallResult | None, detail: str | None) -> None:
             nonlocal reserved, errors_in_row
@@ -387,6 +390,9 @@ class JudgeQueue:
             if state in self._STOPS:
                 # Stop first: if recording the try fails below, nothing is dispatched after it.
                 stop.append(self._STOPS[state])
+                hard_detail.setdefault(self._STOPS[state], detail)
+                if state == "limit" and res is not None:
+                    report.resets_at = res.resets_at or report.resets_at
             if state == "unjudgeable":
                 closed = job.model_copy(update={"unjudgeable_reason": f"at dispatch: {detail}"})
                 for jd in unjudgeable(closed, self.backend.name):
@@ -398,12 +404,6 @@ class JudgeQueue:
                 span_id=f"{job.job_id}#{try_no}" if res is not None else None, detail=detail,
             ))
             if state in self._STOPS:
-                if not any(x in _HARD_STOPS for x in stop[:-1]):
-                    report.detail = detail  # the backend's own stop explains the session, over a pause or ceiling
-                else:
-                    report.detail = report.detail or detail
-                if state == "limit" and res is not None:
-                    report.resets_at = res.resets_at
                 queue.insert(0, job)  # not the job's fault: it stays pending
             elif state in COUNTS_AS_TRY:
                 if book.tries(job.job_id) < self.limits.max_tries:
@@ -449,13 +449,25 @@ class JudgeQueue:
                         state, res, detail = fut.result()
                     except Exception as e:  # noqa: BLE001 - one job's crash must not lose the queue's state
                         state, res, detail = "error", None, type(e).__name__
-                    finish(job, try_no, held, state, res, detail)
+                    try:
+                        finish(job, try_no, held, state, res, detail)
+                    except Exception as e:  # noqa: BLE001 - keep draining and recording the other tries
+                        # Nothing more is dispatched; the try's outcome may be unrecorded, and a
+                        # resume reconciles it from what was stored.
+                        stop.append("record_failed")
+                        hard_detail.setdefault("record_failed", f"could not record try {try_no} of {job.job_id} "
+                                                                f"({state}): {type(e).__name__}")
 
         if stop:
             # A stop the backend imposed (a limit, billing, a breach) is what the session reports,
             # even when a pause or a ceiling came first: resuming needs to know it.
-            hard = [x for x in stop if x in _HARD_STOPS]
+            hard = sorted({x for x in stop if x in _HARD_STOPS}, key=_HARD_STOPS.index)
             report.stopped = hard[0] if hard else stop[0]
+            if hard:
+                notes = [hard_detail.get(hard[0])]
+                if "record_failed" in hard and hard[0] != "record_failed":
+                    notes.append(hard_detail.get("record_failed"))
+                report.detail = "; ".join(n for n in notes if n) or report.detail
         final = JobBook.load(self.run)
         report.counts = dict(Counter(final.state(j) for j in final.jobs))
         exhausted = set(report.exhausted)
