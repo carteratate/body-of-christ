@@ -766,7 +766,7 @@ class Views:
             if not evs:
                 continue
             grades = self.pool_grades(a.case_id)
-            contrib = contributions_for(self.r.judgments, a.displayed_set_hash)
+            contrib = contributions_for(self.judgments, a.displayed_set_hash)
             ts = {t.stage_id: t for t in transitions(a.attempt_id, self.by_attempt_events[a.attempt_id], grades,
                                                      contrib) if t.stage == stage}
             by_instance: dict[str, list] = defaultdict(list)

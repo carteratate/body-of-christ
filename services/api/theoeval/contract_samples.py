@@ -58,6 +58,7 @@ ALLOW_EMPTY = {
     "quality.pool.label",
     "reliability.pool.label",
     "trace.pool.label",
+    "transition.pool.label",
     "quality.no_comparison",
     "reliability.no_comparison",
     "trace.no_comparison",
