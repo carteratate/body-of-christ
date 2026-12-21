@@ -143,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     me = sub.add_parser("measure", help="what a judging run used: time, tokens, requests, batching, reuse, "
                                         "and the account's /usage before and after")
     me.add_argument("--run", required=True)
-    me.add_argument("--account", default=None, help="a or b (default: the preflight's config directory)")
+    me.add_argument("--account", default=None, choices=("a", "b"), help="a or b (default: the preflight's config directory)")
     me.add_argument("--usage-log", type=Path, default=None,
                     help="the hourly /usage log (time,acct,session_pct,week_pct), e.g. ~/overnight/usage/log.csv")
     me.add_argument("--before", default=None, help="/usage before the run as SESSION/WEEK percent, e.g. 12/30")

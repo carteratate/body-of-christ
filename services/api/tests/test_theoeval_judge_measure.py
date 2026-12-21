@@ -277,7 +277,40 @@ def test_the_cli_takes_the_hourly_log_account_from_the_preflight(run, tmp_path):
     assert json.loads((run.path / OUT).read_text())["account"] == "b"
 
 
-def test_a_damaged_preflight_names_nothing(run):
-    (run.path / "judge_preflight.json").write_text("[not an object")
+@pytest.mark.parametrize("content", ["[not an object", "[1, 2]", '"a string"', "{}",
+                                     '{"config_dir": null, "account_email": null}', '{"config_dir": 7}'])
+def test_a_damaged_or_older_preflight_names_nothing(run, content):
+    (run.path / "judge_preflight.json").write_text(content)
     r = measure(run)
-    assert r["account"] is None and r["account_named"]["email"] is None
+    assert r["account"] is None and r["account_named"]["email"] is None and "Note:" not in render(r)
+
+
+def test_a_preflight_that_recorded_no_folder_cannot_disagree_with_account(run):
+    _preflight(run, cfg=None)
+    text = render(measure(run, account="a"))
+    assert "on account a (c***@example.com, as the preflight checked it)" in text and "Note:" not in text
+
+
+def test_an_override_does_not_lend_its_letter_to_the_other_accounts_details(run):
+    _preflight(run)
+    assert "on account a (the preflight checked b: c***@example.com, /home/op/.claude-b)" in render(measure(run, account="a"))
+
+
+def test_only_carters_two_folders_get_a_letter(run):
+    _preflight(run, cfg="/home/op/.claude-work")
+    assert account_of(run) is None
+
+
+def test_the_cli_reads_the_log_of_the_account_it_was_given_over_the_preflights(run, tmp_path):
+    from theoeval.judge.__main__ import main
+
+    _judge(run)
+    _preflight(run)  # b
+    log = tmp_path / "log.csv"
+    log.write_text("time,acct,session_pct,week_pct\n"
+                   "2026-12-21T03:58:00-05:00,a,40,50\n2026-12-21T03:58:00-05:00,b,10,30\n"
+                   "2026-12-21T04:10:00-05:00,a,45,51\n2026-12-21T04:10:00-05:00,b,14,31\n")
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert main(["measure", "--run", "measure-test", "--account", "a", "--usage-log", str(log)]) == 0
+    assert "40% -> 45%" in out.getvalue() and "is not the account the preflight checked (b)" in out.getvalue()

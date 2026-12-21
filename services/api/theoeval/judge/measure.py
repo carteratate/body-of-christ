@@ -240,7 +240,8 @@ def render(r: dict[str, Any]) -> str:
     who = r.get("account_named") or {}
     named = ", ".join(x for x in (who.get("email"), who.get("config_dir")) if x)
     lines = [f"What judging run {r['run']} used" + (f" on account {r['account']}" if r["account"] else "")
-             + (f" ({named}, as the preflight checked it)" if named else "")
+             + ((f" (the preflight checked {who['preflight_account'] or 'another folder'}: {named})"
+                 if who.get("differs") else f" ({named}, as the preflight checked it)") if named else "")
              + ", to weigh against other use of the same subscription:"]
     if who.get("differs"):
         lines.append(f"- Note: --account {r['account']} is not the account the preflight checked "
@@ -310,9 +311,13 @@ def _account(run: RunDir, given: str | None) -> dict[str, Any]:
     pre = _preflight(run)
     checked = account_of(run)
     email, cfg = pre.get("account_email"), pre.get("config_dir")
+    def named_cfg(c: object) -> bool:
+        return isinstance(c, str) and bool(c)
+
     named = {"email": _masked(email) if isinstance(email, str) and email else None,
              "config_dir": cfg if isinstance(cfg, str) and cfg else None,
-             "preflight_account": checked, "differs": bool(given and given != checked and (email or cfg))}
+             # Only a preflight that recorded its folder can disagree with --account.
+             "preflight_account": checked, "differs": bool(given and named_cfg(cfg) and given != checked)}
     return {"account": given or checked, "account_named": named}
 
 
@@ -322,5 +327,4 @@ def account_of(run: RunDir) -> str | None:
     cfg = _preflight(run).get("config_dir")
     if not isinstance(cfg, str) or not cfg:
         return None
-    name = Path(cfg).name
-    return name.removeprefix(".claude-") if name.startswith(".claude-") else None
+    return {".claude-a": "a", ".claude-b": "b"}.get(Path(cfg).name)  # Carter's two accounts only
