@@ -128,26 +128,33 @@ def _size(cond: str) -> int | None:
     return int(tail) if tail.isdigit() else None
 
 
-def recommend_batch(passage_repeat: dict[str, PairStats], vs_single: dict[str, PairStats]) -> dict:
+def recommend_batch(passage_repeat: dict[str, PairStats], vs_single: dict[str, PairStats],
+                    planned: Iterable[str] = ()) -> dict:
     """The largest batch size that holds, with every smaller one holding too, so one bad
     size is never skipped over. Single-passage judging (b1) is the floor and always holds.
-    A size with no pairs, or an undefined kappa, does not hold: nothing shows it agrees."""
+    A size with no pairs, or an undefined kappa, does not hold: nothing shows it agrees.
+    ``planned`` names every batch condition the run planned, so a size with no valid grade
+    at all (every output invalid, or not judged yet) is checked too, and stops the proposal."""
     base = passage_repeat.get("passage:b1")
     rule = {"within_one_min": WITHIN_ONE_MIN, "severe_max": SEVERE_MAX, "kappa_gap_max": KAPPA_GAP_MAX,
             "b1_repeat_kappa": base.kappa if base else None}
     checked = []
-    for cond, s in sorted(vs_single.items(), key=lambda kv: _size(kv[0]) or 0):
-        if _size(cond) is None:
-            continue
+    sizes = {c for c in (*vs_single, *planned) if _size(c) is not None and c != "passage:b1"}
+    for cond in sorted(sizes, key=lambda c: _size(c) or 0):
+        s = vs_single.get(cond)
         why = []
-        if not s.n:
+        if s is None:
+            why.append("no valid judgments yet")
+        elif not s.n:
             why.append("no pairs judged both ways")
         else:
             if s.within_one is None or s.within_one < WITHIN_ONE_MIN:
                 why.append(f"within one grade {_pct(s.within_one)}, below {_pct(WITHIN_ONE_MIN)}")
             if s.severe / s.n > SEVERE_MAX:
                 why.append(f"severe {_pct(s.severe / s.n)}, above {_pct(SEVERE_MAX)}")
-            if s.kappa is None or rule["b1_repeat_kappa"] is None:
+            if rule["b1_repeat_kappa"] is None:
+                why.append("single-passage repeat kappa undefined")
+            elif s.kappa is None:
                 why.append("kappa undefined")
             elif rule["b1_repeat_kappa"] - s.kappa > KAPPA_GAP_MAX:
                 why.append(f"kappa {s.kappa:.2f}, more than {KAPPA_GAP_MAX} below single-passage repeats "
@@ -255,7 +262,7 @@ def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complet
         histograms={c: {g: h[g] for g in range(GRADES)} for c, h in sorted(hist.items())},
         spread=spread, set_repeat=set_repeat, set_order=set_order, preference_repeat=pref_repeat,
         side_reversals=reversals, side_pairs=pairs_n, tie_mismatches=tie_mismatch, preference_counts=dict(counts),
-        batch_choice=recommend_batch(passage_repeat, vs_single),
+        batch_choice=recommend_batch(passage_repeat, vs_single, planned=conditions.values()),
     )
 
 

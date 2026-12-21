@@ -650,12 +650,16 @@ def test_the_largest_batch_that_holds_is_proposed_and_none_is_skipped_over():
     vs["passage:b25"] = _ps(100, 0.99, 0, 0.82)
     assert recommend_batch(rep, vs)["batch"] == "passage:b5"
     assert recommend_batch({}, vs)["batch"] is None  # no single-passage baseline, nothing to propose
+    # A planned size with no valid grade at all (every output invalid) stops the proposal too.
+    vs = {"passage:b5": _ps(100, 0.98, 1, 0.81), "passage:b25": _ps(100, 0.99, 0, 0.82)}
+    got = recommend_batch(rep, vs, planned=["passage:b1", "passage:b5", "passage:b10", "passage:b25", "set"])
+    assert got["batch"] == "passage:b5" and got["checked"][1]["why"] == "no valid judgments yet"
 
 
 def test_the_report_proposes_a_batch(manifest, source, cases):
     run, _ = _prepare(manifest, source, cases, run_id="j8", batch_sizes=(1, 5), repeats=2)
     _judge(run, cases, FakeJudge())
     r = write_report(run)
-    assert r.batch_choice["batch"] in {"passage:b1", "passage:b5"}
+    assert r.batch_choice["batch"] == "passage:b5"  # the fake judge grades the same alone and in a batch
     md = (run.path / "derived" / "calibration_agreement.md").read_text()
     assert "## Batch size" in md and "You confirm it" in md
