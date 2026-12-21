@@ -100,7 +100,8 @@ def trials() -> dict[int, Trial]:
                  "just after it, and give each as SESSION/WEEK percent)."),
             Step("offline", "theoeval", ("score", "--run", SAMPLE_RUN, "--pool", POOL),
                  "Score the prayer run with the real grades instead of the example ones."),
-            Step("view", "theoeval", ("dashboard",),
+            # Carter opens it from his phone or laptop, over Tailscale: it must listen beyond localhost.
+            Step("view", "theoeval", ("dashboard", "--host", "0.0.0.0"),
                  f"Open the dashboard and look at run {SAMPLE_RUN}."),
         )),
         2: Trial(2, "The calibration pilot's first question", (
@@ -129,7 +130,7 @@ def trials() -> dict[int, Trial]:
                  ("run", "--suite", LIVE_SUITE, "--pipelines", PRODUCTION, "--paid", "--cap", "{cap}",
                   "--authorized-by", "{who}", "--run-id", LIVE_RUN),
                  "Run production's search on the ten questions against the real providers, under the cap."),
-            Step("view", "theoeval", ("dashboard",),
+            Step("view", "theoeval", ("dashboard", "--host", "0.0.0.0"),
                  f"Open the dashboard and look at run {LIVE_RUN}: its stages, timings and cost."),
         )),
     }
