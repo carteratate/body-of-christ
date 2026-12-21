@@ -109,7 +109,7 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
 
 **What you should see.**
 1. **`sample`** prints `run trial1-sample: two arms scored…`.
-2. **The dry run** prints the plan: `jobs {('passage', True): 2, ('set', True): 2,
+2. **The dry run** prints the plan, ending `jobs {('passage', True): 2, ('set', True): 2,
    ('preference', True): 1}; worst-case tokens 61788`. Nothing is sent.
 3. **`preflight`** prints eight lines that should all start with `ok`: environment,
    workdir, account, settings, version, auth, extra_usage, canary. The `auth` line names
@@ -132,7 +132,9 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
    tabs, "Scored against a fixed set of graded passages, 'prayer-pool' (version 1)" (before
    `score` it says the run's own grades), and the question page shows the judge's grades in
    place of the hand-written ones. If port 3100 or 8765 is taken by another session, add
-   `--port 3101 --api-port 8766` (any free pair) and open that port instead.
+   `--port 3101 --api-port 8766` (any free pair) and open that port instead. The first time,
+   the command installs and builds the dashboard before it starts, which takes a minute or
+   two; the link works once it prints `Ready`.
 
 **What to look for.**
 - **The preflight.** If any line starts with `NO`, stop there: nothing was judged, and the
@@ -165,9 +167,8 @@ reports when the limit resets.
 Delete all of them together: a pool's planned but unrun requests make a later `prepare`
 skip those passages.
 
-Outside that folder, each judging command leaves an empty working folder,
-`/tmp/theoeval-judge-…`, where the judge ran. It holds only the settings file the judge
-started with; delete it too if you like.
+Outside that folder, each judging command (the preflight and the pilot) leaves an empty
+working folder, `/tmp/theoeval-judge-…`, where the judge ran; delete them too if you like.
 
 Subscription requests already used can't be returned.
 

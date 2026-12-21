@@ -121,3 +121,22 @@ def test_trial_show_takes_a_or_b_as_shorthand_and_refuses_what_the_preflight_wou
         with contextlib.redirect_stderr(err), pytest.raises(SystemExit) as stop:
             main(["trial", "show", "1", "--account", bad])
         assert stop.value.code == 2 and "not an account" in err.getvalue()
+
+
+def test_the_doc_gives_exactly_the_commands_trial_show_prints():
+    """docs/eval/trials.md is followed word for word: each trial's command lines there must be
+    the ones `trial show` prints (YYYY-MM-DD, S/W and the cap's placeholders aside), in order."""
+    import io
+    import re
+    from pathlib import Path
+
+    doc = (Path(__file__).resolve().parents[3] / "docs" / "eval" / "trials.md").read_text("utf-8")
+    sections = re.split(r"^## Trial (\d)", doc, flags=re.M)
+    for number, body in zip(sections[1::2], sections[2::2]):
+        documented = [ln for ln in body.splitlines() if ln.startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR="))]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            assert main(["trial", "show", number]) == 0
+        shown = [ln.strip() for ln in out.getvalue().splitlines()
+                 if ln.strip().startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR="))]
+        assert documented and documented == shown, f"trial {number}"
