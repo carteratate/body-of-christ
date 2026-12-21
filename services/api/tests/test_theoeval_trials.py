@@ -60,7 +60,7 @@ def test_a_rehearsal_that_cannot_set_up_fails_plainly(tmp_path, monkeypatch):
 
     monkeypatch.setattr(trials, "_stand_ins", broken)
     r = trials.rehearse(3, tmp_path / "home")
-    assert not r.ok and "FAILED" in r.render() and "main checkout" in r.render()
+    assert not r.ok and "FAILED" in r.render() and "trials worktree" in r.render()
 
 
 def test_no_module_keeps_the_real_claude_port_during_a_rehearsal(tmp_path):
