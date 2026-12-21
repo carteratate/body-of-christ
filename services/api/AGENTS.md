@@ -82,7 +82,8 @@ production: a hook may record but never change what a step decides, and
 are for `theoeval/live.py` only; live search passes neither.
 `PipelineConfig.citation` and `rerank.run`'s `citations` hook are evaluation only
 (#728, `rag/steps/citation_retrieval.py`): None in every `PIPELINES` entry, so production
-takes none of their branches.
+takes none of their branches. `theoeval/citation_source.py` runs them on eval2a's proposer and
+resolver through `live.run_live(citations=)`; nothing passes a live proposer port yet.
 
 ## Focused search details
 
