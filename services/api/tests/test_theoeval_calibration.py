@@ -532,3 +532,96 @@ def test_the_agreement_file_has_the_keys_judgeview_knows(manifest, source, cases
     doc = json.loads((run.path / "derived" / "calibration_agreement.json").read_text())
     assert set(doc) == set(AGREEMENT_KEYS)
     assert doc["version"] == "agreement-v1" and doc["reversal_rate"] == 1.0
+
+
+# --- Gap J9: the #707 review's follow-ups -------------------------------------------------------
+
+
+def test_two_digit_years_are_archaic_but_a_day_of_the_month_is_not():
+    from theoeval.calibration.manifest import _year
+
+    def year(date):
+        return _year(Passage.model_construct(date=date))
+
+    assert year("c. 95") == 95 and year("AD 50") == 50
+    assert year("15 May 1891") == 1891 and year("1265-1274") == 1265 and year("") is None
+    assert year("15 May") is None and year("Epiphany, 6 January") is None
+    assert year("3 April 33") == 33 and year("May 15, 33") == 33 and year("4 Mar. 95") == 95
+    assert year("April 33") == 33 and year("12-13 May") is None and year("May 12-13") is None
+    assert year("martyred 95") == 95  # a word that starts like a month is not one
+
+
+def test_a_short_batch_25_is_reported(chosen, cases):
+    src = make_source("src-small", [c.case_id for c, _ in chosen], n_passages=20)
+    m = build_manifest("cal-small", chosen, [src], created_at=AT, seed=1)
+    run, plan = _prepare(m, src, cases, run_id="cal-small-run")
+    assert plan.short and all(n < 25 for n in plan.short.values())
+    assert "(short: a batch of" in (run.path / "calibration.md").read_text()
+
+
+def test_one_passage_id_with_two_texts_across_sources_is_refused(manifest, source, chosen, cases):
+    other = make_source("src-2", [c.case_id for c, _ in chosen])
+    first, second = manifest.pairs[0], next(p for p in manifest.pairs[1:] if p.case_id == manifest.pairs[0].case_id)
+    other.passages[first.passage_id] = other.passages[first.passage_id].model_copy(update={"content_sha256": "0" * 64})
+    pairs = list(manifest.pairs)
+    pairs[pairs.index(second)] = second.model_copy(update={"source_run": "src-2", "passage_id": first.passage_id})
+    with pytest.raises(ValueError, match="different text in two source runs"):
+        prepare_calibration_run(manifest.model_copy(update={"pairs": tuple(pairs)}), [source, other], cases,
+                                run_id="cal-clash", home=None, model=MODEL, effort="high", created_at=AT)
+
+
+def test_the_forecast_warns_when_the_pilot_judged_with_another_model(source, capsys):
+    from theoeval.calibration.__main__ import main
+
+    assert main(["select", "--name", "warn", "--sources", "src-1", "--seed", "1"]) == 0
+    assert main(["prepare", "--name", "warn", "--run", "warn-pilot", "--model", "claude-sonnet-5-5"]) == 0
+    assert main(["prepare", "--name", "warn", "--run", "warn-run", "--model", MODEL]) == 0
+    capsys.readouterr()
+    assert main(["forecast", "--run", "warn-run", "--pilot", "warn-pilot"]) == 0
+    assert "**Warning:** the pilot judged with" in capsys.readouterr().out
+    assert main(["forecast", "--run", "warn-run", "--pilot", "warn-run"]) == 0
+    assert "**Warning:**" not in capsys.readouterr().out
+
+def test_a_fixed_sample_extends_to_five_draws_and_is_reported_apart(manifest, source, cases):
+    from theoeval.calibration.plan import extend_repeats
+
+    run, plan = _prepare(manifest, source, cases, run_id="ext", batch_sizes=(1,), repeats=3)
+    _judge(run, cases, FakeJudge())
+    before = run_agreement(run)
+    jobs = extend_repeats(run, cases=cases, texts=JsonlTextStore(run.path / TEXTS), sample=8, seed=2, to=5)
+    assert len(jobs) == 8 * 2 and {j.repetition for j in jobs} == {3, 4}
+    with pytest.raises(ValueError, match="already plans"):
+        extend_repeats(run, cases=cases, texts=JsonlTextStore(run.path / TEXTS), to=3)
+    _judge(run, cases, FakeJudge())
+    after = run_agreement(run)
+    assert after.passage_repeat["passage:b1"] == before.passage_repeat["passage:b1"]
+    assert after.passage_repeat["passage:b1:x5"].n == 8 * 10  # every pair of five draws
+    assert "passage:b1:x5" not in after.passage_vs_single
+
+
+def test_extend_keeps_one_fixed_sample(manifest, source, cases):
+    from theoeval.calibration.plan import extend_repeats
+
+    run, _ = _prepare(manifest, source, cases, run_id="ext2", batch_sizes=(1,), repeats=3)
+    texts = JsonlTextStore(run.path / TEXTS)
+    with pytest.raises(ValueError, match="odd"):
+        extend_repeats(run, cases=cases, texts=texts, to=4)
+    extend_repeats(run, cases=cases, texts=texts, sample=4, seed=1, to=5)
+    with pytest.raises(ValueError, match="one fixed sample"):
+        extend_repeats(run, cases=cases, texts=texts, sample=4, seed=2, to=5)
+    assert extend_repeats(run, cases=cases, texts=texts, sample=4, seed=1, to=5)  # same sample: idempotent plan
+
+
+def test_after_judging_the_suggested_ceiling_covers_the_whole_run(manifest, source, cases):
+    from theoeval.calibration.__main__ import _forecast_md
+    from theoeval.calibration.plan import extend_repeats
+
+    run, _ = _prepare(manifest, source, cases, run_id="ceil", batch_sizes=(1,), repeats=3)
+    _judge(run, cases, FakeJudge())
+    used = JobBook.load(run).tokens_used()
+    extend_repeats(run, cases=cases, texts=JsonlTextStore(run.path / TEXTS), sample=8, seed=2, to=5)
+    md = _forecast_md(run, None, None)
+    ceiling = int(re.search(r"--max-tokens (\d+)", md).group(1))
+    assert used > 0 and ceiling > used and f"{used:,} tokens this run has already used" in md
+    report = _judge(run, cases, FakeJudge(), limits=Limits(max_tokens=ceiling))
+    assert report.complete
