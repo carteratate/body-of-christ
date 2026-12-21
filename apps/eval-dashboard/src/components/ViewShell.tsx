@@ -5,7 +5,15 @@ import { Explain } from "./Explain";
 import { Indicators } from "./Indicators";
 import { ProfileBar } from "./ProfileBar";
 import { RunNav, type Tab } from "./RunNav";
-import { GRADE_HELP, SAME_QUESTIONS_HELP, SETUP_HELP, SWITCH_HELP, TAB_LABEL, VIEW_INTRO } from "@/lib/plain";
+import {
+  GRADE_HELP,
+  POOL_HELP,
+  SAME_QUESTIONS_HELP,
+  SETUP_HELP,
+  SWITCH_HELP,
+  TAB_LABEL,
+  VIEW_INTRO,
+} from "@/lib/plain";
 import type { ViewHead } from "@/lib/types";
 
 // The views the score's weights and the comparison setup change; the others hide the controls.
@@ -63,8 +71,14 @@ export function ViewShell({
         </p>
       ) : (
         <div className="small muted" data-testid="compared-on">
-          Setups are compared on the same {n} question{n === 1 ? "" : "s"}, measured against setup{" "}
+          Setups are scored on the same {n} question{n === 1 ? "" : "s"}, measured against setup{" "}
           <strong>{head.baseline ?? "—"}</strong>. <Explain label="Why only these?">{SAME_QUESTIONS_HELP}</Explain>
+        </div>
+      )}
+      {WEIGHTED.has(active) && (
+        <div className="small muted" data-testid="pool-note">
+          {head.pool.note.replace(/'[^']*'/g, (m) => m.replace(/-/g, "\u2011"))}{" "}
+          <Explain label="What does this mean?">{POOL_HELP}</Explain>
         </div>
       )}
       {children}

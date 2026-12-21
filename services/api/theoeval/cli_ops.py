@@ -209,6 +209,19 @@ def cmd_run(args: argparse.Namespace, home: HomeFn) -> int:
 
 
 def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval import offline_settings
+
+    if (why := offline_settings.refuse_placeholders()) is not None:
+        print(why, file=sys.stderr)
+        return REFUSED
+    try:
+        import app.config  # noqa: F401  (the real settings, or a plain refusal)
+    except Exception as e:  # pydantic's ValidationError: a required setting is missing
+        errors = getattr(e, "errors", None)
+        named = sorted({str(x["loc"][0]) for x in errors() if x.get("loc")}) if callable(errors) else []
+        print("refused: a paid run needs the real settings, read from .env in the folder you run it "
+              f"from (services/api); missing or invalid: {', '.join(named) or type(e).__name__}", file=sys.stderr)
+        return REFUSED
     from theoeval.forecast import forecast
     from theoeval.policy import BudgetExhausted, PolicyRefused
     from theoeval.suites.cache import StageCache
@@ -336,17 +349,27 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
 
     from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 
+    from theoeval.scoring_run import POOL_JUDGED
+
     base = {s.case_id: s for s in baseline if s.case_id is not None and s.value is not None}
     cand = {s.case_id: s for s in candidate if s.case_id is not None and s.value is not None}
     common = sorted(base.keys() & cand.keys())
     mismatched = [c for c in common if base[c].pool_version != cand[c].pool_version]
-    paired = [c for c in common if c not in mismatched]
+    # A question whose pool is not wholly graded is not compared (Carter's review item 2).
+    partly = [c for c in common if c not in mismatched
+              and any((j := s.components.get(POOL_JUDGED)) is not None and j < 1 for s in (base[c], cand[c]))]
+    paired = [c for c in common if c not in mismatched and c not in partly]
     deltas = {c: round(cand[c].value - base[c].value, 4) for c in paired}
     return {
         "cases_paired": len(paired),
         "only_baseline": sorted(base.keys() - cand.keys()),
         "only_candidate": sorted(cand.keys() - base.keys()),
         "pool_version_differs": mismatched,
+        "partly_graded": partly,
+        "comparable": bool(paired),
+        "reason": None if paired else (
+            "no question was scored against the same graded passages by both" if mismatched and not partly
+            else "no question both scored is wholly graded" if partly else "no question was scored by both"),
         "mean_difference": round(mean(deltas.values()), 4) if deltas else None,
         "median_difference": round(median(deltas.values()), 4) if deltas else None,
         "win_tie_loss": [sum(d > 0 for d in deltas.values()), sum(d == 0 for d in deltas.values()),
@@ -356,6 +379,24 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
             {c: base[c].value for c in paired}, {c: cand[c].value for c in paired},
             families=families, seed=seed, iterations=BOOTSTRAP_ITERATIONS)),
     }
+
+
+def _same_scoring(b_run: str, c_run: str, base: list[Any], cand: list[Any], profile: str,
+                  home: Path | None) -> None:
+    """Refuse a comparison of setups not scored the same way (Carter's review item 2): another
+    profile in the scores, or two runs scored by different versions of the scoring code. Pools
+    are checked question by question in :func:`compare`."""
+    from theoeval.artifacts import RunDir
+
+    other = sorted({s.profile for s in (*base, *cand)} - {profile})
+    if other:
+        raise SystemExit(f"not comparable: the {profile} scores hold scores of another profile ({', '.join(other)})")
+    if b_run != c_run:
+        # A run that names no version was scored by the first one, as the dashboard reads it.
+        versions = {r: RunDir.open(r, home).manifest().metric_version or "scoring-v1" for r in (b_run, c_run)}
+        if versions[b_run] != versions[c_run]:
+            raise SystemExit(f"not comparable: {b_run} was scored by {versions[b_run]} and "
+                             f"{c_run} by {versions[c_run]} of the scoring code")
 
 
 def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
@@ -372,34 +413,40 @@ def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
         raise SystemExit(f"name the arms: --baseline {b_arms} --candidate {c_arms}")
     if b_run == c_run and b_arm == c_arm:
         raise SystemExit("baseline and candidate are the same arm of the same run")
+    _same_scoring(b_run, c_run, [s for s in b_all if s.arm_id == b_arm], [s for s in c_all if s.arm_id == c_arm],
+                  args.profile, home(args))
     families = {**_families(b_run, home(args)), **_families(c_run, home(args))}
     result = compare([s for s in b_all if s.arm_id == b_arm], [s for s in c_all if s.arm_id == c_arm],
                      families=families, seed=args.seed)
     _print({"profile": args.profile, "baseline": f"{b_run}/{b_arm}", "candidate": f"{c_run}/{c_arm}", **result},
            args.json)
+    if not result["comparable"]:
+        print(f"not comparable: {result['reason']}", file=sys.stderr)
+        return 1
     return 0
 
 
 # --- score -------------------------------------------------------------------------------
 
 
-def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = None, version: int | None = None,
-                       rubric: str | None = None) -> tuple[str, dict[str, int]]:
-    """Rescore a run's open questions against a written pool version, for every profile, and
-    re-export its tables. Grades come from the judgments of every run under the home whose
-    passage judge jobs judged that pool (judging usually runs in its own run), counted from
-    their completed tries only. The pool, version and rubric default to the only ones those
-    jobs used; when there is more than one, name it. Returns the pool label and, per
-    profile, how many scores have a value. Writes nothing when no score would have one."""
+class PoolChoiceError(ValueError):
+    """No usable frozen pool: none named or used, more than one, or one that cannot be read."""
+
+
+def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, version: int | None = None,
+                    rubric: str | None = None) -> tuple[Any, list[Any], dict[str, Any]]:
+    """The frozen pool a run is scored against and the judgments that grade it: (FrozenPool,
+    judgments, choice), where ``choice`` names the pool, version and rubric so the views can
+    rebuild the same pool (``frozen_pool.json``). Grades come from the judgments of every run
+    under the home whose passage judge jobs judged that pool, counted from their completed tries
+    only. The pool, version and rubric default to the only ones those jobs used."""
     from theoeval.artifacts import ArtifactError, RunDir
-    from theoeval.export import export_run
-    from theoeval.hashing import sha256
+    from theoeval.hashing import passage_subject_hash, sha256
     from theoeval.judge.pools import PoolGrades, PoolStore
     from theoeval.judge.queue import JobBook
     from theoeval.judge.rubrics import RUBRICS
-    from theoeval.records import Attempt, Case, Judgment, Passage, StageEvent
-    from theoeval.scoring import PROFILES
-    from theoeval.scoring_run import FrozenPool, score_run
+    from theoeval.records import Judgment
+    from theoeval.scoring_run import FrozenPool
 
     rd = RunDir.open(run_id, home)
     # Every run's passage jobs: which pools, versions and rubrics were judged, and where.
@@ -424,20 +471,20 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
             return next(iter(values))
         if not values:
             return None
-        raise SystemExit(f"judge jobs used more than one {what} ({', '.join(map(str, sorted(values)))}): name one with {flag}")
+        raise PoolChoiceError(f"judge jobs used more than one {what} ({', '.join(map(str, sorted(values)))}): name one with {flag}")
 
     name = pool or only({u[0] for u in used}, "pool", "--pool")
     if name is None:
-        raise SystemExit("no judge jobs under this home name a pool: name one with --pool")
+        raise PoolChoiceError("no judge jobs under this home name a pool: name one with --pool")
     store = PoolStore(home)
     k = version if version is not None else only({u[1] for u in used if u[0] == name and u[1] is not None},
                                                   f"version of pool {name}", "--pool-version")
     try:
         frozen_pool = store.read(name, k) if k is not None else store.latest(name)
     except ArtifactError as exc:
-        raise SystemExit(f"pool {name} v{k}: {exc}") from None
+        raise PoolChoiceError(f"pool {name} v{k}: {exc}") from None
     if frozen_pool is None:
-        raise SystemExit(f"no written pool {name!r}")
+        raise PoolChoiceError(f"no written pool {name!r}")
     rubric = rubric or only({u[2] for u in used if u[0] == name and u[1] == frozen_pool.version},
                             f"rubric for {name} v{frozen_pool.version}", "--rubric") or RUBRICS["passage"].version
     names = {o.path.name for o, book in judged_in if any(j.pool_name == name for j in book.jobs.values())}
@@ -460,11 +507,33 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
                 ids.add(j.judgment_id)
                 judgments.append(j)
     subjects = {(e.case_id, e.subject_hash) for e in frozen_pool.entries}
+    # Y and P read displayed-context grades: they name the label too.
+    subjects |= {(e.case_id, passage_subject_hash(d, d.context_sha256)) for e in frozen_pool.entries for d in e.displayed()}
     counted = sorted(j.judgment_id for j in judgments
                      if j.task == "passage" and j.rubric_version == rubric and (j.case_id, j.subject_hash) in subjects
                      and (j.batch_id is None or j.batch_id in batches))
     frozen = FrozenPool(frozen_pool, PoolGrades(frozen_pool, judgments, rubric_version=rubric, batches=batches),
                         judgments_digest=sha256("\n".join(counted)))
+    return frozen, judgments, {"pool": name, "version": frozen_pool.version, "rubric": rubric, "label": frozen.label}
+
+
+def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = None, version: int | None = None,
+                       rubric: str | None = None) -> tuple[str, dict[str, int]]:
+    """Rescore a run's open questions against a written pool version (:func:`frozen_pool_for`),
+    for every profile, record the choice in ``derived/frozen_pool.json`` so the dashboard scores
+    against the same version, and re-export its tables. Returns the pool label and, per
+    profile, how many scores have a value. Writes nothing when no score would have one."""
+    from theoeval.artifacts import RunDir
+    from theoeval.export import export_run
+    from theoeval.records import Attempt, Case, Passage, StageEvent
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import score_run
+
+    rd = RunDir.open(run_id, home)
+    try:
+        frozen, judgments, choice = frozen_pool_for(run_id, home, pool=pool, version=version, rubric=rubric)
+    except PoolChoiceError as exc:
+        raise SystemExit(str(exc)) from None
     attempts, events = list(rd.iter(Attempt)), list(rd.iter(StageEvent))
     passages = {p.passage_id: p for p in rd.iter(Passage)}
     cases = {c.case_id: c for c in rd.iter(Case)} or None
@@ -478,8 +547,24 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
         raise SystemExit(f"nothing in run {run_id} scores against {frozen.label}; its scores are left as they were")
     for n, scores in scored.items():
         rd.write_derived(f"scores-{n}", scores)
+    write_frozen_choice(rd.path, choice)
     export_run(rd)
     return frozen.label, counts
+
+
+FROZEN_CHOICE = "frozen_pool.json"
+
+
+def write_frozen_choice(run_path: Path, choice: dict[str, Any]) -> None:
+    """Record which frozen pool a run's stored scores used, atomically, beside them."""
+    from theoeval.artifacts import atomic_write_text
+
+    atomic_write_text(run_path / "derived" / FROZEN_CHOICE, json.dumps(choice, sort_keys=True) + "\n")
+
+
+def read_frozen_choice(run_path: Path) -> dict[str, Any] | None:
+    path = run_path / "derived" / FROZEN_CHOICE
+    return json.loads(path.read_text("utf-8")) if path.exists() else None
 
 
 def cmd_score(args: argparse.Namespace, home: HomeFn) -> int:
@@ -602,7 +687,8 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
 
     c = sub.add_parser("compare", help="paired per-case score differences between two arms or runs")
     c.add_argument("--runs", nargs="+", required=True, metavar="RUN_ID", help="one run (compare two of its arms) or two")
-    c.add_argument("--profile", default="position-v1")
+    c.add_argument("--profile", default="original-v1",
+                   help="scoring profile (default: the dashboard's standard one, original-v1)")
     c.add_argument("--baseline", metavar="ARM")
     c.add_argument("--candidate", metavar="ARM")
     c.add_argument("--seed", type=int, default=0, help="the bootstrap's seed")

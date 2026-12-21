@@ -230,6 +230,17 @@ class JudgeQueue:
             raise QueueRefused("no passing preflight; jobs stay pending (export_pending writes them)")
         if self.preflight.fingerprint != self.backend.fingerprint:
             raise QueueRefused("the preflight was made for a different judge command")
+        # The account the preflight checked is the one every request runs on: the backend's
+        # child gets exactly CLAUDE_CONFIG_DIR from its parent environment.
+        checked = getattr(self.preflight, "config_dir", None)
+        if checked is not None:
+            from theoeval.judge.backend import clean_env
+
+            parent = getattr(self.backend, "parent_env", None)
+            named = clean_env(parent).get("CLAUDE_CONFIG_DIR") if parent is not None else None
+            if named is None or Path(named).resolve() != Path(checked).resolve():
+                raise QueueRefused(f"the preflight checked the account in {checked}, but this judge would run "
+                                   f"on {named or 'no named account'}; run the preflight in the same shell")
         if self.preflight.model != self.backend.model or self.preflight.effort != self.backend.effort:
             raise QueueRefused("the preflight was made for a different model or effort; no substitution")
         self._forbidden = identities(self.passages.values(), [

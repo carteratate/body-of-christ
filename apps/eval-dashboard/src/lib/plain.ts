@@ -21,7 +21,7 @@ export const VIEW_INTRO: Record<Tab, { question: string; read: string }> = {
     question: "Which way of running the search gives the best results for its time and cost?",
     read:
       "Each row is one setup: one combination of search features. The table ranks them by overall score " +
-      "(out of 100) and shows how long and how much each search took. Tap any number to see how it was worked out.",
+      "(out of 100) when they can be compared and shows how long and how much each search took. Tap any number to see how it was worked out.",
   },
   Quality: {
     question: "How good are each setup's results, and is the difference from the comparison setup real?",
@@ -345,3 +345,12 @@ export function conditionName(k: string): string {
 export function questionText(head: { questions?: Record<string, string> }, caseId: string): string {
   return head.questions?.[caseId] ?? caseId;
 }
+
+// Carter's review item 2: what the line about graded passages means (ViewShell).
+export const POOL_HELP =
+  'Every score is measured against passages a judge has graded for each question. A fixed ("frozen") set is ' +
+  "one saved version of those grades: it does not change when more grading happens later, so two setups or two " +
+  "runs scored against the same set are measured with the same ruler. A run scored only against its own grades " +
+  "can rank its own setups, but its numbers may not line up with another run's. The theoeval score and " +
+  "theoeval compare commands are the command-line tools that rescore a run against a fixed set and compare " +
+  "setups and runs.";

@@ -216,9 +216,9 @@ function ContextGrades({ v, run }: { v: ReliabilityView; run: string }) {
       <h3>Does the context shown beside a passage change its grade?</h3>
       <Explain label="What are the two grades?" testid="context-help">
         <p>
-          Some cards come with a second passage shown beside them, its context: for an objection in the Summa, the reply
-          that answers it; for a reply, the objection it answers. The judge grades such a passage twice, in two separate
-          requests:
+          Some cards (search results) come with a second passage shown beside them, its context: for an objection in the
+          Summa, the reply that answers it; for a reply, the objection it answers. The judge grades such a passage
+          twice, in two separate requests:
         </p>
         <ul>
           <li>
@@ -236,11 +236,17 @@ function ContextGrades({ v, run }: { v: ReliabilityView; run: string }) {
           and can read as stronger. Context can also make a passage look less on point.
         </p>
         <p>
-          Both grades are kept so you can look at them, and they are never added together: every score on every tab uses
-          the grade <strong>alone</strong>. A disagreement does not mean the judge is inconsistent (the &quot;graded
-          twice&quot; check above compares the same request twice). It means that for that card, the score measures the
-          search, not what the reader sees. A few disagreements are expected; many, or many in one direction, mean the
-          cards that come with context read better or worse than their scores say.
+          Both grades are kept so you can look at them, and they are never added together.{" "}
+          <strong>Useful passages</strong> and <strong>Precision</strong> use the grade <strong>as shown</strong> for a
+          card that was shown with context, because they measure what the reader gets; a card that has no usable grade
+          as shown uses its grade alone instead, and the search is flagged (the Overview&apos;s list of things left out
+          or flagged names it). Everything else uses the grade <strong>alone</strong>: <strong>Ranking</strong> and the
+          ideal order it is compared with, and every other figure on these tabs, because they measure the search.{" "}
+          <strong>Variety</strong> and <strong>Usefulness as a whole</strong> use neither: the judge grades the whole
+          set of cards together. A disagreement does not mean the judge is inconsistent (the &quot;graded twice&quot;
+          check further up this tab compares the same request twice). It marks a card the search and the reader see
+          differently. A few are expected; there is no fixed limit, so read the counts below: many in one direction mean
+          those cards read better or worse to the reader than their grade alone says.
         </p>
       </Explain>
       {c.judged_both === 0 ? (
@@ -255,8 +261,8 @@ function ContextGrades({ v, run }: { v: ReliabilityView; run: string }) {
             grade with the context and {c.lower} a lower one. Grades run from 0 (irrelevant) to 4 (exceptional).{" "}
             {c.higher !== c.lower &&
               (c.lower > c.higher
-                ? `Here the context lowered more grades than it raised (${c.lower} against ${c.higher}): cards shown with context may read worse than their scores say.`
-                : `Here the context raised more grades than it lowered (${c.higher} against ${c.lower}): cards shown with context may read better than their scores say.`)}
+                ? `Here the context lowered more grades than it raised (${c.lower} against ${c.higher}): those cards read worse to the reader than their grade alone (the one Ranking uses) says; Useful passages and Precision give them less credit where they were shown with context.`
+                : `Here the context raised more grades than it lowered (${c.higher} against ${c.lower}): those cards read better to the reader than their grade alone (the one Ranking uses) says; Useful passages and Precision give them more credit where they were shown with context.`)}
           </p>
           {c.disagreements.length > 0 && (
             <p className="small">

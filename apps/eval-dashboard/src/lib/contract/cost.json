@@ -484,6 +484,11 @@
    "estimate": 0.00200692
   }
  ],
+ "pool": {
+  "frozen": false,
+  "label": null,
+  "note": "Scored against this run's own grades. Th"
+ },
  "pricing_date": "fixture-2026-12-20",
  "profile": {
   "name": "original-v1",

@@ -46,6 +46,11 @@ PRODUCTION = "hyde_cohere_luna_seats10t80_ftsminmatch"  # app/rag/pipeline.py's 
 LIVE_SUITE = "smoke-10"
 
 
+# The account a subscription step judges on, as `trial show` prints it; Carter's two are
+# $HOME/.claude-a and $HOME/.claude-b.
+ACCOUNT = "$HOME/.claude-a"
+
+
 @dataclass(frozen=True)
 class Step:
     kind: Kind
@@ -54,7 +59,10 @@ class Step:
     says: str  # what it does, in plain words
 
     def command(self, **values: str) -> str:
-        return " ".join([".venv/bin/python", "-m", self.module, *(a.format(**values) for a in self.args)])
+        # A subscription step names the account it judges on: without CLAUDE_CONFIG_DIR the
+        # preflight refuses (claude would read ~/.claude, which may be another login).
+        account = [f"CLAUDE_CONFIG_DIR={values.get('account', ACCOUNT)}"] if self.kind == "subscription" else []
+        return " ".join([*account, ".venv/bin/python", "-m", self.module, *(a.format(**values) for a in self.args)])
 
 
 @dataclass(frozen=True)
@@ -153,7 +161,8 @@ class Rehearsal:
             lines.append(f"\nPASSED: every step ran through the real command code; "
                          f"the judge stand-in answered {self.judge_calls} request(s).")
         else:
-            lines.append(f"\nFAILED: the folder is kept for a look: {self.home}")
+            lines.append(f"\nFAILED: the folder is kept for a look: {self.home}" if self.home.exists()
+                         else "\nFAILED: nothing was run and no folder was made.")
         return "\n".join(lines)
 
 
@@ -227,8 +236,10 @@ def _stand_ins(home: Path, trial: int) -> Iterator[Any]:
     cli = RehearsalCli()
     operator = home / "operator"
     (operator / ".claude").mkdir(parents=True, exist_ok=True)
+    (operator / ".claude-a").mkdir(parents=True, exist_ok=True)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE_", "AWS_"))}
-    env.update({"THEOEVAL_HOME": str(home), "HOME": str(operator)})
+    # The account is named, as the real trial's commands name it (CLAUDE_CONFIG_DIR=...).
+    env.update({"THEOEVAL_HOME": str(home), "HOME": str(operator), "CLAUDE_CONFIG_DIR": str(operator / ".claude-a")})
     with contextlib.ExitStack() as stack:
         stack.enter_context(mock.patch.dict(os.environ, env, clear=True))
         for target in _modules_holding(backend.SubprocessPort, (backend, judge_main)):
@@ -282,8 +293,15 @@ def rehearse(number: int, home: Path | None = None, *, cap: str = "5") -> Rehear
     """Run every step of trial ``number`` with stand-ins, in ``home`` (a new temporary
     folder by default, never the real runs folder). Trial 2 and 3 need trial 1's sample
     run, so a rehearsal of either runs that first."""
-    home = home or Path(tempfile.mkdtemp(prefix=f"theoeval-rehearsal-{number}-"))
+    from theoeval import offline_settings
+
     trial = trials()[number]
+    if number == 3 and offline_settings.filled:  # refuse before making a folder
+        r = Rehearsal(trial, home or Path("(no folder made)"))
+        r.checks = [("stand-ins set up", False, "trial 3's rehearsal goes through the paid-run path, which needs "
+                     "the real settings: run it from your main checkout, which has services/api/.env")]
+        return r
+    home = home or Path(tempfile.mkdtemp(prefix=f"theoeval-rehearsal-{number}-"))
     values = {"date": date.today().isoformat(), "cap": cap, "who": "rehearsal", "case": _prayer_case()}
     r = Rehearsal(trial, home)
     try:

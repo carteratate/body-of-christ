@@ -8,6 +8,7 @@
         provider_spans.jsonl            append-only
         judgments.jsonl                 append-only
         derived/<name>.jsonl            recomputable (scores per profile); replaced atomically
+        derived/frozen_pool.json        the frozen pool the stored scores used (theoeval score)
         tables/                         reserved for Parquet exports (DuckDB), step 1
 
 Append-only files get one validated record per line, flushed and fsynced, so a crash loses

@@ -244,6 +244,8 @@ export type ViewHead = {
   no_comparison: string | null;
   // Question text by id.
   questions: Record<string, string>;
+  // Carter's review item 2: which graded passages the scores are measured against.
+  pool: { frozen: boolean; label: string | null; note: string };
   cohort: string[];
   cohort_limited: boolean;
 };
@@ -263,6 +265,9 @@ export type OverviewView = ViewHead & {
     frontier: boolean;
     dominated_by: string[];
     not_comparable: string | null;
+    // Carter's review item 2: a rank only against setups scored the same way, otherwise the reason.
+    rank: number | null;
+    unranked: string | null;
     filtered_out: string[];
   }[];
 };

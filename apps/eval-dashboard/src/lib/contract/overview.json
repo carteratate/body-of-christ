@@ -124,7 +124,9 @@
     "version": "timing-v1"
    },
    "not_comparable": null,
-   "pool_judged": 1.0
+   "pool_judged": 1.0,
+   "rank": 8,
+   "unranked": null
   },
   {
    "Q": {
@@ -230,7 +232,9 @@
     "version": "timing-v1"
    },
    "not_comparable": null,
-   "pool_judged": 1.0
+   "pool_judged": 1.0,
+   "rank": 4,
+   "unranked": null
   },
   {
    "Q": {
@@ -336,7 +340,9 @@
     "version": "timing-v1"
    },
    "not_comparable": null,
-   "pool_judged": 1.0
+   "pool_judged": 1.0,
+   "rank": 7,
+   "unranked": null
   },
   {
    "Q": {
@@ -445,7 +451,9 @@
     "version": "timing-v1"
    },
    "not_comparable": null,
-   "pool_judged": 1.0
+   "pool_judged": 1.0,
+   "rank": 5,
+   "unranked": null
   }
  ],
  "baseline": "a111",
@@ -488,6 +496,11 @@
   "synthetic-00",
   "synthetic-02"
  ],
+ "pool": {
+  "frozen": false,
+  "label": null,
+  "note": "Scored against this run's own grades. Th"
+ },
  "profile": {
   "name": "original-v1",
   "signal": "original",

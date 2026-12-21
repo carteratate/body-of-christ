@@ -4,8 +4,8 @@
 #   scripts/eval_clean_clone_check.sh [REF]     (default: the current HEAD)
 #
 # Clones this repository at REF into a temporary folder, installs services/api's locked
-# dependencies into a new virtualenv, then runs `python -m theoeval sample` and
-# `python -m theoeval dashboard`, and checks that the dashboard and its read API answer.
+# dependencies into a new virtualenv, then runs `python -m theoeval validate`, `plan` (and
+# `plan --approval`), `sample` and `dashboard`, and checks that the dashboard and its read API answer.
 # It reads no .env file, calls no provider and writes no run outside the temporary folder.
 # Needs python3, git, npm (Node 20+) and network access for pip and npm.
 set -euo pipefail
@@ -43,6 +43,13 @@ python3 -m venv .venv
 
 export THEOEVAL_HOME="$WORK/home"
 
+step "python -m theoeval validate"
+.venv/bin/python -m theoeval validate
+
+step "python -m theoeval plan --suite smoke-10 (and --approval)"
+.venv/bin/python -m theoeval plan --suite smoke-10 >/dev/null
+.venv/bin/python -m theoeval plan --suite smoke-10 --approval --cap 5 >/dev/null
+
 step "python -m theoeval sample"
 .venv/bin/python -m theoeval sample --run-id clean-clone-sample
 
@@ -62,4 +69,4 @@ curl -fsS "http://127.0.0.1:$WEB_PORT/" >/dev/null \
 curl -fsS "http://127.0.0.1:$WEB_PORT/runs/clean-clone-sample" >/dev/null \
   || { echo "the dashboard's run page did not answer" >&2; exit 1; }
 
-step "PASSED: sample and dashboard work from a fresh checkout of $SHA"
+step "PASSED: validate, plan, sample and dashboard work from a fresh checkout of $SHA"

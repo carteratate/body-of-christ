@@ -344,7 +344,7 @@
     },
     {
      "detail": "synthetic: no check was run",
-     "name": "settings",
+     "name": "account",
      "ok": true
     }
    ],
@@ -528,6 +528,11 @@
  "paired_cases": [
   "fixture-prayer"
  ],
+ "pool": {
+  "frozen": false,
+  "label": null,
+  "note": "Scored against this run's own grades. Th"
+ },
  "profile": {
   "name": "original-v1",
   "signal": "original",

@@ -49,6 +49,15 @@ ALLOW_EMPTY = {
     "cost.no_comparison",
     "latency.no_comparison",
     "overview.no_comparison",
+    # no sample run was rescored against a frozen pool, so none names one (Carter's review item 2;
+    # tests/test_theoeval_views_frozen.py covers a run that was)
+    "citations.pool.label",
+    "cost.pool.label",
+    "latency.pool.label",
+    "overview.pool.label",
+    "quality.pool.label",
+    "reliability.pool.label",
+    "trace.pool.label",
     "quality.no_comparison",
     "reliability.no_comparison",
     "trace.no_comparison",
@@ -75,6 +84,9 @@ ALLOW_EMPTY = {
     "passage.passage.voice",
     # every synthetic arm has a score, a time and a cost
     "overview.arms_data[].not_comparable",
+    # every setup in the samples is scored the same way, so none goes unranked (Carter's review
+    # item 2; tests/test_theoeval_comparable.py makes one that does)
+    "overview.arms_data[].unranked",
     # the synthetic gap questions show nothing misleading or unjudged
     "quality.arms_data[].gap[].misleading",
     "quality.arms_data[].gap[].unjudged",

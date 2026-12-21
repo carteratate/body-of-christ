@@ -38,19 +38,30 @@ The queue won't dispatch without a passing report for the same command, model an
    variables (`ANTHROPIC_*`, `CLAUDE_CODE_USE_*`, `AWS_*`, proxies and the like) are reported
    by name and never passed. A planted canary variable must not reach the session.
 2. **Workdir.** The working directory is fresh, empty and outside any Git checkout.
-3. **Settings.** The user and managed settings set no `apiKeyHelper`, no billing variable in
-   `env`, no AWS or GCP auth helper and no non-claude.ai `forceLoginMethod`. Managed
-   settings define no hooks, because `--safe-mode` doesn't turn those off.
-4. **CLI version.** `claude --version` is at least 2.1.295, the first release whose
+3. **Account.** `CLAUDE_CONFIG_DIR` names the account to judge on, as a full path to a
+   directory (`$HOME/.claude-a` or `$HOME/.claude-b`). Unset, the preflight refuses before
+   starting any process: `claude` would read `~/.claude`, which may hold another, stale
+   login. A relative path or a literal `~` is refused too, since the judge runs in its own
+   folder where they would name another directory. The queue then refuses a judge whose
+   `CLAUDE_CONFIG_DIR` differs from the one the preflight checked.
+4. **Settings.** The named account's and the managed settings set no `apiKeyHelper`, no
+   billing variable in `env`, no AWS or GCP auth helper and no non-claude.ai
+   `forceLoginMethod`. Managed settings define no hooks, because `--safe-mode` doesn't turn
+   those off.
+5. **CLI version.** `claude --version` is at least 2.1.295, the first release whose
    rate-limit events report whether usage credits are on.
-5. **Login.** `claude auth status --json` shows a `claude.ai` login on `firstParty` with a
-   `pro` or `max` plan. The org ID is stored only as a 12-character digest, and the email is
-   never read.
-6. **Extra usage.** No command reports it, so the operator confirms on claude.ai that extra
+6. **Login.** `claude auth status --json` shows a `claude.ai` login on `firstParty` with a
+   `pro` or `max` plan, read from the directory `CLAUDE_CONFIG_DIR` names (its
+   `configDirectory`; a different one refuses). The line names the account as the CLI
+   reports it, `<email> (<config directory>)`, so the operator confirms which login pays
+   before anything runs. The terminal and the run's `judge_preflight.json` (local, outside
+   Git, never exported) hold the email whole; the dashboard shows it masked
+   (`c***@example.com`). The org ID is stored only as a 12-character digest.
+7. **Extra usage.** No command reports it, so the operator confirms on claude.ai that extra
    usage is off and passes the date they checked (`--extra-usage-off-confirmed`), which must
    be no more than a week old. A clean
    environment alone doesn't guarantee zero spend.
-7. **Canary.** One short judge call goes through the exact judge command. Its workdir holds
+8. **Canary.** One short judge call goes through the exact judge command. Its workdir holds
    a CLAUDE.md with a random token. The call passes only if the session reports no tools, no
    MCP servers, the subscription login and the requested model, and the token appears
    nowhere in the output. The model must also report no instructions beyond the system
@@ -58,6 +69,15 @@ The queue won't dispatch without a passing report for the same command, model an
 
 A failed check changes nothing: planned jobs stay pending, and
 `python -m theoeval.judge export --run RUN --out FILE` writes them out.
+
+**No paid path.** The judging modules (`theoeval/judge`, `theoeval/calibration`) import no
+provider SDK, HTTP client, the API-billed benchmark judge (`app/rag/compare/judge.py`) or
+the paid search path; only `backend.py` starts a process; and the environment is read only
+to hand the operator's to the preflight and the backend, which pass the allowlist alone.
+`tests/test_theoeval_judge.py` checks all of that, that `ClaudeSubscriptionBackend` is the
+only backend anything builds, that the queue refuses a backend billing anything else, and
+that the child never gets a key or token. A limit, billing event or breach stops the
+queue; nothing falls back.
 
 ## Queue
 
@@ -161,14 +181,51 @@ is its raw grade. It returns the median of the valid draws, keeping every draw. 
 it returns `Unknown(not_in_pool | unjudged | no_valid_draw | unjudgeable)`, never 0.
 `coverage()` gives the judged fraction.
 
+## Raw and displayed-context grades
+
+Some cards show a passage with attached material, such as an objection beside its reply.
+Such a passage can have two grades:
+
+- **Raw:** the passage alone, as retrieval found it.
+- **Displayed-context:** the passage as the reader saw it, with what was attached.
+
+Both are judged blind and stored as separate judgments. Each is the median of its own
+draws. Which one a measure uses:
+
+| Measure | Grade | Why |
+|---|---|---|
+| The pool, R, nDCG@3 and @5, stage and trace figures, recall | raw | They measure retrieval and ranking. The pool's ideal ordering is built from raw grades, so the cards are ranked on the same kind of grade. |
+| Y (yield) and P (signal) | displayed-context, when the card had attached material | They measure what the reader got from the cards shown. |
+| C and H | set grades | The judge reads the displayed set as shown. |
+| Diagnostics beside Q (strong precision, weak burden, hit@k, first strong rank, known recall), the grade histogram and rank curve | raw | They describe what retrieval put on the cards, comparable across arms whatever each attached. |
+
+The rules:
+- A card counts once in each measure, so the two grades are never added together or
+  averaged into one.
+- A card with no attached material has one grade: its raw grade serves everywhere.
+- If a card shown with attached material has no valid displayed-context grade (not judged
+  yet, or no valid draw), its raw grade stands in for Y and P. The attempt is flagged with
+  how many cards this happened to, so the figure is never silently mixed.
+- The displayed-context judgments that a score uses are listed among its contributing
+  judgments. The Reliability page lists where the two grades differ
+  (`judge.context`, #726).
+
+Today's live runs record attached material as stage events (an objection stitched beside
+its reply) but give the passage no context hash, so its displayed variant is not judged
+yet. Those cards keep their raw grade for Y and P, and the attempt is flagged. When an
+attempt records what it attached, only the cards it attached material to take the
+displayed-context grade: a card it showed alone keeps its raw grade, even if another arm
+showed the same passage with context. A run that records no attachments (the fixtures)
+goes by the passage record.
+
 ## First real run (Carter)
 
 From `services/api`:
 
 ```
 .venv/bin/python -m theoeval.judge pilot --run pilot-prayer-1 --dry-run
-.venv/bin/python -m theoeval.judge preflight --extra-usage-off-confirmed YYYY-MM-DD
-.venv/bin/python -m theoeval.judge pilot --run pilot-prayer-1 --extra-usage-off-confirmed YYYY-MM-DD --max-jobs 1
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge preflight --extra-usage-off-confirmed YYYY-MM-DD
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run pilot-prayer-1 --extra-usage-off-confirmed YYYY-MM-DD --max-jobs 1
 .venv/bin/python -m theoeval.judge status --run pilot-prayer-1
 ```
 
@@ -193,7 +250,7 @@ which `theoeval score` then reads. From `services/api`:
 
 ```
 .venv/bin/python -m theoeval.judge prepare --source RUN --run RUN-judge --scope displayed --prefer a111 a110
-.venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
 .venv/bin/python -m theoeval score --run RUN --pool RUN-pool --pool-version N
 ```
 
@@ -238,7 +295,7 @@ an entry's grade stays the median of all of them.
 
 ```
 .venv/bin/python -m theoeval.judge repeat --run RUN-judge --sample 0.1 --draws 3
-.venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge judge --run RUN-judge --extra-usage-off-confirmed YYYY-MM-DD
 .venv/bin/python -m theoeval.judge repeats --run RUN-judge
 ```
 
@@ -332,7 +389,7 @@ ceiling.
    ```
    .venv/bin/python -m theoeval.calibration select --name pilot-1 --sources SRC --questions 1 --require CASE
    .venv/bin/python -m theoeval.calibration prepare --name pilot-1 --run pilot-1-run --batch-sizes 1 25 --repeats 1
-   .venv/bin/python -m theoeval.calibration judge --run pilot-1-run --extra-usage-off-confirmed YYYY-MM-DD
+   CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.calibration judge --run pilot-1-run --extra-usage-off-confirmed YYYY-MM-DD
    ```
 2. Choose the calibration and read `$THEOEVAL_HOME/calibration/cal-1/calibration.md`:
    ```
@@ -345,7 +402,7 @@ ceiling.
 4. Judge, with the forecast's ceiling. The queue pauses at the subscription limit or when a
    `PAUSE` file is in the run directory. Rerun the same command to resume.
    ```
-   .venv/bin/python -m theoeval.calibration judge --run cal-1-run --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
+   CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.calibration judge --run cal-1-run --extra-usage-off-confirmed YYYY-MM-DD --max-tokens N
    ```
 5. Report:
    ```
