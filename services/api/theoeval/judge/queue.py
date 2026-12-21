@@ -114,6 +114,12 @@ class JobBook:
     events: dict[str, list[JobEvent]]
     judged_tries: dict[str, set[int]]
 
+    def tokens_used(self) -> int:
+        """Tokens the run's finished tries used (their reservation where usage is unknown):
+        what ``--max-tokens`` already counts, since that ceiling is per run."""
+        return sum((e.used_tokens if e.used_tokens is not None else e.reserved_tokens)
+                   for evs in self.events.values() for e in evs if e.state != "dispatched" and e.try_no >= 1)
+
     @classmethod
     def load(cls, run: RunDir) -> JobBook:
         jobs: dict[str, JudgeJob] = {}
@@ -327,10 +333,7 @@ class JudgeQueue:
         report = QueueReport(stopped="done")
         # The ceilings are per run: earlier sessions' dispatches and tokens count.
         prior_jobs = sum(1 for evs in book.events.values() for e in evs if e.state == "dispatched")
-        prior_tokens = sum(
-            (e.used_tokens if e.used_tokens is not None else e.reserved_tokens)
-            for evs in book.events.values() for e in evs if e.state != "dispatched" and e.try_no >= 1
-        )
+        prior_tokens = book.tokens_used()
         report.run_dispatched, report.run_tokens_used = prior_jobs, prior_tokens
         queue: list[JudgeJob] = []
         for jid, j in book.jobs.items():
