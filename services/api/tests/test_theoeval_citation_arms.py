@@ -282,8 +282,8 @@ def test_citation_arms_refuse_to_run_paid_and_through_the_shared_runner():
 
     arm = ArmConfig(arm_id="c1", label="c", hyde=True, dedicated_rerank=True, listwise_rerank=True,
                     pipeline="cite_rrf_c8_A2_luna")
-    with pytest.raises(PolicyRefused, match="citation arms do not run paid"):
-        live._pipeline(arm)
+    with pytest.raises(PolicyRefused, match="needs a citation setup"):
+        live._pipeline(arm)  # the paid CLI passes none: no live proposer port exists
     with pytest.raises(ValueError, match="citation arms"):
         asyncio.run(shared_runner.capture(Q, COLS, 3, [CITATION_ARMS["cite_rrf_c8_A2_luna"]]))
 

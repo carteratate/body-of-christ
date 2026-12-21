@@ -606,7 +606,9 @@ def test_every_paid_sdk_client_sends_through_the_meter():
     import openai
 
     clients = [openai.AsyncOpenAI(api_key="test")._client, anthropic.AsyncAnthropic(api_key="test")._client,
-               cohere.AsyncClientV2(api_key="test")._client_wrapper.httpx_client.httpx_client]
+               cohere.AsyncClientV2(api_key="test")._client_wrapper.httpx_client.httpx_client,
+               # A synchronous port (the citation proposer's) runs its SDK's sync client in a thread.
+               openai.OpenAI(api_key="test")._client, anthropic.Anthropic(api_key="test")._client]
     with live._metered_transport():
         for c in clients:
             assert getattr(type(c).send, "theoeval_metered", False), type(c).__mro__
