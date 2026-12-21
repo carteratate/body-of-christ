@@ -331,7 +331,7 @@
   "error": null,
   "pools": {
    "errors": [],
-   "note": "A saved version never changes; a new one",
+   "note": "Every grade list saved on this computer ",
    "pools": [
     {
      "name": "synthetic-prayer-pool",
@@ -381,7 +381,7 @@
  "pool": {
   "frozen": false,
   "label": null,
-  "note": "Scored against this run's own grades. Th"
+  "note": "Scores use this run's own grades (when i"
  },
  "profile": {
   "name": "original-v1",

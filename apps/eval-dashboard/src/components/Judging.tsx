@@ -416,7 +416,8 @@ export function Judging({ j, defs }: { j: JudgingData; defs: Record<string, Defi
       ) : (
         !j.error && (
           <p className="muted small">
-            This run has no grading job list: its grades came with it, so there is no grading work to track.
+            This run has no grading job list of its own: it was not graded by a judging run of its own (its grades came
+            with it, or it is scored against a saved grade list), so there is no grading work to track here.
           </p>
         )
       )}

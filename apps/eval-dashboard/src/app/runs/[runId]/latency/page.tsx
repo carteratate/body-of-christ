@@ -42,8 +42,8 @@ export default async function LatencyPage({ params, searchParams }: Props) {
         </p>
       )}
       <p className="small muted">
-        Typical time: the middle search, half were faster. Slow-case time: 19 searches in 20 were at least this fast.
-        Each tick in the last column is one search, left is faster.
+        Typical time: the middle search, half were faster. Slow-case time: 19 searches in 20 took this long or less
+        (with few searches, close to the slowest). Each tick in the last column is one search, left is faster.
       </p>
       <div className="scroll">
         <table data-testid="latency">

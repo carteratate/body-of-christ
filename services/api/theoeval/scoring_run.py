@@ -87,6 +87,7 @@ class FrozenPool:
     pool: Any
     grades: Any
     judgments_digest: str = ""
+    counted: tuple[str, ...] = ()  # the judgment ids whose passage grades the version counts
 
     @property
     def label(self) -> str:

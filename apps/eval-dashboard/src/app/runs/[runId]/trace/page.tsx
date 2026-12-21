@@ -68,8 +68,9 @@ export default async function TracePage({ params, searchParams }: Props) {
       </nav>
       <p className="small muted">
         Setup {v.arm}: {v.arms.find((a) => a.arm_id === v.arm)?.meaning} · {v.attempts} finished search(es). Each figure
-        is an average over the questions; tap one to see how many questions it covers. Tap a step&apos;s name for every
-        passage it saw, question by question.
+        is an average over the questions (when a step ran more than once within one, its counts are added up and its
+        rates averaged); tap one to see what it covers. Tap a step&apos;s name for every passage it saw, question by
+        question. The small grey name under each step is its name in the code.
       </p>
 
       <h2>What each step did</h2>
@@ -141,7 +142,7 @@ export default async function TracePage({ params, searchParams }: Props) {
         &quot;How well it chose&quot; near 100% means the step kept the best it could. If &quot;Just keeping the
         top&quot; is as high, the step adds little over keeping the list in the order it arrived. &quot;Cost of the
         limit&quot; near 0% means the limit on passages per collection cost nothing. A dash: the figure does not apply
-        to a step that finds passages.
+        to a step that finds passages, or no passage of that kind came in (none graded 4, or none weak).
       </p>
 
       <h2>Which searches found what</h2>
@@ -238,7 +239,8 @@ export default async function TracePage({ params, searchParams }: Props) {
       )}
       <p className="small muted">
         A drop is not always harm: read it beside what was kept instead and the judge&apos;s note on that card
-        (&quot;distinct&quot; adds something new; &quot;repetition&quot; repeats an earlier card).
+        (&quot;distinct&quot; adds something new; &quot;elaboration&quot; expands on an earlier card;
+        &quot;repetition&quot; repeats one; a dash means no note).
       </p>
     </ViewShell>
   );

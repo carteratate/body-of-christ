@@ -292,8 +292,10 @@ def pools_state(home: Path, book: JobBook | None, judgments: list[Judgment]) -> 
 
 def _pools_result(pools: list[dict[str, Any]], errors: list[str], rubrics: list[str]) -> dict[str, Any]:
     return {"pools": pools, "errors": errors, "root": "$THEOEVAL_HOME/pools", "rubrics": rubrics,
-            "note": "A saved version never changes; a new one only adds passages to the one before. \"Graded\" is "
-                    "shown for the versions this run uses; a passage not graded yet is unknown, never counted as 0."}
+            "note": "Every grade list saved on this computer is listed, not only this run's. A saved version never "
+                    "changes; a new one only adds passages to the one before. \"Graded\" is filled in only for the "
+                    "versions this run is graded into (\"—\" otherwise); a passage not graded yet is unknown, never "
+                    "counted as 0."}
 
 
 # --- Calibration ----------------------------------------------------------------------

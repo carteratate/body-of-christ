@@ -151,7 +151,7 @@
     "key": "latency_p95",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "searches with a usable time; 19 in 20 we",
+    "scope": "searches with a usable time; 19 in 20 to",
     "uncertainty": {
      "interval": null,
      "kind": "none",
@@ -298,7 +298,7 @@
     "key": "latency_p95",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "searches with a usable time; 19 in 20 we",
+    "scope": "searches with a usable time; 19 in 20 to",
     "uncertainty": {
      "interval": null,
      "kind": "none",
@@ -445,7 +445,7 @@
     "key": "latency_p95",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "searches with a usable time; 19 in 20 we",
+    "scope": "searches with a usable time; 19 in 20 to",
     "uncertainty": {
      "interval": null,
      "kind": "none",
@@ -595,7 +595,7 @@
     "key": "latency_p95",
     "n_contributing": 6,
     "numerator": null,
-    "scope": "searches with a usable time; 19 in 20 we",
+    "scope": "searches with a usable time; 19 in 20 to",
     "uncertainty": {
      "interval": null,
      "kind": "none",
@@ -655,7 +655,7 @@
  "pool": {
   "frozen": false,
   "label": null,
-  "note": "Scored against this run's own grades. Th"
+  "note": "Scores use this run's own grades (when i"
  },
  "profile": {
   "name": "original-v1",

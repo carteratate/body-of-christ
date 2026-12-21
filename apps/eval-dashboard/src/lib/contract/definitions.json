@@ -363,7 +363,7 @@
   "formula": "Nearest-rank 95th percentile of end-to-e",
   "label": "Slow-case time",
   "name": "95th-percentile time",
-  "plain": "19 searches in 20 were at least this fas",
+  "plain": "19 searches in 20 took this long or less",
   "range": "ms",
   "scope": "Latency-eligible attempts of the arm."
  },

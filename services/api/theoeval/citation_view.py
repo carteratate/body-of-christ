@@ -176,7 +176,7 @@ def build(views: Views) -> dict[str, Any]:
     if not arms:
         empty = ("This run has no citation setups (setups where an AI names the passages it thinks answer the "
                  "question), so there is nothing to show here. To see this view filled in, open a run made with "
-                 "\"python -m theoeval sample --citations\" (the run named citations, when made that way).")
+                 "\"python -m theoeval sample --citations\" (that command makes a run named citations).")
     elif not summaries:
         empty = ("This run's citation setups recorded nothing about their citations, so their outcomes cannot be "
                  "shown. The search runner does not write these records yet; the citations sample run has them.")

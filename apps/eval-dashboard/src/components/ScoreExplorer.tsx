@@ -110,7 +110,7 @@ export function ScoreExplorer({ runId, frozen, caseId }: { runId: string; frozen
           </select>
         </label>
         <label>
-          Useful passages: strong passages that earn most of the points
+          Strong passages that earn most of the useful-passages points:
           <input
             type="number"
             min={0.5}
