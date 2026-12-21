@@ -87,7 +87,7 @@ def test_grades_changed_since_the_rescore_score_nothing_and_say_so(tmp_path):
     v = _views(rd)
     head = v.overview()["pool"]
     assert "have changed since" in head["note"] and "run theoeval score" in head["note"]
-    assert v.scores == [] and all(a["Q"]["value"] is None and not a["frontier"] for a in v.overview()["arms_data"])
+    assert v.scores == [] and all(a["Q"]["value"] is None and a["rank"] is None and a["unranked"] and not a["frontier"] for a in v.overview()["arms_data"])
 
 
 def test_a_deleted_pool_scores_nothing_and_says_why(tmp_path):
@@ -97,7 +97,7 @@ def test_a_deleted_pool_scores_nothing_and_says_why(tmp_path):
     v = _views(rd)
     head = v.overview()["pool"]
     assert head["frozen"] is True and "cannot be read" in head["note"] and "nothing is scored" in head["note"]
-    assert v.scores == [] and all(a["Q"]["value"] is None and not a["frontier"] for a in v.overview()["arms_data"])
+    assert v.scores == [] and all(a["Q"]["value"] is None and a["rank"] is None and a["unranked"] and not a["frontier"] for a in v.overview()["arms_data"])
 
 
 def test_a_corrupt_choice_record_scores_nothing_instead_of_failing(tmp_path):

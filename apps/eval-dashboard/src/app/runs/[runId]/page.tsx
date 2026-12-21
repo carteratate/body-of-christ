@@ -27,7 +27,16 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   } catch (e) {
     return <ErrorBox error={e} />;
   }
-  const ranked = [...v.arms_data].sort((a, b) => (b.Q.value ?? -1) - (a.Q.value ?? -1));
+  // Ranked setups first, in rank order; a setup that cannot be compared has no rank and comes after.
+  const unranked = v.arms_data.filter((a) => a.rank === null);
+  const noneRanked = !v.no_comparison && v.arms_data.length > 0 && unranked.length === v.arms_data.length;
+  // When none can be ranked, rows go in setup-name order, so the order is never read as a ranking.
+  const ranked = [...v.arms_data].sort((a, b) =>
+    noneRanked
+      ? a.arm_id.localeCompare(b.arm_id)
+      : (a.rank ?? Infinity) - (b.rank ?? Infinity) || (b.Q.value ?? -1) - (a.Q.value ?? -1),
+  );
+  const reasons = [...new Set(unranked.map((a) => a.unranked).filter(Boolean))];
   const run = encodeURIComponent(v.run.run_id);
   const qs = query ? `?${query}` : "";
   const label = Object.fromEntries(v.arms.map((a) => [a.arm_id, a]));
@@ -39,7 +48,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   );
   const beatenBy = (a: (typeof v.arms_data)[number]) => a.dominated_by.filter((d) => !ruledOut.has(d));
   const best = (a: (typeof v.arms_data)[number]) =>
-    !ruledOut.has(a.arm_id) && !a.not_comparable && (a.frontier || beatenBy(a).length === 0);
+    !ruledOut.has(a.arm_id) && !a.not_comparable && a.rank !== null && (a.frontier || beatenBy(a).length === 0);
   const chartArms = v.arms_data.map((a) => ({ ...a, frontier: best(a) }));
   return (
     <ViewShell head={v} active="Overview" query={query}>
@@ -51,7 +60,13 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           cohort={v.cohort}
         />
       </Suspense>
-      <h2>{v.no_comparison ? "Setups (not ranked: no overall scores)" : "Setups ranked"}</h2>
+      <h2>
+        {v.no_comparison
+          ? "Setups (not ranked: no overall scores)"
+          : noneRanked
+            ? "Setups (not ranked: they cannot be compared yet)"
+            : "Setups ranked"}
+      </h2>
       <Explain label="What do the columns mean?" testid="leaderboard-help">
         <ul>
           <li>
@@ -81,14 +96,33 @@ export default async function OverviewPage({ params, searchParams }: Props) {
       {v.arms_data.length > 0 && v.arms_data.every((a) => (a.blocks.value ?? 0) > 0) && (
         <p className="empty" data-testid="all-ruled-out">
           Every setup showed at least one problem that rules it out (the Quality view lists them), so none could be
-          chosen as it is. The order below is shown for reference only.
+          chosen as it is.{noneRanked ? "" : " The ranks still show which scored best."}
         </p>
       )}
+      {!v.no_comparison && !noneRanked && unranked.length > 0 && (
+        <p className="small" data-testid="unranked-note">
+          A setup is ranked only against setups scored the same way: against the same set of passages a judge has
+          graded, with the same scoring, and with a grade for every result shown.{" "}
+          {unranked.length === 1 ? "One setup is" : `${unranked.length} setups are`} not, so{" "}
+          {unranked.length === 1 ? "it has" : "they have"} no rank (shown as –), only the reason, and{" "}
+          {unranked.length === 1 ? "comes" : "come"} last.
+        </p>
+      )}
+      {noneRanked && (
+        <p className="empty" data-testid="none-ranked">
+          This run cannot be ranked yet. A setup is ranked only against setups scored the same way: against the same set
+          of passages a judge has graded, with the same scoring, and with a grade for every result shown. Here none can
+          be: {reasons.join("; ")}. To get a ranking, finish what is missing: for incomplete grading, grade the
+          remaining passages (the list &quot;things left out or flagged&quot; at the bottom names the questions), then
+          reload. Rows are in setup-name order; the scores are for reference.
+        </p>
+      )}
+      <p className="small muted">On a narrow screen the table scrolls sideways for time and cost.</p>
       <div className="scroll">
         <table data-testid="leaderboard">
           <thead>
             <tr>
-              {v.no_comparison ? null : <th>#</th>}
+              {v.no_comparison || noneRanked ? null : <th>#</th>}
               <th>Setup</th>
               <th className="n">Overall score</th>
               <th className="n">Typical time</th>
@@ -100,12 +134,17 @@ export default async function OverviewPage({ params, searchParams }: Props) {
             </tr>
           </thead>
           <tbody>
-            {ranked.map((a, i) => (
+            {ranked.map((a) => (
               <tr key={a.arm_id}>
-                {v.no_comparison ? null : <td>{i + 1}</td>}
+                {v.no_comparison || noneRanked ? null : <td>{a.rank ?? "–"}</td>}
                 <td>
                   <strong>{a.arm_id}</strong>
                   <div className="small muted arm-meaning">{label[a.arm_id]?.meaning}</div>
+                  {a.unranked && !v.no_comparison && !noneRanked ? (
+                    <div className="small verdict-bad" data-testid={`unranked-${a.arm_id}`}>
+                      not ranked: {a.unranked}
+                    </div>
+                  ) : null}
                 </td>
                 <td className="n">
                   <strong>
@@ -155,6 +194,9 @@ export default async function OverviewPage({ params, searchParams }: Props) {
       )}
 
       <h2>Score against time and cost</h2>
+      {noneRanked && (
+        <p className="small">No ranking in this run (see above): the chart shows the scores for reference.</p>
+      )}
       <p className="small muted">
         Each dot is a setup: higher is better results, further left is faster. Coloured dots with a heavy outline are
         the best trade-offs

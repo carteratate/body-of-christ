@@ -121,7 +121,9 @@
   "calibration_note": "No passage was graded twice in this run,",
   "context": {
    "disagreements": [],
+   "higher": 0,
    "judged_both": 0,
+   "lower": 0,
    "note": "No passage in this run was graded both a"
   },
   "preferences": 0,

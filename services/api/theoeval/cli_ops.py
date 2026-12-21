@@ -227,6 +227,15 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     plan = _plan(args)
     if plan is None:
         return NOT_YET
+    from theoeval.suites.plan import registry_pipeline
+
+    cited = [a.arm_id for a in plan.arms
+             if a.pipeline and getattr(registry_pipeline(a.pipeline), "citation", None) is not None]
+    if cited:
+        print(f"refused: {', '.join(cited)} are citation setups (#728). They cannot run paid yet: no live "
+              "citation proposer is connected, and connecting one needs Carter's approval. They run offline "
+              "on stand-ins in the tests (theoeval.citation_source).", file=sys.stderr)
+        return REFUSED
     cache = StageCache(home(args))
     cached = cache.keys("retrieval")
     f = forecast(plan, cached_keys=cached, max_card_tokens=args.max_card_tokens)
@@ -327,17 +336,27 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
 
     from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 
+    from theoeval.scoring_run import POOL_JUDGED
+
     base = {s.case_id: s for s in baseline if s.case_id is not None and s.value is not None}
     cand = {s.case_id: s for s in candidate if s.case_id is not None and s.value is not None}
     common = sorted(base.keys() & cand.keys())
     mismatched = [c for c in common if base[c].pool_version != cand[c].pool_version]
-    paired = [c for c in common if c not in mismatched]
+    # A question whose pool is not wholly graded is not compared (Carter's review item 2).
+    partly = [c for c in common if c not in mismatched
+              and any((j := s.components.get(POOL_JUDGED)) is not None and j < 1 for s in (base[c], cand[c]))]
+    paired = [c for c in common if c not in mismatched and c not in partly]
     deltas = {c: round(cand[c].value - base[c].value, 4) for c in paired}
     return {
         "cases_paired": len(paired),
         "only_baseline": sorted(base.keys() - cand.keys()),
         "only_candidate": sorted(cand.keys() - base.keys()),
         "pool_version_differs": mismatched,
+        "partly_graded": partly,
+        "comparable": bool(paired),
+        "reason": None if paired else (
+            "no question was scored against the same graded passages by both" if mismatched and not partly
+            else "no question both scored is wholly graded" if partly else "no question was scored by both"),
         "mean_difference": round(mean(deltas.values()), 4) if deltas else None,
         "median_difference": round(median(deltas.values()), 4) if deltas else None,
         "win_tie_loss": [sum(d > 0 for d in deltas.values()), sum(d == 0 for d in deltas.values()),
@@ -347,6 +366,24 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
             {c: base[c].value for c in paired}, {c: cand[c].value for c in paired},
             families=families, seed=seed, iterations=BOOTSTRAP_ITERATIONS)),
     }
+
+
+def _same_scoring(b_run: str, c_run: str, base: list[Any], cand: list[Any], profile: str,
+                  home: Path | None) -> None:
+    """Refuse a comparison of setups not scored the same way (Carter's review item 2): another
+    profile in the scores, or two runs scored by different versions of the scoring code. Pools
+    are checked question by question in :func:`compare`."""
+    from theoeval.artifacts import RunDir
+
+    other = sorted({s.profile for s in (*base, *cand)} - {profile})
+    if other:
+        raise SystemExit(f"not comparable: the {profile} scores hold scores of another profile ({', '.join(other)})")
+    if b_run != c_run:
+        # A run that names no version was scored by the first one, as the dashboard reads it.
+        versions = {r: RunDir.open(r, home).manifest().metric_version or "scoring-v1" for r in (b_run, c_run)}
+        if versions[b_run] != versions[c_run]:
+            raise SystemExit(f"not comparable: {b_run} was scored by {versions[b_run]} and "
+                             f"{c_run} by {versions[c_run]} of the scoring code")
 
 
 def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
@@ -363,11 +400,16 @@ def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
         raise SystemExit(f"name the arms: --baseline {b_arms} --candidate {c_arms}")
     if b_run == c_run and b_arm == c_arm:
         raise SystemExit("baseline and candidate are the same arm of the same run")
+    _same_scoring(b_run, c_run, [s for s in b_all if s.arm_id == b_arm], [s for s in c_all if s.arm_id == c_arm],
+                  args.profile, home(args))
     families = {**_families(b_run, home(args)), **_families(c_run, home(args))}
     result = compare([s for s in b_all if s.arm_id == b_arm], [s for s in c_all if s.arm_id == c_arm],
                      families=families, seed=args.seed)
     _print({"profile": args.profile, "baseline": f"{b_run}/{b_arm}", "candidate": f"{c_run}/{c_arm}", **result},
            args.json)
+    if not result["comparable"]:
+        print(f"not comparable: {result['reason']}", file=sys.stderr)
+        return 1
     return 0
 
 
@@ -630,7 +672,8 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
 
     c = sub.add_parser("compare", help="paired per-case score differences between two arms or runs")
     c.add_argument("--runs", nargs="+", required=True, metavar="RUN_ID", help="one run (compare two of its arms) or two")
-    c.add_argument("--profile", default="position-v1")
+    c.add_argument("--profile", default="original-v1",
+                   help="scoring profile (default: the dashboard's standard one, original-v1)")
     c.add_argument("--baseline", metavar="ARM")
     c.add_argument("--candidate", metavar="ARM")
     c.add_argument("--seed", type=int, default=0, help="the bootstrap's seed")

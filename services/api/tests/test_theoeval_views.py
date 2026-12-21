@@ -404,12 +404,37 @@ def test_reliability_lists_where_the_displayed_context_changes_a_grade(tmp_path)
     rd.append(raw[0].model_copy(update={"judgment_id": "ctx-displayed-b", "context_variant": "displayed",
                                         "subject_hash": "ctx-b-0", "grade": (raw[0].grade + 2) % 5}))
     export_run(rd)
-    ctx = TestClient(make_app(tmp_path)).get("/api/runs/ctx/views/reliability").json()["judge"]["context"]
+    judge = TestClient(make_app(tmp_path)).get("/api/runs/ctx/views/reliability").json()["judge"]
+    ctx = judge["context"]
     assert ctx["judged_both"] == 3
+    # The first passage's two contexts are two requests, not one passage graded twice: the
+    # judge-consistency check has nothing to compare.
+    assert judge["calibration"] is None
     by_subject = {d["subject_hash"]: d for d in ctx["disagreements"]}
     assert set(by_subject) == {"ctx-a-1", "ctx-b-0"}  # context A of the first passage agrees with raw
     assert by_subject["ctx-a-1"]["raw"] == raw[1].grade
     assert by_subject["ctx-b-0"]["displayed"] == (raw[0].grade + 2) % 5
+    assert (ctx["higher"], ctx["lower"]) == (
+        sum(d["displayed"] > d["raw"] for d in ctx["disagreements"]),
+        sum(d["displayed"] < d["raw"] for d in ctx["disagreements"]))
+
+
+def test_the_synthetic_run_grades_some_cards_as_shown_and_the_scores_ignore_those_grades(client, synthetic):
+    """J7: the synthetic run has cards graded with an attached context, some differently, so the
+    Reliability tab has disagreements to show; scores still read the grade alone."""
+    ctx = client.get("/api/runs/views-synthetic/views/reliability").json()["judge"]["context"]
+    assert ctx["judged_both"] > 0 and ctx["disagreements"]
+    assert ctx["higher"] + ctx["lower"] == len(ctx["disagreements"])
+    assert len(ctx["disagreements"]) < ctx["judged_both"]  # some agree
+    for d in ctx["disagreements"]:
+        assert abs(d["displayed"] - d["raw"]) == 1
+    r = RunReader(synthetic.path)
+    try:
+        raw = {(j.case_id, j.passage_id): j.grade for j in r.judgments
+               if j.task == "passage" and j.context_variant == "raw"}
+        assert all(r.grades[k][0] == g for k, g in raw.items() if k in r.grades)
+    finally:
+        r.close()
 
 
 def test_reliability_says_when_no_passage_was_graded_both_ways(client):

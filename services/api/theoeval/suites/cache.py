@@ -50,6 +50,13 @@ class StageCache:
             raise CacheError(f"cache entry {path} does not match its key")
         return entry["value"]
 
+    def discard(self, stage: str, inputs: Mapping[str, Any]) -> None:
+        """Move a damaged entry aside (``<key>.json.damaged``, kept to look at), so the
+        stage can be bought and stored again. Entries are never changed in place."""
+        path = self._path(stage, stage_fingerprint(stage, inputs))
+        if path.exists():
+            path.replace(path.with_name(path.name + ".damaged"))
+
     def put(self, stage: str, inputs: Mapping[str, Any], value: Any) -> str:
         key = stage_fingerprint(stage, inputs)
         path = self._path(stage, key)
