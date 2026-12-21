@@ -304,6 +304,25 @@ def run_synthetic(home: Path | None = None, run_id: str | None = None, n_cases: 
             else:
                 judge.grade_set(c.case.question, j.subject_hash)
 
+        # G6: a third of the displayed cards are also graded as shown, with an attached context
+        # (invented here); about half of those read a grade differently. No rng draw and no judge
+        # call (added after the judge above), so no score, time or cost moves; the grade counts by
+        # outcome include them, and the judge cost leaves them out.
+        displayed_judgments: list[Judgment] = []
+        displayed = sorted({e.passage_id for e in events if e.stage == "display"})
+        for p in (p for p in displayed if int(sha256(p)[:8], 16) % 3 == 0):
+            subject = passage_subject_hash(c.passages[p], sha256(f"synthetic context of {p}"))
+            shift = 0 if int(sha256(p)[8:16], 16) % 2 else (-1 if grades[p] >= 2 else 1)
+            displayed_judgments.append(Judgment(
+                judgment_id=f"synthetic:passage-displayed:{p}", case_id=c.case.case_id, task="passage",
+                request_hash=request_hash(c.case.case_id, "passage", subject, RUBRIC_VERSION, model=None, effort=None,
+                                          context_variant="displayed"),
+                subject_hash=subject, passage_id=p, context_variant="displayed", rubric_version=RUBRIC_VERSION,
+                backend="synthetic", grade=grades[p] + shift,
+                justification="Synthetic grade with an invented attached context; no model produced it.",
+            ))
+        judgments += displayed_judgments
+
         # Usage on every span, priced at the pinned fixture rates (an estimate, never spend).
         spans: list[ProviderSpan] = []
         for s in records["provider_spans.jsonl"]:
