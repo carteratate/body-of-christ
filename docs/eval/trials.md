@@ -15,7 +15,7 @@ cd services/api && .venv/bin/pip install -r requirements-dev.lock
 .venv/bin/python -m theoeval --help
 ```
 
- Its `.env` link gives the API
+The main checkout's `.env` link gives the API
 its settings, and the code reads that file itself, so never `source` it. `python -m theoeval
 trial show N` prints a trial's commands again.
 
