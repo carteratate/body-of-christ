@@ -1,6 +1,6 @@
 # Gap audit: the evaluation platform against its plan (#686)
 
-Audited 20 Dec 2026 (US time) against `origin/master` 7860bb65 (after #754). Every capability the plan
+Audited 20 Dec 2026 (US time) against `origin/master` c0f3854e (after #757). Every capability the plan
 asks for has one status:
 
 - **implemented**: the code is on master, but no test exercises it (or the row is a rule
@@ -25,7 +25,6 @@ lanes building the platform.
 - #752: Carter item 3, which grade feeds which measure (raw vs displayed-context);
 - #755 and #759: Carter item 2, no rank for a setup that can't be compared, and the
   dashboard scored on the frozen pool;
-- #757: #728 PR B, citation setups on the real proposer;
 - #758: Carter item 1, Trial 1 readiness (the preflight names the judging account).
 
 Branches with no PR yet: `feat/eval-judge-measure` (Carter item 5, a measurement report for
@@ -41,9 +40,9 @@ run here; CI runs them.
 | Status | Rows |
 |---|---:|
 | implemented | 16 |
-| offline-tested | 214 |
+| offline-tested | 216 |
 | real-provider-tested | 0 |
-| outstanding | 36 |
+| outstanding | 34 |
 | **Total** | 266 |
 
 ---
@@ -377,7 +376,7 @@ run here; CI runs them.
 |---|---|---|---|
 | Catalogue at A0, A1, A2: deterministic, versioned, compact, cache-friendly | offline-tested | `app/citations/catalogue.py`; citation_proposer.py `test_levels_nest_and_only_list_the_searched_collections`, `test_the_catalogue_is_deterministic_and_versioned` (#739) | |
 | Proposer may return zero citations | offline-tested | citation_proposer.py `test_propose_reads_the_answer_and_allows_none`; citation_arms.py `test_zero_citations_is_an_answer_not_an_error` | |
-| Proposer for Luna, Haiku and a configurable frontier model | outstanding | aliases in `theoeval/proposer.py:33`; only `FakeProposer` on master | The live port is on #757 (#728 PR B, open) |
+| Proposer for Luna, Haiku and a configurable frontier model | offline-tested | `theoeval/proposer.py` (`Proposer`, aliases at line 33); citation_run.py `test_with_a_setup_the_proposer_has_its_own_worst_case_in_the_approval`, `test_a_second_run_reuses_the_proposals_and_pays_nothing_for_them` (#757) | Not run: a paid citation run is refused until gate 1 has a budget |
 | Deterministic resolver as a reusable corpus capability, wired to no live route | offline-tested | `app/citations/resolver.py`; citations.py `test_the_resolver_imports_no_database_network_or_model_client`, `test_resolves_in_each_scheme` (#737) | |
 | Outcome taxonomy; unresolved never all called hallucinations | offline-tested | citations.py `test_every_outcome_is_reachable`, `test_not_found_never_calls_a_missing_work_invented`, `test_a_missing_part_of_a_held_work_is_a_corpus_gap_not_an_invention`; citation_view.py `test_outcomes_are_kept_apart_never_one_hallucination_count` | |
 | Resolver diagnostic suite | offline-tested | `suites/citation_resolver.json`; citation_suite.py `test_every_case_gives_its_expected_outcome` (#742) | |
@@ -392,7 +391,7 @@ run here; CI runs them.
 | Extra exceptional and strong passages, by collection and category; matched and expanded apart | offline-tested | citation_view.py `test_new_strong_passages_are_counted_against_productions_trace`, `test_breakdowns_by_collection_and_category`, `test_budgets_are_listed_apart_and_production_is_the_reference` (#735) | |
 | Citations dashboard view in plain words | offline-tested | `runs/[runId]/citations/page.tsx`; citation_view.py `test_every_citation_figure_has_a_definition_and_plain_words` | |
 | Staged screening plan before the full matrix | implemented | `docs/eval/citation-screening.md` (#731, #743, #753) | |
-| Citation arms run through the live runner | outstanding | citation_arms.py `test_citation_arms_refuse_to_run_paid_and_through_the_shared_runner` | #757 (#728 PR B, open), then a budget for gate 1 |
+| Citation arms run through the live runner | offline-tested | citation_arms.py `test_citation_arms_refuse_to_run_paid_and_through_the_shared_runner`; citation_run.py `test_citation_arms_run_and_share_one_proposal_per_question`, `test_the_cli_refuses_a_paid_citation_run_in_plain_words` (#757) | Carter: a budget for gate 1 |
 
 ---
 
@@ -434,4 +433,4 @@ Steps marked **Carter** are his.
 3. Code still to build for later experiments: experiment definition files
    (`plan --experiment`), the trace drill-down and figure uncertainty
    (`feat/eval-trace-drill`), repricing at today's prices, budget-sweep and native-budget
-   setups, and the live citation run (#757).
+   setups. The citation run is built (#757); gate 1 needs Carter's budget.
