@@ -327,20 +327,27 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
 
     from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 
+    from theoeval.scoring_run import POOL_JUDGED
+
     base = {s.case_id: s for s in baseline if s.case_id is not None and s.value is not None}
     cand = {s.case_id: s for s in candidate if s.case_id is not None and s.value is not None}
     common = sorted(base.keys() & cand.keys())
     mismatched = [c for c in common if base[c].pool_version != cand[c].pool_version]
-    paired = [c for c in common if c not in mismatched]
+    # A question whose pool is not wholly graded is not compared (Carter's review item 2).
+    partly = [c for c in common if c not in mismatched
+              and any((s.components.get(POOL_JUDGED) or 1) < 1 for s in (base[c], cand[c]))]
+    paired = [c for c in common if c not in mismatched and c not in partly]
     deltas = {c: round(cand[c].value - base[c].value, 4) for c in paired}
     return {
         "cases_paired": len(paired),
         "only_baseline": sorted(base.keys() - cand.keys()),
         "only_candidate": sorted(cand.keys() - base.keys()),
         "pool_version_differs": mismatched,
+        "partly_graded": partly,
         "comparable": bool(paired),
-        "reason": None if paired else ("no question was scored against the same graded passages by both"
-                                       if mismatched else "no question was scored by both"),
+        "reason": None if paired else (
+            "no question was scored against the same graded passages by both" if mismatched and not partly
+            else "no question both scored is wholly graded" if partly else "no question was scored by both"),
         "mean_difference": round(mean(deltas.values()), 4) if deltas else None,
         "median_difference": round(median(deltas.values()), 4) if deltas else None,
         "win_tie_loss": [sum(d > 0 for d in deltas.values()), sum(d == 0 for d in deltas.values()),
@@ -363,10 +370,11 @@ def _same_scoring(b_run: str, c_run: str, base: list[Any], cand: list[Any], prof
     if other:
         raise SystemExit(f"not comparable: the {profile} scores hold scores of another profile ({', '.join(other)})")
     if b_run != c_run:
-        versions = {r: RunDir.open(r, home).manifest().metric_version for r in (b_run, c_run)}
+        # A run that names no version was scored by the first one, as the dashboard reads it.
+        versions = {r: RunDir.open(r, home).manifest().metric_version or "scoring-v1" for r in (b_run, c_run)}
         if versions[b_run] != versions[c_run]:
-            raise SystemExit(f"not comparable: {b_run} was scored by {versions[b_run] or 'an unnamed version'} and "
-                             f"{c_run} by {versions[c_run] or 'an unnamed version'} of the scoring code")
+            raise SystemExit(f"not comparable: {b_run} was scored by {versions[b_run]} and "
+                             f"{c_run} by {versions[c_run]} of the scoring code")
 
 
 def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
@@ -390,6 +398,9 @@ def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
                      families=families, seed=args.seed)
     _print({"profile": args.profile, "baseline": f"{b_run}/{b_arm}", "candidate": f"{c_run}/{c_arm}", **result},
            args.json)
+    if not result["comparable"]:
+        print(f"not comparable: {result['reason']}", file=sys.stderr)
+        return 1
     return 0
 
 

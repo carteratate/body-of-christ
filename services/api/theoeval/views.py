@@ -307,7 +307,9 @@ class Views:
             if latency_cap is not None and (t is None or t > latency_cap):
                 why.append("its time is unknown" if t is None else f"typically takes {t:.0f} ms, above {latency_cap:g} ms")
             a["filtered_out"] = why
-        frontier, dominated = self._pareto([a for a in arms if not a["filtered_out"]])
+        self._rank(arms)
+        # A setup with no rank is never on the frontier, nor beats one that is.
+        frontier, dominated = self._pareto([a for a in arms if not a["filtered_out"] and a["unranked"] is None])
         for a in arms:
             a["frontier"] = a["arm_id"] in frontier
             a["dominated_by"] = dominated.get(a["arm_id"], [])
@@ -316,7 +318,6 @@ class Views:
             if a["pool_judged"] is not None and a["pool_judged"] < 1:
                 missing.append(f"complete grading (only {_pct(a['pool_judged'])} of the passages graded)")
             a["not_comparable"] = f"can't tell: no {', '.join(missing)}" if missing else None
-        self._rank(arms)
         return {**self._head(), "view": "overview", "comparable_cases": n, "arms_data": arms,
                 "filters": {"exclude_blocked": exclude_blocked, "cost_cap": cost_cap, "latency_cap": latency_cap},
                 "frontier_note": "A setup is beaten when another is at least as good on score, typical time and "
@@ -327,14 +328,15 @@ class Views:
         """Carter's review item 2: a setup is ranked only against setups scored the same way: the
         same graded pool (version), the same scoring profile, every card graded. One that is not
         gets no rank, only the reason; the rest are ranked by overall score."""
-        pools = {s.arm_id: s.pool_version for s in self.scores if s.case_id is None and s.value is not None}
-        shared = max(set(pools.values()), key=list(pools.values()).count) if pools else None
+        # Defensive until the views read a frozen pool (part B): score_run gives every arm one
+        # pool label today. Setups on different pools are none of them ranked, never a majority.
+        pools = {s.pool_version for s in self.scores if s.case_id is None and s.value is not None}
         for a in arms:
             why = []
             if a["Q"]["value"] is None:
                 why.append("no overall score on the questions every setup answered")
-            elif pools.get(a["arm_id"]) != shared:
-                why.append("scored against a different set of graded passages than the others")
+            elif len(pools) > 1:
+                why.append("the setups were scored against different sets of graded passages")
             if a["pool_judged"] is not None and a["pool_judged"] < 1:
                 why.append(f"grading is incomplete (only {_pct(a['pool_judged'])} of the passages graded)")
             a["unranked"] = "; ".join(why) or None
