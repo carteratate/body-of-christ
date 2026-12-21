@@ -373,5 +373,7 @@ ceiling.
    The report's "Batch size" section proposes one (`batch_choice` in the JSON). A size holds
    when, against b1, within-one agreement is at least 95%, severe disagreements are at most
    2%, and its kappa is at most 0.05 below b1's repeat kappa. The proposal is the largest
-   size that holds with every smaller size holding too. These are the defaults of Carter
-   question 10, to be confirmed.
+   size that holds with every smaller size holding too. A size compared on fewer than all
+   the manifest's pairs is partly judged and does not hold yet. The kappa baseline is b1's
+   own three-draw repeat kappa. These are the defaults of Carter question 10, to be
+   confirmed.

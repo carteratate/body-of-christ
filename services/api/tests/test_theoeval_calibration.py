@@ -654,6 +654,10 @@ def test_the_largest_batch_that_holds_is_proposed_and_none_is_skipped_over():
     vs = {"passage:b5": _ps(100, 0.98, 1, 0.81), "passage:b25": _ps(100, 0.99, 0, 0.82)}
     got = recommend_batch(rep, vs, planned=["passage:b1", "passage:b5", "passage:b10", "passage:b25", "set"])
     assert got["batch"] == "passage:b5" and got["checked"][1]["why"] == "no valid judgments yet"
+    # A size compared on only some of the pairs is partly judged: it does not hold yet.
+    vs = {"passage:b5": _ps(100, 0.98, 1, 0.81), "passage:b10": _ps(3, 1.0, 0, 0.82)}
+    got = recommend_batch(rep, vs, pairs=100)
+    assert got["batch"] == "passage:b5" and got["checked"][1]["why"] == "partly judged (3 of 100 pairs)"
 
 
 def test_the_report_proposes_a_batch(manifest, source, cases):

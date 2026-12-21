@@ -129,12 +129,14 @@ def _size(cond: str) -> int | None:
 
 
 def recommend_batch(passage_repeat: dict[str, PairStats], vs_single: dict[str, PairStats],
-                    planned: Iterable[str] = ()) -> dict:
+                    planned: Iterable[str] = (), pairs: int | None = None) -> dict:
     """The largest batch size that holds, with every smaller one holding too, so one bad
     size is never skipped over. Single-passage judging (b1) is the floor and always holds.
     A size with no pairs, or an undefined kappa, does not hold: nothing shows it agrees.
     ``planned`` names every batch condition the run planned, so a size with no valid grade
-    at all (every output invalid, or not judged yet) is checked too, and stops the proposal."""
+    at all (every output invalid, or not judged yet) is checked too, and stops the proposal.
+    ``pairs`` is how many manifest pairs there are: a size compared on fewer of them, or a
+    b1 baseline judged on fewer, is only partly judged and does not hold yet."""
     base = passage_repeat.get("passage:b1")
     rule = {"within_one_min": WITHIN_ONE_MIN, "severe_max": SEVERE_MAX, "kappa_gap_max": KAPPA_GAP_MAX,
             "b1_repeat_kappa": base.kappa if base else None}
@@ -147,6 +149,8 @@ def recommend_batch(passage_repeat: dict[str, PairStats], vs_single: dict[str, P
             why.append("no valid judgments yet")
         elif not s.n:
             why.append("no pairs judged both ways")
+        elif pairs is not None and s.n < pairs:
+            why.append(f"partly judged ({s.n} of {pairs} pairs)")
         else:
             if s.within_one is None or s.within_one < WITHIN_ONE_MIN:
                 why.append(f"within one grade {_pct(s.within_one)}, below {_pct(WITHIN_ONE_MIN)}")
@@ -262,7 +266,7 @@ def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complet
         histograms={c: {g: h[g] for g in range(GRADES)} for c, h in sorted(hist.items())},
         spread=spread, set_repeat=set_repeat, set_order=set_order, preference_repeat=pref_repeat,
         side_reversals=reversals, side_pairs=pairs_n, tie_mismatches=tie_mismatch, preference_counts=dict(counts),
-        batch_choice=recommend_batch(passage_repeat, vs_single, planned=conditions.values()),
+        batch_choice=recommend_batch(passage_repeat, vs_single, planned=conditions.values(), pairs=len(pair_subjects)),
     )
 
 
