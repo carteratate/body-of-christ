@@ -625,3 +625,37 @@ def test_after_judging_the_suggested_ceiling_covers_the_whole_run(manifest, sour
     assert used > 0 and ceiling > used and f"{used:,} tokens this run has already used" in md
     report = _judge(run, cases, FakeJudge(), limits=Limits(max_tokens=ceiling))
     assert report.complete
+
+
+
+# --- Gap J8: proposing a batch size ------------------------------------------------------------
+
+
+def _ps(n, within, severe, kappa):
+    return PairStats(n=n, exact=within, within_one=within, severe=severe, kappa=kappa)
+
+
+def test_the_largest_batch_that_holds_is_proposed_and_none_is_skipped_over():
+    from theoeval.calibration.agreement import recommend_batch
+
+    rep = {"passage:b1": _ps(300, 0.97, 3, 0.82)}
+    vs = {"passage:b5": _ps(100, 0.98, 1, 0.81), "passage:b10": _ps(100, 0.96, 2, 0.79),
+          "passage:b25": _ps(100, 0.91, 5, 0.72)}
+    got = recommend_batch(rep, vs)
+    assert got["batch"] == "passage:b10"
+    assert [c["holds"] for c in got["checked"]] == [True, True, False]
+    assert "within one grade 91%" in got["checked"][2]["why"] and "severe 5%" in got["checked"][2]["why"]
+    # b10 fails on kappa alone, so b25 is not proposed even though it would hold.
+    vs["passage:b10"] = _ps(100, 0.99, 0, 0.70)
+    vs["passage:b25"] = _ps(100, 0.99, 0, 0.82)
+    assert recommend_batch(rep, vs)["batch"] == "passage:b5"
+    assert recommend_batch({}, vs)["batch"] is None  # no single-passage baseline, nothing to propose
+
+
+def test_the_report_proposes_a_batch(manifest, source, cases):
+    run, _ = _prepare(manifest, source, cases, run_id="j8", batch_sizes=(1, 5), repeats=2)
+    _judge(run, cases, FakeJudge())
+    r = write_report(run)
+    assert r.batch_choice["batch"] in {"passage:b1", "passage:b5"}
+    md = (run.path / "derived" / "calibration_agreement.md").read_text()
+    assert "## Batch size" in md and "You confirm it" in md
