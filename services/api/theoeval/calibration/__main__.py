@@ -11,6 +11,8 @@ except ``judge`` is offline and starts no process.
     python -m theoeval.calibration judge --run CAL_RUN --extra-usage-off-confirmed YYYY-MM-DD
                                          [--max-jobs N] [--max-tokens N] [--concurrency 1]
         preflight, then judge on the subscription (Carter runs this); resumable
+    python -m theoeval.calibration extend --run CAL_RUN [--sample 20] [--to 5] [--seed 0]
+        bring a fixed sample of pairs to five single-passage draws; forecasts the added jobs
     python -m theoeval.calibration report --run CAL_RUN
         agreement from the judgment records; writes derived/calibration_agreement.{md,json}
 """
@@ -63,12 +65,19 @@ def _manifest(name: str) -> CalibrationManifest:
 
 
 def _forecast_md(run: RunDir, pilot: str | None, tpw: int | None) -> str:
-    from theoeval.judge.queue import JobBook
+    from theoeval.judge.jobs import TERMINAL
+    from theoeval.judge.queue import JobBook, Limits
 
     plan = load_plan(run)
     book = JobBook.load(run)
     usage = pilot_usage(RunDir.open(pilot)) if pilot else None
-    md = render_forecast(forecast(list(book.jobs.values()), plan["conditions"], pilot=usage, tokens_per_window=tpw))
+    # What the queue would still send: before judging, every job; after, what is left.
+    # Unjudgeable jobs are closed when planned; they stay in so the forecast still counts them.
+    open_jobs = [j for jid, j in book.jobs.items() if not j.jobable or (
+        book.state(jid) not in TERMINAL and book.tries(jid) < Limits().max_tries)]
+    f = forecast(open_jobs, plan["conditions"], pilot=usage, tokens_per_window=tpw)
+    f.used_tokens = book.tokens_used()
+    md = render_forecast(f)
     atomic_write_text(run.path / "forecast.md", md + "\n")
     return md
 
@@ -93,6 +102,13 @@ def main(argv: list[str] | None = None) -> int:
         q.add_argument("--pilot", default=None)
         q.add_argument("--tokens-per-window", type=int, default=None)
     f.add_argument("--run", required=True)
+    x = sub.add_parser("extend", help="bring a fixed sample of pairs to more single-passage draws")
+    x.add_argument("--run", required=True)
+    x.add_argument("--sample", type=int, default=20, help="how many pairs")
+    x.add_argument("--seed", type=int, default=0)
+    x.add_argument("--to", type=int, default=5, help="draws each sampled pair is brought to")
+    x.add_argument("--pilot")
+    x.add_argument("--tokens-per-window", type=int)
     j = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
     j.add_argument("--run", required=True)
     j.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
@@ -138,6 +154,16 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "forecast":
         print(_forecast_md(RunDir.open(a.run), a.pilot, a.tokens_per_window))
+        return 0
+    if a.cmd == "extend":
+        from theoeval.calibration.plan import extend_repeats
+
+        run = RunDir.open(a.run)
+        added = extend_repeats(run, cases=_cases(), texts=JsonlTextStore(run.path / TEXTS), sample=a.sample,
+                               seed=a.seed, to=a.to)
+        print(f"{len(added)} jobs planned (any already planned are kept, not added twice) for up to "
+              f"{a.sample} pairs, up to {a.to} draws; nothing sent")
+        print(_forecast_md(run, a.pilot, a.tokens_per_window))
         return 0
     if a.cmd == "report":
         from theoeval.calibration.agreement import render_report, write_report
