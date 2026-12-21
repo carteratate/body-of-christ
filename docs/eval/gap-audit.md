@@ -22,7 +22,8 @@ earlier gap list (`~/overnight/lanes/eval-gaps.md`); eval1, eval2b and eval2c ar
 lanes building the platform.
 
 **Still open, not counted as done:** #768, which makes `judge measure` name the account the
-preflight checked (a follow-up to #761; no status depends on it). Every other eval-platform PR
+preflight checked (a follow-up to #761), and #769, a first-time-reader wording pass over the
+dashboard before Trial 1. No status depends on either. Every other eval-platform PR
 from Carter's 20 Dec items 1–5 and the gap list has merged (#752, #754, #755, #758, #759,
 #761, #766).
 
