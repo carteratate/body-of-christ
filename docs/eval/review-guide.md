@@ -43,9 +43,15 @@ checks (#745) are merged as you approved them, and their draft tags are cleared 
    - retire the old benchmark's judge;
    - who writes the 20 unseen "holdout" questions;
    - what budgets to test for the setups without Cohere;
-   - when a batch of passages is judged reliably enough (question 10). The proposed default:
-     the largest batch whose grades agree within one point with one-at-a-time judging at
-     least 95% of the time. The calibration report then names that batch, and you confirm it.
+   - when a batch of passages is judged reliably enough (question 10). The proposed default
+     is the largest batch whose grades, against judging one passage at a time:
+     - agree within one grade at least 95% of the time;
+     - disagree badly at most 2% of the time;
+     - and keep a weighted kappa no more than 0.05 below one-at-a-time judging's own
+       repeat kappa.
+
+     The calibration report already applies it (#750) and names that batch; you confirm it
+     or change the rule.
 
 ## What it is for
 
@@ -137,10 +143,12 @@ the dashboard: compare, then drill down
 
 Every check runs offline and costs nothing. Run the commands from `services/api` of a
 checkout on current master, after the one-time setup in `docs/eval/runbook.md` ("Local
-setup"). Your main checkout on the Lenovo is on an old branch with no `theoeval`, so first:
+setup"). Your main checkout on the Lenovo is on an old branch with no `theoeval`, so first
+move it to current master. (`git switch master` fails there: another worktree holds
+`master`, so check out the latest master commit directly.)
 
 ```sh
-git switch master && git pull
+git fetch origin && git switch --detach origin/master
 cd services/api && .venv/bin/pip install -r requirements-dev.lock
 .venv/bin/python -m theoeval --help
 ```
@@ -167,9 +175,10 @@ None of the offline commands needs the `.env` (#762).
     - full-100: everything.
   - **Search situations:** a new visitor's default, the 3, 4 and 5 result settings, focused
     search, and the work, issuer and genre filters.
-  - **A dry-run plan** counts every request before anything is spent: `estimated_provider_requests`
-    is the calls a run makes when nothing fails, and each stage's `requests_max` the most it
-    can make, before the providers' own retries. An interrupted run
+  - **A dry-run plan** counts the requests before anything is spent.
+    `estimated_provider_requests` counts one per search step (HyDE and embedding make several
+    calls inside theirs). Each stage's `requests_max` is the most calls in one pass, before
+    the providers' own retries and before any search is redone. An interrupted run
     resumes without repeating paid work.
   - Check: `.venv/bin/python -m theoeval plan --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch`.
     That pipeline name is production's search setup. The command prints the plan and its cost
@@ -201,11 +210,11 @@ None of the offline commands needs the `.env` (#762).
   - A paid run refuses to start without a cap, an approver's name and a run name. The name
     is recorded as given; what makes it your approval is that only you run paid commands. It also refuses when the cap can't cover one search at its
     worst. During the run, each call's worst case is set aside before it is sent, so the run never passes the cap.
-  - A test blocks the network and runs the offline commands (`validate`, `plan`, `run` with a
-    fixture, `compare`, `losses`, `judge command` and `judge pilot --dry-run`, and every
-    paid-run refusal) to prove nothing calls out. `serve` and `dashboard` start servers and
-    are left out; `sample`, `judge prepare`, calibration and the trial rehearsals have tests
-    of their own.
+  - A test blocks the network and runs the offline commands (`sample`, `export`,
+    `validate`, `plan`, `run --fixture prayer --fastlane`, `compare`, `losses`, `judge
+    command`, `judge --help`, `judge pilot --dry-run`, and every paid-run refusal) to prove
+    nothing calls out. `serve` and `dashboard` start servers and are left out; `score`,
+    `judge prepare`, calibration and the trial rehearsals have tests of their own.
   - Check: `.venv/bin/python -m theoeval --help`.
   - Check: `.venv/bin/python -m pytest -q tests/test_theoeval_offline.py`.
 - **The live runner and the calibration tools (step 4 code, not yet run).**
@@ -222,11 +231,12 @@ Merged:
 - an empty result list scores zero instead of being skipped;
 - a partly judged question is flagged;
 - the trace figures count each question once;
-- `theoeval score` scores a run against a saved, versioned set of grades. Runs are compared on
-  the same grades only when they are judged into the same set: each judged run gets its own
-  set by default (`RUN-pool`), so for a comparison pass the same `--pool NAME` to `judge
-  prepare` for every run, then score each run with that pool;
-- time to the first strong card, separated in Speed (PR #720);
+- `theoeval score` scores a run against a saved, versioned set of grades (a pool). Runs are
+  compared on the same grades only when they are scored on the same pool version. Each judged
+  run gets its own pool by default (`RUN-pool`), and each `prepare` into a shared pool adds a
+  new version. So for a comparison: prepare and judge every run into the same `--pool NAME`
+  first, then score every run with the last `--pool-version` that `prepare` printed;
+- time to the first strong card is measured (PR #720); the Speed page doesn't show it yet;
 - judging a captured run (G23, PR #724);
 - each stored score carries its chance range (G5, #738);
 - Reliability lists where the attached passage changes a passage's grade (G6, #726);
@@ -296,6 +306,7 @@ Merged:
   - `.venv/bin/python -m theoeval score --run RUN --pool POOL --pool-version N` then scores
     the run. `judge prepare` prints this command with the right pool and version; copy it
     from there, because once there is more than one pool, `score` without `--pool` refuses.
+    To compare several runs, see "the same grades" above: one pool, the last version.
 - **Only a real session can confirm some judge facts:**
   - that the login is your subscription with no API key;
   - that the model is exactly the one requested;
@@ -316,10 +327,10 @@ Merged:
   - the leaderboard still gives a rank number to a setup that can't be compared (one missing
     a score, a time, a cost or complete grades);
   - browser render time and repricing at today's prices are not measured.
-- **Citation-directed retrieval** has never called a real model. The live connection, one
-  proposal shared across the setups that use it, and running the setups from the run command
-  are built (#757); a paid citation run is refused until gate 1 of the screening plan has your
-  budget.
+- **Citation-directed retrieval** has never called a real model. The paid path for a proposer
+  call, its price, and one proposal shared across the setups that use it are built (#757).
+  There is no live proposer yet, so the run command refuses citation setups until you approve
+  one, with gate 1's budget.
 - **Experiments not yet possible:**
   - the plan's tests of individual retrieval paths have a switch now (PR #721), not yet used
     in a real run;
@@ -455,16 +466,17 @@ platform's own forecasts, at the pinned production prices of 23 September 2026.
 - **What runs:** production's setup on the 10 smoke-10 questions.
 - **Cost:** about **$0.36** expected, under a **$5 cap**. The worst case is $0.76 for one
   search and $7.59 for all ten, with every provider call's own retries billed; if every search
-  were also redone up to five times it would be $45.54, the figure the approval sheet prints
-  as `worst_case_usd`. The cap has to cover only one search's worst case to start; the run stops cleanly at the cap,
+  were also redone up to five times it would be $45.54, the figure the approval block prints
+  as `worst_case_usd` (the forecast block above it prints the $7.59 figure under the same
+  name). The cap has to cover only one search's worst case to start; the run stops cleanly at the cap,
   so $5 covers at least six searches at their worst. Only what is used is spent.
 - **It tells us:** that live search runs through the platform, and whether its costs match
   the forecast. Its searches are kept so they can be judged later (see G23 above).
 
 **For later, for comparison:**
 - All eight setups on smoke-10: about $1.25 expected. The cap only has to cover one search at
-  its worst; `plan --approval` prints how far a given cap goes. Judging: about 2,160 passages
-  if only the cards shown are judged (`--scope displayed`), more with every stage's passages,
+  its worst; `plan --approval` prints how far a given cap goes. Judging: at most 2,160 passages
+  (fewer once passages shared between setups are counted once) if only the cards shown are judged (`--scope displayed`), more with every stage's passages,
   and 80 sets.
 - Production on development-30: about $1.07 expected.
 
