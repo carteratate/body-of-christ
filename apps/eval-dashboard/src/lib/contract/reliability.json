@@ -27,6 +27,12 @@
     "n_contributing": 1,
     "numerator": 1,
     "scope": "questions where the reader got results i",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -42,6 +48,12 @@
     "n_contributing": 1,
     "numerator": 1,
     "scope": "searches that finished on their first tr",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -64,6 +76,12 @@
     "n_contributing": 1,
     "numerator": 1,
     "scope": "questions where the reader got results i",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -79,6 +97,12 @@
     "n_contributing": 1,
     "numerator": 1,
     "scope": "searches that finished on their first tr",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -295,6 +319,12 @@
         "n_contributing": 10,
         "numerator": 10,
         "scope": "entries with a valid raw grade from this",
+        "uncertainty": {
+         "interval": null,
+         "kind": "none",
+         "level": null,
+         "note": "No range is worked out for this figure: "
+        },
         "unit": null,
         "value": 0.8333333333333334,
         "version": "judgeview-v1"
@@ -385,6 +415,12 @@
      "n_contributing": 2,
      "numerator": 2,
      "scope": "jobs whose last try ended valid, uncerta",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.4,
      "version": "judgeview-v1"
@@ -397,6 +433,12 @@
      "n_contributing": 0,
      "numerator": 2,
      "scope": "tries that count against the retry cap: ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 2,
      "version": "judgeview-v1"
@@ -413,6 +455,12 @@
      "n_contributing": 3,
      "numerator": null,
      "scope": "jobs still to judge: never tried, stoppe",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 3,
      "version": "judgeview-v1"

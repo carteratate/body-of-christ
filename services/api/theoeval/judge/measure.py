@@ -167,7 +167,7 @@ def measure(run: RunDir, *, before: UsageReading | None = None, after: UsageRead
     passage_n = sum(g["passages"] for g in groups.values() if g["task"] == "passage")
 
     return {
-        "run": run.path.name, "account": account,
+        "run": run.path.name, **_account(run, account),
         "time": {
             "started": events[0].at.isoformat() if events else None,
             "ended": events[-1].at.isoformat() if events else None,
@@ -237,8 +237,15 @@ def _signed(x: float) -> str:
 def render(r: dict[str, Any]) -> str:
     """The report in plain words, one figure a line."""
     t, k, q, b, u, re = r["time"], r["tokens"], r["requests"], r["batching"], r["usage"], r["reuse"]
+    who = r.get("account_named") or {}
+    named = ", ".join(x for x in (who.get("email"), who.get("config_dir")) if x)
     lines = [f"What judging run {r['run']} used" + (f" on account {r['account']}" if r["account"] else "")
+             + ((f" (the preflight checked {who['preflight_account'] or 'another folder'}: {named})"
+                 if who.get("differs") else f" ({named}, as the preflight checked it)") if named else "")
              + ", to weigh against other use of the same subscription:"]
+    if who.get("differs"):
+        lines.append(f"- Note: --account {r['account']} is not the account the preflight checked "
+                     f"({who['preflight_account'] or 'neither a nor b'}); the usage readings may be another account's.")
     if not q["sent"]:
         lines.append("- Nothing has been sent yet: no time, tokens or requests to report.")
     else:
@@ -286,15 +293,38 @@ def render(r: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _preflight(run: RunDir) -> dict[str, Any]:
+    path = run.path / "judge_preflight.json"
+    try:
+        data = json.loads(path.read_text("utf-8")) if path.exists() else {}
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _account(run: RunDir, given: str | None) -> dict[str, Any]:
+    """The account the report names: ``given`` (``--account``) or the one the preflight
+    checked (its ``config_dir``: ``.claude-a`` is ``a``), with the preflight's email masked as
+    the dashboard shows it and its config directory."""
+    from theoeval.judgeview import _masked
+
+    pre = _preflight(run)
+    checked = account_of(run)
+    email, cfg = pre.get("account_email"), pre.get("config_dir")
+    def named_cfg(c: object) -> bool:
+        return isinstance(c, str) and bool(c)
+
+    named = {"email": _masked(email) if isinstance(email, str) and email else None,
+             "config_dir": cfg if isinstance(cfg, str) and cfg else None,
+             # Only a preflight that recorded its folder can disagree with --account.
+             "preflight_account": checked, "differs": bool(given and named_cfg(cfg) and given != checked)}
+    return {"account": given or checked, "account_named": named}
+
+
 def account_of(run: RunDir) -> str | None:
     """``a`` or ``b`` from the preflight report's config directory (``PreflightReport.config_dir``,
     recorded once the preflight names the account), when it names one."""
-    path = run.path / "judge_preflight.json"
-    if not path.exists():
+    cfg = _preflight(run).get("config_dir")
+    if not isinstance(cfg, str) or not cfg:
         return None
-    try:
-        cfg = json.loads(path.read_text("utf-8")).get("config_dir") or ""
-    except (OSError, ValueError):
-        return None
-    name = Path(cfg).name
-    return name.removeprefix(".claude-") if name.startswith(".claude-") else None
+    return {".claude-a": "a", ".claude-b": "b"}.get(Path(cfg).name)  # Carter's two accounts only

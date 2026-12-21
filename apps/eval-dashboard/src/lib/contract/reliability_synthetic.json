@@ -35,6 +35,12 @@
     "n_contributing": 5,
     "numerator": 5,
     "scope": "questions where the reader got results i",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -52,6 +58,12 @@
     "n_contributing": 5,
     "numerator": 5,
     "scope": "searches that finished on their first tr",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -85,6 +97,12 @@
     "n_contributing": 5,
     "numerator": 4,
     "scope": "questions where the reader got results i",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 0.8,
     "version": "reliability-v1"
@@ -102,6 +120,12 @@
     "n_contributing": 5,
     "numerator": 4,
     "scope": "searches that finished on their first tr",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 0.8,
     "version": "reliability-v1"
@@ -126,6 +150,12 @@
     "n_contributing": 5,
     "numerator": 5,
     "scope": "questions where the reader got results i",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -143,6 +173,12 @@
     "n_contributing": 5,
     "numerator": 5,
     "scope": "searches that finished on their first tr",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -167,6 +203,12 @@
     "n_contributing": 6,
     "numerator": 5,
     "scope": "questions where the reader got results i",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -191,6 +233,12 @@
     "n_contributing": 5,
     "numerator": 4,
     "scope": "searches that finished on their first tr",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 0.8,
     "version": "reliability-v1"

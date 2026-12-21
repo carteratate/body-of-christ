@@ -44,6 +44,12 @@ export default async function TracePage({ params, searchParams }: Props) {
     q.set("arm", arm);
     return q.toString();
   };
+  const stageQuery = (stage: string) => {
+    const q = new URLSearchParams(query);
+    q.set("arm", v.arm);
+    q.set("stage", stage);
+    return q.toString();
+  };
   const paths = Object.keys(v.paths).sort();
   return (
     <ViewShell head={v} active="Trace" query={query}>
@@ -63,7 +69,8 @@ export default async function TracePage({ params, searchParams }: Props) {
       <p className="small muted">
         Setup {v.arm}: {v.arms.find((a) => a.arm_id === v.arm)?.meaning} · {v.attempts} finished search(es). Each figure
         is an average over the questions (when a step ran more than once within one, its counts are added up and its
-        rates averaged); tap one to see what it covers. The small grey name under each step is its name in the code.
+        rates averaged); tap one to see what it covers. Tap a step&apos;s name for every passage it saw, question by
+        question. The small grey name under each step is its name in the code.
       </p>
 
       <h2>What each step did</h2>
@@ -100,6 +107,7 @@ export default async function TracePage({ params, searchParams }: Props) {
                   {l}
                 </th>
               ))}
+              <th>Grades in</th>
               <th>Grades out</th>
             </tr>
           </thead>
@@ -107,7 +115,13 @@ export default async function TracePage({ params, searchParams }: Props) {
             {v.stages.map((s) => (
               <tr key={s.stage}>
                 <td>
-                  {stageName(s.stage)}
+                  <Link
+                    href={`/runs/${run}/trace/transition?${stageQuery(s.stage)}`}
+                    data-testid={`drill-${s.stage}`}
+                    title="Every passage this step saw, question by question"
+                  >
+                    {stageName(s.stage)}
+                  </Link>
                   <div className="small muted">{s.stage}</div>
                 </td>
                 {FIGS.map(([k]) => (
@@ -115,6 +129,7 @@ export default async function TracePage({ params, searchParams }: Props) {
                     {s.retrieval && !["n_out"].includes(k) ? "—" : <Fig f={s.figures[k]} defs={defs} />}
                   </td>
                 ))}
+                <td>{s.in_grades ? <Hist h={s.in_grades} /> : <span className="muted">—</span>}</td>
                 <td>
                   <Hist h={s.out_grades} />
                 </td>

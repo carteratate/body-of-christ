@@ -33,6 +33,12 @@
     "n_contributing": 0,
     "numerator": null,
     "scope": "candidate minus a101 over the 2 paired q",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "usd",
     "value": -0.0028597799999999993,
     "version": "fixture-2026-12-20"
@@ -45,6 +51,12 @@
     "n_contributing": 0,
     "numerator": null,
     "scope": "candidate minus a101 over the 2 paired q",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 529.0,
     "version": "timing-v1"
@@ -57,6 +69,12 @@
     "n_contributing": 0,
     "numerator": null,
     "scope": "candidate minus a101 over the 2 paired q",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 0.0,
     "version": "scoring-v1/original-v1"
@@ -72,6 +90,12 @@
     "n_contributing": 0,
     "numerator": null,
     "scope": "candidate minus a011 over the 2 paired q",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "usd",
     "value": 0.003131789999999999,
     "version": "fixture-2026-12-20"
@@ -84,6 +108,12 @@
     "n_contributing": 0,
     "numerator": null,
     "scope": "candidate minus a011 over the 2 paired q",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 218.0,
     "version": "timing-v1"
@@ -96,6 +126,12 @@
     "n_contributing": 0,
     "numerator": null,
     "scope": "candidate minus a011 over the 2 paired q",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 10.825934427175781,
     "version": "scoring-v1/original-v1"
@@ -111,6 +147,12 @@
     "n_contributing": 0,
     "numerator": null,
     "scope": "candidate minus a110 over the 2 paired q",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "usd",
     "value": 0.01381029,
     "version": "fixture-2026-12-20"
@@ -123,6 +165,12 @@
     "n_contributing": 0,
     "numerator": null,
     "scope": "candidate minus a110 over the 2 paired q",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 1949.0,
     "version": "timing-v1"
@@ -135,6 +183,12 @@
     "n_contributing": 0,
     "numerator": null,
     "scope": "candidate minus a110 over the 2 paired q",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": null,
     "value": 1.5919327687818026,
     "version": "scoring-v1/original-v1"
@@ -316,6 +370,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "estimated standalone cost of this provid",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "usd",
     "value": 0.002,
     "version": "fixture-2026-12-20"
@@ -332,6 +392,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "time this provider-call stage spends on ",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 359.2,
     "version": "timing-v1"
@@ -350,6 +416,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "estimated standalone cost of this provid",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "usd",
     "value": 4.3799999999999996e-06,
     "version": "fixture-2026-12-20"
@@ -366,6 +438,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "time this provider-call stage spends on ",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 125.4,
     "version": "timing-v1"
@@ -384,6 +462,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "estimated standalone cost of this provid",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "usd",
     "value": 0.0022811999999999997,
     "version": "fixture-2026-12-20"
@@ -400,6 +484,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "time this provider-call stage spends on ",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 941.2,
     "version": "timing-v1"
@@ -418,6 +508,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "estimated standalone cost of this provid",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "usd",
     "value": 0.013229399999999999,
     "version": "fixture-2026-12-20"
@@ -434,6 +530,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "time this provider-call stage spends on ",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 2150.8,
     "version": "timing-v1"
@@ -454,6 +556,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "estimated standalone cost of this provid",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "usd",
     "value": null,
     "version": "fixture-2026-12-20"
@@ -470,6 +578,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "time this provider-call stage spends on ",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 0.0,
     "version": "timing-v1"
@@ -490,6 +604,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "estimated standalone cost of this provid",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "usd",
     "value": null,
     "version": "fixture-2026-12-20"
@@ -506,6 +626,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "time this provider-call stage spends on ",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 160.6,
     "version": "timing-v1"
@@ -526,6 +652,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "estimated standalone cost of this provid",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "usd",
     "value": null,
     "version": "fixture-2026-12-20"
@@ -542,6 +674,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "time this provider-call stage spends on ",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 87.6,
     "version": "timing-v1"
@@ -564,6 +702,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -580,6 +724,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -596,6 +746,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -612,6 +768,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1.2,
      "version": "transitions-v2"
@@ -628,6 +790,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -644,6 +812,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -660,6 +834,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -676,6 +856,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 7,
      "version": "transitions-v2"
@@ -692,6 +878,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -708,6 +900,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -724,6 +922,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 2.6,
      "version": "transitions-v2"
@@ -740,6 +944,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -756,6 +966,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -772,6 +988,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -788,6 +1010,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0,
      "version": "transitions-v2"
@@ -822,6 +1050,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -838,6 +1072,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -854,6 +1094,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -870,6 +1116,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.6,
      "version": "transitions-v2"
@@ -886,6 +1138,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -902,6 +1160,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -918,6 +1182,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -934,6 +1204,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 6.6,
      "version": "transitions-v2"
@@ -950,6 +1226,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -966,6 +1248,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -982,6 +1270,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 2.4,
      "version": "transitions-v2"
@@ -998,6 +1292,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1014,6 +1314,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1030,6 +1336,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1046,6 +1358,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0,
      "version": "transitions-v2"
@@ -1080,6 +1398,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1096,6 +1420,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1112,6 +1442,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1128,6 +1464,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1.2,
      "version": "transitions-v2"
@@ -1144,6 +1486,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1160,6 +1508,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1176,6 +1530,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1192,6 +1552,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 9,
      "version": "transitions-v2"
@@ -1208,6 +1574,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1224,6 +1596,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1240,6 +1618,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 3.4,
      "version": "transitions-v2"
@@ -1256,6 +1640,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1272,6 +1662,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1288,6 +1684,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": null,
      "version": "transitions-v2"
@@ -1304,6 +1706,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0,
      "version": "transitions-v2"
@@ -1338,6 +1746,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.0,
      "version": "transitions-v2"
@@ -1354,6 +1768,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1.0,
      "version": "transitions-v2"
@@ -1370,6 +1790,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs added",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 2,
      "version": "transitions-v2"
@@ -1386,6 +1812,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs added",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 2,
      "version": "transitions-v2"
@@ -1402,6 +1834,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1.0,
      "version": "transitions-v2"
@@ -1418,6 +1856,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.0,
      "version": "transitions-v2"
@@ -1434,6 +1878,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs added",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 13.8,
      "version": "transitions-v2"
@@ -1450,6 +1900,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs added",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 13.8,
      "version": "transitions-v2"
@@ -1466,6 +1922,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs added",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0,
      "version": "transitions-v2"
@@ -1482,6 +1944,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs added",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 4.8,
      "version": "transitions-v2"
@@ -1498,6 +1966,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs added",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 4.8,
      "version": "transitions-v2"
@@ -1514,6 +1988,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1.0,
      "version": "transitions-v2"
@@ -1530,6 +2010,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs avera",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1.0,
      "version": "transitions-v2"
@@ -1546,6 +2032,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs added",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0,
      "version": "transitions-v2"
@@ -1562,6 +2054,12 @@
      "n_contributing": 5,
      "numerator": null,
      "scope": "for each question, the step's runs added",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0,
      "version": "transitions-v2"

@@ -230,3 +230,87 @@ def test_a_job_closed_as_unjudgeable_at_dispatch_sent_nothing(run):
     _send(run, passage, 1, 0)
     _end(run, passage, 1, "unjudgeable", 1, span=False)
     assert measure(run)["tokens"]["requests_without_usage"] == 0
+
+
+def _preflight(run, cfg="/home/op/.claude-b", email="carter.example@example.com"):
+    (run.path / "judge_preflight.json").write_text(json.dumps({"config_dir": cfg, "account_email": email}))
+
+
+def test_the_report_names_the_account_the_preflight_checked_with_the_email_masked(run):
+    _preflight(run)
+    r = measure(run)
+    assert r["account"] == "b"
+    assert r["account_named"]["email"] == "c***@example.com" and r["account_named"]["config_dir"] == "/home/op/.claude-b"
+    text = render(r)
+    assert "on account b (c***@example.com, /home/op/.claude-b, as the preflight checked it)" in text
+    assert "carter.example" not in text and "carter.example" not in json.dumps(r)
+    assert "Note:" not in text
+
+
+def test_a_preflight_on_another_folder_is_named_but_has_no_letter(run):
+    _preflight(run, cfg="/srv/claude-work")
+    r = measure(run)
+    assert r["account"] is None and "(c***@example.com, /srv/claude-work, as the preflight checked it)" in render(r)
+
+
+def test_an_account_given_that_differs_from_the_preflight_is_said(run):
+    _preflight(run)
+    text = render(measure(run, account="a"))
+    assert "on account a" in text and "--account a is not the account the preflight checked (b)" in text
+
+
+def test_the_cli_takes_the_hourly_log_account_from_the_preflight(run, tmp_path):
+    from theoeval.judge.__main__ import main
+
+    _judge(run)
+    _preflight(run)
+    log = tmp_path / "log.csv"
+    log.write_text("time,acct,session_pct,week_pct\n"
+                   "2026-12-21T03:58:00-05:00,a,90,90\n"
+                   "2026-12-21T03:58:00-05:00,b,10,30\n"
+                   "2026-12-21T04:10:00-05:00,a,95,95\n"
+                   "2026-12-21T04:10:00-05:00,b,14,31\n")
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert main(["measure", "--run", "measure-test", "--usage-log", str(log)]) == 0  # no --account
+    assert "on account b (c***@example.com" in out.getvalue() and "10% -> 14%" in out.getvalue()
+    assert json.loads((run.path / OUT).read_text())["account"] == "b"
+
+
+@pytest.mark.parametrize("content", ["[not an object", "[1, 2]", '"a string"', "{}",
+                                     '{"config_dir": null, "account_email": null}', '{"config_dir": 7}'])
+def test_a_damaged_or_older_preflight_names_nothing(run, content):
+    (run.path / "judge_preflight.json").write_text(content)
+    r = measure(run)
+    assert r["account"] is None and r["account_named"]["email"] is None and "Note:" not in render(r)
+
+
+def test_a_preflight_that_recorded_no_folder_cannot_disagree_with_account(run):
+    _preflight(run, cfg=None)
+    text = render(measure(run, account="a"))
+    assert "on account a (c***@example.com, as the preflight checked it)" in text and "Note:" not in text
+
+
+def test_an_override_does_not_lend_its_letter_to_the_other_accounts_details(run):
+    _preflight(run)
+    assert "on account a (the preflight checked b: c***@example.com, /home/op/.claude-b)" in render(measure(run, account="a"))
+
+
+def test_only_carters_two_folders_get_a_letter(run):
+    _preflight(run, cfg="/home/op/.claude-work")
+    assert account_of(run) is None
+
+
+def test_the_cli_reads_the_log_of_the_account_it_was_given_over_the_preflights(run, tmp_path):
+    from theoeval.judge.__main__ import main
+
+    _judge(run)
+    _preflight(run)  # b
+    log = tmp_path / "log.csv"
+    log.write_text("time,acct,session_pct,week_pct\n"
+                   "2026-12-21T03:58:00-05:00,a,40,50\n2026-12-21T03:58:00-05:00,b,10,30\n"
+                   "2026-12-21T04:10:00-05:00,a,45,51\n2026-12-21T04:10:00-05:00,b,14,31\n")
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert main(["measure", "--run", "measure-test", "--account", "a", "--usage-log", str(log)]) == 0
+    assert "40% -> 45%" in out.getvalue() and "is not the account the preflight checked (b)" in out.getvalue()
