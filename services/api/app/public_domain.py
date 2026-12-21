@@ -22,7 +22,12 @@ from functools import lru_cache
 from pathlib import Path
 
 LIST_PATH = Path(__file__).with_name("public_domain_documents.json")
-INVENTORY_PATH = Path(__file__).resolve().parents[3] / "datapipeline" / "rights_inventory.json"
+
+
+def inventory_path() -> Path:
+    """The rights inventory, in a repo checkout only. Never resolved at import: the API
+    image holds this file at /app/app/, with no datapipeline/ above it."""
+    return Path(__file__).resolve().parents[3] / "datapipeline" / "rights_inventory.json"
 
 
 def from_inventory(rows: list[dict]) -> list[str]:
@@ -41,6 +46,6 @@ def is_public_domain(doc_id: str) -> bool:
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["--write"]:
-    ids = from_inventory(json.loads(INVENTORY_PATH.read_text()))
+    ids = from_inventory(json.loads(inventory_path().read_text()))
     LIST_PATH.write_text(json.dumps(ids, indent=0) + "\n")
     print(f"wrote {len(ids)} public-domain document IDs to {LIST_PATH.name}")
