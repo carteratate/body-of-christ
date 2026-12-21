@@ -218,19 +218,29 @@ function ContextGrades({ v, run }: { v: ReliabilityView; run: string }) {
         <p>
           Some cards come with a second passage shown beside them, its context: for an objection in the Summa, the reply
           that answers it; for a reply, the objection it answers. The judge grades such a passage twice, in two separate
-          requests: once <strong>alone</strong>, as the search found it, and once <strong>as shown</strong>, with that
-          context beside it.
+          requests:
+        </p>
+        <ul>
+          <li>
+            <strong>Alone</strong> (the raw grade): the passage as the search found it. This measures the search itself:
+            did it find a good passage?
+          </li>
+          <li>
+            <strong>As shown</strong> (the displayed-context grade): the passage with the context beside it, as the
+            reader sees the card. This measures what the reader finally gets.
+          </li>
+        </ul>
+        <p>
+          They can differ because the context changes what the passage means. An objection read alone can seem to argue
+          against the Church&apos;s teaching and read as weak; with the reply beside it, the card gives the whole answer
+          and can read as stronger. Context can also make a passage look less on point.
         </p>
         <p>
-          The two can differ because the context changes what the passage says. An objection read alone can seem to
-          argue the opposite of the Church&apos;s answer, so it reads as weaker; with the reply beside it, the card
-          gives the whole answer and can read as stronger. Context can also make a passage look less on point.
-        </p>
-        <p>
-          The scores on every tab use the grade <strong>alone</strong>. A disagreement does not mean the judge is
-          inconsistent (that is the &quot;graded twice&quot; check above, which compares the same request): it means
-          that for that card, the score may not match what the reader actually sees. A few disagreements are expected;
-          many, or many in one direction, mean the scores under- or over-rate the cards that come with context.
+          Both grades are kept so you can look at them, and they are never added together: every score on every tab uses
+          the grade <strong>alone</strong>. A disagreement does not mean the judge is inconsistent (the &quot;graded
+          twice&quot; check above compares the same request twice). It means that for that card, the score measures the
+          search, not what the reader sees. A few disagreements are expected; many, or many in one direction, mean the
+          cards that come with context read better or worse than their scores say.
         </p>
       </Explain>
       {c.judged_both === 0 ? (

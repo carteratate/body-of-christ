@@ -907,9 +907,11 @@ class Views:
             "judged_both": len(compared), "disagreements": differ,
             "higher": sum(d["displayed"] > d["raw"] for d in differ),
             "lower": sum(d["displayed"] < d["raw"] for d in differ),
-            "note": "Each passage graded alone (raw) and with an attached context the reader shows beside it "
-                    "(displayed), one row per context. Scores use the raw grade; a disagreement shows where "
-                    "that context changes how the passage reads." if compared else
+            "note": "Each passage graded alone (raw: the quality of what the search found) and with an attached "
+                    "context the reader sees beside it (displayed: the quality of the card the reader gets), one "
+                    "row per context. The two are kept apart and never added together; scores use the raw "
+                    "grade. A disagreement shows where the context changes what the passage means."
+                    if compared else
                     "No passage in this run was graded both alone and with its displayed context."}
         prefs = [j for j in self.r.judgments if j.task == "preference" and j.status == "valid"]
         statuses = defaultdict(int)
