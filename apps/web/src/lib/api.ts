@@ -858,6 +858,9 @@ export interface SourceDocument {
   facts?: DocumentFacts | null;
   /** Corpus cleanup 4.3: how many texts of this document are read online instead. */
   held_count?: number;
+  /** Public /library only: a visitor without an account may open it in the reader
+   *  (public domain and full text). The API enforces the same rule on every read. */
+  open_to_guests?: boolean;
   /** See DocumentInfo.overview_notes (4.4). The row of an excerpt-only document, whose
    *  overview answers 403, shows them. */
   overview_notes?: unknown;

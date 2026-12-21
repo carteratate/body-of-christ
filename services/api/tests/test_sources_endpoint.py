@@ -127,7 +127,7 @@ def test_public_library_sends_only_the_public_metadata():
     # The serialized response has exactly the public fields.
     assert set(resp.model_dump()["sources"][0]) == {
         "id", "collection", "title", "author", "year", "translation", "metadata",
-        "chunk_count", "reader_access", "source_url", "held_count",
+        "chunk_count", "reader_access", "source_url", "held_count", "open_to_guests",
     }
     # The same query as the signed-in list, so retired documents stay out of both.
     assert pool.conn.fetch.await_args_list[0].args[0].startswith(sources._SOURCES_SQL.split("{")[0])
@@ -202,3 +202,22 @@ def test_public_library_refuses_a_database_without_reader_access():
         with pytest.raises(HTTPException) as err:
             asyncio.run(sources.get_public_library())
     assert err.value.status_code == 503
+
+
+def test_public_library_marks_only_public_domain_full_text_documents_open_to_guests():
+    from app import public_domain
+    pool = FakePool()
+    pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
+    a, b, c = _fresh_public(pool)
+    ids = [r["id"] for r in _rows()]
+    with a, b, c, patch.object(public_domain, "document_ids", return_value=frozenset(ids)):
+        resp = asyncio.run(sources.get_public_library())
+    for s in resp.sources:
+        # Listed as public domain, yet only the full-text ones open; d-ccc is excerpt-only.
+        assert s.open_to_guests == (s.reader_access == "full"), s.id
+    assert any(s.open_to_guests for s in resp.sources)
+    assert not next(s for s in resp.sources if s.id == "d-ccc").open_to_guests
+    with a, b, c:
+        pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
+        with patch.object(public_domain, "document_ids", return_value=frozenset()):
+            assert not any(s.open_to_guests for s in asyncio.run(sources.get_public_library()).sources)
