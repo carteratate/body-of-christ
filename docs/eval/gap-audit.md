@@ -21,8 +21,10 @@ for the other `test_theoeval_*` files. Carter's 20 Dec decisions are "Carter ite
 earlier gap list (`~/overnight/lanes/eval-gaps.md`); eval1, eval2b and eval2c are the agent
 lanes building the platform.
 
-**Still open, not counted as done:** nothing. Every eval-platform PR from Carter's 20 Dec
-items 1–5 and the gap list has merged (#752, #754, #755, #758, #759, #761, #766).
+**Still open, not counted as done:** #768, which makes `judge measure` name the account the
+preflight checked (a follow-up to #761; no status depends on it). Every other eval-platform PR
+from Carter's 20 Dec items 1–5 and the gap list has merged (#752, #754, #755, #758, #759,
+#761, #766).
 
 **Tests run for this audit:** every `test_theoeval_*` file this audit cites, plus the old
 runner's guard tests, on master: all passed. The dashboard's own (vitest) tests were not
