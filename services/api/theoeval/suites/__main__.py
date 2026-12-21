@@ -35,6 +35,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--corpus", default="unresolved", help="corpus publication id (recorded in the capture key)")
     p.add_argument("--items", action="store_true", help="also print every plan item")
     args = ap.parse_args(argv)
+    from theoeval import offline_settings
+
+    offline_settings.load()  # offline only: works from a checkout with no .env (G-new-2)
 
     if args.cmd == "validate":
         validate()

@@ -291,6 +291,21 @@ def profile_from(params: dict[str, Any]) -> Profile:
                    yield_values=base.yield_values, signal_values=base.signal_values, k=base.k)
 
 
+# The frozen pool a run is scored against, per process: rebuilding it scans every run under the
+# home, so it is kept until the choice or any judgments or judge-jobs file changes.
+_BASIS_CACHE: dict[tuple[Any, ...], tuple[Any, list[Any], dict[str, Any]]] = {}
+
+
+def _judging_stamp(runs: Path) -> tuple[tuple[str, float], ...]:
+    out = []
+    for p in sorted(runs.glob("*/judg*.jsonl")):  # judgments.jsonl and judge_jobs.jsonl
+        try:
+            out.append((str(p), p.stat().st_mtime))
+        except OSError:
+            continue
+    return tuple(out)
+
+
 class RunReader:
     """One exported run, queried through DuckDB views over its Parquet tables."""
 
@@ -355,11 +370,84 @@ class RunReader:
     def pools(self) -> dict[str, list[str]]:
         return case_pools(self.attempts, self.events, self.passage_records)
 
+    @cached_property
+    def scoring_basis(self) -> tuple[Any, list[Any], dict[str, Any]]:
+        """Carter's review item 2: what every score of this run is measured against.
+        (FrozenPool, or None for the run's own grades, or False when nothing may be scored; the
+        judgments that grade; what the page says.) The frozen pool is the one ``theoeval score``
+        recorded, so the dashboard and ``theoeval compare`` rank on the same graded passages."""
+        from theoeval.artifacts import ArtifactError
+        from theoeval.cli_ops import FROZEN_CHOICE, PoolChoiceError, frozen_pool_for, read_frozen_choice
+
+        own = list(self.judgments)
+        try:
+            choice = read_frozen_choice(self.path)
+        except (OSError, ValueError) as exc:
+            return False, own, {"frozen": True, "label": None,
+                                "note": f"The record of which fixed set of graded passages this run was scored "
+                                        f"against ({FROZEN_CHOICE}) cannot be read ({exc}), so nothing is scored."}
+        if choice is None:
+            return None, own, {
+                "frozen": False, "label": None,
+                "note": "Scored against this run's own grades. The ranking holds within this run; comparing its "
+                        "scores with another run's may mislead, because each run's grades differ. To compare runs, "
+                        "rescore them against one fixed set of graded passages (the theoeval score command)."}
+        runs = self.path.parent
+        pool_dir = runs.parent / "pools" / str(choice.get("pool"))
+        try:
+            pool_stamp = pool_dir.stat().st_mtime
+        except OSError:
+            pool_stamp = None  # a deleted pool is a new key, so the views notice at once
+        key = (str(self.path), json.dumps(choice, sort_keys=True), _judging_stamp(runs), pool_stamp)
+        if key not in _BASIS_CACHE:
+            try:
+                frozen, judgments, _ = frozen_pool_for(self.path.name, runs.parent, pool=choice["pool"],
+                                                       version=choice["version"], rubric=choice["rubric"])
+            except (PoolChoiceError, ArtifactError, OSError, ValueError, KeyError) as exc:
+                return False, own, {"frozen": True, "label": choice.get("label"),
+                                    "note": f"The fixed set of graded passages this run was scored against "
+                                            f"('{choice.get('pool')}', version {choice.get('version')}) cannot be "
+                                            f"read ({exc}), so nothing is scored."}
+            if frozen.label != choice.get("label"):
+                basis = (False, own, {"frozen": True, "label": choice.get("label"),
+                                      "note": "The grades behind this run's fixed set of graded passages "
+                                              f"('{choice['pool']}', version {choice['version']}) have changed since "
+                                              "it was scored, so nothing is scored or ranked: run theoeval score "
+                                              "on it again."})
+            else:
+                basis = (frozen, judgments, {
+                    "frozen": True, "label": frozen.label,
+                    "note": f"Scored against a fixed set of graded passages, '{choice['pool']}' (version "
+                            f"{choice['version']}). Every run scored against the same set can be compared fairly, "
+                            "so the theoeval compare command, which compares setups and runs, ranks this run on "
+                            "the same set."})
+            _BASIS_CACHE[key] = basis
+        return _BASIS_CACHE[key]
+
+    @cached_property
+    def basis_grades(self) -> tuple[dict[tuple[str, str], tuple[int, list[str]]], dict[str, list[str]]]:
+        """(grades, case pools) keyed by this run's passage ids, from the scoring basis: the run's
+        own grades, or the frozen pool's, mapped back from subject to passage id."""
+        frozen, judgments, _ = self.scoring_basis
+        if not frozen:
+            return passage_grades(judgments) if frozen is None else {}, self.pools if frozen is None else {}
+        pools, grades = frozen.inputs(self.passage_records, self.events)
+        by_key: dict[str, list[str]] = defaultdict(list)
+        for pid, p in self.passage_records.items():
+            by_key[frozen.key(p)].append(pid)
+        # An entry only another run found has no passage id here: it keeps its subject key, so it
+        # still sets the ideal the diagnostics and gap reports measure against, as it does for Q.
+        out_grades = {(c, pid): g for (c, k), g in grades.items() for pid in by_key.get(k, [k])}
+        out_pools = {c: sorted({(by_key.get(k) or [k])[0] for k in ks}) for c, ks in pools.items()}
+        return out_grades, out_pools
+
     def exclusions(self, profile: Profile = ORIGINAL) -> list[dict[str, Any]]:
         """Everything left out of a score or scored with a penalty, with its reason (the plan:
         disclose every exclusion): excluded attempts, flagged attempts, and questions left out of
         every arm's average because some arm has no score for them."""
-        scored = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records, self.cases)
+        frozen, judgments, _ = self.scoring_basis
+        scored = [] if frozen is False else score_attempts(self.attempts, self.events, judgments, profile,
+                                                          self.passage_records, self.cases, frozen=frozen)
         out = [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
                 "reason": s.excluded} for s in scored if s.excluded]
         out += [{"attempt_id": s.attempt.attempt_id, "arm_id": s.attempt.arm_id, "case_id": s.attempt.case_id,
@@ -513,7 +601,7 @@ class RunReader:
         return {r["passage_id"]: r for r in rows}
 
     def _card(self, p: dict[str, Any], case_id: str, with_text: bool = True) -> dict[str, Any]:
-        g = self.grades.get((case_id, p["passage_id"]))
+        g = self.basis_grades[0].get((case_id, p["passage_id"]))
         out = {k: p[k] for k in ("passage_id", "document_id", "reference", "collection", "document_title", "author",
                                  "speaker", "voice", "date", "genre", "access", "lifecycle", "content_sha256")}
         out["grade"] = g[0] if g else None
@@ -587,9 +675,12 @@ class RunReader:
                                   "pool_version": r["pool_version"], "eligible": r["eligible"], "missing": r["missing"]}
                            for (arm, prof), r in frozen.items() if arm == a.arm_id},
             })
-        pool = sorted(({"passage_id": pid, "grade": (self.grades.get((case_id, pid)) or (None,))[0],
-                        "reference": passages[pid]["reference"], "document_title": passages[pid]["document_title"]}
-                       for pid in self.pools.get(case_id, [])), key=lambda r: (-(r["grade"] if r["grade"] is not None else -1), r["passage_id"]))
+        pool = sorted(({"passage_id": pid, "grade": (self.basis_grades[0].get((case_id, pid)) or (None,))[0],
+                        # A pool entry only another run found has no record here, only its subject.
+                        "reference": passages.get(pid, {}).get("reference"),
+                        "document_title": passages.get(pid, {}).get("document_title")
+                        or "found only by another run judged into the same fixed set"}
+                       for pid in self.basis_grades[1].get(case_id, [])), key=lambda r: (-(r["grade"] if r["grade"] is not None else -1), r["passage_id"]))
         return {"run": self.run_summary(), "indicators": self.indicators(), "case": self._case(case_id),
                 "pool": pool, "arms": out_arms}
 
@@ -640,7 +731,7 @@ class RunReader:
         def hist(ids: list[str]) -> dict[str, int]:
             h = {str(g): 0 for g in range(5)} | {"unjudged": 0}
             for pid in dict.fromkeys(ids):
-                g = self.grades.get((case_id, pid))
+                g = self.basis_grades[0].get((case_id, pid))
                 h["unjudged" if g is None else str(g[0])] += 1
             return h
 
@@ -671,10 +762,14 @@ class RunReader:
     # -- exploratory rescoring -------------------------------------------------------
 
     def explore(self, profile: Profile) -> dict[str, Any]:
-        per_attempt = score_attempts(self.attempts, self.events, self.judgments, profile, self.passage_records,
-                                     self.cases)
-        scores = score_run(self.manifest, self.attempts, self.events, self.judgments, profile, self.passage_records,
-                           self.cases)
+        frozen, judgments, _ = self.scoring_basis
+        if frozen is False:
+            per_attempt, scores = [], []
+        else:
+            per_attempt = score_attempts(self.attempts, self.events, judgments, profile, self.passage_records,
+                                         self.cases, frozen=frozen)
+            scores = score_run(self.manifest, self.attempts, self.events, judgments, profile, self.passage_records,
+                               self.cases, frozen=frozen)
         return {
             "exploratory": True,
             "profile": {"weights": profile.weights, "signal": profile.signal, "yield_scale": profile.yield_scale,
