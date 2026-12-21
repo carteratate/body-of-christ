@@ -93,6 +93,11 @@ def trials() -> dict[int, Trial]:
                  "Judge the prayer passages, both result lists and one side-by-side comparison."),
             Step("offline", "theoeval.judge", ("status", "--run", JUDGE_RUN),
                  "Show how many judging requests are done, pending or failed."),
+            Step("offline", "theoeval.judge",
+                 ("measure", "--run", JUDGE_RUN, "--before", "{usage_before}", "--after", "{usage_after}"),
+                 "Measure what the judging used: time, tokens, requests, batching, reuse, and the account's "
+                 "/usage before and after (type /usage on that account just before the judging step and "
+                 "just after it, and give each as SESSION/WEEK percent)."),
             Step("offline", "theoeval", ("score", "--run", SAMPLE_RUN, "--pool", POOL),
                  "Score the prayer run with the real grades instead of the example ones."),
             Step("view", "theoeval", ("dashboard",),
@@ -110,6 +115,11 @@ def trials() -> dict[int, Trial]:
                  "Judge them: each passage alone and in a batch of 25, so we learn what batching changes."),
             Step("offline", "theoeval.calibration", ("report", "--run", CAL_RUN),
                  "Write the agreement report: do grades change when passages are judged in batches?"),
+            Step("offline", "theoeval.judge",
+                 ("measure", "--run", CAL_RUN, "--before", "{usage_before}", "--after", "{usage_after}"),
+                 "Measure what the judging used: time, tokens, requests, batching, reuse, and the account's "
+                 "/usage before and after (type /usage on that account just before the judging step and "
+                 "just after it, and give each as SESSION/WEEK percent)."),
         )),
         3: Trial(3, "One paid live search run on the ten smoke questions", (
             Step("offline", "theoeval",
@@ -302,7 +312,9 @@ def rehearse(number: int, home: Path | None = None, *, cap: str = "5") -> Rehear
                      "the real settings: run it from the trials worktree, whose services/api/.env is linked (docs/eval/trials.md)")]
         return r
     home = home or Path(tempfile.mkdtemp(prefix=f"theoeval-rehearsal-{number}-"))
-    values = {"date": date.today().isoformat(), "cap": cap, "who": "rehearsal", "case": _prayer_case()}
+    # The rehearsal's stand-in judge uses no subscription, so its /usage readings are equal.
+    values = {"date": date.today().isoformat(), "cap": cap, "who": "rehearsal", "case": _prayer_case(),
+              "usage_before": "0/0", "usage_after": "0/0"}
     r = Rehearsal(trial, home)
     try:
         stand_ins = _stand_ins(home, number)
