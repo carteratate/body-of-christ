@@ -79,6 +79,7 @@ note today's date. You pass that date as `--extra-usage-off-confirmed`.
 .venv/bin/python -m theoeval.judge preflight --extra-usage-off-confirmed YYYY-MM-DD
 .venv/bin/python -m theoeval.judge pilot --run trial1-judge --extra-usage-off-confirmed YYYY-MM-DD
 .venv/bin/python -m theoeval.judge status --run trial1-judge
+.venv/bin/python -m theoeval.judge measure --run trial1-judge --before S/W --after S/W
 .venv/bin/python -m theoeval score --run trial1-sample --pool prayer-pool
 .venv/bin/python -m theoeval dashboard
 ```
@@ -92,6 +93,12 @@ note today's date. You pass that date as `--extra-usage-off-confirmed`.
 4. **`pilot`** prints the same seven checks, then `stopped: done; dispatched 5 …;
    states {'valid': 5}`.
 5. **`status`** prints `valid 5`.
+5a. **`measure`** prints what the judging used, one line each: time, tokens, requests and
+   retries, passages per request, reuse, and the account's usage before and after. For
+   `--before` and `--after`, type `/usage` in a Claude session on the same account just
+   before step 4 and just after it, and give each reading as `SESSION/WEEK` percent (for
+   example `12/30`). The readings are account-wide, so keep other work off that account
+   while the trial runs.
 6. **`score`** prints `run trial1-sample rescored against pool prayer-pool/v1+…:
    original-v1 4 score(s), position-v1 4 score(s)`.
 7. **The dashboard** (http://localhost:3100): open run `trial1-sample`. Its scores now
@@ -156,6 +163,7 @@ for the full calibration, which you will approve separately.
 .venv/bin/python -m theoeval.calibration prepare --name trial2-pilot --run trial2-judge --batch-sizes 1 25 --repeats 1
 .venv/bin/python -m theoeval.calibration judge --run trial2-judge --extra-usage-off-confirmed YYYY-MM-DD
 .venv/bin/python -m theoeval.calibration report --run trial2-judge
+.venv/bin/python -m theoeval.judge measure --run trial2-judge --before S/W --after S/W
 ```
 
 **What you should see.**
@@ -167,6 +175,9 @@ for the full calibration, which you will approve separately.
 3. **`judge`** prints the seven `ok` checks, then `stopped: done; dispatched 16 …`.
 4. **`report`** prints the agreement tables and writes them to
    `runs/trial2-judge/derived/calibration_agreement.md`.
+5. **`measure`** prints the same usage report as in trial 1 (take the `/usage` readings
+   around step 3). These two reports are the first real numbers for what judging costs the
+   subscription, before any larger calibration or citation experiment.
 
 **What to look for.** Two things in the report:
 - whether a passage's grade alone matches its grade in the batch of 25;

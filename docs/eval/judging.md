@@ -269,6 +269,32 @@ an entry's grade stays the median of all of them.
 - `repeats` writes `derived/repeat_agreement.{md,json}`. It counts every draw of each
   group's entries, the first ones included, and only completed tries.
 
+## Measuring a judging run
+
+`python -m theoeval.judge measure --run RUN` reads the run's records only and prints what
+its judging used (`theoeval/judge/measure.py`), also writing `judge_measure.json` beside
+them:
+
+- **Time.** From the first request sent to the last outcome recorded, and the time the
+  requests themselves took (median per request).
+- **Tokens.** Input, output, prompt-cache writes and reads over this run's own tries, and
+  how many requests reported no usage.
+- **Requests.** How many were sent for how many jobs, how each ended, the retries (a job
+  sent again after invalid output, a backend error or an interrupted try) and the
+  subscription limits met (a limit is not a retry: the job waits).
+- **Batching.** Passages graded per passage request; result lists and comparisons per
+  request by task.
+- **Reuse.** Passages these questions needed that an earlier judging run of the same pool
+  had graded, so this run did not judge them again.
+- **The account's usage.** The `/usage` readings (this 5-hour session and the week) before
+  and after: pasted with `--before` and `--after` as `SESSION/WEEK`, or taken from the
+  hourly log (`--usage-log ~/overnight/usage/log.csv --account a`). They are account-wide:
+  other work on the account between the readings counts too, and the hourly log is too
+  coarse for a run of minutes.
+
+Trials 1 and 2 end with this step, so the smallest pilots give the first real figures for
+what judging costs the subscription.
+
 ## Calibration (step 4a, #694)
 
 The code is `services/api/theoeval/calibration/`. It is offline except for `judge`, and the

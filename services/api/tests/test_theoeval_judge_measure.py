@@ -110,3 +110,22 @@ def test_the_cli_reports_usage_pasted_by_the_operator(run, monkeypatch):
 def test_a_bad_reading_is_refused_in_plain_words():
     with pytest.raises(ValueError, match="SESSION/WEEK"):
         UsageReading.parse("twelve")
+
+
+def test_the_cli_takes_readings_from_the_hourly_log_around_the_run(run, tmp_path):
+    from theoeval.judge.__main__ import main
+
+    _judge(run)
+    log = tmp_path / "log.csv"
+    log.write_text("time,acct,session_pct,week_pct\n"
+                   "2026-12-21T03:58:00-05:00,a,10,30\n"
+                   "2026-12-21T03:58:00-05:00,b,90,90\n"
+                   "2026-12-21T04:10:00-05:00,a,14,31\n")
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert main(["measure", "--run", "measure-test", "--account", "a", "--usage-log", str(log)]) == 0
+    assert "session 10% -> 14% (+4 points), week 30% -> 31% (+1 points)" in out.getvalue()
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        assert main(["measure", "--run", "measure-test", "--usage-log", str(log)]) == 2  # whose account?
+    assert "--account" in err.getvalue()
