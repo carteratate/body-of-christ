@@ -785,7 +785,9 @@ class Views:
         return {**self._head(), "view": "transition", "arm": arm, "stage": stage, "case_id": case_id,
                 "retrieval": stage.startswith("retrieve:"), "stages": stages, "questions": questions,
                 "note": "Place in: where the passage stood in the list this step received; place out: where it "
-                        "stood in the list it passed on. Grades are the judge's grades for the question (? means "
+                        "stood in the list it passed on. A dash means it had no such place: a step that finds "
+                        "passages or merges several lists receives no single list, and a cut passage is not passed "
+                        "on. Grades are the judge's grades for the question (? means "
                         "not graded). When a strong passage was cut, \"kept in its place\" names the weakest "
                         "passage this step kept in the same group (the same collection, for a step that works "
                         "collection by collection)."}
