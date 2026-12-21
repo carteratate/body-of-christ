@@ -299,7 +299,7 @@ def rehearse(number: int, home: Path | None = None, *, cap: str = "5") -> Rehear
     if number == 3 and offline_settings.filled:  # refuse before making a folder
         r = Rehearsal(trial, home or Path("(no folder made)"))
         r.checks = [("stand-ins set up", False, "trial 3's rehearsal goes through the paid-run path, which needs "
-                     "the real settings: run it from your main checkout, which has services/api/.env")]
+                     "the real settings: run it from the trials worktree, whose services/api/.env is linked (docs/eval/trials.md)")]
         return r
     home = home or Path(tempfile.mkdtemp(prefix=f"theoeval-rehearsal-{number}-"))
     values = {"date": date.today().isoformat(), "cap": cap, "who": "rehearsal", "case": _prayer_case()}
@@ -309,7 +309,7 @@ def rehearse(number: int, home: Path | None = None, *, cap: str = "5") -> Rehear
         cli = stand_ins.__enter__()
     except Exception as exc:  # e.g. trial 3 without the checkout's .env: a failed step, not a traceback
         r.checks = [("stand-ins set up", False, f"{type(exc).__name__}: {exc} (trial 3 reads the "
-                     f"checkout's .env for settings: run it from your main checkout)")]
+                     f"checkout's .env for settings: run it from the trials worktree)")]
         return r
     try:
         steps = list(trial.steps)

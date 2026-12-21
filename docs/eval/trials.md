@@ -6,18 +6,23 @@ it uses, what you should see, how to stop it and how to undo it. Every step was 
 just before writing this, with stand-ins for the judge and the search providers (see
 "Rehearse first" below).
 
-All commands run from `services/api` in your main checkout, on current master. The main
-checkout on the Lenovo is on an old branch, and another worktree holds `master`, so first:
+All commands run from `services/api` in a worktree of your own for the trials, on current
+master. Leave the main checkout where it is: other threads link their `.env` from it, and its
+branch may be in use. Once:
 
-```
-git fetch origin && git switch --detach origin/master
+```sh
+git -C ~/repos/body-of-christ fetch origin
+git -C ~/repos/body-of-christ worktree add --detach ~/repos/body-of-christ/.claude/worktrees/trials origin/master
+cd ~/repos/body-of-christ/.claude/worktrees/trials
+~/.local/share/home-server/worktree-setup.sh      # links services/api/.env, makes the venv
 cd services/api && .venv/bin/pip install -r requirements-dev.lock
 .venv/bin/python -m theoeval --help
 ```
 
-The main checkout's `.env` link gives the API
-its settings, and the code reads that file itself, so never `source` it. `python -m theoeval
-trial show N` prints a trial's commands again.
+To bring it up to date later: `git -C ~/repos/body-of-christ/.claude/worktrees/trials
+switch --detach origin/master` after a fetch. Its `.env` link gives the API its settings,
+and the code reads that file itself, so never `source` it. `python -m theoeval trial show N`
+prints a trial's commands again.
 
 | Trial | What it tells us | What it uses | Rough size |
 |---|---|---|---|
@@ -46,8 +51,8 @@ folder, with stand-ins:
 It ends with `PASSED` or `FAILED` for each trial and touches nothing in your real runs
 folder. A passing trial's temporary folder is deleted; a failing one's is kept, and its path
 printed, so you can look inside. Trial 3's rehearsal reads the checkout's `.env` for
-settings (never a key it uses: every provider is a stand-in), so run it from your main
-checkout. A pass means the commands, files and dashboard link up. It says nothing about
+settings (never a key it uses: every provider is a stand-in), so run it from the trials
+worktree, whose `.env` is linked. A pass means the commands, files and dashboard link up. It says nothing about
 real grades or real provider answers: the stand-in's grades are fixed and meaningless.
 
 The first commands a new user runs (`validate`, `plan`, `plan --approval`, `sample` and
