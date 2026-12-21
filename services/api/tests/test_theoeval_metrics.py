@@ -259,6 +259,13 @@ def test_includes_each_work_reports_missing_works_without_penalizing_others():
                assertions=(Assertion(kind="includes_each_work", value="On the Incarnation of the Word"),))
     assert missing_works(one, [card("On the Incarnation of the Lord, Against Nestorius")]) == [
         "On the Incarnation of the Word"]
+    # G22 review: a Bible book is met by its own document only, never by a title naming it.
+    john = Case(case_id="j", question="q", intent="i", split="development", family_id="j",
+                assertions=(Assertion(kind="includes_each_work", value="John"),))
+    for other in ("1 John", "Homilies on the Gospel of Saint John", "Against John of Jerusalem"):
+        assert missing_works(john, [card(other)]) == ["John"]
+    assert missing_works(john, [card("John")]) == []
+    assert missing_works(case, [card("Rerum Novarum (On Capital and Labor)"), card("Centesimus Annus")]) == []
 
 
 class _P:
