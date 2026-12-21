@@ -227,6 +227,15 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     plan = _plan(args)
     if plan is None:
         return NOT_YET
+    from theoeval.suites.plan import registry_pipeline
+
+    cited = [a.arm_id for a in plan.arms
+             if a.pipeline and getattr(registry_pipeline(a.pipeline), "citation", None) is not None]
+    if cited:
+        print(f"refused: {', '.join(cited)} are citation setups (#728). They cannot run paid yet: no live "
+              "citation proposer is connected, and connecting one needs Carter's approval. They run offline "
+              "on stand-ins in the tests (theoeval.citation_source).", file=sys.stderr)
+        return REFUSED
     cache = StageCache(home(args))
     cached = cache.keys("retrieval")
     f = forecast(plan, cached_keys=cached, max_card_tokens=args.max_card_tokens)
