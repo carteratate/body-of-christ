@@ -1,15 +1,15 @@
 import type { Indicators as I } from "@/lib/types";
 
-// Shown at the top of every view: what in this run is not real.
+// Shown at the top of every view: what in this run is not real, in plain words.
 export function Indicators({ ind }: { ind: I }) {
   const chips: string[] = [];
-  if (ind.fixture) chips.push("Fixture");
-  if (ind.replay) chips.push("Replay");
-  if (ind.synthetic_judgments) chips.push("Synthetic judgments");
-  if (ind.billing.length === 1 && ind.billing[0] === "fake") chips.push("Fake providers");
-  chips.push(`Mode: ${ind.mode}`);
+  if (ind.fixture) chips.push("Practice data");
+  if (ind.replay) chips.push("Replayed");
+  if (ind.synthetic_judgments) chips.push("Made-up grades");
+  if (ind.billing.length === 1 && ind.billing[0] === "fake") chips.push("No real calls");
+  chips.push(ind.mode === "offline" ? "Offline" : `Mode: ${ind.mode}`);
   return (
-    <section className="indicators" aria-label="What this run is" data-testid="indicators">
+    <section className="indicators" aria-label="What in this run is not real" data-testid="indicators">
       <div className="chips">
         {chips.map((c) => (
           <span className="chip" key={c}>

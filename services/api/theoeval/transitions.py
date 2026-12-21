@@ -35,10 +35,10 @@ PER_COLLECTION = frozenset({"collection_trim", "seat_trim", "quota_cap", "cohere
 # Stages whose real constraint the best-reachable gain does not model: their efficiency and
 # cap cost compare the stage against a looser best, so they are labelled approximate.
 UNMODELLED = {
-    "source_cap": "approximate: the best reachable ignores the per-source allowance",
-    "dedup": "approximate: the best reachable ignores which passages are near-duplicates",
+    "source_cap": "approximate: the best possible ignores the limit per source",
+    "dedup": "approximate: the best possible ignores which passages are near-duplicates",
 }
-UNJUDGED = "approximate: unjudged passages in the input"
+UNJUDGED = "approximate: some passages coming in were not graded"
 CUT = frozenset({"dropped", "merged", "not_selected"})
 
 

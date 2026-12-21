@@ -3,17 +3,20 @@
   {
    "arm_id": "a000",
    "code": "000",
-   "label": "keyword + vector only"
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
   },
   {
    "arm_id": "a100",
    "code": "100",
-   "label": "HyDE"
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
   },
   {
    "arm_id": "a010",
    "code": "010",
-   "label": "Cohere"
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
   }
  ],
  "arms_data": [
@@ -28,12 +31,12 @@
     "exclusions": [
      "exact_lookup case: not scored by Q (it h",
      "gap case: not scored by Q (it has its ow",
-     "synthetic-03: not scored by every arm, s"
+     "\"Why did the Fathers fast on Wednesdays "
     ],
     "key": "Q",
     "n_contributing": 22,
     "numerator": 98.76731519014513,
-    "scope": "Σ per-question Q ÷ 2 paired open questio",
+    "scope": "the average of this setup's scores on th",
     "unit": null,
     "value": 49.38365759507256,
     "version": "scoring-v1/original-v1"
@@ -48,7 +51,7 @@
     "key": "blocks",
     "n_contributing": 1,
     "numerator": null,
-    "scope": "promotion blocks across every displayed ",
+    "scope": "problems in any result this setup showed",
     "unit": null,
     "value": 1,
     "version": "metrics-v1"
@@ -64,16 +67,16 @@
     "key": "cost_per_attempt",
     "n_contributing": 5,
     "numerator": 3.282e-05,
-    "scope": "estimated standalone cost (usage × pinne",
+    "scope": "what each search used, at the run's fixe",
     "unit": "usd",
     "value": 6.564e-06,
     "version": "fixture-2026-12-20"
    },
    "dominated_by": [],
    "filtered_out": [
-    "1 promotion block(s)",
-    "cost per attempt $0.00001 over the $0 ca",
-    "median time 356 ms over the 0 ms cap"
+    "1 problem(s) that rule it out",
+    "costs $0.00001 per search, above $0",
+    "typically takes 356 ms, above 0 ms"
    ],
    "first_attempt_success": {
     "contributing": [
@@ -86,7 +89,7 @@
     "key": "reliability",
     "n_contributing": 5,
     "numerator": 5,
-    "scope": "first attempts that completed",
+    "scope": "searches that finished on their first tr",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -103,7 +106,7 @@
     "key": "latency",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "latency-eligible attempts, finished minu",
+    "scope": "searches with a usable time, from start ",
     "unit": "ms",
     "value": 356.0,
     "version": "timing-v1"
@@ -119,7 +122,7 @@
     "key": "latency_p95",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "nearest-rank 95th percentile",
+    "scope": "searches with a usable time; 19 in 20 we",
     "unit": "ms",
     "value": 413.0,
     "version": "timing-v1"
@@ -143,7 +146,7 @@
     "key": "Q",
     "n_contributing": 24,
     "numerator": 129.77958291539497,
-    "scope": "Σ per-question Q ÷ 2 paired open questio",
+    "scope": "the average of this setup's scores on th",
     "unit": null,
     "value": 64.88979145769748,
     "version": "scoring-v1/original-v1"
@@ -158,7 +161,7 @@
     "key": "blocks",
     "n_contributing": 1,
     "numerator": null,
-    "scope": "promotion blocks across every displayed ",
+    "scope": "problems in any result this setup showed",
     "unit": null,
     "value": 1,
     "version": "metrics-v1"
@@ -174,16 +177,16 @@
     "key": "cost_per_attempt",
     "n_contributing": 10,
     "numerator": 0.01102612,
-    "scope": "estimated standalone cost (usage × pinne",
+    "scope": "what each search used, at the run's fixe",
     "unit": "usd",
     "value": 0.002205224,
     "version": "fixture-2026-12-20"
    },
    "dominated_by": [],
    "filtered_out": [
-    "1 promotion block(s)",
-    "cost per attempt $0.00221 over the $0 ca",
-    "median time 1180 ms over the 0 ms cap"
+    "1 problem(s) that rule it out",
+    "costs $0.00221 per search, above $0",
+    "typically takes 1180 ms, above 0 ms"
    ],
    "first_attempt_success": {
     "contributing": [
@@ -196,7 +199,7 @@
     "key": "reliability",
     "n_contributing": 5,
     "numerator": 4,
-    "scope": "first attempts that completed",
+    "scope": "searches that finished on their first tr",
     "unit": null,
     "value": 0.8,
     "version": "reliability-v1"
@@ -213,7 +216,7 @@
     "key": "latency",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "latency-eligible attempts, finished minu",
+    "scope": "searches with a usable time, from start ",
     "unit": "ms",
     "value": 1180.0,
     "version": "timing-v1"
@@ -229,7 +232,7 @@
     "key": "latency_p95",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "nearest-rank 95th percentile",
+    "scope": "searches with a usable time; 19 in 20 we",
     "unit": "ms",
     "value": 1724.0,
     "version": "timing-v1"
@@ -248,12 +251,12 @@
     "exclusions": [
      "exact_lookup case: not scored by Q (it h",
      "gap case: not scored by Q (it has its ow",
-     "synthetic-03: not scored by every arm, s"
+     "\"Why did the Fathers fast on Wednesdays "
     ],
     "key": "Q",
     "n_contributing": 17,
     "numerator": 119.49981215854388,
-    "scope": "Σ per-question Q ÷ 2 paired open questio",
+    "scope": "the average of this setup's scores on th",
     "unit": null,
     "value": 59.74990607927194,
     "version": "scoring-v1/original-v1"
@@ -268,7 +271,7 @@
     "key": "blocks",
     "n_contributing": 1,
     "numerator": null,
-    "scope": "promotion blocks across every displayed ",
+    "scope": "problems in any result this setup showed",
     "unit": null,
     "value": 1,
     "version": "metrics-v1"
@@ -284,16 +287,16 @@
     "key": "cost_per_attempt",
     "n_contributing": 10,
     "numerator": 0.0100372,
-    "scope": "estimated standalone cost (usage × pinne",
+    "scope": "what each search used, at the run's fixe",
     "unit": "usd",
     "value": 0.00200744,
     "version": "fixture-2026-12-20"
    },
    "dominated_by": [],
    "filtered_out": [
-    "1 promotion block(s)",
-    "cost per attempt $0.00201 over the $0 ca",
-    "median time 711 ms over the 0 ms cap"
+    "1 problem(s) that rule it out",
+    "costs $0.00201 per search, above $0",
+    "typically takes 711 ms, above 0 ms"
    ],
    "first_attempt_success": {
     "contributing": [
@@ -306,7 +309,7 @@
     "key": "reliability",
     "n_contributing": 5,
     "numerator": 5,
-    "scope": "first attempts that completed",
+    "scope": "searches that finished on their first tr",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -323,7 +326,7 @@
     "key": "latency",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "latency-eligible attempts, finished minu",
+    "scope": "searches with a usable time, from start ",
     "unit": "ms",
     "value": 711.0,
     "version": "timing-v1"
@@ -339,7 +342,7 @@
     "key": "latency_p95",
     "n_contributing": 5,
     "numerator": null,
-    "scope": "nearest-rank 95th percentile",
+    "scope": "searches with a usable time; 19 in 20 we",
     "unit": "ms",
     "value": 823.0,
     "version": "timing-v1"
@@ -362,7 +365,7 @@
   "exclude_blocked": true,
   "latency_cap": 0.0
  },
- "frontier_note": "A dominates B when it is no worse on Q, ",
+ "frontier_note": "A setup is beaten when another is at lea",
  "indicators": {
   "billing": [
    "fake"
@@ -373,9 +376,9 @@
   ],
   "mode": "offline",
   "notes": [
-   "Fixture run: retrieval lists, scores and",
-   "Synthetic judgments: no model produced t",
-   "Every provider call was a fake; no money"
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
   ],
   "replay": false,
   "sources": [
@@ -383,6 +386,7 @@
   ],
   "synthetic_judgments": true
  },
+ "no_comparison": null,
  "paired_cases": [
   "synthetic-00",
   "synthetic-02"
@@ -398,6 +402,13 @@
    "Y": 0.25
   },
   "yield_scale": 4.0
+ },
+ "questions": {
+  "synthetic-00": "Why do I need to pray if God already kno",
+  "synthetic-01": "Where does Paul say to have no anxiety a",
+  "synthetic-02": "What did the early Church teach about fa",
+  "synthetic-03": "Why did the Fathers fast on Wednesdays a",
+  "synthetic-04": "What did Pope Gregory XX teach about pri"
  },
  "run": {
   "collection_order": [

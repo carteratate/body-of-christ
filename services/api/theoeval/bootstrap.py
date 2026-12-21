@@ -20,6 +20,8 @@ from dataclasses import dataclass
 from statistics import mean
 
 BOOTSTRAP_VERSION = "paired-bootstrap-v1"
+# Draws per interval wherever a stored or shown interval is computed, so the two agree.
+BOOTSTRAP_ITERATIONS = 5000
 
 
 @dataclass(frozen=True)

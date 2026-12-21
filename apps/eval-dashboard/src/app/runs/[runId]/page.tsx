@@ -6,6 +6,8 @@ import { FilterBar } from "@/components/FilterBar";
 import { Pareto } from "@/components/Pareto";
 import { Suspense } from "react";
 import { toQuery } from "@/components/RunNav";
+import { Explain } from "@/components/Explain";
+import { plainExclusion, questionText } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import { cohortArms, num } from "@/lib/format";
 
@@ -29,34 +31,81 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   const run = encodeURIComponent(v.run.run_id);
   const qs = query ? `?${query}` : "";
   const label = Object.fromEntries(v.arms.map((a) => [a.arm_id, a]));
+  // A setup with a problem that rules it out is never shown as a best trade-off, nor as one
+  // that beats another.
+  // Set aside by a filter counts the same way.
+  const ruledOut = new Set(
+    v.arms_data.filter((a) => (a.blocks.value ?? 0) > 0 || a.filtered_out.length > 0).map((a) => a.arm_id),
+  );
+  const beatenBy = (a: (typeof v.arms_data)[number]) => a.dominated_by.filter((d) => !ruledOut.has(d));
+  const best = (a: (typeof v.arms_data)[number]) =>
+    !ruledOut.has(a.arm_id) && !a.not_comparable && (a.frontier || beatenBy(a).length === 0);
+  const chartArms = v.arms_data.map((a) => ({ ...a, frontier: best(a) }));
   return (
     <ViewShell head={v} active="Overview" query={query}>
       <Suspense>
-        <FilterBar arms={v.arms.map((a) => a.arm_id)} filters={v.filters} cohort={v.cohort} />
+        <FilterBar
+          arms={v.arms.map((a) => a.arm_id)}
+          meanings={Object.fromEntries(v.arms.map((a) => [a.arm_id, a.meaning]))}
+          filters={v.filters}
+          cohort={v.cohort}
+        />
       </Suspense>
-      <h2>Leaderboard</h2>
+      <h2>{v.no_comparison ? "Setups (not ranked: no overall scores)" : "Setups ranked"}</h2>
+      <Explain label="What do the columns mean?" testid="leaderboard-help">
+        <ul>
+          <li>
+            <strong>Overall score</strong>: {defs.Q?.plain}
+          </li>
+          <li>
+            <strong>Typical time</strong> and <strong>slow-case time</strong>: {defs.latency?.plain}{" "}
+            {defs.latency_p95?.plain}
+          </li>
+          <li>
+            <strong>Cost per search</strong>: {defs.cost_per_attempt?.plain}
+          </li>
+          <li>
+            <strong>Worked first time</strong>: {defs.reliability?.plain}
+          </li>
+          <li>
+            <strong>Problems</strong>: {defs.blocks?.plain}
+          </li>
+          <li>
+            <strong>Best trade-off?</strong> Yes when no other setup is at least as good on score, time and cost and
+            better on one of them. Otherwise it names the setups that are. A ruled-out setup is never a best trade-off
+            and never counts as beating another. This is not a claim that the difference is real: the Quality view gives
+            the ranges.
+          </li>
+        </ul>
+      </Explain>
+      {v.arms_data.length > 0 && v.arms_data.every((a) => (a.blocks.value ?? 0) > 0) && (
+        <p className="empty" data-testid="all-ruled-out">
+          Every setup showed at least one problem that rules it out (the Quality view lists them), so none could be
+          chosen as it is. The order below is shown for reference only.
+        </p>
+      )}
       <div className="scroll">
         <table data-testid="leaderboard">
           <thead>
             <tr>
-              <th>#</th>
-              <th>Arm</th>
-              <th className="n">Q</th>
-              <th className="n">Median</th>
-              <th className="n">P95</th>
-              <th className="n">Cost/attempt</th>
-              <th className="n">1st-attempt success</th>
-              <th className="n">Blocks</th>
-              <th>Frontier</th>
+              {v.no_comparison ? null : <th>#</th>}
+              <th>Setup</th>
+              <th className="n">Overall score</th>
+              <th className="n">Typical time</th>
+              <th className="n">Slow-case time</th>
+              <th className="n">Cost per search</th>
+              <th className="n">Worked first time</th>
+              <th className="n">Problems</th>
+              <th>Best trade-off?</th>
             </tr>
           </thead>
           <tbody>
             {ranked.map((a, i) => (
               <tr key={a.arm_id}>
-                <td>{i + 1}</td>
+                {v.no_comparison ? null : <td>{i + 1}</td>}
                 <td>
                   <strong>{a.arm_id}</strong>
-                  <div className="small muted">{label[a.arm_id]?.label}</div>
+                  <div className="small muted arm-meaning">{label[a.arm_id]?.meaning}</div>
                 </td>
                 <td className="n">
                   <strong>
@@ -81,14 +130,16 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                 <td>
                   {a.filtered_out.length ? (
                     <span className="small muted" data-testid={`filtered-${a.arm_id}`}>
-                      set aside: {a.filtered_out.join("; ")}
+                      set aside by a filter: {a.filtered_out.join("; ")}
                     </span>
-                  ) : a.frontier ? (
-                    <span className="frontier">on frontier</span>
+                  ) : (a.blocks.value ?? 0) > 0 ? (
+                    <span className="small verdict-bad">ruled out: it showed a problem (see Quality)</span>
+                  ) : best(a) ? (
+                    <span className="frontier">yes</span>
                   ) : a.not_comparable ? (
                     <span className="small muted">{a.not_comparable}</span>
                   ) : (
-                    <span className="small muted">dominated by {a.dominated_by.join(", ")}</span>
+                    <span className="small muted">no: {beatenBy(a).join(", ")} at least as good on all three</span>
                   )}
                 </td>
               </tr>
@@ -96,22 +147,36 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="small muted">
-        {v.frontier_note} Filters apply before the frontier: an arm set aside stays in the table but neither joins the
-        frontier nor dominates an arm on it. Arms with promotion blocks are listed in Quality.
-      </p>
+      {v.no_comparison ? null : (
+        <p className="small muted">
+          {v.frontier_note} The filters apply first: a setup set aside stays in the table but is never a best trade-off
+          and never counts as beating another. The Quality view lists each problem.
+        </p>
+      )}
 
-      <h2>Quality against time and cost</h2>
-      <Pareto arms={v.arms_data} />
+      <h2>Score against time and cost</h2>
+      <p className="small muted">
+        Each dot is a setup: higher is better results, further left is faster. Coloured dots with a heavy outline are
+        the best trade-offs
+        {v.arms_data.length > 0 && v.arms_data.every((a) => (a.blocks.value ?? 0) > 0)
+          ? " (here every setup is ruled out; see above)"
+          : ""}
+        .
+      </p>
+      <Pareto arms={chartArms} />
 
       <h2>Questions</h2>
+      <p className="small muted">
+        Each question&apos;s overall score for each setup, out of 100. Open a question to see the cards each setup
+        showed and the passages it lost on the way.
+      </p>
       <div className="scroll">
         <table data-testid="cases">
           <thead>
             <tr>
               <th>Question</th>
               {cohortArms(v).map((a) => (
-                <th className="n" key={a.arm_id}>
+                <th className="n" key={a.arm_id} title={a.meaning}>
                   {a.arm_id}
                 </th>
               ))}
@@ -125,7 +190,7 @@ export default async function OverviewPage({ params, searchParams }: Props) {
                     {c.question ?? c.case_id}
                   </Link>
                   {!v.paired_cases.includes(c.case_id) && (
-                    <div className="small muted">not in the paired comparison</div>
+                    <div className="small muted">not used to compare setups (some setup has no score for it)</div>
                   )}
                 </td>
                 {cohortArms(v).map((a) => (
@@ -138,14 +203,19 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="small muted">Per-question Q under the frozen original-v1 profile.</p>
+      <p className="small muted">
+        These per-question scores always use the standard weights. A dash means the setup could not be scored on that
+        question{o.exclusions.length > 0 ? "; the list below says why" : ""}.
+      </p>
       {o.exclusions.length > 0 && (
         <details data-testid="exclusions">
-          <summary>{o.exclusions.length} exclusion(s) and flag(s)</summary>
+          <summary>
+            {o.exclusions.length} thing{o.exclusions.length === 1 ? "" : "s"} left out or flagged, and why
+          </summary>
           <ul className="small">
             {o.exclusions.map((x, i) => (
               <li key={i}>
-                {x.arm_id ?? "all arms"} · {x.case_id}: {x.reason}
+                {x.arm_id ?? "every setup"} · {questionText(v, x.case_id)}: {plainExclusion(x.reason)}
               </li>
             ))}
           </ul>

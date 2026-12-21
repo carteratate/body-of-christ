@@ -84,6 +84,14 @@ dispatched, a second pool version nothing has judged, and a calibration report i
 agreed shape. Its judgments are `synthetic` and repeat the fixture's grades, so scores do
 not move.
 
+**Plain words**: the dashboard is read by people who know TheoCorpus but not evaluation
+jargon. Every view opens with the question it answers; every figure has a plain `label` and a
+one-line `plain` meaning from the read API's definitions (`services/api/theoeval/plain.py`);
+the dashboard's own prose (view intros, the setup switches, grades, step names, reasons) is in
+`src/lib/plain.ts`. Explanations sit in tap-to-open "What is this?" boxes, never only in a
+tooltip. A new figure needs its plain text in `plain.py`, or the read API refuses to start; a
+new view, step or control needs its words in `plain.ts`.
+
 **Filters before the frontier**: on the Overview, set aside arms with promotion blocks,
 over a cost cap per attempt, or over a median-time cap. A set-aside arm stays in the table
 with its reason but neither joins the frontier nor dominates an arm on it. **Compared
@@ -115,3 +123,8 @@ EVAL_API_URL=http://127.0.0.1:8765 npm run dev -- -H 127.0.0.1 -p 3100
 Server components read the API through `src/lib/api.ts`; client components go through the
 GET-only proxy `src/app/api/[...path]/route.ts`, so the browser never reaches the Python
 process. Next's telemetry is off in every script.
+
+**Citations** (#728): the Citations tab shows what citation-directed retrieval added against
+production: new strong passages, the outcome of each lookup, how far cited passages got,
+what a fallback would have done, and the cost. Try it on the synthetic sample:
+`python -m theoeval sample --citations`.

@@ -3,12 +3,14 @@
   {
    "arm_id": "a111",
    "code": "111",
-   "label": "Production shape: HyDE, Cohere, listwise"
+   "label": "Production shape: HyDE, Cohere, listwise",
+   "meaning": "sample-answer search on · Cohere reorder"
   },
   {
    "arm_id": "a110",
    "code": "110",
-   "label": "No listwise: HyDE, Cohere"
+   "label": "No listwise: HyDE, Cohere",
+   "meaning": "sample-answer search on · Cohere reorder"
   }
  ],
  "arms_data": [
@@ -24,7 +26,7 @@
     "key": "experienced_success",
     "n_contributing": 1,
     "numerator": 1,
-    "scope": "questions answered, retries and fallback",
+    "scope": "questions where the reader got results i",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -39,7 +41,7 @@
     "key": "reliability",
     "n_contributing": 1,
     "numerator": 1,
-    "scope": "first attempts that completed",
+    "scope": "searches that finished on their first tr",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -61,7 +63,7 @@
     "key": "experienced_success",
     "n_contributing": 1,
     "numerator": 1,
-    "scope": "questions answered, retries and fallback",
+    "scope": "questions where the reader got results i",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -76,7 +78,7 @@
     "key": "reliability",
     "n_contributing": 1,
     "numerator": 1,
-    "scope": "first attempts that completed",
+    "scope": "searches that finished on their first tr",
     "unit": null,
     "value": 1.0,
     "version": "reliability-v1"
@@ -104,9 +106,9 @@
   ],
   "mode": "offline",
   "notes": [
-   "Fixture run: retrieval lists, scores and",
-   "Synthetic judgments: no model produced t",
-   "Every provider call was a fake; no money"
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
   ],
   "replay": false,
   "sources": [
@@ -116,7 +118,7 @@
  },
  "judge": {
   "calibration": null,
-  "calibration_note": "No repeated judgments in this run.",
+  "calibration_note": "No passage was graded twice in this run,",
   "context": {
    "disagreements": [],
    "judged_both": 0,
@@ -134,7 +136,7 @@
   "calibration": {
    "bad_fields": [],
    "forecast": "# Calibration forecast (synthetic)\n\nNo c",
-   "note": "Agreement measures the judge's consisten",
+   "note": "This shows whether the judge is consiste",
    "report": {
     "histograms": {
      "b1": {
@@ -266,7 +268,7 @@
   "error": null,
   "pools": {
    "errors": [],
-   "note": "A version is written once and only adds ",
+   "note": "A saved version never changes; a new one",
    "pools": [
     {
      "name": "synthetic-prayer-pool",
@@ -502,7 +504,7 @@
    "n_jobs": 5,
    "retry_cap": {
     "known": true,
-    "note": "retry cap 3 from judge_queue.json",
+    "note": "each job gets at most 3 tries (from judg",
     "value": 3
    },
    "session_error": null,
@@ -513,13 +515,14 @@
    },
    "tokens": {
     "dispatched": 5,
-    "note": "a try whose usage is unknown counts its ",
+    "note": "a job whose usage was not reported count",
     "unknown_usage_tries": 2,
     "used_or_reserved": 42068
    }
   },
   "version": "judgeview-v1"
  },
+ "no_comparison": null,
  "paired_cases": [
   "fixture-prayer"
  ],
@@ -535,7 +538,10 @@
   },
   "yield_scale": 4.0
  },
- "quota_note": "1 subscription limit(s) recorded by the ",
+ "questions": {
+  "fixture-prayer": "Why do I need to pray if God already kno"
+ },
+ "quota_note": "Grading paused 1 time(s) at the subscrip",
  "quota_pauses": [
   {
    "at": "2026-01-01T00:00:00+00:00",

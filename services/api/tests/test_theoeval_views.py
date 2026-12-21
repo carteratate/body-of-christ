@@ -87,7 +87,7 @@ def test_a111s_critical_path_on_the_prayer_fixture_reconciles_by_hand(client):
     assert w["critical_path"]["numerator"] == "hyde + embed + retrieve:hyde + cohere + listwise"
     assert w["sum_of_durations_ms"] == 4660 and w["attempt_ms"] == 4150
     assert w["first_backend_result_ms"] == 310
-    assert lat["missing"] == ["browser render"]
+    assert lat["missing"] == ["the time the browser takes to draw the page"]
 
 
 def test_parallel_spans_are_never_summed():
@@ -244,10 +244,11 @@ def test_a_question_one_arm_lost_is_disclosed_on_every_arm(synthetic):
         r.close()
     assert victim not in q["paired_cases"]
     a001 = next(a for a in q["arms_data"] if a["arm_id"] == "a001")
-    assert any(victim in x for x in a001["Q"]["exclusions"])
-    assert any(victim in x for x in a001["components"]["R"]["exclusions"])
+    asked = r.cases[victim].question  # the note names the question in words
+    assert any(asked in x for x in a001["Q"]["exclusions"])
+    assert any(asked in x for x in a001["components"]["R"]["exclusions"])
     assert victim in a001["vs_baseline"]["unpaired"] and "synthetic-03" in a001["vs_baseline"]["unpaired"]
-    assert any(victim in x for x in next(a for a in o["arms_data"] if a["arm_id"] == "a001")["Q"]["exclusions"])
+    assert any(asked in x for x in next(a for a in o["arms_data"] if a["arm_id"] == "a001")["Q"]["exclusions"])
 
 
 def test_a_gain_inside_the_tie_margin_is_a_tie_not_a_win():
@@ -339,7 +340,7 @@ def test_quality_marks_a_partly_judged_verdict_provisional(home, synthetic):
     q = v.quality()
     other = next(a for a in q["arms_data"] if a["arm_id"] != "a111")
     assert other["vs_baseline"]["verdict"].startswith("provisional (")
-    assert any(x.startswith("incomplete pool") for x in other["Q"]["exclusions"])
+    assert any(x.startswith("grading incomplete") for x in other["Q"]["exclusions"])
     assert not any(a["frontier"] for a in v.overview()["arms_data"])
 
 
@@ -362,7 +363,7 @@ def test_the_trace_view_weighs_each_question_once_on_the_real_runners_trace(home
 
 def test_cost_keeps_explanations_apart_and_names_repricing_missing(client):
     c = client.get("/api/runs/views-synthetic/views/cost").json()
-    assert "explanations" in c and c["missing"] == ["current repricing"]
+    assert "explanations" in c and c["missing"] == ["costs at today's prices"]
     by_stage = c["by_stage"]
     explain = by_stage.get("explain", {}).get("estimate", 0.0)
     judge = by_stage.get("judge", {}).get("estimate", 0.0)
@@ -374,7 +375,7 @@ def test_cost_keeps_explanations_apart_and_names_repricing_missing(client):
 
 def test_latency_reports_first_result_and_first_strong_card(client):
     lat = client.get("/api/runs/views-synthetic/views/latency").json()
-    assert lat["missing"] == ["browser render"]
+    assert lat["missing"] == ["the time the browser takes to draw the page"]
     for arm in lat["per_arm"].values():
         first, strong = arm["first_backend_result"]["value"], arm["first_strong_displayed"]["value"]
         if strong is not None:
@@ -453,3 +454,30 @@ def test_redundancy_counts_repeated_text_and_the_set_judges_repetition_labels():
     out = transitions("x", events, grades, {"p4": "repetition"}, same_text)
     assert out[-1].redundant_out == 2
     assert transitions("x", events, grades)[-1].redundant_out is None
+
+
+def test_stored_scores_carry_the_interval_the_quality_view_shows(client, synthetic):
+    """G5: with a baseline, each other arm's aggregate Score stores its paired interval, the
+    same 95% bootstrap the Quality view draws (same questions, families, draws and seed)."""
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import score_run
+
+    manifest, attempts, events, judgments, passages, cases = _records(synthetic)
+    q = client.get("/api/runs/views-synthetic/views/quality").json()
+    baseline = q["baseline"]
+    profile = PROFILES[q["profile"]["name"]]
+    scores = score_run(manifest, attempts, events, judgments, profile, passages, cases, baseline=baseline)
+    aggs = {s.arm_id: s for s in scores if s.case_id is None}
+    assert aggs[baseline].interval is None and aggs[baseline].baseline_arm_id is None
+    for entry in q["arms_data"]:
+        if entry["arm_id"] == baseline:
+            continue
+        stored = aggs[entry["arm_id"]]
+        assert stored.baseline_arm_id == baseline
+        assert stored.interval is not None
+        assert list(stored.interval) == pytest.approx(entry["vs_baseline"]["interval"])
+    assert all(s.interval is None for s in scores if s.case_id is not None)  # per question: no interval
+    without = score_run(manifest, attempts, events, judgments, profile, passages, cases)
+    assert all(s.interval is None and s.baseline_arm_id is None for s in without)
+    with pytest.raises(ValueError, match="not in the run"):
+        score_run(manifest, attempts, events, judgments, profile, passages, cases, baseline="nope")

@@ -86,6 +86,8 @@ STAGES: tuple[str, ...] = (
     "eligibility", "collection_trim", "cohere", "seat_trim", "quota_cap", "listwise", "dedup",
     "source_cap", "collection_guarantee", "min_floor", "fetch_context", "attach_context", "display",
     "explain", "judge",
+    # #728, evaluation only: the citations a search admitted, and what injecting them did.
+    "citations", "citation_inject",
 )
 
 
@@ -96,11 +98,14 @@ def _known_stage(stage: str) -> str:
 
 
 class Assertion(BaseModel):
-    """An objective check on a case: an exact citation, requested scope, attribution."""
+    """An objective check on a case: an exact citation, requested scope, attribution, or a
+    work the results must include (``includes_each_work``: each named work appears among the
+    displayed cards; other sources are not penalized)."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    kind: Literal["cites_reference", "within_scope", "attributed_to", "not_retired", "abstains"]
+    kind: Literal["cites_reference", "within_scope", "attributed_to", "not_retired", "abstains",
+                  "includes_each_work"]
     value: str
 
 

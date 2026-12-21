@@ -120,6 +120,11 @@ def test_a_run_rescored_against_its_own_frozen_pool_keeps_its_scores_and_names_t
     assert label.startswith("prayer-frozen/v1+") and counts["position-v1"] == len(before)
     assert {k: s.value for k, s in after.items()} == {k: s.value for k, s in before.items()}
     assert {s.pool_version for s in after.values()} == {label}
+    # G5: each arm's aggregate stores its paired interval against the last arm, as the views do.
+    arms = [arm.arm_id for arm in rd.manifest().arms]
+    aggs = {s.arm_id: s for s in after.values() if s.case_id is None}
+    assert len(arms) == 2 and aggs[arms[-1]].interval is None
+    assert aggs[arms[0]].baseline_arm_id == arms[-1]
 
 
 def test_a_displayed_passage_outside_the_frozen_version_excludes_the_attempt(tmp_path):

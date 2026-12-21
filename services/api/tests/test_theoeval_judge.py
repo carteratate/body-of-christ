@@ -336,6 +336,37 @@ def test_prompts_carry_no_identity_score_or_rank(prep, tmp_path):
             assert word not in prompt.lower().replace("rubric", ""), word
 
 
+def test_no_evaluation_only_field_reaches_a_judge(prep, tmp_path):
+    """Carter's amendment 6 (PR #700): rationales, expected sources, tags, difficulty,
+    assertions and other evaluation-only metadata never reach the passage, set or preference
+    judge. Each field gets a unique marker; no prompt and not the system prompt may hold one."""
+    from theoeval.records import Assertion
+
+    case = prep.fixture.case
+    marked = case.model_copy(update={
+        "rationale": "RATIONALE-MARKER-7f3a expected sources: EXPECTED-SOURCE-MARKER-19c2",
+        "intent": "INTENT-MARKER-2b8e",
+        "category": "CATEGORY-MARKER-a41d",
+        "tags": ("TAG-MARKER-5e07", "gap:TAG-MARKER-c3d9"),
+        "difficulty": "hard",
+        "assertions": (Assertion(kind="cites_reference", value="ASSERT-REF-MARKER-88aa"),
+                       Assertion(kind="attributed_to", value="ASSERT-AUTHOR-MARKER-0d4f"),
+                       Assertion(kind="includes_each_work", value="ASSERT-WORK-MARKER-6b21"),
+                       Assertion(kind="abstains", value="ASSERT-ABSTAIN-MARKER-e915")),
+        "family_id": "FAMILY-MARKER-3c70",
+    })
+    markers = re.compile(r"[A-Z]+(?:-[A-Z]+)*-MARKER-[0-9a-f]{4}")
+    q = JudgeQueue(run=prep.run, backend=_backend(FakeCli(), tmp_path), cases={case.case_id: marked},
+                   passages=prep.fixture.passages, texts=prep.texts, preflight=passing_preflight(tmp_path))
+    q._refuse_unless_safe()
+    prompts = {j.job_id: q._shown(j)[0] for j in prep.jobs if j.jobable}
+    assert {j.task for j in prep.jobs if j.jobable} >= {"passage", "set", "preference"}
+    for job_id, prompt in prompts.items():
+        assert not markers.search(prompt), (job_id, markers.findall(prompt))
+        assert marked.question in prompt  # the question is what the judge is meant to see
+    assert not markers.search(SYSTEM_PROMPT)
+
+
 def test_passage_text_is_never_truncated(prep, tmp_path):
     prompts = "\n".join(_prompts(prep, tmp_path).values())
     for text in prep.fixture.texts.values():

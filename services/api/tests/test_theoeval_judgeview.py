@@ -51,7 +51,7 @@ def test_the_queue_state_is_rebuilt_from_jobs_and_events(run, home):
     assert len(q["limits"]["subscription"]) == 1 and q["limits"]["session_stop"] == "subscription_limit"
     assert q["limits"]["subscription"][0]["still_pending"] is True
     assert q["limits"]["backend_errors_stopped"] is False and q["limits"]["trailing_backend_errors"] == 0
-    assert q["retry_cap"] == {"value": 3, "known": True, "note": "retry cap 3 from judge_queue.json"}
+    assert q["retry_cap"] == {"value": 3, "known": True, "note": "each job gets at most 3 tries (from judge_queue.json, the grading queue's own report)"}
     left = [j for j in q["jobs"] if j["group"] == "left"]
     assert q["left_tokens"] == sum(j["est_tokens"] for j in left)
 
@@ -63,7 +63,7 @@ def test_without_the_session_report_the_retry_cap_is_an_estimate(run, home, tmp_
     shutil.copytree(run.path, copy)
     (copy / "judge_queue.json").unlink()
     q = judging(copy, home)["queue"]
-    assert q["retry_cap"]["known"] is False and "estimated" in q["retry_cap"]["note"]
+    assert q["retry_cap"]["known"] is False and "was not recorded" in q["retry_cap"]["note"]
     assert q["limits"]["session_stop"] is None
 
 
@@ -149,7 +149,7 @@ def test_the_reliability_view_carries_judging_and_reads_nothing_it_writes(client
     before = _snapshot(home)
     rel = client.get("/api/runs/jv-sample/views/reliability").json()
     assert rel["judging"]["available"] and rel["judging"]["queue"]["n_jobs"] == 5
-    assert rel["quota_pauses"] and "1 subscription limit" in rel["quota_note"]
+    assert rel["quota_pauses"] and "paused 1 time(s)" in rel["quota_note"]
     assert rel["indicators"]["fixture"]
     assert _snapshot(home) == before  # read-only: no file under the home changed or appeared
 

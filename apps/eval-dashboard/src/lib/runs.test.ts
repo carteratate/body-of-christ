@@ -34,6 +34,6 @@ describe("runs listing", () => {
     const { RunsTable } = await import("../components/RunsTable");
     const html = renderToStaticMarkup(RunsTable({ runs }));
     expect(html).toContain("cannot be read (JSONDecodeError)");
-    expect(html).toContain("fixture · synthetic judgments · fake providers");
+    expect(html).toContain("practice data · made-up grades · no real calls");
   });
 });

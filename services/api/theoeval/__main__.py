@@ -48,6 +48,13 @@ def cmd_sample(args) -> int:
         print(f"run {rd.path.name}: the prayer sample plus a synthetic judge queue, pools and calibration report")
         print("see its Reliability view: .venv/bin/python -m theoeval dashboard")
         return 0
+    if args.citations:
+        from theoeval.citation_synthetic import run_citation_synthetic
+
+        rd = run_citation_synthetic(home=_home(args), run_id=args.run_id, n_cases=args.cases, seed=args.seed)
+        print(f"run {rd.path.name}: {args.cases} synthetic questions x six citation setups and production")
+        print("see its Citations view: .venv/bin/python -m theoeval dashboard")
+        return 0
     if args.synthetic:
         from theoeval.synthetic import run_synthetic
 
@@ -61,6 +68,39 @@ def cmd_sample(args) -> int:
     print(f"run {rd.path.name}: two arms scored and exported to {rd.path / 'tables'}")
     print("open it with: .venv/bin/python -m theoeval dashboard")
     return 0
+
+
+def cmd_trial(args) -> int:
+    from datetime import date
+
+    from theoeval.trials import _prayer_case, rehearse, trials
+
+    chosen = sorted(trials()) if args.number == "all" else [int(args.number)]
+    if args.action == "list":
+        for n, tr in trials().items():
+            kinds = sorted({s.kind for s in tr.steps} - {"offline", "view"}) or ["offline"]
+            print(f"trial {n}: {tr.title}  (uses: {', '.join(kinds)})")
+        print("details: docs/eval/trials.md; steps: python -m theoeval trial show N")
+        return 0
+    if args.action == "show":
+        values = {"date": "YYYY-MM-DD", "cap": args.cap, "who": "Carter", "case": _prayer_case()}
+        for n in chosen:
+            tr = trials()[n]
+            print(f"trial {n}: {tr.title}  (run from services/api)")
+            for i, step in enumerate(tr.steps, 1):
+                print(f"  {i}. [{step.kind}] {step.says}\n     {step.command(**values)}")
+        print(f"\n--extra-usage-off-confirmed takes the date you checked claude.ai (today is {date.today()}).")
+        return 0
+    failed = 0
+    for n in chosen:
+        r = rehearse(n, cap=args.cap)
+        print(r.render() + "\n")
+        failed += not r.ok
+        if r.ok:  # a passing rehearsal's throwaway folder goes; a failing one stays to look at
+            import shutil
+
+            shutil.rmtree(r.home, ignore_errors=True)
+    return 1 if failed else 0
 
 
 def cmd_export(args) -> int:
@@ -216,8 +256,10 @@ def main(argv: list[str] | None = None) -> int:
                    help="instead, a seeded synthetic run of all eight arms over several invented questions")
     s.add_argument("--judging", action="store_true",
                    help="instead, the prayer sample with a synthetic judge queue, pool versions and calibration report")
-    s.add_argument("--cases", type=int, default=10, help="--synthetic: how many questions (3-10)")
-    s.add_argument("--seed", type=int, default=0, help="--synthetic: the random seed")
+    s.add_argument("--citations", action="store_true",
+                   help="instead, a seeded synthetic run of citation-directed retrieval setups beside production (#728)")
+    s.add_argument("--cases", type=int, default=10, help="--synthetic, --citations: how many questions (3-10)")
+    s.add_argument("--seed", type=int, default=0, help="--synthetic, --citations: the random seed")
     s.set_defaults(fn=cmd_sample)
 
     e = sub.add_parser("export", help="rewrite one run's Parquet tables from its records")
@@ -237,6 +279,12 @@ def main(argv: list[str] | None = None) -> int:
                    help="next dev instead of the built app, for working on the dashboard (localhost only; "
                         "it checks registry.npmjs.org for a newer Next)")
     d.set_defaults(fn=cmd_dashboard)
+
+    t = sub.add_parser("trial", help="the trial kit: list the real trials, show one's steps, or rehearse it with stand-ins")
+    t.add_argument("action", choices=("list", "show", "rehearse"))
+    t.add_argument("number", nargs="?", default="all", help="1, 2, 3 or all (default)")
+    t.add_argument("--cap", default="5", help="rehearse/show: the dollar cap trial 3 uses (default 5)")
+    t.set_defaults(fn=cmd_trial)
 
     from theoeval.cli_ops import forward_judge, register
 

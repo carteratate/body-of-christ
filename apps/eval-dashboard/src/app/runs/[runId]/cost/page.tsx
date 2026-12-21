@@ -2,6 +2,7 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
 import { toQuery } from "@/components/RunNav";
+import { providerName, stageName } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import type { CostView } from "@/lib/types";
 
@@ -22,6 +23,13 @@ function usage(u: Record<string, number>): string {
     .join(", ");
 }
 
+// How a call was paid for (ProviderSpan.billing).
+const BILLING: Record<string, string> = {
+  fake: "simulated, $0",
+  paid: "paid",
+  subscription: "subscription, $0 extra",
+};
+
 function Rows({ rows, label }: { rows: CostView["by_stage"]; label: string }) {
   return (
     <div className="scroll">
@@ -30,10 +38,11 @@ function Rows({ rows, label }: { rows: CostView["by_stage"]; label: string }) {
           <tr>
             <th>{label}</th>
             <th className="n">Calls</th>
-            <th className="n">Estimate</th>
-            <th className="n">Spend</th>
-            <th>Billing</th>
-            <th>Usage</th>
+            <th className="n">Estimated cost</th>
+            <th className="n">Money spent</th>
+            <th className="n">Reused</th>
+            <th>Paid how</th>
+            <th>What was used</th>
           </tr>
         </thead>
         <tbody>
@@ -41,12 +50,13 @@ function Rows({ rows, label }: { rows: CostView["by_stage"]; label: string }) {
             .sort((a, b) => b[1].estimate - a[1].estimate)
             .map(([k, r]) => (
               <tr key={k}>
-                <td>{k}</td>
+                <td>{label === "Step" ? stageName(k) : providerName(k)}</td>
                 <td className="n">{r.calls}</td>
                 <td className="n">{usd(r.estimate)}</td>
                 <td className="n">{usd(r.spend)}</td>
-                <td>{r.billing.join(", ")}</td>
-                <td className="small">{usage(r.usage)}</td>
+                <td className="n">{r.reused || "—"}</td>
+                <td>{r.billing.map((b) => BILLING[b] ?? b).join(", ")}</td>
+                <td className="small">{usage(r.usage) || "not recorded"}</td>
               </tr>
             ))}
         </tbody>
@@ -67,18 +77,26 @@ export default async function CostPage({ params, searchParams }: Props) {
   return (
     <ViewShell head={v} active="Cost" query={query}>
       <p className="small">
-        Prices pinned at <strong>{v.pricing_date ?? "no pricing date"}</strong>. {v.note}
+        {v.pricing_date ? (
+          <>
+            Prices fixed as of <strong>{v.pricing_date}</strong>.{" "}
+          </>
+        ) : (
+          "No price list was recorded for this run, so estimates may be $0. "
+        )}
+        {v.note}
       </p>
-      <h2>By arm</h2>
+      <h2>By setup</h2>
       <div className="scroll">
         <table data-testid="cost-arms">
           <thead>
             <tr>
-              <th>Arm</th>
-              <th className="n">Spend</th>
-              <th className="n">Estimate</th>
-              <th className="n">Per attempt</th>
-              <th className="n">Per success</th>
+              <th>Setup</th>
+              <th className="n">Money spent</th>
+              <th className="n">Estimated cost</th>
+              <th className="n">Of it, reused retrieval</th>
+              <th className="n">Per search</th>
+              <th className="n">Per search that finished</th>
             </tr>
           </thead>
           <tbody>
@@ -91,6 +109,9 @@ export default async function CostPage({ params, searchParams }: Props) {
                 <td className="n">
                   <Fig f={a.estimate} defs={defs} />
                 </td>
+                <td className="n">
+                  <Fig f={a.shared} defs={defs} />
+                </td>
                 <td className="n">{a.per_attempt === null ? "—" : usd(a.per_attempt)}</td>
                 <td className="n">
                   <Fig f={a.per_success} defs={defs} />
@@ -100,17 +121,26 @@ export default async function CostPage({ params, searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <h2>By stage</h2>
-      <Rows rows={v.by_stage} label="Stage" />
-      <h2>By provider</h2>
-      <Rows rows={v.by_provider} label="Provider" />
-      <h2>Judge workload</h2>
       <p className="small">
-        {v.judge.calls} judge call(s), billed {v.judge.billing.join(", ") || "—"}; {usage(v.judge.usage) || "no usage"}.{" "}
-        {v.judge.note}
+        <strong>Of it, reused retrieval</strong>: searches that share the same retrieval buy it once
+        and reuse it. Each setup&apos;s estimate still includes the retrieval it reused, as if it had
+        run alone; the money for it was spent only once.
+      </p>
+      <h2>By step of the search</h2>
+      <p className="small">
+        <strong>Calls</strong> counts each call once, where it was bought. <strong>Reused</strong> counts
+        how many more times other searches used that same call&apos;s result without paying again.
+      </p>
+      <Rows rows={v.by_stage} label="Step" />
+      <h2>By provider (the company called)</h2>
+      <Rows rows={v.by_provider} label="Provider" />
+      <h2>Grading</h2>
+      <p className="small">
+        {v.judge.calls} call(s) to the judge, paid {v.judge.billing.map((b) => BILLING[b] ?? b).join(", ") || "—"};{" "}
+        {usage(v.judge.usage) ? `used ${usage(v.judge.usage)}` : "usage not recorded"}. {v.judge.note}
       </p>
       <details>
-        <summary>Per attempt ({v.per_attempt.length})</summary>
+        <summary>Each search&apos;s estimated cost ({v.per_attempt.length})</summary>
         <div className="scroll">
           <table>
             <tbody>

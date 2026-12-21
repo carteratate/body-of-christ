@@ -19,7 +19,7 @@ current version.
 | `StageEvent` | What one stage did to one passage. The decision is one of: `kept` (with a rank); `added` (put in by a later stage, such as the collection guarantee, with a reason); `dropped` (with a reason); `merged` (into another passage); `not_selected` (an opaque model omission, with no invented reason); or `attached` (context shown with a card, with its `relation`). `stage_id` and `parent_stage_ids` link stage instances, so fusion names every path it read. `path_label` tells apart the lists within one family (`hyde`, `hyde_1`) |
 | `ProviderSpan` | One provider call: monotonic times, retries, usage, and a `billing` of `fake`, `subscription` or `paid`. Only a `paid` span carries dollars |
 | `Judgment` | One judge output, with the grades its task needs. `status` keeps valid, invalid, uncertain, unjudgeable and abstained outputs apart, and only a valid one has grades. `context_variant` says whether the judge saw the raw candidate or the displayed card. A set judgment carries per-card `contributions`. A preference judgment names both sets and whether the sides were swapped. `backend: synthetic` marks a grade no model produced |
-| `Score` | A derived score. It can be recomputed from judgments and is never the source of truth. An `interval` is paired against `baseline_arm_id` |
+| `Score` | A derived score. It can be recomputed from judgments and is never the source of truth. An `interval` is paired against `baseline_arm_id`: scoring a run against a frozen pool stores it on each arm's aggregate against the run's last arm (the Quality view's default baseline), computed over the stored scores with the view's method and settings (95%, whole families redrawn, the same draws and seed) |
 
 Hashes that join records are built only by `theoeval/hashing.py`, and each one carries
 `RECIPE_VERSION`. The three recipes:
@@ -174,9 +174,16 @@ prints a dry-run plan. Both call nothing.
 - **Cases.** `cases.jsonl` holds `legacy-000` to `legacy-079`, `run_eval_suite.py`'s
   questions with their text, index, category and rationale unchanged (a test pins the
   runner's old query hash). `new_cases.jsonl` holds the 20 new cases for the plan's ten
-  gaps; it lands in its own PR once Carter has read them, and until then full-100, which
-  `requires` it, is unavailable. `diagnostics.jsonl` holds the prayer example, outside
-  the 100.
+  gaps, two each (`new-001` to `new-020`, tagged `gap:<name>`), with Carter's amendments
+  of 20 Dec 2026 (PR #700). full-100 `requires` it. `diagnostics.jsonl` holds, outside the
+  100, the prayer example and the correctly spelled controls for the two misspelled cases
+  (`diag-spelling-015`, `-016`: only the misspellings corrected, same family).
+- **Assertions.** `includes_each_work` names a work the displayed cards should include; a
+  miss is listed in Quality's `requested_works_missing`, and other sources are never
+  penalized (it is not a promotion block). `within_scope` is for a scoped search's
+  collections, documents and works by ID, never a title. No evaluation-only field
+  (rationale, intent, category, tags, difficulty, assertions, family) reaches a judge: the
+  prompt carries the question alone (`test_no_evaluation_only_field_reaches_a_judge`).
 - **Suites.** `manifests/` names smoke-10 ⊂ development-30 ⊂ full-100 and legacy-80 ⊂
   full-100, by explicit IDs or a selection by tags and profiles. A suite outside its
   declared parent does not load.
@@ -359,7 +366,14 @@ tracing on, against production's providers. eval2a's CLI calls both
 - **Refusals.** These happen before any call:
   - no cap or no authorizer;
   - an unbounded forecast;
-  - a cap below the remaining worst case plus what is already spent;
+  - a cap that, less what is already spent, does not cover the next search's worst case
+    (`start_needs_usd`). A cap below the whole plan's worst case is allowed: the run
+    stops cleanly at the cap, exports what it bought, and says how far it got
+    (`cap_covers`). Every HTTP request a paid call sends is counted at the transport: a
+    retry inside the call settles it at its whole reservation, and a request beyond those
+    the reservation was priced for reserves the call's worst case again or is never sent.
+    A call costing more than its reservation raises `WorstCaseExceeded`, reported apart
+    from an ordinary stop at the cap;
   - a plan with no `capture_inputs`;
   - a resume under another plan, cap or authorizer, or with an open reservation.
 - **The cap.** Before each item, an item the remaining cap cannot cover is not started,
@@ -375,6 +389,22 @@ tracing on, against production's providers. eval2a's CLI calls both
   replays it and buys nothing. A capture that recorded a degradation is not cached. A
   replaying attempt is not latency- or cost-eligible: it skipped retrieval's wall clock,
   and its retrieval spend sits with the arm that bought the capture.
+- **Shared work counted once (gap O5).** Each paid span records `standalone_cost_usd`
+  equal to `cost_usd`. A cached capture also stores the spans that bought it (key
+  `theoeval_bought_spans` in its `retrieval` entry, with the buying run in
+  `theoeval_bought_run`). A replaying attempt, even one that fails later, writes them as
+  its own shared copies: `cache_hit` true, `cost_usd` 0, the same usage and
+  `standalone_cost_usd`, and no time of their own. `parent_span_id` is the paid span's id
+  when this run bought it, else `<run>/<span id>`.
+
+  The Cost view counts a call once in its stage and provider totals: the paid span, or,
+  when that span is not among the view's (an earlier run, a cohort without the buyer),
+  the first copy of it. `reused` counts the other copies. Each setup's estimate includes
+  the retrieval it reused (`shared`, figure `cost_shared`), as if it ran alone. Money
+  spent counts only paid calls. Latency views leave the copies out, and so does the
+  overview's call count. A cached span that no longer validates is skipped with a
+  warning, never stopping the run. A capture cached before this change has no spans to
+  copy.
 - **Records.** A run records:
   - attempts with `spend_usd`;
   - paid `ProviderSpan`s with their dollars;
@@ -454,6 +484,92 @@ pinned control (`FASTLANE_CONTROL`) except for its paths:
 - **Not yet.** Budget sweeps (experiment 5) and native budgets for the arms without
   Cohere (C8) wait for Carter's choice of budgets.
 
+## Citation-directed retrieval arms (#728, evaluation only)
+
+A model proposes references, a deterministic resolver (eval2a's) maps each one to corpus
+passages, and those passages join the search. The code is in
+`app/rag/steps/citation_retrieval.py`; the arms are `registry.CITATION_ARMS`, resolved by
+`citation_arm` (`cite_...`) and `plan.registry_pipeline`, never in `PIPELINES`. Every arm
+is production's control except for its `PipelineConfig.citation`.
+
+- **Configuration 1** (`cite_alone_<none|cohere|llm|both>`): the citations are the only
+  candidates and nothing is retrieved. The four downstream choices are the Fastlane
+  arms' rerank configurations.
+- **2a** (`cite_rrf`): the citation list votes in fusion as one more family, applied to
+  the fused pool, so a replayed retrieval capture serves it. Two edge differences from
+  fusing all four paths at once: a path's top-three passage inside `top_n` is not known
+  to be protected, and a cited passage RRF had cut re-enters with its citation vote alone.
+- **2b** (`cite_cohere_<expand|sub>`): with `expand`, one more Cohere call scores the
+  citation passages Cohere had not seen, and existing scores stand. Its own cost and time
+  are in `citation_inject`'s `info.incremental`. With `sub`, they lead each collection's
+  list, cut to the number of documents Cohere would have read from the fused list alone,
+  so they displace that tail (`info.displaced`): the same number of documents read.
+- **2c** (`cite_seats_<expand|sub>`): reserved seats in the listwise pool past Cohere's
+  cut. With `expand`, they are added; with `sub`, they replace the lowest-scored seats one
+  for one, never a collection's only seat.
+
+`c<cap>` (default 25 for configuration 1, 8 otherwise) is the most citation passages a
+search admits, in citation order. The name's last two parts are the catalogue level
+(`A0`/`A1`/`A2`) and the proposer model.
+
+**Guards.** A passage is admitted only if:
+- the resolver calls it eligible;
+- its collection is one the search covers;
+- the search's genre, issuer and work scopes do not exclude it. A row must carry
+  `genre`/`issuer` when the search excludes either; otherwise it is `scope_unchecked`.
+  A known None is never excluded, as in search;
+- `fetch_positions` finds it visible, the same check every vector candidate passes. On a
+  schema before 0042 that check is only "the row exists".
+
+When the lookup does not run, every citation passage is dropped
+(`visibility_unchecked`), since no Qdrant filter stands behind them. An orphan drops only
+itself. The cap then takes the first `cap` passages that passed every guard.
+Excerpt-only documents stay eligible, as in search.
+
+**Port.** `CitationSource.retrieve(query, collections=, config=, cost_tracker=)` returns
+`CitationRetrieval`. Each `CitationRecord` mirrors eval2a's `Resolution`: `passage_ids` in
+reading order, `ineligible` with its reasons, and `collections`. It is set for a run with
+`citation_retrieval.use_source`. Without a source a citation arm fails at its `citations`
+stage. Offline runs use `theoeval.citations.FakeCitationSource`.
+
+**Trace.**
+- The `citations` stage lists the admitted passages. Its `info` holds:
+  - `lifecycle`: per citation, its rank, raw text, outcome, reason and resolver version,
+    plus each passage's status (`admitted`, `over_cap`, `duplicate`, `out_of_scope`,
+    `no_row`, `ineligible:<reason>`, `not_searchable`, `not_in_corpus`,
+    `visibility_unchecked`, `excluded_by_scope`, `scope_unchecked`) and
+    `found_by_retrieval` (a retrieval path found it, read from the trace's path lists when
+    tracing, else the fused pool; None in configuration 1, which retrieves nothing);
+  - `fallback`: `resolved_eligible` (distinct, inside the collections and scopes),
+    `resolved_visible` (of those, visible), `admitted` (after the cap),
+    `exact_reference`, and `below_threshold` for 1, 3, 5 and 8 (counted on visible);
+  - `proposal`: model, level, usage, latency, catalogue version and prompt hash.
+- `citation_inject` records what injection did to a pool (`added` with
+  `citation`/`citation_expansion`/`citation_reserved_seat`, `dropped` with
+  `citation_substituted` or `fusion_cutoff`).
+- Survival at later stages is read by passage id, as for any passage. In configuration 1
+  the `citations` stage is the run-wide head, so every later stage descends from it;
+  `citation_inject` names it as a parent.
+
+**Not yet** (the next PR, once eval2a's proposer lands):
+- the real source;
+- the proposer's forecast stage and paid seam (`live._pipeline` refuses citation arms
+  until then);
+- sharing one proposal across arms through the stage cache;
+- writing stage summaries (the lifecycle) into run records.
+
+`shared_runner` and `runner.run_from_candidates` refuse citation arms.
+
+## Plain language in the read API
+
+Every definition from `GET /api/definitions` also carries `label` (words, not letters) and
+`plain` (what the figure tells you), from `theoeval/plain.py`; `add_plain` raises at import
+when a definition has none. Every view's head adds each arm's `meaning` (its three switches
+in words; the production control says so) and `no_comparison`: why no quality can be
+compared, in plain words, or null when it can. The question payload's arms carry `meaning`
+too. Indicator notes, the frontier note, transition approximations, latency's missing list
+and the judging notes are plain sentences.
+
 ## Overview filters and the dashboard's type contract
 
 `GET /api/runs/{run}/views/{name}` takes `arms=a,b,…`, a cohort: questions are paired over
@@ -473,3 +589,47 @@ under `services/api/theoeval/` too.
   once per version at `$THEOEVAL_HOME/pools/<name>/v<k>.json`, outside any run. A version
   only adds entries to its parent. `PoolGrades` returns a median grade or `Unknown`, never 0.
   `Score.pool_version` names `<name>/v<k>`. See `docs/eval/judging.md`.
+
+## The citation view (#728, evaluation only)
+
+`GET /api/runs/{run}/views/citations` (`theoeval/citation_view.py`) reports what
+citation-directed retrieval added, lost and cost. The dashboard's Citations tab shows it.
+
+**Input.** One `CitationSummary` per citation-arm attempt, in `citation_summaries.jsonl`.
+It holds eval2b's `citations` stage `info` unchanged: `lifecycle`, `fallback` and `proposal`,
+plus the arm's `mode`, `downstream`, `placement` and `cap`. Later stages are read from the
+stage events by passage id, and grades from the judgments. A citation arm is any arm whose
+`pipeline` parses as one of eval2b's `cite_...` names (`theoeval/citation_arms.py`).
+`summary_from_info(info, attempt_id=, case_id=, arm_id=)` builds the record from that `info`.
+The runner should call it wherever it writes stage summaries out. Nothing does yet, so
+`python -m theoeval sample --citations` builds a synthetic run that has these records.
+
+**What it counts.**
+- **Reference.** "New" and "against production" compare with the comparison setup when it is
+  not a citation setup. Otherwise they compare with production's control among the compared
+  setups.
+- **New strong passages.** Admitted passages graded 3–4 that production did not display for
+  the same question. They are split into *never seen* (production's trace never names them)
+  and *seen, not shown* (production found and cut them). Each counts once per question.
+  Grade-4 passages, and those this setup displayed, are also counted on their own.
+- **Outcomes.** Each lookup outcome is counted apart: resolved, ambiguous, unsupported form,
+  edition mismatch, corpus gap, not found, ineligible, other. So is each passage status
+  before the search used it. Nothing is counted as "hallucinated".
+- **Survival.** Each step after the attempt's `citations` stage. eval2b opens that stage
+  once, right after fusion and eligibility, for 2a, 2b and 2c, and as the head of
+  configuration 1. `citation_inject`, at each mode's own step, is included, because it is
+  where the passages the pool lacked come in. Every admitted passage is counted, graded or not, with
+  strong passages counted apart.
+- **Fallback.** For 1, 3, 5 and 8 visible resolved passages: the questions below each
+  threshold, with exact-reference questions counted apart, and the score against
+  production if production's score stood in, weighted by the share of a question's
+  repetitions that fell below. It is worked out afterwards; no fallback ran.
+  Exact-reference questions are also reported on their own: whether a strong cited passage
+  came back, and whether it was shown.
+- **Breakdowns and costs.** Results by collection and by question category. The cost
+  against production covers every span per search, so a setup that skips retrieval is
+  credited for it. The view also reports the proposer's own cost and time, its tokens per
+  search, the time against production, the share of shown cards that came from
+  citations, and the share of searches that finished.
+- **Budgets.** Same-budget arms (configuration 1, 2a and `sub`) and bigger-pool arms
+  (`expand`) are listed apart, in `budget_groups`, and never ranked together.

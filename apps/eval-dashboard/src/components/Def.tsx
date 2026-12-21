@@ -8,10 +8,13 @@ export function Def({ k, defs, label }: { k: string; defs: Record<string, Defini
     <span>
       {label ?? k}
       <details className="def">
-        <summary aria-label={`Definition of ${d.name}`}>ⓘ</summary>
+        <summary aria-label={`What ${d.label} means`}>ⓘ</summary>
         <div role="note">
-          <strong>{d.name}</strong>
-          <p>{d.formula}</p>
+          <strong>{d.label}</strong>
+          <p>{d.plain}</p>
+          <p className="muted">
+            {d.name}: {d.formula}
+          </p>
           <p className="muted">Scope: {d.scope}</p>
           <p className="muted">Range: {d.range}</p>
         </div>

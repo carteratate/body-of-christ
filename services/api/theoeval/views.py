@@ -24,23 +24,22 @@ from functools import cached_property
 from statistics import mean, median, median_low
 from typing import TYPE_CHECKING, Any
 
-from theoeval.bootstrap import BOOTSTRAP_VERSION, paired_bootstrap
+from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, BOOTSTRAP_VERSION, paired_bootstrap
 from theoeval.judgeview import judging as judge_state
 from theoeval.metrics import (
     METRICS_VERSION,
     diagnostics,
     gap_report,
     judge_flags,
+    missing_works,
     promotion_blocks,
     score_exact,
 )
+from theoeval.plain import arm_meaning
 from theoeval.records import Attempt, ProviderSpan
 from theoeval.scoring import PROFILES, Profile
 from theoeval.scoring_run import POOL_JUDGED, displayed, score_attempts, score_run, scorable, set_grades
 from theoeval.transitions import COUNTS, TRANSITIONS_VERSION, contributions_for, macro_average, path_discovery, transitions
-
-# Resamples for the paired intervals the views and `theoeval compare` print, so both agree.
-BOOTSTRAP_ITERATIONS = 5000
 
 if TYPE_CHECKING:
     from theoeval.readapi import RunReader
@@ -99,8 +98,8 @@ def _pct(fraction: float) -> str:
 def _incomplete(judged: float | None) -> list[str]:
     if judged is None or judged >= 1:
         return []
-    return [f"incomplete pool: as little as {_pct(judged)} of a question's pool is judged (or cannot be judged), "
-            "so Q is provisional and the arm is not ranked"]
+    return [f"grading incomplete: as little as {_pct(judged)} of a question's passages are graded (or can be), "
+            "so the overall score is provisional and the setup is not ranked"]
 
 
 
@@ -173,7 +172,8 @@ class Views:
         return sorted(cases - set(self.paired_cases))
 
     def unpaired_note(self) -> list[str]:
-        return [f"{c}: not scored by every arm, so left out of every arm's average" for c in self.unpaired_cases]
+        return [f"\"{self.r.cases[c].question if c in self.r.cases else c}\": not every setup has a score for it, "
+                "so it is left out for all of them" for c in self.unpaired_cases]
 
     @cached_property
     def latest(self) -> list[Attempt]:
@@ -215,9 +215,35 @@ class Views:
         return {"run": self.r.run_summary(), "indicators": self.r.indicators(), "exploratory": self.exploratory,
                 "profile": {"name": self.profile.name, "weights": self.profile.weights, "signal": self.profile.signal,
                             "yield_scale": self.profile.yield_scale},
-                "baseline": self.baseline, "arms": [{"arm_id": a.arm_id, "label": a.label, "code": a.code}
-                                                    for a in self.r.manifest.arms],
-                "paired_cases": self.paired_cases, "cohort": self.arm_ids, "cohort_limited": self.cohort_limited}
+                "baseline": self.baseline, "arms": [{"arm_id": a.arm_id, "label": a.label, "code": a.code,
+                                                     "meaning": arm_meaning(a)} for a in self.r.manifest.arms],
+                "paired_cases": self.paired_cases, "cohort": self.arm_ids, "cohort_limited": self.cohort_limited,
+                "no_comparison": self.no_comparison(),
+                # Question text by id, so every view can show the question rather than its id.
+                "questions": {c: case.question for c, case in self.r.cases.items()}}
+
+    def no_comparison(self) -> str | None:
+        """Why no quality can be compared in this run, in plain words, or None when it can."""
+        if self.paired_cases:
+            return None
+        has_grades = any(j.task == "passage" and j.status == "valid" for j in self.r.judgments)
+        has_set = any(j.task == "set" and j.status == "valid" for j in self.r.judgments)
+        open_cases = [c for c in self.r.cases.values() if c.profile == "open"]
+        if self.r.cases and not open_cases:
+            return ("Every question in this run is a known-answer or no-answer question. Those are scored on their "
+                    "own (see Quality), so there is no overall score to compare setups by.")
+        if not has_grades:
+            return ("This run has no grades yet, so there are no quality scores to compare. A run that only checks "
+                    "that every setup runs never gets them; a judged run gets them once grading is done.")
+        if not has_set:
+            return ("The passages here have grades, but no setup's results were graded as a whole set, which the "
+                    "overall score needs. So this run shows what each step kept and dropped, and what it cost, "
+                    "but not which setup is better. Open a synthetic or judged run to compare quality.")
+        if not any(s.value is not None for s in self.scores if s.case_id is not None):
+            return ("No setup's results could be scored on a question: each was missing a grade it needed (the "
+                    "Overview's list of left-out questions says which).")
+        return ("No question was scored for every setup, and setups are compared only on questions all of them "
+                "answered. See the exclusions for what each setup is missing.")
 
     def _open_scored(self, arm: str) -> list:
         """Scored attempts of the paired open questions for one arm."""
@@ -250,50 +276,51 @@ class Views:
                 "arm_id": arm,
                 "Q": fig(agg.value if agg else None, "Q",
                          numerator=None if not agg or agg.value is None else agg.value * n,
-                         denominator=n, scope=f"Σ per-question Q ÷ {n} paired open question(s), each weighted equally",
+                         denominator=n, scope=f"the average of this setup's scores on the {n} question(s) every setup answered, each counting the same",
                          version=self.version, exclusions=excl, contributing=agg.contributing if agg else ()),
                 "latency_median": fig(median(lat) if lat else None, "latency", numerator=None, denominator=len(lat),
-                                      scope="latency-eligible attempts, finished minus started", unit="ms",
+                                      scope="searches with a usable time, from start to finish", unit="ms",
                                       version="timing-v1", contributing=lat_ids),
                 "latency_p95": fig(_p(lat, 0.95), "latency_p95", denominator=len(lat), unit="ms", version="timing-v1",
-                                   scope="nearest-rank 95th percentile", contributing=lat_ids),
+                                   scope="searches with a usable time; 19 in 20 were at least this fast", contributing=lat_ids),
                 "cost_per_attempt": fig(cost["per_attempt"], "cost_per_attempt", numerator=cost["estimate"],
                                         denominator=len(mine), unit="usd", version=cost["pricing"],
-                                        scope="estimated standalone cost (usage × pinned prices), all attempts",
+                                        scope="what each search used, at the run's fixed prices, averaged over all searches, failed ones included",
                                         contributing=cost["span_ids"]),
                 "first_attempt_success": fig(len(ok_first) / len(first) if first else None, "reliability",
                                              numerator=len(ok_first), denominator=len(first), version="reliability-v1",
-                                             scope="first attempts that completed", contributing=[a.attempt_id for a in first]),
+                                             scope="searches that finished on their first try", contributing=[a.attempt_id for a in first]),
                 "pool_judged": judged,
                 "blocks": fig(len(blocks[arm]), "blocks", denominator=None, version=METRICS_VERSION,
-                              scope="promotion blocks across every displayed result of this arm, every question "
-                                    "(not only the paired ones)",
+                              scope="problems in any result this setup showed, on every question (not only the ones every setup "
+                                    "answered)",
                               contributing=[b["case_id"] for b in blocks[arm]]),
             })
         for a in arms:
             why = []
             if exclude_blocked and a["blocks"]["value"]:
-                why.append(f"{a['blocks']['value']} promotion block(s)")
+                why.append(f"{a['blocks']['value']} problem(s) that rule it out")
             cost = a["cost_per_attempt"]["value"]
             if cost_cap is not None and (cost is None or cost > cost_cap):
-                why.append("no cost estimate" if cost is None else f"cost per attempt ${cost:.5f} over the ${cost_cap:g} cap")
+                why.append("its cost is unknown" if cost is None else f"costs ${cost:.5f} per search, above ${cost_cap:g}")
             t = a["latency_median"]["value"]
             if latency_cap is not None and (t is None or t > latency_cap):
-                why.append("no median time" if t is None else f"median time {t:.0f} ms over the {latency_cap:g} ms cap")
+                why.append("its time is unknown" if t is None else f"typically takes {t:.0f} ms, above {latency_cap:g} ms")
             a["filtered_out"] = why
         frontier, dominated = self._pareto([a for a in arms if not a["filtered_out"]])
         for a in arms:
             a["frontier"] = a["arm_id"] in frontier
             a["dominated_by"] = dominated.get(a["arm_id"], [])
-            missing = [k for k, f in (("Q", "Q"), ("median time", "latency_median"), ("cost", "cost_per_attempt"))
-                       if a[f]["value"] is None]
+            missing = [k for k, f in (("overall score", "Q"), ("typical time", "latency_median"),
+                                      ("cost", "cost_per_attempt")) if a[f]["value"] is None]
             if a["pool_judged"] is not None and a["pool_judged"] < 1:
-                missing.append(f"complete judging ({_pct(a['pool_judged'])} of a pool judged)")
-            a["not_comparable"] = f"not comparable: no {', '.join(missing)}" if missing else None
+                missing.append(f"complete grading (only {_pct(a['pool_judged'])} of the passages graded)")
+            a["not_comparable"] = f"can't tell: no {', '.join(missing)}" if missing else None
         return {**self._head(), "view": "overview", "comparable_cases": n, "arms_data": arms,
                 "filters": {"exclude_blocked": exclude_blocked, "cost_cap": cost_cap, "latency_cap": latency_cap},
-                "frontier_note": "A dominates B when it is no worse on Q, median time and cost, and better on one. "
-                                 "The frontier is not a significance claim: see Quality for intervals."}
+                "frontier_note": "A setup is beaten when another is at least as good on score, typical time and "
+                                 "cost, and better on one. Being a best trade-off does not mean the difference is "
+                                 "real: the Quality view gives the ranges."}
 
     @staticmethod
     def _pareto(arms: list[dict[str, Any]]) -> tuple[set[str], dict[str, list[str]]]:
@@ -336,6 +363,7 @@ class Views:
             hist = {str(g): 0 for g in range(5)}
             rank_sum: dict[int, list[int]] = defaultdict(list)
             per_case_diag = []
+            works_missing = []
             coverage: dict[str, dict[str, int]] = defaultdict(lambda: {"cards": 0, "strong": 0})
             ids = []
             for s in scored:
@@ -351,15 +379,20 @@ class Views:
                     coverage[col]["strong"] += g >= 3
                 per_case_diag.append(d)
                 ids.append(a.attempt_id)
+                case = self.r.cases.get(a.case_id)
+                missing = missing_works(case, [self.r.passage_records[p] for p in self.shown(a)
+                                               if p in self.r.passage_records]) if case else []
+                if missing:
+                    works_missing.append({"case_id": a.case_id, "attempt_id": a.attempt_id, "works": missing})
 
             def avg(name, ds=per_case_diag):
                 vals = [getattr(d, name) for d in ds if getattr(d, name) is not None]
                 return fig(mean(vals) if vals else None, name, numerator=sum(vals) if vals else None,
-                           denominator=len(vals), scope=f"mean over {len(vals)} of {len(ds)} paired attempts where defined",
+                           denominator=len(vals), scope=f"the average over {len(vals)} of {len(ds)} searches, those where it applies",
                            version=METRICS_VERSION, contributing=ids)
             hits = {k: fig(mean(d.hit[k] for d in per_case_diag) if per_case_diag else None, f"hit@{k}",
                            numerator=sum(d.hit[k] for d in per_case_diag), denominator=len(per_case_diag),
-                           scope="paired attempts with a strong card in the first k", version=METRICS_VERSION,
+                           scope="searches with a card graded 3 or 4 among the first cards shown", version=METRICS_VERSION,
                            contributing=ids) for k in (1, 3, 5, 10)}
             categories: dict[str, list[float]] = defaultdict(list)
             for c in self.paired_cases:
@@ -370,18 +403,19 @@ class Views:
                 "arm_id": arm,
                 "Q": fig(agg.value if agg else None, "Q",
                          numerator=None if not agg or agg.value is None else agg.value * n,
-                         denominator=n, scope=f"Σ per-question Q ÷ {n} paired open question(s)",
+                         denominator=n, scope=f"the average of this setup's scores on the {n} question(s) every setup answered",
                          version=self.version, contributing=agg.contributing if agg else (),
                          exclusions=[s.excluded for s in self.scored if s.attempt.arm_id == arm and s.excluded]
                          + self.unpaired_note() + _incomplete(judged)),
                 "components": {k: fig(agg.components.get(k) if agg else None, k, denominator=n, version=self.version,
-                                      scope=f"mean over {n} paired open question(s)",
+                                      scope=f"the average over the {n} question(s) every setup answered",
                                       exclusions=self.unpaired_note() + _incomplete(judged))
                                for k in ("R", "Y", "P", "C", "H", "ndcg3", "ndcg5")},
                 "grade_histogram": {g: fig(v, "grade_histogram", denominator=sum(hist.values()), version=self.version,
-                                           scope="displayed cards of paired attempts (repeats as 0)", contributing=ids)
+                                           scope="cards shown on the questions every setup answered (a repeated card counts as 0)", contributing=ids)
                                     for g, v in hist.items()},
                 "rank_curve": [{"rank": i, "mean_grade": mean(gs), "n": len(gs)} for i, gs in sorted(rank_sum.items())],
+                "requested_works_missing": works_missing,
                 "diagnostics": {name: avg(name) for name in ("strong_precision", "weak_burden", "first_strong_rank",
                                                              "reciprocal_rank", "known_recall")},
                 "hit": hits,
@@ -402,12 +436,12 @@ class Views:
                 if least is not None and least < 1:
                     # Partly judged pools are not ranked as complete: the verdict is marked
                     # provisional, which the dashboard shows without a win or loss colour.
-                    b = dataclasses.replace(b, verdict=f"provisional ({_pct(least)} of a pool judged): {b.verdict}")
+                    b = dataclasses.replace(b, verdict=f"provisional ({_pct(least)} of the passages graded): {b.verdict}")
                 entry["vs_baseline"] = {**asdict(b), "unpaired": self.unpaired_cases, "figure": fig(
                     b.mean_diff, "paired_diff", numerator=None, denominator=b.n_cases, version=BOOTSTRAP_VERSION,
                     exclusions=self.unpaired_note(),
-                    scope=f"Q({arm}) - Q({self.baseline}) over {b.n_cases} paired questions, "
-                          f"{b.n_families} families resampled whole; 95% interval",
+                    scope=f"{arm}'s score minus {self.baseline}'s, averaged over {b.n_cases} shared question(s) in "
+                          f"{b.n_families} related group(s); the range comes from re-drawing whole groups at random",
                     contributing=self.paired_cases)}
                 entry["regressions"] = sorted(
                     ({"case_id": c, "question": self.r.cases[c].question if c in self.r.cases else None,
@@ -483,9 +517,10 @@ class Views:
             def figures(group: list) -> dict[str, Any]:
                 notes = list(dict.fromkeys(n for t in group for n in t.approximations))
                 return {k: fig(v["mean"], f"transition.{k}", numerator=None, denominator=v["n"],
-                               scope=f"each question's own instances "
-                                     f"{'summed' if k in COUNTS and not group[0].retrieval else 'averaged'}, "
-                                     f"then the macro-average over {v['n']} of {v['of']} questions where defined",
+                               scope=f"for each question, the step's runs "
+                                     f"{'added up' if k in COUNTS and not group[0].retrieval else 'averaged'} "
+                                     f"(one per collection where it runs per collection), then the average over "
+                                     f"{v['n']} of {v['of']} questions, those where it applies",
                                version=TRANSITIONS_VERSION, exclusions=notes,
                                contributing=list(dict.fromkeys(t.attempt_id for t in group)))
                         for k, v in macro_average(group).items()}
@@ -510,6 +545,8 @@ class Views:
     def _spans_by_attempt(self) -> dict[str, list[ProviderSpan]]:
         out: dict[str, list[ProviderSpan]] = defaultdict(list)
         for s in self.spans:
+            # Costs read these whole; a shared copy (`cache_hit`, a replayed capture's calls)
+            # took no time here, so every timing below leaves it out.
             if s.attempt_id and s.stage != OPTIONAL_STAGE:
                 out[s.attempt_id].append(s)
         return out
@@ -519,7 +556,7 @@ class Views:
         """Each attempt's critical path (span ids) and its length in ms."""
         out = {}
         for aid, spans in self._spans_by_attempt.items():
-            path, total = critical_path(spans)
+            path, total = critical_path([s for s in spans if not s.cache_hit])
             out[aid] = (set(path), total / 1e6)
         return out
 
@@ -538,7 +575,7 @@ class Views:
             for s in self._spans_by_attempt[aid]:
                 cost[s.stage] += float(s.standalone_cost_usd or 0)
                 priced[s.stage] |= s.standalone_cost_usd is not None
-                if aid in timed:
+                if aid in timed and not s.cache_hit:
                     delay[s.stage] += (s.end_ns - s.start_ns) / 1e6 if s.span_id in on_path else 0.0
         n = len(ids)
         no_spans = len(attempts) - n
@@ -630,7 +667,8 @@ class Views:
         An in-process attempt ends when ranking returns, and the stream sends every card
         together after ranking, so this is a lower bound: it leaves out the card lookups
         before the first card is sent and the browser."""
-        spans = [s for s in self.spans if s.attempt_id == a.attempt_id and s.stage not in (OPTIONAL_STAGE, "judge")]
+        spans = [s for s in self.spans if s.attempt_id == a.attempt_id and s.stage not in (OPTIONAL_STAGE, "judge")
+                 and not s.cache_hit]
         retrieved = [s.end_ns for s in spans if s.stage.startswith("retrieve:")]
         first = (min(retrieved) - min(s.start_ns for s in spans)) / 1e6 if retrieved else None
         strong = any((self.grade(a.case_id, p) or 0) >= 3 for p in self.shown(a))
@@ -645,7 +683,7 @@ class Views:
             strongs = sorted(m[1] for m in timed.values() if m[1] is not None)
             lat = sorted(m for a in mine if a.latency_eligible and (m := _ms(a)) is not None)
             per_arm[arm] = {"values": lat, "median": fig(median(lat) if lat else None, "latency", denominator=len(lat),
-                                                         unit="ms", version="timing-v1", scope="latency-eligible attempts",
+                                                         unit="ms", version="timing-v1", scope="searches with a usable time",
                                                          contributing=[a.attempt_id for a in mine
                                                                        if a.latency_eligible and _ms(a) is not None]),
                             "first_backend_result": fig(
@@ -666,14 +704,14 @@ class Views:
                             "attempts": [{"attempt_id": a.attempt_id, "case_id": a.case_id, "ms": _ms(a),
                                           "completion": a.completion} for a in mine]}
         out = {**self._head(), "view": "latency", "per_arm": per_arm,
-               "missing": ["browser render"],
-               "missing_reason": "In-process and fixture runs have no browser. First grade 3+ displayed is the end "
-                                 "of ranking, when the stream sends every card together."}
+               "missing": ["the time the browser takes to draw the page"],
+               "missing_reason": "These runs have no browser. The time until the first strong card appears is when "
+                                 "ranking ends, since every card is sent at once."}
         if attempt_id is not None:
             a = next((x for x in self.latest if x.attempt_id == attempt_id), None)
             if a is None:
                 raise ValueError(f"unknown attempt {attempt_id!r}")
-            spans = [s for s in self.spans if s.attempt_id == attempt_id]
+            spans = [s for s in self.spans if s.attempt_id == attempt_id and not s.cache_hit]
             path, total = critical_path(spans)
             stage_of = {s.span_id: s.stage for s in spans}
             t0 = min((s.start_ns for s in spans), default=0)
@@ -686,7 +724,7 @@ class Views:
                            "critical": s.span_id in path} for s in sorted(spans, key=lambda s: (s.start_ns, s.end_ns))],
                 "critical_path": fig(total / 1e6, "critical_path", unit="ms", version="timing-v1",
                                      numerator=" + ".join(stage_of[p] for p in path) or None,
-                                     scope="last span end - first span start, along the chain of waits",
+                                     scope="from the first call's start to the last call's end, following only the calls the search waited on",
                                      contributing=path),
                 "sum_of_durations_ms": sum(s.end_ns - s.start_ns for s in spans) / 1e6,
                 "first_backend_result_ms": (min(retrieval_end) - t0) / 1e6 if retrieval_end else None,
@@ -701,19 +739,40 @@ class Views:
         and are reported apart (``cost()["explanations"]``)."""
         ids = {a.attempt_id for a in self.latest if a.arm_id == arm}
         spans = [s for s in self.spans if s.attempt_id in ids and s.stage != OPTIONAL_STAGE]
+        # The estimate is standalone: an attempt that replayed a shared capture carries that
+        # capture's calls as `cache_hit` copies, so it costs what it would alone. Spend counts
+        # only what was paid, and a copy paid nothing.
         est = sum((s.standalone_cost_usd or Decimal(0) for s in spans), Decimal(0))
-        spend = sum((s.cost_usd or Decimal(0) for s in spans if s.billing == "paid"), Decimal(0))
-        return {"estimate": float(est), "spend": float(spend), "per_attempt": float(est) / len(ids) if ids else None,
+        spend = sum((s.cost_usd or Decimal(0) for s in spans if s.billing == "paid" and not s.cache_hit), Decimal(0))
+        shared = sum((s.standalone_cost_usd or Decimal(0) for s in spans if s.cache_hit), Decimal(0))
+        return {"estimate": float(est), "spend": float(spend), "shared": float(shared),
+                "per_attempt": float(est) / len(ids) if ids else None,
                 "span_ids": [s.span_id for s in spans if s.standalone_cost_usd is not None],
+                "shared_ids": [s.span_id for s in spans if s.cache_hit],
                 "pricing": self.r.manifest.pricing_date or "no pricing date"}
+
+    def _counted_once(self) -> set[str]:
+        """The shared copies (`cache_hit`) that stand for their purchase in this view: the
+        first copy of each paid call that is not among the view's spans itself (bought in
+        an earlier run, or by a setup the view leaves out). Every other copy is reuse."""
+        present = {s.span_id for s in self.spans if not s.cache_hit}
+        out: dict[str, str] = {}
+        for s in self.spans:
+            if s.cache_hit and s.parent_span_id not in present:
+                out.setdefault(s.parent_span_id or s.span_id, s.span_id)
+        return set(out.values())
 
     def cost(self) -> dict[str, Any]:
         attempt_arm = {a.attempt_id: a.arm_id for a in self.latest}
         by: dict[str, dict[str, dict[str, Any]]] = {"stage": {}, "provider": {}}
+        stands_for = self._counted_once()
         for s in self.spans:
             for dim, k in (("stage", s.stage), ("provider", s.provider)):
                 row = by[dim].setdefault(k, {"calls": 0, "estimate": 0.0, "spend": 0.0, "usage": defaultdict(float),
-                                             "billing": set()})
+                                             "billing": set(), "reused": 0})
+                if s.cache_hit and s.span_id not in stands_for:  # counted once, where it was bought
+                    row["reused"] += 1
+                    continue
                 row["calls"] += 1
                 row["estimate"] += float(s.standalone_cost_usd or 0)
                 row["spend"] += float(s.cost_usd or 0) if s.billing == "paid" else 0.0
@@ -730,43 +789,57 @@ class Views:
             mine = [a for a in self.latest if a.arm_id == arm]
             ok = [a for a in mine if a.completion == "completed"]
             arms.append({"arm_id": arm, "spend": fig(c["spend"], "spend", unit="usd", version="spend-v1",
-                                                     scope="paid spans only (actual dollars)", contributing=c["span_ids"]),
+                                                     scope="calls that were actually paid for", contributing=c["span_ids"]),
                          "estimate": fig(c["estimate"], "cost_estimate", unit="usd", version=c["pricing"],
-                                         scope="usage × pinned unit prices over every attempt, failures included",
+                                         scope="what every search used, at the run's fixed prices, failed ones included",
                                          contributing=c["span_ids"]),
                          "per_attempt": c["per_attempt"],
+                         "shared": fig(c["shared"], "cost_shared", unit="usd", version=c["pricing"],
+                                       scope="the part of the estimate that is retrieval bought once and reused "
+                                             "here", contributing=c["shared_ids"]),
                          "per_success": fig(c["estimate"] / len(ok) if ok else None, "cost_per_success", unit="usd",
                                             numerator=c["estimate"], denominator=len(ok), version=c["pricing"],
-                                            scope="all attempts' estimated cost / completed attempts",
+                                            scope="the estimated cost of all searches divided by the ones that finished",
                                             contributing=c["span_ids"])})
         judge = [s for s in self.spans if s.stage == "judge"]
         explain = [s for s in self.spans if s.stage == OPTIONAL_STAGE]
         per_attempt = defaultdict(float)
         for s in self.spans:
-            if s.attempt_id:
+            if s.attempt_id:  # standalone: a shared copy counts toward each attempt that reused it
                 per_attempt[s.attempt_id] += float(s.standalone_cost_usd or 0)
         return {**self._head(), "view": "cost", "by_stage": by["stage"], "by_provider": by["provider"], "arms_data": arms,
                 "per_attempt": [{"attempt_id": k, "arm_id": attempt_arm.get(k), "estimate": v}
                                 for k, v in sorted(per_attempt.items())],
                 "judge": {"calls": len(judge), "billing": sorted({s.billing for s in judge}),
                           "usage": _sum_usage(s.usage for s in judge),
-                          "note": "Judge workload is subscription or fake, never production dollars."},
+                          "note": "Grading runs on a subscription or is simulated, so it never costs production money."},
                 "explanations": {"calls": len(explain),
                                  "estimate": fig(sum(float(s.standalone_cost_usd or 0) for s in explain),
                                                  "cost_estimate", unit="usd",
                                                  version=self.r.manifest.pricing_date or "no pricing date",
-                                                 scope="optional explanations, outside every arm's cost",
+                                                 scope="the optional explanations shown under the cards, counted apart "
+                                                       "from every setup's cost",
                                                  contributing=[s.span_id for s in explain])},
                 "pricing_date": self.r.manifest.pricing_date,
-                "missing": ["current repricing"],
-                "missing_reason": "Repricing needs each call's tokens or search units by model; live spans record "
-                                  "dollars per step and fixture spans tokens without a model, so only the run's "
-                                  "pinned prices apply.",
-                "note": "Estimates multiply recorded usage by the run's pinned prices; spend counts only paid spans. "
-                        "Optional explanations are counted apart from the arms (no runner records them yet)."}
+                "missing": ["costs at today's prices"],
+                "missing_reason": "Working out today's prices needs each call's usage by model; live runs record "
+                                  "dollars per step and practice runs record usage without a model, so only the "
+                                  "run's fixed prices apply.",
+                "note": "Estimates multiply what each call used (tokens, searches) by the run's fixed prices. Money spent "
+                        "counts only calls that were actually paid for. Retrieval that searches share is bought once "
+                        "and reused: the step and provider totals count it once (\"Reused\" says how many more "
+                        "times it served), and each setup's estimate includes it, as if that setup ran alone. A "
+                        "call whose usage was not recorded is estimated at the most it could have cost. The optional explanations are counted apart "
+                        "from the setups (no runner records them yet)."}
 
 
     # -- 6. Reliability --------------------------------------------------------------
+
+    def citations(self) -> dict[str, Any]:
+        """What citation-directed retrieval added, lost and cost (#728): ``citation_view``."""
+        from theoeval.citation_view import build
+
+        return build(self)
 
     def reliability(self) -> dict[str, Any]:
         sets = set_grades(self.r.judgments)
@@ -784,7 +857,7 @@ class Views:
                 "first_attempt_success": fig(sum(a.completion == "completed" for a in first) / len(first) if first else None,
                                              "reliability", numerator=sum(a.completion == "completed" for a in first),
                                              denominator=len(first), version="reliability-v1",
-                                             scope="first attempts that completed", contributing=[a.attempt_id for a in first]),
+                                             scope="searches that finished on their first try", contributing=[a.attempt_id for a in first]),
                 "retries": [{"attempt_id": a.attempt_id, "parent": a.parent_attempt_id, "case_id": a.case_id,
                              "completion": a.completion} for a in retries],
                 "failures": [{"attempt_id": a.attempt_id, "case_id": a.case_id, "completion": a.completion,
@@ -796,7 +869,7 @@ class Views:
                     len({a.case_id for a in mine if a.completion == "completed"}) / len({a.case_id for a in mine})
                     if mine else None, "experienced_success", version="reliability-v1",
                     numerator=len({a.case_id for a in mine if a.completion == "completed"}),
-                    denominator=len({a.case_id for a in mine}), scope="questions answered, retries and fallbacks included",
+                    denominator=len({a.case_id for a in mine}), scope="questions where the reader got results in the end, after any second try; a fallback does not count",
                     contributing=[a.attempt_id for a in mine]),
             })
         stability = self._stability()
@@ -844,13 +917,14 @@ class Views:
         pauses = (judging["queue"] or {}).get("limits", {}).get("subscription", []) if judging["queue"] else []
         return {**self._head(), "view": "reliability", "arms_data": arms, "stability": stability,
                 "judge": {"statuses": dict(statuses), "calibration": calibration,
-                          "calibration_note": None if calibration else "No repeated judgments in this run.",
+                          "calibration_note": None if calibration else
+                          "No passage was graded twice in this run, so the judge's consistency is not measured.",
                           "preferences": len(prefs), "swapped": sum(bool(j.swapped) for j in prefs),
                           "context": context},
                 "judging": judging,
                 "quota_pauses": pauses,
-                "quota_note": (f"{len(pauses)} subscription limit(s) recorded by the judge queue." if pauses else
-                               "No judge quota pause is recorded in this run.")}
+                "quota_note": (f"Grading paused {len(pauses)} time(s) at the subscription's usage limit." if pauses
+                               else "Grading never had to pause for the subscription's usage limit.")}
 
     def _stability(self) -> list[dict[str, Any]]:
         """Per question and arm, against the baseline: displayed-set overlap (Jaccard),

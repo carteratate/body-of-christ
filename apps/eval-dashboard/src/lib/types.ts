@@ -127,6 +127,7 @@ export type CaseArm = {
   arm_id: string;
   label: string;
   code: string;
+  meaning: string;
   attempt_id: string;
   repetition: number;
   completion: string;
@@ -212,7 +213,9 @@ export type RunListing =
   | (RunSummary & { indicators: Indicators; arms: string[]; error?: undefined })
   | { run_id: string; created_at: string; error: string };
 
-export type Definition = { name: string; formula: string; scope: string; range: string };
+// `label` and `plain` say in plain words what the figure is and what it tells you
+// (services/api/theoeval/plain.py); `name` and `formula` are the technical definition.
+export type Definition = { name: string; formula: string; scope: string; range: string; label: string; plain: string };
 
 // --- Step 2D views (services/api/theoeval/views.py) ------------------------------------
 
@@ -235,8 +238,12 @@ export type ViewHead = {
   exploratory: boolean;
   profile: { name: string; weights: Record<string, number>; signal: string; yield_scale: number };
   baseline: string | null;
-  arms: { arm_id: string; label: string; code: string }[];
+  arms: { arm_id: string; label: string; code: string; meaning: string }[];
   paired_cases: string[];
+  // Why no quality can be compared in this run, in plain words; null when it can.
+  no_comparison: string | null;
+  // Question text by id.
+  questions: Record<string, string>;
   cohort: string[];
   cohort_limited: boolean;
 };
@@ -304,6 +311,7 @@ export type QualityView = ViewHead & {
       weak_burden: number | null;
       approximate: boolean;
     }[];
+    requested_works_missing?: { case_id: string; attempt_id: string; works: string[] }[];
     vs_baseline?: Paired;
     regressions?: { case_id: string; question: string | null; baseline: number; arm: number; diff: number }[];
   }[];
@@ -374,16 +382,132 @@ export type LatencyView = ViewHead & {
   };
 };
 
-type CostRow = { calls: number; estimate: number; spend: number; usage: Record<string, number>; billing: string[] };
+type CostRow = {
+  calls: number;
+  estimate: number;
+  spend: number;
+  usage: Record<string, number>;
+  billing: string[];
+  /** Calls another setup paid for and this step reused (counted once, in `calls`, where bought). */
+  reused: number;
+};
 
 export type CostView = ViewHead & {
   by_stage: Record<string, CostRow>;
   by_provider: Record<string, CostRow>;
-  arms_data: { arm_id: string; spend: Figure; estimate: Figure; per_attempt: number | null; per_success: Figure }[];
+  arms_data: {
+    arm_id: string;
+    spend: Figure;
+    estimate: Figure;
+    /** The part of `estimate` that is retrieval another setup bought and this one reused. */
+    shared: Figure;
+    per_attempt: number | null;
+    per_success: Figure;
+  }[];
   per_attempt: { attempt_id: string; arm_id: string | null; estimate: number }[];
   judge: { calls: number; billing: string[]; usage: Record<string, number>; note: string };
   pricing_date: string | null;
   note: string;
+};
+
+// #728: theoeval/citation_view.py
+export type CitationArmData = {
+  arm_id: string;
+  configuration: string;
+  mode: string;
+  downstream: string | null;
+  placement: string | null;
+  cap: number;
+  level: string;
+  model: string;
+  budget: string;
+  meaning: string;
+  searches: number;
+  missing_records: string[];
+  proposed_per_question: Figure;
+  zero_citation_share: Figure;
+  admitted_per_question: Figure;
+  found_by_retrieval_share: Figure;
+  new_strong_per_question: Figure;
+  new_strong_shown_per_question: Figure;
+  new_exceptional_per_question: Figure;
+  questions_with_new: number;
+  new_never_seen: number;
+  new_seen_not_shown: number;
+  already_shown_by_production: number;
+  admitted: number;
+  ungraded: number;
+  duplicates: number;
+  works_strong: number;
+  works_new: number;
+  q_delta: Figure;
+  // Keys present only when counted (a missing key is 0).
+  outcomes: Partial<Record<string, number>>;
+  statuses: Partial<Record<string, number>>;
+  survival: {
+    stage: string;
+    entered: number;
+    kept?: number;
+    cut?: number;
+    strong_entered?: number;
+    strong_kept?: number;
+    strong_cut?: number;
+  }[];
+  by_collection: Record<string, Partial<Record<string, number>>>;
+  by_category: Record<
+    string,
+    {
+      questions: number;
+      new_strong_per_question: number | null;
+      new_shown_per_question: number | null;
+      q_delta: number | null;
+    }
+  >;
+  fallback: {
+    threshold: number;
+    questions_below: number;
+    questions: number;
+    exact_below: number;
+    exact: number;
+    q_delta_with_fallback: Figure;
+  }[];
+  added_cost_per_search: Figure;
+  proposer_ms: Figure;
+  time_vs_production_ms: Figure;
+  proposer_tokens_per_search: Partial<Record<string, number>>;
+  cost_vs_production: Figure;
+  shown_from_citations: Figure;
+  // Questions that name their passage: searches, and those where a strong cited passage came back / was shown.
+  exact_reference: { searches: number; strong_cited: number; strong_shown: number };
+  // Problems that rule the setup out (the Overview's blocks), counted.
+  ruled_out: number;
+  worked: Figure;
+  lost_strong: {
+    case_id: string;
+    passage_id: string;
+    attempt_id: string;
+    grade: number;
+    reference: string | null;
+    document_title: string | null;
+    stage: string | null;
+    decision: string | null;
+    reason: string | null;
+    new_vs_production: boolean;
+  }[];
+};
+
+export type CitationsView = ViewHead & {
+  view: "citations";
+  version: string;
+  // Why there is nothing to show, in plain words; null when there is.
+  empty: string | null;
+  reference_arm: string | null;
+  budget_groups: Record<string, string[]>;
+  categories: string[];
+  thresholds: number[];
+  outcome_names: Record<string, string>;
+  status_names: Record<string, string>;
+  arms_data: CitationArmData[];
 };
 
 export type ReliabilityView = ViewHead & {

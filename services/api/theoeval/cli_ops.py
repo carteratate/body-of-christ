@@ -234,13 +234,18 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     if worst is None:
         print(f"refused: the forecast is unbounded (no pinned price for {', '.join(f.unpriced)})", file=sys.stderr)
         return REFUSED
-    if worst > cap:
-        print(f"refused: the worst case with re-attempts is ${worst:,.2f}, above the ${cap} cap", file=sys.stderr)
-        return REFUSED
     live = _live()
     if live is None:
         return NOT_YET
-    _print({"approval": live.approval(plan, cached_keys=cached, cap_usd=cap)}, args.json)
+    sheet = live.approval(plan, cached_keys=cached, cap_usd=cap)
+    _print({"approval": sheet}, args.json)
+    if not sheet["can_start"]:
+        # The cap must cover the next search's worst case; below the whole plan's worst case
+        # the run starts and stops cleanly at the cap (live.approval, `cap_covers`).
+        print(f"refused: {'; '.join(sheet['refusals'])}", file=sys.stderr)
+        return REFUSED
+    if worst > cap:
+        print(f"note: the cap ${cap} covers {sheet['cap_covers']}", file=sys.stderr)
     try:
         rd = live.run_live(
             plan, cap_usd=cap, authorized_by=args.authorized_by.strip(), run_id=args.run_id,
@@ -250,8 +255,8 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
         print(f"refused: {exc}", file=sys.stderr)
         return REFUSED
     except getattr(live, "BudgetExhausted", BudgetExhausted) as exc:
-        print(f"stopped at the cap: {exc}\nRun {args.run_id} is resumable: repeat this command unchanged.",
-              file=sys.stderr)
+        # live.run_live's message says how far it got and how to go further.
+        print(f"stopped at the cap: {exc}", file=sys.stderr)
         return STOPPED_AT_CAP
     print(f"run {rd.path.name}: {len(plan.items)} items, live")
     return 0
@@ -320,8 +325,7 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
     different pools are listed and left out: their scores are not comparable."""
     from dataclasses import asdict
 
-    from theoeval.bootstrap import paired_bootstrap
-    from theoeval.views import BOOTSTRAP_ITERATIONS
+    from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 
     base = {s.case_id: s for s in baseline if s.case_id is not None and s.value is not None}
     cand = {s.case_id: s for s in candidate if s.case_id is not None and s.value is not None}
@@ -455,8 +459,11 @@ def score_against_pool(run_id: str, home: Path | None, *, pool: str | None = Non
     attempts, events = list(rd.iter(Attempt)), list(rd.iter(StageEvent))
     passages = {p.passage_id: p for p in rd.iter(Passage)}
     cases = {c.case_id: c for c in rd.iter(Case)} or None
-    scored = {profile.name: score_run(rd.manifest(), attempts, events, judgments, profile, passages, cases,
-                                      frozen=frozen) for profile in PROFILES.values()}
+    manifest = rd.manifest()
+    # Each arm's stored interval is against the last arm, the views' default baseline.
+    baseline = manifest.arms[-1].arm_id if manifest.arms else None
+    scored = {profile.name: score_run(manifest, attempts, events, judgments, profile, passages, cases,
+                                      frozen=frozen, baseline=baseline) for profile in PROFILES.values()}
     counts = {n: sum(1 for s in scores if s.value is not None) for n, scores in scored.items()}
     if not any(counts.values()):
         raise SystemExit(f"nothing in run {run_id} scores against {frozen.label}; its scores are left as they were")
