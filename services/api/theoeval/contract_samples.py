@@ -58,9 +58,18 @@ ALLOW_EMPTY = {
     "quality.pool.label",
     "reliability.pool.label",
     "trace.pool.label",
+    "transition.pool.label",
     "quality.no_comparison",
     "reliability.no_comparison",
     "trace.no_comparison",
+    # The synthetic runs have no per-collection step instances, no near-duplicate merges and no
+    # approximated ceilings, and compare on every question (the step drill-down, G11).
+    "transition.no_comparison",
+    "transition.questions[].instances[].approximations",
+    "transition.questions[].instances[].collection",
+    "transition.questions[].instances[].passages[].merged_into",
+    # synthetic set grades record no per-card contribution for a substitute to carry
+    "transition.questions[].instances[].passages[].substitute.contribution",
     # the synthetic and sample runs' cases assert no includes_each_work, so no work is reported missing
     "quality.arms_data[].requested_works_missing",
     # the fixtures attach no objection or answer to a card
@@ -163,6 +172,10 @@ def build() -> dict[str, Any]:
             "overview_filtered": get(f"{syn}/views/overview", cost_cap=0, latency_cap=0, blocked="exclude"),
             "quality": get(f"{syn}/views/quality"),
             "trace": get(f"{syn}/views/trace", arm="a111"),
+            # One question at a step that cuts strong passages (substitutes), and a finding step
+            # (path labels, no place in).
+            "transition": get(f"{syn}/views/transition", arm="a111", stage="collection_trim", case="synthetic-00"),
+            "transition_synthetic": get(f"{syn}/views/transition", arm="a111", stage="retrieve:fts"),
             "latency": get(f"{syn}/views/latency", attempt=attempt),
             "cost": get(f"{syn}/views/cost"),
             "reliability": get(f"/api/runs/{judging.path.name}/views/reliability"),

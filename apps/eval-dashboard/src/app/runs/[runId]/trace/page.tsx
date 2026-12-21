@@ -44,6 +44,12 @@ export default async function TracePage({ params, searchParams }: Props) {
     q.set("arm", arm);
     return q.toString();
   };
+  const stageQuery = (stage: string) => {
+    const q = new URLSearchParams(query);
+    q.set("arm", v.arm);
+    q.set("stage", stage);
+    return q.toString();
+  };
   const paths = Object.keys(v.paths).sort();
   return (
     <ViewShell head={v} active="Trace" query={query}>
@@ -62,7 +68,8 @@ export default async function TracePage({ params, searchParams }: Props) {
       </nav>
       <p className="small muted">
         Setup {v.arm}: {v.arms.find((a) => a.arm_id === v.arm)?.meaning} · {v.attempts} finished search(es). Each figure
-        is an average over the questions; tap one to see how many questions it covers.
+        is an average over the questions; tap one to see how many questions it covers. Tap a step&apos;s name for every
+        passage it saw, question by question.
       </p>
 
       <h2>What each step did</h2>
@@ -99,6 +106,7 @@ export default async function TracePage({ params, searchParams }: Props) {
                   {l}
                 </th>
               ))}
+              <th>Grades in</th>
               <th>Grades out</th>
             </tr>
           </thead>
@@ -106,7 +114,13 @@ export default async function TracePage({ params, searchParams }: Props) {
             {v.stages.map((s) => (
               <tr key={s.stage}>
                 <td>
-                  {stageName(s.stage)}
+                  <Link
+                    href={`/runs/${run}/trace/transition?${stageQuery(s.stage)}`}
+                    data-testid={`drill-${s.stage}`}
+                    title="Every passage this step saw, question by question"
+                  >
+                    {stageName(s.stage)}
+                  </Link>
                   <div className="small muted">{s.stage}</div>
                 </td>
                 {FIGS.map(([k]) => (
@@ -114,6 +128,7 @@ export default async function TracePage({ params, searchParams }: Props) {
                     {s.retrieval && !["n_out"].includes(k) ? "—" : <Fig f={s.figures[k]} defs={defs} />}
                   </td>
                 ))}
+                <td>{s.in_grades ? <Hist h={s.in_grades} /> : <span className="muted">—</span>}</td>
                 <td>
                   <Hist h={s.out_grades} />
                 </td>
@@ -123,10 +138,10 @@ export default async function TracePage({ params, searchParams }: Props) {
         </table>
       </div>
       <p className="small muted">
-        &quot;How well it chose&quot; near 1 means the step kept the best it could. If &quot;Just keeping the top&quot;
-        is as high, the step adds little over keeping the list in the order it arrived. &quot;Cost of the limit&quot;
-        near 0 means the limit on passages per collection cost nothing. A dash: the figure does not apply to a step that
-        finds passages.
+        &quot;How well it chose&quot; near 100% means the step kept the best it could. If &quot;Just keeping the
+        top&quot; is as high, the step adds little over keeping the list in the order it arrived. &quot;Cost of the
+        limit&quot; near 0% means the limit on passages per collection cost nothing. A dash: the figure does not apply
+        to a step that finds passages.
       </p>
 
       <h2>Which searches found what</h2>

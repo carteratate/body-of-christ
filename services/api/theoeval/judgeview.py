@@ -24,6 +24,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from theoeval.bootstrap import NOT_ESTIMATED
 from theoeval.artifacts import ArtifactError, RunDir
 from theoeval.judge.jobs import COUNTS_AS_TRY, TERMINAL, JobEvent
 from theoeval.judge.pools import Graded, Pool, PoolGrades, PoolStore
@@ -61,7 +62,7 @@ def _fig(value: Any, key: str, *, scope: str, numerator: Any = None, denominator
     ids = list(dict.fromkeys(contributing or []))
     return {"value": value, "key": key, "numerator": numerator, "denominator": denominator, "scope": scope,
             "version": JUDGEVIEW_VERSION, "exclusions": exclusions or [], "contributing": ids[:MAX_LISTED],
-            "n_contributing": len(ids), "unit": None}
+            "n_contributing": len(ids), "unit": None, "uncertainty": NOT_ESTIMATED}
 
 
 def _json(path: Path) -> tuple[dict[str, Any] | None, str | None]:

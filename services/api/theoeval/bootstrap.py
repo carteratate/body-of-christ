@@ -13,6 +13,7 @@ seeded, so an interval reproduces exactly.
 
 from __future__ import annotations
 
+import math
 import random
 from collections import defaultdict
 from collections.abc import Mapping
@@ -22,6 +23,11 @@ from statistics import mean
 BOOTSTRAP_VERSION = "paired-bootstrap-v1"
 # Draws per interval wherever a stored or shown interval is computed, so the two agree.
 BOOTSTRAP_ITERATIONS = 5000
+
+# A figure's uncertainty when none is worked out (G15): every figure carries one or this.
+NOT_ESTIMATED = {"kind": "none", "interval": None, "level": None,
+                 "note": "No range is worked out for this figure: it is a count, a share of counts or a summary "
+                         "of what was recorded, not an average over questions."}
 
 
 @dataclass(frozen=True)
@@ -95,3 +101,27 @@ def paired_bootstrap(
     else:
         verdict = "inconclusive"
     return PairedResult(mean_diff=observed, interval=(lo, hi), verdict=verdict, **base)
+
+
+def mean_interval(
+    values: Mapping[str, float | None], *, families: Mapping[str, str] | None = None, iterations: int = 2000,
+    level: float = 0.95, seed: int = 0,
+) -> tuple[float, float] | None:
+    """A seeded bootstrap interval for one arm's mean over questions, resampling whole question
+    families, as ``paired_bootstrap`` does for a difference. None with fewer than two families
+    (one family cannot give an interval). Questions with no value are left out."""
+    cases = sorted(c for c, v in values.items() if v is not None)
+    groups: dict[str, list[float]] = defaultdict(list)
+    for c in cases:
+        groups[(families or {}).get(c, c)].append(float(values[c]))  # type: ignore[arg-type]
+    if len(groups) < 2:
+        return None
+    rng = random.Random(seed)
+    keys = sorted(groups)
+    sums = {k: (math.fsum(groups[k]), len(groups[k])) for k in keys}
+    stats = []
+    for _ in range(iterations):
+        drawn = [sums[keys[rng.randrange(len(keys))]] for _k in keys]
+        stats.append(math.fsum(s for s, _n in drawn) / sum(n for _s, n in drawn))
+    stats.sort()
+    return _percentile(stats, (1 - level) / 2), _percentile(stats, 1 - (1 - level) / 2)
