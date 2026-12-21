@@ -93,7 +93,8 @@ queue; nothing falls back.
   usage-limit result, stops scheduling. In-flight jobs drain, and the report lists the
   remaining jobs and the reset time. A limited try isn't a failed try. Nothing ever buys
   capacity.
-- **Billing or isolation breach.** Credits or overage that are on or in use, or a session with
+- **Billing or isolation breach.** Credits or overage that are on or in use, a rate-limit
+  event in a shape the checks don't know, or a session with
   tools, an API key or a different model, all stop
   the queue at once and are recorded as `refused`. The run then refuses any preflight made
   before the breach. A prompt that fails the leak check is not a breach: it closes its job
@@ -239,9 +240,16 @@ the documented Agent SDK shapes:
 - the init event's `model` is exactly `claude-opus-5-5`;
 - `apiKeySource` is `"none"` under the subscription login;
 - `--safe-mode` accepts `-p`;
-- the rate-limit event's field names.
+- the rate-limit event's field names, when one comes.
 
-If any of these differs, the preflight refuses rather than proceeding.
+If any of the first four differs, the preflight refuses rather than proceeding. The CLI
+sends a rate-limit event only when the limit status changes, so the canary usually sees
+none, and it cannot prove the event's field names in advance. What keeps judging off paid
+usage is extra usage being off on claude.ai, which `--extra-usage-off-confirmed` records you
+checked. The rate-limit checks are a second line: overage on or in use, a `credits_required`
+rejection, or an event in a shape they don't know (no `status` of `allowed`,
+`allowed_warning` or `rejected`) stops the queue as a billing stop, whether it comes in the
+canary or in a job.
 
 ## Judging a captured run
 

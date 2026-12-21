@@ -292,6 +292,25 @@ def test_canary_catches_a_session_that_reads_claude_md(tmp_path):
     assert not r.ok and "CLAUDE.md" in next(c for c in r.checks if c.name == "canary").detail
 
 
+def test_canary_refuses_a_rate_limit_event_in_an_unknown_shape(tmp_path):
+    class Renamed(FakeCli):
+        def run(self, argv, *, env, cwd, stdin, timeout_s):
+            out = super().run(argv, env=env, cwd=cwd, stdin=stdin, timeout_s=timeout_s)
+            if "configuration check" not in stdin:
+                return out
+            from theoeval.judge.backend import CliResult
+
+            event = json.dumps({"type": "rate_limit_event",
+                                "rate_limit_info": {"overage_status": "allowed", "is_using_overage": True}})
+            return CliResult(out.returncode, event + "\n" + out.stdout, out.stderr)
+
+    r = preflight(Renamed(), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
+                  extra_usage_off_confirmed=date.today())
+    assert not r.ok and "cannot tell whether paid usage is off" in next(c for c in r.checks if c.name == "canary").detail
+    # No event at all is the usual case and passes.
+    assert passing_preflight(tmp_path).ok
+
+
 def test_canary_catches_tools_and_api_key_sessions(tmp_path):
     r = preflight(FakeCli(judge_tools=("Bash",)), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
                   extra_usage_off_confirmed=date.today())
@@ -317,6 +336,9 @@ def test_interpret_ok_with_usage():
     ({"limits": [{"status": "allowed_warning", "overageEnabled": True}]}, "billing"),
     ({"limits": [{"status": "allowed", "isUsingOverage": True}]}, "billing"),
     ({"limits": [{"status": "allowed", "overageStatus": "allowed"}]}, "billing"),
+    ({"limits": [{"status": "allowed"}]}, "ok"),  # the usual shape: no overage fields at all
+    ({"limits": [{"overage_status": "allowed", "is_using_overage": True}]}, "billing"),  # unknown names
+    ({"limits": [{"status": "throttled"}]}, "billing"),
     ({"ok": False}, "error"),
 ])
 def test_interpret_classifies(kw, outcome):
