@@ -13,7 +13,6 @@ every arm scored. Exact-lookup and gap questions are reported under their own pr
 
 from __future__ import annotations
 
-import functools
 import dataclasses
 import math
 import re
@@ -213,10 +212,19 @@ class Views:
                 out[s.arm_id][s.case_id] = s.components
         return out
 
-    @functools.cache  # noqa: B019 - one Views per request; the overview and quality ask twice
+    @cached_property
+    def _intervals(self) -> dict[tuple[str, str], dict[str, Any]]:
+        return {}
+
     def interval(self, arm: str, key: str) -> dict[str, Any]:
         """G15: the bootstrap uncertainty of an arm's mean of ``key`` ("Q" or a component) over the
-        paired questions, resampling question families. Seeded, so a view is reproducible."""
+        paired questions, resampling question families. Seeded, so a view is reproducible. Kept on
+        this Views (one per request): the overview and quality ask for the same ranges."""
+        if (arm, key) not in self._intervals:
+            self._intervals[arm, key] = self._interval(arm, key)
+        return self._intervals[arm, key]
+
+    def _interval(self, arm: str, key: str) -> dict[str, Any]:
         if key == "Q":
             per = {c: self.case_q[arm].get(c) for c in self.paired_cases}
         else:

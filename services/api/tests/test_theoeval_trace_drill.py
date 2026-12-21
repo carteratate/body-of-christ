@@ -185,10 +185,12 @@ def test_every_component_gets_its_own_interval_and_an_undefined_one_says_why(rea
     assert u["interval"] is None and "no value on some of the questions" in u["note"]
 
 
-def test_a_question_searched_twice_shows_each_try_with_its_number(client):
-    t = client.get("/api/runs/drill/views/transition", params={"arm": "a111", "stage": "display"}).json()
-    assert all("repetition" in q for q in t["questions"])
-    per_case = {}
-    for q in t["questions"]:
-        per_case.setdefault(q["case_id"], []).append(q["repetition"])
-    assert all(len(set(r)) == len(r) for r in per_case.values())  # no two tries share a number
+def test_a_question_searched_twice_shows_each_try_with_its_number(reader, monkeypatch):
+    # The synthetic run searches each question once: add a second try of one question (same
+    # events, repetition 1) and check the step lists both, numbered 0 and 1.
+    v = Views(reader)
+    first = next(a for a in v.latest if a.arm_id == "a111")
+    again = first.model_copy(update={"repetition": 1})
+    monkeypatch.setattr(Views, "latest", property(lambda self: [*reader.attempts, again]))
+    t = Views(reader).transition("a111", "display", first.case_id)
+    assert sorted(q["repetition"] for q in t["questions"]) == [0, 1]
