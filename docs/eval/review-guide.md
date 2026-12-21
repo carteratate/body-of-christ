@@ -1,7 +1,7 @@
 # The evaluation platform: a review guide for Carter
 
 This guide explains what the evaluation platform is, what has been built, how you can check
-each part yourself, and what is not built or not yet proven. It ends with a 15-minute
+each part yourself, and what is not built or not yet proven. It ends with a 17-minute
 dashboard tour and what each trial evaluation would cost.
 
 **Nothing here has run for real yet.** Every result you can open today comes from
@@ -12,12 +12,19 @@ Related documents:
 - the plan: issue #686;
 - the commands: `docs/eval/runbook.md`;
 - the judge's rules: `docs/eval/judging.md`;
-- the trial kit (merged in #730): `docs/eval/trials.md`.
+- the trial kit (merged in #730): `docs/eval/trials.md`;
+- the citation screening plan (#728): `docs/eval/citation-screening.md`.
+
+*Updated 21 Dec 2026 to the merged work, including your reviews of #744 and #745. No paid
+run or real subscription trial is approved by this guide: each one waits for you.*
 
 ## What needs you
 
-1. **The 20 new questions are merged** (PR #700, with your amendments). The full set of 100
-   questions can be used.
+1. **The questions are settled:**
+   - the 20 new questions are merged (PR #700, with your amendments), so the full set of 100
+     can be used;
+   - the known-failure cases (#744) and the legacy questions' intents, difficulties and
+     expected-work checks (#745) are merged as you approved them.
 2. **Trial 1.** Confirm on claude.ai that extra usage is off, then run the judge on the prayer
    example. This uses 7 subscription requests: a safety check, the pilot's repeat of it, and
    5 judging requests.
@@ -197,7 +204,51 @@ Merged:
 - `theoeval score` scores a run against a saved, versioned set of grades, so every run you
   compare is scored against the same grades;
 - time to the first strong card, separated in Speed (PR #720);
-- judging a captured run (G23, PR #724).
+- judging a captured run (G23, PR #724);
+- each stored score carries its chance range (G5, #738);
+- Reliability lists where the attached passage changes a passage's grade (G6, #726);
+- each step's time and cost in the trace, with repeats kept (G9, #725);
+- the corpus checks' passage matcher shared with the evaluation (G20, #741);
+- shared work counted once in cost (#740);
+- calibration: steady and targeted repeats, and a fixed sample extended to five draws
+  (#733); the review's follow-ups (#746; #747 in review).
+
+- **Citation-directed retrieval (#728), offline only.** A model names passages it thinks
+  answer the question, and a fixed resolver looks each one up. Nothing here has called a
+  real model.
+  - **The resolver (#737)** gives one of eight plain outcomes per citation, such as found,
+    ambiguous or corpus gap, never a bare "hallucinated".
+  - **Its test suite (#742)** has 133 hand-checked citations covering every format, alias,
+    range, other numbering, missing work and invalid reference. It runs in CI and sits
+    outside the 100 questions. Check: `.venv/bin/python -m theoeval.citation_suite run`.
+  - **The catalogue and the proposer (#739).** The catalogue lists what the corpus holds, at
+    three levels of help (about 500, 12,300 and 26,600 tokens). Every way of citing it shows
+    is checked against the resolver. The proposer runs on stand-in models only.
+  - **The setups (#734).** The 13 ways to use the answers run on stand-ins under the same
+    checks on what may be shown as normal search. A paid run of one is refused.
+  - **The Citations tab (#735)** compares each setup with production.
+    Check: `.venv/bin/python -m theoeval sample --citations`, then the dashboard.
+  - The plan for testing all this cheaply, gate by gate, is `docs/eval/citation-screening.md`.
+- **Exact-reference questions.** Two are in the benchmark: "Romans 8:28" (new-007, in
+  smoke-10) and "Summa Theologiae I, q. 2, a. 3" (new-008, in full-100). They are scored on
+  their own profile, which asks whether the named passage comes first, not on the overall
+  score.
+- **Known failures (#744).** Nine cases, one for each known retrieval failure, sit outside
+  the 100 and are never averaged with them. Each says what a failure looks like on the cards
+  or in the trace:
+  - a verse inside a longer Bible passage;
+  - a verse quoted in old English;
+  - the same Father shown twice;
+  - the Compendium's question-and-answer form;
+  - Aquinas's joint replies;
+  - neighbouring canons dropped as duplicates;
+  - the per-chapter cap;
+  - a curia letter's papal authority;
+  - one sample-answer prompt for every theologian.
+- **Expected-work checks (#745)** follow your ruling. A check that a named work appears is
+  listed in Quality as a note. It never lowers the score, never adds a problem, never reaches
+  the judge, and is never shown as a retrieval failure. A test PR to hold each of these is in
+  review.
 
 ## What is not built, or not yet proven
 
@@ -225,13 +276,19 @@ Merged:
 - **Questions.**
   - The 20 new ones are merged with your amendments (PR #700).
   - There are no unseen holdout questions.
-  - The 80 old questions have no intent, difficulty or expected answers recorded.
+  - The 80 old questions now have an intent and a difficulty, and 11 have an expected-work
+    check (#745). None has a full list of expected passages.
 - **Dashboard gaps:**
   - it scores each run against its own grades, not the saved set that `score` and `compare`
     use;
   - the leaderboard still gives a rank number to a setup that can't be compared (one missing
     a score, a time, a cost or complete grades);
   - browser render time and repricing at today's prices are not measured.
+- **Citation-directed retrieval** is offline only. Not built yet (eval2b, in progress):
+  - the live connection from the proposer to a real model, and its price;
+  - one proposal shared across the setups that use it;
+  - writing each citation's life into the run's records;
+  - running the setups from the run command.
 - **Experiments not yet possible:**
   - the plan's tests of individual retrieval paths have a switch now (PR #721), not yet used
     in a real run;
@@ -241,7 +298,7 @@ Merged:
 - **The old benchmark's judge** (`scripts/run_eval_suite.py`) still uses an API key, and shows
   setup names and 300-character excerpts. The new judge replaces it.
 
-## A 15-minute dashboard tour
+## A 17-minute dashboard tour
 
 **Every number in these example runs is made up.** Use them to learn the screens, not to
 judge setups.
@@ -314,7 +371,16 @@ has a "What is this?" box. The ones the tour uses:
      run at the same time overlap, and the steps marked ★ are the chain that sets the total.
    - Cost shows estimated dollars by setup, step and provider. The judge is listed apart: it
      runs on the subscription, never production dollars.
-7. **Reliability (1 minute).**
+7. **Citations (2 minutes).** Build its practice run first with
+   `.venv/bin/python -m theoeval sample --citations`. For each citation setup, against
+   production:
+   - the new strong passages it found;
+   - what became of each citation;
+   - how far its passages got;
+   - what a fallback would have done.
+
+   Same-budget and bigger-pool setups are listed apart.
+8. **Reliability (1 minute).**
    - "Did the searches finish?": failed and retried searches.
    - "How close each setup's results are to …" the compared setup: how many passages it
      shares with it, whether its first strong card is the same, and the score difference.
