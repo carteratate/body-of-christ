@@ -12,9 +12,13 @@ genre- or issuer-scoped search marks the passage ``scope_unchecked`` instead of 
 None as "no genre" and admitting it under every selection.
 
 **Cost.** ``propose_once`` records the proposer's usage on the search's cost tracker under
-``PROPOSER_STEP``: cached and written prompt tokens are priced as plain input, an upper
-estimate. ``theoeval.live`` wraps the call in its paid seam and its proposal cache; offline
-callers use ``propose_once`` as it is.
+``PROPOSER_STEP``. ``Completion.usage`` counts ``input`` apart from ``cache_read`` and
+``cache_write``; the three are summed at the input price, except that a cache write on a
+Claude model counts double (Anthropic bills a write at 1.25x input for 5 minutes, 2x for an
+hour), so the estimate is an upper one for either provider. A port that reports input as
+OpenAI's ``prompt_tokens`` (cached included) is counted twice over: safe, never under.
+``theoeval.live`` wraps the call in its paid seam and its proposal cache; offline callers
+use ``propose_once`` as it is.
 
 Nothing here opens a network connection: the proposer's port does, and only a live port
 would (none exists until Carter approves one).
@@ -66,8 +70,8 @@ def record_usage(tracker: CostTracker, proposal: Proposal) -> None:
     u = proposal.usage
     if not u:
         return
-    tracker.record(PROPOSER_STEP, proposal.model,
-                   int(u.get("input", 0) + u.get("cache_read", 0) + u.get("cache_write", 0)),
+    write = u.get("cache_write", 0) * (2 if proposal.model.startswith("claude") else 1)
+    tracker.record(PROPOSER_STEP, proposal.model, int(u.get("input", 0) + u.get("cache_read", 0) + write),
                    int(u.get("output", 0)))
 
 
@@ -119,8 +123,11 @@ class ProposerCitationSource:
                 rank=c.rank, raw=_raw(c), outcome=res.outcome, reason=res.reason, version=res.version,
                 passage_ids=tuple(res.passage_ids), ineligible=dict(res.ineligible),
                 collections=dict(res.collections)))
-            wanted += [p for p in res.passage_ids if p not in res.ineligible and p not in wanted]
-        found = self.setup.rows(wanted) if wanted else {}
+            for p in res.passage_ids:
+                if p not in res.ineligible and p not in wanted:
+                    wanted.append(p)
+        # A real lookup reads Postgres or Qdrant: off the event loop.
+        found = await asyncio.to_thread(self.setup.rows, wanted) if wanted else {}
         rows: dict[str, dict[str, Any]] = {}
         for pid, row in found.items():
             out = {k: v for k, v in row.items() if k not in SCOPE_FIELDS}

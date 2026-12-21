@@ -572,21 +572,37 @@ unreadable answer reaches the lifecycle as `proposal.error` (`CitationRetrieval.
 
 `run_live(..., citations=CitationSetup)` runs citation arms; without a setup they are
 refused before anything is written. The CLI passes none: no live proposer port exists
-until Carter approves one, so `run --paid` refuses a plan naming a citation arm.
+until Carter approves one, so `run --paid` refuses a plan naming a citation arm, saying so.
 
 - **Price.** `forecast(citation_tokens=)` adds a `citations` stage, one proposer call per
   citation search: the worst case is the whole catalogue prompt uncached plus the longest
   question the API accepts, and the output cap, times the LLM tries. Without the bound the
   proposer is unpriced, so the approval refuses. `CallBudget.citations` reserves the call.
 - **Paid seam.** The call goes through `PaidSession.call("citations", ...)`, reserved at
-  its worst case and settled at its usage (cached and written prompt tokens priced as plain
-  input, an upper estimate); a failed call settles at its whole reservation.
+  its worst case and settled at its usage; a failed call, or an answer without both
+  `input` and `output` usage, settles at its whole reservation. Usage is priced as an
+  upper estimate: `input`, `cache_read` and `cache_write` at the input price, a Claude cache
+  write at double. The port is synchronous and runs in a thread, so the request meter
+  patches the sync HTTP clients (`httpx.Client`, `httpx2.Client`) as well as the async ones:
+  an SDK retry inside the call is seen and settles it at its reservation.
+- **Its bound's assumption.** The prompt bound is `estimate_tokens` (2.5 characters a
+  token) on the catalogue, plus the longest question the API accepts. It holds while the
+  catalogue is Latin-script text and suite questions stay within the API's 1000 characters,
+  as the other stages' bounds already assume.
 - **Shared once.** A proposal is cached under stage `proposal`, keyed by the question, the
-  model, the level, the collections, the catalogue version, the prompt version and the
-  repetition (`draw`). Every citation arm asking the same thing replays it and writes a
+  model, the level, the collections, the catalogue version, the repetition (`draw`) and
+  `prompt`: the prompt version, a hash of the system prompt actually sent, the output cap
+  and a hash of `theoeval/proposer.py`, so an edit without a version bump is never served
+  an old answer. Every citation arm asking the same thing replays it and writes a
   `cache_hit` copy of the buying span (`<attempt>:shared-proposal-<n>`), as a replayed
-  capture does (gap O5). A failed call is not cached; an unreadable answer is that draw's
-  answer and is shared. A damaged entry is bought again with a warning.
+  capture does (gap O5); its search is not latency-eligible (reason "citation proposal
+  replayed from a shared draw"), since its wall clock left the call out. A failed call is
+  not cached; an unreadable answer is that draw's answer and is shared. A damaged entry is
+  moved aside (`StageCache.discard`, `.damaged`) and bought again with a warning.
+- **Not yet.** `CitationSetup.rows` is called in a thread, ready for a Postgres or Qdrant
+  lookup. `fallback.exact_reference` asks the whole index, not only the searched
+  collections. A search stopped at the cap during the proposer call is abandoned without a
+  summary; its resume writes one.
 - **Records.** Each citation search writes eval1's `CitationSummary` (the `citations`
   stage's `info`) to `citation_summaries.jsonl`, which the Citations view reads.
 

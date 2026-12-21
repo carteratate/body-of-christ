@@ -270,3 +270,167 @@ def test_a_proposal_survives_its_cache_round_trip():
     setup, _ = setup_for({"q": [SUMMA]})
     p = setup.proposer.propose("q", collections=("summa",), level="A2", model="luna")
     assert proposal_from_json(json.loads(json.dumps(proposal_to_json(p)))) == p
+
+
+# --- review round 1 ---------------------------------------------------------------------------
+
+
+class _Port:
+    """A proposer port answering every question with SUMMA, its usage chosen by the test."""
+
+    def __init__(self, usage=None, raises=None):
+        self.usage, self.raises, self.calls = usage, raises, 0
+
+    def complete(self, *, model, system, user, max_tokens):
+        from theoeval.proposer import Completion
+
+        self.calls += 1
+        if self.raises is not None:
+            raise self.raises
+        return Completion(json.dumps({"citations": [SUMMA]}), dict(self.usage or {}), 1.0)
+
+
+def _setup_with(port) -> CitationSetup:
+    by_id = corpus_script().passages
+    return CitationSetup(Proposer(port, CitationIndex.from_rows(ROWS)),
+                         rows=lambda ids: {i: by_id[i].vector_row() for i in ids if i in by_id})
+
+
+@pytest.mark.parametrize("usage", [{}, {"input": 900}, {"output": 40}])
+def test_a_call_without_its_usage_settles_at_its_whole_reservation(home, usage):
+    plan = make_plan(arms=("cite_rrf",), n_cases=1)
+    setup = _setup_with(_Port(usage))
+    rd, _ = run(plan, home, setup)
+    (span,) = [s for s in rd.iter(ProviderSpan) if s.stage == "citations"]
+    budget = live.item_budget(plan, plan.items[0], cached_keys=frozenset(), citations=setup)
+    assert not span.usage_known and span.cost_usd == budget.citations > 0
+    (s,) = summaries(rd)
+    assert s.lifecycle and s.lifecycle[0]["outcome"] == "resolved"  # the answer still stands
+
+
+def test_a_port_that_raises_something_else_fails_the_search_and_is_asked_again(home):
+    plan = make_plan(arms=("cite_rrf",), n_cases=1)
+    port = _Port(raises=ValueError("the SDK changed shape"))
+    rd, _ = run(plan, home, _setup_with(port), run_id="first")
+    a = [a for a in rd.iter(Attempt) if a.finished_at][-1]
+    assert a.completion == "failed" and "citations" in (a.reason or "")
+    span = next(s for s in rd.iter(ProviderSpan) if s.stage == "citations")
+    assert not span.usage_known and span.cost_usd and span.cost_usd > 0
+    calls = port.calls
+    port.raises = None
+    port.usage = {"input": 900, "output": 40}
+    run(plan, home, _setup_with(port), run_id="second")
+    assert port.calls > calls  # nothing was cached from the failure
+
+
+def test_the_cap_stopping_the_proposer_call_abandons_the_search_resumably(home, monkeypatch):
+    from theoeval.policy import BudgetExhausted
+
+    plan = make_plan(arms=("cite_alone_none",), n_cases=1)
+    setup = _setup_with(_Port({"input": 900, "output": 40}))
+    real = live.item_budget
+
+    def cheap(*a, **kw):  # the run may start, but the proposer's own reservation exceeds the cap
+        b = real(*a, **kw)
+        return dataclasses.replace(b, total=Decimal("0.000001"), citations=Decimal("1000"))
+
+    from decimal import Decimal
+    monkeypatch.setattr(live, "item_budget", cheap)
+    monkeypatch.setattr(live, "_ITEM_BUDGET", cheap)
+    with pytest.raises(BudgetExhausted):
+        run(plan, home, setup, cap="1")
+    from theoeval.artifacts import RunDir
+    rd = RunDir.open("cite", home)
+    a = [a for a in rd.iter(Attempt) if a.finished_at][-1]
+    assert a.completion == "abandoned" and a.reason == "budget_exhausted"
+
+
+def test_a_reused_proposal_makes_the_search_latency_ineligible(home):
+    plan = make_plan(arms=("cite_rrf", "cite_cohere_sub"), n_cases=1)
+    setup, _ = setup_for({q: [SUMMA] for q in questions(plan)})
+    rd, _ = run(plan, home, setup)
+    attempts = [a for a in rd.iter(Attempt) if a.finished_at]
+    replayed = [a for a in attempts if "citation proposal replayed" in (a.reason or "")]
+    assert len(replayed) == 1 and not replayed[0].latency_eligible
+
+
+def test_a_damaged_entry_is_moved_aside_so_the_next_run_reuses_the_new_one(home):
+    plan = make_plan(arms=("cite_rrf",), n_cases=1)
+    setup, port = setup_for({q: [SUMMA] for q in questions(plan)})
+    run(plan, home, setup, run_id="first")
+    for f in (home / "cache").rglob("*.json"):
+        entry = json.loads(f.read_text("utf-8"))
+        if entry.get("stage") == "proposal":
+            entry["value"]["proposal"] = {"nonsense": True}
+            f.write_text(json.dumps(entry, sort_keys=True) + "\n", "utf-8")
+    run(plan, home, setup, run_id="second")
+    run(plan, home, setup, run_id="third")
+    assert len(port.calls) == 2  # bought again once, then reused
+    assert list((home / "cache").rglob("*.damaged"))
+
+
+def test_a_changed_prompt_is_never_served_an_old_proposal(home, monkeypatch):
+    from theoeval import proposer as pm
+
+    plan = make_plan(arms=("cite_rrf",), n_cases=1)
+    setup, port = setup_for({q: [SUMMA] for q in questions(plan)})
+    run(plan, home, setup, run_id="first")
+    monkeypatch.setattr(pm, "INSTRUCTIONS", pm.INSTRUCTIONS + " Name at most three.")
+    run(plan, home, setup, run_id="second")
+    assert len(port.calls) == 2
+
+
+def test_a_sync_sdk_retry_inside_a_thread_settles_at_the_whole_reservation():
+    """The proposer's port is synchronous and runs in a thread: its SDK's sync client must
+    reach the meter, or a retried (twice-billed) request would settle at one usage."""
+    import asyncio
+    from decimal import Decimal
+
+    import httpx2
+    import openai
+
+    from theoeval.policy import SpendPolicy
+
+    replies = iter([500, 200])
+
+    def handler(request):
+        status = next(replies)
+        if status != 200:
+            return httpx2.Response(status, json={"error": {"message": "x"}})
+        return httpx2.Response(200, json={
+            "id": "x", "object": "chat.completion", "created": 0, "model": "gpt-5.6-luna",
+            "choices": [{"index": 0, "finish_reason": "stop",
+                         "message": {"role": "assistant", "content": "{\"citations\": []}"}}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}})
+
+    client = openai.OpenAI(api_key="test", max_retries=2,
+                           http_client=httpx2.Client(transport=httpx2.MockTransport(handler)))
+    session = live.PaidSession(SpendPolicy(mode="paid", cap_usd=Decimal("5"), authorized_by=AUTHORIZER))
+    session.begin("a-1", live.CallBudget(citations=Decimal("0.05"), requests={"citations": 3}))
+
+    def complete(t):
+        client.chat.completions.create(model="gpt-5.6-luna", messages=[{"role": "user", "content": "q"}])
+        t.record("citation_proposer", "gpt-5.6-luna", 10, 5)
+
+    async def go():
+        with live._metered_transport():
+            await session.call("citations", Decimal("0.05"), None,
+                               lambda t: asyncio.to_thread(complete, t), lambda e: False)
+
+    asyncio.run(go())
+    (span,) = session.spans
+    assert not span.usage_known and span.cost_usd == Decimal("0.05")
+
+
+def test_the_cli_refuses_a_paid_citation_run_in_plain_words(home):
+    import contextlib
+    import io
+
+    from theoeval.__main__ import main
+
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+        code = main(["--home", str(home), "run", "--suite", "smoke-10", "--pipelines", "cite_rrf", "--paid",
+                     "--cap", "5", "--authorized-by", "x", "--run-id", "p"])
+    assert code == 3 and "no live citation proposer" in err.getvalue()
+    assert not (home / "runs" / "p").exists()

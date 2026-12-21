@@ -228,17 +228,21 @@ _SINGLE_REQUEST = frozenset({"embed", "cohere", "listwise", "citations"})  # one
 
 
 def _http_client_classes() -> list[type]:
-    """Every async HTTP client class a paid SDK may send through. OpenAI and Anthropic send
-    through ``httpx2`` (their own fork); Cohere through ``httpx``. A test builds each SDK's
-    client and checks its class is here, so an SDK upgrade cannot slip past the meter."""
+    """Every HTTP client class a paid SDK may send through, async and sync. OpenAI and
+    Anthropic send through ``httpx2`` (their own fork); Cohere through ``httpx``. The sync
+    clients are for a synchronous port run in a thread (the citation proposer's
+    ``ProposerPort.complete``): ``asyncio.to_thread`` copies the meter's context into it. A
+    test builds each SDK's clients and checks their classes are here, so an SDK upgrade
+    cannot slip past the meter."""
     import importlib
 
     classes = []
     for name in ("httpx", "httpx2"):
         try:
-            classes.append(importlib.import_module(name).AsyncClient)
+            module = importlib.import_module(name)
         except ImportError:
             continue
+        classes += [module.AsyncClient, module.Client]
     return classes
 
 
@@ -248,6 +252,16 @@ def _metered_transport():
     ``_http_client_classes`` names (``send`` is where ``request`` and ``stream`` end)."""
 
     def metered(orig):
+        if not asyncio.iscoroutinefunction(orig):
+            def send_sync(self, request, *a, **kw):
+                meter = _METER.get()
+                if meter is not None:
+                    meter.before_send(request)
+                return orig(self, request, *a, **kw)
+
+            send_sync.theoeval_metered = True  # type: ignore[attr-defined]
+            return send_sync
+
         async def send(self, request, *a, **kw):
             meter = _METER.get()
             if meter is not None:
@@ -764,36 +778,61 @@ class _ProposerCallFailed(Exception):
     """The proposer's port failed: the call settles at its whole reservation."""
 
 
+class _ProposerUsageUnknown(Exception):
+    """The port answered without both input and output usage: the answer stands, and the
+    call settles at its whole reservation (it may have cost anything up to it)."""
+
+
+def _proposer_prompt_key(setup: CitationSetup, level: str, cols: tuple[str, ...]) -> str:
+    """What the proposer's answer depends on besides the question, model, level, collections
+    and draw: the system prompt actually sent (instructions and catalogue), the output cap
+    and the proposer's code (its parsing), so an edit without a version bump is not reused."""
+    import hashlib
+    from pathlib import Path as _P
+
+    from theoeval import proposer as pm
+
+    system = pm.system_prompt(setup.proposer.catalogue(level, cols))  # type: ignore[arg-type]
+    code = hashlib.sha256(_P(pm.__file__).read_bytes()).hexdigest()[:12]
+    digest = hashlib.sha256(system.encode()).hexdigest()[:16]
+    return f"{pm.PROMPT_VERSION}:{digest}:out{pm.PROPOSER_MAX_TOKENS}:code{code}"
+
+
 def _paid_proposer(session: PaidSession, cache: StageCache, setup: CitationSetup, item: PlanItem,
-                   run_id: str, attempt_id: str):
+                   run_id: str, attempt_id: str, state: dict[str, Any]):
     """The citation proposer for one attempt (#728): one proposal per question, proposer,
     catalogue and repetition, shared by every citation arm through the stage cache (stage
     ``proposal``). The arm that buys it reserves the call's worst case and settles what it
     used; every other arm writes ``cache_hit`` copies of its span, as a replayed capture
     does. A call that failed is not cached, so the next arm asks again; an unreadable answer
-    is that draw's answer and is shared like any other. A damaged cache entry is bought
-    again with a warning, never stopping the run."""
+    is that draw's answer and is shared like any other. A damaged cache entry is moved aside
+    and bought again with a warning, never stopping the run. ``state["replayed"]`` says the
+    attempt reused a proposal: its wall clock left the proposer call out."""
     from theoeval.citation_source import propose_once, proposal_from_json, proposal_to_json
-    from theoeval.proposer import PROMPT_VERSION, model_id
+    from theoeval.proposer import model_id
 
     async def propose(question, cols, config, tracker):
         inputs = {"question": question, "model": model_id(config.proposer_model), "level": config.level,
                   "collections": list(cols), "catalogue": setup.catalogue_version(config.level, cols),
-                  "prompt": PROMPT_VERSION, "draw": item.repetition}
+                  "prompt": _proposer_prompt_key(setup, config.level, cols), "draw": item.repetition}
         try:
             entry = cache.get("proposal", inputs)
             if entry is not None:
                 proposal = proposal_from_json(entry["proposal"])
                 session.spans.extend(_shared_spans(entry, attempt_id, run_id, tag="shared-proposal"))
+                state["replayed"] = True
                 return proposal
         except Exception as exc:
             logger.warning("live: cached proposal unreadable (%s: %s); buying it again", type(exc).__name__, exc)
+            cache.discard("proposal", inputs)
         got: dict[str, Any] = {}
 
         async def call(t):
             got["p"] = p = await propose_once(setup, question, cols, config, t)
             if p.error is not None and p.error.startswith("the call failed"):
                 raise _ProposerCallFailed(p.error)
+            if not {"input", "output"} <= set(p.usage):
+                raise _ProposerUsageUnknown(p.model)
             return p
 
         before = len(session.spans)
@@ -801,6 +840,8 @@ def _paid_proposer(session: PaidSession, cache: StageCache, setup: CitationSetup
             proposal = await session.call("citations", session.budget.citations, tracker, call, lambda e: False)
         except _ProposerCallFailed:
             return got["p"]  # its span is recorded at the whole reservation; nothing cached
+        except _ProposerUsageUnknown:
+            proposal = got["p"]  # settled at the whole reservation; the answer is shared as usual
         bought = [sp for sp in session.spans[before:] if sp.stage == "citations"]
         try:
             cache.put("proposal", inputs, {"proposal": proposal_to_json(proposal), BOUGHT_RUN: run_id,
@@ -868,13 +909,14 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
         search = _search_plan(item)
         config = _pipeline(arms[item.arm_id], citations)
         source = None
+        proposal_state: dict[str, Any] = {}
         if getattr(config, "citation", None) is not None:
             from app.rag.steps.citation_retrieval import use_source
             from theoeval.citation_source import ProposerCitationSource
 
             assert citations is not None  # _pipeline refused otherwise
             source = use_source(ProposerCitationSource(citations, propose=_paid_proposer(
-                session, cache, citations, item, rd.manifest().run_id, retry.attempt_id)))
+                session, cache, citations, item, rd.manifest().run_id, retry.attempt_id, proposal_state)))
         with paid_seams(session), source or contextlib.nullcontext():
             try:
                 result = await runner.run(
@@ -890,6 +932,11 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
         if session.exhausted is None and result is not None:
             final = await _record_result(plan, rd, base, item, result, trace, cached, seen, known, access,
                                          texts)
+            if proposal_state.get("replayed"):
+                # The proposer call was another arm's: this wall clock left it out.
+                why = "citation proposal replayed from a shared draw"
+                final = final.model_copy(update={"latency_eligible": False,
+                                                 "reason": f"{final.reason}; {why}" if final.reason else why})
     except BaseException as exc:  # recorded as the attempt's failure below, then re-raised
         error = f"{type(exc).__name__}: {exc}"[:300]
         raise
