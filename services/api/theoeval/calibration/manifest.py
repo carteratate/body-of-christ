@@ -142,12 +142,21 @@ def select_questions(cases: Sequence[Case], *, n: int = 10, seed: int = 0, requi
 # --- Pair strata ----------------------------------------------------------------------
 
 _YEAR = re.compile(r"\b(\d{3,4})\b")
+_SHORT_YEAR = re.compile(r"\b(\d{1,2})\b")  # "c. 95", "AD 50": only when no longer number is there
+_MONTH = (r"\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
+          r"|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b\.?")
+_DAY_NO = r"(?:[12]\d|3[01]|0?[1-9])(?:st|nd|rd|th)?"  # 1 to 31: a larger number is a year
+_DAY = re.compile(rf"\b(?:\d{{1,2}}[-–])?{_DAY_NO}\s+{_MONTH}|{_MONTH}\s+{_DAY_NO}(?:[-–]{_DAY_NO})?\b,?", re.I)
 _REJECTED = ("objection", "heretic", "rejected", "opponent", "adversar", "interlocutor")
 
 
 def _year(p: Passage) -> int | None:
-    m = _YEAR.search(p.date or "")
-    return int(m.group(1)) if m else None
+    date = p.date or ""
+    m = _YEAR.search(date)
+    if m:
+        return int(m.group(1))
+    short = _SHORT_YEAR.findall(_DAY.sub(" ", date))  # a day beside its month is not a year
+    return int(short[-1]) if short else None
 
 
 def _strata(s: Sighting, others: Sequence[Sighting]) -> tuple[str, ...]:
@@ -176,8 +185,8 @@ def _label(p: Passage) -> str:
 
 
 def choose_pairs(case_id: str, source: Source, *, n: int, rng: random.Random) -> list[CalPair]:
-    """Up to ``n`` passages of one question: first one for each stratum present (rarest
-    strata first), then an even mix of shown and cut passages."""
+    """Up to ``n`` passages of one question: first one for each stratum present, in
+    ``STRATA``'s fixed order, then an even mix of shown and cut passages."""
     sightings = [s for s in source.sightings(case_id).values() if source.has_text(s.passage)]
     sightings.sort(key=lambda s: s.passage.passage_id)
     rng.shuffle(sightings)

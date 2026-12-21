@@ -141,7 +141,7 @@ def run_judging_sample(home: Path | None = None, run_id: str = "sample-judging")
     atomic_write_text(run.path / "judge_preflight.json", json.dumps({
         "ok": True, "at": T0.isoformat(), "fingerprint": "synthetic", "model": MODEL, "effort": "high",
         "checks": [{"name": n, "ok": True, "detail": "synthetic: no check was run"} for n in
-                   ("environment", "workdir", "settings", "cli_version", "login", "extra_usage", "canary")],
+                   ("environment", "workdir", "account", "settings", "version", "auth", "extra_usage", "canary")],
         "identity_digest": None, "subscription_type": "max", "cli_version": "synthetic",
         "extra_usage_off_confirmed": "2026-12-20",
     }, indent=2) + "\n")

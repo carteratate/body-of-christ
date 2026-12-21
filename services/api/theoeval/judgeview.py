@@ -40,7 +40,7 @@ FORECAST_MAX_CHARS = 20_000
 AGREEMENT_KEYS = (
     "version", "run_id", "validity", "passage_repeat", "passage_vs_single", "histograms", "spread", "set_repeat",
     "set_order", "preference_repeat", "side_reversals", "side_pairs", "tie_mismatches", "preference_counts",
-    "reversal_rate",
+    "reversal_rate", "batch_choice",
 )
 SYNTHETIC_POOL_PREFIX = "synthetic-"
 
@@ -190,6 +190,14 @@ def queue_state(run: RunDir, book: JobBook) -> dict[str, Any]:
     }
 
 
+def _masked(text: str | None) -> str | None:
+    """The account's email as the dashboard shows it (``c***@example.com``): the dashboard
+    may be served on the tailnet, and the terminal's preflight line already named it whole."""
+    import re
+
+    return None if text is None else re.sub(r"(?<![\w.%+-])([\w%+-])[\w.%+-]*@", r"\1***@", text)
+
+
 def preflight_state(run: RunDir) -> dict[str, Any] | None:
     data, error = _json(run.path / "judge_preflight.json")
     if error:
@@ -202,7 +210,7 @@ def preflight_state(run: RunDir) -> dict[str, Any] | None:
         "effort": _str(data.get("effort")), "subscription_type": _str(data.get("subscription_type")),
         "cli_version": _str(data.get("cli_version")),
         "extra_usage_off_confirmed": _str(data.get("extra_usage_off_confirmed")),
-        "checks": [{"name": _str(c.get("name")), "ok": _bool(c.get("ok")), "detail": _str(c.get("detail"))}
+        "checks": [{"name": _str(c.get("name")), "ok": _bool(c.get("ok")), "detail": _masked(_str(c.get("detail")))}
                    for c in (checks if isinstance(checks, list) else []) if isinstance(c, dict)],
     }
 

@@ -1,10 +1,10 @@
 """Command line for the judge queue. Run from ``services/api``:
 
     python -m theoeval.judge command                      print the exact judge command
-    python -m theoeval.judge preflight --extra-usage-off-confirmed 2026-12-21
+    CLAUDE_CONFIG_DIR=$HOME/.claude-a python -m theoeval.judge preflight --extra-usage-off-confirmed 2026-12-21
                                                           run the preflight (one canary call)
-    python -m theoeval.judge pilot --run RUN_ID --extra-usage-off-confirmed 2026-12-21
-                                  [--max-jobs N] [--max-tokens N] [--concurrency 1] [--dry-run]
+    CLAUDE_CONFIG_DIR=$HOME/.claude-a python -m theoeval.judge pilot --run RUN_ID --extra-usage-off-confirmed 2026-12-21
+                                                                    [--max-jobs N] [--max-tokens N] [--concurrency 1] [--dry-run]
                                                           judge the prayer fixture; resumable
     python -m theoeval.judge prepare --source RUN_ID --run JUDGE_RUN [--scope displayed|all]
                                   [--prefer ARM_A ARM_B ...] [--repetitions N] [--pool NAME]
@@ -12,9 +12,13 @@
                                                           plan judging a captured run; forecast
     python -m theoeval.judge forecast --run JUDGE_RUN [--pilot PILOT_RUN] [--tokens-per-window N]
                                                           what the open jobs would use
-    python -m theoeval.judge judge --run JUDGE_RUN --extra-usage-off-confirmed 2026-12-21
+    CLAUDE_CONFIG_DIR=$HOME/.claude-a python -m theoeval.judge judge --run JUDGE_RUN --extra-usage-off-confirmed 2026-12-21
                                   [--max-jobs N] [--max-tokens N] [--concurrency 1]
                                                           preflight, then judge; resumable
+    python -m theoeval.judge repeat --run JUDGE_RUN [--sample 0.1] [--seed 0] [--draws 3]
+                                  [--no-borderline] [--no-influential]
+                                                          more draws: a random sample, borderline, influential
+    python -m theoeval.judge repeats --run JUDGE_RUN      agreement of the monitor and targeted repeats
     python -m theoeval.judge status --run RUN_ID          job states
     python -m theoeval.judge export --run RUN_ID --out FILE
                                                           write pending jobs as JSONL
@@ -66,10 +70,13 @@ def _forecast(run: RunDir, pilot: str | None, tokens_per_window: int | None) -> 
     groups = plan_groups(run)
     cap = Limits().max_tries  # the cap `judge` applies
     # What the queue would still send: not finished, not out of tries.
-    open_jobs = [j for jid, j in book.jobs.items() if book.state(jid) not in TERMINAL and book.tries(jid) < cap]
+    # Unjudgeable jobs are closed when planned; they stay in so the forecast still counts them.
+    open_jobs = [j for jid, j in book.jobs.items()
+                 if not j.jobable or (book.state(jid) not in TERMINAL and book.tries(jid) < cap)]
     conditions = {j.job_id: f"{j.task}:{groups.get(j.job_id, '?')}" for j in open_jobs}
     f = forecast(open_jobs, conditions, pilot=pilot_usage(RunDir.open(pilot)) if pilot else None,
                  tokens_per_window=tokens_per_window)
+    f.used_tokens = book.tokens_used()
     text = render_forecast(f).replace("# Calibration forecast", f"# Judging forecast: {run.path.name} (open jobs)", 1)
     tried = sum(1 for j in open_jobs if book.tries(j.job_id))
     if tried:
@@ -112,6 +119,16 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--run", required=True)
         p.add_argument("--pilot", help="a judged run whose measured usage scales the forecast")
         p.add_argument("--tokens-per-window", type=int, help="your own figure for one 5-hour window")
+    rp = sub.add_parser("repeat")
+    rp.add_argument("--run", required=True)
+    rp.add_argument("--sample", type=float, default=0.1, help="the share of judged entries to monitor")
+    rp.add_argument("--seed", type=int, default=0)
+    rp.add_argument("--draws", type=int, default=3, help="valid draws each chosen entry is brought up to (odd)")
+    rp.add_argument("--no-borderline", action="store_true")
+    rp.add_argument("--no-influential", action="store_true")
+    rp.add_argument("--pilot")
+    rp.add_argument("--tokens-per-window", type=int)
+    sub.add_parser("repeats").add_argument("--run", required=True)
     jr = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
     jr.add_argument("--run", required=True)
     jr.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
@@ -155,6 +172,25 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\nAfter judging: python -m theoeval score --run {a.source} --pool {done.pool.name} "
               f"--pool-version {done.pool.version}")
         return 0
+    if a.cmd == "repeat":
+        from theoeval.calibration.sources import TEXTS, JsonlTextStore
+        from theoeval.judge.repeats import plan_repeats
+        from theoeval.records import Case
+
+        run = RunDir.open(a.run)
+        rp = plan_repeats(run, cases={c.case_id: c for c in run.iter(Case)}, texts=JsonlTextStore(run.path / TEXTS),
+                          sample_rate=a.sample, seed=a.seed, draws=a.draws, borderline=not a.no_borderline,
+                          influential=not a.no_influential)
+        for group, rows in rp.chosen.items():
+            print(f"{group}: {len(rows)} entries")
+        print(f"{rp.added} jobs added; nothing sent")
+        print(_forecast(run, a.pilot, a.tokens_per_window))
+        return 0
+    if a.cmd == "repeats":
+        from theoeval.judge.repeats import render_repeats, write_repeat_report
+
+        print(render_repeats(write_repeat_report(RunDir.open(a.run))))
+        return 0
     if a.cmd == "forecast":
         print(_forecast(RunDir.open(a.run), a.pilot, a.tokens_per_window))
         return 0
@@ -184,7 +220,8 @@ def main(argv: list[str] | None = None) -> int:
 
     workdir = _fresh_workdir()
     port = SubprocessPort()
-    report = preflight(port, workdir, invocation=inv, parent_env=dict(os.environ),
+    env = dict(os.environ)  # one copy: the account the preflight checks is the one the backend uses
+    report = preflight(port, workdir, invocation=inv, parent_env=env,
                        extra_usage_off_confirmed=a.extra_usage_off_confirmed)
     for c in report.checks:
         print(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
@@ -199,7 +236,7 @@ def main(argv: list[str] | None = None) -> int:
     from theoeval.judge.queue import JudgeQueue, Limits
 
     q = JudgeQueue(
-        run=prep.run, backend=ClaudeSubscriptionBackend(port, workdir, inv), cases={prep.fixture.case.case_id: prep.fixture.case},
+        run=prep.run, backend=ClaudeSubscriptionBackend(port, workdir, inv, parent_env=env), cases={prep.fixture.case.case_id: prep.fixture.case},
         passages=prep.fixture.passages, texts=prep.texts, preflight=report,
         limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens),
         should_pause=lambda: (prep.run.path / "PAUSE").exists(),

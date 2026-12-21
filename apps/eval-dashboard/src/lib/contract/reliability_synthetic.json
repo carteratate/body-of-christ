@@ -288,13 +288,40 @@
   "calibration": null,
   "calibration_note": "No passage was graded twice in this run,",
   "context": {
-   "disagreements": [],
-   "judged_both": 0,
-   "note": "No passage in this run was graded both a"
+   "disagreements": [
+    {
+     "case_id": "synthetic-00",
+     "displayed": 2,
+     "passage_id": "syn-00-05",
+     "raw": 3,
+     "reference": "Synthetic bible §0.5",
+     "subject_hash": "c50a54c020129dc742b3400d8b84ef2fd717c608"
+    },
+    {
+     "case_id": "synthetic-00",
+     "displayed": 2,
+     "passage_id": "syn-00-11",
+     "raw": 3,
+     "reference": "Synthetic bible §0.11",
+     "subject_hash": "69ef9a95e09d0216ca9cacc44ec94ae1990fd164"
+    },
+    {
+     "case_id": "synthetic-00",
+     "displayed": 2,
+     "passage_id": "syn-00-16",
+     "raw": 3,
+     "reference": "Synthetic summa §0.16",
+     "subject_hash": "e2cea20bb2041ad12a555cd0e020bb36b14c7da0"
+    }
+   ],
+   "higher": 4,
+   "judged_both": 24,
+   "lower": 10,
+   "note": "Each passage graded alone (raw: the qual"
   },
   "preferences": 0,
   "statuses": {
-   "valid": 99
+   "valid": 123
   },
   "swapped": 0
  },

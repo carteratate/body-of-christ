@@ -177,10 +177,14 @@ prints a dry-run plan. Both call nothing.
   gaps, two each (`new-001` to `new-020`, tagged `gap:<name>`), with Carter's amendments
   of 20 Dec 2026 (PR #700). full-100 `requires` it. `diagnostics.jsonl` holds, outside the
   100, the prayer example and the correctly spelled controls for the two misspelled cases
-  (`diag-spelling-015`, `-016`: only the misspellings corrected, same family).
+  (`diag-spelling-015`, `-016`: only the misspellings corrected, same family). It also holds
+  the nine known retrieval failures from the RF list (`kf-*`, tagged `known-failure`, gap
+  G21), which the `known-failures` manifest selects (approved by Carter, 20 Dec 2026).
 - **Assertions.** `includes_each_work` names a work the displayed cards should include; a
   miss is listed in Quality's `requested_works_missing`, and other sources are never
-  penalized (it is not a promotion block). `within_scope` is for a scoped search's
+  penalized (it is not a promotion block). Carter's ruling on #745
+  (20 Dec 2026): it is a diagnostic only. It never lowers Q or adds a block, never reaches a
+  judge, and is never shown as a retrieval failure (`tests/test_theoeval_expected_works.py`). `within_scope` is for a scoped search's
   collections, documents and works by ID, never a title. No evaluation-only field
   (rationale, intent, category, tags, difficulty, assertions, family) reaches a judge: the
   prompt carries the question alone (`test_no_evaluation_only_field_reaches_a_judge`).
@@ -559,6 +563,55 @@ stage. Offline runs use `theoeval.citations.FakeCitationSource`.
 - writing stage summaries (the lifecycle) into run records.
 
 `shared_runner` and `runner.run_from_candidates` refuse citation arms.
+
+### Running citation arms (#728 PR B)
+
+`theoeval/citation_source.py` answers the arms' `CitationSource` with eval2a's pieces:
+`theoeval.proposer.Proposer` names the citations, `app.citations.resolve` (scoped to the
+search's collections) turns each into passages, and `CitationSetup.rows` gives each
+eligible passage's retrieval row. A row carries `genre` and `issuer` only when the index's
+own row knows them (`PassageRow.scope_fields_known`); otherwise both keys are left out, so a
+genre- or issuer-scoped search marks the passage `scope_unchecked`. A proposer failure or an
+unreadable answer reaches the lifecycle as `proposal.error` (`CitationRetrieval.error`).
+
+`run_live(..., citations=CitationSetup)` runs citation arms; without a setup they are
+refused before anything is written. The CLI passes none: no live proposer port exists
+until Carter approves one, so `run --paid` refuses a plan naming a citation arm, saying so.
+
+- **Price.** `forecast(citation_tokens=)` adds a `citations` stage, one proposer call per
+  citation search: the worst case is the whole catalogue prompt uncached plus the longest
+  question the API accepts, and the output cap, times the LLM tries. Without the bound the
+  proposer is unpriced, so the approval refuses. `CallBudget.citations` reserves the call.
+- **Paid seam.** The call goes through `PaidSession.call("citations", ...)`, reserved at
+  its worst case and settled at its usage; a failed call, or an answer without both
+  `input` and `output` usage, settles at its whole reservation. Usage is priced as an
+  upper estimate: `input`, `cache_read` and `cache_write` at the input price, a Claude cache
+  write at double. The port is synchronous and runs in a thread, so the request meter
+  patches the sync HTTP clients (`httpx.Client`, `httpx2.Client`) as well as the async ones:
+  an SDK retry inside the call is seen and settles it at its reservation.
+- **Its bound's assumption.** The prompt bound is `estimate_tokens` (2.5 characters a
+  token) on the catalogue, plus the longest question the API accepts. It holds while the
+  catalogue is Latin-script text and suite questions stay within the API's 1000 characters,
+  as the other stages' bounds already assume.
+- **Shared once.** A proposal is cached under stage `proposal`, keyed by the question, the
+  model, the level, the collections, the catalogue version, the repetition (`draw`) and
+  `prompt`: the prompt version, a hash of the system prompt actually sent, the output cap
+  and a hash of `theoeval/proposer.py`, so an edit without a version bump is never served
+  an old answer. Every citation arm asking the same thing replays it and writes a
+  `cache_hit` copy of the buying span (`<attempt>:shared-proposal-<n>`), as a replayed
+  capture does (gap O5); its search is not latency-eligible (reason "citation proposal
+  replayed from a shared draw"), since its wall clock left the call out. A failed call is
+  not cached; an unreadable answer is that draw's answer and is shared. A damaged entry is
+  moved aside (`StageCache.discard`, `.damaged`) and bought again with a warning.
+- **Not yet.** `CitationSetup.rows` is called in a thread, ready for a Postgres or Qdrant
+  lookup. `fallback.exact_reference` asks the whole index, not only the searched
+  collections. A search stopped at the cap during the proposer call is abandoned without a
+  summary; its resume writes one.
+- **Records.** Each citation search writes eval1's `CitationSummary` (the `citations`
+  stage's `info`) to `citation_summaries.jsonl`, which the Citations view reads. Every passage the citations brought in gets its `Passage` record (and its text), even
+  when a later stage cut it: its stage events name it, and the judge pool takes every passage
+  any stage saw, so a cited passage is pooled and judged blind like the rest
+  (`tests/test_theoeval_judge_citations.py`, `test_theoeval_citation_run.py`).
 
 ## Plain language in the read API
 

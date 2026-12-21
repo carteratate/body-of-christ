@@ -351,7 +351,9 @@ class Views:
             if latency_cap is not None and (t is None or t > latency_cap):
                 why.append("its time is unknown" if t is None else f"typically takes {t:.0f} ms, above {latency_cap:g} ms")
             a["filtered_out"] = why
-        frontier, dominated = self._pareto([a for a in arms if not a["filtered_out"]])
+        self._rank(arms)
+        # A setup with no rank is never on the frontier, nor beats one that is.
+        frontier, dominated = self._pareto([a for a in arms if not a["filtered_out"] and a["unranked"] is None])
         for a in arms:
             a["frontier"] = a["arm_id"] in frontier
             a["dominated_by"] = dominated.get(a["arm_id"], [])
@@ -365,6 +367,28 @@ class Views:
                 "frontier_note": "A setup is beaten when another is at least as good on score, typical time and "
                                  "cost, and better on one. Being a best trade-off does not mean the difference is "
                                  "real: the Quality view gives the ranges."}
+
+    def _rank(self, arms: list[dict[str, Any]]) -> None:
+        """Carter's review item 2: a setup is ranked only against setups scored the same way: the
+        same graded pool (version), the same scoring profile, every card graded. One that is not
+        gets no rank, only the reason; the rest are ranked by overall score."""
+        # Defensive until the views read a frozen pool (part B): score_run gives every arm one
+        # pool label today. Setups on different pools are none of them ranked, never a majority.
+        pools = {s.pool_version for s in self.scores if s.case_id is None and s.value is not None}
+        for a in arms:
+            why = []
+            if a["Q"]["value"] is None:
+                why.append("no overall score on the questions every setup answered")
+            elif len(pools) > 1:
+                why.append("the setups were scored against different sets of graded passages")
+            if a["pool_judged"] is not None and a["pool_judged"] < 1:
+                why.append(f"grading is incomplete (only {_pct(a['pool_judged'])} of the passages graded)")
+            a["unranked"] = "; ".join(why) or None
+        order = sorted((a for a in arms if a["unranked"] is None), key=lambda a: -a["Q"]["value"])
+        for a in arms:
+            a["rank"] = None
+        for i, a in enumerate(order, start=1):
+            a["rank"] = i
 
     @staticmethod
     def _pareto(arms: list[dict[str, Any]]) -> tuple[set[str], dict[str, list[str]]]:
@@ -989,7 +1013,13 @@ class Views:
             if j.backend == "synthetic" and j.batch_id is not None:
                 continue
             if j.task == "passage" and j.status == "valid" and j.grade is not None:
-                reps[(j.case_id, j.passage_id, j.context_variant)].append(j.grade)
+                # One group per request: a passage shown with two contexts is two subjects, never
+                # one passage "graded twice".
+                reps[(j.case_id, j.passage_id, j.context_variant, j.subject_hash)].append(j.grade)
+        raw_grades: dict[tuple[str, str | None], list[int]] = defaultdict(list)
+        for (c, p, variant, _), gs in reps.items():
+            if variant == "raw":
+                raw_grades[(c, p)] += gs
         repeated = [g for g in reps.values() if len(g) > 1]
         calibration = None if not repeated else {
             "items": len(repeated),
@@ -1005,19 +1035,24 @@ class Views:
             if (j.task == "passage" and j.status == "valid" and j.grade is not None and j.passage_id
                     and j.context_variant == "displayed"):
                 shown_draws[(j.case_id, j.passage_id, j.subject_hash)].append(j.grade)
-        compared = [(k, g) for k, g in sorted(shown_draws.items()) if (k[0], k[1], "raw") in reps]
+        compared = [(k, g) for k, g in sorted(shown_draws.items()) if (k[0], k[1]) in raw_grades]
         differ = []
         for (c, p, subject), grades in compared:
-            raw, shown = median_low(reps[(c, p, "raw")]), median_low(grades)
+            raw, shown = median_low(raw_grades[(c, p)]), median_low(grades)
             if raw != shown:
                 rec = self.r.passage_records.get(p)
                 differ.append({"case_id": c, "passage_id": p, "subject_hash": subject,
                                "reference": rec.reference if rec else None, "raw": raw, "displayed": shown})
         context = {
             "judged_both": len(compared), "disagreements": differ,
-            "note": "Each passage graded alone (raw) and with an attached context the reader shows beside it "
-                    "(displayed), one row per context. Scores use the raw grade; a disagreement shows where "
-                    "that context changes how the passage reads." if compared else
+            "higher": sum(d["displayed"] > d["raw"] for d in differ),
+            "lower": sum(d["displayed"] < d["raw"] for d in differ),
+            "note": "Each passage graded alone (raw: the quality of what the search found) and with an attached "
+                    "context the reader sees beside it (displayed: the quality of the card the reader gets), one "
+                    "row per context. The two are kept apart and never added together: R and nDCG use the raw "
+                    "grade; Y and P use the displayed grade in its place. A disagreement shows where the context "
+                    "changes what the passage means."
+                    if compared else
                     "No passage in this run was graded both alone and with its displayed context."}
         prefs = [j for j in self.r.judgments if j.task == "preference" and j.status == "valid"]
         statuses = defaultdict(int)

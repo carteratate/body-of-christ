@@ -21,7 +21,7 @@ export const VIEW_INTRO: Record<Tab, { question: string; read: string }> = {
     question: "Which way of running the search gives the best results for its time and cost?",
     read:
       "Each row is one setup: one combination of search features. The table ranks them by overall score " +
-      "(out of 100) and shows how long and how much each search took. Tap any number to see how it was worked out.",
+      "(out of 100) when they can be compared and shows how long and how much each search took. Tap any number to see how it was worked out.",
   },
   Quality: {
     question: "How good are each setup's results, and is the difference from the comparison setup real?",

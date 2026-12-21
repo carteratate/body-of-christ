@@ -12,7 +12,9 @@
 - **Pause**: ``should_pause()`` is polled before every dispatch; in-flight jobs finish.
 - **Subscription limit**: the first ``limit`` stops scheduling, in-flight jobs drain, and
   the report lists what is left. A limited try is not a failed try. Nothing ever buys
-  capacity or switches backend.
+  capacity or switches backend. The limit wins over anything that fails after the backend
+  reported it (writing its span), and the session reports ``subscription_limit`` (or
+  ``billing``, ``isolation_breach``) even when a pause or a ceiling stopped dispatch first.
 - **One queue per run**: a second ``run_queue`` on the same run is refused (a lock file),
   so it cannot mark the first one's in-flight tries interrupted and judge them again.
 - **Billing or isolation breach**: stops at once, like a limit, and the report says why.
@@ -84,7 +86,7 @@ class Limits:
 
 @dataclass
 class QueueReport:
-    stopped: str  # done | paused | subscription_limit | billing | isolation_breach | backend_errors | job_ceiling | token_ceiling
+    stopped: str  # done | paused | subscription_limit | billing | isolation_breach | record_failed | backend_errors | job_ceiling | token_ceiling
     counts: dict[str, int] = field(default_factory=dict)
     remaining: list[str] = field(default_factory=list)
     exhausted: list[str] = field(default_factory=list)
@@ -106,6 +108,11 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+# Stops the backend (or the record) imposed, most serious first: the session reports the first
+# of these that happened, over a pause or a ceiling, since resuming depends on it.
+_HARD_STOPS = ("isolation_breach", "billing", "subscription_limit", "record_failed")
+
+
 @dataclass
 class JobBook:
     """Every job and the state of each, rebuilt from the run directory."""
@@ -113,6 +120,12 @@ class JobBook:
     jobs: dict[str, JudgeJob]
     events: dict[str, list[JobEvent]]
     judged_tries: dict[str, set[int]]
+
+    def tokens_used(self) -> int:
+        """Tokens the run's finished tries used (their reservation where usage is unknown):
+        what ``--max-tokens`` already counts, since that ceiling is per run."""
+        return sum((e.used_tokens if e.used_tokens is not None else e.reserved_tokens)
+                   for evs in self.events.values() for e in evs if e.state != "dispatched" and e.try_no >= 1)
 
     @classmethod
     def load(cls, run: RunDir) -> JobBook:
@@ -217,6 +230,17 @@ class JudgeQueue:
             raise QueueRefused("no passing preflight; jobs stay pending (export_pending writes them)")
         if self.preflight.fingerprint != self.backend.fingerprint:
             raise QueueRefused("the preflight was made for a different judge command")
+        # The account the preflight checked is the one every request runs on: the backend's
+        # child gets exactly CLAUDE_CONFIG_DIR from its parent environment.
+        checked = getattr(self.preflight, "config_dir", None)
+        if checked is not None:
+            from theoeval.judge.backend import clean_env
+
+            parent = getattr(self.backend, "parent_env", None)
+            named = clean_env(parent).get("CLAUDE_CONFIG_DIR") if parent is not None else None
+            if named is None or Path(named).resolve() != Path(checked).resolve():
+                raise QueueRefused(f"the preflight checked the account in {checked}, but this judge would run "
+                                   f"on {named or 'no named account'}; run the preflight in the same shell")
         if self.preflight.model != self.backend.model or self.preflight.effort != self.backend.effort:
             raise QueueRefused("the preflight was made for a different model or effort; no substitution")
         self._forbidden = identities(self.passages.values(), [
@@ -273,11 +297,19 @@ class JudgeQueue:
         result = self.backend.call(prompt)
         t1 = time.monotonic_ns()
         span_id = f"{job.job_id}#{try_no}"
-        self.run.append(ProviderSpan(
-            span_id=span_id, stage="judge", provider=self.backend.name, model=result.resolved_model or job.model,
-            billing="subscription", start_ns=t0, end_ns=max(t1, t0), batch_id=span_id,
-            usage=result.usage, usage_known=result.usage_known,
-        ))
+        try:
+            self.run.append(ProviderSpan(
+                span_id=span_id, stage="judge", provider=self.backend.name, model=result.resolved_model or job.model,
+                billing="subscription", start_ns=t0, end_ns=max(t1, t0), batch_id=span_id,
+                usage=result.usage, usage_known=result.usage_known,
+            ))
+        except Exception as e:  # noqa: BLE001 - what the backend said must still reach the scheduler
+            # A limit, billing or breach outcome wins over anything that fails after it:
+            # recorded as an error, it would not stop the queue.
+            lost = f"span not written: {type(e).__name__}"
+            if result.outcome != "ok":
+                return result.outcome, result, "; ".join(x for x in (result.detail, lost) if x)
+            return "error", result, lost
         if result.outcome != "ok":
             return result.outcome, result, result.detail
         try:
@@ -327,10 +359,7 @@ class JudgeQueue:
         report = QueueReport(stopped="done")
         # The ceilings are per run: earlier sessions' dispatches and tokens count.
         prior_jobs = sum(1 for evs in book.events.values() for e in evs if e.state == "dispatched")
-        prior_tokens = sum(
-            (e.used_tokens if e.used_tokens is not None else e.reserved_tokens)
-            for evs in book.events.values() for e in evs if e.state != "dispatched" and e.try_no >= 1
-        )
+        prior_tokens = book.tokens_used()
         report.run_dispatched, report.run_tokens_used = prior_jobs, prior_tokens
         queue: list[JudgeJob] = []
         for jid, j in book.jobs.items():
@@ -352,9 +381,16 @@ class JudgeQueue:
             book.events.setdefault(ev.job_id, []).append(ev)
 
         errors_in_row = 0
+        hard_detail: dict[str, str | None] = {}
 
         def finish(job: JudgeJob, try_no: int, held: int, state: str, res: CallResult | None, detail: str | None) -> None:
             nonlocal reserved, errors_in_row
+            if state in self._STOPS:
+                # Stop first: if anything below fails, nothing is dispatched after it.
+                stop.append(self._STOPS[state])
+                hard_detail.setdefault(self._STOPS[state], detail)
+                if state == "limit" and res is not None:
+                    report.resets_at = res.resets_at or report.resets_at
             errors_in_row = errors_in_row + 1 if state == "error" else 0
             if errors_in_row >= self.limits.max_consecutive_errors and "backend_errors" not in stop:
                 stop.append("backend_errors")
@@ -379,10 +415,6 @@ class JudgeQueue:
                 span_id=f"{job.job_id}#{try_no}" if res is not None else None, detail=detail,
             ))
             if state in self._STOPS:
-                stop.append(self._STOPS[state])
-                report.detail = report.detail or detail
-                if state == "limit" and res is not None:
-                    report.resets_at = res.resets_at
                 queue.insert(0, job)  # not the job's fault: it stays pending
             elif state in COUNTS_AS_TRY:
                 if book.tries(job.job_id) < self.limits.max_tries:
@@ -398,7 +430,13 @@ class JudgeQueue:
         with ThreadPoolExecutor(max_workers=self.limits.concurrency) as pool:
             while True:
                 while queue and not stop and len(inflight) < self.limits.concurrency:
-                    if self.should_pause():
+                    try:
+                        pause = self.should_pause()
+                    except Exception as e:  # noqa: BLE001 - stop dispatching, but drain what is in flight
+                        stop.append("record_failed")
+                        hard_detail.setdefault("record_failed", f"could not check for a pause: {type(e).__name__}")
+                        break
+                    if pause:
                         stop.append("paused")
                         break
                     if self.limits.max_jobs is not None and report.run_dispatched >= self.limits.max_jobs:
@@ -412,10 +450,18 @@ class JudgeQueue:
                             stop.append("token_ceiling")
                             break
                         reserved += job.est_tokens
-                    queue.pop(0)
                     try_no = book.next_try(job.job_id)
-                    append_event(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=try_no, state="dispatched",
-                                          at=_now(), reserved_tokens=job.est_tokens))
+                    try:
+                        append_event(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=try_no,
+                                              state="dispatched", at=_now(), reserved_tokens=job.est_tokens))
+                    except Exception as e:  # noqa: BLE001 - the job stays pending; the tries in flight drain
+                        with lock:
+                            reserved -= job.est_tokens
+                        stop.append("record_failed")
+                        hard_detail.setdefault("record_failed", f"could not record the dispatch of {job.job_id}: "
+                                                                f"{type(e).__name__}")
+                        break
+                    queue.pop(0)
                     report.dispatched += 1
                     report.run_dispatched += 1
                     inflight[pool.submit(self._try, job, try_no)] = (job, try_no, job.est_tokens)
@@ -428,10 +474,25 @@ class JudgeQueue:
                         state, res, detail = fut.result()
                     except Exception as e:  # noqa: BLE001 - one job's crash must not lose the queue's state
                         state, res, detail = "error", None, type(e).__name__
-                    finish(job, try_no, held, state, res, detail)
+                    try:
+                        finish(job, try_no, held, state, res, detail)
+                    except Exception as e:  # noqa: BLE001 - keep draining and recording the other tries
+                        # Nothing more is dispatched; the try's outcome may be unrecorded, and a
+                        # resume reconciles it from what was stored.
+                        stop.append("record_failed")
+                        hard_detail.setdefault("record_failed", f"could not record try {try_no} of {job.job_id} "
+                                                                f"({state}): {type(e).__name__}")
 
         if stop:
-            report.stopped = stop[0]
+            # A stop the backend imposed (a limit, billing, a breach) is what the session reports,
+            # even when a pause or a ceiling came first: resuming needs to know it.
+            hard = sorted({x for x in stop if x in _HARD_STOPS}, key=_HARD_STOPS.index)
+            report.stopped = hard[0] if hard else stop[0]
+            if hard:
+                notes = [hard_detail.get(hard[0])]
+                if "record_failed" in hard and hard[0] != "record_failed":
+                    notes.append(hard_detail.get("record_failed"))
+                report.detail = "; ".join(n for n in notes if n) or report.detail
         final = JobBook.load(self.run)
         report.counts = dict(Counter(final.state(j) for j in final.jobs))
         exhausted = set(report.exhausted)

@@ -23,6 +23,7 @@ from theoeval.artifacts import RunDir
 from theoeval.hashing import passage_subject_hash
 from theoeval.judge.anonymity import DictTextStore, Ineligible, LeakError, assert_no_leaks, judge_item
 from theoeval.judge.backend import (
+    CallResult,
     CliResult,
     ClaudeSubscriptionBackend,
     Invocation,
@@ -124,7 +125,11 @@ class FakeCli:
         if argv[1:] == ["--version"]:
             return CliResult(0, self.version + "\n", "")
         if argv[1:4] == ["auth", "status", "--json"]:
-            return CliResult(0, json.dumps(self.auth), "")
+            # The real CLI reports the directory it read: the one CLAUDE_CONFIG_DIR names.
+            auth = dict(self.auth)
+            if "configDirectory" not in auth and env.get("CLAUDE_CONFIG_DIR"):
+                auth["configDirectory"] = env["CLAUDE_CONFIG_DIR"]
+            return CliResult(0, json.dumps(auth), "")
         assert argv == judge_argv(Invocation(), argv[-1]) or "-p" in argv
         planted = Path(cwd) / "CLAUDE.md"
         extra = planted.read_text() if self.leaky and planted.exists() else ""
@@ -142,8 +147,9 @@ class FakeCli:
 def good_env(tmp_path):
     home = tmp_path / "operator"
     (home / ".claude").mkdir(parents=True, exist_ok=True)
+    (home / ".claude-a").mkdir(parents=True, exist_ok=True)
     return {"PATH": "/usr/bin", "HOME": str(home), "LANG": "C.UTF-8", "ANTHROPIC_API_KEY": "sk-should-never-pass",
-            "SECRET_THING": "x"}
+            "SECRET_THING": "x", "CLAUDE_CONFIG_DIR": str(home / ".claude-a")}
 
 
 def workdir(tmp_path, name="wd"):
@@ -164,12 +170,43 @@ def test_preflight_passes_and_logs_no_secret(tmp_path):
     r = passing_preflight(tmp_path, cli)
     assert r.ok, r.failures
     assert r.subscription_type == "max" and r.identity_digest and "org-123" not in r.to_json()
-    assert "never-logged" not in r.to_json() and "sk-should" not in r.to_json()
+    assert "sk-should" not in r.to_json()
+    # The account is named as the CLI reports it, so the operator sees which login pays.
+    auth = next(c for c in r.checks if c.name == "auth").detail
+    assert "never-logged@example.com" in auth and str(tmp_path / "operator" / ".claude-a") in auth
+    assert r.account_email == "never-logged@example.com" and (r.config_dir or "").endswith(".claude-a")
     assert "ANTHROPIC_API_KEY" in next(c for c in r.checks if c.name == "environment").detail  # named, not passed
     for call in cli.calls:
         assert "ANTHROPIC_API_KEY" not in call["env"] and "SECRET_THING" not in call["env"]
-        assert set(call["env"]) <= {"PATH", "HOME", "LANG", "DISABLE_AUTOUPDATER"}
+        assert set(call["env"]) <= {"PATH", "HOME", "LANG", "DISABLE_AUTOUPDATER", "CLAUDE_CONFIG_DIR"}
+        assert call["env"]["CLAUDE_CONFIG_DIR"].endswith(".claude-a")  # the named account, always
     assert not list(tmp_path.glob("pf*/CLAUDE.md"))  # the canary file is cleaned up
+
+
+def test_preflight_refuses_an_unnamed_or_missing_account_before_any_process(tmp_path):
+    env = good_env(tmp_path)
+    for bad, expect in ((None, "CLAUDE_CONFIG_DIR is unset"), (str(tmp_path / "nowhere"), "not a directory"),
+                        (".claude-a", "not a full path"), ("~/.claude-a", "not a full path")):
+        e = {k: v for k, v in env.items() if k != "CLAUDE_CONFIG_DIR"}
+        if bad:
+            e["CLAUDE_CONFIG_DIR"] = bad
+        cli = FakeCli()
+        r = preflight(cli, workdir(tmp_path), parent_env=e, managed_settings=(), extra_usage_off_confirmed=date.today())
+        assert not r.ok and expect in next(c for c in r.checks if c.name == "account").detail
+        assert cli.calls == []  # no process at all, not even claude --version
+
+
+@pytest.mark.parametrize("change, expect", [
+    ({"configDirectory": "/home/someone/.claude"}, "claude read /home/someone/.claude"),
+    ({"email": None}, "names no account email"),
+    ({"email": ""}, "names no account email"),
+    ({"configDirectory": ""}, "does not say which config directory"),
+])
+def test_preflight_refuses_when_claude_reads_another_account(tmp_path, change, expect):
+    auth = {**FakeCli().auth, **change}
+    r = preflight(FakeCli(auth=auth), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
+                  extra_usage_off_confirmed=date.today())
+    assert not r.ok and expect in next(c for c in r.checks if c.name == "auth").detail
 
 
 def test_judge_command_is_isolated():
@@ -197,7 +234,7 @@ def test_env_allowlist_drops_billing_variables():
 ])
 def test_preflight_refuses_billing_settings_before_any_process(tmp_path, settings, expect):
     env = good_env(tmp_path)
-    (Path(env["HOME"]) / ".claude" / "settings.json").write_text(json.dumps(settings))
+    (Path(env["CLAUDE_CONFIG_DIR"]) / "settings.json").write_text(json.dumps(settings))  # the named account
     cli = FakeCli()
     r = preflight(cli, workdir(tmp_path), parent_env=env, managed_settings=(), extra_usage_off_confirmed=date.today())
     assert not r.ok and expect in next(c for c in r.checks if c.name == "settings").detail
@@ -695,7 +732,8 @@ def test_queue_judges_everything_on_the_subscription(prep, tmp_path, concurrency
     assert len(spans) == len(prep.jobs) and {s.billing for s in spans} == {"subscription"}
     assert all(s.cost_usd is None for s in spans) and r.tokens_used == 150 * len(prep.jobs)
     for call in cli.calls:
-        assert set(call["env"]) <= {"PATH", "HOME", "LANG", "DISABLE_AUTOUPDATER"}
+        assert set(call["env"]) <= {"PATH", "HOME", "LANG", "DISABLE_AUTOUPDATER", "CLAUDE_CONFIG_DIR"}
+        assert call["env"]["CLAUDE_CONFIG_DIR"].endswith(".claude-a")  # the named account, always
     # A second session finds nothing to do and starts no process.
     before = len(cli.calls)
     r2 = _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path)).run_queue()
@@ -721,15 +759,72 @@ def test_subscription_limit_stops_drains_and_resumes_missing_jobs_only(prep, tmp
 
 
 def test_limit_with_concurrency_drains_in_flight_jobs(prep, tmp_path):
-    limited = CliResult(0, stream("", limits=[{"status": "rejected"}]), "")
-    cli = FakeCli(script={0: limited})
-    r = _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=3)).run_queue()
-    assert r.stopped == "subscription_limit"
-    events = list(prep.run.iter(JobEvent))
-    dispatched = [e for e in events if e.state == "dispatched"]
-    assert len(dispatched) <= 3  # nothing scheduled after the limit beyond what was in flight
-    finished = {(e.job_id, e.try_no) for e in events if e.state != "dispatched"}
-    assert {(e.job_id, e.try_no) for e in dispatched} == finished  # every in-flight job drained
+    """The order of finishing is held by the test, not left to threads.
+
+    This test once failed on CI (run 50671850742): it scripted the limit onto "CLI call 0" and
+    asserted at most three dispatches. With three workers, another try can finish before the
+    limited one does; until the scheduler sees the limit, starting a fourth is right. The rule
+    is narrower: no try starts after the scheduler has recorded a limit, and every try in
+    flight then still finishes and is recorded.
+    """
+    import threading
+
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=3))
+    started: list[str] = []
+    gates: dict[str, threading.Event] = {}
+    outcome: dict[str, str] = {}
+    cond = threading.Condition()
+
+    def gated_try(job, try_no):
+        with cond:
+            started.append(job.job_id)
+            gates[job.job_id] = threading.Event()
+            cond.notify_all()
+        gates[job.job_id].wait(10)
+        state = outcome[job.job_id]
+        return state, CallResult(outcome="limit" if state == "limit" else "ok", resets_at=77), None
+
+    q._try = gated_try  # type: ignore[method-assign]
+
+    def until(test):
+        with cond:
+            assert cond.wait_for(test, 10)
+
+    def release(job_id, state):
+        outcome[job_id] = state
+        gates[job_id].set()
+
+    def events(state):
+        return [e for e in prep.run.iter(JobEvent) if e.state == state]
+
+    out: list = []
+    worker = threading.Thread(target=lambda: out.append(q.run_queue()), daemon=True)
+    worker.start()
+    until(lambda: len(started) == 3)
+    a, b, c = started
+    release(b, "valid")  # finishes first: no limit seen yet, so a fourth try starts
+    until(lambda: len(started) == 4)
+    d = started[3]
+    release(a, "limit")
+    for _ in range(1000):  # the scheduler records the limit before anything else finishes
+        if events("limit"):
+            break
+        threading.Event().wait(0.01)
+    assert [e.job_id for e in events("limit")] == [a]
+    release(c, "valid")  # two slots open after the limit: neither may start a try
+    release(d, "valid")
+    worker.join(10)
+    assert not worker.is_alive()
+    (r,) = out
+    assert r.stopped == "subscription_limit" and r.resets_at == 77
+    assert len(started) == 4 and r.dispatched == 4  # nothing started after the limit
+    dispatched = {(e.job_id, e.try_no) for e in events("dispatched")}
+    finished = {(e.job_id, e.try_no) for e in prep.run.iter(JobEvent) if e.state != "dispatched"}
+    assert dispatched == finished  # every try in flight drained and is recorded
+    assert {e.job_id for e in events("valid")} == {b, c, d}
+    book = JobBook.load(prep.run)
+    assert book.state(a) == "limit" and book.tries(a) == 0  # a limited try is not a failed try
+    assert set(r.remaining) == set(book.jobs) - {b, c, d}  # the limited job and the one never started
 
 
 def test_invalid_output_is_retried_within_the_cap_and_kept(prep, tmp_path):
@@ -1055,3 +1150,309 @@ def test_a_crashed_pool_write_leaves_no_version(prep, tmp_path):
     (d / ".v2.json.crash.tmp").write_text('{"half')  # what a killed writer leaves
     assert store.versions(prep.pool.name) == [1] and store.latest(prep.pool.name) == prep.pool
     assert not list(d.glob(".v1.json.*.tmp"))  # the successful write cleaned up
+
+
+# --- No API key, no paid judging, no fallback (Carter, 20 Dec: Trial 1 readiness) ----------------
+
+
+JUDGING_CODE = ("theoeval/judge", "theoeval/calibration")
+_PAID_MODULES = ("anthropic", "openai", "cohere", "httpx", "httpx2", "app.rag.compare", "app.rag.steps",
+                 "app.rag.pipelines", "theoeval.live")
+
+
+def _judging_modules():
+    import ast
+
+    root = Path(__file__).resolve().parents[1]
+    for folder in JUDGING_CODE:
+        for path in sorted((root / folder).rglob("*.py")):
+            yield path.relative_to(root), ast.parse(path.read_text("utf-8"))
+
+
+# Where the judging code may touch the environment or start a process: each hands the
+# operator's environment to the preflight or the backend, which pass the allowlist alone.
+_ENV_SITES = {"theoeval/judge/backend.py", "theoeval/judge/session.py", "theoeval/judge/__main__.py"}
+_PROCESS_SITES = {"theoeval/judge/backend.py"}
+
+
+def test_judging_code_reaches_no_sdk_no_paid_judge_and_no_key():
+    """Judging runs only through the `claude` CLI on the subscription. In the judging modules:
+    no provider SDK, HTTP client, the API-billed benchmark judge (app.rag.compare.judge) or
+    the paid search path is imported, statically or through importlib or __import__; only
+    backend.py starts a process; and os.environ is read only where it is handed to the
+    preflight or the backend (each passes backend.ENV_ALLOWLIST alone to the child)."""
+    import ast
+
+    env_sites, process_sites = set(), set()
+    for rel, tree in _judging_modules():
+        for node in ast.walk(tree):
+            names = ([a.name for a in node.names] if isinstance(node, ast.Import)
+                     else [node.module or ""] if isinstance(node, ast.ImportFrom) else [])
+            for name in names:
+                assert not any(name == m or name.startswith(m + ".") for m in _PAID_MODULES), f"{rel} imports {name}"
+                assert not any(name == m or name.startswith(m + ".") for m in ("importlib", "builtins")), \
+                    f"{rel} imports {name}: no dynamic imports here"
+                if name == "subprocess" or name.startswith("subprocess."):
+                    process_sites.add(str(rel))
+            if isinstance(node, ast.ImportFrom) and node.module == "os":
+                taken = {a.name for a in node.names}
+                if taken & {"environ", "environb", "getenv", "putenv"}:
+                    env_sites.add(str(rel))
+                if taken & {"system", "popen"} or any(n.startswith(("spawn", "exec", "fork")) for n in taken):
+                    process_sites.add(str(rel))
+            if isinstance(node, ast.Name) and node.id == "__import__":
+                raise AssertionError(f"{rel} calls __import__")
+            if isinstance(node, ast.Attribute) and node.attr in ("environ", "getenv", "putenv", "environb"):
+                env_sites.add(str(rel))
+            if isinstance(node, ast.Attribute) and (node.attr in ("system", "popen")
+                                                    or node.attr.startswith(("spawn", "execv", "execl", "fork"))):
+                process_sites.add(str(rel))
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                assert "--api-key" not in node.value and "--fallback-model" not in node.value, rel
+    assert env_sites <= _ENV_SITES, env_sites - _ENV_SITES
+    assert process_sites <= _PROCESS_SITES, process_sites - _PROCESS_SITES
+
+
+def test_the_only_judge_backend_anything_builds_bills_the_subscription():
+    """Every backend the CLIs construct is ClaudeSubscriptionBackend; there is no other."""
+    import ast
+
+    from theoeval.judge import backend as b
+
+    built = set()
+    root = Path(__file__).resolve().parents[1]
+    for path in (root / "theoeval").rglob("*.py"):
+        for node in ast.walk(ast.parse(path.read_text("utf-8"))):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id.endswith("Backend"):
+                built.add(node.func.id)
+    assert built == {"ClaudeSubscriptionBackend"}
+    assert b.ClaudeSubscriptionBackend.billing == "subscription"
+    classes = [c for c in vars(b).values() if isinstance(c, type) and c.__name__.endswith("Backend")]
+    assert {c.__name__ for c in classes} <= {"ClaudeSubscriptionBackend", "JudgeBackend"}
+
+
+def test_the_queue_refuses_a_backend_that_would_bill_anything_but_the_subscription(prep, tmp_path):
+    backend = _backend(FakeCli(), tmp_path)
+    ok = PreflightReport(ok=True, at="", fingerprint=backend.fingerprint, model=MODEL, effort="high")
+
+    paid = _backend(FakeCli(), tmp_path)
+    object.__setattr__(paid, "billing", "paid")  # a backend that would bill money
+    with pytest.raises(QueueRefused, match="paid|subscription"):
+        _queue(prep, paid, ok).run_queue()
+    assert not list((prep.run.path).glob("judgments.jsonl"))  # nothing judged
+
+
+def test_the_queue_refuses_a_judge_on_another_account_than_the_preflight_checked(prep, tmp_path):
+    cli = FakeCli()
+    env = good_env(tmp_path)
+    report = preflight(cli, workdir(tmp_path, "pf"), parent_env=env, managed_settings=(),
+                       extra_usage_off_confirmed=date.today())
+    assert report.ok and report.config_dir == env["CLAUDE_CONFIG_DIR"]
+    other = Path(env["HOME"]) / ".claude-b"
+    other.mkdir()
+    for wrong in ({**env, "CLAUDE_CONFIG_DIR": str(other)}, {k: v for k, v in env.items() if k != "CLAUDE_CONFIG_DIR"}):
+        backend = ClaudeSubscriptionBackend(cli, workdir(tmp_path, "jobs"), parent_env=wrong)
+        with pytest.raises(QueueRefused, match="the preflight checked the account"):
+            _queue(prep, backend, report).run_queue()
+    assert cli.judge_calls == 0
+    same = ClaudeSubscriptionBackend(cli, workdir(tmp_path, "jobs"), parent_env=env)
+    _queue(prep, same, report, limits=Limits(max_jobs=1)).run_queue()  # the same account judges
+    assert cli.judge_calls == 1
+
+
+def test_the_dashboard_shows_the_account_email_masked(tmp_path):
+    from theoeval.judgeview import _masked
+
+    line = "claude.ai login carter.example@icloud.com (/home/c/.claude-a), max plan"
+    assert _masked(line) == "claude.ai login c***@icloud.com (/home/c/.claude-a), max plan"
+    assert _masked("login _x.y@d.com (dir)") == "login _***@d.com (dir)"
+
+
+def test_the_judges_child_never_gets_a_key_whatever_the_operator_set(tmp_path):
+    env = {**good_env(tmp_path), "ANTHROPIC_API_KEY": "sk-x", "ANTHROPIC_AUTH_TOKEN": "t",
+           "CLAUDE_CODE_OAUTH_TOKEN": "o", "CLAUDE_CODE_USE_BEDROCK": "1", "OPENAI_API_KEY": "k"}
+    child = clean_env(env)
+    assert not {k for k in child if "KEY" in k or "TOKEN" in k or k.startswith(("ANTHROPIC_", "CLAUDE_CODE_"))}
+    assert child["CLAUDE_CONFIG_DIR"] == env["CLAUDE_CONFIG_DIR"]  # the named account, and only that
+
+def test_a_limit_wins_over_a_span_that_fails_to_write(prep, tmp_path):
+    """Recorded as an error, a limit would not stop the queue: the limit must win."""
+    limited = CliResult(0, stream("", limits=[{"status": "rejected", "resetsAt": 55}]), "")
+    cli = FakeCli(script={0: limited})
+    q = _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path))
+    real = q.run.append
+
+    def failing_spans(record):
+        if isinstance(record, ProviderSpan):
+            raise OSError("disk full")
+        real(record)
+
+    q.run.append = failing_spans  # type: ignore[method-assign]
+    r = q.run_queue()
+    assert r.stopped == "subscription_limit" and r.resets_at == 55 and r.dispatched == 1
+    assert cli.judge_calls == 1  # nothing dispatched after the limit
+    (ev,) = [e for e in prep.run.iter(JobEvent) if e.state != "dispatched"]
+    assert ev.state == "limit" and "span not written: OSError" in (ev.detail or "")
+
+
+def test_a_limit_after_a_pause_is_what_the_session_reports(prep, tmp_path):
+    """A pause (or a ceiling) can stop dispatch first; a limit that then arrives from a try
+    still in flight is the stop the report names, with its reset time."""
+    import threading
+
+    paused = threading.Event()
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2),
+               should_pause=paused.is_set)
+    started: list[str] = []
+    gates: dict[str, threading.Event] = {}
+    outcome: dict[str, str] = {}
+    cond = threading.Condition()
+
+    def gated_try(job, try_no):
+        with cond:
+            started.append(job.job_id)
+            gates[job.job_id] = threading.Event()
+            cond.notify_all()
+        gates[job.job_id].wait(10)
+        state = outcome[job.job_id]
+        return state, CallResult(outcome="limit" if state == "limit" else "ok", resets_at=88), (
+            "five-hour limit" if state == "limit" else None)
+
+    q._try = gated_try  # type: ignore[method-assign]
+    out: list = []
+    worker = threading.Thread(target=lambda: out.append(q.run_queue()), daemon=True)
+    worker.start()
+    with cond:
+        assert cond.wait_for(lambda: len(started) == 2, 10)
+    a, b = started
+    paused.set()
+    outcome[b] = "valid"
+    gates[b].set()  # a slot opens: the pause is seen and recorded first
+    for _ in range(1000):
+        if any(e.state == "valid" for e in prep.run.iter(JobEvent)):
+            break
+        threading.Event().wait(0.01)
+    else:
+        pytest.fail("the valid try was never recorded")
+    outcome[a] = "limit"
+    gates[a].set()
+    worker.join(10)
+    assert not worker.is_alive()
+    (r,) = out
+    assert len(started) == 2
+    assert r.stopped == "subscription_limit" and r.resets_at == 88 and r.detail == "five-hour limit"
+    assert JobBook.load(prep.run).state(a) == "limit" and a in r.remaining
+
+
+class _Gated:
+    """Runs a queue on a thread with each try held until the test releases it."""
+
+    def __init__(self, q):
+        import threading
+
+        self.threading = threading
+        self.q, self.started, self.gates, self.outcome = q, [], {}, {}
+        self.cond = threading.Condition()
+        self.out: list = []
+        q._try = self._try  # type: ignore[method-assign]
+        self.worker = threading.Thread(target=lambda: self.out.append(q.run_queue()), daemon=True)
+
+    def _try(self, job, try_no):
+        with self.cond:
+            self.started.append(job.job_id)
+            self.gates[job.job_id] = self.threading.Event()
+            self.cond.notify_all()
+        self.gates[job.job_id].wait(10)
+        state = self.outcome[job.job_id]
+        outcome = state if state in ("limit", "billing", "breach") else "ok"
+        return state, CallResult(outcome=outcome, resets_at=66 if state == "limit" else None), (
+            f"{state} from the backend" if outcome != "ok" else None)
+
+    def wait_started(self, n):
+        with self.cond:
+            assert self.cond.wait_for(lambda: len(self.started) == n, 10)
+
+    def release(self, job_id, state):
+        self.outcome[job_id] = state
+        self.gates[job_id].set()
+
+    def until(self, test):
+        for _ in range(1000):
+            if test():
+                return
+            self.threading.Event().wait(0.01)
+        pytest.fail("never happened")
+
+    def result(self):
+        self.worker.join(10)
+        assert not self.worker.is_alive()
+        (r,) = self.out
+        return r
+
+
+def test_a_limit_whose_record_fails_still_stops_and_the_other_tries_drain(prep, tmp_path):
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2))
+    real = q.run.append
+    g = _Gated(q)
+    failed = g.threading.Event()
+
+    def failing_limit_events(record):
+        if isinstance(record, JobEvent) and record.state == "limit":
+            failed.set()  # the stop is set before this write, so it holds from here on
+            raise OSError("disk full")
+        real(record)
+
+    q.run.append = failing_limit_events  # type: ignore[method-assign]
+    g.worker.start()
+    g.wait_started(2)
+    a, b = g.started
+    g.release(a, "limit")
+    assert failed.wait(10)
+    g.release(b, "valid")  # a slot opens after the failed record: nothing may start in it
+    r = g.result()
+    assert len(g.started) == 2  # nothing dispatched after the limit
+    assert r.stopped == "subscription_limit" and r.resets_at == 66
+    assert "limit from the backend" in r.detail and f"could not record try 1 of {a}" in r.detail
+    assert [e.job_id for e in prep.run.iter(JobEvent) if e.state == "valid"] == [b]  # still drained and recorded
+
+
+def test_a_dispatch_that_fails_to_record_stops_and_the_try_in_flight_drains(prep, tmp_path):
+    # #754 review: a full disk at the dispatch write must not crash the queue with a try in
+    # flight; that try (here a limit) is still recorded, so a resume never counts it as failed.
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2))
+    real = q.run.append
+    g = _Gated(q)
+    dispatched: list[str] = []
+
+    def second_dispatch_fails(record):
+        if isinstance(record, JobEvent) and record.state == "dispatched":
+            dispatched.append(record.job_id)
+            if len(dispatched) == 2:
+                raise OSError("disk full")
+        real(record)
+
+    q.run.append = second_dispatch_fails  # type: ignore[method-assign]
+    g.worker.start()
+    g.wait_started(1)
+    (a,) = g.started
+    g.release(a, "limit")
+    r = g.result()
+    assert g.started == [a]  # the job whose dispatch was not recorded never started
+    assert r.stopped == "subscription_limit" and r.resets_at == 66
+    assert "could not record the dispatch of" in r.detail
+    assert [e.job_id for e in prep.run.iter(JobEvent) if e.state == "limit"] == [a]
+    assert dispatched[1] in r.remaining  # still pending, not lost
+
+
+def test_the_most_serious_backend_stop_is_reported_whatever_the_order(prep, tmp_path):
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2))
+    g = _Gated(q)
+    g.worker.start()
+    g.wait_started(2)
+    a, b = g.started
+    g.release(a, "limit")
+    g.until(lambda: any(e.state == "limit" for e in prep.run.iter(JobEvent)))
+    g.release(b, "billing")
+    r = g.result()
+    assert r.stopped == "billing" and r.detail == "billing from the backend"
+    assert r.resets_at == 66  # the limit's reset time is kept too

@@ -4,6 +4,60 @@
 answers the last line of your decisions in #728: "Before executing the full experimental
 matrix, propose a staged screening strategy to eliminate unpromising configurations cheaply."
 
+**Updated 20 Dec 2026 to the merged work.** Gate 0's offline checks pass (see "What is
+built"); the live connection (eval2b) is still to build. The costs use the catalogue's
+measured size, not the first guesses: the top of the range fell by about 40%, from $520 to
+$310. The low end barely moved, from $90 to $80, because reranking, not the proposer, sets
+the cheap gates. Still nothing paid or judged has run, and
+no paid run or subscription trial is approved by this page.
+
+## What is built (offline, merged)
+
+- **The resolver** (#737) looks a citation up in the corpus without any model. It gives one
+  of eight outcomes: found, ambiguous, unsupported form, edition or numbering mismatch,
+  corpus gap, not found, not allowed to be shown, other.
+  - Its test suite (#742) has 133 hand-checked citations, one or more for every outcome
+    except "other", run in CI and outside the 100 questions:
+    - every citation format: Summa, Bible, Catechism, canon law, councils, homilies,
+      letters;
+    - aliases and Latin titles;
+    - ranges;
+    - ambiguous names;
+    - other numberings: Vulgate psalms, Hartel's Cyprian;
+    - missing works and invalid references.
+
+  This is gate 0's hand-made list. On 20,000 real passages cited back to themselves, it
+  gives no wrong answer.
+- **The catalogue and the proposer** (#739). The catalogue is the list of what we hold, at
+  three levels of help:
+  - **A0:** about 500 tokens;
+  - **A1:** about 12,300;
+  - **A2:** about 26,600, measured on the real corpus.
+
+  Every way of citing that A2 shows is checked against the resolver when the catalogue is
+  built. The proposer asks for at most 8 citations, and "none" is a good answer. It runs only
+  on stand-in models: there is no live connection yet.
+- **The setups** (#734). All 13 ways to use the answers run on stand-in providers, with the
+  same checks on what may be shown and how it is attributed as normal search. Each setup has
+  a name such as `cite_cohere_sub_c5_A2_luna`. A paid run of any citation setup is refused
+  until the proposer is priced and you approve it.
+- **The Citations view** (#735) is a dashboard tab that reports, against production:
+  - new strong passages, split into "never found" and "found but cut";
+  - what became of each citation;
+  - how far cited passages got;
+  - the worked-out fallback;
+  - questions that name their passage;
+  - time and cost.
+
+  It works on practice data (`python -m theoeval sample --citations`). Nothing writes it
+  from a real run yet.
+- **Still to build** (eval2b, in progress):
+  - the live connection from the resolver and proposer to the search;
+  - the proposer's price and its forecast;
+  - one proposal shared by every setup that uses it;
+  - writing each citation's life into the run's records;
+  - running the setups from the run command.
+
 ## The idea in one paragraph
 
 In citation-directed retrieval, a model reads the question and names the passages it thinks
@@ -72,20 +126,27 @@ comparison. Each gate costs more per setup than the last, but runs far fewer set
 
 ## Before gate 1 can start
 
-1. Judging a recorded search run is merged (PR #724). It is how any of these runs gets
-   graded.
-2. The judge calibration has run (about 570 subscription requests; its runbook is in
-   `docs/eval/judging.md`), so the
-   batch size and rubric are frozen. The request counts below assume 10 passages per
-   request.
-3. Trial 3 has recorded production on smoke-10. Gates 1 and 2 compare against it.
-4. Exact-reference questions are tagged in the benchmark. None are tagged today; #700 or a
-   follow-up can add the tag.
-5. The category groups are agreed (decision 6). 80 questions spread over about 70
+Done:
+- Judging a recorded search run is merged (PR #724). It is how any of these runs gets
+  graded.
+- Exact-reference questions are in the benchmark (#700): "Romans 8:28" (new-007, in
+  smoke-10 and development-30) and "Summa Theologiae I, q. 2, a. 3" (new-008, in full-100).
+  Two more, outside the benchmark, are known failures (#744): a verse inside a longer Bible
+  passage, and a verse quoted in old English.
+- full-100 is complete: the 20 new questions are merged (#700). Only gate 4 uses it.
+- The calibration tools are built (#707, with repeats in #733 and the review's follow-ups
+  in #746; #747 is in review).
+
+Still needed:
+1. The judge calibration has run (about 570 subscription requests; its runbook is in
+   `docs/eval/judging.md`), so the batch size and rubric are frozen. The request counts
+   below assume 10 passages per request.
+2. Trial 3 has recorded production on smoke-10. Gates 1 and 2 compare against it.
+3. The category groups are agreed (decision 6). 80 questions spread over about 70
    categories are too thin to report one by one, so results come by category group and
    by collection.
-6. full-100 needs the 20 new questions (#700). Only gate 4 uses it.
-7. eval2b has priced the proposer in the live runner. The worst-case figures wait on it.
+4. eval2b has connected and priced the proposer in the live runner. The worst-case figures
+   wait on it.
 
 ## What each gate costs, in brief
 
@@ -95,43 +156,70 @@ A2 survive at every gate".
 | Gate | Questions | Setups | Dollars | Judge requests |
 |---|---|---|---|---|
 | 0. Offline | fixtures | 117 | $0 | 0 |
-| 1. Proposers | 10 | 9 | $10 | 190 |
-| 2. Integrations | 10 | ≤ 14 | $5–15 | 160 |
-| 3. Caps, reranking | 30 | ≤ 16 | $16–40 | 860 |
-| 4. Finalists | 100 × 3 | ≤ 3 + production | $60–450 | 3,600 |
-| **Total** | | | **$90–520** | **4,800** |
+| 1. Proposers | 10 | 9 | about $6.50 | 190 |
+| 2. Integrations | 10 | ≤ 14 | $5–10 | 160 |
+| 3. Caps, reranking | 30 | ≤ 16 | $16–32 | 860 |
+| 4. Finalists | 100 × 3 | ≤ 3 + production | $53–260 | 3,600 |
+| **Total** | | | **$80–310** | **4,800** |
 
 All figures are expected and approximate. Gate 4's low end assumes three Luna finalists;
-with only one finalist it is about $28.
+with only one finalist it is about $25.
 
 With at most one frontier finalist (decision 3), the top of the range falls from about
-$520 to about $300.
+$310 to about $190.
 
-The full matrix would cost far more: roughly $5,000 and over 37,000 judge requests. Every
-setup would run 100 questions three times, at about $0.04 to $0.50 a search.
+The full matrix would cost far more: several thousand dollars and over 37,000 judge
+requests. Every setup would run 100 questions three times, at about $0.04 to $0.30 a search.
 
-**The cap you approve is not the expected figure.** Every paid run refuses to start unless
-its cap covers the worst case, which assumes every request is retried as often as the code
-allows.
-- For production's searches, the worst case has run about 350 times the expected figure.
-  Trial 3 expects $0.36 and needs a cap of $126.54.
-- The proposer's worst case is not known until eval2b prices it.
+**The cap you approve is not the expected figure.** (This is the spending cap, not the cap
+on cited passages.) A paid run goes one search at a time. Before each search, it checks
+that the rest of the cap covers that search at its worst; if not, it stops cleanly there
+and keeps what it bought. So a cap must be at least one search's worst case, and, to
+finish, enough above the expected figure for the last search to start.
+- For production's searches, one search is about $0.76 at its worst (at the September
+  prices). A whole smoke-10 run is at most $7.59, or $45.54 if every search were also
+  redone up to five times. Trial 3 expects $0.36 and runs under a $5 cap.
+- To finish a gate, its cap must cover the gate's expected cost plus the worst case of its
+  most expensive search, not just the first one's. Add a margin: a retried or cut-off call
+  is charged all that was set aside for that call, and a retry loop can set aside more.
+  Trial 3 is the template: $5 is $0.36 expected plus room for about six searches at their
+  worst.
+- The proposer's worst case is not known until eval2b prices it. It adds to each search's
+  worst case, and so to the cap a gate needs.
+- Going on after a stop at the cap means a new run, with a new name and cap, and it pays
+  again for everything but the stored retrieval (the reranking and, in gates 1 to 3, the
+  proposer), even for searches the first run finished. A cap set too low therefore costs
+  money, not just time. (After an interruption or a failure, the same run resumes and
+  keeps what it bought.)
 
-So each gate asks for a cap much larger than the figures above, while the expected spend
-stays near them. `python -m theoeval plan --approval` prints both for each gate before you
-decide.
+Once a gate's setups can be named as a plan and the proposer is priced,
+`python -m theoeval plan --suite … --pipelines … --approval --cap USD` prints for that
+plan: the expected cost, the least a cap needs to start, whether this cap can start (and
+why not), and how far it reaches. That last count assumes every search costs as much as
+the dearest one at its worst. So a cap that is enough at the expected cost may still show
+a count below the plan's number of searches. That is normal: set the cap by the rule
+above.
 
 ## How the figures were estimated
 
-All dollar figures use the pinned production prices of 23 September 2026. The catalogue
-does not exist yet; eval2a is building it. Its size sets most of the proposer's cost, so
-these sizes are assumptions, to be replaced by measured ones at gate 0:
+All dollar figures use the pinned production prices of 23 September 2026. The catalogue's
+size sets most of the proposer's cost. It was measured on the real corpus (#739); about
+1,000 tokens are added for the instructions and the question. The first version of this
+page assumed 1,500, 25,000 and 80,000 tokens.
 
-| Help level | Input tokens per question (assumed) | Output tokens (up to about 20 citations) |
+The sizes were counted with OpenAI's tokenizer. Claude's counts the same text as somewhat
+more tokens, so the Haiku and frontier rows' input may be a little low; the generous output
+figures below more than make up for it.
+
+| Help level | Input tokens per question (catalogue measured) | Output tokens (assumed) |
 |---|---|---|
 | A0 | 1,500 | 1,500 |
-| A1 | 25,000 | 1,500 |
-| A2 | 80,000 | 1,500 |
+| A1 | 13,300 | 1,500 |
+| A2 | 27,600 | 1,500 |
+
+The proposer asks for at most 8 citations, and it currently caps a call at 800 tokens,
+thinking included. eval2b settles the cap and the reasoning effort with the live connection.
+So the output and thinking figures here err high.
 
 Prices per million tokens, input / output:
 - production Luna (`gpt-5.6-luna`): $0.20 / $1.20;
@@ -150,10 +238,10 @@ One proposer call then costs:
 
 | | A0 | A1 | A2 |
 |---|---|---|---|
-| Luna | $0.005 | $0.009 | $0.020 |
-| Haiku | $0.009 | $0.033 | $0.088 |
-| Frontier (Opus 5.5) | $0.14 | $0.23 | $0.45 |
-| Frontier (Sonnet 4.6) | $0.10 | $0.17 | $0.34 |
+| Luna | $0.005 | $0.007 | $0.010 |
+| Haiku | $0.009 | $0.021 | $0.035 |
+| Frontier (Opus 5.5) | $0.14 | $0.18 | $0.24 |
+| Frontier (Sonnet 4.6) | $0.10 | $0.14 | $0.18 |
 
 Sonnet 4.6 ($3 / $15) is the newest Sonnet in the price table.
 
@@ -177,7 +265,7 @@ about $0.036 per question.
 - Gate 4's fresh runs share nothing, so each finalist pays for its whole search.
 - Gates 2 and 3 also assume that each proposer's answer is shared across the setups that
   use it. That sharing is eval2b's to build. Without it, every setup calls its own proposer,
-  and gate 2 rises to about $36.
+  and gate 2 rises to about $26.
 
 **Judge requests are on the subscription, never in dollars.**
 - Each passage is judged once per question, however many setups found it.
@@ -196,14 +284,16 @@ about $0.036 per question.
 **What runs:**
 - every setup on the offline fixtures, with stand-in providers that return recorded
   answers;
-- the resolver, against a hand-made list of citations with known right answers: resolved,
-  ambiguous, unsupported form, edition or numbering mismatch, corpus gap, not found;
+- the resolver, against a hand-made list of citations with known right answers: found,
+  ambiguous, unsupported form, edition or numbering mismatch, corpus gap, not found, not
+  allowed to be shown, other;
 - the catalogue build, to measure its real size at A0, A1 and A2.
 
 **It drops:**
 - setups that fail;
-- any setup that lets through a passage that should not be shown: ineligible, retired, or
-  excerpt-only where the reader is restricted;
+- any setup that lets through a passage that should not be shown: ineligible, retired,
+  unsearchable, or outside the search's collections and filters. (Excerpt-only passages may
+  be shown, as in search; only the reader is restricted.)
 - any setup that loses a passage's attribution.
 
 **Rule to pass:**
@@ -213,7 +303,16 @@ about $0.036 per question.
 - the measured catalogue sizes replace the assumptions above, and this page's costs are
   recomputed before gate 1.
 
-## Gate 1: which ways of asking find anything new? (about $10, about 190 judge requests)
+**Where it stands (20 Dec):**
+- **Done:**
+  - the resolver's 133 hand-checked citations pass in CI (#742);
+  - every setup runs on stand-ins with no rule breach, and each guard has a test that fails
+    when the guard is removed (#734);
+  - the catalogue is measured and this page's costs are recomputed (#739).
+- **Left:** the same checks through the live connection eval2b is building, still on
+  stand-in models.
+
+## Gate 1: which ways of asking find anything new? (about $6.50, about 190 judge requests)
 
 **What runs:** the proposer and resolver alone, with no reranking (setup 1 with neither
 reranker). All 9 model and help-level pairs run once, on smoke-10. Production is not run
@@ -232,7 +331,7 @@ Exact-reference questions and each category group are reported apart. Grade-4 pa
 also counted on their own, beside strong ones.
 
 **Cost:**
-- dollars: 10 questions × the 9 proposer calls, about $10.
+- dollars: 10 questions × the 9 proposer calls, about $6.50.
 - subscription:
   - production's smoke-10 pool, about 150 requests, unless earlier trial work judged it;
   - production's 10 displayed sets, 10 requests;
@@ -261,7 +360,7 @@ weak idea from a resolver or catalogue problem before you decide anything.
 Ten questions are few: only a large effect shows up. So the rules above are deliberately
 loose. They drop pairs that find almost nothing, not pairs that are slightly worse.
 
-## Gate 2: which integration helps without clearly hurting? ($5 to $15, about 160 judge requests)
+## Gate 2: which integration helps without clearly hurting? ($5 to $10, about 160 judge requests)
 
 **What runs:** each gate-1 survivor (at most 3) with four integrations. All four use
 production's budget, so only the integration changes:
@@ -290,8 +389,8 @@ then.
 - dollars: about $0.03 of reranking per setup and question (about $4), plus the proposers'
   calls.
   - $5 with Luna or Haiku proposers;
-  - about $15 with frontier proposers;
-  - up to about $36 if proposer answers cannot be shared.
+  - about $10 with frontier proposers;
+  - up to about $26 if proposer answers cannot be shared.
 - subscription: one set request per setup and question (140), plus about 20 requests for
   new passages.
 
@@ -314,7 +413,7 @@ Keep at most 4 setups, ranked by their average difference from production. When 
 setups compete for the last place and the platform's verdict between them is "tie" or
 "inconclusive", the cheaper one takes it. The controls stop here (decision 5).
 
-## Gate 3: caps, bigger pools and reranking choices ($16 to $40, about 860 judge requests)
+## Gate 3: caps, bigger pools and reranking choices ($16 to $32, about 860 judge requests)
 
 **What runs:** the gate-2 survivors only, on development-30, in one run:
 - each 2b or 2c survivor in four versions: replacing or adding on top, each with a cap of 5
@@ -333,8 +432,8 @@ That makes at most 16 setups.
   - The proposers' calls on 30 questions come on top.
 
   The totals:
-  - about $16 with Luna proposers, $19 with Haiku;
-  - about $40 if every frontier pair survives (only three exist).
+  - about $16 with Luna proposers, $17 with Haiku;
+  - about $32 if every frontier pair survives (only three exist).
 - subscription:
   - production's pool for the 20 questions not seen yet: about 300 requests;
   - one set request per setup and question, production included: up to 510;
@@ -359,7 +458,7 @@ setup, or 3 same-budget setups if no bigger-pool setup qualifies.
 
 So an expensive setup that ranks first is kept even when its lead is not certain.
 
-## Gate 4: finalists ($60 to $450, about 3,600 judge requests)
+## Gate 4: finalists ($53 to $260, about 3,600 judge requests)
 
 **What runs:** the finalists and production, on full-100, three times each, as fresh,
 independent searches. This is the finalist step in the evaluation plan (#686, step 7).
@@ -367,13 +466,13 @@ independent searches. This is the finalist step in the evaluation plan (#686, st
 **Cost:**
 - dollars: fresh runs share nothing, so each setup pays for its own 300 searches.
   - Production: about $11.
-  - Each finalist: the same $11 plus its proposer. At A2 the proposer is about $6 for
-    Luna, $26 for Haiku, and $135 for Opus 5.5 (about $102 with Sonnet 4.6).
+  - Each finalist: the same $11 plus its proposer. At A2 the proposer is about $3 for
+    Luna, $11 for Haiku, and $72 for Opus 5.5 (about $54 with Sonnet 4.6).
   - In all:
-    - three Luna finalists: about $60;
-    - three Haiku finalists: about $120;
-    - three frontier finalists at A2: about $450;
-    - a single Luna finalist: about $28.
+    - three Luna finalists: about $53;
+    - three Haiku finalists: about $76;
+    - three frontier finalists at A2: about $260;
+    - a single Luna finalist: about $25.
 - subscription:
   - production's pool for the 70 new questions: about 1,050 requests;
   - passages new in the repeat runs: about 450;
@@ -418,7 +517,8 @@ costs nothing extra.
 - whether it was shown;
 - its time and cost.
 
-That record is eval2b's and eval1's part of #728.
+That record is eval2b's and eval1's part of #728. eval1's Citations view (#735) reads it
+and works on practice data. Writing it from a real run is eval2b's work in progress.
 
 ## Judging: no special treatment
 
@@ -441,18 +541,19 @@ calibration apply to them as to any pooled passage, since neither looks at the p
    - gate 2: drop only setups that are clearly worse or show nothing new;
    - gate 3: same-budget and bigger-pool setups kept apart;
    - the number kept at each gate: 3, then 4, then 3.
-2. **The frontier model.** Opus 5.5 through the API is assumed, at $0.45 a call at A2.
-   Sonnet 4.6 costs $0.34. With Sonnet, gate 1 costs about $8 instead of $10, and a
-   frontier finalist about $113 instead of $146. Either way, the frontier model is most of
+2. **The frontier model.** Opus 5.5 through the API is assumed, at $0.24 a call at A2.
+   Sonnet 4.6 costs $0.18. With Sonnet, gate 1 costs about $5 instead of $6.50, and a
+   frontier finalist about $65 instead of $83. Either way, the frontier model is most of
    every dollar total.
 3. **How many frontier finalists.**
-   - At most one: gate 4 comes to about $230, and the plan to about $300.
-   - Up to three: about $450 and $520.
-4. **Spending.** Each gate is a separate paid run with its own cap and your name on it.
+   - At most one: gate 4 comes to about $140, and the plan to about $190.
+   - Up to three: about $260 and $310.
+4. **Spending.** Each gate is at least one paid run of its own, with its own cap and your
+   name on it. Going on after a stop at the cap is a new approval.
    Approving this plan approves no money.
 5. **How far the controls go.** Proposed: they stop at gate 2, once they have shown
    whether the catalogue helps. Carrying them to gate 4 would add up to two setups at
-   each later gate: about $130 and 1,200 judge requests more at gate 4 if the best model
+   each later gate: about $120 and 1,200 judge requests more at gate 4 if the best model
    is the frontier one, far less for Luna or Haiku.
 6. **The category groups.** eval2c would propose groups from the categories' shared first
    word (for example, every "historical_..." category in one group), for you to approve

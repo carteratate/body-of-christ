@@ -75,15 +75,15 @@ ALLOW_EMPTY = {
     "passage.passage.voice",
     # every synthetic arm has a score, a time and a cost
     "overview.arms_data[].not_comparable",
+    # every setup in the samples is scored the same way, so none goes unranked (Carter's review
+    # item 2; tests/test_theoeval_comparable.py makes one that does)
+    "overview.arms_data[].unranked",
     # the synthetic gap questions show nothing misleading or unjudged
     "quality.arms_data[].gap[].misleading",
     "quality.arms_data[].gap[].unjudged",
     # error and empty states of the judging section: the samples are healthy runs
     "reliability.arms_data[].missing_set_judgments",
     "reliability.judge.calibration",
-    # the offline samples judge each passage in one context only, so no raw-vs-displayed
-    # grade disagreement exists to list (#726 added the section; #718 the samples)
-    "reliability.judge.context.disagreements",
     "reliability.judging.calibration.bad_fields",
     "reliability.judging.calibration.unknown_keys",
     "reliability.judging.error",
