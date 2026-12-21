@@ -981,9 +981,13 @@ async def _record_result(plan, rd, base, item, result, trace, cached, seen, know
     their stage events name them and the judge pool reads every passage any stage saw."""
     capture = cached if cached is not None else (seen[0] if seen else None)
     candidates = [c for pool in (capture.pre_enrichment.values() if capture else []) for c in pool]
-    candidates += list(cited)
     candidates += [p for ctx in result.context.values() for p in ctx.parts]
     candidates += list(result.chunks)
+    # Last: a shown cited passage keeps the card fetch_positions filled in (voice, chapter
+    # key...), and only a cut one is recorded from its bare lookup row. Only rows some stage
+    # event names are recorded: a passage the guards refused never reaches the judge.
+    named = {e.passage_id for st in trace.stages for e in st.decisions}
+    candidates += [c for c in cited if c.chunk_id in named]
     new = [c for c in candidates if c.chunk_id not in known]
     facts = _passages(new, await access(sorted({c.document_id for c in new})), plan.corpus.publication)
     # Text before the records that name it, so a crash never leaves a passage without one.

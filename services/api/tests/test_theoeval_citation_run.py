@@ -468,3 +468,25 @@ def test_a_cited_passage_a_later_stage_cut_is_still_pooled_for_judging(home):
                                 {a.attempt_id: a.arm_id for a in attempts}, events, passages)
     pool = build_pool("cite-judge", cands, created_at=datetime(2026, 12, 21, tzinfo=UTC))
     assert cited <= {e.passage.passage_id for e in pool.entries}
+
+
+def test_a_shown_cited_passage_is_recorded_as_shown_not_as_its_bare_lookup_row(home):
+    """fetch_positions fills in what an old payload lacks (voice, ...); the record and so the
+    judge read the passage as shown, not the lookup's row."""
+    from theoeval.records import Passage, StageEvent
+
+    plan = make_plan(arms=("cite_rrf",), n_cases=1)
+    corpus = corpus_script()
+    voiced = PortScript.of([dataclasses.replace(p, voice="magisterial") if p.chunk_id in SUMMA_IDS else p
+                            for p in corpus.passages.values()], vector=corpus.vector, fts=corpus.fts,
+                           cohere=corpus.cohere, listwise=corpus.listwise, hyde=corpus.hyde)
+    setup = CitationSetup(Proposer(FakeProposer({q: [SUMMA] for q in questions(plan)}), CitationIndex.from_rows(ROWS)),
+                          rows=lambda ids: {i: {**corpus.passages[i].vector_row(), "voice": None} for i in ids})
+    with fake_ports(voiced):
+        rd = live.run_live(plan, cap_usd="500", authorized_by=AUTHORIZER, run_id="voice", home=home,
+                           cache=StageCache(home), access=full_access, providers=no_clients, citations=setup)
+    shown = {e.passage_id for e in rd.iter(StageEvent) if e.stage == "display" and e.decision in ("kept", "added")}
+    (pid,) = SUMMA_IDS
+    assert pid in shown
+    record = next(p for p in rd.iter(Passage) if p.passage_id == pid)
+    assert record.voice == "magisterial"
