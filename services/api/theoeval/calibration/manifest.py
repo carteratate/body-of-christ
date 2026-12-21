@@ -145,7 +145,8 @@ _YEAR = re.compile(r"\b(\d{3,4})\b")
 _SHORT_YEAR = re.compile(r"\b(\d{1,2})\b")  # "c. 95", "AD 50": only when no longer number is there
 _MONTH = (r"\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
           r"|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b\.?")
-_DAY = re.compile(rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+{_MONTH}|{_MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?\b,?", re.I)
+_DAY_NO = r"(?:[12]\d|3[01]|0?[1-9])(?:st|nd|rd|th)?"  # 1 to 31: a larger number is a year
+_DAY = re.compile(rf"\b(?:\d{{1,2}}[-–])?{_DAY_NO}\s+{_MONTH}|{_MONTH}\s+{_DAY_NO}\b,?", re.I)
 _REJECTED = ("objection", "heretic", "rejected", "opponent", "adversar", "interlocutor")
 
 

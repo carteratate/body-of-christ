@@ -547,6 +547,7 @@ def test_two_digit_years_are_archaic_but_a_day_of_the_month_is_not():
     assert year("15 May 1891") == 1891 and year("1265-1274") == 1265 and year("") is None
     assert year("15 May") is None and year("Epiphany, 6 January") is None
     assert year("3 April 33") == 33 and year("May 15, 33") == 33 and year("4 Mar. 95") == 95
+    assert year("April 33") == 33 and year("12-13 May") is None
     assert year("martyred 95") == 95  # a word that starts like a month is not one
 
 
