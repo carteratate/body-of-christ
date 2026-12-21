@@ -115,7 +115,8 @@ def test_trial_show_takes_a_or_b_as_shorthand_and_refuses_what_the_preflight_wou
             assert main(["trial", "show", "1", "--account", given]) == 0
         named = [ln.strip() for ln in out.getvalue().splitlines() if "CLAUDE_CONFIG_DIR=" in ln]
         assert named and all(ln.startswith(f"CLAUDE_CONFIG_DIR={printed} ") for ln in named)
-    for bad in ("c", "claude-b", ".claude-b", "~/.claude-b", "", "HOME/.claude-a"):
+    for bad in ("c", "claude-b", ".claude-b", "~/.claude-b", "", "HOME/.claude-a", "/srv/my claude",
+                "/srv/$(x)", "$HOMEX/.claude-a"):
         err = io.StringIO()
         with contextlib.redirect_stderr(err), pytest.raises(SystemExit) as stop:
             main(["trial", "show", "1", "--account", bad])

@@ -78,7 +78,11 @@ def _account(text: str) -> str:
 
     if text in ("a", "b"):
         return f"$HOME/.claude-{text}"
-    if text.startswith("/") or text.startswith("$HOME/"):
+    import re
+
+    rest = text.removeprefix("$HOME")
+    # Printed unquoted into a shell command: a space or shell character would split or change it.
+    if rest.startswith("/") and re.fullmatch(r"[\w./+-]+", rest):
         return text
     raise argparse.ArgumentTypeError(f"{text!r} is not an account: give a or b ($HOME/.claude-a or "
                                      "$HOME/.claude-b) or a full path, which the judge's preflight needs")
