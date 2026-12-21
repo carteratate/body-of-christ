@@ -110,20 +110,24 @@ $520 to about $300.
 The full matrix would cost far more: roughly $5,000 and over 37,000 judge requests. Every
 setup would run 100 questions three times, at about $0.04 to $0.50 a search.
 
-**The cap you approve is not the expected figure.** A paid run starts once its cap covers
-the next search at its worst, and it stops cleanly when the cap runs out, keeping what it
-bought. So a cap can sit close to the expected figure, with some margin above it.
-- For production's searches, one search costs at most $0.76. A whole smoke-10 run costs at
-  most $7.59, or $45.54 if every search were also redone up to five times. Trial 3
-  expects $0.36 and runs under a $5 cap.
+**The cap you approve is not the expected figure.** A paid run goes one search at a time.
+Before each search, it checks that the rest of the cap covers that search at its worst; if
+not, it stops cleanly there and keeps what it bought. So a cap must be at least one search's
+worst case, and, to finish, enough above the expected figure for the last search to start.
+- For production's searches, one search is about $0.76 at its worst (at the September
+  prices). A whole smoke-10 run is at most $7.59, or $45.54 if every search were also redone
+  up to five times. Trial 3 expects $0.36 and runs under a $5 cap.
+- To finish a gate, its cap must cover the gate's expected cost plus one search's worst
+  case, with a margin for searches that cost more than expected.
 - The proposer's worst case is not known until eval2b prices it. It adds to each search's
-  worst case, and so to the smallest cap a gate can start with.
-- A cap below a gate's expected figure stops that gate partway, after some of its
-  searches. Its results would then be incomplete, so each gate's cap should be at least
-  about twice its expected figure.
+  worst case, and so to that margin.
+- Going on after a stop means a new run, and it pays again for most of each search's cost
+  (the reranking). A cap set too low therefore costs money, not just time.
 
-`python -m theoeval plan --approval --cap USD` prints, for each gate, the cap's check and
-how many searches it covers at their worst, before you decide.
+Once a gate's setups can be named as a plan and the proposer is priced,
+`python -m theoeval plan --suite … --pipelines … --approval --cap USD` prints for that plan:
+the expected cost, the least a cap needs to start, whether this cap can start (and why not),
+and how far it reaches. Pick a cap that reaches every search.
 
 ## How the figures were estimated
 
