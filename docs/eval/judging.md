@@ -177,6 +177,7 @@ draws. Which one a measure uses:
 | The pool, R, nDCG@3 and @5, stage and trace figures, recall | raw | They measure retrieval and ranking. The pool's ideal ordering is built from raw grades, so the cards are ranked on the same kind of grade. |
 | Y (yield) and P (signal) | displayed-context, when the card had attached material | They measure what the reader got from the cards shown. |
 | C and H | set grades | The judge reads the displayed set as shown. |
+| Diagnostics beside Q (strong precision, weak burden, hit@k, first strong rank, known recall), the grade histogram and rank curve | raw | They describe what retrieval put on the cards, comparable across arms whatever each attached. |
 
 The rules:
 - A card counts once in each measure, so the two grades are never added together or
@@ -191,9 +192,11 @@ The rules:
 
 Today's live runs record attached material as stage events (an objection stitched beside
 its reply) but give the passage no context hash, so its displayed variant is not judged
-yet. Those cards keep their raw grade for Y and P, and the attempt is flagged. Whether a
-card counts as shown with context is a fact of the passage record, so every arm that shows
-the passage uses the same grade.
+yet. Those cards keep their raw grade for Y and P, and the attempt is flagged. When an
+attempt records what it attached, only the cards it attached material to take the
+displayed-context grade: a card it showed alone keeps its raw grade, even if another arm
+showed the same passage with context. A run that records no attachments (the fixtures)
+goes by the passage record.
 
 ## First real run (Carter)
 

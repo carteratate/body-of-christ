@@ -351,7 +351,7 @@ def test_reader_grades_move_yield_and_signal_never_ranked_quality():
         score_open(cards, pool, POSITION, reader=[4, None])
 
 
-def _context_case(tmp_path, with_displayed: bool, frozen_pool: bool = False):
+def _context_case(tmp_path, with_displayed: bool, frozen_pool: bool = False, attach_elsewhere: bool = False):
     from theoeval.hashing import passage_subject_hash
     from theoeval.records import Attempt, Judgment, Passage, StageEvent
     from theoeval.scoring import PROFILES
@@ -386,17 +386,40 @@ def _context_case(tmp_path, with_displayed: bool, frozen_pool: bool = False):
             attempts, events, judgments, profile, {**passages, pid: passages[pid].model_copy(
                 update={"context_sha256": None})}, frozen=FrozenPool(pool, PoolGrades(
                     pool, judgments, rubric_version="synthetic-0")))}
+    if attach_elsewhere:  # the attempt attached material to another card, and showed this one alone
+        mine = [e for e in events if e.attempt_id == a.attempt_id]
+        cards = displayed(mine, a.attempt_id)
+        events = events + [StageEvent.model_construct(**{
+            **mine[-1].model_dump(), "passage_id": next(p for p in passages if p not in cards), "stage": "display",
+            "stage_seq": max(e.stage_seq for e in mine) + 1, "decision": "attached", "attached_to": cards[1],
+            "relation": "objection", "output_rank": None})]
     after = {s.attempt.attempt_id: s for s in score_attempts(attempts, events, judgments + extra, profile, passages,
                                                               frozen=frozen)}
+    _context_case.grades = (raw.grade, extra[0].grade if extra else None)  # type: ignore[attr-defined]
     return before[a.attempt_id], after[a.attempt_id]
 
 
 def test_a_card_shown_with_its_context_is_graded_as_shown_for_the_reader_only(tmp_path):
+    import math
+
     before, after = _context_case(tmp_path, with_displayed=True)
     b, c = before.components, after.components
     assert (c.R, c.ndcg3, c.ndcg5) == (b.R, b.ndcg3, b.ndcg5)  # retrieval measures keep the raw grade
     assert (c.Y, c.P) != (b.Y, b.P)  # reader-facing measures take the displayed grade instead
+    # Exactly the swap of one card's yield value, raw for displayed: never added, never averaged.
+    yv = [0, 0, 0.2, 0.6, 1]
+    raw_g, shown_g = _context_case.grades  # type: ignore[attr-defined]
+    v_before = -4 * math.log(1 - b.Y / 100)
+    assert c.Y == pytest.approx(100 * (1 - math.exp(-(v_before - yv[raw_g] + yv[shown_g]) / 4)))
     assert "displayed-1" in after.contributing and not after.flags
+
+
+def test_a_card_this_attempt_showed_alone_keeps_its_raw_grade(tmp_path):
+    # #752 review: whether a card was shown with context is the attempt's own record when it
+    # has one, not the passage's: another arm's stitching never changes this arm's score.
+    before, after = _context_case(tmp_path, with_displayed=True, attach_elsewhere=True)
+    assert "displayed-1" not in after.contributing
+    assert (after.components.Y, after.components.P) == (before.components.Y, before.components.P)
 
 
 def test_a_missing_displayed_grade_falls_back_to_raw_and_says_so(tmp_path):

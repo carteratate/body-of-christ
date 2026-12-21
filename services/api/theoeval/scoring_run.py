@@ -304,7 +304,10 @@ def score_attempts(
         attached_to = {e.attached_to for e in by_attempt[a.attempt_id] if e.decision == "attached" and e.attached_to}
         for p, (_, g) in zip(shown, cards):
             ps = passages.get(p)
-            if g is None or kf(p) not in allowed or ps is None or ps.context_sha256 is None:
+            # An attempt that records what it attached is the authority: a card it showed alone
+            # keeps its raw grade, even if another arm showed the same passage with context.
+            alone_here = bool(attached_to) and p not in attached_to
+            if g is None or kf(p) not in allowed or ps is None or ps.context_sha256 is None or alone_here:
                 reader.append(g)
                 if g is not None and kf(p) in allowed and p in attached_to:
                     no_displayed.append(p)
