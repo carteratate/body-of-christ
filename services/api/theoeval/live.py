@@ -786,7 +786,8 @@ class _ProposerUsageUnknown(Exception):
 def _proposer_prompt_key(setup: CitationSetup, level: str, cols: tuple[str, ...]) -> str:
     """What the proposer's answer depends on besides the question, model, level, collections
     and draw: the system prompt actually sent (instructions and catalogue), the output cap
-    and the proposer's code (its parsing), so an edit without a version bump is not reused."""
+    and the proposer's code (its parsing), so an edit without a version bump is not reused.
+    Any edit to ``theoeval/proposer.py``, even a comment, starts new proposals: on purpose."""
     import hashlib
     from pathlib import Path as _P
 
@@ -824,7 +825,10 @@ def _paid_proposer(session: PaidSession, cache: StageCache, setup: CitationSetup
                 return proposal
         except Exception as exc:
             logger.warning("live: cached proposal unreadable (%s: %s); buying it again", type(exc).__name__, exc)
-            cache.discard("proposal", inputs)
+            try:
+                cache.discard("proposal", inputs)
+            except OSError as gone:  # cache trouble never stops a run: this one just is not reused
+                logger.warning("live: damaged proposal not moved aside (%s)", gone)
         got: dict[str, Any] = {}
 
         async def call(t):
