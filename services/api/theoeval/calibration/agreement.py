@@ -23,12 +23,13 @@ import itertools
 import json
 import statistics
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 
 from theoeval.artifacts import RunDir, atomic_write_text
 from theoeval.calibration.plan import load_plan
-from theoeval.judge.queue import JobBook
+from theoeval.judge.jobs import TERMINAL
+from theoeval.judge.queue import JobBook, Limits
 from theoeval.records import Judgment
 
 GRADES = 5  # 0-4
@@ -54,6 +55,14 @@ def weighted_kappa(pairs: Sequence[tuple[int, int]], k: int = GRADES) -> float |
 
 
 AGREEMENT_VERSION = "agreement-v1"
+
+# When a batch size "holds" (Carter question 10's proposed default; he confirms the batch):
+# its median grades against judging alone agree within one grade at least this often,
+WITHIN_ONE_MIN = 0.95
+# disagree by two grades or more at most this often,
+SEVERE_MAX = 0.02
+# and their weighted kappa is at most this far below single-passage repeat kappa.
+KAPPA_GAP_MAX = 0.05
 
 
 @dataclass
@@ -102,6 +111,7 @@ class AgreementReport:
     side_pairs: int  # pairs where both orientations chose a side
     tie_mismatches: int  # one orientation chose a side, the other called it a tie
     preference_counts: dict[str, int] = field(default_factory=dict)
+    batch_choice: dict = field(default_factory=dict)  # see recommend_batch
 
     @property
     def reversal_rate(self) -> float | None:
@@ -112,6 +122,63 @@ class AgreementReport:
         ``AGREEMENT_VERSION`` whenever a key changes meaning or goes away."""
         doc = {"version": AGREEMENT_VERSION, **asdict(self), "reversal_rate": self.reversal_rate}
         return json.dumps(doc, indent=1, sort_keys=True, default=str)
+
+
+def _size(cond: str) -> int | None:
+    tail = cond.removeprefix("passage:b")
+    return int(tail) if tail.isdigit() else None
+
+
+def recommend_batch(passage_repeat: dict[str, PairStats], vs_single: dict[str, PairStats],
+                    planned: Iterable[str] = (), unfinished: Iterable[str] = (),
+                    exhausted: Mapping[str, int] | None = None) -> dict:
+    """The largest batch size that holds, with every smaller one holding too, so one bad
+    size is never skipped over. Single-passage judging (b1) is the floor and always holds.
+    A size with no pairs, or an undefined kappa, does not hold: nothing shows it agrees.
+    ``planned`` names every batch condition the run planned, so a size with no valid grade
+    at all (every output invalid, or not judged yet) is checked too, and stops the proposal.
+    ``unfinished`` names the conditions with jobs still to judge (open, tries left): such a
+    size does not hold yet, and while b1 is unfinished no size does. A finished size is
+    compared on the pairs it has: a pair that is unjudgeable or never drew a valid grade
+    does not keep it waiting. ``exhausted`` counts, per condition, the jobs that ran out of
+    tries without a valid outcome: their pairs are missing because the judge failed at
+    that size, so the size does not hold."""
+    base = passage_repeat.get("passage:b1")
+    rule = {"within_one_min": WITHIN_ONE_MIN, "severe_max": SEVERE_MAX, "kappa_gap_max": KAPPA_GAP_MAX,
+            "b1_repeat_kappa": base.kappa if base else None}
+    waiting = set(unfinished)
+    checked = []
+    sizes = {c for c in (*vs_single, *planned) if _size(c) is not None and c != "passage:b1"}
+    for cond in sorted(sizes, key=lambda c: _size(c) or 0):
+        s = vs_single.get(cond)
+        why = []
+        if cond in waiting or "passage:b1" in waiting:
+            why.append("still being judged" if cond in waiting else "single-passage judging still running")
+        elif (exhausted or {}).get(cond):
+            why.append(f"{exhausted[cond]} job(s) out of tries without a valid result")
+        elif s is None:
+            why.append("no valid judgments")
+        elif not s.n:
+            why.append("no pairs judged both ways")
+        else:
+            if s.within_one is None or s.within_one < WITHIN_ONE_MIN:
+                why.append(f"within one grade {_pct(s.within_one)}, below {_pct(WITHIN_ONE_MIN)}")
+            if s.severe / s.n > SEVERE_MAX:
+                why.append(f"severe {_pct(s.severe / s.n)}, above {_pct(SEVERE_MAX)}")
+            if rule["b1_repeat_kappa"] is None:
+                why.append("single-passage repeat kappa undefined")
+            elif s.kappa is None:
+                why.append("kappa undefined")
+            elif rule["b1_repeat_kappa"] - s.kappa > KAPPA_GAP_MAX:
+                why.append(f"kappa {s.kappa:.2f}, more than {KAPPA_GAP_MAX} below single-passage repeats "
+                           f"({rule['b1_repeat_kappa']:.2f})")
+        checked.append({"condition": cond, "holds": not why, "why": "; ".join(why)})
+    batch = "passage:b1" if base is not None and "passage:b1" not in waiting else None
+    for c in checked:
+        if not c["holds"]:
+            break
+        batch = c["condition"]
+    return {"batch": batch, "rule": rule, "checked": checked}
 
 
 def _runner_side(j: Judgment) -> str | None:
@@ -125,7 +192,8 @@ def _runner_side(j: Judgment) -> str | None:
 
 
 def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complete: dict[str, int],
-              pair_subjects: set[str], *, set_origin: dict[str, str] | None = None, run_id: str = "") -> AgreementReport:
+              pair_subjects: set[str], *, set_origin: dict[str, str] | None = None, run_id: str = "",
+              unfinished: Iterable[str] = (), exhausted: Mapping[str, int] | None = None) -> AgreementReport:
     validity: dict[str, Counter[str]] = defaultdict(Counter)
     passage: dict[str, dict[tuple, dict[int, int]]] = defaultdict(lambda: defaultdict(dict))
     sets: dict[str, dict[str, dict[tuple, dict[int, int]]]] = {
@@ -208,14 +276,22 @@ def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complet
         histograms={c: {g: h[g] for g in range(GRADES)} for c, h in sorted(hist.items())},
         spread=spread, set_repeat=set_repeat, set_order=set_order, preference_repeat=pref_repeat,
         side_reversals=reversals, side_pairs=pairs_n, tie_mismatches=tie_mismatch, preference_counts=dict(counts),
+        batch_choice=recommend_batch(passage_repeat, vs_single, planned=conditions.values(), unfinished=unfinished,
+                                     exhausted=exhausted),
     )
 
 
 def run_agreement(run: RunDir) -> AgreementReport:
     plan = load_plan(run)
     book = JobBook.load(run)
+    cap = Limits().max_tries
+    unfinished = {plan["conditions"][jid] for jid in book.jobs if jid in plan["conditions"]
+                  and book.state(jid) not in TERMINAL and book.tries(jid) < cap}
+    exhausted = Counter(plan["conditions"][jid] for jid in book.jobs if jid in plan["conditions"]
+                        and book.state(jid) not in TERMINAL and book.tries(jid) >= cap)
     return agreement(run.iter(Judgment), plan["conditions"], book.complete_batches(), set(plan["pair_subjects"]),
-                     set_origin=plan.get("set_origin", {}), run_id=run.manifest().run_id)
+                     set_origin=plan.get("set_origin", {}), run_id=run.manifest().run_id, unfinished=unfinished,
+                     exhausted=exhausted)
 
 
 def _pct(x: float | None) -> str:
@@ -239,6 +315,18 @@ def render_report(r: AgreementReport) -> str:
     lines += [_row(c, s) for c, s in r.passage_repeat.items()]
     lines += ["", "## Passage grades: batched against judged alone (medians, manifest pairs only)", "", head]
     lines += [_row(f"{c} vs passage:b1", s) for c, s in r.passage_vs_single.items()]
+    bc = r.batch_choice
+    if bc:
+        rule = bc["rule"]
+        lines += ["", "## Batch size", "",
+                  f"Proposed: **{bc['batch'] or 'none'}**. You confirm it before the rubric is frozen.", "",
+                  f"A size holds when, against judging alone, its grades agree within one grade at least "
+                  f"{_pct(rule['within_one_min'])} of the time, differ by two or more at most "
+                  f"{_pct(rule['severe_max'])} of the time, and its kappa is at most {rule['kappa_gap_max']} below "
+                  f"single-passage repeat kappa ({_k(rule['b1_repeat_kappa'])}). The proposal is the largest "
+                  "size that holds with every smaller size holding too.", ""]
+        lines += [f"- {c['condition']}: " + ("holds" if c["holds"] else f"does not hold ({c['why']})")
+                  for c in bc["checked"]]
     lines += ["", "## Grade distribution", "", "| Condition | 0 | 1 | 2 | 3 | 4 | Spread (sd) |", "|---|---|---|---|---|---|---|"]
     for c, h in r.histograms.items():
         sd = r.spread.get(c)
