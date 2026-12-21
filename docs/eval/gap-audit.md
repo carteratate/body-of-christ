@@ -1,6 +1,6 @@
 # Gap audit: the evaluation platform against its plan (#686)
 
-Audited 20 Dec 2026 (US time) against `origin/master` 3a7512cf (after #761). Every capability the plan
+Audited 20 Dec 2026 (US time) against `origin/master` 06195e8a (after #766). Every capability the plan
 asks for has one status:
 
 - **implemented**: the code is on master, but no test exercises it (or the row is a rule
@@ -21,9 +21,8 @@ for the other `test_theoeval_*` files. Carter's 20 Dec decisions are "Carter ite
 earlier gap list (`~/overnight/lanes/eval-gaps.md`); eval1, eval2b and eval2c are the agent
 lanes building the platform.
 
-**Still open, not counted as done:** #766, the trace's transition drill-down (G11) and the
-uncertainty on every figure (G15). Everything else in Carter's 20 Dec items 1–5 has merged
-(#752, #754, #755, #758, #759, #761).
+**Still open, not counted as done:** nothing. Every eval-platform PR from Carter's 20 Dec
+items 1–5 and the gap list has merged (#752, #754, #755, #758, #759, #761, #766).
 
 **Tests run for this audit:** every `test_theoeval_*` file this audit cites, plus the old
 runner's guard tests, on master: all passed. The dashboard's own (vitest) tests were not
@@ -34,9 +33,9 @@ run here; CI runs them.
 | Status | Rows |
 |---|---:|
 | implemented | 16 |
-| offline-tested | 219 |
+| offline-tested | 221 |
 | real-provider-tested | 0 |
-| outstanding | 31 |
+| outstanding | 29 |
 | **Total** | 266 |
 
 ---
@@ -280,7 +279,7 @@ run here; CI runs them.
 | Synthetic fixtures from day one; fixture and replay indicators | offline-tested | slice.py `test_every_view_carries_the_fixture_indicators`; judgeview.py `test_the_judging_sample_keeps_the_plain_samples_indicators` | |
 | Click, double-click shortcut and keyboard navigation | implemented | `components/Fig.tsx:25,79-100`, `LostPassages.tsx` (#718) | No frontend test of the clicks |
 | Every number opens definition, numerator, denominator, scope, version, exclusions, observations | offline-tested | views.py `test_every_view_answers_with_indicators_and_drill_down`; plain.py `test_every_figure_the_views_build_has_a_definition` (#727) | |
-| Every number shows its uncertainty | outstanding | only the vs-baseline block carries an interval | G15, #766 (open) |
+| Every number shows its uncertainty | offline-tested | trace_drill.py `test_every_figure_carries_an_uncertainty_field`, `test_q_carries_a_seeded_family_bootstrap_interval`, `test_figures_without_an_interval_say_so` (#766, G15) | Only the score and its parts get a range; counts and shares say no range is worked out, and why |
 | View types checked against the API's JSON | offline-tested | contract_samples.py `test_every_sample_is_committed_and_keeps_the_apis_shape`; `src/lib/contract.test.ts` (#718) | |
 | 1 Overview: leaderboard; Pareto of median latency vs Q, cost as bubble area | offline-tested | views.py `test_the_frontier_holds_no_dominated_arm`; `components/Pareto.tsx` | |
 | 1 Overview: accessible table, configurable axes, P95 and reliability | implemented | `Pareto.tsx` x-axis selector, `latency_p95` (`latency_p95` in `views.py`), table in `runs/[runId]/page.tsx` | Only the x-axis is configurable; no test of the page |
@@ -290,7 +289,7 @@ run here; CI runs them.
 | 2 Quality: anonymized passages and cited evidence | outstanding | the Quality view shows no passages; the question inspector shows them with arm IDs | Unclear whether the plan means a blind review mode |
 | 2 Quality: local weights recompute rankings and frontier, labelled exploratory, with reset; frozen results kept | offline-tested | views.py `test_a_local_reweighting_is_labelled_exploratory_and_reranks`; `components/ProfileBar.tsx` | |
 | 3 Trace: stage flow with grade counts, path overlaps, lost high-grade cards | offline-tested | views.py `test_trace_macro_averages_and_names_what_replaced_each_lost_strong_passage`; `trace/page.tsx` | |
-| 3 Trace: select a transition to see input/output ranks, substitutes, reason, ceiling | outstanding | the API serves it; `trace/page.tsx` shows aggregates only | G11, #766 (open); the page also omits `per_collection`, `stage_costs`, `bypass` |
+| 3 Trace: select a transition to see input/output ranks, substitutes, reason, ceiling | offline-tested | trace_drill.py `test_a_transition_lists_every_passage_with_ranks_decision_and_grade`, `test_ceiling_figures_and_substitutes_match_the_trace_computation` (#766, G11) | The trace page still omits `per_collection`, `stage_costs` and `bypass`, which the API serves |
 | 3 Trace: merges shown once, source paths kept, read beside card context | offline-tested | cardtext.py `test_attached_context_sits_beside_its_own_card_in_order`; slice.py `test_a_passage_dropped_on_one_path_but_kept_on_another_is_lost_where_it_finally_went` (#711) | |
 | 4 Latency: distribution and per-attempt waterfall, overlapping spans, critical path, queue and throttling | offline-tested | views.py `test_a111s_critical_path_on_the_prayer_fixture_reconciles_by_hand`, `test_parallel_spans_are_never_summed`, `test_the_critical_path_is_named_in_path_order` | |
 | 4 Latency: first backend result, first grade 3+ displayed, completion; browser render missing | offline-tested | views.py `test_latency_reports_first_result_and_first_strong_card` (#720) | Browser render is missing by design (in-process runs) |
@@ -464,7 +463,6 @@ Steps marked **Carter** are his.
 3. Code still to build for later experiments (the outstanding rows above list every gap;
    these are the ones experiments 2–7 need):
    - experiment definition files (`plan --experiment`);
-   - the trace drill-down and figure uncertainty (#766, open);
    - repricing at today's prices;
    - budget-sweep and native-budget setups;
    - per-collection scores and the order assumption they rest on;
