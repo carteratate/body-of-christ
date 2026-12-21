@@ -1,6 +1,6 @@
 # Gap audit: the evaluation platform against its plan (#686)
 
-Audited 20 Dec 2026 (US time) against `origin/master` 7d3b3c4a (after #764). Every capability the plan
+Audited 20 Dec 2026 (US time) against `origin/master` 3a7512cf (after #761). Every capability the plan
 asks for has one status:
 
 - **implemented**: the code is on master, but no test exercises it (or the row is a rule
@@ -9,7 +9,7 @@ asks for has one status:
   with no live call. When part of the capability is still to build (usually the dashboard page
   that shows it), "What's missing" says so;
 - **real-provider-tested**: it has run against a real provider or the real Claude
-  subscription. **No row qualifies.** `docs/eval/review-guide.md:7` and `:256` say nothing
+  subscription. **No row qualifies.** `docs/eval/review-guide.md:7` and `:300` say nothing
   of the new platform has run for real, `docs/eval/trials.md` holds instructions and no
   results, and no merged PR body reports a real run. (The old runner and its API-key judge
   did run for real before this plan: `docs/eval/ROUND3_REPORT.md`.)
@@ -21,9 +21,9 @@ for the other `test_theoeval_*` files. Carter's 20 Dec decisions are "Carter ite
 earlier gap list (`~/overnight/lanes/eval-gaps.md`); eval1, eval2b and eval2c are the agent
 lanes building the platform.
 
-**Still open, not counted as done** (each PR's row says what it adds):
-- #761: Carter item 5, a measurement report for each judging run;
-- #766: the trace's transition drill-down (G11) and the uncertainty on every figure (G15).
+**Still open, not counted as done:** #766, the trace's transition drill-down (G11) and the
+uncertainty on every figure (G15). Everything else in Carter's 20 Dec items 1–5 has merged
+(#752, #754, #755, #758, #759, #761).
 
 **Tests run for this audit:** every `test_theoeval_*` file this audit cites, plus the old
 runner's guard tests, on master: all passed. The dashboard's own (vitest) tests were not
@@ -34,9 +34,9 @@ run here; CI runs them.
 | Status | Rows |
 |---|---:|
 | implemented | 16 |
-| offline-tested | 218 |
+| offline-tested | 219 |
 | real-provider-tested | 0 |
-| outstanding | 32 |
+| outstanding | 31 |
 | **Total** | 266 |
 
 ---
@@ -193,7 +193,7 @@ run here; CI runs them.
 | 4. Validate ID coverage, uniqueness, ranges, order mapping and quotations | offline-tested | judge.py `test_valid_passage_output`, `test_set_validation_checks_order_and_first_card`, `test_quote_matching_tolerates_typography_and_elision` | |
 | 5. OpenAI flagship as an independent calibration comparator, if a subscription route exists | outstanding | not found: `records.JudgeBackend` is `synthetic \| claude-subscription` (`records.py:75`) | Deferred, as the plan allows; Carter's call (old C9) |
 | 5. No automatic paid judging | offline-tested | contracts.py `test_a_subscription_run_never_reaches_a_paid_provider` | |
-| Carter item 5: measure real subscription use, time, tokens, batching and cache reuse from the pilots | outstanding | forecasts scale from a pilot (`judge forecast --pilot`; calibration.py `test_forecast_before_any_pilot_and_after_one`) | The measurement report is #761 (open); real numbers come from Trials 1–2 |
+| Carter item 5: measure real subscription use, time, tokens, batching and cache reuse from the pilots | offline-tested | `judge measure` (`theoeval/judge/measure.py`); judge_measure.py `test_the_report_counts_time_tokens_requests_retries_and_batching`, `test_usage_comes_from_the_hourly_log_around_the_run`, `test_reuse_is_what_planning_left_to_another_judging_run_of_the_pool` (#761) | No real numbers until Trials 1 and 2 (`trials.md`: `judge measure` after each) |
 
 ## The three rubrics
 
@@ -217,7 +217,7 @@ run here; CI runs them.
 | Exact equivalents deduplicated with provenance; independent witnesses never merged by similarity | offline-tested | judge.py `test_pool_dedupes_exact_equivalents_keeps_translations_apart`; scoring.py `test_an_exact_duplicate_under_another_id_is_one_pool_entry` | |
 | Freeze a pool version; new finds make a new version; every arm rescored on the same pool | offline-tested | judge.py `test_pools_are_versioned_frozen_and_only_grow`; scoring.py `test_judgments_from_the_judging_run_grade_the_capture_run` (#716); views_frozen.py `test_grades_from_a_judging_run_reach_the_views_once_the_run_is_rescored` (#759) | |
 | Recall against known judged evidence; an unknown passage is never grade zero | offline-tested | metrics.py `test_known_recall_is_undefined_without_known_strong_evidence`; judge.py `test_an_unknown_passage_is_never_grade_zero` | |
-| Pilot one representative question; estimate job sizes, limits, subscription impact | outstanding | Trial 2 kit (`trials.md:131`); calibration.py `test_forecast_before_any_pilot_and_after_one` | Never run (Carter) |
+| Pilot one representative question; estimate job sizes, limits, subscription impact | outstanding | Trial 2 kit (`trials.md:174`); calibration.py `test_forecast_before_any_pilot_and_after_one` | Never run (Carter) |
 | Calibration set: ten questions, ~100 pairs, 20 sets, ten comparisons | offline-tested | calibration.py `test_ten_varied_questions`, `test_manifest_meets_its_targets_with_reasons`, `test_a_short_batch_25_is_reported` | |
 | Three fresh repeats, a fixed sample extended to five | offline-tested | calibration.py `test_a_fixed_sample_extends_to_five_draws_and_is_reported_apart`, `test_extend_keeps_one_fixed_sample` (#733) | |
 | Single vs batches of 5, 10 and 25; same passages compared across batches | offline-tested | calibration.py `test_plan_covers_every_condition_without_mixing_questions` | |
@@ -325,7 +325,7 @@ run here; CI runs them.
 | Capability | Status | Evidence | What's missing |
 |---|---|---|---|
 | 0 Offline fixtures | offline-tested | see the steps table | |
-| 0 Subscription preflight (real) | outstanding | Trial 1 kit (`trials.md:48`) | Carter item 1 |
+| 0 Subscription preflight (real) | outstanding | Trial 1 kit (`trials.md:64`) | Carter item 1 |
 | 0 Judge calibration; freeze rubric, context policy, batch sizes, profiles | outstanding | tooling merged (#707, #733, #746, #747, #750) | Trial 2, then the calibration run and Carter's freeze |
 | 1 Fresh production baseline, smoke then full-100, within budget | outstanding | live runner (#712, #730) | Budget (Trial 3, $5 cap) |
 | 1 Identical production repeated independently (three draws); independent HyDE control | outstanding | `--repetitions` and fresh draws exist (suites.py `test_arms_are_interleaved_and_repetitions_are_fresh_draws`); `hyde_cohere_luna_seats10t80_hydesample` in the registry | Not run |
@@ -389,6 +389,38 @@ run here; CI runs them.
 
 ---
 
+## What Trials 1–3 would make real-provider-tested
+
+Nothing is real-provider-tested yet. Each trial in `docs/eval/trials.md` would move these
+capabilities from offline-tested to real-provider-tested (or show where they fail), and is the
+only way to learn the facts named:
+
+**Trial 1, the judge on the prayer example** (Carter's subscription, 7 requests, $0):
+- the preflight on a real login: the account named by `CLAUDE_CONFIG_DIR`, the subscription
+  with no API key, the exact model, extra usage off, and the lockdown flag (`--safe-mode`)
+  working with `-p`;
+- a clean judge session (no tools, files, memory or project settings) and the env allowlist;
+- the judge queue sending real requests: valid output, retries, pause and resume;
+- the real wording of the usage-limit message, if the limit is met;
+- `judge measure` on real time, tokens and subscription use (Carter item 5);
+- `theoeval score` against a real judged pool, and the dashboard showing those grades (#759).
+
+**Trial 2, the first calibration question** (subscription, 17 requests, at most 48):
+- passages judged one at a time and in a batch of 25, so the batch-size rule (#750, Carter's
+  question 10) sees real agreement figures;
+- set and preference judging both ways round, for order effects;
+- the forecast for the full calibration (about 570 requests), from real request sizes.
+
+**Trial 3, one paid live search run** (production on smoke-10, about $0.36, $5 cap):
+- the approval sheet and the cap on real money: each call's worst case reserved before it is
+  sent, and the run stopping cleanly at the cap;
+- the real search through the platform's recording (stage events, provider spans, latency),
+  with recording leaving production's results unchanged;
+- the cost meter against the forecast, at real prices;
+- the capture cache keeping the searches for later judging (G23). Pass `--corpus` and the
+  index and embedding versions, or the capture keys record "unresolved" (see "What blocks
+  real use").
+
 ## What blocks real use
 
 Two tracks, independent of each other (`trials.md`: Trial 3 does not need Trials 1 and 2).
@@ -396,12 +428,12 @@ Steps marked **Carter** are his.
 
 **Judging (the subscription judge):**
 1. **Carter:** choose the judging account (`CLAUDE_CONFIG_DIR`, #758), confirm on claude.ai that its extra usage is off, then run Trial 1: the preflight
-   and the prayer pilot (`trials.md:48`, 7 subscription requests). Only this can confirm
+   and the prayer pilot (`trials.md:64`, 7 subscription requests). Only this can confirm
    four facts: the login is the subscription with no API key, the model is exactly the one
    requested, the lockdown flag works non-interactively, and the wording of the usage-limit
    message.
 2. **Carter:** run Trial 2, the first calibration question. The judging measurement report
-   (Carter item 5, #761, open) reads Trials 1 and 2:
+   (`judge measure`, Carter item 5, #761) reads Trials 1 and 2:
    subscription use, time, tokens, batching and cache reuse. Carter weighs it against his
    own development use.
 3. **Carter:** approve the full calibration (about 570 requests; he sees the forecast
