@@ -349,6 +349,11 @@ def test_interpret_limit_from_result_text_and_missing_events():
         {"type": "system", "subtype": "init", "tools": [], "mcp_servers": [], "apiKeySource": "none", "model": MODEL},
         {"type": "result", "subtype": "error_during_execution", "is_error": True, "result": "x",
          "api_error_status": 429}]), ""),
+    # an error result whose only limit text is on stderr
+    ("\n".join(json.dumps(e) for e in [
+        {"type": "system", "subtype": "init", "tools": [], "mcp_servers": [], "apiKeySource": "none", "model": MODEL},
+        {"type": "result", "subtype": "error_during_execution", "is_error": True, "result": "x"}]),
+     "API Error: 429 rate_limit_error"),
     # plain text with no result event, on stdout or on stderr
     ("Claude AI usage limit reached|1766000000", ""),
     ("", "API Error: 429 rate_limit_error"),
