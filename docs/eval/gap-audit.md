@@ -13,7 +13,7 @@ asks for has one status:
   of the new platform has run for real, `docs/eval/trials.md` holds instructions and no
   results, and no merged PR body reports a real run. (The old runner and its API-key judge
   did run for real before this plan: `docs/eval/ROUND3_REPORT.md`.)
-- **outstanding**: not built, or only partly built. The row says what is missing.
+- **outstanding**: not built, or built only in a form that doesn't meet the plan (for example, the code exists but gives a wrong or misleading answer). The row says what is missing. A capability whose core is built and tested but whose page or a later part is still to come is offline-tested, with that part named.
 
 Test names are in `services/api/tests/`. "judge.py" means `test_theoeval_judge.py`, and so on
 for the other `test_theoeval_*` files. Carter's 20 Dec decisions are "Carter item N"
@@ -92,7 +92,7 @@ run here; CI runs them.
 |---|---|---|---|
 | 0. Versioned schemas, fakes, artifact layout, spending policy, two-arm fixture; no credentials | offline-tested | contracts.py `test_a_record_from_another_schema_version_is_refused`, `test_every_fake_serves_the_fixture_offline_and_records_a_span`, `test_the_fixture_needs_no_repo_outside_services_api` (#696) | |
 | 1. Vertical slice reproduces the first deliverable from a clean checkout | offline-tested | slice.py `test_the_run_reproduces_the_committed_fixture_trace` (#698) | |
-| 2A. 80 migrated exactly, 20 new, named subsets, deterministic dry-run plans | offline-tested | suites.py `test_the_80_legacy_questions_migrate_exactly`, `test_twenty_new_cases_two_per_gap`, `test_named_suites_nest`, `test_dry_run_plans_are_deterministic` (#699, #700) | The 20 new cases still carry `draft` tags (`chore/eval-clear-draft-tags`) |
+| 2A. 80 migrated exactly, 20 new, named subsets, deterministic dry-run plans | offline-tested | suites.py `test_the_80_legacy_questions_migrate_exactly`, `test_twenty_new_cases_two_per_gap`, `test_named_suites_nest`, `test_dry_run_plans_are_deterministic` (#699, #700; draft tags cleared, #756) | |
 | 2B. Eight configurations tested offline; disabled stages make zero calls | offline-tested | fastlane.py `test_the_run_holds_eight_arms_and_the_control`, `test_a_disabled_stage_makes_no_call` (#701, #705) | |
 | 2C. Mock limits, invalid outputs, oversize inputs and restart pass without billing | offline-tested | judge.py `test_subscription_limit_stops_drains_and_resumes_missing_jobs_only`, `test_invalid_output_is_retried_within_the_cap_and_kept`, `test_oversize_passage_and_set_jobs_are_unjudgeable_and_block_completeness`, `test_restart_after_a_crash_mid_request` (#702, #749) | |
 | 2D. Four agreed preferences and negative controls tested | offline-tested | scoring.py `test_position_v1_gives_every_intended_preference`; metrics.py `test_appending_junk_never_raises_any_component` (#703, #715) | |
@@ -114,7 +114,7 @@ run here; CI runs them.
 | Append-only attempts and atomic validated outputs | offline-tested | contracts.py `test_a_run_appends_validated_records_and_is_immutable`, `test_a_torn_last_line_is_skipped_but_corruption_elsewhere_raises` | |
 | Parquet tables queried with DuckDB | offline-tested | `theoeval/export.py`; slice.py `test_every_table_reads_back_as_the_records_it_was_exported_from`, `test_a_failed_swap_puts_the_previous_export_back` | |
 | Generated runs outside Git; no production database dependency | offline-tested | contracts.py `test_a_run_directory_refuses_to_live_inside_git`; suites.py `test_the_cache_stays_outside_git`; offline.py `test_no_theoeval_module_imports_a_provider_or_database_client` | |
-| Case record (ID, question, legacy index, intent, tags, difficulty, mode, scopes, quota, assertions, split, family) | offline-tested | `records.Case`; contracts.py `test_a_focused_case_is_quota_ten_on_one_collection`; suites.py `test_related_paraphrases_share_a_family` | Legacy metadata merged as draft (#745) |
+| Case record (ID, question, legacy index, intent, tags, difficulty, mode, scopes, quota, assertions, split, family) | offline-tested | `records.Case`; contracts.py `test_a_focused_case_is_quota_ten_on_one_collection`; suites.py `test_related_paraphrases_share_a_family`; legacy metadata #745, approved (#756) | |
 | Manifest record (run, parent, SHA, dirty digest, dataset hashes, corpus, index, embedding, models, prompts, code, seeds, pricing date, versions) | offline-tested | `records.Manifest`; contracts.py `test_only_a_paid_manifest_records_a_cap_and_its_authorizer` | `--corpus`, `--vector-index`, `--embedding-version` default to "unresolved" (`cli_ops.py:561-563`); nothing reads them from the live corpus |
 | Attempt record (live/replay/fixture, completion, degradation, fallback, spend, reservations) | offline-tested | `records.Attempt`; contracts.py `test_an_attempt_record_round_trips_through_json`; live.py `test_every_paid_call_is_reserved_and_settled` | |
 | Passage record (versioned IDs, anchor, span, reference, content and context hashes, voice, access, lifecycle) | offline-tested | `records.Passage` (`content_sha256`, `context_sha256`); contracts.py `test_a_corrected_attribution_or_changed_card_changes_what_a_judgment_joins_to` | |
