@@ -39,6 +39,9 @@ STAGE_INPUTS: dict[str, frozenset[str]] = {
         "question", "search", "corpus", "retrieval_shape", "settings", "models", "prompts", "implementation",
         "draw",
     }),
+    # #728: one citation proposal, shared by every citation arm asking the same question
+    # of the same proposer over the same catalogue (theoeval.live). collections sorted.
+    "proposal": frozenset({"question", "model", "level", "collections", "catalogue", "prompt", "draw"}),
     # The dedicated reranker (Cohere) over a capture's candidates, in their order.
     "rerank": frozenset({"parent", "candidate_order", "model", "settings", "implementation"}),
     # The generative listwise reranker.

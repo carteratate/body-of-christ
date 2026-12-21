@@ -147,6 +147,7 @@ class CitationRetrieval:
     usage: dict[str, int] = field(default_factory=dict)
     catalogue_version: str | None = None
     prompt_hash: str | None = None
+    error: str | None = None  # why the proposal has no citations: the call failed or was unreadable
 
 
 class CitationSource(Protocol):
@@ -323,7 +324,7 @@ async def admit(config: CitationConfig, query: str, collections: Sequence[str],
     proposal = {
         "model": found.model, "level": config.level, "usage": dict(found.usage),
         "latency_ms": found.latency_ms, "catalogue_version": found.catalogue_version,
-        "prompt_hash": found.prompt_hash,
+        "prompt_hash": found.prompt_hash, "error": found.error,
         "elapsed_ms": round((time.perf_counter() - started) * 1000, 3),
     }
     return Admitted(config, admitted, lifecycle, fallback, proposal)
