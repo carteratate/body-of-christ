@@ -66,6 +66,7 @@ _LONG = (  # on title keys, where "the", "of", "to" and "saint" are already gone
     re.compile(r"^(?:(first|second|third|i{1,3}|[123]) )?(?:epistle|letter)s?(?: paul(?: apostle)?)? (.+)$"),
     re.compile(r"^(?:holy )?gospel (?:according )?(.+)$"),
     re.compile(r"^(?:book|prophecy|prophet) (.+)$"),
+    re.compile(r"^(first|second|third) (.+)$"),  # "First Corinthians"
 )
 
 
