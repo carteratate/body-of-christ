@@ -23,7 +23,7 @@ import itertools
 import json
 import statistics
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass, field
 
 from theoeval.artifacts import RunDir, atomic_write_text
@@ -130,7 +130,8 @@ def _size(cond: str) -> int | None:
 
 
 def recommend_batch(passage_repeat: dict[str, PairStats], vs_single: dict[str, PairStats],
-                    planned: Iterable[str] = (), unfinished: Iterable[str] = ()) -> dict:
+                    planned: Iterable[str] = (), unfinished: Iterable[str] = (),
+                    exhausted: Mapping[str, int] | None = None) -> dict:
     """The largest batch size that holds, with every smaller one holding too, so one bad
     size is never skipped over. Single-passage judging (b1) is the floor and always holds.
     A size with no pairs, or an undefined kappa, does not hold: nothing shows it agrees.
@@ -139,7 +140,9 @@ def recommend_batch(passage_repeat: dict[str, PairStats], vs_single: dict[str, P
     ``unfinished`` names the conditions with jobs still to judge (open, tries left): such a
     size does not hold yet, and while b1 is unfinished no size does. A finished size is
     compared on the pairs it has: a pair that is unjudgeable or never drew a valid grade
-    does not keep it waiting."""
+    does not keep it waiting. ``exhausted`` counts, per condition, the jobs that ran out of
+    tries without a valid outcome: their pairs are missing because the judge failed at
+    that size, so the size does not hold."""
     base = passage_repeat.get("passage:b1")
     rule = {"within_one_min": WITHIN_ONE_MIN, "severe_max": SEVERE_MAX, "kappa_gap_max": KAPPA_GAP_MAX,
             "b1_repeat_kappa": base.kappa if base else None}
@@ -151,6 +154,8 @@ def recommend_batch(passage_repeat: dict[str, PairStats], vs_single: dict[str, P
         why = []
         if cond in waiting or "passage:b1" in waiting:
             why.append("still being judged" if cond in waiting else "single-passage judging still running")
+        elif (exhausted or {}).get(cond):
+            why.append(f"{exhausted[cond]} job(s) out of tries without a valid result")
         elif s is None:
             why.append("no valid judgments")
         elif not s.n:
@@ -168,7 +173,7 @@ def recommend_batch(passage_repeat: dict[str, PairStats], vs_single: dict[str, P
                 why.append(f"kappa {s.kappa:.2f}, more than {KAPPA_GAP_MAX} below single-passage repeats "
                            f"({rule['b1_repeat_kappa']:.2f})")
         checked.append({"condition": cond, "holds": not why, "why": "; ".join(why)})
-    batch = "passage:b1" if base is not None else None
+    batch = "passage:b1" if base is not None and "passage:b1" not in waiting else None
     for c in checked:
         if not c["holds"]:
             break
@@ -188,7 +193,7 @@ def _runner_side(j: Judgment) -> str | None:
 
 def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complete: dict[str, int],
               pair_subjects: set[str], *, set_origin: dict[str, str] | None = None, run_id: str = "",
-              unfinished: Iterable[str] = ()) -> AgreementReport:
+              unfinished: Iterable[str] = (), exhausted: Mapping[str, int] | None = None) -> AgreementReport:
     validity: dict[str, Counter[str]] = defaultdict(Counter)
     passage: dict[str, dict[tuple, dict[int, int]]] = defaultdict(lambda: defaultdict(dict))
     sets: dict[str, dict[str, dict[tuple, dict[int, int]]]] = {
@@ -271,7 +276,8 @@ def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complet
         histograms={c: {g: h[g] for g in range(GRADES)} for c, h in sorted(hist.items())},
         spread=spread, set_repeat=set_repeat, set_order=set_order, preference_repeat=pref_repeat,
         side_reversals=reversals, side_pairs=pairs_n, tie_mismatches=tie_mismatch, preference_counts=dict(counts),
-        batch_choice=recommend_batch(passage_repeat, vs_single, planned=conditions.values(), unfinished=unfinished),
+        batch_choice=recommend_batch(passage_repeat, vs_single, planned=conditions.values(), unfinished=unfinished,
+                                     exhausted=exhausted),
     )
 
 
@@ -281,8 +287,11 @@ def run_agreement(run: RunDir) -> AgreementReport:
     cap = Limits().max_tries
     unfinished = {plan["conditions"][jid] for jid in book.jobs if jid in plan["conditions"]
                   and book.state(jid) not in TERMINAL and book.tries(jid) < cap}
+    exhausted = Counter(plan["conditions"][jid] for jid in book.jobs if jid in plan["conditions"]
+                        and book.state(jid) not in TERMINAL and book.tries(jid) >= cap)
     return agreement(run.iter(Judgment), plan["conditions"], book.complete_batches(), set(plan["pair_subjects"]),
-                     set_origin=plan.get("set_origin", {}), run_id=run.manifest().run_id, unfinished=unfinished)
+                     set_origin=plan.get("set_origin", {}), run_id=run.manifest().run_id, unfinished=unfinished,
+                     exhausted=exhausted)
 
 
 def _pct(x: float | None) -> str:

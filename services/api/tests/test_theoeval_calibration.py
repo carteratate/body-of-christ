@@ -627,7 +627,6 @@ def test_after_judging_the_suggested_ceiling_covers_the_whole_run(manifest, sour
     assert report.complete
 
 
-
 # --- Gap J8: proposing a batch size ------------------------------------------------------------
 
 
@@ -658,9 +657,12 @@ def test_the_largest_batch_that_holds_is_proposed_and_none_is_skipped_over():
     vs = {"passage:b5": _ps(100, 0.98, 1, 0.81), "passage:b10": _ps(3, 1.0, 0, 0.82)}
     got = recommend_batch(rep, vs, unfinished={"passage:b10"})
     assert got["batch"] == "passage:b5" and got["checked"][1]["why"] == "still being judged"
-    assert recommend_batch(rep, vs, unfinished={"passage:b1"})["batch"] == "passage:b1"
+    assert recommend_batch(rep, vs, unfinished={"passage:b1"})["batch"] is None  # none yet
     # Finished, but on fewer pairs (one was unjudgeable): compared on the pairs it has.
     assert recommend_batch(rep, {"passage:b5": _ps(97, 0.98, 1, 0.81)})["batch"] == "passage:b5"
+    # But pairs missing because the judge kept failing at that size: it does not hold.
+    got = recommend_batch(rep, {"passage:b5": _ps(97, 0.98, 1, 0.81)}, exhausted={"passage:b5": 1})
+    assert got["batch"] == "passage:b1" and "out of tries" in got["checked"][0]["why"]
 
 
 def test_the_report_proposes_a_batch(manifest, source, cases):
@@ -676,5 +678,22 @@ def test_a_report_during_judging_proposes_nothing_past_what_is_finished(manifest
     run, _ = _prepare(manifest, source, cases, run_id="j8-part", batch_sizes=(1, 5), repeats=2)
     _judge(run, cases, FakeJudge(), limits=Limits(max_jobs=3))
     r = write_report(run)
-    assert r.batch_choice["batch"] in {None, "passage:b1"}
+    assert r.batch_choice["batch"] is None
     assert all(not c["holds"] for c in r.batch_choice["checked"])
+
+
+def test_a_size_whose_jobs_ran_out_of_tries_on_invalid_output_is_not_proposed(manifest, source, cases):
+    run, _ = _prepare(manifest, source, cases, run_id="j8-bad", batch_sizes=(1, 5), repeats=2)
+    garbage = CallResult(outcome="ok", text="not a verdict", usage={"input_tokens": 10}, usage_known=True)
+
+    class FailsAtFive(FakeJudge):
+        """Valid alone, unusable once five or more passages share a prompt."""
+
+        def call(self, prompt):
+            return garbage if prompt.count("[g") >= 5 else super().call(prompt)
+
+    _judge(run, cases, FailsAtFive())  # the default retry cap, the one the report uses
+    r = write_report(run)
+    assert r.batch_choice["batch"] == "passage:b1"
+    (b5_check,) = [c for c in r.batch_choice["checked"] if c["condition"] == "passage:b5"]
+    assert not b5_check["holds"] and "out of tries" in b5_check["why"]

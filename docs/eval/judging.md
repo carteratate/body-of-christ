@@ -375,6 +375,7 @@ ceiling.
    2%, and its kappa is at most 0.05 below b1's repeat kappa. The proposal is the largest
    size that holds with every smaller size holding too. A size with jobs still to judge does
    not hold yet, and while b1 is unfinished no size does. A finished size is compared on
-   the pairs it has, so an unjudgeable pair does not keep it waiting. The kappa baseline is b1's
+   the pairs it has, so an unjudgeable pair does not keep it waiting. A size with jobs
+   that ran out of tries without a valid result does not hold: the judge failed there. The kappa baseline is b1's
    own three-draw repeat kappa. These are the defaults of Carter question 10, to be
    confirmed.
