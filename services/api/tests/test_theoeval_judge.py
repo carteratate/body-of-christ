@@ -761,7 +761,7 @@ def test_limit_with_concurrency_drains_in_flight_jobs(prep, tmp_path):
         return [e for e in prep.run.iter(JobEvent) if e.state == state]
 
     out: list = []
-    worker = threading.Thread(target=lambda: out.append(q.run_queue()))
+    worker = threading.Thread(target=lambda: out.append(q.run_queue()), daemon=True)
     worker.start()
     until(lambda: len(started) == 3)
     a, b, c = started
