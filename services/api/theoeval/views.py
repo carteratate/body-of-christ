@@ -13,6 +13,7 @@ every arm scored. Exact-lookup and gap questions are reported under their own pr
 
 from __future__ import annotations
 
+import functools
 import dataclasses
 import math
 import re
@@ -192,6 +193,7 @@ class Views:
                 out[s.arm_id][s.case_id] = s.components
         return out
 
+    @functools.cache  # noqa: B019 - one Views per request; the overview and quality ask twice
     def interval(self, arm: str, key: str) -> dict[str, Any]:
         """G15: the bootstrap uncertainty of an arm's mean of ``key`` ("Q" or a component) over the
         paired questions, resampling question families. Seeded, so a view is reproducible."""
@@ -776,7 +778,7 @@ class Views:
                     "in_grades": t.in_grades if t else None, "out_grades": t.out_grades if t else None,
                     "approximations": list(t.approximations) if t else [], "passages": rows})
             questions.append({"case_id": a.case_id, "question": self.r.cases[a.case_id].question,
-                              "attempt_id": a.attempt_id, "instances": instances})
+                              "attempt_id": a.attempt_id, "repetition": a.repetition, "instances": instances})
         stages = sorted({e.stage for a in self.latest if a.arm_id == arm for e in self.by_attempt_events[a.attempt_id]
                          if e.decision != "attached"},
                         key=lambda s: min(e.stage_seq for a in self.latest if a.arm_id == arm

@@ -147,12 +147,19 @@ def test_q_carries_a_seeded_family_bootstrap_interval(reader):
     assert again["interval"] == [lo, hi]  # seeded: the same run gives the same interval
 
 
-def test_mean_interval_resamples_families_whole():
-    # Two families: one all 0, one all 1. Resampling whole families can only give means of 0,
-    # 0.5 or 1; per question it would give many more.
-    vals = {"a1": 0.0, "a2": 0.0, "b1": 1.0, "b2": 1.0}
-    fam = {"a1": "a", "a2": "a", "b1": "b", "b2": "b"}
+def test_mean_interval_resamples_families_whole(monkeypatch):
+    # Family a: three questions at 0; family b: one at 1. Drawing whole families gives means of
+    # 0 (a, a), 0.25 (a, b) or 1 (b, b) only; drawing questions one by one would also give 0.5
+    # and 0.75. Every resampled mean must be one of the three.
+    from theoeval import bootstrap
+
+    seen: list[list[float]] = []
+    real = bootstrap._percentile
+    monkeypatch.setattr(bootstrap, "_percentile", lambda stats, q: (seen.append(list(stats)), real(stats, q))[1])
+    vals = {"a1": 0.0, "a2": 0.0, "a3": 0.0, "b1": 1.0}
+    fam = {"a1": "a", "a2": "a", "a3": "a", "b1": "b"}
     lo, hi = mean_interval(vals, families=fam, iterations=500)
+    assert set(seen[0]) <= {0.0, 0.25, 1.0} and len(set(seen[0])) == 3
     assert lo == 0.0 and hi == 1.0
     assert mean_interval({"a1": 1.0, "a2": 2.0}, families={"a1": "a", "a2": "a"}) is None
     assert mean_interval({}, families={}) is None
@@ -160,3 +167,28 @@ def test_mean_interval_resamples_families_whole():
 
 def test_figures_without_an_interval_say_so():
     assert NOT_ESTIMATED["kind"] == "none" and NOT_ESTIMATED["interval"] is None
+
+
+def test_every_component_gets_its_own_interval_and_an_undefined_one_says_why(reader, monkeypatch):
+    v = Views(reader)
+    arm = v.arm_ids[0]
+    row = next(a for a in v.quality()["arms_data"] if a["arm_id"] == arm)
+    comps = row["components"]
+    assert set(comps) >= {"R", "Y", "P", "C", "H"}
+    assert all(f["uncertainty"]["kind"] == "bootstrap" and f["key"] == k for k, f in comps.items()
+               if f["value"] is not None)
+    some = next(iter(v.paired_cases))
+    broken = {a: dict(cases) for a, cases in v.case_components.items()}
+    broken[arm][some] = {**broken[arm].get(some, {}), "R": None}
+    monkeypatch.setattr(Views, "case_components", property(lambda self: broken))
+    u = Views(reader).interval(arm, "R")
+    assert u["interval"] is None and "no value on some of the questions" in u["note"]
+
+
+def test_a_question_searched_twice_shows_each_try_with_its_number(client):
+    t = client.get("/api/runs/drill/views/transition", params={"arm": "a111", "stage": "display"}).json()
+    assert all("repetition" in q for q in t["questions"])
+    per_case = {}
+    for q in t["questions"]:
+        per_case.setdefault(q["case_id"], []).append(q["repetition"])
+    assert all(len(set(r)) == len(r) for r in per_case.values())  # no two tries share a number

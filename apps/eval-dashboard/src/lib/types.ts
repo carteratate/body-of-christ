@@ -272,6 +272,7 @@ export type TransitionView = ViewHead & {
     case_id: string;
     question: string;
     attempt_id: string;
+    repetition: number;
     instances: {
       stage_id: string;
       stage_seq: number;

@@ -1,0 +1,198 @@
+{
+ "arm": "a111",
+ "arms": [
+  {
+   "arm_id": "a000",
+   "code": "000",
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
+  },
+  {
+   "arm_id": "a100",
+   "code": "100",
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
+  },
+  {
+   "arm_id": "a010",
+   "code": "010",
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
+  }
+ ],
+ "baseline": "a111",
+ "case_id": "synthetic-00",
+ "cohort": [
+  "a000",
+  "a100",
+  "a010"
+ ],
+ "cohort_limited": false,
+ "exploratory": false,
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "no_comparison": null,
+ "note": "Place in: where the passage stood in the",
+ "paired_cases": [
+  "synthetic-00",
+  "synthetic-02"
+ ],
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "questions": [
+  {
+   "attempt_id": "contract-syn:synthetic-00:a111:0",
+   "case_id": "synthetic-00",
+   "instances": [
+    {
+     "approximations": [],
+     "collection": null,
+     "figures": {
+      "cap_cost": 0.025316455696202556,
+      "efficiency": 0.7402597402597403,
+      "k": 11,
+      "legal_best_gain": 77.0,
+      "n_in": 14,
+      "n_out": 11,
+      "retained_gain": 57.0,
+      "strong_in": 8,
+      "strong_out": 6,
+      "topk_incoming_gain": 57.0,
+      "unconstrained_best_gain": 79.0
+     },
+     "in_grades": {
+      "0": 0,
+      "1": 4,
+      "2": 2,
+      "3": 6,
+      "4": 2,
+      "unjudged": 0
+     },
+     "out_grades": {
+      "0": 0,
+      "1": 4,
+      "2": 1,
+      "3": 5,
+      "4": 1,
+      "unjudged": 0
+     },
+     "passages": [
+      {
+       "collection": "theologians",
+       "decision": "kept",
+       "grade": 4,
+       "input_rank": 1,
+       "merged_into": null,
+       "output_rank": 1,
+       "passage_id": "syn-00-02",
+       "path_label": null,
+       "reason": null,
+       "reference": "Synthetic theologians §0.2",
+       "substitute": null
+      },
+      {
+       "collection": "bible",
+       "decision": "kept",
+       "grade": 1,
+       "input_rank": 1,
+       "merged_into": null,
+       "output_rank": 1,
+       "passage_id": "syn-00-08",
+       "path_label": null,
+       "reason": null,
+       "reference": "Synthetic bible §0.8",
+       "substitute": null
+      },
+      {
+       "collection": "church-fathers",
+       "decision": "kept",
+       "grade": 3,
+       "input_rank": 1,
+       "merged_into": null,
+       "output_rank": 1,
+       "passage_id": "syn-00-14",
+       "path_label": null,
+       "reason": null,
+       "reference": "Synthetic church-fathers §0.14",
+       "substitute": null
+      },
+      {
+       "collection": "church-fathers",
+       "decision": "dropped",
+       "grade": 3,
+       "input_rank": 4,
+       "merged_into": null,
+       "output_rank": null,
+       "passage_id": "syn-00-10",
+       "path_label": null,
+       "reason": "rank 4 in church-fathers is past the col",
+       "reference": "Synthetic church-fathers §0.10",
+       "substitute": {
+        "contribution": null,
+        "grade": 1,
+        "passage_id": "syn-00-03",
+        "reference": "Synthetic church-fathers §0.3"
+       }
+      }
+     ],
+     "stage_id": "contract-syn:synthetic-00:a111:0:collect",
+     "stage_seq": 5
+    }
+   ],
+   "question": "Why do I need to pray if God already kno",
+   "repetition": 0
+  }
+ ],
+ "retrieval": false,
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "synthetic",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-syn",
+  "suite": "synthetic-5-seed0"
+ },
+ "stage": "collection_trim",
+ "stages": [
+  "retrieve:fts",
+  "retrieve:query",
+  "retrieve:hyde"
+ ],
+ "view": "transition"
+}

@@ -13,6 +13,7 @@ seeded, so an interval reproduces exactly.
 
 from __future__ import annotations
 
+import math
 import random
 from collections import defaultdict
 from collections.abc import Mapping
@@ -117,6 +118,10 @@ def mean_interval(
         return None
     rng = random.Random(seed)
     keys = sorted(groups)
-    stats = sorted(mean([v for _k in keys for v in groups[keys[rng.randrange(len(keys))]]])
-                   for _ in range(iterations))
+    sums = {k: (math.fsum(groups[k]), len(groups[k])) for k in keys}
+    stats = []
+    for _ in range(iterations):
+        drawn = [sums[keys[rng.randrange(len(keys))]] for _k in keys]
+        stats.append(math.fsum(s for s, _n in drawn) / sum(n for _s, n in drawn))
+    stats.sort()
     return _percentile(stats, (1 - level) / 2), _percentile(stats, 1 - (1 - level) / 2)

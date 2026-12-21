@@ -31,6 +31,9 @@ export default async function TransitionPage({ params, searchParams }: Props) {
     return <ErrorBox error={e} />;
   }
   const run = encodeURIComponent(v.run.run_id);
+  // Repetitions of one question are labelled, so two tries never look like one question twice.
+  const tries = new Map<string, number>();
+  for (const q of v.questions) tries.set(q.case_id, (tries.get(q.case_id) ?? 0) + 1);
   const back = new URLSearchParams(query);
   back.delete("stage");
   back.delete("case");
@@ -69,7 +72,8 @@ export default async function TransitionPage({ params, searchParams }: Props) {
       {v.questions.map((q, qi) => (
         <details key={q.attempt_id} open={qi < 3 || v.case_id !== null} className="transition" data-testid="tq">
           <summary>
-            <strong>{q.question ?? q.case_id}</strong>{" "}
+            <strong>{q.question ?? q.case_id}</strong>
+            {tries.get(q.case_id)! > 1 ? <span className="small muted"> (try {q.repetition + 1})</span> : null}{" "}
             <Link href={`/runs/${run}/cases/${encodeURIComponent(q.case_id)}`} className="small">
               open this question
             </Link>
@@ -120,8 +124,11 @@ export default async function TransitionPage({ params, searchParams }: Props) {
                     </tr>
                   </thead>
                   <tbody>
-                    {i.passages.map((p) => (
-                      <tr key={`${p.passage_id}-${p.decision}`} className={CUT.has(p.decision) ? "cut" : undefined}>
+                    {i.passages.map((p, pi) => (
+                      <tr
+                        key={`${p.passage_id}-${p.decision}-${pi}`}
+                        className={CUT.has(p.decision) ? "cut" : undefined}
+                      >
                         <td className="n">{p.input_rank ?? "—"}</td>
                         <td className="n">{p.output_rank ?? "—"}</td>
                         <td>
@@ -139,7 +146,7 @@ export default async function TransitionPage({ params, searchParams }: Props) {
                           ) : null}
                         </td>
                         <td>
-                          {p.substitute ? (
+                          {p.substitute && !p.merged_into ? (
                             <>
                               <Grade g={p.substitute.grade} />{" "}
                               {p.substitute.reference ?? p.substitute.passage_id ?? "—"}
