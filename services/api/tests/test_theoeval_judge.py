@@ -317,6 +317,8 @@ def test_interpret_ok_with_usage():
     ({"limits": [{"status": "allowed_warning", "overageEnabled": True}]}, "billing"),
     ({"limits": [{"status": "allowed", "isUsingOverage": True}]}, "billing"),
     ({"limits": [{"status": "allowed", "overageStatus": "allowed"}]}, "billing"),
+    ({"limits": [{"status": "allowed", "overageStatus": "allowed_warning"}]}, "billing"),
+    ({"limits": [{"status": "allowed", "errorCode": "credits_required"}]}, "limit"),
     ({"ok": False}, "error"),
 ])
 def test_interpret_classifies(kw, outcome):
@@ -334,6 +336,38 @@ def test_interpret_limit_from_result_text_and_missing_events():
     assert interpret(no_init, 0, MODEL).outcome == "breach"
     r = interpret(stream("{}", usage=False), 0, MODEL)
     assert r.outcome == "ok" and not r.usage_known
+
+
+@pytest.mark.parametrize("stdout, stderr", [
+    # a 429 whose only words are the error type
+    ("\n".join(json.dumps(e) for e in [
+        {"type": "system", "subtype": "init", "tools": [], "mcp_servers": [], "apiKeySource": "none", "model": MODEL},
+        {"type": "result", "subtype": "error_during_execution", "is_error": True,
+         "result": 'API Error: {"error":{"type":"rate_limit_error"}}'}]), ""),
+    # the status code alone
+    ("\n".join(json.dumps(e) for e in [
+        {"type": "system", "subtype": "init", "tools": [], "mcp_servers": [], "apiKeySource": "none", "model": MODEL},
+        {"type": "result", "subtype": "error_during_execution", "is_error": True, "result": "x",
+         "api_error_status": 429}]), ""),
+    # plain text with no result event, on stdout or on stderr
+    ("Claude AI usage limit reached|1766000000", ""),
+    ("", "API Error: 429 rate_limit_error"),
+])
+def test_a_limit_reported_only_as_text_is_a_limit(stdout, stderr):
+    assert interpret(stdout, 1, MODEL, stderr=stderr).outcome == "limit"
+
+
+def test_the_backend_passes_stderr_to_the_classifier(tmp_path):
+    from theoeval.judge.backend import CliResult
+
+    class Limited(FakeCli):
+        def run(self, argv, *, env, cwd, stdin, timeout_s):
+            if "--version" in argv or "auth" in argv:
+                return super().run(argv, env=env, cwd=cwd, stdin=stdin, timeout_s=timeout_s)
+            return CliResult(1, "", "API Error: 429 rate_limit_error")
+
+    backend = _backend(Limited(), tmp_path)
+    assert backend.call("prompt").outcome == "limit"
 
 
 # --- Anonymity and rubrics -----------------------------------------------------------------
