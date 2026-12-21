@@ -15,7 +15,7 @@ Related documents:
 - the trial kit (merged in #730): `docs/eval/trials.md`;
 - the citation screening plan (#728): `docs/eval/citation-screening.md`.
 
-*Updated 21 Dec 2026 to the merged work, including your reviews of #744 and #745. No paid
+*Updated 20 Dec 2026 to the merged work, including your reviews of #744 and #745. No paid
 run or real subscription trial is approved by this guide: each one waits for you.*
 
 ## What needs you
@@ -24,7 +24,8 @@ run or real subscription trial is approved by this guide: each one waits for you
    - the 20 new questions are merged (PR #700, with your amendments), so the full set of 100
      can be used;
    - the known-failure cases (#744) and the legacy questions' intents, difficulties and
-     expected-work checks (#745) are merged as you approved them.
+     expected-work checks (#745) are merged as you approved them. Their "draft" tags are
+     still in the files; a small follow-up clears them.
 2. **Trial 1.** Confirm on claude.ai that extra usage is off, then run the judge on the prayer
    example. This uses 7 subscription requests: a safety check, the pilot's repeat of it, and
    5 judging requests.
@@ -176,7 +177,7 @@ one-time setup in `docs/eval/runbook.md` ("Local setup").
 - **Scores and the dashboard (step 2D).**
   - The score above, in two versions; the dashboard shows the standard one, `original-v1`.
   - The chance test.
-  - Six views and a question inspector.
+  - Seven views (Citations is the seventh) and a question inspector.
   - Check: the tour below.
   - Check: `.venv/bin/python -m pytest -q tests/test_theoeval_scoring.py` tests the plan's
     worked scoring examples.
@@ -231,8 +232,8 @@ Merged:
   - The plan for testing all this cheaply, gate by gate, is `docs/eval/citation-screening.md`.
 - **Exact-reference questions.** Two are in the benchmark: "Romans 8:28" (new-007, in
   smoke-10) and "Summa Theologiae I, q. 2, a. 3" (new-008, in full-100). They are scored on
-  their own profile, which asks whether the named passage comes first, not on the overall
-  score.
+  their own profile, which asks whether the named passage is shown, how near the top, and
+  whether it is correctly attributed, not on the overall score.
 - **Known failures (#744).** Nine cases, one for each known retrieval failure, sit outside
   the 100 and are never averaged with them. Each says what a failure looks like on the cards
   or in the trace:
@@ -246,9 +247,9 @@ Merged:
   - a curia letter's papal authority;
   - one sample-answer prompt for every theologian.
 - **Expected-work checks (#745)** follow your ruling. A check that a named work appears is
-  listed in Quality as a note. It never lowers the score, never adds a problem, never reaches
-  the judge, and is never shown as a retrieval failure. A test PR to hold each of these is in
-  review.
+  recorded in the Quality view's data, not yet shown on screen. It never lowers the score,
+  never adds a problem, never reaches the judge, and is never shown as a retrieval failure.
+  PR #751 adds tests that hold each of these.
 
 ## What is not built, or not yet proven
 
@@ -303,7 +304,7 @@ Merged:
 **Every number in these example runs is made up.** Use them to learn the screens, not to
 judge setups.
 
-Build three example runs, then start the dashboard:
+Build four example runs, then start the dashboard:
 
 ```sh
 cd services/api
@@ -316,6 +317,9 @@ cd services/api
 
 # 8 setups through the real search code on fakes
 .venv/bin/python -m theoeval run --fixture prayer --fastlane
+
+# citation setups beside production, on invented questions
+.venv/bin/python -m theoeval sample --citations
 
 .venv/bin/python -m theoeval dashboard --host 0.0.0.0
 ```
@@ -335,14 +339,16 @@ has a "What is this?" box. The ones the tour uses:
 
 **The tour:**
 
-1. **Runs (1 minute).** The home page lists every run. All three carry the same labels
+1. **Runs (1 minute).** The home page lists every run. All four carry the same labels
    ("Practice data", "Made-up grades", "No real calls"), so tell them apart by the start of
    the name:
    - `sample-prayer-…` is the prayer example;
-   - `synthetic-…` is the invented questions;
+   - `synthetic-…` is the invented questions. There are two of these: the one whose setups
+     start with `cite_` is the citation run, used in step 7;
    - `fastlane-prayer-…` is the run through the real search code.
 
-   Open the synthetic run first: it is the only one with enough questions to compare setups.
+   Open the synthetic run without `cite_` setups first: it has the most questions for
+   comparing setups.
 2. **Overview (3 minutes).** The leaderboard ranks the setups by overall score. The chart
    plots the score against time, with cost as the size of each dot.
    - Tap any number to see what it means and how it was computed.
@@ -371,9 +377,8 @@ has a "What is this?" box. The ones the tour uses:
      run at the same time overlap, and the steps marked ★ are the chain that sets the total.
    - Cost shows estimated dollars by setup, step and provider. The judge is listed apart: it
      runs on the subscription, never production dollars.
-7. **Citations (2 minutes).** Build its practice run first with
-   `.venv/bin/python -m theoeval sample --citations`. For each citation setup, against
-   production:
+7. **Citations (2 minutes).** Open the citation run (setups starting `cite_`). For each
+   citation setup, against production:
    - the new strong passages it found;
    - what became of each citation;
    - how far its passages got;

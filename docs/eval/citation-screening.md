@@ -4,9 +4,11 @@
 answers the last line of your decisions in #728: "Before executing the full experimental
 matrix, propose a staged screening strategy to eliminate unpromising configurations cheaply."
 
-**Updated 21 Dec 2026 to the merged work.** Every part below gate 1 is now built and tested
-offline (see "What is built"). The costs use the catalogue's measured size, not the first
-guesses, and came down by about a third to a half. Still nothing paid or judged has run, and
+**Updated 20 Dec 2026 to the merged work.** Gate 0's offline checks pass (see "What is
+built"); the live connection (eval2b) is still to build. The costs use the catalogue's
+measured size, not the first guesses: the top of the range fell by about 40%, from $520 to
+$310. The low end barely moved, from $90 to $80, because reranking, not the proposer, sets
+the cheap gates. Still nothing paid or judged has run, and
 no paid run or subscription trial is approved by this page.
 
 ## What is built (offline, merged)
@@ -154,9 +156,9 @@ A2 survive at every gate".
 | Gate | Questions | Setups | Dollars | Judge requests |
 |---|---|---|---|---|
 | 0. Offline | fixtures | 117 | $0 | 0 |
-| 1. Proposers | 10 | 9 | about $7 | 190 |
+| 1. Proposers | 10 | 9 | about $6.50 | 190 |
 | 2. Integrations | 10 | ≤ 14 | $5–10 | 160 |
-| 3. Caps, reranking | 30 | ≤ 16 | $15–32 | 860 |
+| 3. Caps, reranking | 30 | ≤ 16 | $16–32 | 860 |
 | 4. Finalists | 100 × 3 | ≤ 3 + production | $53–260 | 3,600 |
 | **Total** | | | **$80–310** | **4,800** |
 
@@ -203,16 +205,21 @@ above.
 All dollar figures use the pinned production prices of 23 September 2026. The catalogue's
 size sets most of the proposer's cost. It was measured on the real corpus (#739); about
 1,000 tokens are added for the instructions and the question. The first version of this
-page assumed 1,500, 25,000 and 80,000 tokens, so its figures were about a third to a half
-higher.
+page assumed 1,500, 25,000 and 80,000 tokens.
 
-| Help level | Input tokens per question (catalogue measured) | Output tokens (allowed) |
+The sizes were counted with OpenAI's tokenizer. Claude's counts the same text as somewhat
+more tokens, so the Haiku and frontier rows' input may be a little low; the generous output
+figures below more than make up for it.
+
+| Help level | Input tokens per question (catalogue measured) | Output tokens (assumed) |
 |---|---|---|
 | A0 | 1,500 | 1,500 |
 | A1 | 13,300 | 1,500 |
 | A2 | 27,600 | 1,500 |
 
-The proposer asks for at most 8 citations, so 1,500 output tokens is generous.
+The proposer asks for at most 8 citations, and it currently caps a call at 800 tokens,
+thinking included. eval2b settles the cap and the reasoning effort with the live connection.
+So the output and thinking figures here err high.
 
 Prices per million tokens, input / output:
 - production Luna (`gpt-5.6-luna`): $0.20 / $1.20;
@@ -258,7 +265,7 @@ about $0.036 per question.
 - Gate 4's fresh runs share nothing, so each finalist pays for its whole search.
 - Gates 2 and 3 also assume that each proposer's answer is shared across the setups that
   use it. That sharing is eval2b's to build. Without it, every setup calls its own proposer,
-  and gate 2 rises to about $25.
+  and gate 2 rises to about $26.
 
 **Judge requests are on the subscription, never in dollars.**
 - Each passage is judged once per question, however many setups found it.
@@ -277,14 +284,16 @@ about $0.036 per question.
 **What runs:**
 - every setup on the offline fixtures, with stand-in providers that return recorded
   answers;
-- the resolver, against a hand-made list of citations with known right answers: resolved,
-  ambiguous, unsupported form, edition or numbering mismatch, corpus gap, not found;
+- the resolver, against a hand-made list of citations with known right answers: found,
+  ambiguous, unsupported form, edition or numbering mismatch, corpus gap, not found, not
+  allowed to be shown, other;
 - the catalogue build, to measure its real size at A0, A1 and A2.
 
 **It drops:**
 - setups that fail;
-- any setup that lets through a passage that should not be shown: ineligible, retired, or
-  excerpt-only where the reader is restricted;
+- any setup that lets through a passage that should not be shown: ineligible, retired,
+  unsearchable, or outside the search's collections and filters. (Excerpt-only passages may
+  be shown, as in search; only the reader is restricted.)
 - any setup that loses a passage's attribution.
 
 **Rule to pass:**
@@ -294,7 +303,7 @@ about $0.036 per question.
 - the measured catalogue sizes replace the assumptions above, and this page's costs are
   recomputed before gate 1.
 
-**Where it stands (21 Dec):**
+**Where it stands (20 Dec):**
 - **Done:**
   - the resolver's 133 hand-checked citations pass in CI (#742);
   - every setup runs on stand-ins with no rule breach, and each guard has a test that fails
@@ -303,7 +312,7 @@ about $0.036 per question.
 - **Left:** the same checks through the live connection eval2b is building, still on
   stand-in models.
 
-## Gate 1: which ways of asking find anything new? (about $7, about 190 judge requests)
+## Gate 1: which ways of asking find anything new? (about $6.50, about 190 judge requests)
 
 **What runs:** the proposer and resolver alone, with no reranking (setup 1 with neither
 reranker). All 9 model and help-level pairs run once, on smoke-10. Production is not run
@@ -381,7 +390,7 @@ then.
   calls.
   - $5 with Luna or Haiku proposers;
   - about $10 with frontier proposers;
-  - up to about $25 if proposer answers cannot be shared.
+  - up to about $26 if proposer answers cannot be shared.
 - subscription: one set request per setup and question (140), plus about 20 requests for
   new passages.
 
@@ -404,7 +413,7 @@ Keep at most 4 setups, ranked by their average difference from production. When 
 setups compete for the last place and the platform's verdict between them is "tie" or
 "inconclusive", the cheaper one takes it. The controls stop here (decision 5).
 
-## Gate 3: caps, bigger pools and reranking choices ($15 to $32, about 860 judge requests)
+## Gate 3: caps, bigger pools and reranking choices ($16 to $32, about 860 judge requests)
 
 **What runs:** the gate-2 survivors only, on development-30, in one run:
 - each 2b or 2c survivor in four versions: replacing or adding on top, each with a cap of 5
@@ -423,7 +432,7 @@ That makes at most 16 setups.
   - The proposers' calls on 30 questions come on top.
 
   The totals:
-  - about $15 with Luna proposers, $17 with Haiku;
+  - about $16 with Luna proposers, $17 with Haiku;
   - about $32 if every frontier pair survives (only three exist).
 - subscription:
   - production's pool for the 20 questions not seen yet: about 300 requests;
