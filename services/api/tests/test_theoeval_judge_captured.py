@@ -118,7 +118,9 @@ def test_a_failed_preflight_leaves_every_job_pending(source, cases, tmp_path):
                          texts=JsonlTextStore(prep.run.path / TEXTS), extra_usage_off_confirmed=None,
                          port=_FailingPort(), workdir=tmp_path, out=lines.append)
     assert code == 3 and any(line.startswith("refused") for line in lines)
-    assert (prep.run.path / "judge_preflight.json").exists()
+    # kept apart: a failed preflight never replaces the account that judged
+    assert (prep.run.path / "judge_preflight_failed.json").exists()
+    assert not (prep.run.path / "judge_preflight.json").exists()
     book = JobBook.load(prep.run)
     assert not any(book.state(j) in TERMINAL for j in book.jobs)
 
@@ -277,3 +279,105 @@ def test_the_reuse_a_run_was_planned_with_is_recorded_for_its_measurement(source
     assert a["reused"] == 0 and a["needed"] > 0
     assert b["reused"] == b["needed"] == a["needed"]  # the same searches: every passage left to the first run
     assert measure(second.run)["reuse"]["reused"] == b["reused"]
+
+
+# --- The CLI entry points keep the subscription session's guards (judging-path review) ---------
+
+
+@pytest.fixture
+def subscription(monkeypatch, tmp_path):
+    """Every entry point's real CLI port swapped for the fake one, in a shell on account a."""
+    import os
+
+    import theoeval.judge.__main__ as judge_main
+    import theoeval.judge.session as session
+    from tests.test_theoeval_judge import good_env
+
+    for k in [k for k in os.environ if k.startswith(("ANTHROPIC_", "CLAUDE_"))]:
+        monkeypatch.delenv(k)
+    env = good_env(tmp_path)
+    for k in ("HOME", "CLAUDE_CONFIG_DIR"):
+        monkeypatch.setenv(k, env[k])
+    (tmp_path / "operator" / ".claude-b").mkdir(exist_ok=True)
+    holder: dict = {}
+    monkeypatch.setattr(session, "SubprocessPort", lambda: holder["cli"])
+    monkeypatch.setattr(judge_main, "SubprocessPort", lambda: holder["cli"])
+    return holder
+
+
+def _billing():
+    from tests.test_theoeval_judge import stream
+
+    return CliResult(0, stream("{}", limits=[{"status": "allowed", "isUsingOverage": True}]), "")
+
+
+def _stop_named(out: str) -> str:
+    return out.split("--refusal-checked ")[-1].split()[0]
+
+
+def _refuses_past_a_billing_stop(main, argv, holder, capsys):
+    from tests.test_theoeval_judge import FakeCli
+
+    holder["cli"] = FakeCli(script={0: _billing()})
+    assert main(argv) == 3
+    holder["cli"] = cli = FakeCli()
+    capsys.readouterr()
+    assert main(argv) == 3 and cli.judge_calls == 0  # the same command again: refused
+    out = capsys.readouterr().out
+    assert "refused:" in out and "--refusal-checked" in out
+    main([*argv, "--refusal-checked", _stop_named(out)])
+    assert cli.judge_calls > 0  # named and checked: it resumes
+
+
+def test_the_judge_cli_keeps_a_billing_stop(source, cases, subscription, capsys):
+    from datetime import date
+
+    from theoeval.judge.__main__ import main
+
+    _prepare(cases, scope="displayed")
+    _refuses_past_a_billing_stop(main, ["judge", "--run", "cap-judge", "--extra-usage-off-confirmed",
+                                        date.today().isoformat()], subscription, capsys)
+
+
+def test_the_pilot_cli_keeps_a_billing_stop(subscription, capsys):
+    from datetime import date
+
+    from theoeval.judge.__main__ import main
+
+    _refuses_past_a_billing_stop(main, ["pilot", "--run", "pilot-guard", "--extra-usage-off-confirmed",
+                                        date.today().isoformat()], subscription, capsys)
+
+
+def test_the_calibration_cli_keeps_a_billing_stop(source, subscription, capsys):
+    from datetime import date
+
+    from theoeval.calibration.__main__ import main
+
+    assert main(["select", "--name", "guard", "--sources", "cap-src", "--seed", "1"]) == 0
+    assert main(["prepare", "--name", "guard", "--run", "guard-run"]) == 0
+    _refuses_past_a_billing_stop(main, ["judge", "--run", "guard-run", "--extra-usage-off-confirmed",
+                                        date.today().isoformat()], subscription, capsys)
+
+
+def cli_calls(holder) -> int:
+    return holder["cli"].judge_calls
+
+
+def test_a_session_on_another_account_is_refused(source, cases, subscription, monkeypatch, tmp_path):
+    from datetime import date
+
+    from tests.test_theoeval_judge import FakeCli
+
+    prep = _prepare(cases, scope="displayed")
+    texts = JsonlTextStore(prep.run.path / TEXTS)
+    run_cases = {c.case_id: c for c in prep.run.iter(Case)}
+    subscription["cli"] = FakeCli()
+    judge_session(prep.run, cases=run_cases, texts=texts, extra_usage_off_confirmed=date.today(),
+                  limits=Limits(max_jobs=1), out=lambda _: None)
+    assert (prep.run.path / "judge_preflight.json").exists() and cli_calls(subscription) == 1
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "operator" / ".claude-b"))
+    subscription["cli"] = cli = FakeCli()
+    lines: list[str] = []
+    assert judge_session(prep.run, cases=run_cases, texts=texts, extra_usage_off_confirmed=date.today(),
+                         out=lines.append) == 3
+    assert cli.judge_calls == 0 and any("finish it there" in line for line in lines), lines
