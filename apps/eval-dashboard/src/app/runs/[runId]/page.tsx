@@ -27,7 +27,13 @@ export default async function OverviewPage({ params, searchParams }: Props) {
   } catch (e) {
     return <ErrorBox error={e} />;
   }
-  const ranked = [...v.arms_data].sort((a, b) => (b.Q.value ?? -1) - (a.Q.value ?? -1));
+  // Ranked setups first, in rank order; a setup that cannot be compared has no rank and comes after.
+  const ranked = [...v.arms_data].sort(
+    (a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || (b.Q.value ?? -1) - (a.Q.value ?? -1),
+  );
+  const unranked = v.arms_data.filter((a) => a.rank === null);
+  const noneRanked = !v.no_comparison && v.arms_data.length > 0 && unranked.length === v.arms_data.length;
+  const reasons = [...new Set(unranked.map((a) => a.unranked).filter(Boolean))];
   const run = encodeURIComponent(v.run.run_id);
   const qs = query ? `?${query}` : "";
   const label = Object.fromEntries(v.arms.map((a) => [a.arm_id, a]));
@@ -51,7 +57,13 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           cohort={v.cohort}
         />
       </Suspense>
-      <h2>{v.no_comparison ? "Setups (not ranked: no overall scores)" : "Setups ranked"}</h2>
+      <h2>
+        {v.no_comparison
+          ? "Setups (not ranked: no overall scores)"
+          : noneRanked
+            ? "Setups (not ranked: they cannot be compared yet)"
+            : "Setups ranked"}
+      </h2>
       <Explain label="What do the columns mean?" testid="leaderboard-help">
         <ul>
           <li>
@@ -84,11 +96,27 @@ export default async function OverviewPage({ params, searchParams }: Props) {
           chosen as it is. The order below is shown for reference only.
         </p>
       )}
+      {!v.no_comparison && !noneRanked && unranked.length > 0 && (
+        <p className="small" data-testid="unranked-note">
+          A setup is ranked only against setups scored the same way: against the same graded passages, with the same
+          scoring, and with every card graded.{" "}
+          {unranked.length === 1 ? "One setup is" : `${unranked.length} setups are`} not, so{" "}
+          {unranked.length === 1 ? "it has" : "they have"} no rank (shown as –), only the reason, and{" "}
+          {unranked.length === 1 ? "comes" : "come"} last.
+        </p>
+      )}
+      {noneRanked && (
+        <p className="empty" data-testid="none-ranked">
+          A setup is ranked only against setups scored the same way: against the same graded passages, with the same
+          scoring, and with every card graded. Here none can be ranked: {reasons.join("; ")}. The overall scores below
+          are shown for reference, not as an order.
+        </p>
+      )}
       <div className="scroll">
         <table data-testid="leaderboard">
           <thead>
             <tr>
-              {v.no_comparison ? null : <th>#</th>}
+              {v.no_comparison || noneRanked ? null : <th>#</th>}
               <th>Setup</th>
               <th className="n">Overall score</th>
               <th className="n">Typical time</th>
@@ -100,12 +128,17 @@ export default async function OverviewPage({ params, searchParams }: Props) {
             </tr>
           </thead>
           <tbody>
-            {ranked.map((a, i) => (
+            {ranked.map((a) => (
               <tr key={a.arm_id}>
-                {v.no_comparison ? null : <td>{i + 1}</td>}
+                {v.no_comparison || noneRanked ? null : <td>{a.rank ?? "–"}</td>}
                 <td>
                   <strong>{a.arm_id}</strong>
                   <div className="small muted arm-meaning">{label[a.arm_id]?.meaning}</div>
+                  {a.unranked && !v.no_comparison && !noneRanked ? (
+                    <div className="small verdict-bad" data-testid={`unranked-${a.arm_id}`}>
+                      not ranked: {a.unranked}
+                    </div>
+                  ) : null}
                 </td>
                 <td className="n">
                   <strong>

@@ -75,6 +75,9 @@ ALLOW_EMPTY = {
     "passage.passage.voice",
     # every synthetic arm has a score, a time and a cost
     "overview.arms_data[].not_comparable",
+    # every setup in the samples is scored the same way, so none goes unranked (Carter's review
+    # item 2; tests/test_theoeval_comparable.py makes one that does)
+    "overview.arms_data[].unranked",
     # the synthetic gap questions show nothing misleading or unjudged
     "quality.arms_data[].gap[].misleading",
     "quality.arms_data[].gap[].unjudged",

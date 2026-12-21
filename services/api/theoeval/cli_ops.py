@@ -338,6 +338,9 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
         "only_baseline": sorted(base.keys() - cand.keys()),
         "only_candidate": sorted(cand.keys() - base.keys()),
         "pool_version_differs": mismatched,
+        "comparable": bool(paired),
+        "reason": None if paired else ("no question was scored against the same graded passages by both"
+                                       if mismatched else "no question was scored by both"),
         "mean_difference": round(mean(deltas.values()), 4) if deltas else None,
         "median_difference": round(median(deltas.values()), 4) if deltas else None,
         "win_tie_loss": [sum(d > 0 for d in deltas.values()), sum(d == 0 for d in deltas.values()),
@@ -347,6 +350,23 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
             {c: base[c].value for c in paired}, {c: cand[c].value for c in paired},
             families=families, seed=seed, iterations=BOOTSTRAP_ITERATIONS)),
     }
+
+
+def _same_scoring(b_run: str, c_run: str, base: list[Any], cand: list[Any], profile: str,
+                  home: Path | None) -> None:
+    """Refuse a comparison of setups not scored the same way (Carter's review item 2): another
+    profile in the scores, or two runs scored by different versions of the scoring code. Pools
+    are checked question by question in :func:`compare`."""
+    from theoeval.artifacts import RunDir
+
+    other = sorted({s.profile for s in (*base, *cand)} - {profile})
+    if other:
+        raise SystemExit(f"not comparable: the {profile} scores hold scores of another profile ({', '.join(other)})")
+    if b_run != c_run:
+        versions = {r: RunDir.open(r, home).manifest().metric_version for r in (b_run, c_run)}
+        if versions[b_run] != versions[c_run]:
+            raise SystemExit(f"not comparable: {b_run} was scored by {versions[b_run] or 'an unnamed version'} and "
+                             f"{c_run} by {versions[c_run] or 'an unnamed version'} of the scoring code")
 
 
 def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
@@ -363,6 +383,8 @@ def cmd_compare(args: argparse.Namespace, home: HomeFn) -> int:
         raise SystemExit(f"name the arms: --baseline {b_arms} --candidate {c_arms}")
     if b_run == c_run and b_arm == c_arm:
         raise SystemExit("baseline and candidate are the same arm of the same run")
+    _same_scoring(b_run, c_run, [s for s in b_all if s.arm_id == b_arm], [s for s in c_all if s.arm_id == c_arm],
+                  args.profile, home(args))
     families = {**_families(b_run, home(args)), **_families(c_run, home(args))}
     result = compare([s for s in b_all if s.arm_id == b_arm], [s for s in c_all if s.arm_id == c_arm],
                      families=families, seed=args.seed)
@@ -593,7 +615,8 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
 
     c = sub.add_parser("compare", help="paired per-case score differences between two arms or runs")
     c.add_argument("--runs", nargs="+", required=True, metavar="RUN_ID", help="one run (compare two of its arms) or two")
-    c.add_argument("--profile", default="position-v1")
+    c.add_argument("--profile", default="original-v1",
+                   help="scoring profile (default: the dashboard's standard one, original-v1)")
     c.add_argument("--baseline", metavar="ARM")
     c.add_argument("--candidate", metavar="ARM")
     c.add_argument("--seed", type=int, default=0, help="the bootstrap's seed")

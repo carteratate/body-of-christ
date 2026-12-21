@@ -316,11 +316,33 @@ class Views:
             if a["pool_judged"] is not None and a["pool_judged"] < 1:
                 missing.append(f"complete grading (only {_pct(a['pool_judged'])} of the passages graded)")
             a["not_comparable"] = f"can't tell: no {', '.join(missing)}" if missing else None
+        self._rank(arms)
         return {**self._head(), "view": "overview", "comparable_cases": n, "arms_data": arms,
                 "filters": {"exclude_blocked": exclude_blocked, "cost_cap": cost_cap, "latency_cap": latency_cap},
                 "frontier_note": "A setup is beaten when another is at least as good on score, typical time and "
                                  "cost, and better on one. Being a best trade-off does not mean the difference is "
                                  "real: the Quality view gives the ranges."}
+
+    def _rank(self, arms: list[dict[str, Any]]) -> None:
+        """Carter's review item 2: a setup is ranked only against setups scored the same way: the
+        same graded pool (version), the same scoring profile, every card graded. One that is not
+        gets no rank, only the reason; the rest are ranked by overall score."""
+        pools = {s.arm_id: s.pool_version for s in self.scores if s.case_id is None and s.value is not None}
+        shared = max(set(pools.values()), key=list(pools.values()).count) if pools else None
+        for a in arms:
+            why = []
+            if a["Q"]["value"] is None:
+                why.append("no overall score on the questions every setup answered")
+            elif pools.get(a["arm_id"]) != shared:
+                why.append("scored against a different set of graded passages than the others")
+            if a["pool_judged"] is not None and a["pool_judged"] < 1:
+                why.append(f"grading is incomplete (only {_pct(a['pool_judged'])} of the passages graded)")
+            a["unranked"] = "; ".join(why) or None
+        order = sorted((a for a in arms if a["unranked"] is None), key=lambda a: -a["Q"]["value"])
+        for a in arms:
+            a["rank"] = None
+        for i, a in enumerate(order, start=1):
+            a["rank"] = i
 
     @staticmethod
     def _pareto(arms: list[dict[str, Any]]) -> tuple[set[str], dict[str, list[str]]]:
