@@ -70,7 +70,8 @@ def family_interval(per_case: Mapping[str, float | None], families: Mapping[str,
     n = sum(v is not None for v in per_case.values())
     n_fam = len({families.get(c, c) for c, v in per_case.items() if v is not None})
     return {"kind": "bootstrap", "interval": list(iv) if iv else None, "level": 0.95,
-            "note": (f"Worked out by redrawing the {n} question(s), in their {n_fam} related group(s), "
+            "note": (f"Worked out by redrawing the {n} question(s), in their {n_fam} related group(s) (a question "
+                     "and its rewordings make one group), "
                      f"{UNCERTAINTY_ITERATIONS:,} times. It says how much the average depends on which of these "
                      "questions were asked, not how it would do on every possible question.")
                     if iv else f"No range: it needs questions from at least two related groups ({n} question(s) "
@@ -787,7 +788,7 @@ class Views:
                 "note": "Place in: where the passage stood in the list this step received; place out: where it "
                         "stood in the list it passed on. A dash means it had no such place: a step that finds "
                         "passages or merges several lists receives no single list, and a cut passage is not passed "
-                        "on. Grades are the judge's grades for the question (? means "
+                        "on. \"Kept in its place\" is empty unless the step cut a strong passage. Grades are the judge's grades for the question (? means "
                         "not graded). When a strong passage was cut, \"kept in its place\" names the weakest "
                         "passage this step kept in the same group (the same collection, for a step that works "
                         "collection by collection)."}

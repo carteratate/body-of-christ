@@ -130,7 +130,7 @@ export function Fig({
           <h4>How sure is it?</h4>
           <p className="small" data-testid="fig-uncertainty">
             {f.uncertainty?.interval
-              ? `With 95 chances in 100, the true value lies between ${showFigure({ ...f, value: f.uncertainty.interval[0] }, 2, share)} and ${showFigure({ ...f, value: f.uncertainty.interval[1] }, 2, share)}. `
+              ? `With 95 chances in 100, the score this setup would get on questions like these lies between ${showFigure({ ...f, value: f.uncertainty.interval[0] }, 2, share)} and ${showFigure({ ...f, value: f.uncertainty.interval[1] }, 2, share)}. Two setups whose ranges overlap may not truly differ: the Quality tab's comparison says whether they do. `
               : ""}
             {f.uncertainty?.note ?? "Not worked out for this figure."}
           </p>

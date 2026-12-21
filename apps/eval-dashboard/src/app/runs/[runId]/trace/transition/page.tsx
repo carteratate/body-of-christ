@@ -18,6 +18,7 @@ type Props = {
 // and output ranks, decision and reason, its pool grade, and, for a strong passage it cut, the
 // weakest kept passage that took its place; the instance's ceiling figures beside it.
 const CUT = new Set(["dropped", "not_selected", "merged"]);
+const pct = (x: number | null | undefined) => (x === null || x === undefined ? "—" : `${num(x * 100, 0)}%`);
 
 export default async function TransitionPage({ params, searchParams }: Props) {
   const { runId } = await params;
@@ -83,11 +84,11 @@ export default async function TransitionPage({ params, searchParams }: Props) {
               )}
               {i.figures && !v.retrieval && (
                 <p className="small" data-testid="ceiling">
-                  {i.figures.n_in ?? "—"} passages in, {i.figures.n_out ?? "—"} out; strong ones{" "}
-                  {i.figures.strong_in ?? "—"} in, {i.figures.strong_out ?? "—"} out. Value kept{" "}
-                  {num(i.figures.retained_gain, 2)} of the most it could have kept ({num(i.figures.legal_best_gain, 2)}
-                  ), so {num(i.figures.efficiency, 2)} of the best; value lost only to the limit per source{" "}
-                  {num(i.figures.cap_cost, 2)}.
+                  {i.figures.n_in ?? "—"} passages in, {i.figures.n_out ?? "—"} out; strong ones (graded 3 or 4){" "}
+                  {i.figures.strong_in ?? "—"} in, {i.figures.strong_out ?? "—"} out. How well it chose: it kept{" "}
+                  {pct(i.figures.efficiency)} of the value it could have kept from what it was given (a better grade is
+                  worth much more: 4 counts 15, 3 counts 7, 2 counts 3, 1 counts 1). The limit on passages per
+                  collection cost {pct(i.figures.cap_cost)} of that value.
                 </p>
               )}
               {(i.in_grades || i.out_grades) && (
@@ -105,6 +106,7 @@ export default async function TransitionPage({ params, searchParams }: Props) {
                 </p>
               )}
               {i.approximations.length > 0 && <p className="small muted">{i.approximations.join("; ")}</p>}
+              <p className="small muted">On a narrow screen the table scrolls sideways.</p>
               <div className="scroll">
                 <table data-testid="transition-passages">
                   <thead>
