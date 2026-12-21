@@ -12,6 +12,7 @@ export const TAB_LABEL: Record<Tab, string> = {
   Latency: "Speed",
   Cost: "Cost",
   Reliability: "Reliability",
+  Citations: "Citations",
 };
 
 // Each view opens with the question it answers and how to read it.
@@ -55,7 +56,51 @@ export const VIEW_INTRO: Record<Tab, { question: string; read: string }> = {
       "the judge's work is done. Steadiness compares each setup's cards with the comparison setup's, question by " +
       "question.",
   },
+  Citations: {
+    question: "When an AI names the passages it thinks answer the question, what does that add to the search?",
+    read:
+      'Each citation setup lets an AI name passages (such as "Summa I, q. 2, a. 3"), looks them up, and uses ' +
+      "them in the search in its own way. The tables count what the AI named, what was found, which strong " +
+      "passages production did not show, how far they got, and what it cost. Setups that keep production's " +
+      "number of candidates and setups that add more are listed apart and never ranked together.",
+  },
 };
+
+// The words the citation view needs (#728).
+export const CITATION_HELP: { term: string; text: string }[] = [
+  {
+    term: "New strong passage",
+    text:
+      "A cited passage graded 3 or 4 that production did not show for the same question. Either production never " +
+      "found it, or it found it and a later step cut it.",
+  },
+  {
+    term: "Setups 1, 2a, 2b and 2c",
+    text:
+      "1: the cited passages are the only candidates. 2a: they join the merge of the normal search's lists. 2b: " +
+      "they go straight into Cohere's reorder. 2c: they get places kept for them in the AI final pick, even when " +
+      "Cohere would have cut them.",
+  },
+  {
+    term: "Same budget and bigger pool",
+    text:
+      "A same-budget setup reads no more candidates than production, so any gain comes from better candidates. " +
+      "A bigger-pool setup adds candidates on top, so it costs more, and is judged on what it adds for that cost.",
+  },
+  {
+    term: "Help given to the AI",
+    text:
+      "From its own memory only, with a list of the works we hold, or with that list plus the contents of " +
+      "structured works.",
+  },
+  {
+    term: "Fallback",
+    text:
+      "No fallback runs. The fallback table works out afterwards what would have happened if the search had used " +
+      "production instead whenever fewer than 1, 3, 5 or 8 cited passages were found. Questions that name their " +
+      'passage outright (such as "What does John 3:16 say?") are counted apart.',
+  },
+];
 
 // The three switches a setup turns on or off (services/api/theoeval/plain.py SWITCHES).
 export const SWITCH_HELP: [string, string][] = [
@@ -70,7 +115,8 @@ export const SWITCH_HELP: [string, string][] = [
 export const SETUP_HELP =
   "A setup is one way of running the search. Its name, like a101, lists its three switches in order, 1 for on " +
   "and 0 for off: a101 has the sample-answer search on, the Cohere reorder off and the AI final pick on. " +
-  '"control" is today\'s production search, kept unchanged as a yardstick.';
+  '"control" (called production on the Citations page) is today\'s production search, kept unchanged as a ' +
+  "yardstick. Citation setups have their own names instead, explained under each.";
 
 export const GRADE_HELP =
   "A judge grades each passage for the question, from 4 down to 0: 4 exceptional (decisive or central), " +
@@ -139,6 +185,14 @@ export const STAGE: Record<string, { name: string; help: string }> = {
     help: "keeps the best few passages of each collection after reordering.",
   },
   listwise: { name: "AI final pick", help: "an AI model reads the shortlist and picks the cards to show, in order." },
+  citations: {
+    name: "AI-named passages",
+    help: "an AI names the passages it thinks answer the question, and a lookup finds them in the corpus.",
+  },
+  citation_inject: {
+    name: "Named passages added",
+    help: "the passages the AI named join the search here (the step depends on the setup).",
+  },
   dedup: {
     name: "Duplicates removed",
     help: "drops a passage that nearly repeats a neighbouring passage of the same document.",
@@ -171,6 +225,8 @@ export const REASON: Record<string, string> = {
   not_in_corpus: "not in the published corpus",
   not_searchable: "hidden from search",
   not_guaranteed: "not needed to fill a collection",
+  citation_substituted: "replaced by a passage the AI named",
+  fusion_cutoff: "cut when the lists were merged",
 };
 
 export function reasonText(reason: string | null): string | null {

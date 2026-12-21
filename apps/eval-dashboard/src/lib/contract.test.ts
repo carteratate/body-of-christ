@@ -14,6 +14,7 @@ import type {
   PassageTrace,
   QualityView,
   ReliabilityView,
+  CitationsView,
   RunListing,
   TraceView,
 } from "./types";
@@ -29,6 +30,8 @@ import passageSynthetic from "./contract/passage_synthetic.json";
 import quality from "./contract/quality.json";
 import reliability from "./contract/reliability.json";
 import reliabilitySynthetic from "./contract/reliability_synthetic.json";
+import citations from "./contract/citations.json";
+import citationsSynthetic from "./contract/citations_synthetic.json";
 import runs from "./contract/runs.json";
 import step1 from "./contract/step1_overview.json";
 import trace from "./contract/trace.json";
@@ -57,6 +60,8 @@ const checked = {
   cost: cost satisfies Widen<CostView>,
   reliability: reliability satisfies Widen<ReliabilityView>,
   reliabilitySynthetic: reliabilitySynthetic satisfies Widen<ReliabilityView>,
+  citations: citations satisfies Widen<CitationsView>,
+  citationsSynthetic: citationsSynthetic satisfies Widen<CitationsView>,
   case: caseSample satisfies Widen<CaseView>,
   caseSynthetic: caseSynthetic satisfies Widen<CaseView>,
   passage: passage satisfies Widen<PassageTrace>,

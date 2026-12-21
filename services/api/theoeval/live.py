@@ -314,7 +314,8 @@ class PaidSession:
                 stage=stage, provider=f"live-{stage}", model=self.budget.models.get(stage),
                 billing="paid", start_ns=start,
                 end_ns=max(time.monotonic_ns(), start), usage={k: float(v) for k, v in private.breakdown().items()},
-                usage_known=not unknown, cost_usd=actual,
+                # What the call cost is what it would cost a production search alone.
+                usage_known=not unknown, cost_usd=actual, standalone_cost_usd=actual,
             ))
 
 
@@ -684,17 +685,56 @@ class TextLog:
         self.have.update(texts)
 
 
-def _keep_capture(cache: StageCache, inputs: Mapping[str, Any], seen: list[Any]):
+BOUGHT_SPANS = "theoeval_bought_spans"
+BOUGHT_RUN = "theoeval_bought_run"
+
+
+def _keep_capture(cache: StageCache, inputs: Mapping[str, Any], seen: list[Any],
+                  bought: Callable[[], list[ProviderSpan]] = list, run_id: str = ""):
+    """Cache a healthy capture, and beside it the paid calls that bought it (every span the
+    attempt has when retrieval ends: retrieval runs before any reranking call), so an arm
+    that replays it can carry that cost as shared work (:func:`_shared_spans`)."""
     def keep(captured: Any) -> None:
         seen.append(captured)
         if captured.degradation_events:
             return
         try:
-            cache.put("retrieval", inputs, captured.to_json())
+            # The spans ride in the capture's own entry (`Retrieved.from_json` reads only
+            # its fields), so a capture and the calls that bought it are cached together.
+            cache.put("retrieval", inputs, {**captured.to_json(), BOUGHT_RUN: run_id,
+                                            BOUGHT_SPANS: [sp.model_dump(mode="json") for sp in bought()]})
         except Exception as exc:  # a cache failure must not abort a search already paid for
             logger.warning("live: capture not cached (%s: %s); later arms will buy their own",
                            type(exc).__name__, exc)
     return keep
+
+
+def _shared_spans(entry: Mapping[str, Any] | None, attempt_id: str, run_id: str) -> list[ProviderSpan]:
+    """The calls that bought a replayed capture, as this attempt's shared work: the same
+    usage and standalone cost, nothing spent again (``cost_usd`` 0) and ``cache_hit`` set.
+    ``parent_span_id`` names the call that was paid: its span id when this run bought it,
+    else ``<run>/<span id>`` (span ids repeat across runs; a run id holds no "/"). Each
+    carries no time of its own (a replay takes none), so latency views leave them out. A
+    capture cached before its spans were (an older stage cache) has none, and its arm's
+    estimate then omits retrieval. A span that no longer validates is skipped with a
+    warning: copying the cost of work already paid for never stops a paid run."""
+    raw = (entry or {}).get(BOUGHT_SPANS) or []
+    bought_in = (entry or {}).get(BOUGHT_RUN) or "unknown-run"
+    now = time.monotonic_ns()
+    out = []
+    for n, value in enumerate(raw):
+        try:
+            paid = ProviderSpan.model_validate(value)
+        except Exception as exc:
+            logger.warning("live: a cached capture's span no longer validates (%s); not copied", exc)
+            continue
+        parent = paid.span_id if bought_in == run_id else f"{bought_in}/{paid.span_id}"
+        out.append(paid.model_copy(update={
+            "span_id": f"{attempt_id}:shared-{n}", "attempt_id": attempt_id,
+            "parent_span_id": parent, "cache_hit": True, "cost_usd": Decimal("0"),
+            "start_ns": now, "end_ns": now, "queue_ns": 0, "throttle_ns": 0,
+        }))
+    return out
 
 
 async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_tokens, access, providers):
@@ -742,9 +782,12 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
                 result = await runner.run(
                     _pipeline(arms[item.arm_id]), questions[item.case_id], list(search.collections),
                     search.quota, search_plan=search, trace=trace, retrieved=cached,
-                    on_retrieved=None if cached is not None else _keep_capture(cache, inputs, seen))
+                    on_retrieved=None if cached is not None else _keep_capture(
+                        cache, inputs, seen, lambda: list(session.spans), rd.manifest().run_id))
             except runner.PipelineExecutionError as exc:
                 error = f"pipeline stage failed: {exc.stage}"
+        if cached is not None:  # a replay that failed later still used this retrieval
+            session.spans.extend(_shared_spans(raw, retry.attempt_id, rd.manifest().run_id))
         if session.exhausted is None and result is not None:
             final = await _record_result(plan, rd, base, item, result, trace, cached, seen, known, access,
                                          texts)

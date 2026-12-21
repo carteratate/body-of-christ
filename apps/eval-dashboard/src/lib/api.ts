@@ -1,6 +1,7 @@
 // Server-side reads from the Python read API. The browser never calls it directly: client
 // components go through the GET-only proxy at /api/[...path].
 import type {
+  CitationsView,
   CaseView,
   CostView,
   Definition,
@@ -61,5 +62,6 @@ export type ViewOf = {
   latency: LatencyView;
   cost: CostView;
   reliability: ReliabilityView;
+  citations: CitationsView;
 };
 export type ViewName = keyof ViewOf;

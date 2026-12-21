@@ -67,6 +67,24 @@
     "value": 6.564e-06,
     "version": "fixture-2026-12-20"
    },
+   "shared": {
+    "contributing": [],
+    "denominator": null,
+    "exclusions": [],
+    "key": "cost_shared",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "the part of the estimate that is retriev",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": "usd",
+    "value": 0.0,
+    "version": "fixture-2026-12-20"
+   },
    "spend": {
     "contributing": [
      "contract-syn:synthetic-00:a000:0:embed",
@@ -135,6 +153,24 @@
     },
     "unit": "usd",
     "value": 0.00275653,
+    "version": "fixture-2026-12-20"
+   },
+   "shared": {
+    "contributing": [],
+    "denominator": null,
+    "exclusions": [],
+    "key": "cost_shared",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "the part of the estimate that is retriev",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": "usd",
+    "value": 0.0,
     "version": "fixture-2026-12-20"
    },
    "spend": {
@@ -207,6 +243,24 @@
     "value": 0.00200744,
     "version": "fixture-2026-12-20"
    },
+   "shared": {
+    "contributing": [],
+    "denominator": null,
+    "exclusions": [],
+    "key": "cost_shared",
+    "n_contributing": 0,
+    "numerator": null,
+    "scope": "the part of the estimate that is retriev",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": "usd",
+    "value": 0.0,
+    "version": "fixture-2026-12-20"
+   },
    "spend": {
     "contributing": [
      "contract-syn:synthetic-00:a010:0:embed",
@@ -239,6 +293,7 @@
    ],
    "calls": 20,
    "estimate": 0.04000000000000002,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "search_units": 20.0
@@ -250,6 +305,7 @@
    ],
    "calls": 40,
    "estimate": 0.0002763199999999999,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "input_tokens": 13816.0
@@ -261,6 +317,7 @@
    ],
    "calls": 41,
    "estimate": 0.0,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "requests": 41.0
@@ -272,6 +329,7 @@
    ],
    "calls": 20,
    "estimate": 0.044393,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "input_tokens": 6183.0,
@@ -284,6 +342,7 @@
    ],
    "calls": 99,
    "estimate": 0.0,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "input_tokens": 97032.0,
@@ -296,6 +355,7 @@
    ],
    "calls": 20,
    "estimate": 0.298542,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "input_tokens": 87419.0,
@@ -308,6 +368,7 @@
    ],
    "calls": 61,
    "estimate": 0.0,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "requests": 61.0
@@ -321,6 +382,7 @@
    ],
    "calls": 20,
    "estimate": 0.04000000000000002,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "search_units": 20.0
@@ -332,6 +394,7 @@
    ],
    "calls": 40,
    "estimate": 0.0002763199999999999,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "input_tokens": 13816.0
@@ -343,6 +406,7 @@
    ],
    "calls": 20,
    "estimate": 0.044393,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "input_tokens": 6183.0,
@@ -355,6 +419,7 @@
    ],
    "calls": 99,
    "estimate": 0.0,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "input_tokens": 97032.0,
@@ -367,6 +432,7 @@
    ],
    "calls": 20,
    "estimate": 0.298542,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "input_tokens": 87419.0,
@@ -379,6 +445,7 @@
    ],
    "calls": 41,
    "estimate": 0.0,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "requests": 41.0
@@ -390,6 +457,7 @@
    ],
    "calls": 20,
    "estimate": 0.0,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "requests": 20.0
@@ -401,6 +469,7 @@
    ],
    "calls": 41,
    "estimate": 0.0,
+   "reused": 0,
    "spend": 0.0,
    "usage": {
     "requests": 41.0
