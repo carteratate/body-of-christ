@@ -8,7 +8,7 @@ except ``judge`` is offline and starts no process.
                                            [--tokens-per-window N] [--batch-sizes 1 5 10 25] [--repeats 3]
         create the calibration run with every job pending, and write forecast.md
     python -m theoeval.calibration forecast --run CAL_RUN [--pilot PILOT_RUN] [--tokens-per-window N]
-    python -m theoeval.calibration judge --run CAL_RUN --extra-usage-off-confirmed YYYY-MM-DD
+    CLAUDE_CONFIG_DIR=$HOME/.claude-a python -m theoeval.calibration judge --run CAL_RUN --extra-usage-off-confirmed YYYY-MM-DD
                                          [--max-jobs N] [--max-tokens N] [--concurrency 1]
         preflight, then judge on the subscription (Carter runs this); resumable
     python -m theoeval.calibration extend --run CAL_RUN [--sample 20] [--to 5] [--seed 0]

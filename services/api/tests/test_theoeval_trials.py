@@ -73,3 +73,28 @@ def test_no_module_keeps_the_real_claude_port_during_a_rehearsal(tmp_path):
         holding = [n for n, m in list(sys.modules.items())
                    if n.startswith("theoeval") and getattr(m, "SubprocessPort", None) is real]
     assert holding == []
+
+
+def test_trial_show_names_the_account_on_judging_steps_only():
+    import contextlib
+    import io
+
+    from theoeval.__main__ import main
+    from theoeval.trials import trials
+
+    for account in (None, "$HOME/.claude-b"):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            assert main(["trial", "show", "all", *(["--account", account] if account else [])]) == 0
+        lines = out.getvalue().splitlines()
+        named = [ln.strip() for ln in lines if "CLAUDE_CONFIG_DIR=" in ln]
+        wanted = sum(1 for t in trials().values() for s in t.steps if s.kind == "subscription")
+        assert len(named) == wanted
+        assert all(ln.startswith(f"CLAUDE_CONFIG_DIR={account or '$HOME/.claude-a'} ") for ln in named)
+    for t in trials().values():
+        for s in t.steps:
+            assert ("CLAUDE_CONFIG_DIR=" in s.command(**_values())) == (s.kind == "subscription"), s
+
+
+def _values():
+    return {"date": "D", "cap": "5", "who": "w", "case": "c"}

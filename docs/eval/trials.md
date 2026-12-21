@@ -80,14 +80,20 @@ Then it rescores the example with those real grades.
 That is 7 requests. The plan sets aside about 62,000 tokens for them: an estimate, not a
 ceiling, since a request may be tried up to three times and thinking is not counted.
 
-**Before you start.** On claude.ai, confirm that extra usage (paid overage) is off, and
-note today's date. You pass that date as `--extra-usage-off-confirmed`.
+**Before you start.**
+- **Choose the account.** Every judging command starts with `CLAUDE_CONFIG_DIR=`, naming
+  the login that pays in subscription usage: `$HOME/.claude-a` or `$HOME/.claude-b`. Use
+  the one whose usage you can spare. Without it the preflight refuses, because a plain
+  shell's `claude` reads `~/.claude`, which may be a third, stale login.
+- **Extra usage.** On claude.ai, signed in as that account, confirm that extra usage (paid
+  overage) is off, and note today's date. You pass that date as
+  `--extra-usage-off-confirmed`.
 
 ```
 .venv/bin/python -m theoeval sample --run-id trial1-sample
 .venv/bin/python -m theoeval.judge pilot --run trial1-judge --dry-run
-.venv/bin/python -m theoeval.judge preflight --extra-usage-off-confirmed YYYY-MM-DD
-.venv/bin/python -m theoeval.judge pilot --run trial1-judge --extra-usage-off-confirmed YYYY-MM-DD
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge preflight --extra-usage-off-confirmed YYYY-MM-DD
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run trial1-judge --extra-usage-off-confirmed YYYY-MM-DD
 .venv/bin/python -m theoeval.judge status --run trial1-judge
 .venv/bin/python -m theoeval score --run trial1-sample --pool prayer-pool
 .venv/bin/python -m theoeval dashboard --host 0.0.0.0
@@ -97,9 +103,11 @@ note today's date. You pass that date as `--extra-usage-off-confirmed`.
 1. **`sample`** prints `run trial1-sample: two arms scored…`.
 2. **The dry run** prints the plan: `jobs {('passage', True): 2, ('set', True): 2,
    ('preference', True): 1}; worst-case tokens 61788`. Nothing is sent.
-3. **`preflight`** prints seven lines that should all start with `ok`:
-   environment, workdir, settings, version, auth, extra_usage, canary.
-4. **`pilot`** prints the same seven checks, then `stopped: done; dispatched 5 …;
+3. **`preflight`** prints eight lines that should all start with `ok`: environment,
+   workdir, account, settings, version, auth, extra_usage, canary. The `auth` line names
+   the account as `claude` itself reports it: `claude.ai login <email> (<config
+   directory>), max plan`. **Confirm the email is the account you chose** before going on.
+4. **`pilot`** prints the same eight checks, then `stopped: done; dispatched 5 …;
    states {'valid': 5}`.
 5. **`status`** prints `valid 5`.
 6. **`score`** prints `run trial1-sample rescored against pool prayer-pool/v1+…:
@@ -114,7 +122,7 @@ note today's date. You pass that date as `--extra-usage-off-confirmed`.
 - **The preflight.** If any line starts with `NO`, stop there: nothing was judged, and the
   line says why. This is the first time the judge meets the real `claude` command, so a few
   facts are confirmed here for the first time:
-  - the login reports `claude.ai` and your plan;
+  - the login reports `claude.ai`, your plan and the account you named;
   - the session reports exactly `claude-opus-5-5`;
   - no API key is in use, so nothing is billed to an account;
   - `--safe-mode` works with `-p` (it is what stops the judge from using tools or your
@@ -172,7 +180,7 @@ for the full calibration, which you will approve separately.
 ```
 .venv/bin/python -m theoeval.calibration select --name trial2-pilot --sources trial1-sample --questions 1 --require fixture-prayer
 .venv/bin/python -m theoeval.calibration prepare --name trial2-pilot --run trial2-judge --batch-sizes 1 25 --repeats 1
-.venv/bin/python -m theoeval.calibration judge --run trial2-judge --extra-usage-off-confirmed YYYY-MM-DD
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.calibration judge --run trial2-judge --extra-usage-off-confirmed YYYY-MM-DD
 .venv/bin/python -m theoeval.calibration report --run trial2-judge
 ```
 
@@ -182,7 +190,7 @@ for the full calibration, which you will approve separately.
 2. **`prepare`** prints the forecast table, ending `Total | 16 | 72 | 146,864`, and
    `prepared with 16 jobs, nothing sent`. It suggests a `--max-tokens` ceiling. Add that
    to the `judge` command if you want the queue to stop before passing it.
-3. **`judge`** prints the seven `ok` checks, then `stopped: done; dispatched 16 …`.
+3. **`judge`** prints the eight `ok` checks (check the `auth` line's email again), then `stopped: done; dispatched 16 …`.
 4. **`report`** prints the agreement tables and writes them to
    `runs/trial2-judge/derived/calibration_agreement.md`.
 
