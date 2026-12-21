@@ -97,7 +97,7 @@ def test_trial_show_names_the_account_on_judging_steps_only():
 
 
 def _values():
-    return {"date": "D", "cap": "5", "who": "w", "case": "c"}
+    return {"date": "D", "cap": "5", "who": "w", "case": "c", "usage_before": "S/W", "usage_after": "S/W"}
 
 
 def test_trial_show_takes_a_or_b_as_shorthand_and_refuses_what_the_preflight_would():

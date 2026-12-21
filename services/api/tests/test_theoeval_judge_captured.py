@@ -262,3 +262,18 @@ def test_more_repetitions_later_add_passage_draws(source, cases):
     assert {j.repetition for j in book.jobs.values() if j.task == "passage"} == {0, 1}
     assert {j.repetition for j in book.jobs.values() if j.task == "set"} == {0, 1}
     assert _prepare(cases, scope="displayed", repetitions=2).added == 0
+
+
+def test_the_reuse_a_run_was_planned_with_is_recorded_for_its_measurement(source, cases):
+    import json
+
+    from theoeval.judge.captured import REUSE
+    from theoeval.judge.measure import measure
+
+    first = _prepare(cases, pool_name="shared")
+    second = _prepare(cases, run_id="cap-judge-2", pool_name="shared")
+    a = json.loads((first.run.path / REUSE).read_text())
+    b = json.loads((second.run.path / REUSE).read_text())
+    assert a["reused"] == 0 and a["needed"] > 0
+    assert b["reused"] == b["needed"] == a["needed"]  # the same searches: every passage left to the first run
+    assert measure(second.run)["reuse"]["reused"] == b["reused"]

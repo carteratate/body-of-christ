@@ -36,7 +36,7 @@ import os
 import sys
 import tempfile
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from theoeval.artifacts import RunDir
@@ -140,8 +140,39 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--run", required=True)
         if name == "export":
             p.add_argument("--out", required=True, type=Path)
+    me = sub.add_parser("measure", help="what a judging run used: time, tokens, requests, batching, reuse, "
+                                        "and the account's /usage before and after")
+    me.add_argument("--run", required=True)
+    me.add_argument("--account", default=None, help="a or b (default: the preflight's config directory)")
+    me.add_argument("--usage-log", type=Path, default=None,
+                    help="the hourly /usage log (time,acct,session_pct,week_pct), e.g. ~/overnight/usage/log.csv")
+    me.add_argument("--before", default=None, help="/usage before the run as SESSION/WEEK percent, e.g. 12/30")
+    me.add_argument("--after", default=None, help="/usage after the run as SESSION/WEEK percent")
     a = ap.parse_args(argv)
 
+    if a.cmd == "measure":
+        from theoeval.judge.measure import UsageReading, account_of, measure, readings_from_log, render, write
+
+        run = RunDir.open(a.run)
+        account = a.account or account_of(run)
+        before = UsageReading.parse(a.before) if a.before else None
+        after = UsageReading.parse(a.after) if a.after else None
+        if a.usage_log is not None and (before is None or after is None):
+            if account is None:
+                print("refused: --usage-log needs --account a or b (the preflight report names none)", file=sys.stderr)
+                return 2
+            t = measure(run)["time"]  # the run's start and end (computes only)
+            if t["started"] and t["ended"]:
+                logged = readings_from_log(a.usage_log.expanduser(), account,
+                                           datetime.fromisoformat(t["started"]), datetime.fromisoformat(t["ended"]))
+                before, after = before or logged[0], after or logged[1]
+            if before is None or after is None:
+                print("note: the hourly log has no reading " + ("before" if before is None else "after")
+                      + " the run yet; give it with --before/--after", file=sys.stderr)
+        report = measure(run, before=before, after=after, account=account)
+        write(run, report)
+        print(render(report))
+        return 0
     if a.cmd == "command":
         print(describe_command(_invocation(a)))
         return 0

@@ -102,7 +102,7 @@ def cmd_trial(args) -> int:
         return 0
     if args.action == "show":
         values = {"date": "YYYY-MM-DD", "cap": args.cap, "who": "Carter", "case": _prayer_case(),
-                  "account": args.account}
+                  "account": args.account, "usage_before": "S/W", "usage_after": "S/W"}
         for n in chosen:
             tr = trials()[n]
             print(f"trial {n}: {tr.title}  (run from services/api)")
