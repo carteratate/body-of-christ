@@ -120,14 +120,16 @@ worst case, and, to finish, enough above the expected figure for the last search
 - To finish a gate, its cap must cover the gate's expected cost plus one search's worst
   case, with a margin for searches that cost more than expected.
 - The proposer's worst case is not known until eval2b prices it. It adds to each search's
-  worst case, and so to that margin.
+  worst case, and so to the cap a gate needs.
 - Going on after a stop means a new run, and it pays again for most of each search's cost
   (the reranking). A cap set too low therefore costs money, not just time.
 
 Once a gate's setups can be named as a plan and the proposer is priced,
 `python -m theoeval plan --suite … --pipelines … --approval --cap USD` prints for that plan:
 the expected cost, the least a cap needs to start, whether this cap can start (and why not),
-and how far it reaches. Pick a cap that reaches every search.
+and how far it reaches. That last count assumes every search costs its worst, so a cap that
+finishes at the expected cost shows fewer searches than the plan has: set the cap by the
+rule above, not by that count.
 
 ## How the figures were estimated
 
