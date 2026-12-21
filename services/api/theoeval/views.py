@@ -906,8 +906,8 @@ class Views:
         context = {
             "judged_both": len(compared), "disagreements": differ,
             "note": "Each passage graded alone (raw) and with an attached context the reader shows beside it "
-                    "(displayed), one row per context. Scores use the raw grade; a disagreement shows where "
-                    "that context changes how the passage reads." if compared else
+                    "(displayed), one row per context. R and nDCG use the raw grade; Y and P use the displayed "
+                    "grade. A disagreement shows where that context changes how the passage reads." if compared else
                     "No passage in this run was graded both alone and with its displayed context."}
         prefs = [j for j in self.r.judgments if j.task == "preference" and j.status == "valid"]
         statuses = defaultdict(int)

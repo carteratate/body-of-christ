@@ -411,3 +411,30 @@ def test_against_a_frozen_pool_the_displayed_grade_comes_from_the_pool(tmp_path)
     assert (c.R, c.ndcg3, c.ndcg5) == (b.R, b.ndcg3, b.ndcg5)
     assert (c.Y, c.P) != (b.Y, b.P) and not after.flags
     assert any(":displayed:" in x for x in after.contributing)
+
+
+def test_a_live_card_with_attached_material_but_no_context_hash_is_flagged(tmp_path):
+    """Live runs record attached material as an event, with no context hash on the passage."""
+    from theoeval.records import Attempt, Judgment, Passage, StageEvent
+    from theoeval.scoring import PROFILES
+    from theoeval.scoring_run import displayed, score_attempts
+
+    rd = _pooled_sample(tmp_path, "live-ctx", "live-ctx-pool")
+    judgments, events = list(rd.iter(Judgment)), list(rd.iter(StageEvent))
+    passages = {p.passage_id: p for p in rd.iter(Passage)}
+    attempts = list(rd.iter(Attempt))
+    profile = PROFILES["position-v1"]
+    before = {s.attempt.attempt_id: s for s in score_attempts(attempts, events, judgments, profile, passages)}
+    a = next(s for s in before.values() if s.excluded is None and s.components is not None).attempt
+    mine = [e for e in events if e.attempt_id == a.attempt_id]
+    card = displayed(mine, a.attempt_id)[0]
+    other = next(p for p in passages if p != card)
+    seq = max(e.stage_seq for e in mine) + 1
+    attached = StageEvent.model_construct(**{**mine[-1].model_dump(), "passage_id": other, "stage": "display",
+                                             "stage_seq": seq, "decision": "attached", "attached_to": card,
+                                             "relation": "objection", "output_rank": None})
+    after = {s.attempt.attempt_id: s for s in score_attempts(attempts, events + [attached], judgments, profile,
+                                                              passages)}
+    s = after[a.attempt_id]
+    assert s.components == before[a.attempt_id].components  # raw stands in
+    assert any("no displayed-context grade" in f for f in s.flags)

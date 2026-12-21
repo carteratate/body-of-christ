@@ -197,11 +197,15 @@ class AttemptScore:
         return None if self.components is None else self.components.q(profile)
 
 
-def pool_version(case_id: str, grades: dict[tuple[str, str], tuple[int, list[str]]], pool: Iterable[str]) -> str:
-    """The pool's members and the judgments that graded them; ``unfrozen`` until pools are frozen."""
+def pool_version(case_id: str, grades: dict[tuple[str, str], tuple[int, list[str]]], pool: Iterable[str],
+                 shown: dict[tuple[str, str], tuple[int, list[str]]] | None = None) -> str:
+    """The pool's members and the judgments that graded them; ``unfrozen`` until pools are frozen.
+    ``shown`` adds the case's displayed-context judgments, which Y and P read: two scorings
+    with different ones are different versions."""
     members = set(pool)
     ids = sorted([f"member:{p}" for p in members]
-                 + [jid for (c, p), (_, jids) in grades.items() if c == case_id and p in members for jid in jids])
+                 + [jid for (c, p), (_, jids) in grades.items() if c == case_id and p in members for jid in jids]
+                 + [jid for (c, _), (_, jids) in (shown or {}).items() if c == case_id for jid in jids])
     return "unfrozen:" + hashlib.sha256("\n".join(ids).encode()).hexdigest()[:12]
 
 
@@ -295,10 +299,15 @@ def score_attempts(
         reader: list[int | None] = []
         reader_ids: list[str] = []
         no_displayed: list[str] = []
+        # Live runs record attached material as stage events but give the passage no context
+        # hash, so its displayed variant is never judged: such a card is flagged, not mixed.
+        attached_to = {e.attached_to for e in by_attempt[a.attempt_id] if e.decision == "attached" and e.attached_to}
         for p, (_, g) in zip(shown, cards):
             ps = passages.get(p)
             if g is None or kf(p) not in allowed or ps is None or ps.context_sha256 is None:
                 reader.append(g)
+                if g is not None and kf(p) in allowed and p in attached_to:
+                    no_displayed.append(p)
                 continue
             if frozen is not None:
                 from theoeval.judge.pools import Graded
@@ -379,6 +388,7 @@ def score_run(
     attempts = [a for a in attempts if not cases or a.case_id not in cases or cases[a.case_id].profile == "open"]
     grades: dict[tuple[str, str], tuple[int, list[str]]] = {}
     pools: dict[str, list[str]] = {}
+    shown_ctx = displayed_grades(judgments) if frozen is None else {}
     if frozen is None:  # the run-local pool's version is a hash of its members and judgments
         grades = passage_grades(judgments)
         pools = case_pools(attempts, events, passages)
@@ -400,14 +410,16 @@ def score_run(
                 comps = {**comps, POOL_JUDGED: (reps[0].pool_size - reps[0].unjudged_in_pool) / reps[0].pool_size}
             out.append(Score(
                 score_id=f"{manifest.run_id}:{profile.name}:{arm.arm_id}:{case_id}", run_id=manifest.run_id,
-                arm_id=arm.arm_id, case_id=case_id, pool_version=frozen.label if frozen else pool_version(case_id, grades, pools.get(case_id, [])),
+                arm_id=arm.arm_id, case_id=case_id, pool_version=frozen.label if frozen else pool_version(case_id, grades, pools.get(case_id, []),
+                                                                                    shown_ctx),
                 profile=profile.name,
                 eligible=len(ok), missing=len(reps) - len(ok), components=comps, value=value, contributing=contrib,
             ))
             if value is not None:
                 per_case[arm.arm_id][case_id] = (value, comps, contrib)
     paired = [c for c in cases if all(c in per_case[a.arm_id] for a in manifest.arms)]
-    versions = sorted({frozen.label if frozen else pool_version(c, grades, pools.get(c, [])) for c in paired})
+    versions = sorted({frozen.label if frozen else pool_version(c, grades, pools.get(c, []), shown_ctx)
+                       for c in paired})
     for arm in manifest.arms:
         rows = [per_case[arm.arm_id][c] for c in paired]
         interval = None

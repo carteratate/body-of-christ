@@ -189,7 +189,11 @@ The rules:
   judgments. The Reliability page lists where the two grades differ
   (`judge.context`, #726).
 
-Today's live runs record no attached material, so their cards have raw grades only.
+Today's live runs record attached material as stage events (an objection stitched beside
+its reply) but give the passage no context hash, so its displayed variant is not judged
+yet. Those cards keep their raw grade for Y and P, and the attempt is flagged. Whether a
+card counts as shown with context is a fact of the passage record, so every arm that shows
+the passage uses the same grade.
 
 ## First real run (Carter)
 
