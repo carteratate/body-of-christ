@@ -86,7 +86,7 @@ class Limits:
 
 @dataclass
 class QueueReport:
-    stopped: str  # done | paused | subscription_limit | billing | isolation_breach | backend_errors | job_ceiling | token_ceiling
+    stopped: str  # done | paused | subscription_limit | billing | isolation_breach | record_failed | backend_errors | job_ceiling | token_ceiling
     counts: dict[str, int] = field(default_factory=dict)
     remaining: list[str] = field(default_factory=list)
     exhausted: list[str] = field(default_factory=list)
@@ -374,6 +374,12 @@ class JudgeQueue:
 
         def finish(job: JudgeJob, try_no: int, held: int, state: str, res: CallResult | None, detail: str | None) -> None:
             nonlocal reserved, errors_in_row
+            if state in self._STOPS:
+                # Stop first: if anything below fails, nothing is dispatched after it.
+                stop.append(self._STOPS[state])
+                hard_detail.setdefault(self._STOPS[state], detail)
+                if state == "limit" and res is not None:
+                    report.resets_at = res.resets_at or report.resets_at
             errors_in_row = errors_in_row + 1 if state == "error" else 0
             if errors_in_row >= self.limits.max_consecutive_errors and "backend_errors" not in stop:
                 stop.append("backend_errors")
@@ -387,12 +393,6 @@ class JudgeQueue:
                 report.tokens_used += spent
                 report.run_tokens_used += spent
                 report.tokens_unknown_tries += res is not None and used is None
-            if state in self._STOPS:
-                # Stop first: if recording the try fails below, nothing is dispatched after it.
-                stop.append(self._STOPS[state])
-                hard_detail.setdefault(self._STOPS[state], detail)
-                if state == "limit" and res is not None:
-                    report.resets_at = res.resets_at or report.resets_at
             if state == "unjudgeable":
                 closed = job.model_copy(update={"unjudgeable_reason": f"at dispatch: {detail}"})
                 for jd in unjudgeable(closed, self.backend.name):
@@ -419,7 +419,13 @@ class JudgeQueue:
         with ThreadPoolExecutor(max_workers=self.limits.concurrency) as pool:
             while True:
                 while queue and not stop and len(inflight) < self.limits.concurrency:
-                    if self.should_pause():
+                    try:
+                        pause = self.should_pause()
+                    except Exception as e:  # noqa: BLE001 - stop dispatching, but drain what is in flight
+                        stop.append("record_failed")
+                        hard_detail.setdefault("record_failed", f"could not check for a pause: {type(e).__name__}")
+                        break
+                    if pause:
                         stop.append("paused")
                         break
                     if self.limits.max_jobs is not None and report.run_dispatched >= self.limits.max_jobs:
@@ -433,10 +439,18 @@ class JudgeQueue:
                             stop.append("token_ceiling")
                             break
                         reserved += job.est_tokens
-                    queue.pop(0)
                     try_no = book.next_try(job.job_id)
-                    append_event(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=try_no, state="dispatched",
-                                          at=_now(), reserved_tokens=job.est_tokens))
+                    try:
+                        append_event(JobEvent(job_id=job.job_id, run_id=job.run_id, try_no=try_no,
+                                              state="dispatched", at=_now(), reserved_tokens=job.est_tokens))
+                    except Exception as e:  # noqa: BLE001 - the job stays pending; the tries in flight drain
+                        with lock:
+                            reserved -= job.est_tokens
+                        stop.append("record_failed")
+                        hard_detail.setdefault("record_failed", f"could not record the dispatch of {job.job_id}: "
+                                                                f"{type(e).__name__}")
+                        break
+                    queue.pop(0)
                     report.dispatched += 1
                     report.run_dispatched += 1
                     inflight[pool.submit(self._try, job, try_no)] = (job, try_no, job.est_tokens)

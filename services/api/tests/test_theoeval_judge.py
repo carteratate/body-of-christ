@@ -1256,6 +1256,34 @@ def test_a_limit_whose_record_fails_still_stops_and_the_other_tries_drain(prep, 
     assert [e.job_id for e in prep.run.iter(JobEvent) if e.state == "valid"] == [b]  # still drained and recorded
 
 
+def test_a_dispatch_that_fails_to_record_stops_and_the_try_in_flight_drains(prep, tmp_path):
+    # #754 review: a full disk at the dispatch write must not crash the queue with a try in
+    # flight; that try (here a limit) is still recorded, so a resume never counts it as failed.
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2))
+    real = q.run.append
+    g = _Gated(q)
+    dispatched: list[str] = []
+
+    def second_dispatch_fails(record):
+        if isinstance(record, JobEvent) and record.state == "dispatched":
+            dispatched.append(record.job_id)
+            if len(dispatched) == 2:
+                raise OSError("disk full")
+        real(record)
+
+    q.run.append = second_dispatch_fails  # type: ignore[method-assign]
+    g.worker.start()
+    g.wait_started(1)
+    (a,) = g.started
+    g.release(a, "limit")
+    r = g.result()
+    assert g.started == [a]  # the job whose dispatch was not recorded never started
+    assert r.stopped == "subscription_limit" and r.resets_at == 66
+    assert "could not record the dispatch of" in r.detail
+    assert [e.job_id for e in prep.run.iter(JobEvent) if e.state == "limit"] == [a]
+    assert dispatched[1] in r.remaining  # still pending, not lost
+
+
 def test_the_most_serious_backend_stop_is_reported_whatever_the_order(prep, tmp_path):
     q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2))
     g = _Gated(q)
