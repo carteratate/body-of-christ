@@ -29,7 +29,7 @@ from __future__ import annotations
 
 import math
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -56,6 +56,7 @@ MAX_CARD_TOKENS = 6_000
 EXPECTED = {
     "hyde_input": 400, "hyde_output": 250, "genre_input": 600, "genre_output": 20,
     "embed_input": 300, "listwise_input": 18_000, "listwise_output": 3_000, "cohere_units": 1,
+    "proposer_output": 200,
 }
 # Bounds the code does not set itself: a system prompt plus the question.
 PROMPT_BOUND = 2_000
@@ -217,9 +218,15 @@ def forecast(
     max_card_tokens: int = MAX_CARD_TOKENS,
     rates: Mapping[str, tuple[float, float]] | None = None,
     cohere_per_unit: float | None = None,
+    citation_tokens: Callable[[str, tuple[str, ...]], tuple[int, int]] | None = None,
 ) -> Forecast:
     """Price ``plan``. ``rates`` (model -> $ per million input, output tokens) and
-    ``cohere_per_unit`` default to the pinned production rates."""
+    ``cohere_per_unit`` default to the pinned production rates.
+
+    ``citation_tokens(level, collections)`` bounds one citation-proposer call (#728) as
+    (input, output) tokens (``CitationSetup.worst_tokens``, whose input budgets a question of
+    ``proposer.QUESTION_MAX_TOKENS``). Without it a citation arm's proposer is unpriced (its
+    catalogue's size is unknown here), so the forecast is unbounded and a paid run refuses."""
     from app.config import settings
     from app.rag.steps import cost_tracker as ct
 
@@ -316,6 +323,22 @@ def forecast(
             w = tokens(model, (PROMPT_BOUND + QUESTION_BOUND + pool * max_card_tokens) * LLM_TRIES,
                        settings.llm_rerank_max_tokens * LLM_TRIES)
             add("listwise", model, 1, e, w)
+        citation = getattr(_arm_config(arm), "citation", None) if arm.pipeline is not None else None
+        if citation is not None:
+            from theoeval.proposer import QUESTION_MAX_TOKENS, model_id
+
+            model = model_id(citation.proposer_model)
+            if citation_tokens is None:
+                unpriced.add(f"{model} (citation proposer: no catalogue to bound its prompt)")
+                add("citations", model, 1, None, None)
+            else:
+                n_in, n_out = citation_tokens(citation.level, tuple(sorted(set(cols))))
+                # The longest question the API accepts, past the proposer's own budget for one.
+                n_in += max(QUESTION_BOUND - QUESTION_MAX_TOKENS, 0)
+                # Counted per search: a proposal shared across arms is bought once, so this is
+                # an upper bound, like a shared capture's per-item re-attempt bound.
+                add("citations", model, 1, tokens(model, n_in, EXPECTED["proposer_output"]),
+                    tokens(model, n_in * LLM_TRIES, n_out * LLM_TRIES))
         item_worst.append(sum(worst_usd.values()) - before + this_capture)
 
     # Where the worst case comes from, stage by stage: why it sits above the expected figure.
@@ -328,6 +351,8 @@ def forecast(
                      f"{max_card_tokens:,} tokens and the longest output, x {LLM_TRIES} tries"),
         "hyde": f"expected typical prompt and passage sizes; worst the longest allowed, x {LLM_TRIES} tries",
         "hyde_genre": f"expected a short prompt; worst the longest allowed, x {LLM_TRIES} tries",
+        "citations": (f"expected the whole catalogue prompt once and {EXPECTED['proposer_output']} output "
+                      f"tokens; worst the longest question and the output cap, x {LLM_TRIES} tries"),
         "embed": f"expected {EXPECTED['embed_input']} tokens per text; worst the longest allowed, x {EMBED_TRIES} tries",
     }
     stages = []
