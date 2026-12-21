@@ -307,7 +307,9 @@ class Views:
             if latency_cap is not None and (t is None or t > latency_cap):
                 why.append("its time is unknown" if t is None else f"typically takes {t:.0f} ms, above {latency_cap:g} ms")
             a["filtered_out"] = why
-        frontier, dominated = self._pareto([a for a in arms if not a["filtered_out"]])
+        self._rank(arms)
+        # A setup with no rank is never on the frontier, nor beats one that is.
+        frontier, dominated = self._pareto([a for a in arms if not a["filtered_out"] and a["unranked"] is None])
         for a in arms:
             a["frontier"] = a["arm_id"] in frontier
             a["dominated_by"] = dominated.get(a["arm_id"], [])
@@ -321,6 +323,28 @@ class Views:
                 "frontier_note": "A setup is beaten when another is at least as good on score, typical time and "
                                  "cost, and better on one. Being a best trade-off does not mean the difference is "
                                  "real: the Quality view gives the ranges."}
+
+    def _rank(self, arms: list[dict[str, Any]]) -> None:
+        """Carter's review item 2: a setup is ranked only against setups scored the same way: the
+        same graded pool (version), the same scoring profile, every card graded. One that is not
+        gets no rank, only the reason; the rest are ranked by overall score."""
+        # Defensive until the views read a frozen pool (part B): score_run gives every arm one
+        # pool label today. Setups on different pools are none of them ranked, never a majority.
+        pools = {s.pool_version for s in self.scores if s.case_id is None and s.value is not None}
+        for a in arms:
+            why = []
+            if a["Q"]["value"] is None:
+                why.append("no overall score on the questions every setup answered")
+            elif len(pools) > 1:
+                why.append("the setups were scored against different sets of graded passages")
+            if a["pool_judged"] is not None and a["pool_judged"] < 1:
+                why.append(f"grading is incomplete (only {_pct(a['pool_judged'])} of the passages graded)")
+            a["unranked"] = "; ".join(why) or None
+        order = sorted((a for a in arms if a["unranked"] is None), key=lambda a: -a["Q"]["value"])
+        for a in arms:
+            a["rank"] = None
+        for i, a in enumerate(order, start=1):
+            a["rank"] = i
 
     @staticmethod
     def _pareto(arms: list[dict[str, Any]]) -> tuple[set[str], dict[str, list[str]]]:
@@ -915,8 +939,9 @@ class Views:
             "lower": sum(d["displayed"] < d["raw"] for d in differ),
             "note": "Each passage graded alone (raw: the quality of what the search found) and with an attached "
                     "context the reader sees beside it (displayed: the quality of the card the reader gets), one "
-                    "row per context. The two are kept apart and never added together; scores use the raw "
-                    "grade. A disagreement shows where the context changes what the passage means."
+                    "row per context. The two are kept apart and never added together: R and nDCG use the raw "
+                    "grade; Y and P use the displayed grade in its place. A disagreement shows where the context "
+                    "changes what the passage means."
                     if compared else
                     "No passage in this run was graded both alone and with its displayed context."}
         prefs = [j for j in self.r.judgments if j.task == "preference" and j.status == "valid"]
