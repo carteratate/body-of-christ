@@ -63,7 +63,7 @@ export function ViewShell({
         </p>
       ) : (
         <div className="small muted" data-testid="compared-on">
-          Setups are compared on the same {n} question{n === 1 ? "" : "s"}, measured against setup{" "}
+          Setups are scored on the same {n} question{n === 1 ? "" : "s"}, measured against setup{" "}
           <strong>{head.baseline ?? "—"}</strong>. <Explain label="Why only these?">{SAME_QUESTIONS_HELP}</Explain>
         </div>
       )}

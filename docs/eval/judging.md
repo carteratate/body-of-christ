@@ -161,6 +161,43 @@ is its raw grade. It returns the median of the valid draws, keeping every draw. 
 it returns `Unknown(not_in_pool | unjudged | no_valid_draw | unjudgeable)`, never 0.
 `coverage()` gives the judged fraction.
 
+## Raw and displayed-context grades
+
+Some cards show a passage with attached material, such as an objection beside its reply.
+Such a passage can have two grades:
+
+- **Raw:** the passage alone, as retrieval found it.
+- **Displayed-context:** the passage as the reader saw it, with what was attached.
+
+Both are judged blind and stored as separate judgments. Each is the median of its own
+draws. Which one a measure uses:
+
+| Measure | Grade | Why |
+|---|---|---|
+| The pool, R, nDCG@3 and @5, stage and trace figures, recall | raw | They measure retrieval and ranking. The pool's ideal ordering is built from raw grades, so the cards are ranked on the same kind of grade. |
+| Y (yield) and P (signal) | displayed-context, when the card had attached material | They measure what the reader got from the cards shown. |
+| C and H | set grades | The judge reads the displayed set as shown. |
+| Diagnostics beside Q (strong precision, weak burden, hit@k, first strong rank, known recall), the grade histogram and rank curve | raw | They describe what retrieval put on the cards, comparable across arms whatever each attached. |
+
+The rules:
+- A card counts once in each measure, so the two grades are never added together or
+  averaged into one.
+- A card with no attached material has one grade: its raw grade serves everywhere.
+- If a card shown with attached material has no valid displayed-context grade (not judged
+  yet, or no valid draw), its raw grade stands in for Y and P. The attempt is flagged with
+  how many cards this happened to, so the figure is never silently mixed.
+- The displayed-context judgments that a score uses are listed among its contributing
+  judgments. The Reliability page lists where the two grades differ
+  (`judge.context`, #726).
+
+Today's live runs record attached material as stage events (an objection stitched beside
+its reply) but give the passage no context hash, so its displayed variant is not judged
+yet. Those cards keep their raw grade for Y and P, and the attempt is flagged. When an
+attempt records what it attached, only the cards it attached material to take the
+displayed-context grade: a card it showed alone keeps its raw grade, even if another arm
+showed the same passage with context. A run that records no attachments (the fixtures)
+goes by the passage record.
+
 ## First real run (Carter)
 
 From `services/api`:
