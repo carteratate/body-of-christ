@@ -1,0 +1,14 @@
+{
+  "name": "known-failures",
+  "description": "Known retrieval failures carried forward as cases (gap G21), one per item on the RF list in docs/corpus-cleanup/P4-P5-republish-expand.md: verse lookup inside a pericope, archaic verbs, the same Father twice, the Compendium's Q&A form, joint replies, near-duplicate canons, the per-chapter cap, curia authority, the theologians' single HyDE prompt. Diagnostic: outside the 100, never averaged with a benchmark suite. Draft until Carter has read them.",
+  "subset_of": [
+    "diagnostics"
+  ],
+  "expect_count": 9,
+  "source": "diagnostics",
+  "select": {
+    "tags": [
+      "known-failure"
+    ]
+  }
+}

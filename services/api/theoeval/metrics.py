@@ -123,16 +123,16 @@ class ExactScore:
 def missing_works(case: Case, shown: Sequence[Passage]) -> list[str]:
     """The works an ``includes_each_work`` assertion names that no displayed card comes from.
     A diagnostic, not a promotion block: other sources beside the named works are never
-    penalized. A card matches when its document title, normalized, contains the work's name
-    ("Rerum Novarum" matches "Rerum Novarum (On Capital and Labor)"; "On the Incarnation of the
-    Word" never matches "On the Incarnation of the Lord")."""
-    titles = [normalize_reference(p.document_title) for p in shown if p.document_title]
+    penalized. A card matches when its document title is the work's name or starts with it at
+    a boundary ("Rerum Novarum" matches "Rerum Novarum (On Capital and Labor)"; "John" never
+    matches "1 John", "Homilies on the Gospel of Saint John" or "Letter to John of Jerusalem";
+    "On the Incarnation of the Word" never matches "On the Incarnation of the Lord")."""
+    titles = [p.document_title for p in shown if p.document_title]
     out = []
     for a in case.assertions:
         if a.kind != "includes_each_work":
             continue
-        want = normalize_reference(a.value)
-        if not any(want in t for t in titles):
+        if not any(reference_matches(a.value, t) for t in titles):
             out.append(a.value)
     return out
 
