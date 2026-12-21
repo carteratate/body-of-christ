@@ -81,9 +81,6 @@ ALLOW_EMPTY = {
     # error and empty states of the judging section: the samples are healthy runs
     "reliability.arms_data[].missing_set_judgments",
     "reliability.judge.calibration",
-    # the offline samples judge each passage in one context only, so no raw-vs-displayed
-    # grade disagreement exists to list (#726 added the section; #718 the samples)
-    "reliability.judge.context.disagreements",
     "reliability.judging.calibration.bad_fields",
     "reliability.judging.calibration.unknown_keys",
     "reliability.judging.error",
