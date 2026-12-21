@@ -46,6 +46,11 @@ PRODUCTION = "hyde_cohere_luna_seats10t80_ftsminmatch"  # app/rag/pipeline.py's 
 LIVE_SUITE = "smoke-10"
 
 
+# The account a subscription step judges on, as `trial show` prints it; Carter's two are
+# $HOME/.claude-a and $HOME/.claude-b.
+ACCOUNT = "$HOME/.claude-a"
+
+
 @dataclass(frozen=True)
 class Step:
     kind: Kind
@@ -54,7 +59,10 @@ class Step:
     says: str  # what it does, in plain words
 
     def command(self, **values: str) -> str:
-        return " ".join([".venv/bin/python", "-m", self.module, *(a.format(**values) for a in self.args)])
+        # A subscription step names the account it judges on: without CLAUDE_CONFIG_DIR the
+        # preflight refuses (claude would read ~/.claude, which may be another login).
+        account = [f"CLAUDE_CONFIG_DIR={values.get('account', ACCOUNT)}"] if self.kind == "subscription" else []
+        return " ".join([*account, ".venv/bin/python", "-m", self.module, *(a.format(**values) for a in self.args)])
 
 
 @dataclass(frozen=True)
@@ -237,8 +245,10 @@ def _stand_ins(home: Path, trial: int) -> Iterator[Any]:
     cli = RehearsalCli()
     operator = home / "operator"
     (operator / ".claude").mkdir(parents=True, exist_ok=True)
+    (operator / ".claude-a").mkdir(parents=True, exist_ok=True)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE_", "AWS_"))}
-    env.update({"THEOEVAL_HOME": str(home), "HOME": str(operator)})
+    # The account is named, as the real trial's commands name it (CLAUDE_CONFIG_DIR=...).
+    env.update({"THEOEVAL_HOME": str(home), "HOME": str(operator), "CLAUDE_CONFIG_DIR": str(operator / ".claude-a")})
     with contextlib.ExitStack() as stack:
         stack.enter_context(mock.patch.dict(os.environ, env, clear=True))
         for target in _modules_holding(backend.SubprocessPort, (backend, judge_main)):
