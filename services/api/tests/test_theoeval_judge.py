@@ -1274,3 +1274,185 @@ def test_the_judges_child_never_gets_a_key_whatever_the_operator_set(tmp_path):
     child = clean_env(env)
     assert not {k for k in child if "KEY" in k or "TOKEN" in k or k.startswith(("ANTHROPIC_", "CLAUDE_CODE_"))}
     assert child["CLAUDE_CONFIG_DIR"] == env["CLAUDE_CONFIG_DIR"]  # the named account, and only that
+
+def test_a_limit_wins_over_a_span_that_fails_to_write(prep, tmp_path):
+    """Recorded as an error, a limit would not stop the queue: the limit must win."""
+    limited = CliResult(0, stream("", limits=[{"status": "rejected", "resetsAt": 55}]), "")
+    cli = FakeCli(script={0: limited})
+    q = _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path))
+    real = q.run.append
+
+    def failing_spans(record):
+        if isinstance(record, ProviderSpan):
+            raise OSError("disk full")
+        real(record)
+
+    q.run.append = failing_spans  # type: ignore[method-assign]
+    r = q.run_queue()
+    assert r.stopped == "subscription_limit" and r.resets_at == 55 and r.dispatched == 1
+    assert cli.judge_calls == 1  # nothing dispatched after the limit
+    (ev,) = [e for e in prep.run.iter(JobEvent) if e.state != "dispatched"]
+    assert ev.state == "limit" and "span not written: OSError" in (ev.detail or "")
+
+
+def test_a_limit_after_a_pause_is_what_the_session_reports(prep, tmp_path):
+    """A pause (or a ceiling) can stop dispatch first; a limit that then arrives from a try
+    still in flight is the stop the report names, with its reset time."""
+    import threading
+
+    paused = threading.Event()
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2),
+               should_pause=paused.is_set)
+    started: list[str] = []
+    gates: dict[str, threading.Event] = {}
+    outcome: dict[str, str] = {}
+    cond = threading.Condition()
+
+    def gated_try(job, try_no):
+        with cond:
+            started.append(job.job_id)
+            gates[job.job_id] = threading.Event()
+            cond.notify_all()
+        gates[job.job_id].wait(10)
+        state = outcome[job.job_id]
+        return state, CallResult(outcome="limit" if state == "limit" else "ok", resets_at=88), (
+            "five-hour limit" if state == "limit" else None)
+
+    q._try = gated_try  # type: ignore[method-assign]
+    out: list = []
+    worker = threading.Thread(target=lambda: out.append(q.run_queue()), daemon=True)
+    worker.start()
+    with cond:
+        assert cond.wait_for(lambda: len(started) == 2, 10)
+    a, b = started
+    paused.set()
+    outcome[b] = "valid"
+    gates[b].set()  # a slot opens: the pause is seen and recorded first
+    for _ in range(1000):
+        if any(e.state == "valid" for e in prep.run.iter(JobEvent)):
+            break
+        threading.Event().wait(0.01)
+    else:
+        pytest.fail("the valid try was never recorded")
+    outcome[a] = "limit"
+    gates[a].set()
+    worker.join(10)
+    assert not worker.is_alive()
+    (r,) = out
+    assert len(started) == 2
+    assert r.stopped == "subscription_limit" and r.resets_at == 88 and r.detail == "five-hour limit"
+    assert JobBook.load(prep.run).state(a) == "limit" and a in r.remaining
+
+
+class _Gated:
+    """Runs a queue on a thread with each try held until the test releases it."""
+
+    def __init__(self, q):
+        import threading
+
+        self.threading = threading
+        self.q, self.started, self.gates, self.outcome = q, [], {}, {}
+        self.cond = threading.Condition()
+        self.out: list = []
+        q._try = self._try  # type: ignore[method-assign]
+        self.worker = threading.Thread(target=lambda: self.out.append(q.run_queue()), daemon=True)
+
+    def _try(self, job, try_no):
+        with self.cond:
+            self.started.append(job.job_id)
+            self.gates[job.job_id] = self.threading.Event()
+            self.cond.notify_all()
+        self.gates[job.job_id].wait(10)
+        state = self.outcome[job.job_id]
+        outcome = state if state in ("limit", "billing", "breach") else "ok"
+        return state, CallResult(outcome=outcome, resets_at=66 if state == "limit" else None), (
+            f"{state} from the backend" if outcome != "ok" else None)
+
+    def wait_started(self, n):
+        with self.cond:
+            assert self.cond.wait_for(lambda: len(self.started) == n, 10)
+
+    def release(self, job_id, state):
+        self.outcome[job_id] = state
+        self.gates[job_id].set()
+
+    def until(self, test):
+        for _ in range(1000):
+            if test():
+                return
+            self.threading.Event().wait(0.01)
+        pytest.fail("never happened")
+
+    def result(self):
+        self.worker.join(10)
+        assert not self.worker.is_alive()
+        (r,) = self.out
+        return r
+
+
+def test_a_limit_whose_record_fails_still_stops_and_the_other_tries_drain(prep, tmp_path):
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2))
+    real = q.run.append
+    g = _Gated(q)
+    failed = g.threading.Event()
+
+    def failing_limit_events(record):
+        if isinstance(record, JobEvent) and record.state == "limit":
+            failed.set()  # the stop is set before this write, so it holds from here on
+            raise OSError("disk full")
+        real(record)
+
+    q.run.append = failing_limit_events  # type: ignore[method-assign]
+    g.worker.start()
+    g.wait_started(2)
+    a, b = g.started
+    g.release(a, "limit")
+    assert failed.wait(10)
+    g.release(b, "valid")  # a slot opens after the failed record: nothing may start in it
+    r = g.result()
+    assert len(g.started) == 2  # nothing dispatched after the limit
+    assert r.stopped == "subscription_limit" and r.resets_at == 66
+    assert "limit from the backend" in r.detail and f"could not record try 1 of {a}" in r.detail
+    assert [e.job_id for e in prep.run.iter(JobEvent) if e.state == "valid"] == [b]  # still drained and recorded
+
+
+def test_a_dispatch_that_fails_to_record_stops_and_the_try_in_flight_drains(prep, tmp_path):
+    # #754 review: a full disk at the dispatch write must not crash the queue with a try in
+    # flight; that try (here a limit) is still recorded, so a resume never counts it as failed.
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2))
+    real = q.run.append
+    g = _Gated(q)
+    dispatched: list[str] = []
+
+    def second_dispatch_fails(record):
+        if isinstance(record, JobEvent) and record.state == "dispatched":
+            dispatched.append(record.job_id)
+            if len(dispatched) == 2:
+                raise OSError("disk full")
+        real(record)
+
+    q.run.append = second_dispatch_fails  # type: ignore[method-assign]
+    g.worker.start()
+    g.wait_started(1)
+    (a,) = g.started
+    g.release(a, "limit")
+    r = g.result()
+    assert g.started == [a]  # the job whose dispatch was not recorded never started
+    assert r.stopped == "subscription_limit" and r.resets_at == 66
+    assert "could not record the dispatch of" in r.detail
+    assert [e.job_id for e in prep.run.iter(JobEvent) if e.state == "limit"] == [a]
+    assert dispatched[1] in r.remaining  # still pending, not lost
+
+
+def test_the_most_serious_backend_stop_is_reported_whatever_the_order(prep, tmp_path):
+    q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2))
+    g = _Gated(q)
+    g.worker.start()
+    g.wait_started(2)
+    a, b = g.started
+    g.release(a, "limit")
+    g.until(lambda: any(e.state == "limit" for e in prep.run.iter(JobEvent)))
+    g.release(b, "billing")
+    r = g.result()
+    assert r.stopped == "billing" and r.detail == "billing from the backend"
+    assert r.resets_at == 66  # the limit's reset time is kept too
