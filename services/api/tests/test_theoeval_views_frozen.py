@@ -106,3 +106,35 @@ def test_a_corrupt_choice_record_scores_nothing_instead_of_failing(tmp_path):
     (rd.path / "derived" / FROZEN_CHOICE).write_text("{not json")
     v = _views(rd)
     assert "cannot be read" in v.overview()["pool"]["note"] and v.scores == []
+
+
+def test_reliability_reads_only_this_runs_questions_from_a_judging_run(tmp_path):
+    """A judging run can also have judged other runs' questions: those say nothing about this run."""
+    rd, judge, passage = _split(tmp_path)
+    score_against_pool("capture", tmp_path)
+    before = _views(rd).reliability()["judge"]["statuses"]
+    judge.append(passage[0].model_copy(update={"judgment_id": "elsewhere", "case_id": "another-question"}))
+    v = _views(rd)
+    assert all(j.case_id != "another-question" for j in v.judgments)
+    # The extra draw changes the pool's label (grades changed), so nothing is scored, but the
+    # judge counts still describe this run's questions only.
+    assert v.reliability()["judge"]["statuses"] == before
+
+
+def test_a_pool_entry_only_another_run_found_still_counts_in_the_diagnostics(tmp_path, monkeypatch):
+    rd = _pooled_sample(tmp_path, "diag", "diag-pool")
+    reader = RunReader(rd.path)
+    case = next(iter(reader.pools))
+    known = reader.pools[case]
+    fake = type("F", (), {
+        "key": staticmethod(lambda p: "sub:" + p.passage_id),
+        "inputs": lambda self, passages, events: (
+            {case: ["sub:" + p for p in known] + ["sub:elsewhere"]},
+            {**{(case, "sub:" + p): (3, ["j"]) for p in known}, (case, "sub:elsewhere"): (4, ["j2"])}),
+    })()
+    monkeypatch.setattr(RunReader, "scoring_basis", property(lambda self: (fake, [], {"frozen": True})))
+    grades, pools = reader.basis_grades
+    assert "sub:elsewhere" in pools[case] and grades[(case, "sub:elsewhere")][0] == 4
+    v = Views(reader)
+    assert v.pool_grades(case)["sub:elsewhere"] == 4  # the ideal the diagnostics measure against keeps it
+    assert reader.case(case)["pool"]  # the case page lists it without a passage record

@@ -147,11 +147,13 @@ class Views:
         score`` recorded, or the run's own grades, so the views and ``compare`` agree."""
         return self.r.scoring_basis
 
-    @property
+    @cached_property
     def judgments(self) -> list[Any]:
         """The judgments the scores are graded by: the run's own, or those of every run that
-        judged its frozen pool."""
-        return self.r.scoring_basis[1]
+        judged its frozen pool, limited to this run's questions (a judging run can also have
+        judged other runs' questions, which say nothing about this one)."""
+        cases = {a.case_id for a in self.r.attempts} | set(self.r.cases)
+        return [j for j in self.r.scoring_basis[1] if j.case_id in cases]
 
     @cached_property
     def scored(self):

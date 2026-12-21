@@ -392,7 +392,12 @@ class RunReader:
                         "scores with another run's may mislead, because each run's grades differ. To compare runs, "
                         "rescore them against one fixed set of graded passages (the theoeval score command)."}
         runs = self.path.parent
-        key = (str(self.path), json.dumps(choice, sort_keys=True), _judging_stamp(runs))
+        pool_dir = runs.parent / "pools" / str(choice.get("pool"))
+        try:
+            pool_stamp = pool_dir.stat().st_mtime
+        except OSError:
+            pool_stamp = None  # a deleted pool is a new key, so the views notice at once
+        key = (str(self.path), json.dumps(choice, sort_keys=True), _judging_stamp(runs), pool_stamp)
         if key not in _BASIS_CACHE:
             try:
                 frozen, judgments, _ = frozen_pool_for(self.path.name, runs.parent, pool=choice["pool"],
@@ -429,8 +434,10 @@ class RunReader:
         by_key: dict[str, list[str]] = defaultdict(list)
         for pid, p in self.passage_records.items():
             by_key[frozen.key(p)].append(pid)
-        out_grades = {(c, pid): g for (c, k), g in grades.items() for pid in by_key.get(k, [])}
-        out_pools = {c: sorted({pid for k in ks for pid in by_key.get(k, [])[:1]}) for c, ks in pools.items()}
+        # An entry only another run found has no passage id here: it keeps its subject key, so it
+        # still sets the ideal the diagnostics and gap reports measure against, as it does for Q.
+        out_grades = {(c, pid): g for (c, k), g in grades.items() for pid in by_key.get(k, [k])}
+        out_pools = {c: sorted({(by_key.get(k) or [k])[0] for k in ks}) for c, ks in pools.items()}
         return out_grades, out_pools
 
     def exclusions(self, profile: Profile = ORIGINAL) -> list[dict[str, Any]]:
@@ -668,7 +675,10 @@ class RunReader:
                            for (arm, prof), r in frozen.items() if arm == a.arm_id},
             })
         pool = sorted(({"passage_id": pid, "grade": (self.basis_grades[0].get((case_id, pid)) or (None,))[0],
-                        "reference": passages[pid]["reference"], "document_title": passages[pid]["document_title"]}
+                        # A pool entry only another run found has no record here, only its subject.
+                        "reference": passages.get(pid, {}).get("reference"),
+                        "document_title": passages.get(pid, {}).get("document_title")
+                        or "found only by another run judged into the same fixed set"}
                        for pid in self.basis_grades[1].get(case_id, [])), key=lambda r: (-(r["grade"] if r["grade"] is not None else -1), r["passage_id"]))
         return {"run": self.run_summary(), "indicators": self.indicators(), "case": self._case(case_id),
                 "pool": pool, "arms": out_arms}

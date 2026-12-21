@@ -46,8 +46,8 @@ def _views(judgments, scores=(), paired=(), profiles=("open",)):
 
     v = Views.__new__(Views)
     cases = {f"q{i}": SimpleNamespace(profile=p) for i, p in enumerate(profiles)}
-    v.__dict__.update(r=SimpleNamespace(judgments=list(judgments), cases=cases,
-                                        scoring_basis=(None, list(judgments), {})), scores=list(scores),
+    v.__dict__.update(r=SimpleNamespace(judgments=list(judgments), cases=cases), judgments=list(judgments),
+                      scores=list(scores),
                       paired_cases=list(paired))
     return v
 
