@@ -154,7 +154,7 @@ def test_usage_comes_from_the_hourly_log_around_the_run(tmp_path):
                    "2026-12-21T03:30:00-05:00,b,50,60\n"
                    "2026-12-21T03:59:00-05:00,a,12,31\n"
                    "2026-12-21T04:10:00-05:00,a,?,?\n"
-                   "2026-12-21T04:30:00,a,19,33\n"  # no zone: read as local, never a crash
+                   "2026-12-22T04:30:00,a,19,33\n"  # no zone: read as local (after the run in any zone), never a crash
                    "2026-12-21T05:30:00-05:00,a,25,35\n")
     before, after = readings_from_log(log, "a", T0, T0 + timedelta(minutes=5))
     assert (before.session_pct, before.week_pct) == (12, 31) and after is not None
