@@ -565,9 +565,14 @@ def test_one_passage_id_with_two_texts_across_sources_is_refused(manifest, sourc
     other.passages[first.passage_id] = other.passages[first.passage_id].model_copy(update={"content_sha256": "0" * 64})
     pairs = list(manifest.pairs)
     pairs[pairs.index(second)] = second.model_copy(update={"source_run": "src-2", "passage_id": first.passage_id})
-    with pytest.raises(ValueError, match="different text in two source runs"):
+    with pytest.raises(ValueError, match="different text or attribution in two source runs"):
         prepare_calibration_run(manifest.model_copy(update={"pairs": tuple(pairs)}), [source, other], cases,
                                 run_id="cal-clash", home=None, model=MODEL, effort="high", created_at=AT)
+    # The same text with a repaired date: the queue would refuse those jobs mid-run.
+    other.passages[first.passage_id] = source.passages[first.passage_id].model_copy(update={"date": "c. 1999"})
+    with pytest.raises(ValueError, match="different text or attribution"):
+        prepare_calibration_run(manifest.model_copy(update={"pairs": tuple(pairs)}), [source, other], cases,
+                                run_id="cal-clash-2", home=None, model=MODEL, effort="high", created_at=AT)
 
 
 def test_the_forecast_warns_when_the_pilot_judged_with_another_model(source, capsys):
@@ -625,3 +630,75 @@ def test_after_judging_the_suggested_ceiling_covers_the_whole_run(manifest, sour
     assert used > 0 and ceiling > used and f"{used:,} tokens this run has already used" in md
     report = _judge(run, cases, FakeJudge(), limits=Limits(max_tokens=ceiling))
     assert report.complete
+
+
+# --- Gap J8: proposing a batch size ------------------------------------------------------------
+
+
+def _ps(n, within, severe, kappa):
+    return PairStats(n=n, exact=within, within_one=within, severe=severe, kappa=kappa)
+
+
+def test_the_largest_batch_that_holds_is_proposed_and_none_is_skipped_over():
+    from theoeval.calibration.agreement import recommend_batch
+
+    rep = {"passage:b1": _ps(300, 0.97, 3, 0.82)}
+    vs = {"passage:b5": _ps(100, 0.98, 1, 0.81), "passage:b10": _ps(100, 0.96, 2, 0.79),
+          "passage:b25": _ps(100, 0.91, 5, 0.72)}
+    got = recommend_batch(rep, vs)
+    assert got["batch"] == "passage:b10"
+    assert [c["holds"] for c in got["checked"]] == [True, True, False]
+    assert "within one grade 91%" in got["checked"][2]["why"] and "severe 5%" in got["checked"][2]["why"]
+    # b10 fails on kappa alone, so b25 is not proposed even though it would hold.
+    vs["passage:b10"] = _ps(100, 0.99, 0, 0.70)
+    vs["passage:b25"] = _ps(100, 0.99, 0, 0.82)
+    assert recommend_batch(rep, vs)["batch"] == "passage:b5"
+    assert recommend_batch({}, vs)["batch"] is None  # no single-passage baseline, nothing to propose
+    # A planned size with no valid grade at all (every output invalid) stops the proposal too.
+    vs = {"passage:b5": _ps(100, 0.98, 1, 0.81), "passage:b25": _ps(100, 0.99, 0, 0.82)}
+    got = recommend_batch(rep, vs, planned=["passage:b1", "passage:b5", "passage:b10", "passage:b25", "set"])
+    assert got["batch"] == "passage:b5" and got["checked"][1]["why"] == "no valid judgments"
+    # A size with jobs still to judge does not hold yet, whatever its figures so far.
+    vs = {"passage:b5": _ps(100, 0.98, 1, 0.81), "passage:b10": _ps(3, 1.0, 0, 0.82)}
+    got = recommend_batch(rep, vs, unfinished={"passage:b10"})
+    assert got["batch"] == "passage:b5" and got["checked"][1]["why"] == "still being judged"
+    assert recommend_batch(rep, vs, unfinished={"passage:b1"})["batch"] is None  # none yet
+    # Finished, but on fewer pairs (one was unjudgeable): compared on the pairs it has.
+    assert recommend_batch(rep, {"passage:b5": _ps(97, 0.98, 1, 0.81)})["batch"] == "passage:b5"
+    # But pairs missing because the judge kept failing at that size: it does not hold.
+    got = recommend_batch(rep, {"passage:b5": _ps(97, 0.98, 1, 0.81)}, exhausted={"passage:b5": 1})
+    assert got["batch"] == "passage:b1" and "out of tries" in got["checked"][0]["why"]
+
+
+def test_the_report_proposes_a_batch(manifest, source, cases):
+    run, _ = _prepare(manifest, source, cases, run_id="j8", batch_sizes=(1, 5), repeats=2)
+    _judge(run, cases, FakeJudge())
+    r = write_report(run)
+    assert r.batch_choice["batch"] == "passage:b5"  # the fake judge grades the same alone and in a batch
+    md = (run.path / "derived" / "calibration_agreement.md").read_text()
+    assert "## Batch size" in md and "You confirm it" in md
+
+
+def test_a_report_during_judging_proposes_nothing_past_what_is_finished(manifest, source, cases):
+    run, _ = _prepare(manifest, source, cases, run_id="j8-part", batch_sizes=(1, 5), repeats=2)
+    _judge(run, cases, FakeJudge(), limits=Limits(max_jobs=3))
+    r = write_report(run)
+    assert r.batch_choice["batch"] is None
+    assert all(not c["holds"] for c in r.batch_choice["checked"])
+
+
+def test_a_size_whose_jobs_ran_out_of_tries_on_invalid_output_is_not_proposed(manifest, source, cases):
+    run, _ = _prepare(manifest, source, cases, run_id="j8-bad", batch_sizes=(1, 5), repeats=2)
+    garbage = CallResult(outcome="ok", text="not a verdict", usage={"input_tokens": 10}, usage_known=True)
+
+    class FailsAtFive(FakeJudge):
+        """Valid alone, unusable once five or more passages share a prompt."""
+
+        def call(self, prompt):
+            return garbage if prompt.count("[g") >= 5 else super().call(prompt)
+
+    _judge(run, cases, FailsAtFive())  # the default retry cap, the one the report uses
+    r = write_report(run)
+    assert r.batch_choice["batch"] == "passage:b1"
+    (b5_check,) = [c for c in r.batch_choice["checked"] if c["condition"] == "passage:b5"]
+    assert not b5_check["holds"] and "out of tries" in b5_check["why"]
