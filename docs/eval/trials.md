@@ -120,9 +120,11 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
 6. **`score`** prints `run trial1-sample rescored against pool prayer-pool/v1+…:
    original-v1 4 score(s), position-v1 4 score(s)`.
 7. **The dashboard** (`dashboard --host 0.0.0.0`, then http://lenovo:3100 from your phone or
-   laptop): open run `trial1-sample`. After `score`, every view grades from the judge's pool
-   (#759): each view's heading names `prayer-pool`, and the question page shows the judge's
-   grades in place of the hand-written ones. If port 3100 or 8765 is taken by another session, add
+   laptop): open run `trial1-sample`. After `score`, the dashboard grades from the judge's
+   pool (#759). Overview, Quality, Reliability and Citations each say, in a line under the
+   tabs, "Scored against a fixed set of graded passages, 'prayer-pool' (version 1)" (before
+   `score` it says the run's own grades), and the question page shows the judge's grades in
+   place of the hand-written ones. If port 3100 or 8765 is taken by another session, add
    `--port 3101 --api-port 8766` (any free pair) and open that port instead.
 
 **What to look for.**

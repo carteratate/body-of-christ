@@ -399,6 +399,8 @@ has a "What is this?" box. The ones the tour uses:
 2. **Overview (3 minutes).** The leaderboard ranks the setups by overall score. The chart
    plots the score against time, with cost as the size of each dot.
    - Tap any number to see what it means and how it was computed.
+   - A setup that can't be compared (scored on a different set of grades, or not wholly
+     graded) gets no rank: it shows "–" with its reason and comes last (#755).
    - A setup missing a score, a time, a cost or complete grades says why in place of an answer
      under "Best trade-off?".
    - The Fastlane run opens with a message saying why its setups can't be compared: it has
@@ -455,8 +457,9 @@ platform's own forecasts, at the pinned production prices of 23 September 2026.
   them; that is an estimate, not a ceiling, since a request may be tried up to three times
   and the judge's thinking is not counted.
 - **It tells us:** whether real judging works on your subscription. Then `theoeval score`
-  scores the prayer example against the judge's grades, so you can read them beside the
-  hand-written ones.
+  scores the prayer example against the judge's grades, and the dashboard shows the judge's
+  grades in place of the hand-written ones (#759). To see the hand-written ones beside them,
+  open a fresh `sample` run.
 
 **Trial 2: the calibration pilot, first question**
 - **What runs:** the prayer question from the offline sample run (trial 1's first step).
