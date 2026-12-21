@@ -110,16 +110,20 @@ $520 to about $300.
 The full matrix would cost far more: roughly $5,000 and over 37,000 judge requests. Every
 setup would run 100 questions three times, at about $0.04 to $0.50 a search.
 
-**The cap you approve is not the expected figure.** Every paid run refuses to start unless
-its cap covers the worst case, which assumes every request is retried as often as the code
-allows.
-- For production's searches, the worst case has run about 350 times the expected figure.
-  Trial 3 expects $0.36 and needs a cap of $126.54.
-- The proposer's worst case is not known until eval2b prices it.
+**The cap you approve is not the expected figure.** A paid run starts once its cap covers
+the next search at its worst, and it stops cleanly when the cap runs out, keeping what it
+bought. So a cap can sit close to the expected figure, with some margin above it.
+- For production's searches, one search costs at most $0.76. A whole smoke-10 run costs at
+  most $7.59, or $45.54 if every search were also redone up to five times. Trial 3
+  expects $0.36 and runs under a $5 cap.
+- The proposer's worst case is not known until eval2b prices it. It adds to each search's
+  worst case, and so to the smallest cap a gate can start with.
+- A cap below a gate's expected figure stops that gate partway, after some of its
+  searches. Its results would then be incomplete, so each gate's cap should be at least
+  about twice its expected figure.
 
-So each gate asks for a cap much larger than the figures above, while the expected spend
-stays near them. `python -m theoeval plan --approval` prints both for each gate before you
-decide.
+`python -m theoeval plan --approval --cap USD` prints, for each gate, the cap's check and
+how many searches it covers at their worst, before you decide.
 
 ## How the figures were estimated
 
