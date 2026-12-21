@@ -2,12 +2,14 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
+import { Grade } from "@/components/Grade";
 import { Judging } from "@/components/Judging";
 import { toQuery } from "@/components/RunNav";
 import { Explain } from "@/components/Explain";
 import { degradationText, plainReason, questionText } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import { cohortArms, num } from "@/lib/format";
+import type { ReliabilityView } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -188,7 +190,7 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
 
       <h2>Grading</h2>
       <p className="small">
-        Grades by outcome:{" "}
+        Grades by outcome (this count includes the grades made with context, shown below):{" "}
         {Object.entries(v.judge.statuses)
           .map(([k, n]) => `${n} ${STATUS[k] ?? k}`)
           .join(", ") || "none yet"}
@@ -199,7 +201,108 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
         Head-to-head comparisons among this run&apos;s grades: {v.judge.preferences} ({v.judge.swapped} shown with the
         two sides swapped, to check the judge does not favour one side). {v.quota_note}
       </p>
+      <ContextGrades v={v} run={encodeURIComponent(v.run.run_id)} />
       <Judging j={v.judging} defs={defs} />
     </ViewShell>
+  );
+}
+
+// G6: grades of the same passage read alone and read with the context the reader shows beside it.
+function ContextGrades({ v, run }: { v: ReliabilityView; run: string }) {
+  const c = v.judge.context;
+  const same = c.judged_both - c.disagreements.length;
+  return (
+    <section data-testid="context-grades">
+      <h3>Does the context shown beside a passage change its grade?</h3>
+      <Explain label="What are the two grades?" testid="context-help">
+        <p>
+          Some cards come with a second passage shown beside them, its context: for an objection in the Summa, the reply
+          that answers it; for a reply, the objection it answers. The judge grades such a passage twice, in two separate
+          requests:
+        </p>
+        <ul>
+          <li>
+            <strong>Alone</strong> (the raw grade): the passage as the search found it. This measures the search itself:
+            did it find a good passage?
+          </li>
+          <li>
+            <strong>As shown</strong> (the displayed-context grade): the passage with the context beside it, as the
+            reader sees the card. This measures what the reader finally gets.
+          </li>
+        </ul>
+        <p>
+          They can differ because the context changes what the passage means. An objection read alone can seem to argue
+          against the Church&apos;s teaching and read as weak; with the reply beside it, the card gives the whole answer
+          and can read as stronger. Context can also make a passage look less on point.
+        </p>
+        <p>
+          Both grades are kept so you can look at them, and they are never added together: every score on every tab uses
+          the grade <strong>alone</strong>. A disagreement does not mean the judge is inconsistent (the &quot;graded
+          twice&quot; check above compares the same request twice). It means that for that card, the score measures the
+          search, not what the reader sees. A few disagreements are expected; many, or many in one direction, mean the
+          cards that come with context read better or worse than their scores say.
+        </p>
+      </Explain>
+      {c.judged_both === 0 ? (
+        <p className="small muted">
+          No passage in this run was graded both alone and as shown with its context, so there is nothing to compare.
+        </p>
+      ) : (
+        <>
+          <p className="small">
+            {c.judged_both} passage{c.judged_both === 1 ? " was" : "s were"} graded alone and with their context
+            (counting a passage once for each context it was shown with): {same} got the same grade, {c.higher} a higher
+            grade with the context and {c.lower} a lower one. Grades run from 0 (irrelevant) to 4 (exceptional).{" "}
+            {c.higher !== c.lower &&
+              (c.lower > c.higher
+                ? `Here the context lowered more grades than it raised (${c.lower} against ${c.higher}): cards shown with context may read worse than their scores say.`
+                : `Here the context raised more grades than it lowered (${c.higher} against ${c.lower}): cards shown with context may read better than their scores say.`)}
+          </p>
+          {c.disagreements.length > 0 && (
+            <p className="small">
+              The table has one row per passage and context, and lists only the {c.disagreements.length}{" "}
+              {c.disagreements.length === 1 ? "one" : "ones"} whose two grades differ; ↑ means the grade with the
+              context is higher, ↓ lower.
+            </p>
+          )}
+          {c.disagreements.length > 0 && (
+            <div className="scroll">
+              <table data-testid="context-disagreements">
+                <thead>
+                  <tr>
+                    <th>Question</th>
+                    <th>Passage</th>
+                    <th>Alone</th>
+                    <th>As shown</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.disagreements.map((d) => (
+                    <tr key={`${d.case_id}-${d.subject_hash}`}>
+                      <td>
+                        <Link href={`/runs/${run}/cases/${encodeURIComponent(d.case_id)}`}>
+                          {questionText(v, d.case_id)}
+                        </Link>
+                      </td>
+                      <td>{d.reference ?? d.passage_id}</td>
+                      <td>
+                        <Grade g={d.raw} />
+                      </td>
+                      <td>
+                        <Grade g={d.displayed} />{" "}
+                        <span title={d.displayed > d.raw ? "higher with the context" : "lower with the context"}>
+                          {d.displayed > d.raw ? "↑" : "↓"}
+                        </span>
+                        <span className="sr-only">{d.displayed > d.raw ? "higher" : "lower"}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
+      )}
+    </section>
   );
 }
