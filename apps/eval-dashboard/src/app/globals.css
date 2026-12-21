@@ -606,5 +606,10 @@ fieldset.cohort legend {
   padding: 0;
   margin-bottom: 0.2rem;
 }
+/* G11: one stage, question by question */
+details.transition { margin: 0.6rem 0; border-top: 1px solid var(--line, #ddd); padding-top: 0.4rem; }
+details.transition summary { cursor: pointer; }
+details.transition .instance { margin: 0.3rem 0 0.6rem; }
+tr.cut td { opacity: 0.75; }
 /* A number cell with notes under it wraps instead of widening the table. */
 td.n.wrap { white-space: normal; min-width: 7rem; max-width: 10rem; }

@@ -884,7 +884,7 @@ def make_app(home: Path | None = None) -> FastAPI:
     def view(run_id: str, name: str, request: Request):
         from theoeval.views import Views
 
-        if name not in ("overview", "quality", "trace", "latency", "cost", "reliability", "citations"):
+        if name not in ("overview", "quality", "trace", "transition", "latency", "cost", "reliability", "citations"):
             raise HTTPException(404, "no such view")
         q = dict(request.query_params)
 
@@ -908,6 +908,10 @@ def make_app(home: Path | None = None) -> FastAPI:
                 return v.overview(exclude_blocked=exclude_blocked, **caps)
             if name == "trace":
                 return v.trace(q.get("arm") or v.arm_ids[-1])
+            if name == "transition":
+                if not q.get("stage"):
+                    raise ValueError("the transition view needs a stage")
+                return v.transition(q.get("arm") or v.arm_ids[-1], q["stage"], q.get("case") or None)
             if name == "latency":
                 return v.latency(q.get("attempt") or None)
             return getattr(v, name)()
