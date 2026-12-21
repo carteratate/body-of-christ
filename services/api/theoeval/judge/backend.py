@@ -24,7 +24,10 @@ Every run's ``system/init`` event is checked before its answer is used: no tools
 servers, ``apiKeySource`` "none" (the subscription login, not a key) and the requested model.
 Anything else is an isolation breach and stops the queue. ``rate_limit_event`` drives the
 limit handling: a rejection is a subscription limit (stop scheduling, never buy), and any
-sign that usage credits or overage are on or in use is a billing breach.
+sign that usage credits or overage are on or in use is a billing breach. The CLI sends the
+event only when the limit status changes, so most calls carry none; one in a shape these
+checks do not know (no ``status`` of ``allowed``, ``allowed_warning`` or ``rejected``) is
+also a billing stop, since it cannot show that paid usage is off.
 """
 
 from __future__ import annotations
@@ -185,8 +188,15 @@ def check_init(init: dict[str, Any] | None, model: str) -> str | None:
     return None
 
 
+_LIMIT_STATUSES = ("allowed", "allowed_warning", "rejected")
+
+
 def check_limits(infos: list[dict[str, Any]]) -> tuple[Outcome | None, str | None, int | None]:
     """A billing breach, a subscription limit, or nothing, from the rate-limit events."""
+    for info in infos:
+        if info.get("status") not in _LIMIT_STATUSES:
+            return ("billing", f"a rate-limit event in a shape these checks do not know (status "
+                    f"{info.get('status')!r}): cannot tell whether paid usage is off", None)
     for info in infos:
         if info.get("isUsingOverage") or info.get("overageEnabled"):
             return "billing", "usage credits or overage are on for this account; judging never spends them", None
