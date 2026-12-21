@@ -120,9 +120,9 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
 6. **`score`** prints `run trial1-sample rescored against pool prayer-pool/v1+…:
    original-v1 4 score(s), position-v1 4 score(s)`.
 7. **The dashboard** (`dashboard --host 0.0.0.0`, then http://lenovo:3100 from your phone or
-   laptop): open run `trial1-sample`. It still shows the example's hand-written grades and
-   scores each run on its own grades, until #759 merges; the `score` line above is the
-   score on the judge's grades. If port 3100 or 8765 is taken by another session, add
+   laptop): open run `trial1-sample`. After `score`, every view grades from the judge's pool
+   (#759): each view's heading names `prayer-pool`, and the question page shows the judge's
+   grades in place of the hand-written ones. If port 3100 or 8765 is taken by another session, add
    `--port 3101 --api-port 8766` (any free pair) and open that port instead.
 
 **What to look for.**
@@ -136,8 +136,9 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
     files while it grades).
 
   If any of these differs, the preflight refuses rather than guessing.
-- **The grades.** The dashboard doesn't show the judge's grades yet. Read them, with each
-  reason, in `runs/trial1-judge/judgments.jsonl` under `~/.local/share/theoeval`. Do they
+- **The grades.** On the dashboard's question page, read the judge's grade for each passage;
+  each grade's reason is in `runs/trial1-judge/judgments.jsonl` under
+  `~/.local/share/theoeval` (the `justification` field). Do they
   match your own reading of the passages?
 - **The two lists.** Did the scores between the two lists change from the example grades,
   and does the new order seem right to you?

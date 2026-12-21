@@ -329,12 +329,9 @@ Merged:
   - There are no unseen holdout questions.
   - The 80 old questions now have an intent and a difficulty, and 11 have an expected-work
     check (#745). None has a full list of expected passages.
-- **Dashboard gaps:**
-  - it scores each run against its own grades, not the saved set that `score` and `compare`
-    use;
-  - the leaderboard still gives a rank number to a setup that can't be compared (one missing
-    a score, a time, a cost or complete grades);
-  - browser render time and repricing at today's prices are not measured.
+- **Dashboard gaps:** browser render time and repricing at today's prices are not measured.
+  (Since #755 and #759, a setup that can't be compared gets no rank, only a reason, and after
+  `theoeval score` every view grades from the same saved pool as `compare`.)
 - **Citation-directed retrieval** has never called a real model. The paid path for a proposer
   call, its price, and one proposal shared across the setups that use it are built (#757).
   There is no live proposer yet, so the run command refuses citation setups until you approve
