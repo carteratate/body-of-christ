@@ -179,10 +179,12 @@ prints a dry-run plan. Both call nothing.
   100, the prayer example and the correctly spelled controls for the two misspelled cases
   (`diag-spelling-015`, `-016`: only the misspellings corrected, same family). It also holds
   the nine known retrieval failures from the RF list (`kf-*`, tagged `known-failure`, gap
-  G21), which the `known-failures` manifest selects; drafts until Carter has read them.
+  G21), which the `known-failures` manifest selects (approved by Carter, 20 Dec 2026).
 - **Assertions.** `includes_each_work` names a work the displayed cards should include; a
   miss is listed in Quality's `requested_works_missing`, and other sources are never
-  penalized (it is not a promotion block). `within_scope` is for a scoped search's
+  penalized (it is not a promotion block). Carter's ruling on #745
+  (20 Dec 2026): it is a diagnostic only. It never lowers Q or adds a block, never reaches a
+  judge, and is never shown as a retrieval failure (`tests/test_theoeval_expected_works.py`). `within_scope` is for a scoped search's
   collections, documents and works by ID, never a title. No evaluation-only field
   (rationale, intent, category, tags, difficulty, assertions, family) reaches a judge: the
   prompt carries the question alone (`test_no_evaluation_only_field_reaches_a_judge`).

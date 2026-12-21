@@ -95,14 +95,17 @@ def plan_calibration(
             ctx = src.texts.get(p.context_sha256)
             if ctx is not None:
                 texts[p.context_sha256] = ctx
+        # Text and judge-visible facts (date, title, author...): the queue refuses a job whose
+        # facts changed, so a repaired date in one run would fail its jobs mid-run.
+        raw = passage_subject_hash(p.model_copy(update={"context_sha256": None}))
         known = passages.get(p.passage_id)
-        if known is not None and known.content_sha256 != p.content_sha256:
-            raise ValueError(f"passage {p.passage_id} has different text in two source runs (the second is {src.run_id}): "
-                             "calibrate from one corpus version")
+        if known is not None and raw != passage_subject_hash(known.model_copy(update={"context_sha256": None})):
+            raise ValueError(f"passage {p.passage_id} has different text or attribution in two source runs (the "
+                             f"second is {src.run_id}): calibrate from one corpus version")
         passages[p.passage_id] = p
         cands.append(Candidate(case_id, p, Provenance(run_id=src.run_id, attempt_id="calibration", stage="calibration",
                                                       passage_id=p.passage_id)))
-        return passage_subject_hash(p.model_copy(update={"context_sha256": None}))
+        return raw
 
     want = max(batch_sizes)
     for q in manifest.questions:
