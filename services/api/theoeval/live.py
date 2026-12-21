@@ -62,7 +62,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from decimal import ROUND_CEILING, Decimal
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from unittest import mock
 
 from theoeval.artifacts import RunDir, latest_attempts
@@ -75,6 +75,9 @@ from theoeval.suites.plan import ExecutionPlan, PlanItem
 from theoeval.suites.recovery import check_resume, interrupted, recover
 from theoeval.trace_adapter import stage_events
 
+if TYPE_CHECKING:
+    from theoeval.citation_source import CitationSetup
+
 logger = logging.getLogger(__name__)
 _CENT = Decimal("0.000001")
 # The degradation stages each seam's call records; any of them during the call settles it
@@ -84,11 +87,19 @@ _HYDE_STAGES = frozenset({"hyde", "hyde_embed", "hyde_genre_select"})
 AccessLookup = Callable[[list[str]], Awaitable[dict[str, Access]]]
 
 
-def _forecast(plan: ExecutionPlan, cached_keys: frozenset[str], max_card_tokens: int | None):
+def _forecast(plan: ExecutionPlan, cached_keys: frozenset[str], max_card_tokens: int | None,
+              citations: CitationSetup | None = None):
     from theoeval import forecast as fc
 
     return fc.forecast(plan, cached_keys=cached_keys,
-                       max_card_tokens=fc.MAX_CARD_TOKENS if max_card_tokens is None else max_card_tokens)
+                       max_card_tokens=fc.MAX_CARD_TOKENS if max_card_tokens is None else max_card_tokens,
+                       citation_tokens=None if citations is None else citations.worst_tokens)
+
+
+def _with(citations: CitationSetup | None) -> dict[str, Any]:
+    """``citations=`` for an item-budget call only when there is a setup, so a stand-in
+    budget without the parameter still drives a run without citation arms."""
+    return {} if citations is None else {"citations": citations}
 
 
 def _usd(value: float | Decimal | None) -> Decimal:
@@ -115,6 +126,7 @@ class CallBudget:
     hyde: Decimal = Decimal("0")
     cohere: Decimal = Decimal("0")
     listwise: Decimal = Decimal("0")
+    citations: Decimal = Decimal("0")  # the citation proposer's one call (#728)
     total: Decimal = Decimal("0")
     models: Mapping[str, str | None] = field(default_factory=dict)
     # HTTP requests each call's reservation was priced for (every try of every request).
@@ -123,10 +135,10 @@ class CallBudget:
 
 
 def item_budget(plan: ExecutionPlan, item: PlanItem, *, cached_keys: frozenset[str],
-                max_card_tokens: int | None = None) -> CallBudget:
+                max_card_tokens: int | None = None, citations: CitationSetup | None = None) -> CallBudget:
     """Per-call worst cases for ``item``, from the forecast of the plan holding only it."""
     one = dataclasses.replace(plan, items=(item,))
-    fc = _forecast(one, cached_keys, max_card_tokens)
+    fc = _forecast(one, cached_keys, max_card_tokens, citations)
     if not fc.bounded:
         raise PolicyRefused(f"no pinned price for {fc.unpriced}: a paid run needs every price")
     stages = {s.stage: s for s in fc.stages}
@@ -144,8 +156,9 @@ def item_budget(plan: ExecutionPlan, item: PlanItem, *, cached_keys: frozenset[s
     embed = per_call("embed")
     hyde = worst("hyde") + worst("hyde_genre") + max(worst("embed") - embed, Decimal("0"))
     cohere, listwise = per_call("cohere"), per_call("listwise")
+    citations_call = worst("citations")
     n_cohere = stages["cohere"].requests_max if "cohere" in stages else 0
-    total = embed + hyde + cohere * n_cohere + listwise
+    total = embed + hyde + cohere * n_cohere + listwise + citations_call
     models = {stage: s.model for stage, s in stages.items()}
     from theoeval.forecast import COHERE_SDK_TRIES, EMBED_TRIES, LLM_TRIES
 
@@ -154,11 +167,11 @@ def item_budget(plan: ExecutionPlan, item: PlanItem, *, cached_keys: frozenset[s
         return s.requests_max if s is not None else 0
 
     requests = {
-        "embed": EMBED_TRIES, "cohere": COHERE_SDK_TRIES, "listwise": LLM_TRIES,
+        "embed": EMBED_TRIES, "cohere": COHERE_SDK_TRIES, "listwise": LLM_TRIES, "citations": LLM_TRIES,
         # hyde_s25 embeds each HyDE passage itself (one text per request), so those are its own.
         "hyde": (n("hyde") + n("hyde_genre")) * LLM_TRIES + max(n("embed") - 1, 0) * EMBED_TRIES,
     }
-    return CallBudget(embed=embed, hyde=hyde, cohere=cohere, listwise=listwise, total=total,
+    return CallBudget(embed=embed, hyde=hyde, cohere=cohere, listwise=listwise, citations=citations_call, total=total,
                       models=models, requests=requests)
 
 
@@ -211,7 +224,7 @@ class _Meter:
 
 
 _METER: contextvars.ContextVar[_Meter | None] = contextvars.ContextVar("theoeval_paid_meter", default=None)
-_SINGLE_REQUEST = frozenset({"embed", "cohere", "listwise"})  # one logical request per call
+_SINGLE_REQUEST = frozenset({"embed", "cohere", "listwise", "citations"})  # one logical request per call
 
 
 def _http_client_classes() -> list[type]:
@@ -401,7 +414,7 @@ def _remaining_plan(plan: ExecutionPlan, items: Iterable[PlanItem]) -> Execution
 
 def approval(plan: ExecutionPlan, *, cached_keys: frozenset[str] = frozenset(),
              cap_usd: Decimal | str | float | None = None, max_card_tokens: int | None = None,
-             spent_usd: Decimal = Decimal("0")) -> dict[str, Any]:
+             spent_usd: Decimal = Decimal("0"), citations: CitationSetup | None = None) -> dict[str, Any]:
     """What Carter approves before a paid run: the plan, the forecast and its worst case,
     the manifest the run would record, and what ``cap_usd`` covers.
 
@@ -410,8 +423,9 @@ def approval(plan: ExecutionPlan, *, cached_keys: frozenset[str] = frozenset(),
     rest of the cap covers its worst case, and each call is reserved at its own worst case
     first. A cap below the whole plan's worst case means the run may stop at the cap before
     it finishes, cleanly and resumably (``cap_covers`` says which). ``can_start`` is exactly
-    the check :func:`run_live` makes before its first call."""
-    fc = _forecast(plan, cached_keys, max_card_tokens)
+    the check :func:`run_live` makes before its first call. ``citations`` prices citation
+    arms' proposer (#728); without it they are unpriced and the run cannot start."""
+    fc = _forecast(plan, cached_keys, max_card_tokens, citations)
     raw_worst = fc.worst_with_reattempts_usd
     # Each stage's rounding, on every re-attempt, taken back (see _ROUNDING).
     from theoeval.suites.recovery import MAX_ATTEMPTS
@@ -424,7 +438,7 @@ def approval(plan: ExecutionPlan, *, cached_keys: frozenset[str] = frozenset(),
         reasons.append(f"unbounded: no pinned price for {fc.unpriced}")
     elif plan.items:
         start_needs = _ITEM_BUDGET(plan, plan.items[0], cached_keys=cached_keys,
-                                   max_card_tokens=max_card_tokens).total
+                                   max_card_tokens=max_card_tokens, **_with(citations)).total
     covers = None
     if cap is None:
         reasons.append("no cap given")
@@ -523,7 +537,7 @@ async def production_providers() -> AsyncIterator[None]:
         await close_pool()
 
 
-def _pipeline(arm):
+def _pipeline(arm, citations: CitationSetup | None = None):
     from app.rag.pipelines.registry import fastlane_arm
     from theoeval.suites import plan as plan_module
 
@@ -537,9 +551,11 @@ def _pipeline(arm):
         config = PIPELINES.get(arm.pipeline)
     if config is None:
         raise PolicyRefused(f"arm {arm.arm_id}: no pipeline {arm.pipeline!r}")
-    if getattr(config, "citation", None) is not None:
-        # #728: offline on fixtures until its proposer is priced and Carter approves.
-        raise PolicyRefused(f"arm {arm.arm_id}: citation arms do not run paid yet")
+    if getattr(config, "citation", None) is not None and citations is None:
+        # #728: a citation arm needs a proposer and passage rows (run_live's `citations`).
+        # No live proposer port exists until Carter approves one, so the CLI passes none.
+        raise PolicyRefused(f"arm {arm.arm_id}: a citation arm needs a citation setup "
+                            "(a proposer and passage rows); none was given")
     return config
 
 
@@ -578,18 +594,24 @@ def _existing(run_id: str, home: Path | None) -> RunDir | None:
 def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_by: str,
              run_id: str | None = None, home: Path | None = None, cache: StageCache | None = None,
              max_card_tokens: int | None = None, access: AccessLookup | None = None,
-             providers: Callable[[], contextlib.AbstractAsyncContextManager[Any]] | None = None) -> RunDir:
+             providers: Callable[[], contextlib.AbstractAsyncContextManager[Any]] | None = None,
+             citations: CitationSetup | None = None) -> RunDir:
     """Run ``plan`` paid, or resume it; see the module docstring for every refusal. Nothing
     is written, not even the run's folder, until every refusal has been checked.
 
     ``access`` and ``providers`` default to production's (``documents_access``,
-    ``production_providers``); tests pass fakes."""
+    ``production_providers``); tests pass fakes. ``citations`` runs #728's citation arms:
+    its proposer prices and answers them (each call reserved and settled like any paid
+    call, each proposal shared through the stage cache); without it they are refused."""
     cap = _cap(cap_usd)
     SpendPolicy("paid", cap, authorized_by)  # refuses a missing cap or authorizer first
     assert cap is not None
     capture_inputs = _check_capture_inputs(plan)
     if plan.invalid_arms:
         raise PolicyRefused(f"invalid arms: {[a.arm_id for a in plan.invalid_arms]}")
+    if citations is None:
+        for arm in plan.arms:
+            _pipeline(arm, None)  # a citation arm without a setup refuses before anything is written
     cache = cache or StageCache(home)
     run_id = run_id or f"live-{plan.suite}-{datetime.now(UTC).strftime('%Y%m%dT%H%M%SZ')}"
 
@@ -610,7 +632,7 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
     rec = recover(plan, attempts)
     sheet = approval(_remaining_plan(plan, [r.item for r in rec.to_run]),
                      cached_keys=cache.keys("retrieval"), cap_usd=cap,
-                     max_card_tokens=max_card_tokens, spent_usd=policy.spent)
+                     max_card_tokens=max_card_tokens, spent_usd=policy.spent, citations=citations)
     if not sheet["can_start"]:
         raise PolicyRefused("; ".join(sheet["refusals"]))
     if rd is None:
@@ -622,7 +644,7 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
 
     try:
         asyncio.run(_run_items(plan, rd, policy, rec.to_run, cache, capture_inputs, max_card_tokens,
-                               access or documents_access, providers or production_providers))
+                               access or documents_access, providers or production_providers, citations))
     except WorstCaseExceeded as exc:
         export_run(rd)
         raise WorstCaseExceeded(
@@ -709,7 +731,8 @@ def _keep_capture(cache: StageCache, inputs: Mapping[str, Any], seen: list[Any],
     return keep
 
 
-def _shared_spans(entry: Mapping[str, Any] | None, attempt_id: str, run_id: str) -> list[ProviderSpan]:
+def _shared_spans(entry: Mapping[str, Any] | None, attempt_id: str, run_id: str,
+                  tag: str = "shared") -> list[ProviderSpan]:
     """The calls that bought a replayed capture, as this attempt's shared work: the same
     usage and standalone cost, nothing spent again (``cost_usd`` 0) and ``cache_hit`` set.
     ``parent_span_id`` names the call that was paid: its span id when this run bought it,
@@ -730,14 +753,80 @@ def _shared_spans(entry: Mapping[str, Any] | None, attempt_id: str, run_id: str)
             continue
         parent = paid.span_id if bought_in == run_id else f"{bought_in}/{paid.span_id}"
         out.append(paid.model_copy(update={
-            "span_id": f"{attempt_id}:shared-{n}", "attempt_id": attempt_id,
+            "span_id": f"{attempt_id}:{tag}-{n}", "attempt_id": attempt_id,
             "parent_span_id": parent, "cache_hit": True, "cost_usd": Decimal("0"),
             "start_ns": now, "end_ns": now, "queue_ns": 0, "throttle_ns": 0,
         }))
     return out
 
 
-async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_tokens, access, providers):
+class _ProposerCallFailed(Exception):
+    """The proposer's port failed: the call settles at its whole reservation."""
+
+
+def _paid_proposer(session: PaidSession, cache: StageCache, setup: CitationSetup, item: PlanItem,
+                   run_id: str, attempt_id: str):
+    """The citation proposer for one attempt (#728): one proposal per question, proposer,
+    catalogue and repetition, shared by every citation arm through the stage cache (stage
+    ``proposal``). The arm that buys it reserves the call's worst case and settles what it
+    used; every other arm writes ``cache_hit`` copies of its span, as a replayed capture
+    does. A call that failed is not cached, so the next arm asks again; an unreadable answer
+    is that draw's answer and is shared like any other. A damaged cache entry is bought
+    again with a warning, never stopping the run."""
+    from theoeval.citation_source import propose_once, proposal_from_json, proposal_to_json
+    from theoeval.proposer import PROMPT_VERSION, model_id
+
+    async def propose(question, cols, config, tracker):
+        inputs = {"question": question, "model": model_id(config.proposer_model), "level": config.level,
+                  "collections": list(cols), "catalogue": setup.catalogue_version(config.level, cols),
+                  "prompt": PROMPT_VERSION, "draw": item.repetition}
+        try:
+            entry = cache.get("proposal", inputs)
+            if entry is not None:
+                proposal = proposal_from_json(entry["proposal"])
+                session.spans.extend(_shared_spans(entry, attempt_id, run_id, tag="shared-proposal"))
+                return proposal
+        except Exception as exc:
+            logger.warning("live: cached proposal unreadable (%s: %s); buying it again", type(exc).__name__, exc)
+        got: dict[str, Any] = {}
+
+        async def call(t):
+            got["p"] = p = await propose_once(setup, question, cols, config, t)
+            if p.error is not None and p.error.startswith("the call failed"):
+                raise _ProposerCallFailed(p.error)
+            return p
+
+        before = len(session.spans)
+        try:
+            proposal = await session.call("citations", session.budget.citations, tracker, call, lambda e: False)
+        except _ProposerCallFailed:
+            return got["p"]  # its span is recorded at the whole reservation; nothing cached
+        bought = [sp for sp in session.spans[before:] if sp.stage == "citations"]
+        try:
+            cache.put("proposal", inputs, {"proposal": proposal_to_json(proposal), BOUGHT_RUN: run_id,
+                                           BOUGHT_SPANS: [sp.model_dump(mode="json") for sp in bought]})
+        except Exception as exc:
+            logger.warning("live: proposal not cached (%s: %s); later arms will buy their own",
+                           type(exc).__name__, exc)
+        return proposal
+
+    return propose
+
+
+def _write_citation_summaries(rd: RunDir, trace: Any, attempt_id: str, item: PlanItem) -> None:
+    """eval1's ``CitationSummary`` (the Citations view's record) for each ``citations`` stage
+    the attempt traced: the lifecycle, the fallback counts and the proposal."""
+    stages = list(trace.stage_named("citations"))
+    if not stages:
+        return
+    from theoeval.citation_view import summary_from_info
+
+    for st in stages:
+        rd.append(summary_from_info(st.info, attempt_id=attempt_id, case_id=item.case_id, arm_id=item.arm_id))
+
+
+async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_tokens, access, providers,
+                     citations=None):
     arms = {a.arm_id: a for a in plan.arms}
     questions = await asyncio.to_thread(_questions, plan)
     known: dict[str, Passage] = {p.passage_id: p for p in rd.iter(Passage)}
@@ -746,16 +835,16 @@ async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_
     async with providers():
         for retry in retries:
             budget = item_budget(plan, retry.item, cached_keys=cache.keys("retrieval"),
-                                 max_card_tokens=max_card_tokens)
+                                 max_card_tokens=max_card_tokens, **_with(citations))
             if policy.spent + policy.reserved + budget.total > policy.cap_usd:
                 raise BudgetExhausted(f"cap {policy.cap_usd} cannot cover {retry.item.item_id}'s worst case "
                                       f"{budget.total} (spent {policy.spent})")
             await _run_item(plan, rd, session, retry, budget, arms, questions, known, cache,
-                            capture_inputs, access, texts)
+                            capture_inputs, access, texts, citations)
 
 
 async def _run_item(plan, rd, session, retry, budget, arms, questions, known, cache, capture_inputs, access,
-                    texts):
+                    texts, citations=None):
     """One attempt. Whatever happens after its first record, its spans and a settled
     record are written, so no dollar it spent goes unrecorded and the run stays resumable."""
     from app.rag.pipelines import runner
@@ -777,10 +866,19 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
         seen: list[Any] = []
         trace = StageTrace()
         search = _search_plan(item)
-        with paid_seams(session):
+        config = _pipeline(arms[item.arm_id], citations)
+        source = None
+        if getattr(config, "citation", None) is not None:
+            from app.rag.steps.citation_retrieval import use_source
+            from theoeval.citation_source import ProposerCitationSource
+
+            assert citations is not None  # _pipeline refused otherwise
+            source = use_source(ProposerCitationSource(citations, propose=_paid_proposer(
+                session, cache, citations, item, rd.manifest().run_id, retry.attempt_id)))
+        with paid_seams(session), source or contextlib.nullcontext():
             try:
                 result = await runner.run(
-                    _pipeline(arms[item.arm_id]), questions[item.case_id], list(search.collections),
+                    config, questions[item.case_id], list(search.collections),
                     search.quota, search_plan=search, trace=trace, retrieved=cached,
                     on_retrieved=None if cached is not None else _keep_capture(
                         cache, inputs, seen, lambda: list(session.spans), rd.manifest().run_id))
@@ -788,6 +886,7 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
                 error = f"pipeline stage failed: {exc.stage}"
         if cached is not None:  # a replay that failed later still used this retrieval
             session.spans.extend(_shared_spans(raw, retry.attempt_id, rd.manifest().run_id))
+        _write_citation_summaries(rd, trace, retry.attempt_id, item)
         if session.exhausted is None and result is not None:
             final = await _record_result(plan, rd, base, item, result, trace, cached, seen, known, access,
                                          texts)

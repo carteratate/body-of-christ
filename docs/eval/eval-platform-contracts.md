@@ -560,6 +560,36 @@ stage. Offline runs use `theoeval.citations.FakeCitationSource`.
 
 `shared_runner` and `runner.run_from_candidates` refuse citation arms.
 
+### Running citation arms (#728 PR B)
+
+`theoeval/citation_source.py` answers the arms' `CitationSource` with eval2a's pieces:
+`theoeval.proposer.Proposer` names the citations, `app.citations.resolve` (scoped to the
+search's collections) turns each into passages, and `CitationSetup.rows` gives each
+eligible passage's retrieval row. A row carries `genre` and `issuer` only when the index's
+own row knows them (`PassageRow.scope_fields_known`); otherwise both keys are left out, so a
+genre- or issuer-scoped search marks the passage `scope_unchecked`. A proposer failure or an
+unreadable answer reaches the lifecycle as `proposal.error` (`CitationRetrieval.error`).
+
+`run_live(..., citations=CitationSetup)` runs citation arms; without a setup they are
+refused before anything is written. The CLI passes none: no live proposer port exists
+until Carter approves one, so `run --paid` refuses a plan naming a citation arm.
+
+- **Price.** `forecast(citation_tokens=)` adds a `citations` stage, one proposer call per
+  citation search: the worst case is the whole catalogue prompt uncached plus the longest
+  question the API accepts, and the output cap, times the LLM tries. Without the bound the
+  proposer is unpriced, so the approval refuses. `CallBudget.citations` reserves the call.
+- **Paid seam.** The call goes through `PaidSession.call("citations", ...)`, reserved at
+  its worst case and settled at its usage (cached and written prompt tokens priced as plain
+  input, an upper estimate); a failed call settles at its whole reservation.
+- **Shared once.** A proposal is cached under stage `proposal`, keyed by the question, the
+  model, the level, the collections, the catalogue version, the prompt version and the
+  repetition (`draw`). Every citation arm asking the same thing replays it and writes a
+  `cache_hit` copy of the buying span (`<attempt>:shared-proposal-<n>`), as a replayed
+  capture does (gap O5). A failed call is not cached; an unreadable answer is that draw's
+  answer and is shared. A damaged entry is bought again with a warning.
+- **Records.** Each citation search writes eval1's `CitationSummary` (the `citations`
+  stage's `info`) to `citation_summaries.jsonl`, which the Citations view reads.
+
 ## Plain language in the read API
 
 Every definition from `GET /api/definitions` also carries `label` (words, not letters) and
