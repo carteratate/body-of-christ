@@ -90,6 +90,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "latency-eligible attempts with retrieval",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 261.0,
     "version": "timing-v1"
@@ -108,6 +114,12 @@
     "n_contributing": 4,
     "numerator": null,
     "scope": "latency-eligible attempts that displayed",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 331.0,
     "version": "timing-v1"
@@ -125,6 +137,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "searches with a usable time",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 356.0,
     "version": "timing-v1"
@@ -170,6 +188,12 @@
     "n_contributing": 6,
     "numerator": null,
     "scope": "latency-eligible attempts with retrieval",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 239.5,
     "version": "timing-v1"
@@ -188,6 +212,12 @@
     "n_contributing": 4,
     "numerator": null,
     "scope": "latency-eligible attempts that displayed",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 3399.5,
     "version": "timing-v1"
@@ -205,6 +235,12 @@
     "n_contributing": 6,
     "numerator": null,
     "scope": "searches with a usable time",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 4129.0,
     "version": "timing-v1"
@@ -250,6 +286,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "latency-eligible attempts with retrieval",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 231.0,
     "version": "timing-v1"
@@ -268,6 +310,12 @@
     "n_contributing": 4,
     "numerator": null,
     "scope": "latency-eligible attempts that displayed",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 740.5,
     "version": "timing-v1"
@@ -285,6 +333,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "searches with a usable time",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 711.0,
     "version": "timing-v1"
@@ -330,6 +384,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "latency-eligible attempts with retrieval",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 323.0,
     "version": "timing-v1"
@@ -348,6 +408,12 @@
     "n_contributing": 4,
     "numerator": null,
     "scope": "latency-eligible attempts that displayed",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 2994.0,
     "version": "timing-v1"
@@ -365,6 +431,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "searches with a usable time",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 3216.0,
     "version": "timing-v1"
@@ -410,6 +482,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "latency-eligible attempts with retrieval",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 320.0,
     "version": "timing-v1"
@@ -428,6 +506,12 @@
     "n_contributing": 4,
     "numerator": null,
     "scope": "latency-eligible attempts that displayed",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 1377.5,
     "version": "timing-v1"
@@ -445,6 +529,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "searches with a usable time",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 1180.0,
     "version": "timing-v1"
@@ -490,6 +580,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "latency-eligible attempts with retrieval",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 313.0,
     "version": "timing-v1"
@@ -508,6 +604,12 @@
     "n_contributing": 4,
     "numerator": null,
     "scope": "latency-eligible attempts that displayed",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 3405.5,
     "version": "timing-v1"
@@ -525,6 +627,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "searches with a usable time",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 3439.0,
     "version": "timing-v1"
@@ -570,6 +678,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "latency-eligible attempts with retrieval",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 301.0,
     "version": "timing-v1"
@@ -588,6 +702,12 @@
     "n_contributing": 4,
     "numerator": null,
     "scope": "latency-eligible attempts that displayed",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 1666.5,
     "version": "timing-v1"
@@ -605,6 +725,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "searches with a usable time",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 1639.0,
     "version": "timing-v1"
@@ -650,6 +776,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "latency-eligible attempts with retrieval",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 275.0,
     "version": "timing-v1"
@@ -668,6 +800,12 @@
     "n_contributing": 4,
     "numerator": null,
     "scope": "latency-eligible attempts that displayed",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 3347.0,
     "version": "timing-v1"
@@ -685,6 +823,12 @@
     "n_contributing": 5,
     "numerator": null,
     "scope": "searches with a usable time",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
     "unit": "ms",
     "value": 3466.0,
     "version": "timing-v1"
@@ -756,6 +900,12 @@
    "n_contributing": 5,
    "numerator": "hyde + embed + retrieve:hyde + cohere + ",
    "scope": "from the first call's start to the last ",
+   "uncertainty": {
+    "interval": null,
+    "kind": "none",
+    "level": null,
+    "note": "No range is worked out for this figure: "
+   },
    "unit": "ms",
    "value": 3228.0,
    "version": "timing-v1"

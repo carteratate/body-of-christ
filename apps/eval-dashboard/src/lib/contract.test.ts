@@ -17,6 +17,7 @@ import type {
   CitationsView,
   RunListing,
   TraceView,
+  TransitionView,
 } from "./types";
 import caseSample from "./contract/case.json";
 import caseSynthetic from "./contract/case_synthetic.json";
@@ -35,6 +36,8 @@ import citationsSynthetic from "./contract/citations_synthetic.json";
 import runs from "./contract/runs.json";
 import step1 from "./contract/step1_overview.json";
 import trace from "./contract/trace.json";
+import transition from "./contract/transition.json";
+import transitionSynthetic from "./contract/transition_synthetic.json";
 
 type Widen<T> = T extends string
   ? string
@@ -56,6 +59,8 @@ const checked = {
   overviewFiltered: overviewFiltered satisfies Widen<OverviewView>,
   quality: quality satisfies Widen<QualityView>,
   trace: trace satisfies Widen<TraceView>,
+  transition: transition satisfies Widen<TransitionView>,
+  transition_synthetic: transitionSynthetic satisfies Widen<TransitionView>,
   latency: latency satisfies Widen<LatencyView>,
   cost: cost satisfies Widen<CostView>,
   reliability: reliability satisfies Widen<ReliabilityView>,

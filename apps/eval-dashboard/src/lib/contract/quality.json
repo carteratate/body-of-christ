@@ -37,6 +37,15 @@
     "n_contributing": 22,
     "numerator": 98.76731519014513,
     "scope": "the average of this setup's scores on th",
+    "uncertainty": {
+     "interval": [
+      42.70407785690681,
+      56.06323733323832
+     ],
+     "kind": "bootstrap",
+     "level": 0.95,
+     "note": "Worked out by redrawing the 2 question(s"
+    },
     "unit": null,
     "value": 49.38365759507256,
     "version": "scoring-v1/original-v1"
@@ -90,6 +99,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       25.0,
+       75.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 50.0,
      "version": "scoring-v1/original-v1"
@@ -104,6 +122,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       50.0,
+       75.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 62.5,
      "version": "scoring-v1/original-v1"
@@ -118,6 +145,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       50.0,
+       54.54545454545455
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 52.27272727272727,
      "version": "scoring-v1/original-v1"
@@ -132,6 +168,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       36.90890670169979,
+       44.592743721396566
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 40.750825211548175,
      "version": "scoring-v1/original-v1"
@@ -146,6 +191,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       42.30501896195133,
+       61.32589765454988
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 51.815458308250605,
      "version": "scoring-v1/original-v1"
@@ -160,6 +214,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       22.86082654899754,
+       35.631402647555355
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 29.24611459827645,
      "version": "scoring-v1/original-v1"
@@ -174,6 +237,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       29.074952343011425,
+       43.99369852504846
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 36.53432543402994,
      "version": "scoring-v1/original-v1"
@@ -191,6 +263,12 @@
      "n_contributing": 2,
      "numerator": 5,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 2.5,
      "version": "metrics-v1"
@@ -206,6 +284,12 @@
      "n_contributing": 2,
      "numerator": 1.125,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.5625,
      "version": "metrics-v1"
@@ -221,6 +305,12 @@
      "n_contributing": 2,
      "numerator": 0.8333333333333333,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.41666666666666663,
      "version": "metrics-v1"
@@ -236,6 +326,12 @@
      "n_contributing": 2,
      "numerator": 0.7402597402597402,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.3701298701298701,
      "version": "metrics-v1"
@@ -251,6 +347,12 @@
      "n_contributing": 2,
      "numerator": 0.6493506493506493,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.3246753246753247,
      "version": "metrics-v1"
@@ -295,6 +397,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "scoring-v1/original-v1"
@@ -310,6 +418,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 5,
      "version": "scoring-v1/original-v1"
@@ -325,6 +439,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 5,
      "version": "scoring-v1/original-v1"
@@ -340,6 +460,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 5,
      "version": "scoring-v1/original-v1"
@@ -355,6 +481,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 2,
      "version": "scoring-v1/original-v1"
@@ -372,6 +504,12 @@
      "n_contributing": 2,
      "numerator": 0,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0,
      "version": "metrics-v1"
@@ -387,6 +525,12 @@
      "n_contributing": 2,
      "numerator": 2,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -402,6 +546,12 @@
      "n_contributing": 2,
      "numerator": 2,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -417,6 +567,12 @@
      "n_contributing": 2,
      "numerator": 2,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -472,6 +628,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "a000's score minus a111's, averaged over",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": -26.151217902831462,
      "version": "paired-bootstrap-v1"
@@ -514,6 +676,15 @@
     "n_contributing": 24,
     "numerator": 129.77958291539497,
     "scope": "the average of this setup's scores on th",
+    "uncertainty": {
+     "interval": [
+      59.921689807425054,
+      69.85789310796991
+     ],
+     "kind": "bootstrap",
+     "level": 0.95,
+     "note": "Worked out by redrawing the 2 question(s"
+    },
     "unit": null,
     "value": 64.88979145769748,
     "version": "scoring-v1/original-v1"
@@ -567,6 +738,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       50.0,
+       75.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 62.5,
      "version": "scoring-v1/original-v1"
@@ -581,6 +761,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       75.0,
+       100.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 87.5,
      "version": "scoring-v1/original-v1"
@@ -595,6 +784,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       59.09090909090909,
+       61.111111111111114
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 60.101010101010104,
      "version": "scoring-v1/original-v1"
@@ -609,6 +807,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       47.839839056740395,
+       78.51398824036744
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 63.17691364855392,
      "version": "scoring-v1/original-v1"
@@ -623,6 +830,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       61.32589765454988,
+       65.00622508888448
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 63.16606137171718,
      "version": "scoring-v1/original-v1"
@@ -637,6 +853,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       31.885729496846043,
+       55.42851438682733
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 43.657121941836685,
      "version": "scoring-v1/original-v1"
@@ -651,6 +876,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       35.786146196884395,
+       60.67349116386505
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 48.22981868037472,
      "version": "scoring-v1/original-v1"
@@ -668,6 +902,12 @@
      "n_contributing": 2,
      "numerator": 3,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1.5,
      "version": "metrics-v1"
@@ -683,6 +923,12 @@
      "n_contributing": 2,
      "numerator": 1.75,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.875,
      "version": "metrics-v1"
@@ -698,6 +944,12 @@
      "n_contributing": 2,
      "numerator": 1.5,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.75,
      "version": "metrics-v1"
@@ -713,6 +965,12 @@
      "n_contributing": 2,
      "numerator": 0.9898989898989898,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.4949494949494949,
      "version": "metrics-v1"
@@ -728,6 +986,12 @@
      "n_contributing": 2,
      "numerator": 0.5858585858585859,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.29292929292929293,
      "version": "metrics-v1"
@@ -772,6 +1036,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "scoring-v1/original-v1"
@@ -787,6 +1057,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 5,
      "version": "scoring-v1/original-v1"
@@ -802,6 +1078,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 4,
      "version": "scoring-v1/original-v1"
@@ -817,6 +1099,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 7,
      "version": "scoring-v1/original-v1"
@@ -832,6 +1120,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 3,
      "version": "scoring-v1/original-v1"
@@ -849,6 +1143,12 @@
      "n_contributing": 2,
      "numerator": 1,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.5,
      "version": "metrics-v1"
@@ -864,6 +1164,12 @@
      "n_contributing": 2,
      "numerator": 2,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -879,6 +1185,12 @@
      "n_contributing": 2,
      "numerator": 2,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -894,6 +1206,12 @@
      "n_contributing": 2,
      "numerator": 2,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -949,6 +1267,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "a100's score minus a111's, averaged over",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": -10.645084040206541,
      "version": "paired-bootstrap-v1"
@@ -991,6 +1315,15 @@
     "n_contributing": 17,
     "numerator": 119.49981215854388,
     "scope": "the average of this setup's scores on th",
+    "uncertainty": {
+     "interval": [
+      52.15157426658453,
+      67.34823789195934
+     ],
+     "kind": "bootstrap",
+     "level": 0.95,
+     "note": "Worked out by redrawing the 2 question(s"
+    },
     "unit": null,
     "value": 59.74990607927194,
     "version": "scoring-v1/original-v1"
@@ -1044,6 +1377,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       50.0,
+       75.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 62.5,
      "version": "scoring-v1/original-v1"
@@ -1058,6 +1400,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       50.0,
+       100.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 75.0,
      "version": "scoring-v1/original-v1"
@@ -1072,6 +1423,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       60.0,
+       75.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 67.5,
      "version": "scoring-v1/original-v1"
@@ -1086,6 +1446,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       52.55587826107291,
+       59.38280253133455
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 55.969340396203734,
      "version": "scoring-v1/original-v1"
@@ -1100,6 +1469,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       39.346934028736655,
+       61.32589765454988
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 50.336415841643266,
      "version": "scoring-v1/original-v1"
@@ -1114,6 +1492,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       39.037795869339895,
+       68.41283968253023
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 53.72531777593507,
      "version": "scoring-v1/original-v1"
@@ -1128,6 +1515,15 @@
      "n_contributing": 0,
      "numerator": null,
      "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       41.723215895199054,
+       67.15627819826828
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
      "unit": null,
      "value": 54.43974704673367,
      "version": "scoring-v1/original-v1"
@@ -1145,6 +1541,12 @@
      "n_contributing": 2,
      "numerator": 3,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1.5,
      "version": "metrics-v1"
@@ -1160,6 +1562,12 @@
      "n_contributing": 2,
      "numerator": 1.125,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.5625,
      "version": "metrics-v1"
@@ -1175,6 +1583,12 @@
      "n_contributing": 2,
      "numerator": 1.5,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.75,
      "version": "metrics-v1"
@@ -1190,6 +1604,12 @@
      "n_contributing": 2,
      "numerator": 1.025,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.5125,
      "version": "metrics-v1"
@@ -1205,6 +1625,12 @@
      "n_contributing": 2,
      "numerator": 0.325,
      "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.1625,
      "version": "metrics-v1"
@@ -1249,6 +1675,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0,
      "version": "scoring-v1/original-v1"
@@ -1264,6 +1696,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 2,
      "version": "scoring-v1/original-v1"
@@ -1279,6 +1717,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 4,
      "version": "scoring-v1/original-v1"
@@ -1294,6 +1738,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 5,
      "version": "scoring-v1/original-v1"
@@ -1309,6 +1759,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 2,
      "version": "scoring-v1/original-v1"
@@ -1326,6 +1782,12 @@
      "n_contributing": 2,
      "numerator": 1,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 0.5,
      "version": "metrics-v1"
@@ -1341,6 +1803,12 @@
      "n_contributing": 2,
      "numerator": 2,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -1356,6 +1824,12 @@
      "n_contributing": 2,
      "numerator": 2,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -1371,6 +1845,12 @@
      "n_contributing": 2,
      "numerator": 2,
      "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": 1,
      "version": "metrics-v1"
@@ -1426,6 +1906,12 @@
      "n_contributing": 2,
      "numerator": null,
      "scope": "a010's score minus a111's, averaged over",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
      "unit": null,
      "value": -15.784969418632087,
      "version": "paired-bootstrap-v1"
