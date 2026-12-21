@@ -6,7 +6,7 @@ import asyncpg
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
-from app import card_notes, corpus_schema, held_texts
+from app import card_notes, corpus_schema, held_texts, public_domain
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.deps.auth import get_current_user
 from app.models.auth import AuthUser
@@ -120,6 +120,9 @@ class PublicLibraryDocument(BaseModel):
     reader_access: Literal["full", "excerpt"] = "full"
     source_url: Optional[str] = None
     held_count: int = 0
+    # A visitor without an account may open it in the reader: public domain and full
+    # text (`app.public_domain`). The reader enforces the same rule itself.
+    open_to_guests: bool = False
 
 
 class PublicLibraryResponse(BaseModel):
@@ -143,6 +146,7 @@ async def get_public_library() -> PublicLibraryResponse:
             translation=s.translation, metadata=_public_metadata(s.metadata),
             chunk_count=s.chunk_count, reader_access=s.reader_access, source_url=s.source_url,
             held_count=s.held_count,
+            open_to_guests=s.reader_access == "full" and public_domain.is_public_domain(s.id),
         )
         for s in library.sources
     ])

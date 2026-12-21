@@ -472,10 +472,22 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
     await screen.findByRole("button", { name: /Rerum Novarum/ });
     expect(screen.queryByText("Continue Reading")).toBeNull();
     expect(state.listReadingProgress).not.toHaveBeenCalled();
-    // The banner promises full-text documents only (excerpt-only ones stay closed), and
-    // opens the general prompt, not "Read this document".
-    expect(screen.getByText(/to read the Library’s full-text documents/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "create a free account" }));
-    expect(state.guestGate.requestSignup).toHaveBeenCalledWith("feature");
+    // No account banner: public-domain documents open without one.
+    expect(screen.queryByRole("button", { name: "create a free account" })).toBeNull();
+  });
+
+  it("opens public-domain full-text documents for a guest; others still ask to sign up", async () => {
+    state.token = null as unknown as string;
+    state.sources = library.map((d) => (/Rerum Novarum/.test(d.title) ? { ...d, open_to_guests: true } : d));
+    state.guestGate = { requestSignup: vi.fn() };
+    render(<SourcesPage isGuest />);
+
+    const open = await screen.findByRole("link", { name: /Rerum Novarum/ });
+    expect(open.getAttribute("href")).toContain("/reader/guest/");
+    // A full-text document not marked open (e.g. not public domain) still asks to sign up.
+    fireEvent.click(screen.getByRole("button", { name: /Quadragesimo Anno/ }));
+    expect(state.guestGate.requestSignup).toHaveBeenCalledWith("library");
+    // An excerpt-only one still links to its official source.
+    expect(screen.getByRole("link", { name: /Libertas/ }).getAttribute("href")).toBe("https://www.vatican.va/libertas.html");
   });
 });

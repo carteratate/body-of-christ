@@ -47,7 +47,7 @@ interface DocOpener {
   href: (docId: string) => string;
   onNavigate: () => void;
   /** For a guest: the documents they cannot open yet, which ask them to sign up instead. */
-  locked?: (docId: string) => boolean;
+  locked?: (doc: SourceDocument) => boolean;
   onLocked?: () => void;
 }
 
@@ -70,7 +70,7 @@ function DocLink({ doc, opener, className, children }: {
       </a>
     );
   }
-  if (opener.locked?.(doc.id)) {
+  if (opener.locked?.(doc)) {
     return (
       <button type="button" onClick={opener.onLocked} className={`${className} w-full text-left`}>
         {children}
@@ -461,7 +461,8 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
     onNavigate: markReturn,
     // A guest reads only the documents their own search found; the rest ask them to sign up.
     ...(isGuest ? {
-      locked: (docId: string) => !guestDocs.has(docId),
+      // Public-domain full-text documents open for everyone (the API checks the same).
+      locked: (doc: SourceDocument) => !doc.open_to_guests && !guestDocs.has(doc.id),
       onLocked: () => guestGate?.requestSignup("library"),
     } : {}),
   }), [guestDocs, guestGate, isGuest, libraryHref, markReturn]);
@@ -551,15 +552,6 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
         )}
         {(loading || sourcesError || totalPassages === 0) && (
           <p className="text-brand-muted text-sm mb-6">All documents included in the search corpus.</p>
-        )}
-        {isGuest && (
-          <p className="-mt-4 mb-6 text-sm text-brand-muted">
-            Open the documents your search found, or{" "}
-            <button type="button" onClick={() => guestGate?.requestSignup("feature")} className="font-medium text-brand-accent hover:underline">
-              create a free account
-            </button>{" "}
-            to read the Library’s full-text documents.
-          </p>
         )}
 
         {!loading && !sourcesError && totalPassages > 0 && (

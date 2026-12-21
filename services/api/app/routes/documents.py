@@ -6,7 +6,7 @@ import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from app import card_notes, corpus_lifecycle, corpus_schema, curated_examples, headings, held_texts
+from app import card_notes, corpus_lifecycle, corpus_schema, curated_examples, headings, held_texts, public_domain
 from app.auth.verify import verify_supabase_jwt
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.models.auth import AuthUser
@@ -131,14 +131,16 @@ async def require_document_access(
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
 ) -> None:
     """Allow authenticated readers, a guest who retrieved this document, or anyone for
-    a full-text document a curated example names (`_curated_example_document`)."""
+    a full-text document a curated example names or the rights inventory classifies as
+    public domain (`_open_reader_document`)."""
     if credentials is not None:
         await verify_supabase_jwt(credentials.credentials)
         return
-    if await _curated_example_document(doc_id):
+    if await _open_reader_document(doc_id):
         # Read by the reader's redirects: this visitor may follow one only into another
-        # document the examples name (`_follow_location`).
-        request.state.example_documents = curated_examples.document_ids()
+        # document open the same way (`_follow_location`); `_require_full_reader` still
+        # refuses an excerpt-only target.
+        request.state.example_documents = curated_examples.document_ids() | public_domain.document_ids()
         return
     guest_token = request.headers.get("x-theocorpus-guest-token")
     if not guest_token or not 32 <= len(guest_token) <= 128:
@@ -159,15 +161,18 @@ async def require_document_access(
         raise HTTPException(status_code=403, detail="Document is not part of this guest session")
 
 
-async def _curated_example_document(doc_id: str) -> bool:
-    """The one reader exception for visitors without an account (pre-outreach WS5): a
-    document named in `curated_examples.json`, while its `reader_access` is `full`. An
-    excerpt-only one, and every other document, take the guest session check."""
+async def _open_reader_document(doc_id: str) -> bool:
+    """The reader exceptions for visitors without an account, while the document's
+    `reader_access` is `full`: a document named in `curated_examples.json` (pre-outreach
+    WS5), or one whose English edition the rights inventory classifies as public domain
+    (`app.public_domain`). An excerpt-only one, and every other document, take the guest
+    session check. Reading never touches a guest's search quota."""
     try:
         doc_uuid = uuid.UUID(doc_id)
     except ValueError:
         return False
-    if str(doc_uuid) not in curated_examples.document_ids():
+    if (str(doc_uuid) not in curated_examples.document_ids()
+            and not public_domain.is_public_domain(str(doc_uuid))):
         return False
     pool = _require_pool()
     try:
