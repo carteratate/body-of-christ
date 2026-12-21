@@ -151,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
 
     if a.cmd == "measure":
-        from theoeval.judge.measure import UsageReading, account_of, measure, readings_from_log, render
+        from theoeval.judge.measure import UsageReading, account_of, measure, readings_from_log, render, write
 
         run = RunDir.open(a.run)
         account = a.account or account_of(run)
@@ -161,13 +161,17 @@ def main(argv: list[str] | None = None) -> int:
             if account is None:
                 print("refused: --usage-log needs --account a or b (the preflight report names none)", file=sys.stderr)
                 return 2
-            first = measure(run)  # for the run's start and end
-            t = first["time"]
+            t = measure(run)["time"]  # the run's start and end (computes only)
             if t["started"] and t["ended"]:
                 logged = readings_from_log(a.usage_log.expanduser(), account,
                                            datetime.fromisoformat(t["started"]), datetime.fromisoformat(t["ended"]))
                 before, after = before or logged[0], after or logged[1]
-        print(render(measure(run, before=before, after=after, account=account)))
+            if before is None or after is None:
+                print("note: the hourly log has no reading " + ("before" if before is None else "after")
+                      + " the run yet; give it with --before/--after", file=sys.stderr)
+        report = measure(run, before=before, after=after, account=account)
+        write(run, report)
+        print(render(report))
         return 0
     if a.cmd == "command":
         print(describe_command(_invocation(a)))

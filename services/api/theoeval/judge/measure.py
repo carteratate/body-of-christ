@@ -2,46 +2,56 @@
 
 Before any large calibration or citation experiment, the smallest pilots (Trials 1 and 2)
 measure what judging really uses, so its cost can be weighed against Carter's own
-development use of the same account. ``measure(run)`` reads only the run's records and
+development use of the same account. :func:`measure` reads only the run's records and
 returns, in plain words:
 
-- **time**: from the first request sent to the last outcome recorded (wall clock), and the
-  time the requests themselves took;
-- **tokens**: input, output, prompt-cache writes and reads, summed over every request, and
-  how many requests reported no usage;
-- **requests**: how many were sent, how each ended, and the retries (a job sent more than
-  once: invalid output, a backend error or an interrupted try; a subscription limit is not
-  a retry, the job just waits);
-- **batching**: passages graded per request, for passage requests, and the result lists
-  and comparisons, which are one per request;
-- **reuse**: passages this run's questions needed that it did not judge itself, because an
-  earlier judging run of the same pool had graded them (``captured.prepare_captured_run``
-  leaves those out);
-- **the account's usage**: the claude.ai `/usage` percentages (this 5-hour session and the
-  week) before and after, from the hourly log (``--usage-log``, lines
-  ``time,acct,session_pct,week_pct``) or as the operator pasted them (``--before`` and
-  ``--after``, ``SESSION/WEEK``). They are account-wide: whatever else ran on the account in
-  that time is in them too, so the report says what else may have counted.
+- **time**: the judging's active time (its requests and the time between them), split into
+  sessions where nothing was sent for :data:`SESSION_GAP` or more (a stop at a subscription
+  limit, then a resume), and the waiting between sessions. Planning-time records
+  (try 0) are left out;
+- **tokens**: input, output, prompt-cache writes and reads (the prompt cache: a repeated
+  prompt start the provider bills more cheaply) over this run's own requests, and how many
+  requests reported no usage, including tries that died mid-call and left no record of it;
+- **requests**: how many were sent, how each ended, and the **retries**: a request sent
+  again because the previous try failed (invalid output, a backend error or an interrupted
+  try). Waiting at a subscription limit and sending again is not a retry;
+- **batching**: passages graded per request, by calibration condition (batch of 1, batch of
+  25...) when the run is a calibration run, else by kind of request; a comparison shows two
+  result lists, and both count;
+- **reuse**: how many passages this run's searches saw were already graded, or planned, by
+  another judging run of the same pool, so this run did not judge them (recorded when the run was planned,
+  ``captured.REUSE``); a calibration or pilot run builds its own pool, so has none;
+- **the account's usage**: the claude.ai ``/usage`` percentages (this 5-hour session and the
+  week) before and after, pasted by the operator (``--before``/``--after``, ``SESSION/WEEK``)
+  or from the hourly log (``--usage-log``, lines ``time,acct,session_pct,week_pct``). They
+  are account-wide: anything else on the account between them counts too.
 
-Nothing here calls anything; ``python -m theoeval.judge measure --run R`` prints the report
-and writes ``judge_measure.json`` beside the run's records.
+Nothing here calls anything. ``python -m theoeval.judge measure --run R`` prints the report
+and writes it to ``derived/judge_measure.json`` (recomputable), keeping readings an earlier
+call recorded when this one gives none.
 """
 from __future__ import annotations
 
 import csv
+import json
 from collections import Counter
 from dataclasses import asdict, dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from statistics import median
 from typing import Any
 
 from theoeval.artifacts import RunDir, atomic_write_text
-from theoeval.judge.jobs import COUNTS_AS_TRY, JobEvent, JudgeJob
+from theoeval.judge.jobs import COUNTS_AS_TRY, TERMINAL, JobEvent, JudgeJob
 from theoeval.records import ProviderSpan
 
+SESSION_GAP = timedelta(minutes=10)
+OUT = "derived/judge_measure.json"
 _TOKENS = (("input_tokens", "input"), ("output_tokens", "output"),
            ("cache_creation_input_tokens", "prompt-cache writes"), ("cache_read_input_tokens", "prompt-cache reads"))
+_OUTCOME_WORDS = {"valid": "graded", "uncertain": "unsure", "abstained": "declined", "invalid": "invalid output",
+                  "error": "backend error", "limit": "stopped at a subscription limit", "refused": "refused",
+                  "interrupted": "interrupted", "unjudgeable": "too large to judge"}
 
 
 @dataclass(frozen=True)
@@ -63,20 +73,25 @@ class UsageReading:
         return cls(s, w)
 
 
+def _aware(t: datetime) -> datetime:
+    return t if t.tzinfo is not None else t.astimezone()  # a time without a zone is local
+
+
 def readings_from_log(path: Path, account: str, start: datetime, end: datetime) -> tuple[UsageReading | None,
                                                                                          UsageReading | None]:
     """The last reading at or before ``start`` and the first at or after ``end``, for
     ``account`` (``a`` or ``b``), from the hourly log. A reading of ``?`` is skipped."""
     before = after = None
+    start, end = _aware(start), _aware(end)
     with open(path, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row.get("acct") != account:
                 continue
             try:
-                at = datetime.fromisoformat(row["time"])
+                at = _aware(datetime.fromisoformat(row["time"]))
                 reading = UsageReading(float(row["session_pct"]), float(row["week_pct"]), row["time"],
                                        f"hourly log {path.name}")
-            except (KeyError, ValueError):
+            except (KeyError, ValueError, TypeError):
                 continue
             if at <= start:
                 before = reading
@@ -85,90 +100,110 @@ def readings_from_log(path: Path, account: str, start: datetime, end: datetime) 
     return before, after
 
 
-def _pool_reuse(run: RunDir, jobs: list[JudgeJob]) -> dict[str, Any]:
-    from theoeval.judge.pools import PoolStore
+def _reuse(run: RunDir, jobs: dict[str, JudgeJob], done: set[str]) -> dict[str, Any]:
+    from theoeval.judge.captured import PLAN, REUSE
 
-    names = {(j.pool_name, j.pool_version) for j in jobs if j.pool_name and j.pool_version}
-    if len(names) != 1:
-        return {"needed": None, "judged_here": None, "reused": None,
-                "note": "no single judgment pool names this run's jobs, so reuse cannot be counted"}
-    (name, version), = names
-    assert name is not None and version is not None
-    try:
-        pool = PoolStore(run.path.parent.parent).read(name, version)
-    except Exception as e:  # noqa: BLE001 - a missing pool only means this figure is unknown
-        return {"needed": None, "judged_here": None, "reused": None,
-                "note": f"pool {name} v{version} could not be read ({type(e).__name__})"}
-    cases = {j.case_id for j in jobs}
-    needed = {(e.case_id, e.subject_hash) for e in pool.entries if e.case_id in cases}
-    here = {(j.case_id, it.subject_hash) for j in jobs if j.task == "passage"
+    here = {(j.case_id, it.subject_hash) for jid, j in jobs.items() if jid in done and j.task == "passage"
             and j.context_variant in (None, "raw") for it in j.items}
-    reused = needed - here
-    return {"pool": f"{name} v{version}", "needed": len(needed), "judged_here": len(needed & here),
-            "reused": len(reused),
-            "note": "passages these questions needed that an earlier judging run of the pool had already graded"}
+    out: dict[str, Any] = {"judged_here": len(here)}
+    path = run.path / REUSE
+    if path.exists():
+        rec = json.loads(path.read_text("utf-8"))
+        return {**out, "pool": f"{rec['pool']} v{rec['version']}", "seen": rec["needed"], "reused": rec["reused"]}
+    if (run.path / PLAN).exists():  # planned from captured searches, before reuse was recorded
+        return {**out, "reused": None, "why": "not recorded: the run was planned before reuse was recorded"}
+    # A calibration or pilot run builds its own pool: nothing was graded before it.
+    return {**out, "reused": None, "why": "this run built its own pool, so nothing was graded before it"}
+
+
+def _conditions(run: RunDir) -> dict[str, str]:
+    from theoeval.calibration.plan import PLAN_FILE
+
+    path = run.path / PLAN_FILE
+    return json.loads(path.read_text("utf-8")).get("conditions", {}) if path.exists() else {}
 
 
 def measure(run: RunDir, *, before: UsageReading | None = None, after: UsageReading | None = None,
             account: str | None = None) -> dict[str, Any]:
+    """The report; computes only (see :func:`write`)."""
     jobs = {j.job_id: j for j in run.iter(JudgeJob)}
-    events = sorted(run.iter(JobEvent), key=lambda e: e.at)
-    # Only this run's own tries: the queue names each `<job_id>#<try>` (a run folder can
-    # hold other judge spans, a sample's synthetic ones for one).
+    events = sorted((e for e in run.iter(JobEvent) if e.try_no >= 1), key=lambda e: e.at)
+    # Only this run's own tries: the queue names each `<job_id>#<try>`.
     spans = [s for s in run.iter(ProviderSpan) if s.stage == "judge" and s.span_id.split("#")[0] in jobs]
     sent = [e for e in events if e.state == "dispatched"]
-    outcomes = Counter(e.state for e in events if e.state != "dispatched")
-    tries = Counter(e.job_id for e in sent)
+    outcome_of = {(e.job_id, e.try_no): e.state for e in events if e.state != "dispatched"}
+    outcomes = Counter(outcome_of.values())
+    retries = [e for e in sent if outcome_of.get((e.job_id, e.try_no - 1)) in COUNTS_AS_TRY]
+    done = {jid for (jid, _), state in outcome_of.items() if state in TERMINAL}
 
-    start = sent[0].at if sent else None
-    end = events[-1].at if events else None
+    # Sessions: runs of activity with no gap of SESSION_GAP or more.
+    sessions: list[list[datetime]] = []
+    for e in events:
+        if sessions and e.at - sessions[-1][1] < SESSION_GAP:
+            sessions[-1][1] = e.at
+        else:
+            sessions.append([e.at, e.at])
+    active = sum(((b - a).total_seconds() for a, b in sessions), 0.0)
+    span_all = (events[-1].at - events[0].at).total_seconds() if events else 0.0
+
     durations = [(s.end_ns - s.start_ns) / 1e9 for s in spans]
     tokens = {label: int(sum(s.usage.get(key, 0) for s in spans)) for key, label in _TOKENS}
-    no_usage = sum(1 for s in spans if not s.usage_known)
+    no_usage = sum(1 for s in spans if not s.usage_known) + max(len(sent) - len(spans), 0)
 
-    by_task: dict[str, dict[str, float]] = {}
+    conditions = _conditions(run)
+    groups: dict[str, dict[str, Any]] = {}
     for e in sent:
         job = jobs.get(e.job_id)
         if job is None:
             continue
-        t = by_task.setdefault(job.task, {"requests": 0, "items": 0})
-        t["requests"] += 1
-        t["items"] += len(job.items)
-    passages = by_task.get("passage")
+        key = conditions.get(job.job_id, job.task)
+        g = groups.setdefault(key, {"task": job.task, "requests": 0, "passages": 0})
+        g["requests"] += 1
+        g["passages"] += len(job.items) + len(job.items_b)
+    passage_req = sum(g["requests"] for g in groups.values() if g["task"] == "passage")
+    passage_n = sum(g["passages"] for g in groups.values() if g["task"] == "passage")
 
-    report: dict[str, Any] = {
-        "run": run.path.name,
-        "account": account,
+    return {
+        "run": run.path.name, "account": account,
         "time": {
-            "started": start.isoformat() if start else None,
-            "ended": end.isoformat() if end else None,
-            "elapsed_s": round((end - start).total_seconds(), 1) if start and end else None,
+            "started": events[0].at.isoformat() if events else None,
+            "ended": events[-1].at.isoformat() if events else None,
+            "active_s": round(active, 1), "sessions": len(sessions),
+            "waiting_s": round(span_all - active, 1),
             "request_time_s": round(sum(durations), 1),
             "median_request_s": round(median(durations), 1) if durations else None,
         },
         "tokens": {**tokens, "requests_without_usage": no_usage},
         "requests": {
-            "sent": len(sent),
-            "jobs": len(jobs),
-            "jobs_sent": len(tries),
-            "retries": sum(n - 1 for n in tries.values()),
-            "jobs_retried": sum(1 for n in tries.values() if n > 1),
-            "outcomes": dict(sorted(outcomes.items())),
+            "sent": len(sent), "jobs": len(jobs), "jobs_sent": len({e.job_id for e in sent}),
+            "retries": len(retries), "outcomes": dict(sorted(outcomes.items())),
             "failed_tries": sum(outcomes[s] for s in COUNTS_AS_TRY),
-            "limits": outcomes.get("limit", 0),
+            "interrupted": outcomes.get("interrupted", 0), "limits": outcomes.get("limit", 0),
         },
         "batching": {
-            "passages_per_request": round(passages["items"] / passages["requests"], 2)
-            if passages and passages["requests"] else None,
-            "by_task": {task: {"requests": int(v["requests"]),
-                               "items_per_request": round(v["items"] / v["requests"], 2)}
-                        for task, v in sorted(by_task.items())},
+            "passages_per_request": round(passage_n / passage_req, 2) if passage_req else None,
+            "groups": {k: {"task": g["task"], "requests": g["requests"],
+                           "passages_per_request": round(g["passages"] / g["requests"], 2)}
+                       for k, g in sorted(groups.items())},
+            "by": "calibration condition" if conditions else "kind of request",
         },
-        "reuse": _pool_reuse(run, list(jobs.values())),
+        "reuse": _reuse(run, jobs, done),
         "usage": _usage(before, after),
     }
-    atomic_write_text(run.path / "judge_measure.json", _json(report))
-    return report
+
+
+def write(run: RunDir, report: dict[str, Any]) -> Path:
+    """Write the report to ``derived/``. Readings an earlier call recorded are kept when
+    this report has none (looking again never loses what the operator pasted)."""
+    path = run.path / OUT
+    if report["usage"]["before"] is None and report["usage"]["after"] is None and path.exists():
+        try:
+            report = {**report, "usage": json.loads(path.read_text("utf-8"))["usage"]}
+        except (OSError, ValueError, KeyError):
+            pass
+    path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_text(path, json.dumps(report, indent=2, sort_keys=True) + "\n")
+    return path
 
 
 def _usage(before: UsageReading | None, after: UsageReading | None) -> dict[str, Any]:
@@ -176,57 +211,69 @@ def _usage(before: UsageReading | None, after: UsageReading | None) -> dict[str,
     if before and after:
         out["session_points"] = round(after.session_pct - before.session_pct, 1)
         out["week_points"] = round(after.week_pct - before.week_pct, 1)
-        out["note"] = ("account-wide readings: anything else on this account between them counts too, and a "
-                       "5-hour session that reset in between makes the session figure meaningless")
-    else:
-        out["note"] = ("no before-and-after readings: pass --usage-log with --account, or --before and "
-                       "--after as read off /usage (SESSION/WEEK)")
     return out
 
 
-def _json(value: Any) -> str:
-    import json
-
-    return json.dumps(value, indent=2, sort_keys=True) + "\n"
+def _signed(x: float) -> str:
+    return f"{x:+g}"
 
 
 def render(r: dict[str, Any]) -> str:
     """The report in plain words, one figure a line."""
     t, k, q, b, u, re = r["time"], r["tokens"], r["requests"], r["batching"], r["usage"], r["reuse"]
-    lines = [f"Judging run {r['run']}" + (f" on account {r['account']}" if r["account"] else "")]
-    lines.append(f"- Time: {t['elapsed_s']} s from the first request to the last outcome; the requests "
-                 f"themselves took {t['request_time_s']} s (median {t['median_request_s']} s each).")
-    lines.append(f"- Tokens: {k['input']:,} in, {k['output']:,} out, {k['prompt-cache writes']:,} written to and "
-                 f"{k['prompt-cache reads']:,} read from the prompt cache"
-                 + (f"; {k['requests_without_usage']} request(s) reported no usage" if k["requests_without_usage"]
-                    else "") + ".")
-    lines.append(f"- Requests: {q['sent']} sent for {q['jobs_sent']} of {q['jobs']} jobs; {q['retries']} were "
-                 f"retries ({q['jobs_retried']} job(s) sent more than once); outcomes {q['outcomes'] or 'none'}"
-                 + (f"; {q['limits']} hit a subscription limit and waited" if q["limits"] else "") + ".")
-    per = b["passages_per_request"]
-    lines.append("- Batching: " + (f"{per} passages graded per passage request" if per is not None
-                                   else "no passage requests") + "; "
-                 + ", ".join(f"{task} {v['requests']} request(s), {v['items_per_request']} item(s) each"
-                             for task, v in b["by_task"].items()) + ".")
+    lines = [f"What judging run {r['run']} used" + (f" on account {r['account']}" if r["account"] else "")
+             + ", to weigh against other use of the same subscription:"]
+    if not q["sent"]:
+        lines.append("- Nothing has been sent yet: no time, tokens or requests to report.")
+    else:
+        waiting = (f"; {t['sessions']} sessions, {t['waiting_s']:g} s waiting between them (a stop at a limit, "
+                   "then a resume)" if t["sessions"] > 1 else "")
+        lines.append(f"- Time: {t['active_s']:g} s judging{waiting}. The requests themselves took "
+                     f"{t['request_time_s']:g} s (about {t['median_request_s']:g} s each).")
+        lines.append(f"- Tokens: {k['input']:,} in, {k['output']:,} out; {k['prompt-cache writes']:,} written to and "
+                     f"{k['prompt-cache reads']:,} read from the prompt cache (a repeated prompt start, billed "
+                     "cheaper)" + (f". {k['requests_without_usage']} request(s) reported no usage, so the totals "
+                                   "leave them out" if k["requests_without_usage"] else "") + ".")
+        ended = ", ".join(f"{n} {_OUTCOME_WORDS.get(s, s)}" for s, n in q["outcomes"].items()) or "none ended yet"
+        lines.append(f"- Requests: {q['sent']} sent for {q['jobs_sent']} of {q['jobs']} planned jobs ({ended}). "
+                     f"Retries after a failed try: {q['retries']}"
+                     + (f". Requests stopped at a subscription limit and sent again later: {q['limits']} (waiting, "
+                        "not a retry)" if q["limits"] else "") + ".")
+        per = ", ".join(
+            f"{name} {g['requests']} request(s), {g['passages_per_request']:g} passages each"
+            + (" (two result lists side by side)" if g["task"] == "preference" else
+               " (one result list)" if g["task"] == "set" else "")
+            for name, g in b["groups"].items())
+        lines.append(f"- Batching, by {b['by']}: {per}.")
     if re.get("reused") is None:
-        lines.append(f"- Reuse: unknown ({re['note']}).")
+        lines.append(f"- Reuse: none ({re['why']}); {re['judged_here']} passages graded here.")
     else:
-        lines.append(f"- Reuse: {re['reused']} of {re['needed']} passages these questions needed were already "
-                     f"graded by an earlier judging run of {re['pool']}, so not judged again; "
-                     f"{re['judged_here']} judged here.")
+        lines.append(f"- Reuse: {re['reused']} of the {re['seen']} passages this run's searches saw were already "
+                     f"graded, or planned, by another judging run of the pool {re['pool']} (the shared set of "
+                     f"graded passages), so this run did not judge them; {re['judged_here']} graded here.")
     if "week_points" in u:
-        lines.append(f"- Account usage: session {u['before']['session_pct']:g}% -> {u['after']['session_pct']:g}% "
-                     f"(+{u['session_points']:g} points), week {u['before']['week_pct']:g}% -> "
-                     f"{u['after']['week_pct']:g}% (+{u['week_points']:g} points). {u['note'].capitalize()}.")
+        bf, af = u["before"], u["after"]
+        line = (f"- Account usage: this 5-hour session {bf['session_pct']:g}% -> {af['session_pct']:g}% "
+                f"({_signed(u['session_points'])} points), the week {bf['week_pct']:g}% -> {af['week_pct']:g}% "
+                f"({_signed(u['week_points'])} points). These are account-wide: other work on the account "
+                "between the readings counts too.")
+        if u["session_points"] < 0 or u["week_points"] < 0:
+            line += (" A figure went down, so the 5-hour session or the week reset between the readings: that "
+                     "figure says nothing about this run.")
+        lines.append(line)
+    elif u["before"] or u["after"]:
+        missing = "after" if u["before"] else "before"
+        lines.append(f"- Account usage: no reading from {missing} the run (from the hourly log, the next reading "
+                     "may not be in yet); give it with --" + missing + " SESSION/WEEK.")
     else:
-        lines.append(f"- Account usage: not measured ({u['note']}).")
+        lines.append("- Account usage: not measured. Type /usage on the account just before and just after the "
+                     "judging and pass --before and --after as SESSION/WEEK percent (or --usage-log with --account).")
     return "\n".join(lines)
 
 
 def account_of(run: RunDir) -> str | None:
-    """``a`` or ``b`` from the preflight report's config directory, when it names one."""
-    import json
-
+    """``a`` or ``b`` from the preflight report's config directory (``PreflightReport.config_dir``,
+    recorded once the preflight names the account), when it names one."""
     path = run.path / "judge_preflight.json"
     if not path.exists():
         return None
