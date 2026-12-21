@@ -565,9 +565,14 @@ def test_one_passage_id_with_two_texts_across_sources_is_refused(manifest, sourc
     other.passages[first.passage_id] = other.passages[first.passage_id].model_copy(update={"content_sha256": "0" * 64})
     pairs = list(manifest.pairs)
     pairs[pairs.index(second)] = second.model_copy(update={"source_run": "src-2", "passage_id": first.passage_id})
-    with pytest.raises(ValueError, match="different text in two source runs"):
+    with pytest.raises(ValueError, match="different text or attribution in two source runs"):
         prepare_calibration_run(manifest.model_copy(update={"pairs": tuple(pairs)}), [source, other], cases,
                                 run_id="cal-clash", home=None, model=MODEL, effort="high", created_at=AT)
+    # The same text with a repaired date: the queue would refuse those jobs mid-run.
+    other.passages[first.passage_id] = source.passages[first.passage_id].model_copy(update={"date": "c. 1999"})
+    with pytest.raises(ValueError, match="different text or attribution"):
+        prepare_calibration_run(manifest.model_copy(update={"pairs": tuple(pairs)}), [source, other], cases,
+                                run_id="cal-clash-2", home=None, model=MODEL, effort="high", created_at=AT)
 
 
 def test_the_forecast_warns_when_the_pilot_judged_with_another_model(source, capsys):
