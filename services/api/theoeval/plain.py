@@ -88,13 +88,13 @@ PLAIN: dict[str, dict[str, str]] = {
                              "says how sure: if it crosses 0, the difference may be chance."},
     "transition.efficiency": {"label": "How well it chose",
                               "plain": "Of the best it could have kept from what it was given, the share of value it "
-                                       "kept. 1 = it kept the best possible."},
+                                       "kept. 100% = it kept the best possible."},
     "transition.topk_efficiency": {"label": "Just keeping the top",
                                    "plain": "The same, if the step had simply kept the top of the list it was given. "
                                             "Compare with \"How well it chose\" to see whether the step helps."},
     "transition.cap_cost": {"label": "Cost of the per-collection limit",
                             "plain": "How much the limit on passages per collection cost, against keeping the best "
-                                     "from all collections together. 0 = it cost nothing."},
+                                     "from all collections together. 0% = it cost nothing."},
     "transition.strong_survival": {"label": "Strong passages kept",
                                    "plain": "Of the passages graded 3 or 4 coming in, the share this step kept."},
     "transition.grade4_survival": {"label": "Exceptional passages kept",
