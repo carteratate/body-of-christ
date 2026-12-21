@@ -83,7 +83,8 @@ def cmd_trial(args) -> int:
         print("details: docs/eval/trials.md; steps: python -m theoeval trial show N")
         return 0
     if args.action == "show":
-        values = {"date": "YYYY-MM-DD", "cap": args.cap, "who": "Carter", "case": _prayer_case()}
+        values = {"date": "YYYY-MM-DD", "cap": args.cap, "who": "Carter", "case": _prayer_case(),
+                  "account": args.account}
         for n in chosen:
             tr = trials()[n]
             print(f"trial {n}: {tr.title}  (run from services/api)")
@@ -284,6 +285,9 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("action", choices=("list", "show", "rehearse"))
     t.add_argument("number", nargs="?", default="all", help="1, 2, 3 or all (default)")
     t.add_argument("--cap", default="5", help="rehearse/show: the dollar cap trial 3 uses (default 5)")
+    t.add_argument("--account", default="$HOME/.claude-a",
+                   help="show: the CLAUDE_CONFIG_DIR the judging steps name (default $HOME/.claude-a; "
+                        "Carter's other account is $HOME/.claude-b)")
     t.set_defaults(fn=cmd_trial)
 
     from theoeval.cli_ops import forward_judge, register
