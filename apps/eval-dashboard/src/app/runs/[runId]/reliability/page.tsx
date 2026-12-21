@@ -2,12 +2,14 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
+import { Grade } from "@/components/Grade";
 import { Judging } from "@/components/Judging";
 import { toQuery } from "@/components/RunNav";
 import { Explain } from "@/components/Explain";
 import { degradationText, plainReason, questionText } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import { cohortArms, num } from "@/lib/format";
+import type { ReliabilityView } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -199,7 +201,83 @@ export default async function ReliabilityPage({ params, searchParams }: Props) {
         Head-to-head comparisons among this run&apos;s grades: {v.judge.preferences} ({v.judge.swapped} shown with the
         two sides swapped, to check the judge does not favour one side). {v.quota_note}
       </p>
+      <ContextGrades v={v} run={encodeURIComponent(v.run.run_id)} />
       <Judging j={v.judging} defs={defs} />
     </ViewShell>
+  );
+}
+
+// G6: grades of the same passage read alone and read with the context the reader shows beside it.
+function ContextGrades({ v, run }: { v: ReliabilityView; run: string }) {
+  const c = v.judge.context;
+  const same = c.judged_both - c.disagreements.length;
+  return (
+    <section data-testid="context-grades">
+      <h3>Does the context shown beside a passage change its grade?</h3>
+      <Explain label="What are the two grades?" testid="context-help">
+        <p>
+          Some cards come with a second passage shown beside them, its context: for an objection in the Summa, the reply
+          that answers it; for a reply, the objection it answers. The judge grades such a passage twice, in two separate
+          requests: once <strong>alone</strong>, as the search found it, and once <strong>as shown</strong>, with that
+          context beside it.
+        </p>
+        <p>
+          The two can differ because the context changes what the passage says. An objection read alone can seem to
+          argue the opposite of the Church&apos;s answer, so it reads as weaker; with the reply beside it, the card
+          gives the whole answer and can read as stronger. Context can also make a passage look less on point.
+        </p>
+        <p>
+          The scores on every tab use the grade <strong>alone</strong>. A disagreement does not mean the judge is
+          inconsistent (that is the &quot;graded twice&quot; check above, which compares the same request): it means
+          that for that card, the score may not match what the reader actually sees. A few disagreements are expected;
+          many, or many in one direction, mean the scores under- or over-rate the cards that come with context.
+        </p>
+      </Explain>
+      {c.judged_both === 0 ? (
+        <p className="small muted">
+          No passage in this run was graded both alone and as shown with its context, so there is nothing to compare.
+        </p>
+      ) : (
+        <>
+          <p className="small">
+            {c.judged_both} passage{c.judged_both === 1 ? " was" : "s were"} graded both ways (counting a passage once
+            for each context it was shown with): {same} got the same grade, {c.higher} a higher grade with the context
+            and {c.lower} a lower one.
+          </p>
+          {c.disagreements.length > 0 && (
+            <div className="scroll">
+              <table data-testid="context-disagreements">
+                <thead>
+                  <tr>
+                    <th>Question</th>
+                    <th>Passage</th>
+                    <th>Alone</th>
+                    <th>As shown</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.disagreements.map((d) => (
+                    <tr key={`${d.case_id}-${d.subject_hash}`}>
+                      <td>
+                        <Link href={`/runs/${run}/cases/${encodeURIComponent(d.case_id)}`}>
+                          {questionText(v, d.case_id)}
+                        </Link>
+                      </td>
+                      <td>{d.reference ?? d.passage_id}</td>
+                      <td>
+                        <Grade g={d.raw} />
+                      </td>
+                      <td>
+                        <Grade g={d.displayed} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
+      )}
+    </section>
   );
 }

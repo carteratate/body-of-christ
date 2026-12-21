@@ -905,6 +905,8 @@ class Views:
                                "reference": rec.reference if rec else None, "raw": raw, "displayed": shown})
         context = {
             "judged_both": len(compared), "disagreements": differ,
+            "higher": sum(d["displayed"] > d["raw"] for d in differ),
+            "lower": sum(d["displayed"] < d["raw"] for d in differ),
             "note": "Each passage graded alone (raw) and with an attached context the reader shows beside it "
                     "(displayed), one row per context. Scores use the raw grade; a disagreement shows where "
                     "that context changes how the passage reads." if compared else
