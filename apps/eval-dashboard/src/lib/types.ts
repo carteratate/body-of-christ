@@ -263,6 +263,9 @@ export type OverviewView = ViewHead & {
     frontier: boolean;
     dominated_by: string[];
     not_comparable: string | null;
+    // Carter's review item 2: a rank only against setups scored the same way, otherwise the reason.
+    rank: number | null;
+    unranked: string | null;
     filtered_out: string[];
   }[];
 };
