@@ -19,8 +19,9 @@ cd services/api && .venv/bin/pip install -r requirements-dev.lock
 .venv/bin/python -m theoeval --help
 ```
 
-To bring it up to date later: `git -C ~/repos/body-of-christ/.claude/worktrees/trials
-switch --detach origin/master` after a fetch. Its `.env` link gives the API its settings,
+The setup script also installs the web app's packages, which takes a few minutes. To bring
+the worktree up to date later: `git -C ~/repos/body-of-christ fetch origin`, then
+`git -C ~/repos/body-of-christ/.claude/worktrees/trials switch --detach origin/master`. Its `.env` link gives the API its settings,
 and the code reads that file itself, so never `source` it. `python -m theoeval trial show N`
 prints a trial's commands again.
 
