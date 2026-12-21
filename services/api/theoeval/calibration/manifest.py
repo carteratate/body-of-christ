@@ -143,7 +143,8 @@ def select_questions(cases: Sequence[Case], *, n: int = 10, seed: int = 0, requi
 
 _YEAR = re.compile(r"\b(\d{3,4})\b")
 _SHORT_YEAR = re.compile(r"\b(\d{1,2})\b")  # "c. 95", "AD 50": only when no longer number is there
-_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+_MONTH = (r"\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
+          r"|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b\.?")
 _DAY = re.compile(rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+{_MONTH}|{_MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?\b,?", re.I)
 _REJECTED = ("objection", "heretic", "rejected", "opponent", "adversar", "interlocutor")
 
