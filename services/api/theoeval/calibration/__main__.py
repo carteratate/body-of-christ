@@ -118,8 +118,8 @@ def main(argv: list[str] | None = None) -> int:
     j = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
     j.add_argument("--run", required=True)
     j.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
-    j.add_argument("--refusal-checked", action="store_true",
-                   help="after a billing or isolation stop: you checked extra usage is off and the session isolated")
+    j.add_argument("--refusal-checked", metavar="STOP", default=None,
+                   help="the billing or isolation stop you checked (the time the refusal names): extra usage off, session isolated")
     j.add_argument("--max-jobs", type=int, default=None)
     j.add_argument("--max-tokens", type=int, default=None)
     j.add_argument("--concurrency", type=int, default=1)

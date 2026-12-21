@@ -72,6 +72,11 @@ QUEUE_SESSION = "judge_queue.json"  # the last session's report and limits (judg
 REFUSAL_CHECKED = "judge_refusal_checked.json"  # the last billing or isolation stop the operator checked
 
 
+def refusal_stamp(event: JobEvent) -> str:
+    """How a refusal is named to the operator, and how ``--refusal-checked`` names it back."""
+    return event.at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+
+
 @dataclass(frozen=True)
 class Limits:
     concurrency: int = 1
@@ -215,10 +220,11 @@ class JudgeQueue:
     should_pause: Callable[[], bool] = lambda: False
     recheck: Callable[[Passage], bool] | None = None
     extra_forbidden: tuple[str, ...] = ()
-    # The operator checked, after a billing or isolation stop, that extra usage is off and the
-    # session is isolated. A new preflight cannot see that: its attestation is a date, and the
-    # stop may be the same day.
-    refusal_checked: bool = False
+    # The billing or isolation stop the operator checked (its time, as the refusal names it:
+    # ``refusal_stamp``), after looking that extra usage is off and the session isolated. A new
+    # preflight cannot see that: its attestation is a date, and the stop may be the same day.
+    # It names one stop, so a flag left in a shell's history never acknowledges the next.
+    refusal_checked: str | None = None
 
     def _refuse_unless_safe(self) -> None:
         manifest = self.run.manifest()
@@ -508,8 +514,8 @@ class JudgeQueue:
 
     def _refuse_past_an_unchecked_refusal(self, book: JobBook) -> None:
         """A session never resumes past a billing or isolation stop on the same attestation that
-        let it happen: the operator reruns with ``refusal_checked`` once they have looked, and
-        that is recorded, so each stop needs it once."""
+        let it happen: the operator reruns with ``refusal_checked`` naming that stop once they
+        have looked, and that is recorded, so each stop needs it once."""
         refusals = [e for evs in book.events.values() for e in evs if e.state == "refused"]
         if not refusals:
             return
@@ -523,11 +529,13 @@ class JudgeQueue:
                 raise QueueRefused(f"{REFUSAL_CHECKED} is unreadable ({type(e).__name__}); rerun with --refusal-checked") from e
         if through is not None and last.at <= through:
             return
-        if not self.refusal_checked:
+        stamp = refusal_stamp(last)
+        if self.refusal_checked != stamp:
+            named = f" (--refusal-checked names {self.refusal_checked}, not this stop)" if self.refusal_checked else ""
             raise QueueRefused(
-                f"a billing or isolation stop ended an earlier session ({last.at:%Y-%m-%d %H:%M} UTC: "
-                f"{last.detail or 'refused'}). Check at claude.ai that extra usage is off, and that the judge "
-                "session has no tools or API key, then rerun with --refusal-checked")
+                f"a billing or isolation stop ended an earlier session at {stamp}: {last.detail or 'refused'}{named}. "
+                "Check at claude.ai that extra usage is off, and that the judge session has no tools or API "
+                f"key, then rerun with --refusal-checked {stamp}")
         atomic_write_text(ack, json.dumps({"through": last.at.isoformat(), "at": _now().isoformat()}) + "\n")
 
     def _write_session(self, report: QueueReport) -> None:

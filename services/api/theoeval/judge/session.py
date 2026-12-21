@@ -22,7 +22,7 @@ from theoeval.artifacts import RunDir
 from theoeval.judge.anonymity import TextStore
 from theoeval.judge.backend import ClaudeSubscriptionBackend, CliPort, Invocation, SubprocessPort
 from theoeval.judge.preflight import PreflightReport, preflight, write_report
-from theoeval.judge.queue import JobBook, JudgeQueue, Limits
+from theoeval.judge.queue import JobBook, JudgeQueue, Limits, QueueRefused
 from theoeval.records import Case, Passage
 
 PREFLIGHT = "judge_preflight.json"  # the passing preflight of the account that judges the run
@@ -56,7 +56,7 @@ def record_preflight(run_path: Path, report: PreflightReport) -> str | None:
 def judge_session(
     run: RunDir, *, cases: dict[str, Case], texts: TextStore, extra_usage_off_confirmed: date | None,
     limits: Limits = Limits(), port: CliPort | None = None, workdir: Path | None = None,
-    out: Callable[[str], None] = print, refusal_checked: bool = False,
+    out: Callable[[str], None] = print, refusal_checked: str | None = None,
 ) -> int:
     """Judge a prepared run's open jobs. Returns 0 when the queue finished, 3 when it was
     refused or stopped early (rerun the same command to resume)."""
@@ -82,7 +82,11 @@ def judge_session(
         passages={p.passage_id: p for p in run.iter(Passage)}, texts=texts, preflight=report, limits=limits,
         should_pause=lambda: (run.path / "PAUSE").exists(), refusal_checked=refusal_checked,
     )
-    r = q.run_queue()
+    try:
+        r = q.run_queue()
+    except QueueRefused as e:
+        out(f"refused: {e}")
+        return 3
     out(f"stopped: {r.stopped}; dispatched {r.dispatched}; tokens {r.tokens_used} "
         f"({r.tokens_unknown_tries} tries with unknown usage); run total {r.run_tokens_used}; states {r.counts}; "
         f"remaining {len(r.remaining)}; exhausted {len(r.exhausted)}")

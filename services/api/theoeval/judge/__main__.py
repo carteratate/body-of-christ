@@ -98,8 +98,8 @@ def main(argv: list[str] | None = None) -> int:
     pilot = sub.choices["pilot"]
     pilot.add_argument("--run", required=True)
     pilot.add_argument("--fixture", default="prayer")
-    pilot.add_argument("--refusal-checked", action="store_true",
-                       help="after a billing or isolation stop: you checked extra usage is off and the session isolated")
+    pilot.add_argument("--refusal-checked", metavar="STOP", default=None,
+                       help="the billing or isolation stop you checked (the time the refusal names): extra usage off, session isolated")
     pilot.add_argument("--max-jobs", type=int, default=None)
     pilot.add_argument("--max-tokens", type=int, default=None)
     pilot.add_argument("--concurrency", type=int, default=1)
@@ -134,8 +134,8 @@ def main(argv: list[str] | None = None) -> int:
     jr = sub.add_parser("judge")  # the model and effort are the ones the run was planned with
     jr.add_argument("--run", required=True)
     jr.add_argument("--extra-usage-off-confirmed", type=date.fromisoformat, default=None)
-    jr.add_argument("--refusal-checked", action="store_true",
-                    help="after a billing or isolation stop: you checked extra usage is off and the session isolated")
+    jr.add_argument("--refusal-checked", metavar="STOP", default=None,
+                    help="the billing or isolation stop you checked (the time the refusal names): extra usage off, session isolated")
     jr.add_argument("--max-jobs", type=int, default=None)
     jr.add_argument("--max-tokens", type=int, default=None)
     jr.add_argument("--concurrency", type=int, default=1)
@@ -272,7 +272,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"refused: {refused}")
         return 3
 
-    from theoeval.judge.queue import JudgeQueue, Limits
+    from theoeval.judge.queue import JudgeQueue, Limits, QueueRefused
 
     q = JudgeQueue(
         run=prep.run, backend=ClaudeSubscriptionBackend(port, workdir, inv, parent_env=env), cases={prep.fixture.case.case_id: prep.fixture.case},
@@ -280,7 +280,11 @@ def main(argv: list[str] | None = None) -> int:
         limits=Limits(concurrency=a.concurrency, max_jobs=a.max_jobs, max_tokens=a.max_tokens),
         should_pause=lambda: (prep.run.path / "PAUSE").exists(), refusal_checked=a.refusal_checked,
     )
-    r = q.run_queue()
+    try:
+        r = q.run_queue()
+    except QueueRefused as e:
+        print(f"refused: {e}")
+        return 3
     print(f"stopped: {r.stopped}; dispatched {r.dispatched}; tokens {r.tokens_used} "
           f"({r.tokens_unknown_tries} tries with unknown usage); states {r.counts}; "
           f"remaining {len(r.remaining)}; exhausted {len(r.exhausted)}")

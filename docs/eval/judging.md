@@ -98,7 +98,9 @@ queue; nothing falls back.
   the queue at once and are recorded as `refused`. The run then refuses any preflight made
   before the breach. A new preflight is not enough to resume either: its attestation is a
   date and cannot show that extra usage was turned off since. Check at claude.ai, then rerun
-  with `--refusal-checked`; that is recorded, so each stop needs it once. A prompt that fails the leak check is not a breach: it closes its job
+  with `--refusal-checked STOP`, where STOP is the time the refusal prints. It names that one
+  stop, so a flag left in your shell history never acknowledges a later one; it is recorded,
+  so each stop needs it once. A prompt that fails the leak check is not a breach: it closes its job
   as unjudgeable (`leak check: …`), which blocks complete scoring.
 - **Retries.** Retries are capped at `max_tries`. Only invalid output, a backend error and
   an interrupted try count against the cap. Every try's judgments are kept, so `invalid`,
@@ -121,7 +123,8 @@ Run directory files:
 - `judge_preflight.json` holds the passing preflight report of the account that judges the
   run; a failed preflight goes to `judge_preflight_failed.json` instead. A run is judged on
   one account: a passing preflight on another account is refused, because the measurement
-  names one account. Finish the run there, after its limit resets.
+  names one account. Finish the run there, after its limit resets. (A run pinned to an
+  account that judged nothing yet is freed by deleting its `judge_preflight.json`.)
 - `judge_refusal_checked.json` records the last billing or isolation stop you checked (below).
 - `judge_queue.json` holds the last queue session's report: how it stopped, what is left or
   exhausted, the tokens it used, and the limits it applied. Each session that finishes
