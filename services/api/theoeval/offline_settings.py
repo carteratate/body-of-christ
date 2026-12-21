@@ -10,6 +10,10 @@ straight after. A subprocess started later (the ``claude`` judge above all, wher
 ``ANTHROPIC_API_KEY`` would switch it off the subscription login) never inherits them. A real
 ``.env`` or a real environment variable always wins: only missing fields are filled. A paid run
 never uses this; ``refuse_placeholders`` stops it in plain words.
+
+In such a process ``app.config.settings`` keeps the placeholder values in memory. Never copy
+``settings.*`` into a child process's environment, and never build a provider client from
+them: an offline command has no business calling one.
 """
 
 from __future__ import annotations

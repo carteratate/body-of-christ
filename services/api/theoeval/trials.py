@@ -286,6 +286,12 @@ def rehearse(number: int, home: Path | None = None, *, cap: str = "5") -> Rehear
     trial = trials()[number]
     values = {"date": date.today().isoformat(), "cap": cap, "who": "rehearsal", "case": _prayer_case()}
     r = Rehearsal(trial, home)
+    from theoeval import offline_settings
+
+    if number == 3 and offline_settings.filled:
+        r.checks = [("stand-ins set up", False, "trial 3's rehearsal goes through the paid-run path, which needs "
+                     "the real settings: run it from your main checkout, which has services/api/.env")]
+        return r
     try:
         stand_ins = _stand_ins(home, number)
         cli = stand_ins.__enter__()

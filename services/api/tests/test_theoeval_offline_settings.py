@@ -29,8 +29,10 @@ def _run(tmp_path: Path, *args: str, **extra: str) -> subprocess.CompletedProces
 
 def test_offline_commands_run_without_a_dotenv(tmp_path):
     assert not (tmp_path / ".env").exists()
-    for cmd in (["validate"], ["plan", "--suite", "smoke-10"], ["plan", "--suite", "smoke-10", "--approval", "--cap", "5"]):
-        r = _run(tmp_path, "-m", "theoeval", *cmd)
+    for cmd in (["theoeval", "validate"], ["theoeval", "plan", "--suite", "smoke-10"],
+                ["theoeval", "plan", "--suite", "smoke-10", "--approval", "--cap", "5"],
+                ["theoeval.suites", "validate"], ["theoeval.suites", "plan", "--suite", "smoke-10"]):
+        r = _run(tmp_path, "-m", *cmd)
         assert r.returncode == 0, (cmd, r.stderr[-800:])
 
 
@@ -56,7 +58,7 @@ def test_a_paid_run_refuses_without_the_real_settings(tmp_path):
     r = _run(tmp_path, "-m", "theoeval", "run", "--suite", "smoke-10", "--paid", "--cap", "5",
              "--authorized-by", "nobody", "--run-id", "never")
     assert r.returncode == 3, r.stderr[-800:]
-    assert "a paid run needs the real settings in services/api/.env" in r.stderr
+    assert "a paid run needs the real settings" in r.stderr and "OPENAI_API_KEY" in r.stderr
     assert not (tmp_path / "home" / "runs" / "never").exists()
 
 
