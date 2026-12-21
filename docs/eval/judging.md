@@ -38,14 +38,26 @@ The queue won't dispatch without a passing report for the same command, model an
    variables (`ANTHROPIC_*`, `CLAUDE_CODE_USE_*`, `AWS_*`, proxies and the like) are reported
    by name and never passed. A planted canary variable must not reach the session.
 2. **Workdir.** The working directory is fresh, empty and outside any Git checkout.
-3. **Settings.** The user and managed settings set no `apiKeyHelper`, no billing variable in
+2a. **Account.** `CLAUDE_CONFIG_DIR` names the account to judge on (`$HOME/.claude-a` or
+   `$HOME/.claude-b`) and is a directory. Unset, the preflight refuses before starting any
+   process: `claude` would read `~/.claude`, which may hold another, stale login.
+3. **Settings.** The named account's and the managed settings set no `apiKeyHelper`, no billing variable in
    `env`, no AWS or GCP auth helper and no non-claude.ai `forceLoginMethod`. Managed
    settings define no hooks, because `--safe-mode` doesn't turn those off.
 4. **CLI version.** `claude --version` is at least 2.1.295, the first release whose
    rate-limit events report whether usage credits are on.
 5. **Login.** `claude auth status --json` shows a `claude.ai` login on `firstParty` with a
-   `pro` or `max` plan. The org ID is stored only as a 12-character digest, and the email is
-   never read.
+   `pro` or `max` plan, read from the directory `CLAUDE_CONFIG_DIR` names (its
+   `configDirectory`; a different one refuses). The line names the account as the CLI
+   reports it, `<email> (<config directory>)`, so the operator confirms which login pays
+   before anything runs; the email and directory stay in the local report only. The org ID
+   is stored only as a 12-character digest.
+
+**No paid path.** Judging reaches no provider SDK, HTTP client, API key or the API-billed
+benchmark judge (`app/rag/compare/judge.py`): `tests/test_theoeval_judge.py` checks the
+judging modules' imports, that `ClaudeSubscriptionBackend` is the only backend anything
+builds, that the queue refuses a backend billing anything else, and that the child never
+gets a key or token. A limit, billing event or breach stops the queue; nothing falls back.
 6. **Extra usage.** No command reports it, so the operator confirms on claude.ai that extra
    usage is off and passes the date they checked (`--extra-usage-off-confirmed`), which must
    be no more than a week old. A clean

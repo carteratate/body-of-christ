@@ -124,7 +124,11 @@ class FakeCli:
         if argv[1:] == ["--version"]:
             return CliResult(0, self.version + "\n", "")
         if argv[1:4] == ["auth", "status", "--json"]:
-            return CliResult(0, json.dumps(self.auth), "")
+            # The real CLI reports the directory it read: the one CLAUDE_CONFIG_DIR names.
+            auth = dict(self.auth)
+            if "configDirectory" not in auth and env.get("CLAUDE_CONFIG_DIR"):
+                auth["configDirectory"] = env["CLAUDE_CONFIG_DIR"]
+            return CliResult(0, json.dumps(auth), "")
         assert argv == judge_argv(Invocation(), argv[-1]) or "-p" in argv
         planted = Path(cwd) / "CLAUDE.md"
         extra = planted.read_text() if self.leaky and planted.exists() else ""
@@ -142,8 +146,9 @@ class FakeCli:
 def good_env(tmp_path):
     home = tmp_path / "operator"
     (home / ".claude").mkdir(parents=True, exist_ok=True)
+    (home / ".claude-a").mkdir(parents=True, exist_ok=True)
     return {"PATH": "/usr/bin", "HOME": str(home), "LANG": "C.UTF-8", "ANTHROPIC_API_KEY": "sk-should-never-pass",
-            "SECRET_THING": "x"}
+            "SECRET_THING": "x", "CLAUDE_CONFIG_DIR": str(home / ".claude-a")}
 
 
 def workdir(tmp_path, name="wd"):
@@ -164,15 +169,40 @@ def test_preflight_passes_and_logs_no_secret(tmp_path):
     r = passing_preflight(tmp_path, cli)
     assert r.ok, r.failures
     assert r.subscription_type == "max" and r.identity_digest and "org-123" not in r.to_json()
-    assert "never-logged" not in r.to_json() and "sk-should" not in r.to_json()
+    assert "sk-should" not in r.to_json()
+    # The account is named as the CLI reports it, so the operator sees which login pays.
+    auth = next(c for c in r.checks if c.name == "auth").detail
+    assert "never-logged@example.com" in auth and str(tmp_path / "operator" / ".claude-a") in auth
+    assert r.account_email == "never-logged@example.com" and (r.config_dir or "").endswith(".claude-a")
     assert "ANTHROPIC_API_KEY" in next(c for c in r.checks if c.name == "environment").detail  # named, not passed
     for call in cli.calls:
         assert "ANTHROPIC_API_KEY" not in call["env"] and "SECRET_THING" not in call["env"]
-        assert set(call["env"]) <= {"PATH", "HOME", "LANG", "DISABLE_AUTOUPDATER"}
+        assert set(call["env"]) <= {"PATH", "HOME", "LANG", "DISABLE_AUTOUPDATER", "CLAUDE_CONFIG_DIR"}
+        assert call["env"]["CLAUDE_CONFIG_DIR"].endswith(".claude-a")  # the named account, always
     assert not list(tmp_path.glob("pf*/CLAUDE.md"))  # the canary file is cleaned up
 
 
-def test_judge_command_is_isolated():
+def test_preflight_refuses_an_unnamed_or_missing_account_before_any_process(tmp_path):
+    env = good_env(tmp_path)
+    for bad, expect in ((None, "CLAUDE_CONFIG_DIR is unset"), (str(tmp_path / "nowhere"), "not a directory")):
+        e = {k: v for k, v in env.items() if k != "CLAUDE_CONFIG_DIR"}
+        if bad:
+            e["CLAUDE_CONFIG_DIR"] = bad
+        cli = FakeCli()
+        r = preflight(cli, workdir(tmp_path), parent_env=e, managed_settings=(), extra_usage_off_confirmed=date.today())
+        assert not r.ok and expect in next(c for c in r.checks if c.name == "account").detail
+        assert cli.calls == []  # no process at all, not even claude --version
+
+
+@pytest.mark.parametrize("change, expect", [
+    ({"configDirectory": "/home/someone/.claude"}, "claude read /home/someone/.claude"),
+    ({"email": None}, "names no account email"),
+])
+def test_preflight_refuses_when_claude_reads_another_account(tmp_path, change, expect):
+    auth = {**FakeCli().auth, **change}
+    r = preflight(FakeCli(auth=auth), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
+                  extra_usage_off_confirmed=date.today())
+    assert not r.ok and expect in next(c for c in r.checks if c.name == "auth").detail
     argv = judge_argv(Invocation())
     for flag in ("-p", "--safe-mode", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"):
         assert flag in argv
@@ -197,7 +227,7 @@ def test_env_allowlist_drops_billing_variables():
 ])
 def test_preflight_refuses_billing_settings_before_any_process(tmp_path, settings, expect):
     env = good_env(tmp_path)
-    (Path(env["HOME"]) / ".claude" / "settings.json").write_text(json.dumps(settings))
+    (Path(env["CLAUDE_CONFIG_DIR"]) / "settings.json").write_text(json.dumps(settings))  # the named account
     cli = FakeCli()
     r = preflight(cli, workdir(tmp_path), parent_env=env, managed_settings=(), extra_usage_off_confirmed=date.today())
     assert not r.ok and expect in next(c for c in r.checks if c.name == "settings").detail
@@ -695,7 +725,8 @@ def test_queue_judges_everything_on_the_subscription(prep, tmp_path, concurrency
     assert len(spans) == len(prep.jobs) and {s.billing for s in spans} == {"subscription"}
     assert all(s.cost_usd is None for s in spans) and r.tokens_used == 150 * len(prep.jobs)
     for call in cli.calls:
-        assert set(call["env"]) <= {"PATH", "HOME", "LANG", "DISABLE_AUTOUPDATER"}
+        assert set(call["env"]) <= {"PATH", "HOME", "LANG", "DISABLE_AUTOUPDATER", "CLAUDE_CONFIG_DIR"}
+        assert call["env"]["CLAUDE_CONFIG_DIR"].endswith(".claude-a")  # the named account, always
     # A second session finds nothing to do and starts no process.
     before = len(cli.calls)
     r2 = _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path)).run_queue()
@@ -1055,3 +1086,76 @@ def test_a_crashed_pool_write_leaves_no_version(prep, tmp_path):
     (d / ".v2.json.crash.tmp").write_text('{"half')  # what a killed writer leaves
     assert store.versions(prep.pool.name) == [1] and store.latest(prep.pool.name) == prep.pool
     assert not list(d.glob(".v1.json.*.tmp"))  # the successful write cleaned up
+
+
+# --- No API key, no paid judging, no fallback (Carter, 20 Dec: Trial 1 readiness) ----------------
+
+
+JUDGING_CODE = ("theoeval/judge", "theoeval/calibration")
+_PAID_MODULES = ("anthropic", "openai", "cohere", "httpx", "httpx2", "app.rag.compare", "app.rag.steps",
+                 "app.rag.pipelines", "theoeval.live")
+
+
+def _judging_modules():
+    import ast
+
+    root = Path(__file__).resolve().parents[1]
+    for folder in JUDGING_CODE:
+        for path in sorted((root / folder).rglob("*.py")):
+            yield path.relative_to(root), ast.parse(path.read_text("utf-8"))
+
+
+def test_judging_code_reaches_no_sdk_no_paid_judge_and_no_key():
+    """Judging runs only through the `claude` CLI on the subscription: no module in it
+    imports a provider SDK, an HTTP client, the API-billed benchmark judge
+    (app.rag.compare.judge) or the paid run path, and none reads an environment variable
+    (the child's environment is built from backend.ENV_ALLOWLIST alone)."""
+    import ast
+
+    for rel, tree in _judging_modules():
+        for node in ast.walk(tree):
+            names = ([a.name for a in node.names] if isinstance(node, ast.Import)
+                     else [node.module or ""] if isinstance(node, ast.ImportFrom) else [])
+            for name in names:
+                assert not any(name == m or name.startswith(m + ".") for m in _PAID_MODULES), f"{rel} imports {name}"
+            if isinstance(node, ast.Attribute) and node.attr in ("getenv", "putenv"):
+                raise AssertionError(f"{rel} reads the environment ({node.attr})")
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                assert "--api-key" not in node.value and "--fallback-model" not in node.value, rel
+
+
+def test_the_only_judge_backend_anything_builds_bills_the_subscription():
+    """Every backend the CLIs construct is ClaudeSubscriptionBackend; there is no other."""
+    import ast
+
+    from theoeval.judge import backend as b
+
+    built = set()
+    root = Path(__file__).resolve().parents[1]
+    for path in (root / "theoeval").rglob("*.py"):
+        for node in ast.walk(ast.parse(path.read_text("utf-8"))):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id.endswith("Backend"):
+                built.add(node.func.id)
+    assert built == {"ClaudeSubscriptionBackend"}
+    assert b.ClaudeSubscriptionBackend.billing == "subscription"
+    classes = [c for c in vars(b).values() if isinstance(c, type) and c.__name__.endswith("Backend")]
+    assert {c.__name__ for c in classes} <= {"ClaudeSubscriptionBackend", "JudgeBackend"}
+
+
+def test_the_queue_refuses_a_backend_that_would_bill_anything_but_the_subscription(prep, tmp_path):
+    backend = _backend(FakeCli(), tmp_path)
+    ok = PreflightReport(ok=True, at="", fingerprint=backend.fingerprint, model=MODEL, effort="high")
+
+    paid = _backend(FakeCli(), tmp_path)
+    object.__setattr__(paid, "billing", "paid")  # a backend that would bill money
+    with pytest.raises(QueueRefused, match="paid|subscription"):
+        _queue(prep, paid, ok).run_queue()
+    assert not list((prep.run.path).glob("judgments.jsonl"))  # nothing judged
+
+
+def test_the_judges_child_never_gets_a_key_whatever_the_operator_set(tmp_path):
+    env = {**good_env(tmp_path), "ANTHROPIC_API_KEY": "sk-x", "ANTHROPIC_AUTH_TOKEN": "t",
+           "CLAUDE_CODE_OAUTH_TOKEN": "o", "CLAUDE_CODE_USE_BEDROCK": "1", "OPENAI_API_KEY": "k"}
+    child = clean_env(env)
+    assert not {k for k in child if "KEY" in k or "TOKEN" in k or k.startswith(("ANTHROPIC_", "CLAUDE_CODE_"))}
+    assert child["CLAUDE_CONFIG_DIR"] == env["CLAUDE_CONFIG_DIR"]  # the named account, and only that

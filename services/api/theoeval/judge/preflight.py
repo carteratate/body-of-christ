@@ -11,14 +11,21 @@ The checks, in order (every CLI call goes through the injected :class:`CliPort`)
    value) and not passed. A planted canary variable must not reach the child.
 2. **workdir**: a fresh, empty directory outside any Git checkout, so no project settings,
    CLAUDE.md or repo files are in reach.
-3. **settings**: the user and managed settings files may not set ``apiKeyHelper``, a
+3. **account**: ``CLAUDE_CONFIG_DIR`` names the account to judge on (Carter's are
+   ``$HOME/.claude-a`` and ``$HOME/.claude-b``). Unset, ``claude`` falls back to
+   ``~/.claude``, which may hold another login, so the preflight refuses; the child gets
+   the variable through ``backend.ENV_ALLOWLIST``. The directory must exist.
+3a. **settings**: the account's and the managed settings files may not set ``apiKeyHelper``, a
    billing or provider variable in ``env``, AWS or GCP auth helpers, or hooks in managed
    settings (``--safe-mode`` does not turn those off).
 4. **version**: ``claude --version`` is at least :data:`MIN_CLI_VERSION`, the first release
    whose rate-limit events report whether usage credits are on.
 5. **auth**: ``claude auth status --json`` reports a claude.ai login on the first-party API
-   with an allowed subscription type. The org ID is kept only as a short digest, recorded
-   in the report so runs can be compared by account; the email is never read.
+   with an allowed subscription type, read from the directory ``CLAUDE_CONFIG_DIR`` names.
+   The check's line names the account as the CLI reports it (its ``email`` and
+   ``configDirectory``, never a guess), so the operator sees which login will pay before
+   anything runs; both stay in the local report. The org ID is kept only as a short digest,
+   so runs can be compared by account.
 6. **extra usage**: no CLI command shows whether paid extra usage is on, so the operator
    attests it is off (``extra_usage_off_confirmed``, the date they checked: not in the
    future and at most a week old). The canary
@@ -80,6 +87,8 @@ class PreflightReport:
     effort: str | None
     checks: list[Check] = field(default_factory=list)
     identity_digest: str | None = None
+    account_email: str | None = None  # as `claude auth status` reports it
+    config_dir: str | None = None  # the directory that status was read from
     subscription_type: str | None = None
     cli_version: str | None = None
     extra_usage_off_confirmed: str | None = None
@@ -174,9 +183,21 @@ def preflight(
               (f"inside a Git checkout ({repo})" if repo else
                "missing" if contents is None else f"not empty ({len(contents)} entries)")))
 
-    # 3. settings
+    # 3. account: which login judges is named, never left to claude's ~/.claude fallback
+    named = parent_env.get("CLAUDE_CONFIG_DIR", "").strip()
+    named_dir = Path(named).expanduser() if named else None
+    if named_dir is None:
+        add(Check("account", False, "CLAUDE_CONFIG_DIR is unset: name the account to judge on, e.g. "
+                                    "CLAUDE_CONFIG_DIR=$HOME/.claude-a (without it claude reads ~/.claude, "
+                                    "which may be another login)"))
+    elif not named_dir.is_dir():
+        add(Check("account", False, f"CLAUDE_CONFIG_DIR {named_dir} is not a directory"))
+    else:
+        add(Check("account", True, f"CLAUDE_CONFIG_DIR={named_dir}"))
+
+    # 3a. settings
     home = Path(parent_env.get("HOME", "~")).expanduser()
-    cfg = config_dir or Path(parent_env.get("CLAUDE_CONFIG_DIR") or home / ".claude")
+    cfg = config_dir or named_dir or home / ".claude"
     problems = _settings_problems(cfg / "settings.json", managed=False)
     for m in managed_settings:
         problems += _settings_problems(m, managed=True)
@@ -215,7 +236,19 @@ def preflight(
         auth_problems.append(f"subscription {report.subscription_type!r} is not one of {sorted(allowed_subscriptions)}")
     if not org:
         auth_problems.append("no organization to pin the run to")
-    add(Check("auth", not auth_problems, "; ".join(auth_problems) or f"claude.ai login, {report.subscription_type} plan"))
+    email, read_from = status.get("email"), status.get("configDirectory")
+    report.account_email = email if isinstance(email, str) and email else None
+    report.config_dir = read_from if isinstance(read_from, str) and read_from else None
+    if report.account_email is None:
+        auth_problems.append("auth status names no account email")
+    if report.config_dir is None:
+        auth_problems.append("auth status does not say which config directory it read")
+    elif named_dir is not None and Path(report.config_dir).expanduser().resolve() != named_dir.resolve():
+        auth_problems.append(f"claude read {report.config_dir}, not CLAUDE_CONFIG_DIR {named_dir}")
+    account = f"{report.account_email} ({report.config_dir})"
+    add(Check("auth", not auth_problems,
+              f"{account}: " + "; ".join(auth_problems) if auth_problems
+              else f"claude.ai login {account}, {report.subscription_type} plan"))
 
     # 6. extra usage
     today = today or date.today()
