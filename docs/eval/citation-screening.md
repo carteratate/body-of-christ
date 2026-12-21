@@ -110,7 +110,8 @@ $520 to about $300.
 The full matrix would cost far more: roughly $5,000 and over 37,000 judge requests. Every
 setup would run 100 questions three times, at about $0.04 to $0.50 a search.
 
-**The cap you approve is not the expected figure.** A paid run goes one search at a time.
+**The cap you approve is not the expected figure.** (This is the spending cap, not the
+cap on cited passages.) A paid run goes one search at a time.
 Before each search, it checks that the rest of the cap covers that search at its worst; if
 not, it stops cleanly there and keeps what it bought. So a cap must be at least one search's
 worst case, and, to finish, enough above the expected figure for the last search to start.
@@ -118,20 +119,20 @@ worst case, and, to finish, enough above the expected figure for the last search
   prices). A whole smoke-10 run is at most $7.59, or $45.54 if every search were also redone
   up to five times. Trial 3 expects $0.36 and runs under a $5 cap.
 - To finish a gate, its cap must cover the gate's expected cost plus the worst case of its
-  most expensive search, not just the first one's. Add a margin: a search with a retried or
-  failed call is charged the whole amount set aside for it. Trial 3 is the template: $5 is
+  most expensive search, not just the first one's. Add a margin: a retried or cut-off call
+  is charged all that was set aside for that call, and a retry loop can set aside more. Trial 3 is the template: $5 is
   $0.36 expected plus room for about six searches at their worst.
 - The proposer's worst case is not known until eval2b prices it. It adds to each search's
   worst case, and so to the cap a gate needs.
 - Going on after a stop at the cap means a new run, with a new name and cap, and it pays
-  again for most of each search's cost (the reranking), even for searches the first run
-  finished. A cap set too low therefore costs money, not just time. (After an interruption
+  again for everything but the stored retrieval (the reranking and, in gates 1 to 3, the
+  proposer), even for searches the first run finished. A cap set too low therefore costs money, not just time. (After an interruption
   or a failure, the same run resumes and keeps what it bought.)
 
 Once a gate's setups can be named as a plan and the proposer is priced,
 `python -m theoeval plan --suite … --pipelines … --approval --cap USD` prints for that plan:
 the expected cost, the least a cap needs to start, whether this cap can start (and why not),
-and how far it reaches. That last count assumes every search costs its worst. So a cap that
+and how far it reaches. That last count assumes every search costs as much as the dearest one at its worst. So a cap that
 is enough at the expected cost may still show a count below the plan's number of searches.
 That is normal: set the cap by the rule above.
 
