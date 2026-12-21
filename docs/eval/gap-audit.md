@@ -1,6 +1,6 @@
 # Gap audit: the evaluation platform against its plan (#686)
 
-Audited 20 Dec 2026 (US time) against `origin/master` 06195e8a (after #766). Every capability the plan
+Audited 20 Dec 2026 (US time) against `origin/master` 715fba63 (after #768). Every capability the plan
 asks for has one status:
 
 - **implemented**: the code is on master, but no test exercises it (or the row is a rule
@@ -21,11 +21,10 @@ for the other `test_theoeval_*` files. Carter's 20 Dec decisions are "Carter ite
 earlier gap list (`~/overnight/lanes/eval-gaps.md`); eval1, eval2b and eval2c are the agent
 lanes building the platform.
 
-**Still open, not counted as done:** #768, which makes `judge measure` name the account the
-preflight checked (a follow-up to #761), and #769, a first-time-reader wording pass over the
-dashboard before Trial 1. No status depends on either. Every other eval-platform PR
-from Carter's 20 Dec items 1–5 and the gap list has merged (#752, #754, #755, #758, #759,
-#761, #766).
+**Still open, not counted as done:** #769, a first-time-reader wording pass over the
+dashboard before Trial 1; no status depends on it. Every other eval-platform PR from Carter's
+20 Dec items 1–5 and the gap list has merged (#752, #754, #755, #758, #759, #761, #766, and
+#768, which makes `judge measure` name the account the preflight checked).
 
 **Tests run for this audit:** every `test_theoeval_*` file this audit cites, plus the old
 runner's guard tests, on master: all passed. The dashboard's own (vitest) tests were not
