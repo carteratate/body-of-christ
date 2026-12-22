@@ -178,11 +178,11 @@ and keeps what it bought. So a cap must be at least one search's worst case, and
 finish, enough above the expected figure for the last search to start.
 - For production's searches, one search is about $0.76 at its worst (at the September
   prices). A whole smoke-10 run is at most $7.59, or $45.54 if every search were also
-  redone up to five times. Trial 3 expects $0.36 and runs under a $5 cap.
+  redone up to five times. Trial 3 expects $0.36 and runs under a $10 cap.
 - To finish a gate, its cap must cover the gate's expected cost plus the worst case of its
   most expensive search, not just the first one's. Add a margin: a retried or cut-off call
   is charged all that was set aside for that call, and a retry loop can set aside more.
-  Trial 3 is the template: $5 is $0.36 expected plus room for about six searches at their
+  Trial 3 is the template: $10 is $0.36 expected plus room for all ten searches at their
   worst.
 - The proposer's worst case is not known until eval2b prices it. It adds to each search's
   worst case, and so to the cap a gate needs.

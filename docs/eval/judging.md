@@ -13,7 +13,7 @@ Its environment holds only `PATH HOME USER LANG LC_ALL LC_CTYPE TERM TMPDIR
 CLAUDE_CONFIG_DIR` (whichever of these are set) plus `DISABLE_AUTOUPDATER=1`:
 
 ```
-claude -p --output-format stream-json --verbose --model claude-opus-5-5 --effort high \
+claude -p --output-format stream-json --verbose --model claude-opus-5-6 --effort high \
   --safe-mode --tools "" --strict-mcp-config --disable-slash-commands \
   --no-session-persistence --permission-mode dontAsk --permission-prompts none \
   --system-prompt "<rubrics.SYSTEM_PROMPT>"
@@ -246,7 +246,7 @@ The first run checks facts that only a real session can confirm, because the fak
 the documented Agent SDK shapes:
 
 - `claude auth status --json` reports `authMethod: "claude.ai"` and the plan name;
-- the init event's `model` is exactly `claude-opus-5-5`;
+- the init event's `model` is exactly `claude-opus-5-6`;
 - `apiKeySource` is `"none"` under the subscription login;
 - `--safe-mode` accepts `-p`;
 - the rate-limit event's field names, when one comes.

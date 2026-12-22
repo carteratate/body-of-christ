@@ -31,7 +31,7 @@ from theoeval.judge.pools import Candidate, PoolStore, Provenance, extend_pool
 from theoeval.records import Judgment, ProviderSpan
 from theoeval.sample import run_sample
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 # Pools whose name starts with this are synthetic; the dashboard labels them. The real
 # pilot's pool is "prayer-pool": the sample never writes a version of it.
 SYNTHETIC_POOL_PREFIX = "synthetic-"

@@ -300,7 +300,7 @@ def _run_list(payload: Any) -> list[dict]:
     return [r for r in payload if isinstance(r, dict)]
 
 
-def rehearse(number: int, home: Path | None = None, *, cap: str = "5") -> Rehearsal:
+def rehearse(number: int, home: Path | None = None, *, cap: str = "10") -> Rehearsal:
     """Run every step of trial ``number`` with stand-ins, in ``home`` (a new temporary
     folder by default, never the real runs folder). Trial 2 and 3 need trial 1's sample
     run, so a rehearsal of either runs that first."""

@@ -31,7 +31,7 @@ checks (#745) are merged as you approved them, and their draft tags are cleared 
    `.claude-b`), confirm on claude.ai that its extra usage is off, then run the judge on the
    prayer example (#758). This uses 7 subscription requests: a safety check, the pilot's repeat of it, and
    5 judging requests.
-3. **Set a budget for trial 3,** the first paid search run. A **$5 cap** is enough: about $0.36
+3. **Give the go-ahead for trial 3,** the first paid search run. The cap is **$10** (your choice, 21 Dec): about $0.36
    is expected, and the cap only has to cover the worst case of one search ($0.76) to start.
    The run stops cleanly if the cap runs out. Details in `docs/eval/trials.md`.
 4. **Decide the targets before any final comparison:**
@@ -227,7 +227,7 @@ None of the offline commands needs the `.env` (#762).
 - **The live runner and the calibration tools (step 4 code, not yet run).**
   - The live runner is what trial 3 uses.
   - The calibration tools measure how consistent the judge is, which is what trial 2 starts.
-  - Check: add `--approval --cap 5` to the `plan` command above. It prints the approval
+  - Check: add `--approval --cap 10` to the `plan` command above. It prints the approval
     sheet a paid run would record, `can_start: true`, and how many searches the cap covers at
     their worst. With `--cap 0.5` it prints the refusal.
 
@@ -472,12 +472,12 @@ platform's own forecasts, at the pinned production prices of 23 September 2026.
 
 **Trial 3: one paid live search run**
 - **What runs:** production's setup on the 10 smoke-10 questions.
-- **Cost:** about **$0.36** expected, under a **$5 cap**. The worst case is $0.76 for one
+- **Cost:** about **$0.36** expected, under a **$10 cap**. The worst case is $0.76 for one
   search and $7.59 for all ten, with every provider call's own retries billed; if every search
   were also redone up to five times it would be $45.54, the figure the approval block prints
   as `worst_case_usd` (the forecast block above it prints the $7.59 figure under the same
   name). The cap has to cover only one search's worst case to start; the run stops cleanly at the cap,
-  so $5 covers at least six searches at their worst. Only what is used is spent.
+  so $10 covers all ten searches at their worst, short of redoing them. Only what is used is spent.
 - **It tells us:** that live search runs through the platform, and whether its costs match
   the forecast. Its searches are kept so they can be judged later (see G23 above).
 

@@ -19,7 +19,7 @@ T0 = datetime(2026, 12, 21, 9, 0, tzinfo=UTC)
 @pytest.fixture()
 def run(tmp_path, monkeypatch):
     monkeypatch.setenv("THEOEVAL_HOME", str(tmp_path / "home"))
-    prep = prepare_fixture_run("prayer", run_id="measure-test", home=None, model="claude-opus-5-5", effort="high",
+    prep = prepare_fixture_run("prayer", run_id="measure-test", home=None, model="claude-opus-5-6", effort="high",
                                created_at=T0)
     return prep.run
 
@@ -38,7 +38,7 @@ def _send(run, job, n, at_s):
 def _end(run, job, n, outcome, at_s, usage=None, known=True, span=True):
     sid = f"{job.job_id}#{n}"
     if span:
-        run.append(ProviderSpan(span_id=sid, stage="judge", provider="claude-subscription", model="claude-opus-5-5",
+        run.append(ProviderSpan(span_id=sid, stage="judge", provider="claude-subscription", model="claude-opus-5-6",
                                 billing="subscription", start_ns=0, end_ns=int(4e9), batch_id=sid,
                                 usage=usage or {}, usage_known=known))
     run.append(JobEvent(job_id=job.job_id, run_id=run.path.name, try_no=n, state=outcome,

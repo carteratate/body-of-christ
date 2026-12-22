@@ -159,7 +159,7 @@ def test_the_sample_never_adds_to_the_real_pilots_pool(home, run):
     from theoeval.judge.pools import PoolStore
 
     assert PoolStore(home).versions("prayer-pool") == []
-    real = prepare_fixture_run("prayer", run_id="jv-real-pilot", home=home, model="claude-opus-5-5", effort="high")
+    real = prepare_fixture_run("prayer", run_id="jv-real-pilot", home=home, model="claude-opus-5-6", effort="high")
     assert real.pool.name == "prayer-pool" and real.pool.version == 1
     assert all(j.jobable for j in real.jobs)  # the synthetic later find is not in the real pool
 

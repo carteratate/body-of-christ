@@ -29,7 +29,7 @@ prints a trial's commands again.
 |---|---|---|---|
 | 1 | Whether real judging works end to end, and what the real grades do to the prayer example's scores | your Claude subscription | 7 requests |
 | 2 | Whether judging passages in batches of 25 changes their grades, and how big a calibration request really is | your Claude subscription | 17 requests (48 at most with retries) |
-| 3 | Whether a live search run works end to end with real providers, and what it really costs | money, under a cap you set | about $0.36 expected, $5 cap |
+| 3 | Whether a live search run works end to end with real providers, and what it really costs | money, under a cap you set | about $0.36 expected, $10 cap |
 
 Trial 2 needs trial 1's first step (the offline sample run). Trial 3 is independent of the
 other two.
@@ -72,7 +72,7 @@ paid run refuses without the real one.
 
 **What it is.** The prayer example ("Why do I need to pray if God already knows what I
 need?") is the dashboard's sample. Its grades today are made-up example grades. This
-trial has the real judge (Claude Opus 5.5, through your subscription) grade:
+trial has the real judge (Claude Opus 5.6, through your subscription) grade:
 - every passage either search setup found;
 - each setup's result list as a whole;
 - one side-by-side comparison of the two lists.
@@ -141,7 +141,7 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge pilot --run
   line says why. This is the first time the judge meets the real `claude` command, so a few
   facts are confirmed here for the first time:
   - the login reports `claude.ai`, your plan and the account you named;
-  - the session reports exactly `claude-opus-5-5`;
+  - the session reports exactly `claude-opus-5-6`;
   - no API key is in use, so nothing is billed to an account;
   - `--safe-mode` works with `-p` (it is what stops the judge from using tools or your
     files while it grades).
@@ -298,9 +298,9 @@ request than its published price for that request's size; if a call ever reports
 its worst case, the run stops at once and says so plainly ("the bound the cap relies on was
 wrong"), and you should check the provider's bill.
 
-So the cap only has to cover one search to start. A **$5 cap** covers at least six
-searches at their very worst. At the expected 4 cents each, all ten finish with almost all
-of the $5 unspent.
+So the cap only has to cover one search to start. A **$10 cap** (Carter, 21 Dec
+2026) covers all ten searches at their very worst ($7.59). At the expected 4 cents each, all ten
+finish with almost all of the $10 unspent.
 
 If something costs far more than expected, the run stops cleanly at the cap (exit code 4).
 It prints how many of the ten searches it finished and what it spent, and exports those
@@ -312,8 +312,8 @@ plus whatever the second run spends. These figures use the prices
 pinned on 2026-09-23. Step 1 prints the current ones: read them before the run.
 
 ```
-.venv/bin/python -m theoeval plan --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch --approval --cap 5
-.venv/bin/python -m theoeval run --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch --paid --cap 5 --authorized-by Carter --run-id trial3-live
+.venv/bin/python -m theoeval plan --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch --approval --cap 10
+.venv/bin/python -m theoeval run --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch --paid --cap 10 --authorized-by Carter --run-id trial3-live
 .venv/bin/python -m theoeval dashboard --host 0.0.0.0
 ```
 
@@ -321,7 +321,7 @@ pinned on 2026-09-23. Step 1 prints the current ones: read them before the run.
 1. **`plan`** prints the dry run, the forecast and an approval sheet:
    - `can_start: true`;
    - `start_needs_usd` near 0.76;
-   - `cap_covers`: "at least 6 search(es) at their worst…";
+   - `cap_covers`: "the whole plan at its worst, though not every possible re-attempt";
    - no refusals;
    - the manifest the run will record, which holds your cap and your name.
 
