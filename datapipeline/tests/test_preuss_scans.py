@@ -79,6 +79,10 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("Tertullian of Carthage (b. 160) can be cited", "Tertullian of Carthage (b. 160) can be cited"),
     ("but of God.” 48 John III, 5", "but of God.” John III, 5"),   # past the 4 books
     ("of Kings.” 4 Kings II, 11", "of Kings.” 4 Kings II, 11"),
+    # A call right before an Epistle's number leaves the number (Koch, vol. I, p. 150).
+    ("over it.\" 29 1 Cor. X, 13: \"God", "over it.\" 1 Cor. X, 13: \"God"),
+    ("bear it.\"30 1 Pet. V, 9: \"Whom", "bear it.\" 1 Pet. V, 9: \"Whom"),
+    ("and A. Vermeersch, S. J.,89a to whom", "and A. Vermeersch, S. J., to whom"),
     # A count is not a call.
     ("by Quesnel, 101 of whose propositions", "by Quesnel, 101 of whose propositions"),
 ])
@@ -95,6 +99,7 @@ SACRAMENTS_2 = P.SACRAMENTS_2
 SACRAMENTS_3 = P.SACRAMENTS_3
 SACRAMENTS_4 = P.SACRAMENTS_4
 ESCHATOLOGY = P.ESCHATOLOGY
+MORAL_INTRODUCTION = P.MORAL_INTRODUCTION
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -899,6 +904,73 @@ def test_eschatology_builds_whole():
     assert "of the world, viz., 2 Pet. III, 10:" in text and "Cfr. Gen. III, 17 sq.:" in text
     # The "not" of 2 Thess. II, 11 that every edition drops, in brackets (Carter, 22 Dec 2026).
     assert "all may be judged that have [not] believed the truth" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
+
+
+def test_kochs_introduction_and_morality_builds_whole():
+    volume = MORAL_INTRODUCTION
+    doc = _frozen(volume)
+    assert doc.id == "5e82052d-a521-5155-9e52-661c867bcbc2"
+    assert len(doc.passages) == 98
+    assert doc.metadata["source_key"] == \
+        "theologians/moraltheology01kochuoft/moral-theology-introduction-morality"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert chapters == [f"{volume.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Introduction's ten chapters (the ninth with three sections), and Morality's own
+    # introduction and five chapters in 30 sections. The chapters are numbered apart.
+    assert groups == {"introduction": 13, "morality": 31}
+    # The first edition is 1918; the scan is the third, 1925, whose title page names no
+    # authorized English version.
+    assert doc.year == 1918 and doc.metadata["genre"] == "manual"
+    assert doc.title == "Moral Theology: Introduction and Morality"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "A Handbook of Moral Theology, Volume I: Introduction: Definition, "
+                      "Scope, Object, Sources, Methods, History, and Literature of Moral "
+                      "Theology; Morality, Its Subject, Norm, and Object",
+        "author": "Antony Koch", "adaptor": "Arthur Preuss",
+        "series": "A Handbook of Moral Theology, vol. I",
+        "edition": "Based on the “Lehrbuch der Moraltheologie” of the late Antony Koch, D.D., "
+                   "Professor in the University of Tübingen, by Arthur Preuss; third, revised "
+                   "edition",
+        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1925,
+        "copyright": 1918, "nihil_obstat": "28 June 1925", "imprimatur": "28 June 1925"}
+    assert ("Morality, Its Subject, Norm, and Object, by Antony Koch, adapted and edited by "
+            "Arthur Preuss (St. Louis: B. Herder Book Co., 1925)") in doc.metadata["source"]
+    assert doc.collection == "medieval" and doc.author == P.KOCH
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{volume.slug}/introduction/chapter-1"] == \
+        "Introduction, Chapter I: Definition and Scope of Moral Theology"
+    assert labels[f"{volume.slug}/morality/introduction"] == \
+        "Morality, Its Subject, Norm, and Object: Introduction"
+    assert labels[f"{volume.slug}/morality/chapter-1/section-1"] == \
+        "Morality, Chapter I, Section 1: Free-Will as the Subjective Condition of Morality"
+    # The Introduction's heading and subtitle open its first chapter (p. 1).
+    assert doc.passages[0].content.startswith(
+        "Introduction\n\nDefinition, Scope, Object, Sources, Methods, History, and Literature "
+        "of Moral Theology\n\nChapter I\n\nDefinition and Scope of Moral Theology\n\n1. ")
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The 42 Readings lists are left out (Carter, 9 Dec 2026), those run over two pages too.
+    readings = [q for p in P.read_text(volume.work)["passages"]
+                for q in p["text"].split("\n\n") if P.is_readings(q)]
+    assert len(readings) == 42
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Tarracona" not in text and "sqq." not in text
+    assert doc.passages[-1].content.endswith('Opposed to them are the "works of the flesh."')
+    # The calls before an Epistle's number (p. 150) and Preuss's lettered one (p. 71).
+    assert 'dominion over it." 1 Cor. X, 13: "God' in text
+    assert 'able to bear it." 1 Pet. V, 9: "Whom' in text
+    assert "A. Vermeersch, S. J., to whom" in text
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor

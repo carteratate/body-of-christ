@@ -1,6 +1,6 @@
 """Joseph Pohle's Dogmatic Theology (twelve volumes) and Antony Koch's Handbook of Moral
-Theology (five), in Arthur Preuss's authorized English versions (St. Louis: B. Herder, 1911
-to 1928), read from their scans (corpus-cleanup 5.6c): one document and one PR per volume.
+Theology (five), in Arthur Preuss's English versions (St. Louis: B. Herder, 1911 to 1928),
+read from their scans (corpus-cleanup 5.6c): one document and one PR per volume.
 
 Each volume is read from 1.2f's frozen OCR text, `ocr/texts/<work>.json`, which its config
 (`ocr/works/<work>.json`) cleans from the volume's Internet Archive scan with the
@@ -16,7 +16,8 @@ A volume's headings come from its outline, `ingest/preuss_outline/<work>.json`, 
 the text and the outline together and refuses a heading out of place. Pohle divides a
 volume into Parts, Chapters, Sections and Articles; a heading with text under it before the
 next heading is a section, the reader's unit, and one whose first line under it is another
-heading is a group. `draft_outline` writes a first outline from the frozen text by those
+heading is a group. Koch divides his first volume into an Introduction and a treatise on
+morality, whose chapters are numbered apart. `draft_outline` writes a first outline from the frozen text by those
 rules; the committed outline is checked by hand.
 """
 from __future__ import annotations
@@ -74,6 +75,7 @@ class Volume:
     series: str          # "Dogmatic Theology, vol. I"
     imprint: Imprint
     genre: str = "treatise"
+    adaptation: str = "authorized English version by Arthur Preuss"   # its title page's words
     first_published: int | None = None   # the document's date when the scanned edition is a
     #                                      later one (Carter, 14 Dec 2026); else `year`
 
@@ -84,8 +86,10 @@ class Volume:
     @property
     def source(self) -> str:
         author = self.author.split(",")[0]
-        return (f"{self.imprint.full_title}, by {author}, authorized English version by Arthur Preuss, "
-                f"{self.series} (St. Louis: {self.imprint.publisher}, {self.year}), Internet Archive scan, "
+        # A volume whose full title opens with its series' name says it once.
+        named = self.imprint.full_title.startswith(self.series.rsplit(",", 1)[0])
+        series = "" if named else f", {self.series}"
+        return (f"{self.imprint.full_title}, by {author}, {self.adaptation}{series} (St. Louis: {self.imprint.publisher}, {self.year}), Internet Archive scan, "
                 "OCR checked against the page images (1.2f)")
 
 
@@ -223,8 +227,27 @@ ESCHATOLOGY = Volume("preuss-pohle-12-eschatology", "eschatology00pohluoft", "es
                              imprimatur="18 May 1918", publisher="B. Herder Book Co."),
                      first_published=1917)
 
+# Koch's Handbook of Moral Theology, for students: a manual, as his "Lehrbuch" is. No title
+# page of it seen calls it an authorized English version, as Pohle's first editions do.
+# Vol. I is the third edition, whose verso (leaf 9) lists "First Edition, 1918, Second
+# Edition, 1919, Third Edition, 1925". Dated by the first edition's title page, 1918
+# (Internet Archive handbookofmoralt01kochuoft, leaves n8 and n9: "Adapted and Edited by
+# Arthur Preuss", nihil obstat 17 May and imprimatur 18 May 1918).
+MORAL_INTRODUCTION = Volume(
+    "preuss-koch-1-introduction", "moraltheology01kochuoft",
+    "moral-theology-introduction-morality", "Moral Theology: Introduction and Morality",
+    KOCH, 1925, "A Handbook of Moral Theology, vol. I",
+    Imprint("A Handbook of Moral Theology, Volume I: Introduction: Definition, Scope, Object, "
+            "Sources, Methods, History, and Literature of Moral Theology; Morality, Its "
+            "Subject, Norm, and Object",
+            "Based on the “Lehrbuch der Moraltheologie” of the late Antony Koch, D.D., "
+            "Professor in the University of Tübingen, by Arthur Preuss; third, revised edition",
+            copyright=1918, nihil_obstat="28 June 1925", imprimatur="28 June 1925",
+            publisher="B. Herder Book Co."),
+    genre="manual", adaptation="adapted and edited by Arthur Preuss", first_published=1918)
+
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
-           SACRAMENTS_2, SACRAMENTS_3, SACRAMENTS_4, ESCHATOLOGY)
+           SACRAMENTS_2, SACRAMENTS_3, SACRAMENTS_4, ESCHATOLOGY, MORAL_INTRODUCTION)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
