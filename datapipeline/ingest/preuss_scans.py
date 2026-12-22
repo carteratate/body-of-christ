@@ -114,8 +114,13 @@ AUTHOR = Volume("preuss-pohle-3-author-of-nature", "GodTheAuthorOfNature",
                 first_published=1912)
 
 CHRISTOLOGY = Volume("preuss-pohle-4-christology", "christology00pohluoft", "christology",
-                     "Christology: A Dogmatic Treatise on the Incarnation", POHLE, 1916,
-                     "Dogmatic Theology, vol. IV", first_published=1913)
+                     "Christology", POHLE, 1916, "Dogmatic Theology, vol. IV",
+                     Imprint("Christology: A Dogmatic Treatise on the Incarnation",
+                             "Authorized English version (based on the fifth German edition "
+                             "and compared with the sixth), with some abridgment and numerous "
+                             "additional references; second edition", copyright=1913,
+                             nihil_obstat="3 Nov. 1915", imprimatur="3 Nov. 1915"),
+                     first_published=1913)
 
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY)
 

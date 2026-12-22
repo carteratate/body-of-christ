@@ -360,6 +360,9 @@ def test_christology_builds_whole():
     # Dated by its first publication (copyright 1913); the credit names the second edition
     # the scan prints (St. Louis, 1916), the one transcribed.
     assert doc.year == 1913 and doc.metadata["genre"] == "treatise"
+    assert doc.title == "Christology"
+    assert doc.metadata["bibliography"]["full_title"] == (
+        "Christology: A Dogmatic Treatise on the Incarnation")
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{CHRISTOLOGY.slug}/part-1"] == \
