@@ -571,6 +571,9 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
             if j.judgment_id not in ids:  # a judgment copied into two runs is one draw
                 ids.add(j.judgment_id)
                 judgments.append(j)
+    if any(j.backend != "synthetic" for j in judgments):
+        # Once a judge has graded, an example's made-up grades never count beside its own.
+        judgments = [j for j in judgments if j.backend != "synthetic"]
     subjects = {(e.case_id, e.subject_hash) for e in frozen_pool.entries}
     # Y and P read displayed-context grades: they name the label too.
     subjects |= {(e.case_id, passage_subject_hash(d, d.context_sha256)) for e in frozen_pool.entries for d in e.displayed()}

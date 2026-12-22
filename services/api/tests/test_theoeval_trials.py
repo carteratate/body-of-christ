@@ -143,3 +143,16 @@ def test_the_doc_gives_exactly_the_commands_trial_show_prints():
         shown = [ln.strip() for ln in out.getvalue().splitlines()
                  if ln.strip().startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR=", "QDRANT_READ_COLLECTION="))]
         assert documented and documented == shown, f"trial {number}"
+
+
+def test_after_trial_1_the_question_page_shows_the_judges_grades(tmp_path):
+    import json
+
+    from theoeval.artifacts import RunDir
+    from theoeval.readapi import RunReader
+
+    home = tmp_path / "home"
+    assert trials.rehearse(1, home).ok
+    reader = RunReader(RunDir.open(trials.SAMPLE_RUN, home).path)
+    arms = reader.case(trials._prayer_case())["arms"]
+    assert arms and all(a["set"] for a in arms) and "synthetic:" not in json.dumps([a["set"] for a in arms])

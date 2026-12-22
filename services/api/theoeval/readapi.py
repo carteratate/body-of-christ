@@ -668,7 +668,7 @@ class RunReader:
         ids = list({e.passage_id for e in self.events if e.attempt_id in mine}
                    | {e.attached_to for e in self.events if e.attempt_id in mine and e.attached_to})
         passages = self.passages(ids)
-        sets = set_grades(self.judgments)
+        sets = set_grades(self.scoring_basis[1])  # the grades the scores use, never an example's beside them
         excluded: dict[str, list[str]] = defaultdict(list)
         for x in self.exclusions():
             if x["attempt_id"]:
