@@ -291,6 +291,8 @@ def main(argv: list[str] | None = None) -> int:
                        extra_usage_off_confirmed=a.extra_usage_off_confirmed)
     for c in report.checks:
         print(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
+    for line in report.canary_unrecognised:
+        print(f"    unrecognised: {line}")
     if a.cmd == "preflight":
         return 0 if report.ok else 3
     assert prep is not None

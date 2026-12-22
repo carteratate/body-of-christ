@@ -36,8 +36,10 @@ The checks, in order (every CLI call goes through the injected :class:`CliPort`)
 8. **canary**: one judge call, through the exact judge command, of a harmless prompt. The
    workdir holds a CLAUDE.md with a canary token; the session must report no tools, no MCP
    servers, the subscription login (``apiKeySource`` "none") and the requested model, and
-   the answer must not contain the token. This is the only check that uses subscription
-   usage (one short request).
+   the answer must not contain the token. The instructions it reports beyond the system
+   prompt may only be Claude Code's own lines (``cli_context.py``); any other line fails the
+   check and is kept in the report without email addresses. This is the only check that uses
+   subscription usage (one short request).
 
 Commands it runs, all with the clean environment in the workdir:
 ``claude --version``, ``claude auth status --json`` and the judge command in ``backend.py``.
@@ -66,9 +68,11 @@ from theoeval.judge.backend import (
     judge_argv,
     parse_stream,
 )
+from theoeval.judge.cli_context import redact, unrecognised
 
 MIN_CLI_VERSION = (2, 1, 295)
 ATTESTATION_MAX_AGE = timedelta(days=7)
+MAX_UNRECOGNISED = 40  # lines of an unclean canary answer kept in the report
 ALLOWED_SUBSCRIPTIONS = frozenset({"pro", "max"})
 MANAGED_SETTINGS = (Path("/etc/claude-code/managed-settings.json"),)
 _FORBIDDEN_SETTINGS = ("apiKeyHelper", "awsAuthRefresh", "awsCredentialExport", "gcpAuthRefresh")
@@ -95,6 +99,8 @@ class PreflightReport:
     subscription_type: str | None = None
     cli_version: str | None = None
     extra_usage_off_confirmed: str | None = None
+    # What the canary reported that is not Claude Code's own context; email addresses removed.
+    canary_unrecognised: list[str] = field(default_factory=list)
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), indent=2)
@@ -307,10 +313,15 @@ def preflight(
         if answer.get("tools"):
             problems.append("the model reports tools it can call")
         other = answer.get("other_instructions")
-        if not isinstance(other, str) or other.strip():
-            # Anything beyond the system prompt and the canary (user CLAUDE.md, memory,
-            # injected context) means the session is not clean, whatever it says.
-            problems.append("the model reports instructions beyond the system prompt")
+        # Anything beyond the system prompt, the canary and the few lines Claude Code adds to
+        # every session (user CLAUDE.md, memory, git status) means the session is not clean,
+        # whatever it says.
+        extra = [repr(other)] if not isinstance(other, str) else unrecognised(
+            other, email=report.account_email, workdir=workdir, model=invocation.model, today=today)
+        if extra:
+            report.canary_unrecognised = [redact(x, email=report.account_email) for x in extra[:MAX_UNRECOGNISED]]
+            problems.append(f"the model reports instructions beyond the system prompt ({len(extra)} unrecognised "
+                            "line(s), in the report's canary_unrecognised)")
     except OutputInvalid:
         problems.append("the canary answer was not the JSON asked for")
     add(Check("canary", not problems, "; ".join(problems) or "isolated: no tools, no MCP, no CLAUDE.md, subscription login"))

@@ -65,7 +65,25 @@ The queue won't dispatch without a passing report for the same command, model an
    a CLAUDE.md with a random token. The call passes only if the session reports no tools, no
    MCP servers, the subscription login and the requested model, and the token appears
    nowhere in the output. The model must also report no instructions beyond the system
-   prompt and the canary, which catches user-level memory as well as the planted file. This is the only check that uses subscription capacity.
+   prompt, the canary and the context Claude Code adds itself (below), which catches
+   user-level memory as well as the planted file. This is the only check that uses
+   subscription capacity.
+
+   **What the judge sees besides our prompt.** Claude Code adds a few lines to every session,
+   even with `--safe-mode` and `--system-prompt`: the login's email address, the empty
+   workdir, the operating system, the model's name, the date and some general advice on
+   files and `curl`. No documented flag removes them on a subscription login (`--bare` does,
+   but it needs an API key). They say nothing about the question or the passages.
+   `theoeval/judge/cli_context.py` lists each line, and the canary accepts a line only when
+   the whole of it matches and its values are this session's own (this account's email, this
+   workdir, this model, today's date give or take a day). Anything else fails the check, and
+   the lines it didn't recognise are printed and kept in the report's `canary_unrecognised`,
+   with email addresses removed. After a Claude Code update rewords its lines, the check
+   fails until someone reads the new line and adds it to that file.
+
+   The date and the workdir's random name differ between sessions, so two gradings of the
+   same passage don't get byte-identical input. No effect on grades is expected, and none has
+   been measured.
 
 A failed check changes nothing: planned jobs stay pending, and
 `python -m theoeval.judge export --run RUN --out FILE` writes them out.
