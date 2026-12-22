@@ -13038,6 +13038,18 @@
   "why": "p. 242: OCR 'Ὁ)' for 'b)'. Checked against the page image."
  },
  {
+  "passage": "0200",
+  "find": "PATER FILIUS SPIRITUS S. a) innascibilitas a) generatio passiva a) spiratio passiva b) generatio activa b) spiratio activa c) spiratio activa",
+  "replace": "Pater: a) innascibilitas; b) generatio activa; c) spiratio activa.\n\nFilius: a) generatio passiva; b) spiratio activa.\n\nSpiritus S.: a) spiratio passiva.",
+  "why": "p. 241: the scheme's three columns, run together by the OCR, set Person by Person as its columns read down (Carter, 21 Dec 2026). Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "PATER FILIUS SPIRITUS S.\n\na) non generatur a) non generat a) non generatur b) sed generat b) sed generatur b) non generat c) non spiratur c) non spiratur c) non spirat d) sed spirat d) sed spirat d) sed spiratur",
+  "replace": "Pater: a) non generatur; b) sed generat; c) non spiratur; d) sed spirat.\n\nFilius: a) non generat; b) sed generatur; c) non spiratur; d) sed spirat.\n\nSpiritus S.: a) non generatur; b) non generat; c) non spirat; d) sed spiratur.",
+  "why": "p. 242: the scheme's three columns, run together by the OCR, set Person by Person as its columns read down (Carter, 21 Dec 2026). Checked against the page image."
+ },
+ {
   "passage": "0201",
   "find": "Ὁ) Only such negative marks are really and properly - Notions",
   "replace": "b) Only such negative marks are really and properly Notions",

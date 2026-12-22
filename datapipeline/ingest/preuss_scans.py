@@ -90,7 +90,11 @@ GOD = Volume("preuss-pohle-1-god", "V01GodHisKnowability", "god-knowability-esse
                      imprimatur="15 Dec. 1910"))
 
 TRINITY = Volume("preuss-pohle-2-trinity", "divinetrinitydog00pohluoft", "divine-trinity",
-                 "The Divine Trinity", POHLE, 1912, "Dogmatic Theology, vol. II")
+                 "The Divine Trinity", POHLE, 1912, "Dogmatic Theology, vol. II",
+                 Imprint("The Divine Trinity: A Dogmatic Treatise",
+                         "Authorized English version with some abridgment and numerous "
+                         "additional references", copyright=1911,
+                         nihil_obstat="10 Nov. 1911", imprimatur="13 Nov. 1911"))
 
 VOLUMES = (GOD, TRINITY)
 

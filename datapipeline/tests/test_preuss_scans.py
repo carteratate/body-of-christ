@@ -217,6 +217,9 @@ def test_the_divine_trinity_builds_whole():
     # articles) and Part II with its three (5).
     assert groups == {"introductory-remarks": 1, "part-1": 28, "part-2": 5}
     assert doc.year == 1912 and doc.metadata["genre"] == "treatise"
+    assert doc.title == "The Divine Trinity"
+    assert doc.metadata["bibliography"]["full_title"] == "The Divine Trinity: A Dogmatic Treatise"
+    assert doc.metadata["bibliography"]["copyright"] == 1911
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{TRINITY.slug}/part-1"] == \
@@ -249,3 +252,26 @@ def test_the_divine_trinity_builds_whole():
         assert p.chapter_label and p.reference.startswith(TRINITY.title), p.anchor
     pinned = json.loads((CALLS / f"{TRINITY.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(TRINITY) == pinned
+
+
+def test_the_two_tables_of_notions_stay_with_their_explanation():
+    """Pp. 241-242's tables, set Person by Person (Carter, 21 Dec 2026). The first's six
+    entries reduce to five Notions, active spiration being shared; the second is a list
+    Pohle rejects. Neither may be read, or retrieved, without the words that say so."""
+    doc = _frozen(TRINITY)
+    first, second = (next(p.content for p in doc.passages if entry in p.content)
+                     for entry in ("Pater: a) innascibilitas", "Pater: a) non generatur"))
+    assert first == second
+    assert ("The subjoined scheme will make our meaning clearer:\n\n"
+            "Pater: a) innascibilitas; b) generatio activa; c) spiratio activa.\n\n"
+            "Filius: a) generatio passiva; b) spiratio activa.\n\n"
+            "Spiritus S.: a) spiratio passiva.\n\n"
+            "Hence there can be no more than six Notions. Since, however, spiratio activa is "
+            "common to both Father and Son, theologians usually reduce the number to five."
+            ) in first
+    assert ("Negative marks of distinction cannot be counted as Notions; else the list of "
+            "divine Notions would contain twelve, to-wit:\n\n"
+            "Pater: a) non generatur; b) sed generat; c) non spiratur; d) sed spirat.\n\n"
+            "Filius: a) non generat; b) sed generatur; c) non spiratur; d) sed spirat.\n\n"
+            "Spiritus S.: a) non generatur; b) non generat; c) non spirat; d) sed spiratur."
+            "\n\nb) Only such negative marks are really and properly Notions") in first

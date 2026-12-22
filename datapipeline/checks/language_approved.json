@@ -2525,6 +2525,36 @@
   "collection": "medieval",
   "title": "The Divine Trinity",
   "language": "la",
+  "words": 13,
+  "starts": "non generat b sed generatur c",
+  "sha1": "263575a724bbe0cb6c6008e7ee02deaab30fd89e"
+ },
+ {
+  "document_id": "32aec1c2-37a6-55a1-8a66-9b6c50cde27f",
+  "anchor": "divine-trinity/part-1/chapter-4/section-4/from-p9",
+  "collection": "medieval",
+  "title": "The Divine Trinity",
+  "language": "la",
+  "words": 12,
+  "starts": "non generatur b non generat c",
+  "sha1": "438af3dac3866f83265ffdaad651fad2d90f97a0"
+ },
+ {
+  "document_id": "32aec1c2-37a6-55a1-8a66-9b6c50cde27f",
+  "anchor": "divine-trinity/part-1/chapter-4/section-4/from-p9",
+  "collection": "medieval",
+  "title": "The Divine Trinity",
+  "language": "la",
+  "words": 12,
+  "starts": "non generatur b sed generat c",
+  "sha1": "77ff19dd4380ead46db694818515c2e436b4c745"
+ },
+ {
+  "document_id": "32aec1c2-37a6-55a1-8a66-9b6c50cde27f",
+  "anchor": "divine-trinity/part-1/chapter-4/section-4/from-p9",
+  "collection": "medieval",
+  "title": "The Divine Trinity",
+  "language": "la",
   "words": 7,
   "starts": "quo alius et qui ab alio",
   "sha1": "86a7a94d718216f831a38d7a90e54e55305577b5"
@@ -2538,16 +2568,6 @@
   "words": 5,
   "starts": "quo alius per generationem paternitas",
   "sha1": "8bf580bc8b87a0475446e2904ea9c71ca50594f7"
- },
- {
-  "document_id": "32aec1c2-37a6-55a1-8a66-9b6c50cde27f",
-  "anchor": "divine-trinity/part-1/chapter-4/section-4/from-p9",
-  "collection": "medieval",
-  "title": "The Divine Trinity",
-  "language": "la",
-  "words": 30,
-  "starts": "non generatur b sed generat b",
-  "sha1": "97349a3877d1a11f59a148c2ced656cbd412ecf7"
  },
  {
   "document_id": "32aec1c2-37a6-55a1-8a66-9b6c50cde27f",
