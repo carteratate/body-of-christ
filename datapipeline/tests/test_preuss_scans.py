@@ -418,8 +418,8 @@ def test_soteriology_builds_whole():
     # The Introduction; Part I with its Prefatory Remarks and two chapters (11 sections with
     # their articles) and Part II with its three chapters (4). No preface in this volume.
     assert groups == {"introduction": 1, "part-1": 12, "part-2": 5}
-    # Dated by the first edition's title page (St. Louis, 1914), not its copyright (1913).
-    assert doc.year == 1914 and doc.metadata["genre"] == "treatise"
+    # Dated 1913, its copyright (Carter, 22 Dec 2026); the credit keeps the title page's 1914.
+    assert doc.year == 1913 and doc.metadata["genre"] == "treatise"
     assert doc.title == "Soteriology"
     assert doc.metadata["bibliography"]["full_title"] == (
         "Soteriology: A Dogmatic Treatise on the Redemption")

@@ -122,14 +122,16 @@ CHRISTOLOGY = Volume("preuss-pohle-4-christology", "christology00pohluoft", "chr
                              nihil_obstat="3 Nov. 1915", imprimatur="3 Nov. 1915"),
                      first_published=1913)
 
-# Dated by its first edition's title page, 1914; its copyright is 1913 (Carter, 21 Dec 2026,
-# provisional: a record of its publication could move it).
+# Its title page says 1914, the edition credited; the document is dated 1913 (Carter, 22 Dec
+# 2026): copyright, nihil obstat and imprimatur are 1913, and Preuss's own note in the
+# Mariology (1914), p. 2, cites it as "St. Louis 1913". (Grace, 1915, p. 153, cites "1914".)
 SOTERIOLOGY = Volume("preuss-pohle-5-soteriology", "soteriology00pohluoft", "soteriology",
                      "Soteriology", POHLE, 1914, "Dogmatic Theology, vol. V",
                      Imprint("Soteriology: A Dogmatic Treatise on the Redemption",
                              "Authorized English version, based on the fifth German edition, "
                              "with some abridgement and added references", copyright=1913,
-                             nihil_obstat="25 Sept. 1913", imprimatur="26 Sept. 1913"))
+                             nihil_obstat="25 Sept. 1913", imprimatur="26 Sept. 1913"),
+                     first_published=1913)
 
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY)
 
