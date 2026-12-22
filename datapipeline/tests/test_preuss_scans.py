@@ -1158,7 +1158,7 @@ def test_kochs_mans_duties_to_god_builds_whole():
         "Part I, Prayer, Chapter I: The Nature, Efficacy, and Object of Prayer"
     assert labels[f"{volume.slug}/part-3/chapter-3/section-2/article-1"] == \
         "Part III, Chapter III, Section 2, Article 1: Days of Fasting and Abstinence"
-    # The contents leave this chapter's heading out; the text prints it (p. 400).
+    # The contents leave this chapter's heading out; the text prints it (p. 399).
     assert labels[f"{volume.slug}/part-3/chapter-6"] == \
         "Part III, Chapter VI: The Law of the Church Concerning Books"
     assert labels[f"{volume.slug}/appendix"] == "Appendix"
