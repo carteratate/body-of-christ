@@ -696,6 +696,8 @@ def test_the_sacraments_vol_2_builds_whole():
     # the scan is the second edition, 1917.
     assert doc.year == 1916 and doc.metadata["genre"] == "treatise"
     assert doc.title == "The Sacraments: The Holy Eucharist"
+    # P. 81: the year is blurred in this scan (the OCR read 859), clear in the second copy.
+    assert [p.anchor for p in doc.passages if "Greek schism in 869" in p.content]
     assert doc.metadata["bibliography"] == {
         "full_title": "The Sacraments: A Dogmatic Treatise, Volume II: The Holy Eucharist",
         "author": "Joseph Pohle", "adaptor": "Arthur Preuss",

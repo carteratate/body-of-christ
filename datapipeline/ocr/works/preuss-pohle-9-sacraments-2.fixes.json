@@ -2634,6 +2634,12 @@
   "why": "p. 82: note call 6 misread by OCR; set as a plain figure. Checked against the page image."
  },
  {
+  "passage": "0064",
+  "find": "schism in 859",
+  "replace": "schism in 869",
+  "why": "p. 81: the print has 869, blurred in this scan and clear in the second copy (thesacraments02pohluoft, leaf 92). Checked against both page images."
+ },
+ {
   "passage": "0065",
   "find": "2. THE PErioD From A. pD. 800 To 400.—",
   "replace": "2. The Period From A. D. 800 to 400.—",
