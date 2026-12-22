@@ -113,6 +113,8 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--prefer", nargs=2, action="append", default=[], metavar=("ARM_A", "ARM_B"),
                       help="compare these two arms' displayed sets on every question (repeatable)")
     prep.add_argument("--repetitions", type=int, default=1)
+    prep.add_argument("--no-sets", action="store_true",
+                      help="grade passages only, not whole result lists (enough for theoeval variability, not for scores)")
     prep.add_argument("--pool", help="pool name (default: SOURCE-pool)")
     prep.add_argument("--model", default=DEFAULT_MODEL)
     prep.add_argument("--effort", default=DEFAULT_EFFORT)
@@ -209,7 +211,8 @@ def main(argv: list[str] | None = None) -> int:
 
         done = prepare_captured_run(a.source, run_id=a.run, home=None, model=a.model, effort=a.effort or None,
                                     suite_cases=_suite_cases(), pool_name=a.pool, scope=a.scope,
-                                    preferences=[tuple(x) for x in a.prefer], repetitions=a.repetitions)
+                                    preferences=[tuple(x) for x in a.prefer], repetitions=a.repetitions,
+                                    sets=not a.no_sets)
         print(f"run {a.run}: pool {done.pool.name} v{done.pool.version} ({len(done.pool.entries)} entries); "
               f"{done.added} jobs added, {len(done.jobs)} planned; nothing sent")
         for line in done.skipped:

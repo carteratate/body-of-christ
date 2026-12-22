@@ -69,7 +69,7 @@ def cmd_validate(args: argparse.Namespace, home: HomeFn) -> int:
 # --- plan --------------------------------------------------------------------------------
 
 
-def _arms(codes: list[str] | None, pipelines: list[str] | None):
+def _arms(codes: list[str] | None, pipelines: list[str] | None, replicas: int = 1):
     from theoeval.records import ArmConfig
     from theoeval.suites.__main__ import EIGHT_ARMS
 
@@ -89,6 +89,11 @@ def _arms(codes: list[str] | None, pipelines: list[str] | None):
             ))
         if codes is None:
             arms = arms[len(EIGHT_ARMS):]
+    if replicas > 1:  # copies of a setup share its retrieval, so only the reranking repeats
+        from theoeval.variability import replica_id
+
+        arms = [a.model_copy(update={"arm_id": replica_id(a.arm_id, n), "label": replica_id(a.label, n)})
+                for a in arms for n in range(1, replicas + 1)]
     return arms
 
 
@@ -129,7 +134,7 @@ def _plan(args: argparse.Namespace):
     if getattr(args, "paid", False) or getattr(args, "resolve_corpus", False):
         corpus = _live_corpus(corpus)
     return build_plan(
-        suite, args.scenario, _arms(args.arms, args.pipelines), corpus=corpus,
+        suite, args.scenario, _arms(args.arms, args.pipelines, args.replicas), corpus=corpus,
         repetitions=args.repetitions, seed=args.seed, exhaustive=args.exhaustive or 0,
     )
 
@@ -686,6 +691,19 @@ def cmd_losses(args: argparse.Namespace, home: HomeFn) -> int:
     return 0
 
 
+def cmd_variability(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval.artifacts import ArtifactError
+    from theoeval.variability import analyse, render
+
+    try:
+        report = analyse(args.run_id, home(args), judged=args.judged, without_hyde=args.without_hyde)
+    except (ArtifactError, ValueError) as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return REFUSED
+    print(json.dumps(report, indent=1) if args.json else render(report))
+    return 0
+
+
 # --- registration ------------------------------------------------------------------------
 
 
@@ -715,6 +733,9 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
         p.add_argument("--max-card-tokens", type=_positive_int, default=MAX_CARD_TOKENS,
                        help="the largest listwise card the worst case assumes (the code sends whole passages)")
         p.add_argument("--cap", metavar="USD", help="the spend cap in dollars")
+        p.add_argument("--replicas", type=int, choices=range(1, 6), default=1, metavar="K",
+                       help="rerank each retrieval K times (1 to 5): what the rerankers alone change "
+                            "(theoeval.variability)")
         p.add_argument("--exhaustive", type=_depth_factor, nargs="?", const=3, metavar="N",
                        help="also keep what the search lost before and in the merge, looking N times deeper "
                             "(default 3) after each search; free of provider cost (theoeval.discards)")
@@ -763,6 +784,13 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     sc.add_argument("--pool-version", type=int, help="pool version (default: the only version of it judged)")
     sc.add_argument("--rubric", help="passage rubric version (default: the only rubric its passage jobs used)")
     sc.set_defaults(fn=bind(cmd_score))
+
+    v = sub.add_parser("variability", help="how much repeated searches differ, and which step causes it")
+    v.add_argument("--run", dest="run_id", required=True, help="a run with --repetitions and --replicas")
+    v.add_argument("--judged", help="the judging run of what it showed (for quality, not only overlap)")
+    v.add_argument("--without-hyde", metavar="ARM", help="the setup without HyDE, to separate HyDE's share")
+    v.add_argument("--json", action="store_true")
+    v.set_defaults(fn=bind(cmd_variability))
 
     lo = sub.add_parser("losses", help="passages a stage cut, with their grades")
     lo.add_argument("--run", dest="run_id", required=True)

@@ -120,12 +120,14 @@ def prepare_captured_run(
     suite_cases: dict[str, Case] | None = None,
     pool_name: str | None = None, scope: Scope = "all", preferences: Sequence[tuple[str, str]] = (),
     budget: Budget = Budget(), repetitions: int = 1, created_at: datetime | None = None,
+    sets: bool = True,
 ) -> PreparedJudging:
     """Plan the judging of ``source_run`` into run ``run_id`` (created, or resumed when it
     exists). ``preferences`` names arm pairs (runner's first, second) to compare on every
     question and repetition both displayed something. A question's definition comes from the
     source run's own case records, else from ``suite_cases``; the judging run keeps a copy
-    of each, so judging it later needs nothing but the run."""
+    of each, so judging it later needs nothing but the run. ``sets=False`` leaves the displayed
+    lists' own judgments out: scores need them, the variability study does not."""
     if scope not in ("displayed", "all"):
         raise ValueError(f"scope is displayed or all, not {scope!r}")
     src = Source.load(source_run, home)
@@ -229,6 +231,8 @@ def prepare_captured_run(
         if not shown:
             continue
         shown_sets[(a.case_id, a.arm_id, a.repetition)] = (a, shown)
+        if not sets:
+            continue
         for rep in range(repetitions):
             add([plan_set_job(run_id=run_id, case=cases[a.case_id], displayed=shown,
                               displayed_set_hash=a.displayed_set_hash, texts=src.texts, model=model, effort=effort,
