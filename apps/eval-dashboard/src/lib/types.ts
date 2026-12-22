@@ -123,6 +123,70 @@ export type StageRow = {
   cut_grades: GradeHistogram;
 };
 
+// One search as a funnel (services/api/theoeval/funnel.py): counts here, passages per part
+// from /attempts/{id}/funnel/{part}.
+export type FunnelReason = { stage: string | null; decision: string; reason: string | null; count: number };
+export type FunnelPart = {
+  key: string;
+  stages: string[];
+  came_in: number;
+  out: number;
+  cut: number;
+  added: number;
+  out_grades: GradeHistogram;
+  cut_grades: GradeHistogram;
+  reasons: FunnelReason[];
+};
+export type FunnelPath = FunnelPart & { only_here: number };
+export type FunnelCounts = { found: number; paths: FunnelPath[]; parts: FunnelPart[] };
+export type Funnel = { all: FunnelCounts; collections: (FunnelCounts & { collection: string })[] };
+export type FunnelRow = {
+  passage_id: string;
+  status: string;
+  decision: string;
+  reason: string | null;
+  stage: string | null;
+  input_rank: number | null;
+  output_rank: number | null;
+  cut_rank: number | null;
+  cutoff: number | null;
+  raw_score: number | null;
+  score_source: string | null;
+  merged_into: string | null;
+  merged_into_reference: string | null;
+  grade: number | null;
+  reference: string | null;
+  document_title: string | null;
+  author: string | null;
+  collection: string | null;
+  found_by: string[];
+  shown_as: number | null;
+  lost_at: string | null;
+};
+export type FunnelDetail = {
+  attempt_id: string;
+  arm_id: string;
+  collection: string | null;
+  part: string;
+  stages: string[];
+  came_in: number;
+  out: number;
+  cut: number;
+  cutoffs: { stage: string; values: number[] }[];
+  reasons: FunnelReason[];
+  out_grades: GradeHistogram;
+  cut_grades: GradeHistogram;
+  calls: {
+    stage: string;
+    calls: number;
+    longest_ms: number | null;
+    estimated_usd: number | null;
+    models: string[];
+  }[];
+  passages: FunnelRow[];
+};
+export type CorpusCounts = { as_of: string; source: string; counts: Record<string, number>; narrowed: boolean };
+
 export type CaseArm = {
   arm_id: string;
   label: string;
@@ -136,6 +200,7 @@ export type CaseArm = {
   displayed: (Card & { rank: number; attached: AttachedCard[] })[];
   lost: (Card & { cut: Cut })[];
   stages: StageRow[];
+  funnel: Funnel;
   set: { complementarity: number; holistic: number; judgment_ids: string[] } | null;
   scores: Record<string, ArmScore>;
 };
@@ -152,6 +217,7 @@ export type CaseView = {
     difficulty?: string | null;
   };
   pool: { passage_id: string; grade: number | null; reference: string | null; document_title: string }[];
+  corpus: CorpusCounts;
   arms: CaseArm[];
 };
 

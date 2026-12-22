@@ -1,0 +1,117 @@
+{
+ "arm_id": "a000",
+ "attempt_id": "contract-syn:synthetic-00:a000:0",
+ "calls": [
+  {
+   "calls": 1,
+   "estimated_usd": null,
+   "longest_ms": 168.0,
+   "models": [],
+   "stage": "retrieve:query"
+  }
+ ],
+ "came_in": 7,
+ "collection": null,
+ "cut": 0,
+ "cut_grades": {
+  "0": 0,
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "unjudged": 0
+ },
+ "cutoffs": [],
+ "out": 7,
+ "out_grades": {
+  "0": 0,
+  "1": 2,
+  "2": 1,
+  "3": 4,
+  "4": 0,
+  "unjudged": 0
+ },
+ "part": "path:query",
+ "passages": [
+  {
+   "author": "Thomas Aquinas",
+   "collection": "summa",
+   "cut_rank": null,
+   "cutoff": null,
+   "decision": "kept",
+   "document_title": "Synthetic work of Thomas Aquinas",
+   "found_by": [
+    "path:query"
+   ],
+   "grade": 3,
+   "input_rank": null,
+   "lost_at": null,
+   "merged_into": null,
+   "merged_into_reference": null,
+   "output_rank": 1,
+   "passage_id": "syn-00-16",
+   "raw_score": null,
+   "reason": null,
+   "reference": "Synthetic summa §0.16",
+   "score_source": null,
+   "shown_as": 4,
+   "stage": "retrieve:query",
+   "status": "kept"
+  },
+  {
+   "author": "John Henry Newman",
+   "collection": "theologians",
+   "cut_rank": null,
+   "cutoff": null,
+   "decision": "kept",
+   "document_title": "Synthetic work of John Henry Newman",
+   "found_by": [
+    "path:query",
+    "path:fts"
+   ],
+   "grade": 3,
+   "input_rank": null,
+   "lost_at": null,
+   "merged_into": null,
+   "merged_into_reference": null,
+   "output_rank": 2,
+   "passage_id": "syn-00-12",
+   "raw_score": null,
+   "reason": null,
+   "reference": "Synthetic theologians §0.12",
+   "score_source": null,
+   "shown_as": 10,
+   "stage": "retrieve:query",
+   "status": "kept"
+  },
+  {
+   "author": "John Chrysostom",
+   "collection": "church-fathers",
+   "cut_rank": null,
+   "cutoff": null,
+   "decision": "kept",
+   "document_title": "Synthetic work of John Chrysostom",
+   "found_by": [
+    "path:query"
+   ],
+   "grade": 3,
+   "input_rank": null,
+   "lost_at": null,
+   "merged_into": null,
+   "merged_into_reference": null,
+   "output_rank": 3,
+   "passage_id": "syn-00-14",
+   "raw_score": null,
+   "reason": null,
+   "reference": "Synthetic church-fathers §0.14",
+   "score_source": null,
+   "shown_as": 8,
+   "stage": "retrieve:query",
+   "status": "kept"
+  }
+ ],
+ "reasons": [],
+ "stages": [
+  "retrieve:query"
+ ]
+}

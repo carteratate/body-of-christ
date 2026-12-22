@@ -3,6 +3,7 @@
 import { CardText } from "./CardText";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Grade } from "./Grade";
+import { PassagePath } from "./PassagePath";
 import { DECISION, reasonText, stageName } from "@/lib/plain";
 import type { CaseArm, PassageTrace } from "@/lib/types";
 
@@ -127,35 +128,7 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
           {error && <p className="error">{error}</p>}
           {!trace && !error && <p className="muted">Loading…</p>}
           {trace && (
-            <table data-testid="loss-trace">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Step</th>
-                  <th>Decision</th>
-                  <th className="n">Place in</th>
-                  <th className="n">Place out</th>
-                  <th className="n">Score</th>
-                  <th>Why</th>
-                </tr>
-              </thead>
-              <tbody>
-                {trace.events.map((e, i) => (
-                  <tr key={i} className={["dropped", "merged", "not_selected"].includes(e.decision) ? "removed" : ""}>
-                    <td>{e.stage_seq}</td>
-                    <td>
-                      {stageName(e.stage)}
-                      {e.path_label ? <span className="muted small"> {e.path_label}</span> : null}
-                    </td>
-                    <td>{DECISION[e.decision] ?? e.decision}</td>
-                    <td className="n">{e.input_rank ?? "—"}</td>
-                    <td className="n">{e.output_rank ?? "—"}</td>
-                    <td className="n">{e.raw_score ?? "—"}</td>
-                    <td className="small">{reasonText(e.reason) ?? ""}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <PassagePath events={trace.events} />
           )}
           {trace && <CardText c={trace.passage} label="Passage text" open />}
         </aside>

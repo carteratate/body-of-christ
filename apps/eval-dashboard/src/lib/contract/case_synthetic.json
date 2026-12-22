@@ -80,6 +80,616 @@
     }
    ],
    "excluded": null,
+   "funnel": {
+    "all": {
+     "found": 13,
+     "parts": [
+      {
+       "added": 0,
+       "came_in": 13,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "merge",
+       "out": 13,
+       "out_grades": {
+        "0": 0,
+        "1": 4,
+        "2": 2,
+        "3": 6,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "fuse"
+       ]
+      },
+      {
+       "added": 0,
+       "came_in": 13,
+       "cut": 2,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "shortlist",
+       "out": 11,
+       "out_grades": {
+        "0": 0,
+        "1": 4,
+        "2": 2,
+        "3": 4,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [
+        {
+         "count": 1,
+         "decision": "dropped",
+         "reason": "rank 4 in bible is past the collection t",
+         "stage": "collection_trim"
+        },
+        {
+         "count": 1,
+         "decision": "dropped",
+         "reason": "rank 4 in church-fathers is past the col",
+         "stage": "collection_trim"
+        }
+       ],
+       "stages": [
+        "collection_trim"
+       ]
+      },
+      {
+       "added": 0,
+       "came_in": 11,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "shown",
+       "out": 11,
+       "out_grades": {
+        "0": 0,
+        "1": 4,
+        "2": 2,
+        "3": 4,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "display"
+       ]
+      }
+     ],
+     "paths": [
+      {
+       "added": 0,
+       "came_in": 7,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "path:query",
+       "only_here": 5,
+       "out": 7,
+       "out_grades": {
+        "0": 0,
+        "1": 2,
+        "2": 1,
+        "3": 4,
+        "4": 0,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "retrieve:query"
+       ]
+      },
+      {
+       "added": 0,
+       "came_in": 8,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "path:fts",
+       "only_here": 6,
+       "out": 8,
+       "out_grades": {
+        "0": 0,
+        "1": 2,
+        "2": 2,
+        "3": 3,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "retrieve:fts"
+       ]
+      }
+     ]
+    },
+    "collections": [
+     {
+      "collection": "bible",
+      "found": 4,
+      "parts": [
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "merge",
+        "out": 4,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 2,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "fuse"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 1,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shortlist",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [
+         {
+          "count": 1,
+          "decision": "dropped",
+          "reason": "rank 4 in bible is past the collection t",
+          "stage": "collection_trim"
+         }
+        ],
+        "stages": [
+         "collection_trim"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shown",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "display"
+        ]
+       }
+      ],
+      "paths": [
+       {
+        "added": 0,
+        "came_in": 1,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:query",
+        "only_here": 1,
+        "out": 1,
+        "out_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:query"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:fts",
+        "only_here": 3,
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:fts"
+        ]
+       }
+      ]
+     },
+     {
+      "collection": "summa",
+      "found": 3,
+      "parts": [
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "merge",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "fuse"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shortlist",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "collection_trim"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shown",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "display"
+        ]
+       }
+      ],
+      "paths": [
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:query",
+        "only_here": 3,
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:query"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 0,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:fts",
+        "only_here": 0,
+        "out": 0,
+        "out_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:fts"
+        ]
+       }
+      ]
+     },
+     {
+      "collection": "church-fathers",
+      "found": 4,
+      "parts": [
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "merge",
+        "out": 4,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 2,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "fuse"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 1,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shortlist",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [
+         {
+          "count": 1,
+          "decision": "dropped",
+          "reason": "rank 4 in church-fathers is past the col",
+          "stage": "collection_trim"
+         }
+        ],
+        "stages": [
+         "collection_trim"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shown",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "display"
+        ]
+       }
+      ],
+      "paths": [
+       {
+        "added": 0,
+        "came_in": 2,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:query",
+        "only_here": 1,
+        "out": 2,
+        "out_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:query"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:fts",
+        "only_here": 2,
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:fts"
+        ]
+       }
+      ]
+     }
+    ]
+   },
    "label": "keyword + vector only",
    "lost": [
     {
@@ -362,6 +972,740 @@
     }
    ],
    "excluded": null,
+   "funnel": {
+    "all": {
+     "found": 14,
+     "parts": [
+      {
+       "added": 0,
+       "came_in": 14,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "merge",
+       "out": 14,
+       "out_grades": {
+        "0": 0,
+        "1": 4,
+        "2": 2,
+        "3": 6,
+        "4": 2,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "fuse"
+       ]
+      },
+      {
+       "added": 0,
+       "came_in": 14,
+       "cut": 3,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "unjudged": 0
+       },
+       "key": "shortlist",
+       "out": 11,
+       "out_grades": {
+        "0": 0,
+        "1": 4,
+        "2": 1,
+        "3": 5,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [
+        {
+         "count": 1,
+         "decision": "dropped",
+         "reason": "rank 4 in bible is past the collection t",
+         "stage": "collection_trim"
+        },
+        {
+         "count": 1,
+         "decision": "dropped",
+         "reason": "rank 4 in church-fathers is past the col",
+         "stage": "collection_trim"
+        },
+        {
+         "count": 1,
+         "decision": "dropped",
+         "reason": "rank 5 in bible is past the collection t",
+         "stage": "collection_trim"
+        }
+       ],
+       "stages": [
+        "collection_trim"
+       ]
+      },
+      {
+       "added": 0,
+       "came_in": 11,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "shown",
+       "out": 11,
+       "out_grades": {
+        "0": 0,
+        "1": 4,
+        "2": 1,
+        "3": 5,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "display"
+       ]
+      }
+     ],
+     "paths": [
+      {
+       "added": 0,
+       "came_in": 7,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "path:query",
+       "only_here": 2,
+       "out": 7,
+       "out_grades": {
+        "0": 0,
+        "1": 2,
+        "2": 1,
+        "3": 4,
+        "4": 0,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "retrieve:query"
+       ]
+      },
+      {
+       "added": 0,
+       "came_in": 8,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "path:fts",
+       "only_here": 2,
+       "out": 8,
+       "out_grades": {
+        "0": 0,
+        "1": 2,
+        "2": 2,
+        "3": 3,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "retrieve:fts"
+       ]
+      },
+      {
+       "added": 0,
+       "came_in": 8,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "path:hyde",
+       "only_here": 1,
+       "out": 8,
+       "out_grades": {
+        "0": 0,
+        "1": 3,
+        "2": 0,
+        "3": 3,
+        "4": 2,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "retrieve:hyde"
+       ]
+      }
+     ]
+    },
+    "collections": [
+     {
+      "collection": "bible",
+      "found": 5,
+      "parts": [
+       {
+        "added": 0,
+        "came_in": 5,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "merge",
+        "out": 5,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 2,
+         "4": 1,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "fuse"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 5,
+        "cut": 2,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 1,
+         "3": 0,
+         "4": 1,
+         "unjudged": 0
+        },
+        "key": "shortlist",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 0,
+         "3": 2,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [
+         {
+          "count": 1,
+          "decision": "dropped",
+          "reason": "rank 4 in bible is past the collection t",
+          "stage": "collection_trim"
+         },
+         {
+          "count": 1,
+          "decision": "dropped",
+          "reason": "rank 5 in bible is past the collection t",
+          "stage": "collection_trim"
+         }
+        ],
+        "stages": [
+         "collection_trim"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shown",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 0,
+         "3": 2,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "display"
+        ]
+       }
+      ],
+      "paths": [
+       {
+        "added": 0,
+        "came_in": 1,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:query",
+        "only_here": 0,
+        "out": 1,
+        "out_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:query"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:fts",
+        "only_here": 1,
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:fts"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:hyde",
+        "only_here": 1,
+        "out": 4,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 0,
+         "3": 2,
+         "4": 1,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:hyde"
+        ]
+       }
+      ]
+     },
+     {
+      "collection": "summa",
+      "found": 3,
+      "parts": [
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "merge",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "fuse"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shortlist",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "collection_trim"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shown",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "display"
+        ]
+       }
+      ],
+      "paths": [
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:query",
+        "only_here": 2,
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:query"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 0,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:fts",
+        "only_here": 0,
+        "out": 0,
+        "out_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:fts"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 1,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:hyde",
+        "only_here": 0,
+        "out": 1,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:hyde"
+        ]
+       }
+      ]
+     },
+     {
+      "collection": "church-fathers",
+      "found": 4,
+      "parts": [
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "merge",
+        "out": 4,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 2,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "fuse"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 1,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shortlist",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [
+         {
+          "count": 1,
+          "decision": "dropped",
+          "reason": "rank 4 in church-fathers is past the col",
+          "stage": "collection_trim"
+         }
+        ],
+        "stages": [
+         "collection_trim"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shown",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "display"
+        ]
+       }
+      ],
+      "paths": [
+       {
+        "added": 0,
+        "came_in": 2,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:query",
+        "only_here": 0,
+        "out": 2,
+        "out_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:query"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:fts",
+        "only_here": 1,
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:fts"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 2,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:hyde",
+        "only_here": 0,
+        "out": 2,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:hyde"
+        ]
+       }
+      ]
+     }
+    ]
+   },
    "label": "HyDE",
    "lost": [
     {
@@ -677,6 +2021,650 @@
     }
    ],
    "excluded": null,
+   "funnel": {
+    "all": {
+     "found": 13,
+     "parts": [
+      {
+       "added": 0,
+       "came_in": 13,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "merge",
+       "out": 13,
+       "out_grades": {
+        "0": 0,
+        "1": 4,
+        "2": 2,
+        "3": 6,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "fuse"
+       ]
+      },
+      {
+       "added": 0,
+       "came_in": 13,
+       "cut": 2,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "shortlist",
+       "out": 11,
+       "out_grades": {
+        "0": 0,
+        "1": 4,
+        "2": 2,
+        "3": 4,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [
+        {
+         "count": 1,
+         "decision": "dropped",
+         "reason": "rank 4 in bible is past the collection t",
+         "stage": "collection_trim"
+        },
+        {
+         "count": 1,
+         "decision": "dropped",
+         "reason": "rank 4 in church-fathers is past the col",
+         "stage": "collection_trim"
+        }
+       ],
+       "stages": [
+        "collection_trim"
+       ]
+      },
+      {
+       "added": 0,
+       "came_in": 11,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "cohere",
+       "out": 11,
+       "out_grades": {
+        "0": 0,
+        "1": 4,
+        "2": 2,
+        "3": 4,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "cohere"
+       ]
+      }
+     ],
+     "paths": [
+      {
+       "added": 0,
+       "came_in": 7,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "path:query",
+       "only_here": 5,
+       "out": 7,
+       "out_grades": {
+        "0": 0,
+        "1": 2,
+        "2": 1,
+        "3": 4,
+        "4": 0,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "retrieve:query"
+       ]
+      },
+      {
+       "added": 0,
+       "came_in": 8,
+       "cut": 0,
+       "cut_grades": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "unjudged": 0
+       },
+       "key": "path:fts",
+       "only_here": 6,
+       "out": 8,
+       "out_grades": {
+        "0": 0,
+        "1": 2,
+        "2": 2,
+        "3": 3,
+        "4": 1,
+        "unjudged": 0
+       },
+       "reasons": [],
+       "stages": [
+        "retrieve:fts"
+       ]
+      }
+     ]
+    },
+    "collections": [
+     {
+      "collection": "bible",
+      "found": 4,
+      "parts": [
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "merge",
+        "out": 4,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 2,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "fuse"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 1,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shortlist",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [
+         {
+          "count": 1,
+          "decision": "dropped",
+          "reason": "rank 4 in bible is past the collection t",
+          "stage": "collection_trim"
+         }
+        ],
+        "stages": [
+         "collection_trim"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "cohere",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "cohere"
+        ]
+       }
+      ],
+      "paths": [
+       {
+        "added": 0,
+        "came_in": 1,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:query",
+        "only_here": 1,
+        "out": 1,
+        "out_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:query"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:fts",
+        "only_here": 3,
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:fts"
+        ]
+       }
+      ]
+     },
+     {
+      "collection": "summa",
+      "found": 3,
+      "parts": [
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "merge",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "fuse"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shortlist",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "collection_trim"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "cohere",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "cohere"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 1,
+        "cut_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "limits",
+        "out": 2,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [
+         {
+          "count": 1,
+          "decision": "dropped",
+          "reason": "Cohere rank 3 in summa is past the quota",
+          "stage": "quota_cap"
+         }
+        ],
+        "stages": [
+         "quota_cap"
+        ]
+       }
+      ],
+      "paths": [
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:query",
+        "only_here": 3,
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 2,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:query"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 0,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:fts",
+        "only_here": 0,
+        "out": 0,
+        "out_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:fts"
+        ]
+       }
+      ]
+     },
+     {
+      "collection": "church-fathers",
+      "found": 4,
+      "parts": [
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "merge",
+        "out": 4,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 2,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "fuse"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 4,
+        "cut": 1,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "shortlist",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [
+         {
+          "count": 1,
+          "decision": "dropped",
+          "reason": "rank 4 in church-fathers is past the col",
+          "stage": "collection_trim"
+         }
+        ],
+        "stages": [
+         "collection_trim"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "cohere",
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "cohere"
+        ]
+       }
+      ],
+      "paths": [
+       {
+        "added": 0,
+        "came_in": 2,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:query",
+        "only_here": 1,
+        "out": 2,
+        "out_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:query"
+        ]
+       },
+       {
+        "added": 0,
+        "came_in": 3,
+        "cut": 0,
+        "cut_grades": {
+         "0": 0,
+         "1": 0,
+         "2": 0,
+         "3": 0,
+         "4": 0,
+         "unjudged": 0
+        },
+        "key": "path:fts",
+        "only_here": 2,
+        "out": 3,
+        "out_grades": {
+         "0": 0,
+         "1": 1,
+         "2": 1,
+         "3": 1,
+         "4": 0,
+         "unjudged": 0
+        },
+        "reasons": [],
+        "stages": [
+         "retrieve:fts"
+        ]
+       }
+      ]
+     }
+    ]
+   },
    "label": "Cohere",
    "lost": [
     {
@@ -923,6 +2911,22 @@
    "synthetic",
    "prayer"
   ]
+ },
+ "corpus": {
+  "as_of": "2026-12-21",
+  "counts": {
+   "bible": 3535,
+   "catechism": 2411,
+   "church-fathers": 31462,
+   "church-law": 3143,
+   "councils": 1744,
+   "papal": 15589,
+   "roman-curia": 2466,
+   "summa": 27730,
+   "theologians": 20639
+  },
+  "narrowed": false,
+  "source": "live corpus"
  },
  "indicators": {
   "billing": [

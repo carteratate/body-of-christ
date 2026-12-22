@@ -8,6 +8,7 @@ import type {
   CaseView,
   CostView,
   Definition,
+  FunnelDetail,
   LatencyView,
   Overview,
   OverviewView,
@@ -23,6 +24,8 @@ import caseSample from "./contract/case.json";
 import caseSynthetic from "./contract/case_synthetic.json";
 import cost from "./contract/cost.json";
 import definitions from "./contract/definitions.json";
+import funnelPart from "./contract/funnel_part.json";
+import funnelPartSynthetic from "./contract/funnel_part_synthetic.json";
 import latency from "./contract/latency.json";
 import overview from "./contract/overview.json";
 import overviewFiltered from "./contract/overview_filtered.json";
@@ -71,6 +74,8 @@ const checked = {
   caseSynthetic: caseSynthetic satisfies Widen<CaseView>,
   passage: passage satisfies Widen<PassageTrace>,
   passageSynthetic: passageSynthetic satisfies Widen<PassageTrace>,
+  funnelPart: funnelPart satisfies Widen<FunnelDetail>,
+  funnelPartSynthetic: funnelPartSynthetic satisfies Widen<FunnelDetail>,
   step1: step1 satisfies Widen<Overview>,
 };
 

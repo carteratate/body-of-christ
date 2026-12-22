@@ -3,6 +3,7 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Indicators } from "@/components/Indicators";
 import { Def } from "@/components/Def";
+import { Funnel } from "@/components/Funnel";
 import { Attached, placeAbove } from "@/components/Attached";
 import { CardText } from "@/components/CardText";
 import { Grade, Hist } from "@/components/Grade";
@@ -55,6 +56,9 @@ export default async function Inspector({
         ))}
       </p>
 
+      <Funnel runId={v.run.run_id} arms={v.arms} corpus={v.corpus} />
+
+      <h2>The cards and their scores</h2>
       {reweighted && (
         <p className="small explore-label" data-testid="profile-not-applied">
           The weights you changed on the other views are not used here: these are the standard scores. Use the panel
