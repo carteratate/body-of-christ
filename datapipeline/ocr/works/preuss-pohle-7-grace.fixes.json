@@ -845,6 +845,12 @@
   "why": "p. 64: OCR 'C9' for the note call 59. Checked against the page image."
  },
  {
+  "passage": "0044",
+  "find": "debtors, etc' \" 60",
+  "replace": "debtors, etc.' \" 60",
+  "why": "p. 64: the print's full stop after 'etc' restored. Checked against the page image."
+ },
+ {
   "passage": "0046",
   "find": "uphold them.CT",
   "replace": "uphold them.67",
@@ -2034,6 +2040,12 @@
   "find": "place.\" 27 Thesis III:",
   "replace": "place.\" 27\n\nThesis III:",
   "why": "p. 163: the heading 'Thesis III: ...' opens p. 163 as its own paragraph; it was run into the end of the St. Thomas quotation on p. 162. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "voluntas antecedent and consequens",
+  "replace": "voluntas antecedens and consequens",
+  "why": "p. 161: OCR 'antecedent' for the print's 'antecedens'. Checked against the page image."
  },
  {
   "passage": "0121",
@@ -3840,6 +3852,12 @@
   "why": "p. 302: OCR 'i' for the figure 1 opening the run-in head. Checked against the page image."
  },
  {
+  "passage": "0223",
+  "find": "imputation \"of",
+  "replace": "imputation\" of",
+  "why": "p. 301: the space belongs after the closing quotation mark. Checked against the page image."
+ },
+ {
   "passage": "0225",
   "find": "Cfr. Is. XLIV, 22\\ \"I have",
   "replace": "Cfr. Is. XLIV, 22: \"I have",
@@ -4371,6 +4389,12 @@
   "find": "amicitia excel-lentiae",
   "replace": "amicitia excellentiae",
   "why": "p. 355: Latin word broken at a line end ('excel-|lentiae'); joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0263",
+  "find": "shows.33 (3) There is also",
+  "replace": "shows.33\n\n(3) There is also",
+  "why": "p. 355: the print opens a new paragraph at '(3)'. Checked against the page image."
  },
  {
   "passage": "0264",
