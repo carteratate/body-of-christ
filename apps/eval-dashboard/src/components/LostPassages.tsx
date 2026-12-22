@@ -5,7 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Grade } from "./Grade";
 import { PassagePath } from "./PassagePath";
 import { DECISION, reasonText, stageName } from "@/lib/plain";
-import type { CaseArm, PassageTrace } from "@/lib/types";
+import type { CaseArm, Cut, PassageTrace } from "@/lib/types";
+
+// The runner records the AI's refusals at the duplicate check; they are the AI's, as the funnel says.
+const cutStage = (c: Cut) => (c.reason === "below_include_floor" ? "listwise" : c.stage);
 
 // The passages an attempt saw but did not show. Click one (or focus it and press Enter;
 // arrow keys move between them, Escape closes) to see the stage that removed it, the
@@ -84,7 +87,7 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
                 )}
                 <span className="meta"> {[l.author, l.collection].filter(Boolean).join(" · ")}</span>
                 <div className="cutby">
-                  dropped at <b>{stageName(l.cut.stage)}</b>
+                  dropped at <b>{stageName(cutStage(l.cut))}</b>
                   {l.cut.decision === "not_selected" ? " (the AI did not choose it; it gives no reason)" : ""}
                 </div>
               </span>
@@ -107,7 +110,7 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
           </p>
           <div className="panel removed" data-testid="loss-stage">
             <div>
-              Dropped at <strong>{stageName(selected.cut.stage)}</strong> (step {selected.cut.stage_seq}):{" "}
+              Dropped at <strong>{stageName(cutStage(selected.cut))}</strong> (step {selected.cut.stage_seq}):{" "}
               <strong>{DECISION[selected.cut.decision] ?? selected.cut.decision}</strong>.
             </div>
             <div>

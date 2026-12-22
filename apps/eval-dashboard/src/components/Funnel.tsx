@@ -96,7 +96,7 @@ function Chart({
           {counts.paths.map((p) => (
             <button key={p.key} type="button" aria-pressed={on(p.key)} onClick={pick(p.key)} data-testid={`funnel-${id}-${p.key}`}>
               {partName(p.key)} <b>{p.out}</b>
-              {trouble(p.key) && <span className="fwarn"> failed</span>}
+              {trouble(p.key) && <span className="fwarn"> {p.out ? "partly failed" : "failed"}</span>}
               <Tip>
                 {trouble(p.key)} {partHelp(p.key, keys)} Found {p.out}; {p.only_here} that no other search found.
               </Tip>

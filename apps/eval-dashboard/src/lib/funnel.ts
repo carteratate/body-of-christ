@@ -22,7 +22,7 @@ export const PART_TEXT: Record<string, { name: string; help: string }> = {
     name: "Top few kept",
     help: "Only the top few of each collection's list go on to the next step.",
   },
-  named: { name: "AI-named passages added", help: "Passages an AI named outright join the search here." },
+  named: { name: "AI-named passages added", help: "Passages an AI named outright join here, unless they joined at an earlier step." },
   ai: {
     name: "AI final pick",
     help:

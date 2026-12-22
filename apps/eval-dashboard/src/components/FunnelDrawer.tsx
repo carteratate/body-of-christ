@@ -25,7 +25,7 @@ const SCORE: Record<string, string> = {
 };
 
 // The steps that read every collection's passages as one list, so their places run across all.
-const TOGETHER = ["ai", "limits", "shown"];
+const TOGETHER = ["named", "ai", "limits", "shown"];
 
 function places(r: FunnelRow, part: string): string {
   const retrieval = part.startsWith("path:");
@@ -200,7 +200,7 @@ export function FunnelDrawer({
       <p className="meta">
         {collection ? collectionTitle(collection) : "All collections"} · setup {arm.arm_id}
       </p>
-      {part === "corpus" && <CorpusFacts picked={picked} corpus={corpus} total={total} practice={arm.source !== "live"} />}
+      {part === "corpus" && <CorpusFacts picked={picked} corpus={corpus} total={total} practice={arm.source === "fixture"} />}
       {part !== "corpus" && <p>{partHelp(part, arm.funnel.all.parts.map((p) => p.key))}</p>}
       {trouble && <p className="fwarn">{trouble}</p>}
       {error && <p className="error">{error}</p>}
