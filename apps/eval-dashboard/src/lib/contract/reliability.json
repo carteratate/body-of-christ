@@ -381,7 +381,7 @@
    "cli_version": "synthetic",
    "effort": "high",
    "extra_usage_off_confirmed": "2026-12-20",
-   "model": "claude-opus-5-5",
+   "model": "claude-opus-5-6",
    "ok": true,
    "subscription_type": "max"
   },
@@ -406,8 +406,8 @@
    "figures": {
     "done": {
      "contributing": [
-      "job-2d26fe062fc6eb13b0a3d53c",
-      "job-161b23162702add0165b0864"
+      "job-173bc659099f5918a58617ae",
+      "job-498f798f5c103b8dac4310e7"
      ],
      "denominator": 5,
      "exclusions": [],
@@ -445,9 +445,9 @@
     },
     "left": {
      "contributing": [
-      "job-ddf8da9c1e65a8078313e843",
-      "job-1cb8ad6caf7f60ef6aa0b113",
-      "job-161c4ddd138f55fc3b37b46a"
+      "job-b2dca240890bcd885b5d8d72",
+      "job-df572a63712b465b7f050876",
+      "job-9e61d079626e48ca715388b6"
      ],
      "denominator": null,
      "exclusions": [],
@@ -480,7 +480,7 @@
      "est_tokens": 15263,
      "group": "done",
      "items": 10,
-     "job_id": "job-2d26fe062fc6eb13b0a3d53c",
+     "job_id": "job-173bc659099f5918a58617ae",
      "last_at": "2026-01-01T00:00:00+00:00",
      "pool": "synthetic-prayer-pool/v1",
      "repetition": 0,
@@ -495,7 +495,7 @@
      "est_tokens": 7761,
      "group": "left",
      "items": 2,
-     "job_id": "job-ddf8da9c1e65a8078313e843",
+     "job_id": "job-b2dca240890bcd885b5d8d72",
      "last_at": null,
      "pool": "synthetic-prayer-pool/v1",
      "repetition": 0,
@@ -510,7 +510,7 @@
      "est_tokens": 9609,
      "group": "done",
      "items": 6,
-     "job_id": "job-161b23162702add0165b0864",
+     "job_id": "job-498f798f5c103b8dac4310e7",
      "last_at": "2026-01-01T00:00:00+00:00",
      "pool": null,
      "repetition": 0,
@@ -525,7 +525,7 @@
      "est_tokens": 12273,
      "group": "left",
      "items": 8,
-     "job_id": "job-1cb8ad6caf7f60ef6aa0b113",
+     "job_id": "job-df572a63712b465b7f050876",
      "last_at": "2026-01-01T00:00:00+00:00",
      "pool": null,
      "repetition": 0,
@@ -545,7 +545,7 @@
      {
       "at": "2026-01-01T00:00:00+00:00",
       "detail": "subscription usage limit reached; resets",
-      "job_id": "job-1cb8ad6caf7f60ef6aa0b113",
+      "job_id": "job-df572a63712b465b7f050876",
       "still_pending": true
      }
     ],
@@ -601,7 +601,7 @@
   {
    "at": "2026-01-01T00:00:00+00:00",
    "detail": "subscription usage limit reached; resets",
-   "job_id": "job-1cb8ad6caf7f60ef6aa0b113",
+   "job_id": "job-df572a63712b465b7f050876",
    "still_pending": true
   }
  ],

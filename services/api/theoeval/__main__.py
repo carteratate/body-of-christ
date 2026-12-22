@@ -302,7 +302,7 @@ def main(argv: list[str] | None = None) -> int:
     t = sub.add_parser("trial", help="the trial kit: list the real trials, show one's steps, or rehearse it with stand-ins")
     t.add_argument("action", choices=("list", "show", "rehearse"))
     t.add_argument("number", nargs="?", default="all", help="1, 2, 3 or all (default)")
-    t.add_argument("--cap", default="5", help="rehearse/show: the dollar cap trial 3 uses (default 5)")
+    t.add_argument("--cap", default="10", help="rehearse/show: the dollar cap trial 3 uses (default 10)")
     t.add_argument("--account", default="$HOME/.claude-a", type=_account,
                    help="show: the account the judging steps name in CLAUDE_CONFIG_DIR: a or b (Carter's "
                         "$HOME/.claude-a or $HOME/.claude-b), or a full path (default a)")

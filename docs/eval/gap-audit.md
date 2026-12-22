@@ -94,7 +94,7 @@ run here; CI runs them.
 | 3. CLI help, budget forecast, runbook; existing tests stay green | offline-tested | `docs/eval/runbook.md`; offline.py `test_the_worst_case_bounds_the_expected_cost_stage_by_stage` | |
 | 4. Subscription pilot | outstanding | Code and kit on master: `judge/pilot.py`, `docs/eval/trials.md` Trial 1, trials.py `test_a_trials_rehearsal_passes_end_to_end` (#730) | Never run. Carter item 1: Carter confirms extra usage is off, then runs it |
 | 4. Judge calibration | outstanding | Tooling: `theoeval/calibration/`, calibration.py (#707, #733, #746, #747, #750) | Never run (Trial 2, then about 570 requests) |
-| 4. Approved paid baseline | outstanding | Live path: `theoeval/live.py`, live.py (39 tests) (#712) | No budget approved; Trial 3 asks for a $5 cap |
+| 4. Approved paid baseline | outstanding | Live path: `theoeval/live.py`, live.py (39 tests) (#712) | No budget approved; Trial 3 has a $10 cap (Carter, 21 Dec), not yet run |
 | 4. Controlled comparisons; report uncertainty, failures, examples, Pareto candidates | outstanding | Tools exist (`compare`, `bootstrap.py`, the Overview) | No real data |
 
 ## Data contracts and storage
@@ -175,7 +175,7 @@ run here; CI runs them.
 |---|---|---|---|
 | Question-isolated jobs from the CLI | offline-tested | judge.py `test_questions_never_mix` | |
 | 1. Preflight subscription identity and model without logging secrets | offline-tested | judge.py `test_preflight_passes_and_logs_no_secret`, `test_preflight_refuses_non_subscription_auth`, `test_preflight_refuses_when_claude_reads_another_account`, `test_the_judges_child_never_gets_a_key_whatever_the_operator_set` (#758) | Real run is Trial 1 (Carter item 1). The preflight names the account and refuses another (#758) |
-| 1. Opus 5.5 by default | implemented | `judge/backend.py:43` `DEFAULT_MODEL = "claude-opus-5-5"` | Availability unconfirmed until Trial 1 |
+| 1. Opus 5.5 by default (Opus 5.6 since 21 Dec, Carter) | implemented | `judge/backend.py:46` `DEFAULT_MODEL = "claude-opus-5-6"` | Availability unconfirmed until Trial 1 |
 | 1. Clean process outside the repo, allowlisted env, no billing variables or project settings | offline-tested | judge.py `test_env_allowlist_drops_billing_variables`, `test_preflight_refuses_a_workdir_inside_git_or_not_empty`, `test_preflight_refuses_billing_settings_before_any_process` | |
 | 1. Check for paid extra usage and linked billing | offline-tested | judge.py `test_preflight_needs_the_extra_usage_attestation_and_a_recent_cli`, `test_the_extra_usage_confirmation_must_be_recent` | An operator attestation, not detected: Carter confirms extra usage is off on claude.ai |
 | 1. Refuse when subscription-only can't be established; jobs left exportable; no substitution | offline-tested | judge.py `test_queue_refuses_without_preflight_and_leaves_jobs_exportable`, `test_an_answer_served_by_another_model_is_a_breach` | |
@@ -328,7 +328,7 @@ run here; CI runs them.
 | 0 Offline fixtures | offline-tested | see the steps table | |
 | 0 Subscription preflight (real) | outstanding | Trial 1 kit (`trials.md:64`) | Carter item 1 |
 | 0 Judge calibration; freeze rubric, context policy, batch sizes, profiles | outstanding | tooling merged (#707, #733, #746, #747, #750) | Trial 2, then the calibration run and Carter's freeze |
-| 1 Fresh production baseline, smoke then full-100, within budget | outstanding | live runner (#712, #730) | Budget (Trial 3, $5 cap) |
+| 1 Fresh production baseline, smoke then full-100, within budget | outstanding | live runner (#712, #730) | Run Trial 3 ($10 cap) |
 | 1 Identical production repeated independently (three draws); independent HyDE control | outstanding | `--repetitions` and fresh draws exist (suites.py `test_arms_are_interleaved_and_repetitions_are_fresh_draws`); `hyde_cohere_luna_seats10t80_hydesample` in the registry | Not run |
 | 2 Eight architecture arms, 000–111, one bit each for HyDE, Cohere, listwise | offline-tested | tracing.py `test_fastlane_arms_toggle_one_stage_per_bit`; fastlane.py `test_every_arm_completes_healthy_and_displays_something` | Not run for real |
 | 2 Production pinned as a control; 111 proven to match | offline-tested | fastlane.py `test_111_decides_what_the_control_decides`, `test_111_and_the_control_agree_on_every_traced_decision` | |
@@ -414,9 +414,9 @@ judging requests with retries):
 - set and preference judging both ways round, for order effects;
 - the forecast for the full calibration (about 570 requests), from real request sizes.
 
-**Trial 3, one paid live search run** (production on smoke-10, about $0.36, $5 cap):
+**Trial 3, one paid live search run** (production on smoke-10, about $0.36, $10 cap):
 - the approval sheet on real money, and each call's worst case reserved before it is sent.
-  At about $0.36 against $5 the run won't reach the cap, so the stop at the cap stays
+  At about $0.36 against $10 the run won't reach the cap, so the stop at the cap stays
   offline-tested unless costs surprise;
 - the real search through the platform's recording (stage events, provider spans, latency).
   That recording leaves production's results unchanged stays offline-tested (the tracing
@@ -446,7 +446,7 @@ Steps marked **Carter** are his.
    batch size and the scoring profile.
 
 **Retrieval (paid live search):**
-1. **Carter:** a budget for Trial 3, which can be approved now: a $5 cap for one paid run of
+1. **Carter:** the go-ahead for Trial 3, under the $10 cap he set on 21 Dec: one paid run of
    production on smoke-10 (about $0.36 expected). Nothing paid can start without it, and
    Trial 3 runs as `trials.md` writes it.
 2. Before cached searches are reused across a corpus republish (agent work, not Carter's):

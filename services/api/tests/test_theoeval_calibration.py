@@ -37,7 +37,7 @@ from theoeval.judge.queue import JobBook, JudgeQueue, Limits
 from theoeval.records import Attempt, Judgment, Passage, StageEvent
 from theoeval.suites.suite import load_cases
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 AT = datetime(2026, 12, 21, tzinfo=UTC)
 
 

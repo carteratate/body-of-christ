@@ -8,7 +8,7 @@ command, run in a fresh empty directory outside Git with an allowlisted environm
     env -i PATH=... HOME=... [USER LANG LC_ALL LC_CTYPE TERM TMPDIR CLAUDE_CONFIG_DIR]=... \\
         DISABLE_AUTOUPDATER=1 \\
     claude -p --output-format stream-json --verbose \\
-        --model claude-opus-5-5 --effort high \\
+        --model claude-opus-5-6 --effort high \\
         --safe-mode --tools "" --strict-mcp-config --disable-slash-commands \\
         --no-session-persistence --permission-mode dontAsk --permission-prompts none \\
         --system-prompt "<rubrics.SYSTEM_PROMPT>"
@@ -43,7 +43,7 @@ from typing import Any, Literal, Protocol
 
 from theoeval.judge.rubrics import SYSTEM_PROMPT
 
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "claude-opus-5-6"
 DEFAULT_EFFORT = "high"
 
 # Passed through from the operator's environment when set; nothing else is. CLAUDE_CONFIG_DIR

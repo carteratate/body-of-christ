@@ -50,7 +50,7 @@ from theoeval.judge.splitting import Budget, estimate_tokens, split_batches
 from theoeval.judge.validation import Shown, quote_found, validate
 from theoeval.records import Judgment, ProviderSpan
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 AT = datetime(2026, 12, 20, tzinfo=timezone.utc)
 _CREDENTIALS = (
     "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "OPENAI_API_KEY", "COHERE_API_KEY",
