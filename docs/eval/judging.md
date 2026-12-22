@@ -77,7 +77,10 @@ The queue won't dispatch without a passing report for the same command, model an
    but it needs an API key). They say nothing about the question or the passages.
    `theoeval/judge/cli_context.py` lists each line, and the canary accepts a line only when
    the whole of it matches and its values are this session's own (this account's email, this
-   workdir, this model, today's date give or take a day). Anything else fails the check, and
+   workdir, this machine's platform and OS release, this model, today's date give or take a
+   day). Only the shell's name and the knowledge cutoff's month are free, within a fixed form.
+   An answer without the line naming the model, or with other fields, fails too: the model
+   left something out or put it elsewhere. Anything else fails the check, and
    the lines it didn't recognise are printed and kept in the report's `canary_unrecognised`,
    with email addresses removed. After a Claude Code update rewords its lines, the check
    fails until someone reads the new line and adds it to that file.

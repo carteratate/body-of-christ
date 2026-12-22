@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 
 from theoeval.judge.backend import DEFAULT_MODEL, CliResult
+from theoeval.judge.cli_context import model_line
 
 _ITEM = re.compile(r'<(?:item|card) id="(\w+)">\n(?:attribution: [^\n]*\n)?<passage>\n(.*?)\n</passage>', re.S)
 
@@ -66,10 +67,11 @@ class RehearsalCli:
                                             "configDirectory": env.get("CLAUDE_CONFIG_DIR")}), "")
         model = args[args.index("--model") + 1] if "--model" in args else DEFAULT_MODEL
         if "configuration check" in stdin:
-            # The canary: report no tools and no instructions beyond the prompt. The planted
+            # The canary: report no tools, and only the line naming the model. The planted
             # CLAUDE.md is never read, as `--safe-mode` guarantees for the real CLI.
             assert (Path(cwd) / "CLAUDE.md").exists()
-            return CliResult(0, _stream(json.dumps({"ok": True, "tools": [], "other_instructions": ""}), model), "")
+            return CliResult(0, _stream(json.dumps({"ok": True, "tools": [],
+                                                        "other_instructions": model_line(model) or ""}), model), "")
         return CliResult(0, _stream(json.dumps(_answer(stdin)), model), "")
 
     @property

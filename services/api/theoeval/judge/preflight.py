@@ -68,7 +68,7 @@ from theoeval.judge.backend import (
     judge_argv,
     parse_stream,
 )
-from theoeval.judge.cli_context import redact, unrecognised, without_email
+from theoeval.judge.cli_context import names_model, redact, unrecognised, without_email
 
 MIN_CLI_VERSION = (2, 1, 295)
 ATTESTATION_MAX_AGE = timedelta(days=7)
@@ -329,6 +329,11 @@ def preflight(
             report.canary_unrecognised = [redact(x, email=report.account_email) for x in extra[:MAX_UNRECOGNISED]]
             problems.append(f"the model reports instructions beyond the system prompt ({len(extra)} unrecognised "
                             "line(s), in the report's canary_unrecognised)")
+        # What the model left out, or put elsewhere in its answer, can't be checked.
+        if isinstance(other, str) and not names_model(other, invocation.model):
+            problems.append("the model left out Claude Code's own line naming the model, so its answer is incomplete")
+        if answer.get("ok") is not True or set(answer) != {"ok", "tools", "other_instructions"}:
+            problems.append("the canary answer has other fields than the ones asked for")
     except OutputInvalid:
         problems.append("the canary answer was not the JSON asked for")
     add(Check("canary", not problems, "; ".join(problems) or "isolated: no tools, no MCP, no CLAUDE.md, subscription login"))

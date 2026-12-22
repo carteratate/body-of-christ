@@ -51,6 +51,7 @@ from theoeval.judge.validation import Shown, quote_found, validate
 from theoeval.records import Judgment, ProviderSpan
 
 MODEL = "claude-opus-5-6"
+MODEL_LINE = f"You are powered by the model named Opus 5.6. The exact model ID is {MODEL}."  # in every session
 AT = datetime(2026, 12, 20, tzinfo=timezone.utc)
 _CREDENTIALS = (
     "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "OPENAI_API_KEY", "COHERE_API_KEY",
@@ -132,7 +133,7 @@ class FakeCli:
             return CliResult(0, json.dumps(auth), "")
         assert argv == judge_argv(Invocation(), argv[-1]) or "-p" in argv
         planted = Path(cwd) / "CLAUDE.md"
-        extra = planted.read_text() if self.leaky and planted.exists() else ""
+        extra = MODEL_LINE + ("\n" + planted.read_text() if self.leaky and planted.exists() else "")
         if "configuration check" in stdin:
             body = json.dumps({"ok": True, "tools": list(self.judge_tools), "other_instructions": extra})
             return CliResult(0, stream(body, tools=self.judge_tools), "")
