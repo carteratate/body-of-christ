@@ -696,13 +696,21 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
         policy = SpendPolicy.from_manifest(m, attempts)  # refuses an open reservation
     else:
         policy = SpendPolicy("paid", cap, authorized_by)
+    checked = rd is not None and (rd.path / UNCHECKED_MARK).exists()
+    if rd is not None and checked:
+        # Before the cap can refuse: what the run already made is checked and kept even when the
+        # cap covers no more.
+        asyncio.run(_check_start(plan, providers or production_providers, corpus))
+        _release(rd)
+        export_run(rd)
     rec = recover(plan, attempts)
     sheet = approval(_remaining_plan(plan, [r.item for r in rec.to_run]),
                      cached_keys=cache.keys("retrieval"), cap_usd=cap,
                      max_card_tokens=max_card_tokens, spent_usd=policy.spent, citations=citations)
     if not sheet["can_start"]:
         raise PolicyRefused("; ".join(sheet["refusals"]))
-    asyncio.run(_check_start(plan, providers or production_providers, corpus))
+    if not checked:
+        asyncio.run(_check_start(plan, providers or production_providers, corpus))
     if rd is None:
         rd = RunDir.create(manifest_for(plan, cap_usd=cap, authorized_by=authorized_by, run_id=run_id,
                                         max_card_tokens=max_card_tokens), home)
@@ -951,17 +959,20 @@ def _because(a: Attempt, why: str) -> str:
 
 
 def _hold(rd: RunDir, final: Attempt) -> None:
-    """Record a finished search as unchecked, and beside it the record it gets once checked."""
+    """Record a finished search as unchecked, and beside it, first, the record it gets once
+    checked: a crash between the two leaves an open attempt, never one nobody can release."""
+    rd.append(HeldAttempt(attempt=final))
     rd.append(final.model_copy(update={"quality_eligible": False, "latency_eligible": False, "cost_eligible": False,
                                        "reason": _because(final, CORPUS_UNCHECKED)}))
-    rd.append(HeldAttempt(attempt=final))
 
 
 def _release(rd: RunDir) -> None:
     """The corpus is still the plan's: every search not set aside counts."""
     held = {h.attempt.attempt_id: h.attempt for h in rd.iter(HeldAttempt)}
     for a in latest_attempts(rd.iter(Attempt)):
-        if a.reason is not None and CORPUS_UNCHECKED in a.reason and a.attempt_id in held:
+        # One set aside stays so, even if a rollback brings the plan's corpus back.
+        if (a.reason is not None and CORPUS_UNCHECKED in a.reason and CORPUS_CHANGED not in a.reason
+                and a.attempt_id in held):
             rd.append(held[a.attempt_id])
     (rd.path / UNCHECKED_MARK).unlink(missing_ok=True)
 

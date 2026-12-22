@@ -963,6 +963,50 @@ def test_a_check_that_cannot_be_made_loses_nothing(home, monkeypatch):
     assert all(a.quality_eligible for a in _latest(rd)) and len(_latest(rd)) == len(plan.items)
 
 
+def test_a_rollback_does_not_bring_back_searches_set_aside(home):
+    plan = make_plan(2)
+    with pytest.raises(live.CorpusChanged):
+        run(plan, home, corpus=(_answers(CORPUS), _answers(CORPUS, OTHER)))
+    aside = {a.attempt_id for a in _latest(RunDir.open("live-test", home))}
+    run(plan, home)  # the first corpus is live again
+    after = _latest(RunDir.open("live-test", home))
+    assert aside and not any(a.quality_eligible for a in after if a.attempt_id in aside)
+
+
+def test_a_run_at_its_cap_is_still_checked_when_run_again(home, monkeypatch):
+    monkeypatch.setattr(corpus_identity, "RETRY_WAITS_S", (0, 0))
+    plan = make_plan(1)
+    cap = str(live.item_budget(plan, plan.items[0], cached_keys=frozenset(), max_card_tokens=MAX_CARD_TOKENS).total)
+    answers = [CORPUS]
+
+    async def then_down():
+        if answers:
+            return answers.pop()
+        raise corpus_identity.Unreadable("no connection")
+    with pytest.raises(live.CorpusUnchecked):
+        run(plan, home, cap=cap, corpus=(then_down, same_corpus))
+    rd = RunDir.open("live-test", home)
+    assert not any(a.quality_eligible for a in _latest(rd))
+    with pytest.raises((PolicyRefused, BudgetExhausted)):  # the cap covers no more...
+        run(plan, home, cap=cap)
+    assert any(a.quality_eligible for a in _latest(rd))  # ...but what it has now counts
+    assert not (rd.path / live.UNCHECKED_MARK).exists()
+
+
+def test_a_crash_while_recording_never_leaves_a_search_nobody_can_release(home, monkeypatch):
+    real = RunDir.append
+
+    def dies(self, record):
+        if isinstance(record, Attempt) and corpus_doubtful(record):
+            raise KeyboardInterrupt
+        real(self, record)
+    monkeypatch.setattr(RunDir, "append", dies)
+    with pytest.raises(KeyboardInterrupt):
+        run(make_plan(1), home)
+    (a,) = _latest(RunDir.open("live-test", home))
+    assert a.completion == "running" and a.reserved_usd > 0
+
+
 PUBLISH = {"id": "batch-15", "qdrant_collection": "chunks-b15", "embed_model": "m", "embed_dimensions": 3}
 FACTS = {"alias": "chunks_live", "collection": "chunks-b15", "points": 10, "dims": 3, "index_settings": [1],
          "model": "m", "model_dims": 3, "digest": "d" * 32}
