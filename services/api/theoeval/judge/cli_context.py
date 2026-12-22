@@ -79,9 +79,14 @@ def unrecognised(text: str, *, email: str | None, workdir: Path, model: str, tod
     return extra
 
 
+def without_email(text: str, email: str | None = None) -> str:
+    """``text`` with ``email``, and anything else shaped like an address, replaced."""
+    if email:
+        text = re.sub(re.escape(email), "<email>", text, flags=re.IGNORECASE)
+    return _EMAIL.sub("<email>", text)
+
+
 def redact(line: str, *, email: str | None = None, limit: int = 500) -> str:
     """``line`` for the report or the screen: no email address, and not the whole of a long file."""
-    if email:
-        line = re.sub(re.escape(email), "<email>", line, flags=re.IGNORECASE)
-    line = _EMAIL.sub("<email>", line)
+    line = without_email(line, email)
     return line if len(line) <= limit else line[:limit] + "…"

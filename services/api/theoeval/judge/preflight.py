@@ -27,8 +27,8 @@ The checks, in order (every CLI call goes through the injected :class:`CliPort`)
    with an allowed subscription type, read from the directory ``CLAUDE_CONFIG_DIR`` names.
    The check's line names the account as the CLI reports it (its ``email`` and
    ``configDirectory``, never a guess), so the operator sees which login will pay before
-   anything runs; both stay in the local report. The org ID is kept only as a short digest,
-   so runs can be compared by account.
+   anything runs. The stored report keeps the directory but no email address, and the org ID
+   only as a short digest, so runs can be compared by account.
 7. **extra usage**: no CLI command shows whether paid extra usage is on, so the operator
    attests it is off (``extra_usage_off_confirmed``, the date they checked: not in the
    future and at most a week old). The canary
@@ -68,7 +68,7 @@ from theoeval.judge.backend import (
     judge_argv,
     parse_stream,
 )
-from theoeval.judge.cli_context import redact, unrecognised
+from theoeval.judge.cli_context import redact, unrecognised, without_email
 
 MIN_CLI_VERSION = (2, 1, 295)
 ATTESTATION_MAX_AGE = timedelta(days=7)
@@ -94,7 +94,7 @@ class PreflightReport:
     effort: str | None
     checks: list[Check] = field(default_factory=list)
     identity_digest: str | None = None
-    account_email: str | None = None  # as `claude auth status` reports it
+    account_email: str | None = None  # as `claude auth status` reports it; never stored
     config_dir: str | None = None  # the directory that status was read from
     subscription_type: str | None = None
     cli_version: str | None = None
@@ -103,7 +103,14 @@ class PreflightReport:
     canary_unrecognised: list[str] = field(default_factory=list)
 
     def to_json(self) -> str:
-        return json.dumps(asdict(self), indent=2)
+        """The report as stored: no email address anywhere. The account is still known by its
+        folder (``config_dir``) and the digest of its organization; the operator reads the
+        email itself on the terminal, from the ``auth`` check in memory."""
+        data = asdict(self)
+        data["account_email"] = None
+        data["checks"] = [{**c, "detail": without_email(c["detail"], self.account_email)} for c in data["checks"]]
+        data["canary_unrecognised"] = [without_email(x, self.account_email) for x in self.canary_unrecognised]
+        return json.dumps(data, indent=2)
 
     @property
     def failures(self) -> list[Check]:

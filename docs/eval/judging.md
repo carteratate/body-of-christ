@@ -54,9 +54,10 @@ The queue won't dispatch without a passing report for the same command, model an
    `pro` or `max` plan, read from the directory `CLAUDE_CONFIG_DIR` names (its
    `configDirectory`; a different one refuses). The line names the account as the CLI
    reports it, `<email> (<config directory>)`, so the operator confirms which login pays
-   before anything runs. The terminal and the run's `judge_preflight.json` (local, outside
-   Git, never exported) hold the email whole; the dashboard shows it masked
-   (`c***@example.com`). The org ID is stored only as a 12-character digest.
+   before anything runs. Only the terminal shows the email. The run's
+   `judge_preflight.json` and `judge_preflight_failed.json` (local, outside Git, never
+   exported) replace it with `<email>` and keep the config directory. The org ID is stored
+   only as a 12-character digest.
 7. **Extra usage.** No command reports it, so the operator confirms on claude.ai that extra
    usage is off and passes the date they checked (`--extra-usage-off-confirmed`), which must
    be no more than a week old. A clean
@@ -80,6 +81,19 @@ The queue won't dispatch without a passing report for the same command, model an
    the lines it didn't recognise are printed and kept in the report's `canary_unrecognised`,
    with email addresses removed. After a Claude Code update rewords its lines, the check
    fails until someone reads the new line and adds it to that file.
+
+   The canary runs once, before a session's first request. Each request after it is checked
+   for tools, MCP servers, the login and the model, but isn't asked again what context it
+   had. It runs the same command, in the same workdir, with the same environment.
+
+   What must never reach the judge, and the test that holds it:
+
+   | Kept out | Test |
+   |---|---|
+   | CLAUDE.md, memory, git status, hooks, skills, any unknown line | `test_theoeval_judge_cli_context.py`: `test_anything_added_to_it_fails_and_is_reported`, `test_text_slipped_into_a_known_line_fails` |
+   | Judging after such a canary | `test_a_contaminated_session_never_judges` |
+   | Earlier requests and answers | `test_every_judge_call_is_a_fresh_session_holding_only_its_own_prompt` |
+   | Setup and pipeline names, their models, retrieval scores | the same test, and `test_prompts_carry_no_identity_score_or_rank` in `test_theoeval_judge.py` |
 
    The date and the workdir's random name differ between sessions, so two gradings of the
    same passage don't get byte-identical input. No effect on grades is expected, and none has
@@ -385,8 +399,8 @@ this one gives none.
   another judging run of the same pool, so this run did not judge them. `prepare` records
   it when it plans the run (`judging_reuse.json`). A calibration or pilot run builds its
   own pool, so it has none. "Graded here" counts only passages whose request finished.
-- **The account.** The one the preflight checked: its letter (`a` for `.claude-a`), its
-  email masked as on the dashboard, and its folder. `--account` overrides the letter, and the
+- **The account.** The one the preflight checked: its letter (`a` for `.claude-a`) and its
+  folder. A report from before emails were left out also shows its email, masked. `--account` overrides the letter, and the
   report says so when it differs from the preflight's.
 - **The account's usage.** The `/usage` readings (this 5-hour session and the week) before
   and after, pasted with `--before` and `--after` as `SESSION/WEEK`, or taken from the

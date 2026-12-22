@@ -304,8 +304,8 @@ def _preflight(run: RunDir) -> dict[str, Any]:
 
 def _account(run: RunDir, given: str | None) -> dict[str, Any]:
     """The account the report names: ``given`` (``--account``) or the one the preflight
-    checked (its ``config_dir``: ``.claude-a`` is ``a``), with the preflight's email masked as
-    the dashboard shows it and its config directory."""
+    checked (its ``config_dir``: ``.claude-a`` is ``a``), with its config directory. A
+    report written before emails were left out still holds one: it is shown masked."""
     from theoeval.judgeview import _masked
 
     pre = _preflight(run)
