@@ -54,9 +54,10 @@ The queue won't dispatch without a passing report for the same command, model an
    `pro` or `max` plan, read from the directory `CLAUDE_CONFIG_DIR` names (its
    `configDirectory`; a different one refuses). The line names the account as the CLI
    reports it, `<email> (<config directory>)`, so the operator confirms which login pays
-   before anything runs. The terminal and the run's `judge_preflight.json` (local, outside
-   Git, never exported) hold the email whole; the dashboard shows it masked
-   (`c***@example.com`). The org ID is stored only as a 12-character digest.
+   before anything runs. Only the terminal shows the email. The run's
+   `judge_preflight.json` and `judge_preflight_failed.json` (local, outside Git, never
+   exported) replace it with `<email>` and keep the config directory. The org ID is stored
+   only as a 12-character digest.
 7. **Extra usage.** No command reports it, so the operator confirms on claude.ai that extra
    usage is off and passes the date they checked (`--extra-usage-off-confirmed`), which must
    be no more than a week old. A clean
@@ -65,7 +66,41 @@ The queue won't dispatch without a passing report for the same command, model an
    a CLAUDE.md with a random token. The call passes only if the session reports no tools, no
    MCP servers, the subscription login and the requested model, and the token appears
    nowhere in the output. The model must also report no instructions beyond the system
-   prompt and the canary, which catches user-level memory as well as the planted file. This is the only check that uses subscription capacity.
+   prompt, the canary and the context Claude Code adds itself (below), which catches
+   user-level memory as well as the planted file. This is the only check that uses
+   subscription capacity.
+
+   **What the judge sees besides our prompt.** Claude Code adds a few lines to every session,
+   even with `--safe-mode` and `--system-prompt`: the login's email address, the empty
+   workdir, the operating system, the model's name, the date and some general advice on
+   files and `curl`. No documented flag removes them on a subscription login (`--bare` does,
+   but it needs an API key). They say nothing about the question or the passages.
+   `theoeval/judge/cli_context.py` lists each line, and the canary accepts a line only when
+   the whole of it matches and its values are this session's own (this account's email, this
+   workdir, this machine's platform and OS release, this model, today's date give or take a
+   day). Only the shell's name and the knowledge cutoff's month are free, within a fixed form.
+   An answer without the line naming the model, or with other fields, fails too: the model
+   left something out or put it elsewhere. Anything else fails the check, and
+   the lines it didn't recognise are printed and kept in the report's `canary_unrecognised`,
+   with email addresses removed. After a Claude Code update rewords its lines, the check
+   fails until someone reads the new line and adds it to that file.
+
+   The canary runs once, before a session's first request. Each request after it is checked
+   for tools, MCP servers, the login and the model, but isn't asked again what context it
+   had. It runs the same command, in the same workdir, with the same environment.
+
+   What must never reach the judge, and the test that holds it:
+
+   | Kept out | Test |
+   |---|---|
+   | CLAUDE.md, memory, git status, hooks, skills, any unknown line | `test_theoeval_judge_cli_context.py`: `test_anything_added_to_it_fails_and_is_reported`, `test_text_slipped_into_a_known_line_fails` |
+   | Judging after such a canary | `test_a_contaminated_session_never_judges` |
+   | Earlier requests and answers | `test_every_judge_call_is_a_fresh_session_holding_only_its_own_prompt` |
+   | Setup and pipeline names, their models, retrieval scores | the same test, and `test_prompts_carry_no_identity_score_or_rank` in `test_theoeval_judge.py` |
+
+   The date and the workdir's random name differ between sessions, so two gradings of the
+   same passage don't get byte-identical input. No effect on grades is expected, and none has
+   been measured.
 
 A failed check changes nothing: planned jobs stay pending, and
 `python -m theoeval.judge export --run RUN --out FILE` writes them out.
@@ -367,8 +402,8 @@ this one gives none.
   another judging run of the same pool, so this run did not judge them. `prepare` records
   it when it plans the run (`judging_reuse.json`). A calibration or pilot run builds its
   own pool, so it has none. "Graded here" counts only passages whose request finished.
-- **The account.** The one the preflight checked: its letter (`a` for `.claude-a`), its
-  email masked as on the dashboard, and its folder. `--account` overrides the letter, and the
+- **The account.** The one the preflight checked: its letter (`a` for `.claude-a`) and its
+  folder. A report from before emails were left out also shows its email, masked. `--account` overrides the letter, and the
   report says so when it differs from the preflight's.
 - **The account's usage.** The `/usage` readings (this 5-hour session and the week) before
   and after, pasted with `--before` and `--after` as `SESSION/WEEK`, or taken from the

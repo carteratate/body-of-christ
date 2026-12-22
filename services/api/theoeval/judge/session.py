@@ -73,6 +73,8 @@ def judge_session(
                        extra_usage_off_confirmed=extra_usage_off_confirmed)
     for c in report.checks:
         out(f"{'ok ' if c.ok else 'NO '} {c.name:12} {c.detail}")
+    for line in report.canary_unrecognised:
+        out(f"    unrecognised: {line}")
     refused = record_preflight(run.path, report)
     if refused:
         out(f"refused: {refused}")

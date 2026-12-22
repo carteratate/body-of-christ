@@ -17,8 +17,9 @@ command, run in a fresh empty directory outside Git with an allowlisted environm
   while auth works normally; ``--bare`` is not used because it refuses the subscription login.
 - ``--tools ""`` removes every built-in tool; ``--strict-mcp-config`` with no ``--mcp-config``
   loads no MCP server; ``--no-session-persistence`` keeps no history.
-- ``--system-prompt`` replaces the default prompt, so no machine, repo or memory section
-  is sent.
+- ``--system-prompt`` replaces the default prompt, so no repo or memory section is sent.
+  Claude Code still adds a few lines of its own (the login's email, the workdir and machine,
+  the model, the date); ``cli_context.py`` lists them and the canary accepts nothing else.
 
 Every run's ``system/init`` event is checked before its answer is used: no tools, no MCP
 servers, ``apiKeySource`` "none" (the subscription login, not a key) and the requested model.
