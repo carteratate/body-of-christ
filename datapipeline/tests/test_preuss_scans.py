@@ -86,8 +86,6 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     # A section sign before its figure is the text's, not a note's mark (Koch, vol. II).
     ("hinders marriage (can. 1058, § 1), and", "hinders marriage (can. 1058, § 1), and"),
     ("Canon 1065 (§ 1) exhorts", "Canon 1065 (§ 1) exhorts"),
-    ("which we have adopted in §2, we", "which we have adopted in §2, we"),
-    ("a word § and its note", "a word and its note"),
     ("the same illness20). Nor", "the same illness). Nor"),
     # A count is not a call.
     ("by Quesnel, 101 of whose propositions", "by Quesnel, 101 of whose propositions"),
