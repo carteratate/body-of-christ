@@ -5313,5 +5313,59 @@
   "find": "pp. 74-89-\n\nOn the Protestant",
   "replace": "pp. 74-89- On the Protestant",
   "why": "p. 436: 'On the Protestant idea ...' is the Readings list's last paragraph (small type); joined into the list so the build leaves it out. Other words of the list untouched. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "ut charity edifieth … And inasmuch ",
+  "replace": "ut charity edifieth. … And inasmuch ",
+  "why": "p. 24: the print has a full stop before the three points. Read on the page image, 22 Dec 2026."
+ },
+ {
+  "passage": "0046",
+  "find": "race of the Saviour … He may be per",
+  "replace": "race of the Saviour. … He may be per",
+  "why": "p. 66: the print has a full stop before the three points. Read on the page image, 22 Dec 2026."
+ },
+ {
+  "passage": "0057",
+  "find": "er licit or illicit … I speak first",
+  "replace": "er licit or illicit. … I speak first",
+  "why": "p. 81: the print has a full stop before the three points. Read on the page image, 22 Dec 2026."
+ },
+ {
+  "passage": "0057",
+  "find": " leads us to Heaven … You, therefor",
+  "replace": " leads us to Heaven. … You, therefor",
+  "why": "p. 81: the print has a full stop before the three points. Read on the page image, 22 Dec 2026."
+ },
+ {
+  "passage": "0135",
+  "find": " as He is concerned … For grace is ",
+  "replace": " as He is concerned. … For grace is ",
+  "why": "p. 181: the print has a full stop before the three points. Read on the page image, 22 Dec 2026."
+ },
+ {
+  "passage": "0238",
+  "find": "stifies the ungodly … The righteous",
+  "replace": "stifies the ungodly. … The righteous",
+  "why": "p. 319: the print has a full stop before the three points. Read on the page image, 22 Dec 2026."
+ },
+ {
+  "passage": "0047",
+  "find": "lose sight of the abso- the supernatural love of God",
+  "replace": "lose sight of the important distinction between the natural and the supernatural love of God",
+  "why": "p. 67: the first edition (1915) lost a line of type here ('of the abso-|the supernatural love of God'); Preuss's second edition (1917, GraceActualAndHabitual, p. 67) prints the words supplied. Carter's rule for printed mistakes that change the sense, 22 Dec 2026. Checked against the page images of both editions."
+ },
+ {
+  "passage": "0115",
+  "find": "by Pope Innocent the First. Hence",
+  "replace": "by Pope Innocent X. Hence",
+  "why": "p. 154: the first edition (1915) prints 'Innocent the First'; Preuss's second edition (1917, GraceActualAndHabitual, p. 154) corrects it to 'Innocent X'. Carter's rule for printed mistakes that change the sense, 22 Dec 2026. Checked against the page images of both editions."
+ },
+ {
+  "passage": "0223",
+  "find": "unequal, and incapable of being lost",
+  "replace": "unequal, and capable of being lost",
+  "why": "p. 300: the first edition (1915) prints 'incapable'; Preuss's second edition (1917, GraceActualAndHabitual, p. 300) corrects it to 'capable'. Carter's rule for printed mistakes that change the sense, 22 Dec 2026. Checked against the page images of both editions."
  }
 ]

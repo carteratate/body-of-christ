@@ -592,10 +592,14 @@ def test_grace_builds_whole():
     assert "1 Tim. II, 4 applies primarily" in text and "Is. VIII, 14 and Matth." in text
     assert 'A. D. 100: "Since then' in text and 'love God;"—and with' in text
     assert 'but of God." John III, 5' in text and 'friends of God." John XV, 14' in text
-    # A misprint corrected under the series rule; a line of type the print lost, kept as it is.
+    # A misprint corrected under the series rule; three printed mistakes that change the sense
+    # corrected from Preuss's second edition, 1917 (pp. 67, 154, 300; Carter, 22 Dec 2026).
     assert "notably Suarez and Bellarmine, take" in text
     assert "Paschasius Quesnel, 101 of whose propositions were formally condemned" in text
-    assert "sight of the abso- the supernatural love" in text
+    assert ("sight of the important distinction between the natural and the supernatural "
+            "love of God.") in text
+    assert 'as "heretical" by Pope Innocent X. Hence it is of faith' in text
+    assert "it is uncertain, unequal, and capable of being lost." in text
     assert "incompatible by a law of nature" in text and "text: (1) Our Lord's" in text
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
