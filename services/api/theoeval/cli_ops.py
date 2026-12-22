@@ -95,9 +95,12 @@ def _arms(codes: list[str] | None, pipelines: list[str] | None):
 def _live_corpus(typed: Any):
     """The live corpus's identity, read now. A part typed on the command line is only a check:
     it must match what is live."""
-    from theoeval import corpus_identity
+    from theoeval import corpus_identity, offline_settings
     from theoeval.suites.plan import UNRESOLVED
 
+    if (why := offline_settings.refuse_placeholders()) is not None:
+        print(why, file=sys.stderr)
+        raise SystemExit(REFUSED)
     try:
         live = corpus_identity.resolve_now()
     except corpus_identity.IdentityError as exc:
@@ -246,6 +249,7 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     from theoeval.forecast import forecast
     from theoeval.policy import BudgetExhausted, PolicyRefused
     from theoeval.suites.cache import StageCache
+    from theoeval.suites.recovery import PlanMismatch
 
     from theoeval.forecast import MAX_CARD_TOKENS
 
@@ -297,8 +301,9 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     except getattr(live, "PolicyRefused", PolicyRefused) as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return REFUSED
-    except getattr(live, "CorpusChanged", BudgetExhausted) as exc:
-        print(exc, file=sys.stderr)
+    except (getattr(live, "CorpusStop", BudgetExhausted), PlanMismatch) as exc:
+        new_id = "; use a new --run-id" if isinstance(exc, PlanMismatch) else ""
+        print(f"{exc}{new_id}", file=sys.stderr)
         return REFUSED
     except getattr(live, "BudgetExhausted", BudgetExhausted) as exc:
         # live.run_live's message says how far it got and how to go further.

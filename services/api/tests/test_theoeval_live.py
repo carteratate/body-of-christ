@@ -19,10 +19,11 @@ import pytest
 
 from theoeval import corpus_identity, live
 from theoeval.artifacts import RunDir, latest_attempts
+from theoeval.calibration.sources import Source
 from theoeval.forecast import MAX_CARD_TOKENS
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy, WorstCaseExceeded
 from theoeval.ports import FakePassage, PortScript, fake_ports
-from theoeval.records import ArmConfig, Attempt, Passage, ProviderSpan, StageEvent
+from theoeval.records import ArmConfig, Attempt, Passage, ProviderSpan, StageEvent, corpus_doubtful
 from theoeval.suites.cache import CacheError, StageCache
 from theoeval.suites.defaults import recorded
 from theoeval.suites.fingerprints import stage_fingerprint
@@ -873,19 +874,18 @@ def test_a_run_refuses_a_plan_made_for_another_corpus_before_any_call(home):
         run_live(make_plan(), cap_usd="500", authorized_by=AUTHORIZER, run_id="live-test", home=home,
                  cache=StageCache(home), access=full_access, providers=no_clients,
                  corpus=(_answers(OTHER), _answers(CORPUS)))
-    assert ports.calls == []
+    assert ports.calls == [] and not (home / "runs" / "live-test").exists()
 
 
-def test_a_search_a_publish_overtook_is_set_aside_and_stops_the_run(home):
+def test_a_publish_during_the_run_sets_its_searches_aside_and_stops_it(home):
     plan = make_plan(2)
     with pytest.raises(live.CorpusChanged, match="next-publication"):
         run(plan, home, corpus=(_answers(CORPUS), _answers(CORPUS, OTHER)))
-    first, second = _latest(RunDir.open("live-test", home))[:2]
-    assert first.quality_eligible and first.spend_usd > 0
-    assert not (second.quality_eligible or second.latency_eligible or second.cost_eligible)
-    assert "corpus changed during the run" in second.reason and second.spend_usd is not None
-    doubtful = next(i for i in plan.items if (i.case_id, i.arm_id) == (second.case_id, second.arm_id))
-    assert doubtful.capture_key not in StageCache(home).keys("retrieval")
+    ran = _latest(RunDir.open("live-test", home))
+    assert len(ran) == 2 and all(a.spend_usd > 0 for a in ran)
+    assert all(corpus_doubtful(a) and not (a.quality_eligible or a.latency_eligible) for a in ran)
+    assert not StageCache(home).keys("retrieval")
+    assert Source.load("live-test", home).attempts == []  # nor do they reach a judge's pool
 
 
 @pytest.mark.parametrize("cap", ["500", "small"])
@@ -902,11 +902,65 @@ def test_a_repair_in_place_sets_the_whole_sessions_searches_aside(home, cap):
     assert not StageCache(home).keys("retrieval")
 
 
-def test_a_check_that_fails_counts_as_a_change(home):
-    async def broken():
-        raise corpus_identity.IdentityError("no connection")
-    with pytest.raises(live.CorpusChanged, match="could not be checked"):
-        run(make_plan(1), home, corpus=(same_corpus, broken))
+def _interrupt_after(n: int):
+    """A quick reader that raises Ctrl-C's exception once ``n`` searches are done."""
+    left = [n]
+
+    async def read():
+        left[0] -= 1
+        if left[0] <= 0:
+            raise KeyboardInterrupt
+        return CORPUS
+    return read
+
+
+def test_a_run_stopped_by_hand_keeps_nothing_unchecked_in_use_until_it_is_resumed(home):
+    plan = make_plan(2)
+    with pytest.raises(KeyboardInterrupt):
+        run(plan, home, corpus=(same_corpus, _interrupt_after(2)))
+    rd = RunDir.open("live-test", home)
+    before = [a for a in _latest(rd) if a.completion == "completed"]
+    assert before and all(corpus_doubtful(a) and not a.quality_eligible for a in before)
+    # Another run does not reuse what this one never checked.
+    _, ports = run(plan, home, run_id="other")
+    assert ports.count("hyde") > 0
+    run(plan, home)  # the same command again: checked, kept, finished
+    after = _latest(rd)
+    assert len(after) == len(plan.items) and all(a.quality_eligible for a in after)
+    assert not (rd.path / live.UNCHECKED_MARK).exists()
+
+
+def test_a_stopped_run_is_not_released_by_a_different_corpus(home):
+    plan = make_plan(2)
+    with pytest.raises(KeyboardInterrupt):
+        run(plan, home, corpus=(same_corpus, _interrupt_after(2)))
+    with pytest.raises(PolicyRefused, match="plan again"):
+        run(plan, home, corpus=(_answers(OTHER), same_corpus))
+    assert not any(a.quality_eligible for a in _latest(RunDir.open("live-test", home)) if a.completion == "completed")
+
+
+def test_a_search_that_fails_after_its_retrieval_is_checked_too(home, monkeypatch):
+    async def broken(*_a, **_k):
+        raise RuntimeError("disk full")
+    monkeypatch.setattr(live, "_record_result", broken)
+    with pytest.raises(live.CorpusChanged):
+        run(make_plan(1), home, corpus=(_answers(CORPUS, OTHER), same_corpus))
+    assert not StageCache(home).keys("retrieval")
+
+
+def test_a_check_that_cannot_be_made_loses_nothing(home, monkeypatch):
+    monkeypatch.setattr(corpus_identity, "RETRY_WAITS_S", (0, 0))
+    tries = []
+
+    async def down():
+        tries.append(1)
+        raise corpus_identity.Unreadable("no connection")
+    plan = make_plan(1)
+    with pytest.raises(live.CorpusUnchecked, match="same command again"):
+        run(plan, home, corpus=(same_corpus, down))
+    assert len(tries) == 3
+    rd, ports = run(plan, home)
+    assert all(a.quality_eligible for a in _latest(rd)) and len(_latest(rd)) == len(plan.items)
 
 
 PUBLISH = {"id": "batch-15", "qdrant_collection": "chunks-b15", "embed_model": "m", "embed_dimensions": 3}
@@ -935,7 +989,6 @@ def test_an_identity_whose_parts_disagree_is_refused(publish, change):
 
 def test_judging_reads_a_live_run_whose_merge_cut_passages(home):
     """The merge's cuts have events but no saved record; they are left out, not a crash."""
-    from theoeval.calibration.sources import Source
     from theoeval.judge.pools import candidates_from_run
 
     s = script()

@@ -15,7 +15,7 @@ from pathlib import Path
 
 from theoeval.artifacts import ArtifactError, RunDir, latest_attempts
 from theoeval.hashing import sha256
-from theoeval.records import Attempt, Manifest, Passage, StageEvent
+from theoeval.records import Attempt, Manifest, Passage, StageEvent, corpus_doubtful
 
 TEXTS = "texts.jsonl"
 
@@ -95,7 +95,9 @@ class Source:
         passages = {p.passage_id: p for p in run.iter(Passage)}
         if not (run.path / TEXTS).exists():
             raise ArtifactError(f"run {run_id} has no {TEXTS}: calibration cannot show the judge its passages")
-        return cls(run_id=run_id, manifest=run.manifest(), attempts=latest_attempts(run.iter(Attempt)),
+        return cls(run_id=run_id, manifest=run.manifest(), 
+                   attempts=[a for a in latest_attempts(run.iter(Attempt)) if not corpus_doubtful(a)],
+                  
                    events=dict(events), passages=passages, texts=JsonlTextStore(run.path / TEXTS))
 
     def arm_of(self, attempt_id: str) -> str:

@@ -6,7 +6,7 @@ lets a search made on an older corpus stand in for a new one. :func:`resolve` th
 all three, checks that they agree, and refuses rather than guess:
 
 - **publication**: the last publish the database says is live, and a digest of every
-  searchable passage (id, text, reference, anchor). A repair made in place, without a new
+  searchable passage (its text and every fact the search reads). A repair made in place, without a new
   publish, changes the digest;
 - **vector index**: the Qdrant collection the read alias points at, its exact number of
   points, and a digest of its vector settings. A vector or payload edited in place, with the
@@ -21,6 +21,7 @@ search. This module is one of the few that may reach a live system (``LIVE_MODUL
 
 from __future__ import annotations
 
+import asyncio
 import json
 from collections.abc import Awaitable, Callable
 from typing import Any
@@ -35,17 +36,35 @@ class IdentityError(RuntimeError):
     """The live corpus cannot be named with certainty; the message says why."""
 
 
+class Unreadable(IdentityError):
+    """The live corpus could not be read just now: nothing is known, so nothing is wrong."""
+
+
+# A publish that only retires passages records no embedding: its vectors are those of the
+# publish that built its collection.
 LIVE_PUBLISH = """
-    SELECT id, qdrant_collection, embed_model, embed_dimensions
-    FROM public.corpus_publishes
-    WHERE applied_at IS NOT NULL AND rolled_back_at IS NULL AND discarded_at IS NULL
-    ORDER BY applied_at DESC LIMIT 1
+    WITH live AS (
+        SELECT * FROM public.corpus_publishes
+        WHERE applied_at IS NOT NULL AND rolled_back_at IS NULL AND discarded_at IS NULL
+    ), latest AS (SELECT * FROM live ORDER BY applied_at DESC LIMIT 1),
+    built AS (
+        SELECT l.embed_model, l.embed_dimensions FROM live l JOIN latest USING (qdrant_collection)
+        WHERE l.embed_model IS NOT NULL ORDER BY l.applied_at DESC LIMIT 1
+    )
+    SELECT latest.id, latest.qdrant_collection,
+           coalesce(latest.embed_model, built.embed_model) AS embed_model,
+           coalesce(latest.embed_dimensions, built.embed_dimensions) AS embed_dimensions
+    FROM latest LEFT JOIN built ON true
 """
 # Search's own rule for a passage it may return (app/corpus_schema.py searchable_sql). The
-# digest is made in the database: one short row comes back, not the corpus.
+# digest is made in the database: one short row comes back, not the corpus. It covers every
+# field the word search, the rerankers' cards, stitching and the scopes read.
 DIGEST = """
     SELECT count(*) AS n,
-           md5(string_agg(md5(concat_ws('|', c.id, md5(c.content), c.reference, c.anchor)), '' ORDER BY c.id)) AS h
+           md5(string_agg(md5(jsonb_build_array(
+               c.id, md5(c.content), c.reference, c.anchor, c.position, c.chapter_key, c.unit_label, c.voice,
+               md5(c.annotation::text), d.id, d.title, d.author, d.collection, d.genre, d.issuer
+           )::text), '' ORDER BY c.id)) AS h
     FROM public.chunks c JOIN public.documents d ON d.id = c.document_id
     WHERE c.searchable AND c.retired_at IS NULL AND d.retired_at IS NULL
 """
@@ -79,9 +98,11 @@ async def _read(with_digest: bool) -> CorpusIdentity:
     from app.db import get_pool
     from app.rag.qdrant_client import get_qdrant_client, read_collection, resolve_read_target
 
+    if settings.corpus_read_schema != "public":
+        raise IdentityError(f"CORPUS_READ_SCHEMA is {settings.corpus_read_schema!r}: a real run reads the live corpus")
     pool, client = get_pool(), get_qdrant_client()
     if pool is None or client is None:
-        raise IdentityError("the database or the vector index is not connected")
+        raise Unreadable("the database or the vector index is not connected")
     try:
         async with pool.acquire() as conn, conn.transaction(readonly=True):
             row = await conn.fetchrow(LIVE_PUBLISH)
@@ -96,7 +117,7 @@ async def _read(with_digest: bool) -> CorpusIdentity:
         raise
     except Exception as exc:
         # The type and Qdrant's own first line only: a connection error can hold a URL.
-        raise IdentityError(f"the live corpus could not be read ({type(exc).__name__}). If the vector collection "
+        raise Unreadable(f"the live corpus could not be read ({type(exc).__name__}). If the vector collection "
                             f"{read_collection()!r} does not exist, set QDRANT_READ_COLLECTION=chunks_live, "
                             "production's alias") from exc
     vectors = info.config.params.vectors
@@ -118,6 +139,20 @@ async def quick() -> CorpusIdentity:
     return await _read(False)
 
 
+RETRY_WAITS_S = (2.0, 8.0)
+
+
+async def patiently(read: Resolver) -> CorpusIdentity:
+    """``read``, tried again after a short wait when the corpus could not be read. A corpus that
+    was read and disagrees is an answer, never retried."""
+    for wait in RETRY_WAITS_S:
+        try:
+            return await read()
+        except Unreadable:
+            await asyncio.sleep(wait)
+    return await read()
+
+
 def same_quick(full: CorpusIdentity, now: CorpusIdentity) -> bool:
     return (full.publication.split("+")[0], full.vector_index, full.embedding_version) == (
         now.publication.split("+")[0], now.vector_index, now.embedding_version)
@@ -126,16 +161,17 @@ def same_quick(full: CorpusIdentity, now: CorpusIdentity) -> bool:
 def resolve_now() -> CorpusIdentity:
     """:func:`resolve` for a command: opens only the database and the vector index, and closes
     them again."""
-    import asyncio
-
     async def go() -> CorpusIdentity:
         from app.db import close_pool, init_pool
         from app.rag.qdrant_client import close_qdrant, init_qdrant
 
         try:
-            await init_pool()
-            init_qdrant()
-            return await resolve()
+            try:
+                await init_pool()
+                init_qdrant()
+            except Exception as exc:
+                raise Unreadable(f"the live corpus could not be reached ({type(exc).__name__})") from exc
+            return await patiently(resolve)
         finally:
             await close_qdrant()
             await close_pool()

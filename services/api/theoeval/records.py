@@ -277,6 +277,17 @@ class Attempt(Record):
     reserved_usd: Decimal = Decimal("0")
 
 
+# In an attempt's ``reason``: why a live search cannot be trusted to have read the corpus its
+# run names. ``live`` records every search as unchecked until the run's whole check passes.
+CORPUS_UNCHECKED = "corpus not checked since this search: resume the run to check it"
+CORPUS_CHANGED = "corpus changed during the run"
+
+
+def corpus_doubtful(a: Attempt) -> bool:
+    """Whether the attempt is out of every pool, sample and score for either reason above."""
+    return a.reason is not None and (CORPUS_UNCHECKED in a.reason or CORPUS_CHANGED in a.reason)
+
+
 # --- Passage --------------------------------------------------------------------------
 
 

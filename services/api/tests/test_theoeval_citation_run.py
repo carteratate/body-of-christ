@@ -17,7 +17,7 @@ from app.rag.steps.cost_tracker import CostTracker
 from tests.test_citations import ROWS
 from tests.test_theoeval_live import AUTHORIZER, CORPUS, full_access, no_clients, run_live, script
 from theoeval import live
-from theoeval.artifacts import read_jsonl
+from theoeval.artifacts import latest_attempts, read_jsonl
 from theoeval.citation_source import CitationSetup, ProposerCitationSource, proposal_to_json
 from theoeval.citation_view import CitationSummary
 from theoeval.policy import PolicyRefused
@@ -146,7 +146,7 @@ def test_citation_arms_run_and_share_one_proposal_per_question(home):
     plan = make_plan()
     setup, port = setup_for({q: [SUMMA, MISSING] for q in questions(make_plan())})
     rd, _ = run(plan, home, setup)
-    attempts = [a for a in rd.iter(Attempt) if a.finished_at]
+    attempts = latest_attempts(rd.iter(Attempt))
     assert {a.completion for a in attempts} <= {"completed", "degraded"}, [a.reason for a in attempts]
     # One proposer call per question, however many citation arms asked it.
     assert len(port.calls) == len(questions(plan))
@@ -349,7 +349,7 @@ def test_a_reused_proposal_makes_the_search_latency_ineligible(home):
     plan = make_plan(arms=("cite_rrf", "cite_cohere_sub"), n_cases=1)
     setup, _ = setup_for({q: [SUMMA] for q in questions(plan)})
     rd, _ = run(plan, home, setup)
-    attempts = [a for a in rd.iter(Attempt) if a.finished_at]
+    attempts = latest_attempts(rd.iter(Attempt))
     replayed = [a for a in attempts if "citation proposal replayed" in (a.reason or "")]
     assert len(replayed) == 1 and not replayed[0].latency_eligible
 
@@ -464,7 +464,7 @@ def test_a_cited_passage_a_later_stage_cut_is_still_pooled_for_judging(home):
     shown = {e.passage_id for e in events if e.stage == "display" and e.decision in ("kept", "added")}
     assert len(cited) == 4 and cited - shown, "some cited passage must be cut for this to test anything"
     assert {e.passage_id for e in events if e.decision != "attached"} <= set(passages)
-    attempts = [a for a in rd.iter(Attempt) if a.finished_at]
+    attempts = latest_attempts(rd.iter(Attempt))
     cands = candidates_from_run("judge", {a.attempt_id: a.case_id for a in attempts},
                                 {a.attempt_id: a.arm_id for a in attempts}, events, passages)
     pool = build_pool("cite-judge", cands, created_at=datetime(2026, 12, 21, tzinfo=UTC))

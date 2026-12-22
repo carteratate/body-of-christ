@@ -43,10 +43,13 @@ not cached, so a broken retrieval is never shared.
 
 **The corpus.** The run reads the live corpus's identity before its first paid call and
 refuses a plan made for another. It checks the publish and the vector index again after every
-search, and the whole identity at the end. A search that a publish overtook is set aside: its
-capture leaves the cache, its attempt is recorded as not eligible for any quality or latency
-comparison, and the run stops (``CorpusChanged``). When only the final check differs (a repair
-in place), nobody can say which searches it touched, so all of this session's are set aside.
+search, and the whole identity at the end. Until that last check passes, each finished search
+is recorded as not eligible for scoring ("not checked"), its real record is held beside it
+(``held_attempts.jsonl``), and no other run reuses this run's captures; passing releases them.
+So a run stopped by Ctrl-C, a crash or a lost connection keeps nothing doubtful in use, and
+resuming it checks and releases what it had. When a check finds another corpus, nobody can say
+which searches it touched, so all of this session's are set aside, their captures leave the
+cache and the run stops (``CorpusChanged``).
 
 **Records.** Each attempt is appended ``running`` with its item's full worst case reserved
 before its first call and again when it ends, settled (``reserved_usd`` 0, ``spend_usd``
@@ -71,15 +74,17 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from decimal import ROUND_CEILING, Decimal
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, ClassVar
 from unittest import mock
 
-from theoeval.artifacts import RunDir, latest_attempts
-from theoeval.corpus_identity import IdentityError, Resolver, same_quick
+from theoeval.artifacts import RunDir, latest_attempts, register_append_only
+from theoeval.corpus_identity import IdentityError, Resolver, Unreadable, patiently, same_quick
 from theoeval.export import export_run
 from theoeval.hashing import passage_subject_hash, set_hash, sha256
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy, WorstCaseExceeded
-from theoeval.records import Access, Attempt, Manifest, ModelSnapshot, Passage, ProviderSpan
+from theoeval.records import (
+    CORPUS_CHANGED, CORPUS_UNCHECKED, Access, Attempt, Manifest, ModelSnapshot, Passage, ProviderSpan, Record,
+)
 from theoeval.suites.cache import StageCache
 from theoeval.suites.plan import ExecutionPlan, PlanItem
 from theoeval.suites.recovery import check_resume, interrupted, recover
@@ -96,8 +101,28 @@ _HYDE_STAGES = frozenset({"hyde", "hyde_embed", "hyde_genre_select"})
 
 
 
-class CorpusChanged(RuntimeError):
+class CorpusStop(RuntimeError):
+    """The run stopped because its corpus is in doubt."""
+
+
+class CorpusChanged(CorpusStop):
     """The live corpus changed while the run was reading it; the doubtful searches are set aside."""
+
+
+class CorpusUnchecked(CorpusStop):
+    """The live corpus could not be read to check it. Nothing is lost: resuming checks again."""
+
+
+class HeldAttempt(Record):
+    """A finished attempt as it will count once its run's corpus is checked."""
+
+    KIND: ClassVar[str] = "held_attempt"
+
+    attempt: Attempt
+
+
+register_append_only(HeldAttempt, "held_attempts.jsonl")
+UNCHECKED_MARK = "corpus_unchecked"  # in the run's folder while its searches are unchecked
 
 
 AccessLookup = Callable[[list[str]], Awaitable[dict[str, Access]]]
@@ -677,6 +702,7 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
                      max_card_tokens=max_card_tokens, spent_usd=policy.spent, citations=citations)
     if not sheet["can_start"]:
         raise PolicyRefused("; ".join(sheet["refusals"]))
+    asyncio.run(_check_start(plan, providers or production_providers, corpus))
     if rd is None:
         rd = RunDir.create(manifest_for(plan, cap_usd=cap, authorized_by=authorized_by, run_id=run_id,
                                         max_card_tokens=max_card_tokens), home)
@@ -688,7 +714,7 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
         asyncio.run(_run_items(plan, rd, policy, rec.to_run, cache, capture_inputs, max_card_tokens,
                                access or documents_access, providers or production_providers, citations,
                                corpus))
-    except CorpusChanged:
+    except CorpusStop:
         export_run(rd)
         raise
     except WorstCaseExceeded as exc:
@@ -902,15 +928,59 @@ def _write_citation_summaries(rd: RunDir, trace: Any, attempt_id: str, item: Pla
         rd.append(summary_from_info(st.info, attempt_id=attempt_id, case_id=item.case_id, arm_id=item.arm_id))
 
 
-async def _check_corpus(plan: ExecutionPlan, read: Resolver) -> None:
-    now = await read()
+def _readers(corpus: tuple[Resolver, Resolver] | None) -> tuple[Resolver, Resolver]:
+    from theoeval import corpus_identity
+
+    return corpus or (corpus_identity.resolve, corpus_identity.quick)
+
+
+async def _check_start(plan: ExecutionPlan, providers, corpus) -> None:
+    """Refuse, before anything is written or bought, a plan for another corpus than the live one."""
+    async with providers():
+        try:
+            now = await patiently(_readers(corpus)[0])
+        except IdentityError as exc:
+            raise PolicyRefused(str(exc)) from exc
     if now != plan.corpus:
         raise PolicyRefused(f"the plan is for {plan.corpus.to_json()}, but the live corpus is {now.to_json()}: "
                             "plan again")
 
 
+def _because(a: Attempt, why: str) -> str:
+    return f"{a.reason}; {why}" if a.reason else why
+
+
+def _hold(rd: RunDir, final: Attempt) -> None:
+    """Record a finished search as unchecked, and beside it the record it gets once checked."""
+    rd.append(final.model_copy(update={"quality_eligible": False, "latency_eligible": False, "cost_eligible": False,
+                                       "reason": _because(final, CORPUS_UNCHECKED)}))
+    rd.append(HeldAttempt(attempt=final))
+
+
+def _release(rd: RunDir) -> None:
+    """The corpus is still the plan's: every search not set aside counts."""
+    held = {h.attempt.attempt_id: h.attempt for h in rd.iter(HeldAttempt)}
+    for a in latest_attempts(rd.iter(Attempt)):
+        if a.reason is not None and CORPUS_UNCHECKED in a.reason and a.attempt_id in held:
+            rd.append(held[a.attempt_id])
+    (rd.path / UNCHECKED_MARK).unlink(missing_ok=True)
+
+
+def _drop_doubtful_captures(rd: RunDir, cache: StageCache, capture_inputs) -> None:
+    """Leave out the captures another run bought and never checked (it was stopped, or its folder
+    is gone so nobody can tell)."""
+    for inputs in capture_inputs.values():
+        entry = cache.get("retrieval", inputs)
+        bought_in = entry.get(BOUGHT_RUN) if isinstance(entry, Mapping) else None
+        if not bought_in or bought_in == rd.path.name:
+            continue
+        buyer = rd.path.parent / bought_in
+        if not (buyer / "manifest.json").exists() or (buyer / UNCHECKED_MARK).exists():
+            cache.discard("retrieval", inputs)
+
+
 def _set_aside(rd: RunDir, cache: StageCache, capture_inputs, items: Iterable[tuple[PlanItem, str]], why: str) -> None:
-    """Keep searches of a corpus that changed under them out of every comparison: their captures
+    """Keep searches of a corpus that changed under them out of every score: their captures
     leave the cache, and their attempts are recorded again as ineligible (the last record wins)."""
     latest = {a.attempt_id: a for a in latest_attempts(rd.iter(Attempt))}
     for item, attempt_id in items:
@@ -918,15 +988,15 @@ def _set_aside(rd: RunDir, cache: StageCache, capture_inputs, items: Iterable[tu
         a = latest.get(attempt_id)
         if a is not None:
             rd.append(a.model_copy(update={"quality_eligible": False, "latency_eligible": False,
-                                           "cost_eligible": False,
-                                           "reason": f"{a.reason}; {why}" if a.reason else why}))
+                                           "cost_eligible": False, "reason": _because(a, why)}))
 
 
 async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_tokens, access, providers,
                      citations=None, corpus=None):
-    from theoeval import corpus_identity
-
-    whole, quick = corpus or (corpus_identity.resolve, corpus_identity.quick)
+    whole, quick = _readers(corpus)
+    _drop_doubtful_captures(rd, cache, capture_inputs)
+    _release(rd)  # a resumed run's earlier searches: the start check just passed
+    (rd.path / UNCHECKED_MARK).touch()
     arms = {a.arm_id: a for a in plan.arms}
     questions = await asyncio.to_thread(_questions, plan)
     known: dict[str, Passage] = {p.passage_id: p for p in rd.iter(Passage)}
@@ -935,42 +1005,43 @@ async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_
     ran: list[tuple[PlanItem, str]] = []
     async with providers():
         try:
-            await _check_corpus(plan, whole)
-        except IdentityError as exc:
-            raise PolicyRefused(str(exc)) from exc
-        try:
             for retry in retries:
                 budget = item_budget(plan, retry.item, cached_keys=cache.keys("retrieval"),
                                      max_card_tokens=max_card_tokens, **_with(citations))
                 if policy.spent + policy.reserved + budget.total > policy.cap_usd:
                     raise BudgetExhausted(f"cap {policy.cap_usd} cannot cover {retry.item.item_id}'s worst case "
                                           f"{budget.total} (spent {policy.spent})")
+                ran.append((retry.item, retry.attempt_id))  # first: a search that fails may have cached its capture
                 await _run_item(plan, rd, session, retry, budget, arms, questions, known, cache,
                                 capture_inputs, access, texts, citations)
-                ran.append((retry.item, retry.attempt_id))
-                await _still_the_same(plan, rd, cache, capture_inputs, quick, ran[-1:], same_quick)
-        except CorpusChanged:
+                await _still_the_same(plan, rd, cache, capture_inputs, quick, ran, same_quick)
+        except CorpusStop:
             raise
         except Exception:  # the cap, or a failure: what was bought is still checked before it can be reused
             await _still_the_same(plan, rd, cache, capture_inputs, whole, ran, operator.eq)
+            _release(rd)
             raise
         await _still_the_same(plan, rd, cache, capture_inputs, whole, ran, operator.eq)
+        _release(rd)
 
 
 async def _still_the_same(plan, rd, cache, capture_inputs, read: Resolver, doubtful, same) -> None:
-    """Set ``doubtful`` aside and stop when the corpus is not the plan's any more, or when
-    nobody can tell (the check itself failed)."""
+    """Set ``doubtful`` aside and stop when the corpus is not the plan's any more. When it cannot
+    be read, stop with every search left unchecked, for a resume to check."""
     if not doubtful:
         return
     try:
-        now = await read()
+        now = await patiently(read)
         why = None if same(plan.corpus, now) else f"the live corpus is now {now.publication} on {now.vector_index}"
-    except IdentityError as exc:
-        why = f"its corpus could not be checked afterwards: {exc}"
+    except Unreadable as exc:
+        raise CorpusUnchecked(f"stopped: {exc}. Nothing is lost: run the same command again to check the corpus, "
+                              "keep the searches already made and go on") from exc
+    except IdentityError as exc:  # read, and its parts disagree: a publish is under way
+        why = str(exc)
     if why is not None:
-        _set_aside(rd, cache, capture_inputs, doubtful, f"corpus changed during the run: {why}")
+        _set_aside(rd, cache, capture_inputs, doubtful, f"{CORPUS_CHANGED}: {why}")
         raise CorpusChanged(f"stopped: {why}. {len(doubtful)} search(es) are kept in the run but left out of every "
-                            "comparison, and their captures are not reused. Plan again and use a new --run-id")
+                            "score, pool and timing, and their captures are not reused. Plan again and use a new --run-id")
 
 
 async def _run_item(plan, rd, session, retry, budget, arms, questions, known, cache, capture_inputs, access,
@@ -1036,7 +1107,7 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
             rd.append(span)
         settled = {"reserved_usd": Decimal("0"), "spend_usd": session.spent, "finished_at": datetime.now(UTC)}
         if final is not None and session.exhausted is None:
-            rd.append(final.model_copy(update=settled))
+            _hold(rd, final.model_copy(update=settled))
         else:
             # A stop at the cap is not the item's failure: abandoned, it does not count
             # toward recovery's failure limit, and the resume retries it.

@@ -267,7 +267,7 @@ only in your local runs folder.
 production reads. This checkout's `.env` does not name them, and the code's old default no longer
 exists, so without it the commands refuse. The run reads the corpus's identity itself before it
 buys anything, checks it after every search, and checks it fully at the end. If a publish or a
-repair happens meanwhile, it stops, and the doubtful searches are left out of every comparison
+repair happens meanwhile, it stops, and that session's searches are left out of every score
 and never reused. Don't publish while it runs.
 
 **What it costs.**
@@ -359,6 +359,9 @@ cost is unknown, and that counts against the cap if you resume. Running the same
 resumes. Earlier spending counts against the cap, and searches already bought are reused,
 not bought again. If the cap runs out, the run stops on its own with exit code 4, saying
 how far it got.
+Searches from a run you stopped don't count towards any score until you resume it, because the
+corpus is checked in full only at the end. If a check can't reach the database, the run stops
+and says so: run the same command again, and nothing is bought twice.
 
 **How to undo.** Delete `runs/trial3-live` under `~/.local/share/theoeval`. The `cache`
 folder beside it holds the retrieval this run bought, shared with every other live run:
