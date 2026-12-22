@@ -92,6 +92,8 @@ def test_r12_note_caller(text):
     "as John 3:16. 2 And then",                             # chapter and verse
     "she sinneth not.” Ver. 28 Hence it is",                 # a verse in the same chapter
     "the depths tremble. 4 Esdr. iii. 8. Thou art",          # a number before a book
+    "taken away thy sin.\" 1 Paral. XXI, 8: \"I beseech",     # the Vulgate names (Pohle)
+    "of the Jews.\" 2 Mach. XV, 12 sqq.: \"Onias",
     "the Cross (AAS [39] 1947, 552, 553). We",               # an AAS citation's volume
     'contained in n.11 for those who are "impeded."',        # a norm cited by number
     "Drawing new maps of hope. 28 October 2025 marks the anniversary",  # a date
