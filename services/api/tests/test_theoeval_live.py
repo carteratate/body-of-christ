@@ -17,12 +17,14 @@ from pathlib import Path
 
 import pytest
 
-from theoeval import live
+from theoeval import corpus_identity, live
 from theoeval.artifacts import RunDir, latest_attempts
+from theoeval.calibration.sources import Source
+from theoeval.forecast import MAX_CARD_TOKENS
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy, WorstCaseExceeded
 from theoeval.ports import FakePassage, PortScript, fake_ports
-from theoeval.records import ArmConfig, Attempt, Passage, ProviderSpan, StageEvent
-from theoeval.suites.cache import StageCache
+from theoeval.records import ArmConfig, Attempt, Passage, ProviderSpan, StageEvent, corpus_doubtful
+from theoeval.suites.cache import CacheError, StageCache
 from theoeval.suites.defaults import recorded
 from theoeval.suites.fingerprints import stage_fingerprint
 from theoeval.suites.plan import (
@@ -64,9 +66,13 @@ def _arms() -> list[ArmConfig]:
             arm("f011", "011", "fastlane_011")]
 
 
-def make_plan(n_cases: int = 2) -> ExecutionPlan:
+def plan_suite(n_cases: int):
     suite = load_suite("smoke-10")
-    suite = dataclasses.replace(suite, cases=suite.cases[:n_cases])
+    return dataclasses.replace(suite, cases=suite.cases[:n_cases])
+
+
+def make_plan(n_cases: int = 2) -> ExecutionPlan:
+    suite = plan_suite(n_cases)
     plan = build_plan(suite, "fresh-visitor", _arms(), corpus=CORPUS)
     assert all(stage_fingerprint("retrieval", plan.capture_inputs[i.capture_key]) == i.capture_key
                for i in plan.items)
@@ -101,6 +107,15 @@ async def no_clients():
     yield
 
 
+async def same_corpus():
+    return CORPUS
+
+
+def run_live(plan, **kw):
+    """``live.run_live`` on a corpus that stays the plan's, unless the test names another."""
+    return live.run_live(plan, **{"corpus": (same_corpus, same_corpus), **kw})
+
+
 @pytest.fixture()
 def home(tmp_path) -> Path:
     return tmp_path / "home"
@@ -108,7 +123,7 @@ def home(tmp_path) -> Path:
 
 def run(plan, home, *, cap="500", ports_script=None, run_id="live-test", **kw):
     with fake_ports(ports_script or script()) as ports:
-        rd = live.run_live(plan, cap_usd=cap, authorized_by=AUTHORIZER, run_id=run_id, home=home,
+        rd = run_live(plan, cap_usd=cap, authorized_by=AUTHORIZER, run_id=run_id, home=home,
                            cache=StageCache(home), access=full_access, providers=no_clients, **kw)
     return rd, ports
 
@@ -123,7 +138,7 @@ def _latest(rd: RunDir) -> list[Attempt]:
 @pytest.mark.parametrize("cap,who", [(None, AUTHORIZER), ("0", AUTHORIZER), ("10", ""), ("10", None)])
 def test_a_paid_run_refuses_without_a_cap_and_an_authorizer(home, cap, who):
     with fake_ports(script()) as ports, pytest.raises(PolicyRefused):
-        live.run_live(make_plan(), cap_usd=cap, authorized_by=who, run_id="r", home=home,  # type: ignore[arg-type]
+        run_live(make_plan(), cap_usd=cap, authorized_by=who, run_id="r", home=home,  # type: ignore[arg-type]
                       access=full_access, providers=no_clients)
     assert ports.calls == []
     assert not (home / "runs" / "r").exists()
@@ -308,7 +323,7 @@ def test_a_resume_refuses_a_different_cap_or_authorizer(home):
     with pytest.raises(PolicyRefused, match="different cap"):
         run(plan, home, cap="600")
     with fake_ports(script()), pytest.raises(PolicyRefused, match="different cap"):
-        live.run_live(plan, cap_usd="500", authorized_by="someone-else", run_id="live-test", home=home,
+        run_live(plan, cap_usd="500", authorized_by="someone-else", run_id="live-test", home=home,
                       access=full_access, providers=no_clients)
 
 
@@ -426,7 +441,7 @@ def test_a_crash_outside_the_pipeline_records_the_spend_and_stays_resumable(home
 
     plan = make_plan(1)
     with fake_ports(script()), pytest.raises(RuntimeError, match="lookup down"):
-        live.run_live(plan, cap_usd="500", authorized_by=AUTHORIZER, run_id="live-test", home=home,
+        run_live(plan, cap_usd="500", authorized_by=AUTHORIZER, run_id="live-test", home=home,
                       access=broken, providers=no_clients)
     rd = RunDir.open("live-test", home)
     (a,) = _latest(rd)
@@ -826,3 +841,216 @@ def test_shared_copies_take_no_place_in_any_timing(home):
     assert not {s.span_id for s in shared} & {sp["span_id"] for sp in waterfall["spans"]}
     path_ids, _ = views._paths[aid]
     assert not path_ids & {s.span_id for s in shared}
+
+
+# --- the corpus's identity ------------------------------------------------------------------
+
+
+def _answers(*identities):
+    """A corpus reader that gives each identity in turn, then the last one for ever."""
+    left = list(identities)
+
+    async def read():
+        return left.pop(0) if len(left) > 1 else left[0]
+    return read
+
+
+OTHER = CorpusIdentity("next-publication", "next-index", "test-embedding")
+
+
+def test_a_plan_that_does_not_name_its_corpus_is_refused_and_never_cached(home):
+    plan = build_plan(plan_suite(1), "fresh-visitor", _arms(), corpus=CorpusIdentity("unresolved", "i", "e"))
+    assert "--resolve-corpus" in " ".join(live.approval(plan, cap_usd="500")["refusals"])
+    with pytest.raises(PolicyRefused, match="publication"):
+        run(plan, home)
+    inputs = next(iter(plan.capture_inputs.values()))
+    with pytest.raises(CacheError):
+        StageCache(home).put("retrieval", inputs, {"candidates": []})
+    assert StageCache(home).get("retrieval", inputs) is None
+
+
+def test_a_run_refuses_a_plan_made_for_another_corpus_before_any_call(home):
+    with fake_ports(script()) as ports, pytest.raises(PolicyRefused, match="plan again"):
+        run_live(make_plan(), cap_usd="500", authorized_by=AUTHORIZER, run_id="live-test", home=home,
+                 cache=StageCache(home), access=full_access, providers=no_clients,
+                 corpus=(_answers(OTHER), _answers(CORPUS)))
+    assert ports.calls == [] and not (home / "runs" / "live-test").exists()
+
+
+def test_a_publish_during_the_run_sets_its_searches_aside_and_stops_it(home):
+    plan = make_plan(2)
+    with pytest.raises(live.CorpusChanged, match="next-publication"):
+        run(plan, home, corpus=(_answers(CORPUS), _answers(CORPUS, OTHER)))
+    ran = _latest(RunDir.open("live-test", home))
+    assert len(ran) == 2 and all(a.spend_usd > 0 for a in ran)
+    assert all(corpus_doubtful(a) and not (a.quality_eligible or a.latency_eligible) for a in ran)
+    assert not StageCache(home).keys("retrieval")
+    assert Source.load("live-test", home).attempts == []  # nor do they reach a judge's pool
+
+
+@pytest.mark.parametrize("cap", ["500", "small"])
+def test_a_repair_in_place_sets_the_whole_sessions_searches_aside(home, cap):
+    plan = make_plan(1)
+    if cap == "small":  # stops at the cap: the searches it did buy are still checked
+        cap = str(live.item_budget(plan, plan.items[0], cached_keys=frozenset(),
+                                   max_card_tokens=MAX_CARD_TOKENS).total)
+    repaired = CorpusIdentity("test-publication+other", CORPUS.vector_index, CORPUS.embedding_version)
+    with pytest.raises(live.CorpusChanged):
+        run(plan, home, cap=cap, corpus=(_answers(CORPUS, repaired), _answers(CORPUS)))
+    ran = _latest(RunDir.open("live-test", home))
+    assert ran and not any(a.quality_eligible for a in ran)
+    assert not StageCache(home).keys("retrieval")
+
+
+def _interrupt_after(n: int):
+    """A quick reader that raises Ctrl-C's exception once ``n`` searches are done."""
+    left = [n]
+
+    async def read():
+        left[0] -= 1
+        if left[0] <= 0:
+            raise KeyboardInterrupt
+        return CORPUS
+    return read
+
+
+def test_a_run_stopped_by_hand_keeps_nothing_unchecked_in_use_until_it_is_resumed(home):
+    plan = make_plan(2)
+    with pytest.raises(KeyboardInterrupt):
+        run(plan, home, corpus=(same_corpus, _interrupt_after(2)))
+    rd = RunDir.open("live-test", home)
+    before = [a for a in _latest(rd) if a.completion == "completed"]
+    assert before and all(corpus_doubtful(a) and not a.quality_eligible for a in before)
+    # Another run does not reuse what this one never checked.
+    _, ports = run(plan, home, run_id="other")
+    assert ports.count("hyde") > 0
+    run(plan, home)  # the same command again: checked, kept, finished
+    after = _latest(rd)
+    assert len(after) == len(plan.items) and all(a.quality_eligible for a in after)
+    assert not (rd.path / live.UNCHECKED_MARK).exists()
+
+
+def test_a_stopped_run_is_not_released_by_a_different_corpus(home):
+    plan = make_plan(2)
+    with pytest.raises(KeyboardInterrupt):
+        run(plan, home, corpus=(same_corpus, _interrupt_after(2)))
+    with pytest.raises(PolicyRefused, match="plan again"):
+        run(plan, home, corpus=(_answers(OTHER), same_corpus))
+    assert not any(a.quality_eligible for a in _latest(RunDir.open("live-test", home)) if a.completion == "completed")
+
+
+def test_a_search_that_fails_after_its_retrieval_is_checked_too(home, monkeypatch):
+    async def broken(*_a, **_k):
+        raise RuntimeError("disk full")
+    monkeypatch.setattr(live, "_record_result", broken)
+    with pytest.raises(live.CorpusChanged):
+        run(make_plan(1), home, corpus=(_answers(CORPUS, OTHER), same_corpus))
+    assert not StageCache(home).keys("retrieval")
+
+
+def test_a_check_that_cannot_be_made_loses_nothing(home, monkeypatch):
+    monkeypatch.setattr(corpus_identity, "RETRY_WAITS_S", (0, 0))
+    tries = []
+
+    async def down():
+        tries.append(1)
+        raise corpus_identity.Unreadable("no connection")
+    plan = make_plan(1)
+    with pytest.raises(live.CorpusUnchecked, match="same command again"):
+        run(plan, home, corpus=(same_corpus, down))
+    assert len(tries) == 3
+    rd, ports = run(plan, home)
+    assert all(a.quality_eligible for a in _latest(rd)) and len(_latest(rd)) == len(plan.items)
+
+
+def test_a_rollback_does_not_bring_back_searches_set_aside(home):
+    plan = make_plan(2)
+    with pytest.raises(live.CorpusChanged):
+        run(plan, home, corpus=(_answers(CORPUS), _answers(CORPUS, OTHER)))
+    aside = {a.attempt_id for a in _latest(RunDir.open("live-test", home))}
+    run(plan, home)  # the first corpus is live again
+    after = _latest(RunDir.open("live-test", home))
+    assert aside and not any(a.quality_eligible for a in after if a.attempt_id in aside)
+
+
+def test_a_run_at_its_cap_is_still_checked_when_run_again(home, monkeypatch):
+    monkeypatch.setattr(corpus_identity, "RETRY_WAITS_S", (0, 0))
+    plan = make_plan(1)
+    cap = str(live.item_budget(plan, plan.items[0], cached_keys=frozenset(), max_card_tokens=MAX_CARD_TOKENS).total)
+    answers = [CORPUS]
+
+    async def then_down():
+        if answers:
+            return answers.pop()
+        raise corpus_identity.Unreadable("no connection")
+    with pytest.raises(live.CorpusUnchecked):
+        run(plan, home, cap=cap, corpus=(then_down, same_corpus))
+    rd = RunDir.open("live-test", home)
+    assert not any(a.quality_eligible for a in _latest(rd))
+    with pytest.raises((PolicyRefused, BudgetExhausted)):  # the cap covers no more...
+        run(plan, home, cap=cap)
+    assert any(a.quality_eligible for a in _latest(rd))  # ...but what it has now counts
+    assert not (rd.path / live.UNCHECKED_MARK).exists()
+
+
+def test_a_crash_while_recording_never_leaves_a_search_nobody_can_release(home, monkeypatch):
+    real = RunDir.append
+
+    def dies(self, record):
+        if isinstance(record, Attempt) and corpus_doubtful(record):
+            raise KeyboardInterrupt
+        real(self, record)
+    monkeypatch.setattr(RunDir, "append", dies)
+    with pytest.raises(KeyboardInterrupt):
+        run(make_plan(1), home)
+    (a,) = _latest(RunDir.open("live-test", home))
+    assert a.completion == "running" and a.reserved_usd > 0
+
+
+PUBLISH = {"id": "batch-15", "qdrant_collection": "chunks-b15", "embed_model": "m", "embed_dimensions": 3}
+FACTS = {"alias": "chunks_live", "collection": "chunks-b15", "points": 10, "dims": 3, "index_settings": [1],
+         "model": "m", "model_dims": 3, "digest": "d" * 32}
+
+
+def test_the_identity_names_the_publish_its_content_and_the_index():
+    one = corpus_identity.identity(PUBLISH, **FACTS)
+    assert one.publication == "batch-15+" + "d" * 12 and one.vector_index.startswith("chunks-b15@10:")
+    assert one.embedding_version == "m@3" and not one.unresolved
+    assert corpus_identity.identity(PUBLISH, **{**FACTS, "digest": "e" * 32}) != one
+    assert corpus_identity.identity(PUBLISH, **{**FACTS, "index_settings": [2]}) != one
+    quick = corpus_identity.identity(PUBLISH, **{**FACTS, "digest": None})
+    assert corpus_identity.same_quick(one, quick)
+    assert not corpus_identity.same_quick(one, corpus_identity.identity(PUBLISH, **{**FACTS, "points": 11}))
+
+
+@pytest.mark.parametrize("publish,change", [
+    (None, {}), (PUBLISH, {"collection": "chunks"}), (PUBLISH, {"model": "other"}), (PUBLISH, {"model_dims": 4}),
+    (PUBLISH, {"dims": 4}), (PUBLISH, {"points": 0})])
+def test_an_identity_whose_parts_disagree_is_refused(publish, change):
+    with pytest.raises(corpus_identity.IdentityError):
+        corpus_identity.identity(publish, **{**FACTS, **change})
+
+
+def test_judging_reads_a_live_run_whose_merge_cut_passages(home):
+    """The merge's cuts have events but no saved record; they are left out, not a crash."""
+    from theoeval.judge.pools import candidates_from_run
+
+    s = script()
+    many = [f"bible-x{n}" for n in range(150)]
+    for n, pid in enumerate(many):
+        s.passages[pid] = FakePassage(pid, "bible", "doc-bible", "Work bible", f"text {pid}", position=100 + n,
+                                      chapter_key=f"bible.{pid}")
+    s = dataclasses.replace(s, vector={**s.vector, ("bible", "query"): many[:50], ("bible", "hyde"): many[50:100]},
+                            fts={**s.fts, "bible": many[100:]})
+    rd, _ = run(make_plan(1), home, ports_script=s)
+    recorded_ids = {p.passage_id for p in rd.iter(Passage)}
+    cut = {e.passage_id for e in rd.iter(StageEvent)} - recorded_ids
+    assert cut
+    attempts = _latest(rd)
+    pool = candidates_from_run("live-test", {a.attempt_id: a.case_id for a in attempts},
+                               {a.attempt_id: a.arm_id for a in attempts}, rd.iter(StageEvent),
+                               {p.passage_id: p for p in rd.iter(Passage)})
+    assert {c.passage.passage_id for c in pool} == recorded_ids
+    source = Source.load("live-test", home)
+    assert set(source.sightings(attempts[0].case_id)) and not cut & {
+        s.passage.passage_id for s in source.sightings(attempts[0].case_id).values()}

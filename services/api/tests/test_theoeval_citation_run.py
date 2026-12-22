@@ -15,9 +15,9 @@ from app.citations import CitationIndex, PassageRow
 from app.rag.steps.citation_retrieval import CitationConfig
 from app.rag.steps.cost_tracker import CostTracker
 from tests.test_citations import ROWS
-from tests.test_theoeval_live import AUTHORIZER, CORPUS, full_access, no_clients, script
+from tests.test_theoeval_live import AUTHORIZER, CORPUS, full_access, no_clients, run_live, script
 from theoeval import live
-from theoeval.artifacts import read_jsonl
+from theoeval.artifacts import latest_attempts, read_jsonl
 from theoeval.citation_source import CitationSetup, ProposerCitationSource, proposal_to_json
 from theoeval.citation_view import CitationSummary
 from theoeval.policy import PolicyRefused
@@ -99,7 +99,7 @@ def setup_for(answers: dict, rows=ROWS, passages=None) -> tuple[CitationSetup, F
 
 def run(plan, home, setup, *, run_id="cite", cap="500", **kw):
     with fake_ports(corpus_script()) as ports:
-        rd = live.run_live(plan, cap_usd=cap, authorized_by=AUTHORIZER, run_id=run_id, home=home,
+        rd = run_live(plan, cap_usd=cap, authorized_by=AUTHORIZER, run_id=run_id, home=home,
                            cache=StageCache(home), access=full_access, providers=no_clients,
                            citations=setup, **kw)
     return rd, ports
@@ -114,7 +114,7 @@ def summaries(rd) -> list[CitationSummary]:
 
 def test_a_citation_arm_without_a_setup_refuses_before_anything_is_written(home):
     with fake_ports(corpus_script()) as ports, pytest.raises(PolicyRefused, match="citation setup"):
-        live.run_live(make_plan(), cap_usd="500", authorized_by=AUTHORIZER, run_id="r", home=home,
+        run_live(make_plan(), cap_usd="500", authorized_by=AUTHORIZER, run_id="r", home=home,
                       access=full_access, providers=no_clients)
     assert ports.calls == []
     assert not (home / "runs" / "r").exists()
@@ -146,7 +146,7 @@ def test_citation_arms_run_and_share_one_proposal_per_question(home):
     plan = make_plan()
     setup, port = setup_for({q: [SUMMA, MISSING] for q in questions(make_plan())})
     rd, _ = run(plan, home, setup)
-    attempts = [a for a in rd.iter(Attempt) if a.finished_at]
+    attempts = latest_attempts(rd.iter(Attempt))
     assert {a.completion for a in attempts} <= {"completed", "degraded"}, [a.reason for a in attempts]
     # One proposer call per question, however many citation arms asked it.
     assert len(port.calls) == len(questions(plan))
@@ -349,7 +349,7 @@ def test_a_reused_proposal_makes_the_search_latency_ineligible(home):
     plan = make_plan(arms=("cite_rrf", "cite_cohere_sub"), n_cases=1)
     setup, _ = setup_for({q: [SUMMA] for q in questions(plan)})
     rd, _ = run(plan, home, setup)
-    attempts = [a for a in rd.iter(Attempt) if a.finished_at]
+    attempts = latest_attempts(rd.iter(Attempt))
     replayed = [a for a in attempts if "citation proposal replayed" in (a.reason or "")]
     assert len(replayed) == 1 and not replayed[0].latency_eligible
 
@@ -422,7 +422,8 @@ def test_a_sync_sdk_retry_inside_a_thread_settles_at_the_whole_reservation():
     assert not span.usage_known and span.cost_usd == Decimal("0.05")
 
 
-def test_the_cli_refuses_a_paid_citation_run_in_plain_words(home):
+def test_the_cli_refuses_a_paid_citation_run_in_plain_words(home, monkeypatch):
+    monkeypatch.setattr("theoeval.corpus_identity.resolve_now", lambda: CORPUS)
     import contextlib
     import io
 
@@ -455,7 +456,7 @@ def test_a_cited_passage_a_later_stage_cut_is_still_pooled_for_judging(home):
         if r.collection in low.cohere and isinstance(low.cohere[r.collection], dict):
             low.cohere[r.collection][r.passage_id] = 0.001
     with fake_ports(low):
-        rd = live.run_live(plan, cap_usd="500", authorized_by=AUTHORIZER, run_id="judge", home=home,
+        rd = run_live(plan, cap_usd="500", authorized_by=AUTHORIZER, run_id="judge", home=home,
                            cache=StageCache(home), access=full_access, providers=no_clients, citations=setup)
     events = list(rd.iter(StageEvent))
     passages = {p.passage_id: p for p in rd.iter(Passage)}
@@ -463,7 +464,7 @@ def test_a_cited_passage_a_later_stage_cut_is_still_pooled_for_judging(home):
     shown = {e.passage_id for e in events if e.stage == "display" and e.decision in ("kept", "added")}
     assert len(cited) == 4 and cited - shown, "some cited passage must be cut for this to test anything"
     assert {e.passage_id for e in events if e.decision != "attached"} <= set(passages)
-    attempts = [a for a in rd.iter(Attempt) if a.finished_at]
+    attempts = latest_attempts(rd.iter(Attempt))
     cands = candidates_from_run("judge", {a.attempt_id: a.case_id for a in attempts},
                                 {a.attempt_id: a.arm_id for a in attempts}, events, passages)
     pool = build_pool("cite-judge", cands, created_at=datetime(2026, 12, 21, tzinfo=UTC))
@@ -483,7 +484,7 @@ def test_a_shown_cited_passage_is_recorded_as_shown_not_as_its_bare_lookup_row(h
     setup = CitationSetup(Proposer(FakeProposer({q: [SUMMA] for q in questions(plan)}), CitationIndex.from_rows(ROWS)),
                           rows=lambda ids: {i: {**corpus.passages[i].vector_row(), "voice": None} for i in ids})
     with fake_ports(voiced):
-        rd = live.run_live(plan, cap_usd="500", authorized_by=AUTHORIZER, run_id="voice", home=home,
+        rd = run_live(plan, cap_usd="500", authorized_by=AUTHORIZER, run_id="voice", home=home,
                            cache=StageCache(home), access=full_access, providers=no_clients, citations=setup)
     shown = {e.passage_id for e in rd.iter(StageEvent) if e.stage == "display" and e.decision in ("kept", "added")}
     (pid,) = SUMMA_IDS

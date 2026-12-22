@@ -20,6 +20,17 @@ from theoeval.artifacts import ArtifactError, _inside_git, atomic_write_text, de
 from theoeval.suites.fingerprints import _canonical, stage_fingerprint
 
 
+def _named_corpus(stage: str, inputs: Mapping[str, Any]) -> bool:
+    """Whether a capture's inputs say which corpus it read. One that does not is never served
+    or stored: it would stand in for a search of any other unnamed corpus."""
+    from theoeval.suites.plan import unresolved
+
+    if stage != "retrieval":
+        return True
+    corpus = _canonical(inputs["corpus"])
+    return isinstance(corpus, dict) and not unresolved(corpus)
+
+
 class CacheError(RuntimeError):
     pass
 
@@ -40,7 +51,7 @@ class StageCache:
     def get(self, stage: str, inputs: Mapping[str, Any]) -> Any | None:
         key = stage_fingerprint(stage, inputs)
         path = self._path(stage, key)
-        if not path.exists():
+        if not path.exists() or not _named_corpus(stage, inputs):
             return None
         try:
             entry = json.loads(path.read_text("utf-8"))
@@ -51,7 +62,7 @@ class StageCache:
         return entry["value"]
 
     def discard(self, stage: str, inputs: Mapping[str, Any]) -> None:
-        """Move a damaged entry aside (``<key>.json.damaged``, kept to look at), so the
+        """Move a damaged or doubtful entry aside (``<key>.json.damaged``, kept to look at), so the
         stage can be bought and stored again. Entries are never changed in place."""
         path = self._path(stage, stage_fingerprint(stage, inputs))
         if path.exists():
@@ -59,6 +70,8 @@ class StageCache:
 
     def put(self, stage: str, inputs: Mapping[str, Any], value: Any) -> str:
         key = stage_fingerprint(stage, inputs)
+        if not _named_corpus(stage, inputs):
+            raise CacheError("a retrieval capture that does not name its corpus is not cached")
         path = self._path(stage, key)
         entry = {"stage": stage, "key": key, "inputs": _canonical(dict(inputs)), "value": value}
         if path.exists():

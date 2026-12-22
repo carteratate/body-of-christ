@@ -31,6 +31,7 @@ from typing import ClassVar, Literal
 from pydantic import BaseModel, ConfigDict, model_validator
 
 from theoeval.artifacts import ArtifactError, check_version, default_home
+from theoeval.calibration.sources import EARLY_STAGES
 from theoeval.hashing import passage_subject_hash, sha256
 from theoeval.records import ContextVariant, Judgment, Passage, Record, StageEvent
 
@@ -116,11 +117,14 @@ def candidates_from_run(
     passages: dict[str, Passage],
 ) -> list[Candidate]:
     """Every passage any stage of the run saw, with its sighting. Attached context is shown
-    with a card but is not a candidate, so it is left out."""
+    with a card but is not a candidate, so it is left out; so is one the merge cut, which a live
+    run names in its events but does not record."""
     out = []
     for e in events:
         if e.decision == "attached" or e.attempt_id not in case_of_attempt:
             continue
+        if e.passage_id not in passages and e.stage in EARLY_STAGES:
+            continue  # a live run records only what the merge passed on (theoeval.live)
         out.append(Candidate(
             case_id=case_of_attempt[e.attempt_id],
             passage=passages[e.passage_id],

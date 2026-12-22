@@ -263,6 +263,13 @@ writes nothing to either. It calls OpenAI (the question embedding, HyDE and the 
 rerank) and Cohere (rerank), which costs money. No user sees anything. The run is saved
 only in your local runs folder.
 
+**Which corpus.** `QDRANT_READ_COLLECTION=chunks_live` in the commands names the vectors
+production reads. This checkout's `.env` does not name them, and the code's old default no longer
+exists, so without it the commands refuse. The run reads the corpus's identity itself before it
+buys anything, checks it after every search, and checks it fully at the end. If a publish or a
+repair happens meanwhile, it stops, and that session's searches are left out of every score
+and never reused. Don't publish while it runs.
+
 **What it costs.**
 
 | | Dollars |
@@ -312,13 +319,16 @@ plus whatever the second run spends. These figures use the prices
 pinned on 2026-09-23. Step 1 prints the current ones: read them before the run.
 
 ```
-.venv/bin/python -m theoeval plan --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch --approval --cap 10
-.venv/bin/python -m theoeval run --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch --paid --cap 10 --authorized-by Carter --run-id trial3-live
+QDRANT_READ_COLLECTION=chunks_live .venv/bin/python -m theoeval plan --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch --approval --cap 10 --resolve-corpus
+QDRANT_READ_COLLECTION=chunks_live .venv/bin/python -m theoeval run --suite smoke-10 --pipelines hyde_cohere_luna_seats10t80_ftsminmatch --paid --cap 10 --authorized-by Carter --run-id trial3-live
 .venv/bin/python -m theoeval dashboard --host 0.0.0.0
 ```
 
 **What you should see.**
-1. **`plan`** prints the dry run, the forecast and an approval sheet:
+1. **`plan`** reads the live corpus first (about half a minute, read-only), then prints the dry
+   run, the forecast and an approval sheet:
+   - `corpus`: the live publish and a digest of its passages, the vector collection and its size,
+     and the embedding model. The run records these and refuses if they have changed since;
    - `can_start: true`;
    - `start_needs_usd` near 0.76;
    - `cap_covers`: "the whole plan at its worst, though not every possible re-attempt";
@@ -349,6 +359,9 @@ cost is unknown, and that counts against the cap if you resume. Running the same
 resumes. Earlier spending counts against the cap, and searches already bought are reused,
 not bought again. If the cap runs out, the run stops on its own with exit code 4, saying
 how far it got.
+Searches from a run you stopped don't count towards any score until you resume it, because the
+corpus is checked in full only at the end. If a check can't reach the database, the run stops
+and says so: run the same command again, and nothing is bought twice.
 
 **How to undo.** Delete `runs/trial3-live` under `~/.local/share/theoeval`. The `cache`
 folder beside it holds the retrieval this run bought, shared with every other live run:

@@ -92,6 +92,28 @@ def _arms(codes: list[str] | None, pipelines: list[str] | None):
     return arms
 
 
+def _live_corpus(typed: Any):
+    """The live corpus's identity, read now. A part typed on the command line is only a check:
+    it must match what is live."""
+    from theoeval import corpus_identity, offline_settings
+    from theoeval.suites.plan import UNRESOLVED
+
+    if (why := offline_settings.refuse_placeholders()) is not None:
+        print(why, file=sys.stderr)
+        raise SystemExit(REFUSED)
+    try:
+        live = corpus_identity.resolve_now()
+    except corpus_identity.IdentityError as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        raise SystemExit(REFUSED) from None
+    for name, value in typed.to_json().items():
+        if value not in (UNRESOLVED, live.to_json()[name]):
+            print(f"refused: --{name.replace('_', '-')} says {value}, but the live one is {live.to_json()[name]}",
+                  file=sys.stderr)
+            raise SystemExit(REFUSED)
+    return live
+
+
 def _plan(args: argparse.Namespace):
     """The plan the shared plan options name, or None (with a message) when the suite needs
     a file that is not here yet."""
@@ -103,9 +125,11 @@ def _plan(args: argparse.Namespace):
     except SuiteUnavailable as exc:
         print(exc, file=sys.stderr)
         return None
+    corpus = CorpusIdentity(args.corpus, args.vector_index, args.embedding_version)
+    if getattr(args, "paid", False) or getattr(args, "resolve_corpus", False):
+        corpus = _live_corpus(corpus)
     return build_plan(
-        suite, args.scenario, _arms(args.arms, args.pipelines),
-        corpus=CorpusIdentity(args.corpus, args.vector_index, args.embedding_version),
+        suite, args.scenario, _arms(args.arms, args.pipelines), corpus=corpus,
         repetitions=args.repetitions, seed=args.seed,
     )
 
@@ -225,6 +249,7 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     from theoeval.forecast import forecast
     from theoeval.policy import BudgetExhausted, PolicyRefused
     from theoeval.suites.cache import StageCache
+    from theoeval.suites.recovery import PlanMismatch
 
     from theoeval.forecast import MAX_CARD_TOKENS
 
@@ -275,6 +300,10 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
         )
     except getattr(live, "PolicyRefused", PolicyRefused) as exc:
         print(f"refused: {exc}", file=sys.stderr)
+        return REFUSED
+    except (getattr(live, "CorpusStop", BudgetExhausted), PlanMismatch) as exc:
+        new_id = "; use a new --run-id" if isinstance(exc, PlanMismatch) else ""
+        print(f"{exc}{new_id}", file=sys.stderr)
         return REFUSED
     except getattr(live, "BudgetExhausted", BudgetExhausted) as exc:
         # live.run_live's message says how far it got and how to go further.
@@ -381,6 +410,22 @@ def compare(baseline: list[Any], candidate: list[Any], *, families: Mapping[str,
     }
 
 
+def _same_corpus(b_run: str, c_run: str, home: Path | None) -> None:
+    """Refuse to compare two runs that searched different corpora, or that do not say which."""
+    from theoeval.artifacts import RunDir
+    from theoeval.suites.plan import CorpusIdentity
+
+    read = {}
+    for r in (b_run, c_run):
+        m = RunDir.open(r, home).manifest()
+        read[r] = CorpusIdentity(m.corpus_publication, m.vector_index, m.embedding_version)
+        if read[r].unresolved:
+            raise SystemExit(f"not comparable: run {r} does not record its {', '.join(read[r].unresolved)}")
+    if read[b_run] != read[c_run]:
+        raise SystemExit(f"not comparable: {b_run} searched {read[b_run].to_json()} and {c_run} searched "
+                         f"{read[c_run].to_json()}, so a difference could be the corpus")
+
+
 def _same_scoring(b_run: str, c_run: str, base: list[Any], cand: list[Any], profile: str,
                   home: Path | None) -> None:
     """Refuse a comparison of setups not scored the same way (Carter's review item 2): another
@@ -392,6 +437,7 @@ def _same_scoring(b_run: str, c_run: str, base: list[Any], cand: list[Any], prof
     if other:
         raise SystemExit(f"not comparable: the {profile} scores hold scores of another profile ({', '.join(other)})")
     if b_run != c_run:
+        _same_corpus(b_run, c_run, home)
         # A run that names no version was scored by the first one, as the dashboard reads it.
         versions = {r: RunDir.open(r, home).manifest().metric_version or "scoring-v1" for r in (b_run, c_run)}
         if versions[b_run] != versions[c_run]:
@@ -652,7 +698,9 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
         p.add_argument("--pipelines", nargs="+", metavar="NAME", help="registry pipelines as arms (e.g. production)")
         p.add_argument("--repetitions", type=int, default=1)
         p.add_argument("--seed", type=int, default=0)
-        p.add_argument("--corpus", default="unresolved", help="corpus publication id (part of every capture key)")
+        p.add_argument("--corpus", default="unresolved",
+                       help="corpus publication (part of every capture key). A paid run reads all three itself; "
+                            "typing one only checks it")
         p.add_argument("--vector-index", default="unresolved")
         p.add_argument("--embedding-version", default="unresolved")
         p.add_argument("--max-card-tokens", type=_positive_int, default=MAX_CARD_TOKENS,
@@ -663,6 +711,8 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     plan_options(p)
     p.add_argument("--approval", action="store_true",
                    help="also the pre-run approval: the manifest a paid run would record and its cap check")
+    p.add_argument("--resolve-corpus", action="store_true",
+                   help="read the live corpus's identity first, as the paid run will (read-only, about half a minute)")
     p.add_argument("--use-cache", action="store_true", help="count captures already in $THEOEVAL_HOME/cache")
     p.add_argument("--items", action="store_true", help="also list every plan item")
     p.add_argument("--json", action="store_true")

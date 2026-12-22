@@ -136,10 +136,10 @@ def test_the_doc_gives_exactly_the_commands_trial_show_prints():
     for number, body in zip(sections[1::2], sections[2::2]):
         body = re.split(r"^## ", body, flags=re.M)[0]  # up to the next section, not the end of the file
         documented = [ln.strip() for ln in body.splitlines()
-                      if ln.strip().startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR="))]
+                      if ln.strip().startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR=", "QDRANT_READ_COLLECTION="))]
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             assert main(["trial", "show", number]) == 0
         shown = [ln.strip() for ln in out.getvalue().splitlines()
-                 if ln.strip().startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR="))]
+                 if ln.strip().startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR=", "QDRANT_READ_COLLECTION="))]
         assert documented and documented == shown, f"trial {number}"
