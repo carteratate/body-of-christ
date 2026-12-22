@@ -1,0 +1,5293 @@
+[
+ {
+  "passage": "0001",
+  "find": "grace: ( I ) actual",
+  "replace": "grace: (1) actual",
+  "why": "p. 1: OCR '( I )' for the figure '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "consider: ( i ) The Nature",
+  "replace": "consider: (1) The Nature",
+  "why": "p. 3: OCR '( i )' for the figure '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "General Readings: — St. Thomas",
+  "replace": "GENERAL READINGS: — St. Thomas",
+  "why": "p. 3: the list's opening words (small capitals) written 'GENERAL READINGS' so the build leaves the list out, as in the other volumes. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "continues": true,
+  "why": "p. 3: '*C. v. Schäzler ...' continues the General Readings list that ends passage 0001; the list is joined into one paragraph so the build leaves it out. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "London 1905.\n\nOn the teaching of the Fathers",
+  "replace": "London 1905. On the teaching of the Fathers",
+  "why": "p. 4: 'On the teaching of the Fathers ...' is the last part of the General Readings list; joined into the list's one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "SECTION I\n",
+  "replace": "SECTION 1\n",
+  "why": "p. 5: the print has the figure 1 (old-style), not 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "i. General Notion of Grace.",
+  "replace": "1. General Notion of Grace.",
+  "why": "p. 5: OCR 'i.' for the figure '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "(gratia, xaV§)",
+  "replace": "(gratia, χάρις)",
+  "why": "p. 5: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "(doniim gratis datum)",
+  "replace": "(donum gratis datum)",
+  "why": "p. 5: OCR 'doniim' for 'donum'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "(\"gratias agere/' \"Deo gratias'3 \"to say grace after meals1').3",
+  "replace": "(\"gratias agere,\" \"Deo gratias,\" \"to say grace after meals\").3",
+  "why": "p. 6: OCR misread the commas and closing quotation marks ('/'', ''3', '1''). Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "(donum, Suped)",
+  "replace": "(donum, δωρεά)",
+  "why": "p. 6: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "(e. g.} justification",
+  "replace": "(e. g., justification",
+  "why": "p. 8: OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "are in-debitae also",
+  "replace": "are indebitae also",
+  "why": "p. 9: line-end break 'in-|debitae' is the one Latin word 'indebitae'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "the Apostle Commends",
+  "replace": "the Apostle commends",
+  "why": "p. 9: OCR capital 'C'; the print has 'commends'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "in himself.\" xl Adding",
+  "replace": "in himself.\" 11 Adding",
+  "why": "p. 9: OCR 'xl' for the note call 11. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "the two notions: a) The gratia Dei",
+  "replace": "the two notions:\n\nα) The gratia Dei",
+  "why": "p. 10: 'α) The gratia Dei ...' opens its own (indented) paragraph with a Greek-letter mark, which the OCR read 'a)'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "unworthy (indig-nus)",
+  "replace": "unworthy (indignus)",
+  "why": "p. 10: line-end break 'indig-|nus' is the one Latin word 'indignus'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "(3) The gratia Dei elevates",
+  "replace": "β) The gratia Dei elevates",
+  "why": "p. 10: OCR '(3)' for the list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "7) The gratia Dei is a",
+  "replace": "γ) The gratia Dei is a",
+  "why": "p. 10: OCR '7)' for the list mark 'γ)'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Christ qua Redeemer. Hence, grace",
+  "replace": "Christ qua Redeemer.\n\nHence, grace",
+  "why": "p. 11: 'Hence, grace must be ...' opens a new (indented) paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Jesus Christ.14\"",
+  "replace": "Jesus Christ.14",
+  "why": "p. 11: a stray quotation mark after the note call; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "(gratia in-terna)",
+  "replace": "(gratia interna)",
+  "why": "p. 11: line-end break 'in-|terna' is the one Latin word 'interna'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "{lex, vonos)",
+  "replace": "(lex, νόμος)",
+  "why": "p. 12: OCR '{' for '('; Greek garbled, retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "(fides, ttivtis)",
+  "replace": "(fides, πίστις)",
+  "why": "p. 12: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "state {habitus)",
+  "replace": "state (habitus)",
+  "why": "p. 14: OCR '{' for '('. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "elements: (i) divine",
+  "replace": "elements: (1) divine",
+  "why": "p. 14: OCR '(i)' for the figure '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "as ®eov evepyeta, rj rov Aoyov x€lP> ^€ta Kivrjais,",
+  "replace": "as Θεοῦ ἐνέργεια, ἡ τοῦ Λόγου χείρ, θεία κίνησις,",
+  "why": "p. 14: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "moral and physical. a) As a moral cause",
+  "replace": "moral and physical.\n\na) As a moral cause",
+  "why": "p. 16: 'a) As a moral cause ...' opens a new (indented) paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "gratia sanans s'we medicinalis",
+  "replace": "gratia sanans sive medicinalis",
+  "why": "p. 16: OCR 's'we' for 'sive'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "about.\" 2C Concretely",
+  "replace": "about.\" 26 Concretely",
+  "why": "p. 16: OCR '2C' for the note call 26. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Prov. XXI, I:",
+  "replace": "Prov. XXI, 1:",
+  "why": "p. 16: OCR 'I' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "gratuitum Mud auxilium,30 quod Deus 31 per Christi merit a 32 homini lap so 33 largi-tur, turn ut eius infirmitati consulate … turn tit eum erigat ad statum supernaturalem atque idoneum faciat ad actus sup ernatur ales elicien-dos*5 ut iustiUcationem possit adipisci 36 in eaqne iam consecuta perseverare, donee perveniat ad vitam aetemam.\"",
+  "replace": "gratuitum illud auxilium,30 quod Deus 31 per Christi merita 32 homini lapso 33 largitur, tum ut eius infirmitati consulat,34 … tum ut eum erigat ad statum supernaturalem atque idoneum faciat ad actus supernaturales eliciendos,35 ut iustificationem possit adipisci 36 in eaque iam consecuta perseverare, donec perveniat ad vitam aeternam.\"",
+  "why": "p. 18: Perrone's Latin misread throughout ('Mud', 'merit a', 'lap so', 'turn', 'consulate' for 'consulat,34', 'tit', 'sup ernatur ales', '*5' for the call 35, 'iustiUcationem', 'eaqne', 'donee', 'aetemam'); the line-end breaks 'largi-|tur' and 'elicien-|dos' joined. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "according to: (i) the difference",
+  "replace": "according to: (1) the difference",
+  "why": "p. 19: OCR '(i)' for the figure '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "i. The Illuminating Grace of the Intellect.",
+  "replace": "1. The Illuminating Grace of the Intellect.",
+  "why": "p. 19: OCR 'i.' for the figure '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "{gratia illu-minationis s. ilhistrationis)",
+  "replace": "(gratia illuminationis s. illustrationis)",
+  "why": "p. 19: OCR '{' for '(', 'ilhistrationis' for 'illustrationis'; the line-end break 'illu-|minationis' joined. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "A. D. 529-2",
+  "replace": "A. D. 529.2",
+  "why": "p. 20: OCR '-' for the full stop before the note call 2. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "the eyes.\" 4 I Pet. II, 21",
+  "replace": "the eyes.\" 4 1 Pet. II, 21",
+  "why": "p. 20: OCR 'I' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "his thoughts.\" ° The grace",
+  "replace": "his thoughts.\" 6 The grace",
+  "why": "p. 20: OCR '°' for the note call 6. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "«) St. Paul expressly",
+  "replace": "α) St. Paul expressly",
+  "why": "p. 21: OCR '«)' for the list mark 'α)'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Greek: Ovx °TL lKav0L ^{xcv Xoyiaacrdai tl d<£3 eauTW w? e| lavrwv, aW f) UavoTy]? fjfiiov Ik tov ®eov.",
+  "replace": "Greek: Οὐχ ὅτι ἱκανοί ἐσμεν λογίσασθαί τι ἀφ' ἑαυτῶν ὡς ἐξ ἑαυτῶν, ἀλλ' ἡ ἱκανότης ἡμῶν ἐκ τοῦ Θεοῦ.",
+  "why": "p. 21: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "(XoyLc-ao-dai)",
+  "replace": "(λογίσασθαι)",
+  "why": "p. 21: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "(wcavon^)",
+  "replace": "(ἱκανότης)",
+  "why": "p. 21: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "(d^ eauTwj/)",
+  "replace": "(ἀφ' ἑαυτῶν)",
+  "why": "p. 21: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "(e* ®eov)",
+  "replace": "(ἐκ Θεοῦ)",
+  "why": "p. 21: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "(e| kavrw)",
+  "replace": "(ἐξ ἑαυτῶν)",
+  "why": "p. 21: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "1 Cor. Ill, 6 sq.",
+  "replace": "1 Cor. III, 6 sq.",
+  "why": "p. 21: OCR 'Ill' for the numeral 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "he that plant-eth is",
+  "replace": "he that planteth is",
+  "why": "p. 22: line-end break 'plant-|eth' is the one word 'planteth'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "useless {non est aliquid)",
+  "replace": "useless (non est aliquid)",
+  "why": "p. 22: OCR '{' for '('. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "/?) The argument",
+  "replace": "β) The argument",
+  "why": "p. 22: OCR '/?)' for the list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "in heaven.\" u Augustine",
+  "replace": "in heaven.\" 11 Augustine",
+  "why": "p. 23: OCR 'u' for the note call 11. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "(i, e. Catholic)",
+  "replace": "(i. e. Catholic)",
+  "why": "p. 23: OCR comma for the full stop in 'i. e.'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "gratia inspira-tioniSj1* may",
+  "replace": "gratia inspirationis,14 may",
+  "why": "p. 23: line-end break 'inspira-|tionis' joined whole; OCR 'tioniSj1*' for 'tionis,' with the note call 14. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "quoad modum et iinem",
+  "replace": "quoad modum et finem",
+  "why": "p. 26: OCR 'iinem' for 'finem'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "illnminatio",
+  "replace": "illuminatio",
+  "why": "p. 27: OCR 'illnminatio' for 'illuminatio'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "virtualiter — 'to immanent",
+  "replace": "virtualiter — to immanent",
+  "why": "p. 27: a stray mark read as a quotation mark; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "est motus\" 24",
+  "replace": "est motus.\" 24",
+  "why": "p. 28: the print has a full stop after 'motus'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "part, ( i ) because",
+  "replace": "part, (1) because",
+  "why": "p. 28: OCR '( i )' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Love {amor)",
+  "replace": "Love (amor)",
+  "why": "p. 28: OCR '{' for '('. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "God.\" 2G It",
+  "replace": "God.\" 26 It",
+  "why": "p. 28: OCR '2G' for the note call 26. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "non- vital qualities (qualitates ftuentes,",
+  "replace": "non-vital qualities (qualitates fluentes,",
+  "why": "p. 29: 'non-vital' printed whole inside the line; OCR 'ftuentes' for 'fluentes'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "If is impossible",
+  "replace": "It is impossible",
+  "why": "p. 29: OCR 'If' for 'It'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "potentia obocdientialis",
+  "replace": "potentia oboedientialis",
+  "why": "p. 30: OCR 'obocdientialis' for 'obœdientialis', written 'oe' per the book notes. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "a) Holy Scripture",
+  "replace": "α) Holy Scripture",
+  "why": "p. 30: the print's list mark is the Greek α) (followed by β) on p. 31). Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "act of God,35 In perfect",
+  "replace": "act of God.35 In perfect",
+  "why": "p. 31: the print has a full stop after 'God', not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "or \" non- vital entities",
+  "replace": "or \" non-vital entities",
+  "why": "p. 31: 'non-vital' printed whole inside the line. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "/?) The theory",
+  "replace": "β) The theory",
+  "why": "p. 31: OCR '/?)' for the Greek list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "half ttolov and half iraaxuv,",
+  "replace": "half ποιόν and half πάσχειν,",
+  "why": "p. 31: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "gratia vocans sire ex titans",
+  "replace": "gratia vocans sive excitans",
+  "why": "p. 32: OCR 'sire ex titans' for 'sive excitans'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "also help-eth our",
+  "replace": "also helpeth our",
+  "why": "p. 33: line-end break 'help-|eth' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "Apoc. Ill, 20: \" Behold",
+  "replace": "Apoc. III, 20: \" Behold",
+  "why": "p. 33: OCR 'Ill' for 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "gratia operans and cobperans",
+  "replace": "gratia operans and cooperans",
+  "why": "p. 33: OCR 'cobperans' for 'coöperans', written without the diaeresis. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "praeven,iens and sabsequens",
+  "replace": "praeveniens and subsequens",
+  "why": "p. 33: OCR 'praeven,iens' and 'sabsequens' for 'praeveniens' and 'subsequens'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "adiuvans, as;can",
+  "replace": "adiuvans, as can",
+  "why": "p. 34: a speck read as ';'; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "five: (i) It heals",
+  "replace": "five: (1) It heals",
+  "why": "p. 34: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "works.\" 4G The",
+  "replace": "works.\" 46 The",
+  "why": "p. 35: OCR '4G' for the note call 46. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "gratia antecedents,",
+  "replace": "gratia antecedens,",
+  "why": "p. 35: OCR 'antecedents' for 'antecedens'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "graces — ( 1 ) such",
+  "replace": "graces — (1) such",
+  "why": "p. 35: OCR '( 1 )' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "gate (Apoc. Ill, 20)",
+  "replace": "gate (Apoc. III, 20)",
+  "why": "p. 36: OCR 'Ill' for 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "to bring this about/ ' 50",
+  "replace": "to bring this about.\" 50",
+  "why": "p. 37: OCR '/ '' for the print's full stop and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "sine nobis/' that is",
+  "replace": "sine nobis,\" that is",
+  "why": "p. 37: OCR '/'' for the print's comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "actus hominis (OeXrjats), not actus hnmani ((3ov\\r)<jLs),52 \"God,\"",
+  "replace": "actus hominis (θέλησις), not actus humani (βούλησις).52 \"God,\"",
+  "why": "p. 37: Greek garbled by the OCR, retyped as printed; OCR 'hnmani' for 'humani'; the print has a full stop before the call 52, not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "will (^ou'A^cns, not 6£\\rj<n<i), St. Gregory",
+  "replace": "will (βούλησις, not θέλησις). St. Gregory",
+  "why": "p. 38: Greek garbled by the OCR, retyped as printed; the print has a full stop after the parenthesis, not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "[gratia cooperans}.",
+  "replace": "[gratia cooperans].",
+  "why": "p. 38: OCR '}' for ']'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "a) St. Augustine embodies",
+  "replace": "α) St. Augustine embodies",
+  "why": "p. 39: the print's list mark is the Greek α), as on p. 30. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "doth He will/ and",
+  "replace": "doth He will,' and",
+  "why": "p. 39: OCR '/' for the print's comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "/?) The manner",
+  "replace": "β) The manner",
+  "why": "p. 40: OCR '/?)' for the Greek list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "required: (i) the divine",
+  "replace": "required: (1) the divine",
+  "why": "p. 40: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "concursus supernatural is ad actum",
+  "replace": "concursus supernaturalis ad actum",
+  "why": "p. 40: OCR split 'supernaturalis' into 'supernatural is'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "potentia obccdien-tialis",
+  "replace": "potentia oboedientialis",
+  "why": "p. 40: line-end break 'obœdien-|tialis' joined whole; OCR 'obcc' for 'obœ', written 'oe' per the book notes. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "in actu prlmo",
+  "replace": "in actu primo",
+  "why": "p. 40: OCR 'prlmo' for 'primo'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "instrumental cause.00",
+  "replace": "instrumental cause.60",
+  "why": "p. 41: OCR '00' for the note call 60. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(gratia eificax)",
+  "replace": "(gratia efficax)",
+  "why": "p. 41: OCR 'eificax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "(gratia mere sufdciens)",
+  "replace": "(gratia mere sufficiens)",
+  "why": "p. 41: OCR 'sufdciens' for 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "[gratia sufliciens]",
+  "replace": "[gratia sufficiens]",
+  "why": "p. 42: OCR 'sufliciens' for 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "[gratia effica.v]",
+  "replace": "[gratia efficax]",
+  "why": "p. 42: OCR 'effica.v' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "<*) Actual grace",
+  "replace": "α) Actual grace",
+  "why": "p. 42: OCR '<*)' for the Greek list mark α) (β) follows on p. 44). Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "(virtus, pot est as agendi)",
+  "replace": "(virtus, potestas agendi)",
+  "why": "p. 42: OCR split 'potestas' into 'pot est as'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "gratia proxime sufUciens and gratia remote sivfRciens.",
+  "replace": "gratia proxime sufficiens and gratia remote sufficiens.",
+  "why": "p. 43: OCR 'sufUciens' and 'sivfRciens' for 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "gratia opera-tionis",
+  "replace": "gratia operationis",
+  "why": "p. 43: line-end break 'opera-|tionis' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "important role in",
+  "replace": "important rôle in",
+  "why": "p. 43: the print has 'rôle' with its accent. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "what •you cannot",
+  "replace": "what you cannot",
+  "why": "p. 43: a speck read as a bullet; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "gratia vere et mere sufliciens), it is never insufficient (insuMciens)",
+  "replace": "gratia vere et mere sufficiens), it is never insufficient (insufficiens)",
+  "why": "p. 44: OCR 'sufliciens' and 'insuMciens' for 'sufficiens' and 'insufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "P) It is an article",
+  "replace": "β) It is an article",
+  "why": "p. 44: OCR 'P)' for the Greek list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(A. D. 529): 'This also",
+  "replace": "(A. D. 529): \"This also",
+  "why": "p. 44: the print opens the quotation with a double quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "( i ) God Himself",
+  "replace": "(1) God Himself",
+  "why": "p. 45: OCR '( i )' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "lavishly {gratia vere sufficiens)",
+  "replace": "lavishly (gratia vere sufficiens)",
+  "why": "p. 45: OCR '{' for '('. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "(gratia mere sufficients)",
+  "replace": "(gratia mere sufficiens)",
+  "why": "p. 46: OCR 'sufficients' for 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "thou wouldest not/ He",
+  "replace": "thou wouldest not,' He",
+  "why": "p. 47: OCR '/' for the comma and closing single quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "from the beginning … For",
+  "replace": "from the beginning. … For",
+  "why": "p. 47: the print has a full stop before the ellipsis ('beginning. . . .'). Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "good counsel to all … And",
+  "replace": "good counsel to all. … And",
+  "why": "p. 47: the print has a full stop before the ellipsis ('all. . . .'). Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "[gratia eflicax]",
+  "replace": "[gratia efficax]",
+  "why": "p. 47: OCR 'eflicax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "[gratia ineflicax]",
+  "replace": "[gratia inefficax]",
+  "why": "p. 47: OCR 'ineflicax' for 'inefficax'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "[gratia vere et mere sufficient]",
+  "replace": "[gratia vere et mere sufficiens]",
+  "why": "p. 47: OCR 'sufficient' for 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "The grace ' of God",
+  "replace": "The grace of God",
+  "why": "p. 47: a speck read as a quotation mark; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Readings: — St. Thomas",
+  "replace": "READINGS: — St. Thomas",
+  "why": "p. 48: the list's opening word (small capitals) written 'READINGS' so the build leaves the list out, as in parts 01–02. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "properties: (i) necessity",
+  "replace": "properties: (1) necessity",
+  "why": "p. 49: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "SECTION i\n",
+  "replace": "SECTION 1\n",
+  "why": "p. 50: OCR 'i' for the numeral 1 in the heading. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "let him be anathema.\" *",
+  "replace": "let him be anathema.\" 1",
+  "why": "p. 51: OCR '*' for the note call 1. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "ARTICLE I\n\nTHE CAPACITY",
+  "replace": "ARTICLE 1\n\nTHE CAPACITY",
+  "why": "p. 50: OCR 'I' for the print's old-style figure 1 in the heading 'ARTICLE 1'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Revelation,', says",
+  "replace": "Revelation,\" says",
+  "why": "p. 54: OCR \"',\" for the closing double quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "between 7ricms and yiwis, —",
+  "replace": "between πίστις and γνῶσις, —",
+  "why": "p. 54: Greek retyped from the print (OCR '7ricms and yiwis'). Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "the double role of",
+  "replace": "the double rôle of",
+  "why": "p. 54: the print has 'rôle' with its accent. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "and Modernism.16 2. As regards",
+  "replace": "and Modernism.16\n\n2. As regards",
+  "why": "p. 54: '2. As regards' opens a new paragraph (indented in print). Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "as pro-posit io cert a.",
+  "replace": "as propositio certa.",
+  "why": "p. 55: line-end break 'pro-|positio' joined whole; OCR split 'positio' and 'certa'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "Baius and Jan-senilis affirmed",
+  "replace": "Baius and Jansenius affirmed",
+  "why": "p. 55–56: line-end break 'Jan-|senius' joined whole; OCR 'senilis' for 'senius'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "love of God {cantos)",
+  "replace": "love of God (caritas)",
+  "why": "p. 56: OCR '{cantos)' for '(caritas)'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "sin;\" 20 'To admit",
+  "replace": "sin;\" 20 \"To admit",
+  "why": "p. 56: the print opens the quotation with a double quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "natural good, *. e. one",
+  "replace": "natural good, i. e. one",
+  "why": "p. 56: OCR '*.' for 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "i. Sacred Scripture",
+  "replace": "1. Sacred Scripture",
+  "why": "p. 56: OCR 'i.' for the numeral '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "works {opera steriliter bona)",
+  "replace": "works (opera steriliter bona)",
+  "why": "p. 57: OCR '{' for '('. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "in the Original Greek text: \" ''Orav yap eOvrj … to, tov vopov ttol-oicrtv — Si quando gentes, … quae legis sunt, faciunt\" 38",
+  "replace": "in the original Greek text: \" Ὅταν γὰρ ἔθνη … τὰ τοῦ νόμου ποιῶσιν — Si quando gentes, … quae legis sunt, faciunt.\" 36",
+  "why": "p. 58: the print has 'original' in lower case; Greek retyped from the print (line-end break 'ποι-|ῶσιν' joined whole); the print has a full stop after 'faciunt' and the note call 36 (OCR '38'). Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "a) Thus St. Jerome",
+  "replace": "α) Thus St. Jerome",
+  "why": "p. 58: the print's list mark is the Greek α) (β) follows on p. 59). Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "/?) The teaching of St. Augustine",
+  "replace": "β) The teaching of St. Augustine",
+  "why": "p. 59: OCR '/?)' for the Greek list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "of the highest.\" 4S",
+  "replace": "of the highest.\" 48",
+  "why": "p. 60: OCR '4S' for the note call 48. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "and vice versa.40",
+  "replace": "and vice versa.49",
+  "why": "p. 60: OCR '40' for the note call 49. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "work {opus informe s. sterile) as false virtue {falsa virtus), nay sin {peccatum).",
+  "replace": "work (opus informe s. sterile) as false virtue (falsa virtus), nay sin (peccatum).",
+  "why": "p. 60: OCR '{' for '(' three times. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "a) With regard to the first-mentioned",
+  "replace": "α) With regard to the first-mentioned",
+  "why": "p. 61: the print's list mark is the Greek α) (β) follows on p. 62). Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "physically-unable",
+  "replace": "physically unable",
+  "why": "p. 62: line-end break 'physically|unable' is two words (no hyphen in print). Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "/?) It is an expressly",
+  "replace": "β) It is an expressly",
+  "why": "p. 62: OCR '/?)' for the Greek list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "theological faith.\"",
+  "replace": "theological faith.57",
+  "why": "p. 63: OCR '\"' for the note call 57. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "verging on error.\" C9",
+  "replace": "verging on error.\" 59",
+  "why": "p. 64: OCR 'C9' for the note call 59. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "uphold them.CT",
+  "replace": "uphold them.67",
+  "why": "p. 66: OCR 'CT' for the note call 67. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "prayer: 1 Lead us not into temptation/ But",
+  "replace": "prayer: 'Lead us not into temptation.' But",
+  "why": "p. 66: OCR '1' for the opening single quotation mark and '/' for the full stop and closing mark. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "[of its capacity].\" \"",
+  "replace": "[of its capacity].\"69",
+  "why": "p. 66: OCR '\"' for the note call 69. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "Bafiez,72",
+  "replace": "Bañez,72",
+  "why": "p. 67: OCR 'Bafiez' for 'Bañez'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "Suarez 75 and Bellarmime,76",
+  "replace": "Suarez 75 and Bellarmine,76",
+  "why": "p. 67: misprint: the print has 'Bellarmime' (wrong letter) for 'Bellarmine', corrected under the series rule. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "sight of the abso-the supernatural",
+  "replace": "sight of the abso- the supernatural",
+  "why": "p. 67: the clean-up joined a word broken at the line end; the print lost a line of type here ('abso-' / 'the supernatural'), so the broken word is kept as printed, set apart from the next line's 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "{amor Dei ut summutn bomun nobis)",
+  "replace": "(amor Dei ut summum bonum nobis)",
+  "why": "p. 68: OCR '{', 'summutn' and 'bomun' for '(', 'summum' and 'bonum'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "perfect chanty is",
+  "replace": "perfect charity is",
+  "why": "p. 68: OCR 'chanty' for 'charity'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "shape of a cogitatio congrna, is",
+  "replace": "shape of a cogitatio congrua, is",
+  "why": "p. 69: OCR 'congrna' for 'congrua'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "deed, as cogitatio congrna.",
+  "replace": "deed, as cogitatio congrua.",
+  "why": "p. 70: OCR 'congrna' for 'congrua'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "quoad modum et Unern.",
+  "replace": "quoad modum et finem.",
+  "why": "p. 70: OCR 'Unern' for 'finem'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "so closely-bound up",
+  "replace": "so closely bound up",
+  "why": "p. 71: line-end break 'closely|bound' has no hyphen in print ('so closely' / 'bound up'). Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "(moraliter in-honesta,",
+  "replace": "(moraliter inhonesta,",
+  "why": "p. 71: line-end break 'in-|honesta' joined whole (one Latin word). Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "bona, i e. salutaria)",
+  "replace": "bona, i. e. salutaria)",
+  "why": "p. 71: OCR dropped the full stop of 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "De Lugo \" and Tepe",
+  "replace": "De Lugo99 and Tepe",
+  "why": "p. 72: OCR '\"' for the note call 99. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "conclusions: (i) a denial",
+  "replace": "conclusions: (1) a denial",
+  "why": "p. 72: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "\" Unigenitus.\" m The",
+  "replace": "\" Unigenitus.\"111 The",
+  "why": "p. 74: OCR 'm' for the note call 111. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "exhorts sinners to. repent",
+  "replace": "exhorts sinners to repent",
+  "why": "p. 75: a speck read as a full stop after 'to'; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "a) Origen plainly",
+  "replace": "α) Origen plainly",
+  "why": "p. 77: the print's italic list mark is the Greek α) (β) follows on p. 78). Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "{viz. miracles)",
+  "replace": "(viz. miracles)",
+  "why": "p. 77: OCR '{' for '('. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "\" Hu^ man nature",
+  "replace": "\" Human nature",
+  "why": "p. 77: line-end break 'Hu-|man' misread 'Hu^ man'; joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "eternal life.\" 12°",
+  "replace": "eternal life.\"120",
+  "why": "p. 77: OCR '12°' for the note call 120. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "P) Baius and Quesnel",
+  "replace": "β) Baius and Quesnel",
+  "why": "p. 78: OCR 'P)' for the Greek list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "the love of God.\" m And",
+  "replace": "the love of God.\"121 And",
+  "why": "p. 78: OCR 'm' for the note call 121. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "Grace and Free -Will:",
+  "replace": "Grace and Free-Will:",
+  "why": "p. 78: 'Free-Will' printed as one hyphenated word inside the line; a speck split it. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "love God; \" — 125 and with",
+  "replace": "love God; \" — and with",
+  "why": "p. 78: the note call 125 stands after a dash, where the build does not take it for a call; left out here. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "{opera steriliter bona)",
+  "replace": "(opera steriliter bona)",
+  "why": "p. 81: OCR '{' for '('. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "\" Auctorem fidei.\" 13e",
+  "replace": "\" Auctorem fidei.\"136",
+  "why": "p. 82: OCR '13e' for the note call 136. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "two classes: (i) those",
+  "replace": "two classes: (1) those",
+  "why": "p. 82: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "(actus merit orii)",
+  "replace": "(actus meritorii)",
+  "why": "p. 82: OCR split 'meritorii'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Salutary acts {actus salutares)",
+  "replace": "Salutary acts (actus salutares)",
+  "why": "p. 82: OCR '{' for '('. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "agere ad iustiUcationem, agere ad zritam aeternam",
+  "replace": "agere ad iustificationem, agere ad vitam aeternam",
+  "why": "p. 82: OCR 'iustiUcationem' and 'zritam' for 'iustificationem' and 'vitam'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "i. Pelagianism. —",
+  "replace": "1. Pelagianism. —",
+  "why": "p. 82: OCR 'i.' for '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "eternal life,\" s are",
+  "replace": "eternal life,\"8 are",
+  "why": "p. 84: OCR 's' for the note call 8. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "Some theologians X1 think",
+  "replace": "Some theologians11 think",
+  "why": "p. 84: OCR 'X1' for the note call 11. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "twenty- four councils",
+  "replace": "twenty-four councils",
+  "why": "p. 85: 'twenty-four' printed hyphenated inside the line. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "In his Epistala Tractor ia (418)",
+  "replace": "In his Epistula Tractoria (418)",
+  "why": "p. 85: OCR 'Epistala Tractor ia' for 'Epistula Tractoria'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "anathema.\" 1Z The Ecumenical",
+  "replace": "anathema.\" 13 The Ecumenical",
+  "why": "p. 86: OCR '1Z' for the note call 13. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "rightly (lit expedit)",
+  "replace": "rightly (ut expedit)",
+  "why": "p. 86: OCR 'lit' for 'ut'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "\n\na) The context shows",
+  "replace": "\n\nα) The context shows",
+  "why": "p. 87: OCR 'a)' for the italic Greek list mark α) (this book's α before β). Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "do but little/ but: ' Without me you can do nothing/ Be",
+  "replace": "do but little,' but: ' Without me you can do nothing.' Be",
+  "why": "p. 87: OCR '/' for \",'\" and for \".'\" closing the quoted sayings. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "P) Nowhere is this",
+  "replace": "β) Nowhere is this",
+  "why": "p. 88: OCR 'P)' for the list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "three Categories of",
+  "replace": "three categories of",
+  "why": "p. 88: OCR 'Categories' for 'categories' (lower case in print). Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "2 Cor. Ill, 5:",
+  "replace": "2 Cor. III, 5:",
+  "why": "p. 88: OCR 'Ill' for 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "a) An important point",
+  "replace": "α) An important point",
+  "why": "p. 89: OCR 'a)' for the italic Greek list mark α). Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "freely given … The blessing",
+  "replace": "freely given. … The blessing",
+  "why": "p. 90: the print has 'given. . . .' (full stop before the ellipsis), lost in the text. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "regeneration.\" 2S In matters",
+  "replace": "regeneration.\" 28 In matters",
+  "why": "p. 90: OCR '2S' for the note call 28. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "P) That the Fathers",
+  "replace": "β) That the Fathers",
+  "why": "p. 91: OCR 'P)' for the list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "donum inte-gritatis",
+  "replace": "donum integritatis",
+  "why": "p. 91: line-end break 'inte-|gritatis' joined whole (one Latin word). Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "lost? \" 33 c) The theological",
+  "replace": "lost? \" 33\n\nc) The theological",
+  "why": "p. 93: 'c) The theological argument' opens a new paragraph (indented at the top of p. 93). Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "\n\na) St. Thomas formulates",
+  "replace": "\n\nα) St. Thomas formulates",
+  "why": "p. 93: OCR 'a)' for the italic Greek list mark α). Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "p) Catholic theologians",
+  "replace": "β) Catholic theologians",
+  "why": "p. 93: OCR 'p)' for the list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "The problem* underlying",
+  "replace": "The problem underlying",
+  "why": "p. 93: a speck after 'problem' read as '*'; the print has no mark. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "quae accepit, quomodo sine Dei manae … et ideo homo per sua gratia poterit reparare quod per- naturalia -non potest producere opera didit?\" (Denzinger-Bannwart, n. merit oria proportionata vitae 192.) — St. Augustine holds that our aetemae; sed ad hoc exigitur altior first parents would have been able virtus, quae est virtus gratiae. Et to preserve the state of grace by ideo sine gratia homo non potest the divine adiutorium sine quo non, mereri vitam aeternam. Potest and that consequently the adiutorium tamen facere opera perducentia ad quo would have been superfluous bonum aliquod homini connaturale, to them. On this subtle question sicut laborare in agro, bibere, man-cfr. Pesch, Praelectiones Dogmaticae, ducare et habere amicum et alia Vol. V, pp. 55 sqq., and Schiffini, huiusmodi.\"\n\nDe Gratia Divina, pp. 472 sqq. 35 For the necessary Augustinian\n\n3-k Summa TheoL, ia 2ae, qu. 109, citations in proof of this assertion art. 5: \"Vita aeterna est finis ex- see Palmieri, De Gratia Divina Ac-cedens proportionem naturae hu- tuali, pp. 174 sqq. be supernatural eith",
+  "replace": "be supernatural eith",
+  "why": "pp. 93-94: the foot-notes of p. 93 (end of 33, 34 and 35, in two columns) were run into the text before the first line of p. 94; removed. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "continues": true,
+  "why": "p. 94: 'be supernatural either entitatively' continues 0067's sentence ('A thing may') from p. 93 (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "per denominationem extrinse-cam.40",
+  "replace": "per denominationem extrinsecam.40",
+  "why": "p. 94: line-end break 'extrinse-|cam' joined whole (one Latin word). Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "intrinsic supernaturalitaSf whereby",
+  "replace": "intrinsic supernaturalitas, whereby",
+  "why": "p. 96: OCR 'supernaturalitaSf' for 'supernaturalitas,'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "FOR THE STATES OF\n\nUNBELIEF, MORTAL SIN",
+  "replace": "FOR THE STATES OF UNBELIEF, MORTAL SIN",
+  "why": "p. 96: the Article title runs over two lines; one heading paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "gratiae sanctiUcantis)",
+  "replace": "gratiae sanctificantis)",
+  "why": "p. 97: OCR 'sanctiUcantis' for 'sanctificantis'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "i. Semipelagianism. —",
+  "replace": "1. Semipelagianism. —",
+  "why": "p. 97: OCR 'i.' for the numeral '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "vigorously jcombatted",
+  "replace": "vigorously combatted",
+  "why": "p. 97: a speck read as 'j' before 'combatted'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "\n\na) There is a distinction",
+  "replace": "\n\nα) There is a distinction",
+  "why": "p. 98: OCR 'a)' for the italic Greek list mark α). Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "(initkwi fidei,",
+  "replace": "(initium fidei,",
+  "why": "p. 98: OCR 'initkwi' for 'initium'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "/?) Nature can merit",
+  "replace": "β) Nature can merit",
+  "why": "p. 98: OCR '/?)' for the list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "y) Free-will, after",
+  "replace": "γ) Free-will, after",
+  "why": "p. 98: OCR 'y)' for the list mark γ). Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "8) The bestowal",
+  "replace": "δ) The bestowal",
+  "why": "p. 98: OCR '8)' for the list mark δ). Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "(called \"Indictdus\")",
+  "replace": "(called \"Indiculus\")",
+  "why": "p. 99: OCR 'Indictdus' for 'Indiculus'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "St. Caesarius of Aries,",
+  "replace": "St. Caesarius of Arles,",
+  "why": "p. 99: OCR 'Aries' for 'Arles'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "teaching of the Apostles …\" 8",
+  "replace": "teaching of the Apostles. …\" 8",
+  "why": "p. 100: the print has 'Apostles. . . .' (full stop before the ellipsis), lost in the text. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "I Cor. IV, 7: \"For who distinguished11 thee?",
+  "replace": "1 Cor. IV, 7: \"For who distinguisheth11 thee?",
+  "why": "p. 100: OCR 'I' for the numeral 1 and 'distinguished' for 'distinguisheth'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "Cf r. John VI, 65",
+  "replace": "Cfr. John VI, 65",
+  "why": "p. 101: OCR split 'Cfr.' as 'Cf r.'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "believe not … Therefore",
+  "replace": "believe not. … Therefore",
+  "why": "p. 101: the print has 'not. . . .' (full stop before the ellipsis), lost in the text. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "a) In the light of",
+  "replace": "α) In the light of",
+  "why": "p. 102: OCR 'a)' for the italic Greek list mark α). Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "praeambula iidei]",
+  "replace": "praeambula fidei]",
+  "why": "p. 102: OCR 'iidei' for 'fidei'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "/?) Like the Pelagians",
+  "replace": "β) Like the Pelagians",
+  "why": "p. 102: OCR '/?)' for the list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "man as an, abject",
+  "replace": "man as an abject",
+  "why": "p. 103: a speck under 'an' read as a comma; the print has 'an abject'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "argument, (i) Pope",
+  "replace": "argument. (1) Pope",
+  "why": "p. 104: OCR ', (i)' for '. (1)'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "phrase apxnyos ttjs irivTzm: 31",
+  "replace": "phrase ἀρχηγὸς τῆς πίστεως: 31",
+  "why": "p. 104: garbled Greek retyped as printed, 'ἀρχηγὸς τῆς πίστεως'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "(praeambula Udei:",
+  "replace": "(praeambula fidei:",
+  "why": "p. 105: OCR 'Udei' for 'fidei'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "desi-deria",
+  "replace": "desideria",
+  "why": "p. 105: line-end break 'desi-|deria' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "(indicium credibilitatis)",
+  "replace": "(iudicium credibilitatis)",
+  "why": "p. 105: OCR 'indicium' for 'iudicium'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "2 Cor. Ill, 5",
+  "replace": "2 Cor. III, 5",
+  "why": "p. 105: OCR 'Ill' for 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "believed … Therefore",
+  "replace": "believed. … Therefore",
+  "why": "p. 105: the print sets a full stop before '. . .' ('believed. . . .'); kept per the book's practice. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "we are [certainly not",
+  "replace": "we are certainly not",
+  "why": "p. 105: a speck before 'certainly' read as '['; the print has no bracket. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "is of God.\" 3C",
+  "replace": "is of God.\" 36",
+  "why": "p. 106: OCR '3C' for the note call '36'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "do nothing … He does",
+  "replace": "do nothing. … He does",
+  "why": "p. 107: the print sets a full stop before '. . .' ('nothing. . . .'). Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "perfecting it … For",
+  "replace": "perfecting it. … For",
+  "why": "p. 107: the print sets a full stop before '. . .' ('it. . . .'). Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "(Ps. LVIII, n)",
+  "replace": "(Ps. LVIII, 11)",
+  "why": "p. 108: OCR 'n' for '11'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "given it to me … I ask",
+  "replace": "given it to me. … I ask",
+  "why": "p. 109: the print sets a full stop before '. . .' ('me. . . .'). Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "(filiatio adoptive)",
+  "replace": "(filiatio adoptiva)",
+  "why": "p. 110: OCR 'adoptive' for 'adoptiva'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "wanting to the justified …\" 52",
+  "replace": "wanting to the justified. …\" 52",
+  "why": "p. 111: the print sets a full stop before '. . .' ('justified. . . .'). Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "continued help … For",
+  "replace": "continued help. … For",
+  "why": "p. 112: the print sets a full stop before '. . .' ('help. . . .'). Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "trespasses/ when",
+  "replace": "trespasses,' when",
+  "why": "p. 114: OCR '/' for \",'\". Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "anathema.\" G2",
+  "replace": "anathema.\" 62",
+  "why": "p. 114: OCR 'G2' for the note call '62'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "that assistance.06",
+  "replace": "that assistance.66",
+  "why": "p. 116: OCR '06' for the note call '66'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "we all offend/' 67",
+  "replace": "we all offend,\" 67",
+  "why": "p. 117: OCR \"/'\" for ',\"'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "no just man n8\n\nACTUAL GRACE\n\nupon earth",
+  "replace": "no just man upon earth",
+  "why": "p. 118: page number ('118' read 'n8') and running head 'ACTUAL GRACE' left in the text, splitting the paragraph; removed. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "74 I John I, 8:",
+  "replace": "74 1 John I, 8:",
+  "why": "p. 118: OCR 'I' for the figure '1' in '1 John'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "who writes: 'There are",
+  "replace": "who writes: \"There are",
+  "why": "p. 118: the print opens the quotation with a double mark. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "our merits … The second",
+  "replace": "our merits. … The second",
+  "why": "p. 119: the print sets a full stop before '. . .' ('merits. . . .'). Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "first man's sin …\" 78",
+  "replace": "first man's sin. …\" 78",
+  "why": "p. 119: the print sets a full stop before '. . .' ('sin. . . .'). Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "reason: Tor-give us",
+  "replace": "reason: 'Forgive us",
+  "why": "p. 119: OCR 'Tor-' for \"'For-\"; line-end break joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "voice: Tf we say",
+  "replace": "voice: 'If we say",
+  "why": "p. 119: OCR 'Tf' for \"'If\". Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "salvation {or do divinae providentiae)",
+  "replace": "salvation (ordo divinae providentiae)",
+  "why": "p. 120: OCR '{or do' for '(ordo'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "a) The infirmity",
+  "replace": "α) The infirmity",
+  "why": "p. 120: the list mark is the Greek α) (β) follows on p. 121), as settled for this book. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "sources: (i) concupiscence",
+  "replace": "sources: (1) concupiscence",
+  "why": "p. 120: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "(im-pcrfectio iudicii)",
+  "replace": "(imperfectio iudicii)",
+  "why": "p. 120: line-end break joined whole and OCR 'pcrfectio' for 'perfectio'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "(incon-stantia voluntatis)",
+  "replace": "(inconstantia voluntatis)",
+  "why": "p. 120: line-end break 'incon-|stantia' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "(suppositione dis-iunctd)",
+  "replace": "(suppositione disiunctâ)",
+  "why": "p. 120: line-end break joined whole; OCR 'd' for 'â' (the print's Latin accent). Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "with sufficient\n\nenergy.",
+  "replace": "with sufficient energy.",
+  "why": "p. 120: 'energy.' is the paragraph's last line, wrongly split off. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "necessitas inde terminal a,",
+  "replace": "necessitas indeterminata,",
+  "why": "p. 121: OCR 'inde terminal a' for 'indeterminata'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "/?) The second",
+  "replace": "β) The second",
+  "why": "p. 121: OCR '/?)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "of our salvation.83 In",
+  "replace": "of our salvation.85 In",
+  "why": "p. 122: OCR '83' for the note call '85'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "God, of [course,",
+  "replace": "God, of course,",
+  "why": "p. 122: a speck before 'course' read as '['. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "unattainable hie et nunc",
+  "replace": "unattainable hic et nunc",
+  "why": "p. 121: OCR 'hie' for 'hic'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "good work/' 90",
+  "replace": "good work.\" 90",
+  "why": "p. 123: OCR \"/'\" for the print's full stop and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "be anathema/' 91",
+  "replace": "be anathema.\" 91",
+  "why": "p. 123: OCR \"/'\" for the print's full stop and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "{speciale auxilium)",
+  "replace": "(speciale auxilium)",
+  "why": "p. 124: OCR '{' for the opening parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "actively Cooperates",
+  "replace": "actively cooperates",
+  "why": "p. 124: the print has lower-case 'coöperates', written 'cooperates' as settled for this book. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "{posse perseverare)",
+  "replace": "(posse perseverare)",
+  "why": "p. 124: OCR '{' for the opening parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "special gift riot included",
+  "replace": "special gift not included",
+  "why": "p. 125: OCR 'riot' for 'not'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "a) Our Divine Saviour",
+  "replace": "α) Our Divine Saviour",
+  "why": "p. 125: the print's italic list mark is the Greek 'α)'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "/?) That perseverance",
+  "replace": "β) That perseverance",
+  "why": "p. 125: OCR '/?)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Readings: — Suarez",
+  "replace": "READINGS: — Suarez",
+  "why": "p. 129: the list's opening word (small capitals) written 'READINGS' so the build leaves the list out, as in parts 01–06. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "continues": true,
+  "why": "p. 129: 'On St. Augustine and his teaching cfr.' continues the Readings list that ends passage 0096; the list is joined into one paragraph so the build leaves it out. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "1908.\n\nOn the heresy of Pelagianism",
+  "replace": "1908. On the heresy of Pelagianism",
+  "why": "p. 129: 'On the heresy of Pelagianism' is a further paragraph of the Readings list; joined into the list's one paragraph so the build leaves it out. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "pp. 604-608.\n\nOn Semi-Pelagianism",
+  "replace": "pp. 604-608. On Semi-Pelagianism",
+  "why": "p. 130: 'On Semi-Pelagianism' is a further paragraph of the Readings list; joined into the list's one paragraph so the build leaves it out. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "continues": true,
+  "why": "p. 130: 'On Jansenism cfr.' continues the Readings list that ends passage 0097; it belongs to the one list paragraph so the build leaves it out. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "i. State of the Question.",
+  "replace": "1. State of the Question.",
+  "why": "p. 131: OCR 'i.' for the numeral '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "a) An analysis of this definition",
+  "replace": "α) An analysis of this definition",
+  "why": "p. 131: the print's italic list mark is the Greek 'α)'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "that (i) merit",
+  "replace": "that (1) merit",
+  "why": "p. 131: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "P) Ethics and theology",
+  "replace": "β) Ethics and theology",
+  "why": "p. 132: OCR 'P)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "merit: ( i ) condign",
+  "replace": "merit: (1) condign",
+  "why": "p. 132: OCR '( i )' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "(meritum in-adaeqiiatum",
+  "replace": "(meritum inadaequatum",
+  "why": "p. 132: line-end break 'in-|adaequatum' joined whole (one Latin word), and OCR 'ii' for 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Johann Eck.4 No relation",
+  "replace": "Johann Eck.4\n\nNo relation",
+  "why": "p. 133: 'No relation of strict justice' opens a new paragraph (indented in print at the top of the page). Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "a) Despite the contrary",
+  "replace": "α) Despite the contrary",
+  "why": "p. 133: the print's italic list mark is the Greek 'α)'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "P) Capacity or disposition",
+  "replace": "β) Capacity or disposition",
+  "why": "p. 133: OCR 'P)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "{gratia prima vocans)",
+  "replace": "(gratia prima vocans)",
+  "why": "p. 135: OCR '{' for the opening parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "our merits/' 13",
+  "replace": "our merits,\" 13",
+  "why": "p. 136: OCR \"/'\" for the print's comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "based (i) on the disproportion",
+  "replace": "based (1) on the disproportion",
+  "why": "p. 138: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "as Udei proximo, saltern.",
+  "replace": "as fidei proxima saltem.",
+  "why": "p. 139: OCR 'Udei proximo, saltern.' for 'fidei proxima saltem.' (no comma in print). Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "congruously, *. e. as",
+  "replace": "congruously, i. e. as",
+  "why": "p. 139: OCR '*.' for 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "which denned that",
+  "replace": "which defined that",
+  "why": "p. 139: OCR 'denned' for 'defined'. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "{nullis praecedentibus mentis)",
+  "replace": "(nullis praecedentibus meritis)",
+  "why": "p. 139: OCR '{' for '(' and 'mentis' for 'meritis'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "{virtus) they",
+  "replace": "(virtus) they",
+  "why": "p. 140: OCR '{' for the opening parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "{gratia sequitur uaturam)",
+  "replace": "(gratia sequitur naturam)",
+  "why": "p. 140: OCR '{' for '(' and 'uaturam' for 'naturam'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "a) St. Augustine comments",
+  "replace": "α) St. Augustine comments",
+  "why": "p. 141: the print's italic list mark is the Greek 'α)'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "/?) Certain",
+  "replace": "β) Certain",
+  "why": "p. 141: OCR '/?)' for the print's italic list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "the chief role in",
+  "replace": "the chief rôle in",
+  "why": "p. 141: the print has 'rôle' with its accent. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "thou al-legest",
+  "replace": "thou allegest",
+  "why": "p. 142: word broken at a line end ('al-|legest'); joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "fidei proximo, saltern.",
+  "replace": "fidei proxima saltem.",
+  "why": "p. 142: OCR 'proximo, saltern' for the print's 'proxima saltem' (no comma). Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "{preces naturae)",
+  "replace": "(preces naturae)",
+  "why": "p. 142: OCR '{' for the opening parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "Cf r. Rom.",
+  "replace": "Cfr. Rom.",
+  "why": "p. 143: OCR split 'Cfr.'. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "can give or. withhold",
+  "replace": "can give or withhold",
+  "why": "p. 146: a speck read as a full stop after 'or'. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "Augustine says 4C that",
+  "replace": "Augustine says 46 that",
+  "why": "p. 146: OCR '4C' for the note call 46. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "grace ( capacitas",
+  "replace": "grace (capacitas",
+  "why": "p. 145: a space the OCR set inside the parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "Deus non dene-gat gratiam\" that is",
+  "replace": "Deus non denegat gratiam,\" that is",
+  "why": "p. 147: word broken at a line end ('dene-|gat') joined whole; the print has a comma before the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "ex viribns naturali-bns Dens non dene gat gratiam",
+  "replace": "ex viribus naturalibus Deus non denegat gratiam",
+  "why": "p. 148: OCR 'viribns', 'naturali-bns', 'Dens', 'dene gat' for 'viribus naturalibus Deus non denegat' (line-end break joined). Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "would be Semipelagiam,",
+  "replace": "would be Semipelagian,",
+  "why": "p. 148: misprint: the print has 'Semipelagiam' (wrong letter) for 'Semipelagian'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "refuse grace. ) This",
+  "replace": "refuse grace.) This",
+  "why": "p. 148: a space the OCR set inside the parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "obicem non po-nendo] Dens non dene gat gratiam",
+  "replace": "obicem non ponendo] Deus non denegat gratiam",
+  "why": "p. 149: line-end break 'po-|nendo' joined; OCR 'Dens', 'dene gat' for 'Deus', 'denegat'. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "Facienti quod est in se Dens non dene-gat gratiam, was",
+  "replace": "Facienti quod est in se Deus non denegat gratiam, was",
+  "why": "p. 150: OCR 'Dens' for 'Deus'; line-end break 'dene-|gat' joined. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "(facienti=qni facit)",
+  "replace": "(facienti=qui facit)",
+  "why": "p. 150: OCR 'qni' for 'qui'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "(facienti=qnia facit)",
+  "replace": "(facienti=quia facit)",
+  "why": "p. 151: OCR 'qnia' for 'quia'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "Readings: — Hurter",
+  "replace": "READINGS: — Hurter",
+  "why": "p. 151: the Readings list's opening word set to capitals 'READINGS:' (small capitals in print), as settled for this book, so the build leaves the list out. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "(voluntas Dei salviUca) may",
+  "replace": "(voluntas Dei salvifica) may",
+  "why": "p. 152: OCR 'salviUca' for 'salvifica'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "(voluntas prima s. antecedent)",
+  "replace": "(voluntas prima s. antecedens)",
+  "why": "p. 152: OCR 'antecedent' for 'antecedens'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "(voluntas Dei salviUca) in",
+  "replace": "(voluntas Dei salvifica) in",
+  "why": "p. 152: OCR 'salviUca' for 'salvifica'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "(voluntas secunda s. consequents)",
+  "replace": "(voluntas secunda s. consequens)",
+  "why": "p. 152: OCR 'consequents' for 'consequens'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "As voluntas antecedents it",
+  "replace": "As voluntas antecedens it",
+  "why": "p. 152: OCR 'antecedents' for 'antecedens'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "as voluntas consequents, on",
+  "replace": "as voluntas consequens, on",
+  "why": "p. 152: OCR 'consequents' for 'consequens'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "voluntas salviilca as",
+  "replace": "voluntas salvifica as",
+  "why": "p. 153: OCR 'salviilca' for 'salvifica'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "ARTICLE i\n",
+  "replace": "ARTICLE 1\n",
+  "why": "p. 153: OCR 'i' for the numeral 1 in the heading. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "vis. the fate",
+  "replace": "viz. the fate",
+  "why": "p. 153: OCR 'vis.' for 'viz.'. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "not (noluisti)\" Two",
+  "replace": "not (noluisti).\" Two",
+  "why": "p. 155: the print has a full stop before the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "fidei proximo, saltern.",
+  "replace": "fidei proxima saltem.",
+  "why": "p. 156: OCR 'proximo, saltern' for the print's 'proxima saltem' (no comma). Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "text: ( 1 ) Our",
+  "replace": "text: (1) Our",
+  "why": "p. 155: spaces the OCR set inside the parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "«) The Book",
+  "replace": "α) The Book",
+  "why": "p. 156: OCR '«)' for the print's italic list mark 'α)'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "made … Thou",
+  "replace": "made. … Thou",
+  "why": "p. 156: the print sets a full stop before the '. . .' ('made. . . . Thou'), kept as settled for this book. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Miser eris omnium",
+  "replace": "Misereris omnium",
+  "why": "p. 156: OCR split 'Misereris'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "(quoniam tuasunt;",
+  "replace": "(quoniam tua sunt;",
+  "why": "p. 157: OCR ran 'tua sunt' together. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "/?) 1 Tim.",
+  "replace": "β) 1 Tim.",
+  "why": "p. 157: OCR '/?)' for the print's italic list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "for all men … For",
+  "replace": "for all men. … For",
+  "why": "p. 157: the print sets a full stop before the '. . .' ('men. . . . For'), kept as settled for this book. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "the mediator-ship of Christ",
+  "replace": "the mediatorship of Christ",
+  "why": "p. 158: word broken at a line end ('mediator-|ship'); joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "the Redemption, (i) \"For",
+  "replace": "the Redemption. (1) \"For",
+  "why": "p. 158: OCR ',' for the full stop after 'Redemption' and '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "divine voluntas salviiica.",
+  "replace": "divine voluntas salvifica.",
+  "why": "p. 158: OCR 'salviiica' for 'salvifica'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "a) We must limit",
+  "replace": "α) We must limit",
+  "why": "p. 158: the print's italic list mark is the Greek 'α)'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "voluntas salviiica to be",
+  "replace": "voluntas salvifica to be",
+  "why": "p. 159: OCR 'salviiica' for 'salvifica'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "for all.\" 1S The",
+  "replace": "for all.\" 18 The",
+  "why": "p. 159: OCR '1S' for the note call 18. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "Obiectionum Vin-centianarum",
+  "replace": "Obiectionum Vincentianarum",
+  "why": "p. 159: word broken at a line end ('Vin-|centianarum'); joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "/?) St. Augustine",
+  "replace": "β) St. Augustine",
+  "why": "p. 160: OCR '/?)' for the print's italic list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "interpretation of I Tim. II, 4.",
+  "replace": "interpretation of 1 Tim. II, 4.",
+  "why": "p. 160: OCR 'I' for the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "Contra lulianum",
+  "replace": "Contra Iulianum",
+  "why": "p. 160: OCR 'lulianum' for 'Iulianum'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "De Cor-reptione",
+  "replace": "De Correptione",
+  "why": "p. 160: word broken at a line end ('Cor-|reptione'); joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "a plnralitas sensuum",
+  "replace": "a pluralitas sensuum",
+  "why": "p. 161: OCR 'plnralitas' for 'pluralitas'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "interpretations of i Tim.",
+  "replace": "interpretations of 1 Tim.",
+  "why": "p. 161: OCR 'i' for the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "voluntas salviiica as",
+  "replace": "voluntas salvifica as",
+  "why": "p. 161: OCR 'salviiica' for 'salvifica'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "saved, etc./ can",
+  "replace": "saved, etc.,' can",
+  "why": "p. 161: OCR '/' for the print's comma and closing single quotation mark ('etc.,'). Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "place.\" 27 Thesis III:",
+  "replace": "place.\" 27\n\nThesis III:",
+  "why": "p. 163: the heading 'Thesis III: ...' opens p. 163 as its own paragraph; it was run into the end of the St. Thomas quotation on p. 162. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "voluntas salviUca — a real crux theolo-gorum —",
+  "replace": "voluntas salvifica — a real crux theologorum —",
+  "why": "p. 163: OCR 'salviUca' for 'salvifica'; line-end break 'theolo-|gorum' joined whole (the Latin genitive 'theologorum'). Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "divine voluntas salviilca,",
+  "replace": "divine voluntas salvifica,",
+  "why": "p. 163: OCR 'salviilca' for 'salvifica'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "some theologians 2S that",
+  "replace": "some theologians 28 that",
+  "why": "p. 164: OCR '2S' for the note call 28. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "divine voluntas salviUca in",
+  "replace": "divine voluntas salvifica in",
+  "why": "p. 165: OCR 'salviUca' for 'salvifica'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "cited above30 clearly",
+  "replace": "cited above36 clearly",
+  "why": "p. 166: OCR '30' for the note call 36. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "i Tim. II, 438 applies",
+  "replace": "1 Tim. II, 4 applies",
+  "why": "p. 166: OCR 'i' for '1'; the note call 38 run into the verse number 4 is left out here, since the build cannot tell a call after a verse's figure from a figure of the reference. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "a redemption for all/' it",
+  "replace": "a redemption for all,\" it",
+  "why": "p. 167: OCR '/'' for the comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "god's will to give sufficient grace to all adult\n\nhuman beings in particular",
+  "replace": "GOD'S WILL TO GIVE SUFFICIENT GRACE TO ALL ADULT HUMAN BEINGS IN PARTICULAR",
+  "why": "p. 167: the article title is printed in capitals over two lines; one paragraph, in capitals as printed. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "sufficient grace (i) to the just",
+  "replace": "sufficient grace (1) to the just",
+  "why": "p. 168: OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "gratia proximo suMciens; in",
+  "replace": "gratia proxime sufficiens; in",
+  "why": "p. 168: OCR 'proximo suMciens' for 'proxime sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(gratia remote swfficiens)",
+  "replace": "(gratia remote sufficiens)",
+  "why": "p. 168: OCR 'swfficiens' for 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "he says: 'Therefore he",
+  "replace": "he says: \"Therefore he",
+  "why": "p. 170: OCR single for double opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "without exception.10 b) This dogma",
+  "replace": "without exception.10\n\nb) This dogma",
+  "why": "p. 170: 'b) This dogma' opens a new indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "to all men,\" n but",
+  "replace": "to all men,\" 11 but",
+  "why": "p. 170: OCR 'n' for the note call 11. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "a) A typical representative",
+  "replace": "α) A typical representative",
+  "why": "p. 170: the print's italic list mark is α) (book convention). Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "/?) The Jansenists",
+  "replace": "β) The Jansenists",
+  "why": "p. 171: OCR '/?' for the list mark β. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "De Uni-tate Ecclesiae",
+  "replace": "De Unitate Ecclesiae",
+  "why": "p. 171: line-end break 'Uni-|tate' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "His adopted 'children:",
+  "replace": "His adopted children:",
+  "why": "p. 172: a speck before 'children' read as a quotation mark; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "nemo tene-tur.21",
+  "replace": "nemo tenetur.21",
+  "why": "p. 172: line-end break 'tene-|tur' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "we must hold: (i) that",
+  "replace": "we must hold: (1) that",
+  "why": "p. 172: OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "«) A sufficient",
+  "replace": "α) A sufficient",
+  "why": "p. 173: OCR '«' for the list mark α. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "P) As for the teaching",
+  "replace": "β) As for the teaching",
+  "why": "p. 174: OCR 'P' for the list mark β. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "est gratia, qua lex",
+  "replace": "est gratia, quâ lex",
+  "why": "p. 174: the print has 'quâ' with its accent. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "God lead-eth thee",
+  "replace": "God leadeth thee",
+  "why": "p. 176: line-end break 'lead-|eth' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "(in-gravavit cor suum).3Q",
+  "replace": "(ingravavit cor suum).36",
+  "why": "p. 177: line-end break 'in-|gravavit' joined whole; OCR '3Q' for the note call 36. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "'outer darkness/ which",
+  "replace": "'outer darkness,' which",
+  "why": "p. 177: OCR '/' for the comma before the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "the will to believe/' 40",
+  "replace": "the will to believe.\" 40",
+  "why": "p. 178: OCR '/'' for the full stop and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "the unforgivable-ness of",
+  "replace": "the unforgivableness of",
+  "why": "p. 179: line-end break 'unforgivable-|ness' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "They are called in-Udeles negativi in contradistinction to the inHdeles positivi",
+  "replace": "They are called infideles negativi in contradistinction to the infideles positivi",
+  "why": "p. 179: line-end break 'in-|fideles' joined whole; OCR 'Udeles'/'Hdeles' for 'fideles'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "by Clement XL45",
+  "replace": "by Clement XI.45",
+  "why": "p. 180: OCR 'XL' for 'XI.'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "to the wicked.40 And",
+  "replace": "to the wicked.46 And",
+  "why": "p. 180: OCR '40' for the note call 46. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "(i Tim. IV, 10)",
+  "replace": "(1 Tim. IV, 10)",
+  "why": "p. 181: OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "Omnium Gentium 5i and",
+  "replace": "Omnium Gentium 54 and",
+  "why": "p. 182: OCR '5i' for the note call 54. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "attained justification …\" 60",
+  "replace": "attained justification. …\" 60",
+  "why": "p. 183: the print sets a full stop before the '. . .' ('justification. . . .'); kept as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "both fide explicitd and",
+  "replace": "both fide explicitâ and",
+  "why": "p. 183: OCR 'explicitd' for 'explicitâ' (accent as printed). Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "a) The defenders of the fides explicita",
+  "replace": "α) The defenders of the fides explicita",
+  "why": "p. 184: the italic list mark is printed as the Greek α), as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "as He 'sent St. Peter",
+  "replace": "as He sent St. Peter",
+  "why": "p. 184: a speck read as an apostrophe before 'sent'. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "P) The fides implicit a theory",
+  "replace": "β) The fides implicita theory",
+  "why": "p. 185: OCR 'P)' for the Greek list mark β); 'implicit a' run apart for 'implicita'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "by a quasi- faith based",
+  "replace": "by a quasi-faith based",
+  "why": "p. 186: 'quasi-faith' is printed with its hyphen inside the line; the space is spurious. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "Readings: — *Didacus Ruiz",
+  "replace": "READINGS: — *Didacus Ruiz",
+  "why": "p. 187: the Readings list's opening word set to capitals 'READINGS:' (small capitals in print), as settled for this book, so the build leaves the list out. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "i. What is Meant by Predestination.",
+  "replace": "1. What is Meant by Predestination.",
+  "why": "p. 187: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "fault. Cf r. Matth.",
+  "replace": "fault. Cfr. Matth.",
+  "why": "p. 187: OCR 'Cf r.' split for 'Cfr.'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "(praescientia faturorum)",
+  "replace": "(praescientia futurorum)",
+  "why": "p. 190: OCR 'faturorum' for 'futurorum'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "(initiam Udei)",
+  "replace": "(initium fidei)",
+  "why": "p. 190: OCR 'initiam Udei' for 'initium fidei'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "(praescivit, Trpoeyvw)",
+  "replace": "(praescivit, προέγνω)",
+  "why": "p. 191: Greek garbled by the OCR; retyped from the print. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "(praedestinavit, Trpowpure)",
+  "replace": "(praedestinavit, προώρισε)",
+  "why": "p. 191: Greek garbled by the OCR; retyped from the print. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "(vocavit, c^aX^e)",
+  "replace": "(vocavit, ἐκάλησε)",
+  "why": "p. 191: Greek garbled by the OCR; retyped from the print. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "(iustiiicavit, cSucaiW)",
+  "replace": "(iustificavit, ἐδικαίωσε)",
+  "why": "p. 191: OCR 'iustiiicavit' for 'iustificavit'; Greek garbled by the OCR, retyped from the print. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "(glorificavit, cSo&wrev)",
+  "replace": "(glorificavit, ἐδόξασεν)",
+  "why": "p. 191: Greek garbled by the OCR; retyped from the print. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "grace itself.\" u",
+  "replace": "grace itself.\" 14",
+  "why": "p. 192: OCR 'u' for the note call 14. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "«) The first is",
+  "replace": "α) The first is",
+  "why": "p. 192: OCR '«' for the Greek list mark α). Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "Cfr. Apoc. Ill, 5",
+  "replace": "Cfr. Apoc. III, 5",
+  "why": "p. 193: OCR 'Ill' for 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "\"liber scripHis \" of",
+  "replace": "\"liber scriptus \" of",
+  "why": "p. 193: OCR 'scripHis' for 'scriptus'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "\" Liber scriptus proferetur.\n\nIn quo totum continetur\" 20",
+  "replace": "\" Liber scriptus proferetur.\nIn quo totum continetur.\" 20",
+  "why": "p. 193: the two verse lines are one stanza, one line per line (single newline); the print has a full stop after 'continetur'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "P) If the divine decree",
+  "replace": "β) If the divine decree",
+  "why": "p. 193: OCR 'P)' for the Greek list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "who are.predestined",
+  "replace": "who are predestined",
+  "why": "p. 193: a speck read as a full stop between 'are' and 'predestined'. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "ad gloriam tantnm,",
+  "replace": "ad gloriam tantum,",
+  "why": "p. 197: OCR 'tantnm' for 'tantum'. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "ante praevisa merit a, others",
+  "replace": "ante praevisa merita, others",
+  "why": "p. 199: 'merit a' run apart for 'merita'. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "(a) In or dine intentionis",
+  "replace": "(a) In ordine intentionis",
+  "why": "p. 199: 'or dine' run apart for 'ordine'. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "or in or dine executionis",
+  "replace": "or in ordine executionis",
+  "why": "p. 199: 'or dine' run apart for 'ordine'. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "and a few violinists.38",
+  "replace": "and a few Molinists.38",
+  "why": "p. 200: OCR 'violinists' for 'Molinists'. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "shall be shortened … For",
+  "replace": "shall be shortened. … For",
+  "why": "p. 200: the print sets a full stop before the '. . .' ('shortened. . . .'); kept as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "(pvaeordinati, reraypJvot)",
+  "replace": "(praeordinati, τεταγμένοι)",
+  "why": "p. 201: OCR 'pvaeordinati, reraypJvot' for 'praeordinati, τεταγμένοι' (Greek retyped from the print). Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "TeTay/Jievoi is not synonymous with -rrporer ay fievoc or irpoupLviiivoi.",
+  "replace": "Τεταγμένοι is not synonymous with προτεταγμένοι or προωρισμένοι.",
+  "why": "p. 201: garbled Greek retyped from the print: 'Τεταγμένοι', 'προτεταγμένοι', 'προωρισμένοι'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "even if pvaeordinati were",
+  "replace": "even if praeordinati were",
+  "why": "p. 201: OCR 'pvaeordinati' for 'praeordinati'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "showeth mercy … He hath",
+  "replace": "showeth mercy. … He hath",
+  "why": "p. 202: the print sets a full stop before the '. . .' ('mercy. . . .'), kept as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "Cercia, Oswald",
+  "replace": "Cercià, Oswald",
+  "why": "p. 203: the print sets 'Cercià' with its accent. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "Came-rarius, Maldonatus,40 Toletus",
+  "replace": "Camerarius, Maldonatus,46 Toletus",
+  "why": "p. 204: line-end break 'Came-|rarius' joined whole; OCR '40' for the note call '46'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "lacks con-vincingness.50",
+  "replace": "lacks convincingness.50",
+  "why": "p. 204: line-end break 'con-|vincingness' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "ante praevisa merit a by",
+  "replace": "ante praevisa merita by",
+  "why": "p. 204: OCR 'merit a' split for 'merita'. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "in ordine execntionis",
+  "replace": "in ordine executionis",
+  "why": "p. 205: OCR 'execntionis' for 'executionis'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "in that day.\" 5S In writing",
+  "replace": "in that day.\" 58 In writing",
+  "why": "p. 207: OCR '5S' for the note call '58'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "(*. e. beginning)",
+  "replace": "(i. e. beginning)",
+  "why": "p. 208: OCR '*.' for 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "dedistis niihi manducare",
+  "replace": "dedistis mihi manducare",
+  "why": "p. 208: OCR 'niihi' for 'mihi'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "contention co that hell",
+  "replace": "contention 60 that hell",
+  "why": "p. 208: OCR 'co' for the note call '60'. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "few are chosen … Hence",
+  "replace": "few are chosen. … Hence",
+  "why": "p. 209: the print sets a full stop before the '. . .' ('chosen. . . .'), kept as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "Ysambert,70 and",
+  "replace": "Ysambert,76 and",
+  "why": "p. 211: OCR '70' for the note call '76'. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "that voliintate consequente",
+  "replace": "that voluntate consequente",
+  "why": "p. 211: OCR 'voliintate' for 'voluntate'. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "their damnation.\" x",
+  "replace": "their damnation.\" 1",
+  "why": "p. 212: OCR 'x' for the note call '1'. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "i. Heretical Predestinarianism",
+  "replace": "1. Heretical Predestinarianism",
+  "why": "p. 212: OCR 'i.' for the figure '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "divine decree.3 According to this",
+  "replace": "divine decree.3\n\nAccording to this",
+  "why": "p. 213: 'According to this abominable heresy' opens a new paragraph (indented in print). Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "mainly on I Pet. II, 7 sq.",
+  "replace": "mainly on 1 Pet. II, 7 sq.",
+  "why": "p. 214: OCR 'I' for the figure '1' ('1 Pet.'). Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "Is. VIII, 14 12 and Matth.",
+  "replace": "Is. VIII, 14 and Matth.",
+  "why": "p. 214: the note call 12 after the verse figure 14 is left out here, since the build cannot tell a call after a verse's figure from a figure of the reference. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "sed etiam terminum ad quern, scil. poenam sire damni",
+  "replace": "sed etiam terminum ad quem, scil. poenam sive damni",
+  "why": "p. 216: OCR 'quern' for 'quem' and 'sire' for 'sive'. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "ut beneHcio indebito, non vero terminum ad quern, quia",
+  "replace": "ut beneficio indebito, non vero terminum ad quem, quia",
+  "why": "p. 216: OCR 'beneHcio' for 'beneficio' and 'quern' for 'quem'. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "aut nlli poenae",
+  "replace": "aut ulli poenae",
+  "why": "p. 216: OCR 'nlli' for 'ulli'. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "sensus deputandus!' 18",
+  "replace": "sensus deputandus.\" 18",
+  "why": "p. 216: OCR '!'' for the print's full stop and closing quotation mark ('deputandus.\"'). Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "the massa dam-nata, find",
+  "replace": "the massa damnata, find",
+  "why": "p. 216: line-end break 'dam-|nata' joined whole (Latin 'damnata'). Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "sive sensus; ilia vero",
+  "replace": "sive sensus; illa vero",
+  "why": "p. 216: OCR 'ilia' for 'illa'. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "(nihil damna-tionis)",
+  "replace": "(nihil damnationis)",
+  "why": "p. 217: line-end break 'damna-|tionis' joined whole (Latin 'damnationis'). Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "\"embellish the universe/' had",
+  "replace": "\"embellish the universe,\" had",
+  "why": "p. 217: OCR '/'' for the print's comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "a) For one thus negatively",
+  "replace": "α) For one thus negatively",
+  "why": "p. 219: the italic list mark is printed as the Greek α), as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "ineffectual velleitas.24c But",
+  "replace": "ineffectual velleitas.24 But",
+  "why": "p. 219: a spurious 'c' after the note call '24'. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "/?) The cruel absurdity",
+  "replace": "β) The cruel absurdity",
+  "why": "p. 219: OCR '/?)' for the Greek list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "should not attain it … In virtue",
+  "replace": "should not attain it. … In virtue",
+  "why": "p. 219: the print sets a full stop before the '. . .' ('it. . . .'), kept as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "7) Practically it makes",
+  "replace": "γ) Practically it makes",
+  "why": "p. 221: OCR '7)' for the Greek list mark γ). Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "Readings: — *Ruiz",
+  "replace": "READINGS: — *Ruiz",
+  "why": "p. 221: the Readings list's opening word set to capitals 'READINGS:' (small capitals in print), as settled for this book, so the build leaves the list out. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "SECTION i\n\n",
+  "replace": "SECTION 1\n\n",
+  "why": "p. 223: OCR 'i' for the figure '1' in the numeral line. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "REFORMERS AND\n\nTHE JANSENISTS",
+  "replace": "REFORMERS AND THE JANSENISTS",
+  "why": "p. 223: the section title runs over two lines in print; joined into one heading paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0166",
+  "find": "i. The Heretical Errors of Luther, Calvin, AND JANSENIUS CONTRASTED WlTH THE OR-THODOX Teaching of the Church.",
+  "replace": "1. The Heretical Errors of Luther, Calvin, and Jansenius Contrasted With the Orthodox Teaching of the Church.",
+  "why": "p. 223: run-in head in small capitals written in normal case as printed; OCR 'i' for '1', 'WlTH' for 'With'; the unsure break 'OR-|THODOX' is a word broken at the line end, joined 'Orthodox'. Checked against the page image."
+ },
+ {
+  "passage": "0166",
+  "find": "asserting: (i) that",
+  "replace": "asserting: (1) that",
+  "why": "p. 223: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "grace maybe outlined",
+  "replace": "grace may be outlined",
+  "why": "p. 225: OCR ran 'may' and 'be' together across the line end ('may' / 'be'). Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "continually-contending",
+  "replace": "continually contending",
+  "why": "p. 225: the unsure break is two words, 'continually' ending the line with no hyphen and 'contending' opening the next. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "becomes efRcax or",
+  "replace": "becomes efficax or",
+  "why": "p. 225: OCR 'efRcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "gratia parva sive sufUciens.",
+  "replace": "gratia parva sive sufficiens.",
+  "why": "p. 225: OCR 'sufUciens' for 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "Bull \"Cum occasioned of May",
+  "replace": "Bull \"Cum occasione,\" of May",
+  "why": "p. 226: OCR 'occasioned' for 'occasione,\"'. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "overpowered by grace. a) The operation",
+  "replace": "overpowered by grace.\n\na) The operation",
+  "why": "p. 227: 'a) The operation' opens a new indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "turn to you,' u we",
+  "replace": "turn to you,' 11 we",
+  "why": "p. 227: OCR 'u' for the note call '11'. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "shall be converted/ 12",
+  "replace": "shall be converted,' 12",
+  "why": "p. 227: OCR '/' for the comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0170",
+  "find": "with great Confidence.",
+  "replace": "with great confidence.",
+  "why": "p. 228: print has lower-case 'confidence' (a speck before the c read as a capital). Checked against the page image."
+ },
+ {
+  "passage": "0171",
+  "find": "Readings: — *Bellarmine",
+  "replace": "READINGS: — *Bellarmine",
+  "why": "p. 230: the Readings list's opening word set to capitals 'READINGS:' (small capitals in print), as settled for this book, so the build leaves the list out. Checked against the page image."
+ },
+ {
+  "passage": "0171",
+  "find": "Freiburg 1901. THEOLOGICAL SYSTEMS DEVISED TO HARMONIZE\n\nTHE DOGMAS OF GRACE AND FREE-WILL",
+  "replace": "Freiburg 1901.\n\nSECTION 2\n\nTHEOLOGICAL SYSTEMS DEVISED TO HARMONIZE THE DOGMAS OF GRACE AND FREE-WILL",
+  "why": "p. 231: the heading was run into the Readings list; its numeral line 'SECTION 2' was lost, and the two-line title is one heading paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0171",
+  "find": "ascertain how freewill is affected",
+  "replace": "ascertain how free-will is affected",
+  "why": "p. 231: 'free-|will' broken at the line end; the book prints 'free-will' inside a line (same page). Checked against the page image."
+ },
+ {
+  "passage": "0171",
+  "find": "ARTICLE i\n\n",
+  "replace": "ARTICLE 1\n\n",
+  "why": "p. 232: OCR 'i' for the figure '1' in the numeral line. Checked against the page image."
+ },
+ {
+  "passage": "0171",
+  "find": "gratia efUcax ab int rinse co s. per se",
+  "replace": "gratia efficax ab intrinseco s. per se",
+  "why": "p. 232: OCR 'efUcax' for 'efficax' and 'int rinse co' for 'intrinseco'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "i. The Thomistic Theory of Grace.",
+  "replace": "1. The Thomistic Theory of Grace.",
+  "why": "p. 232: OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "theologian Banez (i 528-1 604).",
+  "replace": "theologian Bañez (1528-1604).",
+  "why": "p. 232: print 'Bañez' with its tilde (as settled); OCR 'i 528-1 604' for '1528-1604'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "motor primus}",
+  "replace": "motor primus.1",
+  "why": "p. 232: OCR '}' for the full stop and note call '.1'. Checked against the page image."
+ },
+ {
+  "passage": "0173",
+  "find": "(concursas generalis)",
+  "replace": "(concursus generalis)",
+  "why": "p. 233: OCR 'concursas' for 'concursus'. Checked against the page image."
+ },
+ {
+  "passage": "0173",
+  "find": "not a mere motto, but",
+  "replace": "not a mere motio, but",
+  "why": "p. 233: OCR 'motto' for the Latin 'motio'. Checked against the page image."
+ },
+ {
+  "passage": "0173",
+  "find": "(praemotio physica).9 It is",
+  "replace": "(praemotio physica).6 It is",
+  "why": "p. 234: the note call is '6'; OCR read '9'. Checked against the page image."
+ },
+ {
+  "passage": "0174",
+  "find": "the gratia e flic ax, which",
+  "replace": "the gratia efficax, which",
+  "why": "p. 235: OCR 'e flic ax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0174",
+  "find": "necessity {necessitate",
+  "replace": "necessity (necessitate",
+  "why": "p. 235: OCR '{' for '('. Checked against the page image."
+ },
+ {
+  "passage": "0174",
+  "find": "(gratia eflicax db intrinseco sive per se),13",
+  "replace": "(gratia efficax ab intrinseco sive per se).13",
+  "why": "p. 235: OCR 'eflicax db' for 'efficax ab'; print has a full stop, not a comma, before the call 13. Checked against the page image."
+ },
+ {
+  "passage": "0174",
+  "find": "ad unum.1*",
+  "replace": "ad unum.14",
+  "why": "p. 236: OCR '1*' for the note call '14'. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "its weak points. A.. The Thomistic",
+  "replace": "its weak points.\n\nA. The Thomistic",
+  "why": "p. 237: 'A. The Thomistic conception' opens a new indented paragraph; OCR doubled the full stop after 'A'. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "theological difficulties. (1) To draw",
+  "replace": "theological difficulties.\n\n(1) To draw",
+  "why": "p. 237: '(1) To draw' opens a new indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "of their system. a) Sufficient grace",
+  "replace": "of their system.\n\na) Sufficient grace",
+  "why": "p. 237: 'a) Sufficient grace' opens a new indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "new grace (gratia eificax).",
+  "replace": "new grace (gratia efficax).",
+  "why": "p. 238: OCR 'eificax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "is denied the gratia eificax, it",
+  "replace": "is denied the gratia efficax, it",
+  "why": "p. 238: OCR 'eificax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "the gratia suifi-ciens there",
+  "replace": "the gratia sufficiens there",
+  "why": "p. 238: OCR 'suifi-' for 'suffi-'; the unsure break is the Latin word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "the gr-atia ah intrinseco eificax?",
+  "replace": "the gratia ab intrinseco efficax?",
+  "why": "p. 238: OCR 'gr-atia ah' for 'gratia ab' and 'eificax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "predetermining gratia eflicax, to merit",
+  "replace": "predetermining gratia efficax, to merit",
+  "why": "p. 238-239: OCR 'eflicax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "unworthy of the gratia eflicax.",
+  "replace": "unworthy of the gratia efficax.",
+  "why": "p. 239: OCR 'eflicax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "the gratia per se eflicax, as",
+  "replace": "the gratia per se efficax, as",
+  "why": "p. 239: OCR 'eflicax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "the gratia sufliciens and the gratia eflicax per se.",
+  "replace": "the gratia sufficiens and the gratia efficax per se.",
+  "why": "p. 239: OCR 'sufliciens' and 'eflicax' for 'sufficiens' and 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "nisi sit eiflca-citer determinata a prima [scil. per applicationem poten-tiae ad actum]\" that",
+  "replace": "nisi sit efficaciter determinata a prima [scil. per applicationem potentiae ad actum],\" that",
+  "why": "p. 239: OCR 'eiflca-' for 'effica-'; the unsure breaks 'effica-|citer' and 'poten-|tiae' are Latin words broken at the line end, joined whole; print has a comma after the bracket. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "praedetenninatio ad itnitm, inevitably",
+  "replace": "praedeterminatio ad unum, inevitably",
+  "why": "p. 240: OCR 'praedetenninatio ad itnitm' for 'praedeterminatio ad unum'. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "a) It is important",
+  "replace": "α) It is important",
+  "why": "p. 240: italic list mark, written the Greek α) as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "praevia detenninatio ad wum,",
+  "replace": "praevia determinatio ad unum,",
+  "why": "p. 240: OCR 'detenninatio ad wum' for 'determinatio ad unum'. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "a deter nunatio ad imam,",
+  "replace": "a determinatio ad unum,",
+  "why": "p. 240: OCR 'deter nunatio ad imam' for 'determinatio ad unum'. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "the gratia per se efhcax operates",
+  "replace": "the gratia per se efficax operates",
+  "why": "p. 240: OCR 'efhcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "\"actio Dei, qua voluntatcm humanam, priusquam se determinet, ita ad actum movct insupcr-abili virtute, ut voluntas nequeat omission em sui actus cum ilia praemotione",
+  "replace": "\"actio Dei, quâ voluntatem humanam, priusquam se determinet, ita ad actum movet insuperabili virtute, ut voluntas nequeat omissionem sui actus cum illa praemotione",
+  "why": "p. 240: Latin misreads: print 'quâ' (accent), 'voluntatem', 'movet', 'insuperabili' (the unsure break 'insuper-|abili' joined whole), 'omissionem', 'illa'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "/?) The Thomists",
+  "replace": "β) The Thomists",
+  "why": "p. 241: OCR '/?' for the Greek list mark 'β'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "between necessitous consequentis",
+  "replace": "between necessitas consequentis",
+  "why": "p. 241: OCR 'necessitous' for the Latin 'necessitas'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "to perform som.e definite",
+  "replace": "to perform some definite",
+  "why": "p. 242: OCR read a speck as a stop inside 'some'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "praemotio physic a which",
+  "replace": "praemotio physica which",
+  "why": "p. 242: OCR split 'physica'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "as indifferent.\" 2G That",
+  "replace": "as indifferent.\" 26 That",
+  "why": "p. 242: OCR '2G' for the note call '26'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "Thomistic praemotio ad anum.",
+  "replace": "Thomistic praemotio ad unum.",
+  "why": "p. 242: OCR 'anum' for 'unum'. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "y) To escape",
+  "replace": "γ) To escape",
+  "why": "p. 242: OCR 'y' for the Greek list mark 'γ'. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "efficaciter praemotnm a gratia",
+  "replace": "efficaciter praemotum a gratia",
+  "why": "p. 242: OCR 'praemotnm' for 'praemotum'. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "\" Ut si die as, sedens potest stare, signiiicat in sensu composito, quod possit sedere simid et stare; … in sensu diviso, quod sedens sub sessione retinet po-tentiam standi, non tamen componendi stationcm cum sessione. Uno verbo: sensus compo'situs importat po-tcntiam simultancitatis, sensus divisus simultaneitatem potentiate.\"",
+  "replace": "\" Ut si dicas, sedens potest stare, significat in sensu composito, quod possit sedere simul et stare; … in sensu diviso, quod sedens sub sessione retinet potentiam standi, non tamen componendi stationem cum sessione. Uno verbo: sensus compositus importat potentiam simultaneitatis, sensus divisus simultaneitatem potentiae.\"",
+  "why": "pp. 242-243: Latin misreads: 'dicas', 'significat', 'simul', 'stationem', 'compositus', 'simultaneitatis', 'potentiae'; the unsure breaks 'po-|tentiam' and 'po-|tcntiam' are the Latin 'potentiam' broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "8) It is at this",
+  "replace": "δ) It is at this",
+  "why": "p. 243: OCR '8' for the Greek list mark 'δ'. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "the gratia suifi-ciens, to which",
+  "replace": "the gratia sufficiens, to which",
+  "why": "p. 244: OCR 'suifi-' for 'suffi-'; the unsure break is the Latin word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "be the gratia efhcax.",
+  "replace": "be the gratia efficax.",
+  "why": "p. 244: OCR 'efhcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "rather than resist ere (sensus compo situs),",
+  "replace": "rather than resistere (sensus compositus),",
+  "why": "p. 244: OCR split 'resistere' and 'compositus'. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "(posse re-sistere).30",
+  "replace": "(posse resistere).30",
+  "why": "p. 244: the unsure break 're-|sistere' is the Latin word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "a) Under a rigorous",
+  "replace": "α) Under a rigorous",
+  "why": "p. 246: the print's italic list mark is the Greek α), per the volume's convention. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "per se eflicax, so sin",
+  "replace": "per se efficax, so sin",
+  "why": "p. 246: OCR 'eflicax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "motor primus?4' Without",
+  "replace": "motor primus.34 Without",
+  "why": "p. 246: OCR misread the stop and note call 34 as '?4''. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "Banez says on this point",
+  "replace": "Bañez says on this point",
+  "why": "p. 246: the print has 'Bañez' with the tilde. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "p) Against the logic",
+  "replace": "β) Against the logic",
+  "why": "p. 247: OCR 'p)' for the Greek list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "concursus simnlta-neus, on",
+  "replace": "concursus simultaneus, on",
+  "why": "p. 248: OCR 'simnlta-neus' (line-end break) for 'simultaneus'. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "concursus oblatns, which",
+  "replace": "concursus oblatus, which",
+  "why": "p. 248: OCR 'oblatns' for 'oblatus'. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "gratia per se efhcax, hold",
+  "replace": "gratia per se efficax, hold",
+  "why": "p. 249: OCR 'efhcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "prae deter minatio moralis",
+  "replace": "praedeterminatio moralis",
+  "why": "p. 249: OCR split 'praedeterminatio' into three. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "d'Yse de Saleon,",
+  "replace": "d'Yse de Saléon,",
+  "why": "p. 249: the print has 'Saléon' with the accent. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "(delectatio camalis,",
+  "replace": "(delectatio carnalis,",
+  "why": "p. 250: OCR 'camalis' for 'carnalis'. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "(*. e. grace) is weaker",
+  "replace": "(i. e. grace) is weaker",
+  "why": "p. 250: OCR '*.' for 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "(gratia efhcax) to become",
+  "replace": "(gratia efficax) to become",
+  "why": "p. 250: OCR 'efhcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "gratia efhcax ab intrinseco sive per se.iA",
+  "replace": "gratia efficax ab intrinseco sive per se.44",
+  "why": "p. 250: OCR 'efhcax' for 'efficax', and note call 44 misread as 'iA'. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "Jansenius: ( 1 ) Actual",
+  "replace": "Jansenius: (1) Actual",
+  "why": "p. 249: spaces the OCR set inside the parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "gratia efHcax ab intrinseco",
+  "replace": "gratia efficax ab intrinseco",
+  "why": "p. 250: OCR 'efHcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "{gratia efhcax, adiutorium quo)",
+  "replace": "(gratia efficax, adiutorium quo)",
+  "why": "p. 251: OCR '{' for '(' and 'efhcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "(gratia sufhciens,",
+  "replace": "(gratia sufficiens,",
+  "why": "p. 251: OCR 'sufhciens' for 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "indifferentia iudicii.^ By",
+  "replace": "indifferentia iudicii.46 By",
+  "why": "p. 251: note call 46 misread as '^'. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "Augustinus Hippon-ensis",
+  "replace": "Augustinus Hipponensis",
+  "why": "p. 252: line-end break 'Hippon-|ensis' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "delectatio victrixf What",
+  "replace": "delectatio victrix? What",
+  "why": "p. 252: OCR 'f' for the question mark. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "gratia magna*2, is found",
+  "replace": "gratia magna48 is found",
+  "why": "p. 252: note call 48 misread as '*2,'. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "(gratia remote suf-iiciens)",
+  "replace": "(gratia remote sufficiens)",
+  "why": "p. 253: line-end break 'suf-|iiciens' with OCR 'ii' for 'ffi'; the word is 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "(gratia proxime sufftciens)",
+  "replace": "(gratia proxime sufficiens)",
+  "why": "p. 253: OCR 'sufftciens' for 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "note of sin.52 The second",
+  "replace": "note of sin.52\n\nThe second",
+  "why": "p. 254: 'The second and third principles' opens an indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0188",
+  "find": "Readings: — The literature",
+  "replace": "READINGS: — The literature",
+  "why": "p. 254: Readings list opening word set to capitals so the build leaves the list out. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "continues": true,
+  "why": "p. 254: 'On the Thomist side' carries on the Readings list of 0188 (list convention: a passage that carries on a list is marked continues). Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "(Switzerland) 1907.\n\nOn the Augustinian side:",
+  "replace": "(Switzerland) 1907. On the Augustinian side:",
+  "why": "p. 255: the Readings list runs on; joined into one paragraph so the build leaves it out whole. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "Louvain 1668.\n\nFor a list of Molinistic",
+  "replace": "Louvain 1668. For a list of Molinistic",
+  "why": "p. 255: last line of the Readings list joined into the list's paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "efficacious grace as efhcax ab extrinseco",
+  "replace": "efficacious grace as efficax ab extrinseco",
+  "why": "p. 255: OCR 'efhcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "Spanish Dominican Banez and",
+  "replace": "Spanish Dominican Bañez and",
+  "why": "p. 255: the print has 'Bañez' with the tilde. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "followers of Banez and",
+  "replace": "followers of Bañez and",
+  "why": "p. 255: the print has 'Bañez' with the tilde. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "as heretical.1 While Thomism",
+  "replace": "as heretical.1\n\nWhile Thomism",
+  "why": "p. 256: 'While Thomism devoted' opens an indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "I. Molinism. — Molinism",
+  "replace": "1. Molinism. — Molinism",
+  "why": "p. 256: OCR 'I.' for the numeral '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "cum Gratiae Bonis at Lisbon",
+  "replace": "cum Gratiae Donis at Lisbon",
+  "why": "p. 256: OCR 'Bonis' for 'Donis'. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "inefficacious (inefiicax)",
+  "replace": "inefficacious (inefficax)",
+  "why": "p. 256: OCR 'inefiicax' for 'inefficax'. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "{gratia mere sufficient)",
+  "replace": "(gratia mere sufficiens)",
+  "why": "p. 256: OCR '{' for '(' and 'sufficient' for the Latin 'sufficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "one course of action. Third, Molinism",
+  "replace": "one course of action.\n\nThird, Molinism",
+  "why": "p. 259: 'Third, Molinism explains' opens an indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "to safeguard freewill, the",
+  "replace": "to safeguard free-will, the",
+  "why": "p. 259: line-end break 'free-|will'; the book prints 'free-will' inside lines. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "\" Deus facit, si volumns\" but",
+  "replace": "\" Deus facit, si volumus,\" but",
+  "why": "p. 259: OCR 'volumns' for 'volumus', and the comma before the closing quotation mark dropped. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "ut faciamus\" \" Deus ipse",
+  "replace": "ut faciamus,\" \" Deus ipse",
+  "why": "p. 259: comma before the closing quotation mark dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "et facere et periicere,",
+  "replace": "et facere et perficere,",
+  "why": "p. 259: OCR 'periicere' for 'perficere'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "inter earn gratiam",
+  "replace": "inter eam gratiam",
+  "why": "p. 261: OCR 'earn' for 'eam'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "effectum re ipsa habet",
+  "replace": "effectum re ipsâ habet",
+  "why": "p. 261: the print has 'ipsâ' with the accent. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "et earn quant sufficientem",
+  "replace": "et eam quam sufficientem",
+  "why": "p. 261: OCR 'earn quant' for 'eam quam'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "in ipso acta primo",
+  "replace": "in ipso actu primo",
+  "why": "p. 261: OCR 'acta' for 'actu'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "quod positd scientid conditionalium [scientid media]",
+  "replace": "quod positâ scientiâ conditionalium [scientiâ mediâ]",
+  "why": "p. 261: OCR 'd' for 'â' (positâ, scientiâ) and dropped accent on 'mediâ'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "praevidis-set.",
+  "replace": "praevidisset.",
+  "why": "p. 261: line-end break 'praevidis-|set' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "bene-iicii plus aliqiiid",
+  "replace": "beneficii plus aliquid",
+  "why": "p. 261: line-end break 'bene-|ficii' (OCR 'iicii') joined, and OCR 'aliqiiid' for 'aliquid'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "quant in sufdcienti",
+  "replace": "quam in sufficienti",
+  "why": "p. 261: OCR 'quant' for 'quam' and 'sufdcienti' for 'sufficienti'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "ut re ipsa faciamus",
+  "replace": "ut re ipsâ faciamus",
+  "why": "p. 261: the print has 'ipsâ' with the accent. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "gratiam qua facere",
+  "replace": "gratiam quâ facere",
+  "why": "p. 261: the print has 'quâ' with the accent. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "de per s ever antia",
+  "replace": "de perseverantia",
+  "why": "p. 261: OCR split 'perseverantia'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "dubio donum est\" This",
+  "replace": "dubio donum est.\" This",
+  "why": "p. 261: full stop before the closing quotation mark dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "gratia congrna and",
+  "replace": "gratia congrua and",
+  "why": "p. 262: OCR 'congrna' for 'congrua'. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "incongrua sive inefUcax",
+  "replace": "incongrua sive inefficax",
+  "why": "p. 263: OCR 'inefUcax' for 'inefficax'. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "important role to grace",
+  "replace": "important rôle to grace",
+  "why": "p. 263: the print has 'rôle' with the accent. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "by the exam-pie of",
+  "replace": "by the example of",
+  "why": "p. 263: line-end break 'exam-|ple' (OCR 'pie') joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "(gratia congrua s. efhcax)",
+  "replace": "(gratia congrua s. efficax)",
+  "why": "p. 264: OCR 'efhcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "and occasional De Grat. et Lib. Arbitr., ed. Fevre, t. V, p. 533. ally even",
+  "replace": "and occasionally even",
+  "why": "p. 264/265: page-foot note 13 ran into the text across the page turn; removed and 'occasion-|ally' joined. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "gratia efficax {congrua)",
+  "replace": "gratia efficax (congrua)",
+  "why": "p. 265: OCR '{' for '('. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "\"Dens facit, ut faciamus,\" \"Dens est, qui discernit\" etc.",
+  "replace": "\"Deus facit, ut faciamus,\" \"Deus est, qui discernit,\" etc.",
+  "why": "p. 265: OCR 'Dens' for 'Deus' twice, and the comma before the closing quotation mark dropped. Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "power {efficacia virtutis)",
+  "replace": "power (efficacia virtutis)",
+  "why": "p. 265: OCR '{' for the opening parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "union {efficacia connexions)",
+  "replace": "union (efficacia connexionis)",
+  "why": "p. 265: OCR '{' for the opening parenthesis and 'connexions' for 'connexionis'. Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "success {efficacia infallibilitatis)",
+  "replace": "success (efficacia infallibilitatis)",
+  "why": "p. 265: OCR '{' for the opening parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "God {scientia media)",
+  "replace": "God (scientia media)",
+  "why": "p. 265: OCR '{' for the opening parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "gratia efUcax ab intrinseco, and",
+  "replace": "gratia efficax ab intrinseco, and",
+  "why": "p. 267: OCR 'efUcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "gratia efUcax ab extrinseco. The",
+  "replace": "gratia efficax ab extrinseco. The",
+  "why": "p. 267: OCR 'efUcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "gratia efdcax ab intrinseco",
+  "replace": "gratia efficax ab intrinseco",
+  "why": "p. 267: OCR 'efdcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "indispensable role in",
+  "replace": "indispensable rôle in",
+  "why": "p. 268: the print has 'rôle' with its accent (settled for this volume). Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "and -intrinsically",
+  "replace": "and intrinsically",
+  "why": "p. 268: a speck before 'intrinsically' read as a hyphen; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "gratia efhcax ab intrinseco and gratia efUcax ab extrinseco",
+  "replace": "gratia efficax ab intrinseco and gratia efficax ab extrinseco",
+  "why": "p. 268: OCR 'efhcax' and 'efUcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "(effcctus orationis)",
+  "replace": "(effectus orationis)",
+  "why": "p. 268: OCR 'effcctus' for 'effectus'. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "a volun-tarium in causa",
+  "replace": "a voluntarium in causa",
+  "why": "p. 269: unsure line-end break 'volun-|tarium': one word, 'voluntarium'. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "praedeterminantibiis",
+  "replace": "praedeterminantibus",
+  "why": "p. 269: OCR 'praedeterminantibiis' for 'praedeterminantibus'. Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "Readings: — Molinistic",
+  "replace": "READINGS: — Molinistic",
+  "why": "p. 269: the Readings list's opening word (small capitals) set to 'READINGS:' so the build leaves the list out, as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "continues": true,
+  "why": "p. 270: 'Among the theologians who have tried to harmonize' carries on the Readings list that ends passage 0199 (list convention: a passage that carries on a list is marked continues). Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "Rome 1904.\n\nThe history of the great controversy",
+  "replace": "Rome 1904. The history of the great controversy",
+  "why": "p. 270: 'The history of the great controversy' is a further paragraph of the Readings list; joined into the list's one paragraph so the build leaves it out. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "chapters: (i) of the Process",
+  "replace": "chapters: (1) of the Process",
+  "why": "p. 271: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "SANCTIFYING GRACE, OR THE\n\nPROCESS OF JUSTIFICATION",
+  "replace": "SANCTIFYING GRACE, OR THE PROCESS OF JUSTIFICATION",
+  "why": "p. 272: the chapter title runs over two lines; one heading paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "whose decrees * contain",
+  "replace": "whose decrees1 contain",
+  "why": "p. 272: the note call '1' was read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "God.\n\nTHE NECESSITY OF FAITH FOR JUSTIFICATION",
+  "replace": "God.\n\nSECTION 1\n\nTHE NECESSITY OF FAITH FOR JUSTIFICATION",
+  "why": "p. 274: the numeral line 'SECTION 1' over the section title was lost; restored as its own heading paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "i. The Lutheran Heresy",
+  "replace": "1. The Lutheran Heresy",
+  "why": "p. 274: OCR 'i.' for '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "but they denned justifying",
+  "replace": "but they defined justifying",
+  "why": "p. 274: OCR 'denned' for 'defined'. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "faith: (i) belief",
+  "replace": "faith: (1) belief",
+  "why": "p. 274: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "fides historic a.",
+  "replace": "fides historica.",
+  "why": "p. 275: 'historica' split in two by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "a) Mark XVI, 15 sq.",
+  "replace": "α) Mark XVI, 15 sq.",
+  "why": "p. 276: the italic list mark is Greek 'α)', as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "P) St. Paul in his Epistles",
+  "replace": "β) St. Paul in his Epistles",
+  "why": "p. 276: OCR 'P)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "knowledge, viz,: the resurrection",
+  "replace": "knowledge, viz.: the resurrection",
+  "why": "p. 277: OCR 'viz,:' for 'viz.:'. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "7) The Lutherans appeal",
+  "replace": "γ) The Lutherans appeal",
+  "why": "p. 277: OCR '7)' for the Greek list mark 'γ)'. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "and Heb. XI, I. But",
+  "replace": "and Heb. XI, 1. But",
+  "why": "p. 277: OCR 'I' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "The word -nicm* occurs",
+  "replace": "The word πίστις occurs",
+  "why": "p. 277: the Greek 'πίστις' garbled by the OCR; retyped from the print. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "employ Trto-rts in the sense",
+  "replace": "employ πίστις in the sense",
+  "why": "p. 278: the Greek 'πίστις' garbled by the OCR; retyped from the print. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "a) St. Fulgentius of Ruspe",
+  "replace": "α) St. Fulgentius of Ruspe",
+  "why": "p. 278: the italic list mark is Greek 'α)', as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "de Regida Verae",
+  "replace": "de Regula Verae",
+  "why": "p. 278: OCR 'Regida' for 'Regula'. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "by vera -fides he",
+  "replace": "by vera fides he",
+  "why": "p. 279: a speck before 'fides' read as a hyphen; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "P) This teaching is corroborated",
+  "replace": "β) This teaching is corroborated",
+  "why": "p. 279: OCR 'P)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "fides fidncialis",
+  "replace": "fides fiducialis",
+  "why": "p. 279: OCR 'fidncialis' for 'fiducialis'. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "{fideles, TTLdTot^ to distinguish them from false believers or heretics (haeretici, alPr)TLKoLf from alPeia6ait to choose)",
+  "replace": "(fideles, πιστοί), to distinguish them from false believers or heretics (haeretici, αἱρητικοί, from αἱρεῖσθαι, to choose)",
+  "why": "p. 279: the parenthesis and the Greek words garbled by the OCR; retyped from the print ('πιστοί', 'αἱρητικοί' as printed with η, 'αἱρεῖσθαι'). Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "«) The first question",
+  "replace": "α) The first question",
+  "why": "p. 280: OCR '«)' for the Greek list mark 'α)'. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "fide implicitd.ie More is of course demanded of educated\n\ni6Cfr. Mark XVI, 15 sq.; Gal. I, 6 sqq.; Tit. Ill, 10 sq. persons and those",
+  "replace": "fide implicitâ.16 More is of course demanded of educated persons and those",
+  "why": "p. 280-281: OCR 'implicitd.ie' for 'implicitâ.16'; the foot-note 16 ('Cfr. Mark XVI, 15 sq.; ...') leaked into the text and split the sentence, which runs on to p. 281 'persons'; note removed and the sentence joined. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "P) A more important",
+  "replace": "β) A more important",
+  "why": "p. 281: OCR 'P)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "fide explicit a and necessitate mediif St. Paul",
+  "replace": "fide explicitâ and necessitate medii? St. Paul",
+  "why": "p. 281: OCR 'explicit a' for 'explicitâ' and 'mediif' for 'medii?'. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "12, I John V, 9 sq.",
+  "replace": "12, 1 John V, 9 sq.",
+  "why": "p. 281: OCR 'I' for the figure '1' (1 John). Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "two dogmas, vis.: the existence",
+  "replace": "two dogmas, viz.: the existence",
+  "why": "p. 281: OCR 'vis.:' for 'viz.:'. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "believed necessitate mediif The only",
+  "replace": "believed necessitate medii? The only",
+  "why": "p. 282: OCR 'mediif' for 'medii?'. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "may be inspired' by belief",
+  "replace": "may be inspired by belief",
+  "why": "p. 283: a speck after 'inspired' read as an apostrophe; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "THE NECESSITY OF OTHER PREPARATORY ACTS\n\nBESIDES FAITH",
+  "replace": "THE NECESSITY OF OTHER PREPARATORY ACTS BESIDES FAITH",
+  "why": "p. 285: the section title runs over two lines; one heading paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "i. Heretical Errors",
+  "replace": "1. Heretical Errors",
+  "why": "p. 285: OCR 'i.' for '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "in Rom. Ill, 28",
+  "replace": "in Rom. III, 28",
+  "why": "p. 286: OCR 'Ill' for 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "regard to the role played",
+  "replace": "regard to the rôle played",
+  "why": "p. 286: the print has 'rôle' with its accent (settled for this volume). Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "kingdom of heaven/'6",
+  "replace": "kingdom of heaven.\"6",
+  "why": "p. 287: OCR \"/'\" for the closing full stop and quotation mark before note call 6. Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "I am nothing/' 8",
+  "replace": "I am nothing.\" 8",
+  "why": "p. 287: OCR \"/'\" for the closing full stop and quotation mark before note call 8. Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "loved much.\" u Furthermore",
+  "replace": "loved much.\" 11 Furthermore",
+  "why": "p. 287: note call 11 misread as 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "Cf r. Gal. V, 6",
+  "replace": "Cfr. Gal. V, 6",
+  "why": "p. 288: OCR split 'Cfr.'. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "worketh by charity/' 14",
+  "replace": "worketh by charity.\" 14",
+  "why": "p. 288: OCR \"/'\" for the closing full stop and quotation mark before note call 14. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "even if ivepyovfUvq were",
+  "replace": "even if ἐνεργουμένη were",
+  "why": "p. 288: Greek garbled by OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "(evepyei(r6at=agere",
+  "replace": "(ἐνεργεῖσθαι=agere",
+  "why": "p. 288: Greek garbled by OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "In Rom. Ill, 28",
+  "replace": "In Rom. III, 28",
+  "why": "p. 288: OCR 'Ill' for the numeral 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "root of justification. and cannot",
+  "replace": "root of justification and cannot",
+  "why": "p. 289: a speck read as a full stop; the print has no stop after 'justification'. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "works of the law/ have",
+  "replace": "works of the law,' have",
+  "why": "p. 289: OCR '/' for the comma and closing single quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "deemed * a vessel",
+  "replace": "deemed ' a vessel",
+  "why": "p. 289: OCR '*' for the opening single quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "lives, — -the faith",
+  "replace": "lives, — the faith",
+  "why": "p. 289: stray hyphen after the dash; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "The term 7rtcrns (fides)",
+  "replace": "The term πίστις (fides)",
+  "why": "p. 290: Greek garbled by OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "the faith (^urn?) given",
+  "replace": "the faith (πίστις) given",
+  "why": "p. 290: Greek garbled by OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "hope (eA™) follows",
+  "replace": "hope (ἐλπίς) follows",
+  "why": "p. 290: Greek garbled by OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "love (aya^) goes before.'' 19",
+  "replace": "love (ἀγάπη) goes before.\" 19",
+  "why": "p. 290: Greek garbled by OCR, retyped as printed; doubled single quotation marks for the closing double quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "conformity with reason. a) No supernatural",
+  "replace": "conformity with reason.\n\nα) No supernatural",
+  "why": "p. 291: 'α) No supernatural' opens its own indented paragraph in print, with the italic list mark α (the book's convention for italic list marks). Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "terminus ad quern,",
+  "replace": "terminus ad quem,",
+  "why": "p. 291: OCR 'quern' for 'quem'. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "When Pfef-finger 2i undertook",
+  "replace": "When Pfeffinger 24 undertook",
+  "why": "p. 292: line-end break 'Pfef-|finger' joined whole (a proper name); note call 24 misread as '2i'. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "growth of So-cinianism",
+  "replace": "growth of Socinianism",
+  "why": "p. 292: line-end break 'So-|cinianism' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "in the words of Dor-ner,28",
+  "replace": "in the words of Dorner,28",
+  "why": "p. 293: line-end break 'Dor-|ner' joined whole (the name Dorner). Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "P) As the sufficiency",
+  "replace": "β) As the sufficiency",
+  "why": "p. 293: OCR 'P' for the italic list mark β. Checked against the page image."
+ },
+ {
+  "passage": "0218",
+  "find": "affectus crediditatis (initia iidei)",
+  "replace": "affectus credulitatis (initia fidei)",
+  "why": "p. 295: OCR 'crediditatis' for 'credulitatis' and 'iidei' for 'fidei'. Checked against the page image."
+ },
+ {
+  "passage": "0219",
+  "find": "commandments of God …\" 38",
+  "replace": "commandments of God. …\" 38",
+  "why": "p. 296: the print sets a full stop before the ellipsis ('God. . . .'), kept as settled for this volume. Checked against the page image."
+ },
+ {
+  "passage": "0220",
+  "find": "(amor concitpiscentiae)",
+  "replace": "(amor concupiscentiae)",
+  "why": "p. 297: OCR 'concitpiscentiae' for 'concupiscentiae'. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "between -fides informis",
+  "replace": "between fides informis",
+  "why": "p. 298: stray hyphen before 'fides'; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "Readings: — Besides",
+  "replace": "READINGS: — Besides",
+  "why": "p. 299: the Readings list's opening word set to capitals 'READINGS:' (small capitals in print), as settled for this book, so the build leaves the list out. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "Vol. V.\n\nOn the teaching of the Reformers",
+  "replace": "Vol. V. On the teaching of the Reformers",
+  "why": "p. 299: the 'On the teaching of the Reformers' paragraph belongs to the Readings list; joined into one paragraph so the build leaves the whole list out (its words untouched). Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "Sections: (i) On the Nature",
+  "replace": "Sections: (1) On the Nature",
+  "why": "p. 300: OCR 'i' for the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "SECTION i\n",
+  "replace": "SECTION 1\n",
+  "why": "p. 301: heading numeral misread as 'i'; the print has 'SECTION 1'. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "(iustiflcatio, SwcaiWs) is denned",
+  "replace": "(iustificatio, δικαίωσις) is defined",
+  "why": "p. 301: OCR 'iustiflcatio' for 'iustificatio', garbled Greek retyped as printed, and 'denned' for 'defined'. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "ARTICLE i\n",
+  "replace": "ARTICLE 1\n",
+  "why": "p. 302: heading numeral misread as 'i'; the print has 'ARTICLE 1'. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "i. The Heresy of the Protestant",
+  "replace": "1. The Heresy of the Protestant",
+  "why": "p. 302: OCR 'i' for the figure 1 opening the run-in head. Checked against the page image."
+ },
+ {
+  "passage": "0225",
+  "find": "Cfr. Is. XLIV, 22\\ \"I have",
+  "replace": "Cfr. Is. XLIV, 22: \"I have",
+  "why": "p. 304: OCR '\\' for the colon. Checked against the page image."
+ },
+ {
+  "passage": "0225",
+  "find": "blotted out.\" X1 Elsewhere",
+  "replace": "blotted out.\" 11 Elsewhere",
+  "why": "p. 304: note call 11 misread as 'X1'. Checked against the page image."
+ },
+ {
+  "passage": "0225",
+  "find": "He will put 'away our",
+  "replace": "He will put away our",
+  "why": "p. 304: a speck read as a quotation mark; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0225",
+  "find": "said of Alary Magdalen",
+  "replace": "said of Mary Magdalen",
+  "why": "p. 304: OCR 'Alary' for 'Mary'. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "\" WTash me yet more",
+  "replace": "\" Wash me yet more",
+  "why": "p. 304: OCR 'WTash' for 'Wash'. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "I Cor. VI, II: \"And such",
+  "replace": "1 Cor. VI, 11: \"And such",
+  "why": "p. 305: OCR 'I Cor. VI, II' for '1 Cor. VI, 11'. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "Apoc. I> 5:",
+  "replace": "Apoc. I, 5:",
+  "why": "p. 305: OCR 'I>' for 'I,'. Checked against the page image."
+ },
+ {
+  "passage": "0229",
+  "find": "washed off.\" 3S St. Gregory",
+  "replace": "washed off.\" 38 St. Gregory",
+  "why": "p. 308: note call misread '3S' for '38'. Checked against the page image."
+ },
+ {
+  "passage": "0229",
+  "find": "[/?a7rrto-/^o?, from pd-rrTeiv, to immerse]",
+  "replace": "[βαπτισμός, from βάπτειν, to immerse]",
+  "why": "p. 308: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0229",
+  "find": "a bath (Xovrpov),",
+  "replace": "a bath (λουτρόν),",
+  "why": "p. 308: Greek garbled by the OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0230",
+  "find": "he that condemned the just",
+  "replace": "he that condemneth the just",
+  "why": "p. 310: OCR 'condemned' for 'condemneth' (print 'con-|demneth'). Checked against the page image."
+ },
+ {
+  "passage": "0230",
+  "find": "terminus ad quern",
+  "replace": "terminus ad quem",
+  "why": "p. 310: OCR 'quern' for 'quem'. Checked against the page image."
+ },
+ {
+  "passage": "0230",
+  "find": "i. Heretical Errors and the Church.",
+  "replace": "1. Heretical Errors and the Church.",
+  "why": "p. 310: OCR 'i.' for the numeral '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "\" iustitia Christi extra nosf It",
+  "replace": "\" iustitia Christi extra nos.\" It",
+  "why": "p. 311: OCR 'nosf' for 'nos.\"' (stop and closing quotation mark). Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "a) The Lutheran theory of imputation",
+  "replace": "α) The Lutheran theory of imputation",
+  "why": "p. 314: italic list mark, written as Greek α) per the book's convention. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "(regeneratio, avayivvqms, iraXiyye-vecrla)",
+  "replace": "(regeneratio, ἀναγέννησις, παλιγγενεσία)",
+  "why": "p. 314: Greek garbled by the OCR; retyped as printed, the line-end break 'παλιγγε-|νεσία' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "from Tit. Ill, 5 sqq.",
+  "replace": "from Tit. III, 5 sqq.",
+  "why": "p. 314: OCR 'Ill' for 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "life everlasting.\" lft-Both text",
+  "replace": "life everlasting.\" 16 Both text",
+  "why": "p. 314: note call misread 'lft-' for '16'; 'Both' opens the next line, no hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "outpouring of the Holy Ghost/' These",
+  "replace": "outpouring of the Holy Ghost.\" These",
+  "why": "p. 315: OCR '/'' for '.\"'. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "a child of God,1T while",
+  "replace": "a child of God,17 while",
+  "why": "p. 315: note call misread '1T' for '17'. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "status gratiae sanctiii-cantis.21",
+  "replace": "status gratiae sanctificantis.21",
+  "why": "p. 315: OCR 'sanctiii-' for 'sanctifi-'; line-end break joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0235",
+  "find": "closely [connected",
+  "replace": "closely connected",
+  "why": "p. 316: a speck read as '['; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0235",
+  "find": "Cf r. James I, 18",
+  "replace": "Cfr. James I, 18",
+  "why": "p. 316: 'Cfr.' split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0235",
+  "find": "P) The Lutherans vainly",
+  "replace": "β) The Lutherans vainly",
+  "why": "p. 316: OCR 'P)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0236",
+  "find": "Cf r. Gal. Ill, 27",
+  "replace": "Cfr. Gal. III, 27",
+  "why": "p. 317: 'Cfr.' split by the OCR, and 'Ill' for 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "about A. D. ioo:37",
+  "replace": "about A. D. 100:37",
+  "why": "p. 318: OCR 'ioo' for '100'. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "A. D. 100:37 \"Since",
+  "replace": "A. D. 100: \"Since",
+  "why": "p. 318: the note call 37 stands after a year and a colon, where the build reads a ratio; left out here. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "' the righteousness of man/ …",
+  "replace": "' the righteousness of man,' …",
+  "why": "p. 319: OCR '/' for ',''. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "God,' — 'meaning not",
+  "replace": "God,' — meaning not",
+  "why": "p. 319: a stray quotation mark before 'meaning' the print does not show. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "into the same image/ he assuredly",
+  "replace": "into the same image,' he assuredly",
+  "why": "p. 320: OCR '/' for ','. Checked against the page image."
+ },
+ {
+  "passage": "0239",
+  "find": "This- contradiction",
+  "replace": "This contradiction",
+  "why": "p. 321: a speck read as a hyphen; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0240",
+  "find": "favor Dei e.rternus.56",
+  "replace": "favor Dei externus.56",
+  "why": "p. 323: OCR 'e.rternus' for 'externus'. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "a) Nominalists 62",
+  "replace": "α) Nominalists 62",
+  "why": "p. 324: the print sets the list mark as italic α) (settled convention: italic marks written as Greek); OCR 'a)'. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "d'etre.",
+  "replace": "d'être.",
+  "why": "p. 324: the print has 'raison d'être' with the circumflex; OCR dropped it. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "/?) From what",
+  "replace": "β) From what",
+  "why": "p. 324: OCR '/?)' for the print's list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0242",
+  "find": "C2 Ockam, Gabriel Biel, et al. 03 Henno, Mastrius, ct. al. law of nature.",
+  "replace": "law of nature.",
+  "why": "p. 324: page-foot notes 62 and 63 leaked into the text before p. 325's first line; removed. Checked against the page image."
+ },
+ {
+  "passage": "0242",
+  "find": "y) This is what",
+  "replace": "γ) This is what",
+  "why": "p. 325: OCR 'y)' for the print's list mark γ). Checked against the page image."
+ },
+ {
+  "passage": "0242",
+  "find": "ergo.6S",
+  "replace": "ergo.68",
+  "why": "p. 326: OCR '6S' for the note call 68. Checked against the page image."
+ },
+ {
+  "passage": "0242",
+  "continues": true,
+  "why": "p. 324: 'law of nature. But as …' continues the paragraph that ends passage 0241 mid-sentence ('incompatible by a'); joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0243",
+  "find": "Readings: — St. Thomas",
+  "replace": "READINGS: — St. Thomas",
+  "why": "p. 326: Readings list opening word set to capitals so the build leaves the list out. Checked against the page image."
+ },
+ {
+  "passage": "0243",
+  "find": "1873).\n\nBesides the current",
+  "replace": "1873). Besides the current",
+  "why": "p. 326: the Readings list runs over three paragraphs; joined into one (book rule). Checked against the page image."
+ },
+ {
+  "passage": "0243",
+  "find": "1883.\n\nOn the Protestant",
+  "replace": "1883. On the Protestant",
+  "why": "p. 326: the Readings list runs over three paragraphs; joined into one (book rule). Checked against the page image."
+ },
+ {
+  "passage": "0243",
+  "find": "8th impression, London",
+  "replace": "8th impression, London 1900.",
+  "why": "p. 327: the list's last line '1900.' was filed as a note; restored to the list. Checked against the page image."
+ },
+ {
+  "passage": "0243",
+  "find": "(i) The Nature of Sanctifying Grace",
+  "replace": "(1) The Nature of Sanctifying Grace",
+  "why": "p. 328: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0244",
+  "find": "i. Sanctifying Grace a",
+  "replace": "1. Sanctifying Grace a",
+  "why": "p. 328: OCR 'i.' for the numeral '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0244",
+  "find": "uncreated grace/' i. e.",
+  "replace": "uncreated grace,\" i. e.",
+  "why": "p. 329: OCR '/'' for the print's comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0245",
+  "find": "\" in-haeret\" 5",
+  "replace": "\" inhaeret.\" 5",
+  "why": "p. 330: line-end break 'in-|haeret' is the Latin word 'inhaeret', joined; the print has a full stop before the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0245",
+  "find": "there can be, no essential",
+  "replace": "there can be no essential",
+  "why": "p. 331: spurious speck read as a comma after 'be'; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0246",
+  "find": "justification.12 b) The gratia",
+  "replace": "justification.12\n\nb) The gratia",
+  "why": "p. 332: 'b) The gratia inhaerens' opens a new paragraph (indented in print). Checked against the page image."
+ },
+ {
+  "passage": "0246",
+  "find": "real eflects,13",
+  "replace": "real effects,13",
+  "why": "p. 332: OCR 'eflects' for 'effects'. Checked against the page image."
+ },
+ {
+  "passage": "0246",
+  "find": "drawn (edit eta) from",
+  "replace": "drawn (educta) from",
+  "why": "p. 332: OCR 'edit eta' for the print's 'educta'. Checked against the page image."
+ },
+ {
+  "passage": "0247",
+  "find": "(qualitas, ttoiot???)",
+  "replace": "(qualitas, ποιότης)",
+  "why": "p. 333: Greek garbled by OCR; retyped from the print as 'ποιότης'. Checked against the page image."
+ },
+ {
+  "passage": "0247",
+  "find": "must be denned as",
+  "replace": "must be defined as",
+  "why": "p. 333: OCR 'denned' for 'defined'. Checked against the page image."
+ },
+ {
+  "passage": "0247",
+  "find": "a habit {habitus).",
+  "replace": "a habit (habitus).",
+  "why": "p. 333: OCR '{' for the opening parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0247",
+  "find": "qualities: (i) habit",
+  "replace": "qualities: (1) habit",
+  "why": "p. 333: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0247",
+  "find": "(3) p^ssio (the",
+  "replace": "(3) passio (the",
+  "why": "p. 333: OCR 'p^ssio' for 'passio'. Checked against the page image."
+ },
+ {
+  "passage": "0248",
+  "find": "operativus.2*",
+  "replace": "operativus.24",
+  "why": "p. 335: OCR '2*' for the note call 24. Checked against the page image."
+ },
+ {
+  "passage": "0250",
+  "find": "Lessius, Sal-meron,",
+  "replace": "Lessius, Salmeron,",
+  "why": "p. 337: line-end break 'Sal-|meron' is the name Salmeron, joined. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "a habitus operatives, confers",
+  "replace": "a habitus operativus, confers",
+  "why": "p. 339: OCR 'operatives' for the print's 'operativus'. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "(dona, vir-tutes)",
+  "replace": "(dona, virtutes)",
+  "why": "p. 340: line-end break 'vir-|tutes' is the Latin word 'virtutes', joined. Checked against the page image."
+ },
+ {
+  "passage": "0252",
+  "find": "divine nature'' is of faith",
+  "replace": "divine nature\" is of faith",
+  "why": "p. 341: OCR '''' for the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0252",
+  "find": "2 Pet. 1, 4:",
+  "replace": "2 Pet. I, 4:",
+  "why": "p. 341: OCR '1' for the roman numeral 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0252",
+  "find": "nature.\" 4T To this",
+  "replace": "nature.\" 47 To this",
+  "why": "p. 341: OCR '4T' for the note call 47. Checked against the page image."
+ },
+ {
+  "passage": "0253",
+  "find": "{deificatio, 0eiWi?)",
+  "replace": "(deificatio, θείωσις)",
+  "why": "p. 341: OCR '{' for the parenthesis and garbled Greek; retyped from the print as 'θείωσις'. Checked against the page image."
+ },
+ {
+  "passage": "0253",
+  "find": "through justification … We",
+  "replace": "through justification. … We",
+  "why": "p. 342: the print sets a full stop before '. . .' ('justification. . . . We'); kept per the volume's convention. Checked against the page image."
+ },
+ {
+  "passage": "0253",
+  "find": "between these\n\ntwo extremes.",
+  "replace": "between these two extremes.",
+  "why": "p. 343: 'two extremes.' is the last line of the same paragraph (no indent in print), wrongly split. Checked against the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "children of Abraham/* and",
+  "replace": "children of Abraham,\" and",
+  "why": "p. 344: OCR '/*' for the print's comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "the Fathers C1 and",
+  "replace": "the Fathers 61 and",
+  "why": "p. 344: OCR 'C1' for the note call 61. Checked against the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "so-called deiiicatio of",
+  "replace": "so-called deificatio of",
+  "why": "p. 344: OCR 'deiiicatio' for 'deificatio'. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "radix to thus honestatis moralist While",
+  "replace": "radix totius honestatis moralis.68 While",
+  "why": "p. 345: OCR 'to thus' for 'totius' and 'moralist' for 'moralis.68' (note call read as a letter). Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "term Kowavia Betas </>iWws points",
+  "replace": "term κοινωνία θείας φύσεως points",
+  "why": "p. 345: Greek garbled by OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "says: u The spirit-bearing",
+  "replace": "says: \" The spirit-bearing",
+  "why": "p. 346: OCR 'u' for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "consunv mates",
+  "replace": "consummates",
+  "why": "p. 346: line-end break 'consum-|mates' misread and split. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "Cfr. I John III, 2",
+  "replace": "Cfr. 1 John III, 2",
+  "why": "p. 346: OCR 'I' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0257",
+  "find": "causa efdciens",
+  "replace": "causa efficiens",
+  "why": "p. 347: OCR 'efdciens' for 'efficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0257",
+  "find": "I. Sanctity. — The first",
+  "replace": "1. Sanctity.—The first",
+  "why": "p. 347: OCR 'I.' for the figure '1.' in the run-in head. Checked against the page image."
+ },
+ {
+  "passage": "0257",
+  "find": "24: 'Tut on the new man",
+  "replace": "24: \"Put on the new man",
+  "why": "p. 347: OCR ''Tut' for '\"Put'. Checked against the page image."
+ },
+ {
+  "passage": "0257",
+  "find": "membrum v'vuum",
+  "replace": "membrum vivum",
+  "why": "p. 348: OCR 'v'vuum' for 'vivum'. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "In denning beauty",
+  "replace": "In defining beauty",
+  "why": "p. 350: OCR 'denning' for 'defining'. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "all things.\" X1 Idealism",
+  "replace": "all things.\" 11 Idealism",
+  "why": "p. 350: note call 11 misread as 'X1'. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "material order.ia Applying",
+  "replace": "material order.13 Applying",
+  "why": "p. 350: note call 13 misread as 'ia'. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "Divine Nature,1* grace",
+  "replace": "Divine Nature,14 grace",
+  "why": "p. 351: note call 14 misread as '1*'. Checked against the page image."
+ },
+ {
+  "passage": "0261",
+  "find": "domestics of God/' 21",
+  "replace": "domestics of God.\" 21",
+  "why": "p. 352: OCR '/'' for '.\"'. Checked against the page image."
+ },
+ {
+  "passage": "0261",
+  "find": "XIX, 7: 'The marriage",
+  "replace": "XIX, 7: \"The marriage",
+  "why": "p. 353: OCR single quote for the opening double quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0261",
+  "find": "Friendship (</uAia)",
+  "replace": "Friendship (φιλία)",
+  "why": "p. 353: Greek garbled by OCR; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0261",
+  "find": "be (i) two or more",
+  "replace": "be (1) two or more",
+  "why": "p. 353: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "(i) That God loves",
+  "replace": "(1) That God loves",
+  "why": "p. 354: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0263",
+  "find": "name.\" 3S God",
+  "replace": "name.\" 35 God",
+  "why": "p. 355: note call 35 misread as '3S'. Checked against the page image."
+ },
+ {
+  "passage": "0263",
+  "find": "amicitia excel-lentiae",
+  "replace": "amicitia excellentiae",
+  "why": "p. 355: Latin word broken at a line end ('excel-|lentiae'); joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0264",
+  "find": "(Alius Dei adoptivus)",
+  "replace": "(filius Dei adoptivus)",
+  "why": "p. 356: OCR 'Alius' for 'filius'. Checked against the page image."
+ },
+ {
+  "passage": "0264",
+  "find": "sons of God/' 39",
+  "replace": "sons of God.\" 39",
+  "why": "p. 356: OCR '/'' for '.\"'. Checked against the page image."
+ },
+ {
+  "passage": "0264",
+  "find": "the sons of God … Dearly",
+  "replace": "the sons of God. … Dearly",
+  "why": "p. 356: print sets a full stop before the ellipsis ('God. . . . Dearly'). Checked against the page image."
+ },
+ {
+  "passage": "0264",
+  "find": "(Miatio adoptiva, vlodema)",
+  "replace": "(filiatio adoptiva, υἱοθεσία)",
+  "why": "p. 357: OCR 'Miatio' for 'filiatio'; Greek garbled, retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "implies ( 1 ) that",
+  "replace": "implies (1) that",
+  "why": "p. 357: spaces the OCR set inside the parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "by God.\n\n( 1 ) The rational",
+  "replace": "by God.\n\n(1) The rational",
+  "why": "p. 357: spaces the OCR set inside the parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "a) The difference between",
+  "replace": "α) The difference between",
+  "why": "p. 358: italic list mark written as Greek α) per this volume's convention. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "(causa efhciens)",
+  "replace": "(causa efficiens)",
+  "why": "p. 359: OCR 'efhciens' for 'efficiens'. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "incapax adop-tionis",
+  "replace": "incapax adoptionis",
+  "why": "p. 359: Latin word broken at a line end ('adop-|tionis'); joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "would be keretical.54",
+  "replace": "would be heretical.54",
+  "why": "p. 359: OCR 'keretical' for 'heretical' (damaged h in the scan). Checked against the page image."
+ },
+ {
+  "passage": "0267",
+  "find": "(3) It is to be noted",
+  "replace": "β) It is to be noted",
+  "why": "p. 359: italic list mark β) misread as '(3)'. Checked against the page image."
+ },
+ {
+  "passage": "0267",
+  "find": "sanctity and justice … But",
+  "replace": "sanctity and justice. … But",
+  "why": "p. 360: print sets a full stop before the ellipsis ('justice. . . . But'). Checked against the page image."
+ },
+ {
+  "passage": "0268",
+  "find": "without the inliabitatio Spiritus",
+  "replace": "without the inhabitatio Spiritus",
+  "why": "p. 361: OCR 'inliabitatio' for 'inhabitatio'. Checked against the page image."
+ },
+ {
+  "passage": "0269",
+  "find": "Readings: — Scheeben",
+  "replace": "READINGS: — Scheeben",
+  "why": "p. 362: Readings list's opening word set to capitals so the build leaves the list out. Checked against the page image."
+ },
+ {
+  "passage": "0271",
+  "find": "(virtntes morales",
+  "replace": "(virtutes morales",
+  "why": "p. 366: OCR 'virtntes' for 'virtutes'. Checked against the page image."
+ },
+ {
+  "passage": "0272",
+  "find": "profitable in life/\" \" The teacher",
+  "replace": "profitable in life.\" 11 The teacher",
+  "why": "p. 367: OCR misread the closing stop, quotation mark and note call 11 as '/\" \"'. Checked against the page image."
+ },
+ {
+  "passage": "0272",
+  "find": "\"Divine Wisdom/' i. e.",
+  "replace": "\"Divine Wisdom,\" i. e.",
+  "why": "p. 367: OCR \"/'\" for the print's comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0272",
+  "find": "my judgments.'' 12 Here",
+  "replace": "my judgments.\" 12 Here",
+  "why": "p. 367: OCR two apostrophes for the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0273",
+  "find": "preexisting in us … In lieu",
+  "replace": "preexisting in us. … In lieu",
+  "why": "p. 368: the print sets a full stop before the ellipsis ('us. . . . In lieu'), kept as settled. Checked against the page image."
+ },
+ {
+  "passage": "0273",
+  "find": "a supernatural end … Hence",
+  "replace": "a supernatural end. … Hence",
+  "why": "p. 368: the print sets a full stop before the ellipsis ('end. . . . Hence'), kept as settled. Checked against the page image."
+ },
+ {
+  "passage": "0274",
+  "find": "\" Shed upon thy faithful fold,\n\nBy unbounded hope controlled,\n\nThy seven gifts.\" 20",
+  "replace": "\" Shed upon thy faithful fold,\nBy unbounded hope controlled,\nThy seven gifts.\" 20",
+  "why": "p. 370: the three verse lines are one stanza; lines separated by single newlines. Checked against the page image."
+ },
+ {
+  "passage": "0275",
+  "find": "{inhabit atio per dona accident alia, evoiKijcrL? kclt eVepyeiav)",
+  "replace": "(inhabitatio per dona accidentalia, ἐνοίκησις κατ' ἐνέργειαν)",
+  "why": "p. 371: OCR garbled the parenthesis, split 'inhabitatio' and 'accidentalia', and garbled the Greek; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0275",
+  "find": "{inhabit atio substantialis sive personalis, eW^o-i? kut' waiav)",
+  "replace": "(inhabitatio substantialis sive personalis, ἐνοίκησις κατ' οὐσίαν)",
+  "why": "p. 371: OCR garbled the parenthesis, split 'inhabitatio', and garbled the Greek; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0276",
+  "find": "«) Our Lord Himself",
+  "replace": "α) Our Lord Himself",
+  "why": "p. 371: OCR '«)' for the italic list mark α). Checked against the page image."
+ },
+ {
+  "passage": "0276",
+  "find": "This promise wTas made",
+  "replace": "This promise was made",
+  "why": "p. 372: OCR 'wTas' for 'was'. Checked against the page image."
+ },
+ {
+  "passage": "0276",
+  "find": "Cfr. Rom. VIII, 1 1:",
+  "replace": "Cfr. Rom. VIII, 11:",
+  "why": "p. 372: OCR split '11'. Checked against the page image."
+ },
+ {
+  "passage": "0276",
+  "find": "1 Cor. Ill, 16 sq.",
+  "replace": "1 Cor. III, 16 sq.",
+  "why": "p. 372: OCR 'Ill' for 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0276",
+  "find": "P) Agreeable to this",
+  "replace": "β) Agreeable to this",
+  "why": "p. 373: OCR 'P)' for the italic list mark β). Checked against the page image."
+ },
+ {
+  "passage": "0277",
+  "find": "If we by. receiving",
+  "replace": "If we by receiving",
+  "why": "p. 373: a speck after 'by' read as a full stop; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "a) The great majority",
+  "replace": "α) The great majority",
+  "why": "p. 374: the print's italic list mark is α). Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "opposition of relation.\" 3i Sacred",
+  "replace": "opposition of relation.\" 34 Sacred",
+  "why": "p. 374: OCR '3i' for note call 34. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "the Trinity is one … Indeed",
+  "replace": "the Trinity is one. … Indeed",
+  "why": "p. 375: the print sets a full stop before the ellipsis ('one. . . . Indeed'), kept as settled. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "relative form (o^eo-is)",
+  "replace": "relative form (σχέσις)",
+  "why": "p. 375: OCR garbled the Greek; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "p) Other eminent theologians \"(Petavius",
+  "replace": "β) Other eminent theologians (Petavius",
+  "why": "p. 375: OCR 'p)' for the italic list mark β), and a stray quotation mark before the parenthesis the print does not have. Checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "an indwelling (ivoUrja^) of",
+  "replace": "an indwelling (ἐνοίκησις) of",
+  "why": "p. 375: OCR garbled the Greek; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "a union (evwtns) of",
+  "replace": "a union (ἕνωσις) of",
+  "why": "p. 375: OCR garbled the Greek; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0280",
+  "find": "7) Unfortunately this",
+  "replace": "γ) Unfortunately this",
+  "why": "p. 376: OCR '7)' for the italic list mark γ). Checked against the page image."
+ },
+ {
+  "passage": "0280",
+  "find": "grace [culminates in",
+  "replace": "grace culminates in",
+  "why": "p. 376: a speck before 'culminates' read as '['; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0280",
+  "find": "this #eiWis is effected",
+  "replace": "this θείωσις is effected",
+  "why": "p. 376: OCR garbled the Greek; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0281",
+  "find": "Readings: — Deharbe",
+  "replace": "READINGS: — Deharbe",
+  "why": "p. 377: Readings list's opening word set to capitals so the build leaves the list out (book rule). Checked against the page image."
+ },
+ {
+  "passage": "0281",
+  "find": "Vienna 1895.\n\nOn the indwelling",
+  "replace": "Vienna 1895. On the indwelling",
+  "why": "p. 377: the Readings list runs over three paragraphs; joined into one so the build leaves it out whole (book rule). Checked against the page image."
+ },
+ {
+  "passage": "0281",
+  "find": "Paris 1901.\n\nOn the historic",
+  "replace": "Paris 1901. On the historic",
+  "why": "p. 377: the Readings list runs over three paragraphs; joined into one so the build leaves it out whole (book rule). Checked against the page image."
+ },
+ {
+  "passage": "0281",
+  "find": "(proprium, *&ov)",
+  "replace": "(proprium, ἴδιον)",
+  "why": "p. 378: OCR garbled the Greek; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0281",
+  "find": "(accidens, Grvfx^Y)Ko<s) 9 which",
+  "replace": "(accidens, συμβεβηκός), which",
+  "why": "p. 378: OCR garbled the Greek and read the comma as ' 9'; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "teaches that justi-l Cfr. R. F. Clarke, S. J., Logic, p. 174. fication is",
+  "replace": "teaches that justification is",
+  "why": "pp. 378-379: foot-note 1 ('Cfr. R. F. Clarke, S. J., Logic, p. 174.') leaked into the text across the page break, splitting 'justification'; note removed and word joined. Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "\"fiduciary faith'' 2",
+  "replace": "\"fiduciary faith\" 2",
+  "why": "p. 379: OCR two apostrophes for the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "heretical confidence/' 3",
+  "replace": "heretical confidence,\" 3",
+  "why": "p. 379: OCR \"/'\" for the print's comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "Holy Scripure again",
+  "replace": "Holy Scripture again",
+  "why": "p. 379: misprint: the print has 'Scripure' for 'Scripture' (missing letter). Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "justification is (i) uncertain",
+  "replace": "justification is (1) uncertain",
+  "why": "p. 379: OCR '(i)' for the old-style figure '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0283",
+  "find": "Eccles. IX, i sq.,9",
+  "replace": "Eccles. IX, 1 sq.,9",
+  "why": "p. 380: OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0283",
+  "find": "unable to repent.\" 1X c) We now proceed",
+  "replace": "unable to repent.\" 11\n\nc) We now proceed",
+  "why": "pp. 380-381: OCR '1X' for note call 11; 'c) We now proceed' opens an indented paragraph at the top of p. 381. Checked against the page image."
+ },
+ {
+  "passage": "0284",
+  "find": "a) The purpose of this dogma",
+  "replace": "α) The purpose of this dogma",
+  "why": "p. 381: the print's italic list mark is α). Checked against the page image."
+ },
+ {
+  "passage": "0285",
+  "find": "fide divind.15",
+  "replace": "fide divinâ.15",
+  "why": "p. 382: OCR 'divind' for 'divinâ' (accent as printed). Checked against the page image."
+ },
+ {
+  "passage": "0286",
+  "find": "ft) Can any one",
+  "replace": "β) Can any one",
+  "why": "p. 382: OCR 'ft)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0287",
+  "find": "y) For precisely",
+  "replace": "γ) For precisely",
+  "why": "p. 383: OCR 'y)' for the Greek list mark 'γ)'. Checked against the page image."
+ },
+ {
+  "passage": "0287",
+  "find": "Lord.\" 1S And",
+  "replace": "Lord.\" 18 And",
+  "why": "p. 383: note call '18' misread '1S'. Checked against the page image."
+ },
+ {
+  "passage": "0288",
+  "find": "cooperation/'22",
+  "replace": "cooperation.\"22",
+  "why": "p. 385: OCR \"/'\" for the full stop and closing quotation mark after 'cooperation'. Checked against the page image."
+ },
+ {
+  "passage": "0289",
+  "find": "XVIII, 22\\ \"Let",
+  "replace": "XVIII, 22: \"Let",
+  "why": "p. 386: OCR '\\' for the colon after 'XVIII, 22'. Checked against the page image."
+ },
+ {
+  "passage": "0289",
+  "find": "2 Pet. Ill, 18",
+  "replace": "2 Pet. III, 18",
+  "why": "p. 386: OCR 'Ill' for the numeral 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "participates accidenialiter",
+  "replace": "participates accidentaliter",
+  "why": "p. 387: OCR 'accidenialiter' for 'accidentaliter'. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "degree.\" 33 c) From",
+  "replace": "degree.\" 33\n\nc) From",
+  "why": "p. 388: 'c) From what we have said' opens a new paragraph (indented in print). Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "after justification. «) Such",
+  "replace": "after justification.\n\nα) Such",
+  "why": "p. 388: 'α) Such an increase' opens a new paragraph, and OCR '«)' for the Greek list mark 'α)'. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "ex opere opcrato",
+  "replace": "ex opere operato",
+  "why": "p. 388: OCR 'opcrato' for 'operato'. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "(instifcatio, SikcuWs)",
+  "replace": "(iustificatio, δικαίωσις)",
+  "why": "p. 388: OCR 'instifcatio' for 'iustificatio' and garbled Greek retyped 'δικαίωσις' as printed. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "(iitstum fieri)",
+  "replace": "(iustum fieri)",
+  "why": "p. 388: OCR 'iitstum' for 'iustum'. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "(iiistiorem fieri)",
+  "replace": "(iustiorem fieri)",
+  "why": "p. 388: OCR 'iiistiorem' for 'iustiorem'. Checked against the page image."
+ },
+ {
+  "passage": "0291",
+  "find": "/Aera/Wi? eh aAAo ycvos",
+  "replace": "μετάβασις εἰς ἄλλο γένος",
+  "why": "p. 388: garbled Greek retyped as printed, 'μετάβασις εἰς ἄλλο γένος'. Checked against the page image."
+ },
+ {
+  "passage": "0291",
+  "find": "P) If we inquire",
+  "replace": "β) If we inquire",
+  "why": "p. 389: OCR 'P)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0292",
+  "find": "y) A question of greater",
+  "replace": "γ) A question of greater",
+  "why": "p. 390: OCR 'y)' for the Greek list mark 'γ)'. Checked against the page image."
+ },
+ {
+  "passage": "0293",
+  "find": "and charity/ \" 44",
+  "replace": "and charity.' \" 44",
+  "why": "p. 391: OCR '/' for the full stop and closing single quotation mark after 'charity'. Checked against the page image."
+ },
+ {
+  "passage": "0293",
+  "find": "S) A final question",
+  "replace": "δ) A final question",
+  "why": "p. 391: OCR 'S)' for the Greek list mark 'δ)'. Checked against the page image."
+ },
+ {
+  "passage": "0294",
+  "find": "article of faith. Proof. Calvin",
+  "replace": "article of faith.\n\nProof. Calvin",
+  "why": "p. 392: 'Proof.' opens a new paragraph (indented in print). Checked against the page image."
+ },
+ {
+  "passage": "0295",
+  "find": "nor Hers with mankind",
+  "replace": "nor liers with mankind",
+  "why": "p. 394: OCR 'Hers' for 'liers'. Checked against the page image."
+ },
+ {
+  "passage": "0296",
+  "find": "Gregory the Great::t As",
+  "replace": "Gregory the Great: \" As",
+  "why": "p. 394-395: OCR ':t' for the opening quotation mark at the top of p. 395. Checked against the page image."
+ },
+ {
+  "passage": "0297",
+  "find": "{habitus iidei)",
+  "replace": "(habitus fidei)",
+  "why": "p. 395: OCR '{' for '(' and 'iidei' for 'fidei'. Checked against the page image."
+ },
+ {
+  "passage": "0297",
+  "find": "unbelief.02 The",
+  "replace": "unbelief.62 The",
+  "why": "p. 395: note call '62' misread '02'. Checked against the page image."
+ },
+ {
+  "passage": "0297",
+  "find": "like faith.03 The",
+  "replace": "like faith.63 The",
+  "why": "p. 396: note call '63' misread '03'. Checked against the page image."
+ },
+ {
+  "passage": "0297",
+  "find": "\" Ac-cessorium sequitur principale/' 65",
+  "replace": "\" Accessorium sequitur principale.\" 65",
+  "why": "p. 396: 'Ac-|cessorium' is a line-end break, joined whole; OCR \"/'\" for the full stop and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0297",
+  "find": "OR THE MERIT OF\n\nGOOD WORKS",
+  "replace": "OR THE MERIT OF GOOD WORKS",
+  "why": "p. 397: the chapter title runs over two lines; one heading paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0297",
+  "find": "(praeinium, merces).",
+  "replace": "(praemium, merces).",
+  "why": "p. 397: OCR 'praeinium' for 'praemium'. Checked against the page image."
+ },
+ {
+  "passage": "0298",
+  "find": "merit: (i) condign",
+  "replace": "merit: (1) condign",
+  "why": "p. 397: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0298",
+  "find": "consider (i) its Existence",
+  "replace": "consider (1) its Existence",
+  "why": "p. 398: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0298",
+  "find": "THE EXISTENCE OF MERIT\n\nI. Heretical Errors and the Teaching of the Church. — a)",
+  "replace": "SECTION 1\n\nTHE EXISTENCE OF MERIT\n\n1. Heretical Errors and the Teaching of the Church.—a)",
+  "why": "p. 399: the heading line 'SECTION 1' was lost, restored as its own paragraph; run-in head numbered '1.' (OCR 'I.'), set '.—a)' as printed. Checked against the page image."
+ },
+ {
+  "passage": "0298",
+  "find": "good work/' 8",
+  "replace": "good work,\" 8",
+  "why": "p. 399: OCR \"/'\" for the comma and closing quotation mark after 'work'. Checked against the page image."
+ },
+ {
+  "passage": "0298",
+  "find": "de-filements,\" u which",
+  "replace": "defilements,\" 11 which",
+  "why": "p. 399: 'de-|filements' is a line-end break, joined whole; note call '11' misread 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0299",
+  "find": "had denned her",
+  "replace": "had defined her",
+  "why": "p. 400: OCR 'denned' for 'defined'. Checked against the page image."
+ },
+ {
+  "passage": "0300",
+  "find": "Michael de Mo-linos",
+  "replace": "Michael de Molinos",
+  "why": "p. 401-402: 'Mo-|linos' is a line-end break across the page, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0300",
+  "find": "opus bomim",
+  "replace": "opus bonum",
+  "why": "p. 402: OCR 'bomim' for 'bonum'. Checked against the page image."
+ },
+ {
+  "passage": "0301",
+  "find": "1 Cor. Ill, 8",
+  "replace": "1 Cor. III, 8",
+  "why": "p. 403: OCR 'Ill' for roman 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0301",
+  "find": "Col. Ill, 23 sq.",
+  "replace": "Col. III, 23 sq.",
+  "why": "p. 403: OCR 'Ill' for roman 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "precious it is.\" so St. Ambrose",
+  "replace": "precious it is.\" 30 St. Ambrose",
+  "why": "p. 404: note call 30 misread as 'so'. Checked against the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "a) By the good works",
+  "replace": "α) By the good works",
+  "why": "p. 405: the print's italic list mark is the Greek α). Checked against the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "(in gratia et ex gratia}",
+  "replace": "(in gratia et ex gratia)",
+  "why": "p. 405: OCR '}' for ')'. Checked against the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "natural law ( lex",
+  "replace": "natural law (lex",
+  "why": "p. 404: a space the OCR set inside the parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0303",
+  "find": "supernatural merits,, being",
+  "replace": "supernatural merits, being",
+  "why": "p. 405: a speck after the comma read as a second comma. Checked against the page image."
+ },
+ {
+  "passage": "0303",
+  "find": "still remains, vis.:",
+  "replace": "still remains, viz.:",
+  "why": "p. 406: OCR 'vis.' for 'viz.'. Checked against the page image."
+ },
+ {
+  "passage": "0304",
+  "find": "/?) What we have said",
+  "replace": "β) What we have said",
+  "why": "p. 406: list mark β) garbled as '/?)'. Checked against the page image."
+ },
+ {
+  "passage": "0304",
+  "find": "nature of the merit um de condigno",
+  "replace": "nature of the meritum de condigno",
+  "why": "p. 408: 'meritum' split in two. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "The meritiim de condigno",
+  "replace": "The meritum de condigno",
+  "why": "p. 408: OCR 'meritiim' for 'meritum'. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "forget your work.\" 4G",
+  "replace": "forget your work.\" 46",
+  "why": "p. 408: note call 46 misread as '4G'. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "them that love him.\" 4S",
+  "replace": "them that love him.\" 48",
+  "why": "p. 408: note call 48 misread as '4S'. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "Wis. Ill, 5:",
+  "replace": "Wis. III, 5:",
+  "why": "p. 408: OCR 'Ill' for roman 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "2 Thess. 1, 4 sq.",
+  "replace": "2 Thess. I, 4 sq.",
+  "why": "p. 408: OCR '1' for roman 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "Apoc. Ill, 4:",
+  "replace": "Apoc. III, 4:",
+  "why": "p. 408: OCR 'Ill' for roman 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "gave me to eat …\" 52",
+  "replace": "gave me to eat. …\" 52",
+  "why": "p. 409: the print sets a full stop before the ellipsis ('eat. . . .'), kept as settled in this volume. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "\" Dens punit circa condignum et remunerat ultra condignum/* but",
+  "replace": "\" Deus punit circa condignum et remunerat ultra condignum,\" but",
+  "why": "p. 409: OCR 'Dens' for 'Deus', and '/*' for the comma and closing quotation mark. ('circa' is as printed; the note has 'citra'.) Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "I. Requisites of Merit on the Part of the Meritorious Work.",
+  "replace": "1. Requisites of Merit on the Part of the Meritorious Work.",
+  "why": "p. 410: OCR 'I.' for the figure '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "Civ. Eph. VI, 8:",
+  "replace": "Cfr. Eph. VI, 8:",
+  "why": "p. 410: OCR 'Civ.' for 'Cfr.'. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "THE REQUISITES OF MERIT\n\nAs we",
+  "replace": "SECTION 2\n\nTHE REQUISITES OF MERIT\n\nAs we",
+  "why": "p. 410: the clean-up lost the numeral line 'SECTION 2' above the title; restored (checked against the page image)."
+ },
+ {
+  "passage": "0307",
+  "find": "(libevtas indiff evens ad actum)",
+  "replace": "(libertas indifferens ad actum)",
+  "why": "p. 411: OCR 'libevtas indiff evens' for 'libertas indifferens'. Checked against the page image."
+ },
+ {
+  "passage": "0307",
+  "find": "dogmatically denned against",
+  "replace": "dogmatically defined against",
+  "why": "p. 411: OCR 'denned' for 'defined'. Checked against the page image."
+ },
+ {
+  "passage": "0307",
+  "find": "contradictionis sive exer-citii.",
+  "replace": "contradictionis sive exercitii.",
+  "why": "p. 412: line-end break 'exer-|citii' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0307",
+  "find": "the libertas specifications, (that",
+  "replace": "the libertas specificationis, (that",
+  "why": "p. 412: OCR 'specifications' for 'specificationis' (broken 'speci-|ficationis'). Checked against the page image."
+ },
+ {
+  "passage": "0308",
+  "find": "cooperating grace.10 d) Merit further",
+  "replace": "cooperating grace.10\n\nd) Merit further",
+  "why": "p. 413: 'd) Merit further' opens a new indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0308",
+  "find": "is performed (ex Hue).",
+  "replace": "is performed (ex fine).",
+  "why": "p. 413: OCR 'Hue' for 'fine'. Checked against the page image."
+ },
+ {
+  "passage": "0308",
+  "find": "a) A considerable number",
+  "replace": "α) A considerable number",
+  "why": "p. 413: the print's italic list mark is the Greek α). Checked against the page image."
+ },
+ {
+  "passage": "0308",
+  "find": "Thomist theologians \" defend",
+  "replace": "Thomist theologians 11 defend",
+  "why": "p. 414: note call 11 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0310",
+  "find": "P) There is a second group",
+  "replace": "β) There is a second group",
+  "why": "p. 415: list mark β) misread as 'P)'. Checked against the page image."
+ },
+ {
+  "passage": "0310",
+  "find": "De Lugo, and Bal-lerini, who",
+  "replace": "De Lugo, and Ballerini, who",
+  "why": "p. 415: line-end break 'Bal-|lerini' joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0310",
+  "find": "depart in grace.\" 10 This teaching",
+  "replace": "depart in grace.\" 19 This teaching",
+  "why": "p. 416: note call 19 misread as '10'. Checked against the page image."
+ },
+ {
+  "passage": "0311",
+  "find": "as deiUcatio, adoptive",
+  "replace": "as deificatio, adoptive",
+  "why": "p. 417: OCR 'deiUcatio' for 'deificatio'. Checked against the page image."
+ },
+ {
+  "passage": "0312",
+  "find": "consequently, in- actu primo,",
+  "replace": "consequently, in actu primo,",
+  "why": "p. 419: stray hyphen after 'in'. Checked against the page image."
+ },
+ {
+  "passage": "0313",
+  "find": "(ex obligatione insti-tiae)",
+  "replace": "(ex obligatione iustitiae)",
+  "why": "p. 420: line-end break 'iusti-|tiae' joined whole, and OCR 'insti' for 'iusti'. Checked against the page image."
+ },
+ {
+  "passage": "0314",
+  "find": "given Him nothing … In this manner",
+  "replace": "given Him nothing. … In this manner",
+  "why": "p. 421: the print sets a full stop before the ellipsis ('nothing. . . .'), kept as settled in this volume. Checked against the page image."
+ },
+ {
+  "passage": "0315",
+  "find": "the Trident ine Council",
+  "replace": "the Tridentine Council",
+  "why": "p. 423: 'Tridentine' split in two. Checked against the page image."
+ },
+ {
+  "passage": "0315",
+  "find": "let him be anathema.\" * Hence",
+  "replace": "let him be anathema.\" 1 Hence",
+  "why": "p. 423: note call 1 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0315",
+  "find": "reward: (i) an increase",
+  "replace": "reward: (1) an increase",
+  "why": "p. 423: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0315",
+  "find": "called gratia secnnda.",
+  "replace": "called gratia secunda.",
+  "why": "p. 424: OCR 'secnnda' for 'secunda'. Checked against the page image."
+ },
+ {
+  "passage": "0315",
+  "find": "THE OBJECTS OF MERIT\n\nAfter",
+  "replace": "SECTION 3\n\nTHE OBJECTS OF MERIT\n\nAfter",
+  "why": "p. 423: the clean-up lost the numeral line 'SECTION 3' above the title; restored (as p. 410's SECTION 2)."
+ },
+ {
+  "passage": "0316",
+  "find": "(gratia prima actiialis), nor",
+  "replace": "(gratia prima actualis), nor",
+  "why": "p. 424: OCR 'actiialis' for 'actualis'. Checked against the page image."
+ },
+ {
+  "passage": "0316",
+  "find": "(gratia prima habit ualis)",
+  "replace": "(gratia prima habitualis)",
+  "why": "p. 424: word split 'habit ualis'; print 'habitualis'. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "as LVasquez would",
+  "replace": "as Vasquez would",
+  "why": "p. 425: a speck at the line start read as 'L'; print 'Vasquez'. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "of justification.8 b) In connection",
+  "replace": "of justification.8\n\nb) In connection",
+  "why": "p. 425: 'b) In connection' opens a new indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "(donnm perseverantiae)",
+  "replace": "(donum perseverantiae)",
+  "why": "p. 425: OCR 'donnm' for 'donum'. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "condign merit Assuming",
+  "replace": "condign merit. Assuming",
+  "why": "p. 426: OCR dropped the full stop after 'merit'. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "prima gratia efhcax",
+  "replace": "prima gratia efficax",
+  "why": "p. 426: OCR 'efhcax' for 'efficax'. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "(titido haereditatis)",
+  "replace": "(titulo haereditatis)",
+  "why": "p. 427: OCR 'titido' for 'titulo'. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "(titido mercedis)",
+  "replace": "(titulo mercedis)",
+  "why": "p. 427: OCR 'titido' for 'titulo'. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "(titulns hereditatis)",
+  "replace": "(titulus hereditatis)",
+  "why": "p. 428: OCR 'titulns' for 'titulus'. Checked against the page image."
+ },
+ {
+  "passage": "0320",
+  "find": "1 Cor. Ill, 8",
+  "replace": "1 Cor. III, 8",
+  "why": "p. 429: OCR 'Ill' for roman 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0320",
+  "find": "(ex quadam aequi-tate, congruent ia, decentia)",
+  "replace": "(ex quadam aequitate, congruentia, decentia)",
+  "why": "p. 430: Latin 'aequitate' broken at the line end (unsure break) joined whole; 'congruent ia' split by OCR. Checked against the page image."
+ },
+ {
+  "passage": "0320",
+  "find": "condign merit 2S in",
+  "replace": "condign merit 28 in",
+  "why": "p. 430: note call 28 misread as '2S'. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "moved to say: 1 God, be",
+  "replace": "moved to say: ' God, be",
+  "why": "p. 431: OCR read the opening single quotation mark as '1'. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "humility.\" 33 b) By good works",
+  "replace": "humility.\" 33\n\nb) By good works",
+  "why": "p. 432: 'b) By good works' opens a new indented paragraph at the top of the page. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "a) It is a theologically",
+  "replace": "α) It is a theologically",
+  "why": "p. 432: the print's list mark is the Greek 'α)' (italic), not 'a)'. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "justice ( de condigno",
+  "replace": "justice (de condigno",
+  "why": "p. 432: a space the OCR set inside the parenthesis. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "/?) It is impossible",
+  "replace": "β) It is impossible",
+  "why": "p. 432: OCR '/?)' for the Greek list mark 'β)'. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "just, *. e. congruous",
+  "replace": "just, i. e. congruous",
+  "why": "p. 432: OCR '*.' for italic 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "should merit … And",
+  "replace": "should merit. … And",
+  "why": "p. 432: print sets a full stop after 'merit' before '. . .' (kept, as settled for this volume). Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "7) The just man",
+  "replace": "γ) The just man",
+  "why": "p. 433: OCR '7)' for the Greek list mark 'γ)'. Checked against the page image."
+ },
+ {
+  "passage": "0324",
+  "find": "8) A final question",
+  "replace": "δ) A final question",
+  "why": "p. 435: OCR '8)' for the Greek list mark 'δ)'. Checked against the page image."
+ },
+ {
+  "passage": "0324",
+  "find": "Readings: — St. Thomas",
+  "replace": "READINGS: — St. Thomas",
+  "why": "p. 435: Readings list's opening word set to capitals 'READINGS' (small caps in print) so the build leaves the list out. Checked against the page image."
+ },
+ {
+  "passage": "0324",
+  "find": "pp. 74-89-\n\nOn the Protestant",
+  "replace": "pp. 74-89- On the Protestant",
+  "why": "p. 436: 'On the Protestant idea ...' is the Readings list's last paragraph (small type); joined into the list so the build leaves it out. Other words of the list untouched. Checked against the page image."
+ }
+]
