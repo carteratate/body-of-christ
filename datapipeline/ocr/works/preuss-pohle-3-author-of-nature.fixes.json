@@ -7807,5 +7807,233 @@
   "find": "inductus est talis defectus ”",
   "replace": "inductus est talis defectus.”",
   "why": "pp. 274-275: the stop before the closing quotation mark dropped by the OCR (review of #662)."
+ },
+ {
+  "passage": "0049",
+  "find": "Per quern fecit",
+  "replace": "Per quem fecit",
+  "why": "p. 64: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "Propter quern omnia et per quern omnia",
+  "replace": "Propter quem omnia et per quem omnia",
+  "why": "p. 84: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "J. Brucker, 29 F. Vigouroux",
+  "replace": "J. Brucker, F. Vigouroux",
+  "why": "p. 113: note call left in the text, taken off. Checked against the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "St. Basil 29: “",
+  "replace": "St. Basil: “",
+  "why": "p. 255: note call left in the text, taken off. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "creavit (בָּרָא) eos",
+  "replace": "creavit (בָרָא) eos",
+  "why": "p. 100: slip found by the independent scan check, 22 Dec 2026. Read blind on the page image."
+ },
+ {
+  "passage": "0022",
+  "find": " natura est, bona est … Praeterea M",
+  "replace": " natura est, bona est. … Praeterea M",
+  "why": "p. 28: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "ure, as such, is good … And she ana",
+  "replace": "ure, as such, is good. … And she ana",
+  "why": "p. 28: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "me wholly round about … Thou hast c",
+  "replace": "me wholly round about. … Thou hast c",
+  "why": "p. 70: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "e corporeal] creature …” 4 Accordin",
+  "replace": "e corporeal] creature. …” 4 Accordin",
+  "why": "p. 82: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "na voce anathematizat … Si autem qu",
+  "replace": "na voce anathematizat. … Si autem qu",
+  "why": "p. 139: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "ntors of such impiety … If any one ",
+  "replace": "ntors of such impiety. … If any one ",
+  "why": "p. 139: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0113",
+  "find": " audite verbum Domini … Dabo super ",
+  "replace": " audite verbum Domini. … Dabo super ",
+  "why": "p. 144: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0116",
+  "find": ", quo vivum est vivum … Est anima i",
+  "replace": ", quo vivum est vivum. … Est anima i",
+  "why": "p. 148: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "at, sicut in generali … Viennensi C",
+  "replace": "at, sicut in generali. … Viennensi C",
+  "why": "p. 153: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0159",
+  "find": ". e., concupiscentia] … Si autem qu",
+  "replace": ". e., concupiscentia]. … Si autem qu",
+  "why": "p. 203: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "abitat in me peccatum … Video autem",
+  "replace": "abitat in me peccatum. … Video autem",
+  "why": "p. 203: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "n that dwelleth in me … I see anoth",
+  "replace": "n that dwelleth in me. … I see anoth",
+  "why": "p. 203: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0166",
+  "find": "falsum est malum eius … Unde non po",
+  "replace": "falsum est malum eius. … Unde non po",
+  "why": "p. 211: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "icantes quosdam sonos … Sed audiri ",
+  "replace": "icantes quosdam sonos. … Sed audiri ",
+  "why": "p. 213: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "e habens in potestate … Nihil corru",
+  "replace": "e habens in potestate. … Nihil corru",
+  "why": "p. 215: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "ma tota tranquillitas … Nihil omnin",
+  "replace": "ma tota tranquillitas. … Nihil omnin",
+  "why": "p. 216: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0169",
+  "find": " erat inaniter laetum … Non lassitu",
+  "replace": " erat inaniter laetum. … Non lassitu",
+  "why": "p. 216: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "ed with many miseries … Who can mak",
+  "replace": "ed with many miseries. … Who can mak",
+  "why": "p. 246: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "am reconciliati sumus … Neque enim ",
+  "replace": "am reconciliati sumus. … Neque enim ",
+  "why": "p. 255: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "am we were reconciled … For to no o",
+  "replace": "am we were reconciled. … For to no o",
+  "why": "p. 256: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "d man had been buried … All this Pa",
+  "replace": "d man had been buried. … All this Pa",
+  "why": "p. 257: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "but health and beauty … For Christ ",
+  "replace": "but health and beauty. … For Christ ",
+  "why": "p. 257: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "uch more than we owed … Therefore, ",
+  "replace": "uch more than we owed. … Therefore, ",
+  "why": "p. 257: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "nsi resistat Ambrosio … Hoc [dogma]",
+  "replace": "nsi resistat Ambrosio. … Hoc [dogma]",
+  "why": "p. 258: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0249",
+  "find": "ith that Angels exist … The Angels ",
+  "replace": "ith that Angels exist. … The Angels ",
+  "why": "p. 312: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0250",
+  "find": "ds the human creature …”10",
+  "replace": "ds the human creature. …”10",
+  "why": "p. 313: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0267",
+  "find": "st custodia angelorum … Unde statim",
+  "replace": "st custodia angelorum. … Unde statim",
+  "why": "p. 337: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0270",
+  "find": "t misit eas in terram … Draco … pro",
+  "replace": "t misit eas in terram. … Draco … pro",
+  "why": "p. 341: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0270",
+  "find": "ast them to the earth … And the dra",
+  "replace": "ast them to the earth. … And the dra",
+  "why": "p. 341: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "able proper name is יְהוָה, ὁ ὤν, prim",
+  "replace": "able proper name is יַהְוֶה, ὁ ὤν, prim",
+  "why": "p. 10: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "a se, and therefore יְהוָה. But if God",
+  "replace": "a se, and therefore יַהְוֶה. But if God",
+  "why": "p. 10: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "עֵץ־הַחַיִּים",
+  "replace": "עֵץ־חַיִּים",
+  "why": "p. 206: slip found by the independent scan check, 22 Dec 2026. Read blind on the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "בַּאֲשֶׁר",
+  "replace": "כַּאֲשֶׁר",
+  "why": "p. 249: slip found by the independent scan check, 22 Dec 2026. Read blind on the page image."
  }
 ]
