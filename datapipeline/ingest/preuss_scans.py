@@ -17,8 +17,8 @@ the text and the outline together and refuses a heading out of place. Pohle divi
 volume into Parts, Chapters, Sections and Articles; a heading with text under it before the
 next heading is a section, the reader's unit, and one whose first line under it is another
 heading is a group. Koch divides his first volume into an Introduction and a treatise on
-morality, whose chapters are numbered apart. `draft_outline` writes a first outline from the frozen text by those
-rules; the committed outline is checked by hand.
+morality, whose chapters are numbered apart. `draft_outline` writes a first outline from
+the frozen text by those rules; the committed outline is checked by hand.
 """
 from __future__ import annotations
 
@@ -75,7 +75,7 @@ class Volume:
     series: str          # "Dogmatic Theology, vol. I"
     imprint: Imprint
     genre: str = "treatise"
-    adaptation: str = "authorized English version by Arthur Preuss"   # its title page's words
+    adaptation: str = "authorized English version by Arthur Preuss"   # how `source` names Preuss's part
     first_published: int | None = None   # the document's date when the scanned edition is a
     #                                      later one (Carter, 14 Dec 2026); else `year`
 
@@ -89,7 +89,8 @@ class Volume:
         # A volume whose full title opens with its series' name says it once.
         named = self.imprint.full_title.startswith(self.series.rsplit(",", 1)[0])
         series = "" if named else f", {self.series}"
-        return (f"{self.imprint.full_title}, by {author}, {self.adaptation}{series} (St. Louis: {self.imprint.publisher}, {self.year}), Internet Archive scan, "
+        return (f"{self.imprint.full_title}, by {author}, {self.adaptation}{series} "
+                f"(St. Louis: {self.imprint.publisher}, {self.year}), Internet Archive scan, "
                 "OCR checked against the page images (1.2f)")
 
 

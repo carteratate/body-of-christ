@@ -1,6 +1,6 @@
 {
  "work": "preuss-koch-1-introduction",
- "title": "A Handbook of Moral Theology I: Introduction; Morality, Its Subject, Norm, and Object, by Antony Koch, authorized English version by Arthur Preuss (St. Louis: B. Herder, 1925), pp. 1–284",
+ "title": "A Handbook of Moral Theology I: Introduction; Morality, Its Subject, Norm, and Object, by Antony Koch, adapted and edited by Arthur Preuss (St. Louis: B. Herder, 1925), pp. 1–284",
  "scan": "moraltheology01kochuoft",
  "djvu_xml": "theologians/moraltheology01kochuoft/moraltheology01kochuoft_djvu.xml",
  "pages": [
@@ -302,7 +302,7 @@
   "end": "^1:6 16:2"
  },
  "names": [],
- "check_note": "Each passage is about 350 words of Antony Koch's Introduction; Morality, Its Subject, Norm, and Object in Arthur Preuss's authorized English version (1925), headings included. Left out on purpose: running heads and page numbers, the notes at the foot of the page and the marks that call them, the contents, the index, and the 'Readings' lists. Judge only the words of the text and its headings.",
+ "check_note": "Each passage is about 350 words of Antony Koch's Introduction; Morality, Its Subject, Norm, and Object as adapted and edited by Arthur Preuss (1925), headings included. Left out on purpose: running heads and page numbers, the notes at the foot of the page and the marks that call them, the contents, the index, and the 'Readings' lists. Judge only the words of the text and its headings.",
  "model": "claude-sonnet-5-5",
  "ceiling_usd": 2.0,
  "sample": {
