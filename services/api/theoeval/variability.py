@@ -16,6 +16,11 @@ Two measures. *Overlap* needs no judge: the share of passages two runs have in c
 platform's score: it needs grades only for what was shown, and asks nothing about what was
 missed, so it suits repeats of one question and not a ranking of setups.
 
+A repeat that shows other passages also meets other grading errors, so one grading makes the
+judge's noise look like the search's. With two or more gradings each search component is
+estimated *across* them (:func:`shared`): errors made in different gradings are independent and
+cancel. With one, the report says the components still hold judge noise.
+
 Variances are estimated per question (nested analysis of variance), averaged over questions,
 and only then floored at zero.
 """
@@ -28,7 +33,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from itertools import combinations
 from pathlib import Path
-from statistics import mean, median_low, variance
+from statistics import mean, variance
 from typing import Any
 
 from theoeval.artifacts import RunDir, latest_attempts
@@ -73,6 +78,22 @@ def nested(values: Mapping[int, Sequence[float]]) -> tuple[float, float] | None:
     return within, variance([mean(v) for v in groups]) - within * mean(1 / len(v) for v in groups)
 
 
+def shared(gradings: Sequence[Mapping[int, Sequence[float]]]) -> tuple[float, float] | None:
+    """:func:`nested` for the movement every grading agrees on. ``gradings`` holds the same
+    replicas by draw, once per grading; averaged over pairs of gradings, each pair's covariance
+    components are (nested(a + b) - nested(a) - nested(b)) / 2. One grading gives ``nested``."""
+    if len(gradings) == 1:
+        return nested(gradings[0])
+    parts = []
+    for a, b in combinations(gradings, 2):
+        both = nested({d: [x + y for x, y in zip(a[d], b[d], strict=True)] for d in a})
+        one, two = nested(a), nested(b)
+        if both is None or one is None or two is None:
+            return None
+        parts.append([(both[i] - one[i] - two[i]) / 2 for i in (0, 1)])
+    return (mean(p[0] for p in parts), mean(p[1] for p in parts)) if parts else None
+
+
 def _component(per_case: Mapping[str, float]) -> dict[str, Any] | None:
     if not per_case:
         return None
@@ -115,11 +136,11 @@ def analyse(run_id: str, home: Path | None = None, *, judged: str | None = None,
                 grades[j.case_id, j.subject_hash][j.repetition] = j.grade
     judge_draws = sorted({d for g in grades.values() for d in g})
 
-    def quality(a: Attempt, draw: int | None) -> float | None:
+    def quality(a: Attempt, draw: int) -> float | None:
         out = []
         for pid in kept[a.attempt_id, "display"]:
             got = grades.get((a.case_id, subject.get(pid, "")), {})
-            g = got.get(draw) if draw is not None else median_low(got.values()) if got else None
+            g = got.get(draw)
             if g is None:
                 return None
             out.append(g)
@@ -155,19 +176,19 @@ def analyse(run_id: str, home: Path | None = None, *, judged: str | None = None,
         levels: list[float] = []
         ungraded = 0
         for case, group in mine.items():
-            by_draw: dict[int, list[float]] = defaultdict(list)
+            by_grading: list[dict[int, list[float]]] = [defaultdict(list) for _ in judge_draws]
             noise = []
             for a in group:
-                q = quality(a, None)
-                if q is None:
+                per_judge = [x for d in judge_draws if (x := quality(a, d)) is not None]
+                if not per_judge or len(per_judge) < len(judge_draws):
                     ungraded += 1
                     continue
-                by_draw[a.repetition].append(q)
-                levels.append(q)
-                per_judge = [x for d in judge_draws if (x := quality(a, d)) is not None]
+                for by_draw, q in zip(by_grading, per_judge):
+                    by_draw[a.repetition].append(q)
+                levels.append(mean(per_judge))
                 if len(per_judge) > 1:
                     noise.append(variance(per_judge))
-            if (parts := nested(by_draw)) is not None:
+            if by_grading and (parts := shared(by_grading)) is not None:
                 rerank[case], retrieval[case] = parts
             if noise:
                 judge[case] = mean(noise)
@@ -216,6 +237,9 @@ def render(report: Mapping[str, Any]) -> str:
             out.append("  Quality: not judged yet.")
             continue
         out.append(f"  Shown quality averages {s['mean_quality']} of 100. Typical swing (standard deviation), and its 95% range:")
+        if report["judge_draws"] < 2:
+            out.append("  Graded once: these search figures still hold some of the judge's noise. Do not name a "
+                       "main cause until everything shown is graded at least twice.")
         out += [line("the rerankers alone", s["rerankers"]), line("retrieval", s["retrieval"])]
         if report["hyde"] and arm in report["hyde"]:
             out.append(line("  of which HyDE", report["hyde"][arm]))
@@ -226,5 +250,5 @@ def render(report: Mapping[str, Any]) -> str:
                        + ", ".join(f"{smallest_visible(sd, n, d):.1f} ({n} questions, {d} run{'s' if d > 1 else ''} each)"
                                    for n, d in ((10, 1), (100, 1), (100, 3))) + ".")
         if s["ungraded_searches"]:
-            out.append(f"  {s['ungraded_searches']} searches left out: not everything they showed is graded.")
+            out.append(f"  {s['ungraded_searches']} searches left out: not everything they showed is graded in every grading.")
     return "\n".join(out)

@@ -14,7 +14,7 @@ from theoeval.judge.captured import prepare_captured_run
 from theoeval.judge.jobs import JudgeJob
 from theoeval.records import Judgment
 from theoeval.suites.plan import build_plan
-from theoeval.variability import analyse, base_arm, nested, render, replica_id, shown_quality, smallest_visible
+from theoeval.variability import analyse, base_arm, nested, render, replica_id, shared, shown_quality, smallest_visible
 
 
 @pytest.fixture()
@@ -30,6 +30,30 @@ def test_known_spreads_are_recovered():
     assert mean(p[1] for p in parts) == pytest.approx(25, rel=0.05)
     assert nested({0: [1.0, 2.0]}) is None and nested({0: [1.0], 1: [2.0]}) is None
     assert nested({0: [1.0, 3.0], 1: [1.0, 3.0]}) == (2.0, -1.0)  # unbiased, so not floored yet
+
+
+def test_a_noisy_judge_is_not_mistaken_for_a_moving_search():
+    """Every passage truly deserves a 3; each rerank shows others; the judge errs by one half the time."""
+    rng = random.Random(3)
+
+    def one_question(n_gradings):
+        grades = [[3 + rng.choice((-1, 0, 0, 1)) for _ in range(60)] for _ in range(n_gradings)]
+        shown = {d: [rng.sample(range(60), 27) for _ in range(3)] for d in range(3)}
+        return [{d: [shown_quality([g[p] for p in s]) for s in lists] for d, lists in shown.items()} for g in grades]
+    once = mean(shared(one_question(1))[0] for _ in range(400))
+    twice = [shared(one_question(2)) for _ in range(400)]
+    assert once > 10  # one grading: the judge's noise passes for the rerankers'
+    assert abs(mean(p[0] for p in twice)) < 1.5 and abs(mean(p[1] for p in twice)) < 1.5
+
+
+def test_real_movement_is_kept_when_gradings_are_compared():
+    rng = random.Random(4)
+    parts = []
+    for _ in range(3000):
+        true = {d: [centre + rng.gauss(0, 2) for _ in range(3)] for d in range(3) for centre in [rng.gauss(50, 5)]}
+        parts.append(shared([{d: [x + rng.gauss(0, 6) for x in v] for d, v in true.items()} for _ in range(3)]))
+    assert mean(p[0] for p in parts) == pytest.approx(4, abs=0.8)
+    assert mean(p[1] for p in parts) == pytest.approx(25, rel=0.08)
 
 
 def test_shown_quality_runs_from_0_to_100_and_weighs_the_top():

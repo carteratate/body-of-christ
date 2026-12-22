@@ -38,7 +38,7 @@ the earliest stages lose (`exhaustive.md`).
 | Step | Expected | Limit |
 |---|---|---|
 | Searches (step 2) | about **$5.53** | the $10 cap; the run stops by itself there and keeps what it has |
-| First grading (step 5) | roughly 40 to 100 judge requests; step 3 prints the real number | your `--max-tokens` |
+| First grading (step 5) | roughly 40 to 100 judge requests; step 3 prints the real number | `--max-tokens`, set from step 3's forecast |
 | Two more gradings (step 7) | twice the first | the same |
 
 The searches' absolute worst case is $126.70, with every call at its largest and retried to the
@@ -60,13 +60,23 @@ QDRANT_READ_COLLECTION=chunks_live .venv/bin/python -m theoeval run --suite smok
 # 4. SUBSCRIPTION: one small test request.
 CLAUDE_CONFIG_DIR=ACCOUNT .venv/bin/python -m theoeval.judge preflight --extra-usage-off-confirmed YYYY-MM-DD
 # 5. SUBSCRIPTION: the first grading. It stops at a limit; the same command resumes.
-CLAUDE_CONFIG_DIR=ACCOUNT .venv/bin/python -m theoeval.judge judge --run stabilization-judge --extra-usage-off-confirmed YYYY-MM-DD
-# 6. Everything but the judge's own noise.
+CLAUDE_CONFIG_DIR=ACCOUNT .venv/bin/python -m theoeval.judge judge --run stabilization-judge --max-tokens N --extra-usage-off-confirmed YYYY-MM-DD
+# 6. A first look. With one grading the figures still hold some judge noise.
 .venv/bin/python -m theoeval variability --run stabilization --judged stabilization-judge --without-hyde paths_101
 # 7. SUBSCRIPTION, a separate decision: two more gradings, then step 6 again.
 .venv/bin/python -m theoeval.judge prepare --source stabilization --run stabilization-judge --scope displayed --no-sets --repetitions 3
-CLAUDE_CONFIG_DIR=ACCOUNT .venv/bin/python -m theoeval.judge judge --run stabilization-judge --extra-usage-off-confirmed YYYY-MM-DD
+CLAUDE_CONFIG_DIR=ACCOUNT .venv/bin/python -m theoeval.judge judge --run stabilization-judge --max-tokens N --extra-usage-off-confirmed YYYY-MM-DD
 ```
+
+`N` is the token ceiling: take it from the forecast printed just before. The queue stops there. It counts the
+whole judging run, so step 7's must cover the first grading too.
+
+Step 7 is needed for the answer, not an extra. A repeat that shows other passages also meets other
+grading errors, so with one grading the judge's noise looks like the search's. Two or more gradings
+let the report count only the movement they agree on.
+
+The searches also hold the early losses. To judge a sample of them (a separate decision):
+`.venv/bin/python -m theoeval.judge prepare-losses --source stabilization --run stabilization-losses --arm hyde_cohere_luna_seats10t80_ftsminmatch`
 
 ## What we decide from it
 
@@ -76,7 +86,7 @@ CLAUDE_CONFIG_DIR=ACCOUNT .venv/bin/python -m theoeval.judge judge --run stabili
   fixing or averaging its drafts; the final rerank dominating suggests looking at its shuffled
   input; the judge dominating means grading more than once, not changing the search.
 
-Decide in advance: a source counts as the main cause only if its 95% range lies above the other
+Decide in advance, and apply only after step 7: a source counts as the main cause only if its 95% range lies above the other
 sources' estimates. Otherwise the answer is "not separated yet", and more questions are needed.
 
 ## Limits

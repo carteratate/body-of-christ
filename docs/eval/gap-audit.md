@@ -452,6 +452,12 @@ Steps marked **Carter** are his.
    when they disagree or change, and never caches or compares a search whose corpus is unnamed
    (`theoeval/corpus_identity.py`).
 
+**The first experiment after the trials:**
+1. **Carter:** the go-ahead for the stabilization study (`docs/eval/stabilization-study.md`): about
+   $5.53 of searches under a $10 cap, then three gradings on the subscription. It measures how much
+   results move by themselves, and with `--exhaustive` also what the earliest stages lose
+   (`docs/eval/exhaustive.md`). Both are offline-tested; neither has run for real.
+
 **Before any real comparison of setups:**
 1. Done: the dashboard scores on the frozen pool and gives no rank to a setup that can't be
    compared (#755, #759, Carter item 2). Score every run to be compared on one shared pool
