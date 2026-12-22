@@ -3768,5 +3768,17 @@
   "find": "μετ' αὐτοῦ",
   "replace": "μετ’ αὐτοῦ",
   "why": "p. 209: the Greek elision mark, as in the volume's other Greek. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "(can. 947, §1)",
+  "replace": "(can. 947, § 1)",
+  "why": "p. 20: the print sets a space after the section sign. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "that the invisible rite is",
+  "replace": "that the invisible [visible] rite is",
+  "why": "p. 98: the print has 'invisible rite' where the outward, visible rite is meant (every edition seen, 1917 to 1929). No edition seen corrects it; the intended word added in brackets (Carter's rule for printed mistakes that change the sense, 22 Dec 2026). Checked against the page image."
  }
 ]

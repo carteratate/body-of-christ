@@ -843,6 +843,8 @@ def test_the_sacraments_vol_4_builds_whole():
     assert "expressly condemned in canon 3 of the same Session" in text            # p. 222
     # Quotation marks after "The words" pair as printed.
     assert 'The words "Increase and multiply" are on a level with "subdue the earth' in text
+    # A printed mistake that changes the sense, answered in brackets (Carter, 22 Dec 2026).
+    assert "the invisible [visible] rite is accompanied by and produces invisible grace" in text
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor
