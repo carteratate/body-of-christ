@@ -322,6 +322,11 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
         print(f"stopped at the cap: {exc}", file=sys.stderr)
         return STOPPED_AT_CAP
     print(f"run {rd.path.name}: {len(plan.items)} items, live")
+    if plan.exhaustive:
+        from theoeval.discards import DepthProbe
+
+        without = [p.attempt_id for p in rd.iter(DepthProbe) if not p.collected]
+        print(f"{len(without)} searches have no early discards" + (f": {', '.join(without[:5])}" if without else ""))
     return 0
 
 

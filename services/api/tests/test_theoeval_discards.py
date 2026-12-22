@@ -106,11 +106,108 @@ def test_an_index_miss_is_marked(home):
     real = FakePorts.search_vector
 
     async def approximate(self, scope, vec, limit, label, params=None, scores=None):
-        rows = await real(self, scope, vec, limit, label, params, scores)
-        return [r for r in rows if r["id"] != "bible-query5"] if limit < 100 else rows  # missed when shallow
+        if limit >= 100:
+            return await real(self, scope, vec, limit, label, params, scores)
+        rows = await real(self, scope, vec, limit + 1, label, params, scores)  # missed when shallow, the list still full
+        return [r for r in rows if r["id"] != "bible-query5"][:limit]
     with mock.patch.object(FakePorts, "search_vector", approximate):
         rd, _ = run(plan(), home, ports_script=deep_script())
     assert {d.passage.passage_id for d in rd.iter(DiscardedPassage) if d.index_miss} == {"bible-query5"}
+
+
+def by_stage(rd, stage):
+    return {d.passage.passage_id for d in rd.iter(DiscardedPassage) if d.stage == stage}
+
+
+def test_a_floor_below_the_searchs_depth_costs_nothing(home):
+    from unittest import mock
+
+    from app.rag.steps import retrieve_vector
+    from theoeval.ports import FakePorts
+
+    real = FakePorts.search_vector
+
+    async def floored(self, scope, vec, limit, label, params=None, scores=None):
+        rows = await real(self, scope, vec, limit, label, params, scores)
+        return rows[:60] if retrieve_vector._QDRANT_SCORE_THRESHOLD > 0 else rows
+    with mock.patch.object(FakePorts, "search_vector", floored):
+        rd, _ = run(plan(), home, ports_script=deep_script())
+    assert not by_stage(rd, "below_threshold") and "bible-query70" in by_stage(rd, "beyond_depth")
+
+
+def test_each_hyde_list_is_read_by_its_own_floor(home):
+    from unittest import mock
+
+    from app.rag.steps import retrieve_vector
+    from theoeval.ports import FakePorts
+
+    s = deep_script()
+    s = dataclasses.replace(s, hyde={**s.hyde, "bible": 2},
+                            vector={**s.vector, ("bible", "hyde_1"): s.fts["bible"]})
+    real = FakePorts.search_vector
+
+    async def floored(self, scope, vec, limit, label, params=None, scores=None):
+        rows = await real(self, scope, vec, limit, label, params, scores)
+        far = scope.collection == "bible" and label == "hyde" and retrieve_vector._QDRANT_SCORE_THRESHOLD > 0
+        return rows[:20] if far else rows
+    with mock.patch.object(FakePorts, "search_vector", floored):
+        rd, _ = run(plan(), home, ports_script=s)
+    assert by_stage(rd, "below_threshold") == {f"bible-hyde{n}" for n in range(20, 50)}
+
+
+@pytest.mark.parametrize("failures", [1, 9])
+def test_a_deeper_list_that_fails_is_tried_again_then_nothing_is_claimed(home, failures):
+    from unittest import mock
+
+    from theoeval.ports import FakePorts
+
+    real, left = FakePorts.search_vector, [failures]
+
+    async def flaky(self, scope, vec, limit, label, params=None, scores=None):
+        if limit > 50 and label == "query" and scope.collection == "bible" and left[0]:
+            left[0] -= 1
+            raise TimeoutError
+        return await real(self, scope, vec, limit, label, params, scores)
+    with mock.patch.object(FakePorts, "search_vector", flaky):
+        rd, _ = run(plan(arms=("f111", "f110")), home, ports_script=deep_script())
+    first, second = rd.iter(DepthProbe)
+    if failures == 1:
+        assert first.collected and second.same_as == first.attempt_id
+        assert {d.attempt_id for d in rd.iter(DiscardedPassage)} == {first.attempt_id}
+    else:
+        assert not first.collected and "retrieve_vector bible/query" in first.reason
+        assert not list(rd.iter(DiscardedPassage)) and not StageCache(home).keys("discards")
+
+
+def test_a_probe_that_failed_once_is_made_for_the_next_setup(home, monkeypatch):
+    from theoeval import discards
+
+    real, left = discards.Probe._collect, [2]
+
+    async def flaky(self, merged):
+        if left[0]:
+            left[0] -= 1
+            raise TimeoutError
+        return await real(self, merged)
+    monkeypatch.setattr(discards.Probe, "_collect", flaky)
+    rd, ports = run(plan(arms=("f111", "f110")), home, ports_script=deep_script())
+    assert [p.collected for p in rd.iter(DepthProbe)] == [False, True]
+    assert ports.count("hyde") == 1  # the retrieval is still shared
+
+
+def test_a_capture_left_without_its_discards_is_bought_again(home):
+    run(plan(), home, ports_script=deep_script(), run_id="first")
+    for f in (home / "cache" / "discards").rglob("*.json"):
+        f.unlink()
+    rd, ports = run(plan(), home, ports_script=deep_script(), run_id="second")
+    assert ports.count("hyde") == 1 and all(p.collected for p in rd.iter(DepthProbe))
+
+
+def test_what_was_never_looked_at_is_not_reported_as_nothing_cut(home):
+    run(plan(exhaustive=2), home, ports_script=deep_script())
+    prepare_loss_sample("live-test", run_id="losses", home=home, model="m", effort=None, suite_cases=cases())
+    stages = {r["stage"] for r in loss_report(RunDir.open("losses", home))["stages"]}
+    assert "beyond_depth_near" in stages and "beyond_depth_far" not in stages
 
 
 def test_what_the_similarity_floor_held_back_is_its_own_stage(home):
@@ -129,7 +226,9 @@ def test_what_the_similarity_floor_held_back_is_its_own_stage(home):
         rd, _ = run(plan(), home, ports_script=deep_script())
     (probe,) = rd.iter(DepthProbe)
     below = {d.passage.passage_id for d in rd.iter(DiscardedPassage) if d.stage == "below_threshold"}
-    assert below == {f"bible-query{n}" for n in range(30, probe.depth)} - {"bible-query120", "bible-query121"}
+    # Only what ranked within the search's depth: the rest would have been out of reach anyway.
+    assert below == {f"bible-query{n}" for n in range(30, probe.k)}
+    assert by_stage(rd, "beyond_depth") >= {f"bible-query{probe.k}", f"bible-query{probe.depth - 1}"}
     assert not any(d.index_miss for d in rd.iter(DiscardedPassage))
 
 

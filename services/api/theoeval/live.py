@@ -1011,6 +1011,9 @@ async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_
     _drop_doubtful_captures(rd, cache, capture_inputs)
     _release(rd)  # a resumed run's earlier searches: the start check just passed
     (rd.path / UNCHECKED_MARK).touch()
+    if plan.exhaustive:
+        _drop_captures_without_discards(plan, rd, cache, capture_inputs)
+    book = DiscardBook()
     arms = {a.arm_id: a for a in plan.arms}
     questions = await asyncio.to_thread(_questions, plan)
     known: dict[str, Passage] = {p.passage_id: p for p in rd.iter(Passage)}
@@ -1027,7 +1030,7 @@ async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_
                                           f"{budget.total} (spent {policy.spent})")
                 ran.append((retry.item, retry.attempt_id))  # first: a search that fails may have cached its capture
                 await _run_item(plan, rd, session, retry, budget, arms, questions, known, cache,
-                                capture_inputs, access, texts, citations)
+                                capture_inputs, access, texts, citations, book)
                 await _still_the_same(plan, rd, cache, capture_inputs, quick, ran, same_quick)
         except CorpusStop:
             raise
@@ -1059,7 +1062,7 @@ async def _still_the_same(plan, rd, cache, capture_inputs, read: Resolver, doubt
 
 
 async def _run_item(plan, rd, session, retry, budget, arms, questions, known, cache, capture_inputs, access,
-                    texts, citations=None):
+                    texts, citations=None, book=None):
     """One attempt. Whatever happens after its first record, its spans and a settled
     record are written, so no dollar it spent goes unrecorded and the run stays resumable."""
     from app.rag.pipelines import runner
@@ -1134,7 +1137,7 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
                 "quality_eligible": False, "latency_eligible": False}))
     if probe is not None:  # the search is over and recorded; nothing here can change it
         try:
-            await _record_discards(plan, rd, probe, cache, inputs, cached, seen, access, texts, retry.attempt_id)
+            await _record_discards(plan, rd, probe, book, item.capture_key, cache, inputs, cached, seen, access, texts, retry.attempt_id)
         except Exception as exc:  # a diagnostic never stops a paid run
             logger.warning("live: discards not recorded (%s: %s)", type(exc).__name__, exc)
             rd.append(discards.DepthProbe(attempt_id=retry.attempt_id, collected=False,
@@ -1144,27 +1147,61 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
         raise kind(f"{item.item_id}: {session.exhausted}")
 
 
-async def _record_discards(plan, rd, probe, cache, inputs, cached, seen, access, texts, attempt_id) -> None:
+class DiscardBook:
+    """The exhaustive mode's state for one session. Setups that share a retrieval share its
+    discards: the first attempt records them, the others name it."""
+
+    def __init__(self) -> None:
+        self.watched: dict[str, tuple[discards.Probe, Any]] = {}  # capture key -> its probe, not yet collected
+        self.recorded: dict[str, str] = {}  # capture key -> the attempt that holds its discards
+
+
+def _drop_captures_without_discards(plan, rd, cache, capture_inputs) -> None:
+    """A stop between a retrieval and its probe leaves a capture nobody can look deeper from:
+    buy it again, unless a finished search of this run already used it (its copies must share it)."""
+    used = {(a.case_id, a.arm_id, a.repetition) for a in latest_attempts(rd.iter(Attempt))
+            if a.completion in ("completed", "degraded")}
+    keep = {i.capture_key for i in plan.items if (i.case_id, i.arm_id, i.repetition) in used}
+    for key, inputs in capture_inputs.items():
+        if key not in keep and cache.get("retrieval", inputs) is not None and _cached_discards(cache, inputs) is None:
+            for stage in ("retrieval", "discards"):
+                cache.discard(stage, inputs)
+
+
+def _cached_discards(cache: StageCache, inputs) -> dict[str, Any] | None:
+    value = cache.get("discards", inputs)
+    return value if value is not None and value.get("version") == discards.VERSION else None
+
+
+async def _record_discards(plan, rd, probe, book, key, cache, inputs, cached, seen, access, texts, attempt_id) -> None:
     """The exhaustive mode's records for one attempt: a fresh search's early discards, or, for
-    a replayed one, those kept with the capture."""
-    if cached is not None:
-        value = cache.get("discards", inputs) or {
-            "probe": {"collected": False, "reason": "the shared capture was kept without its discards"}, "discards": []}
-    elif not seen:
-        value = {"probe": {"collected": False, "reason": "the retrieval did not finish"}, "discards": []}
-    else:
-        value = await probe.collect(seen[0].pre_enrichment)
-        if value["probe"]["collected"] and not seen[0].degradation_events:  # kept only beside a kept capture
+    a replayed one, those of the search that bought the retrieval."""
+    if key in book.recorded:
+        rd.append(discards.DepthProbe(attempt_id=attempt_id, collected=True, same_as=book.recorded[key]))
+        return
+    if seen:
+        book.watched[key] = (probe, seen[0])
+    value = _cached_discards(cache, inputs) if cached is not None else None
+    if value is None and key in book.watched:  # a probe that failed for an earlier setup is tried again
+        watched, capture = book.watched[key]
+        value = await watched.collect(capture.pre_enrichment)
+        if value["probe"]["collected"] and not capture.degradation_events:  # kept only beside a kept capture
             try:
                 cache.put("discards", inputs, value)
             except Exception as exc:
                 logger.warning("live: discards not cached (%s: %s)", type(exc).__name__, exc)
+    if value is None:
+        value = discards.nothing("the retrieval did not finish" if cached is None else
+                                 "the shared capture was kept without its discards")
     found = discards.candidates(value)
     facts = _passages(found, await access(sorted({c.document_id for c in found})), plan.corpus.publication)
     texts.add({sha256(c.content): c.content for c in found})
     one, many = discards.records(value, attempt_id, facts)
     rd.append_all(many)
     rd.append(one)  # last: a probe on record means its discards are too
+    if one.collected and (cached is not None or not seen[0].degradation_events):
+        book.recorded[key] = attempt_id
+        book.watched.pop(key, None)
 
 
 def _cited_candidates(source: Any) -> list[Any]:

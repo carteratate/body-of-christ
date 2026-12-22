@@ -7,7 +7,7 @@ question, at random with a recorded seed. The strata, in the search's order:
 - ``beyond_depth_far`` and ``beyond_depth_near``: never returned by any path at the depth the
   search used; near is within twice that depth (``theoeval.discards``, runs made with
   ``--exhaustive``);
-- ``below_threshold``: near enough in rank, but under vector search's similarity floor;
+- ``below_threshold``: within the search's depth, but under vector search's similarity floor;
 - ``fuse``: returned by a path, left out by the merge (also only with ``--exhaustive``);
 - each later stage by its own name, for the passages the run recorded (the rule of
   ``scoring_run.lost_at``: the stage that finally lost it);
@@ -32,7 +32,7 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-from theoeval.artifacts import RunDir, atomic_write_text
+from theoeval.artifacts import APPEND_ONLY, RunDir, atomic_write_text
 from theoeval.bootstrap import mean_interval
 from theoeval.calibration.sources import EARLY_STAGES, TEXTS, Source, write_texts
 from theoeval.discards import DepthProbe, DiscardedPassage
@@ -86,7 +86,8 @@ def strata_of(src: Source, attempt_id: str, early: list[DiscardedPassage],
             continue
         later.setdefault(e.stage, {})[pid] = src.passages[pid]
     if probe is not None and probe.collected and probe.k is not None:
-        out = {name: {} for name in EARLY}
+        # At twice the search's depth the far part was never looked at: unknown, so left out.
+        out = {name: {} for name in EARLY if name != FAR or (probe.depth or 0) > 2 * probe.k}
         reached = set(shown) | {pid for found in later.values() for pid in found}
         for d in early:
             pid = d.passage.passage_id
@@ -96,6 +97,18 @@ def strata_of(src: Source, attempt_id: str, early: list[DiscardedPassage],
             out[name][pid] = d.passage
     out.update({s: later[s] for s in sorted(later, key=lambda s: order[s])})
     out[DISPLAYED] = shown
+    return out
+
+
+def _discards_of(run: RunDir, attempt_ids: set[str]) -> dict[str, list[DiscardedPassage]]:
+    """The discards of these attempts, read line by line: a long run holds hundreds of thousands."""
+    out: dict[str, list[DiscardedPassage]] = defaultdict(list)
+    path = run.path / APPEND_ONLY[DiscardedPassage]
+    if path.exists():
+        with path.open(encoding="utf-8") as f:
+            for line in f:
+                if line.endswith("\n") and (raw := json.loads(line))["attempt_id"] in attempt_ids:
+                    out[raw["attempt_id"]].append(DiscardedPassage.model_validate(raw, context={"stored": True}))
     return out
 
 
@@ -122,9 +135,11 @@ def prepare_loss_sample(source_run: str, *, run_id: str, home: Path | None, mode
     if not attempts:
         raise LossError(f"{arm} has no finished search to sample")
     probes = {p.attempt_id: p for p in source_dir.iter(DepthProbe)}
-    early: dict[str, list[DiscardedPassage]] = defaultdict(list)
-    for d in source_dir.iter(DiscardedPassage):
-        early[d.attempt_id].append(d)
+    for a in attempts.values():  # discards shared with an earlier attempt are recorded under it
+        p = probes.get(a.attempt_id)
+        if p is not None and p.same_as is not None and p.same_as in probes:
+            probes[a.attempt_id] = probes[p.same_as]
+    early = _discards_of(source_dir, {p.attempt_id for a in attempts.values() if (p := probes.get(a.attempt_id))})
 
     skipped: list[str] = []
     plan: dict[str, dict[str, Any]] = {}
@@ -136,7 +151,7 @@ def prepare_loss_sample(source_run: str, *, run_id: str, home: Path | None, mode
         elif probe.reason:
             skipped.append(f"{case_id}: {probe.reason}")
         plan[case_id] = {}
-        for name, found in strata_of(src, a.attempt_id, early.get(a.attempt_id, []), probe).items():
+        for name, found in strata_of(src, a.attempt_id, early.get(probe.attempt_id, []) if probe else [], probe).items():
             ids = sorted(found)
             picked = random.Random(f"{seed}:{case_id}:{name}").sample(ids, min(per_stage, len(ids)))
             plan[case_id][name] = {"cut": len(ids), "sampled": sorted(picked)}
@@ -146,19 +161,9 @@ def prepare_loss_sample(source_run: str, *, run_id: str, home: Path | None, mode
 
     at = created_at or datetime.now(timezone.utc)
     pool = build_pool(f"{run_id.lower().replace(':', '-')}-losses", chosen, created_at=at)
-    run = create_judging_run(src, run_id, at, home)
+    run = create_judging_run(src, run_id, at, home)  # its SAMPLE file comes next, before any job
     # Equivalent passages are judged once, under the pool's representative.
     judged_as = {(e.case_id, p.passage_id): e.passage.passage_id for e in pool.entries for p in e.provenance}
-    PoolStore(home).write(pool)
-    for case_id in plan:
-        run.append(cases[case_id])
-    run.append_all(list({c.passage.passage_id: c.passage for c in chosen}.values()))
-    hashes = {c.passage.content_sha256 for c in chosen}
-    write_texts(run.path / TEXTS, {h: t for h in hashes if (t := src.texts.get(h)) is not None})
-    jobs = [j for case_id in plan for j in plan_passage_jobs(
-        run_id=run_id, case=cases[case_id], pool=pool, texts=src.texts, model=model, effort=effort, budget=budget)]
-    add_jobs(run, jobs)
-    atomic_write_text(run.path / PLAN, json.dumps({j.job_id: "losses" for j in jobs}, sort_keys=True) + "\n")
     for case_id, strata in plan.items():
         for s in strata.values():
             s["judged_as"] = {pid: judged_as[(case_id, pid)] for pid in s["sampled"]}
@@ -169,6 +174,16 @@ def prepare_loss_sample(source_run: str, *, run_id: str, home: Path | None, mode
                           if (p := probes.get(a.attempt_id)) is not None and p.collected}),
         "skipped": skipped,
     }, indent=1) + "\n")
+    PoolStore(home).write(pool)
+    for case_id in plan:
+        run.append(cases[case_id])
+    run.append_all(list({c.passage.passage_id: c.passage for c in chosen}.values()))
+    hashes = {c.passage.content_sha256 for c in chosen}
+    write_texts(run.path / TEXTS, {h: t for h in hashes if (t := src.texts.get(h)) is not None})
+    jobs = [j for case_id in plan for j in plan_passage_jobs(
+        run_id=run_id, case=cases[case_id], pool=pool, texts=src.texts, model=model, effort=effort, budget=budget)]
+    add_jobs(run, jobs)
+    atomic_write_text(run.path / PLAN, json.dumps({j.job_id: "losses" for j in jobs}, sort_keys=True) + "\n")
     return LossSample(len(plan), sum(len(s["sampled"]) for q in plan.values() for s in q.values()), len(jobs), skipped)
 
 
@@ -197,10 +212,10 @@ def loss_report(run: RunDir) -> dict[str, Any]:
                 if name in EARLY:
                     continue  # not collected for this question: unknown
                 s = {"cut": 0, "sampled": [], "judged_as": {}}  # the stage cut nothing here
+            cut[case_id] = s["cut"]
             got = [g for pid in s["sampled"] if (g := grades.get((case_id, s["judged_as"][pid]))) is not None]
             if s["cut"] and not got:
                 continue  # nothing of it judged yet
-            cut[case_id] = s["cut"]
             judged += len(got)
             found += sum(g >= STRONG for g in got)
             strong[case_id] = s["cut"] * mean(g >= STRONG for g in got) if got else 0.0
@@ -208,7 +223,7 @@ def loss_report(run: RunDir) -> dict[str, Any]:
         n = len(cut)
         interval = mean_interval(strong, families=sample.get("families")) if found else None
         rows.append({
-            "stage": name, "what": WHAT.get(name, ""), "questions": n,
+            "stage": name, "what": WHAT.get(name, ""), "questions": n, "questions_judged": len(strong),
             "cut_per_question": round(mean(cut.values()), 1) if n else None, "judged": judged, "strong_judged": found,
             "strong_per_question": round(mean(strong.values()), 2) if n and judged else None,
             "best_per_question": round(mean(best.values()), 2) if n and judged else None,
@@ -246,5 +261,10 @@ def render(report: Mapping[str, Any]) -> str:
               f"Depth: {depths}." if depths else "No early stages: the run was not made with --exhaustive.",
               "A strong passage lost is not always harm: it may repeat one that was shown. Passages deeper still, "
               "or found by no path at that depth, are not counted."]
+    if any(r["at_most_share"] is not None for r in report["stages"]):
+        lines.append("\"share < x%\": none of the judged passages was strong. At most that share of the stage's cuts "
+                     "is, for these questions (95%); it is not a count, and other questions may differ.")
+    if any(r["questions_judged"] < r["questions"] for r in report["stages"]):
+        lines.append("Judging is not finished: some rows rest on fewer questions than others.")
     lines += [f"note: {s}" for s in report["skipped"]]
     return "\n".join(lines)
