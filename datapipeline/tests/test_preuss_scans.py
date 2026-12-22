@@ -480,6 +480,13 @@ def test_mariology_builds_whole():
     assert groups == {"introduction": 1, "part-1": 5, "part-2": 9, "appendix": 4}
     # Its first edition, St. Louis 1914 (copyright 1914): no first_published.
     assert doc.year == 1914 and doc.metadata["genre"] == "treatise"
+    assert doc.title == "Mariology"
+    assert doc.metadata["bibliography"]["full_title"] == (
+        "Mariology: A Dogmatic Treatise on the Blessed Virgin Mary, Mother of "
+        "God, with an Appendix on the Worship of the Saints, Relics, and Images")
+    assert doc.metadata["bibliography"]["supplied_pages"] == [
+        {"page": "2", "scan": "mariologydogmati00pohl_0", "leaf": 10, "reason": "blank",
+         "url": "https://archive.org/details/mariologydogmati00pohl_0/page/n10"}]
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{MARIOLOGY.slug}/part-1"] == \

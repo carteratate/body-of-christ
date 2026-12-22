@@ -133,8 +133,17 @@ SOTERIOLOGY = Volume("preuss-pohle-5-soteriology", "soteriology00pohluoft", "sot
                              nihil_obstat="25 Sept. 1913", imprimatur="26 Sept. 1913"))
 
 MARIOLOGY = Volume("preuss-pohle-6-mariology", "mariologydogmati00pohl", "mariology",
-                   "Mariology: A Dogmatic Treatise on the Blessed Virgin Mary, Mother of God",
-                   POHLE, 1914, "Dogmatic Theology, vol. VI")
+                   "Mariology", POHLE, 1914, "Dogmatic Theology, vol. VI",
+                   Imprint("Mariology: A Dogmatic Treatise on the Blessed Virgin Mary, Mother "
+                           "of God, with an Appendix on the Worship of the Saints, Relics, "
+                           "and Images",
+                           "Authorized English version, based on the fifth German edition, "
+                           "with some abridgement and added references", copyright=1914,
+                           nihil_obstat="3 Jan. 1914", imprimatur="4 Jan. 1914",
+                           # Both copies compared, 21 Dec 2026: the same title page, edition
+                           # statement, publisher, imprimatur, copyright and contents, the
+                           # same pp. 3 and 4, and p. 2's notes 1 and 2 lead to p. 4's note 3.
+                           supplied=(("2", "mariologydogmati00pohl_0", 10, "blank"),)))
 
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY)
 
