@@ -9720,6 +9720,316 @@
   "sha1": "8ed1f8e7eb3d4aeefd50a6fa1d77b39e68dfa5c9"
  },
  {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-1/from-p16",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 15,
+  "starts": "assertion cite job xxxi dixerunt viri",
+  "sha1": "eb9e37307fb05d90abf340189f90e0ad1bef8f0d"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 53,
+  "starts": "remissionem peccatorum τοῦτο γάρ ἐστι τὸ",
+  "sha1": "583f44e564efaeb2af22390d680cfcf414fe84de"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 22,
+  "starts": "meam commemorationem τοῦτό ἐστι τὸ σῶμά",
+  "sha1": "6b8b3b0073ea7b90aa673a5d3a4751dffc329782"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 22,
+  "starts": "meam commemorationem τοῦτό μου ἐστὶ τὸ",
+  "sha1": "9d7807880b54f7fbcc8fd1a6f50a989fe2c07d35"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 15,
+  "starts": "pauline account luke xxii sqq hoc",
+  "sha1": "a22a3de9b0cb56a4ac0550f65d35c05bb6d7776f"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 26,
+  "starts": "petrine account matth xxvi sqq hoc",
+  "sha1": "edac36c9ce51281cd21e30d56325929922044925"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 33,
+  "starts": "sanguine meo qui pro vobis fundetur",
+  "sha1": "fa28fd43954040fe9873024f4a979f99f11fb9ac"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-2/from-p54",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 10,
+  "starts": "ז ה ג ו פ י",
+  "sha1": "c42fb1dba092455ec6a3daeb977dd8ec86ad0c54"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-2/from-p59",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 9,
+  "starts": "e agnum renes vestros accingetis etc",
+  "sha1": "11a226e6b4d94043a77a679a5642c29a151e8490"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-2/from-p59",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 9,
+  "starts": "original hoc est pactum meum circumcidi",
+  "sha1": "de9d5f062dbe3288aeb932643ac36578c4c5e153"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-1/article-2/from-p59",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 7,
+  "starts": "ex xii agnus paschalis est enim",
+  "sha1": "eeb9426e3d87b8370852e3aa6ac0e212155a9346"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-2/article-1",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 6,
+  "starts": "natural body naturaliter seu secundum substantiam",
+  "sha1": "39b3938a683de7c21faa7d35a9549cc56a804030"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-2/article-1",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 5,
+  "starts": "specialiter seu secundum speciem statum",
+  "sha1": "8804ad77b47ae0dc55b03012a7f302d35a8c1d37"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-2/article-1/from-p9",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 7,
+  "starts": "cum et sub pane luther however",
+  "sha1": "32fb62e3368b6e076e59051db155e9297c24d2a4"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-2/article-1/from-p9",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 6,
+  "starts": "usu non ante vel post usum",
+  "sha1": "b71ad204f19d3b651160c149233fbae8b5b8df0c"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-2/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "it",
+  "words": 13,
+  "starts": "great five volume work la perpetuité",
+  "sha1": "0f7c131c8ef5b3fb49cdb7a057ac6ee0626caa72"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-2/article-2/from-p43",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 14,
+  "starts": "e figura corporis mei figura autem",
+  "sha1": "a4f0c7867faaa1861682ff0a57f9c71ea3a8c8c6"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-2/article-2/from-p43",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 15,
+  "starts": "says acceptum panem et distributum discipulis",
+  "sha1": "e3d3e4863193712dfe3b146b6311e97a7009d302"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-2/article-2/from-p43",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 15,
+  "starts": "writes non enim dominus dubitavit dicere",
+  "sha1": "f0d4fb99697a4e100beb39514580a7bf13b484c7"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-1/chapter-1/section-2/article-2/from-p43",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 11,
+  "starts": "sentence hoc est corpus meum dicendo",
+  "sha1": "fc18261f0454aee5bc7ae81f3dc3268c80c59d79"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-2/chapter-1/section-2/from-p35",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 5,
+  "starts": "words qui pridie quam pateretur",
+  "sha1": "7d4f5287a2bff174fa8a5a3d4b8deb04e010f04a"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-2/chapter-1/section-2/from-p38",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 8,
+  "starts": "hoc est corpus meum hic est",
+  "sha1": "96a0fecfb3f2518c2fabd1b23c5d9e414f2709e2"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-2/chapter-1/section-2/from-p40",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 5,
+  "starts": "second hic est sanguis meus",
+  "sha1": "24cc2fbb85ac6c6c4ffd3eba8a204b379f3801c5"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-2/chapter-1/section-2/from-p40",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 6,
+  "starts": "first sentence hoc est corpus meum",
+  "sha1": "cc2d648feea34d5b44cf491da4149120090832c2"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-3/chapter-1/section-2/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 22,
+  "starts": "many luke xxii τοῦτο τὸ ποτήριον",
+  "sha1": "1fd2f93c984bbb4f821ce69439b4197d7d68259d"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-3/chapter-1/section-2/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 25,
+  "starts": "sins mark xiv τοῦτό ἐστιν τὸ",
+  "sha1": "431c484f580ccaa0957325b9a2ac86a54dcb9344"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-3/chapter-1/section-2/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 18,
+  "starts": "cor xi τοῦτο τὸ ποτήριον ἡ",
+  "sha1": "c91a48d536f8b08e381f83bb33e75a6f717288af"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-3/chapter-1/section-2/article-2",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 32,
+  "starts": "st paul matth xxvi τοῦτο γάρ",
+  "sha1": "d97bd49cdc9bcc8334d03552da431f0fdb8503e9"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-3/chapter-1/section-2/article-2/from-p34",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 20,
+  "starts": "follows luke xxii τοῦτό ἐστι τὸ",
+  "sha1": "4ae7d8fadbf6c3bdd0a8c11e71fae346d7972a29"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-3/chapter-1/section-2/article-2/from-p34",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 19,
+  "starts": "cor xi τοῦτό μού ἐστι τὸ",
+  "sha1": "893c3990a0f33ddd2d975f7c0e6049dab18d2917"
+ },
+ {
+  "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+  "anchor": "sacraments-holy-eucharist/part-3/chapter-1/section-2/article-2/from-p34",
+  "collection": "medieval",
+  "title": "The Sacraments: The Holy Eucharist",
+  "language": "la",
+  "words": 5,
+  "starts": "words hoc est corpus meum",
+  "sha1": "bbc9567aca7d5d5a13ccaea065e3b83614473460"
+ },
+ {
   "document_id": "a15010a4-6b4d-5353-aecd-4cf5c6676e87",
   "anchor": "incarnation/advent/meditation-1",
   "collection": "medieval",

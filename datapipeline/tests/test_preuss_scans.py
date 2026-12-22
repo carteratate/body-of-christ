@@ -87,6 +87,7 @@ SOTERIOLOGY = P.SOTERIOLOGY
 MARIOLOGY = P.MARIOLOGY
 GRACE = P.GRACE
 SACRAMENTS_1 = P.SACRAMENTS_1
+SACRAMENTS_2 = P.SACRAMENTS_2
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -666,6 +667,67 @@ def test_the_sacraments_vol_1_builds_whole():
     assert "Some, laying special emphasis on the fact that Confirmation is" in text
     assert "as a means of grace for the saving of souls proves that all men are" in text
     assert "merely useful but not necessary, necessitate praecepti, why did Christ" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
+
+
+def test_the_sacraments_vol_2_builds_whole():
+    volume = SACRAMENTS_2
+    doc = _frozen(volume)
+    assert doc.id == "a0236220-c065-5265-b79c-4501b23fa393"
+    assert len(doc.passages) == 189
+    assert doc.metadata["source_key"] == \
+        "theologians/sacramentsdogmat02pohluoft/sacraments-holy-eucharist"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert chapters == [f"{volume.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Introduction, the Real Presence, the Eucharist as a Sacrament, the Mass.
+    assert groups == {"introduction": 1, "part-1": 19, "part-2": 17, "part-3": 18}
+    # The first edition's title page (sacramentsdogmat02pohl_0) and the copyright are 1916;
+    # the scan is the second edition, 1917.
+    assert doc.year == 1916 and doc.metadata["genre"] == "treatise"
+    assert doc.title == "The Sacraments: The Holy Eucharist"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "The Sacraments: A Dogmatic Treatise, Volume II: The Holy Eucharist",
+        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
+        "series": "Dogmatic Theology, vol. IX",
+        "edition": "Adapted and edited by Arthur Preuss; second, revised edition",
+        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1917,
+        "copyright": 1916, "nihil_obstat": "13 Sept. 1917", "imprimatur": "15 Sept. 1917",
+        "supplied_pages": [
+            {"page": "58", "scan": "thesacraments02pohluoft", "leaf": 69,
+             "reason": "illegible",
+             "url": "https://archive.org/details/thesacraments02pohluoft/page/n69"}]}
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{volume.slug}/part-1/chapter-1/section-2/article-1"] == \
+        "Part I, Chapter I, Section 2, Article 1: Heretical Errors vs. the Teaching of the Church"
+    assert labels[f"{volume.slug}/part-3"] == \
+        "Part III: The Holy Eucharist as a Sacrifice, or the Mass"
+    # Pp. 23-24 print the four accounts of the institution in two columns: each is read
+    # whole, under its own reference.
+    text = "\n\n".join(p.content for p in doc.passages)
+    marks = ["The Petrine Account", "Matth. XXVI, 26 sqq.:", "Mark XIV, 22 sqq.:",
+             "The Pauline Account", "Luke XXII, 19 sqq.:", "1 Cor. XI, 24 sq.:"]
+    places = [text.index(m) for m in marks]
+    assert places == sorted(places)
+    # The Readings lists are left out (Carter, 9 Dec 2026).
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Coghlan" not in text and "James Weale" not in text
+    # A verse is no call, and the build check's fixes hold.
+    assert "(im usu" not in text and "(in usu, non ante vel post usum)" in text   # p. 49
+    assert "Alger of Liège" in text                                               # p. 48
+    # An editorial reading: both copies print the first letters in broken type (p. 298).
+    assert "true sacrifices because they lack" in text
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor

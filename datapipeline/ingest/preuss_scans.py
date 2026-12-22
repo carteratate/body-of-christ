@@ -57,6 +57,7 @@ class Imprint:
     copyright: int
     imprimatur: str
     nihil_obstat: str | None = None
+    publisher: str = "B. Herder"
     # Pages the scan lacks, taken from another copy of the same edition: (printed page,
     # the other copy's Internet Archive item, its leaf, why).
     supplied: tuple[tuple[str, str, int, str], ...] = ()
@@ -84,7 +85,7 @@ class Volume:
     def source(self) -> str:
         author = self.author.split(",")[0]
         return (f"{self.imprint.full_title}, by {author}, authorized English version by Arthur Preuss, "
-                f"{self.series} (St. Louis: B. Herder, {self.year}), Internet Archive scan, "
+                f"{self.series} (St. Louis: {self.imprint.publisher}, {self.year}), Internet Archive scan, "
                 "OCR checked against the page images (1.2f)")
 
 
@@ -164,7 +165,24 @@ SACRAMENTS_1 = Volume("preuss-pohle-8-sacraments-1", "sacramentsdogmat01pohluoft
                               "with some abridgment and additional references", copyright=1915,
                               nihil_obstat="3 Nov. 1915", imprimatur="3 Nov. 1915"))
 
-VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1)
+# The second edition. Dated by the first edition's title page, 1916, which is its copyright
+# too (Internet Archive sacramentsdogmat02pohl_0, leaves n6 and n7: nihil obstat 18 May and
+# imprimatur 19 May 1916).
+SACRAMENTS_2 = Volume("preuss-pohle-9-sacraments-2", "sacramentsdogmat02pohluoft",
+                      "sacraments-holy-eucharist", "The Sacraments: The Holy Eucharist",
+                      POHLE, 1917, "Dogmatic Theology, vol. IX",
+                      Imprint("The Sacraments: A Dogmatic Treatise, Volume II: The Holy "
+                              "Eucharist",
+                              "Adapted and edited by Arthur Preuss; second, revised edition",
+                              copyright=1916, nihil_obstat="13 Sept. 1917",
+                              imprimatur="15 Sept. 1917", publisher="B. Herder Book Co.",
+                              # Both copies compared, 22 Dec 2026: the same title page, edition
+                              # statement, publisher, imprimatur, copyright and pages around it.
+                              supplied=(("58", "thesacraments02pohluoft", 69, "illegible"),)),
+                      first_published=1916)
+
+VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
+           SACRAMENTS_2)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
@@ -369,7 +387,7 @@ def bibliography(volume: Volume) -> dict:
     imprint = volume.imprint
     out = {"full_title": imprint.full_title, "author": volume.author.split(",")[0],
            "adaptor": "Arthur Preuss", "series": volume.series, "edition": imprint.edition,
-           "place": "St. Louis", "publisher": "B. Herder", "year": volume.year,
+           "place": "St. Louis", "publisher": imprint.publisher, "year": volume.year,
            "copyright": imprint.copyright, "nihil_obstat": imprint.nihil_obstat,
            "imprimatur": imprint.imprimatur}
     if imprint.supplied:
