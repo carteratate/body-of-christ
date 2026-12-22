@@ -424,9 +424,10 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
     return out
 
 
-def _pieces(paragraphs: list[str], heads: frozenset[int]) -> list[tuple[int, str]]:
+def _pieces(paragraphs: list[str], heads: frozenset[int],
+            whole: re.Pattern | None = None) -> list[tuple[int, str]]:
     """Paragraphs packed up to `MAX_CHARS`, a longer one cut on its own; headings never end a
-    piece: they go on with the text under them."""
+    piece: they go on with the text under them. No cut falls inside a match of `whole`."""
     out: list[tuple[int, list[int]]] = []
     current: list[int] = []
     for i, para in enumerate(paragraphs):
@@ -443,8 +444,9 @@ def _pieces(paragraphs: list[str], heads: frozenset[int]) -> list[tuple[int, str
         out.append((current[0], current))
     pieces: list[tuple[int, str]] = []
     for first, idx in out:
-        text = "\n\n".join(paragraphs[j] for j in idx)
-        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
+        text = "\n\n".join(paragraphs[j] for j in idx).strip()
+        keep = [m.span() for m in whole.finditer(text)] if whole else None
+        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS, keep)]
     return pieces
 
 

@@ -2,6 +2,7 @@
 `ingest/preuss_scans.py`, and each volume's outline. The volume tests read the frozen text
 and skip without it."""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -159,7 +160,13 @@ def test_god_his_knowability_builds_whole():
         "series": "Dogmatic Theology, vol. I",
         "edition": "Authorized English version with some abridgement and added references",
         "place": "St. Louis", "publisher": "B. Herder", "year": 1911, "copyright": 1911,
-        "nihil_obstat": None, "imprimatur": "14 Dec. 1910"}
+        "nihil_obstat": "14 Dec. 1910", "imprimatur": "15 Dec. 1910"}
+    # What the reader's notice says of the text: no person's check is recorded.
+    assert doc.metadata["transcription"] == {
+        "method": "ocr-ai-proofread", "human_checked": False,
+        "scan_url": "https://archive.org/details/V01GodHisKnowability"}
+    # No passage ends inside a saint's name ("the lead of St. | Thomas").
+    assert not [p.anchor for p in doc.passages if re.search(r"\bS[ts]\.$", p.content)]
     # The Readings lists are left out (Carter, 9 Dec 2026), the one the OCR garbled too.
     text = "\n\n".join(p.content for p in doc.passages)
     assert not [q for q in text.split("\n\n") if P.is_readings(q)]

@@ -86,9 +86,13 @@ GOD = Volume("preuss-pohle-1-god", "V01GodHisKnowability", "god-knowability-esse
              "God", POHLE, 1911, "Dogmatic Theology, vol. I",
              Imprint("God: His Knowability, Essence, and Attributes",
                      "Authorized English version with some abridgement and added references",
-                     copyright=1911, imprimatur="14 Dec. 1910"))
+                     copyright=1911, nihil_obstat="14 Dec. 1910",
+                     imprimatur="15 Dec. 1910"))
 
 VOLUMES = (GOD,)
+
+# A saint's name: a passage never ends at the stop of "St.".
+_SAINT = re.compile(r"\bS[ts]\. \S+")
 
 # A "Readings" list opens with its word, the general list of a chapter with "General".
 _READINGS = re.compile(r"^(?:GENERAL |SPECIAL )?READINGS?\s*[:.;]?\s*[—-]", re.IGNORECASE)
@@ -281,6 +285,13 @@ def bibliography(volume: Volume) -> dict:
     return out
 
 
+def transcription(volume: Volume) -> dict:
+    """How the text was made, for the reader's notice (Carter, 21 Dec 2026). No person's check
+    is recorded for these volumes: `human_checked` turns true only when one is."""
+    return {"method": "ocr-ai-proofread", "human_checked": False,
+            "scan_url": f"https://archive.org/details/{volume.scan}"}
+
+
 def source_key(volume: Volume) -> str:
     return f"theologians/{volume.scan}/{volume.slug}"
 
@@ -295,7 +306,7 @@ def build_document(volume: Volume, data: dict | None = None,
                             calls=strip_calls):
         chapter_key = make_anchor(volume.slug, *section.key.split("/"))
         heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
-        pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        pieces = _pieces(section.paragraphs, frozenset(section.heads), _SAINT)
         label = clip_label(section.label)
         seen: dict[int, int] = {}
         for n, (first, body) in enumerate(pieces, 1):
@@ -321,7 +332,8 @@ def build_document(volume: Volume, data: dict | None = None,
                   "source_file": f"../theologians/{volume.scan}/",
                   "url": f"https://archive.org/details/{volume.scan}",
                   "genre": volume.genre, "anchor_scheme": ANCHOR_SCHEME,
-                  "bibliography": bibliography(volume)},
+                  "bibliography": bibliography(volume),
+                  "transcription": transcription(volume)},
         passages=passages)
 
 
