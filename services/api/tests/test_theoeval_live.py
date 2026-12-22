@@ -997,7 +997,7 @@ def test_a_crash_while_recording_never_leaves_a_search_nobody_can_release(home, 
     real = RunDir.append
 
     def dies(self, record):
-        if isinstance(record, Attempt) and corpus_doubtful(record):
+        if isinstance(record, live.HeldAttempt):
             raise KeyboardInterrupt
         real(self, record)
     monkeypatch.setattr(RunDir, "append", dies)

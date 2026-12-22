@@ -69,7 +69,7 @@ def cmd_validate(args: argparse.Namespace, home: HomeFn) -> int:
 # --- plan --------------------------------------------------------------------------------
 
 
-def _arms(codes: list[str] | None, pipelines: list[str] | None):
+def _arms(codes: list[str] | None, pipelines: list[str] | None, replicas: int = 1):
     from theoeval.records import ArmConfig
     from theoeval.suites.__main__ import EIGHT_ARMS
 
@@ -89,6 +89,11 @@ def _arms(codes: list[str] | None, pipelines: list[str] | None):
             ))
         if codes is None:
             arms = arms[len(EIGHT_ARMS):]
+    if replicas > 1:  # copies of a setup share its retrieval, so only the reranking repeats
+        from theoeval.variability import replica_id
+
+        arms = [a.model_copy(update={"arm_id": replica_id(a.arm_id, n), "label": replica_id(a.label, n)})
+                for a in arms for n in range(1, replicas + 1)]
     return arms
 
 
@@ -129,8 +134,8 @@ def _plan(args: argparse.Namespace):
     if getattr(args, "paid", False) or getattr(args, "resolve_corpus", False):
         corpus = _live_corpus(corpus)
     return build_plan(
-        suite, args.scenario, _arms(args.arms, args.pipelines), corpus=corpus,
-        repetitions=args.repetitions, seed=args.seed,
+        suite, args.scenario, _arms(args.arms, args.pipelines, args.replicas), corpus=corpus,
+        repetitions=args.repetitions, seed=args.seed, exhaustive=args.exhaustive or 0,
     )
 
 
@@ -151,6 +156,13 @@ def _positive_int(text: str) -> int:
     value = int(text)
     if value <= 0:
         raise argparse.ArgumentTypeError(f"must be a positive number of tokens, got {text}")
+    return value
+
+
+def _depth_factor(text: str) -> int:
+    value = int(text)
+    if not 2 <= value <= 10:
+        raise argparse.ArgumentTypeError(f"looks 2 to 10 times deeper, got {text}")
     return value
 
 
@@ -310,6 +322,11 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
         print(f"stopped at the cap: {exc}", file=sys.stderr)
         return STOPPED_AT_CAP
     print(f"run {rd.path.name}: {len(plan.items)} items, live")
+    if plan.exhaustive:
+        from theoeval.discards import DepthProbe
+
+        without = [p.attempt_id for p in rd.iter(DepthProbe) if not p.collected]
+        print(f"{len(without)} searches have no early discards" + (f": {', '.join(without[:5])}" if without else ""))
     return 0
 
 
@@ -498,8 +515,10 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
     # Every run's passage jobs: which pools, versions and rubrics were judged, and where.
     judged_in: list[tuple[RunDir, JobBook]] = []
     used: set[tuple[str, int | None, str]] = set()
-    runs = rd.path.parent
-    for path in sorted(p for p in runs.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()):
+    # A loss sample (judge/losses.py) grades a biased few to measure what each stage lost: it never scores.
+    judging = sorted(p for p in rd.path.parent.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()
+                     and not (p / "loss_sample.json").exists())
+    for path in judging:
         try:
             other = RunDir.open(path.name, home)
             book = JobBook.load(other)
@@ -537,7 +556,7 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
     names.add(rd.path.name)  # its own judgments too (set judgments, a fixture's grades)
     # Its judging runs too, even one that holds only set and preference jobs (every passage it
     # saw was judged by another run of the pool).
-    for path in sorted(p for p in runs.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()):
+    for path in judging:
         try:
             if RunDir.open(path.name, home).manifest().parent_run_id == run_id:
                 names.add(path.name)
@@ -677,6 +696,19 @@ def cmd_losses(args: argparse.Namespace, home: HomeFn) -> int:
     return 0
 
 
+def cmd_variability(args: argparse.Namespace, home: HomeFn) -> int:
+    from theoeval.artifacts import ArtifactError
+    from theoeval.variability import analyse, render
+
+    try:
+        report = analyse(args.run_id, home(args), judged=args.judged, without_hyde=args.without_hyde)
+    except (ArtifactError, ValueError) as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return REFUSED
+    print(json.dumps(report, indent=1) if args.json else render(report))
+    return 0
+
+
 # --- registration ------------------------------------------------------------------------
 
 
@@ -706,6 +738,12 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
         p.add_argument("--max-card-tokens", type=_positive_int, default=MAX_CARD_TOKENS,
                        help="the largest listwise card the worst case assumes (the code sends whole passages)")
         p.add_argument("--cap", metavar="USD", help="the spend cap in dollars")
+        p.add_argument("--replicas", type=int, choices=range(1, 6), default=1, metavar="K",
+                       help="rerank each retrieval K times (1 to 5): what the rerankers alone change "
+                            "(theoeval.variability)")
+        p.add_argument("--exhaustive", type=_depth_factor, nargs="?", const=3, metavar="N",
+                       help="also keep what the search lost before and in the merge, looking N times deeper "
+                            "(default 3) after each search; free of provider cost (theoeval.discards)")
 
     p = sub.add_parser("plan", help="a dry-run plan and budget forecast for a suite (calls nothing)")
     plan_options(p)
@@ -751,6 +789,13 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     sc.add_argument("--pool-version", type=int, help="pool version (default: the only version of it judged)")
     sc.add_argument("--rubric", help="passage rubric version (default: the only rubric its passage jobs used)")
     sc.set_defaults(fn=bind(cmd_score))
+
+    v = sub.add_parser("variability", help="how much repeated searches differ, and which step causes it")
+    v.add_argument("--run", dest="run_id", required=True, help="a run with --repetitions and --replicas")
+    v.add_argument("--judged", help="the judging run of what it showed (for quality, not only overlap)")
+    v.add_argument("--without-hyde", metavar="ARM", help="the setup without HyDE, to separate HyDE's share")
+    v.add_argument("--json", action="store_true")
+    v.set_defaults(fn=bind(cmd_variability))
 
     lo = sub.add_parser("losses", help="passages a stage cut, with their grades")
     lo.add_argument("--run", dest="run_id", required=True)

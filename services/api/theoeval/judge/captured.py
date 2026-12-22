@@ -105,17 +105,29 @@ def _judged_elsewhere(run: RunDir, pool_name: str) -> set[tuple[str, str]]:
     return out
 
 
+def create_judging_run(src: Source, run_id: str, at: datetime, home: Path | None) -> RunDir:
+    """A new judging run of ``src``. A live source is ``paid``, with its cap; the judging run
+    spends no dollars. Validated before it is written, so a bad manifest never reaches disk."""
+    return RunDir.create(Manifest.model_validate(src.manifest.model_copy(update={
+        "run_id": run_id, "parent_run_id": src.run_id, "created_at": at, "mode": "subscription",
+        "cap_usd": None, "authorized_by": None,
+        "judge_version": "|".join(r.version for r in RUBRICS.values()),
+    }).model_dump()), home)
+
+
 def prepare_captured_run(
     source_run: str, *, run_id: str, home: Path | None, model: str, effort: str | None,
     suite_cases: dict[str, Case] | None = None,
     pool_name: str | None = None, scope: Scope = "all", preferences: Sequence[tuple[str, str]] = (),
     budget: Budget = Budget(), repetitions: int = 1, created_at: datetime | None = None,
+    sets: bool = True,
 ) -> PreparedJudging:
     """Plan the judging of ``source_run`` into run ``run_id`` (created, or resumed when it
     exists). ``preferences`` names arm pairs (runner's first, second) to compare on every
     question and repetition both displayed something. A question's definition comes from the
     source run's own case records, else from ``suite_cases``; the judging run keeps a copy
-    of each, so judging it later needs nothing but the run."""
+    of each, so judging it later needs nothing but the run. ``sets=False`` leaves the displayed
+    lists' own judgments out: scores need them, the variability study does not."""
     if scope not in ("displayed", "all"):
         raise ValueError(f"scope is displayed or all, not {scope!r}")
     src = Source.load(source_run, home)
@@ -126,14 +138,7 @@ def prepare_captured_run(
         if run.manifest().parent_run_id != source_run:
             raise ArtifactError(f"run {run_id} judges {run.manifest().parent_run_id}, not {source_run}")
     else:
-        # A live source is ``paid``, with its cap; the judging run spends no dollars. Validated
-        # before it is written, so a bad manifest never reaches disk.
-        manifest = Manifest.model_validate(src.manifest.model_copy(update={
-            "run_id": run_id, "parent_run_id": source_run, "created_at": at, "mode": "subscription",
-            "cap_usd": None, "authorized_by": None,
-            "judge_version": "|".join(r.version for r in RUBRICS.values()),
-        }).model_dump())
-        run = RunDir.create(manifest, home)
+        run = create_judging_run(src, run_id, at, home)
 
     cases = {**(suite_cases or {}), **{c.case_id: c for c in RunDir.open(source_run, home).iter(Case)}}
     have_cases = {c.case_id for c in run.iter(Case)}
@@ -226,6 +231,8 @@ def prepare_captured_run(
         if not shown:
             continue
         shown_sets[(a.case_id, a.arm_id, a.repetition)] = (a, shown)
+        if not sets:
+            continue
         for rep in range(repetitions):
             add([plan_set_job(run_id=run_id, case=cases[a.case_id], displayed=shown,
                               displayed_set_hash=a.displayed_set_hash, texts=src.texts, model=model, effort=effort,

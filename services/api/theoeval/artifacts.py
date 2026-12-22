@@ -25,7 +25,7 @@ import json
 import os
 import re
 import tempfile
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TypeVar
@@ -230,10 +230,17 @@ class RunDir:
         return Manifest.model_validate(raw, context={"stored": True})
 
     def append(self, record: Record) -> None:
-        name = APPEND_ONLY.get(type(record))
-        if name is None:
-            raise ArtifactError(f"{type(record).__name__} is not an append-only record")
-        line = (type(record).model_validate(record.model_dump()).model_dump_json() + "\n").encode("utf-8")
+        self.append_all([record])
+
+    def append_all(self, records: Sequence[Record]) -> None:
+        """Append records of one kind with one flush: thousands at once stay quick."""
+        if not records:
+            return
+        kinds = {type(r) for r in records}
+        name = APPEND_ONLY.get(type(records[0]))
+        if name is None or len(kinds) != 1:
+            raise ArtifactError(f"{'/'.join(k.__name__ for k in kinds)} is not an append-only record kind")
+        line = "".join(type(r).model_validate(r.model_dump()).model_dump_json() + "\n" for r in records).encode("utf-8")
         path = self.path / name
         with open(path, "a+b") as f:
             # Concurrent workers append to one file; cutting a torn tail must not race a

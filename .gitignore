@@ -51,5 +51,7 @@ docs/eval/*
 !docs/eval/runbook.md
 !docs/eval/review-guide.md
 !docs/eval/trials.md
+!docs/eval/exhaustive.md
+!docs/eval/stabilization-study.md
 !docs/eval/citation-screening.md
 !docs/eval/gap-audit.md

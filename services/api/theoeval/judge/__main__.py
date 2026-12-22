@@ -113,11 +113,22 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--prefer", nargs=2, action="append", default=[], metavar=("ARM_A", "ARM_B"),
                       help="compare these two arms' displayed sets on every question (repeatable)")
     prep.add_argument("--repetitions", type=int, default=1)
+    prep.add_argument("--no-sets", action="store_true",
+                      help="grade passages only, not whole result lists (enough for theoeval variability, not for scores)")
     prep.add_argument("--pool", help="pool name (default: SOURCE-pool)")
     prep.add_argument("--model", default=DEFAULT_MODEL)
     prep.add_argument("--effort", default=DEFAULT_EFFORT)
-    for p in (prep, sub.add_parser("forecast")):
-        if p is not prep:
+    lost = sub.add_parser("prepare-losses", help="sample what each stage cut, the earliest ones included, to judge")
+    lost.add_argument("--source", required=True, help="a live run made with --exhaustive")
+    lost.add_argument("--run", required=True, help="the judging run to create")
+    lost.add_argument("--arm", help="the setup to look at (default: the run's only one)")
+    lost.add_argument("--per-stage", type=int, default=8, help="passages sampled per question and stage")
+    lost.add_argument("--seed", type=int, default=0)
+    lost.add_argument("--model", default=DEFAULT_MODEL)
+    lost.add_argument("--effort", default=DEFAULT_EFFORT)
+    sub.add_parser("loss-report", help="how many strong passages each stage lost").add_argument("--run", required=True)
+    for p in (prep, lost, sub.add_parser("forecast")):
+        if p is not prep and p is not lost:
             p.add_argument("--run", required=True)
         p.add_argument("--pilot", help="a judged run whose measured usage scales the forecast")
         p.add_argument("--tokens-per-window", type=int, help="your own figure for one 5-hour window")
@@ -200,7 +211,8 @@ def main(argv: list[str] | None = None) -> int:
 
         done = prepare_captured_run(a.source, run_id=a.run, home=None, model=a.model, effort=a.effort or None,
                                     suite_cases=_suite_cases(), pool_name=a.pool, scope=a.scope,
-                                    preferences=[tuple(x) for x in a.prefer], repetitions=a.repetitions)
+                                    preferences=[tuple(x) for x in a.prefer], repetitions=a.repetitions,
+                                    sets=not a.no_sets)
         print(f"run {a.run}: pool {done.pool.name} v{done.pool.version} ({len(done.pool.entries)} entries); "
               f"{done.added} jobs added, {len(done.jobs)} planned; nothing sent")
         for line in done.skipped:
@@ -208,6 +220,23 @@ def main(argv: list[str] | None = None) -> int:
         print(_forecast(done.run, a.pilot, a.tokens_per_window))
         print(f"\nAfter judging: python -m theoeval score --run {a.source} --pool {done.pool.name} "
               f"--pool-version {done.pool.version}")
+        return 0
+    if a.cmd == "prepare-losses":
+        from theoeval.judge.losses import prepare_loss_sample
+
+        lost = prepare_loss_sample(a.source, run_id=a.run, home=None, model=a.model, effort=a.effort or None,
+                                   arm=a.arm, per_stage=a.per_stage, seed=a.seed, suite_cases=_suite_cases())
+        print(f"run {a.run}: {lost.sampled} passages sampled over {lost.questions} question(s); {lost.jobs} judging "
+              "requests planned; nothing sent")
+        for line in lost.skipped:
+            print(f"skipped: {line}")
+        print(_forecast(RunDir.open(a.run), a.pilot, a.tokens_per_window))
+        print(f"\nAfter judging: python -m theoeval.judge loss-report --run {a.run}")
+        return 0
+    if a.cmd == "loss-report":
+        from theoeval.judge.losses import render, write_loss_report
+
+        print(render(write_loss_report(RunDir.open(a.run))))
         return 0
     if a.cmd == "repeat":
         from theoeval.calibration.sources import TEXTS, JsonlTextStore
