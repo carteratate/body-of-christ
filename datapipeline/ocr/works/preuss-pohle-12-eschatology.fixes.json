@@ -2574,5 +2574,11 @@
   "find": "2 Pet. Ill, 10",
   "replace": "2 Pet. III, 10",
   "why": "p. 115: OCR 'Ill' for 'III'. Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "that have believed the truth",
+  "replace": "that have [not] believed the truth",
+  "why": "p. 110: the print drops the 'not' of 2 Thess. II, 11 (editions of 1917, 1918 and 1920 alike). No edition seen corrects it; the intended word added in brackets (Carter's rule for printed mistakes that change the sense, 22 Dec 2026). Checked against the page image."
  }
 ]

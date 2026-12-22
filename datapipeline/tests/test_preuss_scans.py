@@ -897,6 +897,8 @@ def test_eschatology_builds_whole():
     assert doc.passages[-1].content.endswith("called a Doctor of the Catholic Church.")
     # An Epistle's number is no call once its chapter's numeral is read right (p. 115).
     assert "of the world, viz., 2 Pet. III, 10:" in text and "Cfr. Gen. III, 17 sq.:" in text
+    # The "not" of 2 Thess. II, 11 that every edition drops, in brackets (Carter, 22 Dec 2026).
+    assert "all may be judged that have [not] believed the truth" in text
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor
