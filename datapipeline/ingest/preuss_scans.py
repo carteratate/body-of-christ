@@ -209,8 +209,22 @@ SACRAMENTS_4 = Volume("preuss-pohle-11-sacraments-4", "sacramentsdogmat04pohluof
                               imprimatur="3 Apr. 1918", publisher="B. Herder Book Co."),
                       first_published=1917)
 
+# The second edition. Dated by the first edition's title page, 1917, which is its copyright
+# too (Internet Archive V12Eschatology, leaves n7 and n8: nihil obstat 9 Apr. and imprimatur
+# 10 Apr. 1917); the third edition's verso (eschatologyorcat00pohl, leaf n5) lists "First
+# Edition, 1917, Second Edition, 1918, Third Edition, 1920". The editor's Acknowledgment
+# after the last Readings list (p. 160) is dropped in the outline.
+ESCHATOLOGY = Volume("preuss-pohle-12-eschatology", "eschatology00pohluoft", "eschatology",
+                     "Eschatology", POHLE, 1918, "Dogmatic Theology, vol. XII",
+                     Imprint("Eschatology, or The Catholic Doctrine of the Last Things: A "
+                             "Dogmatic Treatise",
+                             "Adapted and edited by Arthur Preuss; second, revised edition",
+                             copyright=1917, nihil_obstat="17 May 1918",
+                             imprimatur="18 May 1918", publisher="B. Herder Book Co."),
+                     first_published=1917)
+
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
-           SACRAMENTS_2, SACRAMENTS_3, SACRAMENTS_4)
+           SACRAMENTS_2, SACRAMENTS_3, SACRAMENTS_4, ESCHATOLOGY)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens

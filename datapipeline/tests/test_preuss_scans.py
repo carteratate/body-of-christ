@@ -94,6 +94,7 @@ SACRAMENTS_1 = P.SACRAMENTS_1
 SACRAMENTS_2 = P.SACRAMENTS_2
 SACRAMENTS_3 = P.SACRAMENTS_3
 SACRAMENTS_4 = P.SACRAMENTS_4
+ESCHATOLOGY = P.ESCHATOLOGY
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -845,6 +846,57 @@ def test_the_sacraments_vol_4_builds_whole():
     assert 'The words "Increase and multiply" are on a level with "subdue the earth' in text
     # A printed mistake that changes the sense, answered in brackets (Carter, 22 Dec 2026).
     assert "the invisible [visible] rite is accompanied by and produces invisible grace" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
+
+
+def test_eschatology_builds_whole():
+    volume = ESCHATOLOGY
+    doc = _frozen(volume)
+    assert doc.id == "63846728-be2b-533d-9dd8-70251cbe21a2"
+    assert len(doc.passages) == 64
+    assert doc.metadata["source_key"] == "theologians/eschatology00pohluoft/eschatology"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert chapters == [f"{volume.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Introduction, the individual, the human race.
+    assert groups == {"introduction": 1, "part-1": 11, "part-2": 7}
+    # The first edition's title page (V12Eschatology) and the copyright are 1917; the scan
+    # is the second edition, 1918.
+    assert doc.year == 1917 and doc.metadata["genre"] == "treatise"
+    assert doc.title == "Eschatology"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "Eschatology, or The Catholic Doctrine of the Last Things: A Dogmatic "
+                      "Treatise",
+        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
+        "series": "Dogmatic Theology, vol. XII",
+        "edition": "Adapted and edited by Arthur Preuss; second, revised edition",
+        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1918,
+        "copyright": 1917, "nihil_obstat": "17 May 1918", "imprimatur": "18 May 1918"}
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{volume.slug}/part-1/chapter-1"] == "Part I, Chapter I: Death"
+    # Part II has text of its own before its first chapter (p. 102).
+    assert labels[f"{volume.slug}/part-2"] == "Part II: Eschatology of the Human Race"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The Readings lists are left out (Carter, 9 Dec 2026), and so is the editor's
+    # Acknowledgment printed after the last of them (p. 160), which the outline drops.
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Corrodi" not in text and "Atzberger" not in text
+    assert "cknowledgment" not in text and "Wolfgarten" not in text
+    assert P.load_outline(volume.work)[-1]["kind"] == "drop"
+    assert doc.passages[-1].content.endswith("called a Doctor of the Catholic Church.")
+    # An Epistle's number is no call once its chapter's numeral is read right (p. 115).
+    assert "of the world, viz., 2 Pet. III, 10:" in text and "Cfr. Gen. III, 17 sq.:" in text
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor
