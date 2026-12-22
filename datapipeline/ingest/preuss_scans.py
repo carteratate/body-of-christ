@@ -153,7 +153,18 @@ GRACE = Volume("preuss-pohle-7-grace", "graceactualhabit07pohl", "grace-actual-h
                        "some abridgement and additional references", copyright=1914,
                        nihil_obstat="21 Nov. 1914", imprimatur="23 Nov. 1914"))
 
-VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE)
+# The first edition: no edition statement, title page and copyright both 1915.
+SACRAMENTS_1 = Volume("preuss-pohle-8-sacraments-1", "sacramentsdogmat01pohluoft",
+                      "sacraments-general-baptism-confirmation",
+                      "The Sacraments: In General, Baptism, Confirmation", POHLE, 1915,
+                      "Dogmatic Theology, vol. VIII",
+                      Imprint("The Sacraments: A Dogmatic Treatise, Volume I: The Sacraments in "
+                              "General, Baptism, Confirmation",
+                              "Authorized English version, based on the fifth German edition, "
+                              "with some abridgment and additional references", copyright=1915,
+                              nihil_obstat="3 Nov. 1915", imprimatur="3 Nov. 1915"))
+
+VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
@@ -205,10 +216,10 @@ _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
 # Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600",
 # a council's "Canon 3", the book's own divisions ("(Article 1)", "Chapters 8 to 10"), and a
-# condemned proposition's number ("the proposition (No. 73) of Baius").
+# condemned proposition's number ("the proposition (No. 73) of Baius", "numbers 15 to 22").
 _BEFORE = frozenset(
     "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent., figure number "
-    "Canon Article Articles Chapter Chapters No.".split())
+    "Canon Article Articles Chapter Chapters No. numbers".split())
 # A note's number never reaches this; a figure past it is a year, a page or a count.
 _LARGEST_CALL = 299
 _LARGEST_BOOK = 4      # "4 Kings"

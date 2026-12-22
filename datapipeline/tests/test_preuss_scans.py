@@ -72,6 +72,7 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("on the Cross (Article 1) and then", "on the Cross (Article 1) and then"),
     ("particularly Chapters 8 to 10. As", "particularly Chapters 8 to 10. As"),
     ("the proposition (No. 73) of Baius", "the proposition (No. 73) of Baius"),
+    ("of which numbers 15 to 22 refer", "of which numbers 15 to 22 refer"),
     ("but of God.” 48 John III, 5", "but of God.” John III, 5"),   # past the 4 books
     ("of Kings.” 4 Kings II, 11", "of Kings.” 4 Kings II, 11"),
     # A count is not a call.
@@ -85,6 +86,7 @@ CHRISTOLOGY = P.CHRISTOLOGY
 SOTERIOLOGY = P.SOTERIOLOGY
 MARIOLOGY = P.MARIOLOGY
 GRACE = P.GRACE
+SACRAMENTS_1 = P.SACRAMENTS_1
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -607,3 +609,66 @@ def test_grace_builds_whole():
         assert p.chapter_label and p.reference.startswith(GRACE.title), p.anchor
     pinned = json.loads((CALLS / f"{GRACE.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(GRACE) == pinned
+
+
+def test_the_sacraments_vol_1_builds_whole():
+    volume = SACRAMENTS_1
+    doc = _frozen(volume)
+    assert doc.id == "8d350531-70ce-5bb1-969f-2eba8e7b4c49"
+    assert len(doc.passages) == 148
+    assert doc.metadata["source_key"] == \
+        "theologians/sacramentsdogmat01pohluoft/sacraments-general-baptism-confirmation"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert chapters == [f"{volume.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Introduction, the Sacraments in General (five chapters), Baptism, Confirmation.
+    assert groups == {"introduction": 1, "part-1": 21, "part-2": 11, "part-3": 7}
+    # Its first edition: title page and copyright are both 1915.
+    assert doc.year == 1915 and doc.metadata["genre"] == "treatise"
+    assert doc.title == "The Sacraments: In General, Baptism, Confirmation"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "The Sacraments: A Dogmatic Treatise, Volume I: The Sacraments in "
+                      "General, Baptism, Confirmation",
+        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
+        "series": "Dogmatic Theology, vol. VIII",
+        "edition": "Authorized English version, based on the fifth German edition, with some "
+                   "abridgment and additional references",
+        "place": "St. Louis", "publisher": "B. Herder", "year": 1915, "copyright": 1915,
+        "nihil_obstat": "3 Nov. 1915", "imprimatur": "3 Nov. 1915"}
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{volume.slug}/part-1/chapter-3/section-1"] == \
+        "Part I, Chapter III, Section 1: The Efficacy of the Sacraments ex Opere Operato"
+    assert labels[f"{volume.slug}/part-2/chapter-4/section-2"] == \
+        "Part II, Chapter IV, Section 2: Infant Baptism"
+    first = {}
+    for p in doc.passages:
+        first.setdefault(p.chapter_key, p)
+    assert first[f"{volume.slug}/introduction"].content.startswith(
+        "Introduction\n\nThe justification of the sinner, with which we have dealt in")
+    assert first[f"{volume.slug}/part-1/chapter-2/section-2/article-1"].content.startswith(
+        "Article 1\n\nEffects Common to All the Sacraments\n\n")
+    # The Readings lists are left out (Carter, 9 Dec 2026), the second paragraph of p. 120's
+    # ("On the sacramentals cfr. Probst") with them.
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Benediktionen" not in text and "Billuart" in text
+    # A question's number is no call; misprints corrected under the series rule.
+    assert "of which numbers 15 to 22 refer to the seven Sacraments" in text
+    assert "a proper disposition on the part of the recipient" in text   # p. 142
+    assert "some thirty years or more" in text                           # p. 242
+    # Pp. 303 and 305, damaged in this scan, compared with another copy of the edition.
+    assert "Some, laying special emphasis on the fact that Confirmation is" in text
+    assert "as a means of grace for the saving of souls proves that all men are" in text
+    assert "merely useful but not necessary, necessitate praecepti, why did Christ" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
