@@ -380,6 +380,16 @@ def rehearse(number: int, home: Path | None = None, *, cap: str = "10") -> Rehea
     return r
 
 
+def _grades_behind(home: Path) -> list[tuple[str, str]]:
+    """(judgment id, backend) of every grade trial 1's scores count."""
+    from theoeval.cli_ops import PoolChoiceError, frozen_pool_for
+
+    try:
+        return [(j.judgment_id, j.backend) for j in frozen_pool_for(SAMPLE_RUN, home, pool=POOL)[1]]
+    except PoolChoiceError:
+        return []
+
+
 def _judgeable(run_id: str, home: Path) -> tuple[bool, str]:
     """Plan the judging of the run's passages (nothing is sent), as the step after trial 3 will."""
     from theoeval.artifacts import RunDir
@@ -419,6 +429,9 @@ def _checks(number: int, home: Path) -> list[tuple[str, bool, str]]:
         scores = sample.path / "derived" / "scores-position-v1.jsonl" if sample else None
         out.append(("scores from the real grades", bool(scores and scores.exists()),
                     f"{scores}" if scores else "no sample run"))
+        mixed = [i for i in _grades_behind(home) if i[1] == "synthetic"]
+        out.append(("no made-up grade in the scores", bool(_grades_behind(home)) and not mixed,
+                    f"{len(_grades_behind(home))} real grades counted, {len(mixed)} made-up"))
     if number == 2:
         cal = run(CAL_RUN)
         report = cal.path / "derived" / "calibration_agreement.md" if cal else None
