@@ -151,6 +151,15 @@ def test_god_his_knowability_builds_whole():
     assert groups == {"introduction": 1, "prefatory-remarks": 1, "part-1": 20,
                       "part-2": 11, "part-3": 38}
     assert doc.year == 1911 and doc.metadata["genre"] == "treatise"
+    # A short title for readers; the full one and the edition stay in the metadata.
+    assert doc.title == "God"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "God: His Knowability, Essence, and Attributes",
+        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
+        "series": "Dogmatic Theology, vol. I",
+        "edition": "Authorized English version with some abridgement and added references",
+        "place": "St. Louis", "publisher": "B. Herder", "year": 1911, "copyright": 1911,
+        "nihil_obstat": None, "imprimatur": "14 Dec. 1910"}
     # The Readings lists are left out (Carter, 9 Dec 2026), the one the OCR garbled too.
     text = "\n\n".join(p.content for p in doc.passages)
     assert not [q for q in text.split("\n\n") if P.is_readings(q)]

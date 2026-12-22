@@ -49,27 +49,44 @@ OUTLINE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "preuss_o
 
 
 @dataclass(frozen=True)
+class Imprint:
+    """What the scanned edition's title page and its verso print, kept in the document's
+    `metadata.bibliography` (Carter, 21 Dec 2026)."""
+    full_title: str
+    edition: str               # the title page's own statement of the version
+    copyright: int
+    imprimatur: str
+    nihil_obstat: str | None = None
+    # Pages the scan lacks, taken from another copy of the same edition: (printed page,
+    # the other copy's Internet Archive item, its leaf, why).
+    supplied: tuple[tuple[str, str, int, str], ...] = ()
+
+
+@dataclass(frozen=True)
 class Volume:
     work: str            # the OCR work (`ocr/works/<work>.json`) and its outline's name
     scan: str            # the Internet Archive item
     slug: str            # the source key's last part and the anchors' first
-    title: str
+    title: str           # the short title readers see; the full one is the imprint's
     author: str
     year: int            # the year of the English edition the scan prints
     series: str          # "Dogmatic Theology, vol. I"
+    imprint: Imprint
     genre: str = "treatise"
 
     @property
     def source(self) -> str:
         author = self.author.split(",")[0]
-        return (f"{self.title}, by {author}, authorized English version by Arthur Preuss, "
+        return (f"{self.imprint.full_title}, by {author}, authorized English version by Arthur Preuss, "
                 f"{self.series} (St. Louis: B. Herder, {self.year}), Internet Archive scan, "
                 "OCR checked against the page images (1.2f)")
 
 
 GOD = Volume("preuss-pohle-1-god", "V01GodHisKnowability", "god-knowability-essence-attributes",
-             "God: His Knowability, Essence, and Attributes", POHLE, 1911,
-             "Dogmatic Theology, vol. I")
+             "God", POHLE, 1911, "Dogmatic Theology, vol. I",
+             Imprint("God: His Knowability, Essence, and Attributes",
+                     "Authorized English version with some abridgement and added references",
+                     copyright=1911, imprimatur="14 Dec. 1910"))
 
 VOLUMES = (GOD,)
 
@@ -247,6 +264,23 @@ def draft_outline(data: dict, front: list[tuple[str, str]] = ()) -> list[dict]:
 
 # --- The build ---------------------------------------------------------------------------
 
+def bibliography(volume: Volume) -> dict:
+    """The edition transcribed, as `metadata.bibliography` keeps it: the title readers see
+    is short, so the full one is here, with the dates the document's own year is read from."""
+    imprint = volume.imprint
+    out = {"full_title": imprint.full_title, "author": volume.author.split(",")[0],
+           "adaptor": "Arthur Preuss", "series": volume.series, "edition": imprint.edition,
+           "place": "St. Louis", "publisher": "B. Herder", "year": volume.year,
+           "copyright": imprint.copyright, "nihil_obstat": imprint.nihil_obstat,
+           "imprimatur": imprint.imprimatur}
+    if imprint.supplied:
+        out["supplied_pages"] = [
+            {"page": page, "scan": scan, "leaf": leaf, "reason": reason,
+             "url": f"https://archive.org/details/{scan}/page/n{leaf}"}
+            for page, scan, leaf, reason in imprint.supplied]
+    return out
+
+
 def source_key(volume: Volume) -> str:
     return f"theologians/{volume.scan}/{volume.slug}"
 
@@ -286,7 +320,8 @@ def build_document(volume: Volume, data: dict | None = None,
                   # The scan lies in `sources/theologians/`, beside this source key's folder.
                   "source_file": f"../theologians/{volume.scan}/",
                   "url": f"https://archive.org/details/{volume.scan}",
-                  "genre": volume.genre, "anchor_scheme": ANCHOR_SCHEME},
+                  "genre": volume.genre, "anchor_scheme": ANCHOR_SCHEME,
+                  "bibliography": bibliography(volume)},
         passages=passages)
 
 
