@@ -105,6 +105,7 @@ SACRAMENTS_4 = P.SACRAMENTS_4
 ESCHATOLOGY = P.ESCHATOLOGY
 MORAL_INTRODUCTION = P.MORAL_INTRODUCTION
 MORAL_SIN = P.MORAL_SIN
+MORAL_SELF = P.MORAL_SELF
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -1040,6 +1041,69 @@ def test_kochs_sin_and_the_means_of_grace_builds_whole():
     assert text.count("§") == 6 and "(can. 1058, § 1)" in text
     assert "the same illness). Nor does it bind" in text
     assert doc.passages[-1].content.endswith('of these, and at least two witnesses."')
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
+
+
+def test_kochs_mans_duties_to_himself_builds_whole():
+    volume = MORAL_SELF
+    doc = _frozen(volume)
+    assert doc.id == "47cb1558-a337-5c12-ba78-3039b0546820"
+    assert len(doc.passages) == 69
+    assert doc.metadata["source_key"] == \
+        "theologians/moraltheology03kochuoft/moral-theology-duties-to-himself"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert chapters == [f"{volume.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # Part I's six chapters have no sections. Part II: three sections, then a chapter with a
+    # paragraph of its own before its four, a chapter whole, and two sections.
+    assert groups == {"introduction": 1, "part-1": 6, "part-2": 11}
+    assert doc.year == 1919 and doc.metadata["genre"] == "manual"
+    assert doc.title == "Moral Theology: Man's Duties to Himself"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "A Handbook of Moral Theology, Volume III: Man's Duties to Himself",
+        "author": "Antony Koch", "adaptor": "Arthur Preuss",
+        "series": "A Handbook of Moral Theology, vol. III",
+        "edition": "Based on the “Lehrbuch der Moraltheologie” of the late Antony Koch, D.D., "
+                   "Professor of Theology in the University of Tübingen, by Arthur Preuss; "
+                   "third, revised edition",
+        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1926,
+        "copyright": 1919, "nihil_obstat": "28 Aug. 1926", "imprimatur": "30 Aug. 1926"}
+    assert ("Man's Duties to Himself, by Antony Koch, adapted and edited by Arthur Preuss "
+            "(St. Louis: B. Herder Book Co., 1926)") in doc.metadata["source"]
+    assert doc.collection == "medieval" and doc.author == P.KOCH
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{volume.slug}/introduction"] == "Introduction"
+    assert labels[f"{volume.slug}/part-1/chapter-1"] == \
+        "Part I, Chapter I: Nature and Obligation of Christian Self-Love"
+    assert labels[f"{volume.slug}/part-2/chapter-2"] == "Part II, Chapter II: The Duty of Labor"
+    assert labels[f"{volume.slug}/part-2/chapter-2/section-4"] == \
+        "Part II, Chapter II, Section 4: Manual and Intellectual Labor, and Recreation"
+    assert doc.passages[0].content.startswith("Introduction\n\nIn the two preceding volumes")
+    assert doc.passages[1].content.startswith(
+        "Part I\n\nIndividual or Personal Duties\n\nChapter I\n\nNature and Obligation")
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The 14 Readings lists are left out (Carter, 9 Dec 2026).
+    readings = [q for p in P.read_text(volume.work)["passages"]
+                for q in p["text"].split("\n\n") if P.is_readings(q)]
+    assert len(readings) == 14
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    # The text's own references to pages (p. 26) stay; no note's does.
+    assert re.findall(r"\bpp?\. \d+ \w+\.", text) == ["pp. 79 sq.", "pp. 72 sq."]
+    # Two calls the rule cannot tell from the text are taken off by fixes (pp. 45, 152).
+    assert "Association for 1906 and the articles of Dr. James J. Walsh in America will" in text
+    assert "a rich man that is perverse.' … Blessed the poor man" in text
+    assert "If thou hast not part\nIn death as well as birth,\nA sorry guest thou art" in text
+    assert doc.passages[-1].content.endswith("encouragement from their fellowmen.")
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor

@@ -265,9 +265,25 @@ MORAL_SIN = Volume(
             publisher="B. Herder Book Co."),
     genre="manual", adaptation="adapted and edited by Arthur Preuss", first_published=1919)
 
+# The third edition. Its verso (leaf 7) lists "First Edition, 1919, Second Edition, 1920, Third
+# Edition, 1926". Dated by the first edition's title page, 1919, which is its copyright too
+# (Internet Archive AHandbookOfMoralTheologyV3, leaves n5 and n6: "Adapted and Edited by
+# Arthur Preuss", nihil obstat 14 Oct. and imprimatur 20 Oct. 1919).
+MORAL_SELF = Volume(
+    "preuss-koch-3-duties-to-self", "moraltheology03kochuoft", "moral-theology-duties-to-himself",
+    "Moral Theology: Man's Duties to Himself", KOCH, 1926,
+    "A Handbook of Moral Theology, vol. III",
+    Imprint("A Handbook of Moral Theology, Volume III: Man's Duties to Himself",
+            "Based on the “Lehrbuch der Moraltheologie” of the late Antony Koch, D.D., "
+            "Professor of Theology in the University of Tübingen, by Arthur Preuss; third, "
+            "revised edition",
+            copyright=1919, nihil_obstat="28 Aug. 1926", imprimatur="30 Aug. 1926",
+            publisher="B. Herder Book Co."),
+    genre="manual", adaptation="adapted and edited by Arthur Preuss", first_published=1919)
+
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
            SACRAMENTS_2, SACRAMENTS_3, SACRAMENTS_4, ESCHATOLOGY, MORAL_INTRODUCTION,
-           MORAL_SIN)
+           MORAL_SIN, MORAL_SELF)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
