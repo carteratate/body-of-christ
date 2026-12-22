@@ -1147,6 +1147,43 @@ describe("corpus cleanup 2.4b: overview and later chapters", () => {
     expect(screen.getByText("Sourced via CCEL.org")).toBeTruthy();
   });
 
+  it("says how a transcribed scan was made, with its scan and the page from another copy", async () => {
+    navigation.params = new Map([["from", "library"]]);
+    api.getToc.mockResolvedValue({
+      document: {
+        ...documentInfo("doc-a"),
+        transcription_notice: {
+          text: "Prepared from a scan. Not verified by a human editor.",
+          scan_url: "https://archive.org/details/scan-a",
+          edition: "Mariology: A Dogmatic Treatise. St. Louis: B. Herder, 1914.",
+          supplied_pages: [
+            { text: "Page 2 was supplied from a second copy.", url: "https://archive.org/details/scan-b/page/n10" },
+            { text: "Page 9 was supplied from a second copy.", url: "javascript:alert(1)" },
+          ],
+        },
+      },
+      chapters: [{ chapter_key: "chapter-a", chapter_label: "Chapter A" }],
+    });
+    render(<DocumentReader docId="doc-a" />);
+    const note = await screen.findByTestId("transcription-note");
+    expect(note.textContent).toContain("Mariology: A Dogmatic Treatise. St. Louis: B. Herder, 1914.");
+    expect(note.textContent).toContain("Not verified by a human editor. Readers can consult the original scan");
+    expect([...note.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([
+      "https://archive.org/details/scan-a", "https://archive.org/details/scan-b/page/n10"]);
+  });
+
+  it.each([undefined, null, { text: "Prepared from a scan." }, { text: "x", scan_url: "https://example.com" }])(
+    "shows no transcription note for a document without one (%#)", async (notice) => {
+      navigation.params = new Map([["from", "library"]]);
+      api.getToc.mockResolvedValue({
+        document: { ...documentInfo("doc-a"), transcription_notice: notice },
+        chapters: [{ chapter_key: "chapter-a", chapter_label: "Chapter A" }],
+      });
+      render(<DocumentReader docId="doc-a" />);
+      expect(await screen.findByText("Chapter A")).toBeTruthy();
+      expect(screen.queryByTestId("transcription-note")).toBeNull();
+    });
+
   it("keeps the facts' notes on the overview of a document from before 4.4", async () => {
     navigation.params = new Map([["from", "library"]]);
     api.getToc.mockResolvedValue({

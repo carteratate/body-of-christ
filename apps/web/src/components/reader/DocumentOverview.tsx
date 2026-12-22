@@ -24,6 +24,8 @@ import { countByKind, normalizeForSearch } from "@/lib/contents-tree";
 import { ContentsTree } from "./ContentsTree";
 import { heldCountLabel, placeHeldTexts, type OverviewEntry } from "@/lib/held-texts";
 import { HeldCell } from "./HeldText";
+import { TranscriptionNote } from "./TranscriptionNote";
+import { parseTranscriptionNotice } from "@/lib/transcription";
 
 const SECTION_BATCH_SIZE = 30;
 
@@ -275,6 +277,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
   const superseded = facts?.superseded_note?.trim() || null;
   const works = documentInfo.works ?? [];
   const credit = facts?.source_credit?.trim() || null;
+  const transcription = parseTranscriptionNotice(documentInfo.transcription_notice);
 
   return (
     <div className="flex h-full min-w-0 flex-col bg-brand-bg">
@@ -335,6 +338,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
               )}
             </div>
             {credit && <SourceCredit text={credit} />}
+            {transcription && <TranscriptionNote notice={transcription} />}
           </section>
 
           {contents ? (

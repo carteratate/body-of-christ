@@ -122,6 +122,8 @@ export interface DocumentInfo {
   /** Corpus cleanup 4.4: the document-wide notes, shown in place of the facts' notes.
    *  Absent or null for a document no 4.4 publish has written. */
   overview_notes?: unknown;
+  /** How a work transcribed from a scan was made (`lib/transcription.ts`); null for others. */
+  transcription_notice?: unknown;
 }
 
 export interface ReaderPassage {

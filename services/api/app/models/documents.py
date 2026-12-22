@@ -1,7 +1,8 @@
 from pydantic import BaseModel, Field
 from typing import Literal, Optional
 
-from app.models.corpus import DocumentFacts, OverviewNote, RedirectedFrom, WorkInfo
+from app.models.corpus import (DocumentFacts, OverviewNote, RedirectedFrom, TranscriptionNotice,
+                               WorkInfo)
 from app.models.search import PassageHeading
 
 
@@ -30,6 +31,8 @@ class DocumentResponse(BaseModel):
     # The document-wide notes (4.4, `card_notes.overview_notes`), which the overview
     # shows in place of the facts' notes. None for a document from before 4.4.
     overview_notes: Optional[list[OverviewNote]] = None
+    # How a work transcribed from a scan was made (`app/transcription.py`); None for others.
+    transcription_notice: Optional[TranscriptionNotice] = None
 
 
 class ReaderChunk(BaseModel):

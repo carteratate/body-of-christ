@@ -6,7 +6,7 @@ import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from app import card_notes, corpus_lifecycle, corpus_schema, curated_examples, headings, held_texts, public_domain
+from app import card_notes, corpus_lifecycle, corpus_schema, curated_examples, headings, held_texts, public_domain, transcription
 from app.auth.verify import verify_supabase_jwt
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.models.auth import AuthUser
@@ -330,6 +330,7 @@ def _document_response(doc_row, works: list[WorkInfo] | None = None) -> Document
         facts=_document_facts(doc_row), works=works or [],
         held_count=held_texts.held_count(metadata),
         overview_notes=card_notes.overview_notes(doc_row["metadata"]),
+        transcription_notice=transcription.notice(doc_row["metadata"]),
     )
 
 

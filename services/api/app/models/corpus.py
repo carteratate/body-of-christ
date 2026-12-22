@@ -117,3 +117,17 @@ class RedirectedFrom(BaseModel):
     document_id: str
     anchor: Optional[str] = None
     chapter_key: Optional[str] = None
+
+
+class SuppliedPage(BaseModel):
+    """A page taken from another copy of the edition transcribed (`app/transcription.py`)."""
+    text: str
+    url: Optional[str] = None
+
+
+class TranscriptionNotice(BaseModel):
+    """How a work transcribed from a scan was made, with its scan (`app/transcription.py`)."""
+    text: str
+    scan_url: str
+    edition: Optional[str] = None
+    supplied_pages: list[SuppliedPage] = []
