@@ -91,8 +91,11 @@ GOD = Volume("preuss-pohle-1-god", "V01GodHisKnowability", "god-knowability-esse
 
 VOLUMES = (GOD,)
 
-# A saint's name: a passage never ends at the stop of "St.".
-_SAINT = re.compile(r"\bS[ts]\. \S+")
+# A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
+# end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
+# with the sentence, and the passage ends at the real stop before it.
+_SAINT = re.compile(r"""(?:(?:(?<=[.!?] )|(?<=[.!?]["”’'] ))[^.!?\n]{1,400}?)?\bS[ts]\. \S+"""
+                    r"""(?:[^.!?\n]{0,200}?\bS[ts]\. \S+)*""")
 
 # A "Readings" list opens with its word, the general list of a chapter with "General".
 _READINGS = re.compile(r"^(?:GENERAL |SPECIAL )?READINGS?\s*[:.;]?\s*[—-]", re.IGNORECASE)

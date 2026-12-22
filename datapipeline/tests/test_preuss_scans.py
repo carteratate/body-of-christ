@@ -166,6 +166,9 @@ def test_god_his_knowability_builds_whole():
         "nihil_obstat": "14 Dec. 1910", "imprimatur": "15 Dec. 1910"}
     # No passage ends inside a saint's name ("the lead of St. | Thomas").
     assert not [p.anchor for p in doc.passages if re.search(r"\bS[ts]\.$", p.content)]
+    # Nor just before one, in the middle of the sentence ("Let us again quote | St. Thomas").
+    assert not [q.anchor for p, q in zip(doc.passages, doc.passages[1:])
+                if re.match(r"S[ts]\. ", q.content) and not re.search(r"""[.!?:]["”’')]*$""", p.content)]
     # The Readings lists are left out (Carter, 9 Dec 2026), the one the OCR garbled too.
     text = "\n\n".join(p.content for p in doc.passages)
     assert not [q for q in text.split("\n\n") if P.is_readings(q)]
