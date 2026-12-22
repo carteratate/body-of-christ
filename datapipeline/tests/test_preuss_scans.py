@@ -299,6 +299,10 @@ def test_god_the_author_of_nature_builds_whole():
     # Dated by its first publication (copyright 1912); the credit names the second edition
     # the scan prints (St. Louis, 1916), the one transcribed.
     assert doc.year == 1912 and doc.metadata["genre"] == "treatise"
+    assert doc.title == "God, the Author of Nature and the Supernatural"
+    assert doc.metadata["bibliography"]["full_title"] == (
+        "God the Author of Nature and the Supernatural (De Deo Creante et "
+        "Elevante): A Dogmatic Treatise")
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{AUTHOR.slug}/part-1"] == "Part I: Creation Considered as a Divine Act"

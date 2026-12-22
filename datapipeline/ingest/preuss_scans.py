@@ -103,8 +103,14 @@ TRINITY = Volume("preuss-pohle-2-trinity", "divinetrinitydog00pohluoft", "divine
                          nihil_obstat="10 Nov. 1911", imprimatur="13 Nov. 1911"))
 
 AUTHOR = Volume("preuss-pohle-3-author-of-nature", "GodTheAuthorOfNature",
-                "god-author-nature-supernatural", "God the Author of Nature and the Supernatural",
+                "god-author-nature-supernatural", "God, the Author of Nature and the Supernatural",
                 POHLE, 1916, "Dogmatic Theology, vol. III",
+                Imprint("God the Author of Nature and the Supernatural (De Deo Creante et "
+                        "Elevante): A Dogmatic Treatise",
+                        "Authorized English version (based on the fifth German edition and "
+                        "compared with the sixth), with some abridgement and many additional "
+                        "references; second edition", copyright=1912,
+                        nihil_obstat="20 Oct. 1915", imprimatur="24 Oct. 1915"),
                 first_published=1912)
 
 VOLUMES = (GOD, TRINITY, AUTHOR)
