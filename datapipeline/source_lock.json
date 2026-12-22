@@ -11043,6 +11043,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/moraltheology02kochuoft/moraltheology02kochuoft_djvu.xml",
+  "sha256": "8f2d1ef5c083e0a5183f9ab47aed135c647dee9bc72dcdaf4d7347d569eb2f4a",
+  "bytes": 5652183,
+  "url": "https://archive.org/download/moraltheology02kochuoft/moraltheology02kochuoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/pascal-pensees.xml",
   "sha256": "37033b976d68c6efe1524ad2bfaf3da7f6c0f4ef94bd5d4228585390207938ff",
   "bytes": 732500,

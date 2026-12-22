@@ -83,6 +83,12 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("over it.\" 29 1 Cor. X, 13: \"God", "over it.\" 1 Cor. X, 13: \"God"),
     ("bear it.\"30 1 Pet. V, 9: \"Whom", "bear it.\" 1 Pet. V, 9: \"Whom"),
     ("and A. Vermeersch, S. J.,89a to whom", "and A. Vermeersch, S. J., to whom"),
+    # A section sign before its figure is the text's, not a note's mark (Koch, vol. II).
+    ("hinders marriage (can. 1058, § 1), and", "hinders marriage (can. 1058, § 1), and"),
+    ("Canon 1065 (§ 1) exhorts", "Canon 1065 (§ 1) exhorts"),
+    ("which we have adopted in §2, we", "which we have adopted in §2, we"),
+    ("a word § and its note", "a word and its note"),
+    ("the same illness20). Nor", "the same illness). Nor"),
     # A count is not a call.
     ("by Quesnel, 101 of whose propositions", "by Quesnel, 101 of whose propositions"),
 ])
@@ -100,6 +106,7 @@ SACRAMENTS_3 = P.SACRAMENTS_3
 SACRAMENTS_4 = P.SACRAMENTS_4
 ESCHATOLOGY = P.ESCHATOLOGY
 MORAL_INTRODUCTION = P.MORAL_INTRODUCTION
+MORAL_SIN = P.MORAL_SIN
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -971,6 +978,70 @@ def test_kochs_introduction_and_morality_builds_whole():
     assert 'dominion over it." 1 Cor. X, 13: "God' in text
     assert 'able to bear it." 1 Pet. V, 9: "Whom' in text
     assert "A. Vermeersch, S. J., to whom" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
+
+
+def test_kochs_sin_and_the_means_of_grace_builds_whole():
+    volume = MORAL_SIN
+    doc = _frozen(volume)
+    assert doc.id == "786041b8-ecb5-528f-8313-d06688a54d93"
+    assert len(doc.passages) == 79
+    assert doc.metadata["source_key"] == \
+        "theologians/moraltheology02kochuoft/moral-theology-sin-means-of-grace"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert chapters == [f"{volume.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # Sin: two chapters of four sections. The Means of Grace: two sections, then eight, of
+    # which Penance has seven articles, then the Sacramentals. Then the Appendix.
+    assert groups == {"part-1": 8, "part-2": 18, "appendix": 1}
+    # The first edition is January 1919 by its own title page and the second edition's verso;
+    # the scan is the third, 1928, whose verso gives the first as 1918.
+    assert doc.year == 1919 and doc.metadata["genre"] == "manual"
+    assert doc.title == "Moral Theology: Sin and the Means of Grace"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "A Handbook of Moral Theology, Volume II: Sin and the Means of Grace",
+        "author": "Antony Koch", "adaptor": "Arthur Preuss",
+        "series": "A Handbook of Moral Theology, vol. II",
+        "edition": "Based on the “Lehrbuch der Moraltheologie” of the late Antony Koch, D.D., "
+                   "Professor of Theology in the University of Tübingen, by Arthur Preuss; "
+                   "third, revised edition",
+        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1928,
+        "copyright": 1919, "nihil_obstat": "11 Jan. 1928", "imprimatur": "14 Jan. 1928"}
+    assert ("Sin and the Means of Grace, by Antony Koch, adapted and edited by Arthur Preuss "
+            "(St. Louis: B. Herder Book Co., 1928)") in doc.metadata["source"]
+    assert doc.collection == "medieval" and doc.author == P.KOCH
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{volume.slug}/part-1/chapter-2/section-2"] == \
+        "Part I, Chapter II, Section 2: The Seven Capital Sins"
+    assert labels[f"{volume.slug}/part-2/chapter-2/section-5/article-5"] == \
+        "Part II, Chapter II, Section 5, Article 5: The Seal of Confession"
+    assert labels[f"{volume.slug}/appendix"] == \
+        "Appendix: The Marriage Impediments Under the New Code of Canon Law"
+    assert doc.passages[0].content.startswith("Part I\n\nSin\n\nChapter I\n\nNature and Origin")
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The 27 Readings lists, one to a section, are left out (Carter, 9 Dec 2026).
+    readings = [q for p in P.read_text(volume.work)["passages"]
+                for q in p["text"].split("\n\n") if P.is_readings(q)]
+    assert len(readings) == 27
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "pp. " not in text and "Vol. " not in text
+    # An OCR passage that held only leaked notes (p. 95) is empty: the text runs on over it.
+    assert [p["id"] for p in P.read_text(volume.work)["passages"] if not p["text"]] == ["0062"]
+    assert "no sinner need be given up." in text and "A man may be addicted" in text
+    # The Code's paragraphs keep their sign (pp. 217 to 220), and p. 129's call goes.
+    assert text.count("§") == 6 and "(can. 1058, § 1)" in text
+    assert "the same illness). Nor does it bind" in text
+    assert doc.passages[-1].content.endswith('of these, and at least two witnesses."')
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor

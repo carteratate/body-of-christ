@@ -247,8 +247,27 @@ MORAL_INTRODUCTION = Volume(
             publisher="B. Herder Book Co."),
     genre="manual", adaptation="adapted and edited by Arthur Preuss", first_published=1918)
 
+# The third edition. Its verso (leaf 9) lists "First Edition, 1918, Second Edition, 1919,
+# Third Edition, 1928", but the first edition's title page and copyright are 1919 (Internet
+# Archive AHandbookOfMoralTheologyV2, leaves n9 and n10: "Adapted and Edited by Arthur
+# Preuss", nihil obstat 1 Nov. and imprimatur 2 Nov. 1918), and the second's verso
+# (handbookofmoralt0002koch, leaf n9) lists "First Edition, January, 1919, Second Edition,
+# March, 1919". Dated 1919.
+MORAL_SIN = Volume(
+    "preuss-koch-2-sin", "moraltheology02kochuoft", "moral-theology-sin-means-of-grace",
+    "Moral Theology: Sin and the Means of Grace", KOCH, 1928,
+    "A Handbook of Moral Theology, vol. II",
+    Imprint("A Handbook of Moral Theology, Volume II: Sin and the Means of Grace",
+            "Based on the “Lehrbuch der Moraltheologie” of the late Antony Koch, D.D., "
+            "Professor of Theology in the University of Tübingen, by Arthur Preuss; third, "
+            "revised edition",
+            copyright=1919, nihil_obstat="11 Jan. 1928", imprimatur="14 Jan. 1928",
+            publisher="B. Herder Book Co."),
+    genre="manual", adaptation="adapted and edited by Arthur Preuss", first_published=1919)
+
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
-           SACRAMENTS_2, SACRAMENTS_3, SACRAMENTS_4, ESCHATOLOGY, MORAL_INTRODUCTION)
+           SACRAMENTS_2, SACRAMENTS_3, SACRAMENTS_4, ESCHATOLOGY, MORAL_INTRODUCTION,
+           MORAL_SIN)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens

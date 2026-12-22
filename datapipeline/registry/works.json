@@ -74191,6 +74191,48 @@
   "card_translator": "Adapted and edited by Arthur Preuss (1925)"
  },
  {
+  "work_id": "medieval/theologians-moraltheology02kochuoft-moral-theology-sin-means-of-grace",
+  "document_id": "786041b8-ecb5-528f-8313-d06688a54d93",
+  "collection": "medieval",
+  "source_key": "theologians/moraltheology02kochuoft/moral-theology-sin-means-of-grace",
+  "title": "Moral Theology: Sin and the Means of Grace",
+  "author": "Antony Koch, adapted by Arthur Preuss",
+  "frozen_on": "2026-12-22",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "manual",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1919,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Adapted and edited by Arthur Preuss (1928)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Adapted and edited by Arthur Preuss (1928)"
+ },
+ {
   "work_id": "medieval/theologians-pascal-pensees",
   "document_id": "12bb372e-9048-5066-b33e-0b801db07235",
   "collection": "medieval",
