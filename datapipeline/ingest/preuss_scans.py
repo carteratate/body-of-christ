@@ -181,8 +181,21 @@ SACRAMENTS_2 = Volume("preuss-pohle-9-sacraments-2", "sacramentsdogmat02pohluoft
                               supplied=(("58", "thesacraments02pohluoft", 69, "illegible"),)),
                       first_published=1916)
 
+# The second edition. Dated by the first edition's title page, 1917, which is its copyright
+# too (Internet Archive sacramentsdogmat03pohl_1, leaves n6 and n7: nihil obstat 9 Jan. and
+# imprimatur 11 Jan. 1917); the third edition's verso (sacramentsdogmat03pohl_0, leaf n5)
+# lists "First edition, 1917; Second edition, 1918".
+SACRAMENTS_3 = Volume("preuss-pohle-10-sacraments-3", "sacramentsdogmat03pohluoft",
+                      "sacraments-penance", "The Sacraments: Penance",
+                      POHLE, 1918, "Dogmatic Theology, vol. X",
+                      Imprint("The Sacraments: A Dogmatic Treatise, Volume III: Penance",
+                              "Adapted and edited by Arthur Preuss; second, revised edition",
+                              copyright=1917, nihil_obstat="15 Nov. 1917",
+                              imprimatur="16 Nov. 1917", publisher="B. Herder Book Co."),
+                      first_published=1917)
+
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
-           SACRAMENTS_2)
+           SACRAMENTS_2, SACRAMENTS_3)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
@@ -234,10 +247,11 @@ _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
 # Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600",
 # a council's "Canon 3", the book's own divisions ("(Article 1)", "Chapters 8 to 10"), and a
-# condemned proposition's number ("the proposition (No. 73) of Baius", "numbers 15 to 22").
+# condemned proposition's number ("the proposition (No. 73) of Baius", "numbers 15 to 22"),
+# and a birth year ("Tertullian of Carthage (b. 160)").
 _BEFORE = frozenset(
     "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent., figure number "
-    "Canon Article Articles Chapter Chapters No. numbers".split())
+    "Canon Article Articles Chapter Chapters No. numbers b.".split())
 # A note's number never reaches this; a figure past it is a year, a page or a count.
 _LARGEST_CALL = 299
 _LARGEST_BOOK = 4      # "4 Kings"

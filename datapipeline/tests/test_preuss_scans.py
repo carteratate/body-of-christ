@@ -73,6 +73,8 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("particularly Chapters 8 to 10. As", "particularly Chapters 8 to 10. As"),
     ("the proposition (No. 73) of Baius", "the proposition (No. 73) of Baius"),
     ("of which numbers 15 to 22 refer", "of which numbers 15 to 22 refer"),
+    # A birth year.
+    ("Tertullian of Carthage (b. 160) can be cited", "Tertullian of Carthage (b. 160) can be cited"),
     ("but of God.” 48 John III, 5", "but of God.” John III, 5"),   # past the 4 books
     ("of Kings.” 4 Kings II, 11", "of Kings.” 4 Kings II, 11"),
     # A count is not a call.
@@ -88,6 +90,7 @@ MARIOLOGY = P.MARIOLOGY
 GRACE = P.GRACE
 SACRAMENTS_1 = P.SACRAMENTS_1
 SACRAMENTS_2 = P.SACRAMENTS_2
+SACRAMENTS_3 = P.SACRAMENTS_3
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -730,6 +733,60 @@ def test_the_sacraments_vol_2_builds_whole():
     assert "Alger of Liège" in text                                               # p. 48
     # An editorial reading: both copies print the first letters in broken type (p. 298).
     assert "true sacrifices because they lack" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
+
+
+def test_the_sacraments_vol_3_builds_whole():
+    volume = SACRAMENTS_3
+    doc = _frozen(volume)
+    assert doc.id == "63bc70f9-34cc-5503-98de-14bd8c680e42"
+    assert len(doc.passages) == 121
+    assert doc.metadata["source_key"] == \
+        "theologians/sacramentsdogmat03pohluoft/sacraments-penance"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert chapters == [f"{volume.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Introduction, the power to forgive sins, Penance as a Sacrament, the three acts.
+    assert groups == {"introduction": 1, "part-1": 12, "part-2": 6, "part-3": 17}
+    # The first edition's title page (sacramentsdogmat03pohl_1) and the copyright are 1917;
+    # the scan is the second edition, 1918.
+    assert doc.year == 1917 and doc.metadata["genre"] == "treatise"
+    assert doc.title == "The Sacraments: Penance"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "The Sacraments: A Dogmatic Treatise, Volume III: Penance",
+        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
+        "series": "Dogmatic Theology, vol. X",
+        "edition": "Adapted and edited by Arthur Preuss; second, revised edition",
+        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1918,
+        "copyright": 1917, "nihil_obstat": "15 Nov. 1917", "imprimatur": "16 Nov. 1917"}
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    # P. 170 prints "ARTICLE 2" a second time; the contents has "Art. 3".
+    assert labels[f"{volume.slug}/part-3/chapter-1/section-2/article-3"] == \
+        "Part III, Chapter I, Section 2, Article 3: Attritionism vs. Contritionism"
+    # The full title ("..., or the Catholic Doctrine of Indulgences") is past the label's limit.
+    assert labels[f"{volume.slug}/part-3/chapter-3/section-2"] == \
+        "Part III, Chapter III, Section 2: The Remission of Temporal Punishments Outside " \
+        "the Sacrament of Penance"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The Readings lists are left out (Carter, 9 Dec 2026); the one on pp. 215-216 runs over a
+    # page, and Chapter III follows it.
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Henry Charles Lea's History" not in text and "Notes on a History" not in text
+    assert "Chapter III\n\nSatisfaction\n\nSection 1\n\n" in text
+    # A birth year is no call, and a call before a colon is taken off.
+    assert "Tertullian of Carthage (b. 160) can be cited" in text                 # p. 213
+    assert 'in the see of Alexandria (+ 384): "Which sins' in text                # p. 30
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor
