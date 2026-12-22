@@ -8035,5 +8035,11 @@
   "find": "בַּאֲשֶׁר",
   "replace": "כַּאֲשֶׁר",
   "why": "p. 249: slip found by the independent scan check, 22 Dec 2026. Read blind on the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "egestate, it a semper vivere",
+  "replace": "egestate, ita semper vivere",
+  "why": "p. 215: the print has \"ita\"; found by the second reading of the corrected places, 22 Dec 2026."
  }
 ]

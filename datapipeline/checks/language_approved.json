@@ -11515,6 +11515,16 @@
   "collection": "medieval",
   "title": "God, the Author of Nature and the Supernatural",
   "language": "la",
+  "words": 16,
+  "starts": "paradiso sicut volebat quamdiu volebat quod",
+  "sha1": "e7e33d31b773b6f522433b0c50588366d60855e1"
+ },
+ {
+  "document_id": "b0f117c0-2938-5bbd-902e-2920b2f3647d",
+  "anchor": "god-author-nature-supernatural/part-2/chapter-2/section-2/article-2/from-p38",
+  "collection": "medieval",
+  "title": "God, the Author of Nature and the Supernatural",
+  "language": "la",
   "words": 25,
   "starts": "e significantes quosdam sonos sed audiri",
   "sha1": "fc7972b6031e3de4b1541dd301a58df3a4dd1bb2"
