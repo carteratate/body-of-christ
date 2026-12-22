@@ -107,6 +107,7 @@ MORAL_INTRODUCTION = P.MORAL_INTRODUCTION
 MORAL_SIN = P.MORAL_SIN
 MORAL_SELF = P.MORAL_SELF
 MORAL_GOD = P.MORAL_GOD
+MORAL_FELLOWMEN = P.MORAL_FELLOWMEN
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -1178,6 +1179,76 @@ def test_kochs_mans_duties_to_god_builds_whole():
     assert "a minister who can’t strike ile [oil] in twenty minutes" in text
     assert doc.passages[-1].content.startswith("Appendix\n\nThe Fathers of the First Provincial")
     assert doc.passages[-1].content.endswith("privilege of extending the Paschal season.")
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
+
+
+def test_kochs_mans_duties_to_his_fellowmen_builds_whole():
+    volume = MORAL_FELLOWMEN
+    doc = _frozen(volume)
+    assert doc.id == "4a9ad275-8da2-5471-97aa-b2fda17f7763"
+    assert len(doc.passages) == 223
+    assert doc.metadata["source_key"] == \
+        "theologians/bwb_S0-EJP-278/moral-theology-duties-to-fellowmen"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert chapters == [f"{volume.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        parts = k.split("/")[1:]
+        group = "/".join(parts[2:4] if parts[2:3] == ["section-10"] else parts[:2])
+        groups[group] = groups.get(group, 0) + 1
+    # Restitution's two lettered divisions each number their articles from 1.
+    assert groups == {
+        "part-1/chapter-1": 3, "part-1/chapter-2": 7, "part-1/chapter-3": 3,
+        "part-1/chapter-4": 8, "part-1/chapter-5": 9, "section-10/general": 5,
+        "section-10/particular": 6, "part-2/chapter-1": 1, "part-2/chapter-2": 5,
+        "part-2/chapter-3": 3}
+    assert doc.year == 1924 and doc.metadata["genre"] == "manual"
+    assert doc.title == "Moral Theology: Man's Duties to His Fellowmen"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "A Handbook of Moral Theology, Volume V: Man's Duties to His Fellowmen",
+        "author": "Antony Koch", "adaptor": "Arthur Preuss",
+        "series": "A Handbook of Moral Theology, vol. V",
+        "edition": "Adapted and edited by Arthur Preuss",
+        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1924,
+        "copyright": 1924, "nihil_obstat": "26 Dec. 1923", "imprimatur": "27 Dec. 1923"}
+    assert ("Man's Duties to His Fellowmen, by Antony Koch, adapted and edited by Arthur Preuss "
+            "(St. Louis: B. Herder Book Co., 1924)") in doc.metadata["source"]
+    assert doc.collection == "medieval" and doc.author == P.KOCH
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    restitution = f"{volume.slug}/part-1/chapter-5/section-10"
+    assert labels[f"{restitution}/general"] == \
+        "Part I, Chapter V, Section 10, Restitution in General"
+    assert labels[f"{restitution}/general/article-3"] == \
+        "Part I, Chapter V, Section 10, Restitution in General, Article 3: " \
+        "The Circumstances of Restitution"
+    assert labels[f"{restitution}/particular/article-6"] == \
+        "Part I, Chapter V, Section 10, Restitution in Particular, Article 6: " \
+        "Restitution for Spiritual Damage"
+    assert labels[f"{volume.slug}/part-2/chapter-1"] == \
+        "Part II, Chapter I: Definition and Division of Society"
+    assert doc.passages[0].content.startswith(
+        "Part I\n\nMan’s Duties to His Fellowmen Individually\n\nChapter I")
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The 50 Readings lists are left out (Carter, 9 Dec 2026).
+    readings = [q for p in P.read_text(volume.work)["passages"]
+                for q in p["text"].split("\n\n") if P.is_readings(q)]
+    assert len(readings) == 50
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    # The text's own references to pages stay; no note's does.
+    assert re.findall(r"\bpp?\. (\d+)", text) == ["297", "279", "293", "366"]
+    # Figures the call rule must not take for calls (pp. 325 and 329).
+    assert "there were 556 of them with combined resources of nearly 72,000,000 lire" in text
+    assert "contributes $1000 to the business" in text
+    # The second edition corrects these words; ours is the first (p. 82).
+    assert "neither the Father nor the Son knows the day or the hour" in text
+    assert doc.passages[-1].content.endswith("“La sana religione fa sano il governo.”")
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor

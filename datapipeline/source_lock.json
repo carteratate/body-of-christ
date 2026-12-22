@@ -305,7 +305,7 @@
   "acquired": "2026-10-05",
   "hashed_on": "2026-10-05",
   "role": "vendored-unregistered",
-  "note": "approved R6 download awaiting its ingesting PR; moves unchanged to the path after _incoming/"
+  "note": "Koch-Preuss vol. V's second edition, the scan R6 planned; the work is read from bwb_S0-EJP-278 instead (5.6c)"
  },
  {
   "collection": "_incoming",
@@ -10534,6 +10534,17 @@
   "url": "https://archive.org/download/bookfoundations00teregoog/bookfoundations00teregoog_djvu.xml",
   "acquired": "2026-12-04",
   "hashed_on": "2026-12-04",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/bwb_S0-EJP-278/bwb_S0-EJP-278_djvu.xml",
+  "sha256": "cd7180776f782e5d677858278c736bf4ce5421e6f306e97fac4c6297f9063746",
+  "bytes": 15278759,
+  "url": "https://archive.org/download/bwb_S0-EJP-278/bwb_S0-EJP-278_djvu.xml",
+  "acquired": "2026-12-22",
+  "hashed_on": "2026-12-22",
   "role": "vendored-unregistered",
   "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
  },

@@ -297,9 +297,21 @@ MORAL_GOD = Volume(
             publisher="B. Herder Book Co."),
     genre="manual", adaptation="adapted and edited by Arthur Preuss")
 
+# The first edition: title page (leaf 6) and copyright (leaf 7) 1924. The scan first planned was
+# the second edition's, bwb_C0-BOH-771_5; docs/research/R6-editions.md says why it is not read.
+MORAL_FELLOWMEN = Volume(
+    "preuss-koch-5-duties-to-fellowmen", "bwb_S0-EJP-278", "moral-theology-duties-to-fellowmen",
+    "Moral Theology: Man's Duties to His Fellowmen", KOCH, 1924,
+    "A Handbook of Moral Theology, vol. V",
+    Imprint("A Handbook of Moral Theology, Volume V: Man's Duties to His Fellowmen",
+            "Adapted and edited by Arthur Preuss",
+            copyright=1924, nihil_obstat="26 Dec. 1923", imprimatur="27 Dec. 1923",
+            publisher="B. Herder Book Co."),
+    genre="manual", adaptation="adapted and edited by Arthur Preuss")
+
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
            SACRAMENTS_2, SACRAMENTS_3, SACRAMENTS_4, ESCHATOLOGY, MORAL_INTRODUCTION,
-           MORAL_SIN, MORAL_SELF, MORAL_GOD)
+           MORAL_SIN, MORAL_SELF, MORAL_GOD, MORAL_FELLOWMEN)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens

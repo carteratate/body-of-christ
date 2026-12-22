@@ -72980,6 +72980,48 @@
   "card_translator": "Translated by David Lewis (1871)"
  },
  {
+  "work_id": "medieval/theologians-bwb-s0-ejp-278-moral-theology-duties-to-fellowmen",
+  "document_id": "4a9ad275-8da2-5471-97aa-b2fda17f7763",
+  "collection": "medieval",
+  "source_key": "theologians/bwb_S0-EJP-278/moral-theology-duties-to-fellowmen",
+  "title": "Moral Theology: Man's Duties to His Fellowmen",
+  "author": "Antony Koch, adapted by Arthur Preuss",
+  "frozen_on": "2026-12-22",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "manual",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1924,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Adapted and edited by Arthur Preuss (1924)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Adapted and edited by Arthur Preuss (1924)"
+ },
+ {
   "work_id": "medieval/theologians-catherine-g-life",
   "document_id": "7358e7bf-9c55-5f34-8eca-73fa7b65c095",
   "collection": "medieval",
