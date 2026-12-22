@@ -1246,8 +1246,12 @@ def test_kochs_mans_duties_to_his_fellowmen_builds_whole():
     # Figures the call rule must not take for calls (pp. 325 and 329).
     assert "there were 556 of them with combined resources of nearly 72,000,000 lire" in text
     assert "contributes $1000 to the business" in text
-    # The second edition corrects these words; ours is the first (p. 82).
-    assert "neither the Father nor the Son knows the day or the hour" in text
+    # Printed mistakes that change the sense (Carter, 22 Dec 2026): p. 82 takes the second
+    # edition's words; pp. 260, 311 and 424, which no edition seen corrects, get brackets.
+    assert "neither the angels nor the Son know the day or the hour" in text
+    assert "demand that the lender [borrower] be held responsible" in text
+    assert "his creditor’s [debtor’s] necessity" in text
+    assert "to pay his debtors [creditors] in full" in text
     assert doc.passages[-1].content.endswith("“La sana religione fa sano il governo.”")
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor

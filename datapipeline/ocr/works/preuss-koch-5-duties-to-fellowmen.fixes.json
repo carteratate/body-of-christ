@@ -11984,5 +11984,35 @@
   "find": "\"In the j",
   "replace": "“In the j",
   "why": "straight quotation marks or apostrophes set curly, as the print and the rest of the text. No word changed."
+ },
+ {
+  "passage": "0067",
+  "find": "e able, we formally coöperate in his sin.26",
+  "replace": "e able, we formally cooperate in his sin.26",
+  "why": "The print's diaeresis in 'coö' left off, by the house rule the series follows (no diaeresis on English or Latin loanwords)."
+ },
+ {
+  "passage": "0051",
+  "find": "neither the Father nor the Son knows the day",
+  "replace": "neither the angels nor the Son know the day",
+  "why": "p. 82: the first edition (1924) prints 'neither the Father nor the Son knows', against Mark XIII, 32, which it cites; Preuss's second edition (April 1924, bwb_C0-BOH-771_5, p. 82) corrects it to these words. Carter's rule for printed mistakes that change the sense, 22 Dec 2026. Checked against the page images of both editions."
+ },
+ {
+  "passage": "0168",
+  "find": "demand that the lender be held",
+  "replace": "demand that the lender [borrower] be held",
+  "why": "p. 260: the print has 'lender' for the one to whom the articles are loaned (both 1924 editions). No edition seen corrects it; the intended word added in brackets (Carter's rule for printed mistakes that change the sense, 22 Dec 2026). Checked against the page image."
+ },
+ {
+  "passage": "0202",
+  "find": "degree of his creditor’s necessity",
+  "replace": "degree of his creditor’s [debtor’s] necessity",
+  "why": "p. 311: the print has 'creditor’s' for the hard pressed debtor's necessity (both 1924 editions). No edition seen corrects it; the intended word added in brackets (Carter's rule for printed mistakes that change the sense, 22 Dec 2026). Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "to pay his debtors in full",
+  "replace": "to pay his debtors [creditors] in full",
+  "why": "p. 424: the print has 'debtors' for the bankrupt's creditors (both 1924 editions). No edition seen corrects it; the intended word added in brackets (Carter's rule for printed mistakes that change the sense, 22 Dec 2026). Checked against the page image."
  }
 ]
