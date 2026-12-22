@@ -25,8 +25,8 @@ def test_the_notice_names_the_process_the_edition_and_the_scan():
 def test_a_page_from_a_second_copy_is_named():
     pages = [{"page": "2", "scan": "x", "leaf": 10, "reason": "blank",
               "url": "https://archive.org/details/x/page/n10"},
-             {"page": "58", "reason": "illegible", "url": "javascript:alert(1)"},
-             {"page": "9", "reason": "eaten"}, "junk"]
+             {"page": 58, "reason": "illegible", "url": "javascript:alert(1)"},
+             {"page": "9", "reason": "eaten"}, {"reason": "blank"}, "junk"]
     notice = transcription.notice({"transcription": MADE,
                                    "bibliography": {**BOOK, "supplied_pages": pages}})
     assert [(p.text, p.url) for p in notice.supplied_pages] == [
@@ -34,7 +34,8 @@ def test_a_page_from_a_second_copy_is_named():
          "corresponding page in the primary scan was blank.",
          "https://archive.org/details/x/page/n10"),
         ("Page 58 was supplied from a second digitized copy of the same edition because the "
-         "corresponding page in the primary scan was illegible.", None)]
+         "corresponding page in the primary scan was illegible.", None),
+        ("Page 9 was supplied from a second digitized copy of the same edition.", None)]
 
 
 def test_a_human_check_drops_only_the_sentence_that_would_be_false():

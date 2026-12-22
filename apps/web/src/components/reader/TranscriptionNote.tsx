@@ -7,7 +7,7 @@ function ScanLink({ href, children }: { href: string; children: ReactNode }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-brand-accent underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+      className="text-brand-primary underline decoration-brand-accent underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
     >
       {children}<span className="sr-only"> (opens in a new tab)</span>
     </a>

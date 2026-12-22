@@ -22,7 +22,7 @@ METHOD = "ocr-ai-proofread"
 PREPARED = ("This digital transcription was prepared from a scanned historical edition using "
             "automated text recognition and AI-assisted proofreading.")
 NOT_CHECKED = "It has not been independently verified by a human editor."
-REASONS = {"blank": "blank", "illegible": "illegible"}
+REASONS = ("blank", "illegible")
 
 
 def _text(value: Any) -> str | None:
@@ -50,11 +50,13 @@ def _supplied(book: dict) -> list[SuppliedPage]:
     for entry in pages if isinstance(pages, list) else []:
         if not isinstance(entry, dict):
             continue
-        page, reason = _text(entry.get("page")), REASONS.get(str(entry.get("reason")))
-        if page and reason:
+        page, reason = str(entry.get("page") or "").strip(), entry.get("reason")
+        if page:    # a supplied page is always disclosed, with or without a reason we know
+            because = (f" because the corresponding page in the primary scan was {reason}"
+                       if reason in REASONS else "")
             out.append(SuppliedPage(
                 text=(f"Page {page} was supplied from a second digitized copy of the same "
-                      f"edition because the corresponding page in the primary scan was {reason}."),
+                      f"edition{because}."),
                 url=_scan_url(entry.get("url"))))
     return out
 
