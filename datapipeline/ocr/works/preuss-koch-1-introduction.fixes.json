@@ -1,0 +1,4112 @@
+[
+ {
+  "passage": "0001",
+  "find": "OF MORAL\n\nTHEOLOGY",
+  "replace": "OF MORAL THEOLOGY",
+  "why": "p. 1: the title's three lines are one heading. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "i. DEFINITION. —",
+  "replace": "1. Definition. —",
+  "why": "p. 1: OCR 'i.' for '1.'; run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "i}0os",
+  "replace": "ἦθος",
+  "why": "p. 1: Greek garbled by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "(^jOrj)",
+  "replace": "(ἤθη)",
+  "why": "p. 1: Greek garbled by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "mores) / Every",
+  "replace": "mores).1 Every",
+  "why": "p. 1: OCR '/' for the stop and note call 1. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "in justice, hatred",
+  "replace": "injustice, hatred",
+  "why": "p. 2: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "\"immorality*'",
+  "replace": "\"immorality\"",
+  "why": "p. 2: OCR \"*'\" for the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "2. SCOPE. —",
+  "replace": "2. Scope. —",
+  "why": "p. 2: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "''to define",
+  "replace": "\"to define",
+  "why": "p. 3: OCR two apostrophes for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "wrong-doing.\" °",
+  "replace": "wrong-doing.\"6",
+  "why": "p. 3: OCR '°' for note call 6. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "TO DOGMATIC\n\nTHEOLOGY",
+  "replace": "TO DOGMATIC THEOLOGY",
+  "why": "p. 4: the chapter title's two lines are one heading. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "credendo-rum",
+  "replace": "credendorum",
+  "why": "p. 5: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "B. Bjornson",
+  "replace": "B. Björnson",
+  "why": "p. 6: umlaut lost in the name. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "CATHOLIC MORAL\n\nTHEOLOGY AND",
+  "replace": "CATHOLIC MORAL THEOLOGY AND",
+  "why": "p. 7: the chapter title's two lines are one heading. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "i. Catholic Moral",
+  "replace": "1. Catholic Moral",
+  "why": "p. 7: OCR 'i.' for '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "i. e.} the",
+  "replace": "i. e., the",
+  "why": "p. 8: OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "non-Catho lics",
+  "replace": "non-Catholics",
+  "why": "p. 9: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "TO MORAL\n\nPHILOSOPHY",
+  "replace": "TO MORAL PHILOSOPHY",
+  "why": "p. 11: the chapter title's two lines are one heading. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "( i ) as",
+  "replace": "(1) as",
+  "why": "p. 11: OCR '( i )' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "i. Ethics, or",
+  "replace": "1. Ethics, or",
+  "why": "p. 11: OCR 'i.' for '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "load star",
+  "replace": "loadstar",
+  "why": "p. 12: word broken at the line end ('load-/star'), split in two. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "out lines its",
+  "replace": "outlines its",
+  "why": "p. 13: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "\" It never",
+  "replace": "\"It never",
+  "why": "p. 13: stray space inside the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "on the other … To",
+  "replace": "on the other. … To",
+  "why": "p. 14: the full stop before the ellipsis lost. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "lib enter",
+  "replace": "libenter",
+  "why": "p. 14: OCR split the word in two. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "ammo-ruin",
+  "replace": "animorum",
+  "why": "p. 14: OCR misread 'animo-/rum', broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "de generate",
+  "replace": "degenerate",
+  "why": "p. 14: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "discomfiture … Cursing",
+  "replace": "discomfiture. … Cursing",
+  "why": "p. 14: the full stop before the ellipsis lost. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "quite common … Christianity",
+  "replace": "quite common. … Christianity",
+  "why": "p. 15: the full stop before the ellipsis lost. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "Stew art",
+  "replace": "Stewart",
+  "why": "p. 15: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "power.\" ll \"To",
+  "replace": "power.\"11 \"To",
+  "why": "p. 15: OCR 'll' for note call 11. Checked against the page image."
+ },
+ {
+  "passage": "0010",
+  "find": "pp. 7 sqq.\n\nThe Catholic idea",
+  "replace": "pp. 7 sqq. The Catholic idea",
+  "why": "p. 16: the Readings list's second paragraph (a further title, same small type) joined to the list, so it is left out with it. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "beati-tudo",
+  "replace": "beatitudo",
+  "why": "p. 17: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Eudsemonism",
+  "replace": "Eudaemonism",
+  "why": "p. 17: OCR misread the ae ligature. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "i. The Stoics",
+  "replace": "1. The Stoics",
+  "why": "p. 18: OCR 'i.' for '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "being aa state",
+  "replace": "being \"a state",
+  "why": "p. 19: OCR 'a' for the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "good,\" G is",
+  "replace": "good,\"6 is",
+  "why": "p. 19: OCR 'G' for note call 6. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "eudse-monistic",
+  "replace": "eudaemonistic",
+  "why": "p. 20: OCR misread the ae ligature; word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "amour desinteresse",
+  "replace": "amour désinteressé",
+  "why": "p. 20: accents lost; as printed. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "sur render",
+  "replace": "surrender",
+  "why": "p. 20: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "great.\" n",
+  "replace": "great.\"11",
+  "why": "p. 21: OCR 'n' for note call 11. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "Fenelon's so-called amour desinteresse",
+  "replace": "Fenélon's so-called amour désinteressé",
+  "why": "p. 21: accents lost; as printed. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Eudsemonism",
+  "replace": "Eudaemonism",
+  "why": "p. 23: OCR misread the ae ligature. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "the two\n\nextremes. Individual must be combined with\n\nsocial ethics.5 \"Ora et labora\" is a fundamental\n\nmaxim",
+  "replace": "the two extremes. Individual must be combined with social ethics.5 \"Ora et labora\" is a fundamental maxim",
+  "why": "p. 25: lines of one paragraph wrongly split. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "I. REASON. —",
+  "replace": "I. Reason. —",
+  "why": "p. 26: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "II. REVELATION. —",
+  "replace": "II. Revelation. —",
+  "why": "p. 27: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "ecclesiastica).*",
+  "replace": "ecclesiastica).4",
+  "why": "p. 27: OCR '*' for note call 4. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "i. The Sacred",
+  "replace": "1. The Sacred",
+  "why": "p. 28: OCR 'i.' for '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "universal.laws",
+  "replace": "universal laws",
+  "why": "p. 30: a speck between the words read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "ad mired",
+  "replace": "admired",
+  "why": "p. 31: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "re late",
+  "replace": "relate",
+  "why": "p. 31: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "known as The Lives of the Saints/ and",
+  "replace": "known as 'The Lives of the Saints,' and",
+  "why": "p. 32: single quotation marks and comma lost; OCR '/' for \",'\". Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "constantly, adjusted",
+  "replace": "constantly adjusted",
+  "why": "p. 33: a speck below the line read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "\"Doc tors",
+  "replace": "\"Doctors",
+  "why": "p. 33: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "( iS//).20",
+  "replace": "(1877).20",
+  "why": "p. 34: OCR 'iS//' for the year 1877. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "intellec-tum",
+  "replace": "intellectum",
+  "why": "p. 35: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "i. THE SCHOLASTIC OR SPECULATIVE METH OD. —",
+  "replace": "1. The Scholastic or Speculative Method. —",
+  "why": "p. 36: OCR 'i.' for '1.'; 'Method' split at the line end; run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "correct ness",
+  "replace": "correctness",
+  "why": "p. 36: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "Hence its other\n\nijohn XVII, 3; Matth. XIX, 17; John VI, 55-58. name, speculative.",
+  "replace": "Hence its other name, speculative.",
+  "why": "p. 36: foot-note 1 run into the text removed; the sentence runs on to p. 37 without a break. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "2. THE PRACTICAL OR CASUISTIC METHOD. —",
+  "replace": "2. The Practical or Casuistic Method. —",
+  "why": "p. 37: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "ana lytic",
+  "replace": "analytic",
+  "why": "p. 37: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "casuistic a}",
+  "replace": "casuistica)",
+  "why": "p. 37: OCR 'casuistic a}' for 'casuistica)'. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "3. THE ASCETIC METHOD. —",
+  "replace": "3. The Ascetic Method. —",
+  "why": "p. 38: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "uni-tiva",
+  "replace": "unitiva",
+  "why": "p. 38: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "Theol. Mor., Vol. I, pp.\n\nCHAPTER IX",
+  "replace": "Theol. Mor., Vol. I, pp. 9 sqq.\n\nCHAPTER IX",
+  "why": "p. 40: the Readings list's last line, filed as a note, put back. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "OF MORAL\n\nTHEOLOGY",
+  "replace": "OF MORAL THEOLOGY",
+  "why": "p. 41: the chapter title's two lines are one heading. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "supple ment",
+  "replace": "supplement",
+  "why": "p. 41: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "(i) the Patristic",
+  "replace": "(1) the Patristic",
+  "why": "p. 41: OCR '(i)' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "SECTION i",
+  "replace": "SECTION 1",
+  "why": "p. 42: OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "I. Those who",
+  "replace": "1. Those who",
+  "why": "p. 42: OCR 'I.' for '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "The DidachCj or",
+  "replace": "The Didaché, or",
+  "why": "p. 42: OCR 'Cj' for 'é,'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "\n\ni Cfr. F. X. Funk, Patres Apo- Fathers, 2 vols., London 1912 and stolid, Vol. I, 2nd ed., Tubingen 1913).\n\n",
+  "replace": "\n\n",
+  "why": "p. 42: foot-note 1, read across its two columns into the text, removed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "1901. — A cheap edition of the writ- 2 AtSax?? riav duSeKa aTroaToXwv, ings of these Fathers, with a fairly Ch. I-VI. — On the Didachc and its reliable English translation, is now teaching see Bardenhewer-Shahan, available in the Loeb Classical Li- Patrology, Freiburg and St. Louis brary (Kirsopp Lake, The Apostolic 1908, pp. 19 sqq.; J. Tixeront, His-",
+  "replace": "",
+  "why": "p. 42: the rest of foot-notes 1 and 2, run into the first line of p. 43, removed. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "deacons'' and",
+  "replace": "deacons\" and",
+  "why": "p. 44: OCR two apostrophes for the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "T« 6 motopwo* ir\\ov<nosy is",
+  "replace": "Τίς ὁ σωζόμενος πλούσιος, is",
+  "why": "p. 45: Greek garbled by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "pro found",
+  "replace": "profound",
+  "why": "p. 46: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "pre dominates",
+  "replace": "predominates",
+  "why": "p. 47: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Manicha-orum",
+  "replace": "Manichaeorum",
+  "why": "p. 47: word broken after the ligature 'æ' at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "moral teaching 48\n\nCATHOLIC MORAL THEOLOGY\n\nof the Church",
+  "replace": "moral teaching of the Church",
+  "why": "p. 48: page number and running head removed; the sentence runs on from p. 47. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Mystagogicae.™",
+  "replace": "Mystagogicae.29",
+  "why": "p. 49: OCR '™' for note call 29. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Librum lob",
+  "replace": "Librum Iob",
+  "why": "p. 49: OCR 'lob' for 'Iob'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "termed \" a thesaurus",
+  "replace": "termed \"a thesaurus",
+  "why": "p. 49: stray space inside the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "expound ing",
+  "replace": "expounding",
+  "why": "p. 51: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Sententiaruni",
+  "replace": "Sententiarum",
+  "why": "p. 51: OCR 'ni' for 'm'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "Paral-lela",
+  "replace": "Parallela",
+  "why": "p. 51: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Sunnnac",
+  "replace": "Summae",
+  "why": "p. 52: OCR 'Sunnnac' for 'Summae'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "(+ before I27o).3",
+  "replace": "(+ before 1270).3",
+  "why": "p. 52: OCR 'I27o' for the year 1270. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "( + 1459). 4 Both",
+  "replace": "(+ 1459).4 Both",
+  "why": "p. 52: note call 4 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "(+ 1274). 5 Utilizing",
+  "replace": "(+ 1274).5 Utilizing",
+  "why": "p. 52: note call 5 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Lorn-bard",
+  "replace": "Lombard",
+  "why": "p. 52: OCR 'rn' for 'm'; word broken between pp. 52 and 53, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Sentences/'",
+  "replace": "Sentences,\"",
+  "why": "p. 53: OCR \"/'\" for the comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Sententiarwn",
+  "replace": "Sententiarum",
+  "why": "p. 53: OCR 'w' for 'u' and 'n' for 'm'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "( + 1 280),°",
+  "replace": "(+ 1280),6",
+  "why": "p. 53: the year split in two; OCR '°' for note call 6. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "(+ 1308), 7 who",
+  "replace": "(+ 1308),7 who",
+  "why": "p. 53: note call 7 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Casuum C onscientiae",
+  "replace": "Casuum Conscientiae",
+  "why": "p. 54: word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Casi-bus Poenitcntiae",
+  "replace": "Casibus Poenitentiae",
+  "why": "p. 54: word broken at the line end, joined whole; OCR 'c' for 'e'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Ca-sibiis C onscientiae",
+  "replace": "Casibus Conscientiae",
+  "why": "p. 54: word broken at the line end, joined whole; OCR 'ii' for 'u'; second word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "(+1495)",
+  "replace": "(+ 1495)",
+  "why": "p. 55: space after the cross, as printed. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "method X1 are",
+  "replace": "method11 are",
+  "why": "p. 55: OCR 'X1' for note call 11. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "(+H53),12",
+  "replace": "(+ 1153),12",
+  "why": "p. 55: OCR 'H53' for the year 1153. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "1141 and H73),13",
+  "replace": "1141 and 1173),13",
+  "why": "p. 55: OCR 'H73' for the year 1173. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "(+ 1274). 14 Later",
+  "replace": "(+ 1274).14 Later",
+  "why": "p. 55: note call 14 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "(+ I36i)/5 Bl.",
+  "replace": "(+ 1361),15 Bl.",
+  "why": "p. 55: OCR 'I36i' for the year 1361 and '/5' for the comma and note call 15. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "(+ I365),10 Bl.",
+  "replace": "(+ 1365),16 Bl.",
+  "why": "p. 56: OCR 'I365' for the year 1365 and '10' for note call 16. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Doctor,\" 1T Gerard",
+  "replace": "Doctor,\"17 Gerard",
+  "why": "p. 56: OCR '1T' for note call 17. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Ziitphen (+ I398),18",
+  "replace": "Zütphen (+ 1398),18",
+  "why": "p. 56: OCR 'ii' for 'ü', and 'I398' for the year 1398. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "(+ 1429), 19 and",
+  "replace": "(+ 1429),19 and",
+  "why": "p. 56: note call 19 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Thomas a Kempis",
+  "replace": "Thomas à Kempis",
+  "why": "p. 56: accent lost. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Imitation.™",
+  "replace": "Imitation.20",
+  "why": "p. 56: OCR '™' for note call 20. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "i. The general",
+  "replace": "1. The general",
+  "why": "p. 57: OCR 'i.' for '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "a ) For",
+  "replace": "a) For",
+  "why": "p. 57: stray space inside the list mark. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Vasquez, SJ. (+ 1604), 1 Francis",
+  "replace": "Vasquez, S.J. (+ 1604),1 Francis",
+  "why": "p. 57: stop lost in 'S.J.'; note call 1 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Suarez, SJ. (+ 1617), 2 and",
+  "replace": "Suarez, S.J. (+ 1617),2 and",
+  "why": "p. 57: stop lost in 'S.J.'; note call 2 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Bariez",
+  "replace": "Bañez",
+  "why": "p. 57: OCR 'ri' for 'ñ'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Sutnma",
+  "replace": "Summa",
+  "why": "p. 57: OCR 'tn' for 'm'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Be-canus",
+  "replace": "Becanus",
+  "why": "p. 57: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Laymann ( + i635),8 Antony",
+  "replace": "Laymann (+ 1635),3 Antony",
+  "why": "p. 58: OCR 'i635' for the year 1635; OCR '8' for note call 3. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ 1669);* Herman",
+  "replace": "(+ 1669),4 Herman",
+  "why": "p. 58: OCR ';*' for the comma and note call 4. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ i668),5",
+  "replace": "(+ 1668),5",
+  "why": "p. 58: OCR 'i668' for the year 1668. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ 1714), 6 Paul",
+  "replace": "(+ 1714),6 Paul",
+  "why": "p. 58: note call 6 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ I743),7",
+  "replace": "(+ 1743),7",
+  "why": "p. 58: OCR 'I743' for the year 1743. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "John Renter (+ I762),8",
+  "replace": "John Reuter (+ 1762),8",
+  "why": "p. 58: OCR 'Renter' for 'Reuter' and 'I762' for the year 1762. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ i?37),9",
+  "replace": "(+ 1737),9",
+  "why": "p. 59: OCR 'i?37' for the year 1737. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ 1780);1C the",
+  "replace": "(+ 1780);10 the",
+  "why": "p. 59: OCR '1C' for note call 10. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ i683),12",
+  "replace": "(+ 1683),12",
+  "why": "p. 59: OCR 'i683' for the year 1683. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ I756),13",
+  "replace": "(+ 1756),13",
+  "why": "p. 59: OCR 'I756' for the year 1756. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ 1703); 14 Louis",
+  "replace": "(+ 1703);14 Louis",
+  "why": "p. 59: note call 14 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+i69i);15",
+  "replace": "(+ 1691);15",
+  "why": "p. 59: OCR 'i69i' for the year 1691. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Liguori 6o\n\nCATHOLIC MORAL THEOLOGY\n\n(+ 1787); 16 the",
+  "replace": "Liguori (+ 1787);16 the",
+  "why": "p. 60: page number and running head removed; the sentence runs on from p. 59; note call 16 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ i635),17",
+  "replace": "(+ 1635),17",
+  "why": "p. 60: OCR 'i635' for the year 1635. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ 1756), 18 and",
+  "replace": "(+ 1756),18 and",
+  "why": "p. 60: note call 18 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "(+ I769).19",
+  "replace": "(+ 1769).19",
+  "why": "p. 60: OCR 'I769' for the year 1769. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "appeared at\n\n61\n\nHISTORY AND LITERATURE\n\nWiirzburg",
+  "replace": "appeared at Würzburg",
+  "why": "p. 61: page number and running head removed; the sentence runs on from p. 60; OCR 'ii' for 'ü'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "re printed",
+  "replace": "reprinted",
+  "why": "p. 61: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "( + 1608)",
+  "replace": "(+ 1608)",
+  "why": "p. 58: the cross before a death date set close to its parenthesis, as elsewhere. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "(+ 1660), 22 Thomas",
+  "replace": "(+ 1660),22 Thomas",
+  "why": "p. 61: note call 22 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "(+ i6io),23",
+  "replace": "(+ 1610),23",
+  "why": "p. 61: OCR 'i6io' for the year 1610. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Bonacina (+i63i),24",
+  "replace": "Bonacina (+ 1631),24",
+  "why": "p. 62: OCR 'i63i' for the year 1631. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Mendoza, SJ. (+i63i),25",
+  "replace": "Mendoza, S.J. (+ 1631),25",
+  "why": "p. 62: stop lost in 'S.J.'; OCR 'i63i' for the year 1631. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "(+ is6o),26",
+  "replace": "(+ 1560),26",
+  "why": "p. 62: OCR 'is6o' for the year 1560. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Molina, SJ. (+ 1600), 2T Leonard",
+  "replace": "Molina, S.J. (+ 1600),27 Leonard",
+  "why": "p. 62: stop lost in 'S.J.'; OCR '2T' for note call 27. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Les-sius, SJ. (+ 1623 ),28",
+  "replace": "Lessius, S.J. (+ 1623),28",
+  "why": "p. 62: word broken at the line end, joined whole; stop lost in 'S.J.'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Dicastillo, SJ. (+i6S3).29",
+  "replace": "Dicastillo, S.J. (+ 1653).29",
+  "why": "p. 62: stop lost in 'S.J.'; OCR 'i6S3' for the year 1653. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Sumnia Casuitm; 30 Louis",
+  "replace": "Summa Casuum;30 Louis",
+  "why": "p. 62: OCR 'Sumnia Casuitm' for 'Summa Casuum'; note call 30 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Instruct orium Conscientiae; 31 Emanuel",
+  "replace": "Instructorium Conscientiae;31 Emanuel",
+  "why": "p. 63: word split in two; note call 31 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "editions; 32 Valerius",
+  "replace": "editions;32 Valerius",
+  "why": "p. 63: note call 32 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Poeniten-tialis 33 and",
+  "replace": "Poenitentialis33 and",
+  "why": "p. 63: word broken at the line end, joined whole; note call 33 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "com-batted",
+  "replace": "combatted",
+  "why": "p. 63: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Synod o Dioeccsana",
+  "replace": "Synodo Dioecesana",
+  "why": "p. 63: word split in two; OCR 'c' for 'e'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Qitaestiones",
+  "replace": "Quaestiones",
+  "why": "p. 64: OCR 'it' for 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "(+ 1566); 3G",
+  "replace": "(+ 1566);36",
+  "why": "p. 64: OCR '3G' for note call 36. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "(+1588)",
+  "replace": "(+ 1588)",
+  "why": "p. 64: space after the cross, as printed. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "writers\";87",
+  "replace": "writers\";37",
+  "why": "p. 64: OCR '87' for note call 37. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "Augustine; 3S",
+  "replace": "Augustine;38",
+  "why": "p. 65: OCR '3S' for note call 38. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "( + 1586)",
+  "replace": "(+ 1586)",
+  "why": "p. 62: the cross before a death date set close to its parenthesis, as elsewhere. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "mysticism\"; 3<J",
+  "replace": "mysticism\";39",
+  "why": "p. 65: OCR '3<J' for note call 39. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "devotion; 40",
+  "replace": "devotion;40",
+  "why": "p. 65: note call 40 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Rodriguez, SJ. (+ 1616)",
+  "replace": "Rodríguez, S.J. (+ 1616)",
+  "why": "p. 65: accent lost; stop lost in 'S.J.'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Perfection\n\nCATHOLIC MORAL THEOLOGY\n\nhas been",
+  "replace": "Perfection has been",
+  "why": "p. 66: running head removed; the sentence runs on from p. 65. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "world; 41",
+  "replace": "world;41",
+  "why": "p. 66: note call 41 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "retreats; 42",
+  "replace": "retreats;42",
+  "why": "p. 66: note call 42 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Faith; 43",
+  "replace": "Faith;43",
+  "why": "p. 66: note call 43 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Manu-ductio",
+  "replace": "Manuductio",
+  "why": "p. 66: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Traite de I' Amour",
+  "replace": "Traité de l'Amour",
+  "why": "p. 67: OCR 'I' for 'l' and accent lost. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Introduction a la Vie Devote",
+  "replace": "Introduction à la Vie Dévote",
+  "why": "p. 67: accents lost. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "Scaramelli, SJ. ( + 1752)",
+  "replace": "Scaramelli, S.J. (+ 1752)",
+  "why": "p. 67: stop lost in 'S.J.'. Checked against the page image."
+ },
+ {
+  "passage": "0033",
+  "find": "practical reason/' Thus",
+  "replace": "practical reason.\" Thus",
+  "why": "p. 67: OCR \"/'\" for the full stop and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Stattler, SJ. (+ I797),49",
+  "replace": "Stattler, S.J. (+ 1797),49",
+  "why": "p. 68: stop lost in 'S.J.'; OCR 'I797' for the year 1797. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ i8o8),50",
+  "replace": "(+ 1808),50",
+  "why": "p. 68: OCR 'i8o8' for the year 1808. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ i8i6),51",
+  "replace": "(+ 1816),51",
+  "why": "p. 68: OCR 'i8i6' for the year 1816. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+i844),52",
+  "replace": "(+ 1844),52",
+  "why": "p. 68: OCR 'i844' for the year 1844. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ 1832) 53 and",
+  "replace": "(+ 1832)53 and",
+  "why": "p. 68: note call 53 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ 1865 ).54",
+  "replace": "(+ 1865).54",
+  "why": "p. 68: stray space before the bracket. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ i899),55",
+  "replace": "(+ 1899),55",
+  "why": "p. 69: OCR 'i899' for the year 1899. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ 1879), 5T Karl",
+  "replace": "(+ 1879),57 Karl",
+  "why": "p. 69: OCR '5T' for note call 57. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ iS88),58",
+  "replace": "(+ 1888),58",
+  "why": "p. 69: OCR 'iS88' for the year 1888. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ i893),59",
+  "replace": "(+ 1893),59",
+  "why": "p. 69: OCR 'i893' for the year 1893. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+i866),G1",
+  "replace": "(+ 1866),61",
+  "why": "p. 69: OCR 'i866' for the year 1866; OCR 'G1' for note call 61. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ I902),62",
+  "replace": "(+ 1902),62",
+  "why": "p. 69: OCR 'I902' for the year 1902. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Primer (+ I9O7),63",
+  "replace": "Pruner (+ 1907),63",
+  "why": "p. 69: OCR 'Primer' for 'Pruner' and 'I9O7' for the year 1907. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ 1902), 64 F.",
+  "replace": "(+ 1902),64 F.",
+  "why": "p. 69: note call 64 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ i898),65",
+  "replace": "(+ 1898),65",
+  "why": "p. 69: OCR 'i898' for the year 1898. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ 1892 ),00 J.",
+  "replace": "(+ 1892),66 J.",
+  "why": "p. 69: OCR '00' for note call 66. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Scheicher,87",
+  "replace": "Scheicher,67",
+  "why": "p. 69: OCR '87' for note call 67. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Rappen-honer",
+  "replace": "Rappenhöner",
+  "why": "p. 69: word broken at the line end, joined whole; umlaut lost. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Michel,00",
+  "replace": "Michel,69",
+  "why": "p. 69: OCR '00' for note call 69. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Gury, SJ. (+ 1866), 71 P.",
+  "replace": "Gury, S.J. (+ 1866),71 P.",
+  "why": "p. 70: stop lost in 'S.J.'; note call 71 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ 1869), 72 E. M. Miiller (+ i888),73",
+  "replace": "(+ 1869),72 E. M. Müller (+ 1888),73",
+  "why": "p. 70: OCR 'ii' for 'ü'; OCR 'i888' for the year 1888; note call 72 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "(+ i892),74 C Marc (+ 1887 ),75",
+  "replace": "(+ 1892),74 C. Marc (+ 1887),75",
+  "why": "p. 70: OCR 'i892' for the year 1892; stop after 'C' lost. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Lehmkuhl, SJ.,76",
+  "replace": "Lehmkuhl, S.J.,76",
+  "why": "p. 70: stop lost in 'S.J.'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Bucceroni, SJ.,78",
+  "replace": "Bucceroni, S.J.,78",
+  "why": "p. 70: stop lost in 'S.J.'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Ballerini, SJ., and Dom. Palmieri, SJ.,79",
+  "replace": "Ballerini, S.J., and Dom. Palmieri, S.J.,79",
+  "why": "p. 70: stop lost in 'S.J.', twice. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Tepe, SJ. (+ 1894),80",
+  "replace": "Tepe, S.J. (+ 1894),80",
+  "why": "p. 70: stop lost in 'S.J.'. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Gopfert (+ 1916), 81 H. Nol-din, SJ.,82",
+  "replace": "Göpfert (+ 1916),81 H. Noldin, S.J.,82",
+  "why": "p. 70: umlaut lost; 'Noldin' broken between pp. 70 and 71, joined whole; stop lost in 'S.J.'; note call 81 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Sexten), SJ. (+ 1899), 83 D- Delama",
+  "replace": "Sexten), S.J. (+ 1899),83 D. Delama",
+  "why": "p. 71: stop lost in 'S.J.'; OCR 'D-' for 'D.'; note call 83 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Tanquery",
+  "replace": "Tanquerey",
+  "why": "p. 71: misprint in the print, 'Tanquery' for 'Tanquerey' (so printed on pp. 90 and 97). Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "\n\n82 Summa Theologia (Moralis, 3 vols., Innsbruck 1901-2; Vol. I, i7th ed., 1924; Vol. II, i3th ed., 1921; Vol. Ill, i2th ed., 1920.",
+  "replace": "",
+  "why": "p. 71: foot-note 82, left in the text, removed. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "Villada,02",
+  "replace": "Villada,92",
+  "why": "p. 72: OCR '02' for note call 92. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "E. Genicot,94",
+  "replace": "E. Génicot,94",
+  "why": "p. 72: accent lost. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "S.J.; 95 the Consult asioni of C. Cennari,90",
+  "replace": "S.J.;95 the Consultazioni of C. Gennari,96",
+  "why": "p. 72: OCR 'Consult asioni' for 'Consultazioni', 'Cennari' for 'Gennari'; OCR '90' for note call 96; note call 95 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "In-stituiiones by Genicot",
+  "replace": "Institutiones by Génicot",
+  "why": "p. 72: word broken at the line end, joined whole; OCR 'ii' for 'ti'; accent lost. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "kind.\" 98 Note",
+  "replace": "kind.\"98 Note",
+  "why": "p. 72: note call 98 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "use: •:'/^., into (i) General or Theoretical and (j) Special",
+  "replace": "use: viz., into (1) General or Theoretical and (2) Special",
+  "why": "p. 74: OCR \"•:'/^.\" for 'viz.', '(i)' for '(1)' and '(j)' for '(2)'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "( i ) Alan's Duties",
+  "replace": "(1) Man's Duties",
+  "why": "p. 74: OCR '( i )' for '(1)' and 'Alan' for 'Man'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "f ollowrs",
+  "replace": "follows",
+  "why": "p. 75: OCR 'f ollowrs' for 'follows'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "13 sq. MORALITY, ITS SUBJECT, NORM,\n\nAND OBJECT",
+  "replace": "13 sq.\n\nMORALITY, ITS SUBJECT, NORM, AND OBJECT",
+  "why": "p. 77: the title, run into the Readings list of p. 75, is its own paragraph; its two lines are one heading. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "i. e.} Man",
+  "replace": "i. e., Man",
+  "why": "p. 77: OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "i. e.. Conscience",
+  "replace": "i. e., Conscience",
+  "why": "p. 77: OCR full stop for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "MORALITY MAN AS",
+  "replace": "MORALITY — MAN AS",
+  "why": "p. 79: the title's dash lost. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "SECTION i\n",
+  "replace": "SECTION 1\n",
+  "why": "p. 79: OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "CONDITION OF\n\nMORALITY",
+  "replace": "CONDITION OF MORALITY",
+  "why": "p. 79: the section title's two lines are one heading. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "dominus actnum",
+  "replace": "dominus actuum",
+  "why": "p. 79: OCR 'n' for 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "actits hominis",
+  "replace": "actus hominis",
+  "why": "p. 79: OCR 'it' for 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "mo rales).1 8o\n\nSUBJECT OF MORALITY",
+  "replace": "morales).1",
+  "why": "p. 79: word broken at the line end, split in two; the page number and running head of p. 80 removed. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "VOLUME I\n\nMorality, Its",
+  "replace": "Volume I\n\nMorality, Its",
+  "why": "p. 75: a line in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "VOLUME II\n\nSin and",
+  "replace": "Volume II\n\nSin and",
+  "why": "p. 75: a line in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "VOLUME III\n\nMan's Duties to Himself",
+  "replace": "Volume III\n\nMan's Duties to Himself",
+  "why": "p. 75: a line in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "VOLUME IV\n\nMan's Duties to God",
+  "replace": "Volume IV\n\nMan's Duties to God",
+  "why": "p. 75: a line in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "VOLUME V\n\nMan's Duties to His",
+  "replace": "Volume V\n\nMan's Duties to His",
+  "why": "p. 75: a line in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "by ''growing unto salvation,\" 7 is",
+  "replace": "by \"growing unto salvation,\"7 is",
+  "why": "p. 81: OCR two apostrophes for the opening quotation mark; note call 7 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "of God.\" 8",
+  "replace": "of God.\"8",
+  "why": "p. 81: note call 8 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "will of. God",
+  "replace": "will of God",
+  "why": "p. 83: a speck in the margin read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "e. g.} the need",
+  "replace": "e. g., the need",
+  "why": "p. 84: OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "com pound",
+  "replace": "compound",
+  "why": "p. 85: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "i. AGE. —",
+  "replace": "1. Age. —",
+  "why": "p. 86: OCR 'i.' for '1.'; run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "pietas}.3",
+  "replace": "pietas).3",
+  "why": "p. 86: OCR '}' for the closing bracket. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "than ' positive",
+  "replace": "than positive",
+  "why": "p. 87: a reader's mark in the margin read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "fix ity",
+  "replace": "fixity",
+  "why": "p. 87: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "be set",
+  "replace": "beset",
+  "why": "p. 87: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "2. TEMPERAMENT. — By temperament we un- * derstand",
+  "replace": "2. Temperament. — By temperament we understand",
+  "why": "p. 88: run-in head in small capitals written in title case; 'understand' broken at the line end, joined whole, and a reader's mark in the margin read as '*' removed. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "for [ the formation",
+  "replace": "for the formation",
+  "why": "p. 88: a reader's line in the margin read as a bracket. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "3. NATURAL TALENT. —",
+  "replace": "3. Natural Talent. —",
+  "why": "p. 89: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "deprava-tion",
+  "replace": "depravation",
+  "why": "p. 90: word broken between pp. 89 and 90, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "\n\nTHE SOCIAL DETERMINANTS OF FREE-WILL",
+  "replace": "\n\nSECTION 4\n\nTHE SOCIAL DETERMINANTS OF FREE-WILL",
+  "why": "p. 91: the heading's numeral line lost by the clean-up, restored. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "i. SEX. —",
+  "replace": "1. Sex. —",
+  "why": "p. 91: OCR 'i.' for '1.'; run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "e. g.} lack",
+  "replace": "e. g., lack",
+  "why": "p. 91: OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "sentiment 2 and",
+  "replace": "sentiment2 and",
+  "why": "p. 91: note call 2 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "non-sexual 5 and",
+  "replace": "non-sexual5 and",
+  "why": "p. 92: note call 5 set apart from the word it follows. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "fe minis",
+  "replace": "feminis",
+  "why": "p. 92: word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "con trolled",
+  "replace": "controlled",
+  "why": "p. 93: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "2. EDUCATION. — Education signifies the pro- t cess",
+  "replace": "2. Education. — Education signifies the process",
+  "why": "p. 93: run-in head in small capitals written in title case; 'process' broken at the line end, joined whole, and a reader's mark in the margin read as 't' removed. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "im parted",
+  "replace": "imparted",
+  "why": "p. 93: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "3. SOCIETY. —",
+  "replace": "3. Society. —",
+  "why": "p. 95: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "Lom-broso",
+  "replace": "Lombroso",
+  "why": "p. 95: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "pp. 69 sqq.\n\nL. Desers",
+  "replace": "pp. 69 sqq. L. Desers",
+  "why": "p. 97: the Readings list's second indented paragraph joined to the list. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "1. SPONTANEOUS OR REFLEX ACTIONS. —",
+  "replace": "1. Spontaneous or Reflex Actions. —",
+  "why": "p. 98: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "spontane- • ous",
+  "replace": "spontaneous",
+  "why": "p. 98: word broken at the line end, joined whole, and a reader's mark in the margin read as '•' removed. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "\"Nihil volititm nisi praecognitum\" To",
+  "replace": "\"Nihil volitum nisi praecognitum.\" To",
+  "why": "p. 98: OCR 'volititm' for 'volitum', and the full stop before the closing quotation mark restored. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "stir-, rings",
+  "replace": "stirrings",
+  "why": "p. 98: word broken at the line end, joined whole, and a reader's mark in the margin read as a comma removed. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "2. VOLUNTARY AND FREE ACTS. —",
+  "replace": "2. Voluntary and Free Acts. —",
+  "why": "p. 98: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "in- ^ ternal",
+  "replace": "internal",
+  "why": "p. 99: word broken at the line end, joined whole, and a reader's mark in the margin read as '^' removed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "in all its I parts",
+  "replace": "in all its parts",
+  "why": "p. 99: a reader's mark in the margin read as 'I' removed. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "(i) An act",
+  "replace": "(1) An act",
+  "why": "p. 99: OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "posi-tivwri",
+  "replace": "positivum",
+  "why": "p. 99: word broken at the line end, joined whole; OCR 'tivwri' for 'tivum'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "per-fectum",
+  "replace": "perfectum",
+  "why": "p. 100: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "eli-citum",
+  "replace": "elicitum",
+  "why": "p. 100: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "ex-pressum",
+  "replace": "expressum",
+  "why": "p. 100: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "voluntarium taciturn",
+  "replace": "voluntarium tacitum",
+  "why": "p. 100: OCR 'taciturn' for 'tacitum'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "indirec-tum",
+  "replace": "indirectum",
+  "why": "p. 100: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "appeiite",
+  "replace": "appetite",
+  "why": "p. 100: OCR 'appeiite' for 'appetite'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "i. INSTINCT. —",
+  "replace": "1. Instinct. —",
+  "why": "p. 102: OCR 'i.' for '1.'; run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "them.\" * All",
+  "replace": "them.\" 1 All",
+  "why": "p. 102: note call read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "self-pres ervation",
+  "replace": "self-preservation",
+  "why": "p. 102: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "2. AFFECTIONS AND PASSIONS. —",
+  "replace": "2. Affections and Passions. —",
+  "why": "p. 103: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "in their origin 1 because",
+  "replace": "in their origin because",
+  "why": "p. 104: a reader's mark in the margin read as '1' removed (the print has no note call here). Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "motus prlmo primus",
+  "replace": "motus primo primus",
+  "why": "p. 105: OCR 'prlmo' for 'primo'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "motus sec undo primus",
+  "replace": "motus secundo primus",
+  "why": "p. 105: OCR split 'secundo' in two. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "free will actions",
+  "replace": "free-will actions",
+  "why": "p. 106: 'free-will' broken at its hyphen at the line end; the hyphen restored, as the book prints it inside a line. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "virtues/' says",
+  "replace": "virtues,\" says",
+  "why": "p. 106: OCR \"/'\" for a comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "\" A man who",
+  "replace": "\"A man who",
+  "why": "p. 108: stray space after the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "murderer.\" 1X",
+  "replace": "murderer.\" 11",
+  "why": "p. 108: note call '11' read as '1X'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "3. FREE-WILL. —",
+  "replace": "3. Free-Will. —",
+  "why": "p. 108: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "libertas orbit rii seu naturae}",
+  "replace": "libertas arbitrii seu naturae)",
+  "why": "p. 108: OCR 'orbit rii' for 'arbitrii', and '}' for ')'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "in indwiduo",
+  "replace": "in individuo",
+  "why": "p. 109: OCR 'indwiduo' for 'individuo'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "liber um arbitrium",
+  "replace": "liberum arbitrium",
+  "why": "p. 109: OCR split 'liberum' in two. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "is called libertas contradictions s. exercitii, libertas specific ationis or",
+  "replace": "is called libertas contradictionis s. exercitii, libertas specificationis or",
+  "why": "p. 109: OCR 'contradictions' for 'contradictionis' and 'specific ationis' for 'specificationis'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "By libertas contradictions s.",
+  "replace": "By libertas contradictionis s.",
+  "why": "p. 109: OCR 'contradictions' for 'contradictionis'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "Libertas specifications may",
+  "replace": "Libertas specificationis may",
+  "why": "p. 109: OCR 'specifications' for 'specificationis'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "(libertas contradictions)",
+  "replace": "(libertas contradictionis)",
+  "why": "p. 110: OCR 'contradictions' for 'contradictionis'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "4. CHRISTIAN OR SUPERNATURAL MORAL FREEDOM. —",
+  "replace": "4. Christian or Supernatural Moral Freedom. —",
+  "why": "p. 110: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "vir-tutis",
+  "replace": "virtutis",
+  "why": "p. 110: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "make you free … If",
+  "replace": "make you free. … If",
+  "why": "p. 110: the full stop before '. . .' restored. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "pec care}",
+  "replace": "peccare)",
+  "why": "p. 111: OCR split 'peccare' in two and read ')' as '}'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "trans formed",
+  "replace": "transformed",
+  "why": "p. 111: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "filio-rum",
+  "replace": "filiorum",
+  "why": "p. 111: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "wicked.\" ~°",
+  "replace": "wicked.\" 20",
+  "why": "p. 112: note call '20' read as '~°'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "iussa,\n\nNemo est ingenuus, nisi qui tibi servit, lesu,\n\nNemo est, qui regnet, famulus nisi fidus lesu.",
+  "replace": "iussa,\nNemo est ingenuus, nisi qui tibi servit, Iesu,\nNemo est, qui regnet, famulus nisi fidus Iesu.",
+  "why": "p. 112: verse set one line per line in one stanza; OCR 'lesu' for 'Iesu' twice. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "must proceed (i) from",
+  "replace": "must proceed (1) from",
+  "why": "p. 113: OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "i. VIOLENCE. —",
+  "replace": "1. Violence. —",
+  "why": "p. 113: OCR 'i.' for '1.'; run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "(vis, wolentia,",
+  "replace": "(vis, violentia,",
+  "why": "p. 113: OCR 'wolentia' for 'violentia'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "interior es)",
+  "replace": "interiores)",
+  "why": "p. 113: OCR split 'interiores' in two. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "in-voluntarii",
+  "replace": "involuntarii",
+  "why": "p. 114: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "2. IGNORANCE. —",
+  "replace": "2. Ignorance. —",
+  "why": "p. 114: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "(involuntarium)?",
+  "replace": "(involuntarium).5",
+  "why": "p. 115: full stop and note call '5' read as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "cul-pabilis",
+  "replace": "culpabilis",
+  "why": "p. 115: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "vin-cibilis",
+  "replace": "vincibilis",
+  "why": "p. 115: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "affectata}",
+  "replace": "affectata)",
+  "why": "p. 115: OCR '}' for ')'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "3. FEAR. —",
+  "replace": "3. Fear. —",
+  "why": "p. 116: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "metus grams s. levis",
+  "replace": "metus gravis s. levis",
+  "why": "p. 116: OCR 'grams' for 'gravis'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "over whelms",
+  "replace": "overwhelms",
+  "why": "p. 116: word broken at the line end, split in two. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "4. CONCUPISCENCE. —",
+  "replace": "4. Concupiscence. —",
+  "why": "p. 116: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "which is in human na\n",
+  "replace": "which is in human nature since the fall of Adam and Eve.10\n",
+  "why": "p. 116: the page's last line of text, filed with the notes by the clean-up, put back. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "MORALITY LAW, DIVINE",
+  "replace": "MORALITY — LAW, DIVINE",
+  "why": "p. 119: the dash in the chapter title, lost by the OCR, restored. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "SECTION I\n",
+  "replace": "SECTION 1\n",
+  "why": "p. 119: OCR 'I' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "i. The objective norm of morality, i. e.} the",
+  "replace": "1. The objective norm of morality, i. e., the",
+  "why": "p. 119: OCR 'i.' for '1.' and '}' for a comma. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "i. e.y a sin",
+  "replace": "i. e., a sin",
+  "why": "p. 119: OCR 'y' for a comma. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "(i) as the law",
+  "replace": "(1) as the law",
+  "why": "p. 120: OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "ins naturae)? or",
+  "replace": "ius naturae),6 or",
+  "why": "p. 120: OCR 'ins' for 'ius'; comma and note call '6' read as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "i. DEFINITION. —",
+  "replace": "1. Definition. —",
+  "why": "p. 122: OCR 'i.' for '1.'; run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "of men/ in",
+  "replace": "of men,1 in",
+  "why": "p. 122: comma and note call '1' read as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "2. EXISTENCE. —",
+  "replace": "2. Existence. —",
+  "why": "p. 123: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "says: 'Tor when",
+  "replace": "says: \"For when",
+  "why": "p. 123: OCR \"'Tor\" for '“For'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "developing it.7\n\n125\n\nTHE NATURAL LAW\n\nGod Himself",
+  "replace": "developing it.7\n\nGod Himself",
+  "why": "p. 125: leaked page number and running head removed. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "able to destroy.\" u",
+  "replace": "able to destroy.\" 11",
+  "why": "p. 125: note call '11' read as 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "called ''the natural law",
+  "replace": "called \"the natural law",
+  "why": "p. 125: opening quotation mark read as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "\n\nGrundsatze der Sittlichkeit und des V. Cathrein, S.J., Moralphilosophie, Rechts, Freiburg 1868, pp. 147 sqq.; Vol. I, 4th ed., pp. 485 sqq.\n\nSECTION 3",
+  "replace": "\n\nSECTION 3",
+  "why": "p. 126: end of p. 125's foot-note, read across its two columns, leaked into the text: removed. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "i. The natural law is universal",
+  "replace": "1. The natural law is universal",
+  "why": "p. 127: list mark '1.' read as 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "\"Lex naturalis\" the Schoolmen",
+  "replace": "\"Lex naturalis,\" the Schoolmen",
+  "why": "p. 128: comma before the closing quotation mark restored. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "una omnium.*' 4",
+  "replace": "una omnium.\" 4",
+  "why": "p. 128: closing quotation mark read as an asterisk and apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "(praecepta sccundaria'}, derived",
+  "replace": "(praecepta secundaria), derived",
+  "why": "p. 129: OCR \"sccundaria'}\" for 'secundaria)'. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "permit any one to disobey",
+  "replace": "permit anyone to disobey",
+  "why": "p. 130: 'any-|one' is one word hyphenated at the line end; joined, as 'anyone' is printed inside a line on p. 152. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "bona qitia praecepta",
+  "replace": "bona quia praecepta",
+  "why": "p. 132: OCR 'qitia' for 'quia'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "God.\" 1G Jesus",
+  "replace": "God.\" 16 Jesus",
+  "why": "p. 132: note call '16' read as '1G'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "living justice/' 1T Were",
+  "replace": "living justice.\" 17 Were",
+  "why": "p. 132: full stop and closing quotation mark read as \"/'\", and note call '17' as '1T'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "thus con fuse the",
+  "replace": "thus confuse the",
+  "why": "p. 132: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "I. THE OLD TESTAMENT. —",
+  "replace": "I. The Old Testament. —",
+  "why": "p. 135: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "(lex veins)",
+  "replace": "(lex vetus)",
+  "why": "p. 136: OCR 'veins' for 'vetus'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "enjoin: (i) Submission",
+  "replace": "enjoin: (1) Submission",
+  "why": "p. 136: list mark '(1)' read as '(i)'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "a ''proselyte of the gate,\" i. e,, unless",
+  "replace": "a \"proselyte of the gate,\" i. e., unless",
+  "why": "p. 136: opening quotation mark read as two apostrophes, and 'i. e.,' as 'i. e,,'. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "i. The purely moral",
+  "replace": "1. The purely moral",
+  "why": "p. 137: list mark '1.' read as 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "iudicialia) u are",
+  "replace": "iudicialia) 11 are",
+  "why": "p. 138: note call '11' read as 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "tamen morti-fera",
+  "replace": "tamen mortifera",
+  "why": "p. 139: Latin word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "cohibet manuni, non",
+  "replace": "cohibet manum, non",
+  "why": "p. 139: OCR 'manuni' for 'manum'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "no means.1 law without",
+  "replace": "no means a law without",
+  "why": "p. 140: OCR '.1' for the word 'a'. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "good law/'19 perfectly",
+  "replace": "good law,\" 19 perfectly",
+  "why": "p. 140: comma and closing quotation mark read as \"/'\". Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "II. THE NEW TESTAMENT. —",
+  "replace": "II. The New Testament. —",
+  "why": "p. 141: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "as («) a new law, (/?) a law of the spirit, (y) a law of grace and liberty, and (8) a law",
+  "replace": "as (α) a new law, (β) a law of the spirit, (γ) a law of grace and liberty, and (δ) a law",
+  "why": "p. 142: Greek list marks read as '«', '/?', 'y' and '8'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "a) As a new law",
+  "replace": "α) As a new law",
+  "why": "p. 142: Greek list mark 'α)' read as a roman 'a)'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "/?) As a law",
+  "replace": "β) As a law",
+  "why": "p. 142: Greek list mark 'β)' read as '/?)'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "y) As a law of grace",
+  "replace": "γ) As a law of grace",
+  "why": "p. 142: Greek list mark 'γ)' read as 'y)'. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "8) As a law of love",
+  "replace": "δ) As a law of love",
+  "why": "p. 142: Greek list mark 'δ)' read as '8)'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "(test amentum aeternum)",
+  "replace": "(testamentum aeternum)",
+  "why": "p. 143: OCR split 'testamentum'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "for wrhom the",
+  "replace": "for whom the",
+  "why": "p. 143: OCR 'wrhom' for 'whom'. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "i. The existence of",
+  "replace": "1. The existence of",
+  "why": "p. 145: list mark '1.' read as 'i.'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "«) Christ, who",
+  "replace": "α) Christ, who",
+  "why": "p. 146: Greek list mark 'α)' read as '«)'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "par excellence \"by the",
+  "replace": "par excellence by the",
+  "why": "p. 146: quotation mark not in the print removed. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "£) The New Testament",
+  "replace": "β) The New Testament",
+  "why": "p. 146: Greek list mark 'β)' read as '£)'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "y) St. James",
+  "replace": "γ) St. James",
+  "why": "p. 146: Greek list mark 'γ)' read as 'y)'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "law of faith,\" n \"the",
+  "replace": "law of faith,\" 11 \"the",
+  "why": "p. 146: note call '11' read as 'n'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "law of Christ/\" 1S To",
+  "replace": "law of Christ.\" 13 To",
+  "why": "p. 146: full stop read as '/', and note call '13' as '1S'. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "8) Christ and His",
+  "replace": "δ) Christ and His",
+  "why": "p. 146: Greek list mark 'δ)' read as '8)'. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "\"If any one saith",
+  "replace": "\"If anyone saith",
+  "why": "p. 148: 'any-|one' is one word hyphenated at the line end; joined, as 'anyone' is printed inside a line on p. 152. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "a one sided view",
+  "replace": "a one-sided view",
+  "why": "p. 148: hyphen printed at the line end ('one-|sided') lost; the compound keeps it. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "made us free/' 25",
+  "replace": "made us free.\" 25",
+  "why": "p. 149: full stop and closing quotation mark read as \"/'\". Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "one another.\" 2G",
+  "replace": "one another.\" 26",
+  "why": "p. 149: note call '26' read as '2G'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "servants of God.\" 2T",
+  "replace": "servants of God.\" 27",
+  "why": "p. 149: note call '27' read as '2T'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "we fear Plim,",
+  "replace": "we fear Him,",
+  "why": "p. 149: OCR 'Plim' for 'Him'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "7: ''The lust",
+  "replace": "7: \"The lust",
+  "why": "p. 150: opening quotation mark read as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "29 I Cor. X",
+  "replace": "29 1 Cor. X",
+  "why": "p. 150: OCR 'I' for the figure '1' of '1 Cor.'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "30 i Pet. V",
+  "replace": "30 1 Pet. V",
+  "why": "p. 150: OCR 'i' for the figure '1' of '1 Pet.'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "and con firm you",
+  "replace": "and confirm you",
+  "why": "p. 150: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "anathema/'35",
+  "replace": "anathema.\" 35",
+  "why": "p. 152: OCR misread the full stop and closing quotation mark before the note call. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "If any one believes",
+  "replace": "If anyone believes",
+  "why": "p. 152: 'any-|one' is broken at the line end; one word, as printed mid-line on the same page. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "unfeigned faith.\" • The",
+  "replace": "unfeigned faith.\" 40 The",
+  "why": "p. 153: note call 40 misread as a bullet. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "i. To collect",
+  "replace": "1. To collect",
+  "why": "p. 155: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "con-clusio",
+  "replace": "conclusio",
+  "why": "p. 155: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "sub ordinate",
+  "replace": "subordinate",
+  "why": "p. 156: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "f ellowmen",
+  "replace": "fellowmen",
+  "why": "p. 156: word split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "i. A law is general",
+  "replace": "1. A law is general",
+  "why": "p. 160: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "Acta Apostol-licae Scdis",
+  "replace": "Acta Apostolicae Sedis",
+  "why": "pp. 161-162: OCR 'Scdis' for 'Sedis'; 'Apostol-|licae' at the page turn is a misprint in the print (doubled l) for 'Apostolicae'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Codex luris Canonici",
+  "replace": "Codex Iuris Canonici",
+  "why": "p. 162: OCR 'l' for capital 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Ponti-ficis Max'ivni",
+  "replace": "Pontificis Maximi",
+  "why": "p. 162: word broken at the line end joined whole; OCR \"Max'ivni\" for 'Maximi'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "con\" demned",
+  "replace": "condemned",
+  "why": "p. 162: line-end hyphen misread as a quotation mark; word joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "i. KINDS OF OBLIGATION. —",
+  "replace": "1. Kinds of Obligation. —",
+  "why": "p. 163: OCR 'i' for the figure '1'; run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "ordinance of God … Wherefore",
+  "replace": "ordinance of God. … Wherefore",
+  "why": "p. 163: full stop before the ellipsis, dropped by the OCR, restored. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "in the world … According",
+  "replace": "in the world. … According",
+  "why": "p. 164: full stop before the ellipsis, dropped by the OCR, restored. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "nor customs … They",
+  "replace": "nor customs. … They",
+  "why": "p. 164: full stop before the ellipsis, dropped by the OCR, restored. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "as citizens … They",
+  "replace": "as citizens. … They",
+  "why": "p. 165: full stop before the ellipsis, dropped by the OCR, restored. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "nations.\" T St.",
+  "replace": "nations.\" 7 St.",
+  "why": "p. 165: note call 7 misread as 'T'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "pro semper,, i. e.",
+  "replace": "pro semper, i. e.",
+  "why": "p. 165: comma doubled by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "et pro semper}",
+  "replace": "et pro semper)",
+  "why": "p. 165: OCR '}' for ')'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "non pro semper\" has",
+  "replace": "non pro semper,\" has",
+  "why": "p. 165: comma before the closing quotation mark dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "nemo tenetur}",
+  "replace": "nemo tenetur)",
+  "why": "p. 166: OCR '}' for ')'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "sinful command.^ When",
+  "replace": "sinful command.14 When",
+  "why": "p. 167: note call 14 misread as '^'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "fucnt",
+  "replace": "fuerit",
+  "why": "p. 167: OCR 'fucnt' for 'fuerit'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "of his right …\" 18",
+  "replace": "of his right. …\" 18",
+  "why": "p. 168: full stop before the ellipsis, dropped by the OCR, restored. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "provo cation",
+  "replace": "provocation",
+  "why": "p. 168: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "govern ment",
+  "replace": "government",
+  "why": "p. 168: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "(cut pa theologica)",
+  "replace": "(culpa theologica)",
+  "why": "p. 169: OCR 'cut pa' for 'culpa'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "cite (i) the statutes",
+  "replace": "cite (1) the statutes",
+  "why": "p. 169: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "2. DEGREES OF OBLIGATION. —",
+  "replace": "2. Degrees of Obligation. —",
+  "why": "p. 170: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "cum gram incommodo^ and",
+  "replace": "cum gravi incommodo, and",
+  "why": "pp. 170-171: OCR 'gram' for 'gravi' and '^' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "are: (i) A law",
+  "replace": "are: (1) A law",
+  "why": "p. 171: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "two: ( i ) Even",
+  "replace": "two: (1) Even",
+  "why": "p. 172: OCR '( i )' for '(1)'. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "in fraud em legis",
+  "replace": "in fraudem legis",
+  "why": "p. 175: word split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "i. By interpretation",
+  "replace": "1. By interpretation",
+  "why": "p. 177: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "ancient ad-dage",
+  "replace": "ancient adage",
+  "why": "p. 177: the print breaks the word 'ad-|dage' at the line end; 'addage' is a misprint for 'adage' (printed so on p. 174, note 4). Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "(ratio\n\ni \"Consuetude est optima legum inter pres.\" (Codex Juris Can., can. 29). leg-is) are",
+  "replace": "(ratio legis) are",
+  "why": "p. 177: foot-note 1 leaked into the text, splitting the sentence that runs on to p. 178; 'legis' split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "favor es ampli-andi",
+  "replace": "favores ampliandi",
+  "why": "p. 178: word split by the OCR, and a word broken at the line end joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "In ap pointing",
+  "replace": "In appointing",
+  "why": "p. 178: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "( tempus appositum",
+  "replace": "(tempus appositum",
+  "why": "p. 178: stray space after the bracket. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "knows be forehand",
+  "replace": "knows beforehand",
+  "why": "p. 179: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "SECTION ii",
+  "replace": "SECTION 11",
+  "why": "p. 180: OCR 'ii' for the figures '11'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "consuetude vim",
+  "replace": "consuetudo vim",
+  "why": "p. 180: OCR 'consuetude' for Latin 'consuetudo'. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "cessante causa cessat ef-fectus",
+  "replace": "cessante causâ cessat effectus",
+  "why": "p. 180: accent lost by the OCR; word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "individuals, i. e.} in",
+  "replace": "individuals, i. e., in",
+  "why": "p. 180: OCR '}' for a comma. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "(«ri«'fc«a)",
+  "replace": "(ἐπιείκεια)",
+  "why": "p. 181: garbled Greek retyped from the print. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "a sel£- dispensation",
+  "replace": "a self-dispensation",
+  "why": "p. 181: OCR '£' for 'f'; the compound, broken at its hyphen, joined. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "254 sqq. CHAPTER III\n\nTHE SUBJECTIVE NORM OF MORALITY\n\nCONSCIENCE\n\nSECTION i",
+  "replace": "254 sqq.\n\nCHAPTER III\n\nTHE SUBJECTIVE NORM OF MORALITY — CONSCIENCE\n\nSECTION 1",
+  "why": "p. 182: heading run into the Readings list; the title's two lines joined with the dash the print sets; OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "In English/7 says",
+  "replace": "In English,\" says",
+  "why": "p. 182: OCR '/7' for a comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "depart ment",
+  "replace": "department",
+  "why": "p. 182: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "un civilized",
+  "replace": "uncivilized",
+  "why": "p. 182: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "of civilized\n\nijos. Rickaby, S.J., in the Catholic Encyclopedia, Vol. IV, p. 268. human beings",
+  "replace": "of civilized human beings",
+  "why": "p. 182: foot-note 1 leaked into the text, splitting the sentence that runs on to p. 183. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "(KapSt'a)",
+  "replace": "(καρδία)",
+  "why": "p. 183: garbled Greek retyped from the print. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "name o-uwS^o-i? (",
+  "replace": "name συνείδησις (",
+  "why": "p. 183: garbled Greek retyped from the print. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "and in born in all",
+  "replace": "and inborn in all",
+  "why": "p. 183: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "economic causes.0 For",
+  "replace": "economic causes.6 For",
+  "why": "p. 184: note call 6 misread as '0'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "i. NOMINAL DEFINITION. —",
+  "replace": "1. Nominal Definition. —",
+  "why": "p. 186: OCR 'i' for the figure '1'; run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "continues": true,
+  "why": "p. 187: 'may (by false training' continues 0097's paragraph (sentence runs on from p. 186). Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "l Cfr. St. Bonaventure, Comment. regis, et hinc est quod conscientia In Sent., II, dist. 39, art. i, qu. 3, ad habet virtutem ligandi in his, quae 3: \"Conscientia est sicut praeco Dei possunt aliquo modo bene fieri.1\" et nuntius. Et quod dicit, non man- (Opera Omnia, Vol. II, p. 907). dot ex se, scd mandat quasi e.r Deo, 2 Cfr. R. Seeberg, Gewissen und sicut praeco, quum divulgat edictum Gewissensbildung, pp. 6 sqq., 22 may (by",
+  "replace": "may (by",
+  "why": "p. 186: foot-notes 1 and 2, read across their two columns, leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "2. REAL DEFINITION. —",
+  "replace": "2. Real Definition. —",
+  "why": "p. 187: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "be-tvveen",
+  "replace": "between",
+  "why": "p. 187: 'vv' for 'w'; word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "punish evildoers/'",
+  "replace": "punish evildoers.\" 9",
+  "why": "p. 188: OCR misread the full stop, closing quotation mark and note call 9. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "(indicium iuris)",
+  "replace": "(iudicium iuris)",
+  "why": "p. 188: OCR 'indicium' for 'iudicium'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "(indicium facti)",
+  "replace": "(iudicium facti)",
+  "why": "p. 188: OCR 'indicium' for 'iudicium'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "i. e.} the practical",
+  "replace": "i. e., the practical",
+  "why": "p. 189: OCR '}' for a comma. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "to lie; Conclusion:",
+  "replace": "to lie;\n\nConclusion:",
+  "why": "p. 189: the print opens a new indented line at 'Conclusion'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "is adultery; Conclusion:",
+  "replace": "is adultery;\n\nConclusion:",
+  "why": "p. 189: the print opens a new indented line at 'Conclusion'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "conscientia antecedent and conscientia consequents.",
+  "replace": "conscientia antecedens and conscientia consequens.",
+  "why": "p. 190: OCR 'antecedent', 'consequents' for the Latin 'antecedens', 'consequens'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "3. THE SCHOLASTIC THEORY AS PERFECTED BY THE MYSTICS. —",
+  "replace": "3. The Scholastic Theory as Perfected by the Mystics. —",
+  "why": "p. 190: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "4. No STRICT DEFINITION OF CONSCIENCE POSSIBLE. —",
+  "replace": "4. No Strict Definition of Conscience Possible. —",
+  "why": "p. 191: run-in head in small capitals written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "self-anni hilation",
+  "replace": "self-annihilation",
+  "why": "p. 192: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "Innsbruck 1924.\n\nREQUISITES",
+  "replace": "Innsbruck 1924.\n\nSECTION 3\n\nREQUISITES",
+  "why": "p. 194: the heading's numeral line, lost by the OCR, restored. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "reliable,.conscience",
+  "replace": "reliable, conscience",
+  "why": "p. 194: a speck before 'conscience' read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "rectitudo, certitude, vigilantia",
+  "replace": "rectitudo, certitudo, vigilantia",
+  "why": "p. 194: OCR 'certitude' for Latin 'certitudo'. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "i. In order to be right",
+  "replace": "1. In order to be right",
+  "why": "p. 194: OCR 'i' for the figure '1'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "conscientia er-ronea",
+  "replace": "conscientia erronea",
+  "why": "p. 194: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "error vinci-bilis",
+  "replace": "error vincibilis",
+  "why": "p. 194: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "(conscientia cert a)",
+  "replace": "(conscientia certa)",
+  "why": "p. 195: word split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "the lawfulness of",
+  "replace": "the lawfulness of an act.",
+  "why": "p. 195: the page's last text line, 'an act.', had been filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "the mind can not arrive",
+  "replace": "the mind cannot arrive",
+  "why": "p. 196: 'can-|not' is broken with a hyphen at the line end; one word, as printed mid-line on the same page. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "tutior est sequential",
+  "replace": "tutior est sequenda.\"",
+  "why": "p. 196: OCR misread 'sequenda' with its full stop and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "trust ing",
+  "replace": "trusting",
+  "why": "p. 196: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "188 sqq.\n\nA SCRUPULOUS",
+  "replace": "188 sqq.\n\nSECTION 4\n\nA SCRUPULOUS",
+  "why": "p. 199: the heading's numeral line, lost by the OCR, restored. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "ir regularity",
+  "replace": "irregularity",
+  "why": "p. 199: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "pharis&ica",
+  "replace": "pharisaeica",
+  "why": "p. 199: OCR '&' for the ligature 'æ', written 'ae'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "suit able",
+  "replace": "suitable",
+  "why": "p. 199: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "ad here to",
+  "replace": "adhere to",
+  "why": "p. 200: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "lormcr",
+  "replace": "former",
+  "why": "p. 200: OCR 'lormcr' for 'former' (faint print). Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "strict obedience, Priests",
+  "replace": "strict obedience. Priests",
+  "why": "p. 200: the sentence ends with a full stop (faint print), not a comma; 'Priests' opens a new one. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "con fessed",
+  "replace": "confessed",
+  "why": "p. 201: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "douui",
+  "replace": "doubt",
+  "why": "p. 201: OCR 'douui' for 'doubt' (faint print). Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "sequenda}\"",
+  "replace": "sequenda,\"",
+  "why": "p. 201: OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "order., The",
+  "replace": "order. The",
+  "why": "p. 202: a speck before 'The' read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "woman/' he",
+  "replace": "woman,\" he",
+  "why": "p. 202: OCR \"/'\" for the comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "tvhat",
+  "replace": "that",
+  "why": "p. 202: OCR 'tvhat' for 'that' (a smudge over the 't'). Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "103 sqq. CHAPTER IV",
+  "replace": "103 sqq.\n\nCHAPTER IV",
+  "why": "pp. 202-203: the chapter heading, run into the Readings list, set as its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "MORALITY\n\nDUTY\n\n",
+  "replace": "MORALITY — DUTY\n\n",
+  "why": "p. 203: the chapter title runs over two lines, the second opening with a dash the OCR lost; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "SECTION I\n",
+  "replace": "SECTION 1\n",
+  "why": "p. 203: OCR 'I' for the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "I. DEFINITION AND DIVISION OF DUTY.",
+  "replace": "I. Definition and Division of Duty.",
+  "why": "p. 203: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "offi-cium",
+  "replace": "officium",
+  "why": "p. 203: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "titu-lus",
+  "replace": "titulus",
+  "why": "p. 203: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "ofli-cia",
+  "replace": "officia",
+  "why": "p. 204: OCR 'ofli-cia' for 'officia', broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "society. (6)",
+  "replace": "society.\n\n(6)",
+  "why": "p. 204: point (6) opens a new indented paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "II. MOTIVES.",
+  "replace": "II. Motives.",
+  "why": "p. 204: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "i. The highest",
+  "replace": "1. The highest",
+  "why": "p. 205: OCR 'i.' for the list mark '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "timor Ulialis",
+  "replace": "timor filialis",
+  "why": "p. 205: OCR 'Ulialis' for 'filialis'. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "tint or initialis",
+  "replace": "timor initialis",
+  "why": "p. 205: OCR 'tint or' for 'timor'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "pri-vatns",
+  "replace": "privatus",
+  "why": "p. 205: OCR 'pri-vatns' for 'privatus', broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "law-judgment, mercy",
+  "replace": "law — judgment, mercy",
+  "why": "p. 207: the print has a dash at the line end, not a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "'The spirit in which",
+  "replace": "\"The spirit in which",
+  "why": "p. 208: double opening quotation mark, read as single. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "dic-tante",
+  "replace": "dictante",
+  "why": "p. 208: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "vis fac) … Let",
+  "replace": "vis fac). … Let",
+  "why": "p. 208: full stop before the ellipsis, dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "it comes … Before",
+  "replace": "it comes. … Before",
+  "why": "p. 208: full stop before the ellipsis, dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "filled with good will … No",
+  "replace": "filled with good will. … No",
+  "why": "pp. 208-209: full stop before the ellipsis, dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "good will.\" 1G John",
+  "replace": "good will.\" 16 John",
+  "why": "p. 209: note call 16 misread as '1G'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "watch ing",
+  "replace": "watching",
+  "why": "p. 209: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "exterior a exercitia",
+  "replace": "exteriora exercitia",
+  "why": "p. 209: OCR split 'exteriora'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "3. PARVITAS MATERIAE.",
+  "replace": "3. Parvitas Materiae.",
+  "why": "p. 209: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "materia parva},",
+  "replace": "materia parva),",
+  "why": "p. 210: OCR '}' for ')'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "law can not be",
+  "replace": "law cannot be",
+  "why": "p. 210: 'can-|not' is broken with a hyphen at the line end; one word, as printed mid-line on the same page. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "READINGS, —",
+  "replace": "READINGS. —",
+  "why": "p. 210: the list's opening word is followed by a full stop, not a comma. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "\n\nl Cfr. St. Jerome, Tract, sive \"Nunquam christiano nox est; sent' Horn, in Ps. (ed. G. Morinus): per christiano sol iustitiae oritur\"",
+  "replace": "",
+  "why": "p. 211: foot-note 1, read across its two columns, leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "sur rounded",
+  "replace": "surrounded",
+  "why": "p. 212: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "f ellowmen",
+  "replace": "fellowmen",
+  "why": "p. 212: OCR split 'fellowmen'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "f ellowmen",
+  "replace": "fellowmen",
+  "why": "p. 212: OCR split 'fellowmen'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "i. Some duties",
+  "replace": "1. Some duties",
+  "why": "p. 213: OCR 'i.' for the list mark '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "(e. g.} to",
+  "replace": "(e. g., to",
+  "why": "p. 215: OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "in concrete, the",
+  "replace": "in concreto, the",
+  "why": "p. 215: OCR 'concrete' for the Latin 'concreto'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "defense ot his",
+  "replace": "defense of his",
+  "why": "p. 215: OCR 'ot' for 'of' (worn type). Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "Martin re states",
+  "replace": "Martin restates",
+  "why": "p. 216: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "'Who/ asks",
+  "replace": "'Who,' asks",
+  "why": "p. 216: OCR '/' for the comma and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "Katho-Usche",
+  "replace": "Katholische",
+  "why": "p. 217: OCR 'Katho-Usche' for 'Katholische', broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "SYSTEMS OF\n\nMORALS",
+  "replace": "SYSTEMS OF MORALS",
+  "why": "p. 218: the section title runs over two lines; joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "i. STATE OF THE QUESTION.",
+  "replace": "1. State of the Question.",
+  "why": "p. 218: OCR 'i.' for the list mark '1.'; run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "wrhat",
+  "replace": "what",
+  "why": "p. 218: OCR 'wrhat' for 'what'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "( conscientia probabilis )",
+  "replace": "(conscientia probabilis)",
+  "why": "p. 218: stray spaces inside the parentheses. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "tinder pain",
+  "replace": "under pain",
+  "why": "p. 219: OCR 'tinder' for 'under'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "2. GENERAL PRINCIPLE.",
+  "replace": "2. General Principle.",
+  "why": "p. 219: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "af forded",
+  "replace": "afforded",
+  "why": "p. 220: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "probabili-tas",
+  "replace": "probabilitas",
+  "why": "p. 220: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "3. THE FUNDAMENTAL SUPPOSITION.",
+  "replace": "3. The Fundamental Supposition.",
+  "why": "p. 220: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "panim vel t emitter",
+  "replace": "parum vel tenuiter",
+  "why": "p. 221: OCR 'panim vel t emitter' for 'parum vel tenuiter'. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "4. THE SCOPE OF PROBABILISM.",
+  "replace": "4. The Scope of Probabilism.",
+  "why": "p. 221: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "f ellowmen",
+  "replace": "fellowmen",
+  "why": "p. 222: OCR split the word. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "5. ABSOLUTE TUTIORISM OR RIGORISM.",
+  "replace": "5. Absolute Tutiorism or Rigorism.",
+  "why": "p. 222: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "(-f- i?oi)",
+  "replace": "(+ 1701)",
+  "why": "p. 223: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "(-f- 1720)",
+  "replace": "(+ 1720)",
+  "why": "p. 223: the cross misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "(+ 1802). 7",
+  "replace": "(+ 1802).7",
+  "why": "p. 223: note call 7 set directly after the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "6. LAX PROBABILISM OR LAXISM (",
+  "replace": "6. Lax Probabilism or Laxism (",
+  "why": "p. 223: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "(+. about 1620), 9",
+  "replace": "(+ about 1620),9",
+  "why": "p. 224: a speck before 'about' read as a full stop; note call 9 closed up. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "(+ 165 1),10",
+  "replace": "(+ 1651),10",
+  "why": "p. 224: OCR split the year. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "St. Bauny, SJ. (+I649),11",
+  "replace": "St. Bauny, S.J. (+ 1649),11",
+  "why": "p. 224: 'S.J.' and the year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "(+ i6;5),12",
+  "replace": "(+ 1675),12",
+  "why": "p. 224: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "(+ i682),13",
+  "replace": "(+ 1682),13",
+  "why": "p. 224: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "Cardenas, SJ. (+I684),1*",
+  "replace": "Cardenas, S.J. (+ 1684),14",
+  "why": "p. 224: 'S.J.', the year and note call 14 misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "(+ i663),15",
+  "replace": "(+ 1663),15",
+  "why": "p. 224: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "(+ 1664), 16",
+  "replace": "(+ 1664),16",
+  "why": "p. 224: note call 16 set directly after the comma. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "(+ 1669), 17",
+  "replace": "(+ 1669),17",
+  "why": "p. 224: note call 17 set directly after the comma. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "(+ 1684), 18",
+  "replace": "(+ 1684),18",
+  "why": "p. 224: note call 18 set directly after the comma. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "7. PROBABILIORISM.",
+  "replace": "7. Probabiliorism.",
+  "why": "p. 224: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "stricto sen aequali",
+  "replace": "stricto seu aequali",
+  "why": "p. 224: OCR 'sen' for 'seu'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(+ I534),19",
+  "replace": "(+ 1534),19",
+  "why": "p. 225: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(-f 1724), 20",
+  "replace": "(+ 1724),20",
+  "why": "p. 225: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(-f i674),21",
+  "replace": "(+ 1674),21",
+  "why": "p. 225: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(-f- I757),22",
+  "replace": "(+ 1757),22",
+  "why": "p. 225: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(+ I756),23",
+  "replace": "(+ 1756),23",
+  "why": "p. 225: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(+ i674),24",
+  "replace": "(+ 1674),24",
+  "why": "p. 225: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(+ I799),25",
+  "replace": "(+ 1799),25",
+  "why": "p. 225: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(-f i68i),26",
+  "replace": "(+ 1681),26",
+  "why": "p. 225: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(-J- 1769), 27",
+  "replace": "(+ 1769),27",
+  "why": "p. 225: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "Gonzalez de Santalla (+ I7O5),28",
+  "replace": "González de Santalla (+ 1705),28",
+  "why": "p. 225: the accent of 'González' dropped and the year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(+ i6;8),29",
+  "replace": "(+ 1678),29",
+  "why": "p. 226: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(+ I743),30",
+  "replace": "(+ 1743),30",
+  "why": "p. 226: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "(+I770).31",
+  "replace": "(+ 1770).31",
+  "why": "p. 226: the cross and year misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "8. SIMPLE OR COMMON PROBABILISM (",
+  "replace": "8. Simple or Common Probabilism (",
+  "why": "p. 226: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "commnnis",
+  "replace": "communis",
+  "why": "p. 226: OCR 'commnnis' for 'communis'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "un lawfulness",
+  "replace": "unlawfulness",
+  "why": "p. 226: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "suffi-cienter pr omul gat a",
+  "replace": "sufficienter promulgata",
+  "why": "p. 226: 'sufficienter' broken at the line end, joined whole; OCR split 'promulgata'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "posi-his famous Fundamentum Tkeologiae Paris Etudes Rcligieuses, 1901-02, Moralis, i. e. Tractatus Theologicus and F. Ter Haar, Das Decret Inno-de Recto Usu Opinionum (Rome cenz XI. iiber den Probabilismus, 1694). It is reproduced in Migne's Paderborn 1904. — Latin text of the Cursus Theologiae, Vol. XI. — Cfr. decree given by the latter, pp. 29 J. Salsmans, S.J., in the Catholic sqq. and by Lehmkuhl, Prob. Vind., Encyclopedia, Vol. VI, pp. 635 sq.; pp. 81 sqq. For an English transla-Dollinger-Reusch, Geschichte der tion see p. 230, note 40, infra. Moralstreitigkeiten in der romisch- 29 V. H'urter, Nomenclator Lit. kath. Kirche, Nordlingen 1889, Vol. Theol. Cath., Vol. IV, 3rd ed., col. I, pp. 1 20 sqq. — For an account of 286 sq. the controversies that raged about 30 V. supra, p. 58. the decree of Innocent XI on Prob- 31 Cfr. Buchberger, Kirchl. Hand-abilism see J. Brucker S.J., in the lexikon, I, 964, tion",
+  "replace": "position",
+  "why": "pp. 226-227: foot-notes 28 to 31, read across their two columns, leaked into the text in the middle of 'posi-|tion'; removed and the word joined. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "ne jeceris' and",
+  "replace": "ne feceris,' and",
+  "why": "p. 227: OCR 'jeceris' for 'feceris'; the comma before the closing quotation mark dropped. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "right or wrong That",
+  "replace": "right or wrong. That",
+  "why": "p. 227: misprint: the print leaves a space but no full stop after 'wrong' at the sentence's end; supplied. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "\"'Either",
+  "replace": "\"Either",
+  "why": "p. 228: a blurred double opening quotation mark read as three marks. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "pre vail.\" 3*",
+  "replace": "prevail.\" 34",
+  "why": "p. 228: word broken at the line end, joined whole; note call 34 misread. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "(-[-1581)",
+  "replace": "(+ 1581)",
+  "why": "p. 228: the cross misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "i642.36",
+  "replace": "1642.36",
+  "why": "p. 229: OCR 'i' for 1 in the year. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "Lettres a un",
+  "replace": "Lettres à un",
+  "why": "p. 229: the accent of 'à' dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "Thyrsus Gonzalez, General",
+  "replace": "Thyrsus González, General",
+  "why": "p. 229: the accent of 'González' dropped by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "Fundamcntum",
+  "replace": "Fundamentum",
+  "why": "p. 229: OCR 'Fundamcntum' for 'Fundamentum'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "\n\n39 V '. supra, p. 225, n. 10. — Cfr. A. Lehmkuhl, S.J., Prob. Vind., pp. 83 sqq.; A. Koch, \"Neue Doku-mente zu dem Thyrsus Gonsalez'- Streit,\" in the Theol. Quartalschrift of Tubingen, 1905, pp. 95 sqq.",
+  "replace": "",
+  "why": "pp. 230-231: foot-note 39 leaked into the middle of the sentence 'published several books | for the purpose of'; removed and the paragraph joined. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "^Equiprobabilism",
+  "replace": "Aequiprobabilism",
+  "why": "p. 231: misread ligature, written Ae. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "Arendt, SJ.4*",
+  "replace": "Arendt, S.J.44",
+  "why": "p. 231: 'S.J.' and note call 44 misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "9. ^EQUIPROBABILISM (probabilismus mode-ratus). — /Equi",
+  "replace": "9. Aequiprobabilism (probabilismus moderatus). — Aequi",
+  "why": "p. 231: run-in head in small capitals, written in title case; misread ligatures written Ae; 'moderatus' broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "verisiniilior",
+  "replace": "verisimilior",
+  "why": "p. 231: OCR 'verisiniilior' for 'verisimilior'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "Lex stride ditbia non obligat.^",
+  "replace": "Lex stricte dubia non obligat.\"",
+  "why": "p. 231: OCR 'stride ditbia' for 'stricte dubia' and '^' for the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "more probable, /Equi",
+  "replace": "more probable, Aequi",
+  "why": "p. 232: misread ligature, written Ae. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "/Equiprobabilism is regarded",
+  "replace": "Aequiprobabilism is regarded",
+  "why": "p. 232: misread ligature, written Ae. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "^Equi",
+  "replace": "Aequi",
+  "why": "p. 232: misread ligature, written Ae. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "representatives of yEqui",
+  "replace": "representatives of Aequi",
+  "why": "p. 233: misread ligature, written Ae. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "(-(- 1749)",
+  "replace": "(+ 1749)",
+  "why": "p. 233: the cross misread by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "(+ I775),47",
+  "replace": "(+ 1775),47",
+  "why": "p. 233: OCR 'I' for 1 in the year. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "Redeemer.48*",
+  "replace": "Redeemer.48",
+  "why": "p. 233: note call '48a' misread as '48*'; written as the plain figure so that the build removes it whole. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "and yEqui",
+  "replace": "and Aequi",
+  "why": "p. 234: misread ligature, written Ae. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "\n\nOn Probabilism:",
+  "replace": " On Probabilism:",
+  "why": "p. 234: the Readings list's second indented paragraph, joined to the list. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "continues": true,
+  "why": "p. 235: 'On Probabiliorism' carries on the Readings list of 0132. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "\n\nOn /Equi",
+  "replace": " On /Equi",
+  "why": "p. 235: the Readings list's next indented paragraph, joined to the list. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "Compendium Theologiae Moralis,\n\n",
+  "replace": "Compendium Theologiae Moralis, 27th ed., New York 1919, pp. 163 sqq.\n\n",
+  "why": "p. 235: the Readings list's last line, filed as a note by the clean-up, put back. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "I. THESIS.",
+  "replace": "I. Thesis.",
+  "why": "p. 236: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "con-silia",
+  "replace": "consilia",
+  "why": "p. 236: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "pauper-tas",
+  "replace": "paupertas",
+  "why": "p. 236: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "vo-lunt aria",
+  "replace": "voluntaria",
+  "why": "p. 236: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "instrument a perfcc-tionis",
+  "replace": "instrumenta perfectionis",
+  "why": "p. 237: OCR 'instrument a perfcc-tionis' for 'instrumenta perfectionis', broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "II. DEFINITION AND RATIONALE.",
+  "replace": "II. Definition and Rationale.",
+  "why": "p. 238: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "( i )",
+  "replace": "(1)",
+  "why": "p. 238: OCR 'i' for the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "i. Justification",
+  "replace": "1. Justification",
+  "why": "p. 238: OCR 'i.' for the list mark '1.'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "at tending",
+  "replace": "attending",
+  "why": "p. 239: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "ever lasting",
+  "replace": "everlasting",
+  "why": "p. 239: word broken at the line end, joined whole. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "( I ) because",
+  "replace": "(1) because",
+  "why": "p. 241: OCR 'I' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "\"bonuni melius\" the",
+  "replace": "\"bonum melius,\" the",
+  "why": "p. 241: OCR 'bonuni' for 'bonum'; the comma was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "(-J- 1272)",
+  "replace": "(+ 1272)",
+  "why": "p. 244: OCR '-J-' for the cross before a death date. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "exaggerated terms … It",
+  "replace": "exaggerated terms. … It",
+  "why": "p. 245: the full stop before the points was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "in nrder more",
+  "replace": "in order more",
+  "why": "p. 245: OCR 'nrder' for 'order' (worn 'o'). Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "Christ says: 'There",
+  "replace": "Christ says: \"There",
+  "why": "p. 245: OCR a single for the double quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "trust worthy",
+  "replace": "trustworthy",
+  "why": "p. 246: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "( so )",
+  "replace": "(so)",
+  "why": "p. 246: stray spaces inside the brackets. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "Kvpov. that",
+  "replace": "that",
+  "why": "pp. 246-247: a leaked piece of foot-note 18 (Greek) removed. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "continues": true,
+  "why": "p. 247: 'that she may be holy' continues 0139's paragraph (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "to Keep his",
+  "replace": "to keep his",
+  "why": "p. 247: OCR 'Keep' for 'keep' (worn 'k'). Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "advice.\" 2Q",
+  "replace": "advice.\" 26",
+  "why": "p. 248: OCR '2Q' for note call 26. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "conscience 2T to",
+  "replace": "conscience27 to",
+  "why": "p. 248: OCR '2T' for note call 27. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "vow lightly … When",
+  "replace": "vow lightly. … When",
+  "why": "p. 248: the full stop before the points was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "these counsels … Hence",
+  "replace": "these counsels. … Hence",
+  "why": "p. 249: the full stop before the points was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "Nazi-anzen",
+  "replace": "Nazianzen",
+  "why": "p. 250: line-end hyphen kept in 'Nazianzen'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "Jo-vinian",
+  "replace": "Jovinian",
+  "why": "p. 251: line-end hyphen kept in 'Jovinian'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "attacked them.30",
+  "replace": "attacked them.36",
+  "why": "p. 251: OCR '30' for note call 36. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "commandments.\" 3r Hence",
+  "replace": "commandments.\" 37 Hence",
+  "why": "p. 251: OCR '3r' for note call 37. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "intensive smnmus",
+  "replace": "intensive summus",
+  "why": "p. 251: OCR 'smnmus' for 'summus'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "MORALITY HUMAN ACTS",
+  "replace": "MORALITY — HUMAN ACTS",
+  "why": "p. 253: the dash in the chapter title was dropped. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "SECTION I\n",
+  "replace": "SECTION 1\n",
+  "why": "p. 253: OCR 'I' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "hu-manus",
+  "replace": "humanus",
+  "why": "p. 253: line-end hyphen kept in 'humanus'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "human act.\" *",
+  "replace": "human act.\" 1",
+  "why": "p. 253: OCR '*' for note call 1. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "actus purus, i. e.} it",
+  "replace": "actus purus, i. e., it",
+  "why": "p. 254: OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "actus interims",
+  "replace": "actus internus",
+  "why": "p. 254: OCR 'interims' for 'internus'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "I. NOTION OF IMPUTABILITY. —",
+  "replace": "I. Notion of Imputability. —",
+  "why": "p. 256: run-in head in small capitals, written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "to in quire, (i) whether",
+  "replace": "to inquire, (1) whether",
+  "why": "p. 256: word split at the line end; OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "i R. I. Holaind, S.J., Natural Law and Legal Practice, p. 84.\n\n",
+  "replace": "",
+  "why": "p. 256: foot-note 1 leaked into the text, removed. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "conscience 2 or",
+  "replace": "conscience2 or",
+  "why": "p. 257: note call 2 set right after its word. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "judg-eth",
+  "replace": "judgeth",
+  "why": "p. 257: line-end hyphen kept in 'judgeth'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "II. THE ESSENTIAL CONDITIONS OF IMPUTA BILITY. — i. A man",
+  "replace": "II. The Essential Conditions of Imputability. — 1. A man",
+  "why": "p. 257: run-in head in small capitals, written in title case, its last word split at the line end; OCR 'i' for '1'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "imputable, i. e.} attributable",
+  "replace": "imputable, i. e., attributable",
+  "why": "p. 257: OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "a) IGNORANCE (",
+  "replace": "a) Ignorance (",
+  "why": "p. 258: small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "they do/' 7",
+  "replace": "they do.\" 7",
+  "why": "p. 258: OCR \"/'\" for the full stop and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "b) INADVERTENCE (",
+  "replace": "b) Inadvertence (",
+  "why": "p. 259: small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "inadvertent iae",
+  "replace": "inadvertentiae",
+  "why": "p. 259: OCR split the word. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "lata, i. c., criminal",
+  "replace": "lata, i. e., criminal",
+  "why": "p. 259: OCR 'c' for a worn 'e'. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "matters.1^2",
+  "replace": "matters.12",
+  "why": "p. 259: OCR '1^2' for note call 12. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "repentimis",
+  "replace": "repentinus",
+  "why": "p. 259: OCR 'repentimis' for 'repentinus'. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "latissimaf latior",
+  "replace": "latissima, latior",
+  "why": "p. 260: OCR 'f' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "levissima),13",
+  "replace": "levissima).13",
+  "why": "p. 260: OCR a comma for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "c) CUSTOM (consuetude)",
+  "replace": "c) Custom (consuetudo)",
+  "why": "p. 260: small capitals written in normal case; OCR 'consuetude' for 'consuetudo'. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "fall ing",
+  "replace": "falling",
+  "why": "p. 261: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "MENTAL DERANGEMENT",
+  "replace": "Mental Derangement",
+  "why": "p. 261: small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "per versities",
+  "replace": "perversities",
+  "why": "p. 262: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "The CONSEQUENCES of an act (eyentus sequent es)",
+  "replace": "The Consequences of an act (eventus sequentes)",
+  "why": "p. 262: small capitals written in normal case; OCR 'eyentus sequent es' for 'eventus sequentes'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "continues": true,
+  "why": "p. 263: 'On ignorance' carries on the Readings list that opens in 0150. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "pp. 48 sqq.\n\nOn negligence",
+  "replace": "pp. 48 sqq. On negligence",
+  "why": "p. 263: second paragraph of the Readings list joined to the list. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "p. 737.\n\nOn mental",
+  "replace": "p. 737. On mental",
+  "why": "p. 263: third paragraph of the Readings list joined to the list. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "in concrete*,",
+  "replace": "in concreto,",
+  "why": "p. 264: OCR 'concrete*' for 'concreto'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "(f antes sive",
+  "replace": "(fontes sive",
+  "why": "p. 264: OCR 'f antes' for 'fontes'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "are: (i) the object",
+  "replace": "are: (1) the object",
+  "why": "p. 264: OCR 'i' for the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "at tending",
+  "replace": "attending",
+  "why": "p. 264: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "conform able",
+  "replace": "conformable",
+  "why": "p. 264: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "ex Integra causa",
+  "replace": "ex integra causa",
+  "why": "p. 264: OCR capital for the print's lower-case 'integra'. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "defectu\" 2",
+  "replace": "defectu.\" 2",
+  "why": "p. 264: OCR dropped the full stop before the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "I. THE OBJECT.",
+  "replace": "I. The Object.",
+  "why": "p. 265: small capitals of the run-in head written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "Objec-lively",
+  "replace": "Objectively",
+  "why": "p. 265-266: 'Objec-tively' broken over the page end; OCR 'l' for 't'. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "never be bad. is,",
+  "replace": "never be bad, is,",
+  "why": "p. 266: OCR a full stop for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "un chaste",
+  "replace": "unchaste",
+  "why": "p. 266: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "Gopfert",
+  "replace": "Göpfert",
+  "why": "p. 266: OCR dropped the umlaut. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "lawgiver.\" *",
+  "replace": "lawgiver.\" 4",
+  "why": "p. 267: note call 4 misread as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "II. THE END.",
+  "replace": "II. The End.",
+  "why": "p. 267: small capitals of the run-in head written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "obiectum formate",
+  "replace": "obiectum formale",
+  "why": "p. 267: OCR 'formate' for 'formale'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "i. An intention",
+  "replace": "1. An intention",
+  "why": "p. 267: OCR 'i' for the list figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "non-exist ent",
+  "replace": "non-existent",
+  "why": "p. 267: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "at least everyday",
+  "replace": "at least every day",
+  "why": "p. 267-268: 'every' and 'day', two words over the page end with no hyphen, run together. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "soul?\" n It",
+  "replace": "soul?\" 11 It",
+  "why": "p. 269: note call 11 misread as 'n'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "III. THE CIRCUMSTANCES OF AN ACTION.",
+  "replace": "III. The Circumstances of an Action.",
+  "why": "p. 271: small capitals of the run-in head written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "quandof\n\n(Who",
+  "replace": "quando?\n(Who",
+  "why": "p. 271: OCR 'f' for the question mark; the verse and its translation are set as two lines together. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "mat antes",
+  "replace": "mutantes",
+  "why": "p. 271: OCR 'mat antes' for 'mutantes'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "miitantes",
+  "replace": "mutantes",
+  "why": "p. 271: OCR 'miitantes' for 'mutantes'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "says: \" It",
+  "replace": "says: \"It",
+  "why": "p. 272: stray space inside the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "minu-entes",
+  "replace": "minuentes",
+  "why": "p. 272: line-end hyphen kept in 'minuentes'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "writer: 1S",
+  "replace": "writer: 18",
+  "why": "p. 272: note call 18 misread. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "Aggravat or do,",
+  "replace": "Aggravat ordo,",
+  "why": "p. 272: word split. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "tempus,\n\nAetas}",
+  "replace": "tempus,\nAetas,",
+  "why": "p. 272: verse set one line per line in one stanza; OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "numcrus",
+  "replace": "numerus",
+  "why": "p. 272: OCR 'numcrus' for 'numerus'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "causa,\n\nEt modus",
+  "replace": "causa,\nEt modus",
+  "why": "p. 272: verse set one line per line in one stanza. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "e. g.} when",
+  "replace": "e. g., when",
+  "why": "p. 272: OCR '}' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "nuniero",
+  "replace": "numero",
+  "why": "p. 274: OCR 'nuniero' for 'numero'. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "i. DEFINITION.",
+  "replace": "1. Definition.",
+  "why": "p. 275: OCR 'i' for the figure 1; small capitals of the run-in head written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "action/' 1",
+  "replace": "action.\" 1",
+  "why": "p. 275: OCR '/'' for the full stop and closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "between (i) habit",
+  "replace": "between (1) habit",
+  "why": "p. 275: OCR 'i' for the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "pre supposing",
+  "replace": "presupposing",
+  "why": "p. 275: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "determinant of\n\nIjos. Rickaby, S.J., Moral Philosophy, p. 64. power.",
+  "replace": "determinant of power.",
+  "why": "p. 275-276: foot-note 1 of p. 275 ran into the sentence that goes on at the top of p. 276; removed. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "acquisitus},",
+  "replace": "acquisitus),",
+  "why": "p. 276: OCR '}' for ')'. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "2. VIRTUES.",
+  "replace": "2. Virtues.",
+  "why": "p. 277: small capitals of the run-in head written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "be denned as",
+  "replace": "be defined as",
+  "why": "p. 277: OCR 'denned' for 'defined'. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "The' moral",
+  "replace": "The moral",
+  "why": "p. 277: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "re porting",
+  "replace": "reporting",
+  "why": "p. 278: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "thcologicae slue",
+  "replace": "theologicae sive",
+  "why": "p. 279: OCR 'thcologicae slue' for 'theologicae sive'. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "charity\n\nOBJECT OF MORALITY",
+  "replace": "charity",
+  "why": "p. 280: running head of p. 280 removed. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "continues": true,
+  "why": "p. 280: 'alone enables the soul' continues 0160's sentence. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "3. THE GIFTS OF THE HOLY GHOST.",
+  "replace": "3. The Gifts of the Holy Ghost.",
+  "why": "p. 280: small capitals of the run-in head written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "Ghost.\" 1S",
+  "replace": "Ghost.\" 13",
+  "why": "p. 281: note call 13 misread. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "De I' Habitation du Saint-E sprit dans les Ames",
+  "replace": "De l'Habitation du Saint-Esprit dans les Âmes",
+  "why": "p. 282: OCR 'I'' for 'l'', 'Esprit' split, the circumflex of 'Âmes' dropped. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "4. THE BEATITUDES.",
+  "replace": "4. The Beatitudes.",
+  "why": "p. 282: small capitals of the run-in head written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "land. Blessed",
+  "replace": "land.\n\nBlessed",
+  "why": "p. 282: each blessing is its own indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "mercy. Blessed",
+  "replace": "mercy.\n\nBlessed",
+  "why": "p. 282: each blessing is its own indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "God. Blessed",
+  "replace": "God.\n\nBlessed",
+  "why": "p. 282: each blessing is its own indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "5. THE \"FRUITS OF THE HOLY GHOST.\"",
+  "replace": "5. The \"Fruits of the Holy Ghost.\"",
+  "why": "p. 283: small capitals of the run-in head written in title case. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "mentions\n\ntwelve",
+  "replace": "mentions twelve",
+  "why": "p. 283: paragraph wrongly split. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "mild ness",
+  "replace": "mildness",
+  "why": "p. 283: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "flesh/' 1G",
+  "replace": "flesh.\" 16",
+  "why": "p. 283: OCR '/'' for the full stop and closing quotation mark; note call 16 misread. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "pp. 89 sqq.\n\nOn the Gifts",
+  "replace": "pp. 89 sqq. On the Gifts",
+  "why": "p. 283: second paragraph of the Readings list joined to the list. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "continues": true,
+  "why": "p. 284: 'On the Beatitudes' carries on the Readings list of 0163. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "sorrow and joy).\n\nOn the Fruits",
+  "replace": "sorrow and joy). On the Fruits",
+  "why": "p. 284: last paragraph of the Readings list joined to the list. Checked against the page image."
+ }
+]
