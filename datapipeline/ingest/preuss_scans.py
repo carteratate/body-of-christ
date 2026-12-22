@@ -281,9 +281,25 @@ MORAL_SELF = Volume(
             publisher="B. Herder Book Co."),
     genre="manual", adaptation="adapted and edited by Arthur Preuss", first_published=1919)
 
+# The second, revised edition: title page (leaf 8) and copyright (leaf 9) 1921; its verso lists
+# no earlier edition. The first came out in the spring of 1921: Preuss's own Fortnightly Review
+# lists it among the new books in its issue of 15 April 1921 (Internet Archive
+# fortnightlyrevie28stlo), and the Ecclesiastical Review for May 1921 reviews it as "St. Louis,
+# Mo.: B. Herder Book Co. 1921". No copy of it is open. The third (1928) is open:
+# handbookofmoralt0000arth_p6h3.
+MORAL_GOD = Volume(
+    "preuss-koch-4-duties-to-god", "handbookofmoralt0004koch", "moral-theology-duties-to-god",
+    "Moral Theology: Man's Duties to God", KOCH, 1921,
+    "A Handbook of Moral Theology, vol. IV",
+    Imprint("A Handbook of Moral Theology, Volume IV: Man's Duties to God",
+            "Adapted and edited by Arthur Preuss; second revised edition",
+            copyright=1921, nihil_obstat="24 Oct. 1921", imprimatur="27 Oct. 1921",
+            publisher="B. Herder Book Co."),
+    genre="manual", adaptation="adapted and edited by Arthur Preuss")
+
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
            SACRAMENTS_2, SACRAMENTS_3, SACRAMENTS_4, ESCHATOLOGY, MORAL_INTRODUCTION,
-           MORAL_SIN, MORAL_SELF)
+           MORAL_SIN, MORAL_SELF, MORAL_GOD)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
@@ -330,7 +346,7 @@ _NUMBERED_BOOK = re.compile(
     r" (?:Cor|Tim|Thess|Kings|Pet|Mach|John|Ioa|Io|Par|Paral|Esdr|Sam|Chron|Reg)\b\.? "
     r"(?:[IVXL]+\b|\d)")
 _AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|[-–=×]\s?\d|times\b"
-                    r"|of (?:whose|which|whom|them)\b)")
+                    r"|of (?:whose|which|whom|them)\b|(?-i:[AP]\. ?M\.))")
 _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
 # Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600",
@@ -348,8 +364,8 @@ _LARGEST_BOOK = 4      # "4 Kings"
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: a verse after a
     chapter's numeral and comma ("XIII, 1"), one before "sq." or "sqq.", a count ("101 of
-    whose propositions"), a book's number ("1 Cor."), or a figure after a book, a
-    reference's marker or another figure."""
+    whose propositions"), an hour ("Prime to 6 A. M."), a book's number ("1 Cor."), or a
+    figure after a book, a reference's marker or another figure."""
     figure = re.match(r" (\d{1,3})[a-d]?", text[at:])
     if int(figure.group(1)) > _LARGEST_CALL:
         return True
@@ -378,13 +394,17 @@ def _keeps(text: str, at: int) -> bool:
 # of the note marks `strip_marks` takes off. It is held aside while those go.
 _SECTION_SIGN = re.compile(r"§(?=§? ?\d)")
 _HELD_SIGN = "\ue000"
+# Nor is the "t" of "can't" a dagger read as a letter after a closing quote.
+_CONTRACTION = re.compile(r"(?<=n)’t\b")
+_HELD_CONTRACTION = "\ue001"
 
 
 def strip_calls(text: str) -> str:
     text = _CALL.sub("", text)
     text = _SPACED_CALL.sub(lambda m: m.group() if _keeps(text, m.start()) else "", text)
     text = _SECTION_SIGN.sub(_HELD_SIGN, re.sub(r"[ ]{2,}", " ", text))
-    return strip_marks(text).replace(_HELD_SIGN, "§")
+    text = _CONTRACTION.sub(_HELD_CONTRACTION, text)
+    return strip_marks(text).replace(_HELD_SIGN, "§").replace(_HELD_CONTRACTION, "’t")
 
 
 def load_outline(work: str) -> list[dict]:

@@ -106,6 +106,7 @@ ESCHATOLOGY = P.ESCHATOLOGY
 MORAL_INTRODUCTION = P.MORAL_INTRODUCTION
 MORAL_SIN = P.MORAL_SIN
 MORAL_SELF = P.MORAL_SELF
+MORAL_GOD = P.MORAL_GOD
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -1104,6 +1105,79 @@ def test_kochs_mans_duties_to_himself_builds_whole():
     assert "a rich man that is perverse.' … Blessed the poor man" in text
     assert "If thou hast not part\nIn death as well as birth,\nA sorry guest thou art" in text
     assert doc.passages[-1].content.endswith("encouragement from their fellowmen.")
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
+
+
+def test_an_hour_and_a_contraction_are_not_note_calls():
+    # Koch IV, pp. 118 and 329.
+    assert P.strip_calls("Prime to 6 A. M., Terce to 9 A. M.; None to 3 P. M.; Vespers.34") == \
+        "Prime to 6 A. M., Terce to 9 A. M.; None to 3 P. M.; Vespers."
+    assert P.strip_calls("a minister who can’t strike ile") == "a minister who can’t strike ile"
+
+
+def test_kochs_mans_duties_to_god_builds_whole():
+    volume = MORAL_GOD
+    doc = _frozen(volume)
+    assert doc.id == "d0681f74-d4bc-5fc7-bfcc-3be8f498005b"
+    assert len(doc.passages) == 151
+    assert doc.metadata["source_key"] == \
+        "theologians/handbookofmoralt0004koch/moral-theology-duties-to-god"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert chapters == [f"{volume.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        parts = k.split("/")[1:]
+        group = "/".join(parts[:2]) if parts[0] == "part-1" else parts[0]
+        groups[group] = groups.get(group, 0) + 1
+    # Part I's two lettered divisions each number their chapters from I.
+    assert groups == {"part-1/theological-virtues": 11, "part-1/prayer": 6, "part-2": 17,
+                      "part-3": 15, "appendix": 1}
+    assert doc.year == 1921 and doc.metadata["genre"] == "manual"
+    assert doc.title == "Moral Theology: Man's Duties to God"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "A Handbook of Moral Theology, Volume IV: Man's Duties to God",
+        "author": "Antony Koch", "adaptor": "Arthur Preuss",
+        "series": "A Handbook of Moral Theology, vol. IV",
+        "edition": "Adapted and edited by Arthur Preuss; second revised edition",
+        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1921,
+        "copyright": 1921, "nihil_obstat": "24 Oct. 1921", "imprimatur": "27 Oct. 1921"}
+    assert ("Man's Duties to God, by Antony Koch, adapted and edited by Arthur Preuss "
+            "(St. Louis: B. Herder Book Co., 1921)") in doc.metadata["source"]
+    assert doc.collection == "medieval" and doc.author == P.KOCH
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{volume.slug}/part-1/theological-virtues/chapter-1/section-1"] == \
+        "Part I, The Theological Virtues, Chapter I, Section 1: Nature and Necessity of Faith"
+    assert labels[f"{volume.slug}/part-1/prayer/chapter-1"] == \
+        "Part I, Prayer, Chapter I: The Nature, Efficacy, and Object of Prayer"
+    assert labels[f"{volume.slug}/part-3/chapter-3/section-2/article-1"] == \
+        "Part III, Chapter III, Section 2, Article 1: Days of Fasting and Abstinence"
+    # The contents leave this chapter's heading out; the text prints it (p. 400).
+    assert labels[f"{volume.slug}/part-3/chapter-6"] == \
+        "Part III, Chapter VI: The Law of the Church Concerning Books"
+    assert labels[f"{volume.slug}/appendix"] == "Appendix"
+    assert doc.passages[0].content.startswith("Part I\n\nThe Duty of Internal Worship\n\nA. The")
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The 44 Readings lists are left out (Carter, 9 Dec 2026).
+    readings = [q for p in P.read_text(volume.work)["passages"]
+                for q in p["text"].split("\n\n") if P.is_readings(q)]
+    assert len(readings) == 44
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    # The text's own references to pages and to a journal stay; no note's does.
+    assert re.findall(r"\bpp?\. (\d+)", text) == ["336", "280", "388", "295", "418"]
+    # The hours of the Office (p. 118), and the fasting law's figures.
+    assert ("Prime to 6 A. M., Terce to 9 A. M.; Sext to midday; None to 3 P. M.; "
+            "Vespers to 6 P. M. The Office") in text
+    assert "more than four ounces (120 grains), regardless" in text
+    assert "a minister who can’t strike ile [oil] in twenty minutes" in text
+    assert doc.passages[-1].content.startswith("Appendix\n\nThe Fathers of the First Provincial")
+    assert doc.passages[-1].content.endswith("privilege of extending the Paschal season.")
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor

@@ -10743,6 +10743,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/handbookofmoralt0004koch/handbookofmoralt0004koch_djvu.xml",
+  "sha256": "027f601cf1b23b4031d2739a7e876f37ade8f64ba237b1afcfdce587386f81ea",
+  "bytes": 9783175,
+  "url": "https://archive.org/download/handbookofmoralt0004koch/handbookofmoralt0004koch_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/hilton-ladder.xml",
   "sha256": "7a189b96ee0620e426d7de8e365483657867626b15830bc22c49e1b1b3ac735c",
   "bytes": 743898,

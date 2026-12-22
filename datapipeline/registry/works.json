@@ -73771,6 +73771,48 @@
   "card_translator": "Authorized English version by Arthur Preuss (1915)"
  },
  {
+  "work_id": "medieval/theologians-handbookofmoralt0004koch-moral-theology-duties-to-god",
+  "document_id": "d0681f74-d4bc-5fc7-bfcc-3be8f498005b",
+  "collection": "medieval",
+  "source_key": "theologians/handbookofmoralt0004koch/moral-theology-duties-to-god",
+  "title": "Moral Theology: Man's Duties to God",
+  "author": "Antony Koch, adapted by Arthur Preuss",
+  "frozen_on": "2026-12-22",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "manual",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1921,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Adapted and edited by Arthur Preuss (1921)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Adapted and edited by Arthur Preuss (1921)"
+ },
+ {
   "work_id": "medieval/theologians-hilton-ladder",
   "document_id": "b9d4a449-5cbd-516e-a7e7-f0b30e5f1754",
   "collection": "medieval",

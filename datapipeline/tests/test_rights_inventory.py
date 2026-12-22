@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "8309908fb2b1cf333862c2af6c193ef3"   # 1105: 5.6c adds Koch's Moral Theology: Man's Duties to Himself (Preuss, 1926) to 1104
+LIVE_DOCUMENT_IDS_MD5 = "2f5d7e4ac6d75368c9733c6f34d0546b"   # 1106: 5.6c adds Koch's Moral Theology: Man's Duties to God (Preuss, 1921) to 1105
 
 
 def test_every_entry_has_required_fields_and_known_status():
