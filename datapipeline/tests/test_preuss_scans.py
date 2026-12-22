@@ -72,6 +72,10 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("on the Cross (Article 1) and then", "on the Cross (Article 1) and then"),
     ("particularly Chapters 8 to 10. As", "particularly Chapters 8 to 10. As"),
     ("the proposition (No. 73) of Baius", "the proposition (No. 73) of Baius"),
+    ("but of God.” 48 John III, 5", "but of God.” John III, 5"),   # past the 4 books
+    ("of Kings.” 4 Kings II, 11", "of Kings.” 4 Kings II, 11"),
+    # A count is not a call.
+    ("by Quesnel, 101 of whose propositions", "by Quesnel, 101 of whose propositions"),
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept
@@ -80,6 +84,7 @@ AUTHOR = P.AUTHOR
 CHRISTOLOGY = P.CHRISTOLOGY
 SOTERIOLOGY = P.SOTERIOLOGY
 MARIOLOGY = P.MARIOLOGY
+GRACE = P.GRACE
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -530,3 +535,71 @@ def test_mariology_builds_whole():
         assert p.chapter_label and p.reference.startswith(MARIOLOGY.title), p.anchor
     pinned = json.loads((CALLS / f"{MARIOLOGY.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(MARIOLOGY) == pinned
+
+
+def test_grace_builds_whole():
+    doc = _frozen(GRACE)
+    assert doc.id == "bf78a3b8-5381-5ad6-b64a-f4331dd8077d"
+    assert len(doc.passages) == 192
+    assert doc.metadata["source_key"] == "theologians/graceactualhabit07pohl/grace-actual-habitual"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(GRACE.work) if e["kind"] == "section"]
+    assert chapters == [f"{GRACE.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Introduction, Part I with its three chapters, down to the Article, and Part II.
+    assert groups == {"introduction": 1, "part-1": 19, "part-2": 17}
+    # Its first edition, dated by its title page, 1915; the copyright is 1914.
+    assert doc.year == 1915 and doc.metadata["genre"] == "treatise"
+    assert doc.title == "Grace, Actual and Habitual"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "Grace, Actual and Habitual: A Dogmatic Treatise",
+        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
+        "series": "Dogmatic Theology, vol. VII",
+        "edition": "Authorized English version, based on the fifth German edition, with some "
+                   "abridgement and additional references",
+        "place": "St. Louis", "publisher": "B. Herder", "year": 1915, "copyright": 1914,
+        "nihil_obstat": "21 Nov. 1914", "imprimatur": "23 Nov. 1914"}
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{GRACE.slug}/part-1/chapter-3"] == \
+        "Part I, Chapter III: Grace in Its Relation to Free-Will"
+    assert labels[f"{GRACE.slug}/part-1/chapter-2/section-1/article-1"] == \
+        "Part I, Chapter II, Section 1, Article 1: The Capacity of Mere Nature Without Grace"
+    first = {}
+    for p in doc.passages:
+        first.setdefault(p.chapter_key, p)
+    assert first[f"{GRACE.slug}/introduction"].content.startswith(
+        "Introduction\n\nHumanity was reconciled to God by the Redemption.")
+    # "ARTICLE 3" ends one passage of the frozen text and its title opens the next (p. 96).
+    assert first[f"{GRACE.slug}/part-1/chapter-2/section-1/article-3"].content.startswith(
+        "Article 3\n\nThe Necessity of Actual Grace for the States of Unbelief, Mortal Sin, "
+        "and Justification\n\n")
+    # "SECTION 2" and "SECTION 3" restored by fixes (pp. 410, 423).
+    assert first[f"{GRACE.slug}/part-2/chapter-3/section-2"].content.startswith(
+        "Section 2\n\nThe Requisites of Merit\n\n")
+    assert first[f"{GRACE.slug}/part-2/chapter-3/section-3"].content.startswith(
+        "Section 3\n\nThe Objects of Merit\n\n")
+    # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
+    text = "\n\n".join(p.content for p in doc.passages)
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Schiffini" not in text and "Billuart" in text
+    # Calls the rule cannot tell from a verse, a ratio or a date are taken off by fixes; one
+    # before "John" is taken off by the rule.
+    assert "1 Tim. II, 4 applies primarily" in text and "Is. VIII, 14 and Matth." in text
+    assert 'A. D. 100: "Since then' in text and 'love God;"—and with' in text
+    assert 'but of God." John III, 5' in text and 'friends of God." John XV, 14' in text
+    # A misprint corrected under the series rule; a line of type the print lost, kept as it is.
+    assert "notably Suarez and Bellarmine, take" in text
+    assert "Paschasius Quesnel, 101 of whose propositions were formally condemned" in text
+    assert "sight of the abso- the supernatural love" in text
+    assert "incompatible by a law of nature" in text and "text: (1) Our Lord's" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(GRACE.title), p.anchor
+    pinned = json.loads((CALLS / f"{GRACE.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(GRACE) == pinned

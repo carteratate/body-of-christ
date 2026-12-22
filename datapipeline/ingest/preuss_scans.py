@@ -145,7 +145,15 @@ MARIOLOGY = Volume("preuss-pohle-6-mariology", "mariologydogmati00pohl", "mariol
                            # same pp. 3 and 4, and p. 2's notes 1 and 2 lead to p. 4's note 3.
                            supplied=(("2", "mariologydogmati00pohl_0", 10, "blank"),)))
 
-VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY)
+# The first edition: no edition statement, title page 1915, copyright 1914.
+GRACE = Volume("preuss-pohle-7-grace", "graceactualhabit07pohl", "grace-actual-habitual",
+               "Grace, Actual and Habitual", POHLE, 1915, "Dogmatic Theology, vol. VII",
+               Imprint("Grace, Actual and Habitual: A Dogmatic Treatise",
+                       "Authorized English version, based on the fifth German edition, with "
+                       "some abridgement and additional references", copyright=1914,
+                       nihil_obstat="21 Nov. 1914", imprimatur="23 Nov. 1914"))
+
+VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
@@ -186,11 +194,13 @@ _SPACED_CALL = re.compile(rf"(?<={_WORD_OR_STOP}) \d{{1,3}}[a-d]?(?=[ —)]|$)")
 # Pohle cites Scripture by Roman chapter and figure verse ("Rom. I, 18 sqq.", "1 Cor. II,
 # 7"), and the councils and the schoolmen by their own markers ("prop. 23", "qu. 2").
 # A book's number is followed by the book and a chapter ("1 John II, 3", "1 Cor. XI", "1 John
-# 3"), so a figure before a name is a call ("formed man.” 8 John of Damascus").
+# 3"), so a figure before a name is a call ("formed man.” 8 John of Damascus"), and so is
+# one past the highest book number ("but of God.” 48 John III, 5").
 _NUMBERED_BOOK = re.compile(
     r" (?:Cor|Tim|Thess|Kings|Pet|Mach|John|Ioa|Io|Par|Paral|Esdr|Sam|Chron|Reg)\b\.? "
     r"(?:[IVXL]+\b|\d)")
-_AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|[-–=×]\s?\d|times\b)")
+_AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|[-–=×]\s?\d|times\b"
+                    r"|of (?:whose|which|whom|them)\b)")
 _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
 # Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600",
@@ -201,18 +211,21 @@ _BEFORE = frozenset(
     "Canon Article Articles Chapter Chapters No.".split())
 # A note's number never reaches this; a figure past it is a year, a page or a count.
 _LARGEST_CALL = 299
+_LARGEST_BOOK = 4      # "4 Kings"
 
 
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: a verse after a
-    chapter's numeral and comma ("XIII, 1"), one before "sq." or "sqq.", a book's number
-    ("1 Cor."), or a figure after a book, a reference's marker or another figure."""
+    chapter's numeral and comma ("XIII, 1"), one before "sq." or "sqq.", a count ("101 of
+    whose propositions"), a book's number ("1 Cor."), or a figure after a book, a
+    reference's marker or another figure."""
     figure = re.match(r" (\d{1,3})[a-d]?", text[at:])
     if int(figure.group(1)) > _LARGEST_CALL:
         return True
     end = figure.end() + at
     after = text[end:]
-    if _NUMBERED_BOOK.match(after) or _AFTER.match(after):
+    if _AFTER.match(after) or (_NUMBERED_BOOK.match(after)
+                               and int(figure.group(1)) <= _LARGEST_BOOK):
         return True
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]

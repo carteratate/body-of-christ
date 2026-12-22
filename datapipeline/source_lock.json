@@ -10721,6 +10721,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/graceactualhabit07pohl/graceactualhabit07pohl_djvu.xml",
+  "sha256": "e3aefabcf75be11545c8c8a57690e1f1897a45adeca5e7696aa3926c125e8a53",
+  "bytes": 10879081,
+  "url": "https://archive.org/download/graceactualhabit07pohl/graceactualhabit07pohl_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/hilton-ladder.xml",
   "sha256": "7a189b96ee0620e426d7de8e365483657867626b15830bc22c49e1b1b3ac735c",
   "bytes": 743898,
