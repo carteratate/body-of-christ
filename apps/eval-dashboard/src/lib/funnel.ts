@@ -1,5 +1,5 @@
 // The question page's funnel: words and geometry (services/api/theoeval/funnel.py counts it).
-import type { FunnelCounts, FunnelPart, FunnelPath, FunnelReason, GradeHistogram } from "./types";
+import type { FunnelCounts, FunnelPart, FunnelPath, FunnelProblem, FunnelReason, GradeHistogram } from "./types";
 import { DECISION, pathName, reasonText } from "./plain";
 
 // Each part of the funnel, in a reader's words.
@@ -7,8 +7,8 @@ export const PART_TEXT: Record<string, { name: string; help: string }> = {
   merge: {
     name: "Lists merged (RRF)",
     help:
-      "The searches' lists are combined into one ranking per collection (RRF). A passage several searches found " +
-      "counts once and moves up. Passages the reader may not see are removed here.",
+      "The searches' lists are combined into one ranking per collection (RRF). A passage that different kinds of " +
+      "search found counts once and moves up. Passages the reader may not see are removed here.",
   },
   shortlist: {
     name: "Sent to Cohere",
@@ -16,11 +16,11 @@ export const PART_TEXT: Record<string, { name: string; help: string }> = {
   },
   cohere: {
     name: "Cohere rerank",
-    help: "Cohere scores each passage against the question and reorders them. Only the best few per collection go on.",
+    help: "Cohere scores each passage against the question and reorders each collection's list.",
   },
   seats: {
     name: "Top few kept",
-    help: "This setup has no Cohere rerank, so the top few of each collection's merged list go straight on.",
+    help: "Only the top few of each collection's list go on to the next step.",
   },
   named: { name: "AI-named passages added", help: "Passages an AI named outright join the search here." },
   ai: {
@@ -31,7 +31,9 @@ export const PART_TEXT: Record<string, { name: string; help: string }> = {
   },
   limits: {
     name: "Final limits",
-    help: "The last rules: at most a few cards from one source, and the number of cards asked for per collection.",
+    help:
+      "The last rules: at most a few cards from one source, and the number of cards asked for per collection. A " +
+      "collection left with nothing can get its best passage back, and if nothing at all is left the best few return.",
   },
   shown: { name: "Cards shown", help: "What the reader saw." },
 };
@@ -43,13 +45,50 @@ export function partName(key: string): string {
   return PART_TEXT[key]?.name ?? key;
 }
 
-export function partHelp(key: string): string {
+// What a part does, in a search that has these parts: with no AI pick, Cohere's step passes
+// everything on and the last limits do the narrowing.
+export function partHelp(key: string, keys: string[]): string {
+  if (key === "cohere" && keys.includes("ai") && !keys.includes("seats"))
+    return `${PART_TEXT.cohere.help} Only the best few per collection go on.`;
+  if (key === "limits" && !keys.includes("ai"))
+    return `Passages with too low a score, and near-copies of a better one, are dropped here. ${PART_TEXT.limits.help}`;
   const label = key.replace(/^path:/, "");
   if (label === "query") return "Finds passages whose meaning is close to the question.";
   if (label === "fts") return "Finds passages that contain the question's words.";
   if (label.startsWith("hyde"))
     return "HyDE: an AI writes a short sample answer, and this finds passages that read like it.";
   return PART_TEXT[label]?.help ?? "";
+}
+
+// What to say at a part that failed or fell back in this collection (null: all together).
+export function problemText(problems: FunnelProblem[], part: string, collection: string | null): string | null {
+  const p = problems.find((x) => x.part === part || (x.part === "path:hyde" && part.startsWith("path:hyde")));
+  if (!p || (collection && p.collections && !p.collections.includes(collection))) return null;
+  const where = p.collections && !collection ? ` in ${p.collections.map(collectionTitle).join(", ")}` : "";
+  if (part.startsWith("path:")) return `This search failed, or partly failed,${where || " here"}, so its count is too low.`;
+  if (part === "merge") return `The check for hidden passages could not run${where}.`;
+  if (part === "cohere") return `Cohere did not answer${where}, so the merged order was used instead.`;
+  if (part === "ai") return "The AI did not answer, so the earlier order was used instead.";
+  return `This step failed${where}.`;
+}
+
+// The most a step passes on. It is a limit per collection, or per source, never for the whole
+// search. The shortlist's number is only how many were sent, so it is not called a limit.
+export function limitText(stage: string, values: number[]): string | null {
+  const n = values.join(" or ");
+  if (stage === "fuse") return `Keeps about the top ${n} of each collection; the first few of every search always stay.`;
+  if (stage === "seat_trim" || stage === "quota_cap") return `Passes on at most ${n} per collection.`;
+  return null;
+}
+
+// Why a step put a passage in.
+const ADDED: Record<string, string> = {
+  collection_guarantee: "brought back: its collection would otherwise show nothing",
+  minimum_floor: "brought back: no passage was left to show",
+};
+export function addedText(r: { stage: string | null; reason: string | null }): string {
+  if (r.stage === "citation_inject" || r.stage === "collection_trim" || r.stage === "cohere") return "joined here: an AI named it";
+  return ADDED[r.reason ?? ""] ?? ADDED[r.stage ?? ""] ?? "added here";
 }
 
 // Why a passage was cut, without the numbers that differ from passage to passage, so that cuts
@@ -152,9 +191,16 @@ export function percent(n: number, of: number): string {
   return p < 1 ? `${p.toFixed(2)}%` : n < of && p > 99.5 ? "99%" : `${Math.round(p)}%`;
 }
 
+// A part's counts as a sentence.
+export function flowText(p: { came_in: number; out: number; cut: number; added: number }): string {
+  return [`${p.came_in} came in`, p.added ? `${p.added} added` : "", `${p.cut} cut`, `${p.out} went on`]
+    .filter(Boolean)
+    .join(", ");
+}
+
 // Under a part's count: how much of what came in went on.
 export function keptLine(p: FunnelPart): string {
   if (p.came_in === 0 && p.added === 0) return "nothing left";
-  if (p.added > 0) return p.came_in ? `${p.added} added` : "added here";
+  if (p.added > 0) return [`${p.added} added`, p.cut ? `${p.cut} cut` : ""].filter(Boolean).join(", ");
   return p.cut === 0 ? "all kept" : `${percent(p.out, p.came_in)} kept`;
 }

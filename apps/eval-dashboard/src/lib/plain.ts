@@ -219,6 +219,7 @@ export function stageName(stage: string): string {
 // Why a step dropped a passage, for the reason codes the runner records.
 export const REASON: Record<string, string> = {
   below_include_floor: "the AI did not choose it",
+  below_score_floor: "its score was below the minimum",
   below_keep_floor: "its score was below the minimum",
   beyond_seats: "past the top few of its collection",
   global_cap: "past the overall limit",

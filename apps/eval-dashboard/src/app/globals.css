@@ -688,7 +688,12 @@ button.frow:focus-visible,
 .fg-2 { fill: var(--g2); }
 .fg-3 { fill: var(--g3); }
 .fg-4 { fill: var(--g4); }
-.fg-unjudged { fill: color-mix(in srgb, var(--muted) 55%, var(--card)); }
+.fg-unjudged {
+  fill: color-mix(in srgb, var(--muted) 14%, var(--card));
+  stroke: var(--muted);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
 .fpaths {
   grid-column: 1 / -1;
   display: flex;
@@ -730,6 +735,9 @@ button.frow:focus-visible,
   text-align: left;
   pointer-events: none;
 }
+button:focus-visible > .ftip {
+  display: block;
+}
 @media (hover: hover) {
   button:hover > .ftip {
     display: block;
@@ -752,7 +760,8 @@ button.frow:focus-visible,
 .fk-2 { background: var(--g2); }
 .fk-3 { background: var(--g3); }
 .fk-4 { background: var(--g4); }
-.fk-unjudged { background: color-mix(in srgb, var(--muted) 55%, var(--card)); }
+.fk-unjudged { background: color-mix(in srgb, var(--muted) 14%, var(--card)); border: 1px solid var(--muted); }
+.fwarn { color: var(--explore-line); font-weight: 600; }
 .fk-corpus { background: color-mix(in srgb, var(--accent) 45%, var(--card)); }
 .fk-cut { background: color-mix(in srgb, var(--explore-line) 35%, transparent); }
 .fpassages {

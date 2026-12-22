@@ -875,7 +875,8 @@
        }
       ]
      }
-    ]
+    ],
+    "problems": []
    },
    "label": "Production shape: HyDE, Cohere, listwise",
    "lost": [
@@ -1967,7 +1968,8 @@
        }
       ]
      }
-    ]
+    ],
+    "problems": []
    },
    "label": "No listwise: HyDE, Cohere",
    "lost": [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { band, bar, groupReasons, keptLine, lanes, partName, percent, scaleOf, slices, WIDTH } from "./funnel";
+import { band, bar, groupReasons, keptLine, lanes, limitText, partHelp, partName, problemText, percent, scaleOf, slices, WIDTH } from "./funnel";
 import type { FunnelCounts, FunnelPart } from "./types";
 
 const grades = { "4": 0, "3": 0, "2": 0, "1": 0, "0": 0, unjudged: 0 };
@@ -61,7 +61,8 @@ describe("the funnel's words", () => {
   it("says what happened at a part", () => {
     expect(keptLine(part("cohere", 10, 8))).toBe("80% kept");
     expect(keptLine(part("cohere", 10, 10))).toBe("all kept");
-    expect(keptLine(part("limits", 0, 1, 1))).toBe("added here");
+    expect(keptLine(part("limits", 0, 1, 1))).toBe("1 added");
+    expect(keptLine(part("limits", 5, 4, 1))).toBe("1 added, 2 cut");
     expect(keptLine(part("ai", 0, 0))).toBe("nothing left");
   });
   it("counts cuts made for one reason together, and invents none", () => {
@@ -78,6 +79,22 @@ describe("the funnel's words", () => {
       { text: "past the top 3 of its collection", stage: "s", count: 2 },
       { text: "past the top few of its collection", stage: "s", count: 1 },
     ]);
+  });
+  it("calls a number a limit only where it is one, and says of what", () => {
+    expect(limitText("collection_trim", [5])).toBeNull();
+    expect(limitText("quota_cap", [3])).toContain("per collection");
+  });
+  it("explains the last limits by what the setup leaves them to do", () => {
+    expect(partHelp("limits", ["cohere", "limits"])).toContain("too low a score");
+    expect(partHelp("limits", ["ai", "limits"])).not.toContain("too low a score");
+    expect(partHelp("cohere", ["cohere", "limits"])).not.toContain("best few");
+  });
+  it("flags a failed search only where it failed", () => {
+    const p = [{ part: "path:query", collections: ["summa"] }];
+    expect(problemText(p, "path:query", "summa")).toContain("failed");
+    expect(problemText(p, "path:query", "bible")).toBeNull();
+    expect(problemText(p, "path:query", null)).toContain("in Summa");
+    expect(problemText(p, "path:fts", "summa")).toBeNull();
   });
   it("names every search", () => {
     expect(partName("path:hyde")).toBe("Sample-answer search (HyDE)");

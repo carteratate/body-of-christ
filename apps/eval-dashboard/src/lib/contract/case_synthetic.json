@@ -688,7 +688,8 @@
        }
       ]
      }
-    ]
+    ],
+    "problems": []
    },
    "label": "keyword + vector only",
    "lost": [
@@ -1704,7 +1705,8 @@
        }
       ]
      }
-    ]
+    ],
+    "problems": []
    },
    "label": "HyDE",
    "lost": [
@@ -2663,7 +2665,8 @@
        }
       ]
      }
-    ]
+    ],
+    "problems": []
    },
    "label": "Cohere",
    "lost": [

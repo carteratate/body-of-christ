@@ -9,7 +9,8 @@ reader knows, and each part keeps the names of the stages in it:
 - ``merge``: the lists combined (RRF), and passages search may not show removed;
 - ``shortlist``: the top of each collection sent to Cohere;
 - ``cohere``: Cohere's reorder and the top few it leaves per collection (``seats`` is that same
-  cut in a setup without Cohere);
+  cut where it is a step of its own: a setup without Cohere, or one that adds AI-named passages
+  between the two);
 - ``named``: passages an AI named, added part-way;
 - ``ai``: the AI's final pick, with the duplicate check that applies it (the runner records the
   AI's refusals there, as ``below_include_floor``);
@@ -42,6 +43,56 @@ def is_path(stage: str) -> bool:
 
 def path_key(e: StageEvent) -> str:
     return "path:" + (e.path_label or e.stage.removeprefix("retrieve:"))
+
+
+# What a passage below the include floor is called where a score, not the AI, left it out: the
+# runner records both as ``below_include_floor``, and only the whole attempt tells them apart.
+BELOW_SCORE = "below_score_floor"
+
+# A degradation label's stage (``app/rag/steps/degradation.py``) -> the part it touched.
+# Billing notes and orphan rows change nothing a reader sees, or are already events.
+_TROUBLE = {"retrieve_fts": "path:fts", "hyde": "path:hyde", "hyde_embed": "path:hyde",
+            "fetch_positions": "merge", "rerank_cohere": "cohere"}
+_HARMLESS = frozenset({"billing_metadata_missing", "packing_exceeded_one_unit", "orphaned_candidates",
+                       "incomplete_payload"})
+
+
+def _is_ai_rerank(stage: str) -> bool:
+    return stage.startswith("rerank_") and stage != "rerank_cohere"
+
+
+def ai_answered(stages: Iterable[str], degradations: Iterable[str]) -> bool:
+    """Whether the AI's final pick ran and its answer was used."""
+    return "listwise" in stages and not any(_is_ai_rerank(d.split(":")[0]) for d in degradations)
+
+
+def reason_of(reason: str | None, answered: bool) -> str | None:
+    return BELOW_SCORE if reason == "below_include_floor" and not answered else reason
+
+
+def problems(degradations: Iterable[str]) -> list[dict[str, Any]]:
+    """The parts that failed or fell back, with the collections it happened in (None: all of
+    them), from the attempt's degradation labels (``stage[:scope]:reason``)."""
+    out: dict[str, set[str] | None] = {}
+    for label in degradations:
+        stage, *rest = label.split(":")
+        scope, reason = (rest[0] if len(rest) > 1 else None), (rest[-1] if rest else "")
+        if reason in _HARMLESS:
+            continue
+        collection, _, path = (scope or "").partition("/")
+        if stage == "retrieve_vector":
+            keys = [f"path:{path}"] if path else ["path:query", "path:hyde"]
+        elif _is_ai_rerank(stage):
+            keys = ["ai"]
+        elif stage in _TROUBLE:
+            keys = [_TROUBLE[stage]]
+        else:
+            continue
+        for key in keys:
+            was = out.setdefault(key, set())
+            if was is not None:
+                out[key] = was | {collection} if collection else None
+    return [{"part": k, "collections": None if v is None else sorted(v)} for k, v in out.items()]
 
 
 def part_of(stage: str, recorded: Iterable[str]) -> str:
@@ -133,21 +184,35 @@ def _row(pid: str, events: list[StageEvent], *, was_in: bool, kept: bool) -> Row
         merged_into=last.merged_into if not kept else None)
 
 
-def build(events: Iterable[StageEvent], *, order: Iterable[StageEvent] | None = None) -> Funnel:
+def build(events: Iterable[StageEvent], *, order: Iterable[StageEvent] | None = None,
+          degradations: Iterable[str] = ()) -> Funnel:
     """The funnel of ``events`` (one attempt, or one collection of it). ``order`` is the whole
     attempt's events, so that every collection gets the same paths and parts even where it had
-    nothing left to pass on."""
+    nothing left to pass on. ``degradations`` are the attempt's: a search that failed everywhere
+    left no events, and still gets its (empty) lane."""
+    degradations = list(degradations)
     evs = sorted((e for e in events if e.decision != "attached" and e.stage not in _IGNORED), key=lambda e: e.stage_seq)
     whole = evs if order is None else sorted(
         (e for e in order if e.decision != "attached" and e.stage not in _IGNORED), key=lambda e: e.stage_seq)
     recorded = {e.stage for e in whole}
+    answered = ai_answered(recorded, degradations)
+    # AI-named passages that join between Cohere and its cut make that cut a step of its own.
+    joined = [e.stage_seq for e in whole if e.stage == "citation_inject"]
+    seated = [e.stage_seq for e in whole if e.stage == "seat_trim"]
+    split = bool(joined and seated and max(seated) > min(joined))
+
+    def part_key(stage: str) -> str:
+        return "seats" if split and stage == "seat_trim" else part_of(stage, recorded)
 
     found_by: dict[str, list[str]] = defaultdict(list)
     fused: set[str] = set()
     paths: list[Part] = []
     path_stage = {path_key(e): e.stage for e in whole if is_path(e.stage)}
     # A fixed order, so two setups' lanes line up.
-    first = {"path:query": 0, "path:fts": 1}
+    for p in problems(degradations):
+        if p["part"].startswith("path:") and not any(k.startswith(p["part"]) for k in path_stage):
+            path_stage[p["part"]] = "retrieve:" + p["part"].removeprefix("path:")
+    first = {"path:query": 0, "path:fts": 1, "path:citations": 3}
     for key in sorted(path_stage, key=lambda k: (first.get(k, 2), k)):
         mine = [e for e in evs if is_path(e.stage) and path_key(e) == key]
         by_pid: dict[str, list[StageEvent]] = defaultdict(list)
@@ -167,7 +232,7 @@ def build(events: Iterable[StageEvent], *, order: Iterable[StageEvent] | None = 
     keys: dict[str, list[str]] = {}
     for e in whole:
         if not is_path(e.stage):
-            stages = keys.setdefault(part_of(e.stage, recorded), [])
+            stages = keys.setdefault(part_key(e.stage), [])
             if e.stage not in stages:
                 stages.append(e.stage)
     # Passages an AI named reach the merge only when the merge lists them itself.
@@ -200,9 +265,25 @@ def build(events: Iterable[StageEvent], *, order: Iterable[StageEvent] | None = 
                 survivors[pid] = None
         part.rows.sort(key=lambda r: (r.status == "cut", _rank(r.output_rank if r.status != "cut" else r.cut_rank),
                                       r.passage_id))
+        for r in part.rows:
+            r.reason = reason_of(r.reason, answered)
         parts.append(part)
         alive = survivors
     return Funnel(paths, parts, dict(found_by))
+
+
+def fates(f: Funnel) -> dict[str, tuple[str, Row]]:
+    """Each passage that was not shown: the part that cut it for the last time, and how."""
+    out: dict[str, tuple[str, Row]] = {}
+    for p in [*f.paths, *f.parts]:
+        for r in p.rows:
+            if r.status == "cut":
+                # A search that dropped a passage did not lose it when another search found it.
+                if not (p.key.startswith("path:") and r.passage_id in f.found_by):
+                    out[r.passage_id] = (p.key, r)
+            else:
+                out.pop(r.passage_id, None)
+    return out
 
 
 def histogram(ids: Iterable[str], grades: Mapping[str, int | None]) -> dict[str, int]:

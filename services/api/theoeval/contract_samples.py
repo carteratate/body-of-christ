@@ -88,6 +88,8 @@ ALLOW_EMPTY = {
     # (tests/test_theoeval_funnel.py covers the counting)
     "case.arms[].funnel.all.paths[].reasons",
     "case.arms[].funnel.collections[].paths[].reasons",
+    # no provider fails in the prayer fixture
+    "case.arms[].funnel.problems",
     "funnel_part.calls[].estimated_usd",
     "funnel_part.calls[].models",
     "funnel_part.passages[].merged_into",

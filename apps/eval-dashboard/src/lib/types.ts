@@ -139,7 +139,13 @@ export type FunnelPart = {
 };
 export type FunnelPath = FunnelPart & { only_here: number };
 export type FunnelCounts = { found: number; paths: FunnelPath[]; parts: FunnelPart[] };
-export type Funnel = { all: FunnelCounts; collections: (FunnelCounts & { collection: string })[] };
+// A part that failed or fell back, and in which collections (null: all of them).
+export type FunnelProblem = { part: string; collections: string[] | null };
+export type Funnel = {
+  all: FunnelCounts;
+  collections: (FunnelCounts & { collection: string })[];
+  problems: FunnelProblem[];
+};
 export type FunnelRow = {
   passage_id: string;
   status: string;
@@ -161,7 +167,8 @@ export type FunnelRow = {
   collection: string | null;
   found_by: string[];
   shown_as: number | null;
-  lost_at: string | null;
+  lost: { part: string; stage: string | null; decision: string; reason: string | null } | null;
+  recorded: boolean; // false: the run saved no title or text for it
 };
 export type FunnelDetail = {
   attempt_id: string;

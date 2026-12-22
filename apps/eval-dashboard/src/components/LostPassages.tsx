@@ -79,7 +79,9 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
               <span>
                 {(l.reference ?? l.document_title) ? (
                   <span className="ref">{l.reference ?? l.document_title}</span>
-                ) : null}
+                ) : (
+                  <span className="muted">Title not saved</span>
+                )}
                 <span className="meta"> {[l.author, l.collection].filter(Boolean).join(" · ")}</span>
                 <div className="cutby">
                   dropped at <b>{stageName(l.cut.stage)}</b>
@@ -96,7 +98,7 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
             Close <span className="kbd">Esc</span>
           </button>
           <h3>
-            <Grade g={selected.grade} /> {selected.reference ?? selected.document_title}
+            <Grade g={selected.grade} /> {selected.reference ?? selected.document_title ?? "Title not saved"}
           </h3>
           <p className="meta">
             {[selected.author, selected.document_title, selected.collection, `setup ${arm.arm_id}`]

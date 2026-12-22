@@ -123,7 +123,7 @@ def test_a_parts_passages_match_its_counts_and_say_what_became_of_them(client):
     short = client.get(f"{base}/shortlist", params={"collection": "church-fathers"}).json()
     lost = next(r for r in short["passages"] if r["grade"] == 4 and r["status"] == "cut")
     assert "Sermon on the Mount" in lost["reference"]
-    assert (lost["lost_at"], lost["shown_as"]) == ("collection_trim", None)
+    assert (lost["lost"]["part"], lost["shown_as"]) == ("shortlist", None)
     assert lost["found_by"] and lost["reason"]
     assert any(c["stage"] == "cohere" for c in client.get(f"{base}/cohere").json()["calls"])
     assert client.get(f"{base}/nothing").status_code == 404
@@ -136,3 +136,76 @@ def test_the_corpus_count_covers_what_a_fresh_visitor_searches():
     fresh = json.loads((corpus_counts.PATH.parent / "fresh_visitor.json").read_text())
     assert set(fresh["collections"]) <= set(counts["counts"])
     assert all(n > 0 for n in counts["counts"].values())
+
+
+# --- what the real runner records ---------------------------------------------------------------
+
+
+@pytest.mark.parametrize("arm", ["cite_rrf", "cite_cohere_expand", "cite_cohere_sub", "cite_seats_expand",
+                                 "cite_seats_sub", "cite_alone_both", "cite_alone_none"])
+async def test_a_citation_arm_adds_up_through_the_real_runner(arm):
+    from app.rag.pipelines.registry import citation_arm
+    from tests.test_theoeval_citation_arms import run
+    from theoeval.trace_adapter import stage_events
+
+    result, _, trace, _ = await run(citation_arm(arm))
+    f = funnel.build(stage_events(trace, "a"), degradations=result.degradations)
+    assert not any(r["decision"] == "unrecorded" for p in f.parts for r in funnel.reasons(p))
+    before = None
+    for p in f.parts:
+        assert before is None or p.came_in == before
+        before = len(p.out)
+    assert sorted(f.parts[-1].out) == sorted(c.chunk_id for c in result.chunks)
+
+
+def test_a_failed_search_keeps_its_lane_and_harmless_notes_are_not_failures():
+    d = ["retrieve_vector:summa/query:TimeoutError", "retrieve_fts:bible:pool_unavailable",
+         "rerank_cohere:summa:billing_metadata_missing", "rerank_listwise:provider_call_failed"]
+    assert funnel.problems(d) == [{"part": "path:query", "collections": ["summa"]},
+                                  {"part": "path:fts", "collections": ["bible"]},
+                                  {"part": "ai", "collections": None}]
+    f = funnel.build([path("p", "hyde"), ev("p", "fuse", 1)], degradations=d)
+    assert [(p.key, len(p.out)) for p in f.paths] == [("path:query", 0), ("path:fts", 0), ("path:hyde", 1)]
+
+
+@pytest.mark.parametrize("stages,degraded,reason", [
+    (["listwise"], [], "below_include_floor"), ([], [], "below_score_floor"),
+    (["listwise"], ["rerank_listwise:provider_call_failed"], "below_score_floor")])
+def test_a_score_floor_is_never_called_the_ais_choice(stages, degraded, reason):
+    events = [path("p", "query"), ev("p", "fuse", 1), *(ev("p", s, 2) for s in stages),
+              ev("p", "dedup", 3, "dropped", reason="below_include_floor")]
+    f = funnel.build(events, degradations=degraded)
+    part, row = funnel.fates(f)["p"]
+    assert (part, row.reason) == ("ai" if stages else "limits", reason)
+
+
+def test_passages_the_merge_cut_in_a_live_run_are_shown_without_a_record(tmp_path):
+    """A live run saves the passages the merge passed on; the rest are only named by events."""
+    import dataclasses
+
+    from tests.test_theoeval_live import make_plan, run, script
+    from theoeval.ports import FakePassage
+
+    s = script()
+    for n in range(150):
+        p = FakePassage(f"bible-x{n}", "bible", "doc-bible", "Work bible", f"text x{n}", position=100 + n,
+                        chapter_key=f"bible.x{n}")
+        s.passages[p.chunk_id] = p
+    many = [f"bible-x{n}" for n in range(150)]
+    s = dataclasses.replace(s, vector={**s.vector, ("bible", "query"): many[:50], ("bible", "hyde"): many[50:100]},
+                            fts={**s.fts, "bible": many[100:]})
+    home = tmp_path / "home"
+    run(make_plan(1), home, ports_script=s)
+    c = TestClient(make_app(home))
+    case = next(_cases(c, "live-test"))
+    arm = next(a for a in case["arms"] if a["arm_id"] == "f111")  # three searches: more finds than the merge keeps
+    merge = next(p for p in arm["funnel"]["all"]["parts"] if p["key"] == "merge")
+    assert merge["cut"] > 0
+    base = f"/api/runs/live-test/attempts/{arm['attempt_id']}"
+    rows = c.get(f"{base}/funnel/merge", params={"collection": "bible"}).json()["passages"]
+    cut = next(r for r in rows if r["status"] == "cut" and not r["recorded"])
+    assert (cut["recorded"], cut["collection"], cut["lost"]["part"]) == (False, "bible", "merge")
+    trace = c.get(f"{base}/passages/{cut['passage_id']}").json()
+    assert trace["events"] and trace["passage"]["text"] is None and "saved no title" in trace["passage"]["text_withheld"]
+    assert any(x["passage_id"] == cut["passage_id"] and x["reference"] is None for x in arm["lost"])
+    assert c.get(f"{base}/passages/nobody").status_code == 404

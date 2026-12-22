@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { CardText } from "./CardText";
 import { Grade, Hist } from "./Grade";
 import { PassagePath } from "./PassagePath";
-import { collectionTitle, groupReasons, partHelp, partName, percent, why } from "@/lib/funnel";
+import { addedText, collectionTitle, flowText, groupReasons, limitText, partHelp, partName, problemText, why } from "@/lib/funnel";
 import { ms } from "@/lib/format";
 import { stageName } from "@/lib/plain";
 import type { CaseArm, CorpusCounts, FunnelDetail, FunnelRow, PassageTrace } from "@/lib/types";
@@ -24,12 +24,17 @@ const SCORE: Record<string, string> = {
   rrf_fallback: "merge score (Cohere did not answer)",
 };
 
-function places(r: FunnelRow, retrieval: boolean): string {
-  if (r.status === "cut") return r.cut_rank === null ? "" : `was number ${r.cut_rank}`;
+// The steps that read every collection's passages as one list, so their places run across all.
+const TOGETHER = ["ai", "limits", "shown"];
+
+function places(r: FunnelRow, part: string): string {
+  const retrieval = part.startsWith("path:");
+  const of = TOGETHER.includes(part) ? " of all collections together" : "";
+  if (r.status === "cut") return r.cut_rank === null ? "" : `was number ${r.cut_rank}${of}`;
   if (r.output_rank === null) return "";
-  if (retrieval || r.input_rank === null) return `number ${r.output_rank}`;
+  if (retrieval || r.input_rank === null) return `number ${r.output_rank}${of}`;
   const d = r.input_rank - r.output_rank;
-  return `${r.input_rank} → ${r.output_rank}${d > 0 ? ` (up ${d})` : d < 0 ? ` (down ${-d})` : ""}`;
+  return `${r.input_rank} → ${r.output_rank}${d > 0 ? ` (up ${d})` : d < 0 ? ` (down ${-d})` : ""}${of}`;
 }
 
 // One passage: its place, score and searches; opened, its text and whole path.
@@ -45,9 +50,8 @@ function Passage({ url, r, part, everywhere }: { url: string; r: FunnelRow; part
       .catch((e) => !ctrl.signal.aborted && setError(e instanceof Error ? e.message : String(e)));
     return () => ctrl.abort();
   }, [open, trace, url, r.passage_id]);
-  const retrieval = part.startsWith("path:");
   const facts = [
-    places(r, retrieval),
+    places(r, part),
     r.raw_score === null
       ? ""
       : `${SCORE[r.score_source ?? ""] ?? "score"} ${Number(r.raw_score.toPrecision(3))}`,
@@ -58,7 +62,7 @@ function Passage({ url, r, part, everywhere }: { url: string; r: FunnelRow; part
       <button type="button" className="fpass" aria-expanded={open} onClick={() => setOpen(!open)}>
         <Grade g={r.grade} />
         <span>
-          <span className="ref">{r.reference ?? r.document_title ?? r.passage_id}</span>
+          <span className="ref">{r.reference ?? r.document_title ?? (r.recorded ? r.passage_id : "Title not saved")}</span>
           <span className="meta">
             {" "}
             {[r.author, everywhere && r.collection ? collectionTitle(r.collection) : null].filter(Boolean).join(" · ")}
@@ -73,12 +77,13 @@ function Passage({ url, r, part, everywhere }: { url: string; r: FunnelRow; part
               {r.cutoff !== null ? ` (places kept: ${r.cutoff})` : ""}
             </span>
           )}
+          {r.status === "added" && <span className="meta fline">{addedText(r)}</span>}
           {r.status !== "cut" && part !== "shown" && (
             <span className="meta fline">
               {r.shown_as !== null
                 ? `In the end: shown as card ${r.shown_as}`
-                : r.lost_at
-                  ? `In the end: dropped at ${stageName(r.lost_at)}`
+                : r.lost
+                  ? `In the end: cut at ${partName(r.lost.part)} (${why(r.lost)})`
                   : ""}
             </span>
           )}
@@ -103,7 +108,17 @@ function Passage({ url, r, part, everywhere }: { url: string; r: FunnelRow; part
   );
 }
 
-function CorpusFacts({ picked, corpus, total }: { picked: Picked; corpus: CorpusCounts; total: number | null }) {
+function CorpusFacts({
+  picked,
+  corpus,
+  total,
+  practice,
+}: {
+  picked: Picked;
+  corpus: CorpusCounts;
+  total: number | null;
+  practice: boolean;
+}) {
   const n = picked.collection ? corpus.counts[picked.collection] : total;
   return (
     <>
@@ -112,14 +127,17 @@ function CorpusFacts({ picked, corpus, total }: { picked: Picked; corpus: Corpus
           "This collection's size has not been counted."
         ) : (
           <>
-            <strong>{n.toLocaleString("en-US")}</strong> passages could have been found here.
+            <strong>{n.toLocaleString("en-US")}</strong> passages{" "}
+            {practice ? "are in the live corpus here." : "could have been found here."}
           </>
         )}
       </p>
       <p className="muted">
         Counted in the live corpus on {corpus.as_of}: every passage search is allowed to return, with retired and hidden ones
-        left out. It is a dated count, not part of this run&apos;s record, so it can differ a little from what a run
-        actually searched.
+        left out. It is a dated count, not part of this run&apos;s record.{" "}
+        {practice
+          ? "This is a practice run, which searched a small made-up set of passages, not the live corpus."
+          : "It can differ from what this run searched if passages were published in between."}
         {corpus.narrowed ? " This question also has its own filters, which narrow the collection further." : ""}
       </p>
     </>
@@ -163,6 +181,9 @@ export function FunnelDrawer({
   const cut = d?.passages.filter((r) => r.status === "cut") ?? [];
   const kept = d?.passages.filter((r) => r.status !== "cut") ?? [];
   const retrieval = part.startsWith("path:");
+  const alone = retrieval ? kept.filter((r) => r.found_by.length === 1).length : 0;
+  const added = d?.passages.filter((r) => r.status === "added").length ?? 0;
+  const trouble = problemText(arm.funnel.problems, part, collection);
   const list = (rows: FunnelRow[]) => (
     <ul className="fpassages">
       {rows.map((r) => (
@@ -179,8 +200,9 @@ export function FunnelDrawer({
       <p className="meta">
         {collection ? collectionTitle(collection) : "All collections"} · setup {arm.arm_id}
       </p>
-      {part === "corpus" && <CorpusFacts picked={picked} corpus={corpus} total={total} />}
-      {part !== "corpus" && <p>{partHelp(part)}</p>}
+      {part === "corpus" && <CorpusFacts picked={picked} corpus={corpus} total={total} practice={arm.source !== "live"} />}
+      {part !== "corpus" && <p>{partHelp(part, arm.funnel.all.parts.map((p) => p.key))}</p>}
+      {trouble && <p className="fwarn">{trouble}</p>}
       {error && <p className="error">{error}</p>}
       {part !== "corpus" && !d && !error && <p className="muted">Loading…</p>}
       {d && (
@@ -188,8 +210,8 @@ export function FunnelDrawer({
           <div className="panel" data-testid="funnel-facts">
             <strong>
               {retrieval
-                ? `Found ${d.out} passage${d.out === 1 ? "" : "s"}`
-                : `${d.came_in} came in → ${d.out} went on${d.came_in ? ` (${percent(Math.min(d.out, d.came_in), d.came_in)})` : ""}`}
+                ? `Found ${d.out} passage${d.out === 1 ? "" : "s"}; ${alone} that no other search found`
+                : flowText({ ...d, added })}
             </strong>
             {d.reasons.length > 0 && (
               <ul>
@@ -202,12 +224,14 @@ export function FunnelDrawer({
               </ul>
             )}
             {!retrieval && d.cut === 0 && <div className="small muted">Nothing was cut here.</div>}
-            {d.cutoffs.map((c) => (
-              <div className="small" key={c.stage}>
-                Most it would pass on: {c.values.join(" or ")}{" "}
-                <span className="muted">({stageName(c.stage)})</span>
-              </div>
-            ))}
+            {d.cutoffs.map((c) => {
+              const text = limitText(c.stage, c.values);
+              return text && (
+                <div className="small" key={c.stage}>
+                  {text}
+                </div>
+              );
+            })}
             {d.calls.map((c) => (
               <div className="small" key={c.stage}>
                 {stageName(c.stage)}: {c.calls} call{c.calls === 1 ? "" : "s"}

@@ -6,18 +6,20 @@ import {
   band,
   bar,
   collectionTitle,
+  flowText,
   groupReasons,
   keptLine,
   lanes,
   partHelp,
   partName,
   percent,
+  problemText,
   scaleOf,
   slices,
   WIDTH,
   type Span,
 } from "@/lib/funnel";
-import type { CaseArm, CorpusCounts, FunnelCounts, FunnelPart, GradeHistogram } from "@/lib/types";
+import type { CaseArm, CorpusCounts, FunnelCounts, FunnelPart, FunnelProblem, GradeHistogram } from "@/lib/types";
 
 const JOIN = 22; // height of the slope between two bars
 const BAR = 22;
@@ -41,6 +43,7 @@ function Tip({ children }: { children: React.ReactNode }) {
 function Chart({
   title,
   counts,
+  problems,
   corpus,
   scale,
   collection,
@@ -49,6 +52,7 @@ function Chart({
 }: {
   title: string;
   counts: FunnelCounts;
+  problems: FunnelProblem[];
   corpus: number | null;
   scale: number;
   collection: string | null;
@@ -65,6 +69,8 @@ function Chart({
   const pick = (part: string) => (e: React.MouseEvent<HTMLElement>) => onPick({ part, collection }, e.currentTarget);
   const on = (part: string) => picked?.part === part && picked.collection === collection;
   const id = collection ?? "all";
+  const keys = counts.parts.map((p) => p.key);
+  const trouble = (part: string) => problemText(problems, part, collection);
   return (
     <section className="panel funnel" data-testid={`funnel-${id}`}>
       <h3>
@@ -90,8 +96,9 @@ function Chart({
           {counts.paths.map((p) => (
             <button key={p.key} type="button" aria-pressed={on(p.key)} onClick={pick(p.key)} data-testid={`funnel-${id}-${p.key}`}>
               {partName(p.key)} <b>{p.out}</b>
+              {trouble(p.key) && <span className="fwarn"> failed</span>}
               <Tip>
-                {partHelp(p.key)} Found {p.out}; {p.only_here} that no other search found.
+                {trouble(p.key)} {partHelp(p.key, keys)} Found {p.out}; {p.only_here} that no other search found.
               </Tip>
             </button>
           ))}
@@ -100,14 +107,18 @@ function Chart({
         <svg viewBox={`0 0 ${WIDTH} ${JOIN + BAR}`} preserveAspectRatio="none" style={{ height: JOIN + BAR }} aria-hidden>
           <polygon points={band({ x: 0, w: WIDTH }, spread, JOIN)} className="fjoin far" />
           {counts.paths.map((p, i) => (
-            <g key={p.key} className="flane" onClick={(e) => onPick({ part: p.key, collection }, e.currentTarget as unknown as HTMLElement)}>
+            <g key={p.key} className="flane" onClick={(e) => {
+                // Closing returns the focus to the search's button: a drawing cannot hold it.
+                const button = e.currentTarget.closest(".flanes")?.querySelectorAll<HTMLElement>(".fpaths button")[i];
+                if (button) onPick({ part: p.key, collection }, button);
+              }}>
               <Bar at={at[i]} grades={p.out_grades} />
             </g>
           ))}
         </svg>
         <span className="fcount">
-          <b>{finds.toLocaleString("en-US")}</b>
-          <span>{corpus ? `${percent(counts.found, corpus)} of it` : "found"}</span>
+          <b>{counts.found.toLocaleString("en-US")}</b>
+          <span>different{corpus ? `, ${percent(counts.found, corpus)} of it` : " passages"}</span>
         </span>
       </div>
 
@@ -123,7 +134,10 @@ function Chart({
             onClick={pick(p.key)}
             data-testid={`funnel-${id}-${p.key}`}
           >
-            <span className="fname">{partName(p.key)}</span>
+            <span className="fname">
+              {partName(p.key)}
+              {trouble(p.key) && <span className="fwarn"> did not fully run</span>}
+            </span>
             <svg viewBox={`0 0 ${WIDTH} ${JOIN + BAR}`} preserveAspectRatio="none" style={{ height: JOIN + BAR }} aria-hidden>
               {from
                 .filter((f) => f.w > 0)
@@ -137,10 +151,11 @@ function Chart({
               <span>{p.key === "merge" && p.cut === 0 && finds > p.out ? `from ${finds.toLocaleString("en-US")} finds` : keptLine(p)}</span>
             </span>
             <Tip>
+              {trouble(p.key)}{" "}
               {p.key === "merge" && finds > counts.found
                 ? `${finds} finds were ${counts.found} different passages. `
                 : ""}
-              {p.came_in} came in, {p.cut} cut, {p.out} went on.
+              {flowText(p)}.
               {p.reasons.length > 0 &&
                 ` Cut: ${groupReasons(p.reasons)
                   .map((r) => `${r.text} (${r.count})`)
@@ -166,7 +181,7 @@ export function Funnel({ runId, arms, corpus }: { runId: string; arms: CaseArm[]
     from.current?.focus?.();
   }, []);
   if (!arm) return null;
-  const { all, collections } = arm.funnel;
+  const { all, collections, problems } = arm.funnel;
   const total = collections.every((c) => corpus.counts[c.collection] !== undefined)
     ? collections.reduce((n, c) => n + corpus.counts[c.collection], 0)
     : null;
@@ -213,7 +228,7 @@ export function Funnel({ runId, arms, corpus }: { runId: string; arms: CaseArm[]
           <i className="fk-unjudged" /> not graded
         </span>
         <span>
-          <i className="fk-corpus" /> whole collection (counted {corpus.as_of}), not to scale
+          <i className="fk-corpus" /> whole collection in the live corpus (counted {corpus.as_of}), not to scale
         </span>
         <span>
           <i className="fk-cut" /> passages were cut here
@@ -226,6 +241,7 @@ export function Funnel({ runId, arms, corpus }: { runId: string; arms: CaseArm[]
           <Chart
             title="All collections together"
             counts={all}
+            problems={problems}
             corpus={total}
             scale={scaleOf([all])}
             collection={null}
@@ -233,13 +249,14 @@ export function Funnel({ runId, arms, corpus }: { runId: string; arms: CaseArm[]
             onPick={onPick}
           />
           <h3>Each collection</h3>
-          <p className="small muted">These share one scale, so a wider bar always means more passages.</p>
+          <p className="small muted">Below the top bar, these share one scale, so a wider bar means more passages.</p>
           <div className="fgrid">
             {collections.map((c) => (
               <Chart
                 key={c.collection}
                 title={collectionTitle(c.collection)}
                 counts={c}
+                problems={problems}
                 corpus={corpus.counts[c.collection] ?? null}
                 scale={scale}
                 collection={c.collection}
