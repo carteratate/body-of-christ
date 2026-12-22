@@ -73,6 +73,8 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("particularly Chapters 8 to 10. As", "particularly Chapters 8 to 10. As"),
     ("the proposition (No. 73) of Baius", "the proposition (No. 73) of Baius"),
     ("of which numbers 15 to 22 refer", "of which numbers 15 to 22 refer"),
+    # A canon's number, small letter included.
+    ("expressly condemned in canon 3 of the same", "expressly condemned in canon 3 of the same"),
     # A birth year.
     ("Tertullian of Carthage (b. 160) can be cited", "Tertullian of Carthage (b. 160) can be cited"),
     ("but of God.” 48 John III, 5", "but of God.” John III, 5"),   # past the 4 books
@@ -91,6 +93,7 @@ GRACE = P.GRACE
 SACRAMENTS_1 = P.SACRAMENTS_1
 SACRAMENTS_2 = P.SACRAMENTS_2
 SACRAMENTS_3 = P.SACRAMENTS_3
+SACRAMENTS_4 = P.SACRAMENTS_4
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -787,6 +790,59 @@ def test_the_sacraments_vol_3_builds_whole():
     # A birth year is no call, and a call before a colon is taken off.
     assert "Tertullian of Carthage (b. 160) can be cited" in text                 # p. 213
     assert 'in the see of Alexandria (+ 384): "Which sins' in text                # p. 30
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
+
+
+def test_the_sacraments_vol_4_builds_whole():
+    volume = SACRAMENTS_4
+    doc = _frozen(volume)
+    assert doc.id == "b008fe22-98b5-5f5a-816f-d1a9d7816758"
+    assert len(doc.passages) == 106
+    assert doc.metadata["source_key"] == \
+        "theologians/sacramentsdogmat04pohluoft/sacraments-extreme-unction-holy-orders-matrimony"
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert chapters == [f"{volume.slug}/{k}" for k in outline]
+    groups: dict[str, int] = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # Extreme Unction, Holy Orders, Matrimony, each with its own Introduction.
+    assert groups == {"part-1": 8, "part-2": 13, "part-3": 13}
+    # The first edition's title page (sacramentsdogmat04pohl_1) and the copyright are 1917;
+    # the scan is the second edition, 1918.
+    assert doc.year == 1917 and doc.metadata["genre"] == "treatise"
+    assert doc.title == "The Sacraments: Extreme Unction, Holy Orders, Matrimony"
+    assert doc.metadata["bibliography"] == {
+        "full_title": "The Sacraments: A Dogmatic Treatise, Volume IV: Extreme Unction, "
+                      "Holy Orders, Matrimony",
+        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
+        "series": "Dogmatic Theology, vol. XI",
+        "edition": "Adapted and edited by Arthur Preuss; second, revised edition",
+        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1918,
+        "copyright": 1917, "nihil_obstat": "2 Apr. 1918", "imprimatur": "3 Apr. 1918"}
+    assert doc.collection == "medieval" and doc.author == P.POHLE
+    labels = {p.chapter_key: p.chapter_label for p in doc.passages}
+    assert labels[f"{volume.slug}/part-2/introduction"] == "Part II, Introduction"
+    assert labels[f"{volume.slug}/part-3/chapter-5"] == \
+        "Part III, Chapter V: The Church's Control Over Christian Marriage—Impediments"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The Readings lists are left out (Carter, 9 Dec 2026); two run over a page, and Parts II
+    # and III follow them.
+    assert not [q for q in text.split("\n\n") if P.is_readings(q)]
+    assert "Henry Charles Lea" not in text and "Sulerzyski" not in text
+    assert "Part II\n\nHoly Orders\n\nIntroduction\n\n" in text
+    assert "Part III\n\nMatrimony\n\nIntroduction\n\n" in text
+    # A canon's number is no call.
+    assert "expressly condemned in canon 3 of the same Session" in text            # p. 222
+    # Quotation marks after "The words" pair as printed.
+    assert 'The words "Increase and multiply" are on a level with "subdue the earth' in text
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p), p.anchor

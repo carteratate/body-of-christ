@@ -194,8 +194,23 @@ SACRAMENTS_3 = Volume("preuss-pohle-10-sacraments-3", "sacramentsdogmat03pohluof
                               imprimatur="16 Nov. 1917", publisher="B. Herder Book Co."),
                       first_published=1917)
 
+# The second edition. Dated by the first edition's title page, 1917, which is its copyright
+# too (Internet Archive sacramentsdogmat04pohl_1, leaves n6 and n7: nihil obstat 3 Apr. and
+# imprimatur 10 Apr. 1917); the third edition's verso (sacramentsdogmat04pohl_0, leaf n7)
+# lists "First Edition, 1917, Second Edition, 1918".
+SACRAMENTS_4 = Volume("preuss-pohle-11-sacraments-4", "sacramentsdogmat04pohluoft",
+                      "sacraments-extreme-unction-holy-orders-matrimony",
+                      "The Sacraments: Extreme Unction, Holy Orders, Matrimony",
+                      POHLE, 1918, "Dogmatic Theology, vol. XI",
+                      Imprint("The Sacraments: A Dogmatic Treatise, Volume IV: Extreme Unction, "
+                              "Holy Orders, Matrimony",
+                              "Adapted and edited by Arthur Preuss; second, revised edition",
+                              copyright=1917, nihil_obstat="2 Apr. 1918",
+                              imprimatur="3 Apr. 1918", publisher="B. Herder Book Co."),
+                      first_published=1917)
+
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
-           SACRAMENTS_2, SACRAMENTS_3)
+           SACRAMENTS_2, SACRAMENTS_3, SACRAMENTS_4)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
@@ -246,12 +261,12 @@ _AFTER = re.compile(r"(?i) (?:sqq?\b|f\.|ff\.|vols?\b|and \d|and [IVX]+\b|or \d|
 _PREUSS_MARKERS = _MARKERS | frozenset(
     "prop qu disp sess can tr ed th thes vol cfr verse vers".split())
 # Words a date or a count follows: "A.D. 250", "about 360", "born about 160", "+ 1600",
-# a council's "Canon 3", the book's own divisions ("(Article 1)", "Chapters 8 to 10"), and a
-# condemned proposition's number ("the proposition (No. 73) of Baius", "numbers 15 to 22"),
-# and a birth year ("Tertullian of Carthage (b. 160)").
+# a council's "Canon 3" or "canon 3", the book's own divisions ("(Article 1)", "Chapters 8 to
+# 10"), a condemned proposition's number ("the proposition (No. 73) of Baius", "numbers 15 to
+# 22"), and a birth year ("Tertullian of Carthage (b. 160)").
 _BEFORE = frozenset(
     "A.D. about born circa c. ca. + † verse year died as by of after than in = Sent., figure number "
-    "Canon Article Articles Chapter Chapters No. numbers b.".split())
+    "Canon canon Article Articles Chapter Chapters No. numbers b.".split())
 # A note's number never reaches this; a figure past it is a year, a page or a count.
 _LARGEST_CALL = 299
 _LARGEST_BOOK = 4      # "4 Kings"

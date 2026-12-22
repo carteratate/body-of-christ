@@ -11426,6 +11426,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/sacramentsdogmat04pohluoft/sacramentsdogmat04pohluoft_djvu.xml",
+  "sha256": "96bd54332a37a801f425a2c8c65a74f68dbdd84a42e11d9ebfd77d846a2121a1",
+  "bytes": 5560497,
+  "url": "https://archive.org/download/sacramentsdogmat04pohluoft/sacramentsdogmat04pohluoft_djvu.xml",
+  "acquired": "2026-12-08",
+  "hashed_on": "2026-12-22",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/sinnersguide00luis/sinnersguide00luis_djvu.xml",
   "sha256": "239b74b9e2e6a4e062824c30ec0ed456619aa6b756d7965a215d5af277629834",
   "bytes": 10628334,
