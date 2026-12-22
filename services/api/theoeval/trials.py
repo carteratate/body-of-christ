@@ -20,6 +20,7 @@ says nothing about the real judge's grades or the real providers' answers.
 """
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import io
 import os
@@ -58,11 +59,18 @@ class Step:
     args: tuple[str, ...]
     says: str  # what it does, in plain words
 
+    @property
+    def reads_corpus(self) -> bool:
+        return self.kind == "paid" or "--resolve-corpus" in self.args
+
     def command(self, **values: str) -> str:
         # A subscription step names the account it judges on: without CLAUDE_CONFIG_DIR the
         # preflight refuses (claude would read ~/.claude, which may be another login).
         account = [f"CLAUDE_CONFIG_DIR={values.get('account', ACCOUNT)}"] if self.kind == "subscription" else []
-        return " ".join([*account, ".venv/bin/python", "-m", self.module, *(a.format(**values) for a in self.args)])
+        # Production names the live vector alias on Railway; a checkout's .env does not, and the code's
+        # default ("chunks") no longer exists. The commands that read the live corpus name it.
+        corpus = ["QDRANT_READ_COLLECTION=chunks_live"] if self.reads_corpus else []
+        return " ".join([*account, *corpus, ".venv/bin/python", "-m", self.module, *(a.format(**values) for a in self.args)])
 
 
 @dataclass(frozen=True)
@@ -124,8 +132,10 @@ def trials() -> dict[int, Trial]:
         )),
         3: Trial(3, "One paid live search run on the ten smoke questions", (
             Step("offline", "theoeval",
-                 ("plan", "--suite", LIVE_SUITE, "--pipelines", PRODUCTION, "--approval", "--cap", "{cap}"),
-                 "Show the bill: the expected cost, the worst case, and whether the cap covers it. Sends nothing."),
+                 ("plan", "--suite", LIVE_SUITE, "--pipelines", PRODUCTION, "--approval", "--cap", "{cap}",
+                  "--resolve-corpus"),
+                 "Name the live corpus (read-only, about half a minute) and show the bill: the expected cost, "
+                 "the worst case, and whether the cap covers it. Buys nothing."),
             Step("paid", "theoeval",
                  ("run", "--suite", LIVE_SUITE, "--pipelines", PRODUCTION, "--paid", "--cap", "{cap}",
                   "--authorized-by", "{who}", "--run-id", LIVE_RUN),
@@ -203,7 +213,7 @@ def _only_git(real: Callable[..., Any]) -> Callable[..., Any]:
 
 
 def _provider_script():
-    """Four passages in each fresh-visitor collection, every provider healthy."""
+    """Four passages in each fresh-visitor collection but the first, every provider healthy."""
     from theoeval.ports import FakePassage, PortScript
     from theoeval.suites.defaults import recorded
 
@@ -216,6 +226,14 @@ def _provider_script():
         vector[(col, "hyde")] = ids[::-1]
         fts[col] = ids[:2]
         cohere[col] = {i: round(0.9 - 0.1 * n, 2) for n, i in enumerate(ids)}
+    # One collection finds far more than the merge keeps, so the rehearsal meets passages a live run
+    # names in its events but does not record.
+    col = recorded()["collections"][0]
+    many = [f"{col}-x{n}" for n in range(150)]
+    passages += [FakePassage(i, col, f"doc-{col}", f"Work {col}", f"Rehearsal passage {i}.", position=100 + n,
+                             chapter_key=f"{col}.x{n}") for n, i in enumerate(many)]
+    vector[(col, "query")], vector[(col, "hyde")], fts[col] = many[:50], many[50:100], many[100:]
+    cohere[col] = {i: round(0.9 - 0.001 * n, 3) for n, i in enumerate(many)}
     return PortScript.of(passages, vector=vector, fts=fts, cohere=cohere,
                          listwise={p.chunk_id: 0.8 for p in passages},
                          hyde={c: 1 for c in recorded()["collections"]})
@@ -262,8 +280,12 @@ def _stand_ins(home: Path, trial: int) -> Iterator[Any]:
         stack.enter_context(mock.patch.object(subprocess, "run", _only_git(subprocess.run)))
         stack.enter_context(mock.patch.object(subprocess, "Popen", _only_git(subprocess.Popen)))
         if trial == 3:
-            from theoeval import live
+            from theoeval import corpus_identity, live
             from theoeval.ports import fake_ports
+            from theoeval.suites.plan import CorpusIdentity
+
+            async def rehearsal_corpus():
+                return CorpusIdentity("rehearsal", "rehearsal-index", "rehearsal-embedding")
 
             @contextlib.asynccontextmanager
             async def no_clients():
@@ -273,6 +295,10 @@ def _stand_ins(home: Path, trial: int) -> Iterator[Any]:
                 return {d: "full" for d in document_ids}
 
             stack.enter_context(fake_ports(_provider_script()))
+            stack.enter_context(mock.patch.object(corpus_identity, "resolve", rehearsal_corpus))
+            stack.enter_context(mock.patch.object(corpus_identity, "quick", rehearsal_corpus))
+            stack.enter_context(mock.patch.object(corpus_identity, "resolve_now",
+                                                  lambda: asyncio.run(rehearsal_corpus())))
             stack.enter_context(mock.patch.object(live, "production_providers", no_clients))
             stack.enter_context(mock.patch.object(live, "documents_access", full_access))
         yield cli
@@ -354,6 +380,25 @@ def rehearse(number: int, home: Path | None = None, *, cap: str = "10") -> Rehea
     return r
 
 
+def _judgeable(run_id: str, home: Path) -> tuple[bool, str]:
+    """Plan the judging of the run's passages (nothing is sent), as the step after trial 3 will."""
+    from theoeval.artifacts import RunDir
+    from theoeval.calibration.sources import Source
+    from theoeval.judge.pools import candidates_from_run
+    from theoeval.records import StageEvent
+
+    try:
+        source = Source.load(run_id, home)
+        found = candidates_from_run(run_id, {a.attempt_id: a.case_id for a in source.attempts},
+                                    {a.attempt_id: a.arm_id for a in source.attempts},
+                                    RunDir.open(run_id, home).iter(StageEvent), source.passages)
+        for case in {a.case_id for a in source.attempts}:
+            source.sightings(case)
+    except Exception as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+    return bool(found), f"{len({c.passage.passage_id for c in found})} passages"
+
+
 def _checks(number: int, home: Path) -> list[tuple[str, bool, str]]:
     """What a successful trial leaves behind, checked from its files."""
     from theoeval.artifacts import ArtifactError, RunDir, latest_attempts
@@ -389,6 +434,10 @@ def _checks(number: int, home: Path) -> list[tuple[str, bool, str]]:
         out.append(("spend stayed under the cap", rd is not None and cap is not None and spent <= cap,
                     f"${spent} of ${cap} (stand-in prices: the providers' real rates on fake usage)"))
         spans = [s for s in rd.iter(ProviderSpan) if not s.cache_hit] if rd else []  # copies are no calls
+        named = rd is not None and "unresolved" not in (rd.manifest().corpus_publication, rd.manifest().vector_index,
+                                                        rd.manifest().embedding_version)
+        out.append(("the run names its corpus", named, rd.manifest().corpus_publication if rd else "no run"))
+        out.append(("its passages can be judged later", *_judgeable(LIVE_RUN, home)))
         out.append(("every paid call recorded", bool(spans) and all(s.billing == "paid" for s in spans),
                     f"{len(spans)} provider calls"))
     return out

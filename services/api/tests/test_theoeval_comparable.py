@@ -86,7 +86,8 @@ def test_the_cli_refuses_another_profile_or_another_scoring_version(monkeypatch)
                               "original-v1", None)
     version = {"r1": "scoring-v1", "r2": "scoring-v2"}
     monkeypatch.setattr("theoeval.artifacts.RunDir.open", staticmethod(
-        lambda run, home=None: SimpleNamespace(manifest=lambda: SimpleNamespace(metric_version=version[run]))))
+        lambda run, home=None: SimpleNamespace(manifest=lambda: SimpleNamespace(
+            metric_version=version[run], corpus_publication="p", vector_index="v", embedding_version="e"))))
     with pytest.raises(SystemExit, match="scoring-v1 and r2 by scoring-v2"):
         cli_ops._same_scoring("r1", "r2", [], [], "original-v1", None)
     version["r2"] = "scoring-v1"

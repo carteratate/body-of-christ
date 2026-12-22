@@ -123,7 +123,8 @@ def test_every_offline_command_runs_without_the_network(no_network):
     assert cli and cli == api
 
 
-def test_live_work_is_refused_not_attempted(no_network):
+def test_live_work_is_refused_not_attempted(no_network, monkeypatch):
+    monkeypatch.setattr("theoeval.corpus_identity.resolve_now", lambda: CORPUS)
     code, out = run("run", "--suite", "smoke-10")
     assert code == 3 and "--authorized-by" in out
     paid = ("run", "--suite", "smoke-10", "--paid", "--run-id", "p-1")
@@ -150,7 +151,7 @@ FORBIDDEN = {"anthropic", "openai", "cohere", "qdrant_client", "asyncpg", "httpx
 FORBIDDEN_APP = {"app.db", "app.rag.qdrant_client", "app.rag.api_keys"}
 # The paid live runner (#695, eval2b) is the one module whose job is to reach the real
 # providers, behind `run --paid`, its cap and Carter's approval; every other module may not.
-LIVE_MODULES = {"live.py"}
+LIVE_MODULES = {"live.py", "corpus_identity.py"}
 
 
 def test_no_theoeval_module_imports_a_provider_or_database_client():
@@ -363,7 +364,51 @@ PAID = ("run", "--suite", "smoke-10", "--pipelines", "hyde_cohere_luna_seats10t8
         "--paid", "--cap", "500", "--authorized-by", " Carter ", "--run-id", "live-1")
 
 
-def test_a_paid_run_hands_the_plan_and_cap_to_the_live_runner(fake_live):
+@pytest.fixture
+def live_corpus(monkeypatch):
+    """The corpus a paid command names itself, without reaching one."""
+    live = CorpusIdentity("batch-15+abc", "chunks-b15@10:ff", "m@3")
+    monkeypatch.setattr("theoeval.corpus_identity.resolve_now", lambda: live)
+    return live
+
+
+def test_a_typed_corpus_only_checks_the_live_one(fake_live, live_corpus):
+    fake = fake_live()
+    assert run(*PAID, "--corpus", "batch-15+abc")[0] == 0
+    assert fake.calls[0][0].corpus == live_corpus
+    with pytest.raises(SystemExit) as stop:
+        run(*PAID, "--vector-index", "chunks_live@1")
+    assert stop.value.code == 3 and len(fake.calls) == 1
+
+
+def test_a_corpus_that_cannot_be_named_refuses_the_paid_run(fake_live, monkeypatch):
+    from theoeval import corpus_identity
+
+    def broken():
+        raise corpus_identity.IdentityError("set QDRANT_READ_COLLECTION=chunks_live")
+    fake = fake_live()
+    monkeypatch.setattr(corpus_identity, "resolve_now", broken)
+    with pytest.raises(SystemExit) as stop:
+        run(*PAID)
+    assert stop.value.code == 3 and not fake.calls
+
+
+def test_two_runs_on_different_or_unnamed_corpora_are_not_compared(tmp_path):
+    from theoeval.cli_ops import _same_corpus
+    from theoeval.sample import run_sample
+
+    a, b, c = (run_sample("prayer", home=tmp_path, run_id=r) for r in ("a", "b", "c"))
+    _same_corpus("a", "b", tmp_path)
+    for rd, name in ((b, "batch-16"), (c, "unresolved")):
+        path = rd.path / "manifest.json"
+        path.write_text(path.read_text().replace(rd.manifest().corpus_publication, name))
+    with pytest.raises(SystemExit, match="could be the corpus"):
+        _same_corpus("a", "b", tmp_path)
+    with pytest.raises(SystemExit, match="does not record its corpus|does not record its publication"):
+        _same_corpus("a", "c", tmp_path)
+
+
+def test_a_paid_run_hands_the_plan_and_cap_to_the_live_runner(fake_live, live_corpus):
     from decimal import Decimal
 
     fake = fake_live()
@@ -374,7 +419,7 @@ def test_a_paid_run_hands_the_plan_and_cap_to_the_live_runner(fake_live):
     assert kw["cache"] is not None and plan.capture_inputs
 
 
-def test_a_paid_run_reports_a_refusal_and_a_stop_at_the_cap(fake_live):
+def test_a_paid_run_reports_a_refusal_and_a_stop_at_the_cap(fake_live, live_corpus):
     fake_live(raises=_FakeLive.PolicyRefused("a different cap than the run's"))
     code, out = run(*PAID)
     assert code == 3 and "a different cap" in out

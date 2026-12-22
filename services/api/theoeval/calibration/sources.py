@@ -19,6 +19,9 @@ from theoeval.records import Attempt, Manifest, Passage, StageEvent
 
 TEXTS = "texts.jsonl"
 
+# Stages that can cut a passage before a live run records it: only their events name it.
+EARLY_STAGES = frozenset({"retrieve:fts", "retrieve:query", "retrieve:hyde", "fuse"})
+
 # Stages after which a cut counts as "late": the passage survived retrieval and fusion and
 # was lost in reranking, trimming or display.
 LATE_STAGES = frozenset({
@@ -121,8 +124,8 @@ class Source:
                 continue
             shown = {p.passage_id: n + 1 for n, p in enumerate(self.displayed(a.attempt_id))}
             for e in self.events.get(a.attempt_id, ()):
-                if e.decision == "attached":
-                    continue
+                if e.decision == "attached" or (e.passage_id not in self.passages and e.stage in EARLY_STAGES):
+                    continue  # context, or a passage the merge cut (a live run records no more of it)
                 row = acc.setdefault(e.passage_id, {"displayed": False, "best": None, "pos": None, "late": False, "att": []})
                 if a.attempt_id not in row["att"]:
                     row["att"].append(a.attempt_id)

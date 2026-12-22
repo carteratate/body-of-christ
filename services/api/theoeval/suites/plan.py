@@ -48,6 +48,19 @@ class CorpusIdentity:
     def to_json(self) -> dict[str, str]:
         return dataclasses.asdict(self)
 
+    @property
+    def unresolved(self) -> list[str]:
+        """The parts nobody named. A real run refuses them, and so does the capture cache."""
+        return unresolved(self.to_json())
+
+
+UNRESOLVED = "unresolved"
+
+
+def unresolved(corpus: Mapping[str, Any]) -> list[str]:
+    return [k for k in ("publication", "vector_index", "embedding_version")
+            if str(corpus.get(k) or UNRESOLVED).strip().lower() in (UNRESOLVED, "unknown")]
+
 
 @dataclass(frozen=True)
 class PlanItem:

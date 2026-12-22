@@ -108,7 +108,7 @@ run here; CI runs them.
 | Parquet tables queried with DuckDB | offline-tested | `theoeval/export.py`; slice.py `test_every_table_reads_back_as_the_records_it_was_exported_from`, `test_a_failed_swap_puts_the_previous_export_back` | |
 | Generated runs outside Git; no production database dependency | offline-tested | contracts.py `test_a_run_directory_refuses_to_live_inside_git`; suites.py `test_the_cache_stays_outside_git`; offline.py `test_no_theoeval_module_imports_a_provider_or_database_client` | |
 | Case record (ID, question, legacy index, intent, tags, difficulty, mode, scopes, quota, assertions, split, family) | offline-tested | `records.Case`; contracts.py `test_a_focused_case_is_quota_ten_on_one_collection`; suites.py `test_related_paraphrases_share_a_family`; legacy metadata #745, approved (#756) | |
-| Manifest record (run, parent, SHA, dirty digest, dataset hashes, corpus, index, embedding, models, prompts, code, seeds, pricing date, versions) | offline-tested | `records.Manifest`; contracts.py `test_only_a_paid_manifest_records_a_cap_and_its_authorizer` | `--corpus`, `--vector-index`, `--embedding-version` default to "unresolved" (the `--corpus`, `--vector-index` and `--embedding-version` defaults in `cli_ops.register`); nothing reads them from the live corpus |
+| Manifest record (run, parent, SHA, dirty digest, dataset hashes, corpus, index, embedding, models, prompts, code, seeds, pricing date, versions) | offline-tested | `records.Manifest`; contracts.py `test_only_a_paid_manifest_records_a_cap_and_its_authorizer` | A paid run reads the corpus, index and embedding itself (`corpus_identity.py`, live.py tests); offline runs may still say "unresolved" |
 | Attempt record (live/replay/fixture, completion, degradation, fallback, spend, reservations) | offline-tested | `records.Attempt`; contracts.py `test_an_attempt_record_round_trips_through_json`; live.py `test_every_paid_call_is_reserved_and_settled` | |
 | Passage record (versioned IDs, anchor, span, reference, content and context hashes, voice, access, lifecycle) | offline-tested | `records.Passage` (`content_sha256`, `context_sha256`); contracts.py `test_a_corrected_attribution_or_changed_card_changes_what_a_judgment_joins_to` | |
 | Stage event (ranks, raw score, eligibility, reason, representative, source cap, cutoff) | offline-tested | `records.StageEvent`; contracts.py `test_a_stage_event_says_what_happened_in_the_shape_its_decision_needs`; tracing.py `test_every_event_is_a_valid_stage_event` | Keyword-search events carry ranks only, no raw score (contracts doc "Raw scores (G10)"), by choice: reading `ts_rank` would change production's SQL |
@@ -120,7 +120,7 @@ run here; CI runs them.
 | Held, retired or restricted material never exposed; excerpt-only shows the whole stored passage | offline-tested | judge.py `test_ineligible_passages_never_reach_a_judge`; cardtext.py `test_a_passage_that_is_not_live_never_shows_text_even_when_stored`, `test_an_excerpt_only_passage_shows_its_whole_stored_text` (#711) | |
 | Changed or unavailable inputs marked; no silent substitution of new text | offline-tested | judge.py `test_a_stale_capture_is_refused`, `test_missing_inputs_refuse_instead_of_closing_jobs`; cardtext.py `test_a_text_that_matches_no_hash_says_so` | |
 | Caching: stage-specific fingerprints with defaults, corpus, order, shape, prompts, model, settings, code | offline-tested | suites.py `test_a_fingerprint_needs_exactly_its_declared_inputs`, `test_a_changed_retrieval_model_changes_every_capture_key`, `test_every_stage_code_file_exists` | |
-| A weight change invalidates only derived scores; a republish invalidates retrieval | offline-tested | suites.py `test_invalidation_follows_the_stage_chain`, `test_a_plan_changes_with_corpus_defaults_or_suite` | The corpus identity is never resolved: `plan` and `run` default it to "unresolved" (the `--corpus`, `--vector-index` and `--embedding-version` defaults in `cli_ops.register`), so in real use a cached capture would survive a republish unless the operator passes `--corpus` |
+| A weight change invalidates only derived scores; a republish invalidates retrieval | offline-tested | suites.py `test_invalidation_follows_the_stage_chain`, `test_a_plan_changes_with_corpus_defaults_or_suite` | The live identity is resolved for every paid run and part of every capture key; an unnamed corpus is never cached (`test_a_plan_that_does_not_name_its_corpus_is_refused_and_never_cached`) |
 | Judgment reuse needs identical question, text, attribution, context and rubric | offline-tested | suites.py `test_judgment_reuse_depends_on_what_was_judged_not_how_it_was_retrieved`; judge.py `test_changed_attribution_is_never_filed_under_the_old_subject` | |
 | Batch provenance kept; independent vs batched judgments distinguished | offline-tested | `Judgment.batch_id`, `batch_position`; calibration.py `test_plan_covers_every_condition_without_mixing_questions` | |
 | A fresh repetition never reuses the cached draw | offline-tested | suites.py `test_arms_are_interleaved_and_repetitions_are_fresh_draws`; live.py `test_a_degraded_capture_is_not_cached` | |
@@ -422,9 +422,8 @@ judging requests with retries):
   That recording leaves production's results unchanged stays offline-tested (the tracing
   golden tests); Trial 3 adds only Carter's look at whether the results match TheoCorpus;
 - the cost meter against the forecast, at real prices;
-- the capture cache keeping the searches for later judging (G23). Trial 3 runs as written:
-  its capture keys record the corpus as "unresolved", which matters only when a cached
-  capture is reused after a republish (see "What blocks real use").
+- the capture cache keeping the searches for later judging (G23), under the live corpus's
+  identity, which the run reads and checks itself (`theoeval/corpus_identity.py`).
 
 ## What blocks real use
 
@@ -449,10 +448,9 @@ Steps marked **Carter** are his.
 1. **Carter:** the go-ahead for Trial 3, under the $10 cap he set on 21 Dec: one paid run of
    production on smoke-10 (about $0.36 expected). Nothing paid can start without it, and
    Trial 3 runs as `trials.md` writes it.
-2. Before cached searches are reused across a corpus republish (agent work, not Carter's):
-   record the corpus identity, by passing `--corpus`, `--vector-index` and
-   `--embedding-version` to `plan` and `run` or by resolving them automatically. Today they
-   default to "unresolved", so a cached capture would survive a republish.
+2. Done: a paid run names the corpus publication, vector index and embedding itself, refuses
+   when they disagree or change, and never caches or compares a search whose corpus is unnamed
+   (`theoeval/corpus_identity.py`).
 
 **Before any real comparison of setups:**
 1. Done: the dashboard scores on the frozen pool and gives no rank to a setup that can't be
