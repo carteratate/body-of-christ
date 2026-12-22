@@ -83,6 +83,19 @@ ALLOW_EMPTY = {
     "case.arms[].lost[].cut.raw_score",
     "case.arms[].lost[].speaker",
     "case.arms[].lost[].voice",
+    # the funnel: no fixture search drops a passage from its own list (its reasons stay empty),
+    # merges a near-duplicate, or records a priced, named call or a score at the shortlist
+    # (tests/test_theoeval_funnel.py covers the counting)
+    "case.arms[].funnel.all.paths[].reasons",
+    "case.arms[].funnel.collections[].paths[].reasons",
+    # no provider fails in the prayer fixture
+    "case.arms[].funnel.problems",
+    "funnel_part.calls[].estimated_usd",
+    "funnel_part.calls[].models",
+    "funnel_part.passages[].merged_into",
+    "funnel_part.passages[].merged_into_reference",
+    "funnel_part.passages[].raw_score",
+    "funnel_part.passages[].score_source",
     # the passage drawer's optional fields: the offline runs attach, merge and source-cap nothing on these passages
     "passage.events[].attached_to",
     "passage.events[].merged_into",
@@ -184,6 +197,10 @@ def build() -> dict[str, Any]:
             "case_synthetic": syn_case,
             "passage": get(f"/api/runs/{judging.path.name}/attempts/{arm['attempt_id']}/passages/{lost}"),
             "passage_synthetic": get(f"{syn}/attempts/{syn_arm['attempt_id']}/passages/{syn_lost['passage_id']}"),
+            # One step's passages, cuts first, and one search's finds (the funnel's panel).
+            "funnel_part": get(f"/api/runs/{judging.path.name}/attempts/{arm['attempt_id']}/funnel/shortlist",
+                               collection="church-fathers"),
+            "funnel_part_synthetic": get(f"{syn}/attempts/{syn_arm['attempt_id']}/funnel/path:query"),
             "citations": get("/api/runs/contract-cites/views/citations"),
             # The eight-arm synthetic run has no citation setups: the view's empty state.
             "citations_synthetic": get(f"{syn}/views/citations"),

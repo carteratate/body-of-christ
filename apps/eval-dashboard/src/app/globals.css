@@ -613,3 +613,192 @@ details.transition .instance { margin: 0.3rem 0 0.6rem; }
 tr.cut td { opacity: 0.75; }
 /* A number cell with notes under it wraps instead of widening the table. */
 td.n.wrap { white-space: normal; min-width: 7rem; max-width: 10rem; }
+
+/* The question page's funnel (components/Funnel.tsx) */
+.fgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  gap: 1rem;
+}
+.funnel h3 {
+  margin: 0 0 0.6rem;
+}
+.frow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) 5.6rem;
+  gap: 0 0.75rem;
+  align-items: end;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.frow svg {
+  display: block;
+  width: 100%;
+}
+.fname {
+  font-size: 0.85rem;
+  line-height: 1.15;
+  padding-bottom: 0.15rem;
+}
+.fcount {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.fcount span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+button.frow:hover,
+button.frow:focus-visible,
+button.frow[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  outline: none;
+}
+button.frow:focus-visible,
+.fpaths button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.fcorpus {
+  fill: color-mix(in srgb, var(--accent) 45%, var(--card));
+}
+.fjoin {
+  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.fjoin.far {
+  fill: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.fjoin.cuts {
+  fill: color-mix(in srgb, var(--explore-line) 26%, transparent);
+}
+.flane {
+  cursor: pointer;
+}
+.flane:hover rect {
+  opacity: 0.75;
+}
+.fg-0 { fill: var(--g0); }
+.fg-1 { fill: var(--g1); }
+.fg-2 { fill: var(--g2); }
+.fg-3 { fill: var(--g3); }
+.fg-4 { fill: var(--g4); }
+.fg-unjudged {
+  fill: color-mix(in srgb, var(--muted) 14%, var(--card));
+  stroke: var(--muted);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.fpaths {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0 0;
+}
+.fpaths button,
+.fsetup {
+  position: relative;
+  font-size: 0.78rem;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+}
+.fpaths button:hover,
+.fpaths button[aria-pressed="true"],
+.fsetup[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--card));
+}
+.ftip {
+  display: none;
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+  width: min(300px, 80vw);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  padding: 0.4rem 0.55rem;
+  font-size: 0.8rem;
+  text-align: left;
+  pointer-events: none;
+}
+button:focus-visible > .ftip {
+  display: block;
+}
+@media (hover: hover) {
+  button:hover > .ftip {
+    display: block;
+  }
+}
+.fkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+}
+.fkey i {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 2px;
+  vertical-align: -0.1rem;
+}
+.fk-0 { background: var(--g0); }
+.fk-1 { background: var(--g1); }
+.fk-2 { background: var(--g2); }
+.fk-3 { background: var(--g3); }
+.fk-4 { background: var(--g4); }
+.fk-unjudged { background: color-mix(in srgb, var(--muted) 14%, var(--card)); border: 1px solid var(--muted); }
+.fwarn { color: var(--explore-line); font-weight: 600; }
+.fk-corpus { background: color-mix(in srgb, var(--accent) 45%, var(--card)); }
+.fk-cut { background: color-mix(in srgb, var(--explore-line) 35%, transparent); }
+.fpassages {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.fpassages li {
+  border-bottom: 1px solid var(--line);
+}
+.fpass {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  padding: 0.45rem 0.35rem;
+}
+.fpass:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.fline {
+  display: block;
+}
+.fopen {
+  padding: 0 0.5rem 0.6rem;
+}
+.fopen h4 {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 0.85rem;
+}
+@media (max-width: 520px) {
+  .frow {
+    grid-template-columns: 5.6rem minmax(0, 1fr) 4.6rem;
+    gap: 0 0.4rem;
+  }
+}

@@ -32,12 +32,13 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
+from theoeval import corpus_counts, funnel
 from theoeval.artifacts import default_home
 from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
 from theoeval.hashing import sha256
 from theoeval.plain import add_plain, arm_meaning
-from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, StageEvent
+from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, ProviderSpan, StageEvent
 from theoeval.scoring import ORIGINAL, PROFILES, Profile
 from theoeval.scoring_run import (
     case_pools,
@@ -261,6 +262,8 @@ def _fixture_texts() -> tuple[dict[str, str], set[str]]:
 def text_for(p: dict[str, Any], texts: dict[str, str], bad: set[str]) -> tuple[str | None, str | None]:
     """(text, why it is withheld). Text is resolved locally by exact hash, shown only for a live
     passage, and for an excerpt-only passage is the whole stored passage (never more)."""
+    if p.get("lifecycle") == "not recorded":
+        return None, "this run saved no title or text for this passage: it was cut before the step that saves them"
     if p.get("lifecycle") != "live":
         return None, f"{p.get('lifecycle')} passage: its text is never shown"
     h = p.get("content_sha256")
@@ -610,6 +613,13 @@ class RunReader:
                          [ids] if ids is not None else None)
         return {r["passage_id"]: r for r in rows}
 
+    @staticmethod
+    def _bare(passage_id: str, collection: str | None) -> dict[str, Any]:
+        """A passage only the events name. A live run saves the passages the merge passed on, so
+        one a search found and the merge cut has no record: nothing but its id and collection."""
+        return {**dict.fromkeys(Passage.model_fields), "passage_id": passage_id, "collection": collection,
+                "lifecycle": "not recorded"}
+
     def _card(self, p: dict[str, Any], case_id: str, with_text: bool = True) -> dict[str, Any]:
         g = self.basis_grades[0].get((case_id, p["passage_id"]))
         out = {k: p[k] for k in ("passage_id", "document_id", "reference", "collection", "document_title", "author",
@@ -670,6 +680,9 @@ class RunReader:
         for a in attempts:
             shown = displayed(self.events, a.attempt_id)
             s = sets.get(a.displayed_set_hash or "")
+            lost, answered = self.losses(a.attempt_id, case_id, passages), self._answered(a.attempt_id)
+            for x in lost:
+                x["cut"]["reason"] = funnel.reason_of(x["cut"]["reason"], answered)
             out_arms.append({
                 "arm_id": a.arm_id, "label": arms_by_id[a.arm_id].label, "code": arms_by_id[a.arm_id].code,
                 "meaning": arm_meaning(arms_by_id[a.arm_id]),
@@ -678,8 +691,9 @@ class RunReader:
                 "displayed": [{"rank": i, **self._card(passages[p], case_id),
                                "attached": self.attached(a.attempt_id, case_id, p, passages)}
                               for i, p in enumerate(shown, start=1)],
-                "lost": self.losses(a.attempt_id, case_id, passages),
+                "lost": lost,
                 "stages": self.stage_flow(a.attempt_id, case_id),
+                "funnel": self.funnel(a, passages),
                 "set": None if s is None else {"complementarity": s[0], "holistic": s[1], "judgment_ids": s[2]},
                 "scores": {prof: {"value": r["value"], "components": json.loads(r["components"] or "{}"),
                                   "pool_version": r["pool_version"], "eligible": r["eligible"], "missing": r["missing"]}
@@ -692,7 +706,103 @@ class RunReader:
                         or "found only by another run judged into the same fixed set"}
                        for pid in self.basis_grades[1].get(case_id, [])), key=lambda r: (-(r["grade"] if r["grade"] is not None else -1), r["passage_id"]))
         return {"run": self.run_summary(), "indicators": self.indicators(), "case": self._case(case_id),
-                "pool": pool, "arms": out_arms}
+                "pool": pool, "corpus": self.corpus(case_id), "arms": out_arms}
+
+    # -- the funnel (theoeval/funnel.py) ----------------------------------------------
+
+    def corpus(self, case_id: str) -> dict[str, Any]:
+        """The top of the funnel: how many passages each collection holds, and whether this
+        question's own filters narrow that further."""
+        c = self.cases.get(case_id)
+        return {**corpus_counts.load(), "narrowed": bool(c and c.scopes)}
+
+    @cached_property
+    def _events_by_attempt(self) -> dict[str, list[StageEvent]]:
+        out: dict[str, list[StageEvent]] = defaultdict(list)
+        for e in self.events:
+            out[e.attempt_id].append(e)
+        return out
+
+    def _collection_of(self, e: StageEvent) -> str:
+        p = self.passage_records.get(e.passage_id)
+        return p.collection if p else e.collection or "unknown"
+
+    def funnel(self, a: Attempt, passages: dict[str, dict[str, Any]]) -> dict[str, Any]:
+        """Every part's counts, for the whole search and for each collection it searched."""
+        events = self._events_by_attempt.get(a.attempt_id, [])
+        grades = {p: g[0] if (g := self.basis_grades[0].get((a.case_id, p))) else None for p in passages}
+        mine: dict[str, list[StageEvent]] = {c: [] for c in a.collections or ()}
+        for e in events:
+            mine.setdefault(self._collection_of(e), []).append(e)
+        d = a.degradations
+        return {"all": funnel.summary(funnel.build(events, degradations=d), grades),
+                "collections": [
+                    {"collection": c, **funnel.summary(funnel.build(evs, order=events, degradations=d), grades)}
+                    for c, evs in mine.items()],
+                "problems": funnel.problems(d)}
+
+    def funnel_part(self, attempt_id: str, part: str, collection: str | None = None) -> dict[str, Any]:
+        """One part of one search's funnel, passage by passage: its place in and out, its score,
+        why it was cut, which searches found it, and what became of it in the end."""
+        a = next((a for a in self.attempts if a.attempt_id == attempt_id), None)
+        if a is None:
+            raise NotFound(f"no attempt {attempt_id}")
+        events = self._events_by_attempt.get(attempt_id, [])
+        evs = [e for e in events if self._collection_of(e) == collection] if collection else events
+        f = funnel.build(evs, order=events, degradations=a.degradations)
+        p = next((p for p in [*f.paths, *f.parts] if p.key == part), None)
+        if p is None:
+            raise NotFound(f"no step {part} in this search")
+        shown = {pid: i for i, pid in enumerate(displayed(events, attempt_id), start=1)}
+        fates = funnel.fates(f)
+        where = {e.passage_id: self._collection_of(e) for e in evs}
+        passages = self.passages(list({r.passage_id for r in p.rows} | {r.merged_into for r in p.rows if r.merged_into}))
+        grades = {pid: g[0] if (g := self.basis_grades[0].get((a.case_id, pid))) else None for pid in passages}
+        rows = []
+        for r in p.rows:
+            c = passages.get(r.passage_id, {})
+            into = passages.get(r.merged_into or "", {})
+            rows.append({**asdict(r), "grade": grades.get(r.passage_id), "reference": c.get("reference"),
+                         "document_title": c.get("document_title"), "author": c.get("author"),
+                         "collection": c.get("collection") or where.get(r.passage_id), "recorded": bool(c),
+                         "merged_into_reference": into.get("reference") or into.get("document_title"),
+                         "found_by": f.found_by.get(r.passage_id, []), "shown_as": shown.get(r.passage_id),
+                         "lost": self._fate(fates.get(r.passage_id))})
+        return {"attempt_id": attempt_id, "arm_id": a.arm_id, "collection": collection, "part": p.key,
+                "stages": p.stages, "came_in": p.came_in, "out": len(p.out), "cut": len(p.cut),
+                "cutoffs": [{"stage": s, "values": v} for s, v in p.cutoffs.items()],
+                "reasons": funnel.reasons(p),
+                "out_grades": funnel.histogram(p.out, grades), "cut_grades": funnel.histogram(p.cut, grades),
+                "calls": self._calls(attempt_id, p.stages), "passages": rows}
+
+    @staticmethod
+    def _fate(fate: tuple[str, funnel.Row] | None) -> dict[str, Any] | None:
+        if fate is None:
+            return None
+        key, r = fate
+        return {"part": key, "stage": r.stage, "decision": r.decision, "reason": r.reason}
+
+    def _answered(self, attempt_id: str) -> bool:
+        a = next(a for a in self.attempts if a.attempt_id == attempt_id)
+        return funnel.ai_answered({e.stage for e in self._events_by_attempt.get(attempt_id, [])}, a.degradations)
+
+    def _calls(self, attempt_id: str, stages: list[str]) -> list[dict[str, Any]]:
+        """The provider calls behind a part, for the whole search (a call can serve several
+        collections). The sample answer and its vector belong to the sample-answer search."""
+        want = set(stages)
+        if "retrieve:hyde" in want:
+            want |= {"hyde", "hyde_genre"}
+        spans = [s for s in self.records("provider_spans", ProviderSpan)
+                 if s.attempt_id == attempt_id and s.stage in want]
+        out = []
+        for stage in dict.fromkeys(s.stage for s in spans):
+            mine = [s for s in spans if s.stage == stage]
+            timed = [(s.end_ns - s.start_ns) / 1e6 for s in mine if not s.cache_hit]
+            priced = [float(s.standalone_cost_usd) for s in mine if s.standalone_cost_usd is not None]
+            out.append({"stage": stage, "calls": len(mine), "longest_ms": max(timed) if timed else None,
+                        "estimated_usd": sum(priced) if priced else None,
+                        "models": sorted({s.model for s in mine if s.model})})
+        return out
 
     def losses(self, attempt_id: str, case_id: str, passages: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
         """Each passage the attempt saw but did not display, with the stage that lost it: the first
@@ -718,7 +828,8 @@ class RunReader:
         """, [attempt_id])
         out = []
         for r in rows:
-            out.append({**self._card(passages[r["passage_id"]], case_id, with_text=False), "cut": {
+            p = passages.get(r["passage_id"]) or self._bare(r["passage_id"], r["collection"])
+            out.append({**self._card(p, case_id, with_text=False), "cut": {
                 k: r[k] for k in ("stage", "stage_seq", "stage_id", "decision", "reason", "input_rank", "cutoff",
                                   "collection", "raw_score", "merged_into")}})
         out.sort(key=lambda r: (-(r["grade"] if r["grade"] is not None else -1), r["cut"]["stage_seq"]))
@@ -757,14 +868,18 @@ class RunReader:
         if a is None:
             raise NotFound(f"no attempt {attempt_id}")
         p = self.passages([passage_id]).get(passage_id)
-        if p is None:
-            raise NotFound(f"no passage {passage_id}")
         events = self.rows("""
             SELECT stage_seq, stage, stage_id, parent_stage_ids, path, path_label, collection, input_rank, output_rank,
                    raw_score, score_source, eligible, decision, reason, merged_into, attached_to, relation, source_cap, cutoff
             FROM stage_events WHERE attempt_id = ? AND passage_id = ? ORDER BY stage_seq, path_label
         """, [attempt_id, passage_id])
+        if p is None:
+            if not events:
+                raise NotFound(f"no passage {passage_id}")
+            p = self._bare(passage_id, events[0]["collection"])
+        answered = self._answered(attempt_id)
         for e in events:
+            e["reason"] = funnel.reason_of(e["reason"], answered)
             e["parent_stage_ids"] = json.loads(e["parent_stage_ids"] or "[]")
         return {"run": self.run_summary(), "indicators": self.indicators(), "attempt_id": attempt_id,
                 "arm_id": a.arm_id, "passage": self._card(p, a.case_id), "events": events}
@@ -889,6 +1004,10 @@ def make_app(home: Path | None = None) -> FastAPI:
     @app.get("/api/runs/{run_id}/attempts/{attempt_id}/passages/{passage_id}")
     def passage(run_id: str, attempt_id: str, passage_id: str):
         return with_reader(run_id, lambda r: r.passage_trace(attempt_id, passage_id))
+
+    @app.get("/api/runs/{run_id}/attempts/{attempt_id}/funnel/{part}")
+    def funnel_part(run_id: str, attempt_id: str, part: str, collection: str | None = None):
+        return with_reader(run_id, lambda r: r.funnel_part(attempt_id, part, collection))
 
     @app.get("/api/runs/{run_id}/views/{name}")
     def view(run_id: str, name: str, request: Request):

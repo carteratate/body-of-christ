@@ -57,6 +57,14 @@ Double-click a number to open it straight at its records.
   streaks; tokens used), the preflight, every version of every pool under
   `$THEOEVAL_HOME/pools` with what it added and this run's coverage, and the calibration
   agreement report with its forecast. All of it is read from files; nothing starts a judge.
+- **Funnel** (top of the question inspector): one search drawn from everything a collection
+  holds, through what each search path found, the merge (RRF), the shortlist, Cohere's rerank
+  and the AI's pick, to the cards shown: for all collections together and for each one. Bars
+  are divided by grade. Hover a step for its counts; click it for every passage it kept or cut,
+  with its place in and out, score, reason, the searches that found it and what became of it.
+  The counts come from `services/api/theoeval/funnel.py`. The collection sizes are a dated count
+  of the live corpus (`theoeval/suites/corpus_counts.json`), refreshed with
+  `services/api/scripts/count_corpus_passages.py --write` (one read-only query) after a publish.
 - **Question inspector**: per arm, the displayed cards with their grades and text, the
   passages it lost, its stage flow, and both profiles' scores. Click a lost passage (or
   focus it and press Enter; arrow keys move, Escape closes) to see the stage that removed

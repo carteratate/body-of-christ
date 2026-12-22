@@ -3,8 +3,12 @@
 import { CardText } from "./CardText";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Grade } from "./Grade";
+import { PassagePath } from "./PassagePath";
 import { DECISION, reasonText, stageName } from "@/lib/plain";
-import type { CaseArm, PassageTrace } from "@/lib/types";
+import type { CaseArm, Cut, PassageTrace } from "@/lib/types";
+
+// The runner records the AI's refusals at the duplicate check; they are the AI's, as the funnel says.
+const cutStage = (c: Cut) => (c.reason === "below_include_floor" ? "listwise" : c.stage);
 
 // The passages an attempt saw but did not show. Click one (or focus it and press Enter;
 // arrow keys move between them, Escape closes) to see the stage that removed it, the
@@ -78,10 +82,12 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
               <span>
                 {(l.reference ?? l.document_title) ? (
                   <span className="ref">{l.reference ?? l.document_title}</span>
-                ) : null}
+                ) : (
+                  <span className="muted">Title not saved</span>
+                )}
                 <span className="meta"> {[l.author, l.collection].filter(Boolean).join(" · ")}</span>
                 <div className="cutby">
-                  dropped at <b>{stageName(l.cut.stage)}</b>
+                  dropped at <b>{stageName(cutStage(l.cut))}</b>
                   {l.cut.decision === "not_selected" ? " (the AI did not choose it; it gives no reason)" : ""}
                 </div>
               </span>
@@ -95,7 +101,7 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
             Close <span className="kbd">Esc</span>
           </button>
           <h3>
-            <Grade g={selected.grade} /> {selected.reference ?? selected.document_title}
+            <Grade g={selected.grade} /> {selected.reference ?? selected.document_title ?? "Title not saved"}
           </h3>
           <p className="meta">
             {[selected.author, selected.document_title, selected.collection, `setup ${arm.arm_id}`]
@@ -104,7 +110,7 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
           </p>
           <div className="panel removed" data-testid="loss-stage">
             <div>
-              Dropped at <strong>{stageName(selected.cut.stage)}</strong> (step {selected.cut.stage_seq}):{" "}
+              Dropped at <strong>{stageName(cutStage(selected.cut))}</strong> (step {selected.cut.stage_seq}):{" "}
               <strong>{DECISION[selected.cut.decision] ?? selected.cut.decision}</strong>.
             </div>
             <div>
@@ -127,35 +133,7 @@ export function LostPassages({ runId, arm }: { runId: string; arm: CaseArm }) {
           {error && <p className="error">{error}</p>}
           {!trace && !error && <p className="muted">Loading…</p>}
           {trace && (
-            <table data-testid="loss-trace">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Step</th>
-                  <th>Decision</th>
-                  <th className="n">Place in</th>
-                  <th className="n">Place out</th>
-                  <th className="n">Score</th>
-                  <th>Why</th>
-                </tr>
-              </thead>
-              <tbody>
-                {trace.events.map((e, i) => (
-                  <tr key={i} className={["dropped", "merged", "not_selected"].includes(e.decision) ? "removed" : ""}>
-                    <td>{e.stage_seq}</td>
-                    <td>
-                      {stageName(e.stage)}
-                      {e.path_label ? <span className="muted small"> {e.path_label}</span> : null}
-                    </td>
-                    <td>{DECISION[e.decision] ?? e.decision}</td>
-                    <td className="n">{e.input_rank ?? "—"}</td>
-                    <td className="n">{e.output_rank ?? "—"}</td>
-                    <td className="n">{e.raw_score ?? "—"}</td>
-                    <td className="small">{reasonText(e.reason) ?? ""}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <PassagePath events={trace.events} />
           )}
           {trace && <CardText c={trace.passage} label="Passage text" open />}
         </aside>
