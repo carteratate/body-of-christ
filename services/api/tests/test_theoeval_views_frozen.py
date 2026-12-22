@@ -7,6 +7,8 @@ from __future__ import annotations
 import json
 import shutil
 
+import pytest
+
 from theoeval.artifacts import read_jsonl
 from theoeval.cli_ops import FROZEN_CHOICE, score_against_pool
 from theoeval.judge.jobs import JobItem, JudgeJob
