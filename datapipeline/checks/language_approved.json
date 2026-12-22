@@ -10011,6 +10011,16 @@
  },
  {
   "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p12",
+  "collection": "medieval",
+  "title": "Christology",
+  "language": "la",
+  "words": 17,
+  "starts": "unmistakable texts e g john x",
+  "sha1": "df574074caa3d7a27c46d2cc458e981b1ba736f9"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
   "anchor": "christology/part-1/chapter-2/section-1/article-2/from-p20",
   "collection": "medieval",
   "title": "Christology",
@@ -10256,8 +10266,8 @@
   "title": "Christology",
   "language": "la",
   "words": 41,
-  "starts": "se desaevientis excepit caro ilia id",
-  "sha1": "b51de9baa934edf4e81b2b3e4c812b3fa6fe535d"
+  "starts": "se desaevientis excepit caro illa id",
+  "sha1": "ccec740d3b61b2189f6e64d5b374716b97daeb42"
  },
  {
   "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
@@ -10485,6 +10495,16 @@
   "collection": "medieval",
   "title": "Christology",
   "language": "la",
+  "words": 37,
+  "starts": "voces accipit sicut patres docuerunt quod",
+  "sha1": "383fd45cf68c1d168fa03c9dfd3e36b128f88fa4"
+ },
+ {
+  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p43",
+  "collection": "medieval",
+  "title": "Christology",
+  "language": "la",
   "words": 28,
   "starts": "duos unam credimus esse filii naturam",
   "sha1": "5a4174859c887a3376d92b9717ebb35a1c0f24dd"
@@ -10498,16 +10518,6 @@
   "words": 28,
   "starts": "epistola ad acac melit ea ex",
   "sha1": "cd493025c6e8daddce4eb406db9935015a82d6bc"
- },
- {
-  "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
-  "anchor": "christology/part-2/chapter-1/section-1/article-1/from-p43",
-  "collection": "medieval",
-  "title": "Christology",
-  "language": "la",
-  "words": 37,
-  "starts": "voces accipit sicut patres docuerunt quod",
-  "sha1": "e39c51caf2314a4da538c5ce8056e14101867f88"
  },
  {
   "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
