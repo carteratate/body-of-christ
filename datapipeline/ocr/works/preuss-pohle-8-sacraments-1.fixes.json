@@ -8264,6 +8264,12 @@
   "why": "p. 267: note call 4 misread as \"'*\". Checked against the page image."
  },
  {
+  "passage": "0195",
+  "find": "says St. Augustine.2",
+  "replace": "says St. Augustine.3",
+  "why": "p. 266: note call 3 in the print, misread as 2. Checked against the page image."
+ },
+ {
   "passage": "0196",
   "find": "Wliy are",
   "replace": "Why are",
