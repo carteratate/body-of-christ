@@ -130,7 +130,7 @@ def _plan(args: argparse.Namespace):
         corpus = _live_corpus(corpus)
     return build_plan(
         suite, args.scenario, _arms(args.arms, args.pipelines), corpus=corpus,
-        repetitions=args.repetitions, seed=args.seed,
+        repetitions=args.repetitions, seed=args.seed, exhaustive=args.exhaustive or 0,
     )
 
 
@@ -151,6 +151,13 @@ def _positive_int(text: str) -> int:
     value = int(text)
     if value <= 0:
         raise argparse.ArgumentTypeError(f"must be a positive number of tokens, got {text}")
+    return value
+
+
+def _depth_factor(text: str) -> int:
+    value = int(text)
+    if not 2 <= value <= 10:
+        raise argparse.ArgumentTypeError(f"looks 2 to 10 times deeper, got {text}")
     return value
 
 
@@ -498,8 +505,10 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
     # Every run's passage jobs: which pools, versions and rubrics were judged, and where.
     judged_in: list[tuple[RunDir, JobBook]] = []
     used: set[tuple[str, int | None, str]] = set()
-    runs = rd.path.parent
-    for path in sorted(p for p in runs.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()):
+    # A loss sample (judge/losses.py) grades a biased few to measure what each stage lost: it never scores.
+    judging = sorted(p for p in rd.path.parent.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()
+                     and not (p / "loss_sample.json").exists())
+    for path in judging:
         try:
             other = RunDir.open(path.name, home)
             book = JobBook.load(other)
@@ -537,7 +546,7 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
     names.add(rd.path.name)  # its own judgments too (set judgments, a fixture's grades)
     # Its judging runs too, even one that holds only set and preference jobs (every passage it
     # saw was judged by another run of the pool).
-    for path in sorted(p for p in runs.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()):
+    for path in judging:
         try:
             if RunDir.open(path.name, home).manifest().parent_run_id == run_id:
                 names.add(path.name)
@@ -706,6 +715,9 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
         p.add_argument("--max-card-tokens", type=_positive_int, default=MAX_CARD_TOKENS,
                        help="the largest listwise card the worst case assumes (the code sends whole passages)")
         p.add_argument("--cap", metavar="USD", help="the spend cap in dollars")
+        p.add_argument("--exhaustive", type=_depth_factor, nargs="?", const=3, metavar="N",
+                       help="also keep what the search lost before and in the merge, looking N times deeper "
+                            "(default 3) after each search; free of provider cost (theoeval.discards)")
 
     p = sub.add_parser("plan", help="a dry-run plan and budget forecast for a suite (calls nothing)")
     plan_options(p)

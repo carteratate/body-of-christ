@@ -105,6 +105,16 @@ def _judged_elsewhere(run: RunDir, pool_name: str) -> set[tuple[str, str]]:
     return out
 
 
+def create_judging_run(src: Source, run_id: str, at: datetime, home: Path | None) -> RunDir:
+    """A new judging run of ``src``. A live source is ``paid``, with its cap; the judging run
+    spends no dollars. Validated before it is written, so a bad manifest never reaches disk."""
+    return RunDir.create(Manifest.model_validate(src.manifest.model_copy(update={
+        "run_id": run_id, "parent_run_id": src.run_id, "created_at": at, "mode": "subscription",
+        "cap_usd": None, "authorized_by": None,
+        "judge_version": "|".join(r.version for r in RUBRICS.values()),
+    }).model_dump()), home)
+
+
 def prepare_captured_run(
     source_run: str, *, run_id: str, home: Path | None, model: str, effort: str | None,
     suite_cases: dict[str, Case] | None = None,
@@ -126,14 +136,7 @@ def prepare_captured_run(
         if run.manifest().parent_run_id != source_run:
             raise ArtifactError(f"run {run_id} judges {run.manifest().parent_run_id}, not {source_run}")
     else:
-        # A live source is ``paid``, with its cap; the judging run spends no dollars. Validated
-        # before it is written, so a bad manifest never reaches disk.
-        manifest = Manifest.model_validate(src.manifest.model_copy(update={
-            "run_id": run_id, "parent_run_id": source_run, "created_at": at, "mode": "subscription",
-            "cap_usd": None, "authorized_by": None,
-            "judge_version": "|".join(r.version for r in RUBRICS.values()),
-        }).model_dump())
-        run = RunDir.create(manifest, home)
+        run = create_judging_run(src, run_id, at, home)
 
     cases = {**(suite_cases or {}), **{c.case_id: c for c in RunDir.open(source_run, home).iter(Case)}}
     have_cases = {c.case_id for c in run.iter(Case)}

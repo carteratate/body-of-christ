@@ -77,6 +77,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar
 from unittest import mock
 
+from theoeval import discards
 from theoeval.artifacts import RunDir, latest_attempts, register_append_only
 from theoeval.corpus_identity import IdentityError, Resolver, Unreadable, patiently, same_quick
 from theoeval.export import export_run
@@ -987,7 +988,8 @@ def _drop_doubtful_captures(rd: RunDir, cache: StageCache, capture_inputs) -> No
             continue
         buyer = rd.path.parent / bought_in
         if not (buyer / "manifest.json").exists() or (buyer / UNCHECKED_MARK).exists():
-            cache.discard("retrieval", inputs)
+            for stage in ("retrieval", "discards"):
+                cache.discard(stage, inputs)
 
 
 def _set_aside(rd: RunDir, cache: StageCache, capture_inputs, items: Iterable[tuple[PlanItem, str]], why: str) -> None:
@@ -995,7 +997,8 @@ def _set_aside(rd: RunDir, cache: StageCache, capture_inputs, items: Iterable[tu
     leave the cache, and their attempts are recorded again as ineligible (the last record wins)."""
     latest = {a.attempt_id: a for a in latest_attempts(rd.iter(Attempt))}
     for item, attempt_id in items:
-        cache.discard("retrieval", capture_inputs[item.capture_key])
+        for stage in ("retrieval", "discards"):
+            cache.discard(stage, capture_inputs[item.capture_key])
         a = latest.get(attempt_id)
         if a is not None:
             rd.append(a.model_copy(update={"quality_eligible": False, "latency_eligible": False,
@@ -1069,6 +1072,7 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
                    collections=tuple(item.search.collections), reserved_usd=budget.total)
     rd.append(base)
     session.begin(retry.attempt_id, budget)
+    probe = discards.Probe(plan.exhaustive) if plan.exhaustive else None
     final: Attempt | None = None
     result, error, cached = None, "interrupted", None
     try:
@@ -1090,7 +1094,8 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
             cited_source = ProposerCitationSource(citations, propose=_paid_proposer(
                 session, cache, citations, item, rd.manifest().run_id, retry.attempt_id, proposal_state))
             source = use_source(cited_source)
-        with paid_seams(session), source or contextlib.nullcontext():
+        with paid_seams(session), source or contextlib.nullcontext(), (
+                probe.watching() if probe is not None else contextlib.nullcontext()):
             try:
                 result = await runner.run(
                     config, questions[item.case_id], list(search.collections),
@@ -1127,9 +1132,39 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
                 **settled, "completion": "abandoned" if stopped else "failed",
                 "reason": "budget_exhausted" if stopped else error,
                 "quality_eligible": False, "latency_eligible": False}))
+    if probe is not None:  # the search is over and recorded; nothing here can change it
+        try:
+            await _record_discards(plan, rd, probe, cache, inputs, cached, seen, access, texts, retry.attempt_id)
+        except Exception as exc:  # a diagnostic never stops a paid run
+            logger.warning("live: discards not recorded (%s: %s)", type(exc).__name__, exc)
+            rd.append(discards.DepthProbe(attempt_id=retry.attempt_id, collected=False,
+                                          reason=f"not recorded: {type(exc).__name__}"))
     if session.exhausted is not None:
         kind = WorstCaseExceeded if isinstance(session.exhausted, WorstCaseExceeded) else BudgetExhausted
         raise kind(f"{item.item_id}: {session.exhausted}")
+
+
+async def _record_discards(plan, rd, probe, cache, inputs, cached, seen, access, texts, attempt_id) -> None:
+    """The exhaustive mode's records for one attempt: a fresh search's early discards, or, for
+    a replayed one, those kept with the capture."""
+    if cached is not None:
+        value = cache.get("discards", inputs) or {
+            "probe": {"collected": False, "reason": "the shared capture was kept without its discards"}, "discards": []}
+    elif not seen:
+        value = {"probe": {"collected": False, "reason": "the retrieval did not finish"}, "discards": []}
+    else:
+        value = await probe.collect(seen[0].pre_enrichment)
+        if value["probe"]["collected"] and not seen[0].degradation_events:  # kept only beside a kept capture
+            try:
+                cache.put("discards", inputs, value)
+            except Exception as exc:
+                logger.warning("live: discards not cached (%s: %s)", type(exc).__name__, exc)
+    found = discards.candidates(value)
+    facts = _passages(found, await access(sorted({c.document_id for c in found})), plan.corpus.publication)
+    texts.add({sha256(c.content): c.content for c in found})
+    one, many = discards.records(value, attempt_id, facts)
+    rd.append_all(many)
+    rd.append(one)  # last: a probe on record means its discards are too
 
 
 def _cited_candidates(source: Any) -> list[Any]:

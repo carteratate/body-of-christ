@@ -184,6 +184,9 @@ class ExecutionPlan:
     # capture under exactly that key (StageCache.put("retrieval", inputs, ...)). Derived
     # from the fields above, so it is not part of plan_hash.
     capture_inputs: Mapping[str, Mapping[str, Any]] = dataclasses.field(default_factory=dict, compare=False)
+    # The exhaustive diagnostic mode: how many times deeper to look for early discards
+    # (theoeval.discards); 0 is off. It is in every capture key when on, so also in plan_hash.
+    exhaustive: int = 0
 
     @property
     def plan_hash(self) -> str:
@@ -202,6 +205,7 @@ class ExecutionPlan:
         return {
             "scenario": self.scenario_id, "plan_hash": self.plan_hash, "plan_version": PLAN_VERSION,
             "fresh_visitor": self.defaults.to_json(), "repetitions": self.repetitions, "seed": self.seed,
+            **({"exhaustive": self.exhaustive} if self.exhaustive else {}),
         }
 
     def dry_run(self, cached_keys: frozenset[str] = frozenset()) -> dict[str, Any]:
@@ -265,6 +269,7 @@ def build_plan(
     settings: Mapping[str, Any] | None = None,
     prompts: Mapping[str, str] | None = None,
     implementation: Mapping[str, str] | None = None,
+    exhaustive: int = 0,
 ) -> ExecutionPlan:
     """The plan for ``suite`` under one scenario. ``defaults`` defaults to the checked
     fresh-visitor search, ``models`` to the configured retrieval models
@@ -281,6 +286,11 @@ def build_plan(
     impl = dict(implementation) if implementation is not None else code_hashes("retrieval")
     models = dict(models) if models is not None else retrieval_models()
     retrieval_defaults = dict(settings) if settings is not None else retrieval_settings()
+    if exhaustive:
+        if exhaustive < 2:
+            raise ValueError("the exhaustive mode looks at least twice as deep as the search")
+        # Its captures are its own: a normal one has no early discards to replay.
+        retrieval_defaults["exhaustive"] = exhaustive
     arms = sorted(arms, key=lambda a: a.arm_id)
 
     shapes: dict[str, dict[str, Any]] = {}
@@ -324,5 +334,5 @@ def build_plan(
         suite=suite.name, dataset_hash=suite.dataset_hash, subset_hash=suite.subset_hash,
         scenario_id=scenario_id, defaults=defaults, arms=tuple(runnable), repetitions=repetitions,
         seed=seed, corpus=corpus, items=tuple(items), not_applicable=tuple(skipped),
-        invalid_arms=tuple(invalid), capture_inputs=capture_inputs,
+        invalid_arms=tuple(invalid), capture_inputs=capture_inputs, exhaustive=exhaustive,
     )

@@ -25,7 +25,7 @@ def _named_corpus(stage: str, inputs: Mapping[str, Any]) -> bool:
     or stored: it would stand in for a search of any other unnamed corpus."""
     from theoeval.suites.plan import unresolved
 
-    if stage != "retrieval":
+    if stage not in ("retrieval", "discards"):
         return True
     corpus = _canonical(inputs["corpus"])
     return isinstance(corpus, dict) and not unresolved(corpus)
