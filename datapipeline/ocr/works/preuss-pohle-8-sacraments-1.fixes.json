@@ -10021,5 +10021,11 @@
   "passage": "0233",
   "continues": true,
   "why": "p. 318: 'T. B. Scannell ...' carries on the Readings list of 0232 (book rule: a list over more than one paragraph is one paragraph). Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "single baptisandus",
+  "replace": "single baptizandus",
+  "why": "p. 133: slip found by comparing the text with two other copies' OCR (22 Dec 2026). Checked against the page image."
  }
 ]
