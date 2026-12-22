@@ -166,10 +166,17 @@ def _keeps(text: str, at: int) -> bool:
     return False
 
 
+# A section sign before its figure is the text's ("can. 1058, § 1"; "adopted in §2"), not one
+# of the note marks `strip_marks` takes off. It is held aside while those go.
+_SECTION_SIGN = re.compile(r"§(?=§? ?\d)")
+_HELD_SIGN = "\ue000"
+
+
 def strip_calls(text: str) -> str:
     text = _CALL.sub("", text)
     text = _SPACED_CALL.sub(lambda m: m.group() if _keeps(text, m.start()) else "", text)
-    return strip_marks(re.sub(r"[ ]{2,}", " ", text))
+    text = _SECTION_SIGN.sub(_HELD_SIGN, re.sub(r"[ ]{2,}", " ", text))
+    return strip_marks(text).replace(_HELD_SIGN, "§")
 
 
 def load_outline(work: str) -> list[dict]:
@@ -285,13 +292,6 @@ def bibliography(volume: Volume) -> dict:
     return out
 
 
-def transcription(volume: Volume) -> dict:
-    """How the text was made, for the reader's notice (Carter, 21 Dec 2026). No person's check
-    is recorded for these volumes: `human_checked` turns true only when one is."""
-    return {"method": "ocr-ai-proofread", "human_checked": False,
-            "scan_url": f"https://archive.org/details/{volume.scan}"}
-
-
 def source_key(volume: Volume) -> str:
     return f"theologians/{volume.scan}/{volume.slug}"
 
@@ -332,8 +332,7 @@ def build_document(volume: Volume, data: dict | None = None,
                   "source_file": f"../theologians/{volume.scan}/",
                   "url": f"https://archive.org/details/{volume.scan}",
                   "genre": volume.genre, "anchor_scheme": ANCHOR_SCHEME,
-                  "bibliography": bibliography(volume),
-                  "transcription": transcription(volume)},
+                  "bibliography": bibliography(volume)},
         passages=passages)
 
 

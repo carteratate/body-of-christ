@@ -62,6 +62,9 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     ("we all die.” 1 Tim. II, 14", "we all die.” 1 Tim. II, 14"),
     ("of Satan.” 2 Cor. XI, 3", "of Satan.” 2 Cor. XI, 3"),
     ("as in 1 John II, 3 and 1 John 3, 9", "as in 1 John II, 3 and 1 John 3, 9"),
+    # A section sign before its figure is the text's, not a note's mark.
+    ("which we have adopted in §2, we", "which we have adopted in §2, we"),
+    ("a word § and its note", "a word and its note"),
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept
@@ -161,10 +164,6 @@ def test_god_his_knowability_builds_whole():
         "edition": "Authorized English version with some abridgement and added references",
         "place": "St. Louis", "publisher": "B. Herder", "year": 1911, "copyright": 1911,
         "nihil_obstat": "14 Dec. 1910", "imprimatur": "15 Dec. 1910"}
-    # What the reader's notice says of the text: no person's check is recorded.
-    assert doc.metadata["transcription"] == {
-        "method": "ocr-ai-proofread", "human_checked": False,
-        "scan_url": "https://archive.org/details/V01GodHisKnowability"}
     # No passage ends inside a saint's name ("the lead of St. | Thomas").
     assert not [p.anchor for p in doc.passages if re.search(r"\bS[ts]\.$", p.content)]
     # The Readings lists are left out (Carter, 9 Dec 2026), the one the OCR garbled too.

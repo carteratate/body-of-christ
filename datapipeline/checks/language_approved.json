@@ -4896,8 +4896,8 @@
   "title": "God",
   "language": "la",
   "words": 15,
-  "starts": "master aëtius tam deum novi sicut",
-  "sha1": "1520482c1d904810d7b51a698d837e9d00603af8"
+  "starts": "master aetius tam deum novi sicut",
+  "sha1": "39e68655492a4af8dd4992a649c48b13b72c4023"
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
@@ -5315,9 +5315,9 @@
   "collection": "medieval",
   "title": "God",
   "language": "la",
-  "words": 6,
-  "starts": "sept ὁ ὤν vulg qui est",
-  "sha1": "4ac8e5034c182df873f21947c2d42a37c1cd5697"
+  "words": 22,
+  "starts": "name yahweh hilary exclaims admiratus sum",
+  "sha1": "3af5fd8af8148d1d8a73684304b22fcf20021b4f"
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
@@ -5325,9 +5325,9 @@
   "collection": "medieval",
   "title": "God",
   "language": "la",
-  "words": 22,
-  "starts": "name yahweh hilary exclaims admiratus sum",
-  "sha1": "a646537587327f57dc98c5aab120ec14ccb12d2e"
+  "words": 6,
+  "starts": "sept ὁ ὤν vulg qui est",
+  "sha1": "4ac8e5034c182df873f21947c2d42a37c1cd5697"
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
@@ -6235,9 +6235,9 @@
   "collection": "medieval",
   "title": "God",
   "language": "la",
-  "words": 14,
+  "words": 15,
   "starts": "god's immutability mal iii ego enim",
-  "sha1": "858125c8e8064d1c3faf8a14c79ba82ce9d33537"
+  "sha1": "cdc3116245783a5a478d9d075cd86bdc3bdcb124"
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
@@ -6335,9 +6335,9 @@
   "collection": "medieval",
   "title": "God",
   "language": "la",
-  "words": 8,
-  "starts": "terra deorsum et non sit alius",
-  "sha1": "512e02e38cc3360f3e71f7985c69a22517275b84"
+  "words": 18,
+  "starts": "one single point cfr jer xxiii",
+  "sha1": "1c6c023d0bfa9f5239fb8d14b40c1e385f112ec9"
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
@@ -6345,9 +6345,9 @@
   "collection": "medieval",
   "title": "God",
   "language": "la",
-  "words": 19,
-  "starts": "one single point cf r jer",
-  "sha1": "74cb4b20092739ac6aebcc05eae63e6bdff2e305"
+  "words": 8,
+  "starts": "terra deorsum et non sit alius",
+  "sha1": "512e02e38cc3360f3e71f7985c69a22517275b84"
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
@@ -6666,8 +6666,8 @@
   "title": "God",
   "language": "la",
   "words": 24,
-  "starts": "infallible cfr conc vatic sess ill",
-  "sha1": "a067dfaf16896ae7e4f10d9baac64cc766a08690"
+  "starts": "infallible cfr conc vatic sess iii",
+  "sha1": "6b41748c533c03b96919dcb79a26c3247099e4de"
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
@@ -7097,7 +7097,7 @@
   "language": "la",
   "words": 24,
   "starts": "causa sua et sic futura quae",
-  "sha1": "2b108631b1b35df91c14bb5a6cc4a0b9d5118063"
+  "sha1": "10deaf94ba23a958de16fd82e0d24ab32265d808"
  },
  {
   "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",

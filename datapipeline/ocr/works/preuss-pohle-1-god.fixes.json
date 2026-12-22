@@ -10490,5 +10490,497 @@
   "passage": "0364",
   "continues": true,
   "why": "The sentence runs on from the page before (Here | we take justice): one paragraph."
+ },
+ {
+  "passage": "0080",
+  "find": "{lumen rationis)",
+  "replace": "(lumen rationis)",
+  "why": "p. 102: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "{lumen gratiae, fidei)",
+  "replace": "(lumen gratiae, fidei)",
+  "why": "p. 102: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "{habitus caritatis)",
+  "replace": "(habitus caritatis)",
+  "why": "p. 103: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "{\"per fidem\")",
+  "replace": "(\"per fidem\")",
+  "why": "p. 128: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "{ens a se =",
+  "replace": "(ens a se =",
+  "why": "p. 165: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "{virtus = valor)",
+  "replace": "(virtus = valor)",
+  "why": "p. 186: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0227",
+  "find": "{dominium proprietatis)",
+  "replace": "(dominium proprietatis)",
+  "why": "p. 287: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "{per praesentiam",
+  "replace": "(per praesentiam",
+  "why": "p. 321: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0293",
+  "find": "{sapientia gubernans)",
+  "replace": "(sapientia gubernans)",
+  "why": "p. 370: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0300",
+  "find": "{ibid.)",
+  "replace": "(ibid.)",
+  "why": "p. 378: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "plane tarn absolutam",
+  "replace": "plane tam absolutam",
+  "why": "p. 174: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0286",
+  "find": "Sess. Ill, cap. 1",
+  "replace": "Sess. III, cap. 1",
+  "why": "p. 361: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "Deo significationem … Non enim",
+  "replace": "Deo significationem. … Non enim",
+  "why": "p. 174: slip found by the independent scan check of 21-22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "from the ens ah alio",
+  "replace": "from the ens ab alio",
+  "why": "p. 181: slip found by comparing the text with two other copies' OCR (22 Dec 2026). Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "concept of unutn there",
+  "replace": "concept of unum there",
+  "why": "p. 196: slip found by comparing the text with two other copies' OCR (22 Dec 2026). Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "(simplicitas); arid His",
+  "replace": "(simplicitas); and His",
+  "why": "p. 196: slip found by comparing the text with two other copies' OCR (22 Dec 2026). Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "composition (campositum)",
+  "replace": "composition (compositum)",
+  "why": "p. 197: slip found by comparing the text with two other copies' OCR (22 Dec 2026). Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "St Thomas Aquinas",
+  "replace": "St. Thomas Aquinas",
+  "why": "p. 143: slip found by the independent scan check, 22 Dec 2026. Read blind on the page image."
+ },
+ {
+  "passage": "0236",
+  "find": "27 sq.: Ipsi [coeli]",
+  "replace": "27 sq.: “Ipsi [coeli]",
+  "why": "p. 299: slip found by the independent scan check, 22 Dec 2026. Read blind on the page image."
+ },
+ {
+  "passage": "0253",
+  "find": "point. Cf r. Jer.",
+  "replace": "point. Cfr. Jer.",
+  "why": "p. 320: slip found by the independent scan check, 22 Dec 2026. Read blind on the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "s to be known thereby … But then ag",
+  "replace": "s to be known thereby. … But then ag",
+  "why": "p. 20: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "artificem cognoverunt … Quod curios",
+  "replace": "artificem cognoverunt. … Quod curios",
+  "why": "p. 27: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "orruption, or immense … His own ess",
+  "replace": "orruption, or immense. … His own ess",
+  "why": "p. 62: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "things He works in us … But His ess",
+  "replace": "things He works in us. … But His ess",
+  "why": "p. 64: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "tly as it is knowable … But the Div",
+  "replace": "tly as it is knowable. … But the Div",
+  "why": "p. 111: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "ipatione sapiens erit … Sic enim di",
+  "replace": "ipatione sapiens erit. … Sic enim di",
+  "why": "p. 129: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "of that supreme Light … For this wi",
+  "replace": "of that supreme Light. … For this wi",
+  "why": "p. 129: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "lis, sive immutabilis … Bonitas eti",
+  "replace": "lis, sive immutabilis. … Bonitas eti",
+  "why": "p. 155: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "ible, or unchangeable … Or do goodn",
+  "replace": "ible, or unchangeable. … Or do goodn",
+  "why": "p. 155: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "qq.: \"Ego sum qui sum … Sic dices f",
+  "replace": "qq.: \"Ego sum qui sum. … Sic dices f",
+  "why": "p. 170: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0134",
+  "find": " ὤν), misit me ad vos … Dominus יְה",
+  "replace": " ὤν), misit me ad vos. … Dominus יְה",
+  "why": "p. 170: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "eternum — I am who am … Thus shalt ",
+  "replace": "eternum — I am who am. … Thus shalt ",
+  "why": "p. 170: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0134",
+  "find": ", hath sent me to you … The Lord Go",
+  "replace": ", hath sent me to you. … The Lord Go",
+  "why": "p. 170: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "\"Non est ibi nisi est … Ego sum qui",
+  "replace": "\"Non est ibi nisi est. … Ego sum qui",
+  "why": "p. 174: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0137",
+  "find": " Caius. Alius, Lucius … Ego [Deus] ",
+  "replace": " Caius. Alius, Lucius. … Ego [Deus] ",
+  "why": "p. 174: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "ad vos. Merito quidem … Si bonum, s",
+  "replace": "ad vos. Merito quidem. … Si bonum, s",
+  "why": "p. 174: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "sendi in se contineat … Secundum ho",
+  "replace": "sendi in se contineat. … Secundum ho",
+  "why": "p. 184: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "suae habeat et laudis … Finem magni",
+  "replace": "suae habeat et laudis. … Finem magni",
+  "why": "p. 194: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "s modus in nobilitate … Igitur si a",
+  "replace": "s modus in nobilitate. … Igitur si a",
+  "why": "p. 194: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "qui est, non quae est … Purus, simp",
+  "replace": "qui est, non quae est. … Purus, simp",
+  "why": "p. 199: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "tibus distat ut anima … Tam simplex",
+  "replace": "tibus distat ut anima. … Tam simplex",
+  "why": "p. 199: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "possit, unissimus est … Quid plus? ",
+  "replace": "possit, unissimus est. … Quid plus? ",
+  "why": "p. 199: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "ubstantia alteritatem … Compara hui",
+  "replace": "ubstantia alteritatem. … Compara hui",
+  "why": "p. 199: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0196",
+  "find": " sed bonum omnis boni … Quid hoc ni",
+  "replace": " sed bonum omnis boni. … Quid hoc ni",
+  "why": "p. 246: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0203",
+  "find": "that willest iniquity … Thou hatest",
+  "replace": "that willest iniquity. … Thou hatest",
+  "why": "p. 254: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "lo condidit creaturam … Universa ve",
+  "replace": "lo condidit creaturam. … Universa ve",
+  "why": "p. 261: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "and corporal creature … God protect",
+  "replace": "and corporal creature. … God protect",
+  "why": "p. 261: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0248",
+  "find": "semper illi coexistit … Sed nato An",
+  "replace": "semper illi coexistit. … Sed nato An",
+  "why": "p. 312: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "vit omnia, quae fecit … Nota ergo f",
+  "replace": "vit omnia, quae fecit. … Nota ergo f",
+  "why": "p. 336: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0287",
+  "find": "vias meas praevidisti … Ecce Domine",
+  "replace": "vias meas praevidisti. … Ecce Domine",
+  "why": "p. 362: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0287",
+  "find": "t forseen all my ways … Behold, O L",
+  "replace": "t forseen all my ways. … Behold, O L",
+  "why": "p. 362: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0288",
+  "find": "ertissima insania est … Qui non est",
+  "replace": "ertissima insania est. … Qui non est",
+  "why": "p. 364: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0288",
+  "find": "e most manifest folly … He Who has ",
+  "replace": "e most manifest folly. … He Who has ",
+  "why": "p. 364: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "ret intellectum eorum … Utrum hoc i",
+  "replace": "ret intellectum eorum. … Utrum hoc i",
+  "why": "p. 380: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "ld change their minds … Had He not ",
+  "replace": "ld change their minds. … Had He not ",
+  "why": "p. 380: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0313",
+  "find": "n intellectus agentis … Aliud mediu",
+  "replace": "n intellectus agentis. … Aliud mediu",
+  "why": "p. 391: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0313",
+  "find": "pecies intelligibilis … Tertium med",
+  "replace": "pecies intelligibilis. … Tertium med",
+  "why": "p. 391: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0335",
+  "find": ", ut solem oriri eras … Alio modo c",
+  "replace": ", ut solem oriri cras. … Alio modo c",
+  "why": "p. 415: the print has a full stop before the three points; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image. And \"cras\", which the OCR read \"eras\"."
+ },
+ {
+  "passage": "0108",
+  "find": " latter word, thus: יְהֹוָה (chateph-pa",
+  "replace": " latter word, thus: יהוָֹה (chateph-pa",
+  "why": "p. 136: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "om which was formed יַהְוֶה (the root i",
+  "replace": "om which was formed יְהוָה (the root i",
+  "why": "p. 137: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "me ad vos. … Dominus יְהוָה, Deus patru",
+  "replace": "me ad vos. … Dominus יַהְוֶה, Deus patru",
+  "why": "p. 170: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "odern exegetes take יְהוָה as merely e",
+  "replace": "odern exegetes take יַהְוֶה as merely e",
+  "why": "p. 171: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "t God is not called יְהוָה because He ",
+  "replace": "t God is not called יַהְוֶה because He ",
+  "why": "p. 171: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "d Scripture defines יְהוָה as ὁ ὤν, an",
+  "replace": "d Scripture defines יַהְוֶה as ὁ ὤν, an",
+  "why": "p. 172: the divine name with the vowel points printed; its wrong letter in the print (יַהְוֶח) is a misprint, corrected; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0136",
+  "find": " literal meaning of יְהוָה, explains n",
+  "replace": " literal meaning of יַהְוֶה, explains n",
+  "why": "p. 172: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "ament definition of יְהוָה also proves",
+  "replace": "ament definition of יַהְוֶה also proves",
+  "why": "p. 173: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "quite distinct from יְהוָה. \"It is per",
+  "replace": "quite distinct from יַהְוֶה. \"It is per",
+  "why": "p. 173: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0143",
+  "find": " only from the name יְהוָה which He Hi",
+  "replace": " only from the name יַהְוֶה which He Hi",
+  "why": "p. 182: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "solute Being (ὁ ὤν, יְהוָה) with His c",
+  "replace": "solute Being (ὁ ὤν, יַהְוֶה) with His c",
+  "why": "p. 193: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "ist hypothesis that יְהוָה is the nati",
+  "replace": "ist hypothesis that יַהְוֶה is the nati",
+  "why": "p. 214: the divine name with the vowel points printed; its wrong letter in the print (יַהְוֶח) is a misprint, corrected; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0171",
+  "find": "abile nomen [i. e., יְהוָה] lapidibus ",
+  "replace": "abile nomen [i. e., יַהְוֶה] lapidibus ",
+  "why": "p. 218: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "lows that He who Is יְהוָה, or ὁ ὤν, p",
+  "replace": "lows that He who Is יַהְוה, or ὁ ὤν, p",
+  "why": "p. 227: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0236",
+  "find": ": \"Ego enim Dominus יְהוָה et [propter",
+  "replace": ": \"Ego enim Dominus יַהְוֶה et [propter",
+  "why": "p. 299: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0247",
+  "find": "LI, 4: \"Ego Dominus יְהוָה, primus et ",
+  "replace": "LI, 4: \"Ego Dominus יַהְוֶה, primus et ",
+  "why": "p. 312: the divine name with the vowel points printed; found by the sweep of vols. I-VI, 22 Dec 2026. Read on the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "existence of God is coördinated, separately",
+  "replace": "existence of God is coordinated, separately",
+  "why": "The print's diaeresis in 'coö' left off, by the house rule the series follows (no diaeresis on English or Latin loanwords)."
+ },
+ {
+  "passage": "0089",
+  "find": "unomius, a pupil of Aëtius, about A. D. 360, e",
+  "replace": "unomius, a pupil of Aetius, about A. D. 360, e",
+  "why": "The print's diaeresis in 'Aëtius' left off, by the house rule the series follows (no diaeresis on English or Latin loanwords)."
+ },
+ {
+  "passage": "0090",
+  "find": "ching of his master Aëtius: \"Tam Deum novi, si",
+  "replace": "ching of his master Aetius: \"Tam Deum novi, si",
+  "why": "The print's diaeresis in 'Aëtius' left off, by the house rule the series follows (no diaeresis on English or Latin loanwords)."
+ },
+ {
+  "passage": "0222",
+  "find": "Fathers and also of Boëthius. 8\n\nc) From the for",
+  "replace": "Fathers and also of Boethius. 8\n\nc) From the for",
+  "why": "The print's diaeresis in 'Boëthius' left off, by the house rule the series follows (no diaeresis on English or Latin loanwords)."
+ },
+ {
+  "passage": "0110",
+  "find": ", אֵל (from אול, to be stro",
+  "replace": ", אֵל (from אוּל, to be stro",
+  "why": "p. 138: the print has אוּל. Read blind on the page image and seen again, 22 Dec 2026 (all the Hebrew of vols. I to VI, IX and XI read again)."
+ },
+ {
+  "passage": "0111",
+  "find": "posed to be אול, to be stro",
+  "replace": "posed to be אוֹל, to be stro",
+  "why": "p. 138: the print has אוֹל. Read blind on the page image and seen again, 22 Dec 2026 (all the Hebrew of vols. I to VI, IX and XI read again)."
+ },
+ {
+  "passage": "0111",
+  "find": "onai), from דִּין, to judge; ",
+  "replace": "onai), from דּוּן, to judge; ",
+  "why": "p. 139: the print has דּוּן. Read blind on the page image and seen again, 22 Dec 2026 (all the Hebrew of vols. I to VI, IX and XI read again)."
+ },
+ {
+  "passage": "0151",
+  "find": " or zeroes (אַיִן). Also when",
+  "replace": " or zeroes (אֵין). Also when",
+  "why": "p. 193: the print has אֵין. Read blind on the page image and seen again, 22 Dec 2026 (all the Hebrew of vols. I to VI, IX and XI read again)."
  }
 ]
