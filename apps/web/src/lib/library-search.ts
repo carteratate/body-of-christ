@@ -9,11 +9,12 @@
  * - Text is compared without case, accents, apostrophes or punctuation; "St" reads as
  *   "Saint" and dotted initials as one word ("C.C.C." is "ccc"). Roman numerals,
  *   ordinals and figures are one thing: "II", "2nd", "Second" and "2" all read as 2.
- * - Every word that carries meaning must match somewhere in the document: its title
- *   (and the title page's full title, where the Library shows a short one), author, council, pope, collection, kind, issuing office, year or translator, in any
- *   order. Small words ("of", "the", "saint", "de") are optional: they help the ranking
- *   and never exclude. "Gospel", "epistle", "letter" and "book" are optional only for a
- *   Bible book, whose title leaves them out ("Gospel of John" is John).
+ * - Every word that carries meaning must match somewhere in the document: its title (and
+ *   the title page's full title, where the Library shows a short one), author, council,
+ *   pope, collection, kind, issuing office, year or translator, in any order. Small words
+ *   ("of", "the", "saint", "de") are optional: they help the ranking and never exclude.
+ *   "Gospel", "epistle", "letter" and "book" are optional only for a Bible book, whose
+ *   title leaves them out ("Gospel of John" is John).
  * - A number next to a word must match in the same field as that word: "John Paul I" is
  *   not John Paul II's "A Concilio Constantinopolitano I". Years stand alone.
  * - A word matches a catalogue word exactly, or as its beginning while typing. A word
@@ -27,9 +28,9 @@
  *   looks for the Bible book.
  *
  * Ranking: a title equal to the query first, then titles that begin with it, then
- * documents whose title holds every word, then matches in the author and other fields;
- * partial and approximate matches count for less than exact ones. Ties keep the order
- * the Library was given (the page's: collection, then Bible book order or date).
+ * documents whose title holds every word, then matches in the full title, the author and
+ * the other fields; partial and approximate matches count for less than exact ones. Ties
+ * keep the order the Library was given (the page's: collection, then Bible book order or date).
  */
 import type { SourceDocument } from "./api";
 import { formatTranslation } from "./attribution";
