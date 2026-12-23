@@ -9,8 +9,8 @@
  * - Text is compared without case, accents, apostrophes or punctuation; "St" reads as
  *   "Saint" and dotted initials as one word ("C.C.C." is "ccc"). Roman numerals,
  *   ordinals and figures are one thing: "II", "2nd", "Second" and "2" all read as 2.
- * - Every word that carries meaning must match somewhere in the document: its title,
- *   author, council, pope, collection, kind, issuing office, year or translator, in any
+ * - Every word that carries meaning must match somewhere in the document: its title
+ *   (and the title page's full title, where the Library shows a short one), author, council, pope, collection, kind, issuing office, year or translator, in any
  *   order. Small words ("of", "the", "saint", "de") are optional: they help the ranking
  *   and never exclude. "Gospel", "epistle", "letter" and "book" are optional only for a
  *   Bible book, whose title leaves them out ("Gospel of John" is John).
@@ -176,10 +176,23 @@ const WEIGHT = {
   issuer: 3,
   year: 3,
   translation: 2,
+  /** Above the author, so a full title's words outrank a passing match elsewhere. */
+  fullTitle: 8,
 } as const;
 
 function metadataText(doc: SourceDocument, key: string): string | null {
   const value = doc.metadata?.[key];
+  return typeof value === "string" ? value : null;
+}
+
+/**
+ * The title page's whole title, for a work the Library shows under a short one:
+ * "Christology: A Dogmatic Treatise on the Incarnation" is shown as "Christology".
+ */
+function fullTitle(doc: SourceDocument): string | null {
+  const bibliography = doc.metadata?.bibliography;
+  if (typeof bibliography !== "object" || bibliography === null) return null;
+  const value = (bibliography as Record<string, unknown>).full_title;
   return typeof value === "string" ? value : null;
 }
 
@@ -223,6 +236,7 @@ export function buildLibraryIndex(docs: SourceDocument[]): LibraryIndex {
     const fields: Field[] = [
       // A council named without an ordinal is also known by its number ("Trent 19").
       { weight: WEIGHT.title, tokens: councilNumber(doc) ? [...title, councilNumber(doc)!] : title },
+      { weight: WEIGHT.fullTitle, tokens: tokenize(fullTitle(doc)) },
       { weight: WEIGHT.author, tokens: author, names: true },
       { weight: WEIGHT.council, tokens: tokenize(metadataText(doc, "council")) },
       { weight: WEIGHT.pope, tokens: pope && pope !== doc.author ? tokenize(pope) : [], names: true },

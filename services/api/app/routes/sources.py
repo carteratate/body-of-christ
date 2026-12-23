@@ -133,6 +133,12 @@ def _public_metadata(metadata: Optional[dict]) -> Optional[dict]:
     if not metadata:
         return None
     kept = {k: v for k, v in metadata.items() if k in PUBLIC_METADATA_KEYS}
+    # The full title of a work shown under a short one, which the Library's search reads.
+    # The rest of the bibliography (scans, leaves, licences) stays out.
+    bibliography = metadata.get("bibliography")
+    full_title = bibliography.get("full_title") if isinstance(bibliography, dict) else None
+    if isinstance(full_title, str) and full_title:
+        kept["bibliography"] = {"full_title": full_title}
     return kept or None
 
 
