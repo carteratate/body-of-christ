@@ -17,6 +17,8 @@ import type {
   ReliabilityView,
   CitationsView,
   RunListing,
+  SelectionCase,
+  SelectionView,
   TraceView,
   TransitionView,
 } from "./types";
@@ -37,6 +39,8 @@ import reliabilitySynthetic from "./contract/reliability_synthetic.json";
 import citations from "./contract/citations.json";
 import citationsSynthetic from "./contract/citations_synthetic.json";
 import runs from "./contract/runs.json";
+import selection from "./contract/selection.json";
+import selectionCase from "./contract/selection_case.json";
 import step1 from "./contract/step1_overview.json";
 import trace from "./contract/trace.json";
 import transition from "./contract/transition.json";
@@ -76,6 +80,8 @@ const checked = {
   passageSynthetic: passageSynthetic satisfies Widen<PassageTrace>,
   funnelPart: funnelPart satisfies Widen<FunnelDetail>,
   funnelPartSynthetic: funnelPartSynthetic satisfies Widen<FunnelDetail>,
+  selection: selection satisfies Widen<SelectionView>,
+  selectionCase: selectionCase satisfies Widen<SelectionCase>,
   step1: step1 satisfies Widen<Overview>,
 };
 

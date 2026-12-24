@@ -94,8 +94,9 @@ async def get_sources(user: AuthUser = Depends(get_current_user)) -> SourcesResp
 # What a signed-out visitor may see of the catalogue: the same documents as /sources,
 # with a deliberately narrow contract. No account is involved, nothing is written, and
 # no field carries user data. `metadata` keeps only the keys the Library page reads to
-# group and label documents; internal ones (source files and keys, card notes and
-# versions, URLs, held-text lists) are left out. Reading a document is unchanged: the
+# group, label and search documents, and only the full title of `bibliography`; internal
+# ones (source files and keys, card notes and versions, URLs, held-text lists) are left
+# out. Reading a document is unchanged: the
 # reader routes still require an account or a guest's own result.
 PUBLIC_METADATA_KEYS = frozenset({
     "council", "council_number", "document_type", "year", "pope", "genre", "issuer_label",
@@ -133,6 +134,12 @@ def _public_metadata(metadata: Optional[dict]) -> Optional[dict]:
     if not metadata:
         return None
     kept = {k: v for k, v in metadata.items() if k in PUBLIC_METADATA_KEYS}
+    # The full title of a work shown under a short one, which the Library's search reads.
+    # The rest of the bibliography (publisher, scans, leaves) stays out.
+    bibliography = metadata.get("bibliography")
+    full_title = bibliography.get("full_title") if isinstance(bibliography, dict) else None
+    if isinstance(full_title, str) and full_title:
+        kept["bibliography"] = {"full_title": full_title}
     return kept or None
 
 

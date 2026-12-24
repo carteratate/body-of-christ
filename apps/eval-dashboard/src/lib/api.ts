@@ -12,6 +12,8 @@ import type {
   QualityView,
   ReliabilityView,
   RunListing,
+  SelectionCase,
+  SelectionView,
   TraceView,
   TransitionView,
 } from "./types";
@@ -50,6 +52,9 @@ export const api = {
   case: (run: string, caseId: string) => get<CaseView>(`/api/runs/${enc(run)}/cases/${enc(caseId)}`),
   passage: (run: string, attempt: string, passage: string) =>
     get<PassageTrace>(`/api/runs/${enc(run)}/attempts/${enc(attempt)}/passages/${enc(passage)}`),
+  selection: (run: string) => get<SelectionView>(`/api/runs/${enc(run)}/selection`),
+  selectionCase: (run: string, caseId: string) =>
+    get<SelectionCase>(`/api/runs/${enc(run)}/selection/${enc(caseId)}`),
   view: <T extends ViewName>(run: string, name: T, query: string) =>
     get<ViewOf[T]>(`/api/runs/${enc(run)}/views/${name}${query ? `?${query}` : ""}`),
 };

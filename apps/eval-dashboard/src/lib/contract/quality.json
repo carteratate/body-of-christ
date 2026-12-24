@@ -1950,6 +1950,7 @@
   "billing": [
    "fake"
   ],
+  "final_selection": false,
   "fixture": true,
   "judge_backends": [
    "synthetic"
