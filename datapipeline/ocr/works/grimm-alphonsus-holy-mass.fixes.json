@@ -9562,5 +9562,11 @@
   "find": "in Chapter II., page 92.",
   "replace": "in Chapter II.",
   "why": "p. 204: the edition's page reference, which means nothing in the reader (rule G)."
+ },
+ {
+  "passage": "0163",
+  "find": "according to the opinion that fruit of the Mass",
+  "replace": "according to the opinion that the fruit of the Mass",
+  "why": "p. 252: the print's own slip; it reads \"that fruit of the Mass is of an infinite value\", with \"the\" left out. Checked against the page image."
  }
 ]
