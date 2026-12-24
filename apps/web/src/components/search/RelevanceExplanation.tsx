@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Sparkles } from "lucide-react";
+import { trackExplanationOpened } from "@/lib/analytics";
 
 interface RelevanceExplanationProps {
   /** `null` while the explanation is still streaming; `""` when there is none. */
   explanation: string | null;
   chunkId: string;
   rgb: string;
+  isGuest?: boolean;
 }
 
 /**
@@ -21,8 +23,9 @@ interface RelevanceExplanationProps {
  * re-expanding a card starts it closed again. Explanation deltas keep arriving through
  * `explanation` while it is closed, and an open panel fills in live.
  */
-export function RelevanceExplanation({ explanation, chunkId, rgb }: RelevanceExplanationProps) {
+export function RelevanceExplanation({ explanation, chunkId, rgb, isGuest = false }: RelevanceExplanationProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [opened, setOpened] = useState(false);
 
   if (explanation === "") return null;
 
@@ -40,7 +43,14 @@ export function RelevanceExplanation({ explanation, chunkId, rgb }: RelevanceExp
     >
       <button
         type="button"
-        onClick={() => setIsOpen((value) => !value)}
+        onClick={() => {
+          // Once per opened card: the panel resets when the card closes.
+          if (!isOpen && !opened) {
+            setOpened(true);
+            trackExplanationOpened({ isGuest });
+          }
+          setIsOpen((value) => !value);
+        }}
         aria-expanded={isOpen}
         aria-controls={bodyId}
         className="flex min-h-9 w-full items-center gap-1.5 rounded-md px-3 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-accent"

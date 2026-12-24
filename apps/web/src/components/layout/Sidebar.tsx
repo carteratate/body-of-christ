@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -8,6 +9,7 @@ import { trackNavigationSelected } from "@/lib/analytics";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
 import { useAppContext } from "./AppShell";
 import { useGuestGate } from "./guestGate";
+import { GUEST_LIBRARY_PATH } from "@/lib/guest-library";
 import { GUEST_SEARCH_LIMIT } from "@/lib/trial";
 import { NavPendingBar, usePendingNavigation } from "@/components/common/NavPending";
 import { useIntentPrefetch } from "@/lib/useIntentPrefetch";
@@ -83,24 +85,29 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
     onCloseMobile();
   }
 
+  function handleOpenPastSearch(key: string) {
+    if (!guestGate) return;
+    guestGate.openPastSearch(key);
+    if (pathname !== "/search/guest") newSearchNavigation.push(searchHref);
+    onCloseMobile();
+  }
+
   function handleNavClick(event: React.MouseEvent<HTMLAnchorElement>) {
     if (guestGate) {
       const destination = new URL(event.currentTarget.href).pathname;
-      // Guest About and Feedback are real links (their hrefs already point at the
-      // guest pages, so the prefetch matches); every other link is locked.
-      if (destination === "/guest/about" || destination === "/guest/feedback") {
+      // Guest Library, About and Feedback are real links (their hrefs already point
+      // at the guest pages, so the prefetch matches); every other link is locked.
+      if (destination === GUEST_LIBRARY_PATH || destination === "/guest/about" || destination === "/guest/feedback") {
         onCloseMobile();
         return;
       }
       event.preventDefault();
       guestGate.requestSignup(
-        destination === "/sources"
-          ? "library"
-          : destination === "/bookmarks"
-            ? "saved"
-            : destination === "/history"
-              ? "history"
-              : "feature",
+        destination === "/bookmarks"
+          ? "saved"
+          : destination === "/history"
+            ? "history"
+            : "feature",
       );
       return;
     }
@@ -114,7 +121,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
   }
 
   const primary = [
-    { href: "/sources", label: "Library", icon: <Library size={17} /> },
+    { href: guestGate ? GUEST_LIBRARY_PATH : "/sources", label: "Library", icon: <Library size={17} /> },
     { href: "/bookmarks", label: "Saved Passages", icon: <Bookmark size={17} /> },
     { href: "/history", label: "Search History", icon: <History size={17} /> },
   ];
@@ -142,7 +149,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
             onClick={handleNewSearch}
             {...newSearchIntent}
             aria-busy={newSearchNavigation.pending || undefined}
-            className="relative flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-brand-accent px-3 py-2 font-brand text-lg font-semibold text-brand-bg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            className={`relative flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-brand-accent px-3 py-2 font-brand text-lg font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${GOLD_LIFT}`}
           >
             <Search size={18} aria-hidden="true" />
             <span className="brand-caps-trim">New Search</span>
@@ -154,16 +161,35 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
           <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-widest text-brand-muted">Explore</p>
           <div className="space-y-1">
             {primary.map((item) => (
-              <NavLink
-                key={item.href}
-                {...item}
-                active={
-                  pathname === item.href
-                  || (item.href === "/sources" && pathname.startsWith("/reader/"))
-                }
-                onClick={handleNavClick}
-                prefetch={guestGate ? false : undefined}
-              />
+              <div key={item.href}>
+                <NavLink
+                  {...item}
+                  active={
+                    pathname === item.href
+                    || (item.href === "/sources" && pathname.startsWith("/reader/"))
+                  }
+                  onClick={handleNavClick}
+                  prefetch={guestGate && item.href !== GUEST_LIBRARY_PATH ? false : undefined}
+                />
+                {/* A guest's earlier trial searches sit under Search History: reopening
+                    one spends nothing. */}
+                {item.href === "/history" && guestGate && guestGate.pastSearches.length > 0 && (
+                  <ul className="mt-1 space-y-1 pl-6" aria-label="Your trial searches">
+                    {[...guestGate.pastSearches].reverse().map((search) => (
+                      <li key={search.key}>
+                        <button
+                          type="button"
+                          onClick={() => handleOpenPastSearch(search.key)}
+                          title={search.query}
+                          className="flex min-h-10 w-full items-center rounded-md px-3 py-2 text-left text-sm text-brand-muted transition-colors hover:bg-brand-bg hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                        >
+                          <span className="truncate">{search.query}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             ))}
           </div>
 
