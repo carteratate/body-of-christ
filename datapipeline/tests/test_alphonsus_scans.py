@@ -242,8 +242,10 @@ def test_the_passion_builds_whole():
         "exposition": 17, "considerations": 12, "week": 7, "eight": 8, "fifteen": 15,
         "paradise": 3, "exercises": 5, "way-of-the-cross": 1, "hymns": 3}
     assert doc.year == 1761 and doc.metadata["genre"] == "treatise"
-    # The editor's note on the Cantata and its Italian text are left out (rules G and E).
-    assert not any("Redentore" in p.content for p in doc.passages)
+    # The editor's introduction to the Way of the Cross, his note on the Cantata and its
+    # Italian text are left out (rules G and E).
+    assert not any(t in p.content for p in doc.passages
+                   for t in ("Redentore", "Blessed Alvarez", "Ed."))
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p)
@@ -251,6 +253,12 @@ def test_the_passion_builds_whole():
     assert not any(re.search(r"[“”‘’]|[\"'.,;!?]\d", p.content) for p in doc.passages)
     pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(vol) == pinned
+
+
+def test_a_year_and_a_range_keep_their_figures():
+    text = "in the year 33 after the birth of Christ; 5 to 7 Jesus, having taken leave"
+    assert A.strip_calls(text) == text
+    assert A.strip_calls("he came to 3 the city") == "he came to the city"
 
 
 def test_a_note_call_after_a_curly_closing_mark_comes_off():

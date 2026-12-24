@@ -159,10 +159,13 @@ _MARKERS = frozenset("v ver chap cap ch c l lib n p pp q a art d dist sect tom".
 
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
-    a book or a reference's marker with its stop, or after another figure and a comma."""
+    a book or a reference's marker with its stop, after another figure and a comma, after
+    "year" ("the year 33"), or closing a range ("5 to 7")."""
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
-    if re.fullmatch(r"\d+,", word):
+    if re.fullmatch(r"\d+,", word) or word == "year":
+        return True
+    if word == "to" and len(before) > 1 and before[-2].isdigit():
         return True
     if word.endswith(".") and (bare := word[:-1]):
         # A saint's name ending a sentence ("says St. John. 3 And") is no citation.
