@@ -141,7 +141,7 @@ VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").
-_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—*]|$)")
+_CALL = re.compile(r"(?<=[A-Za-z.…,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—*]|$)")
 # A call the OCR set off by a space ("kindled? 1 And", "Sales 3 set"): figures between
 # spaces, or before a dash or bracket. Alphonsus's own counts stand before a comma ("acts:
 # 1, Of the presence") or a stop ("1. The avoidance") and stay. Each volume's test pins

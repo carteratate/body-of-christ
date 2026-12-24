@@ -9454,5 +9454,113 @@
   "find": "autem ilium Herodes",
   "replace": "autem illum Herodes",
   "why": "p. 349: OCR 'ilium' for 'illum'."
+ },
+ {
+  "passage": "0257",
+  "find": "Thou wiliest of me",
+  "replace": "Thou willest of me",
+  "why": "p. 355: OCR 'wiliest' for 'willest'. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "suitable manner.\" ' And there",
+  "replace": "suitable manner.\"1 And there",
+  "why": "p. 434: the raised note call 1 read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "filthy lucre, We must",
+  "replace": "filthy lucre. We must",
+  "why": "p. 258: a stop read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "related to avarice Now",
+  "replace": "related to avarice. Now",
+  "why": "p. 258: the sentence's full stop is missing in the print."
+ },
+ {
+  "passage": "0170",
+  "find": "Dis-pensantur",
+  "replace": "Dispensantur",
+  "why": "p. 258: a word broken at the line's end."
+ },
+ {
+  "passage": "0172",
+  "find": "' But this practice,\"",
+  "replace": "\" But this practice,\"",
+  "why": "p. 261: a single opening mark printed for the double one that closes the quotation."
+ },
+ {
+  "passage": "0173",
+  "find": "there will always be such\n",
+  "replace": "there will always be such.\n",
+  "why": "p. 262: the sentence's full stop is missing in the print."
+ },
+ {
+  "passage": "0157",
+  "find": "se probavit.' \" Distraction",
+  "replace": "se probavit.' Distraction",
+  "why": "p. 246: a stray quotation mark in the print; the quotation runs on to 'engaged in study.\"' (p. 247)."
+ },
+ {
+  "passage": "0019",
+  "find": "reverence to, the crucifix",
+  "replace": "reverence to the crucifix",
+  "why": "p. 91: a stray comma in the print."
+ },
+ {
+  "passage": "0117",
+  "find": "Having, said Oremus",
+  "replace": "Having said Oremus",
+  "why": "p. 198: a stray comma in the print."
+ },
+ {
+  "passage": "0033",
+  "find": "this a great fault",
+  "replace": "this is a great fault",
+  "why": "p. 109: the print leaves out 'is'."
+ },
+ {
+  "passage": "0366",
+  "find": "et pars mea. Deus, in æternum",
+  "replace": "et pars mea Deus in æternum",
+  "why": "p. 461: the print's punctuation breaks Ps. lxxii. 26; the volume prints it rightly on p. 320."
+ },
+ {
+  "passage": "0162",
+  "find": "permitted, his priests",
+  "replace": "permitted his priests",
+  "why": "p. 252: a speck or stray comma at the line's end."
+ },
+ {
+  "passage": "0028",
+  "find": "or the book, when he signs the book",
+  "replace": "or on the book, when he signs the book",
+  "why": "p. 103: the print leaves out 'on'."
+ },
+ {
+  "passage": "0209",
+  "find": "requires the name of those",
+  "replace": "requires the same of those",
+  "why": "p. 307: a misprint, 'name' for 'same': the Apostle asks of communicants the same remembrance."
+ },
+ {
+  "passage": "0225",
+  "find": "be my treasurer and",
+  "replace": "be my treasure and",
+  "why": "p. 323: a misprint, 'treasurer' for 'treasure'."
+ },
+ {
+  "passage": "0161",
+  "find": "the heretic Elbion",
+  "replace": "the heretic Ebion",
+  "why": "p. 250: a misprint, 'Elbion' for 'Ebion'."
+ },
+ {
+  "passage": "0121",
+  "find": "in Chapter II., page 92.",
+  "replace": "in Chapter II.",
+  "why": "p. 204: the edition's page reference, which means nothing in the reader (rule G)."
  }
 ]

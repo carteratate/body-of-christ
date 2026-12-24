@@ -343,7 +343,7 @@ def test_the_true_spouse_builds_whole():
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p)
     # No call left after a word's closing mark ('the Rule: "1. Prize' opens a list).
-    assert not any(re.search(r"[“”‘’]|\S[\"'.,;!?]\d", p.content) for p in doc.passages)
+    assert not any(re.search(r"[“”‘’]|\S[\"'.…,;!?]\d", p.content) for p in doc.passages)
     pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(vol) == pinned
 
@@ -367,7 +367,7 @@ def test_dignity_and_duties_builds_whole():
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p)
-    assert not any(re.search(r"[“”‘’]|\S[\"'.,;!?]\d", p.content) for p in doc.passages)
+    assert not any(re.search(r"[“”‘’]|\S[\"'.…,;!?]\d", p.content) for p in doc.passages)
     pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(vol) == pinned
 
@@ -376,7 +376,7 @@ def test_the_holy_mass_builds_whole():
     vol = A.HOLY_MASS
     doc = _frozen(vol)
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    assert len(chapters) == 34
+    assert len(chapters) == 31
     groups = {}
     for k in chapters:
         group = k.split("/")[1]
@@ -384,7 +384,7 @@ def test_the_holy_mass_builds_whole():
     # The account of a miracle, the seventeen chapters of the Ceremonies, the Honorarium of
     # Masses, Preparation and Thanksgiving, and the Mass and the Office hurriedly said.
     assert groups == {"account": 1, "ceremonies": 17, "honorarium-of-masses": 1,
-                      "preparation": 8, "hurriedly-said": 7}
+                      "preparation": 5, "hurriedly-said": 7}
     assert doc.year == 1761 and doc.metadata["genre"] == "treatise"
     text = "\n\n".join(p.content for p in doc.passages)
     # Left out whole: the rubrics each heading opens with and the Latin prayers and litanies
@@ -392,11 +392,14 @@ def test_the_holy_mass_builds_whole():
     for gone in ("Rub. Miss. tit", "Litaniæ", "Præparatio ad Missam", "Forma Intentionis",
                  "Aliena Ecclesia", "— Ed.", "—Ed."):
         assert gone not in text, gone
+    # Three sections of Preparation III repeat vol. VI's, which keeps them.
+    kept = {p.chapter_key.split("/")[-1] for p in doc.passages}
+    assert not kept & {"acts-before-communion", "acts-after-communion", "loving-aspirations"}
     assert "The priest who wishes to say Mass should previously have recited" in text
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p)
-    assert not any(re.search(r"[“”‘’]|\S[\"'.,;!?]\d", p.content) for p in doc.passages)
+    assert not any(re.search(r"[“”‘’]|\S[\"'.…,;!?]\d", p.content) for p in doc.passages)
     pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(vol) == pinned
 
