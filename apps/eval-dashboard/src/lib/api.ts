@@ -4,6 +4,7 @@ import type {
   CitationsView,
   CaseView,
   CostView,
+  FollowUpView,
   Definition,
   LatencyView,
   Overview,
@@ -14,6 +15,7 @@ import type {
   RunListing,
   SelectionCase,
   SelectionView,
+  SelectionWeights,
   TraceView,
   TransitionView,
 } from "./types";
@@ -53,6 +55,8 @@ export const api = {
   passage: (run: string, attempt: string, passage: string) =>
     get<PassageTrace>(`/api/runs/${enc(run)}/attempts/${enc(attempt)}/passages/${enc(passage)}`),
   selection: (run: string) => get<SelectionView>(`/api/runs/${enc(run)}/selection`),
+  selectionWeights: (run: string) => get<SelectionWeights>(`/api/runs/${enc(run)}/selection/weights`),
+  followUp: (run: string) => get<FollowUpView>(`/api/runs/${enc(run)}/selection/follow-up`),
   selectionCase: (run: string, caseId: string) =>
     get<SelectionCase>(`/api/runs/${enc(run)}/selection/${enc(caseId)}`),
   view: <T extends ViewName>(run: string, name: T, query: string) =>

@@ -21,7 +21,7 @@ from pathlib import Path
 from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text, default_home
 from theoeval.calibration.sources import TEXTS, Source, write_texts
 from theoeval.final_selection import EXPERIMENT
-from theoeval.final_selection.arms import HEAD_TO_HEAD
+from theoeval.final_selection.arms import FOLLOW_UP_HEAD_TO_HEAD, HEAD_TO_HEAD
 from theoeval.final_selection.build import SIDECAR, sidecars
 from theoeval.hashing import passage_subject_hash, request_hash
 from theoeval.judge.captured import (PreparedJudging, _held, _judged_elsewhere, create_judging_run, pool_version_for,
@@ -168,7 +168,7 @@ def _list_grades(home: Path | None) -> dict[str, tuple[str, Judgment]]:
 
 
 def plan(source_run: str, home: Path | None = None, *, at: datetime | None = None,
-         pairs: Sequence[tuple[str, str]] = HEAD_TO_HEAD) -> PreparedJudging:
+         pairs: Sequence[tuple[str, str]] = (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD)) -> PreparedJudging:
     """Plan everything still ungraded for ``source_run`` into ``<run>-judge``. Sends nothing."""
     if not (RunDir.open(source_run, home).path / SIDECAR).is_dir():
         raise ArtifactError(f"{source_run} is not a final-selection run")

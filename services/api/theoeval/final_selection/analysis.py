@@ -31,7 +31,8 @@ from theoeval.artifacts import RunDir, atomic_write_text
 from theoeval.bootstrap import paired_bootstrap
 from theoeval.calibration.sources import Source
 from theoeval.final_selection import EXPERIMENT, methods, prompts
-from theoeval.final_selection.arms import ARMS, B, BY_ID, C1, C2, C3, COHERE, COMPARISONS, D, FACTORIAL, HEAD_TO_HEAD
+from theoeval.final_selection.arms import (B, BY_ID, C1, C2, C3, COHERE, COMPARISONS, D, FACTORIAL, FOLLOW_UP_COMPARISONS,
+                                           FOLLOW_UP_HEAD_TO_HEAD, HEAD_TO_HEAD, WITH_FOLLOW_UP)
 from theoeval.final_selection.build import sidecars
 from theoeval.final_selection.freeze import Frozen, read
 from theoeval.final_selection.judging import POOL, _judging_runs, _passage_key, passage_notes, pool_version
@@ -272,8 +273,10 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
         "answers": side["answers"], "cohere_only_product": side["cohere_only_product"], "source": side["source"],
         "stages": {arm: _stage_table(pool, grades, ranks, BY_ID[arm].ranking, setups[arm]["shown"]) for arm in ev.arms},
         "missed": {arm: _missed(pool, grades, setups[arm]["shown"], fates[arm]) for arm in ev.arms},
-        "changes": {f"{a}>{b}": _change(setups, ranks, a, b, grades) for a, b, _ in COMPARISONS if {a, b} <= set(ev.arms)},
-        "preferences": {f"{a}>{b}": _preference(ev, case_id, setups, a, b) for a, b in HEAD_TO_HEAD if {a, b} <= set(ev.arms)},
+        "changes": {f"{a}>{b}": _change(setups, ranks, a, b, grades) for a, b, _ in (*COMPARISONS, *FOLLOW_UP_COMPARISONS)
+                    if {a, b} <= set(ev.arms)},
+        "preferences": {f"{a}>{b}": _preference(ev, case_id, setups, a, b) for a, b in (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD)
+                        if {a, b} <= set(ev.arms)},
     }
     if case.profile == "exact_lookup":
         out["special"] = {arm: asdict(score_exact(case, [passages[i] for i in setups[arm]["shown"]])) for arm in ev.arms}
@@ -475,12 +478,14 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
     open_q = [q for q in questions if q["profile"] == "open"]
     complete = [q for q in open_q if q["complete"]]
     arms = ev.arms
-    has = [c for c in COMPARISONS if {c[0], c[1]} <= set(arms)]
+    has = [c for c in (*COMPARISONS, *FOLLOW_UP_COMPARISONS) if {c[0], c[1]} <= set(arms)]
+    # The nine declared before any result, and any the follow-up added.
+    planned = max(len(COMPARISONS), len(has))
     names = [m for m in MEASURES if m not in ("length", "collections")]
     out: dict[str, Any] = {
         "version": VERSION, "run_id": ev.run.path.name, "pool": ev.label, "experiment": EXPERIMENT,
         "arms": [{"arm_id": a.arm_id, "letter": a.letter, "label": a.label, "plain": a.plain,
-                  "ranking": a.ranking, "dropped": list(a.policy.dropped)} for a in ARMS if a.arm_id in arms],
+                  "ranking": a.ranking, "dropped": list(a.policy.dropped)} for a in WITH_FOLLOW_UP if a.arm_id in arms],
         "reference_arm": {"arm_id": D, "letter": "D", "label": ORACLE.label, "plain": ORACLE.plain},
         "measures": MEASURES, "fates": FATES,
         "judges": sorted({f"{j.backend}: {j.model}" for j in ev.judgments if j.status == "valid"}),
@@ -496,10 +501,10 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
         "averages": {a: _average(complete, a) for a in arms},
         "natural": {a: _average(complete, a, "natural_measures") for a in arms},
         "top10": {a: _average(complete, a, "top10_measures") for a in arms},
-        "comparisons": [{"first": a, "second": b, "asks": why, "measures": {m: _paired(complete, a, b, m) for m in names},
-                         # Nine comparisons are declared, so one 95% range in about two sets of nine
-                         # misses by chance. This range is wide enough for all nine at once.
-                         "strict_interval": _paired(complete, a, b, "Q", level=1 - 0.05 / len(COMPARISONS))["interval"],
+        "comparisons": [{"first": a, "second": b, "asks": why, "exploratory": (a, b, why) in FOLLOW_UP_COMPARISONS, "measures": {m: _paired(complete, a, b, m) for m in names},
+                         # With nine comparisons, one 95% range in about two sets of nine misses
+                         # by chance. This range is wide enough for all of them at once.
+                         "strict_interval": _paired(complete, a, b, "Q", level=1 - 0.05 / planned)["interval"],
                          "same_length": sum(1 for q in complete if len(q["setups"][a]["shown"]) == len(q["setups"][b]["shown"])),
                          "at_natural_length": {m: _paired(complete, a, b, m, of="natural_measures") for m in ("base", "R", "Y", "P")},
                          "top10": {m: _paired(complete, a, b, m, of="top10_measures") for m in ("base", "R", "Y", "P")}}
@@ -508,7 +513,7 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
                   if {arm, B} <= set(arms) and complete},
         "interaction": {m: _interaction(complete, m) for m in ("Q", "base", "R", "Y", "P")}
         if set(FACTORIAL.values()) <= set(arms) and complete else None,
-        "preferences": [_preference_totals(open_q, a, b) for a, b in HEAD_TO_HEAD if {a, b} <= set(arms)],
+        "preferences": [_preference_totals(open_q, a, b) for a, b in (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD) if {a, b} <= set(arms)],
         "losses": {a: _losses(complete, a) for a in arms},
         "stages": {a: _sum_tables([q["stages"][a] for q in questions if q["profile"] == "open"]) for a in arms},
         "reference": _reference(complete),

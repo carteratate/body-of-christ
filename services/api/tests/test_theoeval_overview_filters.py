@@ -98,3 +98,17 @@ def test_a_port_left_in_time_wait_is_free_but_a_listener_is_not():
     assert not _port_free("127.0.0.1", port)
     srv.close()
     assert _port_free("127.0.0.1", port)
+
+
+def test_the_dashboard_waits_for_a_run_list_slower_than_a_second(monkeypatch):
+    import contextlib
+
+    from theoeval import __main__ as cli
+
+    def slow(url, timeout):
+        if timeout < 1.3:
+            raise TimeoutError
+        return contextlib.nullcontext()
+
+    monkeypatch.setattr(cli.urllib.request, "urlopen", slow)
+    assert cli._wait("http://127.0.0.1:1/api/runs", 5)

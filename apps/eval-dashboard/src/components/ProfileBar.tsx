@@ -3,12 +3,14 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Explain } from "./Explain";
-import { COMPONENT_KEYS, DEFAULT_WEIGHTS } from "@/lib/format";
+import { COMPONENT_KEYS, DEFAULT_WEIGHTS, type ComponentKey } from "@/lib/format";
+import { presetOf, scaled, totalOf } from "@/lib/weights";
 import {
   COMPARE_WITH_HELP,
   EXPLORING_NOTE,
   PART,
   PRECISION_VARIANT_HELP,
+  PRESETS,
   STANDARD_NOTE,
   WEIGHTS_HELP,
 } from "@/lib/plain";
@@ -42,6 +44,16 @@ export function ProfileBar({
     else next.set(k, v);
     apply(next);
   };
+  const typed = Object.fromEntries(COMPONENT_KEYS.map((k) => [k, Number(draft[k]) || 0])) as Record<ComponentKey, number>;
+  const total = totalOf(typed);
+  const setAll = (w: Record<ComponentKey, number>) => {
+    const next = new URLSearchParams(params.toString());
+    for (const k of COMPONENT_KEYS)
+      if (w[k] === DEFAULT_WEIGHTS[k]) next.delete(k);
+      else next.set(k, String(w[k]));
+    setDraft(Object.fromEntries(COMPONENT_KEYS.map((k) => [k, String(w[k])])));
+    apply(next);
+  };
   return (
     <section
       className={`explore ${exploratory ? "" : "off"}`}
@@ -68,6 +80,27 @@ export function ProfileBar({
         >
           Reset
         </button>
+      </div>
+      <div className="controls" role="group" aria-label="Ready-made weights">
+        {Object.entries(PRESETS).map(([k, p]) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={presetOf(typed) === k}
+            data-testid={`preset-${k}`}
+            onClick={() => setAll(p.weights)}
+          >
+            {p.label}
+          </button>
+        ))}
+        <span className="small muted" data-testid="weight-total">
+          The weights add up to {Math.round(total * 100)}%.
+        </span>
+        {Math.abs(total - 1) > 1e-6 && total > 0 && (
+          <button type="button" data-testid="scale" onClick={() => setAll(scaled(typed, 1, 4))}>
+            Scale to 100%
+          </button>
+        )}
       </div>
       <div className="controls">
         {COMPONENT_KEYS.map((k) => (
