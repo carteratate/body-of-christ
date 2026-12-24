@@ -274,6 +274,16 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
         # The card bound is an assumption about the corpus: a paid run may raise it, never lower it.
         print(f"refused: a paid run cannot lower --max-card-tokens below {MAX_CARD_TOKENS}", file=sys.stderr)
         return REFUSED
+    from theoeval.suites.partitions import HoldoutRefused, refuse_holdout
+    from theoeval.suites.suite import SuiteUnavailable, load_suite
+
+    try:  # before the live corpus is read
+        refuse_holdout(load_suite(args.suite).case_ids, deliberate=args.holdout)
+    except HoldoutRefused as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return REFUSED
+    except SuiteUnavailable:
+        pass  # _plan says which file is missing
     plan = _plan(args)
     if plan is None:
         return NOT_YET
@@ -308,7 +318,7 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     try:
         rd = live.run_live(
             plan, cap_usd=cap, authorized_by=args.authorized_by.strip(), run_id=args.run_id,
-            home=home(args), cache=cache, max_card_tokens=args.max_card_tokens,
+            home=home(args), cache=cache, max_card_tokens=args.max_card_tokens, holdout=args.holdout,
         )
     except getattr(live, "PolicyRefused", PolicyRefused) as exc:
         print(f"refused: {exc}", file=sys.stderr)
@@ -766,6 +776,8 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     r.add_argument("--run-id", help="names the run; an existing paid run's id resumes it")
     plan_options(r)
     r.add_argument("--paid", action="store_true", help="call the real providers, billed to production (Carter approves)")
+    r.add_argument("--holdout", action="store_true",
+                   help="this run is meant to use holdout questions (holdout-25, or a suite that includes them)")
     r.add_argument("--authorized-by", metavar="NAME", help="who approved this paid run and its cap")
     r.add_argument("--json", action="store_true")
     r.set_defaults(fn=bind(cmd_run))

@@ -20,7 +20,7 @@ Nothing here calls a judge: ``python -m theoeval.judge judge`` runs the queue.
 from __future__ import annotations
 
 import json
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -120,14 +120,17 @@ def prepare_captured_run(
     suite_cases: dict[str, Case] | None = None,
     pool_name: str | None = None, scope: Scope = "all", preferences: Sequence[tuple[str, str]] = (),
     budget: Budget = Budget(), repetitions: int = 1, created_at: datetime | None = None,
-    sets: bool = True,
+    sets: bool = True, both_orders: bool = False, skip_requests: Collection[str] = frozenset(),
 ) -> PreparedJudging:
     """Plan the judging of ``source_run`` into run ``run_id`` (created, or resumed when it
     exists). ``preferences`` names arm pairs (runner's first, second) to compare on every
     question and repetition both displayed something. A question's definition comes from the
     source run's own case records, else from ``suite_cases``; the judging run keeps a copy
     of each, so judging it later needs nothing but the run. ``sets=False`` leaves the displayed
-    lists' own judgments out: scores need them, the variability study does not."""
+    lists' own judgments out: scores need them, the variability study does not.
+    ``both_orders`` plans each preference twice, once each way round, so a leaning toward the
+    first list shown cancels out. ``skip_requests`` are request hashes of set and preference
+    judgments already held elsewhere: those are not planned again."""
     if scope not in ("displayed", "all"):
         raise ValueError(f"scope is displayed or all, not {scope!r}")
     src = Source.load(source_run, home)
@@ -207,6 +210,8 @@ def prepare_captured_run(
 
     def add(js: Sequence[JudgeJob], group: str) -> None:
         for j in js:
+            if j.task != "passage" and j.request_hash in skip_requests:
+                continue
             if j.job_id not in groups:
                 groups[j.job_id] = group
                 jobs.append(j)
@@ -255,9 +260,11 @@ def prepare_captured_run(
                 skipped.append(f"{case_id} repetition {r}: {first} and {second} displayed the same set")
                 continue
             for rep in range(repetitions):
-                add([plan_preference_job(run_id=run_id, case=cases[case_id], first=s1, first_hash=a1.displayed_set_hash,
-                                         second=s2, second_hash=a2.displayed_set_hash, texts=src.texts, model=model,
-                                         effort=effort, budget=budget, repetition=rep)], "preference")
+                for swap in ((False, True) if both_orders else (None,)):
+                    add([plan_preference_job(
+                        run_id=run_id, case=cases[case_id], first=s1, first_hash=a1.displayed_set_hash,
+                        second=s2, second_hash=a2.displayed_set_hash, texts=src.texts, model=model,
+                        effort=effort, budget=budget, repetition=rep, swap=swap)], "preference")
     if scope == "all":
         for case_id in by_case:
             passages_for(case_id, mine[case_id] - shown_subjects.get(case_id, set()), "rest")

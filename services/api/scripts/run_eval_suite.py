@@ -48,6 +48,7 @@ LEGACY_COLLECTIONS = ["bible", "catechism", "summa", "papal", "church-fathers"]
 # (theoeval/suites/cases.jsonl, legacy-000 to legacy-079: text, index, category and
 # rationale unchanged, so query_manifest_sha256 is the same as before the migration).
 # Each targets a different retrieval behaviour, not just a different topic.
+from theoeval.suites.partitions import HoldoutRefused, holdout_ids, refuse_holdout  # noqa: E402
 from theoeval.suites.suite import legacy_queries  # noqa: E402
 
 QUERIES: list[tuple[str, str, str]] = legacy_queries()
@@ -370,10 +371,23 @@ def _write_json_atomic(path: Path, value: dict) -> None:
     os.replace(tmp, path)
 
 
+def question_indexes(asked: list[int] | None, *, holdout: bool = False) -> list[int]:
+    """The legacy questions to run: those asked for, or every development one (with
+    ``holdout``, all 80). A holdout question asked for without ``holdout`` is refused."""
+    if asked is None:
+        held = frozenset() if holdout else holdout_ids()
+        return [i for i in range(len(QUERIES)) if f"legacy-{i:03d}" not in held]
+    refuse_holdout((f"legacy-{i:03d}" for i in asked), deliberate=holdout)
+    return asked
+
+
 async def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/tmp/eval.jsonl")
-    ap.add_argument("--queries", nargs="+", type=int, default=None)
+    ap.add_argument("--queries", nargs="+", type=int, default=None,
+                    help="legacy question numbers; default: the 60 in the development partition")
+    ap.add_argument("--holdout", action="store_true",
+                    help="allow holdout questions (theoeval/suites/partitions.py); they are refused otherwise")
     ap.add_argument("--pipelines", nargs="+", default=PIPELINES)
     ap.add_argument("--quota", type=int, default=None,
                     help="default: the fresh visitor's quota (4 reproduces pre-#689 reports)")
@@ -383,6 +397,10 @@ async def main() -> None:
     ap.add_argument("--artifacts-dir", default=None)
     ap.add_argument("--max-consecutive-ineligible", type=int, default=3)
     args = ap.parse_args()
+    try:
+        idxs = question_indexes(args.queries, holdout=args.holdout)
+    except HoldoutRefused as exc:
+        raise SystemExit(f"--queries: {exc}") from None
     collections = resolve_collections(args.collections)
     if args.quota is None:
         args.quota = default_quota()
@@ -417,7 +435,6 @@ async def main() -> None:
     fingerprint = _fingerprint(args.pipelines, args.quota, collections)
     artifact_fingerprint = fingerprint["artifact_fingerprint"]
     done = _completed(out, fingerprint)
-    idxs = args.queries if args.queries is not None else list(range(len(QUERIES)))
     todo = [i for i in idxs if i not in done]
     configs = [REGISTRY[name] for name in args.pipelines]
     prior_attempts: dict[int, int] = {}
