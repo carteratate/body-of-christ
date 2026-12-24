@@ -8476,5 +8476,11 @@
   "find": "I employ it in study",
   "replace": "I employ it in study.",
   "why": "p. 295: the print drops the paragraph's stop."
+ },
+ {
+  "passage": "0254",
+  "find": "Ch. XV )*",
+  "replace": "Ch. XV)*",
+  "why": "p. 293: a loose space before the bracket."
  }
 ]
