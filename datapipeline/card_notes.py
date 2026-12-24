@@ -256,6 +256,12 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "edition.": (
         overview("Written between 1875 and 1889 and first published in 1918, in Robert "
                  "Bridges's edition."),),
+    # 5.6c's Divine Office (`ingest.alphonsus_scans.DIVINE_OFFICE_NOTE`).
+    "The psalms are numbered as in the Vulgate, for most of the Psalter one lower than in "
+    "modern Bibles. The edition also prints each psalm's own text, which is left out here.": (
+        overview("The psalms are numbered as in the Vulgate, for most of the Psalter one lower "
+                 "than in modern Bibles. The edition also prints each psalm's own text, which "
+                 "is left out here."),),
     # Balmes prepared the French edition himself (his appendix was written for it), so
     # an English made from it is no caution on the passages.
     "Written in Spanish (1842–1844) and published in French at the same time; this English "

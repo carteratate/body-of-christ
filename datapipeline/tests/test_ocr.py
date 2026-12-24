@@ -1884,3 +1884,67 @@ def test_notes_in_two_columns_leave_an_enumerated_line_of_text_above_the_notes()
     pages = [_scanned_page("christology00pohluoft:264"), _scanned_page("christology00pohluoft:265")]
     result = clean_pages(pages, NotesInTwoColumns(*_CHRISTOLOGY))
     assert all("The Hypostatic Union is the principle" not in n.text for n in result.notes)
+
+
+# --- verse columns (the Centenary Edition's Divine Office, 5.6c) -------------------------------
+
+from ocr.layout import VerseColumns  # noqa: E402
+
+# The page is 2,000 by 4,000: running text is set every 80 (0.02 of the page), verses every 66.
+
+
+def _across(top, words="the explanation runs across the whole width of the page"):
+    return Line(words, 200, top, 1800, top + 40)
+
+
+def _verse(top, latin="Beatus vir qui non abiit", english="Blessed is the man who hath not"):
+    """A row of the psalm as the OCR gives it on most pages: two lines, one in each column."""
+    return [Line(latin, 200, top, 920, top + 40), Line(english, 1018, top, 1800, top + 40)]
+
+
+def _one_line(top, gap):
+    """The same row as one line, its word boxes `gap` apart at the gutter."""
+    return [Line("Beatus vir qui non abiit Blessed is the man who hath not", 200, top, 1800, top + 40,
+                 edges=((200, 1018 - gap), (1018, 1800)))]
+
+
+def _read(*lines):
+    return [ln.text for ln in VerseColumns().reading_order(Page(0, 2000, 4000, list(lines)))]
+
+
+@pytest.mark.parametrize("row", [_verse, lambda top: _one_line(top, 60), lambda top: _one_line(top, 8)],
+                         ids=["two lines", "one line with a gap", "one line, boxes touching"])
+def test_a_psalm_in_two_columns_is_left_out_and_the_text_around_it_kept(row):
+    before = [_across(500 + 80 * k, f"line {k} before the psalm") for k in range(6)]
+    psalm = [ln for k in range(8) for ln in row(1020 + 66 * k)]
+    after = [_across(1620 + 80 * k, f"line {k} after the psalm") for k in range(6)]
+    assert _read(*before, *psalm, *after) == [ln.text for ln in before + after]
+
+
+def test_a_page_of_running_text_loses_no_line():
+    lines = [_across(500 + 80 * k, f"line {k} of the introduction") for k in range(30)]
+    # A short last line of a paragraph, and one whose words happen to break at the gutter.
+    lines[9] = Line("the end of a paragraph.", 200, 1220, 700, 1260)
+    lines[14] = Line("words that break there by chance", 200, 1620, 1800, 1660,
+                     edges=((200, 980), (1018, 1800)))
+    assert _read(*lines) == [ln.text for ln in lines]
+
+
+def test_the_notes_at_the_foot_are_left_out_and_a_numbered_verse_there_is_kept():
+    text = [_across(500 + 80 * k, f"line {k} of the explanation") for k in range(20)]
+    note = [_across(2180 + 70 * k, words) for k, words in enumerate(
+        ["1 This note begins with its number", "and is set closer than the text", "to its end"])]
+    assert _read(*text, *note) == [ln.text for ln in text]
+    # The last explanation on a page also opens with a figure, but with a stop after it.
+    verse = [_across(2180 + 80 * k, words) for k, words in enumerate(
+        ["17. My heart has abandoned me", "or failed me from sorrow, and", "I was troubled"])]
+    assert _read(*text, *verse) == [ln.text for ln in text + verse]
+
+
+def test_a_note_running_on_from_the_page_before_is_left_out_by_its_closer_lines():
+    text = [_across(500 + 80 * k, f"line {k} of the explanation") for k in range(20)]
+    rest = [_across(2180 + 66 * k, f"line {k} of a note without a number") for k in range(4)]
+    assert _read(*text, *rest) == [ln.text for ln in text]
+    # An introduction is set as close, under its psalm's title.
+    title = Line("PSALM III., WHICH IS PSALM XX. OF THE PSALTER.", 500, 2020, 1500, 2060)
+    assert _read(*text[:19], title, *rest) == [ln.text for ln in [*text[:19], title, *rest]]

@@ -19,7 +19,11 @@ paragraphs that print it, what it is, and how the reader shows it. An entry is
 - `section`: a meditation, reflection or chapter, the reader's unit (its `key` and
   `label`); a treatise with no chapters is itself a section;
 - `head`: a heading inside a section (a numbered sub-head, "HYMN." and the hymn's title,
-  a prayer's title), kept in the text and marked.
+  a prayer's title), kept in the text and marked;
+- `epigraph`: the texts printed over a chapter's title (vol. VI's Practice), marked as
+  epigraphs at the head of the section they open;
+- `cut`: text left out whole, from the paragraph that starts with `starts` to the one that
+  ends with `ends` (vol. XIII's Latin rubrics and prayers, its editor's appendix).
 
 The build walks the text and the outline together and refuses any heading out of place,
 so a fix that breaks a heading stops the build instead of mislabelling a chapter.
@@ -49,6 +53,7 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 # Registered under `medieval` until 5.1b.4 renames it; published as `theologians`.
 SOURCE = "medieval"
 AUTHOR = "Alphonsus Liguori"
+EPIGRAPH = "epigraph"   # a `heads` value: the paragraph is marked as an epigraph, not a heading
 OUTLINE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "alphonsus_outline")
 
 
@@ -63,9 +68,10 @@ class Volume:
     source: str          # the document's `source` line
     date_display: str | None = None
     # Further OCR works read into the same document, in order (vol. XI after vol. X), or
-    # spliced where the main text holds a marker paragraph naming one (`_SPLICE`: the leaf
-    # a scan lacks, read from another copy).
+    # spliced where a text holds a marker paragraph naming one (`_SPLICE`: the leaf a scan
+    # lacks, or the pages a later editor replaced, read from another copy).
     parts: tuple[str, ...] = ()
+    notes: str | None = None   # the document's note (`card_notes.py` says where it shows)
 
 
 def _source(title: str, volume: str, year: int) -> str:
@@ -79,9 +85,10 @@ WAY_OF_SALVATION = Volume(
     "The Way of Salvation and of Perfection", 1767, "treatise",
     _source("The Way of Salvation and of Perfection", "II", 1886))
 
-def _vol(work, scan, slug, title, year, genre, vol, printed, date_display=None, parts=()):
+def _vol(work, scan, slug, title, year, genre, vol, printed, date_display=None, parts=(),
+         notes=None):
     return Volume(work, scan, slug, title, year, genre, _source(title, vol, printed),
-                  date_display, parts)
+                  date_display, parts, notes)
 
 
 # The volumes staged for proofreading (5.6c), each moved into `VOLUMES` by its own PR once
@@ -94,20 +101,28 @@ INCARNATION = _vol("grimm-alphonsus-incarnation", "thecompleteascet04liguuoft", 
                    "The Incarnation, Birth and Infancy of Jesus Christ", 1758, "treatise",
                    "IV", 1887)
 PASSION = _vol("grimm-alphonsus-passion", "PassionDeathOfJesusChristV5", "passion",
-               "The Passion and the Death of Jesus Christ", 1761, "treatise", "V", 1886)
+               "The Passion and the Death of Jesus Christ", 1761, "treatise", "V", 1887)
 HOLY_EUCHARIST = _vol("grimm-alphonsus-holy-eucharist", "alphonsusworks06alfouoft",
                       "holy-eucharist", "The Holy Eucharist", 1745, "treatise", "VI", 1887)
 VICTORIES = _vol("grimm-alphonsus-victories-martyrs", "victoriesmartyrs09liguuoft",
                  "victories-of-the-martyrs", "Victories of the Martyrs", 1776, "other", "IX", 1888)
 TRUE_SPOUSE = _vol("grimm-alphonsus-true-spouse-1", "thecompleteascet01grimuoft", "true-spouse",
                    "The True Spouse of Jesus Christ", 1760, "treatise", "X and XI", 1888,
-                   parts=("grimm-alphonsus-true-spouse-2",))
+                   parts=("grimm-alphonsus-true-spouse-2",
+                          "grimm-alphonsus-true-spouse-communion"))
 DIGNITY = _vol("grimm-alphonsus-dignity-priest", "alphonsusworks12liguuoft", "dignity-and-duties",
                "Dignity and Duties of the Priest; or, Selva", 1760, "treatise", "XII", 1888)
 HOLY_MASS = _vol("grimm-alphonsus-holy-mass", "alphonsusworks13liguuoft", "holy-mass",
                  "The Holy Mass", 1761, "treatise", "XIII", 1889)
 PREACHING = _vol("grimm-alphonsus-preaching", "alphonsusworks15liguuoft", "preaching",
                  "Preaching", 1761, "treatise", "XV", 1890)
+DIVINE_OFFICE_NOTE = ("The psalms are numbered as in the Vulgate, for most of the Psalter one lower "
+                      "than in modern Bibles. The edition also prints each psalm's own text, "
+                      "which is left out here.")
+DIVINE_OFFICE = _vol("grimm-alphonsus-divine-office", "alphonsusworks14liguuoft",
+                     "divine-office",
+                     "The Divine Office: Explanation of the Psalms and Canticles", 1774,
+                     "commentary", "XIV", 1889, notes=DIVINE_OFFICE_NOTE)
 MISCELLANY = _vol("grimm-alphonsus-miscellany", "alfonsusworks17liguuoft", "miscellany",
                   "Miscellany", 1749, "other", "XVII", 1890)
 LETTERS = tuple(
@@ -124,24 +139,27 @@ LETTERS = tuple(
          "Letters of St. Alphonsus, General Correspondence: Last Years", 1774, "XX", 1894,
          "1774 to 1787"),
         (4, "thecompleteascet21liguuoft",
-         "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I", 1748,
-         "XXI", 1896, "1748 to 1770"),
+         "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I", 1746,
+         "XXI", 1896, "1746 to 1770"),
         (5, "thecompleteascet22liguuoft",
-         "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
-         "XXII", 1897, "1771 to 1787")))
-STAGED = (PASSION, HOLY_EUCHARIST, VICTORIES, TRUE_SPOUSE, DIGNITY,
-          HOLY_MASS, PREACHING, MISCELLANY, *LETTERS)
+         "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, "
+         "and Pastoral Letters", 1744,
+         "XXII", 1897, "1744 to 1781")))
 
-VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION)
+VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
+           VICTORIES, TRUE_SPOUSE, DIGNITY, HOLY_MASS,
+           DIVINE_OFFICE, PREACHING, MISCELLANY, LETTERS[0], LETTERS[1],
+           LETTERS[2], LETTERS[3], LETTERS[4])
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
-# "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").
-_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—]|$)")
+# "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most"), save
+# two figures after a figure and a stop: minutes or money ("at 3.30", "25.75").
+_CALL = re.compile(r"(?!(?<=\d\.)\d\d)(?<=[A-Za-zÀ-ÖØ-öø-ÿ.…,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—*]|$)")
 # A call the OCR set off by a space ("kindled? 1 And", "Sales 3 set"): figures between
 # spaces, or before a dash or bracket. Alphonsus's own counts stand before a comma ("acts:
 # 1, Of the presence") or a stop ("1. The avoidance") and stay. Each volume's test pins
 # every figure this takes off, so a new volume's PR shows them.
-_SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]]) \d{1,2}(?=[ —)]|$)")
+_SPACED_CALL = re.compile(r"(?<=[A-Za-zÀ-ÖØ-öø-ÿ.,;:!?'’\")\]]) \d{1,2}(?=[ —)]|$)")
 # A figure after a reference's book, chapter or abbreviation is a number the text means:
 # "(Cant. v. 2)", "—Serm. 83", "(iv. 12, 13)" (the second of a range), "chap. 8".
 # A chapter's numeral, as references print it ("v.", "xii.", "cxviii."): up to c, and not the
@@ -150,20 +168,44 @@ _ROMAN = re.compile(r"(?i)^(?=[ivxlc]+$)c{0,3}(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3
 # Books and works are cited capitalized ("Cant.", "Serm.", "Is."); a lowercase word with a
 # stop ends a sentence ("it is. 2"), save the reference's own markers ("v.", "chap.", "p.").
 _BOOKS = frozenset("""
-    Art Book Cap Chap Dist Ep Epist Hom Ibid Lib Op Sect Serm St Tom Tract Ver Vol Gen Ex
+    Art Book Cap Chap Dist Ep Epist Hom Ib Ibid Lib Op Sect Serm St Tom Tract Ver Vol Gen Ex
     Exod Lev Num Deut Jos Judg Kings Ps Psalm Prov Eccles Eccl Cant Wis Ecclus Is Isa Jer
-    Lam Ezech Ezek Dan Os Joel Am Jon Mich Nah Hab Soph Agg Zach Mal Mach Matt Mark Luke
-    John Act Acts Rom Cor Gal Eph Phil Col Thess Tim Tit Heb Jas Pet Apoc Rev
+    Prop Sess Lam Ezech Ezek Dan Os Joel Am Jon Mich Nah Hab Soph Agg Zach Mal Mach Matt
+    Mark Luke John Act Acts Rom Cor Gal Eph Phil Col Thess Tim Tit Heb Jas Pet Apoc Rev
 """.split())
-_MARKERS = frozenset("v ver chap cap ch c l lib n p pp q a art d dist sect tom".split())
+_MARKERS = frozenset("""v ver chap cap ch c l lect lib n p pp q qu quæst a art d dist sec sect sess
+    tom can hom resp s apol""".split())
+# A day stands after its month ("September 2 or 10").
+_MONTHS = frozenset("""January February March April May June July August September October
+    November December""".split())
+# Words the text numbers or counts with a figure ("chapter 10 of the Foundations", "page 8 of
+# my work", "folios Aa 2 and LI 2", "deducting 43 carlini", "In all, 17 volumes", "about 80
+# priests", "art. 2 ad 1", "see verse 7", "l. 2. c 8").
+_NUMBERED = frozenset(("year", "chapter", "decision", "§", "page", "pages", "number",
+                       "numbers", "No.", "Aa", "LI", "deducting", "all,", "about", "ad",
+                       "verse", "verses", "verses,", "c"))
 
 
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
-    a book or a reference's marker with its stop, or after another figure and a comma."""
+    a book or a reference's marker with its stop, after another figure and a comma, after
+    a month, a word that numbers ("the year 33", "chapter 10") or "§", or closing a range or a pair ("5 to 7", "§ 2 and 3"); or before "sent.",
+    a book of the Sentences ("In 4 sent."), an hour ("at 13 o'clock"),
+    "per cent", a Latin month ("die 23 Septembris"), a commandment ("de 2 præcept") or a
+    decretal's title ("cap. Constitutis 10 de Appell."), "1 Paral." or "5 et seq.", or opening a range ("26 to 31"); or
+    ending a paragraph after a colon ("Lady pies: 4")."""
+    if re.match(r" \d{1,2}(?=\n|$)", text[at:]) and text[:at].endswith(":"):
+        return True
+    if re.match(r" \d{1,2} to \d| \d sent\.| \d{1,2}(?: or at \d\.\d\d)? o'clock"
+                r"| \d{1,2} (?:per cent|Januarii|Februarii|Martii|Aprilis|Maii|Junii|Julii"
+                r"|Augusti|Septembris|Octobris|Novembris|Decembris|præcept|de [A-Z]\w*"
+                r"|Paral|et seq)\b", text[at:]):
+        return True
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
-    if re.fullmatch(r"\d+,", word):
+    if re.fullmatch(r"\d+,", word) or word in _NUMBERED or word in _MONTHS:
+        return True
+    if word in ("to", "and") and len(before) > 1 and before[-2].rstrip(",").isdigit():
         return True
     if word.endswith(".") and (bare := word[:-1]):
         # A saint's name ending a sentence ("says St. John. 3 And") is no citation.
@@ -174,10 +216,19 @@ def _keeps(text: str, at: int) -> bool:
     return False
 
 
+# The volumes' texts write quotation marks and apostrophes straight; a proofreader's curly ones
+# (vol. III's introduction, V and XI) are folded to them, so one rule reads them all.
+_STRAIGHT = str.maketrans("“”‘’", "\"\"''")
+
+
 def strip_calls(text: str) -> str:
+    text = text.translate(_STRAIGHT)
     text = _CALL.sub("", text)
     text = _SPACED_CALL.sub(lambda m: m.group() if _keeps(text, m.start()) else "", text)
-    return strip_marks(re.sub(r"[ ]{2,}", " ", text))
+    # A section's sign before its number is the print's ("Chapter VII., § 2", "§ iv."), not a
+    # stray mark.
+    text = re.sub(r"§ ?(?=[\dIVX]|[ivxl]+\b|ult\.)", "\ue000", re.sub(r"[ ]{2,}", " ", text))
+    return strip_marks(text).replace("\ue000", "§ ")
 
 
 def _close_marks(text: str, quote: str) -> str:
@@ -286,7 +337,7 @@ _SPLICE = re.compile(r"^⟦([a-z0-9-]+)⟧$")
 
 def read_volume(volume: "Volume", texts: dict[str, dict] | None = None) -> dict:
     """The volume's text as one frozen text: its main work's passages, each part's spliced in
-    at its marker paragraph or, where the main text holds none, appended after it. Passage
+    at its marker paragraph or, where no text holds one, appended after it. Passage
     IDs carry their work's name where there is more than one; each passage carries its
     scan, for its label."""
     names = (volume.work, *volume.parts)
@@ -299,29 +350,35 @@ def read_volume(volume: "Volume", texts: dict[str, dict] | None = None) -> dict:
 
     out: list[dict] = []
     spliced: set[str] = set()
-    for p in passages(volume.work):
-        paras = p["text"].split("\n\n")
-        marks = [k for k, q in enumerate(paras) if _SPLICE.match(q.strip())]
-        if not marks:
-            out.append(p)
-            continue
-        if len(marks) > 1:
-            raise ValueError(f"{volume.title}: passage {p['id']} holds {len(marks)} markers")
-        k = marks[0]
-        part = _SPLICE.match(paras[k].strip()).group(1)
-        if part not in volume.parts:
-            raise ValueError(f"{volume.title}: {paras[k]!r} names no part of the volume")
-        out.append({**p, "text": "\n\n".join(paras[:k])})
-        out += passages(part)
-        # The text after the marker carries on the spliced leaf's last sentence when it
-        # opens in lower case ("favors. Prayer…"): a paragraph never does.
-        rest = "\n\n".join(paras[k + 1:])
-        out.append({**p, "id": p["id"] + "+", "text": rest,
-                    "continues": rest[:1].islower()})
-        spliced.add(part)
-    for part in volume.parts:
-        if part not in spliced:
-            out += passages(part)
+
+    def read(work: str) -> None:
+        for p in passages(work):
+            paras = p["text"].split("\n\n")
+            marks = [k for k, q in enumerate(paras) if _SPLICE.match(q.strip())]
+            if not marks:
+                out.append(p)
+                continue
+            if len(marks) > 1:
+                raise ValueError(f"{volume.title}: passage {p['id']} holds {len(marks)} markers")
+            k = marks[0]
+            part = _SPLICE.match(paras[k].strip()).group(1)
+            if part not in volume.parts or part in spliced:
+                raise ValueError(f"{volume.title}: {paras[k]!r} names no part of the volume")
+            out.append({**p, "text": "\n\n".join(paras[:k])})
+            spliced.add(part)
+            read(part)
+            # The text after the marker carries on the spliced leaf's last sentence when it
+            # opens in lower case ("favors. Prayer…"): a paragraph never does.
+            rest = "\n\n".join(paras[k + 1:])
+            out.append({**p, "id": p["id"] + "+", "text": rest,
+                        "continues": rest[:1].islower()})
+
+    # A part named by a marker, in the main text or in another part, goes there; the rest
+    # follow in order.
+    marked = {m.group(1) for w in names for p in texts[w]["passages"]
+              for q in p["text"].split("\n\n") if (m := _SPLICE.match(q.strip()))}
+    for work in (volume.work, *(w for w in volume.parts if w not in marked)):
+        read(work)
     return {"work": volume.work, "passages": out,
             "metadata": texts[volume.work]["metadata"]}
 
@@ -337,11 +394,11 @@ class _Section:
     label: str
     short: str
     paragraphs: list[str] = field(default_factory=list)
-    heads: dict[int, int] = field(default_factory=dict)   # paragraph index → level
+    heads: dict[int, int | str] = field(default_factory=dict)   # paragraph index → level, or EPIGRAPH
     pages: list[str] = field(default_factory=list)
     scans: list[str] = field(default_factory=list)       # each paragraph's scan
 
-    def add(self, para: _Para, text: str, level: int | None = None) -> None:
+    def add(self, para: _Para, text: str, level: int | str | None = None) -> None:
         if level:
             self.heads[len(self.paragraphs)] = level
         self.paragraphs.append(text)
@@ -364,11 +421,27 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
     paras = paras if paras is not None else read_paragraphs(data)
     trace = trace if trace is not None else []
     out: list[_Section] = []
-    held: list[tuple[_Para, str, int]] = []   # a group's headings, for its first section
+    held: list[tuple[_Para, str, int | str]] = []   # a group's headings and the epigraphs
+    # printed over a section's title, for the section they open
     i = k = 0
     while k < len(paras):
         entry = outline[i] if i < len(outline) else None
-        printed = entry["paras"] if entry else []
+        if entry and entry["kind"] == "cut":
+            # Text left out whole, named by how its first paragraph starts and how its last
+            # one ends: the Latin rubrics and prayers (rule E), an editor's appendix (rule G).
+            if paras[k].text.startswith(entry["starts"]):
+                last = next((j for j in range(k, len(paras))
+                             if paras[j].text.endswith(entry["ends"])), None)
+                if last is None:
+                    raise ValueError(f"{volume.title}: no end to the cut at "
+                                     f"{entry['starts']!r}")
+                trace += [(p, p.text, "dropped") for p in paras[k:last + 1]]
+                k = last + 1
+                i += 1
+                continue
+            printed = [entry["starts"]]
+        else:
+            printed = entry["paras"] if entry else []
         if entry and not printed:
             # A section the print gives no heading (the Dedication's inscription): its
             # `show` is the heading supplied, set on the section's first paragraph's page.
@@ -383,7 +456,8 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
                 out[-1].add(paras[k], text, entry.get("level", 1))
             i += 1
             continue
-        if entry and [p.text for p in paras[k:k + len(printed)]] == printed:
+        if entry and entry["kind"] != "cut" and (
+                [p.text for p in paras[k:k + len(printed)]] == printed):
             shown = entry.get("show", printed)
             kind, level = entry["kind"], entry.get("level", 1)
             for para, text in zip(paras[k:k + len(printed)], [*shown, *[None] * len(printed)]):
@@ -392,6 +466,9 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
                 elif kind == "group":
                     held.append((para, text, level))
                     trace.append((para, text, "heading"))
+                elif kind == EPIGRAPH:
+                    held.append((para, _text(text), EPIGRAPH))
+                    trace.append((para, _text(text), EPIGRAPH))
                 elif kind == "section":
                     if para is paras[k]:
                         out.append(_Section(entry["key"], entry["label"],
@@ -418,7 +495,7 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
         k += 1
     if i != len(outline) or held:
         raise ValueError(f"{volume.title}: outline entry {i} of {len(outline)} not found: "
-                         f"{outline[i]['paras'] if i < len(outline) else held!r}")
+                         f"{outline[i] if i < len(outline) else held!r}")
     if empty := [s.key for s in out if len(s.heads) == len(s.paragraphs)]:
         raise ValueError(f"{volume.title}: sections with no text: {empty}")
     return out
@@ -454,6 +531,11 @@ def source_key(volume: Volume) -> str:
     return f"theologians/{volume.scan}/{volume.slug}"
 
 
+def _next_level(levels: list[int | str]) -> int | str:
+    """The level of a heading text's next occurrence (the last one repeats)."""
+    return levels.pop(0) if len(levels) > 1 else levels[0]
+
+
 def build_document(volume: Volume, data: dict | None = None,
                    outline: list[dict] | None = None) -> Document:
     data = data if data is not None else read_volume(volume)
@@ -461,8 +543,18 @@ def build_document(volume: Volume, data: dict | None = None,
     passages: list[Passage] = []
     for section in sections(volume, data, outline):
         chapter_key = make_anchor(volume.slug, *section.key.split("/"))
-        heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
+        # A heading's level by its text, in reading order: the same text can head at two
+        # levels in one section (vol. XIII: a part's "I." and its prayers' "I.").
+        heads: dict[str, list[int | str]] = {}
+        for j in sorted(section.heads):
+            heads.setdefault(clean_text(section.paragraphs[j]), []).append(section.heads[j])
         pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        # A letter's last line or two of signature stay with the letter ("Bishop of Sant'
+        # Agata, …"): alone they would be a search result that says nothing. So does a
+        # commentary's last sentence.
+        if volume.genre in ("letter", "commentary") and len(pieces) > 1 and len(pieces[-1][1]) < 110:
+            (first, body), (_, tail) = pieces[-2:]
+            pieces[-2:] = [(first, f"{body}\n\n{tail}")]
         label = clip_label(section.label)
         seen: dict[int, int] = {}
         for n, (first, body) in enumerate(pieces, 1):
@@ -471,8 +563,10 @@ def build_document(volume: Volume, data: dict | None = None,
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
-            marks = [mark(a, b, level=heads[content[a:b]])
-                     for a, b in paragraphs(content) if content[a:b] in heads]
+            levels = [(a, b, _next_level(heads[content[a:b]]))
+                      for a, b in paragraphs(content) if content[a:b] in heads]
+            marks = [mark(a, b, role=EPIGRAPH) if level == EPIGRAPH else mark(a, b, level=level)
+                     for a, b, level in levels]
             passage = Passage(
                 content=content,
                 reference=piece_reference(f"{volume.title}, {section.short}",
@@ -489,13 +583,13 @@ def build_document(volume: Volume, data: dict | None = None,
                   "source_file": f"../theologians/{volume.scan}/",
                   "url": f"https://archive.org/details/{volume.scan}",
                   "genre": volume.genre, "anchor_scheme": ANCHOR_SCHEME},
-        passages=passages, date_display=volume.date_display)
+        passages=passages, date_display=volume.date_display, notes=volume.notes)
 
 
 def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
     """A checked passage as the build sets it, for the check page (1.2f). A part of a volume
     is shown as the whole volume builds it."""
-    volume = next(v for v in (*VOLUMES, *STAGED) if data["work"] in (v.work, *v.parts))
+    volume = next(v for v in VOLUMES if data["work"] in (v.work, *v.parts))
     whole = read_volume(volume) if volume.parts else data
     pid = f"{data['work']}/{passage_id}" if volume.parts else passage_id
     trace: list[tuple[_Para, str, str]] = []
