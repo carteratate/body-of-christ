@@ -295,16 +295,22 @@ def _regraded(q: Mapping[str, Any], arm: str, up: Sequence[str], down: Sequence[
 def context_range(rows: Sequence[Mapping[str, Any]], a: str, b: str) -> dict[str, float] | None:
     """How far ``b`` minus ``a`` moves if passages readers see with an objection or an answer,
     which the judge read alone, were each graded one step off. Four cases: all of them one step
-    higher, all one lower, and the two that hurt a comparison most: the ones only ``a`` shows
-    higher while the ones only ``b`` shows are lower, and the reverse."""
+    higher, all one lower, and two chosen to hurt the comparison: every passage whose raise
+    favours ``b`` higher and the rest lower, then the reverse. Not a proof: passages act
+    together, so some other mix of errors could go slightly further."""
+    def diff(q: Mapping[str, Any], up: Sequence[str], down: Sequence[str]) -> float | None:
+        x, y = _regraded(q, a, up, down), _regraded(q, b, up, down)
+        return None if x is None or y is None else y - x
+
     cases: list[list[float]] = [[], [], [], []]
     for q in rows:
+        if diff(q, [], []) is None:
+            continue
         every = q["attached"]
-        only_a, only_b = [[i for i in q["setups"][x]["attached"] if i not in q["setups"][y]["attached"]] for x, y in ((a, b), (b, a))]
-        for into, up, down in zip(cases, (every, [], only_a, only_b), ([], every, only_b, only_a), strict=True):
-            x, y = _regraded(q, a, up, down), _regraded(q, b, up, down)
-            if x is not None and y is not None:
-                into.append(y - x)
+        for_b = [i for i in every if (diff(q, [i], []) or 0) > (diff(q, [], [i]) or 0)]
+        for_a = [i for i in every if i not in for_b]
+        for into, up, down in zip(cases, (every, [], for_b, for_a), ([], every, for_a, for_b), strict=True):
+            into.append(diff(q, up, down) or 0.0)
     if not cases[0]:
         return None
     means = [mean(c) for c in cases]

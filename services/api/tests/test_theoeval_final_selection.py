@@ -479,9 +479,7 @@ def test_passages_shown_with_more_text_are_counted_and_bounded(done):
     assert report["context"]["setups"][arms.B]["cards"] == sum(question(home, c)["matched_count"] for c in ("legacy-007", "legacy-019"))
     now = {(c["first"], c["second"]): c["measures"]["Q"]["mean"] for c in report["comparisons"]}
     for c in report["context"]["comparisons"]:
-        assert c["range"]["lowest"] - 1e-9 <= now[c["first"], c["second"]] <= c["range"]["highest"] + 1e-9 or not any(
-            x["attached"] for x in report["context"]["setups"].values())
-
+        assert c["range"]["lowest"] - 1e-9 <= now[c["first"], c["second"]] <= c["range"]["highest"] + 1e-9
 
 def test_the_worst_case_of_a_misgraded_passage_is_tried_not_only_a_shared_one():
     """Shared errors cancel in a comparison; the damage is one setup too low and the other too high."""
@@ -492,6 +490,17 @@ def test_the_worst_case_of_a_misgraded_passage_is_tried_not_only_a_shared_one():
     assert got["lowest"] < -1 and got["highest"] > 1 and got["lowest"] == pytest.approx(-got["highest"])
     assert analysis.context_range([{**q, "attached": [], "setups": {x: {**s, "attached": []} for x, s in q["setups"].items()}}], "X", "Y") == {
         "lowest": 0, "highest": 0}
+
+
+def test_a_passage_both_setups_show_in_different_places_counts_too():
+    """Raising it helps the setup that ranks it higher."""
+    grades = {"a": 3, "c": 2, "d": 1}
+    q = {"candidates": [{"passage_id": i, "grade": g} for i, g in grades.items()], "matched_count": 3, "attached": ["a", "c"],
+         "setups": {x: {"shown": ids, "attached": ["a", "c"], "whole_list": {"variety": 3, "usefulness": 3}}
+                    for x, ids in (("X", ["a", "c", "d"]), ("Y", ["c", "a", "d"]))}}
+    now = analysis._regraded(q, "Y", [], []) - analysis._regraded(q, "X", [], [])
+    got = analysis.context_range([q], "X", "Y")
+    assert got["lowest"] < now < 0 < got["highest"]
 
 
 def test_a_later_stage_reads_the_repeats_of_an_earlier_one(done):

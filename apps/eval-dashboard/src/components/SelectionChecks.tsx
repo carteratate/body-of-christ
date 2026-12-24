@@ -297,9 +297,8 @@ export function ContextCheck({ r }: { r: SelectionReport }) {
         <Explain label="Could it change a result?" testid="context-bounds">
           <p>
             Each comparison worked out again with those passages graded one step off, in four ways: all of them higher,
-            all lower, and the two worst cases, where one setup&apos;s were graded too low and the other&apos;s too
-            high. If the whole range stays on one side of 0, a one-step error would not reverse that result. The
-            whole-list grades stay as they were.
+            all lower, and two mixes chosen to hurt the comparison most. If the whole range stays on one side of 0, a
+            one-step error is unlikely to reverse that result. The whole-list grades stay as they were.
           </p>
           <ul>
             {known.map((x) => {

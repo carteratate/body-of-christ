@@ -173,8 +173,8 @@ passage alone. In the preview (19 open real questions, about 427 cards per setup
   readers get a reply's objection beside it. If the new prompt shows clearly fewer replies than today's, this is one likely reason.
 
 **What is done about it.** Grades and rubric stay as they are. Each comparison is also worked out with those
-passages graded one step off, in four ways: all higher, all lower, and the two worst cases, where one setup's were
-graded too low and the other's too high (`analysis.py`, `context_range`). If that range crosses 0 for a comparison that is otherwise clear, the
+passages graded one step off, in four ways: all higher, all lower, and two mixes chosen to hurt the comparison most:
+each passage moved the way that favours one setup, then the other (`analysis.py`, `context_range`). It is a strong test, not a proof. If that range crosses 0 for a comparison that is otherwise clear, the
 affected passages get a second, separate grade with the text readers see, reported beside the first and never replacing it.
 The right moment for a permanent change is a new rubric version after this experiment.
 
