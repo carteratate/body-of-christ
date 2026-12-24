@@ -288,7 +288,7 @@ export function WeightsPanel({
               {each.map((q) => (
                 <tr key={q.case_id}>
                   <td className="arm-meaning">
-                    <Link href={`/runs/${encodeURIComponent(runId)}/selection/${q.case_id}?setup=${pair[1]}&against=${pair[0]}`}>{q.question}</Link>
+                    <Link href={`/runs/${encodeURIComponent(runId)}/selection/${encodeURIComponent(q.case_id)}?${new URLSearchParams({ setup: pair[1], against: pair[0] })}`}>{q.question}</Link>
                   </td>
                   <td className="n">{num(q.from)}</td>
                   <td className="n">{num(q.to)}</td>
