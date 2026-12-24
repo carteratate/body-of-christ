@@ -564,6 +564,10 @@ details.explain > summary {
   color: var(--accent);
   font-size: 0.85rem;
 }
+/* Several in a row, one per line. */
+.explore > details.explain {
+  display: block;
+}
 details.explain[open] {
   display: block;
   background: var(--card);
