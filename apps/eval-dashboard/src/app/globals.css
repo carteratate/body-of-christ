@@ -824,6 +824,10 @@ button.cell.on {
   color: var(--bg);
   font-weight: 700;
 }
+.gradetable td:first-child,
+[data-testid="stage-totals"] td:first-child {
+  white-space: nowrap;
+}
 .gradetable {
   max-width: 44rem;
   margin-bottom: 0.75rem;

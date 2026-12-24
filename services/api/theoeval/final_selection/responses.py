@@ -267,7 +267,7 @@ def search_spent(home: Path | None = None, but: str | None = None) -> Decimal:
             for line in (path / name).read_text("utf-8").splitlines() if (path / name).exists() else []:
                 a = json.loads(line)
                 a = a.get("attempt", a)
-                latest[a["attempt_id"]] = Decimal(str(a["spend_usd"])) + Decimal(str(a["reserved_usd"]))
+                latest[a["attempt_id"]] = Decimal(str(a["spend_usd"] or 0)) + Decimal(str(a["reserved_usd"] or 0))
             for k, v in latest.items():
                 cost[k] = max(v, cost.get(k, Decimal(0)))
         total += sum(cost.values(), Decimal(0))

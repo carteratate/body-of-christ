@@ -5,6 +5,7 @@ export function MeasureName({ m }: { m: SelectionMeasure }) {
   return (
     <>
       {m.label}
+      {"\u2060"}
       <details className="def">
         <summary aria-label={`What ${m.label} means`}>ⓘ</summary>
         <div role="note">

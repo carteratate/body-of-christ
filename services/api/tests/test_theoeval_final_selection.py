@@ -20,7 +20,7 @@ from app.rag.steps.llm_rerank.base import ScoreResult
 from theoeval.artifacts import ArtifactError, RunDir
 from theoeval.final_selection import analysis, arms, build, freeze, judging, live_steps, prompts, responses
 from theoeval.final_selection.oracle import best_points, oracle
-from theoeval.final_selection.rehearsal import StandInModel, frozen_question, rehearse
+from theoeval.final_selection.rehearsal import StandInModel, frozen_question, judge_with_stand_in, rehearse
 from theoeval.final_selection.select import SelectionError, select, trim
 from theoeval.policy import PolicyRefused
 from theoeval.records import Judgment
@@ -209,7 +209,7 @@ def _paid_search(home, run_id, *attempts, cap="1"):
 
 
 async def test_one_cap_covers_the_searches_and_the_answers(tmp_path, frozen):
-    _paid_search(tmp_path, "exp006-search", ("a", "0", "0.12"), ("a", "0.03", "0"), ("b", "0", "0.12"))
+    _paid_search(tmp_path, "exp006-search", ("a", None, "0.12"), ("a", "0.03", "0"), ("b", None, "0.12"))
     _paid_search(tmp_path, "other-search", ("a", "9", "0"))
     assert responses.search_spent(tmp_path) == Decimal("0.15")  # settled, plus what never settled
     worst = responses.worst_case(await responses.request_for(frozen, prompts.PRODUCTION))
@@ -353,6 +353,35 @@ def test_a_list_graded_for_an_earlier_run_counts_in_a_later_one(done):
     want = {a: s["measures"]["Q"] for a, s in question(home)["setups"].items()}
     assert {a: s["measures"]["Q"] for a, s in questions[CASE]["setups"].items()} == want
     assert None not in want.values()
+
+
+def test_lists_graded_where_no_passage_was_left_to_grade_carry_over_too(done, frozen):
+    """That run holds no passage grade, only whole-list ones: they must still be found."""
+    from theoeval.cli_ops import score_against_pool
+
+    home, _ = done
+
+    async def backwards(f):
+        rows = list(reversed(build.cohere_ranking(f)))
+        n = len(rows)
+        rows = [dataclasses.replace(c, reranker_score=0.9 - 0.5 * i / n, include=True) for i, c in enumerate(rows)]
+        return {name: rows for name in (arms.COHERE, *prompts.PROMPTS)}, {}
+
+    scores = []
+    for name in ("exp006-lists-a", "exp006-lists-b"):
+        asyncio.run(build.build_run(name, "smoke-5", [frozen], home=home, rankings=backwards))
+        judging.reuse(name, home)
+        prepared = judging.plan(name, home)
+        assert "passage" not in judging.summary(prepared)
+        if name.endswith("a"):
+            assert "set" in judging.summary(prepared)
+            judge_with_stand_in(prepared.run, home)
+        else:
+            assert judging.summary(prepared) == {}
+        assert sum(score_against_pool(name, home, pool=judging.POOL, version=judging.pool_version(name, home))[1].values())
+        _, questions = asyncio.run(analysis.analyse(name, home))
+        scores.append({a: s["measures"]["Q"] for a, s in questions[CASE]["setups"].items()})
+    assert scores[0] == scores[1] and None not in scores[0].values()
 
 
 def test_a_flip_with_the_order_is_no_preference(done):

@@ -275,6 +275,7 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
     }
     if case.profile == "exact_lookup":
         out["special"] = {arm: asdict(score_exact(case, [passages[i] for i in setups[arm]["shown"]])) for arm in ev.arms}
+        out["special_available"] = score_exact(case, [passages[i] for i in pool]).success
     elif case.profile == "gap" and whole_pool:
         flags = {i: [k for k in ("voice_risk", "misleading_attribution") if n.get(k)] for i, n in notes.items()}
         out["special"] = {arm: asdict(gap_report([(i, grades[i]) for i in setups[arm]["shown"]], grades, flags)) for arm in ev.arms}

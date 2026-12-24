@@ -23,17 +23,17 @@ import type { SelectionArm, SelectionCandidate, SelectionCase } from "@/lib/type
 
 const COLUMNS: { key: StageColumn; label: string; help: string }[] = [
   { key: "available", label: "Available", help: "in the shared list of candidates" },
-  { key: "passed", label: "Judged worth showing", help: "the ranking scored it above its minimum" },
-  { key: "shown", label: "Shown to the reader", help: "kept after the rules and the last place" },
+  { key: "passed", label: "Passed the ranking", help: "scored above the ranking's minimum" },
+  { key: "shown", label: "Shown to the reader", help: "kept after the rules, until the places were full" },
 ];
 const MEASURE_ROWS = [
   "Q", "R", "Y", "P", "C", "H", "exceptional", "strong", "supporting", "weak", "exceptional_retention",
-  "first_exceptional", "avoidable_misses", "regret", "repeats", "cautions", "collections", "length",
+  "first_exceptional", "base", "avoidable_misses", "regret", "repeats", "cautions", "collections", "length",
 ];
 const FIRST = 8; // passages listed before "Show all"
 const COUNTS = new Set(["cards", "position", "passages", "collections"]);
 const RANKING: Record<string, string> = {
-  cohere: "Cohere, the scoring model before the AI",
+  cohere: "The scoring model before the AI (Cohere)",
   production: "AI with today's prompt",
   "holistic-v1": "AI with the new prompt",
 };
@@ -77,7 +77,7 @@ function Detail({ ctx, c }: { ctx: Ctx; c: SelectionCandidate }) {
             {note.voice_risk || note.misleading_attribution ? (
               <span className="explore-label"> Warning: a reader could be misled about who holds this view.</span>
             ) : null}
-            {note.reused_from ? <span className="muted"> (Graded in an earlier run, {note.reused_from}.)</span> : null}
+            {note.reused_from ? <span className="muted"> (Grade reused from an earlier run.)</span> : null}
           </p>
           <div className="scroll">
             <table>
@@ -86,7 +86,7 @@ function Detail({ ctx, c }: { ctx: Ctx; c: SelectionCandidate }) {
                   <th>Ranked by</th>
                   <th className="n">Place</th>
                   <th className="n">Score</th>
-                  <th>Worth showing?</th>
+                  <th>Passed?</th>
                 </tr>
               </thead>
               <tbody>
@@ -161,7 +161,7 @@ function Passage({
       {c && (
         <>
           <button type="button" className="linkish" aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? "Close" : "Read it, and see why it was ranked here"}
+            {open ? "Close" : "Read it, and see how each setup treated it"}
           </button>
           {open && <Detail ctx={ctx} c={c} />}
         </>
@@ -365,7 +365,11 @@ function Special({ v }: { v: SelectionCase }) {
     <>
       <p className="small">
         {exact
-          ? `This question asks for one exact passage (${Object.values(s)[0]?.expected?.join(", ")}). What matters is whether it was shown, and how high. The overall score does not apply.`
+          ? `This question asks for one exact passage (${Object.values(s)[0]?.expected?.join(", ")}). ${
+              v.question.special_available
+                ? "It was among the candidates, so every setup could have shown it."
+                : "It was not among the candidates, so no setup could show it: an earlier step missed it."
+            } The overall score does not apply.`
           : "This question asks about something the library does not hold. What matters is not misleading the reader with near misses. The overall score does not apply."}
       </p>
       <div className="scroll">
@@ -415,7 +419,6 @@ function Special({ v }: { v: SelectionCase }) {
 function Measures({ ctx }: { ctx: Ctx }) {
   const { v, arm } = ctx;
   const { arms, measures, reference_arm: ref } = v.guide;
-  if (v.question.profile !== "open") return <Special v={v} />;
   if (!v.question.complete)
     return (
       <p className="empty" data-testid="not-complete">
@@ -574,9 +577,9 @@ export function SelectionQuestionView({
         {arm.plain} It showed {setup.shown.length} cards.
         {setup.short_by > 0 &&
           ` That is ${setup.short_by} fewer than production: ${
-            v.question.candidates.filter((c) => rankOf(c, arm.ranking).fit).length > setup.shown.length
+            setup.cut_by.source_cap || setup.cut_by.quota_cap
               ? "the rules it keeps cut the rest."
-              : "it had no more passages it judged worth showing."
+              : "nothing else passed the ranking, apart from near repeats of cards it shows."
           }`}
       </p>
       {!v.question.complete && (
@@ -586,7 +589,14 @@ export function SelectionQuestionView({
         </p>
       )}
 
-      <h2>Where the good passages went</h2>
+      {v.question.profile !== "open" && (
+        <>
+          <h2>{v.question.profile === "exact_lookup" ? "Was the passage shown?" : "Was the reader misled?"}</h2>
+          <Special v={v} />
+        </>
+      )}
+
+      <h2>{hide ? "Where the passages went" : "Where the good passages went"}</h2>
       <p className="small">Tap a number to read those passages.</p>
       <GradeTable ctx={ctx} cell={cell} onCell={(c) => {
           setCell(c);
@@ -635,8 +645,12 @@ export function SelectionQuestionView({
 
       {!hide && (
         <>
-          <h2>Scores</h2>
-          <Measures ctx={ctx} />
+          {v.question.profile === "open" && (
+            <>
+              <h2>Scores</h2>
+              <Measures ctx={ctx} />
+            </>
+          )}
           <h2>The judge on the whole list</h2>
           <WholeList ctx={ctx} />
         </>

@@ -128,15 +128,34 @@ class StandInJudge(RehearsalCli):
         return dataclasses.replace(result, stdout="\n".join(out) + "\n")
 
 
-async def rehearse(home: Path, case_ids: Sequence[str], run_id: str = "exp006-rehearsal", suite: str = "smoke-5",
-                   judge: bool = True) -> dict[str, Any]:
-    """Every step of a stage, under ``home``. Returns the analysis."""
+def judge_with_stand_in(run: Any, home: Path) -> None:
+    """Judge everything ``run`` plans, through the real queue, with the stand-in judge."""
     from theoeval.calibration.sources import TEXTS, JsonlTextStore
-    from theoeval.cli_ops import score_against_pool
-    from theoeval.export import export_run
     from theoeval.judge.queue import Limits
     from theoeval.judge.session import judge_session
     from theoeval.records import Case
+
+    said: list[str] = []
+    account = home / "operator" / ".claude-a"
+    account.mkdir(parents=True, exist_ok=True)
+    keep = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE_", "AWS_"))}
+    named = {**keep, "HOME": str(account.parent), "CLAUDE_CONFIG_DIR": str(account)}
+    with (mock.patch.dict(os.environ, named, clear=True),
+          mock.patch("theoeval.judge.preflight.MANAGED_SETTINGS", ()),
+          tempfile.TemporaryDirectory(prefix="theoeval-rehearsal-") as empty):
+        code = judge_session(
+            run, cases={c.case_id: c for c in run.iter(Case)}, texts=JsonlTextStore(run.path / TEXTS),
+            extra_usage_off_confirmed=date.today(), limits=Limits(concurrency=4), port=StandInJudge(),
+            workdir=Path(empty), out=said.append)
+    if code:
+        raise RuntimeError("the rehearsal's judging did not finish: " + "; ".join([x for x in said if x[:3] != "ok "]))
+
+
+async def rehearse(home: Path, case_ids: Sequence[str], run_id: str = "exp006-rehearsal", suite: str = "smoke-5",
+                   judge: bool = True) -> dict[str, Any]:
+    """Every step of a stage, under ``home``. Returns the analysis."""
+    from theoeval.cli_ops import score_against_pool
+    from theoeval.export import export_run
 
     frozen = {c: frozen_question(c) for c in case_ids}
     for f in frozen.values():
@@ -149,20 +168,7 @@ async def rehearse(home: Path, case_ids: Sequence[str], run_id: str = "exp006-re
     judging.reuse(run_id, home)
     prepared = judging.plan(run_id, home)
     if judge:
-        run, said = prepared.run, []
-        account = home / "operator" / ".claude-a"
-        account.mkdir(parents=True, exist_ok=True)
-        keep = {k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE_", "AWS_"))}
-        named = {**keep, "HOME": str(account.parent), "CLAUDE_CONFIG_DIR": str(account)}
-        with (mock.patch.dict(os.environ, named, clear=True),
-              mock.patch("theoeval.judge.preflight.MANAGED_SETTINGS", ()),
-              tempfile.TemporaryDirectory(prefix="theoeval-rehearsal-") as empty):
-            code = judge_session(
-                run, cases={c.case_id: c for c in run.iter(Case)}, texts=JsonlTextStore(run.path / TEXTS),
-                extra_usage_off_confirmed=date.today(), limits=Limits(concurrency=4), port=StandInJudge(),
-                workdir=Path(empty), out=said.append)
-        if code:
-            raise RuntimeError("the rehearsal's judging did not finish: " + "; ".join([x for x in said if x[:3] != "ok "]))
+        judge_with_stand_in(prepared.run, home)
         score_against_pool(run_id, home, pool=judging.POOL, version=judging.pool_version(run_id, home))
     else:
         export_run(rd)

@@ -882,6 +882,8 @@ export type SelectionQuestion = {
   stages: Record<string, Record<string, StageCounts>>;
   missed: Record<string, SelectionMissed[]>;
   preferences: Record<string, SelectionPreference>;
+  // An exact-passage question: whether the passage was among the candidates at all.
+  special_available?: boolean;
   // Only a question that is not open: one exact passage, or something the library lacks.
   special?: Record<
     string,

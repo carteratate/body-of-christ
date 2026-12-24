@@ -151,6 +151,7 @@ def reuse(source_run: str, home: Path | None = None, at: datetime | None = None)
     lists = {(a.case_id, a.displayed_set_hash) for a in source.attempts}
     run.append_all([j.model_copy(update={"flags": (*j.flags, f"reused:{name}")})
                     for name, j in _list_grades(home).values() if (j.case_id, j.subject_hash) in lists])
+    (run.path / "judge_jobs.jsonl").touch()  # scoring skips a run without one, and nothing may have been reused
     _remember(run, pool.version)  # last: it marks the copy as whole
     return run, len(jobs)
 

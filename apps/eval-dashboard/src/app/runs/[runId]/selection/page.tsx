@@ -26,7 +26,7 @@ const RULE_ACT: Record<string, string> = {
 const PROMPT_NAME: Record<string, string> = { production: "Today's prompt", "holistic-v1": "The new prompt" };
 const PARTS = ["R", "Y", "P", "C", "H"];
 const AVERAGES = [
-  "Q", ...PARTS, "ndcg3", "exceptional", "strong", "supporting", "weak", "exceptional_retention", "first_exceptional",
+  "Q", ...PARTS, "base", "ndcg3", "exceptional", "strong", "supporting", "weak", "exceptional_retention", "first_exceptional",
   "avoidable_misses", "regret", "repeats", "cautions",
 ];
 
@@ -36,7 +36,7 @@ function Diff({ d }: { d: PairedDifference }) {
   return (
     <td className="n">
       {signed(d.mean)}
-      <div className="small muted">{range(d.interval)}</div>
+      <div className="small muted">{d.interval ? range(d.interval) : d.n === 1 ? "one question, no range" : ""}</div>
     </td>
   );
 }
@@ -58,7 +58,7 @@ function Comparisons({ r }: { r: SelectionReport }) {
                   {r.measures[p].label}
                 </th>
               ))}
-              <th className="n">{r.measures.exceptional.label}</th>
+              <th className="n">{r.measures.exceptional.label} (count)</th>
             </tr>
           </thead>
           <tbody>
@@ -74,13 +74,13 @@ function Comparisons({ r }: { r: SelectionReport }) {
                   </td>
                   <td className="n">
                     <strong>{signed(q.mean)}</strong>
-                    <div className="small muted">{range(q.interval)}</div>
+                    <div className="small muted">likely range {range(q.interval)}</div>
                   </td>
                   <td className="sure">
                     {VERDICT_TEXT[verdict(q.n, q.interval, c.strict_interval)]}
                     <div className="small muted">
                       {plural(q.n, "question")}
-                      {q.effect !== null && `, effect size ${signed(q.effect, 2)}`}
+                      {q.effect !== null && q.n >= FEW && `, effect size ${signed(q.effect, 2)}`}
                     </div>
                   </td>
                   <td className="n">
@@ -154,8 +154,8 @@ function Averages({ r }: { r: SelectionReport }) {
         </table>
       </div>
       <p className="small muted">
-        {r.reference_arm.label}: {r.reference_arm.plain} No setup can earn more points from its passages, because it was
-        built from the same grades that score them. It shows how much room there is, not a design to copy.
+        {r.reference_arm.label}: {r.reference_arm.plain} No setup can beat its &ldquo;{r.measures.base.label.toLowerCase()}&rdquo;, because it was built from the same
+        grades that score them. On a single part, such as useful passages, a setup can still come out ahead. It shows how much room there is, not a design to copy.
       </p>
     </>
   );
@@ -189,7 +189,7 @@ function Stages({ r }: { r: SelectionReport }) {
                 return (
                   <td key={a.arm_id} className="n">
                     <strong>{s.shown}</strong>
-                    <div className="small muted">of {s.passed}</div>
+                    <div className="small muted">{s.passed} passed</div>
                   </td>
                 );
               })}
@@ -255,9 +255,9 @@ function Rules({ r }: { r: SelectionReport }) {
             <th className="n">Questions where it acted</th>
             <th className="n">Questions where the cards change without it</th>
             <th>Without it, the reader gains</th>
-            <th>and loses</th>
+            <th>Without it, the reader loses</th>
             <th className="n">Change in overall score without it</th>
-            <th className="n">The same, only where cards changed</th>
+            <th className="n">The same, counting only questions whose cards change</th>
           </tr>
         </thead>
         <tbody>
@@ -346,7 +346,7 @@ function Prompts({ r }: { r: SelectionReport }) {
       </Explain>
       {Object.entries(r.prompts).map(([k, p]) => (
         <div key={k}>
-          <Explain label={`${PROMPT_NAME[k] ?? k}, in full (${p.words} words, version ${k}, ${p.sha256.slice(0, 12)})`}>
+          <Explain label={`${PROMPT_NAME[k] ?? k}, in full (${p.words} words, version ${k})`}>
             <pre className="prompt">{p.text}</pre>
           </Explain>
         </div>
@@ -474,15 +474,23 @@ export default async function SelectionPage({ params }: { params: Promise<{ runI
       <h2>From available to shown</h2>
       <p className="small">
         All open questions together. &ldquo;Available&rdquo; is what every setup had to choose from; the bold number is
-        how many of them it showed, and the small one how many its ranking judged worth showing.
-        A setup can show more than that: the rule that gives every collection a place may bring in a passage the ranking
-        scored just too low.
+        how many of them it showed. The small number is how many passed the ranking&apos;s minimum score. A setup can
+        show more than passed: the rule that gives every collection a place may bring in one that scored just too low.
       </p>
+      {c.scored < c.open && (
+        <p className="empty">
+          This table includes questions that are only partly graded. Do not compare setups with it yet: some show many
+          more ungraded cards than others.
+        </p>
+      )}
       <Stages r={r} />
 
       {c.scored > 0 && (
         <>
           <h2>Exceptional passages that did not reach the reader</h2>
+          <p className="small">
+            Nearly identical passages are merged in every setup. That is not one of the three rules under test.
+          </p>
           <Losses r={r} />
 
           <h2>What production&apos;s three rules do</h2>
@@ -503,9 +511,17 @@ export default async function SelectionPage({ params }: { params: Promise<{ runI
           <ul>
             {r.preferences.map((p) => (
               <li key={p.second}>
+                {p.not_judged === c.open ? (
+                  <>
+                    &ldquo;{label(p.first)}&rdquo; or &ldquo;{label(p.second)}&rdquo;: not judged yet.
+                  </>
+                ) : (
+                  <>
                 {label(p.first)}: <strong>{p.prefers_first}</strong>. {label(p.second)}:{" "}
                 <strong>{p.prefers_second}</strong>. No preference {p.tie}, no steady preference {p.depends_on_order}, same
                 list {p.same_list}, not judged yet {p.not_judged}.
+                  </>
+                )}
               </li>
             ))}
           </ul>
@@ -554,13 +570,17 @@ export default async function SelectionPage({ params }: { params: Promise<{ runI
       )}
 
       <h2>Every question</h2>
+      <p className="small">
+        Under each setup is its overall score, out of 100. A dash means the question is not fully graded, or is one the
+        score does not apply to.
+      </p>
       <div className="scroll">
         <table className="wrap-head" data-testid="questions">
           <thead>
             <tr>
               <th>Question</th>
               <th className="n">Candidates graded</th>
-              <th className="n">Exceptional available</th>
+              <th className="n">Exceptional found so far</th>
               <th className="n">Cards shown</th>
               {r.arms.map((a) => (
                 <th key={a.arm_id} className="n">
