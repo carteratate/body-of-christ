@@ -69,7 +69,8 @@ class ChunkSource(BaseModel):
     passage_author: Optional[str] = None  # a quoted author, shown instead of `author`
     # "rejected": the passage states a position its document rejects (2.4d). The card
     # shows `unit_label` above the text.
-    voice: Optional[Literal["rejected"]] = None
+    # "condemned": a condemned writer's document a history records (5.6a).
+    voice: Optional[Literal["rejected", "condemned"]] = None
     # From the passage's metadata (2.4f), shown when the passage is opened. "ocr": the
     # text came from a scanned edition (1.2f). "unofficial_english": a canon in the
     # L'Osservatore Romano English, whose Latin at `official_latin_url` is official

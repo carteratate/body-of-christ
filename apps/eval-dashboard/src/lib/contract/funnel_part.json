@@ -1,0 +1,176 @@
+{
+ "arm_id": "a111",
+ "attempt_id": "contract-judging:a111:0",
+ "calls": [],
+ "came_in": 5,
+ "collection": "church-fathers",
+ "cut": 2,
+ "cut_grades": {
+  "0": 0,
+  "1": 1,
+  "2": 0,
+  "3": 0,
+  "4": 1,
+  "unjudged": 0
+ },
+ "cutoffs": [
+  {
+   "stage": "collection_trim",
+   "values": [
+    3
+   ]
+  }
+ ],
+ "out": 3,
+ "out_grades": {
+  "0": 1,
+  "1": 0,
+  "2": 1,
+  "3": 0,
+  "4": 1,
+  "unjudged": 0
+ },
+ "part": "shortlist",
+ "passages": [
+  {
+   "author": "Augustine",
+   "collection": "church-fathers",
+   "cut_rank": null,
+   "cutoff": 3,
+   "decision": "kept",
+   "document_title": "Letters of Augustine",
+   "found_by": [
+    "path:query",
+    "path:hyde"
+   ],
+   "grade": 4,
+   "input_rank": 1,
+   "lost": null,
+   "merged_into": null,
+   "merged_into_reference": null,
+   "output_rank": 1,
+   "passage_id": "9ae4de4a-5572-594b-b655-b6e98239ee39",
+   "raw_score": null,
+   "reason": null,
+   "recorded": true,
+   "reference": "Letters of Augustine, Letter CXXX · To P",
+   "score_source": null,
+   "shown_as": 5,
+   "stage": "collection_trim",
+   "status": "kept"
+  },
+  {
+   "author": "Athanasius",
+   "collection": "church-fathers",
+   "cut_rank": null,
+   "cutoff": 3,
+   "decision": "kept",
+   "document_title": "Against the Heathen",
+   "found_by": [
+    "path:query",
+    "path:fts"
+   ],
+   "grade": 0,
+   "input_rank": 2,
+   "lost": {
+    "decision": "dropped",
+    "part": "cohere",
+    "reason": "Cohere rank 3 in church-fathers is past ",
+    "stage": "seat_trim"
+   },
+   "merged_into": null,
+   "merged_into_reference": null,
+   "output_rank": 2,
+   "passage_id": "4e751685-f62b-5720-b26d-c1edb4685815",
+   "raw_score": null,
+   "reason": null,
+   "recorded": true,
+   "reference": "Against the Heathen, Section 23",
+   "score_source": null,
+   "shown_as": null,
+   "stage": "collection_trim",
+   "status": "kept"
+  },
+  {
+   "author": "Augustine",
+   "collection": "church-fathers",
+   "cut_rank": null,
+   "cutoff": 3,
+   "decision": "kept",
+   "document_title": "Sermons on Selected Lessons of the New T",
+   "found_by": [
+    "path:fts",
+    "path:hyde"
+   ],
+   "grade": 2,
+   "input_rank": 3,
+   "lost": {
+    "decision": "not_selected",
+    "part": "ai",
+    "reason": null,
+    "stage": "listwise"
+   },
+   "merged_into": null,
+   "merged_into_reference": null,
+   "output_rank": 3,
+   "passage_id": "5432d232-0fd5-5835-9b4d-14111b71c3d6",
+   "raw_score": null,
+   "reason": null,
+   "recorded": true,
+   "reference": "Sermons on Selected Lessons of the New T",
+   "score_source": null,
+   "shown_as": null,
+   "stage": "collection_trim",
+   "status": "kept"
+  },
+  {
+   "author": "Augustine",
+   "collection": "church-fathers",
+   "cut_rank": 4,
+   "cutoff": 3,
+   "decision": "dropped",
+   "document_title": "Our Lord’s Sermon on the Mount",
+   "found_by": [
+    "path:query",
+    "path:hyde"
+   ],
+   "grade": 4,
+   "input_rank": 4,
+   "lost": {
+    "decision": "dropped",
+    "part": "shortlist",
+    "reason": "rank 4 in church-fathers is past the col",
+    "stage": "collection_trim"
+   },
+   "merged_into": null,
+   "merged_into_reference": null,
+   "output_rank": null,
+   "passage_id": "e6ecda70-a4c6-536b-8c72-c0da877b6cb0",
+   "raw_score": null,
+   "reason": "rank 4 in church-fathers is past the col",
+   "recorded": true,
+   "reference": "Our Lord’s Sermon on the Mount, Book II ",
+   "score_source": null,
+   "shown_as": null,
+   "stage": "collection_trim",
+   "status": "cut"
+  }
+ ],
+ "reasons": [
+  {
+   "count": 1,
+   "decision": "dropped",
+   "reason": "rank 4 in church-fathers is past the col",
+   "stage": "collection_trim"
+  },
+  {
+   "count": 1,
+   "decision": "dropped",
+   "reason": "rank 5 in church-fathers is past the col",
+   "stage": "collection_trim"
+  }
+ ],
+ "stages": [
+  "collection_trim"
+ ]
+}
