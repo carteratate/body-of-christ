@@ -882,6 +882,18 @@ export type SelectionQuestion = {
   stages: Record<string, Record<string, StageCounts>>;
   missed: Record<string, SelectionMissed[]>;
   preferences: Record<string, SelectionPreference>;
+  // Only a question that is not open: one exact passage, or something the library lacks.
+  special?: Record<
+    string,
+    {
+      success?: boolean;
+      rank?: number | null;
+      expected?: string[];
+      abstained?: boolean;
+      misleading?: string[];
+      weak_burden?: number | null;
+    }
+  >;
 };
 export type SelectionCase = {
   run: RunSummary;

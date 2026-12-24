@@ -2443,7 +2443,7 @@
   },
   "experiment": "exp006",
   "fates": {
-   "display_budget": "It ranked below the last place",
+   "display_budget": "The places were full before its turn cam",
    "near_duplicate": "It is nearly the same text as a neighbou",
    "other": "Left out",
    "quota_cap": "Its collection already had 3 passages",
@@ -3933,20 +3933,20 @@
    }
   ],
   "reference": {
-   "P": 87.0,
+   "P": 100.0,
    "R": 97.20646520421757,
-   "Y": 96.8254363621932,
-   "base": 70.76829865181358,
+   "Y": 95.6049335369701,
+   "base": 73.0631729455078,
    "best_points": 74.22571225249517,
    "exceptional": 3.5,
    "exceptional_recall": 90.0,
    "exceptional_retention": 90.0,
    "first_exceptional": 1,
-   "length": 25,
+   "length": 18.5,
    "n": 2,
    "ndcg3": 100.0,
    "strong": 15,
-   "supporting": 6.5,
+   "supporting": 0,
    "weak": 0
   },
   "reference_arm": {

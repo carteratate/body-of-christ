@@ -354,9 +354,68 @@ function SideBySide({ ctx, against }: { ctx: Ctx; against: SelectionArm }) {
   );
 }
 
+// A question about one exact passage, or about something the library lacks, has its own yardstick:
+// the overall score rewards many good passages, which is not what it asks for.
+function Special({ v }: { v: SelectionCase }) {
+  const s = v.question.special;
+  const exact = v.question.profile === "exact_lookup";
+  if (!s) return <p className="empty">No result yet: this one needs every candidate graded first.</p>;
+  const yes = (x: boolean | null | undefined) => (x === null || x === undefined ? "—" : x ? "yes" : "no");
+  return (
+    <>
+      <p className="small">
+        {exact
+          ? `This question asks for one exact passage (${Object.values(s)[0]?.expected?.join(", ")}). What matters is whether it was shown, and how high. The overall score does not apply.`
+          : "This question asks about something the library does not hold. What matters is not misleading the reader with near misses. The overall score does not apply."}
+      </p>
+      <div className="scroll">
+        <table className="wrap-head" data-testid="special">
+          <thead>
+            <tr>
+              <th>Setup</th>
+              {exact ? (
+                <>
+                  <th>Showed the passage</th>
+                  <th className="n">At place</th>
+                </>
+              ) : (
+                <>
+                  <th>Showed nothing useful</th>
+                  <th className="n">Cards with an attribution warning</th>
+                  <th className="n">Share of cards that are weak or irrelevant</th>
+                </>
+              )}
+            </tr>
+          </thead>
+          <tbody>
+            {v.guide.arms.map((a) => (
+              <tr key={a.arm_id}>
+                <td>{a.label}</td>
+                {exact ? (
+                  <>
+                    <td>{yes(s[a.arm_id]?.success)}</td>
+                    <td className="n">{s[a.arm_id]?.rank ?? "—"}</td>
+                  </>
+                ) : (
+                  <>
+                    <td>{yes(s[a.arm_id]?.abstained)}</td>
+                    <td className="n">{s[a.arm_id]?.misleading?.length ?? "—"}</td>
+                    <td className="n">{num(100 * (s[a.arm_id]?.weak_burden ?? NaN), 0)}%</td>
+                  </>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
 function Measures({ ctx }: { ctx: Ctx }) {
   const { v, arm } = ctx;
   const { arms, measures, reference_arm: ref } = v.guide;
+  if (v.question.profile !== "open") return <Special v={v} />;
   if (!v.question.complete)
     return (
       <p className="empty" data-testid="not-complete">
@@ -514,7 +573,11 @@ export function SelectionQuestionView({
       <p className="small muted">
         {arm.plain} It showed {setup.shown.length} cards.
         {setup.short_by > 0 &&
-          ` That is ${setup.short_by} fewer than production: it had no more passages it judged worth showing.`}
+          ` That is ${setup.short_by} fewer than production: ${
+            v.question.candidates.filter((c) => rankOf(c, arm.ranking).fit).length > setup.shown.length
+              ? "the rules it keeps cut the rest."
+              : "it had no more passages it judged worth showing."
+          }`}
       </p>
       {!v.question.complete && (
         <p className="empty">

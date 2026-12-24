@@ -22,6 +22,7 @@ from theoeval.final_selection import analysis, arms, build, freeze, judging, liv
 from theoeval.final_selection.oracle import best_points, oracle
 from theoeval.final_selection.rehearsal import StandInModel, frozen_question, rehearse
 from theoeval.final_selection.select import SelectionError, select, trim
+from theoeval.policy import PolicyRefused
 from theoeval.records import Judgment
 from theoeval.scoring_run import set_grades
 from theoeval.suites.partitions import HoldoutRefused, holdout_ids
@@ -199,6 +200,42 @@ async def test_a_failed_request_and_a_crash_count_at_their_worst_case(tmp_path, 
     assert responses.spent(tmp_path) == worst + Decimal("0.05")
 
 
+def _paid_search(home, run_id, *attempts, cap="1"):
+    path = home / "runs" / run_id
+    path.mkdir(parents=True)
+    (path / "manifest.json").write_text(json.dumps({"mode": "paid", "cap_usd": cap}))
+    rows = [{"attempt_id": i, "spend_usd": s, "reserved_usd": r} for i, s, r in attempts]
+    (path / "attempts.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rows))
+
+
+async def test_one_cap_covers_the_searches_and_the_answers(tmp_path, frozen):
+    _paid_search(tmp_path, "exp006-search", ("a", "0", "0.12"), ("a", "0.03", "0"), ("b", "0", "0.12"))
+    _paid_search(tmp_path, "other-search", ("a", "9", "0"))
+    assert responses.search_spent(tmp_path) == Decimal("0.15")  # settled, plus what never settled
+    worst = responses.worst_case(await responses.request_for(frozen, prompts.PRODUCTION))
+    model = StandInModel()
+    said = await bought(tmp_path, frozen, model, cap=str(Decimal("0.15") + worst / 2))
+    assert said["stopped"] and not model.asked
+    responses._log(tmp_path, id="x", state="reserved", usd="0.05")
+    assert live_steps.search_cap("exp006-next", Decimal("1"), tmp_path) == Decimal("0.80")
+    with pytest.raises(PolicyRefused, match="has spent"):
+        live_steps.search_cap("exp006-next", Decimal("0.2"), tmp_path)
+    with pytest.raises(PolicyRefused, match="name the run"):
+        live_steps.search_cap("search-30", Decimal("1"), tmp_path)
+
+
+async def test_two_paid_commands_never_run_at_once(tmp_path, frozen):
+    with responses.spending(tmp_path), pytest.raises(PolicyRefused, match="another paid command"):
+        await bought(tmp_path, frozen, StandInModel())
+
+
+def test_a_search_of_another_corpus_is_refused_before_it_costs_anything(tmp_path, frozen):
+    freeze.write(frozen, tmp_path)
+    live_steps.check_corpus(dict(frozen.corpus), tmp_path)
+    with pytest.raises(PolicyRefused, match="nothing was bought"):
+        live_steps.check_corpus({**frozen.corpus, "publication": "batch-16"}, tmp_path)
+
+
 async def test_the_holdout_questions_are_refused(tmp_path):
     held = sorted(holdout_ids())[0]
     with pytest.raises(HoldoutRefused):
@@ -261,7 +298,8 @@ async def test_the_judges_pick_shows_nothing_weak_and_no_list_beats_the_best_pos
     s = await oracle(frozen, grades, q["matched_count"])
     assert all(grades[c.chunk_id] >= 2 for c in s.shown) and len(s.shown) <= q["matched_count"]
     best, _ = best_points(sorted(grades.values(), reverse=True), list(grades.values()), q["matched_count"])
-    assert all(x["measures"]["base"] <= best + 1e-9 for x in [*q["setups"].values(), q["reference"]])
+    top = q["reference"]["measures"]["base"]
+    assert top <= best + 1e-9 and all(x["measures"]["base"] <= top + 1e-9 for x in q["setups"].values())
     with pytest.raises(ValueError, match="have no grade"):
         await oracle(frozen, dict(list(grades.items())[1:]), 5)
 
@@ -302,6 +340,19 @@ def test_a_second_run_reuses_every_grade_it_can(done):
     assert judging.summary(judging.plan("exp006-next", home)) == {}
     report, _ = asyncio.run(analysis.analyse("exp006-next", home))
     assert report["coverage"]["graded"] == report["coverage"]["passages"]
+
+
+def test_a_list_graded_for_an_earlier_run_counts_in_a_later_one(done):
+    """Its request is never sent again, so its grade has to come along."""
+    home, _ = done
+    asyncio.run(build.build_run("exp006-third", "smoke-5", [freeze.read(CASE, home)], home=home))
+    first = judging.reuse("exp006-third", home)[1]
+    assert judging.reuse("exp006-third", home)[1] == first  # interrupted before the plan: run again
+    assert judging.summary(judging.plan("exp006-third", home)) == {}
+    _, questions = asyncio.run(analysis.analyse("exp006-third", home))
+    want = {a: s["measures"]["Q"] for a, s in question(home)["setups"].items()}
+    assert {a: s["measures"]["Q"] for a, s in questions[CASE]["setups"].items()} == want
+    assert None not in want.values()
 
 
 def test_a_flip_with_the_order_is_no_preference(done):

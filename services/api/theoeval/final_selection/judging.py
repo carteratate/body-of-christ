@@ -103,12 +103,16 @@ def reuse(source_run: str, home: Path | None = None, at: datetime | None = None)
     """Bring in every earlier grade this run's pool can use and no run of the pool holds."""
     run_id = f"{source_run}-earlier"
     source, at = Source.load(source_run, home), at or datetime.now(UTC)
-    if (Path(RunDir.open(source_run, home).path).parent / run_id).exists():
-        raise ArtifactError(f"{run_id} already exists")
+    before = RunDir.open(source_run, home).path.parent / run_id
+    if before.exists():
+        if not (before / "pool.json").exists():
+            raise ArtifactError(f"{run_id} was interrupted. It holds only copies of earlier grades: delete {before} "
+                                "and run this again")
+        run = RunDir.open(run_id, home)
+        return run, sum(1 for _ in run.iter(JudgeJob))
     known = earlier_grades(home)
     run = create_judging_run(source, run_id, at, home)
     pool = _pool(source, run, home, at)
-    _remember(run, pool.version)
     held = _judged_elsewhere(run, POOL) | {(c, h) for c, h, _ in _held(JobBook.load(run), POOL)}
     mine = {a.case_id for a in source.attempts}
     run.append_all([c for c in RunDir.open(source_run, home).iter(Case)])
@@ -142,7 +146,24 @@ def reuse(source_run: str, home: Path | None = None, at: datetime | None = None)
     for rows in (list({p.passage_id: p for p in passages}.values()), judgments, jobs, events):
         run.append_all(rows)
     write_texts(run.path / TEXTS, texts)
+    # Grades of whole lists this experiment already holds. Scoring reads only this run's own
+    # judging runs, so a copy comes along; it keeps its ID and still counts once.
+    lists = {(a.case_id, a.displayed_set_hash) for a in source.attempts}
+    run.append_all([j.model_copy(update={"flags": (*j.flags, f"reused:{name}")})
+                    for name, j in _list_grades(home).values() if (j.case_id, j.subject_hash) in lists])
+    _remember(run, pool.version)  # last: it marks the copy as whole
     return run, len(jobs)
+
+
+def _list_grades(home: Path | None) -> dict[str, tuple[str, Judgment]]:
+    """request hash -> (run, valid grade of a whole list) this experiment's judging gave."""
+    out: dict[str, tuple[str, Judgment]] = {}
+    for path in _judging_runs(home):
+        if path.name.startswith(EXPERIMENT):
+            for j in RunDir(path).iter(Judgment):
+                if j.task == "set" and j.status == "valid" and not any(f.startswith("reused:") for f in j.flags):
+                    out.setdefault(j.request_hash, (path.name, j))
+    return out
 
 
 def plan(source_run: str, home: Path | None = None, *, at: datetime | None = None,

@@ -183,7 +183,10 @@ def cmd_judge_plan(run_id: str, home: Path | None) -> int:
     _, reused = judging.reuse(run_id, home)
     prepared = judging.plan(run_id, home)
     print(f"{reused} earlier grades reused (in {run_id}-earlier)")
-    for task, row in judging.summary(prepared).items():
+    left = judging.summary(prepared)
+    if not left:
+        print(f"nothing left to judge. Next: analyse --run {run_id}")
+    for task, row in left.items():
         print(f"{task:11} {row['requests']:5} requests, about {row['tokens'] / 1e6:.1f}M tokens")
     for line in prepared.skipped:
         print(f"note: {line}")
@@ -287,6 +290,9 @@ def main(argv: list[str] | None = None) -> int:
     if (cap := _paid(a)) is None:
         return REFUSED
     if a.cmd == "search":
+        if not live_steps.unfrozen(a.suite, home):
+            print(f"nothing to buy: every question of {a.suite} is already searched and saved")
+            return 0
         rd = live_steps.search(a.suite, a.run, cap_usd=cap, authorized_by=a.authorized_by.strip(), home=home)
         print(f"run {rd.path.name}: searched. Next: freeze --suite {a.suite} --from {a.run}")
         return 0

@@ -154,8 +154,8 @@ function Averages({ r }: { r: SelectionReport }) {
         </table>
       </div>
       <p className="small muted">
-        {r.reference_arm.label}: {r.reference_arm.plain} It leads on the passage measures by construction, because it was
-        built from the same grades. It shows how much room there is, not a design to copy.
+        {r.reference_arm.label}: {r.reference_arm.plain} No setup can earn more points from its passages, because it was
+        built from the same grades that score them. It shows how much room there is, not a design to copy.
       </p>
     </>
   );
@@ -530,7 +530,8 @@ export default async function SelectionPage({ params }: { params: Promise<{ runI
                 <ul>
                   {top.map((q) => (
                     <li key={q.case_id}>
-                      <Link href={to(q.case_id, `?setup=${rival}&against=B-production`)}>{q.question}</Link> ({signed(q.by)})
+                      <Link href={to(q.case_id, `?setup=${rival}&against=B-production`)}>{q.question}</Link> ({signed(q.by)}
+                      {!q.whole && ", passages only"})
                     </li>
                   ))}
                 </ul>

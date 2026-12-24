@@ -22,6 +22,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import dataclasses
+import fcntl
 import json
 import time
 from collections.abc import Iterable, Iterator, Sequence
@@ -36,7 +37,8 @@ from unittest import mock
 from app.rag.steps.llm_rerank.base import ScoreResult
 from app.rag.steps.types import RankedChunk
 
-from theoeval.artifacts import ArtifactError, atomic_write_text
+from theoeval.artifacts import ArtifactError, atomic_write_text, default_home
+from theoeval.final_selection import EXPERIMENT
 from theoeval.final_selection.freeze import Frozen, experiment_dir
 from theoeval.final_selection.prompts import PROMPTS, using
 from theoeval.hashing import sha256
@@ -250,6 +252,41 @@ def spent(home: Path | None = None) -> Decimal:
     return sum((settled.get(i, h) for i, h in held.items()), Decimal(0))
 
 
+def search_spent(home: Path | None = None, but: str | None = None) -> Decimal:
+    """What the experiment's own paid searches cost, plus what an unfinished one still
+    reserves. ``but`` leaves one run out. Its runs are the paid ones named ``exp006...``."""
+    total = Decimal(0)
+    root = (home or default_home()) / "runs"
+    for path in sorted(root.glob(f"{EXPERIMENT}*")) if root.exists() else []:
+        manifest = path / "manifest.json"
+        if path.name == but or not manifest.exists() or json.loads(manifest.read_text("utf-8"))["mode"] != "paid":
+            continue
+        cost: dict[str, Decimal] = {}
+        for name in ("attempts.jsonl", "held_attempts.jsonl"):
+            latest: dict[str, Decimal] = {}  # an attempt is written when it starts and again when it settles
+            for line in (path / name).read_text("utf-8").splitlines() if (path / name).exists() else []:
+                a = json.loads(line)
+                a = a.get("attempt", a)
+                latest[a["attempt_id"]] = Decimal(str(a["spend_usd"])) + Decimal(str(a["reserved_usd"]))
+            for k, v in latest.items():
+                cost[k] = max(v, cost.get(k, Decimal(0)))
+        total += sum(cost.values(), Decimal(0))
+    return total
+
+
+@contextlib.contextmanager
+def spending(home: Path | None = None) -> Iterator[None]:
+    """One paid command at a time: two would each see the whole cap as free."""
+    folder = experiment_dir(home)
+    folder.mkdir(parents=True, exist_ok=True)
+    with open(folder / "spending.lock", "w", encoding="utf-8") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise PolicyRefused("another paid command of this experiment is running; wait for it to end") from None
+        yield
+
+
 def _log(home: Path | None, **row: Any) -> None:
     path = experiment_dir(home) / LEDGER
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -272,10 +309,18 @@ async def buy(wants: Sequence[Want], frozen: dict[str, Frozen], *, cap_usd: Deci
               send: Any, home: Path | None = None, concurrency: int = 2) -> dict[str, Any]:
     """Ask the model for every want still missing. ``send`` takes a :class:`Request` and
     returns production's ``ScoreResult``; it must not retry by itself, so that one
-    reservation covers one request. ``cap_usd`` covers everything the ledger holds, earlier
-    sessions included. Stops, keeping what it has, when the cap cannot cover the next one."""
+    reservation covers one request. ``cap_usd`` covers the whole experiment: every answer in
+    the ledger and every paid search, earlier sessions included. Stops, keeping what it has,
+    when the cap cannot cover the next one."""
+    with spending(home):
+        return await _buy(wants, frozen, cap_usd=cap_usd, authorized_by=authorized_by, send=send, home=home,
+                          concurrency=concurrency)
+
+
+async def _buy(wants: Sequence[Want], frozen: dict[str, Frozen], *, cap_usd: Decimal, authorized_by: str,
+               send: Any, home: Path | None, concurrency: int) -> dict[str, Any]:
     policy = SpendPolicy("paid", cap_usd, authorized_by)
-    policy._spent = spent(home)
+    policy._spent = spent(home) + search_spent(home)
     if bad := {w.prompt for w in wants} - set(PROMPTS):
         raise PolicyRefused(f"unknown prompts {sorted(bad)}")
     gate, stop = asyncio.Semaphore(concurrency), asyncio.Event()
@@ -331,4 +376,4 @@ async def buy(wants: Sequence[Want], frozen: dict[str, Frozen], *, cap_usd: Deci
 
     await asyncio.gather(*(one(w) for w in missing(wants, home)))
     return {"asked": len(done), "valid": sum(a.valid for a in done), "failures": failures,
-            "spent_usd": str(spent(home)), "still_missing": len(missing(wants, home)), "stopped": stop.is_set()}
+            "spent_usd": str(spent(home) + search_spent(home)), "still_missing": len(missing(wants, home)), "stopped": stop.is_set()}

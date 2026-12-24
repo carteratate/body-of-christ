@@ -3,11 +3,11 @@
 It is a yardstick for room to improve, not a setup anyone could ship: it reads the
 answers. It sorts the frozen candidates by grade, breaks ties by the Cohere score and then
 by passage id, merges near-identical neighbours as every setup does, and shows up to the
-question's matched count of passages graded 2 (supporting) or better. It stops short
-rather than add weak ones.
+question's matched count of passages graded 2 (supporting) or better, stopping where one
+more would lower the passage points.
 
-Two limits, stated wherever it appears. Its lead on measures made from the same grades is
-true by construction, so it says how much room there is and never that it is better. And it
+Two limits, stated wherever it appears. Its lead in passage points is true by
+construction, because they are made from the same grades, so it says how much room there is and never that it is better. And it
 knows nothing of how passages work together, so it is no ceiling for the judge's grades of
 a whole list, or for the overall score that includes them.
 """
@@ -43,8 +43,9 @@ def oracle_ranking(frozen: Frozen, grades: Mapping[str, int]) -> list[RankedChun
 async def oracle(frozen: Frozen, grades: Mapping[str, int], count: int) -> Selection:
     s = await select(frozen, ORACLE, oracle_ranking(frozen, grades), budget=count)
     # With nothing useful in the pool the last-resort minimum would still show something.
-    return dataclasses.replace(s, natural=[c for c in s.natural if grades[c.chunk_id] >= USEFUL],
-                               shown=[c for c in s.shown if grades[c.chunk_id] >= USEFUL])
+    useful = [c for c in s.shown if grades[c.chunk_id] >= USEFUL]
+    _, length = best_points([grades[c.chunk_id] for c in useful], list(grades.values()), count)
+    return dataclasses.replace(s, natural=[c for c in s.natural if grades[c.chunk_id] >= USEFUL], shown=useful[:length])
 
 
 def best_points(ordered: Sequence[int], pool: Sequence[int], count: int) -> tuple[float, int]:

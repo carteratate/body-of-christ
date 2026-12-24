@@ -104,12 +104,15 @@ export function range(r: number[] | null): string {
 
 /** The questions worth opening first: the biggest swings between two setups. */
 export function swings(report: SelectionReport, a: string, b: string, keep = 5) {
+  // The overall score needs the whole list graded. Without it on either side, both sides use
+  // the points from the passages alone, which run to 75 and not 100.
   return report.questions
     .flatMap((q) => {
-      const x = q.scores[a]?.Q ?? q.scores[a]?.base;
-      const y = q.scores[b]?.Q ?? q.scores[b]?.base;
+      const whole = typeof q.scores[a]?.Q === "number" && typeof q.scores[b]?.Q === "number";
+      const x = q.scores[a]?.[whole ? "Q" : "base"];
+      const y = q.scores[b]?.[whole ? "Q" : "base"];
       return q.profile === "open" && typeof x === "number" && typeof y === "number" && x !== y
-        ? [{ case_id: q.case_id, question: q.question, by: y - x }]
+        ? [{ case_id: q.case_id, question: q.question, by: y - x, whole }]
         : [];
     })
     .sort((p, q) => Math.abs(q.by) - Math.abs(p.by))

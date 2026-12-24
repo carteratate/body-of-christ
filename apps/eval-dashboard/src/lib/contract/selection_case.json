@@ -91,7 +91,7 @@
    }
   ],
   "fates": {
-   "display_budget": "It ranked below the last place",
+   "display_budget": "The places were full before its turn cam",
    "near_duplicate": "It is nearly the same text as a neighbou",
    "other": "Left out",
    "quota_cap": "Its collection already had 3 passages",
@@ -1194,21 +1194,21 @@
    "measures": {
     "C": null,
     "H": null,
-    "P": 88.0,
+    "P": 100.0,
     "Q": null,
     "R": 100.0,
-    "Y": 96.8254363621932,
-    "base": 71.80635909054831,
+    "Y": 95.71478731329599,
+    "base": 73.928696828324,
     "exceptional": 3,
     "exceptional_recall": 100.0,
     "exceptional_retention": 100.0,
     "first_exceptional": 1,
     "first_strong": 1,
-    "length": 25,
+    "length": 19,
     "ndcg3": 100.0,
     "strong": 16,
-    "strong_precision": 76.0,
-    "supporting": 6,
+    "strong_precision": 100.0,
+    "supporting": 0,
     "weak": 0
    },
    "shown": [

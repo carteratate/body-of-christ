@@ -96,10 +96,10 @@ MEASURES: dict[str, dict[str, Any]] = {
 # Where a passage was lost, in words. ``score_floor`` splits dedup's own reason.
 FATES = {
     "score_floor": "The ranking scored it too low to show",
-    "near_duplicate": "It is nearly the same text as a neighbouring passage that was kept",
+    "near_duplicate": "It is nearly the same text as a neighbouring passage that was preferred",
     "source_cap": "Its work already had 2 passages",
     "quota_cap": "Its collection already had 3 passages",
-    "display_budget": "It ranked below the last place",
+    "display_budget": "The places were full before its turn came",
     "other": "Left out",
 }
 

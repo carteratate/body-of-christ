@@ -14,8 +14,11 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from theoeval.artifacts import ArtifactError, RunDir
+from theoeval.final_selection import EXPERIMENT
 from theoeval.final_selection.freeze import frozen_ids, read
-from theoeval.final_selection.responses import Request, Want, buy
+from theoeval.final_selection.responses import Request, Want, buy, search_spent, spending, spent
+from theoeval.policy import PolicyRefused
 from theoeval.suites.partitions import refuse_holdout
 from theoeval.suites.suite import load_suite
 
@@ -37,15 +40,43 @@ def search_plan(suite: str, corpus: Any, home: Path | None = None) -> Any:
     return build_plan(part, "fresh-visitor", [a for a in EIGHT_ARMS if a.code == "110"], corpus=corpus)
 
 
+def check_corpus(now: dict[str, str], home: Path | None = None) -> None:
+    """Refuse a live corpus that is not the one every frozen question came from: the new
+    searches could never be compared with them."""
+    if other := sorted(c for c in frozen_ids(home) if read(c, home).corpus != now):
+        raise PolicyRefused(f"the live corpus is {now}, but {len(other)} frozen questions ({other[0]}, ...) came from "
+                            f"{read(other[0], home).corpus}; nothing was bought")
+
+
+def search_cap(run_id: str, cap_usd: Decimal, home: Path | None = None) -> Decimal:
+    """The part of the experiment's cap this search run may use: what the answers and the
+    other search runs have not. A run being resumed keeps the cap it was started with."""
+    if not run_id.startswith(EXPERIMENT):
+        raise PolicyRefused(f"name the run {EXPERIMENT}-...: its cost counts toward the experiment's cap by that name")
+    left = cap_usd - spent(home) - search_spent(home, but=run_id)
+    if left <= 0:
+        raise PolicyRefused(f"the experiment has spent its ${cap_usd} cap")
+    try:
+        started = RunDir.open(run_id, home).manifest().cap_usd
+    except ArtifactError:
+        return left
+    if started is None or started > left:
+        raise PolicyRefused(f"run {run_id} was started with a ${started} cap, and ${left} of the experiment's is left")
+    return started
+
+
 def search(suite: str, run_id: str, *, cap_usd: Decimal, authorized_by: str, home: Path | None = None) -> Any:
     from theoeval import corpus_identity
     from theoeval.forecast import MAX_CARD_TOKENS
     from theoeval.live import run_live
     from theoeval.suites.cache import StageCache
 
-    plan = search_plan(suite, corpus_identity.resolve_now(), home)
-    return run_live(plan, cap_usd=cap_usd, authorized_by=authorized_by, run_id=run_id, home=home,
-                    cache=StageCache(home), max_card_tokens=MAX_CARD_TOKENS)
+    with spending(home):
+        corpus = corpus_identity.resolve_now()
+        check_corpus(corpus.to_json(), home)
+        return run_live(search_plan(suite, corpus, home), cap_usd=search_cap(run_id, cap_usd, home),
+                        authorized_by=authorized_by, run_id=run_id, home=home, cache=StageCache(home),
+                        max_card_tokens=MAX_CARD_TOKENS)
 
 
 async def ask(case_ids: Sequence[str], prompts: Sequence[str], *, draws: Sequence[int] = (0,), cap_usd: Decimal,

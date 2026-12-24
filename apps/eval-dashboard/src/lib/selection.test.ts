@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { compareLists, inCell, range, signed, verdict, weakest } from "./selection";
-import type { SelectionCandidate } from "./types";
+import { compareLists, inCell, range, signed, swings, verdict, weakest } from "./selection";
+import type { SelectionCandidate, SelectionReport } from "./types";
 
 const cand = (id: string, grade: number | null, rank: number, fit: boolean, shown?: number): SelectionCandidate => ({
   passage_id: id,
@@ -50,6 +50,20 @@ describe("final selection", () => {
     expect(verdict(30, [0, 2], [-1, 3])).toBe("unclear");
     expect(verdict(30, [0.1, 2], [-1, 3])).toBe("likely");
     expect(verdict(30, [-3, -1], [-4, -0.5])).toBe("clear");
+  });
+
+  it("compares a score only with the same score", () => {
+    const row = (id: string, a: object, b: object) => ({ case_id: id, question: id, profile: "open", scores: { a, b } });
+    const report = {
+      questions: [
+        row("half", { Q: 85, base: 65 }, { Q: null, base: 66 }),
+        row("both", { Q: 80, base: 60 }, { Q: 84, base: 70 }),
+      ],
+    } as unknown as SelectionReport;
+    expect(swings(report, "a", "b").map((x) => [x.case_id, x.by, x.whole])).toEqual([
+      ["both", 4, true],
+      ["half", 1, false],
+    ]);
   });
 
   it("signs numbers without a signed zero", () => {
