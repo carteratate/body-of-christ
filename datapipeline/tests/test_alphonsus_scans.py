@@ -404,6 +404,39 @@ def test_the_holy_mass_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_preaching_builds_whole():
+    vol = A.PREACHING
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    groups = {}
+    for k in chapters:
+        group = "/".join(k.split("/")[1:3 if "/instructions/part" in k else 2])
+        groups[group] = groups.get(group, 0) + 1
+    # Three letters, the Exercises of the Missions, the acts for the common visit, the Method
+    # of Giving Missions, a page on perseverance and the Instructions for the People.
+    assert groups == {"letter-to-a-religious": 1, "refutation-of-a-french-book": 1,
+                      "letter-on-the-missions": 1, "exercises": 37, "pious-acts": 1, "method": 3,
+                      "perseverance-in-conversion": 1, "instructions": 3,
+                      "instructions/part-1": 25, "instructions/part-2": 14}
+    assert doc.year == 1761 and doc.metadata["genre"] == "treatise"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The editor's notes, bracketed additions, lists of sermons and page on the commandments
+    # of the Church (rule G); the Pange lingua and its prayer (rule E).
+    for gone in ("— ED.", "—ED.", "In the United States", "year 1854", "sermon XLI", "s. XXXVII",
+                 "Volume III, page 285", "Sundays and holy days observe", "Pange, lingua", "Oremus"):
+        assert gone not in text, gone
+    # Hours and a section's sign are the print's own numbers, not note calls.
+    for kept in ("in the morning at 13 o'clock", "Supper at 3.30.", "at 1 or at 1.30 o'clock",
+                 "Chapter VII., § 2.", "it in, § 6 which"):
+        assert kept in text, kept
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_cut_names_its_text_by_its_first_and_last_words():
     data = {"metadata": {"scan_id": "a"}, "passages": [
         {"id": "0001", "pages": ["1"], "leaves": [1],

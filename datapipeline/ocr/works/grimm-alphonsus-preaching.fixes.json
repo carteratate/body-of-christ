@@ -6309,6 +6309,669 @@
   "why": "p. 529: word broken at the line end left split (print: 'black-/bird'). Checked against the page image."
  },
  {
+  "passage": "0541",
+  "find": "Thy daughter?' Jesus",
+  "replace": "Thy daughter?\" Jesus",
+  "why": "p. 530: closing quotation mark broken in the print, one stroke lost. Checked against the page image."
+ },
+ {
+  "passage": "0542",
+  "find": "do penance ', you shall all likewise perish? A person",
+  "replace": "do penance, you shall all likewise perish.1 A person",
+  "why": "p. 530: speck read as an apostrophe; stop and note call misread as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0542",
+  "find": "\n\n1 \" Nisi poenitentiam habueritis, omnes similiter peribitis.\" — Luke, xiii. 3.",
+  "replace": "",
+  "why": "p. 530: page-foot note leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0542",
+  "find": "This ij> the kind",
+  "replace": "This is the kind",
+  "why": "p. 531: 'is' misread as 'ij>'. Checked against the page image."
+ },
+ {
+  "passage": "0542",
+  "find": "sinning no more.\" ' The soul",
+  "replace": "sinning no more.\"1 The soul",
+  "why": "p. 531: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0542",
+  "find": "of my soul.'2'",
+  "replace": "of my soul.2",
+  "why": "p. 531: specks beside the note call read as apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0543",
+  "find": "— that, is, to be sorry",
+  "replace": "— that is, to be sorry",
+  "why": "p. 531: speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0546",
+  "find": "treason. / have, said he",
+  "replace": "treason. I have, said he",
+  "why": "p. 533: italic 'I' misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0546",
+  "find": "deserve pardon j 2 and",
+  "replace": "deserve pardon;2 and",
+  "why": "p. 533: italic semicolon misread as 'j'. Checked against the page image."
+ },
+ {
+  "passage": "0546",
+  "find": "and imperfect, The former",
+  "replace": "and imperfect. The former",
+  "why": "p. 534: stop misread as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0546",
+  "find": "latter attrition*",
+  "replace": "latter attrition.*",
+  "why": "p. 534: full stop before the note mark lost. Checked against the page image."
+ },
+ {
+  "passage": "0547",
+  "find": "this sacrament,\" 1 etc.",
+  "replace": "this sacrament,\"1 etc.",
+  "why": "p. 534: note call set off by a space. Checked against the page image."
+ },
+ {
+  "passage": "0547",
+  "find": "sacrament of penance.\" ' The word",
+  "replace": "sacrament of penance.\"1 The word",
+  "why": "p. 535: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0549",
+  "find": "the signer should",
+  "replace": "the sinner should",
+  "why": "p. 535: 'sinner' misread. Checked against the page image."
+ },
+ {
+  "passage": "0549",
+  "find": "spoke of chanty which",
+  "replace": "spoke of charity which",
+  "why": "p. 536: 'charity' misread. Checked against the page image."
+ },
+ {
+  "passage": "0549",
+  "find": "whole heart? These",
+  "replace": "whole heart.3 These",
+  "why": "p. 536: stop and note call misread as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0549",
+  "find": "above all things.\" 4 He",
+  "replace": "above all things.\"4 He",
+  "why": "p. 536: note call set off by a space. Checked against the page image."
+ },
+ {
+  "passage": "0549",
+  "find": "by him: / love them that love Me.1 He",
+  "replace": "by him: I love them that love Me.7 He",
+  "why": "p. 536: italic 'I' misread as '/'; note call 7 misread as 1. Checked against the page image."
+ },
+ {
+  "passage": "0549",
+  "find": "My Path er, and I will love him* He",
+  "replace": "My Father, and I will love him.8 He",
+  "why": "p. 536: 'Father' misread and split; stop and note call misread as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0549",
+  "find": "abide th in God",
+  "replace": "abideth in God",
+  "why": "p. 536: word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0549",
+  "find": "Charity cover eth a multitude of sins.™",
+  "replace": "Charity covereth a multitude of sins.10",
+  "why": "p. 536: word split in two; note call 10 misread as a trade-mark sign. Checked against the page image."
+ },
+ {
+  "passage": "0550",
+  "find": "cancels every sin.\" '",
+  "replace": "cancels every sin.\"1",
+  "why": "p. 537: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0550",
+  "find": "Council of Trent.3",
+  "replace": "Council of Trent.2",
+  "why": "p. 537: note call 2 misread as 3. Checked against the page image."
+ },
+ {
+  "passage": "0550",
+  "find": "of His love? Thus",
+  "replace": "of His love.3 Thus",
+  "why": "p. 537: stop and note call misread as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0550",
+  "find": "to love him.' Hence",
+  "replace": "to love him.4 Hence",
+  "why": "p. 537: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0550",
+  "find": "for Christ's sake'",
+  "replace": "for Christ's sake.1",
+  "why": "p. 538: stop and note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0551",
+  "find": "and because T love Thee",
+  "replace": "and because I love Thee",
+  "why": "p. 538: 'I' misread as 'T'. Checked against the page image."
+ },
+ {
+  "passage": "0551",
+  "find": "never more to\n\n\" Fidentes Deum sibi, propter Christum, propitium fore.\" — Scss. VI., cap. vi.\n\n\"Si voluntatem peccandi excludat, cum spe venise.\" — Si>ss. xiv. cap. iv. offend Thee.",
+  "replace": "never more to offend Thee.",
+  "why": "p. 538: page-foot notes leaked into the middle of the sentence. Checked against the page image."
+ },
+ {
+  "passage": "0552",
+  "find": "universal, and efficacious,",
+  "replace": "universal, and efficacious.",
+  "why": "p. 539: stop misread as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0552",
+  "find": "i. It must be firm",
+  "replace": "1. It must be firm",
+  "why": "p. 539: old-style figure 1 misread as 'i'. Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "continues": true,
+  "why": "p. 540: 'all the temptations of hell' continues 0552's paragraph over the page turn (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "find": "\" Animi dolor ac detestatto est de peccato commisso, cum propo-sito non peccandi de csetero.\" — Scss. xiv. cap. iv. all the",
+  "replace": "all the",
+  "why": "p. 539: page-foot note leaked into the passage's opening. Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "find": "strengtheneth me? It is",
+  "replace": "strengtheneth me.1 It is",
+  "why": "p. 540: stop and note call misread as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "find": "Praising,! will call iipon the Lord",
+  "replace": "Praising, I will call upon the Lord",
+  "why": "p. 540: italic 'I' misread as '!'; 'upon' misread. Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "find": "from my enemies? I will",
+  "replace": "from my enemies.2 I will",
+  "why": "p. 540: stop and note call misread as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "find": "But, Father, 1 have",
+  "replace": "But, Father, I have",
+  "why": "p. 540: 'I' misread as '1'. Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "find": "not suffer yon to be tempted above that which you are able* He",
+  "replace": "not suffer you to be tempted above that which you are able.3 He",
+  "why": "p. 540: 'you' misread; stop and note call misread as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "find": "that asketh receiveth? And",
+  "replace": "that asketh receiveth.4 And",
+  "why": "p. 540: stop and note call misread as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "find": "ask eth receiveth",
+  "replace": "asketh receiveth",
+  "why": "p. 540: word broken at the line end left split. Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "find": "consent to sin; 'for",
+  "replace": "consent to sin; for",
+  "why": "p. 540: speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0553",
+  "find": "they wiK not fall",
+  "replace": "they will not fall",
+  "why": "p. 540: 'will' misread. Checked against the page image."
+ },
+ {
+  "passage": "0554",
+  "find": "fj. The purpose",
+  "replace": "2. The purpose",
+  "why": "p. 540: broken figure 2 misread. Checked against the page image."
+ },
+ {
+  "passage": "0554",
+  "find": "avoiding ever}'- mortal sin",
+  "replace": "avoiding every mortal sin",
+  "why": "p. 540: 'every' misread. Checked against the page image."
+ },
+ {
+  "passage": "0554",
+  "find": "do not kill it.'' \"",
+  "replace": "do not kill it.2 \"",
+  "why": "p. 541: note call misread as apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0554",
+  "find": "two masters* God",
+  "replace": "two masters.3 God",
+  "why": "p. 541: stop and note call misread as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0555",
+  "find": "I say mortal sins j for",
+  "replace": "I say mortal sins; for",
+  "why": "p. 542: italic semicolon misread as 'j'. Checked against the page image."
+ },
+ {
+  "passage": "0555",
+  "find": "of this work) ' was",
+  "replace": "of this work)1 was",
+  "why": "p. 542: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0555",
+  "find": "for a man u to avoid",
+  "replace": "for a man \"to avoid",
+  "why": "p. 542: opening quotation mark misread as 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0556",
+  "find": "Tht proximate",
+  "replace": "The proximate",
+  "why": "p. 543: 'The' misread. Checked against the page image."
+ },
+ {
+  "passage": "0556",
+  "find": "occasion of sin: i. Who",
+  "replace": "occasion of sin: 1. Who",
+  "why": "p. 543: old-style figure 1 misread as 'i'. Checked against the page image."
+ },
+ {
+  "passage": "0557",
+  "find": "how ran you expect",
+  "replace": "how can you expect",
+  "why": "p. 543: 'can' misread. Checked against the page image."
+ },
+ {
+  "passage": "0557",
+  "find": "Oijr strength is like the strength of tow to resist fire, A devil",
+  "replace": "Our strength is like the strength of tow to resist fire. A devil",
+  "why": "p. 544: 'Our' misread; stop misread as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0559",
+  "find": "says our\n\n\" Si oculus tuus dexter scandalizat te, erue eum, et projice abs te.\" — Matt. v. 29. Lord,",
+  "replace": "says our Lord,",
+  "why": "p. 545: page-foot note leaked into the middle of the sentence. Checked against the page image."
+ },
+ {
+  "passage": "0559",
+  "find": "i. THE CONFESSION",
+  "replace": "1. THE CONFESSION",
+  "why": "p. 546: old-style figure 1 misread as 'i'. Checked against the page image."
+ },
+ {
+  "passage": "0559",
+  "find": "to hell! St, Teresa",
+  "replace": "to hell! St. Teresa",
+  "why": "p. 546: stop misread as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0560",
+  "find": "In \"the same way",
+  "replace": "In the same way",
+  "why": "p. 547: speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0560",
+  "find": "glory and grace? We",
+  "replace": "glory and grace.1 We",
+  "why": "p. 547: stop and note call misread as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0560",
+  "find": "the glory of paradise,",
+  "replace": "the glory of paradise.",
+  "why": "p. 547: stop misread as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0562",
+  "find": "You may say, / am ashamed.",
+  "replace": "You may say, I am ashamed.",
+  "why": "p. 548: italic 'I' misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0562",
+  "find": "of the wound I\"1",
+  "replace": "of the wound!\"1",
+  "why": "p. 549: exclamation mark misread as 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0562",
+  "find": "understands it.'2",
+  "replace": "understands it.2",
+  "why": "p. 549: speck beside the note call read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0563",
+  "find": "you conceaj. it?",
+  "replace": "you conceal it?",
+  "why": "p. 549: 'conceal' misread, a mark under the 'l' read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0563",
+  "find": "secret, aud that",
+  "replace": "secret, and that",
+  "why": "p. 549: 'and' misread. Checked against the page image."
+ },
+ {
+  "passage": "0563",
+  "find": "judgment-seat of Christ? If, says the Lord,_>w/: do not",
+  "replace": "judgment-seat of Christ.4 If, says the Lord, you do not",
+  "why": "p. 549: stop and note call misread as a question mark; italic 'you' garbled. Checked against the page image."
+ },
+ {
+  "passage": "0563",
+  "find": "to kingdoms}",
+  "replace": "to kingdoms.1",
+  "why": "p. 550: stop and note call misread as a brace. Checked against the page image."
+ },
+ {
+  "passage": "0567",
+  "find": "the impos-thume",
+  "replace": "the imposthume",
+  "why": "p. 553: word broken at the line end, hyphen kept wrongly. Checked against the page image."
+ },
+ {
+  "passage": "0568",
+  "find": "\"But it maybe that",
+  "replace": "\"But it may be that",
+  "why": "p. 554: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0569",
+  "find": "after having ione what",
+  "replace": "after having done what",
+  "why": "p. 555: 'done' misread (broken 'd'). Checked against the page image."
+ },
+ {
+  "passage": "0569",
+  "find": "such lies a-re mortal",
+  "replace": "such lies are mortal",
+  "why": "p. 555: speck inside the word read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0569",
+  "find": "for a pentitent to",
+  "replace": "for a penitent to",
+  "why": "p. 555: misprint in the book ('pentitent') corrected. Checked against the page image."
+ },
+ {
+  "passage": "0570",
+  "find": "ordered him to he released",
+  "replace": "ordered him to be released",
+  "why": "p. 555: 'be' misread. Checked against the page image."
+ },
+ {
+  "passage": "0570",
+  "find": "the' few good",
+  "replace": "the few good",
+  "why": "p. 556: speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0570",
+  "find": "speak of ' their sins",
+  "replace": "speak of their sins",
+  "why": "p. 556: speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0571",
+  "find": "of her husband..\" For your",
+  "replace": "of her husband. \"For your",
+  "why": "p. 556: speck read as a second stop. Checked against the page image."
+ },
+ {
+  "passage": "0571",
+  "find": "and say: u Father",
+  "replace": "and say: \"Father",
+  "why": "p. 557: opening quotation mark misread as 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0573",
+  "find": "I have uttered? When",
+  "replace": "I have uttered?\" When",
+  "why": "p. 558: the print lacks the closing quotation mark of this quotation (misprint supplied). Checked against the page image."
+ },
+ {
+  "passage": "0574",
+  "find": "the etefnal punishment",
+  "replace": "the eternal punishment",
+  "why": "p. 558: 'eternal' misread. Checked against the page image."
+ },
+ {
+  "passage": "0574",
+  "find": "Trent teaches ' where",
+  "replace": "Trent teaches1 where",
+  "why": "p. 558: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0575",
+  "find": "many goto confession",
+  "replace": "many go to confession",
+  "why": "p. 559: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0575",
+  "find": "Turlot J relates",
+  "replace": "Turlot1 relates",
+  "why": "p. 560: note call misread as 'J'. Checked against the page image."
+ },
+ {
+  "passage": "0575",
+  "find": "pains foranother year",
+  "replace": "pains for another year",
+  "why": "p. 560: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0575",
+  "find": "besought die angel",
+  "replace": "besought the angel",
+  "why": "p. 560: 'the' misread. Checked against the page image."
+ },
+ {
+  "passage": "0576",
+  "find": "\n\n1 Trhor de la Doctr. Ckrtt., p. 4, ch. 5, lee. ii,",
+  "replace": "",
+  "why": "p. 560: page-foot note leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0576",
+  "find": "\"Angelas Domini\" when",
+  "replace": "\"Angelus Domini,\" when",
+  "why": "p. 561: 'Angelus' misread; comma lost. Checked against the page image."
+ },
+ {
+  "passage": "0577",
+  "find": "volo ccle-brare missam",
+  "replace": "volo celebrare missam",
+  "why": "p. 562: Latin word misread and its line-end hyphen kept wrongly. Checked against the page image."
+ },
+ {
+  "passage": "0578",
+  "find": "Father Rossignoli ' states",
+  "replace": "Father Rossignoli1 states",
+  "why": "p. 562: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0578",
+  "find": "CHAPTER VI\n\n",
+  "replace": "CHAPTER VI.\n\n",
+  "why": "p. 563: full stop of the chapter heading, not visible in the print, supplied as in the book's other chapter headings. Checked against the page image."
+ },
+ {
+  "passage": "0578",
+  "find": "I HAVE still",
+  "replace": "I have still",
+  "why": "p. 563: small capitals opening the chapter written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0578",
+  "find": "The Sacrament of Extreme Unction.",
+  "replace": "I.\n\nThe Sacrament of Extreme Unction.",
+  "why": "p. 563: section numeral 'I.' printed above the title was lost. Checked against the page image."
+ },
+ {
+  "passage": "0579",
+  "find": "i. \"Shall save",
+  "replace": "1. \"Shall save",
+  "why": "p. 563: old-style figure 1 misread as 'i'. Checked against the page image."
+ },
+ {
+  "passage": "0579",
+  "find": "administer the unction.\" 2",
+  "replace": "administer the unction.\"2",
+  "why": "p. 564: note call set off by a space. Checked against the page image."
+ },
+ {
+  "passage": "0579",
+  "find": "temptation of the devil.\" J I agree",
+  "replace": "temptation of the devil.\"3 I agree",
+  "why": "p. 564: note call misread as 'J'. Checked against the page image."
+ },
+ {
+  "passage": "0580",
+  "continues": true,
+  "why": "p. 565: 'deadly disease, St. Eleazar said' continues 0579's paragraph over the page turn (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0580",
+  "find": "\"Qui gravi morbo laborant.\" — Bulla 53, §46.\n\n\" Gravissime peccant, qui illud tempus aegroti ungendi observare solent, cum, jam omni salutis spe amissa, vita et sensibus carere inci-piat.\"— De Extr. Unct. q. 9.\n\n\"^Egroti animam alleviat, magnam in eo divine misericordia fiduciam excitando, qua infirmus sublevatus, et morbi incommoda levius fert, et tentationibus daemonis facilius resistit.\"— Sess. xiv. de.\n\n-, Un(t. cap. jj, a deadly",
+  "replace": "a deadly",
+  "why": "p. 564: three page-foot notes leaked into the passage's opening. Checked against the page image."
+ },
+ {
+  "passage": "0580",
+  "find": "a deadly disease",
+  "replace": "deadly disease",
+  "why": "p. 565: misprint in the book: 'a' doubled over the page turn ('from a / a deadly disease'); the second removed. Checked against the page image."
+ },
+ {
+  "passage": "0581",
+  "find": "is given 'the power",
+  "replace": "is given the power",
+  "why": "p. 566: speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0582",
+  "find": "vocation: i. a virtuous",
+  "replace": "vocation: 1. a virtuous",
+  "why": "p. 566: old-style figure 1 misread as 'i'. Checked against the page image."
+ },
+ {
+  "passage": "0583",
+  "find": "He that hearcth you heareth Me? Be",
+  "replace": "He that heareth you heareth Me.2 Be",
+  "why": "p. 567: 'heareth' misread; stop and note call misread as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0583",
+  "find": "The Sacrament of Matrimony.",
+  "replace": "III.\n\nThe Sacrament of Matrimony.",
+  "why": "p. 567: section numeral 'III.' printed above the title was lost. Checked against the page image."
+ },
+ {
+  "passage": "0584",
+  "find": "Bendedict XIV.",
+  "replace": "Benedict XIV.",
+  "why": "p. 568: misprint in the book ('Bendedict') corrected. Checked against the page image."
+ },
+ {
+  "passage": "0584",
+  "find": "unreasonably.refuse",
+  "replace": "unreasonably refuse",
+  "why": "p. 568: speck read as a stop, running two words together. Checked against the page image."
+ },
+ {
+  "passage": "0585",
+  "continues": true,
+  "why": "p. 569: 'of her former husbands' continues 0584's paragraph over the page turn (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0585",
+  "find": "1 Pages 444 and 456, 2 Tob. vi. of her",
+  "replace": "of her",
+  "why": "p. 568: page-foot notes leaked into the passage's opening. Checked against the page image."
+ },
+ {
+  "passage": "0585",
+  "find": "said: u Know",
+  "replace": "said: \"Know",
+  "why": "p. 569: opening quotation mark misread as 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0585",
+  "find": "your wrife,",
+  "replace": "your wife,",
+  "why": "p. 569: 'wife' misread. Checked against the page image."
+ },
+ {
+  "passage": "0585",
+  "find": "APPENDIX.\n\nOF PERSONS",
+  "replace": "APPENDIX.\n\nMelancholy Examples\n\nOF PERSONS",
+  "why": "p. 571: black-letter heading line lost by the OCR restored. Checked against the page image."
+ },
+ {
+  "passage": "0586",
+  "find": "IN the chronicles",
+  "replace": "In the chronicles",
+  "why": "p. 571: small capitals opening the chapter written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0586",
+  "find": "unchaste thought.' After",
+  "replace": "unchaste thought. After",
+  "why": "p. 571: speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0588",
+  "find": "damned fora bad",
+  "replace": "damned for a bad",
+  "why": "p. 574: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0590",
+  "find": "had been in her governess",
+  "replace": "had been her governess",
+  "why": "p. 575: misprint in the book: stray 'in' ('who had been in her governess') removed; the next lines call the lady 'the governess'. Checked against the page image."
+ },
+ {
+  "passage": "0590",
+  "find": "my own fault. \"And why?\"",
+  "replace": "my own fault.\" \"And why?\"",
+  "why": "p. 575: the print lacks the closing quotation mark before the governess's question (misprint supplied). Checked against the page image."
+ },
+ {
   "passage": "0058",
   "find": "whatsoëver",
   "replace": "whatsoever",
@@ -6390,5 +7053,29 @@
   "find": "he says: Such is his wish",
   "replace": "he says: \"Such is his wish",
   "why": "p. 305: the print's own slip; the quotation closes but never opens (its Latin stands in the note)."
+ },
+ {
+  "passage": "0095",
+  "find": "Love God who, loveth",
+  "replace": "Love God, who loveth",
+  "why": "p. 105: the print's own slip; the same stanza stands right on p. 109."
+ },
+ {
+  "passage": "0118",
+  "find": "and the Moral Application,",
+  "replace": "and the Moral Application.",
+  "why": "p. 130: the print's comma ends the sentence and the paragraph."
+ },
+ {
+  "passage": "0060",
+  "find": "St Paul, moreover",
+  "replace": "St. Paul, moreover",
+  "why": "p. 70: the stop after \"St\" is lost."
+ },
+ {
+  "passage": "0315",
+  "find": "be,by",
+  "replace": "be, by",
+  "why": "p. 315: word space after the comma."
  }
 ]

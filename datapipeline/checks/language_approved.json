@@ -3020,6 +3020,146 @@
   "sha1": "a53089c670025e3f1e799fce6eac68007b28a29f"
  },
  {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/exercises/chapter-7/section-1/from-p13",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 8,
+  "starts": "example quae enim seminaverit homo haec",
+  "sha1": "5b4667affd97e564f1e570b024fd6d4534d4a2bd"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/exercises/chapter-7/section-1/from-p21",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 12,
+  "starts": "well known verse quis quid ubi",
+  "sha1": "87055ca3fd5ab9d14a8c1cbcf79d1f20f223f922"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/exercises/chapter-7/section-2",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 6,
+  "starts": "eternity etc ab opinione sive judicio",
+  "sha1": "ec46bf8c7c83952a3e20241b3ca17234f9a5d271"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/exercises/chapter-7/section-2/from-p32",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 13,
+  "starts": "verse already quoted quis quid ubi",
+  "sha1": "965060d2d244c136fd8a93186c682d86bf58099b"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/exercises/chapter-7/section-3/from-p41",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 10,
+  "starts": "publican quid miraris si deus ignoscit",
+  "sha1": "22b7489db2ab387c2d7fbd9924678077db81e178"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/exercises/chapter-7/section-3/from-p41",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 9,
+  "starts": "st ambrose fluctus est quidam maris",
+  "sha1": "bcf4ef659e1d889601b5a100a076f038660a6622"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/exercises/chapter-7/section-3/from-p53",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 17,
+  "starts": "fact thus origen audi ineffabile paradoxum",
+  "sha1": "2f227624056563688608c891184fba719db25c5c"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/exercises/chapter-7/section-8/from-p37",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 5,
+  "starts": "done non sunt facienda mala",
+  "sha1": "0ba664543163f43d7da0133867613be2900bec21"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/exercises/chapter-7/section-8/from-p37",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 9,
+  "starts": "arise therefrom non sunt facienda mala",
+  "sha1": "25f9b02c4727d1c6cc83b2f2fd4c00b817f6e2a9"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/exercises/chapter-7/section-8/from-p37",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 10,
+  "starts": "arise therefrom non sunt permittenda mala",
+  "sha1": "88c57bf17de7fe14d207851a97907c2a0b3eeb08"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/method/section-3",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 16,
+  "starts": "apostle charitas patiens est benigna est",
+  "sha1": "00268a45d6702c0b293c6d8f34972f9cfcd9025a"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/method/section-3",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 7,
+  "starts": "charity qua major esse non potest",
+  "sha1": "0a1606fec62aff3324f7e14b515069d7327b28df"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/method/section-3",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 27,
+  "starts": "hoc est praeceptum meum ut diligatis",
+  "sha1": "a21f6c931c115173fe0040aa9f405a8dd9aa240b"
+ },
+ {
+  "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+  "anchor": "preaching/refutation-of-a-french-book/from-p15",
+  "collection": "medieval",
+  "title": "Preaching",
+  "language": "la",
+  "words": 22,
+  "starts": "pray thus tua nos quaesumus domine",
+  "sha1": "ec9f4068e28f107f02b37d6f78464e2a35ea2559"
+ },
+ {
   "document_id": "68b44df9-901b-55a2-9239-4041383e1ce9",
   "anchor": "iv.viii.i.vii",
   "collection": "church-fathers",

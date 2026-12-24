@@ -18,7 +18,7 @@
   "kind": "section",
   "key": "refutation-of-a-french-book",
   "level": 1,
-  "label": "Refutation of a French Book Entitled “On Preaching”",
+  "label": "Refutation of a French Book Entitled \"On Preaching\"",
   "short": "Refutation of a French Book",
   "paras": [
    "Refutation of a French Book",
@@ -29,8 +29,8 @@
   "show": [
    "Refutation of a French Book",
    "Entitled",
-   "“On Preaching,",
-   "By the Author of the Philosophical Dictionary”"
+   "\"On Preaching,",
+   "By the Author of the Philosophical Dictionary\""
   ]
  },
  {
@@ -653,6 +653,16 @@
   ],
   "show": [
    "Example of a Little Sermon Addressed to the Children After Catechism"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Death."
+  ],
+  "show": [
+   "Death"
   ]
  },
  {
@@ -1491,6 +1501,11 @@
   "show": [
    "Spiritual Communion"
   ]
+ },
+ {
+  "kind": "cut",
+  "starts": "Pange, lingua, gloriosi\nCorporis mysterium,\nSanguinisque pretiosi,\nQuem in mundi pretium,\nFructus ventris generosi,\nRex effudit gentium.",
+  "ends": "Deus, qui nobis, sub Sacramento mirabili, passionis tuæ memoriam reliquisti: tribue, quæsumus, ita nos Corporis et Sanguinis tui sacra mysteria venerari, ut redemptionis tuæ fructum in nobis jugiter sentiamus. Qui vivis et regnas in sæcula sæculorum. Amen."
  },
  {
   "kind": "head",
@@ -3113,6 +3128,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "1. THE CONFESSION MUST BE ENTIRE."
+  ],
+  "show": [
+   "1. The Confession Must Be Entire"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "2. THE CONFESSION MUST BE HUMBLE."
   ],
   "show": [
@@ -3145,47 +3170,79 @@
   ]
  },
  {
-  "kind": "head",
-  "level": 3,
+  "kind": "section",
+  "key": "instructions/part-2/chapter-6",
+  "level": 2,
+  "label": "Instructions for the People, Part II, Chapter VI: Extreme Unction, Holy Orders, and Matrimony",
+  "short": "Instructions for the People, Part II, Chapter VI",
   "paras": [
-   "CHAPTER VI"
-  ],
-  "show": [
-   "Chapter VI"
-  ]
- },
- {
-  "kind": "head",
-  "level": 3,
-  "paras": [
+   "CHAPTER VI.",
    "EXTREME UNCTION, HOLY ORDERS, AND MATRIMONY."
   ],
   "show": [
+   "Chapter VI",
    "Extreme Unction, Holy Orders, and Matrimony"
   ]
  },
  {
-  "kind": "head",
+  "kind": "section",
+  "key": "instructions/part-2/chapter-6/section-1",
   "level": 3,
+  "label": "Instructions for the People, Part II, Chapter VI, I: The Sacrament of Extreme Unction",
+  "short": "Instructions for the People, Part II, Chapter VI, I",
   "paras": [
-   "II."
+   "I.",
+   "The Sacrament of Extreme Unction."
   ],
   "show": [
-   "II."
+   "I.",
+   "The Sacrament of Extreme Unction"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "instructions/part-2/chapter-6/section-2",
+  "level": 3,
+  "label": "Instructions for the People, Part II, Chapter VI, II: The Sacrament of Holy Orders",
+  "short": "Instructions for the People, Part II, Chapter VI, II",
+  "paras": [
+   "II.",
+   "The Sacrament of Holy Orders."
+  ],
+  "show": [
+   "II.",
+   "The Sacrament of Holy Orders"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "instructions/part-2/chapter-6/section-3",
+  "level": 3,
+  "label": "Instructions for the People, Part II, Chapter VI, III: The Sacrament of Matrimony",
+  "short": "Instructions for the People, Part II, Chapter VI, III",
+  "paras": [
+   "III.",
+   "The Sacrament of Matrimony."
+  ],
+  "show": [
+   "III.",
+   "The Sacrament of Matrimony"
   ]
  },
  {
   "kind": "section",
   "key": "instructions/appendix",
   "level": 1,
-  "label": "Instructions for the People, Appendix: Of Persons Who Have Made Sacrilegious Confessions",
+  "label": "Instructions for the People, Appendix: Melancholy Examples of Persons Who Have Made Sacrilegious Confessions",
   "short": "Instructions for the People, Appendix",
   "paras": [
    "APPENDIX.",
+   "Melancholy Examples",
    "OF PERSONS WHO HAVE MADE SACRILEGIOUS CONFESSIONS."
   ],
   "show": [
    "Appendix",
+   "Melancholy Examples",
    "Of Persons who Have Made Sacrilegious Confessions"
   ]
  },
