@@ -11736,5 +11736,11 @@
   "find": "Reapincs: —",
   "replace": "READINGS: —",
   "why": "p. 397: opening word of the Readings list misread by OCR; set in capitals so the build leaves the list out. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "(oblatio Dei facta)",
+  "replace": "(oblatio Dei [Deo] facta)",
+  "why": "p. 277: the print has 'Dei' where its own English, 'the offering of a gift to God', needs 'Deo'; the edition of 1920 repeats the slip, so the intended word is added in brackets. Carter's rule for printed mistakes that change the sense, 22 Dec 2026. Checked against the page image."
  }
 ]
