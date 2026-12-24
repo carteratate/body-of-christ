@@ -5063,5 +5063,11 @@
   "find": "Given at Rome, the 20th day of December, 1905.\n\nVincent, Card. Bishop of Palestrina, Prefect.\n\nL. S. Cajetan De Lai, Secretary.\n\n",
   "replace": "",
   "why": "pp. 568–574: the 1929 printing's editor replaced Alphonsus's pages on frequent Communion with the decree of 20 December 1905 (his notice, p. 14); left out (rule G), and Alphonsus's own pages set back from Callan's printing (`grimm-alphonsus-true-spouse-communion`)."
+ },
+ {
+  "passage": "0119",
+  "find": "is necessary,”6 And",
+  "replace": "is necessary.”6 And",
+  "why": "p. 616: a comma printed for the sentence's stop."
  }
 ]

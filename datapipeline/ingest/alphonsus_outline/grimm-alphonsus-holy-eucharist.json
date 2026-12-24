@@ -4399,6 +4399,26 @@
  },
  {
   "kind": "head",
+  "level": 3,
+  "paras": [
+   "Oremus."
+  ],
+  "show": [
+   "Oremus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Let us pray."
+  ],
+  "show": [
+   "Let us pray"
+  ]
+ },
+ {
+  "kind": "head",
   "level": 2,
   "paras": [
    "First Prayer to obtain the Gift of the Fear of the Lord."
@@ -4475,6 +4495,26 @@
   ],
   "show": [
    "Humble Supplication"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Oremus."
+  ],
+  "show": [
+   "Oremus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Let us pray."
+  ],
+  "show": [
+   "Let us pray"
   ]
  },
  {

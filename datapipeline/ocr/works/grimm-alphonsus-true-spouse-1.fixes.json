@@ -6620,5 +6620,11 @@
   "find": "to force you observe it",
   "replace": "to force you to observe it",
   "why": "p. 262: the print drops \"to\" (a typesetting slip; the 1929 printing has it)."
+ },
+ {
+  "passage": "0074",
+  "find": "the life of St Anthony",
+  "replace": "the life of St. Anthony",
+  "why": "p. 87: the print drops the stop of \"St.\""
  }
 ]
