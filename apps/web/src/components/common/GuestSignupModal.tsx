@@ -1,9 +1,11 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect } from "react";
 import ReactDOM from "react-dom";
 import { useRouter } from "next/navigation";
 import { IntentLink } from "./NavPending";
+import { trackSignupPromptClicked, trackSignupPromptShown } from "@/lib/analytics";
 
 interface GuestSignupModalProps {
   isOpen: boolean;
@@ -14,27 +16,27 @@ interface GuestSignupModalProps {
 const COPY = {
   limit: {
     title: "You’ve used your trial searches",
-    body: "Create a free account to continue searching and access your two trial searches, saved passages, private notes, and the full TheoCorpus Library. Your account is completely free.",
+    body: "Create a free account to continue searching and keep your trial searches, saved passages, and private notes. Your account is completely free.",
   },
   library: {
-    title: "Explore the full Library",
-    body: "Create a free account to browse the complete TheoCorpus Library and keep your searches, saved passages, and private notes together. Your account is completely free.",
+    title: "Read this document",
+    body: "Create a free account to read this document and the Library’s other full-text documents, and to keep your searches, saved passages, and private notes together. Your account is completely free.",
   },
   saved: {
     title: "Keep your saved passages",
-    body: "This passage is saved for your trial. Create a free account to access all your saved passages, add private notes, and browse the full TheoCorpus Library.",
+    body: "This passage is saved for your trial. Create a free account to access all your saved passages, add private notes, and read the Library’s full-text documents.",
   },
   history: {
     title: "Keep your search history",
-    body: "Create a free account to access your trial searches, return to the sources you found, and browse the full TheoCorpus Library.",
+    body: "Create a free account to access your trial searches, return to the sources you found, and read the Library’s full-text documents.",
   },
   notes: {
     title: "Add private notes",
-    body: "Create a free account to keep your saved passages, add private notes alongside them, and browse the full TheoCorpus Library.",
+    body: "Create a free account to keep your saved passages, add private notes alongside them, and read the Library’s full-text documents.",
   },
   feature: {
     title: "Continue with TheoCorpus",
-    body: "Create a free account to keep your searches, saved passages, and notes together and access the full TheoCorpus Library. Your account is completely free.",
+    body: "Create a free account to keep your searches, saved passages, and notes together and read the Library’s full-text documents. Your account is completely free.",
   },
 } as const;
 
@@ -44,6 +46,10 @@ export function GuestSignupModal({ isOpen, onDismiss, reason = "feature" }: Gues
   useEffect(() => {
     if (isOpen) router.prefetch("/signup");
   }, [isOpen, router]);
+  // Once per opening, with what asked for it.
+  useEffect(() => {
+    if (isOpen) trackSignupPromptShown(reason);
+  }, [isOpen, reason]);
 
   if (!isOpen) return null;
 
@@ -63,7 +69,8 @@ export function GuestSignupModal({ isOpen, onDismiss, reason = "feature" }: Gues
         </p>
         <IntentLink
           href="/signup"
-          className="block w-full text-center bg-brand-accent text-brand-bg font-semibold py-2 px-4 rounded hover:opacity-90 transition-opacity mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          onClick={() => trackSignupPromptClicked(reason)}
+          className={`block w-full text-center bg-brand-accent text-brand-bg font-semibold py-2 px-4 rounded mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}
         >
           Create free account
         </IntentLink>

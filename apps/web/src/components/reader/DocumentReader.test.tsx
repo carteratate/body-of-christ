@@ -849,6 +849,19 @@ describe("DocumentReader overview", () => {
     expect(navigation.push).not.toHaveBeenCalled();
   });
 
+  it("returns a guest to the public Library by history when they came from it", async () => {
+    trial.guestToken = "guest-1";
+    const returnKey = newReaderReturnKey();
+    markReaderReturn(returnKey, "library");
+    navigation.params = new Map([["from", "library"], ["chapter", "chapter-a"], ["returnKey", returnKey!]]);
+    render(<DocumentReader docId="doc-a" isGuest />);
+
+    await screen.findByText("doc-a chapter-a");
+    fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
+    expect(navigation.back).toHaveBeenCalledTimes(1);
+    expect(navigation.push).not.toHaveBeenCalled();
+  });
+
   it("replaces the overview entry when opening a chapter with a return marker", async () => {
     const returnKey = newReaderReturnKey();
     markReaderReturn(returnKey, "library");
@@ -914,6 +927,30 @@ describe("DocumentReader back navigation", () => {
     expect(navigation.prefetch).toHaveBeenCalledWith("/search/guest?preview=1");
     fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
     expect(navigation.push).toHaveBeenCalledWith("/search/guest?preview=1");
+  });
+
+  it("returns a guest who came from the example card through history, not a second copy", async () => {
+    appContext.token = null;
+    trial.guestToken = "guest-token";
+    const returnKey = newReaderReturnKey();
+    markReaderReturn(returnKey, "example");
+    navigation.params = new Map([["from", "example"], ["returnKey", returnKey!], ["chapter", "chapter-a"]]);
+    render(<DocumentReader docId="doc-a" isGuest />);
+    await screen.findByText("doc-a chapter-a");
+    fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
+    expect(navigation.back).toHaveBeenCalledOnce();
+    expect(navigation.push).not.toHaveBeenCalled();
+  });
+
+  it("returns a guest who opened it from the example to the example", async () => {
+    appContext.token = null;
+    trial.guestToken = "guest-token";
+    navigation.params = new Map([["from", "example"], ["chapter", "chapter-a"]]);
+    render(<DocumentReader docId="doc-a" isGuest />);
+    await screen.findByText("doc-a chapter-a");
+    expect(navigation.prefetch).toHaveBeenCalledWith("/guest/example");
+    fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
+    expect(navigation.push).toHaveBeenCalledWith("/guest/example");
   });
 });
 

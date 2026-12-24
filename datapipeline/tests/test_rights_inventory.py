@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "97fea2e5d1ac3d01529c9c0fcfec1285"   # 1091: 5.6c adds Pohle's God: His Knowability, Essence, and Attributes (Preuss, 1911) to master's 1090
+LIVE_DOCUMENT_IDS_MD5 = "dea08ff446a3b96f21d7083c6b31fef2"   # 1106: 5.6c adds Pohle I, God, to master's 1,105
 
 
 def test_every_entry_has_required_fields_and_known_status():

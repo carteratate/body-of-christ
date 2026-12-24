@@ -19,7 +19,9 @@ vi.mock("@/components/layout/AppShell", () => ({
   useAppContext: () => ({ bookmarkIds: {}, setBookmarkForChunk: vi.fn() }),
 }));
 vi.mock("@/lib/analytics", () => ({
-  trackBookmarkCreated: vi.fn(), trackBookmarkDeleted: vi.fn(), trackDocumentOpened: vi.fn(),
+  trackDocumentOpened: vi.fn(), trackPassageCopied: vi.fn(), trackPassageExpanded: vi.fn(),
+  trackPassageSaved: vi.fn(), trackPassageUnsaved: vi.fn(), trackExplanationOpened: vi.fn(),
+  trackExternalSourceOpened: vi.fn(),
 }));
 
 afterEach(() => {

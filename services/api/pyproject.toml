@@ -35,6 +35,7 @@ dev = [
     "ruff>=0.17",          # CI: ruff check (config in the repo root's ruff.toml)
     "basedpyright>=1.40",  # CI: type check app/ against the baseline (see below)
     "pip-audit>=2.10",     # CI: known vulnerabilities in the lock files
+    "duckdb>=1.4",         # theoeval: Parquet export and the read API (offline tooling, not in the image)
 ]
 
 [tool.pytest.ini_options]
