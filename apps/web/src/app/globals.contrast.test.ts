@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { COLLECTIONS } from "@/lib/collections";
 
 // brand-muted is secondary text: it must read at WCAG's 4.5:1 on every collection card's
-// tint and on the page and panel backgrounds, in both themes (CLAUDE.md §9). A card is
+// tint and on the page and panel backgrounds, in both themes (apps/web/AGENTS.md, Styling). A card is
 // tinted rgba(<collection>, 0.32) over brand-bg (ChunkCard.tsx).
 const CSS = readFileSync(fileURLToPath(new URL("./globals.css", import.meta.url)), "utf8");
 const CARD_TINT = 0.32;
