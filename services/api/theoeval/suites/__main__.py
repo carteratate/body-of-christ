@@ -11,6 +11,7 @@ import sys
 
 from theoeval.records import ArmConfig
 from theoeval.suites.defaults import fresh_visitor
+from theoeval.suites.partitions import check as check_partitions
 from theoeval.suites.plan import CorpusIdentity, build_plan
 from theoeval.suites.scenarios import NotApplicable, load_scenarios, resolve
 from theoeval.suites.suite import SuiteUnavailable, load_cases, load_suite, suite_names, validate
@@ -41,6 +42,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "validate":
         validate()
+        split = check_partitions()
         defaults = fresh_visitor()
         counts = {}
         for sc in load_scenarios().values():
@@ -57,6 +59,7 @@ def main(argv: list[str] | None = None) -> int:
                 sizes[n] = f"unavailable: {exc}"
         print(json.dumps({
             "suites": sizes,
+            "partitions": split,
             "scenario_cases": counts,
             "fresh_visitor": defaults.to_json(),
         }, indent=2))

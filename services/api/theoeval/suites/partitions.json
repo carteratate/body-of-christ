@@ -1,0 +1,38 @@
+{
+  "version": "partitions-v1",
+  "dated": "2026-12-23",
+  "holdout_note": "Prospective only. Many legacy questions were searched, judged or used for tuning before this date, so holdout-25 is protected from now on, not untouched before.",
+  "partitions": {
+    "development-75": {
+      "difficulty": {
+        "easy": 7,
+        "medium": 44,
+        "hard": 24
+      },
+      "profile": {
+        "open": 73,
+        "exact_lookup": 1,
+        "gap": 1
+      }
+    },
+    "holdout-25": {
+      "difficulty": {
+        "easy": 2,
+        "medium": 15,
+        "hard": 8
+      },
+      "profile": {
+        "open": 23,
+        "exact_lookup": 1,
+        "gap": 1
+      }
+    }
+  },
+  "families_note": "Questions a reader could swap for each other, or that ask for the same evidence. A family never crosses the partitions, and statistics resample a family as one unit. A shared broad topic is not a family. These add to the cases' own family_id without editing the cases, so no stored fingerprint changes.",
+  "families": {
+    "civil-disobedience": [
+      "legacy-004",
+      "legacy-046"
+    ]
+  }
+}

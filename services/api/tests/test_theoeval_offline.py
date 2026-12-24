@@ -151,7 +151,7 @@ FORBIDDEN = {"anthropic", "openai", "cohere", "qdrant_client", "asyncpg", "httpx
 FORBIDDEN_APP = {"app.db", "app.rag.qdrant_client", "app.rag.api_keys"}
 # The paid live runner (#695, eval2b) is the one module whose job is to reach the real
 # providers, behind `run --paid`, its cap and Carter's approval; every other module may not.
-LIVE_MODULES = {"live.py", "corpus_identity.py"}
+LIVE_MODULES = {"live.py", "corpus_identity.py", "final_selection/freeze_live.py"}
 
 
 def test_no_theoeval_module_imports_a_provider_or_database_client():

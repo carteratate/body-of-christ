@@ -55,7 +55,7 @@ export function ViewShell({
         <p>{GRADE_HELP}</p>
       </Explain>
       <Indicators ind={head.indicators} />
-      <RunNav runId={head.run.run_id} active={active} query={query} />
+      <RunNav runId={head.run.run_id} active={active} query={query} selection={head.indicators.final_selection} />
       {WEIGHTED.has(active) ? (
         <Suspense>
           <ProfileBar

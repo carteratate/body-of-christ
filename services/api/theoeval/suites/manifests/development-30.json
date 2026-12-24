@@ -2,7 +2,7 @@
   "name": "development-30",
   "description": "smoke-10 plus twenty more for architecture comparisons, spread over categories and the new gaps.",
   "subset_of": [
-    "full-100"
+    "development-75"
   ],
   "expect_count": 30,
   "case_ids": [

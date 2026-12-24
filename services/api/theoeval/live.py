@@ -660,7 +660,7 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
              max_card_tokens: int | None = None, access: AccessLookup | None = None,
              providers: Callable[[], contextlib.AbstractAsyncContextManager[Any]] | None = None,
              citations: CitationSetup | None = None,
-             corpus: tuple[Resolver, Resolver] | None = None) -> RunDir:
+             corpus: tuple[Resolver, Resolver] | None = None, holdout: bool = False) -> RunDir:
     """Run ``plan`` paid, or resume it; see the module docstring for every refusal. Nothing
     is written, not even the run's folder, until every refusal has been checked.
 
@@ -668,7 +668,14 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
     ``production_providers``); tests pass fakes. ``citations`` runs #728's citation arms:
     its proposer prices and answers them (each call reserved and settled like any paid
     call, each proposal shared through the stage cache); without it they are refused.
-    ``corpus`` is (the whole identity, the quick one); it defaults to the live readers."""
+    ``corpus`` is (the whole identity, the quick one); it defaults to the live readers.
+    ``holdout`` says a plan with holdout questions is meant (theoeval.suites.partitions)."""
+    from theoeval.suites.partitions import HoldoutRefused, refuse_holdout
+
+    try:
+        refuse_holdout({i.case_id for i in plan.items}, deliberate=holdout)
+    except HoldoutRefused as exc:
+        raise PolicyRefused(str(exc)) from None
     cap = _cap(cap_usd)
     SpendPolicy("paid", cap, authorized_by)  # refuses a missing cap or authorizer first
     assert cap is not None
