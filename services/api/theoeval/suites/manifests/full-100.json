@@ -1,0 +1,12 @@
+{
+  "name": "full-100",
+  "description": "Every benchmark case: legacy-80 and the 20 new gap cases.",
+  "subset_of": [],
+  "expect_count": 100,
+  "requires": [
+    "new_cases.jsonl"
+  ],
+  "select": {
+    "all": true
+  }
+}

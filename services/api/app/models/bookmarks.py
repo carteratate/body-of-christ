@@ -36,7 +36,7 @@ class BookmarkSource(BaseModel):
     language: Optional[str] = None
     passage_note: Optional[str] = None
     passage_author: Optional[str] = None
-    voice: Optional[Literal["rejected"]] = None  # same as ChunkSource (2.4d)
+    voice: Optional[Literal["rejected", "condemned"]] = None  # same as ChunkSource (2.4d, 5.6a)
     # Same as ChunkSource (2.4f).
     text_source: Optional[Literal["ocr"]] = None
     text_status: Optional[Literal["unofficial_english"]] = None

@@ -66,3 +66,46 @@ export function rejectedLabel(source: {
   if (source.voice !== "rejected") return null;
   return source.unit_label?.trim() || "Rejected position";
 }
+
+/** A passage set off in another voice: which voice, and the label above it. */
+export type VoiceCaption = { voice: "rejected" | "condemned"; label: string };
+
+/**
+ * The caption for a passage in either voice, or null for one in neither: a rejected
+ * position (above), or a document by a writer the Church condemned that a history
+ * records (`voice: "condemned"`, 5.6a), labelled with its `unit_label` ("Letter of Arius
+ * to Eusebius of Nicomedia").
+ */
+export function voiceCaption(source: {
+  voice?: string | null;
+  unit_label?: string | null;
+}): VoiceCaption | null {
+  const rejected = rejectedLabel(source);
+  if (rejected) return { voice: "rejected", label: rejected };
+  if (source.voice !== "condemned") return null;
+  return { voice: "condemned", label: source.unit_label?.trim() || "Document by a condemned writer" };
+}
+
+/**
+ * What the caption says after its label: "a position the document rejects", or "by a writer
+ * the Church condemned; recorded by Socrates Scholasticus" (`recordedBy`, the document's
+ * author; without one it stops after "condemned"). One wording for the caption and the
+ * copied citation.
+ */
+export function voiceSays(caption: VoiceCaption, recordedBy?: string | null): string {
+  if (caption.voice === "rejected") return "a position the document rejects";
+  const historian = recordedBy?.trim();
+  return `by a writer the Church condemned${historian ? `; recorded by ${historian}` : ""}`;
+}
+
+/**
+ * The bracket a copied citation carries for a passage in another voice: a rejected
+ * position's label alone, which says what it is ("Condemned proposition 10"), or a
+ * condemned writer's document with the caption's words, since its label is only the
+ * document's name (Carter, 10 Dec 2026).
+ */
+export function voiceCopyLabel(caption: VoiceCaption | null, recordedBy?: string | null): string | null {
+  if (!caption) return null;
+  if (caption.voice === "rejected") return caption.label;
+  return `${caption.label} · ${voiceSays(caption, recordedBy)}`;
+}

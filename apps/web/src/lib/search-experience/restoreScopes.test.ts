@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import type { SearchFilters } from "@/lib/api";
 import { createSearchExperience } from "./runtime";
@@ -9,6 +9,10 @@ import { filtersFor, readGuestSearch, saveGuestSearch, savedSearchRequest } from
 
 const SCOPES = { papal: { genres: ["encyclical", "apostolic-letter"], issuers: ["pope-leo-xiii"] } };
 const FALLBACK = { quota: 4 };
+
+// A guest's saved search belongs to the guest session that ran it.
+beforeEach(() => localStorage.setItem("tc_guest_session", "guest-session-token-with-at-least-32-chars"));
+afterEach(() => localStorage.clear());
 
 describe("a restored search keeps its genre and issuer selection (5.1a)", () => {
   it("reads it from the filters the API saved", () => {
