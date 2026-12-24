@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Collection
 from dataclasses import dataclass
 
 from theoeval.final_selection.prompts import HOLISTIC, PRODUCTION
@@ -34,11 +35,13 @@ class Arm:
 
 
 ALL, NONE = Policy(), Policy(source_cap=False, guarantee=False, quota=False)
+QUOTA_ONLY = Policy(source_cap=False, guarantee=False)
 
 A, B = "A-cohere-only", "B-production"
 C1, C2, C3, C4 = "C1-no-source-cap", "C2-no-guarantee", "C3-no-quota", "C4-relaxed"
 C5 = "C5-guarantee-only"
-E, F = "E-holistic-relaxed", "F-holistic-constrained"
+C6 = "C6-quota-only"
+E, F, G = "E-holistic-relaxed", "F-holistic-constrained", "G-holistic-quota-only"
 D = "D-judge-pick"  # not an arm: built from the grades (oracle.py), never ranked beside these
 
 ARMS: tuple[Arm, ...] = (
@@ -74,7 +77,22 @@ FOLLOW_UP: tuple[Arm, ...] = (
         PRODUCTION, Policy(source_cap=False, quota=False)),
 )
 WITH_FOLLOW_UP = (*ARMS[:6], *FOLLOW_UP, *ARMS[6:])
-BY_ID = {a.arm_id: a for a in WITH_FOLLOW_UP}
+
+# The final study (Carter, 24 Dec 2026). Readers choose how many passages they get from each
+# collection, so the limit per collection is the product's promise and not up for removal.
+# These two drop only the rules that are the site's own editing.
+FINAL: tuple[Arm, ...] = (
+    Arm(C6, "C6", "Today's ranking, only the reader's limit per collection",
+        "The same AI answer as production. The reader's chosen number of passages per collection is kept; the limit "
+        "per work and the place for every collection are not.", PRODUCTION, QUOTA_ONLY),
+    Arm(G, "G", "New prompt, only the reader's limit per collection",
+        "The new prompt's answer. The reader's chosen number of passages per collection is kept; the limit per work "
+        "and the place for every collection are not.", HOLISTIC, QUOTA_ONLY),
+)
+EVERY = (*WITH_FOLLOW_UP[:7], FINAL[0], *WITH_FOLLOW_UP[7:], FINAL[1])
+BY_ID = {a.arm_id: a for a in EVERY}
+# Every setup the site could ship: it asks the final AI step and keeps the reader's limit.
+SHIPPABLE = tuple(a for a in EVERY if a.policy.quota and a.ranking != COHERE)
 
 # (first, second, what the difference tells). Declared before any result: these are the
 # comparisons the report leads with, and anything else is exploratory.
@@ -93,8 +111,33 @@ FOLLOW_UP_COMPARISONS: tuple[tuple[str, str, str], ...] = (
     (B, C5, "Removing both limits, keeping every collection's place"),
     (C4, C5, "Putting back a place for every collection"),
 )
+# Named before C6 or G was built, but on questions whose other results were known: exploratory.
+FINAL_COMPARISONS: tuple[tuple[str, str, str], ...] = (
+    (B, C6, "Removing the site's own two rules, today's prompt"),
+    (F, G, "Removing the site's own two rules, new prompt"),
+    (C6, G, "The new prompt, when only the reader's limit is kept"),
+    (B, G, "The whole change: the new prompt, only the reader's limit kept"),
+    (C2, C6, "Removing the limit per work, once no collection has a guaranteed place"),
+    (C1, C6, "Removing the place for every collection, once there is no limit per work"),
+)
 # Reversible pairs judged side by side, both ways round.
 HEAD_TO_HEAD = ((B, E), (B, C4))
 FOLLOW_UP_HEAD_TO_HEAD = ((B, C5), (C4, C5))
+FINAL_HEAD_TO_HEAD = ((B, C6), (B, G), (C6, G), (F, G))
 # prompt x rules: (production, rules), (production, none), (new, rules), (new, none)
 FACTORIAL = {"today_rules": B, "today_free": C4, "new_rules": F, "new_free": E}
+# The final study's two tables of four. Each: (neither change, first change, second, both).
+FINAL_FACTORIALS = {
+    "prompt_and_rules": {"first": "Removing the site's own two rules", "second": "The new prompt", "cells": (B, C6, F, G)},
+    "work_and_place": {"first": "Removing the limit per work", "second": "Removing the place for every collection",
+                       "cells": (B, C1, C2, C6)},
+}
+
+
+def asked(arms: Collection[str]) -> list[tuple[str, str, str]]:
+    """The comparisons a run holding ``arms`` can make, the declared ones first."""
+    return [c for c in (*COMPARISONS, *FOLLOW_UP_COMPARISONS, *FINAL_COMPARISONS) if {c[0], c[1]} <= set(arms)]
+
+
+def side_by_side(arms: Collection[str]) -> list[tuple[str, str]]:
+    return [p for p in (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD, *FINAL_HEAD_TO_HEAD) if set(p) <= set(arms)]

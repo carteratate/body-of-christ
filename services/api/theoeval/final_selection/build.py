@@ -74,10 +74,11 @@ async def saved_rankings(frozen: Frozen, home: Path | None, draw: int = 0) -> tu
     return ranked, answers
 
 
-async def lists(frozen: Frozen, ranked: Mapping[str, Sequence[RankedChunk]], arms: Sequence[Arm] = ARMS) -> dict[str, Selection]:
-    """Each setup's selection. Production's own list sets the matched count."""
+async def lists(frozen: Frozen, ranked: Mapping[str, Sequence[RankedChunk]], arms: Sequence[Arm] = ARMS,
+                *, uncut: bool = False) -> dict[str, Selection]:
+    """Each setup's selection. Production's own list sets the matched count, unless ``uncut``."""
     base = await select(frozen, next(a for a in ARMS if a.arm_id == B), ranked[prompt_module.PRODUCTION], budget=None)
-    count = len(base.shown)
+    count = None if uncut else len(base.shown)
     return {a.arm_id: await select(frozen, a, ranked[a.ranking], budget=count) for a in arms}
 
 
@@ -101,7 +102,7 @@ def _git() -> str:
 
 
 def _manifest(run_id: str, suite: str, frozen: Sequence[Frozen], arms: Sequence[Arm], at: datetime,
-              models: dict[str, ModelSnapshot], note: str | None) -> Manifest:
+              models: dict[str, ModelSnapshot], note: str | None, uncut: bool) -> Manifest:
     corpora = {json.dumps(f.corpus, sort_keys=True) for f in frozen}
     if len(corpora) != 1:
         raise ArtifactError("the frozen questions come from different versions of the library; they cannot share a run")
@@ -111,7 +112,8 @@ def _manifest(run_id: str, suite: str, frozen: Sequence[Frozen], arms: Sequence[
         run_id=run_id, created_at=at, mode="offline", git_sha=_git(), suite=suite, dataset_hash=s.dataset_hash,
         subset_hash=s.subset_hash, corpus_publication=corpus["publication"], vector_index=corpus["vector_index"],
         embedding_version=corpus["embedding_version"], collection_order=frozen[0].collections,
-        scope={"scenario": "fresh-visitor", "experiment": EXPERIMENT, "matched_count": B, "note": note,
+        scope={"scenario": "fresh-visitor", "experiment": EXPERIMENT, "matched_count": None if uncut else B, "note": note,
+               **({"length": "natural"} if uncut else {}),
                "frozen": {f.case_id: f.digest for f in frozen}},
         arms=tuple(ArmConfig(
             arm_id=a.arm_id, label=a.label, hyde=True, dedicated_rerank=True, listwise_rerank=a.ranking != COHERE,
@@ -125,10 +127,11 @@ def _manifest(run_id: str, suite: str, frozen: Sequence[Frozen], arms: Sequence[
 
 async def build_run(run_id: str, suite: str, frozen: Sequence[Frozen], *, home: Path | None = None,
                     rankings: Any = None, arms: Sequence[Arm] = ARMS, at: datetime | None = None,
-                    note: str | None = None, holdout: bool = False) -> RunDir:
+                    note: str | None = None, holdout: bool = False, uncut: bool = False) -> RunDir:
     """Write run ``run_id``. ``rankings(frozen)`` gives (rankings by source, saved answers);
     the default reads the experiment's saved answers. Refuses a question any setup has no
-    ranking for, so no comparison quietly loses one."""
+    ranking for, so no comparison quietly loses one. ``uncut`` shows every setup's list as its
+    own rules leave it, which is what a reader would get, instead of at production's length."""
     refuse_holdout([f.case_id for f in frozen], deliberate=holdout)
     if outside := {f.case_id for f in frozen} - set(load_suite(suite).case_ids):
         raise ArtifactError(f"not in {suite}: {sorted(outside)}")
@@ -138,13 +141,13 @@ async def build_run(run_id: str, suite: str, frozen: Sequence[Frozen], *, home: 
         ranked, answers = await (rankings(f) if rankings else saved_rankings(f, home))
         if lacking := sorted({a.ranking for a in arms} - set(ranked)):
             raise ArtifactError(f"{f.case_id}: no ranking from {', '.join(lacking)}")
-        picked = await lists(f, ranked, arms)
+        picked = await lists(f, ranked, arms, uncut=uncut)
         ready.append((f, ranked, answers, picked, await cohere_only_product(f)))
     models: dict[str, ModelSnapshot] = {}
     for _, _, answers, _, _ in ready:
         for a in answers.values():
             models.setdefault("listwise", ModelSnapshot(provider="openai", model=a.model, settings={"effort": a.effort}))
-    rd = RunDir.create(_manifest(run_id, suite, frozen, arms, at, models, note), home)
+    rd = RunDir.create(_manifest(run_id, suite, frozen, arms, at, models, note, uncut), home)
     family = families()
     cases = {c.case_id: c for c in load_cases()}
     texts: dict[str, str] = {}
@@ -190,7 +193,7 @@ def _sidecar(f: Frozen, ranked: Mapping[str, Sequence[RankedChunk]], answers: Ma
     tries = saved(f.case_id, home) if answers else []
     return {
         "case_id": f.case_id, "frozen": f.digest, "source": f.source, "pool": f.pool,
-        "matched_count": next(iter(picked.values())).budget,
+        "matched_count": len(picked[B].natural) if B in picked else next(iter(picked.values())).budget,
         "floors": {COHERE: settings.cohere_include_floor, "listwise": settings.listwise_include_floor},
         "rankings": {name: [[c.chunk_id, c.reranker_score, c.include] for c in cs] for name, cs in ranked.items()},
         "natural": {a: [c.chunk_id for c in s.natural] for a, s in picked.items()},

@@ -933,6 +933,9 @@ export type SelectionRule = {
 export type SelectionReport = SelectionGuide & {
   run_id: string;
   experiment: string;
+  /** "natural": each list as its setup's own rules leave it. "matched", or absent in older
+   * reports: every list cut to production's number of cards. */
+  length?: "natural" | "matched";
   pool: string | null;
   prompts: Record<string, { text: string; sha256: string; words: number }>;
   prompt_diff: string[];
@@ -1030,6 +1033,8 @@ export type SelectionView = {
   stability: SelectionStability | null;
   /** Whether the run also holds the follow-up study (setup C5 and what the lists are made of). */
   follow_up: boolean;
+  /** Whether the run holds the final study (setups that keep the reader's limit, uncut). */
+  final_study: boolean;
 };
 
 export type PartValues = Record<ComponentKey, number>;
@@ -1216,6 +1221,98 @@ export type FollowUp = {
       judge: string | null;
     }[];
   };
+};
+type Effect = { mean: number | null; interval: number[] | null };
+export type MovedCard = {
+  passage_id: string;
+  grade: number | null;
+  collection: string;
+  work: string;
+  label: string | null;
+  ai_score: number;
+};
+export type CardTally = {
+  cards: number;
+  exceptional: number;
+  strong: number;
+  supporting: number;
+  weak: number;
+  mean_grade: number | null;
+  labels: Record<string, number>;
+};
+export type StudyMove = {
+  case_id: string;
+  question: string;
+  change: Record<string, number | null>;
+  judge: string | null;
+  gained: MovedCard[];
+  lost: MovedCard[];
+  collections_lost: string[];
+  collections_gained: string[];
+  lengths: number[];
+};
+export type StudyComparison = {
+  first: string;
+  second: string;
+  asks: string;
+  measures: Record<string, Omit<PairedDifference, "per_question">>;
+  strict_interval: number[] | null;
+  changed: number;
+  questions: number;
+  gained: CardTally;
+  lost: CardTally;
+  collections_lost: { case_id: string; question: string; change: number | null; judge: string | null; collection: string; cards: MovedCard[] }[];
+  collections_gained: number;
+  best: StudyMove[];
+  worst: StudyMove[];
+  judge?: SelectionReport["preferences"][number];
+  counts?: Record<string, Effect & { n: number }>;
+};
+export type StudyArm = {
+  arm_id: string;
+  letter: string;
+  label: string;
+  plain: string;
+  ranking: string;
+  source_cap: boolean;
+  guarantee: boolean;
+  quota: boolean;
+  shippable: boolean;
+  here: boolean;
+};
+export type FinalStudy = {
+  run_id: string;
+  matched_run: string | null;
+  questions: number;
+  quota: number[];
+  arms: StudyArm[];
+  averages: Record<string, Record<string, number | null>>;
+  comparisons: StudyComparison[];
+  factorials: Record<
+    string,
+    {
+      first: string;
+      second: string;
+      cells: string[];
+      measures: Record<
+        string,
+        { n: number; cells: Record<string, number | null>; first_alone: Effect; second_alone: Effect; both: Effect; interaction: Effect }
+      >;
+    }
+  >;
+  guaranteed: Record<string, CardTally & { questions: number; list: (MovedCard & { case_id: string; question: string })[] }>;
+  composition: FollowUp["composition"];
+  fulfilment: FollowUp["fulfilment"];
+  weights: { profiles: Record<string, WeightView> };
+  repeats: { questions: number; answers: number; comparisons: { first: string; second: string; asks: string; means: number[]; switched: number }[] } | null;
+  matched: { averages: Record<string, Record<string, number | null>>; comparisons: StudyComparison[] } | null;
+  special: { case_id: string; question: string; profile: string; lengths: Record<string, number> }[];
+};
+export type FinalStudyView = {
+  run: RunSummary;
+  indicators: Indicators;
+  study: FinalStudy;
+  references: Record<string, string | null>;
 };
 export type FollowUpView = {
   run: RunSummary;

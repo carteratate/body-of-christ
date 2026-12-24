@@ -21,7 +21,7 @@ from statistics import mean
 from typing import Any
 
 from theoeval.bootstrap import _percentile
-from theoeval.final_selection.arms import B, COMPARISONS, FOLLOW_UP_COMPARISONS
+from theoeval.final_selection.arms import B, COMPARISONS, asked as comparisons_of
 from theoeval.scoring import ORIGINAL
 
 PARTS = ("R", "Y", "P", "C", "H")
@@ -138,7 +138,7 @@ def view(data: Rows, arms: Sequence[str], weights: Mapping[str, float]) -> dict[
         ordered = sorted(arms, key=lambda a: -(average(x[a]) or 0))
         return {a: i for i, a in enumerate(ordered, 1)}
 
-    asked = [c for c in (*COMPARISONS, *FOLLOW_UP_COMPARISONS) if {c[0], c[1]} <= set(arms)]
+    asked = comparisons_of(arms)
     levels = (0.95, 1 - 0.05 / max(1, len(asked)))
 
     def compare(a: str, b: str) -> dict[str, Any]:
@@ -160,7 +160,7 @@ def view(data: Rows, arms: Sequence[str], weights: Mapping[str, float]) -> dict[
                     "official_place": then[a],
                     "points": {p: w[p] * mean(q["parts"][a][p] for q in data) if data else None for p in PARTS},
                     "against_production": compare(B, a) if B in arms and a != B else None} for a in arms],
-        "comparisons": [{**compare(a, b), "asks": asks, "exploratory": (a, b, asks) in FOLLOW_UP_COMPARISONS}
+        "comparisons": [{**compare(a, b), "asks": asks, "exploratory": (a, b, asks) not in COMPARISONS}
                         for a, b, asks in asked],
         "planned": len(asked), "agreement": agreement(data, w), "winner_changes": moved,
     }
