@@ -7071,5 +7071,47 @@
   "find": "thing's quiddity",
   "replace": "thing’s quiddity",
   "why": "p. 283: apostrophe as in the rest of the book."
+ },
+ {
+  "passage": "0276",
+  "find": "(Gen. ix.)5",
+  "replace": "(Lev. xvii. 14)",
+  "why": "p. 233: the print's own note 5 puts the reference right (\"The reference is to Lev. xvii. 14\"). The page-foot note is left out of the build, so its reference is set in the text."
+ },
+ {
+  "passage": "0282",
+  "find": "(Gen. i.)3 that",
+  "replace": "(Gen. ii. 2) that",
+  "why": "p. 238: the print's own note 3 puts the reference right (ii. 2). The page-foot note is left out of the build, so its reference is set in the text."
+ },
+ {
+  "passage": "0300",
+  "find": "(Gen. i.)1 that",
+  "replace": "(Gen. ii. 2) that",
+  "why": "p. 251: the print's own note 1 puts the reference right (ii. 2). The page-foot note is left out of the build, so its reference is set in the text."
+ },
+ {
+  "passage": "0303",
+  "find": "(Gen. i.):6",
+  "replace": "(Gen. i. 26):",
+  "why": "p. 253: the verse is given in the print's own note 6. The page-foot note is left out of the build, so its reference is set in the text."
+ },
+ {
+  "passage": "0309",
+  "find": "(Gen. i.). For whereas",
+  "replace": "(Gen. i. 20; ii. 7). For whereas",
+  "why": "p. 259: the verses of the two texts quoted are given in the print's own notes. The page-foot note is left out of the build, so its reference is set in the text."
+ },
+ {
+  "passage": "0132",
+  "find": "bodily creatures",
+  "replace": "corporeal creatures",
+  "why": "p. 111: \"corporeal\", the word this translation uses for \"corporales\" (\"quae creaturas corporales continerent\"), in the words supplied from the Latin."
+ },
+ {
+  "passage": "0038",
+  "find": "point of genus or species; because",
+  "replace": "point of genus or species: because",
+  "why": "p. 34: a colon read as a semicolon. Checked against the page image."
  }
 ]

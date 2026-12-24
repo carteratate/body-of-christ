@@ -201,7 +201,7 @@ def test_summa_contra_gentiles_book_2():
     text = "\n\n".join(p.content for p in doc.passages)
     # Slips of the print put right by the Leonine Latin.
     assert "Now the object of the will is a good understood" in text
-    assert "comprise and contain bodily creatures, not according to quantitative" in text
+    assert "comprise and contain corporeal creatures, not according to quantitative" in text
     assert "SECOND BOOK" not in text
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
     assert text.endswith("and endureth through all ages. Amen.")

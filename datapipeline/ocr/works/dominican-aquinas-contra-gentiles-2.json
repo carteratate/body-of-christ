@@ -321,7 +321,7 @@
   "start": "^Hitherto you have been wont to seek prayers",
   "end": "^1:6 16:2"
  },
- "check_note": "Each passage is about 350 words of the English Dominican Fathers' translation of St. Thomas Aquinas's Summa Contra Gentiles, Second Book (1923), chapter headings included. Left out on purpose: running heads and page numbers, the notes at the foot of the page and the figures that call them, the translator's preface and the contents. Judge only the words of the translation and its headings.",
+ "check_note": "Each passage is about 350 words of the English Dominican Fathers' translation of St. Thomas Aquinas's Summa Contra Gentiles, Second Book (1923), chapter headings included. Left out on purpose: running heads and page numbers, the notes at the foot of the page and the figures that call them, and the contents. Judge only the words of the translation and its headings.",
  "model": "claude-sonnet-5-5",
  "ceiling_usd": 0.0,
  "sample": {
@@ -341,7 +341,6 @@
   "causa",
   "causis",
   "cerdonians",
-  "clo",
   "coloss",
   "concause",
   "concupiscible",
