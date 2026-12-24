@@ -710,6 +710,7 @@ def test_the_sacraments_vol_2_builds_whole():
              "reason": "illegible",
              "url": "https://archive.org/details/thesacraments02pohluoft/page/n69"}]}
     assert doc.collection == "medieval" and doc.author == P.POHLE
+    assert ", adapted and edited by Arthur Preuss, " in doc.metadata["source"]
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{volume.slug}/part-1/chapter-1/section-2/article-1"] == \
         "Part I, Chapter I, Section 2, Article 1: Heretical Errors vs. the Teaching of the Church"
