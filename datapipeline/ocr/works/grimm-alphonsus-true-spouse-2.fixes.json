@@ -5069,5 +5069,11 @@
   "find": "is necessary,”6 And",
   "replace": "is necessary.”6 And",
   "why": "p. 616: a comma printed for the sentence's stop."
+ },
+ {
+  "passage": "0173",
+  "find": "his own Spouse.",
+  "replace": "his own spouse.",
+  "why": "p. 663: the print has a small letter (checked against the page image)."
  }
 ]
