@@ -134,14 +134,15 @@ LETTERS = tuple(
         (5, "thecompleteascet22liguuoft",
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
-STAGED = (PREACHING, MISCELLANY, *LETTERS)
+STAGED = (MISCELLANY, *LETTERS)
 
 VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
-           VICTORIES, TRUE_SPOUSE, DIGNITY, HOLY_MASS)
+           VICTORIES, TRUE_SPOUSE, DIGNITY, HOLY_MASS, PREACHING)
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
-# "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").
-_CALL = re.compile(r"(?<=[A-Za-z.…,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—*]|$)")
+# "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most"), save
+# the minutes of an hour ("at 3.30").
+_CALL = re.compile(r"(?!(?<=at \d\.)\d\d)(?<=[A-Za-z.…,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—*]|$)")
 # A call the OCR set off by a space ("kindled? 1 And", "Sales 3 set"): figures between
 # spaces, or before a dash or bracket. Alphonsus's own counts stand before a comma ("acts:
 # 1, Of the presence") or a stop ("1. The avoidance") and stay. Each volume's test pins
@@ -169,13 +170,13 @@ _MONTHS = frozenset("""January February March April May June July August Septemb
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
     a book or a reference's marker with its stop, after another figure and a comma, after
-    a month or "year" ("the year 33"), or closing a range ("5 to 7"); or before "sent.", a book of the
-    Sentences ("In 4 sent.")."""
-    if re.match(r" \d sent\.", text[at:]):
+    a month, "year" ("the year 33") or "§", or closing a range ("5 to 7"); or before "sent.",
+    a book of the Sentences ("In 4 sent."), or an hour ("at 13 o'clock")."""
+    if re.match(r" \d sent\.| \d{1,2}(?: or at \d\.\d\d)? o'clock", text[at:]):
         return True
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
-    if re.fullmatch(r"\d+,", word) or word == "year" or word in _MONTHS:
+    if re.fullmatch(r"\d+,", word) or word in ("year", "§") or word in _MONTHS:
         return True
     if word == "to" and len(before) > 1 and before[-2].isdigit():
         return True
@@ -197,7 +198,9 @@ def strip_calls(text: str) -> str:
     text = text.translate(_STRAIGHT)
     text = _CALL.sub("", text)
     text = _SPACED_CALL.sub(lambda m: m.group() if _keeps(text, m.start()) else "", text)
-    return strip_marks(re.sub(r"[ ]{2,}", " ", text))
+    # A section's sign before its number is the print's ("Chapter VII., § 2"), not a stray mark.
+    text = re.sub(r"§ ?(?=[\dIVX])", "\ue000", re.sub(r"[ ]{2,}", " ", text))
+    return strip_marks(text).replace("\ue000", "§ ")
 
 
 def _close_marks(text: str, quote: str) -> str:
