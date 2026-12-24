@@ -10027,5 +10027,11 @@
   "find": "single baptisandus",
   "replace": "single baptizandus",
   "why": "p. 133: slip found by comparing the text with two other copies' OCR (22 Dec 2026). Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "Sensible signs are, e. g., peace",
+  "replace": "Sensible [Insensible] signs are, e. g., peace",
+  "why": "p. 17: the sentence before defines sensible signs as those the senses perceive, and the examples (peace of mind, the sacramental character) are of the other kind; the edition of 1920 repeats the slip, so the intended word is added in brackets. Carter's rule for printed mistakes that change the sense, 22 Dec 2026. Checked against the page image."
  }
 ]
