@@ -12,7 +12,7 @@
       ],
       "reason": "Batch 16 (Carter, 24 Dec 2026), Theology & Spirituality only: #645, #657, #659, #662, #683 to #685 and #788 to #798 (Pohle-Preuss's Dogmatic Theology, twelve volumes, and Koch-Preuss's Handbook of Moral Theology, five); #666 (Aquinas's Catena Aurea on St. John); #799 to #804, #806, #807, #809 to #813 and #815 (the volumes of Alphonsus's Centenary Edition not yet published); #814 and #816 (Marmion's Christ the Life of the Soul and Christ in His Mysteries). The samples of the scanned books were checked by AI readers, not by a person (Carter dropped his own sample check on 23 Dec 2026). Staged together as one release from master. The stage goes ahead when its embedding cost is under $1; the apply waits for Carter's approval after the stage.",
       "approved_by": "Carter",
-      "pr": 0
+      "pr": 818
     },
     {
       "collection": "all",
@@ -22,7 +22,7 @@
       ],
       "reason": "Only to delete the Qdrant collection batch 16's publish replaces, chunks-batch-15-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 15's entries are removed here: its smoke checks passed and chunks-batch-14-2026-12 was deleted on 15 Dec 2026 (#205).",
       "approved_by": "Carter",
-      "pr": 0
+      "pr": 818
     }
   ]
 }
