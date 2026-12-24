@@ -510,6 +510,33 @@ def test_letters_1_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_letters_2_builds_whole():
+    vol = A.LETTERS[1]
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Letters 374 to 754, one section each, in order (the numbers run on from vol. 1).
+    assert [k.split("/")[-1] for k in chapters] == [f"letter-{n}" for n in range(374, 755)]
+    labels = dict((p.chapter_key.split("/")[-1], p.chapter_label) for p in doc.passages)
+    assert labels["letter-403"] == labels["letter-402"].replace("402", "403")
+    assert not any("the same" in label.lower() for label in labels.values())
+    assert doc.year == 1762 and doc.metadata["genre"] == "letter"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The editor's summaries, source lines and remark (rule G); the Index's decree after
+    # Letter 376 and Clement XIII's reply after Letter 476.
+    for gone in ("After the original", "After an old copy", "Tannoia, Book iii", "Cited by",
+                 "We here give a fragment", "Answer to the petition", "SCHIARA",
+                 "Answer of the Pope"):
+        assert gone not in text, gone
+    # Letter 423: the edition lost words where p. 64 turns, and the gap is marked.
+    assert "hands of ecclesiastics. […] accept the house at Corato" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_cut_names_its_text_by_its_first_and_last_words():
     data = {"metadata": {"scan_id": "a"}, "passages": [
         {"id": "0001", "pages": ["1"], "leaves": [1],

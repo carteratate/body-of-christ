@@ -5650,6 +5650,26 @@
   "sha1": "7b00bc460609cb0cbbafd2c69d5ec25022a48949"
  },
  {
+  "document_id": "ae948290-d868-52d0-9f1c-346ea4fbb7f7",
+  "anchor": "letters-2/letter-650",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, General Correspondence: During the Episcopate",
+  "language": "la",
+  "words": 16,
+  "starts": "facciolati sed tamen pro aedificio profano",
+  "sha1": "24f99854a33460452508c738811f5d37499d2aae"
+ },
+ {
+  "document_id": "ae948290-d868-52d0-9f1c-346ea4fbb7f7",
+  "anchor": "letters-2/letter-668/from-p11",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, General Correspondence: During the Episcopate",
+  "language": "it",
+  "words": 12,
+  "starts": "congregation spero nell altra vita di",
+  "sha1": "73f1d7978a191c5002b02f66c7bb3f0f390573e0"
+ },
+ {
   "document_id": "aff19604-39c5-5a31-abfa-05b01e21495c",
   "anchor": "vita-consecrata/14",
   "collection": "apostolic-exhortations",
