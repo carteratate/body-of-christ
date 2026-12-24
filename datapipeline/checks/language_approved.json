@@ -2780,6 +2780,36 @@
   "sha1": "cedf324b54aef97e3d2019091aedc4166b9a2467"
  },
  {
+  "document_id": "63dae19d-cc69-51b6-a665-b1328193eaf1",
+  "anchor": "dignity-and-duties/part-1/chapter-1/section-3",
+  "collection": "medieval",
+  "title": "Dignity and Duties of the Priest; or, Selva",
+  "language": "la",
+  "words": 8,
+  "starts": "priests hoc est corpus meum god",
+  "sha1": "23fa1742af7646f723a34b13cba8418b6400994e"
+ },
+ {
+  "document_id": "63dae19d-cc69-51b6-a665-b1328193eaf1",
+  "anchor": "dignity-and-duties/part-1/chapter-1/section-4/from-p7",
+  "collection": "medieval",
+  "title": "Dignity and Duties of the Priest; or, Selva",
+  "language": "la",
+  "words": 5,
+  "starts": "say hoc est corpus meum",
+  "sha1": "1f2eca5230c5aaf607513129dcc7514efc91c464"
+ },
+ {
+  "document_id": "63dae19d-cc69-51b6-a665-b1328193eaf1",
+  "anchor": "dignity-and-duties/part-2/instruction-1/section-3",
+  "collection": "medieval",
+  "title": "Dignity and Duties of the Priest; or, Selva",
+  "language": "la",
+  "words": 11,
+  "starts": "jesus christ hoc est corpus meum",
+  "sha1": "50c3b38220e64961a04aef57b43bab38d137f681"
+ },
+ {
   "document_id": "6483c5af-fcb8-57d4-93e2-af7341f93b7d",
   "anchor": "u104",
   "collection": "medieval",

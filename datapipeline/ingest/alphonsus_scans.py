@@ -132,11 +132,10 @@ LETTERS = tuple(
         (5, "thecompleteascet22liguuoft",
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
-STAGED = (DIGNITY,
-          HOLY_MASS, PREACHING, MISCELLANY, *LETTERS)
+STAGED = (HOLY_MASS, PREACHING, MISCELLANY, *LETTERS)
 
 VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
-           VICTORIES, TRUE_SPOUSE)
+           VICTORIES, TRUE_SPOUSE, DIGNITY)
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").

@@ -348,6 +348,30 @@ def test_the_true_spouse_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_dignity_and_duties_builds_whole():
+    vol = A.DIGNITY
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    assert len(chapters) == 79
+    groups = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # Material for Sermons (ten chapters) and for Instructions (eleven), by their sections.
+    assert groups["admonitions"] == 1 and set(groups) == {
+        "admonitions", "part-1", "part-2", "appendix"}
+    assert doc.year == 1760 and doc.metadata["genre"] == "treatise"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The four sins of a sacrilegious Mass keep their numbers.
+    assert all(f"{n}. Because he" in text for n in (1, 2, 3, 4))
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|\S[\"'.,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_part_splices_into_another_part():
     import dataclasses
     vol = dataclasses.replace(WAY, parts=("second", "gap"))
