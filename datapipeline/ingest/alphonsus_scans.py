@@ -132,14 +132,14 @@ LETTERS = tuple(
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I", 1746,
          "XXI", 1896, "1746 to 1770"),
         (5, "thecompleteascet22liguuoft",
-         "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
-         "XXII", 1897, "1771 to 1787")))
-STAGED = LETTERS[4:]
+         "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, "
+         "and Pastoral Letters", 1744,
+         "XXII", 1897, "1744 to 1781")))
 
 VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
            VICTORIES, TRUE_SPOUSE, DIGNITY, HOLY_MASS, PREACHING,
            MISCELLANY, LETTERS[0], LETTERS[1],
-           LETTERS[2], LETTERS[3])
+           LETTERS[2], LETTERS[3], LETTERS[4])
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most"), save
@@ -160,17 +160,19 @@ _ROMAN = re.compile(r"(?i)^(?=[ivxlc]+$)c{0,3}(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3
 _BOOKS = frozenset("""
     Art Book Cap Chap Dist Ep Epist Hom Ib Ibid Lib Op Sect Serm St Tom Tract Ver Vol Gen Ex
     Exod Lev Num Deut Jos Judg Kings Ps Psalm Prov Eccles Eccl Cant Wis Ecclus Is Isa Jer
-    Lam Ezech Ezek Dan Os Joel Am Jon Mich Nah Hab Soph Agg Zach Mal Mach Matt Mark Luke
-    John Act Acts Rom Cor Gal Eph Phil Col Thess Tim Tit Heb Jas Pet Apoc Rev
+    Prop Sess Lam Ezech Ezek Dan Os Joel Am Jon Mich Nah Hab Soph Agg Zach Mal Mach Matt
+    Mark Luke John Act Acts Rom Cor Gal Eph Phil Col Thess Tim Tit Heb Jas Pet Apoc Rev
 """.split())
-_MARKERS = frozenset("v ver chap cap ch c l lect lib n p pp q a art d dist sec sect tom".split())
+_MARKERS = frozenset("""v ver chap cap ch c l lect lib n p pp q qu quæst a art d dist sec sect sess
+    tom""".split())
 # A day stands after its month ("September 2 or 10").
 _MONTHS = frozenset("""January February March April May June July August September October
     November December""".split())
 # Words the text numbers or counts with a figure ("chapter 10 of the Foundations", "page 8 of
-# my work", "folios Aa 2 and LI 2", "deducting 43 carlini", "In all, 17 volumes").
+# my work", "folios Aa 2 and LI 2", "deducting 43 carlini", "In all, 17 volumes", "about 80
+# priests", "art. 2 ad 1").
 _NUMBERED = frozenset(("year", "chapter", "decision", "§", "page", "pages", "number",
-                       "numbers", "No.", "Aa", "LI", "deducting", "all,"))
+                       "numbers", "No.", "Aa", "LI", "deducting", "all,", "about", "ad"))
 
 
 def _keeps(text: str, at: int) -> bool:
@@ -178,13 +180,14 @@ def _keeps(text: str, at: int) -> bool:
     a book or a reference's marker with its stop, after another figure and a comma, after
     a month, a word that numbers ("the year 33", "chapter 10") or "§", or closing a range or a pair ("5 to 7", "§ 2 and 3"); or before "sent.",
     a book of the Sentences ("In 4 sent."), an hour ("at 13 o'clock"),
-    "per cent" or a Latin month ("die 23 Septembris"), or opening a range ("26 to 31"); or ending a paragraph after a colon
-    ("Lady pies: 4")."""
+    "per cent", a Latin month ("die 23 Septembris"), a commandment ("de 2 præcept") or a
+    decretal's title ("cap. Constitutis 10 de Appell."), or opening a range ("26 to 31"); or
+    ending a paragraph after a colon ("Lady pies: 4")."""
     if re.match(r" \d{1,2}(?=\n|$)", text[at:]) and text[:at].endswith(":"):
         return True
     if re.match(r" \d{1,2} to \d| \d sent\.| \d{1,2}(?: or at \d\.\d\d)? o'clock"
                 r"| \d{1,2} (?:per cent|Januarii|Februarii|Martii|Aprilis|Maii|Junii|Julii"
-                r"|Augusti|Septembris|Octobris|Novembris|Decembris)\b", text[at:]):
+                r"|Augusti|Septembris|Octobris|Novembris|Decembris|præcept|de [A-Z]\w*)\b", text[at:]):
         return True
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
@@ -564,7 +567,7 @@ def build_document(volume: Volume, data: dict | None = None,
 def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
     """A checked passage as the build sets it, for the check page (1.2f). A part of a volume
     is shown as the whole volume builds it."""
-    volume = next(v for v in (*VOLUMES, *STAGED) if data["work"] in (v.work, *v.parts))
+    volume = next(v for v in VOLUMES if data["work"] in (v.work, *v.parts))
     whole = read_volume(volume) if volume.parts else data
     pid = f"{data['work']}/{passage_id}" if volume.parts else passage_id
     trace: list[tuple[_Para, str, str]] = []

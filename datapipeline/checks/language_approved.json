@@ -1470,6 +1470,166 @@
   "sha1": "9a95d970db03b8c7a4a01863d8f085f288fe99ce"
  },
  {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-256",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 7,
+  "starts": "words qui si aggiunge che dopo",
+  "sha1": "9d9b7c077c0218a95d5dae39c71153aa2dd9bd6b"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-262/from-p15",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 68,
+  "starts": "cogitationem ipsam cogitatio autem ipsa secundum",
+  "sha1": "4626382361af023201dc54bc9a90ebedaf819d81"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-262/from-p15",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 28,
+  "starts": "follows sic igitur aliquis de fornicatione",
+  "sha1": "f6af353b8af782381ce724f7fc54bf4c8a8bb575"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-264",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 21,
+  "starts": "words possunt etiam tributa imponere concilia",
+  "sha1": "045a252e694edd8e9f497d0adfc50ce84ed310e9"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-332/from-p38",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 8,
+  "starts": "greatest charity qua major esse non",
+  "sha1": "7aa25317fb12239bf835aba7c4f967a5fa9e29cb"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-333/from-p15",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 8,
+  "starts": "celebr missae ab impietate vix sejuncta",
+  "sha1": "89ad5b79a0a555bb221b724820caf4b2a29f1faf"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-334",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 42,
+  "starts": "following words decernit sancta synodus ut",
+  "sha1": "efe9d6736edfef321a3457aa3ec335fb5f3fef4a"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-334/from-p9",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 40,
+  "starts": "respective capacity archipresbyteri quoque plebani et",
+  "sha1": "0f89486ab03149dd53df8d63e89a0469a6e9e0b8"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-336",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 33,
+  "starts": "sacrosancta synodo potestate ac etiam ut",
+  "sha1": "2228bd98d5dc41efa554c14422d213883b1f5e14"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-341",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 12,
+  "starts": "council says haec igitur omnia ordinariis",
+  "sha1": "09397ff3cb1a6f36a7d54c951a55f214bd391342"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-341",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 33,
+  "starts": "decernit sancta synodus ut ordinarii locorum",
+  "sha1": "d24d740bfc0971ffe9087c28b34862ecb33755ff"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-341",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 36,
+  "starts": "sancta synodo potestate ac etiam ut",
+  "sha1": "fe0b6d91cde79ccc8696b3e74f1ce518e4153de6"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-351",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 21,
+  "starts": "domino hortamur ut quantum fieri potest",
+  "sha1": "c64634cca21289f5a4ed6e0063aa856052ce8c06"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-352/from-p9",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 19,
+  "starts": "domino hortamur ut quantum fieri potest",
+  "sha1": "8e51dd98a9c12615340f4cc1a2392abf686af056"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-353",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 7,
+  "starts": "archdeacons clerici qui comam nutriunt etiam",
+  "sha1": "b5944d5d5c1a0579701ec522650ae02742f416ab"
+ },
+ {
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "anchor": "letters-5/letter-377",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "language": "la",
+  "words": 14,
+  "starts": "says cum hujusmodi violentiae occurrunt sinere",
+  "sha1": "9f1e7e5c4b579cd4e540d582cb15b42e691e35a9"
+ },
+ {
   "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
   "anchor": "letters-4/letter-1",
   "collection": "medieval",

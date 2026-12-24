@@ -83884,6 +83884,48 @@
   "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1896)"
  },
  {
+  "work_id": "medieval/theologians-thecompleteascet22liguuoft-letters-5",
+  "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+  "collection": "medieval",
+  "source_key": "theologians/thecompleteascet22liguuoft/letters-5",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
+  "author": "Alphonsus Liguori",
+  "frozen_on": "2026-12-24",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "letter",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1744,
+  "date_display": "1744 to 1781",
+  "translation": "",
+  "source_credit": "Translation edited by Eugene Grimm (Centenary Edition, 1897)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1897)"
+ },
+ {
   "work_id": "medieval/theologians-thecompleteasceticalworksofst-alphonsusvolume3-great-means",
   "document_id": "d9b5cb58-c453-5627-89f8-f5c34799427e",
   "collection": "medieval",

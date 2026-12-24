@@ -616,6 +616,37 @@ def test_letters_4_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_letters_5_builds_whole():
+    vol = A.LETTERS[4]
+    doc = _frozen(vol)
+    chapters = [k.split("/")[-1] for k in dict.fromkeys(p.chapter_key for p in doc.passages)]
+    # Letters 242 to 378, then the Supplementary Letters, numbered afresh. The print's
+    # supplementary Letters 8 and 9 are already in vol. XV (*Preaching*).
+    assert chapters == [f"letter-{n}" for n in range(242, 379)] + [f"supplement-{n}" for n in range(1, 8)]
+    labels = dict((p.chapter_key.split("/")[-1], p.chapter_label) for p in doc.passages)
+    assert not any("the same" in label.lower() for label in labels.values())
+    assert labels["letter-373"] == "Letter 373: Declaration annulling the conferring of a benefice"
+    assert doc.year == 1744 and doc.metadata["genre"] == "letter"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The editor's summaries and source lines (rule G), and the Congregation's replies.
+    for gone in ("After the original", "After an old copy", "After the Roman edition",
+                 "Tannoia, Life", "As a complement of this report", "returned the following response",
+                 "The following is the response of the Sacred Congregation"):
+        assert gone not in text, gone
+    # Numbers the text means, not note calls, and lines that open like a source line.
+    for kept in ("quaest. 74 a. 8", "sess. 21)", "about 80 priests", "art. 2 ad 1)", "de 2 praecept",
+                 "cap. Constitutis 10 de Appell", "Prop. 47 damnata",
+                 "From the beginning of our administration", "After Mass, all shall recite",
+                 "Notification IV", "The Formal Condition of the Diocese"):
+        assert kept in text, kept
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_cut_names_its_text_by_its_first_and_last_words():
     data = {"metadata": {"scan_id": "a"}, "passages": [
         {"id": "0001", "pages": ["1"], "leaves": [1],
