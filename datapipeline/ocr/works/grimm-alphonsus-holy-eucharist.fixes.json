@@ -7559,5 +7559,11 @@
   "find": "\n\nAfter Communion.",
   "replace": "\n\nAfter Communion.\n\nI.",
   "why": "p. 93: the numeral over the first aspiration, printed under the heading, which the OCR lost. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "beloved Son\" ).",
+  "replace": "beloved Son\").",
+  "why": "p. 41: a loose space before the bracket."
  }
 ]

@@ -11498,5 +11498,77 @@
   "find": "We adore Thee. O Christ",
   "replace": "We adore Thee, O Christ",
   "why": "p. 486: the print has a comma. Checked against the page image."
+ },
+ {
+  "passage": "0391",
+  "find": "JeSus",
+  "replace": "Jesus",
+  "why": "p. 386: a speck over the s read as a capital. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "Redeemer had said. O men",
+  "replace": "Redeemer had said, O men",
+  "why": "p. 48: a worn comma. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "if I have served thee. I ask",
+  "replace": "if I have served thee, I ask",
+  "why": "p. 122: a worn comma. Checked against the page image."
+ },
+ {
+  "passage": "0277",
+  "find": "his Father, saying. He",
+  "replace": "his Father, saying, He",
+  "why": "p. 276: a worn comma. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "had already said. As often",
+  "replace": "had already said, As often",
+  "why": "p. 13: the stop before the words quoted, a slip of the print for a comma."
+ },
+ {
+  "passage": "0013",
+  "find": "for us ( for it",
+  "replace": "for us (for it",
+  "why": "p. 25: a space the print does not have."
+ },
+ {
+  "passage": "0105",
+  "find": "St Augustine says",
+  "replace": "St. Augustine says",
+  "why": "p. 111: the print drops the stop of \"St.\""
+ },
+ {
+  "passage": "0147",
+  "find": "St John Chrysostom",
+  "replace": "St. John Chrysostom",
+  "why": "p. 148: the print drops the stop of \"St.\""
+ },
+ {
+  "passage": "0146",
+  "find": "Thy love,”1 Let",
+  "replace": "Thy love.”1 Let",
+  "why": "p. 147: a comma printed for the sentence's stop."
+ },
+ {
+  "passage": "0316",
+  "find": "writing upon a.d. 34",
+  "replace": "writing upon A.D. 34",
+  "why": "p. 315: printed in small capitals."
+ },
+ {
+  "passage": "0265",
+  "find": "trodden the winepress alone",
+  "replace": "trodden the wine-press alone",
+  "why": "p. 265: the print's hyphen, as in the rest of the passage. Checked against the page image."
+ },
+ {
+  "passage": "0422",
+  "find": "for our salvation. St. Paul answers",
+  "replace": "for our salvation? St. Paul answers",
+  "why": "p. 414: a stop printed for the question's mark."
  }
 ]
