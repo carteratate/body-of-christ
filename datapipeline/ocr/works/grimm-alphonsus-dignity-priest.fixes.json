@@ -8482,5 +8482,17 @@
   "find": "Ch. XV )*",
   "replace": "Ch. XV)*",
   "why": "p. 293: a loose space before the bracket."
+ },
+ {
+  "passage": "0224",
+  "find": "But on the other hand, fasting",
+  "replace": "But, on the other hand, fasting",
+  "why": "p. 260: the comma after \"But\" is printed (checked against the page image)."
+ },
+ {
+  "passage": "0364",
+  "find": "the government of kings,",
+  "replace": "the government of things,",
+  "why": "the print has \"kings\", a misprint: St. Thomas (Suppl. q. 72 a. 2) speaks of the order God set among things (\"in rebus\")."
  }
 ]
