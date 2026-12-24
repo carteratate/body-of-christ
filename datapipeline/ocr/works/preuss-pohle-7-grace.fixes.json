@@ -5367,5 +5367,17 @@
   "find": "unequal, and incapable of being lost",
   "replace": "unequal, and capable of being lost",
   "why": "p. 300: the first edition (1915) prints 'incapable'; Preuss's second edition (1917, GraceActualAndHabitual, p. 300) corrects it to 'capable'. Carter's rule for printed mistakes that change the sense, 22 Dec 2026. Checked against the page images of both editions."
+ },
+ {
+  "passage": "0300",
+  "find": "impute those works unto salvation;",
+  "replace": "impute those works unto salvation [damnation];",
+  "why": "p. 401: the print has 'unto salvation' in Trent, Sess. VI, can. 25, whose Latin in its own foot-note reads 'ad damnationem'; the second edition (1917) repeats the slip, so the intended word is added in brackets. Carter's rule for printed mistakes that change the sense, 22 Dec 2026. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "punit circa condignum",
+  "replace": "punit circa [citra] condignum",
+  "why": "p. 409: the print has 'circa' in the text and 'citra', the axiom's word, in its own note 56; the second edition (1917) repeats the slip, so the intended word is added in brackets. Carter's rule for printed mistakes that change the sense, 22 Dec 2026. Checked against the page image."
  }
 ]
