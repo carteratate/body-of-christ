@@ -7529,5 +7529,35 @@
   "find": "I ACKNOWLEDGE to have",
   "replace": "I acknowledge to have",
   "why": "p. 15: opening word in small capitals, set in lower case as elsewhere."
+ },
+ {
+  "passage": "0162",
+  "find": "then,O great",
+  "replace": "then, O great",
+  "why": "p. 177: the word space after the comma, tight in the print."
+ },
+ {
+  "passage": "0496",
+  "find": "torments,internal",
+  "replace": "torments, internal",
+  "why": "p. 468: the word space after the comma, tight in the print."
+ },
+ {
+  "passage": "0505",
+  "find": "lost,all",
+  "replace": "lost, all",
+  "why": "p. 477: the word space after the comma, tight in the print."
+ },
+ {
+  "passage": "0182",
+  "find": "page 123. God, having",
+  "replace": "page 123.\n\nGod, having",
+  "why": "p. 195: the Visit's text is its own paragraph under the line that names the preliminary prayer. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "\n\nAfter Communion.",
+  "replace": "\n\nAfter Communion.\n\nI.",
+  "why": "p. 93: the numeral over the first aspiration, printed under the heading, which the OCR lost. Checked against the page image."
  }
 ]

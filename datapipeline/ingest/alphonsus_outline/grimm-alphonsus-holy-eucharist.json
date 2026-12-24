@@ -161,6 +161,46 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "1. From the Beginning to the Gospel."
+  ],
+  "show": [
+   "1. From the Beginning to the Gospel"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "2. From the Gospel to the Elevation."
+  ],
+  "show": [
+   "2. From the Gospel to the Elevation"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "3. From the Elevation to the Communion."
+  ],
+  "show": [
+   "3. From the Elevation to the Communion"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
+   "4. From the Communion to the End."
+  ],
+  "show": [
+   "4. From the Communion to the End"
+  ]
+ },
+ {
   "kind": "section",
   "key": "confession",
   "level": 1,
@@ -683,6 +723,16 @@
   "kind": "head",
   "level": 2,
   "paras": [
+   "I."
+  ],
+  "show": [
+   "I"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 2,
+  "paras": [
    "II."
   ],
   "show": [
@@ -941,6 +991,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Spiritual Communion."
+  ],
+  "show": [
+   "Spiritual Communion"
+  ]
+ },
+ {
   "kind": "section",
   "key": "visits/manner",
   "level": 2,
@@ -1034,6 +1094,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "(From the Naples Edition.)"
+  ],
+  "show": [
+   "(From the Naples Edition)"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of St. Ephrem."
   ],
   "show": [
@@ -1071,6 +1141,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -1120,6 +1200,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of St. Germanus of Constantinople."
   ],
   "show": [
@@ -1157,6 +1247,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -1206,6 +1306,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of St. Bernard."
   ],
   "show": [
@@ -1243,6 +1353,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -1292,6 +1412,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of St. Bernard."
   ],
   "show": [
@@ -1329,6 +1459,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -1378,6 +1518,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of St. John Damascene."
   ],
   "show": [
@@ -1415,6 +1565,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -1464,6 +1624,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of St. Andrew of Crete or of Jerusalem."
   ],
   "show": [
@@ -1501,6 +1671,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[According to the Naples Edition.]"
+  ],
+  "show": [
+   "[According to the Naples Edition]"
   ]
  },
  {
@@ -1550,6 +1730,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of St. Ildefonsus."
   ],
   "show": [
@@ -1587,6 +1777,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -1636,6 +1836,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of St. Anselm."
   ],
   "show": [
@@ -1673,6 +1883,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -1722,6 +1942,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of St. Damian."
   ],
   "show": [
@@ -1759,6 +1989,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -1808,6 +2048,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of the Abbot of Celles."
   ],
   "show": [
@@ -1845,6 +2095,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -1894,6 +2154,16 @@
   "kind": "head",
   "level": 3,
   "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
    "Prayer of William Bishop of Paris."
   ],
   "show": [
@@ -1931,6 +2201,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -1977,6 +2257,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
   "kind": "section",
   "key": "visits/visit-24",
   "level": 2,
@@ -2007,6 +2297,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -2043,6 +2343,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
   "kind": "section",
   "key": "visits/visit-26",
   "level": 2,
@@ -2073,6 +2383,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -2109,6 +2429,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
   "kind": "section",
   "key": "visits/visit-28",
   "level": 2,
@@ -2139,6 +2469,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -2175,6 +2515,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
   "kind": "section",
   "key": "visits/visit-30",
   "level": 2,
@@ -2208,6 +2558,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
+  ]
+ },
+ {
   "kind": "section",
   "key": "visits/visit-31",
   "level": 2,
@@ -2238,6 +2598,16 @@
   ],
   "show": [
    "Visit to the Blessed Virgin Mary"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "[From the Naples Edition.]"
+  ],
+  "show": [
+   "[From the Naples Edition]"
   ]
  },
  {
@@ -2306,6 +2676,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
   "kind": "section",
   "key": "corpus-christi/meditation-2",
   "level": 2,
@@ -2318,6 +2698,16 @@
   "show": [
    "Meditation II",
    "Jesus remains on the Altar, that Every One may be able to find Him"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
   ]
  },
  {
@@ -2336,6 +2726,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
   "kind": "section",
   "key": "corpus-christi/meditation-4",
   "level": 2,
@@ -2348,6 +2748,16 @@
   "show": [
    "Meditation IV",
    "The Great Love which Jesus Christ has shown us in the Blessed Sacrament"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
   ]
  },
  {
@@ -2366,6 +2776,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
   "kind": "section",
   "key": "corpus-christi/meditation-6",
   "level": 2,
@@ -2381,6 +2801,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
   "kind": "section",
   "key": "corpus-christi/meditation-7",
   "level": 2,
@@ -2393,6 +2823,16 @@
   "show": [
    "Meditation VII",
    "Holy Communion Obtains for us Perseverance in Divine Grace"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
   ]
  },
  {
@@ -2459,6 +2899,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
   "kind": "section",
   "key": "sacred-heart/meditation-2",
   "level": 2,
@@ -2471,6 +2921,16 @@
   "show": [
    "Meditation II",
    "The Loving Heart of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
   ]
  },
  {
@@ -2489,6 +2949,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
   "kind": "section",
   "key": "sacred-heart/meditation-4",
   "level": 2,
@@ -2501,6 +2971,16 @@
   "show": [
    "Meditation IV",
    "The Sorrowful Heart of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
   ]
  },
  {
@@ -2519,6 +2999,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
   "kind": "section",
   "key": "sacred-heart/meditation-6",
   "level": 2,
@@ -2531,6 +3021,16 @@
   "show": [
    "Meditation VI",
    "The Generous Heart of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
   ]
  },
  {
@@ -2549,6 +3049,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
   "kind": "section",
   "key": "sacred-heart/meditation-8",
   "level": 2,
@@ -2564,6 +3074,16 @@
   ]
  },
  {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
+  ]
+ },
+ {
   "kind": "section",
   "key": "sacred-heart/meditation-9",
   "level": 2,
@@ -2576,6 +3096,16 @@
   "show": [
    "Meditation IX",
    "The Faithful Heart of Jesus"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "Affections and Prayers."
+  ],
+  "show": [
+   "Affections and Prayers"
   ]
  },
  {
@@ -2751,15 +3281,21 @@
   ]
  },
  {
+  "kind": "epigraph",
+  "paras": [
+   "\"Si quis non amat Dominum nostrum Jesum Christum, sit anathema!\"",
+   "\"If any man love not our Lord Jesus Christ, let him be anathema!\" — 1 Cor. xvi. 22.",
+   "\"Charitas patiens est, benigna est; charitas non æmulatur, non agit perperam, non inflatur, non est ambitiosa, non quærit quæ sua sunt, non irritatur; non cogitat malum, non gaudet super iniquitate, congaudet autem veritati; omnia suffert, omnia credit, omnia sperat, omnia sustinet.\"",
+   "\"Charity is patient, is kind; charity envieth not, dealeth not perversely, is not puffed up, is not ambitious, seeketh not her own, is not provoked to anger; thinketh no evil, rejoiceth not in iniquity, but rejoiceth with the truth; beareth all things, believeth all things, endureth all things.\" — 1 Cor. xiii. 4-7."
+  ]
+ },
+ {
   "kind": "section",
   "key": "practice/chapter-1",
   "level": 2,
   "label": "The Practice of the Love of Jesus Christ, Chapter I: Charity Is Patient",
   "short": "The Practice of the Love of Jesus Christ, Chapter I",
   "paras": [
-   "\"If any man love not our Lord Jesus Christ, let him be anathema!\" — 1 Cor. xvi. 22.",
-   "\"Charitas patiens est, benigna est; charitas non æmulatur, non agit perperam, non inflatur, non est ambitiosa, non quærit quæ sua sunt, non irritatur; non cogitat malum, non gaudet super iniquitate, congaudet autem veritati; omnia suffert, omnia credit, omnia sperat, omnia sustinet.\"",
-   "\"Charity is patient, is kind; charity envieth not, dealeth not perversely, is not puffed up, is not ambitious, seeketh not her own, is not provoked to anger; thinketh no evil, rejoiceth not in iniquity, but rejoiceth with the truth; beareth all things, believeth all things, endureth all things.\" — 1 Cor. xiii. 4-7.",
    "Practice of the Love of Jesus Christ.",
    "CHAPTER I.",
    "CHARITY IS PATIENT.",
@@ -2767,13 +3303,10 @@
    "He that loves Jesus Christ loves Sufferings."
   ],
   "show": [
-   "\"If any man love not our Lord Jesus Christ, let him be anathema!\" — 1 Cor. xvi. 22.",
-   "\"Charitas patiens est, benigna est; charitas non æmulatur, non agit perperam, non inflatur, non est ambitiosa, non quærit quæ sua sunt, non irritatur; non cogitat malum, non gaudet super iniquitate, congaudet autem veritati; omnia suffert, omnia credit, omnia sperat, omnia sustinet.\"",
-   "\"Charity is patient, is kind; charity envieth not, dealeth not perversely, is not puffed up, is not ambitious, seeketh not her own, is not provoked to anger; thinketh no evil, rejoiceth not in iniquity, but rejoiceth with the truth; beareth all things, believeth all things, endureth all things.\" — 1 Cor. xiii. 4-7.",
    "Practice of the Love of Jesus Christ",
    "Chapter I",
    "Charity Is Patient",
-   "(Charitas patiens est. — 1 Cor. xiii. 4.)",
+   "(Charitas patiens est.—1 Cor. xiii. 4.)",
    "He that loves Jesus Christ loves Sufferings"
   ]
  },
@@ -2825,12 +3358,14 @@
   "paras": [
    "CHAPTER III.",
    "CHARITY ENVIETH NOT.",
-   "(Charitas non æmulatur.)"
+   "(Charitas non æmulatur.)",
+   "The Soul that loves Jesus Christ does not envy the Great Ones of this World, but only those who are Greater Lovers of Jesus Christ."
   ],
   "show": [
    "Chapter III",
    "Charity Envieth Not",
-   "(Charitas non æmulatur.)"
+   "(Charitas non æmulatur.)",
+   "The Soul that loves Jesus Christ does not envy the Great Ones of this World, but only those who are Greater Lovers of Jesus Christ"
   ]
  },
  {
