@@ -788,7 +788,7 @@ def test_the_runner_passes_the_pipelines_own_timing_helpers():
 
     from app.rag.pipelines import runner
 
-    source = inspect.getsource(runner.run)
+    source = inspect.getsource(runner._run)  # run() wraps _run to scope its trace
     assert "_stitching_context(final, _timed_async, _timed_sync)" in source
 
 
@@ -1258,5 +1258,5 @@ def test_the_runner_returns_the_context_it_assembled():
 
     from app.rag.pipelines import runner
 
-    source = inspect.getsource(runner.run)
+    source = inspect.getsource(runner._run)
     assert "context=context," in source[source.index("context = await _stitching_context"):]

@@ -75,18 +75,18 @@ describe("EmptyState", () => {
     expect(onSelectQuery).toHaveBeenCalledWith(chips[0]);
   });
 
-  it("asks a guest to sign up instead of opening the Library", async () => {
+  it("links a guest to the public Library, without the signup gate", async () => {
     const requestSignup = vi.fn();
     state.guestGate = { requestSignup };
     await renderEmptyState();
 
     const link = screen.getByRole("link", { name: "Browse the Library" });
-    expect(link.dataset.prefetch).toBe("false");
+    expect(link.getAttribute("href")).toBe("/guest/sources");
     const event = new MouseEvent("click", { bubbles: true, cancelable: true });
     link.dispatchEvent(event);
 
-    expect(event.defaultPrevented).toBe(true);
-    expect(requestSignup).toHaveBeenCalledWith("library");
+    expect(event.defaultPrevented).toBe(false);
+    expect(requestSignup).not.toHaveBeenCalled();
   });
 
   it("links a signed-in user to the Library", async () => {
