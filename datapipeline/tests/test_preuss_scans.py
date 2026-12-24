@@ -717,6 +717,7 @@ def test_the_sacraments_vol_2_builds_whole():
              "reason": "illegible",
              "url": "https://archive.org/details/thesacraments02pohluoft/page/n69"}]}
     assert doc.collection == "medieval" and doc.author == P.POHLE
+    assert ", adapted and edited by Arthur Preuss, " in doc.metadata["source"]
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{volume.slug}/part-1/chapter-1/section-2/article-1"] == \
         "Part I, Chapter I, Section 2, Article 1: Heretical Errors vs. the Teaching of the Church"
@@ -774,6 +775,7 @@ def test_the_sacraments_vol_3_builds_whole():
         "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1918,
         "copyright": 1917, "nihil_obstat": "15 Nov. 1917", "imprimatur": "16 Nov. 1917"}
     assert doc.collection == "medieval" and doc.author == P.POHLE
+    assert ", adapted and edited by Arthur Preuss, " in doc.metadata["source"]
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     # P. 170 prints "ARTICLE 2" a second time; the contents has "Art. 3".
     assert labels[f"{volume.slug}/part-3/chapter-1/section-2/article-3"] == \
@@ -829,6 +831,7 @@ def test_the_sacraments_vol_4_builds_whole():
         "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1918,
         "copyright": 1917, "nihil_obstat": "2 Apr. 1918", "imprimatur": "3 Apr. 1918"}
     assert doc.collection == "medieval" and doc.author == P.POHLE
+    assert ", adapted and edited by Arthur Preuss, " in doc.metadata["source"]
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{volume.slug}/part-2/introduction"] == "Part II, Introduction"
     assert labels[f"{volume.slug}/part-3/chapter-5"] == \
