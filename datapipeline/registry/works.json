@@ -81026,6 +81026,48 @@
   "card_translator": ""
  },
  {
+  "work_id": "medieval/theologians-christinhismyste0000righ-christ-in-his-mysteries",
+  "document_id": "287c31de-a53a-5d05-9439-4c7abb8e6bed",
+  "collection": "medieval",
+  "source_key": "theologians/christinhismyste0000righ/christ-in-his-mysteries",
+  "title": "Christ in His Mysteries",
+  "author": "Columba Marmion",
+  "frozen_on": "2026-12-24",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1919,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by a nun of Tyburn Convent (1924)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by a nun of Tyburn Convent (1924)"
+ },
+ {
   "work_id": "medieval/theologians-christlifeofsoul0000marm-christ-the-life-of-the-soul",
   "document_id": "48de234e-c7e6-5ae5-b8e5-2dd548f972da",
   "collection": "medieval",
