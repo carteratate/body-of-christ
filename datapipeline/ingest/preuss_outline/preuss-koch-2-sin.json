@@ -1,0 +1,485 @@
+[
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-1",
+  "paras": [
+   "PART I",
+   "SIN"
+  ],
+  "show": [
+   "Part I",
+   "Sin"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "NATURE AND ORIGIN OF SIN — MORTAL AND VENIAL SINS — TEMPTATIONS AND OCCASIONS OF SIN"
+  ],
+  "show": [
+   "Chapter I",
+   "Nature and Origin of Sin — Mortal and Venial Sins — Temptations and Occasions of Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1",
+  "label": "Part I, Chapter I, Section 1: Nature and Origin of Sin",
+  "short": "Part I, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "NATURE AND ORIGIN OF SIN"
+  ],
+  "show": [
+   "Section 1",
+   "Nature and Origin of Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2",
+  "label": "Part I, Chapter I, Section 2: Mortal and Venial Sins",
+  "short": "Part I, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "MORTAL AND VENIAL SINS"
+  ],
+  "show": [
+   "Section 2",
+   "Mortal and Venial Sins"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-3",
+  "label": "Part I, Chapter I, Section 3: Distinctive Characteristics of Mortal and Venial Sin",
+  "short": "Part I, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "DISTINCTIVE CHARACTERISTICS OF MORTAL AND VENIAL SIN"
+  ],
+  "show": [
+   "Section 3",
+   "Distinctive Characteristics of Mortal and Venial Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-4",
+  "label": "Part I, Chapter I, Section 4: Temptations and Occasions of Sin",
+  "short": "Part I, Chapter I, Section 4",
+  "paras": [
+   "SECTION 4",
+   "TEMPTATIONS AND OCCASIONS OF SIN"
+  ],
+  "show": [
+   "Section 4",
+   "Temptations and Occasions of Sin"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "THE PRINCIPAL KINDS OF SIN"
+  ],
+  "show": [
+   "Chapter II",
+   "The Principal Kinds of Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1",
+  "label": "Part I, Chapter II, Section 1: General Division",
+  "short": "Part I, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "GENERAL DIVISION"
+  ],
+  "show": [
+   "Section 1",
+   "General Division"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2",
+  "label": "Part I, Chapter II, Section 2: The Seven Capital Sins",
+  "short": "Part I, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE SEVEN CAPITAL SINS"
+  ],
+  "show": [
+   "Section 2",
+   "The Seven Capital Sins"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3",
+  "label": "Part I, Chapter II, Section 3: The Sins That Cry to Heaven for Vengeance",
+  "short": "Part I, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE SINS THAT CRY TO HEAVEN FOR VENGEANCE"
+  ],
+  "show": [
+   "Section 3",
+   "The Sins That Cry to Heaven for Vengeance"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-4",
+  "label": "Part I, Chapter II, Section 4: The Sin Against the Holy Ghost",
+  "short": "Part I, Chapter II, Section 4",
+  "paras": [
+   "SECTION 4",
+   "THE SIN AGAINST THE HOLY GHOST"
+  ],
+  "show": [
+   "Section 4",
+   "The Sin Against the Holy Ghost"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-2",
+  "paras": [
+   "PART II",
+   "THE MEANS OF GRACE"
+  ],
+  "show": [
+   "Part II",
+   "The Means of Grace"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "THE CAUSES OF MORAL REGENERATION"
+  ],
+  "show": [
+   "Chapter I",
+   "The Causes of Moral Regeneration"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1",
+  "label": "Part II, Chapter I, Section 1: The Supernatural Principle of Moral Regeneration",
+  "short": "Part II, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE SUPERNATURAL PRINCIPLE OF MORAL REGENERATION"
+  ],
+  "show": [
+   "Section 1",
+   "The Supernatural Principle of Moral Regeneration"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2",
+  "label": "Part II, Chapter I, Section 2: The Natural Requisite of Moral Regeneration",
+  "short": "Part II, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE NATURAL REQUISITE OF MORAL REGENERATION"
+  ],
+  "show": [
+   "Section 2",
+   "The Natural Requisite of Moral Regeneration"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "THE SACRAMENTS AS DIVINELY INSTITUTED MEANS OF GRACE"
+  ],
+  "show": [
+   "Chapter II",
+   "The Sacraments as Divinely Instituted Means of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1",
+  "label": "Part II, Chapter II, Section 1: The Moral Requisites of Valid Administration",
+  "short": "Part II, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE MORAL REQUISITES OF VALID ADMINISTRATION"
+  ],
+  "show": [
+   "Section 1",
+   "The Moral Requisites of Valid Administration"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2",
+  "label": "Part II, Chapter II, Section 2: The Moral Requisites of Worthy Reception",
+  "short": "Part II, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE MORAL REQUISITES OF WORTHY RECEPTION"
+  ],
+  "show": [
+   "Section 2",
+   "The Moral Requisites of Worthy Reception"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-3",
+  "label": "Part II, Chapter II, Section 3: Baptism and Confirmation",
+  "short": "Part II, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "BAPTISM AND CONFIRMATION"
+  ],
+  "show": [
+   "Section 3",
+   "Baptism and Confirmation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-4",
+  "label": "Part II, Chapter II, Section 4: The Holy Eucharist",
+  "short": "Part II, Chapter II, Section 4",
+  "paras": [
+   "SECTION 4",
+   "THE HOLY EUCHARIST"
+  ],
+  "show": [
+   "Section 4",
+   "The Holy Eucharist"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-5",
+  "label": "Part II, Chapter II, Section 5: Penance",
+  "short": "Part II, Chapter II, Section 5",
+  "paras": [
+   "SECTION 5",
+   "PENANCE"
+  ],
+  "show": [
+   "Section 5",
+   "Penance"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-5/article-1",
+  "label": "Part II, Chapter II, Section 5, Article 1: Contrition",
+  "short": "Part II, Chapter II, Section 5, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "CONTRITION"
+  ],
+  "show": [
+   "Article 1",
+   "Contrition"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-5/article-2",
+  "label": "Part II, Chapter II, Section 5, Article 2: The Purpose of Amendment",
+  "short": "Part II, Chapter II, Section 5, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE PURPOSE OF AMENDMENT"
+  ],
+  "show": [
+   "Article 2",
+   "The Purpose of Amendment"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-5/article-3",
+  "label": "Part II, Chapter II, Section 5, Article 3: Confession",
+  "short": "Part II, Chapter II, Section 5, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "CONFESSION"
+  ],
+  "show": [
+   "Article 3",
+   "Confession"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-5/article-4",
+  "label": "Part II, Chapter II, Section 5, Article 4: Questioning and Instructing Penitents",
+  "short": "Part II, Chapter II, Section 5, Article 4",
+  "paras": [
+   "ARTICLE 4",
+   "QUESTIONING AND INSTRUCTING PENITENTS"
+  ],
+  "show": [
+   "Article 4",
+   "Questioning and Instructing Penitents"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-5/article-5",
+  "label": "Part II, Chapter II, Section 5, Article 5: The Seal of Confession",
+  "short": "Part II, Chapter II, Section 5, Article 5",
+  "paras": [
+   "ARTICLE 5",
+   "THE SEAL OF CONFESSION"
+  ],
+  "show": [
+   "Article 5",
+   "The Seal of Confession"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-5/article-6",
+  "label": "Part II, Chapter II, Section 5, Article 6: Sacramental Absolution",
+  "short": "Part II, Chapter II, Section 5, Article 6",
+  "paras": [
+   "ARTICLE 6",
+   "SACRAMENTAL ABSOLUTION"
+  ],
+  "show": [
+   "Article 6",
+   "Sacramental Absolution"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-5/article-7",
+  "label": "Part II, Chapter II, Section 5, Article 7: Sacramental Satisfaction",
+  "short": "Part II, Chapter II, Section 5, Article 7",
+  "paras": [
+   "ARTICLE 7",
+   "SACRAMENTAL SATISFACTION"
+  ],
+  "show": [
+   "Article 7",
+   "Sacramental Satisfaction"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-6",
+  "label": "Part II, Chapter II, Section 6: Extreme Unction",
+  "short": "Part II, Chapter II, Section 6",
+  "paras": [
+   "SECTION 6",
+   "EXTREME UNCTION"
+  ],
+  "show": [
+   "Section 6",
+   "Extreme Unction"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-7",
+  "label": "Part II, Chapter II, Section 7: Holy Orders",
+  "short": "Part II, Chapter II, Section 7",
+  "paras": [
+   "SECTION 7",
+   "HOLY ORDERS"
+  ],
+  "show": [
+   "Section 7",
+   "Holy Orders"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-8",
+  "label": "Part II, Chapter II, Section 8: Matrimony",
+  "short": "Part II, Chapter II, Section 8",
+  "paras": [
+   "SECTION 8",
+   "MATRIMONY"
+  ],
+  "show": [
+   "Section 8",
+   "Matrimony"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "label": "Part II, Chapter III: The Sacramentals",
+  "short": "Part II, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE SACRAMENTALS"
+  ],
+  "show": [
+   "Chapter III",
+   "The Sacramentals"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "appendix",
+  "label": "Appendix: The Marriage Impediments Under the New Code of Canon Law",
+  "short": "Appendix",
+  "paras": [
+   "APPENDIX",
+   "THE MARRIAGE IMPEDIMENTS UNDER THE NEW CODE OF CANON LAW"
+  ],
+  "show": [
+   "Appendix",
+   "The Marriage Impediments Under the New Code of Canon Law"
+  ]
+ }
+]

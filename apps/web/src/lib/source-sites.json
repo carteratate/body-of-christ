@@ -5043,13 +5043,68 @@
      "collection": "medieval"
     },
     {
+     "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+     "title": "Christology",
+     "collection": "medieval"
+    },
+    {
      "document_id": "ae8f8af2-d268-5888-84d4-b91870b6cf8a",
      "title": "Concerning Grace and Free Will",
      "collection": "medieval"
     },
     {
+     "document_id": "63846728-be2b-533d-9dd8-70251cbe21a2",
+     "title": "Eschatology",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
+     "title": "God",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "b0f117c0-2938-5bbd-902e-2920b2f3647d",
+     "title": "God, the Author of Nature and the Supernatural",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "bf78a3b8-5381-5ad6-b64a-f4331dd8077d",
+     "title": "Grace, Actual and Habitual",
+     "collection": "medieval"
+    },
+    {
      "document_id": "4c53f2e6-cb18-5922-a96e-41b5b30b84d1",
      "title": "Letters to Persons in Religion",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "7604c0e5-a364-53d4-bfe4-ff73f81e1774",
+     "title": "Mariology",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "5e82052d-a521-5155-9e52-661c867bcbc2",
+     "title": "Moral Theology: Introduction and Morality",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "d0681f74-d4bc-5fc7-bfcc-3be8f498005b",
+     "title": "Moral Theology: Man's Duties to God",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "47cb1558-a337-5c12-ba78-3039b0546820",
+     "title": "Moral Theology: Man's Duties to Himself",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "4a9ad275-8da2-5471-97aa-b2fda17f7763",
+     "title": "Moral Theology: Man's Duties to His Fellowmen",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "786041b8-ecb5-528f-8313-d06688a54d93",
+     "title": "Moral Theology: Sin and the Means of Grace",
      "collection": "medieval"
     },
     {
@@ -5065,6 +5120,11 @@
     {
      "document_id": "c1c4a2d5-e093-51c6-9e04-c1f01f02bc78",
      "title": "Sermons on the Canticle of Canticles",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "e4234764-0a5c-5f4a-a572-6138b0d4886a",
+     "title": "Soteriology",
      "collection": "medieval"
     },
     {
@@ -5098,6 +5158,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "32aec1c2-37a6-55a1-8a66-9b6c50cde27f",
+     "title": "The Divine Trinity",
+     "collection": "medieval"
+    },
+    {
      "document_id": "cdf55667-33d2-52c3-8e4c-63cabb47ce2b",
      "title": "The Eternal Happiness of the Saints",
      "collection": "medieval"
@@ -5125,6 +5190,26 @@
     {
      "document_id": "f0cced6d-3ece-5bc8-8fcd-6a4a5993fe38",
      "title": "The Living Flame of Love",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "b008fe22-98b5-5f5a-816f-d1a9d7816758",
+     "title": "The Sacraments: Extreme Unction, Holy Orders, Matrimony",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "8d350531-70ce-5bb1-969f-2eba8e7b4c49",
+     "title": "The Sacraments: In General, Baptism, Confirmation",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "63bc70f9-34cc-5503-98de-14bd8c680e42",
+     "title": "The Sacraments: Penance",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+     "title": "The Sacraments: The Holy Eucharist",
      "collection": "medieval"
     },
     {
