@@ -8512,5 +8512,35 @@
   "find": "5. Charles Emmanuel I., Duke of Savoy.",
   "replace": "6. Charles Emmanuel I., Duke of Savoy.",
   "why": "p. 514: the print's own slip, a second \"5.\" after \"5. Louis XIV.\""
+ },
+ {
+  "passage": "0293",
+  "find": "*\n\nHere, and at the close of each succeeding Sermon, may be introduced Acts of Faith, Hope, and Sorrow, etc., with a Petition to the Mother of God for her intercession.",
+  "replace": "",
+  "why": "p. 330: a page-foot note, called by the asterisk after \"change our lives\" and set in note type; notes are left out."
+ },
+ {
+  "passage": "0145",
+  "find": "that the work of what we do is",
+  "replace": "that the worth of what we do is",
+  "why": "p. 192: the print's own slip, \"work\" for \"worth\"."
+ },
+ {
+  "passage": "0394",
+  "find": "totam creaturam adversum non excitavimus",
+  "replace": "totam creaturam adversum nos excitavimus",
+  "why": "p. 428: the print's own slip, \"non\" for \"nos\", which reverses the sense its English gives."
+ },
+ {
+  "passage": "0318",
+  "find": "mother of holy hope.2 But",
+  "replace": "mother of holy hope.\"2 But",
+  "why": "p. 353: the print never closes St. Bonaventure's words; closed at the note call that cites them."
+ },
+ {
+  "passage": "0369",
+  "find": "John, xvi. 24\n",
+  "replace": "John, xvi. 24.\n",
+  "why": "p. 402: the stop the other epigraphs have, left out by the print."
  }
 ]

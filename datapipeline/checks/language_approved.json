@@ -2995,6 +2995,16 @@
   "collection": "medieval",
   "title": "Miscellany",
   "language": "la",
+  "words": 17,
+  "starts": "evang hom st anselm ex offensione",
+  "sha1": "816549ef2386b4de91afc8c1269da1a77502a20c"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p41",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
   "words": 16,
   "starts": "thy fornications ezech xxiii st cyprian",
   "sha1": "aa222812b091e48e9edc759992632df315cfadd9"
@@ -3008,16 +3018,6 @@
   "words": 20,
   "starts": "punish us de gubern dei l",
   "sha1": "dc4d1c2df8e549d4138500b73ae0b242456a3e87"
- },
- {
-  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
-  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p41",
-  "collection": "medieval",
-  "title": "Miscellany",
-  "language": "la",
-  "words": 17,
-  "starts": "evang hom st anselm ex offensione",
-  "sha1": "e2eedbf7e70c19f2dbb5abb53bc1b7510f874def"
  },
  {
   "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
