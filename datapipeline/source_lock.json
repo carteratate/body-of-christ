@@ -10898,6 +10898,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/christinhismyste0000righ/christinhismyste0000righ_djvu.xml",
+  "sha256": "d60d4997222fdaa72209ce20c31927ec672a54465521e230484bc461d3a01d4b",
+  "bytes": 13728625,
+  "url": "https://archive.org/download/christinhismyste0000righ/christinhismyste0000righ_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/christinhismyste0000righ/christinhismyste0000righ_page_numbers.json",
+  "sha256": "94c0ff10a7fbe8f9e647086ab27b97faf807d647be490153cefa48fb1972b2c0",
+  "bytes": 78835,
+  "url": "https://archive.org/download/christinhismyste0000righ/christinhismyste0000righ_page_numbers.json",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/christlifeofsoul0000marm/christlifeofsoul0000marm_djvu.xml",
   "sha256": "111f3a5f3357849d4e4b08aea22ee3fc64439dc6275a251cce113219c5a8b6cb",
   "bytes": 14346393,

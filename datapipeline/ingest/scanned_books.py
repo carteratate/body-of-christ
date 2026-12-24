@@ -70,7 +70,15 @@ MARMION_LIFE = Book(
     "Maredsous, translated by a nun of Tyburn Convent (London and Edinburgh: Sands; St. Louis: "
     "B. Herder, 1922), Internet Archive scan, OCR checked against the page images (1.2f)")
 
-BOOKS: tuple[Book, ...] = (MARMION_LIFE,)
+MARMION_MYSTERIES = Book(
+    "tyburn-marmion-christ-in-his-mysteries", "christinhismyste0000righ",
+    "christ-in-his-mysteries", "Christ in His Mysteries", "Columba Marmion", 1919, "treatise",
+    "Christ in His Mysteries: Spiritual and Liturgical Conferences, by D. Columba Marmion, Abbot "
+    "of Maredsous, translated from the French (10th ed.) by a nun of Tyburn Convent (London and "
+    "Edinburgh: Sands; St. Louis: B. Herder, 1924), Internet Archive scan, OCR checked against "
+    "the page images (1.2f)")
+
+BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
