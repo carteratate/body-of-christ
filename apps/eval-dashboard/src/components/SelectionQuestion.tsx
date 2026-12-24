@@ -35,7 +35,7 @@ const COUNTS = new Set(["cards", "position", "passages", "collections"]);
 const RANKING: Record<string, string> = {
   cohere: "The scoring model before the AI (Cohere)",
   production: "AI with today's prompt",
-  "holistic-v1": "AI with the new prompt",
+  "holistic-v2": "AI with the new prompt",
 };
 
 type Ctx = {

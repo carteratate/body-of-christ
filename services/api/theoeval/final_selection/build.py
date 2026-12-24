@@ -19,6 +19,7 @@ from typing import Any
 from unittest import mock
 
 from app.config import settings
+from app.rag.pipelines import runner
 from app.rag.steps.types import RankedChunk
 
 from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text
@@ -63,12 +64,12 @@ async def cohere_only_product(frozen: Frozen) -> list[RankedChunk]:
     return out or min_floor.run(scored, frozen.quota)
 
 
-async def saved_rankings(frozen: Frozen, home: Path | None) -> tuple[dict[str, list[RankedChunk]], dict[str, Answer]]:
+async def saved_rankings(frozen: Frozen, home: Path | None, draw: int = 0) -> tuple[dict[str, list[RankedChunk]], dict[str, Answer]]:
     """Every ranking the setups need, from the saved answers."""
     ranked = {COHERE: cohere_ranking(frozen)}
     answers = {}
     for prompt in prompt_module.PROMPTS:
-        if (a := chosen(frozen.case_id, prompt, home=home)) is not None:
+        if (a := chosen(frozen.case_id, prompt, draw, home)) is not None:
             ranked[prompt], answers[prompt] = await ranking(frozen, a), a
     return ranked, answers
 
@@ -196,12 +197,20 @@ def _sidecar(f: Frozen, ranked: Mapping[str, Sequence[RankedChunk]], answers: Ma
         "shown": {a: [c.chunk_id for c in s.shown] for a, s in picked.items()},
         "held_slots": {a: s.held_slots for a, s in picked.items()},
         "answers": {p: {"seconds": a.seconds, "input_tokens": a.input_tokens, "output_tokens": a.output_tokens,
-                        "cost_usd": a.cost_usd, "model": a.model, "effort": a.effort, "try_no": a.try_no,
-                        "refused_tries": [t.problem for t in tries if t.prompt == p and t.draw == 0 and not t.valid]}
+                        "cost_usd": a.cost_usd, "model": a.model, "effort": a.effort, "try_no": a.try_no, "draw": a.draw,
+                        "refused_tries": [t.problem for t in tries if (t.prompt, t.draw) == (p, a.draw) and not t.valid]}
                     for p, a in answers.items()},
+        # Passages readers see with an objection or an answer attached; the judge graded them alone.
+        "attached": _attached(f),
         # Production's code with the final AI step off reads every scored candidate.
         "cohere_only_product": {"shown": shown_a, "outside_pool": [i for i in shown_a if i not in pool]},
     }
+
+
+def _attached(f: Frozen) -> dict[str, str]:
+    """Candidate -> how it is shown with more than its own text: ``answered_by`` (an
+    objection, with the article's answer) or ``answers`` (a reply, with its objection)."""
+    return {i: c.relation for i, c in runner._apply_stitching(f.pool_chunks(), f.articles()).items()}
 
 
 def sidecar(rd: RunDir, case_id: str) -> dict[str, Any]:

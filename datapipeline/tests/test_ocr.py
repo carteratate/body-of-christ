@@ -1439,3 +1439,448 @@ def test_without_lost_hyphens_no_break_is_joined_without_its_hyphen():
     result = clean_pages([_body(lines)])
     assert result.paragraphs[0].text == "Hitherto I have de spised Thee, and good ness itself, and him self too."
     assert result.hyphens == []
+
+
+# --- Page-foot notes in two columns (Pohle-Preuss, Koch-Preuss, 5.6c) --------------------
+
+def _manual_page(note_left_top=1717, note_right_top=1716):
+    """A page as Koch-Preuss sets one: a centred running head, body text across the block,
+    a short last line, then notes in two narrow columns, the right column's first line a
+    pixel above the left's first note."""
+    lines = [Line("CATHOLIC MORAL THEOLOGY", 547, 270, 1717, 323)]
+    for k in range(6):
+        lines.append(Line(f"Body text across the whole block on line {k} runs on", 264,
+                          419 + 84 * k, 2008, 485 + 84 * k))
+    lines.append(Line("and with which they are identical.22", 268, 924, 1774, 991))
+    left = ["20 De Mendacio, Contra Menda-", "cium, De Bono Coniugali.",
+            "21 Reprinted from the Benedictine", "edition in Migne, P. L."]
+    right = ["wesen, Mayence 1900; Barden-", "hewer, Patrology, p. 535.",
+             "22 Ethica, Ep. Canonicae (Migne,", "P. G., XXIX-XXXII)."]
+    for k, text in enumerate(left):
+        lines.append(Line(text, 266, note_left_top + 56 * k, 1099, note_left_top + 40 + 56 * k))
+    for k, text in enumerate(right):
+        lines.append(Line(text, 1183, note_right_top + 56 * k, 2012, note_right_top + 43 + 56 * k))
+    return Page(0, 2184, 3458, lines), left, right
+
+
+def test_notes_in_two_columns_read_the_left_column_then_the_right():
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[:8] == [ln.text for ln in sorted(page.lines, key=lambda ln: ln.top)][:8]
+    assert order[8:] == left + right            # not interleaved row by row
+    assert get_layout("notes-in-two-columns").name == "notes-in-two-columns"
+    # Read so, the clean-up finds the notes and keeps them out of the text.
+    result = clean_pages([page], get_layout("notes-in-two-columns"))
+    text = "\n".join(p.text for p in result.paragraphs)
+    assert "Mendacio" not in text and "Mayence" not in text
+    assert "20 De Mendacio" in result.notes[0].text
+    # Read top to bottom, the right column's first line comes first and no note is found.
+    plain = clean_pages([page])
+    assert "Mayence" in "\n".join(p.text for p in plain.paragraphs)
+
+
+def test_notes_in_two_columns_leaves_a_page_without_them_as_a_single_column():
+    from ocr.layout import NotesInTwoColumns, SingleColumn
+
+    page = Page(0, 2184, 3458, [Line("A CENTRED HEADING", 900, 270, 1500, 323)] + [
+        Line(f"Body text across the whole block on line {k} runs on", 264, 419 + 84 * k,
+             2008, 485 + 84 * k) for k in range(8)] + [Line("a short last line.", 268, 1100, 900, 1160)])
+    assert ([ln.text for ln in NotesInTwoColumns().reading_order(page)]
+            == [ln.text for ln in SingleColumn().reading_order(page)])
+
+
+def test_notes_in_two_columns_ignore_a_page_number_at_the_top_right():
+    """A page number in the top right corner is narrow and right of the middle, but it
+    stands above the running text: the page keeps its order there and still has its notes
+    read column by column (Koch I, leaf 84)."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    page.lines.append(Line("73", 1825, 246, 1880, 290))
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[0] == "73" and order[1] == "CATHOLIC MORAL THEOLOGY"
+    assert order[-8:] == left + right
+
+
+def test_notes_in_two_columns_leave_marks_at_the_scan_edge_alone():
+    """Marks at the scan's edge beside the running text, on a page with no notes in
+    columns, are not a right column (Pohle I, leaf 29): nothing moves."""
+    from ocr.layout import NotesInTwoColumns, SingleColumn
+
+    lines = [Line(f"Body text across the whole block on line {k} runs on", 264, 419 + 84 * k,
+                  2008, 485 + 84 * k) for k in range(10)]
+    lines += [Line("above?", 264, 654 + 84 * 10, 700, 700 + 84 * 10),
+              Line(":", 2140, 500, 2160, 540), Line("Ξ", 2140, 900, 2165, 940),
+              Line("of faith.", 264, 1635, 600, 1690)]
+    page = Page(0, 2184, 3458, lines)
+    assert ([ln.text for ln in NotesInTwoColumns().reading_order(page)]
+            == [ln.text for ln in SingleColumn().reading_order(page)])
+
+
+def test_notes_in_two_columns_read_a_centred_foot_number_once_and_last():
+    """A page number centred at the foot is in neither column, and is read once, after
+    the notes (Koch I, leaf 174)."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    page.lines.append(Line("163", 1100, 3300, 1170, 3340))
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order.count("163") == 1 and order[-1] == "163"
+    assert order[-9:-1] == left + right
+
+
+def test_notes_in_two_columns_take_a_right_column_of_one_line():
+    """A right column of one line beside a left column is still read after the left
+    column's note it stands beside (Christology, leaf 143)."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    page.lines[:] = [ln for ln in page.lines if ln.text not in right[1:]]
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[-5:] == left + right[:1]
+
+
+def _merged(text_left, text_right, top, x_left=266, x_right=1183, h=42):
+    """A note row the OCR read across both columns as one line, with its words' edges."""
+    words, edges, x = [], [], x_left
+    for w in text_left.split():
+        words.append(w); edges.append((x, x + 18 * len(w))); x += 18 * len(w) + 14
+    x = x_right
+    for w in text_right.split():
+        words.append(w); edges.append((x, x + 18 * len(w))); x += 18 * len(w) + 14
+    return Line(" ".join(words), edges[0][0], top, edges[-1][1], top + h,
+                edges=tuple(edges), spans=tuple((top, top + h) for _ in edges))
+
+
+def test_notes_in_two_columns_cut_a_row_read_across_both_columns():
+    """Where the OCR read a row of both note columns as one line (Koch I, leaf 58), the line
+    is cut where the right column starts, and the columns are read one after the other."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    page.lines[:] = [ln for ln in page.lines if ln.text not in left + right]
+    for k, (a, b) in enumerate(zip(left, right)):
+        page.lines.append(_merged(a, b, 1717 + 56 * k))
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[-8:] == left + right
+
+
+def test_notes_in_two_columns_leave_tall_marks_beside_the_notes_out_of_them():
+    """Tall marks at the scan's edge level with the notes (Trinity, leaf 91) are not a
+    right column: the notes are still read column by column, the marks after them."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    page.lines += [Line("Ξ", 1990, 1650, 2012, 1790), Line("τ", 1992, 1900, 2010, 2115)]
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[8:] == ["Ξ"] + left + right + ["τ"]
+
+
+def _scanned_page(key):
+    """A whole page of a Pohle-Preuss or Koch-Preuss scan as the djvu text layer gives it,
+    each line as its words, each word with its own box: text, left, right, top, bottom
+    (tests/fixtures/ocr/notes_in_two_columns_pages.json)."""
+    path = Path(__file__).parent / "fixtures" / "ocr" / "notes_in_two_columns_pages.json"
+    page = json.loads(path.read_text(encoding="utf-8"))[key]
+    lines = []
+    for ln in page["lines"]:
+        ws = ln["words"]
+        lines.append(Line(" ".join(w[0] for w in ws), min(w[1] for w in ws), min(w[3] for w in ws),
+                          max(w[2] for w in ws), max(w[4] for w in ws),
+                          edges=tuple((w[1], w[2]) for w in ws), spans=tuple((w[3], w[4]) for w in ws)))
+    return Page(0, page["width"], page["height"], lines)
+
+
+def test_notes_in_two_columns_leave_a_paragraph_in_small_type_whole():
+    """Koch I, leaf 21: a "Readings" paragraph set in small type across the page, with no
+    notes under it, is read line by line as printed, none cut at the middle."""
+    from ocr.layout import NotesInTwoColumns
+
+    page = _scanned_page("moraltheology01kochuoft:21")
+    order = NotesInTwoColumns().reading_order(page)
+    assert [ln.text for ln in order] == [ln.text for ln in sorted(page.lines, key=lambda ln: ln.top)]
+
+
+def test_notes_in_two_columns_keep_a_last_line_in_smaller_type_out_of_the_notes():
+    """Koch I, leaf 270: the text's last line is in the medium type of a small-print
+    paragraph, nearly note height; it is read whole, before the notes, which follow it
+    after a clear space and are read left column then right."""
+    from ocr.layout import NotesInTwoColumns
+
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(_scanned_page("moraltheology01kochuoft:270"))]
+    last = "a man takes the life of another. If he acts with malice"
+    assert order[order.index(last) + 1:] == [
+        "10 i Tim. I, 13.", "11 Cfr. Luke XII, 47 sq. ; Jas.", "IV, 17.",
+        "12 Cfr. Codex luris Can., can. 2199", "sq.; Ex. XXI, 29 sqq.; Numb.",
+        "XXXV, 22 sqq.; Deut. XIX, 4-6."]
+
+
+def test_notes_in_two_columns_cut_where_the_right_column_runs_flush_left():
+    """Christology, leaf 235: the right column's lines that carry a note on start flush
+    left (x 1182), its notes' openers an indent later, and the words after the short
+    numbers "70" and "71" line up further right still. The rows are cut at the column's
+    edge, so "Vol." and "Dogmat.," go with the right column."""
+    from ocr.layout import NotesInTwoColumns
+
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(_scanned_page("christology00pohluoft:235"))]
+    assert order[-9:] == [
+        "68 Op. cit., sect. 9.", "69 For a refutation of certain",
+        "other objections raised against this", "theory we must refer the student to",
+        "G. B. Tepe, Institutiones Theol.,",
+        "Vol. Ill, pp. 599 sqq.", "70 Sanctitas accidentalis.",
+        "71 Cfr., e. g., Fr. Henno, Theol.", "Dogmat., disp. 14, qu. i, art. i sq."]
+
+
+# The scans' own measures, as `NotesInTwoColumns.fit` takes them from every page of each
+# scan: note pitch, the right note column's start, text pitch.
+_KOCH_I = (51.5, 0.51, 83.5)
+_HANDBOOK = (38.0, 0.52, 64.0)
+_CHRISTOLOGY = (50.0, 0.52, 78.0)
+
+
+def test_notes_in_two_columns_read_a_page_mostly_of_notes_by_the_scans_measure():
+    """Koch I, leaf 291: notes fill two thirds of the page, so most of its lines are note
+    type. Measured by the scan, the text still ends at "3. THE GIFTS OF THE HOLY GHOST",
+    and the notes under it are read left column then right, none of them among the text."""
+    from ocr.layout import NotesInTwoColumns
+
+    page = _scanned_page("moraltheology01kochuoft:291")
+    order = NotesInTwoColumns(*_KOCH_I).reading_order(page)
+    texts = [ln.text for ln in order]
+    k = texts.index("3. THE GIFTS OF THE HOLY GHOST. — The so-")
+    notes = order[k + 1:]
+    sides = ["L" if ln.x1 < 1100 else "R" for ln in notes]
+    assert sides == sorted(sides)                     # every left line before every right
+    assert sides.count("L") == 32 and sides.count("R") == 32
+    for column in ("L", "R"):
+        tops = [ln.top for ln, s in zip(notes, sides) if s == column]
+        assert tops == sorted(tops)
+    assert texts[k + 1] == "quod pertinet ad spem; et quantum"
+    assert texts[-1] == "anathema sit.\" — Cfr. Prop. damn, ab"
+
+
+def test_notes_in_two_columns_keep_a_column_s_last_line_in_its_column():
+    """Handbook, leaf 116: under a "Readings" paragraph, which is read whole as text, a
+    left note column's last line has a neighbour above it only and stands a little wider
+    set than the notes; it is still read at the end of its column, before the right one."""
+    from ocr.layout import NotesInTwoColumns
+
+    page = _scanned_page("handbookofmoralt0004koch:116")
+    texts = [ln.text for ln in NotesInTwoColumns(*_HANDBOOK).reading_order(page)]
+    k = texts.index("rant, quibus habebat evenire male,")
+    assert texts[k + 1] == "quibus bene, et per prophetiam dice-"
+    assert texts[-1] == "XXXVIII, 378)."
+    readings = [t for t in texts if t.startswith("Reapincs")]
+    assert readings == ["Reapincs.—Bl. Albertus Magnus, Tract. de Forma Orandi,"]
+    assert texts[texts.index(readings[0]) + 1].startswith("ed. A. Wimmer, Ratisbon 1902.")
+
+
+def test_notes_in_two_columns_leave_a_readings_paragraph_without_notes_whole():
+    """Christology, leaf 50: a "General Readings" paragraph in medium type fills the page's
+    foot with no notes under it. Some of its rows have a word starting where a right note
+    column would start; none is cut, and the page is read as printed."""
+    from ocr.layout import NotesInTwoColumns
+
+    page = _scanned_page("christology00pohluoft:50")
+    order = NotesInTwoColumns(*_CHRISTOLOGY).reading_order(page)
+    assert [ln.text for ln in order] == [ln.text for ln in sorted(page.lines, key=lambda ln: (ln.top, ln.x0))]
+
+
+def test_notes_in_two_columns_take_a_note_line_with_a_tall_word_by_its_pitch():
+    """A Greek word, a quotation mark or a loose box can make one word of a note line
+    stand far taller than the rest (God the Author of Nature, leaf 148); the line is told
+    by where its words stand, not by its box, and stays in its column."""
+    from ocr.layout import NotesInTwoColumns
+
+    page, left, right = _manual_page()
+    for k, ln in enumerate(page.lines):
+        if ln.text == left[1]:
+            n = len(ln.text.split())
+            edges = tuple((ln.x0 + 120 * i, ln.x0 + 120 * i + 100) for i in range(n))
+            spans = ((ln.top - 70, ln.bottom),) + ((ln.top, ln.bottom),) * (n - 1)
+            page.lines[k] = Line(ln.text, ln.x0, ln.top - 70, ln.x1, ln.bottom,
+                                 edges=edges, spans=spans)
+    order = [ln.text for ln in NotesInTwoColumns().reading_order(page)]
+    assert order[8:] == left + right
+
+
+def test_notes_in_two_columns_measure_the_scan():
+    """`fit` measures the notes' pitch, the text's and where the right note column
+    starts from all the pages it is given, and the clean-up fits the layout to the work's
+    pages before reading them."""
+    from ocr.layout import NotesInTwoColumns
+
+    pages = [_scanned_page(f"moraltheology01kochuoft:{leaf}") for leaf in (21, 270, 291)]
+    fitted = NotesInTwoColumns().fit(pages)
+    assert 50 <= fitted.note_pitch <= 60 and fitted.text_pitch >= 80
+    assert 0.5 <= fitted.right_start <= 0.53
+
+    seen = []
+
+    class Spy(NotesInTwoColumns):
+        def fit(self, pages):
+            seen.append(len(pages))
+            return super().fit(pages)
+
+    clean_pages(pages, Spy())
+    assert seen == [3]
+
+
+_SOTERIOLOGY = (54.0, 0.52, 83.0)
+
+
+def test_notes_in_two_columns_leave_text_above_a_page_of_notes_in_the_text():
+    """Soteriology, leaf 27: nine lines of text ("2. NECESSITY OF THE REDEMPTION. —") above
+    a foot of notes. Read column by column each row of notes comes twice, and the clean-up
+    measured the block from "2." as set tighter than the text and filed it as notes: under
+    this layout the notes open only at a line the layout read as a note."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("soteriology00pohluoft:27")], NotesInTwoColumns(*_SOTERIOLOGY))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert "2. NECESSITY OF THE REDEMPTION." in body
+    assert body.endswith("This proposition is un tenable.22")
+    (note,) = result.notes
+    assert note.text.startswith("19 Pohle-Preuss, Christology")
+    assert "NECESSITY" not in note.text
+
+
+def test_notes_in_two_columns_keep_the_end_of_a_readings_list_in_the_text():
+    """Christology, leaf 157: the "Readings" list's last two lines, full of descenders
+    ("pp. 91 sqq.,") and above a gap, stay at its end; the notes below are set solid."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("christology00pohluoft:157")], NotesInTwoColumns(*_CHRISTOLOGY))
+    assert result.paragraphs[-1].text.endswith(
+        "Scannell, A Manual of Catholic Theology, Vol. II, pp. 91 sqq., 2nd ed., London 1901.")
+    (note,) = result.notes
+    assert note.text.split("\n") == ["109 V. supra, p. 122 sqq.", "110 Cfr. L. Janssens, De Deo-",
+                                     "Homine, Vol. I, pp. 147 sqq.;", "Franzelin, De Verbo Incarnate,",
+                                     "thes. 36."]
+
+
+
+def test_notes_in_two_columns_open_at_a_first_row_of_notes_read_across_the_columns():
+    """Christology, leaf 84: the OCR read the first row of notes as one line across both
+    columns ("2 Cfr. Pohle-Preuss, The Divine Verbum possum ..."), set a little wider than
+    the notes, so the layout did not take it; the notes open there, at the marked line
+    just above the layout's first note line, and none of their lines stays in the text."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("christology00pohluoft:84")], NotesInTwoColumns(*_CHRISTOLOGY))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert body.rstrip().endswith('He is God." 6')
+    assert "Bardenhewer" not in body and "anathema" not in body
+    assert result.notes[0].text.startswith("2 Cfr. Pohle-Preuss, The Divine")
+
+
+_TRINITY = (52.0, 0.52, 84.0)
+_KOCH_III = (43.0, 0.52, 70.0)
+
+
+def test_notes_in_two_columns_open_at_an_unmarked_first_row_read_across_the_columns():
+    """Koch I, leaf 141: the first row of notes, read across both columns, continues a
+    note from the page before ("norantia invincibilis, cfr. K. Wer- | 1a 2ae, qu. 94"),
+    so it has no marker; it runs across the page after a gap, and the notes open there,
+    not in the text."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("moraltheology01kochuoft:141")], NotesInTwoColumns(*_KOCH_I))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert body.endswith("to disobey that voice.10")
+    assert "norantia" not in body and "Suarez" not in body
+    assert result.notes[0].text.startswith("norantia invincibilis")
+
+
+def test_notes_in_two_columns_pass_over_an_edge_mark_in_the_gap_above_the_notes():
+    """Trinity, leaf 127: a speck at the right edge, read as "2", sits in the gap between
+    the text and the notes; it does not close the gap, and it goes with the notes."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("divinetrinitydog00pohluoft:127")], NotesInTwoColumns(*_TRINITY))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert body.endswith("tore the mask from his")
+    assert "Blunt" not in body
+    assert result.notes
+
+
+def test_notes_in_two_columns_read_the_columns_whole_where_the_ocr_dropped_a_row():
+    """Koch III, leaf 98: the OCR dropped one row of the notes in both columns; the gap
+    it leaves does not cut the foot short, so the notes are read left column, then
+    right, not interleaved."""
+    from ocr.layout import NotesInTwoColumns
+
+    page = _scanned_page("moraltheology03kochuoft:98")
+    order = [ln.text for ln in NotesInTwoColumns(*_KOCH_III).reading_order(page)]
+    left_end = order.index(next(t for t in order if t.startswith("ne ab alio corrumpatur")))
+    right_start = order.index(next(t for t in order if t.startswith("debet committere")))
+    assert left_end < right_start
+    assert order.index(next(t for t in order if t.startswith("eoque modo defunctae"))) < left_end
+
+
+_KOCH_V = (38.5, 0.51, 62.0)
+
+
+def test_notes_in_two_columns_leave_a_paragraph_opening_above_the_notes_in_the_text():
+    """Koch V, leaf 331: a new paragraph's first line ("It is the duty of the State,"
+    says Fr. Cuthbert,) sits after a gap just above the notes and runs across the page,
+    as a first row of notes read across both columns would; set in the body's type, it
+    stays in the text."""
+    from ocr.layout import NotesInTwoColumns
+
+    result = clean_pages([_scanned_page("bwb_C0-BOH-771_5:331")], NotesInTwoColumns(*_KOCH_V))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert "says Fr. Cuthbert," in body
+    assert result.notes[0].text.startswith("7 Cfr. V. Cathrein")
+
+
+def test_notes_in_two_columns_keep_text_in_the_body_type_out_of_a_carried_note():
+    """Trinity, leaves 164 and 165: a note runs on from leaf 164, and leaf 165's text ends
+    with a run-in head and three lines in the body's type ("the Fathers chose to refute
+    ..."), close to the foot; they are text, not the carried note, which this layout sets
+    in smaller type."""
+    from ocr.layout import NotesInTwoColumns
+
+    pages = [_scanned_page("divinetrinitydog00pohluoft:164"), _scanned_page("divinetrinitydog00pohluoft:165")]
+    result = clean_pages(pages, NotesInTwoColumns(*_TRINITY))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert "the Fathers chose to refute" in body
+    assert all("the Fathers chose" not in n.text for n in result.notes)
+
+
+def test_notes_in_two_columns_open_at_a_marked_first_row_above_a_marked_note_line():
+    """God the Author of Nature, leaves 63 and 64: on leaf 63 the first row of notes, read across both columns
+    ("4 Cfr. Theophil., Ad Autol., II, | 6 Cfr. also Prov. VIII, 22 sqq.;"), sits above
+    the layout's first note line, which also opens with a marker ("5 Cfr. Tertull."); the
+    notes open at the row, not at the line below it."""
+    from ocr.layout import NotesInTwoColumns
+
+    pages = [_scanned_page("GodTheAuthorOfNature:63"), _scanned_page("GodTheAuthorOfNature:64")]
+    result = clean_pages(pages, NotesInTwoColumns(63.5, 0.52, 101.0))
+    body = "\n\n".join(p.text for p in result.paragraphs)
+    assert "Because man" in body
+    assert "Theophil" not in body
+    assert result.notes[0].text.startswith("4 Cfr. Theophil")
+
+
+def test_notes_in_two_columns_leave_a_paragraphs_last_line_in_the_text_after_a_note():
+    """Koch V, leaves 17 and 18: a note runs on from leaf 17, and leaf 18's text ends with
+    a paragraph's short last line ("ism.") just above the notes; it is text, not a first
+    row of notes."""
+    from ocr.layout import NotesInTwoColumns
+
+    pages = [_scanned_page("bwb_C0-BOH-771_5:17"), _scanned_page("bwb_C0-BOH-771_5:18")]
+    result = clean_pages(pages, NotesInTwoColumns(*_KOCH_V))
+    assert all(not n.text.startswith("ism.") for n in result.notes)
+
+
+def test_notes_in_two_columns_leave_an_enumerated_line_of_text_above_the_notes():
+    """Christology, leaves 264 and 265: the line above leaf 265's notes opens with an
+    enumerator ("*) The Hypostatic Union is the principle and"); it is text."""
+    from ocr.layout import NotesInTwoColumns
+
+    pages = [_scanned_page("christology00pohluoft:264"), _scanned_page("christology00pohluoft:265")]
+    result = clean_pages(pages, NotesInTwoColumns(*_CHRISTOLOGY))
+    assert all("The Hypostatic Union is the principle" not in n.text for n in result.notes)

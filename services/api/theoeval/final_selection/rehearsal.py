@@ -23,13 +23,13 @@ from unittest import mock
 from app.rag.steps.llm_rerank.base import ScoreResult
 from app.rag.steps.types import RankedChunk
 
-from theoeval.final_selection import analysis, build, judging, responses
+from theoeval.final_selection import analysis, build, judging, responses, stability
 from theoeval.final_selection.freeze import Frozen, card_order, write
 from theoeval.final_selection.prompts import PROMPTS
 from theoeval.hashing import sha256
 from theoeval.judge.rehearsal import _ITEM, RehearsalCli, _answer
 from theoeval.suites.defaults import fresh_visitor
-from theoeval.suites.suite import load_cases
+from theoeval.suites.suite import load_cases, load_suite
 
 CORPUS = {"publication": "rehearsal", "vector_index": "rehearsal@1", "embedding_version": "none@2"}
 
@@ -88,14 +88,15 @@ class StandInModel:
     """Scores cards roughly by their made-up worth. The first answer to every fourth
     request leaves a card out, which production's contract refuses."""
 
-    def __init__(self) -> None:
+    def __init__(self, salt: str = "") -> None:
+        self.salt = salt
         self.asked: dict[str, int] = {}
 
     async def __call__(self, r: responses.Request) -> ScoreResult:
         key = sha256(r.system + r.user)
         self.asked[key] = self.asked.get(key, 0) + 1
         cards = [json.loads(x) for x in r.user.split("Passages:\n", 1)[1].splitlines() if x]
-        rng = random.Random(key)
+        rng = random.Random(key + self.salt * self.asked[key])
         rows = []
         for c in cards:
             body = c["source_material"]
@@ -152,8 +153,9 @@ def judge_with_stand_in(run: Any, home: Path) -> None:
 
 
 async def rehearse(home: Path, case_ids: Sequence[str], run_id: str = "exp006-rehearsal", suite: str = "smoke-5",
-                   judge: bool = True) -> dict[str, Any]:
-    """Every step of a stage, under ``home``. Returns the analysis."""
+                   judge: bool = True, repeats: bool = False) -> dict[str, Any]:
+    """Every step of a stage, under ``home``, and with ``repeats`` the stability substudy for
+    those of its ten questions it holds all of. Returns the analysis."""
     from theoeval.cli_ops import score_against_pool
     from theoeval.export import export_run
 
@@ -172,4 +174,15 @@ async def rehearse(home: Path, case_ids: Sequence[str], run_id: str = "exp006-re
         score_against_pool(run_id, home, pool=judging.POOL, version=judging.pool_version(run_id, home))
     else:
         export_run(rd)
+    if repeats:
+        ids = [c for c in case_ids if c in load_suite(stability.SUITE).case_ids]
+        wants = [responses.Want(c, p, d) for d in stability.REPEATS for c in ids for p in PROMPTS]
+        await responses.buy(wants, frozen, cap_usd=Decimal("5"), authorized_by="rehearsal", send=StandInModel("repeat"), home=home)
+        for d in stability.REPEATS:
+            again = stability.run_of(run_id, d)
+            await build.build_run(again, stability.SUITE, [frozen[c] for c in ids], home=home, note="rehearsal: a repeat",
+                                  rankings=lambda f, d=d: build.saved_rankings(f, home, d))
+            judging.reuse(again, home)
+            judge_with_stand_in(judging.plan(again, home).run, home)
+        await stability.write(run_id, home, ids)
     return await analysis.write(run_id, home)

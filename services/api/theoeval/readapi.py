@@ -517,7 +517,8 @@ class RunReader:
     def selection(self) -> dict[str, Any]:
         """The final-selection study over all its questions (``final_selection/analysis.py``
         works it out and saves it; this only reads it)."""
-        return {"run": self.run_summary(), "indicators": self.indicators(), "report": self._selection("report")}
+        return {"run": self.run_summary(), "indicators": self.indicators(), "report": self._selection("report"),
+                "stability": self._selection("stability") if (self.path / SELECTION / "stability.json").is_file() else None}
 
     def selection_case(self, case_id: str) -> dict[str, Any]:
         """One question of the study, with every candidate's text. A card's grade is the
