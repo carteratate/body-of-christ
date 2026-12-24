@@ -8494,5 +8494,11 @@
   "find": "the government of kings,",
   "replace": "the government of things,",
   "why": "the print has \"kings\", a misprint: St. Thomas (Suppl. q. 72 a. 2) speaks of the order God set among things (\"in rebus\")."
+ },
+ {
+  "passage": "0214",
+  "find": "always in danger of failing.5",
+  "replace": "always in danger of falling.5",
+  "why": "p. 249: the first l of \"falling\" is broken in the print and was read as an i."
  }
 ]
