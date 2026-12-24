@@ -251,11 +251,94 @@ def _usual_gap(lines: list[Line]) -> float:
     return statistics.median([max(0, b.top - a.bottom) for a, b in zip(lines, lines[1:])] or [0])
 
 
+def _above(lines: list[Line], i: int) -> int:
+    """The line above `lines[i]`, passing over specks: marks of a character or two, except
+    a figure level with the line above it (a note call the OCR split from its line)."""
+    k = i - 1
+    while (k > 0 and len(lines[k].text.strip()) <= 2
+           and not (any(c.isdigit() for c in lines[k].text) and lines[k].top < lines[k - 1].bottom)):
+        k -= 1
+    return k
+
+
+def _marked(line: Line, note_start: re.Pattern | None) -> bool:
+    return bool(_NOTE_START.match(line.text) or (note_start and note_start.match(line.text)))
+
+
+# Of the page's width: a line narrower than this is one column of notes, never a line of
+# the text, which runs the page's width.
+ONE_COLUMN = 0.5
+# Of the page's width: a note line starting right of this is in the right column.
+RIGHT_COLUMN = 0.4
+# A row read across both columns of notes has a gap at the right column's edge at least
+# this many times its usual gap between words (a justified line of text has none).
+GUTTER_GAP = 2.5
+# Of the page's width: how far left of the right column's edge that gap may end (a note
+# in the right column may open indented, or the column's lines start a little apart).
+GUTTER_SLACK = 0.03
+# Of the page's width: a row read across both columns runs this wide.
+WIDE_ROW = 0.54
+# The opening of a list of readings, set in small type across the page (as the OCR reads
+# it: "READINGS : —", "Reaprnes.—").
+_READINGS = re.compile(r"^\W{0,2}(?:general |special )?re\w{3,7}\s?[:;.]?\s?[—-]", re.IGNORECASE)
+# An enumerator or a dash opening a line of the text ("8)", "*)", "a)", "2.", "—The"; not
+# a note's number the OCR read as a dash, "-'> Mahaffy").
+_ENUMERATOR = re.compile(r"^\W?(?:\w{1,2}|\*)\)|^\d{1,2}\.\s|^[—-]\s?[A-Z][a-z]")
+# A note's number (its 1 often read "i" or "l") and the capital or quotation mark that
+# opens it.
+_NUMBERED = re.compile(r"^(?:\d{1,3}|[il]\d?)\s?[A-Z“\"‘']")
+
+
+def _across_columns(line: Line, right: int, width: int) -> bool:
+    """Whether `line` is a row of notes the OCR read across both columns: between two of its
+    words, one ending left of `right` (the right column's edge) and the next starting at
+    it, is a gap far wider than its others."""
+    edges = sorted(line.edges)
+    gaps = [b[0] - a[1] for a, b in zip(edges, edges[1:])]
+    if len(gaps) < 3 or max(gaps) <= 0:
+        # No word boxes (some scans' text layers give a line's words one box): a row read
+        # across both columns runs nearly the page's width and opens with a note's number.
+        return line.x1 - line.x0 > WIDE_ROW * width and bool(_NUMBERED.match(line.text))
+    usual = statistics.median(gaps)
+    return any(a[1] < right <= b[0] + GUTTER_SLACK * width and g >= GUTTER_GAP * max(usual, 1)
+               for a, b, g in zip(edges, edges[1:], gaps))
+
+
+def _numbered(line: Line, note_start: re.Pattern | None) -> bool:
+    """Whether `line` opens with a note's number, the way a note opens: the figures (or the
+    work's own reading of them, `note_start`) and a capital or a quotation mark, not an
+    enumerator of the text ("8)", "2.") or the figures of a reference ("49 sqq.")."""
+    return bool(_NUMBERED.match(line.text) or (note_start and note_start.match(line.text)))
+
+
+# Pixels by which a line's top may differ from the top of the note line it is in the
+# clean-up (a line cut in two, a row read from its other column).
+ROW_SLACK = 2
+# An unmarked first row of notes is set in the notes' type: its height at most this
+# times theirs (a line of text in the body's type opens a paragraph instead).
+NOTE_TYPE = 1.25
+# ... or, for a line the layout itself read as a note, this many.
+NOTE_LINE_TYPE = 1.5
+# Where the layout sets notes in smaller type (`small_notes`), a note carried over from
+# the previous page is in it: its first line at most this times the body's height.
+SMALL_NOTE = 0.85
+# Or this, where that line is the page's last: a line alone is less sure.
+ONE_SMALL_LINE = 0.8
+
+
 def _split_notes(lines: list[Line], page: Page, after_note: bool,
-                 note_start: re.Pattern | None = None) -> tuple[list[Line], list[Line]]:
+                 note_start: re.Pattern | None = None,
+                 note_tops: frozenset[int] | None = None,
+                 small_notes: bool = False) -> tuple[list[Line], list[Line]]:
     """(body, notes): the block at the foot of the page that opens with a note marker
     after a gap and is set tighter than the body, or that continues a note from the
-    previous page. `note_start` is a work's own marker, beside the usual ones."""
+    previous page. `note_start` is a work's own marker, beside the usual ones.
+    `note_tops`, from a layout that found the page's notes by their type
+    (`notes-in-two-columns`), are the tops of the lines it read as notes: the block opens
+    at one of them (or at the first row of notes just above one), never at a paragraph of
+    text above them, however tight a foot of notes makes the block look. With
+    `small_notes` (such a layout), a note carried over from the previous page must be set
+    in smaller type than the body."""
     if len(lines) < 2:
         return lines, []
     height = _body_height(lines, page.width)
@@ -267,6 +350,97 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
         line, prev = lines[i], lines[i - 1]
         if line.top < floor:
             continue
+        if note_tops is not None:
+            # The layout found the notes by their type. They open at the line just above
+            # one of its note lines that it did not take, after a gap: a first row of notes
+            # that opens with a note's number (`_numbered`; the OCR may have read it across
+            # both columns, a little tall), or that the OCR read across both columns, in the
+            # notes' type, its words parted at the right column's edge by the gutter
+            # (`_across_columns`) or running nearly the page's width (`WIDE_ROW`) where it
+            # continues a note or opens with a mark, not an enumerator. Failing that, at
+            # the note line itself, if it opens with a marker or follows a gap (a note
+            # carried over can fill half the page), or at the top of the run of one-column
+            # lines in the notes' type it ends (`ONE_COLUMN`). A speck in the gap does not
+            # close it, and goes with the notes (`_above`).
+            if any(abs(line.top - t) <= ROW_SLACK for t in note_tops):
+                notes = [ln for ln in lines if any(abs(ln.top - t) <= ROW_SLACK for t in note_tops)]
+                note_type = statistics.median(ln.bottom - ln.top for ln in notes)
+                right = [ln.x0 for ln in notes if ln.x0 > RIGHT_COLUMN * page.width] or [page.width]
+
+                def first_row(r: int) -> bool:
+                    row = lines[r]
+                    return (r > 0 and row.top >= floor and not _HEADING.match(row.text)
+                            and (_numbered(row, note_start)
+                                 or (row.bottom - row.top <= NOTE_TYPE * note_type
+                                     and (_across_columns(row, min(right), page.width)
+                                          or (row.x1 - row.x0 > WIDE_ROW * page.width
+                                              and not _ENUMERATOR.match(row.text)))))
+                            and row.top - lines[_above(lines, r)].bottom > NOTE_GAP * height)
+
+                k = _above(lines, i)
+                # Rows of notes the OCR read across both columns may run to several lines,
+                # each in the notes' type and close under the one before: the first of them
+                # opens the notes.
+                top = k
+                while (top > 1 and lines[top - 1].top >= floor
+                       and lines[top - 1].bottom - lines[top - 1].top <= NOTE_TYPE * note_type
+                       and lines[top].top - lines[top - 1].bottom <= NOTE_GAP * height):
+                    top -= 1
+                # A list of readings, in small type across the page, is text: rows in its
+                # block (its paragraphs, above the notes' region too) open nothing.
+                head = top
+                while (head > 0
+                       and lines[head - 1].bottom - lines[head - 1].top <= NOTE_TYPE * note_type
+                       and lines[head].top - lines[head - 1].bottom <= 2 * NOTE_GAP * height):
+                    head -= 1
+                rows = () if any(_READINGS.match(ln.text) for ln in lines[head:k + 1]) else (top, k)
+                for r in dict.fromkeys(rows):
+                    if first_row(r):
+                        return lines[:_above(lines, r) + 1], lines[_above(lines, r) + 1:]
+                if line.top - lines[k].bottom > NOTE_GAP * height or _marked(line, note_start):
+                    return lines[:k + 1], lines[k + 1:]
+
+                def column(ln: Line) -> bool:
+                    # A line the layout read as a note may be a little taller (Greek, a
+                    # garbled call); a line of the text in the body's type is not.
+                    loose = any(abs(ln.top - t) <= ROW_SLACK for t in note_tops)
+                    return (ln.x1 - ln.x0 < ONE_COLUMN * page.width
+                            and ln.bottom - ln.top
+                            <= (NOTE_LINE_TYPE if loose else NOTE_TYPE) * note_type)
+
+                if column(line):
+                    # A note carried over can fill a whole column, its head above the
+                    # notes' region: the notes open at the top of its run of one-column
+                    # lines in the notes' type (or at a numbered first row just above),
+                    # unless it ends a list of readings: its lines, however tall the OCR
+                    # read them, run on with no gap from the list's opener (or from a
+                    # paragraph of the list above, across the page).
+                    m = k + 1
+                    # Up through lines set as close as notes' lines (not across the space
+                    # between the text and the notes).
+                    while (m > 1 and column(lines[m - 1])
+                           and lines[m].top - lines[m - 1].bottom <= note_type):
+                        m -= 1
+                    if (_numbered(lines[m - 1], note_start)
+                            and lines[m - 1].bottom - lines[m - 1].top <= NOTE_TYPE * note_type):
+                        m -= 1
+                    head = m
+                    while head > 0:
+                        space = lines[head].top - lines[head - 1].bottom
+                        wide = lines[head].x1 - lines[head].x0 > ONE_COLUMN * page.width
+                        if space > (2 if wide else 1) * NOTE_GAP * height:
+                            break
+                        head -= 1
+                    # One such line straight under a line across the page, and running past
+                    # that line's middle (no left column does), is that paragraph's last
+                    # line (a list of readings run over from the page before).
+                    above = lines[m - 1]
+                    last = (i == m and m > 0 and above.x1 - above.x0 > ONE_COLUMN * page.width
+                            and lines[m].top - above.bottom <= NOTE_GAP * height
+                            and lines[m].x1 > (above.x0 + above.x1) / 2)
+                    if not last and not any(_READINGS.match(ln.text) for ln in lines[head:i + 1]):
+                        return lines[:m], lines[m:]
+            continue
         gap = line.top - prev.bottom
         block, body = lines[i:], lines[:i]
         block_pitch, body_pitch = _pitch(block), _pitch(body)
@@ -277,8 +451,11 @@ def _split_notes(lines: list[Line], page: Page, after_note: bool,
         # A note carried over from the previous page has no marker; it must then be the
         # foot of the page and start at the left margin, not a centred heading.
         carried = (after_note and line.top > page.height * (1 - CARRIED_NOTE_BAND)
-                   and line.x0 - min(ln.x0 for ln in body[-3:]) < INDENT * page.width)
-        marked = _NOTE_START.match(line.text) or (note_start and note_start.match(line.text))
+                   and line.x0 - min(ln.x0 for ln in body[-3:]) < INDENT * page.width
+                   and (not small_notes or line.bottom - line.top
+                        <= (SMALL_NOTE if i < len(lines) - 1 else ONE_SMALL_LINE)
+                        * statistics.median(ln.bottom - ln.top for ln in body)))
+        marked = _marked(line, note_start)
         opens = (bool(marked) or carried) and not _HEADING.match(line.text)
         if opens and gap > NOTE_GAP * height and tighter:
             return body, block
@@ -384,8 +561,15 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
     of the measure of gaps and line spacing: Chrystal sets his notes almost the size of
     his text, and a note carried over from the page before opens with no marker."""
     layout = layout or SingleColumn()
+    # A layout that measures the whole scan first (`notes-in-two-columns`) does so here.
+    fit = getattr(layout, "fit", None)
+    if fit is not None:
+        layout = fit(pages)
     result = CleanResult()
     ordered = [layout.reading_order(p) for p in pages]
+    # A layout that finds the page's notes by their type says which lines it read as notes.
+    note_lines = getattr(layout, "note_tops", None)
+    note_tops = [note_lines(p) if note_lines else None for p in pages]
     # The long s is a letter form of s, not a letter: a printing set before about 1800
     # (Diu Satis, 1.3d) is read with it written out, as the ligatures are.
     ordered = [[replace(ln, text=ln.text.replace("ſ", "s"), source=ln.reading)
@@ -442,7 +626,8 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
             body, notes = lines[:k], lines[k:]
         else:
             body, notes = _split_notes(lines, page, after_note,
-                                       re.compile(note_start) if note_start else None)
+                                       re.compile(note_start) if note_start else None,
+                                       note_tops[i], note_lines is not None)
         if notes:
             result.notes.append(Note(page.leaf, page.number, "\n".join(ln.text for ln in notes)))
         after_note = bool(notes)

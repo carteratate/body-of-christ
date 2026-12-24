@@ -1,0 +1,529 @@
+[
+ {
+  "kind": "drop",
+  "paras": [
+   "THE DIVINE TRINITY"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "introductory-remarks",
+  "label": "Introductory Remarks",
+  "short": "Introductory Remarks",
+  "paras": [
+   "INTRODUCTORY REMARKS"
+  ],
+  "show": [
+   "Introductory Remarks"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-1",
+  "label": "Part I: The Holy Trinity in Unity, or the Threefold Personality of God",
+  "short": "Part I",
+  "paras": [
+   "PART I",
+   "THE HOLY TRINITY IN UNITY, OR THE THREEFOLD PERSONALITY OF GOD1"
+  ],
+  "show": [
+   "Part I",
+   "The Holy Trinity in Unity, or the Threefold Personality of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "label": "Part I, Chapter I: God's Threefold Personality Proved from Sacred Scripture",
+  "short": "Part I, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "GOD'S THREEFOLD PERSONALITY PROVED FROM SACRED SCRIPTURE"
+  ],
+  "show": [
+   "Chapter I",
+   "God's Threefold Personality Proved from Sacred Scripture"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1",
+  "label": "Part I, Chapter I, Section 1: The Threefold Personality of God Foreshadowed in the Old Testament",
+  "short": "Part I, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE THREEFOLD PERSONALITY OF GOD FORESHADOWED IN THE OLD TESTAMENT"
+  ],
+  "show": [
+   "Section 1",
+   "The Threefold Personality of God Foreshadowed in the Old Testament"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2",
+  "label": "Part I, Chapter I, Section 2: The Threefold Personality of God as Taught in the New Testament—Texts Treating of the Three Divine Persons Together",
+  "short": "Part I, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE THREEFOLD PERSONALITY OF GOD AS TAUGHT IN THE NEW TESTAMENT—TEXTS TREATING OF THE THREE DIVINE PERSONS TOGETHER"
+  ],
+  "show": [
+   "Section 2",
+   "The Threefold Personality of God as Taught in the New Testament—Texts Treating of the Three Divine Persons Together"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-3",
+  "label": "Part I, Chapter I, Section 3: New Testament Texts Treating of the Divine Persons Severally",
+  "short": "Part I, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "NEW TESTAMENT TEXTS TREATING OF THE DIVINE PERSONS SEVERALLY"
+  ],
+  "show": [
+   "Section 3",
+   "New Testament Texts Treating of the Divine Persons Severally"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-3/article-1",
+  "label": "Part I, Chapter I, Section 3, Article 1: Of God the Father",
+  "short": "Part I, Chapter I, Section 3, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "OF GOD THE FATHER"
+  ],
+  "show": [
+   "Article 1",
+   "Of God the Father"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-3/article-2",
+  "label": "Part I, Chapter I, Section 3, Article 2: Of God the Son",
+  "short": "Part I, Chapter I, Section 3, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "OF GOD THE SON"
+  ],
+  "show": [
+   "Article 2",
+   "Of God the Son"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-3/article-3",
+  "label": "Part I, Chapter I, Section 3, Article 3: Of God the Holy Ghost",
+  "short": "Part I, Chapter I, Section 3, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "OF GOD THE HOLY GHOST"
+  ],
+  "show": [
+   "Article 3",
+   "Of God the Holy Ghost"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "label": "Part I, Chapter II: The Blessed Trinity in Tradition",
+  "short": "Part I, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE BLESSED TRINITY IN TRADITION"
+  ],
+  "show": [
+   "Chapter II",
+   "The Blessed Trinity in Tradition"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1",
+  "label": "Part I, Chapter II, Section 1: The Antitrinitarian Heresies and Their Condemnation by the Church",
+  "short": "Part I, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE ANTITRINITARIAN HERESIES AND THEIR CONDEMNATION BY THE CHURCH"
+  ],
+  "show": [
+   "Section 1",
+   "The Antitrinitarian Heresies and Their Condemnation by the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1/article-1",
+  "label": "Part I, Chapter II, Section 1, Article 1: Crass Monarchianism",
+  "short": "Part I, Chapter II, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "CRASS MONARCHIANISM"
+  ],
+  "show": [
+   "Article 1",
+   "Crass Monarchianism"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1/article-2",
+  "label": "Part I, Chapter II, Section 1, Article 2: The Modalism of Sabellius",
+  "short": "Part I, Chapter II, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE MODALISM OF SABELLIUS"
+  ],
+  "show": [
+   "Article 2",
+   "The Modalism of Sabellius"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1/article-3",
+  "label": "Part I, Chapter II, Section 1, Article 3: The Subordinationism of Arius and Macedonius",
+  "short": "Part I, Chapter II, Section 1, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE SUBORDINATIONISM OF ARIUS AND MACEDONIUS"
+  ],
+  "show": [
+   "Article 3",
+   "The Subordinationism of Arius and Macedonius"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2",
+  "label": "Part I, Chapter II, Section 2: The Positive Tradition of the First Four Centuries",
+  "short": "Part I, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE POSITIVE TRADITION OF THE FIRST FOUR CENTURIES"
+  ],
+  "show": [
+   "Section 2",
+   "The Positive Tradition of the First Four Centuries"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2/article-1",
+  "label": "Part I, Chapter II, Section 2, Article 1: The Holy Trinity in the Official Liturgy of the Early Church and the Private Prayers of the Faithful",
+  "short": "Part I, Chapter II, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE HOLY TRINITY IN THE OFFICIAL LITURGY OF THE EARLY CHURCH AND THE PRIVATE PRAYERS OF THE FAITHFUL"
+  ],
+  "show": [
+   "Article 1",
+   "The Holy Trinity in the Official Liturgy of the Early Church and the Private Prayers of the Faithful"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2/article-2",
+  "label": "Part I, Chapter II, Section 2, Article 2: The Ante-Nicene Fathers",
+  "short": "Part I, Chapter II, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE ANTE-NICENE FATHERS"
+  ],
+  "show": [
+   "Article 2",
+   "The Ante-Nicene Fathers"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2/article-3",
+  "label": "Part I, Chapter II, Section 2, Article 3: The Nicene and Post-Nicene Fathers",
+  "short": "Part I, Chapter II, Section 2, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE NICENE AND POST-NICENE FATHERS"
+  ],
+  "show": [
+   "Article 3",
+   "The Nicene and Post-Nicene Fathers"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-3",
+  "label": "Part I, Chapter III: The Principle of the Blessed Trinity, or the Doctrine of the Immanent Processions in the Godhead",
+  "short": "Part I, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE PRINCIPLE OF THE BLESSED TRINITY, OR THE DOCTRINE OF THE IMMANENT PROCESSIONS IN THE GODHEAD"
+  ],
+  "show": [
+   "Chapter III",
+   "The Principle of the Blessed Trinity, or the Doctrine of the Immanent Processions in the Godhead"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-1",
+  "label": "Part I, Chapter III, Section 1: The Procession of the Son from the Father by Generation",
+  "short": "Part I, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE PROCESSION OF THE SON FROM THE FATHER BY GENERATION"
+  ],
+  "show": [
+   "Section 1",
+   "The Procession of the Son from the Father by Generation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-2",
+  "label": "Part I, Chapter III, Section 2: The Procession of the Holy Ghost from the Father and the Son",
+  "short": "Part I, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE PROCESSION OF THE HOLY GHOST FROM THE FATHER AND THE SON"
+  ],
+  "show": [
+   "Section 2",
+   "The Procession of the Holy Ghost from the Father and the Son"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-2/article-1",
+  "label": "Part I, Chapter III, Section 2, Article 1: The Heresy of the Greek Schism and Its Condemnation by the Church",
+  "short": "Part I, Chapter III, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE HERESY OF THE GREEK SCHISM AND ITS CONDEMNATION BY THE CHURCH"
+  ],
+  "show": [
+   "Article 1",
+   "The Heresy of the Greek Schism and Its Condemnation by the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-2/article-2",
+  "label": "Part I, Chapter III, Section 2, Article 2: The Positive Teaching of Revelation",
+  "short": "Part I, Chapter III, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE POSITIVE TEACHING OF REVELATION"
+  ],
+  "show": [
+   "Article 2",
+   "The Positive Teaching of Revelation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-1/chapter-4",
+  "label": "Part I, Chapter IV: The Speculative Theological Development of the Dogma of the Trinity",
+  "short": "Part I, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "THE SPECULATIVE THEOLOGICAL DEVELOPMENT OF THE DOGMA OF THE TRINITY"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Speculative Theological Development of the Dogma of the Trinity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-1",
+  "label": "Part I, Chapter IV, Section 1: The Dogma in Its Relation to Reason",
+  "short": "Part I, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE DOGMA IN ITS RELATION TO REASON"
+  ],
+  "show": [
+   "Section 1",
+   "The Dogma in Its Relation to Reason"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-2",
+  "label": "Part I, Chapter IV, Section 2: Generation by Mode of Understanding and Spiration by Mode of Will",
+  "short": "Part I, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "GENERATION BY MODE OF UNDERSTANDING AND SPIRATION BY MODE OF WILL"
+  ],
+  "show": [
+   "Section 2",
+   "Generation by Mode of Understanding and Spiration by Mode of Will"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-3",
+  "label": "Part I, Chapter IV, Section 3: The Divine Relations—Divine Personality",
+  "short": "Part I, Chapter IV, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE DIVINE RELATIONS—DIVINE PERSONALITY"
+  ],
+  "show": [
+   "Section 3",
+   "The Divine Relations—Divine Personality"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-4",
+  "label": "Part I, Chapter IV, Section 4: The Trinitarian Properties and Notions",
+  "short": "Part I, Chapter IV, Section 4",
+  "paras": [
+   "SECTION 4",
+   "THE TRINITARIAN PROPERTIES AND NOTIONS"
+  ],
+  "show": [
+   "Section 4",
+   "The Trinitarian Properties and Notions"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-5",
+  "label": "Part I, Chapter IV, Section 5: The Divine Appropriations and Missions",
+  "short": "Part I, Chapter IV, Section 5",
+  "paras": [
+   "SECTION 5",
+   "THE DIVINE APPROPRIATIONS AND MISSIONS"
+  ],
+  "show": [
+   "Section 5",
+   "The Divine Appropriations and Missions"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-2",
+  "label": "Part II: Unity in Trinity, or the Triunity of God",
+  "short": "Part II",
+  "paras": [
+   "PART II",
+   "UNITY IN TRINITY, OR THE TRIUNITY OF GOD"
+  ],
+  "show": [
+   "Part II",
+   "Unity in Trinity, or the Triunity of God"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "ONENESS OF NATURE, OR THE CONSUBSTANTIALITY OF THE THREE DIVINE PERSONS"
+  ],
+  "show": [
+   "Chapter I",
+   "Oneness of Nature, or the Consubstantiality of the Three Divine Persons"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1",
+  "label": "Part II, Chapter I, Section 1: Tritheism and the Church",
+  "short": "Part II, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "TRITHEISM AND THE CHURCH"
+  ],
+  "show": [
+   "Section 1",
+   "Tritheism and the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2",
+  "label": "Part II, Chapter I, Section 2: The Teaching of Revelation",
+  "short": "Part II, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE TEACHING OF REVELATION"
+  ],
+  "show": [
+   "Section 2",
+   "The Teaching of Revelation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "label": "Part II, Chapter II: Oneness of External Operation of the Three Divine Persons",
+  "short": "Part II, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "ONENESS OF EXTERNAL OPERATION OF THE THREE DIVINE PERSONS"
+  ],
+  "show": [
+   "Chapter II",
+   "Oneness of External Operation of the Three Divine Persons"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "label": "Part II, Chapter III: The Unity of Mutual Inexistence, or Perichoresis",
+  "short": "Part II, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE UNITY OF MUTUAL INEXISTENCE, OR PERICHORESIS"
+  ],
+  "show": [
+   "Chapter III",
+   "The Unity of Mutual Inexistence, or Perichoresis"
+  ]
+ }
+]
