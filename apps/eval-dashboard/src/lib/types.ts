@@ -11,6 +11,7 @@ export type Indicators = {
   mode: string;
   notes: string[];
   final_selection: boolean;
+  model_comparison: boolean;
 };
 
 export type RunSummary = {
@@ -804,6 +805,8 @@ export type SelectionMeasure = {
   unit: string;
 };
 export type SelectionGuide = {
+  /** The setup the others are read against. Absent in older runs: production. */
+  baseline?: string;
   arms: SelectionArm[];
   reference_arm: { arm_id: string; letter: string; label: string; plain: string };
   measures: Record<string, SelectionMeasure>;
@@ -1035,6 +1038,8 @@ export type SelectionView = {
   follow_up: boolean;
   /** Whether the run holds the final study (setups that keep the reader's limit, uncut). */
   final_study: boolean;
+  /** Whether the run compares models for the final ranking step. */
+  models: boolean;
 };
 
 export type PartValues = Record<ComponentKey, number>;
@@ -1123,7 +1128,7 @@ export type SwapTally = {
   useful_and_different: number;
   redundant: number;
   grades: Record<string, number>;
-  labels: Record<string, number>;
+  labels: Partial<Record<string, number>>;
 };
 export type MadeOf = Record<string, number | null>;
 export type FollowUp = {
@@ -1238,7 +1243,7 @@ export type CardTally = {
   supporting: number;
   weak: number;
   mean_grade: number | null;
-  labels: Record<string, number>;
+  labels: Partial<Record<string, number>>;
 };
 export type StudyMove = {
   case_id: string;
@@ -1379,4 +1384,91 @@ export type SelectionMethods = {
 export type SelectionContext = {
   setups: Record<string, { cards: number; attached: number; questions: number }>;
   comparisons: { first: string; second: string; range: { lowest: number; highest: number } | null }[];
+};
+
+// The model comparison (services/api/theoeval/model_comparison/report.py).
+export type ModelRow = {
+  key: string;
+  title: string;
+  provider: string;
+  model: string;
+  reasoning: string;
+  max_output_tokens: number;
+  params: Record<string, unknown>;
+  /** "measured": asked for this comparison. "saved": answers of an earlier experiment. */
+  kind: string;
+  saved_from: string | null;
+  baseline: boolean;
+  facts: {
+    source: string;
+    context: number;
+    max_output: number;
+    prices: { up_to: number | null; input: string; cached: string; cache_write: string; output: string }[];
+  };
+  scores: Record<string, number | null>;
+  profiles: Record<string, number | null>;
+  change: (Omit<PairedDifference, "per_question"> & { strict_interval: number[] | null }) | null;
+  speed: {
+    n: number;
+    left_out_reused: number;
+    median: number | null;
+    mean: number | null;
+    min: number | null;
+    max: number | null;
+    p90: number | null;
+    p95: number | null;
+    each: { case_id: string; seconds: number; draw: number }[];
+    lost_to_failed_tries: number;
+  };
+  cost: {
+    spent_usd: number;
+    per_answer_usd: number | null;
+    search_usd: number | null;
+    at: Record<string, { step: number; search: number } | null>;
+    all_known: boolean;
+    search_vs_baseline: number | null;
+    step_vs_baseline: number | null;
+  };
+  tokens: Record<"prompt" | "cached" | "cache_write" | "output" | "reasoning", number | null>;
+  reliability: {
+    questions: number;
+    tries: number;
+    first_try: number;
+    after_retry: number;
+    failed: number;
+    kinds: Partial<Record<string, number>>;
+    problems: { case_id: string; draw: number; try_no: number; kind: string | null; problem: string | null }[];
+  };
+  answered_as: string[];
+  search_seconds: number | null;
+  request: { case_id: string; body: unknown; system: string };
+  beaten_by: string[] | null;
+};
+export type ModelComparison = {
+  run_id: string;
+  experiment: string;
+  title: string;
+  baseline: string;
+  fingerprint: string;
+  config: { spec: Record<string, unknown>; prompt: { name: string; sha256: string }; catalog: { version: string; checked: string } };
+  questions: { asked: string[]; scored: string[]; left_out: Record<string, string[]>; special: string[] };
+  rest_of_search: { usd: number; usd_source: string; seconds: number; seconds_source: string };
+  volumes: number[];
+  models: ModelRow[];
+  comparisons: StudyComparison[];
+  composition: {
+    averages: Record<string, Record<string, number | null>>;
+    types: { type: string; label: string; cases: string[]; change: Record<string, Record<string, unknown>> }[];
+  };
+  fulfilment: { case_id: string; question: string; asks: string; found: number; seated: number; shown: Record<string, number> }[];
+  equal_length: { key: string; mean: number | null; interval: number[] | null; n: number }[];
+  repeats: { key: string; questions: number; spread: number | null; same_cards: number }[];
+};
+export type ModelsView = {
+  run: RunSummary;
+  indicators: Indicators;
+  models: ModelComparison;
+  measures: Record<string, SelectionMeasure>;
+  questions: { case_id: string; question: string; profile: string; scores: Record<string, Record<string, number | null>> }[];
+  references: Record<string, string | null>;
 };

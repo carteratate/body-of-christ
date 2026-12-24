@@ -7,6 +7,7 @@ import type {
   FinalStudyView,
   FollowUpView,
   Definition,
+  ModelsView,
   LatencyView,
   Overview,
   OverviewView,
@@ -59,6 +60,7 @@ export const api = {
   selectionWeights: (run: string) => get<SelectionWeights>(`/api/runs/${enc(run)}/selection/weights`),
   finalStudy: (run: string) => get<FinalStudyView>(`/api/runs/${enc(run)}/selection/final-study`),
   followUp: (run: string) => get<FollowUpView>(`/api/runs/${enc(run)}/selection/follow-up`),
+  models: (run: string) => get<ModelsView>(`/api/runs/${enc(run)}/selection/models`),
   selectionCase: (run: string, caseId: string) =>
     get<SelectionCase>(`/api/runs/${enc(run)}/selection/${enc(caseId)}`),
   view: <T extends ViewName>(run: string, name: T, query: string) =>

@@ -14,6 +14,7 @@ export const TAB_LABEL: Record<Tab, string> = {
   Reliability: "Reliability",
   Citations: "Citations",
   Selection: "Final selection",
+  Models: "Models",
 };
 
 // Each view opens with the question it answers and how to read it.
@@ -71,6 +72,12 @@ export const VIEW_INTRO: Record<Tab, { question: string; read: string }> = {
       "Every setup here gets exactly the same candidates for a question, and the same number of places to fill. " +
       "Only the last step differs: how the candidates are ranked, and which rules then pick from the ranking. So " +
       "any difference comes from that step alone.",
+  },
+  Models: {
+    question: "Which AI model should do the last ranking step, given what each one costs and how long it takes?",
+    read:
+      "Every model got the same questions, the same candidate passages in the same order and the same instructions. " +
+      "Production's own rules then picked the cards. So a difference comes from the model and its reasoning setting alone.",
   },
 };
 

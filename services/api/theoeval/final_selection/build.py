@@ -26,7 +26,7 @@ from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text
 from theoeval.calibration.sources import TEXTS, write_texts
 from theoeval.final_selection import EXPERIMENT
 from theoeval.final_selection import prompts as prompt_module
-from theoeval.final_selection.arms import ARMS, B, COHERE, Arm
+from theoeval.final_selection.arms import ARMS, B, BY_ID, COHERE, Arm, Design
 from theoeval.final_selection.freeze import Frozen
 from theoeval.final_selection.responses import Answer, chosen, ranking, saved
 from theoeval.final_selection.select import Selection, _FrozenVectors, select
@@ -75,10 +75,9 @@ async def saved_rankings(frozen: Frozen, home: Path | None, draw: int = 0) -> tu
 
 
 async def lists(frozen: Frozen, ranked: Mapping[str, Sequence[RankedChunk]], arms: Sequence[Arm] = ARMS,
-                *, uncut: bool = False) -> dict[str, Selection]:
-    """Each setup's selection. Production's own list sets the matched count, unless ``uncut``."""
-    base = await select(frozen, next(a for a in ARMS if a.arm_id == B), ranked[prompt_module.PRODUCTION], budget=None)
-    count = None if uncut else len(base.shown)
+                *, uncut: bool = False, base: Arm = BY_ID[B]) -> dict[str, Selection]:
+    """Each setup's selection. The list of ``base`` (production) sets the matched count, unless ``uncut``."""
+    count = None if uncut else len((await select(frozen, base, ranked[base.ranking], budget=None)).shown)
     return {a.arm_id: await select(frozen, a, ranked[a.ranking], budget=count) for a in arms}
 
 
@@ -102,22 +101,25 @@ def _git() -> str:
 
 
 def _manifest(run_id: str, suite: str, frozen: Sequence[Frozen], arms: Sequence[Arm], at: datetime,
-              models: dict[str, ModelSnapshot], note: str | None, uncut: bool) -> Manifest:
+              models: dict[str, ModelSnapshot], note: str | None, uncut: bool,
+              design: Design | None, scope: Mapping[str, Any]) -> Manifest:
     corpora = {json.dumps(f.corpus, sort_keys=True) for f in frozen}
     if len(corpora) != 1:
         raise ArtifactError("the frozen questions come from different versions of the library; they cannot share a run")
     corpus = frozen[0].corpus
     s = load_suite(suite)
+    experiment, base = (design.experiment, design.baseline) if design else (EXPERIMENT, B)
     return Manifest(
         run_id=run_id, created_at=at, mode="offline", git_sha=_git(), suite=suite, dataset_hash=s.dataset_hash,
         subset_hash=s.subset_hash, corpus_publication=corpus["publication"], vector_index=corpus["vector_index"],
         embedding_version=corpus["embedding_version"], collection_order=frozen[0].collections,
-        scope={"scenario": "fresh-visitor", "experiment": EXPERIMENT, "matched_count": None if uncut else B, "note": note,
+        scope={"scenario": "fresh-visitor", "experiment": experiment, "matched_count": None if uncut else base, "note": note,
                **({"length": "natural"} if uncut else {}),
+               **({"design": design.scope()} if design else {}), **scope,
                "frozen": {f.case_id: f.digest for f in frozen}},
         arms=tuple(ArmConfig(
             arm_id=a.arm_id, label=a.label, hyde=True, dedicated_rerank=True, listwise_rerank=a.ranking != COHERE,
-            settings={"experiment": EXPERIMENT, "letter": a.letter, "plain": a.plain, "ranking": a.ranking,
+            settings={"experiment": experiment, "letter": a.letter, "plain": a.plain, "ranking": a.ranking,
                       "source_cap": a.policy.source_cap, "guarantee": a.policy.guarantee, "quota": a.policy.quota},
         ) for a in arms),
         models=models, prompt_hashes={n: v["sha256"] for n, v in prompt_module.versions().items()},
@@ -127,11 +129,16 @@ def _manifest(run_id: str, suite: str, frozen: Sequence[Frozen], arms: Sequence[
 
 async def build_run(run_id: str, suite: str, frozen: Sequence[Frozen], *, home: Path | None = None,
                     rankings: Any = None, arms: Sequence[Arm] = ARMS, at: datetime | None = None,
-                    note: str | None = None, holdout: bool = False, uncut: bool = False) -> RunDir:
+                    note: str | None = None, holdout: bool = False, uncut: bool = False, design: Design | None = None,
+                    models: Mapping[str, ModelSnapshot] | None = None, scope: Mapping[str, Any] | None = None) -> RunDir:
     """Write run ``run_id``. ``rankings(frozen)`` gives (rankings by source, saved answers);
     the default reads the experiment's saved answers. Refuses a question any setup has no
     ranking for, so no comparison quietly loses one. ``uncut`` shows every setup's list as its
-    own rules leave it, which is what a reader would get, instead of at production's length."""
+    own rules leave it, which is what a reader would get, instead of at production's length.
+    ``design`` describes a later experiment's setups in place of ``arms``; ``models`` and
+    ``scope`` go into its manifest."""
+    arms = design.arms if design else arms
+    base = design.by_id[design.baseline] if design else BY_ID[B]
     refuse_holdout([f.case_id for f in frozen], deliberate=holdout)
     if outside := {f.case_id for f in frozen} - set(load_suite(suite).case_ids):
         raise ArtifactError(f"not in {suite}: {sorted(outside)}")
@@ -141,13 +148,13 @@ async def build_run(run_id: str, suite: str, frozen: Sequence[Frozen], *, home: 
         ranked, answers = await (rankings(f) if rankings else saved_rankings(f, home))
         if lacking := sorted({a.ranking for a in arms} - set(ranked)):
             raise ArtifactError(f"{f.case_id}: no ranking from {', '.join(lacking)}")
-        picked = await lists(f, ranked, arms, uncut=uncut)
+        picked = await lists(f, ranked, arms, uncut=uncut, base=base)
         ready.append((f, ranked, answers, picked, await cohere_only_product(f)))
-    models: dict[str, ModelSnapshot] = {}
-    for _, _, answers, _, _ in ready:
+    used: dict[str, ModelSnapshot] = dict(models or {})
+    for _, _, answers, _, _ in ready if models is None else ():
         for a in answers.values():
-            models.setdefault("listwise", ModelSnapshot(provider="openai", model=a.model, settings={"effort": a.effort}))
-    rd = RunDir.create(_manifest(run_id, suite, frozen, arms, at, models, note, uncut), home)
+            used.setdefault("listwise", ModelSnapshot(provider="openai", model=a.model, settings={"effort": a.effort}))
+    rd = RunDir.create(_manifest(run_id, suite, frozen, arms, at, used, note, uncut, design, scope or {}), home)
     family = families()
     cases = {c.case_id: c for c in load_cases()}
     texts: dict[str, str] = {}
@@ -163,7 +170,7 @@ async def build_run(run_id: str, suite: str, frozen: Sequence[Frozen], *, home: 
         for arm in arms:
             _write_attempt(rd, run_id, f, cases[f.case_id], picked[arm.arm_id], facts, at)
         atomic_write_text(rd.path / SIDECAR / f"{f.case_id}.json", json.dumps(
-            _sidecar(f, ranked, answers, picked, product, home), ensure_ascii=False, sort_keys=True) + "\n")
+            _sidecar(f, ranked, answers, picked, product, home, base.arm_id), ensure_ascii=False, sort_keys=True) + "\n")
     write_texts(rd.path / TEXTS, texts)
     return rd
 
@@ -186,14 +193,15 @@ def _write_attempt(rd: RunDir, run_id: str, f: Frozen, case: Case, s: Selection,
     ))
 
 
-def _sidecar(f: Frozen, ranked: Mapping[str, Sequence[RankedChunk]], answers: Mapping[str, Answer],
-             picked: Mapping[str, Selection], product: Sequence[RankedChunk], home: Path | None) -> dict[str, Any]:
+def _sidecar(f: Frozen, ranked: Mapping[str, Sequence[RankedChunk]], answers: Mapping[str, Answer | Mapping[str, Any]],
+             picked: Mapping[str, Selection], product: Sequence[RankedChunk], home: Path | None, base: str) -> dict[str, Any]:
     pool = set(f.pool)
     shown_a = [c.chunk_id for c in product]
-    tries = saved(f.case_id, home) if answers else []
+    own = {p: a for p, a in answers.items() if isinstance(a, Answer)}
+    tries = saved(f.case_id, home) if own else []
     return {
         "case_id": f.case_id, "frozen": f.digest, "source": f.source, "pool": f.pool,
-        "matched_count": len(picked[B].natural) if B in picked else next(iter(picked.values())).budget,
+        "matched_count": len(picked[base].natural) if base in picked else next(iter(picked.values())).budget,
         "floors": {COHERE: settings.cohere_include_floor, "listwise": settings.listwise_include_floor},
         "rankings": {name: [[c.chunk_id, c.reranker_score, c.include] for c in cs] for name, cs in ranked.items()},
         "natural": {a: [c.chunk_id for c in s.natural] for a, s in picked.items()},
@@ -202,7 +210,7 @@ def _sidecar(f: Frozen, ranked: Mapping[str, Sequence[RankedChunk]], answers: Ma
         "answers": {p: {"seconds": a.seconds, "input_tokens": a.input_tokens, "output_tokens": a.output_tokens,
                         "cost_usd": a.cost_usd, "model": a.model, "effort": a.effort, "try_no": a.try_no, "draw": a.draw,
                         "refused_tries": [t.problem for t in tries if (t.prompt, t.draw) == (p, a.draw) and not t.valid]}
-                    for p, a in answers.items()},
+                    for p, a in own.items()} | {p: dict(a) for p, a in answers.items() if not isinstance(a, Answer)},
         # Passages readers see with an objection or an answer attached; the judge graded them alone.
         "attached": _attached(f),
         # Production's code with the final AI step off reads every scored candidate.

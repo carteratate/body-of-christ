@@ -20,8 +20,8 @@ from pathlib import Path
 
 from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text, default_home
 from theoeval.calibration.sources import TEXTS, Source, write_texts
-from theoeval.final_selection import EXPERIMENT
-from theoeval.final_selection.arms import FINAL_HEAD_TO_HEAD, side_by_side
+from theoeval.final_selection import EXPERIMENT, is_experiment_run
+from theoeval.final_selection.arms import FINAL_HEAD_TO_HEAD, design_of, side_by_side
 from theoeval.final_selection.build import SIDECAR, sidecars
 from theoeval.hashing import passage_subject_hash, request_hash
 from theoeval.judge.captured import (PreparedJudging, _held, _judged_elsewhere, create_judging_run, pool_version_for,
@@ -86,7 +86,7 @@ def held_requests(home: Path | None = None) -> set[str]:
     """Whole-list and head-to-head requests this experiment already has a valid answer to."""
     out: set[str] = set()
     for path in _judging_runs(home):
-        if path.name.startswith(EXPERIMENT):
+        if is_experiment_run(path.name):
             out |= {j.request_hash for j in RunDir(path).iter(Judgment)
                     if j.task != "passage" and j.status == "valid"}
     return out
@@ -160,7 +160,7 @@ def _list_grades(home: Path | None) -> dict[str, tuple[str, Judgment]]:
     """request hash -> (run, valid grade of a whole list) this experiment's judging gave."""
     out: dict[str, tuple[str, Judgment]] = {}
     for path in _judging_runs(home):
-        if path.name.startswith(EXPERIMENT):
+        if is_experiment_run(path.name):
             for j in RunDir(path).iter(Judgment):
                 if j.task == "set" and j.status == "valid" and not any(f.startswith("reused:") for f in j.flags):
                     out.setdefault(j.request_hash, (path.name, j))
@@ -179,7 +179,9 @@ def plan(source_run: str, home: Path | None = None, *, at: datetime | None = Non
     if not (RunDir.open(source_run, home).path / SIDECAR).is_dir():
         raise ArtifactError(f"{source_run} is not a final-selection run")
     arms = {a.arm_id for a in RunDir.open(source_run, home).manifest().arms}
-    if pairs is None:
+    if pairs is None and "design" in (m := RunDir.open(source_run, home).manifest()).scope:
+        pairs = design_of(m).head_to_head
+    elif pairs is None:
         pairs = pairs_for(arms, uncut=RunDir.open(source_run, home).manifest().scope.get("length") == "natural")
     if any(a.get("draw") for s in sidecars(RunDir.open(source_run, home)).values() for a in s["answers"].values()):
         pairs = ()  # a repeat measures the answers' variation: its lists are graded, never put head to head
@@ -228,7 +230,7 @@ def passage_notes(home: Path | None = None) -> dict[tuple[str, str], dict]:
     judging runs."""
     out: dict[tuple[str, str], dict] = {}
     for path in _judging_runs(home):
-        if not path.name.startswith(EXPERIMENT):
+        if not is_experiment_run(path.name):
             continue
         for j in RunDir(path).iter(Judgment):
             if j.task == "passage" and j.status == "valid" and (j.case_id, j.subject_hash) not in out:

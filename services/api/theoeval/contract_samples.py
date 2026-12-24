@@ -210,7 +210,27 @@ def _selection_samples(home: Path) -> dict[str, Any]:
         if r.status_code != 200:
             raise RuntimeError(f"{path}: {r.status_code} {r.text[:200]}")
         out[name] = r.json()
+    out["models"] = _models_sample(home / "models")
     out["selection_case"]["cards"] = dict(sorted(out["selection_case"]["cards"].items())[:2])
+    return out
+
+
+def _models_sample(home: Path) -> dict[str, Any]:
+    """The model comparison's payload, from its rehearsal."""
+    import asyncio
+
+    from theoeval.model_comparison.rehearsal import rehearse
+    from theoeval.model_comparison.spec import load
+    from theoeval.readapi import make_app
+
+    spec = load("exp007-screening", questions=["legacy-007", "legacy-019", "new-003", "new-019"], repetitions=2)
+    asyncio.run(rehearse(spec, home))
+    r = TestClient(make_app(home)).get("/api/runs/exp007-rehearsal/selection/models")
+    if r.status_code != 200:
+        raise RuntimeError(f"models: {r.status_code} {r.text[:200]}")
+    out = r.json()
+    out["models"]["config"] = {k: out["models"]["config"][k] for k in ("spec", "prompt", "catalog")}
+    out["references"] = dict(sorted(out["references"].items())[:2])
     return out
 
 

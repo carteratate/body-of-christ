@@ -426,8 +426,9 @@ export default async function SelectionPage({
   const has = (id: string) => r.arms.some((a) => a.arm_id === id);
   const label = (id: string) => r.arms.find((a) => a.arm_id === id)?.label ?? id;
   const uncut = r.length === "natural";
-  const rival = uncut && has("G-holistic-quota-only") ? "G-holistic-quota-only" : has("E-holistic-relaxed") ? "E-holistic-relaxed" : "C4-relaxed";
-  const top = has("B-production") && has(rival) ? swings(r, "B-production", rival) : [];
+  const today = r.baseline ?? "B-production";
+  const rival = !has("B-production") ? (r.comparisons[0]?.second ?? today) : uncut && has("G-holistic-quota-only") ? "G-holistic-quota-only" : has("E-holistic-relaxed") ? "E-holistic-relaxed" : "C4-relaxed";
+  const top = has(today) && has(rival) ? swings(r, today, rival) : [];
   const missed = r.questions
     .filter((q) => (q.avoidable ?? 0) > 0)
     .sort((a, b) => b.avoidable! - a.avoidable!)
@@ -460,7 +461,7 @@ export default async function SelectionPage({
       {madeUp && c.graded > 0 && (
         <p className="empty">Rehearsal: these passages and grades are invented, so the numbers mean nothing.</p>
       )}
-      <RunNav runId={v.run.run_id} active="Selection" query="" selection />
+      <RunNav runId={v.run.run_id} active="Selection" query="" selection models={v.models} />
 
       <h2>Which rules each setup keeps</h2>
       <Rulebook arms={r.arms.map((a) => ({ ...a, source_cap: !a.dropped.includes("source_cap"), guarantee: !a.dropped.includes("guarantee"), quota: !a.dropped.includes("quota") }))} />
@@ -515,7 +516,7 @@ export default async function SelectionPage({
             The overall score is one opinion about what matters. Move the weights to see which results depend on it. Everything else on this
             page keeps the official score.
           </p>
-          <WeightsPanel runId={v.run.run_id} data={w} arms={r.arms} start={typeof start === "string" ? start : null} />
+          <WeightsPanel runId={v.run.run_id} data={w} arms={r.arms} start={typeof start === "string" ? start : null} baseline={today} />
 
           <h2>Setups in full</h2>
           <Averages r={r} />
@@ -544,8 +545,12 @@ export default async function SelectionPage({
           </p>
           <Losses r={r} />
 
-          <h2>What production&apos;s three rules do</h2>
-          <Rules r={r} />
+          {Object.keys(r.rules).length > 0 && (
+            <>
+              <h2>What production&apos;s three rules do</h2>
+              <Rules r={r} />
+            </>
+          )}
         </>
       )}
 
@@ -604,12 +609,12 @@ export default async function SelectionPage({
             {top.length > 0 && (
               <section className="panel">
                 <h3>
-                  Biggest score changes from &ldquo;{label("B-production")}&rdquo; to &ldquo;{label(rival)}&rdquo;
+                  Biggest score changes from &ldquo;{label(today)}&rdquo; to &ldquo;{label(rival)}&rdquo;
                 </h3>
                 <ul>
                   {top.map((q) => (
                     <li key={q.case_id}>
-                      <Link href={to(q.case_id, `?setup=${rival}&against=B-production`)}>{q.question}</Link> ({signed(q.by)}
+                      <Link href={to(q.case_id, `?setup=${rival}&against=${today}`)}>{q.question}</Link> ({signed(q.by)}
                       {!q.whole && ", passages only"})
                     </li>
                   ))}

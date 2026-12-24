@@ -30,11 +30,11 @@ from theoeval.hashing import sha256
 FORMAT = 1
 
 
-def experiment_dir(home: Path | None = None, *parts: str) -> Path:
+def experiment_dir(home: Path | None = None, *parts: str, experiment: str | None = None) -> Path:
     root = (home or default_home()).resolve()
     if (repo := _inside_git(root)) is not None:
         raise ArtifactError(f"experiment inputs stay outside Git; {root} is inside {repo}")
-    return root.joinpath("experiments", EXPERIMENT, *parts)
+    return root.joinpath("experiments", experiment or EXPERIMENT, *parts)
 
 
 def canonical(value: Any) -> str:
@@ -124,8 +124,8 @@ def write(frozen: Frozen, home: Path | None = None, folder: str = "frozen") -> P
     return path
 
 
-def read(case_id: str, home: Path | None = None, folder: str = "frozen") -> Frozen:
-    raw = json.loads(path_for(case_id, home, folder).read_text("utf-8"))
+def read(case_id: str, home: Path | None = None, folder: str = "frozen", *, experiment: str | None = None) -> Frozen:
+    raw = json.loads((experiment_dir(home, folder, experiment=experiment) / f"{case_id}.json").read_text("utf-8"))
     body = raw["frozen"]
     if body.get("format") != FORMAT:
         raise ArtifactError(f"{case_id}: frozen format {body.get('format')}; this code reads {FORMAT}")
@@ -136,5 +136,5 @@ def read(case_id: str, home: Path | None = None, folder: str = "frozen") -> Froz
     return frozen
 
 
-def frozen_ids(home: Path | None = None, folder: str = "frozen") -> list[str]:
-    return sorted(p.stem for p in experiment_dir(home, folder).glob("*.json"))
+def frozen_ids(home: Path | None = None, folder: str = "frozen", *, experiment: str | None = None) -> list[str]:
+    return sorted(p.stem for p in experiment_dir(home, folder, experiment=experiment).glob("*.json"))

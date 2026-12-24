@@ -42,7 +42,7 @@ def _cards(q: Question, ids: Sequence[str], arm: str) -> list[dict[str, Any]]:
     card within that list; ``reach`` is its score from the setup's own ranking."""
     by = {c["passage_id"]: c for c in q["candidates"]}
     labels = (q["setups"][arm]["whole_list"] or {}).get("labels", {})
-    ranking = BY_ID[arm].ranking
+    ranking = BY_ID[arm].ranking if arm in BY_ID else arm  # a model's setup is named after its ranking
     return [{"passage_id": i, "grade": by[i]["grade"], "collection": by[i]["collection"], "work": by[i]["work"],
              "label": labels.get(i, {}).get("label"),
              "ai_score": (by[i]["cohere"] if ranking == COHERE else by[i]["rankings"][ranking])["score"]} for i in ids]

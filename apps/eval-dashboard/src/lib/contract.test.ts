@@ -16,6 +16,7 @@ import type {
   QualityView,
   ReliabilityView,
   CitationsView,
+  ModelsView,
   RunListing,
   SelectionCase,
   SelectionView,
@@ -39,6 +40,7 @@ import reliabilitySynthetic from "./contract/reliability_synthetic.json";
 import citations from "./contract/citations.json";
 import citationsSynthetic from "./contract/citations_synthetic.json";
 import runs from "./contract/runs.json";
+import models from "./contract/models.json";
 import selection from "./contract/selection.json";
 import selectionCase from "./contract/selection_case.json";
 import step1 from "./contract/step1_overview.json";
@@ -81,6 +83,7 @@ const checked = {
   funnelPart: funnelPart satisfies Widen<FunnelDetail>,
   funnelPartSynthetic: funnelPartSynthetic satisfies Widen<FunnelDetail>,
   selection: selection satisfies Widen<SelectionView>,
+  models: models satisfies Widen<ModelsView>,
   selectionCase: selectionCase satisfies Widen<SelectionCase>,
   step1: step1 satisfies Widen<Overview>,
 };

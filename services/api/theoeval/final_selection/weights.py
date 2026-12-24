@@ -21,7 +21,7 @@ from statistics import mean
 from typing import Any
 
 from theoeval.bootstrap import _percentile
-from theoeval.final_selection.arms import B, COMPARISONS, asked as comparisons_of
+from theoeval.final_selection.arms import B, COMPARISONS, Design, asked as comparisons_of
 from theoeval.scoring import ORIGINAL
 
 PARTS = ("R", "Y", "P", "C", "H")
@@ -122,7 +122,7 @@ def best(parts: Mapping[str, Mapping[str, float]], weights: Mapping[str, float],
     return sorted((a for a, v in scores.items() if v >= top - MARGIN), key=lambda a: -scores[a])
 
 
-def view(data: Rows, arms: Sequence[str], weights: Mapping[str, float]) -> dict[str, Any]:
+def view(data: Rows, arms: Sequence[str], weights: Mapping[str, float], design: Design | None = None) -> dict[str, Any]:
     """Everything the score says under ``weights``, beside what it says officially."""
     w, official = normalised(weights), PRESETS["original"]["weights"]
     # One set of questions for every setup, so two averages never rest on different ones.
@@ -138,7 +138,9 @@ def view(data: Rows, arms: Sequence[str], weights: Mapping[str, float]) -> dict[
         ordered = sorted(arms, key=lambda a: -(average(x[a]) or 0))
         return {a: i for i, a in enumerate(ordered, 1)}
 
-    asked = comparisons_of(arms)
+    asked = design.comparisons if design else comparisons_of(arms)
+    declared = design.declared if design else COMPARISONS
+    base = design.baseline if design else B
     levels = (0.95, 1 - 0.05 / max(1, len(asked)))
 
     def compare(a: str, b: str) -> dict[str, Any]:
@@ -159,16 +161,16 @@ def view(data: Rows, arms: Sequence[str], weights: Mapping[str, float]) -> dict[
         "setups": [{"arm_id": a, "score": average(value[a]), "official_score": average(was[a]), "place": now[a],
                     "official_place": then[a],
                     "points": {p: w[p] * mean(q["parts"][a][p] for q in data) if data else None for p in PARTS},
-                    "against_production": compare(B, a) if B in arms and a != B else None} for a in arms],
-        "comparisons": [{**compare(a, b), "asks": asks, "exploratory": (a, b, asks) not in COMPARISONS}
+                    "against_production": compare(base, a) if base in arms and a != base else None} for a in arms],
+        "comparisons": [{**compare(a, b), "asks": asks, "exploratory": (a, b, asks) not in declared}
                         for a, b, asks in asked],
         "planned": len(asked), "agreement": agreement(data, w), "winner_changes": moved,
     }
 
 
-def robustness(data: Rows, arms: Sequence[str]) -> dict[str, Any]:
+def robustness(data: Rows, arms: Sequence[str], design: Design | None = None) -> dict[str, Any]:
     """The three named weightings side by side, and which orderings of two setups hold in all."""
-    views = {k: view(data, arms, p["weights"]) for k, p in PRESETS.items()}
+    views = {k: view(data, arms, p["weights"], design) for k, p in PRESETS.items()}
     order = {k: {s["arm_id"]: s["score"] for s in v["setups"]} for k, v in views.items()}
     flips = []
     if data and arms:

@@ -19,4 +19,12 @@ changes ``app/``: the setups call production's own step functions.
 The design, methods and commands are in docs/eval/experiment-006.md.
 """
 
+import re
+
 EXPERIMENT = "exp006"
+
+
+def is_experiment_run(name: str) -> bool:
+    """Whether a run belongs to a final-selection experiment (``exp006-...``, ``exp007-...``).
+    Their judging runs share one pool of grades, so one experiment's answers serve the next."""
+    return re.match(r"exp\d{3}\b", name) is not None
