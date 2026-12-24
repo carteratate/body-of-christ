@@ -128,10 +128,11 @@ LETTERS = tuple(
         (5, "thecompleteascet22liguuoft",
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
-STAGED = (VICTORIES, TRUE_SPOUSE, DIGNITY,
+STAGED = (TRUE_SPOUSE, DIGNITY,
           HOLY_MASS, PREACHING, MISCELLANY, *LETTERS)
 
-VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST)
+VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
+           VICTORIES)
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").
@@ -155,14 +156,18 @@ _BOOKS = frozenset("""
     John Act Acts Rom Cor Gal Eph Phil Col Thess Tim Tit Heb Jas Pet Apoc Rev
 """.split())
 _MARKERS = frozenset("v ver chap cap ch c l lib n p pp q a art d dist sect tom".split())
+# A day stands after its month ("September 2 or 10").
+_MONTHS = frozenset("""January February March April May June July August September October
+    November December""".split())
 
 
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
-    a book or a reference's marker with its stop, or after another figure and a comma."""
+    a book or a reference's marker with its stop, after another figure and a comma, or after
+    a month."""
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
-    if re.fullmatch(r"\d+,", word):
+    if re.fullmatch(r"\d+,", word) or word in _MONTHS:
         return True
     if word.endswith(".") and (bare := word[:-1]):
         # A saint's name ending a sentence ("says St. John. 3 And") is no citation.
