@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -95,7 +96,7 @@ export default function UpdatePasswordPage() {
         <div className="w-full max-w-sm rounded-xl border border-brand-muted/20 bg-brand-surface p-6 text-center">
           <h1 className="font-brand text-xl font-semibold text-brand-primary">This reset link can&apos;t be used</h1>
           <p className="mt-3 text-sm leading-6 text-brand-muted">It may have expired or already been used. Request a new password reset email to continue.</p>
-          <a href="/login" className="mt-6 inline-block rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg">Go to sign in</a>
+          <a href="/login" className={`mt-6 inline-block rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg ${GOLD_LIFT}`}>Go to sign in</a>
         </div>
       </div>
     );
@@ -153,7 +154,7 @@ export default function UpdatePasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-md bg-brand-accent py-2 text-sm font-semibold text-brand-bg hover:opacity-90 disabled:opacity-50 transition-opacity"
+                className={`w-full rounded-md bg-brand-accent py-2 text-sm font-semibold text-brand-bg disabled:opacity-50 ${GOLD_LIFT}`}
               >
                 {loading ? "Updating…" : "Update password"}
               </button>

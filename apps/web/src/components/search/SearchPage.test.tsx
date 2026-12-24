@@ -55,6 +55,8 @@ const guestGateMocks = vi.hoisted(() => ({
   searchCount: 0,
   requestSignup: vi.fn(),
   recordCompletedSearch: vi.fn(),
+  requestedSearchKey: null as string | null,
+  clearRequestedSearch: vi.fn(),
 }));
 const trialMocks = vi.hoisted(() => ({
   preferenceDraft: {
@@ -75,7 +77,10 @@ vi.mock("@/lib/trial", () => ({
   getGuestSessionToken: () => "guest-session-token-with-at-least-32-chars",
   getGuestPreferenceDraft: () => trialMocks.preferenceDraft,
   saveGuestPreferenceDraft: trialMocks.savePreferenceDraft,
-  GUEST_SEARCH_LIMIT: 2,
+  GUEST_SEARCH_LIMIT: 3,
+  guestSearchesLeftLabel: (used: number) => `${3 - used} of 3 trial searches left`,
+  GUEST_SEARCH_PREFIX: "theocorpus-guest-search:",
+  peekGuestSessionTag: () => "test-session",
 }));
 
 vi.mock("@/components/layout/AppShell", () => ({
@@ -254,8 +259,11 @@ afterEach(() => {
     last_standard_quota: 3,
   };
   guestGateMocks.searchCount = 0;
+  guestGateMocks.requestedSearchKey = null;
   animationMocks.onFiltersReady = null;
   sessionStorage.clear();
+  Object.keys(localStorage).filter((k) => k.startsWith("theocorpus-guest-search:"))
+    .forEach((k) => localStorage.removeItem(k));
 });
 
 describe("SearchPage restore lifecycle", () => {
@@ -1208,7 +1216,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     act(() => streamCallbacks.onRateLimit(20, "per_minute"));
 
     expect(screen.getByText(/Grace perfects nature/)).toBeTruthy();
-    expect(screen.getByRole("dialog", { name: "Search Limit Reached" })).toBeTruthy();
+    expect(screen.getByRole("dialog", { name: "One moment" })).toBeTruthy();
   });
 
   it("records one guest trial use at results readiness and not again at done", async () => {
@@ -1264,7 +1272,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     testState.params = "";
     testState.token = null;
     testState.userId = null;
-    guestGateMocks.searchCount = 2;
+    guestGateMocks.searchCount = 3;
     render(<SearchPage isGuest />);
 
     fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
@@ -1292,7 +1300,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     fireEvent.click(screen.getByRole("button", { name: "Animation ready" }));
     expect(await screen.findByText(/Grace perfects nature/)).toBeTruthy();
 
-    guestGateMocks.searchCount = 2;
+    guestGateMocks.searchCount = 3;
     fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "another" } });
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
@@ -1343,7 +1351,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
     act(() => callbacks[0].onRateLimit(5, "per_minute"));
-    expect(await screen.findByRole("dialog", { name: "Search Limit Reached" })).toBeTruthy();
+    expect(await screen.findByRole("dialog", { name: "One moment" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Retry search" }));
 
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledTimes(2));
@@ -1397,6 +1405,62 @@ describe("SearchPage animation-gated stream reveal", () => {
     view.rerender(<SearchPage isGuest />);
     await waitFor(() => expect(sessionStorage.getItem("theocorpus-guest-current-results")).toBeNull());
     expect(screen.getByText("Empty search")).toBeTruthy();
+  });
+
+  it("keeps each shown guest search in this browser and opens an earlier one without searching", async () => {
+    testState.params = "";
+    testState.token = null;
+    testState.userId = null;
+    let streamCallbacks!: SearchStreamCallbacks;
+    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
+      streamCallbacks = callbacks;
+      callbacks.onChunk(streamedPassage);
+      callbacks.onResultsReady?.(1, 2);
+    });
+    const view = render(<SearchPage isGuest />);
+    expect(screen.getByText("3 of 3 trial searches left")).toBeTruthy();
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
+    // The API's count of the session's searches reaches the shell.
+    expect(guestGateMocks.recordCompletedSearch).toHaveBeenCalledWith(2);
+    fireEvent.click(screen.getByRole("button", { name: "Animation ready" }));
+    // Reading results is not interrupted by the count.
+    expect(screen.queryByText(/trial searches left/)).toBeNull();
+    const keptKeys = () => Object.keys(localStorage).filter((k) => k.startsWith("theocorpus-guest-search:"));
+    // Kept as soon as its results are shown; completing it updates the same entry.
+    expect(keptKeys()).toHaveLength(1);
+    act(() => streamCallbacks.onDone(null, 1, "success", { bible: "results" }, true));
+
+    expect(keptKeys()).toHaveLength(1);
+    const kept = JSON.parse(localStorage.getItem(keptKeys()[0])!);
+    expect(kept).toMatchObject({ query: "grace", outcome: "success", session: "test-session" });
+
+    localStorage.setItem("theocorpus-guest-search:guest-earlier", JSON.stringify({
+      session: "test-session",
+      key: "guest-earlier",
+      startedAt: Date.now() - 60_000,
+      savedAt: Date.now() - 50_000,
+      query: "an earlier guest search",
+      passages: [{ ...streamedPassage, explanation: null }],
+      searchId: null,
+      collections: ["bible"],
+      translation: "WEB-C",
+      quota: 3,
+      visibleCollections: ["bible"],
+      outcome: "success",
+      collectionOutcomes: { bible: "results" },
+      deliveryOutcome: null,
+    }));
+    guestGateMocks.requestedSearchKey = "guest-earlier";
+    view.rerender(<SearchPage isGuest />);
+
+    expect(await screen.findByText("an earlier guest search")).toBeTruthy();
+    expect(guestGateMocks.clearRequestedSearch).toHaveBeenCalled();
+    expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce();
+    expect(JSON.parse(sessionStorage.getItem("theocorpus-guest-current-results") ?? "null"))
+      .toMatchObject({ key: "guest-earlier", query: "an earlier guest search" });
   });
 
   it("restores a guest focused fallback reason from browser session storage", async () => {

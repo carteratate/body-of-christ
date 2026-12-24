@@ -184,6 +184,7 @@ SACRAMENTS_2 = Volume("preuss-pohle-9-sacraments-2", "sacramentsdogmat02pohluoft
                               # Both copies compared, 22 Dec 2026: the same title page, edition
                               # statement, publisher, imprimatur, copyright and pages around it.
                               supplied=(("58", "thesacraments02pohluoft", 69, "illegible"),)),
+                      adaptation="adapted and edited by Arthur Preuss",
                       first_published=1916)
 
 # The second edition. Dated by the first edition's title page, 1917, which is its copyright
@@ -197,6 +198,7 @@ SACRAMENTS_3 = Volume("preuss-pohle-10-sacraments-3", "sacramentsdogmat03pohluof
                               "Adapted and edited by Arthur Preuss; second, revised edition",
                               copyright=1917, nihil_obstat="15 Nov. 1917",
                               imprimatur="16 Nov. 1917", publisher="B. Herder Book Co."),
+                      adaptation="adapted and edited by Arthur Preuss",
                       first_published=1917)
 
 # The second edition. Dated by the first edition's title page, 1917, which is its copyright
@@ -212,6 +214,7 @@ SACRAMENTS_4 = Volume("preuss-pohle-11-sacraments-4", "sacramentsdogmat04pohluof
                               "Adapted and edited by Arthur Preuss; second, revised edition",
                               copyright=1917, nihil_obstat="2 Apr. 1918",
                               imprimatur="3 Apr. 1918", publisher="B. Herder Book Co."),
+                      adaptation="adapted and edited by Arthur Preuss",
                       first_published=1917)
 
 # The second edition. Dated by the first edition's title page, 1917, which is its copyright
@@ -226,6 +229,7 @@ ESCHATOLOGY = Volume("preuss-pohle-12-eschatology", "eschatology00pohluoft", "es
                              "Adapted and edited by Arthur Preuss; second, revised edition",
                              copyright=1917, nihil_obstat="17 May 1918",
                              imprimatur="18 May 1918", publisher="B. Herder Book Co."),
+                     adaptation="adapted and edited by Arthur Preuss",
                      first_published=1917)
 
 # Koch's Handbook of Moral Theology, for students: a manual, as his "Lehrbuch" is. No title

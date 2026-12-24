@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { authStateFromClaims, redirectWithSession, type AuthState } from "@/lib/supabase/middleware";
+import { carriedLinkMarkers } from "@/lib/analytics-rules";
 
 export default async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -41,7 +42,14 @@ export default async function middleware(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl;
-  const redirect = (path: string) => redirectWithSession(new URL(path, request.url), supabaseResponse);
+  // An analytics link's markers (`?internal=`, a valid `?ref=`) survive the redirect,
+  // validated, so a signed-in visit to "/?internal=1" still marks the browser.
+  const markers = carriedLinkMarkers(request.nextUrl.search);
+  const redirect = (path: string) => {
+    const target = new URL(path, request.url);
+    for (const [key, value] of markers) target.searchParams.set(key, value);
+    return redirectWithSession(target, supabaseResponse);
+  };
 
   // Returning users go straight to the app.
   if (pathname === "/") {
@@ -66,12 +74,18 @@ export default async function middleware(request: NextRequest) {
     return supabaseResponse;
   }
 
-  if (pathname === "/guest/about" || pathname === "/guest/about/sources" || pathname === "/guest/feedback") {
+  // The curated example (WS5) is for visitors without an account: a signed-in one is
+  // already past the landing page, so the app's own search is where they belong.
+  if (pathname === "/guest/example") {
+    return auth === "signed-in" ? redirect("/search") : supabaseResponse;
+  }
+
+  if (pathname === "/guest/about" || pathname === "/guest/about/sources" || pathname === "/guest/feedback" || pathname === "/guest/sources") {
     if (auth === "signed-in") return redirect(pathname.replace("/guest", ""));
     return supabaseResponse;
   }
 
-  if (auth === "signed-out" && (pathname === "/about" || pathname === "/about/sources" || pathname === "/feedback")) {
+  if (auth === "signed-out" && (pathname === "/about" || pathname === "/about/sources" || pathname === "/feedback" || pathname === "/sources")) {
     return redirect(`/guest${pathname}`);
   }
 
@@ -103,6 +117,7 @@ export const config = {
     "/feedback/:path*",
     "/about/:path*",
     "/guest/:path*",
+    "/sources",
     "/bookmarks/:path*",
     "/reader/:path*",
     "/login",

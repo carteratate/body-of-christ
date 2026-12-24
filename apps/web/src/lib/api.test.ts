@@ -362,6 +362,22 @@ describe("streamGuestSearch", () => {
     expect(cb.onRateLimit).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["guest_ip_limit", "daily"],
+    ["trial_pending", "per_minute"],
+  ] as const)("treats a passing guest refusal (%s) as a %s rate limit, not the end of the trial", async (detail, type) => {
+    const cb = callbacks();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(
+      JSON.stringify({ detail }),
+      { status: 429, headers: { "Content-Type": "application/json" } },
+    )));
+
+    await streamGuestSearch("guest-session-token-with-at-least-32-chars", "grace", { collections: ["bible"] }, 3, cb);
+
+    expect(cb.onError).not.toHaveBeenCalled();
+    expect(cb.onRateLimit).toHaveBeenCalledWith(null, type);
+  });
+
   it("classifies other guest limits as per-minute without Retry-After", async () => {
     const cb = callbacks();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(
