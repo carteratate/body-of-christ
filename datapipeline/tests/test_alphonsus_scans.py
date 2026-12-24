@@ -548,6 +548,36 @@ def test_letters_2_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_letters_3_builds_whole():
+    vol = A.LETTERS[2]
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Letters 755 to 1065, then the seven of the supplement, which the print numbers afresh.
+    assert [k.split("/")[-1] for k in chapters] == (
+        [f"letter-{n}" for n in range(755, 1066)] + [f"supplement-{n}" for n in range(1, 8)])
+    labels = dict((p.chapter_key.split("/")[-1], p.chapter_label) for p in doc.passages)
+    assert labels["supplement-1"].startswith("Supplementary Letter 1: To Mgr. Teodoro Basta")
+    assert not any("the same" in label.lower() for label in labels.values())
+    assert doc.year == 1774 and doc.metadata["genre"] == "letter"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The editor's summaries and source lines (rule G); the answers others gave to the
+    # petitions in Letters 810 and 834.
+    for gone in ("After the original", "After an old copy", "Tannoia, Book iv",
+                 "following rescript was addressed", "RATTA, Regent",
+                 "The answer to this petition", "MARQUIS CITO"):
+        assert gone not in text, gone
+    # Numbers the text means, not note calls: a rate and a Latin date's.
+    assert "I must give 10 per cent. of my pension" in text
+    assert A._keeps("sub die 23 Septembris", 7)
+    assert "In § 2 and 3 of this Rule" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_cut_names_its_text_by_its_first_and_last_words():
     data = {"metadata": {"scan_id": "a"}, "passages": [
         {"id": "0001", "pages": ["1"], "leaves": [1],

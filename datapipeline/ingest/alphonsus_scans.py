@@ -134,11 +134,12 @@ LETTERS = tuple(
         (5, "thecompleteascet22liguuoft",
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
-STAGED = LETTERS[2:]
+STAGED = LETTERS[3:]
 
 VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
            VICTORIES, TRUE_SPOUSE, DIGNITY, HOLY_MASS, PREACHING,
-           MISCELLANY, LETTERS[0], LETTERS[1])
+           MISCELLANY, LETTERS[0], LETTERS[1],
+           LETTERS[2])
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most"), save
@@ -173,18 +174,21 @@ _NUMBERED = frozenset(("year", "chapter", "decision", "§"))
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
     a book or a reference's marker with its stop, after another figure and a comma, after
-    a month, a word that numbers ("the year 33", "chapter 10") or "§", or closing a range ("5 to 7"); or before "sent.",
-    a book of the Sentences ("In 4 sent."), or an hour ("at 13 o'clock"); or ending a
-    paragraph after a colon ("Lady pies: 4")."""
+    a month, a word that numbers ("the year 33", "chapter 10") or "§", or closing a range or a pair ("5 to 7", "§ 2 and 3"); or before "sent.",
+    a book of the Sentences ("In 4 sent."), an hour ("at 13 o'clock"),
+    "per cent" or a Latin month ("die 23 Septembris"); or ending a paragraph after a colon
+    ("Lady pies: 4")."""
     if re.match(r" \d{1,2}(?=\n|$)", text[at:]) and text[:at].endswith(":"):
         return True
-    if re.match(r" \d sent\.| \d{1,2}(?: or at \d\.\d\d)? o'clock", text[at:]):
+    if re.match(r" \d sent\.| \d{1,2}(?: or at \d\.\d\d)? o'clock"
+                r"| \d{1,2} (?:per cent|Januarii|Februarii|Martii|Aprilis|Maii|Junii|Julii"
+                r"|Augusti|Septembris|Octobris|Novembris|Decembris)\b", text[at:]):
         return True
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
     if re.fullmatch(r"\d+,", word) or word in _NUMBERED or word in _MONTHS:
         return True
-    if word == "to" and len(before) > 1 and before[-2].isdigit():
+    if word in ("to", "and") and len(before) > 1 and before[-2].isdigit():
         return True
     if word.endswith(".") and (bare := word[:-1]):
         # A saint's name ending a sentence ("says St. John. 3 And") is no citation.

@@ -83800,6 +83800,48 @@
   "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1886)"
  },
  {
+  "work_id": "medieval/theologians-thecompleteascet20liguuoft-letters-3",
+  "document_id": "53d49446-7095-57d5-ad23-54edad1f2b1d",
+  "collection": "medieval",
+  "source_key": "theologians/thecompleteascet20liguuoft/letters-3",
+  "title": "Letters of St. Alphonsus, General Correspondence: Last Years",
+  "author": "Alphonsus Liguori",
+  "frozen_on": "2026-12-24",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "letter",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1774,
+  "date_display": "1774 to 1787",
+  "translation": "",
+  "source_credit": "Translation edited by Eugene Grimm (Centenary Edition, 1894)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1894)"
+ },
+ {
   "work_id": "medieval/theologians-thecompleteasceticalworksofst-alphonsusvolume3-great-means",
   "document_id": "d9b5cb58-c453-5627-89f8-f5c34799427e",
   "collection": "medieval",
