@@ -256,7 +256,7 @@ def test_the_passion_builds_whole():
 
 
 def test_a_year_and_a_range_keep_their_figures():
-    text = "in the year 33 after the birth of Christ; 5 to 7 Jesus, having taken leave"
+    text = "in the year 33 after the birth of Christ.\n\n5 to 7 Jesus, having taken leave"
     assert A.strip_calls(text) == text
     assert A.strip_calls("he came to 3 the city") == "he came to the city"
 
