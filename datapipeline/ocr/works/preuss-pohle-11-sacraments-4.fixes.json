@@ -3780,5 +3780,11 @@
   "find": "that the invisible rite is",
   "replace": "that the invisible [visible] rite is",
   "why": "p. 98: the print has 'invisible rite' where the outward, visible rite is meant (every edition seen, 1917 to 1929). No edition seen corrects it; the intended word added in brackets (Carter's rule for printed mistakes that change the sense, 22 Dec 2026). Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "τᾶς χεῖρας",
+  "replace": "τὰς χεῖρας",
+  "why": "p. 56: misprint: the print has 'τᾶς' (the same words stand rightly as 'τὰς' higher on the page). Checked against the page image."
  }
 ]
