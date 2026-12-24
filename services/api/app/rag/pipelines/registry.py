@@ -14,12 +14,14 @@ unenriched collections works without a separate pipeline.
 """
 from __future__ import annotations
 
+import dataclasses
 import math
 from dataclasses import dataclass
 
 from app.rag.steps.budget import TerminalSeats
+from app.rag.steps.citation_retrieval import CitationConfig
 from app.rag.steps.retrieve_fts import FTS_MODES, FtsMode
-from app.rag.steps.rerank import RerankConfig
+from app.rag.steps.rerank import FastlaneRerankConfig, RerankConfig
 
 
 @dataclass(frozen=True)
@@ -67,8 +69,14 @@ class RetrievalConfig:
     # off; they change nothing against a collection without quantization.
     qdrant_oversampling: float | None = None
     qdrant_rescore: bool | None = None
+    # The direct-vector path: the question's own embedding searched in Qdrant. Like
+    # `fts`, an ablation control for the path-subset arms (#695 experiment 3), not a
+    # production option. Off, the question is not embedded at all.
+    query: bool = True
 
     def __post_init__(self) -> None:
+        if not (self.query or self.hyde or self.fts):
+            raise ValueError("a retrieval needs at least one path (query, hyde or fts)")
         # `settings.rrf_k` is validated by pydantic and no request field reaches
         # rrf_k, so a hand-edited literal here is the only way a bad value gets in
         # — and it fails silently: `_rrf_merge` takes a per-family `max` against
@@ -90,6 +98,8 @@ class PipelineConfig:
     name: str
     retrieval: RetrievalConfig
     rerank: RerankConfig
+    # Evaluation only (#728): citation-directed retrieval. None in every PIPELINES entry.
+    citation: CitationConfig | None = None
 
 
 def _p(name: str, *, hyde: bool = True, fts: bool = True,
@@ -193,4 +203,178 @@ PIPELINES: dict[str, PipelineConfig] = {
         seats=TerminalSeats(minimum=10, total=80, maximum=25), fts_mode="min_match",
         hyde_sample=1,
     ),
+}
+
+
+# --- Fastlane (#690): evaluation only, never offered to a search --------------------
+#
+# Eight arms, one bit each for HyDE, the dedicated reranker (Cohere) and the listwise
+# LLM call: "000" is fusion alone, "111" every stage. Everything else is production's
+# (keyword search on and matching half the terms, RRF k and Qdrant settings from the
+# deployment, Luna at its default model and effort). They live here and not in
+# PIPELINES, so no route, saved search or `run_eval_suite.py --pipelines` reaches them
+# by name; the evaluation platform asks for them through `fastlane_arm`.
+#
+# Routes the production rule cannot express use `FastlaneRerankConfig`: "x00" ends at
+# fusion and "x01" seats each collection's first `FASTLANE_LLM_SEATS` in RRF order for
+# the listwise call. "x10" is Cohere alone (terminal, as `hyde_cohere`) and "x11" is
+# production's Cohere -> listwise with its seats. A HyDE-off arm derives its retrieval
+# depth from its path count, as `nohyde_cohere` does.
+FASTLANE_LLM_SEATS = TerminalSeats(minimum=10, total=80, maximum=25)
+
+# Production, pinned: the control every Fastlane comparison is read against. A test
+# holds it equal to `PIPELINES[_PRODUCTION_PIPELINE]`, so moving production fails
+# until this is re-pinned on purpose, and holds "111" equal to it.
+FASTLANE_CONTROL = PIPELINES["hyde_cohere_luna_seats10t80_ftsminmatch"]
+
+
+def _fastlane(bits: str) -> PipelineConfig:
+    hyde, cohere, listwise = (b == "1" for b in bits)
+    retrieval = RetrievalConfig(hyde=hyde, fts=True, fts_mode="min_match")
+    rerank: RerankConfig
+    if cohere:
+        rerank = RerankConfig(
+            use_cohere=True, llm_provider="luna" if listwise else None,
+            terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
+        )
+    else:
+        rerank = FastlaneRerankConfig(
+            use_cohere=False, llm_provider="luna" if listwise else None,
+            terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
+        )
+    return PipelineConfig(name=f"fastlane_{bits}", retrieval=retrieval, rerank=rerank)
+
+
+FASTLANE_ARMS: dict[str, PipelineConfig] = {
+    bits: _fastlane(bits)
+    for bits in (f"{n:03b}" for n in range(8))
+}
+
+
+def _path_arm(bits: str) -> PipelineConfig:
+    """Production's control with only the paths ``bits`` names (direct vector, HyDE,
+    keyword), every other setting kept. k stays pinned at the control's three-path depth,
+    so removing a path does not also deepen the others (`retrieval_k_override`)."""
+    from app.config import settings
+    from app.rag.steps.budget import retrieval_k
+
+    query, hyde, fts = (b == "1" for b in bits)
+    retrieval = dataclasses.replace(
+        FASTLANE_CONTROL.retrieval, query=query, hyde=hyde, fts=fts,
+        retrieval_k_override=retrieval_k(settings.cohere_max_pool, 3),
+    )
+    return dataclasses.replace(FASTLANE_CONTROL, name=f"paths_{bits}", retrieval=retrieval)
+
+
+# The seven non-empty subsets of (direct vector, HyDE, keyword), named by those bits,
+# e.g. "101" is direct vector and keyword without HyDE. "111" is the control with k
+# pinned at the depth the control already uses. Kept out of PIPELINES like the Fastlane
+# arms; resolve one with `path_arm`.
+PATH_ARMS: dict[str, PipelineConfig] = {
+    bits: _path_arm(bits) for bits in (f"{n:03b}" for n in range(1, 8))
+}
+
+
+def path_arm(bits: str) -> PipelineConfig:
+    try:
+        return PATH_ARMS[bits]
+    except KeyError:
+        raise ValueError(f"unknown path arm {bits!r}; expected one of {sorted(PATH_ARMS)}") from None
+
+
+def fastlane_arm(bits: str) -> PipelineConfig:
+    """A Fastlane arm by its bits (HyDE, Cohere, listwise), e.g. "101"; "control" for
+    the pinned production arm."""
+    if bits == "control":
+        return FASTLANE_CONTROL
+    try:
+        return FASTLANE_ARMS[bits]
+    except KeyError:
+        raise ValueError(f"unknown Fastlane arm {bits!r}; expected one of "
+                         f"{sorted(FASTLANE_ARMS)} or 'control'") from None
+
+
+# --- citation-directed retrieval (#728), evaluation only ----------------------------------
+#
+# Every arm starts from production's control, so the only difference is the citations.
+# Names: `cite_alone_<downstream>_c<cap>`, `cite_rrf_c<cap>`,
+# `cite_cohere_<expand|sub>_c<cap>` and `cite_seats_<expand|sub>_c<cap>`, then the
+# catalogue level and the proposer model, e.g. `cite_seats_sub_c8_A2_luna`. Kept out of
+# PIPELINES like the Fastlane and path arms; resolve one with `citation_arm`.
+
+CITATION_DEFAULT_CAP = {"alone": 25, "rrf": 8, "cohere_pool": 8, "listwise_seats": 8}
+_CITE_MODES = {"alone": "alone", "rrf": "rrf", "cohere": "cohere_pool", "seats": "listwise_seats"}
+_CITE_PLACEMENTS = {"expand": "expand", "sub": "substitute"}
+
+
+def _alone_rerank(downstream: str) -> RerankConfig:
+    """Configuration 1's four downstream choices, as the Fastlane arms build them."""
+    if downstream == "both":
+        return FASTLANE_CONTROL.rerank
+    if downstream == "cohere":
+        return RerankConfig(use_cohere=True, llm_provider=None)
+    return FastlaneRerankConfig(
+        use_cohere=False, llm_provider="luna" if downstream == "llm" else None,
+        terminal_seats=FASTLANE_LLM_SEATS if downstream == "llm" else None,
+    )
+
+
+def citation_arm_name(citation: CitationConfig) -> str:
+    short = {v: k for k, v in _CITE_MODES.items()}[citation.mode]
+    parts = ["cite", short]
+    if citation.downstream is not None:
+        parts.append(citation.downstream)
+    if citation.placement is not None:
+        parts.append({v: k for k, v in _CITE_PLACEMENTS.items()}[citation.placement])
+    parts += [f"c{citation.cap}", citation.level, citation.proposer_model]
+    return "_".join(parts)
+
+
+def citation_pipeline(citation: CitationConfig) -> PipelineConfig:
+    rerank = _alone_rerank(citation.downstream) if citation.downstream is not None else FASTLANE_CONTROL.rerank
+    return dataclasses.replace(FASTLANE_CONTROL, name=citation_arm_name(citation), rerank=rerank,
+                               citation=citation)
+
+
+def citation_arm(name: str) -> PipelineConfig:
+    """A citation arm by name (`cite_...`). The cap, level and model may be left off:
+    `cite_rrf` is `cite_rrf_c8_A2_luna`."""
+    parts = name.split("_")
+    if len(parts) < 2 or parts[0] != "cite" or parts[1] not in _CITE_MODES:
+        raise ValueError(f"not a citation arm: {name!r}")
+    mode = _CITE_MODES[parts[1]]
+    rest = parts[2:]
+    downstream = placement = None
+    if mode == "alone":
+        if not rest:
+            raise ValueError(f"{name!r}: configuration 1 needs a downstream choice (none, cohere, llm, both)")
+        downstream, rest = rest[0], rest[1:]
+    elif mode != "rrf":
+        if not rest or rest[0] not in _CITE_PLACEMENTS:
+            raise ValueError(f"{name!r}: needs a placement, expand or sub")
+        placement, rest = _CITE_PLACEMENTS[rest[0]], rest[1:]
+    cap = CITATION_DEFAULT_CAP[mode]
+    if rest and rest[0].startswith("c") and rest[0][1:].isdigit():
+        cap, rest = int(rest[0][1:]), rest[1:]
+    level = "A2"
+    if rest and rest[0] in ("A0", "A1", "A2"):
+        level, rest = rest[0], rest[1:]
+    model = "luna"
+    if rest:
+        model, rest = rest[0], rest[1:]
+    if rest:
+        raise ValueError(f"{name!r}: unexpected {'_'.join(rest)!r}")
+    return citation_pipeline(CitationConfig(
+        mode=mode, downstream=downstream, placement=placement, cap=cap,  # type: ignore[arg-type]
+        level=level, proposer_model=model))  # type: ignore[arg-type]
+
+
+# Every configuration at its default cap, level and model: 1 (four ways), 2a, 2b, 2c.
+CITATION_ARMS: dict[str, PipelineConfig] = {
+    p.name: p for p in (
+        citation_arm(n) for n in (
+            "cite_alone_none", "cite_alone_cohere", "cite_alone_llm", "cite_alone_both",
+            "cite_rrf", "cite_cohere_expand", "cite_cohere_sub", "cite_seats_expand", "cite_seats_sub",
+        )
+    )
 }

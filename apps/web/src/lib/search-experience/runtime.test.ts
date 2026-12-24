@@ -544,6 +544,95 @@ describe("search-experience runtime", () => {
     expect(guest.read()).toMatchObject({ passages: [{ explanation: "still streaming" }] });
   });
 
+  it("keeps one key per guest search across saves, and a new key for the next search", () => {
+    const save = vi.fn();
+    let now = 1_000;
+    let session = "session-a";
+    const { runtime, runs } = guestFixture({
+      guestContinuity: { save, clear: vi.fn(), session: () => session },
+      time: { now: () => now },
+    });
+    runtime.send({ type: "submit", request: REQUEST });
+    const firstRun = runtime.read().runId;
+    runs[0].callbacks.onPassage(passage("p1"));
+    runs[0].callbacks.onPassagesReady(1);
+    runtime.send({ type: "animation", runId: firstRun, milestone: "ready-to-reveal" });
+    now = 2_000;
+    runs[0].callbacks.onExplanationDelta("p1", "Grace");
+    runs[0].callbacks.onDone(null, 1, "success", { bible: "results" }, true);
+    const firstKeys = new Set(save.mock.calls.map(([snapshot]) => snapshot.key));
+    expect(firstKeys.size).toBe(1);
+    // A random id, not the clock: two tabs submitting at once never share one.
+    expect([...firstKeys][0]).not.toContain("1000");
+    // The session is the one at submission, even if it changes before a later save.
+    expect(save.mock.calls.at(-1)![0]).toMatchObject({ startedAt: 1_000, savedAt: 2_000, session: "session-a" });
+    session = "session-b";
+
+    runtime.send({ type: "submit", request: { ...REQUEST, query: "Second" } });
+    const secondRun = runtime.read().runId;
+    runs[1].callbacks.onPassage(passage("p2"));
+    runs[1].callbacks.onPassagesReady(1);
+    runtime.send({ type: "animation", runId: secondRun, milestone: "ready-to-reveal" });
+    expect(firstKeys.has(save.mock.calls.at(-1)![0].key)).toBe(false);
+    expect(save.mock.calls.at(-1)![0].session).toBe("session-b");
+  });
+
+  it("opens an earlier guest search from the browser without searching or spending a trial search", () => {
+    const save = vi.fn();
+    const recordCompletedSearch = vi.fn();
+    const earlier = {
+      key: "guest-earlier",
+      startedAt: 500,
+      savedAt: 600,
+      request: { ...REQUEST, query: "Earlier" },
+      searchId: null,
+      passages: [{ ...passage("old"), explanation: "Kept" }],
+      outcome: "success" as const,
+      collectionOutcomes: { bible: "results" as const },
+      visibleCollections: ["bible"],
+    };
+    const find = vi.fn((key: string) => (key === "guest-earlier" ? earlier : null));
+    const { runtime, runs } = guestFixture({
+      guestAccess: { canSearch: () => true, requestSignup: vi.fn(), recordCompletedSearch },
+      guestContinuity: { find, save, clear: vi.fn() },
+      time: { now: () => 1_000 },
+    });
+
+    runtime.send({ type: "open-guest-search", key: "missing" });
+    expect(runtime.read().status).toBe("idle");
+
+    runtime.send({ type: "submit", request: REQUEST });
+    const live = runs[0];
+    runtime.send({ type: "open-guest-search", key: "guest-earlier" });
+
+    expect(live.signal.aborted).toBe(true);
+    expect(runs).toHaveLength(1);
+    expect(recordCompletedSearch).not.toHaveBeenCalled();
+    expect(runtime.read()).toMatchObject({
+      status: "active-search",
+      request: { query: "Earlier" },
+      transport: { status: "complete", outcome: "success" },
+      presentation: { status: "revealed" },
+      passages: [{ chunk_id: "old", explanation: "Kept" }],
+    });
+    expect(save).toHaveBeenLastCalledWith(expect.objectContaining({
+      key: "guest-earlier", startedAt: 500, visibleCollections: ["bible"],
+    }));
+
+    // Asking for the search already on screen changes nothing.
+    const shown = runtime.read();
+    runtime.send({ type: "open-guest-search", key: "guest-earlier" });
+    expect(runtime.read()).toBe(shown);
+    expect(find).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not open guest searches for a signed-in reader", () => {
+    const { runtime } = authenticatedFixture();
+    const initial = runtime.read();
+    runtime.send({ type: "open-guest-search", key: "guest-earlier" });
+    expect(runtime.read()).toBe(initial);
+  });
+
   it("treats invalid user commands as no-ops", () => {
     const { runtime, runs } = authenticatedFixture();
     const initial = runtime.read();
