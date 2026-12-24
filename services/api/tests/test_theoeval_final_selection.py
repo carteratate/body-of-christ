@@ -18,14 +18,16 @@ from fastapi.testclient import TestClient
 from app.rag.steps.llm_rerank.base import ScoreResult
 
 from theoeval.artifacts import ArtifactError, RunDir
-from theoeval.final_selection import analysis, arms, build, freeze, judging, live_steps, prompts, responses
+from theoeval.final_selection import analysis, arms, build, freeze, judging, live_steps, prompts, responses, stability
 from theoeval.final_selection.oracle import best_points, oracle
 from theoeval.final_selection.rehearsal import StandInModel, frozen_question, judge_with_stand_in, rehearse
 from theoeval.final_selection.select import SelectionError, select, trim
+from theoeval.hashing import sha256
 from theoeval.policy import PolicyRefused
 from theoeval.records import Judgment
 from theoeval.scoring_run import set_grades
 from theoeval.suites.partitions import HoldoutRefused, holdout_ids
+from theoeval.suites.suite import load_suite
 
 CASE = "legacy-007"
 CASES = ["legacy-007", "legacy-019", "new-019"]
@@ -35,7 +37,7 @@ CASES = ["legacy-007", "legacy-019", "new-019"]
 def done(tmp_path_factory):
     """One rehearsal, judged and analysed: (home, report)."""
     home = tmp_path_factory.mktemp("exp006")
-    return home, asyncio.run(rehearse(home, CASES))
+    return home, asyncio.run(rehearse(home, CASES, repeats=True))
 
 
 @pytest.fixture(scope="module")
@@ -136,6 +138,21 @@ def test_the_write_up_holds_both_prompts_as_they_are_sent():
     doc = (Path(__file__).resolve().parents[3] / "docs" / "eval" / "experiment-006.md").read_text("utf-8")
     for p in prompts.versions().values():
         assert p["text"] in doc and p["sha256"][:12] in doc
+
+
+def test_a_prompt_already_read_is_never_edited():
+    """v1 stays as Carter read it, though no setup uses it."""
+    v1 = prompts.system_for(prompts.HOLISTIC_V1, [])
+    assert sha256(v1).startswith("446556d4d4e7")
+    assert prompts.HOLISTIC_V1 not in {a.ranking for a in arms.ARMS} | set(prompts.PROMPTS)
+
+
+def test_the_setups_isolate_the_prompt_and_the_rules():
+    """One saved answer behind B and every C, one behind E and F; E and F repeat C4's and B's rules."""
+    by = {a.letter: a for a in arms.ARMS}
+    assert {by[x].ranking for x in ("B", "C1", "C2", "C3", "C4")} == {prompts.PRODUCTION}
+    assert {by[x].ranking for x in ("E", "F")} == {prompts.HOLISTIC} == {"holistic-v2"}
+    assert by["E"].policy == by["C4"].policy and by["F"].policy == by["B"].policy == by["A"].policy
 
 
 # --- the model's answers ----------------------------------------------------------------------
@@ -390,6 +407,92 @@ def test_a_flip_with_the_order_is_no_preference(done):
     assert {p["result"] for p in q["preferences"].values()} <= {"depends_on_order", "same_list"}
 
 
+# --- the repeated answers ---------------------------------------------------------------------
+
+
+def test_the_ten_repeated_questions_follow_from_their_rule():
+    cases = {c.case_id: c for c in load_suite("development-30").cases if c.profile == "open"}
+    picked = []
+    for level, n in (("easy", 1), ("medium", 6), ("hard", 3)):
+        rows = [c for c in cases if cases[c].difficulty == level]
+        picked += sorted(rows, key=lambda c: sha256(f"exp006-stability:{c}"))[:n]
+    assert sorted(picked) == sorted(load_suite(stability.SUITE).case_ids)
+
+
+def _saved(home, run="exp006-rehearsal"):
+    return json.loads((home / "runs" / run / "derived" / "final_selection" / "stability.json").read_text("utf-8"))
+
+
+def test_a_repeat_changes_only_the_answers_and_buys_no_passage_grade(done):
+    home, report = done
+    first = build.sidecar(RunDir.open("exp006-rehearsal", home), "legacy-019")
+    for d in stability.REPEATS:
+        name = stability.run_of("exp006-rehearsal", d)
+        again = build.sidecar(RunDir.open(name, home), "legacy-019")
+        assert (again["pool"], again["frozen"], again["rankings"]["cohere"]) == (first["pool"], first["frozen"], first["rankings"]["cohere"])
+        assert {a["draw"] for a in again["answers"].values()} == {d}
+        assert {j.task for j in RunDir.open(f"{name}-judge", home).iter(Judgment)} == {"set"}
+    # Its questions never join the experiment's own averages.
+    assert report["coverage"]["scored"] == 2
+    s = _saved(home)
+    assert [q["case_id"] for q in s["questions"]] == ["legacy-019"] and s["answers"] == 3
+    assert s["winners"]["questions"] == 1
+
+
+def _answer(shown, q, count=3):
+    """One question as analysed after one answer: passage ``pN`` has grade N // 10."""
+    names = {f"p{g}{i}": g for g in range(5) for i in range(4)}
+    places = [i for i, x in enumerate(shown, 1) if names[x] >= 3]
+    m = {"Q": q, "first_strong": places[0] if places else None}
+    return {"question": "?", "matched_count": count, "candidates": [{"passage_id": k, "grade": g} for k, g in names.items()],
+            "setups": {arms.B: {"shown": shown, "measures": m}, arms.C4: {"shown": ["p40"], "measures": {"Q": 50.0}}}}
+
+
+def test_other_passages_of_the_same_worth_are_told_from_a_change_in_quality():
+    same_worth = stability.compare([{"q": _answer(["p40", "p30", "p20"], 60)}, {"q": _answer(["p41", "p30", "p20"], 60)}], planned=73)
+    worse = stability.compare([{"q": _answer(["p40", "p30", "p20"], 60)}, {"q": _answer(["p10", "p30", "p20"], 40)}], planned=73)
+    a, b = same_worth["setups"][arms.B], worse["setups"][arms.B]
+    assert a["swapped"] == b["swapped"] == 1 and a["overlap"]["all"] == b["overlap"]["all"] == pytest.approx(200 / 3)
+    assert (a["regraded"], a["spread"]["Q"]) == (0, 0) and b["regraded"] == 1
+    assert b["spread"]["Q"] == pytest.approx(200 ** 0.5)
+    assert a["overlap"]["exceptional_kept"] == 0 and a["overlap"]["strong_kept"] == 50
+    assert b["moves"]["first_strong"] == {"mean": 1, "questions": 1}
+    # The better setup switched in the second pair only, and no repeat counted as a question.
+    pick = [next(c for c in x["comparisons"] if c["second"] == arms.C4) for x in (same_worth, worse)]
+    assert [(c["flipped"], c["questions"]) for c in pick] == [(0, 1), (1, 1)]
+    assert [x["winners"]["same_question_winner"] for x in (same_worth, worse)] == [1, 0]
+    assert pick[1]["noise_in_average"] == pytest.approx(1.96 * 200 ** 0.5 / 73 ** 0.5)
+
+
+# --- what the judge did not see, and the scores themselves --------------------------------------
+
+
+def test_passages_shown_with_more_text_are_counted_and_bounded(done):
+    home, report = done
+    q = question(home, "legacy-019")
+    attached = build.sidecar(RunDir.open("exp006-rehearsal", home), "legacy-019")["attached"]
+    assert attached and all(i.split("-")[2] == "summa" for i in attached)
+    for s in q["setups"].values():
+        assert s["attached"] == [i for i in s["shown"] if i in attached]
+        assert s["context"]["higher"] is not None and s["context"]["lower"] is not None
+    assert report["context"]["setups"][arms.B]["cards"] == sum(question(home, c)["matched_count"] for c in ("legacy-007", "legacy-019"))
+    # With nothing attached, the bounds are the score itself.
+    grades = {"a": 4, "b": 2, "c": 1}
+    plain = analysis.measures(["a", "b"], grades, count=2, whole=(3, 3))["Q"]
+    assert set(analysis._context_bounds(["a", "b"], grades, {}, 2, (3, 3)).values()) == {plain}
+    moved = analysis._context_bounds(["a", "b"], grades, {"b": "answers"}, 2, (3, 3))
+    assert moved["lower"] < plain < moved["higher"]
+
+
+def test_the_checks_on_the_scores_read_every_open_graded_question(done):
+    m = done[1]["methods"]
+    assert m["questions"] == 2
+    # A better card never lowers the passage points.
+    assert all(x["mean"] is None or x["mean"] >= 0 for x in m["upgrade"].values())
+    assert set(m["correlation"]) == {"RY", "RP", "RC", "RH", "YP", "YC", "YH", "PC", "PH", "CH"}
+    assert all(sum(v.values()) >= 0 for v in m["agreement"].values())
+
+
 # --- the read API -----------------------------------------------------------------------------
 
 
@@ -399,6 +502,7 @@ def test_the_read_api_serves_the_study_and_its_texts(done):
     client = TestClient(make_app(done[0]))
     base = "/api/runs/exp006-rehearsal/selection"
     whole = client.get(base).json()
+    assert whole["stability"]["answers"] == 3
     assert whole["indicators"]["final_selection"] and whole["report"]["coverage"]["scored"] == 2
     one = client.get(f"{base}/{CASE}").json()
     assert set(one["cards"]) == {c["passage_id"] for c in one["question"]["candidates"]}

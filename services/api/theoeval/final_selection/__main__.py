@@ -16,6 +16,9 @@
     python -m theoeval.final_selection judge-plan --run R        reuse earlier grades and plan the rest; sends nothing
     python -m theoeval.final_selection analyse --run R           score, measure and save for the dashboard
 
+    python -m theoeval.final_selection build --suite stability-10 --run R-draw1 --draw 1   a repeat's lists (also 2)
+    python -m theoeval.final_selection stability --run R         compare R with R-draw1 and R-draw2
+
 Judging itself is the ordinary queue: ``python -m theoeval.judge judge --run R-judge``.
 """
 
@@ -167,12 +170,17 @@ def cmd_preview(run_id: str, home: Path | None) -> int:
     return 0
 
 
-def cmd_build(suite: str, run_id: str, home: Path | None) -> int:
+def cmd_build(suite: str, run_id: str, draw: int, home: Path | None) -> int:
     from theoeval.final_selection import build
     from theoeval.final_selection.freeze import read
     from theoeval.suites.suite import load_suite
 
-    rd = asyncio.run(build.build_run(run_id, suite, [read(c, home) for c in load_suite(suite).case_ids], home=home))
+    if draw and not run_id.endswith(f"-draw{draw}"):
+        print(f"refused: a repeat is named after its run: ...-draw{draw}", file=sys.stderr)
+        return REFUSED
+    rd = asyncio.run(build.build_run(run_id, suite, [read(c, home) for c in load_suite(suite).case_ids], home=home,
+                                     rankings=lambda f: build.saved_rankings(f, home, draw),
+                                     note=f"repeat {draw} of the final AI step's answers" if draw else None))
     print(f"run {run_id}: {len(build.sidecars(rd))} questions, eight setups each, nothing sent")
     return 0
 
@@ -210,6 +218,15 @@ def cmd_analyse(run_id: str, home: Path | None) -> int:
     return 0
 
 
+def cmd_stability(run_id: str, home: Path | None) -> int:
+    from theoeval.final_selection import stability
+
+    got = asyncio.run(stability.write(run_id, home))
+    print(f"{len(got['questions'])} questions, {got['answers']} answers each; "
+          f"{got['winners']['questions']} fully graded every time")
+    return 0
+
+
 def cmd_rehearse() -> int:
     from theoeval.final_selection.rehearsal import rehearse
     from theoeval.suites.suite import load_suite
@@ -230,10 +247,11 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("status", "rehearse", "prompts", "verify"):
         sub.add_parser(name)
     for name in ("freeze", "proposal", "search", "ask", "build"):
-        sub.add_parser(name).add_argument("--suite", required=True, choices=DEVELOPMENT_LADDER)
-    for name in ("search", "build", "preview", "judge-plan", "analyse"):
+        sub.add_parser(name).add_argument("--suite", required=True, choices=(*DEVELOPMENT_LADDER, "stability-10"))
+    for name in ("search", "build", "preview", "judge-plan", "analyse", "stability"):
         p = sub.choices.get(name) or sub.add_parser(name)
         p.add_argument("--run", required=True)
+    sub.choices["build"].add_argument("--draw", type=int, default=0, choices=(0, 1, 2))
     sub.choices["freeze"].add_argument("--from", dest="runs", nargs="+")
     for name in ("search", "ask"):
         p = sub.choices[name]
@@ -267,9 +285,11 @@ def main(argv: list[str] | None = None) -> int:
         print("=== difference\n" + "\n".join(prompts.diff()))
         return 0
     if a.cmd == "proposal":
-        from theoeval.final_selection.proposal import render, stage
+        from theoeval.final_selection.proposal import render, render_repeats, repeats, stage
 
         print(render(asyncio.run(stage(a.suite, home))))
+        if a.suite in ("development-30", "development-75"):
+            print(render_repeats(asyncio.run(repeats(home))))
         return 0
     if a.cmd == "freeze":
         return cmd_freeze(a.suite, a.runs, home)
@@ -278,9 +298,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "preview":
         return cmd_preview(a.run, home)
     if a.cmd == "build":
-        return cmd_build(a.suite, a.run, home)
+        return cmd_build(a.suite, a.run, a.draw, home)
     if a.cmd == "judge-plan":
         return cmd_judge_plan(a.run, home)
+    if a.cmd == "stability":
+        return cmd_stability(a.run, home)
     if a.cmd == "analyse":
         return cmd_analyse(a.run, home)
 

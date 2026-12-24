@@ -11,7 +11,7 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-from theoeval.final_selection import judging, responses
+from theoeval.final_selection import judging, responses, stability
 from theoeval.final_selection.arms import HEAD_TO_HEAD
 from theoeval.final_selection.freeze import frozen_ids, read
 from theoeval.final_selection.prompts import PROMPTS
@@ -61,6 +61,29 @@ async def stage(suite: str, home: Path | None = None) -> dict[str, Any]:
         "judge_hours": sum(requests.values()) / JUDGE_REQUESTS_PER_HOUR,
         "reserve_usd": new_search * SEARCH_WORST_USD + len(todo) * (1 + REFUSED_SHARE) * (float(max(worst)) if worst else 0.055),
     }
+
+
+async def repeats(home: Path | None = None) -> dict[str, Any]:
+    """The stability substudy on top of a stage that holds its ten questions: two more
+    answers to each prompt. No search and no passage grade is new."""
+    p = await stage(stability.SUITE, home)
+    ids = load_suite(stability.SUITE).case_ids
+    n = len(ids) * len(stability.REPEATS)
+    answers = n * len(PROMPTS)
+    each = sum(float(responses._price("gpt-5.6-luna", t, ANSWER_TOKENS)) for t in p["input_tokens"].values()) / len(PROMPTS)
+    lists = round(UNIQUE_LISTS * n)
+    return {"answers": answers, "answers_usd": answers * each * (1 + REFUSED_SHARE),
+            "reserve_usd": answers * (1 + REFUSED_SHARE) * p["worst_answer_usd"], "lists": lists,
+            "tokens": lists * judging.TOKENS["set"], "judge_hours": lists / JUDGE_REQUESTS_PER_HOUR}
+
+
+def render_repeats(p: dict[str, Any]) -> str:
+    return "\n".join([
+        "stability substudy, on top: 10 questions, 2 more answers to each prompt",
+        f"  model answers to buy     {p['answers']:5}   ${p['answers_usd']:.2f}",
+        f"  if every call hit its limit      ${p['reserve_usd']:.2f}",
+        f"  whole lists to grade     {p['lists']:5}   {p['tokens'] / 1e6:.1f}M tokens (no new passage grades)",
+    ])
 
 
 def render(p: dict[str, Any]) -> str:

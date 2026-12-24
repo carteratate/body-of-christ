@@ -132,8 +132,8 @@
  "cases": [
   {
    "arms": [
-    "a111",
-    "a110"
+    "a110",
+    "a111"
    ],
    "attempts": 2,
    "case_id": "fixture-prayer",

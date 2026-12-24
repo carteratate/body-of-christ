@@ -4,8 +4,9 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (23 Dec 2026): Experiment 006 is built and rehearsed. It has bought nothing and judged
-nothing. It waits for Carter to approve its budget and its new prompt.** Everything about it is in
+**Now (24 Dec 2026): Experiment 006 is built, rehearsed and revised after Carter's review (a second
+version of the new prompt, and ten questions asked three times). It has bought nothing and judged nothing.
+It waits for his approval of the final prompt and the spend.** Everything about it is in
 [`experiment-006.md`](experiment-006.md).
 
 ## Questions
@@ -17,6 +18,7 @@ nothing. It waits for Carter to approve its budget and its new prompt.** Everyth
 | `development-75` | 75 | everything we learn from and tune on |
 | `holdout-25` | 25 | one final, unbiased check. No experiment so far may use it |
 | `smoke-5` ⊂ `development-30` ⊂ `development-75` | 5, 30 | the stages of an experiment |
+| `stability-10` ⊂ `development-30` | 10 | Experiment 006's repeated answers: how much the ranking model varies |
 | `smoke-10` | 10 | earlier runs; not part of the split |
 | `full-100` | 100 | both sets together |
 
@@ -47,5 +49,9 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 
 ## Deferred
 
-Citation-directed retrieval (#728), HyDE changes, other models. None starts before Experiment 006
-is read.
+- **Relevance and priority as separate scores.** Compare one score (as now), two scores from one answer
+  (how relevant a passage is; how much it adds to this selection), and possibly an ordered selection made by
+  the model. Needed before any prompt that scores priority could feed the relevance percentage readers see. Why:
+  [`experiment-006.md`](experiment-006.md), "Relevance and priority are different things".
+- Citation-directed retrieval (#728), HyDE changes, other models. None starts before Experiment 006
+  is read.

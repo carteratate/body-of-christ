@@ -4,6 +4,7 @@ import { ErrorBox } from "@/components/ErrorBox";
 import { Explain } from "@/components/Explain";
 import { Grade } from "@/components/Grade";
 import { Indicators } from "@/components/Indicators";
+import { ContextCheck, ScoreChecks, Stability } from "@/components/SelectionChecks";
 import { RunNav } from "@/components/RunNav";
 import { MeasureName } from "@/components/MeasureName";
 import { num } from "@/lib/format";
@@ -23,7 +24,7 @@ const RULE_ACT: Record<string, string> = {
   guarantee: "passages it brought in",
   quota: "passages it stopped",
 };
-const PROMPT_NAME: Record<string, string> = { production: "Today's prompt", "holistic-v1": "The new prompt" };
+const PROMPT_NAME: Record<string, string> = { production: "Today's prompt", "holistic-v2": "The new prompt" };
 const PARTS = ["R", "Y", "P", "C", "H"];
 const AVERAGES = [
   "Q", ...PARTS, "base", "ndcg3", "exceptional", "strong", "supporting", "weak", "exceptional_retention", "first_exceptional",
@@ -528,6 +529,14 @@ export default async function SelectionPage({ params }: { params: Promise<{ runI
         </>
       )}
 
+      <h2>Would the AI choose the same way twice?</h2>
+      <Stability r={r} s={v.stability} />
+
+      <h2>Can these scores be trusted?</h2>
+      <ScoreChecks r={r} />
+      <h3>Passages the judge saw only in part</h3>
+      <ContextCheck r={r} />
+
       <h2>The two prompts</h2>
       <Prompts r={r} />
 
@@ -629,8 +638,9 @@ export default async function SelectionPage({ params }: { params: Promise<{ runI
           </li>
           <li>One AI judge made all the grades. It can be consistently wrong in ways these ranges do not show.</li>
           <li>
-            Some objections in the Summa are shown to readers together with their answer. The judge grades the passage
-            alone.
+            The new prompt asks for a priority: how much a passage adds beside the others. A very relevant passage that
+            repeats another can score low. So even if the new prompt chooses better, its scores may not suit the
+            relevance percentage readers see.
           </li>
           {r.cohere_only.passages > 0 && (
             <li>

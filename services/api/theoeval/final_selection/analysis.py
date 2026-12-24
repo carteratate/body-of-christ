@@ -30,7 +30,7 @@ from typing import Any
 from theoeval.artifacts import RunDir, atomic_write_text
 from theoeval.bootstrap import paired_bootstrap
 from theoeval.calibration.sources import Source
-from theoeval.final_selection import EXPERIMENT, prompts
+from theoeval.final_selection import EXPERIMENT, methods, prompts
 from theoeval.final_selection.arms import ARMS, B, BY_ID, C1, C2, C3, COHERE, COMPARISONS, D, FACTORIAL, HEAD_TO_HEAD
 from theoeval.final_selection.build import sidecars
 from theoeval.final_selection.freeze import Frozen, read
@@ -41,7 +41,7 @@ from theoeval.records import Case, Judgment, StageEvent
 from theoeval.scoring import ORIGINAL, score_open
 from theoeval.scoring_run import displayed_grades, lost_at, set_grades
 
-VERSION = 1
+VERSION = 2
 GRADES = (4, 3, 2, 1, 0)
 ITERATIONS = 5000
 STRONG = 3
@@ -234,6 +234,9 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
             "measures": m, "set_hash": a.displayed_set_hash,
             "natural_measures": measures(natural, grades, count=None) if whole_pool else None,
             "top10_measures": measures(shown[:10], grades, count=10) if whole_pool else None,
+            "context": _context_bounds(shown, grades, side.get("attached", {}), count, (s[0], s[1]) if s else None)
+            if whole_pool else None,
+            "attached": [i for i in shown if i in side.get("attached", {})],
             "guaranteed": [e.passage_id for e in events if e.stage == "collection_guarantee" and e.decision == "added"],
             "cut_by": dict(Counter(f["fate"] for f in fates[arm].values())),
             "whole_list": None if not s else {"variety": s[0], "usefulness": s[1], "why": labels.get("why"),
@@ -280,6 +283,37 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
         flags = {i: [k for k in ("voice_risk", "misleading_attribution") if n.get(k)] for i, n in notes.items()}
         out["special"] = {arm: asdict(gap_report([(i, grades[i]) for i in setups[arm]["shown"]], grades, flags)) for arm in ev.arms}
     return out
+
+
+def _context_bounds(shown: Sequence[str], grades: Mapping[str, int], attached: Mapping[str, str], count: int | None,
+                    whole: tuple[int, int] | None) -> dict[str, float | None]:
+    """The overall score had every passage readers see with an objection or an answer been
+    graded one step higher, or one lower, for being read with it. The judge read them alone,
+    so the truth lies somewhere between."""
+    out: dict[str, float | None] = {}
+    for name, step in (("higher", 1), ("lower", -1)):
+        moved = {i: min(4, max(0, g + step)) if i in attached else g for i, g in grades.items()}
+        out[name] = (measures(shown, moved, count=count, whole=whole) or {}).get("Q")
+    return out
+
+
+def _context(rows: Sequence[Mapping[str, Any]], arms: Sequence[str], has: Sequence[tuple[str, str, str]]) -> dict[str, Any]:
+    """How many cards readers see with more than the judge read, and how far that could move
+    each comparison."""
+    open_q = [q for q in rows if q["profile"] == "open"]
+    done = [q for q in open_q if q["complete"]]
+
+    def moved(a: str, b: str, how: str) -> float | None:
+        d = [y - x for q in done if (x := q["setups"][a]["context"][how]) is not None
+             and (y := q["setups"][b]["context"][how]) is not None]
+        return mean(d) if d else None
+
+    return {
+        "setups": {a: {"cards": sum(len(q["setups"][a]["shown"]) for q in open_q),
+                       "attached": sum(len(q["setups"][a]["attached"]) for q in open_q),
+                       "questions": sum(bool(q["setups"][a]["attached"]) for q in open_q)} for a in arms},
+        "comparisons": [{"first": a, "second": b, "higher": moved(a, b, "higher"), "lower": moved(a, b, "lower")}
+                        for a, b, _ in has]}
 
 
 def _stage_table(pool: Sequence[str], grades: Mapping[str, int], ranks: Mapping[str, Any], ranking: str,
@@ -469,6 +503,7 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
         "lengths": {q["case_id"]: {"matched": q["matched_count"], **{a: len(q["setups"][a]["shown"]) for a in arms}}
                     for q in questions},
         "online_cost": _online(questions),
+        "context": _context(questions, arms, has), "methods": methods.report(questions, B) if B in arms else None,
         "cohere_only": {"questions": len(questions),
                         "outside_pool": [q["case_id"] for q in questions if q["cohere_only_product"]["outside_pool"]],
                         "passages": sum(len(q["cohere_only_product"]["outside_pool"]) for q in questions)},

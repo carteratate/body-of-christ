@@ -313,8 +313,9 @@
  },
  "question": {
   "answers": {
-   "holistic-v1": {
+   "holistic-v2": {
     "cost_usd": "0.00669",
+    "draw": 0,
     "effort": "medium",
     "input_tokens": 29250,
     "model": "gpt-5.6-luna",
@@ -327,6 +328,7 @@
    },
    "production": {
     "cost_usd": "0.00669",
+    "draw": 0,
     "effort": "medium",
     "input_tokens": 29250,
     "model": "gpt-5.6-luna",
@@ -355,10 +357,10 @@
     },
     "passage_id": "legacy-007-bible-0",
     "rankings": {
-     "holistic-v1": {
+     "holistic-v2": {
       "fit": true,
-      "rank": 47,
-      "score": 0.33
+      "rank": 40,
+      "score": 0.4
      },
      "production": {
       "fit": true,
@@ -436,10 +438,10 @@
     },
     "passage_id": "legacy-007-catechism-6",
     "rankings": {
-     "holistic-v1": {
+     "holistic-v2": {
       "fit": true,
-      "rank": 42,
-      "score": 0.38
+      "rank": 34,
+      "score": 0.5
      },
      "production": {
       "fit": true,
@@ -481,12 +483,7 @@
       "held_by": []
      },
      "F-holistic-constrained": {
-      "fate": "quota_cap",
-      "held_by": [
-       "legacy-007-catechism-1",
-       "legacy-007-catechism-0",
-       "legacy-007-catechism-7"
-      ]
+      "shown": 23
      }
     },
     "work": "Work 1 of catechism"
@@ -509,10 +506,10 @@
     },
     "passage_id": "legacy-007-church-law-4",
     "rankings": {
-     "holistic-v1": {
+     "holistic-v2": {
       "fit": true,
-      "rank": 2,
-      "score": 0.95
+      "rank": 6,
+      "score": 0.82
      },
      "production": {
       "fit": true,
@@ -545,10 +542,10 @@
       "shown": 7
      },
      "E-holistic-relaxed": {
-      "shown": 2
+      "shown": 6
      },
      "F-holistic-constrained": {
-      "shown": 2
+      "shown": 6
      }
     },
     "work": "Work 1 of church-law"
@@ -684,9 +681,9 @@
    },
    "B-production>E-holistic-relaxed": {
     "added": [
-     "legacy-007-councils-1",
-     "legacy-007-church-fathers-1",
-     "legacy-007-catechism-3"
+     "legacy-007-church-fathers-3",
+     "legacy-007-catechism-3",
+     "legacy-007-church-fathers-1"
     ],
     "added_grades": [
      3,
@@ -694,23 +691,23 @@
      3
     ],
     "demoted": [
-     "legacy-007-church-law-1",
      "legacy-007-papal-4",
-     "legacy-007-councils-7"
+     "legacy-007-councils-7",
+     "legacy-007-catechism-0"
     ],
     "promoted": [
+     "legacy-007-theologians-2",
      "legacy-007-catechism-1",
-     "legacy-007-church-law-4",
-     "legacy-007-councils-3"
+     "legacy-007-church-law-4"
     ],
     "removed": [
+     "legacy-007-church-law-1",
      "legacy-007-church-fathers-2",
-     "legacy-007-summa-4",
-     "legacy-007-papal-3"
+     "legacy-007-catechism-6"
     ],
     "removed_grades": [
+     4,
      3,
-     2,
      2
     ],
     "same_order": false,
@@ -718,8 +715,76 @@
    },
    "B-production>F-holistic-constrained": {
     "added": [
-     "legacy-007-councils-1",
+     "legacy-007-church-fathers-3",
+     "legacy-007-catechism-3",
+     "legacy-007-church-fathers-1"
+    ],
+    "added_grades": [
+     3,
+     3,
+     3
+    ],
+    "demoted": [
+     "legacy-007-papal-4",
+     "legacy-007-councils-7",
+     "legacy-007-summa-3"
+    ],
+    "promoted": [
+     "legacy-007-theologians-2",
+     "legacy-007-catechism-1",
+     "legacy-007-church-law-4"
+    ],
+    "removed": [
+     "legacy-007-church-law-1",
+     "legacy-007-church-fathers-2",
+     "legacy-007-catechism-0"
+    ],
+    "removed_grades": [
+     4,
+     3,
+     3
+    ],
+    "same_order": false,
+    "same_set": false
+   },
+   "C4-relaxed>E-holistic-relaxed": {
+    "added": [
      "legacy-007-church-fathers-1",
+     "legacy-007-church-law-2",
+     "legacy-007-theologians-0"
+    ],
+    "added_grades": [
+     3,
+     3,
+     2
+    ],
+    "demoted": [
+     "legacy-007-papal-4",
+     "legacy-007-councils-7",
+     "legacy-007-catechism-0"
+    ],
+    "promoted": [
+     "legacy-007-theologians-2",
+     "legacy-007-catechism-1",
+     "legacy-007-church-law-4"
+    ],
+    "removed": [
+     "legacy-007-church-law-1",
+     "legacy-007-church-fathers-2",
+     "legacy-007-councils-5"
+    ],
+    "removed_grades": [
+     4,
+     3,
+     2
+    ],
+    "same_order": false,
+    "same_set": false
+   },
+   "F-holistic-constrained>E-holistic-relaxed": {
+    "added": [
+     "legacy-007-councils-4",
+     "legacy-007-church-fathers-4",
      "legacy-007-papal-6"
     ],
     "added_grades": [
@@ -728,83 +793,15 @@
      2
     ],
     "demoted": [
-     "legacy-007-church-law-1",
-     "legacy-007-papal-4",
-     "legacy-007-councils-7"
-    ],
-    "promoted": [
-     "legacy-007-catechism-1",
-     "legacy-007-church-law-4",
-     "legacy-007-councils-3"
-    ],
-    "removed": [
-     "legacy-007-church-fathers-2",
-     "legacy-007-councils-4",
-     "legacy-007-papal-3"
-    ],
-    "removed_grades": [
-     3,
-     3,
-     2
-    ],
-    "same_order": false,
-    "same_set": false
-   },
-   "C4-relaxed>E-holistic-relaxed": {
-    "added": [
-     "legacy-007-church-fathers-1",
-     "legacy-007-papal-6",
-     "legacy-007-councils-0"
-    ],
-    "added_grades": [
-     3,
-     2,
-     2
-    ],
-    "demoted": [
-     "legacy-007-church-law-1",
-     "legacy-007-papal-4",
-     "legacy-007-councils-7"
-    ],
-    "promoted": [
-     "legacy-007-catechism-1",
-     "legacy-007-church-law-4",
-     "legacy-007-councils-3"
-    ],
-    "removed": [
-     "legacy-007-church-fathers-2",
      "legacy-007-summa-4",
+     "legacy-007-theologians-0",
      "legacy-007-papal-3"
-    ],
-    "removed_grades": [
-     3,
-     2,
-     2
-    ],
-    "same_order": false,
-    "same_set": false
-   },
-   "F-holistic-constrained>E-holistic-relaxed": {
-    "added": [
-     "legacy-007-catechism-3",
-     "legacy-007-church-fathers-4",
-     "legacy-007-councils-4"
-    ],
-    "added_grades": [
-     3,
-     3,
-     3
-    ],
-    "demoted": [
-     "legacy-007-summa-6",
-     "legacy-007-papal-6",
-     "legacy-007-church-fathers-3"
     ],
     "promoted": [],
     "removed": [
-     "legacy-007-theologians-4",
      "legacy-007-bible-2",
-     "legacy-007-summa-4"
+     "legacy-007-theologians-4",
+     "legacy-007-catechism-6"
     ],
     "removed_grades": [
      2,
@@ -1072,22 +1069,22 @@
    "E-holistic-relaxed": [
     {
      "beats": [
-      "legacy-007-papal-6",
-      "legacy-007-theologians-3",
-      "legacy-007-councils-0"
+      "legacy-007-papal-2",
+      "legacy-007-theologians-2",
+      "legacy-007-church-fathers-3"
      ],
      "fate": "near_duplicate",
-     "grade": 3,
+     "grade": 4,
      "held_by": [
-      "legacy-007-church-law-1"
+      "legacy-007-church-law-2"
      ],
-     "passage_id": "legacy-007-church-law-2"
+     "passage_id": "legacy-007-church-law-1"
     },
     {
      "beats": [
-      "legacy-007-papal-6",
-      "legacy-007-theologians-3",
-      "legacy-007-councils-0"
+      "legacy-007-summa-4",
+      "legacy-007-theologians-0",
+      "legacy-007-papal-3"
      ],
      "fate": "near_duplicate",
      "grade": 3,
@@ -1100,22 +1097,22 @@
    "F-holistic-constrained": [
     {
      "beats": [
-      "legacy-007-papal-6",
-      "legacy-007-theologians-3",
-      "legacy-007-church-law-3"
+      "legacy-007-papal-2",
+      "legacy-007-theologians-2",
+      "legacy-007-church-fathers-3"
      ],
      "fate": "near_duplicate",
-     "grade": 3,
+     "grade": 4,
      "held_by": [
-      "legacy-007-church-law-1"
+      "legacy-007-church-law-2"
      ],
-     "passage_id": "legacy-007-church-law-2"
+     "passage_id": "legacy-007-church-law-1"
     },
     {
      "beats": [
-      "legacy-007-papal-6",
-      "legacy-007-theologians-3",
-      "legacy-007-church-law-3"
+      "legacy-007-summa-4",
+      "legacy-007-theologians-0",
+      "legacy-007-papal-3"
      ],
      "fate": "near_duplicate",
      "grade": 3,
@@ -1126,16 +1123,16 @@
     },
     {
      "beats": [
-      "legacy-007-papal-6",
-      "legacy-007-theologians-3",
-      "legacy-007-church-law-3"
+      "legacy-007-summa-4",
+      "legacy-007-theologians-0",
+      "legacy-007-papal-3"
      ],
      "fate": "quota_cap",
      "grade": 3,
      "held_by": [
+      "legacy-007-councils-7",
       "legacy-007-councils-1",
-      "legacy-007-councils-3",
-      "legacy-007-councils-7"
+      "legacy-007-councils-3"
      ],
      "passage_id": "legacy-007-councils-4"
     }
@@ -1219,6 +1216,11 @@
   },
   "setups": {
    "A-cohere-only": {
+    "attached": [],
+    "context": {
+     "higher": 54.135854230286895,
+     "lower": 54.135854230286895
+    },
     "cut_by": {
      "near_duplicate": 8,
      "quota_cap": 8,
@@ -1432,6 +1434,11 @@
     }
    },
    "B-production": {
+    "attached": [],
+    "context": {
+     "higher": 86.14814115351169,
+     "lower": 86.14814115351169
+    },
     "cut_by": {
      "near_duplicate": 3,
      "quota_cap": 7,
@@ -1652,6 +1659,11 @@
     }
    },
    "C1-no-source-cap": {
+    "attached": [],
+    "context": {
+     "higher": 86.66081109161422,
+     "lower": 86.66081109161422
+    },
     "cut_by": {
      "near_duplicate": 3,
      "quota_cap": 19,
@@ -1871,6 +1883,11 @@
     }
    },
    "C2-no-guarantee": {
+    "attached": [],
+    "context": {
+     "higher": 86.7981411535117,
+     "lower": 86.7981411535117
+    },
     "cut_by": {
      "near_duplicate": 3,
      "quota_cap": 7,
@@ -2084,6 +2101,11 @@
     }
    },
    "C3-no-quota": {
+    "attached": [],
+    "context": {
+     "higher": 87.61003507825922,
+     "lower": 87.61003507825922
+    },
     "cut_by": {
      "display_budget": 7,
      "near_duplicate": 3,
@@ -2304,6 +2326,11 @@
     }
    },
    "C4-relaxed": {
+    "attached": [],
+    "context": {
+     "higher": 88.53847335383853,
+     "lower": 88.53847335383853
+    },
     "cut_by": {
      "display_budget": 18,
      "near_duplicate": 3,
@@ -2521,85 +2548,90 @@
     }
    },
    "E-holistic-relaxed": {
+    "attached": [],
+    "context": {
+     "higher": 86.66686333041304,
+     "lower": 86.66686333041304
+    },
     "cut_by": {
-     "display_budget": 19,
-     "near_duplicate": 5,
-     "score_floor": 16
+     "display_budget": 18,
+     "near_duplicate": 4,
+     "score_floor": 18
     },
     "guaranteed": [],
     "measures": {
      "C": 75.0,
      "H": 75.0,
      "P": 88.0,
-     "Q": 90.55635909054831,
-     "R": 100.0,
-     "Y": 96.8254363621932,
+     "Q": 86.66686333041304,
+     "R": 87.31324060978052,
+     "Y": 96.4915645899155,
      "avoidable_misses": 2,
-     "base": 71.80635909054831,
+     "base": 67.91686333041304,
      "cautions": 0,
      "collections": 8,
-     "exceptional": 3,
-     "exceptional_recall": 100.0,
-     "exceptional_retention": 100.0,
+     "exceptional": 2,
+     "exceptional_recall": 66.66666666666667,
+     "exceptional_retention": 66.66666666666667,
      "first_exceptional": 1,
      "first_strong": 1,
      "length": 25,
-     "ndcg3": 100.0,
-     "regret": 2.3999999999999915,
+     "ndcg3": 71.69486538788036,
+     "regret": 6.289495760135267,
      "repeats": 0,
-     "strong": 16,
+     "strong": 17,
      "strong_precision": 76.0,
      "supporting": 6,
      "weak": 0
     },
     "natural": [
      "legacy-007-catechism-1",
-     "legacy-007-church-law-4",
-     "legacy-007-church-law-1"
+     "legacy-007-papal-2",
+     "legacy-007-theologians-2"
     ],
     "natural_measures": {
      "C": null,
      "H": null,
-     "P": 61.36363636363637,
+     "P": 62.7906976744186,
      "Q": null,
-     "R": 100.0,
-     "Y": 98.07452982246132,
-     "base": 66.7913597283426,
-     "exceptional": 3,
-     "exceptional_recall": 100.0,
-     "exceptional_retention": 100.0,
+     "R": 87.31324060978052,
+     "Y": 97.87202635616228,
+     "base": 63.22011830685845,
+     "exceptional": 2,
+     "exceptional_recall": 66.66666666666667,
+     "exceptional_retention": 66.66666666666667,
      "first_exceptional": 1,
      "first_strong": 1,
-     "length": 44,
-     "ndcg3": 100.0,
-     "strong": 16,
-     "strong_precision": 43.18181818181818,
+     "length": 43,
+     "ndcg3": 71.69486538788036,
+     "strong": 17,
+     "strong_precision": 44.18604651162791,
      "supporting": 16,
-     "weak": 9
+     "weak": 8
     },
-    "set_hash": "4c0b27266c93fd8fa797e6201af5342e6bcb66ac",
+    "set_hash": "0ad539f3fac8cb504c9f472101dea2c145e67a0b",
     "short_by": 0,
     "shown": [
      "legacy-007-catechism-1",
-     "legacy-007-church-law-4",
-     "legacy-007-church-law-1"
+     "legacy-007-papal-2",
+     "legacy-007-theologians-2"
     ],
     "top10_measures": {
      "C": null,
      "H": null,
      "P": 100.0,
      "Q": null,
-     "R": 100.0,
-     "Y": 83.47011117784135,
-     "base": 70.86752779446033,
-     "exceptional": 3,
-     "exceptional_recall": 100.0,
-     "exceptional_retention": 100.0,
+     "R": 87.31324060978052,
+     "Y": 81.73164759472652,
+     "base": 66.62688408161578,
+     "exceptional": 2,
+     "exceptional_recall": 66.66666666666667,
+     "exceptional_retention": 66.66666666666667,
      "first_exceptional": 1,
      "first_strong": 1,
      "length": 10,
-     "ndcg3": 100.0,
-     "strong": 7,
+     "ndcg3": 71.69486538788036,
+     "strong": 8,
      "strong_precision": 100.0,
      "supporting": 0,
      "weak": 0
@@ -2651,12 +2683,7 @@
        "label": "elaboration",
        "reason": "Rehearsal."
       },
-      "legacy-007-church-law-1": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-church-law-3": {
+      "legacy-007-church-law-2": {
        "insight": null,
        "label": "elaboration",
        "reason": "Rehearsal."
@@ -2666,7 +2693,7 @@
        "label": "elaboration",
        "reason": "Rehearsal."
       },
-      "legacy-007-councils-0": {
+      "legacy-007-church-law-7": {
        "insight": null,
        "label": "elaboration",
        "reason": "Rehearsal."
@@ -2686,11 +2713,6 @@
        "label": "elaboration",
        "reason": "Rehearsal."
       },
-      "legacy-007-councils-5": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
       "legacy-007-councils-7": {
        "insight": null,
        "label": "elaboration",
@@ -2701,205 +2723,7 @@
        "label": "elaboration",
        "reason": "Rehearsal."
       },
-      "legacy-007-papal-4": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-papal-6": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-summa-3": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-summa-6": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-theologians-2": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-theologians-3": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      }
-     },
-     "usefulness": 3,
-     "variety": 3,
-     "why": "Rehearsal set."
-    }
-   },
-   "F-holistic-constrained": {
-    "cut_by": {
-     "near_duplicate": 5,
-     "quota_cap": 7,
-     "score_floor": 16,
-     "source_cap": 13
-    },
-    "guaranteed": [],
-    "measures": {
-     "C": 75.0,
-     "H": 75.0,
-     "P": 81.25,
-     "Q": 88.81602689022148,
-     "R": 100.0,
-     "Y": 95.2641075608859,
-     "avoidable_misses": 5,
-     "base": 70.06602689022148,
-     "cautions": 0,
-     "collections": 8,
-     "exceptional": 3,
-     "exceptional_recall": 100.0,
-     "exceptional_retention": 100.0,
-     "first_exceptional": 1,
-     "first_strong": 1,
-     "length": 24,
-     "ndcg3": 100.0,
-     "regret": 4.140332200326824,
-     "repeats": 0,
-     "strong": 13,
-     "strong_precision": 66.66666666666667,
-     "supporting": 7,
-     "weak": 1
-    },
-    "natural": [
-     "legacy-007-catechism-1",
-     "legacy-007-church-law-4",
-     "legacy-007-church-law-1"
-    ],
-    "natural_measures": {
-     "C": null,
-     "H": null,
-     "P": 81.25,
-     "Q": null,
-     "R": 100.0,
-     "Y": 95.2641075608859,
-     "base": 70.06602689022148,
-     "exceptional": 3,
-     "exceptional_recall": 100.0,
-     "exceptional_retention": 100.0,
-     "first_exceptional": 1,
-     "first_strong": 1,
-     "length": 24,
-     "ndcg3": 100.0,
-     "strong": 13,
-     "strong_precision": 66.66666666666667,
-     "supporting": 7,
-     "weak": 1
-    },
-    "set_hash": "cac941f29cb9779fe7d8ae1e803d2b03dcba3e05",
-    "short_by": 1,
-    "shown": [
-     "legacy-007-catechism-1",
-     "legacy-007-church-law-4",
-     "legacy-007-church-law-1"
-    ],
-    "top10_measures": {
-     "C": null,
-     "H": null,
-     "P": 100.0,
-     "Q": null,
-     "R": 100.0,
-     "Y": 83.47011117784135,
-     "base": 70.86752779446033,
-     "exceptional": 3,
-     "exceptional_recall": 100.0,
-     "exceptional_retention": 100.0,
-     "first_exceptional": 1,
-     "first_strong": 1,
-     "length": 10,
-     "ndcg3": 100.0,
-     "strong": 7,
-     "strong_precision": 100.0,
-     "supporting": 0,
-     "weak": 0
-    },
-    "whole_list": {
-     "labels": {
-      "legacy-007-bible-0": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-bible-2": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-bible-7": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-catechism-0": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-catechism-1": {
-       "insight": null,
-       "label": "distinct",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-catechism-7": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-church-fathers-1": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-church-fathers-3": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-church-fathers-5": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-church-law-1": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-church-law-3": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-church-law-4": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-councils-1": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-councils-3": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-councils-7": {
-       "insight": null,
-       "label": "elaboration",
-       "reason": "Rehearsal."
-      },
-      "legacy-007-papal-2": {
+      "legacy-007-papal-3": {
        "insight": null,
        "label": "elaboration",
        "reason": "Rehearsal."
@@ -2929,12 +2753,232 @@
        "label": "elaboration",
        "reason": "Rehearsal."
       },
-      "legacy-007-theologians-2": {
+      "legacy-007-theologians-0": {
        "insight": null,
        "label": "elaboration",
        "reason": "Rehearsal."
       },
-      "legacy-007-theologians-3": {
+      "legacy-007-theologians-2": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      }
+     },
+     "usefulness": 3,
+     "variety": 3,
+     "why": "Rehearsal set."
+    }
+   },
+   "F-holistic-constrained": {
+    "attached": [],
+    "context": {
+     "higher": 84.23547953422334,
+     "lower": 84.23547953422334
+    },
+    "cut_by": {
+     "near_duplicate": 4,
+     "quota_cap": 6,
+     "score_floor": 17,
+     "source_cap": 13
+    },
+    "guaranteed": [
+     "legacy-007-roman-curia-2"
+    ],
+    "measures": {
+     "C": 75.0,
+     "H": 75.0,
+     "P": 78.0,
+     "Q": 84.23547953422334,
+     "R": 87.31324060978052,
+     "Y": 94.76602940515676,
+     "avoidable_misses": 5,
+     "base": 65.48547953422334,
+     "cautions": 0,
+     "collections": 9,
+     "exceptional": 2,
+     "exceptional_recall": 66.66666666666667,
+     "exceptional_retention": 66.66666666666667,
+     "first_exceptional": 1,
+     "first_strong": 1,
+     "length": 25,
+     "ndcg3": 71.69486538788036,
+     "regret": 8.72087955632496,
+     "repeats": 0,
+     "strong": 14,
+     "strong_precision": 64.0,
+     "supporting": 7,
+     "weak": 2
+    },
+    "natural": [
+     "legacy-007-catechism-1",
+     "legacy-007-papal-2",
+     "legacy-007-theologians-2"
+    ],
+    "natural_measures": {
+     "C": null,
+     "H": null,
+     "P": 78.0,
+     "Q": null,
+     "R": 87.31324060978052,
+     "Y": 94.76602940515676,
+     "base": 65.48547953422334,
+     "exceptional": 2,
+     "exceptional_recall": 66.66666666666667,
+     "exceptional_retention": 66.66666666666667,
+     "first_exceptional": 1,
+     "first_strong": 1,
+     "length": 25,
+     "ndcg3": 71.69486538788036,
+     "strong": 14,
+     "strong_precision": 64.0,
+     "supporting": 7,
+     "weak": 2
+    },
+    "set_hash": "182c74069fec9d5b9ac35a42dbb21482431d0e6c",
+    "short_by": 0,
+    "shown": [
+     "legacy-007-catechism-1",
+     "legacy-007-papal-2",
+     "legacy-007-theologians-2"
+    ],
+    "top10_measures": {
+     "C": null,
+     "H": null,
+     "P": 100.0,
+     "Q": null,
+     "R": 87.31324060978052,
+     "Y": 81.73164759472652,
+     "base": 66.62688408161578,
+     "exceptional": 2,
+     "exceptional_recall": 66.66666666666667,
+     "exceptional_retention": 66.66666666666667,
+     "first_exceptional": 1,
+     "first_strong": 1,
+     "length": 10,
+     "ndcg3": 71.69486538788036,
+     "strong": 8,
+     "strong_precision": 100.0,
+     "supporting": 0,
+     "weak": 0
+    },
+    "whole_list": {
+     "labels": {
+      "legacy-007-bible-0": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-bible-2": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-bible-7": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-catechism-1": {
+       "insight": null,
+       "label": "distinct",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-catechism-3": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-catechism-6": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-church-fathers-1": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-church-fathers-3": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-church-fathers-5": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-church-law-2": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-church-law-4": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-church-law-7": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-councils-1": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-councils-3": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-councils-7": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-papal-2": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-papal-3": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-papal-4": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-roman-curia-2": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-summa-3": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-summa-4": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-summa-6": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-theologians-0": {
+       "insight": null,
+       "label": "elaboration",
+       "reason": "Rehearsal."
+      },
+      "legacy-007-theologians-2": {
        "insight": null,
        "label": "elaboration",
        "reason": "Rehearsal."
@@ -3155,7 +3199,7 @@
     },
     "1": {
      "available": 15,
-     "passed": 11,
+     "passed": 9,
      "shown": 0
     },
     "2": {
@@ -3166,12 +3210,12 @@
     "3": {
      "available": 18,
      "passed": 18,
-     "shown": 16
+     "shown": 17
     },
     "4": {
      "available": 3,
      "passed": 3,
-     "shown": 3
+     "shown": 2
     },
     "ungraded": {
      "available": 0,
@@ -3187,8 +3231,8 @@
     },
     "1": {
      "available": 15,
-     "passed": 11,
-     "shown": 1
+     "passed": 9,
+     "shown": 2
     },
     "2": {
      "available": 17,
@@ -3198,12 +3242,12 @@
     "3": {
      "available": 18,
      "passed": 18,
-     "shown": 13
+     "shown": 14
     },
     "4": {
      "available": 3,
      "passed": 3,
-     "shown": 3
+     "shown": 2
     },
     "ungraded": {
      "available": 0,

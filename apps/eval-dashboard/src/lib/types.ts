@@ -959,6 +959,8 @@ export type SelectionReport = SelectionGuide & {
     top10: Record<string, PairedDifference>;
   }[];
   rules: Record<string, SelectionRule>;
+  context: SelectionContext;
+  methods: SelectionMethods | null;
   interaction: Record<
     string,
     {
@@ -1018,4 +1020,67 @@ export type SelectionReport = SelectionGuide & {
     changed: Record<string, boolean>;
   }[];
 };
-export type SelectionView = { run: RunSummary; indicators: Indicators; report: SelectionReport };
+export type SelectionView = {
+  run: RunSummary;
+  indicators: Indicators;
+  report: SelectionReport;
+  stability: SelectionStability | null;
+};
+
+type Moved = { mean: number | null; questions: number };
+/** The same request answered more than once: how far the answers alone move the results. */
+export type SelectionStability = {
+  answers: number;
+  questions: { case_id: string; question: string; places: number[] }[];
+  setups: Record<
+    string,
+    {
+      spread: Record<string, number | null>;
+      scored: number;
+      overlap: Record<string, number | null>;
+      swapped: number | null;
+      regraded: number | null;
+      moves: Record<string, Moved>;
+    }
+  >;
+  winners: {
+    questions: number;
+    by_answer: { averages: Record<string, number>; best: string; level_with_best: string[] }[];
+    same_question_winner: number;
+  };
+  comparisons: {
+    first: string;
+    second: string;
+    questions: number;
+    by_answer: number[];
+    flipped: number;
+    spread: number | null;
+    noise_in_average: number | null;
+    planned: number;
+  }[];
+};
+
+type Agreement = { same: number; opposite: number; score_level: number };
+/** Whether the scores themselves reward the right thing. */
+export type SelectionMethods = {
+  questions: number;
+  yield: { after: Record<string, Moved>; share_full: number | null; full_from: number };
+  upgrade: Record<string, Moved>;
+  discovery: {
+    lists: number;
+    distinct_and_useful: number | null;
+    with_variety: number | null;
+    with_overall: number | null;
+    variety_grades: Record<string, number>;
+  };
+  correlation: Record<string, { across_setups: number | null; across_lists: number | null }>;
+  spread: Record<string, number | null>;
+  agreement: { head_to_head: Agreement; whole_list: Agreement };
+  judge_spread: number;
+};
+
+/** Cards readers see with an objection or answer attached, which the judge graded alone. */
+export type SelectionContext = {
+  setups: Record<string, { cards: number; attached: number; questions: number }>;
+  comparisons: { first: string; second: string; higher: number | null; lower: number | null }[];
+};
