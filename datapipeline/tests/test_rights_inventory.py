@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "0968f2d08f5718384f1ec4bf5ff57413"   # 1112: 5.6c adds Alphonsus vol. XV, Preaching (with vols. V, VI, IX, X-XI, XII and XIII below it in the stack)
+LIVE_DOCUMENT_IDS_MD5 = "4482b9c1fa2a6f8555cbbb488b29d4fc"   # 1113: 5.6c adds Alphonsus vol. XVII, Miscellany (with vols. V, VI, IX, X-XI, XII, XIII and XV below it in the stack)
 
 
 def test_every_entry_has_required_fields_and_known_status():

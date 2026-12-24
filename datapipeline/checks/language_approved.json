@@ -2780,6 +2780,276 @@
   "sha1": "cedf324b54aef97e3d2019091aedc4166b9a2467"
  },
  {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/life-of-cafaro/section-8",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 5,
+  "starts": "experience nec laudo nec vitupero",
+  "sha1": "9b077601a33a12b9a6274181948b9258a96b8012"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/discourse-2",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 8,
+  "starts": "si poenitentiam non egeritis omnes similiter",
+  "sha1": "dee1f1147d160290a907abbc6a43845a198c1798"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/discourse-9",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 17,
+  "starts": "sinners ego murus et ubera mea",
+  "sha1": "47a31668a20f1f029b362a15598e7e151e6ddc15"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 24,
+  "starts": "merited ibid ecce venit terraemotus quid",
+  "sha1": "003cdc5be9ac3f19c574230b33adbcaa1519ad72"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 12,
+  "starts": "praeceptis meis ambulaveritis dabo vobis pluvias",
+  "sha1": "291e83838b78a9bdaddb963e6b4988d8bf279caf"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 27,
+  "starts": "eject sinners st john chrysostom says",
+  "sha1": "5703273ef1a9dc22982c6a0112dce9f14af53394"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 21,
+  "starts": "punishment de lazaro conc dominus terrarum",
+  "sha1": "7152ee169ce37ce639c0cf94c402d8a948a6270f"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 19,
+  "starts": "particular calamities earthquakes commota est et",
+  "sha1": "857df3add422fca771345cdb5e829b3ba3908863"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 15,
+  "starts": "lead wicked lives serm de s",
+  "sha1": "8bccf182c32683f32eecee2a6e0a10edb1d96adb"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 20,
+  "starts": "dabo vobis coelum sicut ferrum et",
+  "sha1": "fd20975a9d2493dcbd394b32b52e9e74078c5790"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p12",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 21,
+  "starts": "v quia domus mea deserta est",
+  "sha1": "2e959ae0956a6a32c5a9bcb734d8f6e689aa0988"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p12",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 27,
+  "starts": "sins continue serm e b app",
+  "sha1": "99ba3316da6300d8b38e0765c10034a885351964"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p12",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 13,
+  "starts": "prayer si clausum fuerit coelum et",
+  "sha1": "d66690c9c2a892a071007f30b5bc045c3fafc0ee"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p25",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 19,
+  "starts": "adore graven things ps xcvi alphonsus",
+  "sha1": "45784861e1d2fe097a88eccb3effc355e016c434"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p25",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 15,
+  "starts": "lightning ignis grando fames et mors",
+  "sha1": "47456107c0637369a151d56e8b5621c6bda5ff88"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p25",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 22,
+  "starts": "vengeance ecclus xxxix illuxerunt fulgura ejus",
+  "sha1": "64ceaacbb529c15ae461a1d75f7bd3291cc9767b"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p25",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 17,
+  "starts": "deut xxviii dauraltius says nullum adeo",
+  "sha1": "93274b3668e91602564e04a432e67849cb1e1c52"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p25",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 16,
+  "starts": "general terra infecta est ab habitatoribus",
+  "sha1": "b568cd98dc46ef0f5116e20469f167220fda6d75"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p41",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 21,
+  "starts": "creation de simil c salvian quid",
+  "sha1": "3af5fa0d40d2f3c9194540fe14a93c4b750e9f85"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p41",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 11,
+  "starts": "vidi eos qui operantur iniquitatem et",
+  "sha1": "42835f92afedcb936bc1bc6d0aa1f0405cc716fe"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p41",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 14,
+  "starts": "inquirendis causis cur siccitas fulmina grandines",
+  "sha1": "54daa1dd3d62e937ecace4947408b831f0baed6d"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p41",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 16,
+  "starts": "thy fornications ezech xxiii st cyprian",
+  "sha1": "aa222812b091e48e9edc759992632df315cfadd9"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p41",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 20,
+  "starts": "punish us de gubern dei l",
+  "sha1": "dc4d1c2df8e549d4138500b73ae0b242456a3e87"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/nine-discourses/texts-on-calamities/from-p41",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 17,
+  "starts": "evang hom st anselm ex offensione",
+  "sha1": "e2eedbf7e70c19f2dbb5abb53bc1b7510f874def"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/reflections-for-bishops/chapter-1/section-2/from-p14",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 21,
+  "starts": "st gregory says ne unquam ii",
+  "sha1": "c1d4fa5958022bf7a98a1e9b4f591cd1efa1f286"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/reflections-for-bishops/chapter-1/section-2/from-p14",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 26,
+  "starts": "roman pontifical cum magno quippe timore",
+  "sha1": "d5d1e118ee9d914131ff21762c6df577881947cf"
+ },
+ {
+  "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+  "anchor": "miscellany/religious-poverty/from-p13",
+  "collection": "medieval",
+  "title": "Miscellany",
+  "language": "la",
+  "words": 5,
+  "starts": "says non est providentia dei",
+  "sha1": "a29d33550127e71c1908841cfb57e1a749117549"
+ },
+ {
   "document_id": "63dae19d-cc69-51b6-a665-b1328193eaf1",
   "anchor": "dignity-and-duties/part-1/chapter-1/section-3",
   "collection": "medieval",

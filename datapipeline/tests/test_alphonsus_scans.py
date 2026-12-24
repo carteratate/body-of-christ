@@ -447,6 +447,38 @@ def test_preaching_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_miscellany_builds_whole():
+    vol = A.MISCELLANY
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    groups = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Rules, four exhortations to religious, three Lives, two sermons, the Nine Discourses
+    # with their collection of texts, and the works for bishops, seminaries and princes.
+    assert groups == {"rules": 9, "exhortation-to-novices": 4, "exhortation-to-religious": 1,
+                      "purity-of-intention": 1, "religious-poverty": 1, "life-of-cafaro": 15,
+                      "life-of-sarnelli": 13, "life-of-vitus-curzius": 6,
+                      "sermon-on-the-rosary": 1, "sermon-on-the-passion": 4,
+                      "nine-discourses": 11, "reflections-for-bishops": 18, "seminaries": 5,
+                      "fidelity-of-subjects": 4}
+    assert doc.year == 1749 and doc.metadata["genre"] == "other"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The editor's notes and pointers (rule G); the Counsels and Considerations on a religious
+    # vocation (pp. 84-164), which vol. III already holds.
+    for gone in ("— ED.", "—ED.", "We do not precisely know when these Notes", "Villecourt",
+                 "Father Tannoia", "Here follows an Appendix", "wrote this Life in 1752",
+                 "Counsels Concerning a Religious Vocation"):
+        assert gone not in text, gone
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_cut_names_its_text_by_its_first_and_last_words():
     data = {"metadata": {"scan_id": "a"}, "passages": [
         {"id": "0001", "pages": ["1"], "leaves": [1],
