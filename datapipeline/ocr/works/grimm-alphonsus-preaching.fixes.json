@@ -7088,13 +7088,13 @@
   "passage": "0205",
   "find": "HOMŒOPTOTON",
   "replace": "HOMOEOPTOTON",
-  "why": "p. 211: a capital Œ inside a word in capitals reads OE, since the build writes the ligature as \"Oe\"."
+  "why": "p. 212: a capital Œ inside a word in capitals reads OE, since the build writes the ligature as \"Oe\"."
  },
  {
   "passage": "0205",
   "find": "HOMŒOTELEUTON",
   "replace": "HOMOEOTELEUTON",
-  "why": "p. 211: a capital Œ inside a word in capitals reads OE, since the build writes the ligature as \"Oe\"."
+  "why": "p. 212: a capital Œ inside a word in capitals reads OE, since the build writes the ligature as \"Oe\"."
  },
  {
   "passage": "0206",
@@ -7137,5 +7137,35 @@
   "find": "spoken of it in, § 6",
   "replace": "spoken of it in § 6",
   "why": "p. 254: the print's own slip, a stray comma."
+ },
+ {
+  "passage": "0139",
+  "find": "does not wish, that you should omit",
+  "replace": "does not wish that you should omit",
+  "why": "p. 148: a speck after \"wish\" read as a comma."
+ },
+ {
+  "passage": "0139",
+  "find": "pardon me now before I received Thee",
+  "replace": "pardon me now before I receive Thee",
+  "why": "p. 149: the print's own slip, \"received\" for \"receive\"."
+ },
+ {
+  "passage": "0139",
+  "find": "etc, I will not repel",
+  "replace": "etc., I will not repel",
+  "why": "p. 148: the stop after \"etc\" is lost."
+ },
+ {
+  "passage": "0260",
+  "find": "promised in marriage by his brother",
+  "replace": "promised in marriage by her brother",
+  "why": "p. 262: the print's own slip, \"his\" for \"her\" (the sister of the Count of Puglia)."
+ },
+ {
+  "passage": "0092",
+  "find": "leave them\nDeath advances",
+  "replace": "leave them;\nDeath advances",
+  "why": "p. 102: the line's stop is lost; the same stanza has it on p. 109."
  }
 ]
