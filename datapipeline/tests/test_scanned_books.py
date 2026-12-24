@@ -173,3 +173,21 @@ def test_summa_contra_gentiles_book_1():
     assert "embarked" not in text and "FIRST BOOK" not in text
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
     assert text.endswith("be honour and glory for ever and ever. Amen.")
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.CONTRA_GENTILES_2.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_summa_contra_gentiles_book_2():
+    doc = M.build_document(M.CONTRA_GENTILES_2)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # 101 chapters; the edition prints XIII and XIV, XXVIII and XXIX, LXXX and LXXXI as one.
+    numbers = [n for x in labels for n in re.findall(r"\d+", x.split(".")[0])]
+    assert numbers == [str(n) for n in range(1, 102)] and len(labels) == 98
+    assert labels[7] == "Chapter 8. That God’s Power Is His Substance"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Slips of the print put right by the Leonine Latin.
+    assert "Now the object of the will is a good understood" in text
+    assert "comprise and contain bodily creatures, not according to quantitative" in text
+    assert "SECOND BOOK" not in text
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+    assert text.endswith("and endureth through all ages. Amen.")
