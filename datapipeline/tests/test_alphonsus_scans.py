@@ -342,7 +342,8 @@ def test_the_true_spouse_builds_whole():
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p)
-    assert not any(re.search(r"[“”‘’]|[\"'.,;!?]\d", p.content) for p in doc.passages)
+    # No call left after a word's closing mark ('the Rule: "1. Prize' opens a list).
+    assert not any(re.search(r"[“”‘’]|\S[\"'.,;!?]\d", p.content) for p in doc.passages)
     pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(vol) == pinned
 
