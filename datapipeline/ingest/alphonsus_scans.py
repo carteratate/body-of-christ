@@ -173,7 +173,13 @@ def _keeps(text: str, at: int) -> bool:
     return False
 
 
+# The volumes' texts write quotation marks and apostrophes straight; a proofreader's curly ones
+# (vol. III's introduction, V and XI) are folded to them, so one rule reads them all.
+_STRAIGHT = str.maketrans("“”‘’", "\"\"''")
+
+
 def strip_calls(text: str) -> str:
+    text = text.translate(_STRAIGHT)
     text = _CALL.sub("", text)
     text = _SPACED_CALL.sub(lambda m: m.group() if _keeps(text, m.start()) else "", text)
     return strip_marks(re.sub(r"[ ]{2,}", " ", text))

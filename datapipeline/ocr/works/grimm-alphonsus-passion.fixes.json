@@ -11422,5 +11422,17 @@
   "find": "without the camp. bearing",
   "replace": "without the camp, bearing",
   "why": "p. 276: a comma with a worn tail read as a full stop; two other copies of the printing show the comma."
+ },
+ {
+  "passage": "0208",
+  "find": "account of their sins One",
+  "replace": "account of their sins. One",
+  "why": "p. 208: the print has dropped the full stop at the line's end; supplied. Checked against the page image."
+ },
+ {
+  "passage": "0475",
+  "find": "conspectibus Annæ. Caiphæ. Pilati",
+  "replace": "conspectibus Annæ, Caiphæ, Pilati",
+  "why": "p. 469: commas with worn tails read as full stops. Checked against the page image."
  }
 ]
