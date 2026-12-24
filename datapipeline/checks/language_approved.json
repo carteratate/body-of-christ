@@ -3600,6 +3600,256 @@
   "sha1": "b8fc4a73b652914cc48908505a3e1a32404b296b"
  },
  {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/indulgenced-prayers",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 17,
+  "starts": "venire ad te ut cum sanctis",
+  "sha1": "39e052c91a1418673a9530e33e1619116abc3373"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/loving-aspirations",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 7,
+  "starts": "accubitu suo nardus mea dedit odorem",
+  "sha1": "201b05ff9aa1c84e6b29e23b706d7af736c86104"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/loving-aspirations",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 6,
+  "starts": "diademate quo coronavit illum mater sua",
+  "sha1": "bcb1d660f1af7fcfc33f7f3f4bcfb0af9f528a32"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/loving-aspirations/from-p50",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 10,
+  "starts": "eternity iii dilectus meus descendit ad",
+  "sha1": "06b9404a4f8ba49afc33117c69143e946030bca3"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/loving-aspirations/from-p64",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 20,
+  "starts": "always love thee always thank thee",
+  "sha1": "4dd7aa13f71e319e9d64b1ebb16fe800c6235ab9"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/loving-aspirations/from-p64",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 16,
+  "starts": "vi si murus est aedificemus super",
+  "sha1": "c0885eea62e0bb3288b5d9279215ea4ae3889c8b"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/loving-aspirations/from-p77",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 13,
+  "starts": "thee ix messui myrrham meam cum",
+  "sha1": "c5823eec9185418652cd0999c7ba4149398bc4d0"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/loving-aspirations/from-p89",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 16,
+  "starts": "whatsoever thou pleasest xiii quid est",
+  "sha1": "642d963736b1b3df983bc02793f1d1f0d44db2e4"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/practice/chapter-1",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 45,
+  "starts": "anathema cor xvi charitas patiens est",
+  "sha1": "79b35d6223b85e9d7fceeccd0c4888d3fcf2db58"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/practice/chapter-1",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 10,
+  "starts": "si quis non amat dominum nostrum",
+  "sha1": "8e96e43ab1ac35461fb12581e0ebb51c3dbede43"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/practice/chapter-6",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 5,
+  "starts": "ambitious charitas non est ambitiosa",
+  "sha1": "3e7295443bf9895c8fbb0ee7a14dc72d1e9d84bc"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/practice/chapter-7",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 6,
+  "starts": "charitas non quaerit quae sua sunt",
+  "sha1": "1d607fa1b99fe16d214a69a308366198594ab107"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/practice/chapter-9",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 12,
+  "starts": "truth charitas non cogitat malum non",
+  "sha1": "f64bf27541793fd526495172e6ef775b74a8e94a"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p36",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 9,
+  "starts": "spot haec dona haec munera haec",
+  "sha1": "befd49e0fef762a2e9597e582d7a6cc74f13943e"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p40",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 9,
+  "starts": "sacrifice quorum tibi fides cognita est",
+  "sha1": "5e28bbf4e155c524ad3b6a6a3b17dcb6717ef431"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p40",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 9,
+  "starts": "says pro quibus tibi offerimus vel",
+  "sha1": "e0c7fd9381d9decc669aa54fcce394e52a1c7e8e"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p43",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 6,
+  "starts": "st matthew hoc est corpus meum",
+  "sha1": "077f916dd200f0d900eb05bc7ced05270becba4f"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p43",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 6,
+  "starts": "us qui pridie quam pateretur etc",
+  "sha1": "645e35324bfa678583f73171f9beb9d19179e090"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p46",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 20,
+  "starts": "follows hic est enim calix sanguinis",
+  "sha1": "eeb9d05da3c3ae4baed04f4362a261be3e01dc33"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/seven-gifts",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 17,
+  "starts": "one deo patri sit gloria ejusque",
+  "sha1": "4dd508b202a4058329c92195a0cc45f766e21557"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/seven-gifts",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 32,
+  "starts": "earth oremus let us pray adsit",
+  "sha1": "c46b306700f14ccf3a456d74d72407569f7d3c59"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/seven-gifts/from-p51",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 15,
+  "starts": "guilt away flecte quod est rigidum",
+  "sha1": "a497491b0b006799391fe1e4646fa3d3344cd66c"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/seven-gifts/from-p51",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 14,
+  "starts": "ill lava quod est sordidum riga",
+  "sha1": "fc549ec228848c662abf1487736d2d530a59cfc7"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/seven-gifts/from-p70",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 52,
+  "starts": "cry come unto thee oremus let",
+  "sha1": "3d0f9009bbacf45a3ec1e61f798d3ea51986aa75"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/seven-gifts/from-p70",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "it",
+  "words": 15,
+  "starts": "thy sevenfold gifts descend da virtutis",
+  "sha1": "708ccb422eb2744bf811e67b695e5a560dfea980"
+ },
+ {
   "document_id": "82d38756-6fba-5af7-9905-fd508a620f38",
   "anchor": "vi.ii.vii/from-p3-2",
   "collection": "medieval",
@@ -6478,255 +6728,5 @@
   "words": 20,
   "starts": "pope st paul vi jamais plus",
   "sha1": "d66700bc09af4379ef8dfd8f8d98012f771b2152"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/indulgenced-prayers",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 17,
-  "starts": "venire ad te ut cum sanctis",
-  "sha1": "39e052c91a1418673a9530e33e1619116abc3373"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 7,
-  "starts": "accubitu suo nardus mea dedit odorem",
-  "sha1": "201b05ff9aa1c84e6b29e23b706d7af736c86104"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 6,
-  "starts": "diademate quo coronavit illum mater sua",
-  "sha1": "bcb1d660f1af7fcfc33f7f3f4bcfb0af9f528a32"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations/from-p50",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 10,
-  "starts": "eternity iii dilectus meus descendit ad",
-  "sha1": "06b9404a4f8ba49afc33117c69143e946030bca3"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations/from-p63",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 20,
-  "starts": "always love thee always thank thee",
-  "sha1": "4dd7aa13f71e319e9d64b1ebb16fe800c6235ab9"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations/from-p63",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 16,
-  "starts": "vi si murus est aedificemus super",
-  "sha1": "c0885eea62e0bb3288b5d9279215ea4ae3889c8b"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations/from-p76",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 13,
-  "starts": "thee ix messui myrrham meam cum",
-  "sha1": "c5823eec9185418652cd0999c7ba4149398bc4d0"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations/from-p88",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 16,
-  "starts": "whatsoever thou pleasest xiii quid est",
-  "sha1": "642d963736b1b3df983bc02793f1d1f0d44db2e4"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/practice/chapter-1",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 45,
-  "starts": "anathema cor xvi charitas patiens est",
-  "sha1": "79b35d6223b85e9d7fceeccd0c4888d3fcf2db58"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/practice/chapter-6",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 5,
-  "starts": "ambitious charitas non est ambitiosa",
-  "sha1": "3e7295443bf9895c8fbb0ee7a14dc72d1e9d84bc"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/practice/chapter-7",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 6,
-  "starts": "charitas non quaerit quae sua sunt",
-  "sha1": "1d607fa1b99fe16d214a69a308366198594ab107"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/practice/chapter-9",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 12,
-  "starts": "truth charitas non cogitat malum non",
-  "sha1": "f64bf27541793fd526495172e6ef775b74a8e94a"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/practice/introduction-4/from-p15",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 11,
-  "starts": "hope si quis non amat dominum",
-  "sha1": "f89e67bc837b4bb790f8d583724c7b4e02080e84"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p36",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 9,
-  "starts": "spot haec dona haec munera haec",
-  "sha1": "befd49e0fef762a2e9597e582d7a6cc74f13943e"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p40",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 9,
-  "starts": "sacrifice quorum tibi fides cognita est",
-  "sha1": "5e28bbf4e155c524ad3b6a6a3b17dcb6717ef431"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p40",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 9,
-  "starts": "says pro quibus tibi offerimus vel",
-  "sha1": "e0c7fd9381d9decc669aa54fcce394e52a1c7e8e"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p43",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 6,
-  "starts": "st matthew hoc est corpus meum",
-  "sha1": "077f916dd200f0d900eb05bc7ced05270becba4f"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p43",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 6,
-  "starts": "us qui pridie quam pateretur etc",
-  "sha1": "645e35324bfa678583f73171f9beb9d19179e090"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/sacrifice/prayers-of-mass/from-p46",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 20,
-  "starts": "follows hic est enim calix sanguinis",
-  "sha1": "eeb9d05da3c3ae4baed04f4362a261be3e01dc33"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/seven-gifts",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 17,
-  "starts": "one deo patri sit gloria ejusque",
-  "sha1": "4dd508b202a4058329c92195a0cc45f766e21557"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/seven-gifts",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 32,
-  "starts": "earth oremus let us pray adsit",
-  "sha1": "c46b306700f14ccf3a456d74d72407569f7d3c59"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/seven-gifts/from-p51",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 15,
-  "starts": "guilt away flecte quod est rigidum",
-  "sha1": "a497491b0b006799391fe1e4646fa3d3344cd66c"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/seven-gifts/from-p51",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 14,
-  "starts": "ill lava quod est sordidum riga",
-  "sha1": "fc549ec228848c662abf1487736d2d530a59cfc7"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/seven-gifts/from-p70",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 52,
-  "starts": "cry come unto thee oremus let",
-  "sha1": "3d0f9009bbacf45a3ec1e61f798d3ea51986aa75"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/seven-gifts/from-p70",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "it",
-  "words": 15,
-  "starts": "thy sevenfold gifts descend da virtutis",
-  "sha1": "708ccb422eb2744bf811e67b695e5a560dfea980"
  }
 ]

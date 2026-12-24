@@ -276,6 +276,14 @@ def test_the_holy_eucharist_builds_whole():
         "visits-hymns": 2, "corpus-christi": 8, "sacred-heart": 10,
         "affections-to-the-sacred-heart": 1, "sacred-heart-hymns": 2, "practice": 18,
         "holy-spirit": 11, "seven-gifts": 1, "hymn-to-the-holy-ghost": 1}
+    # The texts printed over the Practice's first chapter open it, as epigraphs, Latin first.
+    first = next(p for p in doc.passages if p.chapter_key.endswith("practice/chapter-1"))
+    marks = first.metadata["headings"]
+    assert [m["role"] for m in marks[:5]] == ["epigraph"] * 4 + ["heading"]
+    assert first.content.startswith('"Si quis non amat Dominum')
+    # "Affections and Prayers" heads its part of a meditation everywhere, never as text.
+    assert not any(q in ("Affections and Prayers.", "Spiritual Communion.")
+                   for p in doc.passages for q in p.content.split("\n\n"))
     assert doc.year == 1745 and doc.metadata["genre"] == "treatise"
     # The editor's notices before the Visits and the Practice are left out (rule G).
     assert not any("masterpieces of St. Alphonsus" in p.content or "ED." in p.content
