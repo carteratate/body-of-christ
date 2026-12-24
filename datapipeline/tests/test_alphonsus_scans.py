@@ -647,6 +647,48 @@ def test_letters_5_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_divine_office_builds_whole():
+    vol = A.DIVINE_OFFICE
+    doc = _frozen(vol)
+    chapters = [k.split("/", 1)[1] for k in dict.fromkeys(p.chapter_key for p in doc.passages)]
+    # The dedication, the introduction, then every psalm once (118 over three hours) and the
+    # canticles, in the order the Office says them.
+    assert chapters[:9] == ["dedication", *(f"introduction/{n}" for n in ("i", "ii", "iii", "iv", "v", "vi", "vii")),
+                            "psalm-94"]
+    psalms = [k for k in chapters if k.startswith("psalm-")]
+    assert sorted(psalms, key=lambda k: (int(k.split("/")[0][6:]), k)) == sorted(
+        [f"psalm-{n}" for n in range(1, 151)] + ["psalm-118/terce", "psalm-118/sext-and-none"],
+        key=lambda k: (int(k.split("/")[0][6:]), k))
+    assert [k for k in chapters[8:] if not k.startswith("psalm-")] == [
+        "canticle-of-the-three-children", "canticle-of-zachary", "canticle-of-the-prophet-isaias",
+        "canticle-of-ezechias", "canticle-of-anna-mother-of-samuel", "canticle-of-moses",
+        "canticle-of-habacuc", "canticle-of-moses-2", "magnificat", "canticle-of-simeon"]
+    labels = {p.chapter_key.split("/", 1)[1]: p.chapter_label for p in doc.passages}
+    assert labels["psalm-6"] == "Psalm VI (Sunday at Matins, First Nocturn)"
+    assert doc.year == 1774 and doc.metadata["genre"] == "commentary"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The editor's directions to a psalm printed elsewhere (rule G).
+    for gone in ("(For Psalm", "Here the first six verses", "Which Is Psalm XXX. Of"):
+        assert gone not in text, gone
+    # Figures the text means, not note calls.
+    for kept in ("Dan. iii. 40", "in verses 1-5", "verses 5, 11, 12", "described in verses 26, 27",
+                 "in verse 25.", "hom. 4)", "verse 17, in which", "nullum habuit regem"):
+        assert kept in text, kept
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
+def test_a_verse_a_canon_and_a_homily_keep_their_figures():
+    for text in ("see verse 7 of this psalm", "The verses 1, 2, 6, and 7 are easy",
+                 "(In Genes. hom. 4 and after)", "l. 2, c 8 of the City", "Sess. xxiv. can. 6 says",
+                 "(1 Paral. xvi. 8)", "verses 5 et seq. of the psalm", "Apol. 2, p. 4"):
+        assert A.strip_calls(text) == text
+
+
 def test_a_cut_names_its_text_by_its_first_and_last_words():
     data = {"metadata": {"scan_id": "a"}, "passages": [
         {"id": "0001", "pages": ["1"], "leaves": [1],

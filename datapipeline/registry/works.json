@@ -79230,6 +79230,48 @@
   "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1889)"
  },
  {
+  "work_id": "medieval/theologians-alphonsusworks14liguuoft-divine-office",
+  "document_id": "0bafd4ef-20a8-5836-a9db-02a98a77fbe5",
+  "collection": "medieval",
+  "source_key": "theologians/alphonsusworks14liguuoft/divine-office",
+  "title": "The Divine Office: Explanation of the Psalms and Canticles",
+  "author": "Alphonsus Liguori",
+  "frozen_on": "2026-12-24",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "commentary",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1774,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translation edited by Eugene Grimm (Centenary Edition, 1889)",
+  "attribution_note": null,
+  "notes": "The psalms are numbered as in the Vulgate, for most of the Psalter one lower than in modern Bibles. The edition also prints each psalm's own text, which is left out here.",
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1889)"
+ },
+ {
   "work_id": "medieval/theologians-alphonsusworks15liguuoft-preaching",
   "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
   "collection": "medieval",

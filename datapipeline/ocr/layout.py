@@ -323,11 +323,163 @@ class StackedLower:
         return head + _rows([ln for ln in body if ln.top >= split])
 
 
+class VerseColumns:
+    """Running text across the page, leaving out blocks of verses set in two columns, an
+    original beside its translation, and the notes under them (the Centenary Edition's *Divine Office* prints each
+    psalm in the Vulgate's Latin beside the Douay English, then St. Alphonsus's explanation
+    across the page, 5.6c).
+
+    The OCR gives a row of such a block as two lines, one in each column, or as one line
+    with the gutter inside it; on some pages its word boxes touch, and no gap shows the
+    gutter. So a page's rows are read together, each one as in a block or out of it, by the
+    signs a block has: words that start where the right column does (as far from the row's
+    own first word as `RIGHT`, a verse's indent being the same in both columns), a gap
+    before them, and rows set closer (`TIGHT`) than the running text's. The reading that fits
+    the whole page's rows best is taken (two states, least cost)."""
+    name = "verse-columns"
+
+    # Fractions of the page width.
+    GUTTER = 0.014
+    RIGHT = 0.409      # from a row's first word to the right column's
+    SLIP = 0.014       # how far from there it may start
+    # Fractions of the page height: from one row's middle to the next.
+    VERSE = 0.0176     # at most, for the middle row of a block
+    TIGHT = 0.0184
+    LOOSE = 0.0197
+    SAME = 0.009       # less is one row the OCR read as two
+    BREAK = 0.0235     # a gap between blocks of text
+    HEAD = 0.09        # the running head is never part of a block
+    NOTE = 0.02        # the notes' lines, at most
+    FOOT = 0.35
+    _MARKED = re.compile(r"\W{0,2}\d{1,2}(?![\d.,])\W{0,3}\S")
+    _TITLE = re.compile(r"\W*(?:[A-Z]{4,}|[IVX]+\.) ?[A-Z]")
+    # A verse's number in both columns ("4. Avertantur statim erubes- 4. Let them be").
+    _NUMBERS = re.compile(r"\W*(\d{1,3}|i)\. \S.{10,40} (?:\1|i)\. [A-Z]")
+
+    def reading_order(self, page: Page) -> list[Line]:
+        rows = self._rows(page)
+        block = self._block(page, rows)
+        notes = self._notes(page, rows, block)
+        return [ln for row, out in zip(rows[:notes], block) if not out for ln in row]
+
+    def _notes(self, page: Page, rows: list[list[Line]], block: list[bool]) -> int:
+        """The index of the first row of the page-foot notes (the number of rows, if none):
+        what stands below the page's last gap, where it opens with a note's number (no stop
+        after it, as a verse's has) or, a note running on from the page before, is set in the
+        notes' closer lines. Those are the lines of a psalm's introduction too, which stands
+        under the psalm's title in capitals."""
+        middles = [self._middle(row) / page.height for row in rows]
+        first = next((k for k in range(len(rows) - 1, 1, -1)
+                      if middles[k] - middles[k - 1] > self.BREAK), len(rows))
+        if first == len(rows) or any(block[first:]) or middles[first] < self.FOOT:
+            return len(rows)
+        text = " ".join(ln.text for ln in rows[first])
+        above = " ".join(ln.text for ln in rows[first - 1])
+        steps = [b - a for a, b in zip(middles[first:], middles[first + 1:])]
+        small = (bool(steps) and statistics.median(steps) <= self.NOTE
+                 and not any(re.match(r"\W{0,2}\d{1,3}\. ", row[0].text) for row in rows[first:]))
+        if self._MARKED.match(text) or small and not self._TITLE.match(above):
+            return first
+        return len(rows)
+
+    @staticmethod
+    def _middle(row: list[Line]) -> float:
+        widest = max(row, key=lambda ln: ln.x1 - ln.x0)
+        return (widest.top + widest.bottom) / 2
+
+    @classmethod
+    def _rows(cls, page: Page) -> list[list[Line]]:
+        rows: list[list[Line]] = []
+        for ln in sorted(page.lines, key=lambda ln: (ln.top + ln.bottom, ln.x0)):
+            if rows and (ln.top + ln.bottom) / 2 - cls._middle(rows[-1]) \
+                    < 0.5 * max(20, min(ln.height, rows[-1][0].height)) \
+                    and all(ln.x0 >= o.x1 or ln.x1 <= o.x0 for o in rows[-1]):
+                rows[-1].append(ln)
+            else:
+                rows.append([ln])
+        return [sorted(row, key=lambda ln: ln.x0) for row in rows]
+
+    def _sign(self, page: Page, row: list[Line], left: float) -> float:
+        """How far the row by itself speaks for a block (above 0) or against one."""
+        w = page.width
+        if row[0].top < self.HEAD * page.height:
+            return -9.0
+        if self._NUMBERS.match(" ".join(ln.text for ln in row)):
+            return 3.0
+        edges = [e for ln in row for e in (ln.edges or ((ln.x0, ln.x1),))]
+        right = left + self.RIGHT * w
+        if edges[0][0] >= right - self.SLIP * w:
+            return 1.0
+        if edges[-1][1] <= right + self.SLIP * w:
+            return 0.0
+        for (_, end), (start, _) in zip(edges, edges[1:]):
+            if abs(start - edges[0][0] - self.RIGHT * w) <= self.SLIP * w:
+                return 3.0 if start - end >= self.GUTTER * w else 1.0
+        # A verse's opening word set larger moves the row's start, not the gutter.
+        if any(start - end >= self.GUTTER * w and end <= right + self.SLIP * w
+               and right - self.SLIP * w <= start <= right + 6 * self.SLIP * w
+               for (_, end), (start, _) in zip(edges, edges[1:])):
+            return 2.0
+        return -1.5
+
+    def _block(self, page: Page, rows: list[list[Line]]) -> list[bool]:
+        """For each row, whether it belongs to a block of verses."""
+        if not rows:
+            return []
+        lefts = sorted(row[0].x0 for row in rows
+                       if row[-1].x1 - row[0].x0 > page.width / 2) or [rows[0][0].x0]
+        left = lefts[len(lefts) // 4]
+        score = [0.0, self._sign(page, rows[0], left) - 1.0]      # out of a block, in one
+        path: list[tuple[int, int]] = []
+
+        def step(k: int) -> float:
+            return (self._middle(rows[k]) - self._middle(rows[k - 1])) / page.height
+
+        for k, row in enumerate(rows[1:], 1):
+            tight = self.SAME <= step(k) <= self.TIGHT
+            stay = (0.6 if tight else 0.0 if step(k) < self.SAME
+                    else -0.4 if step(k) <= self.LOOSE else -2.0)
+            stay_out = -0.6 if tight else 0.0
+            change = 0.0 if step(k) > self.BREAK else -1.0
+            out = (score[0] + stay_out, score[1] + change)
+            into = (score[0] + change, score[1] + stay)
+            path.append((int(out[1] > out[0]), int(into[1] >= into[0])))
+            score = [max(out), max(into) + self._sign(page, row, left)]
+        state = int(score[1] > score[0])
+        states = [state]
+        for came in reversed(path):
+            state = came[state]
+            states.append(state)
+        block = [bool(x) for x in reversed(states)]
+        # A few lines of small type can line up by chance: a block's rows are set closer, or
+        # one shows both columns plainly, or most of them the gutter.
+        first = 0
+        while first < len(rows):
+            last = first
+            while last + 1 < len(rows) and block[last + 1] == block[first] \
+                    and step(last + 1) <= self.BREAK:
+                last += 1
+            if block[first]:
+                run = rows[first:last + 1]
+                steps = [step(k) for k in range(first + 1, last + 1)]
+                # Two rows alone are a block's beginning or rest at the page's edge; one is chance.
+                edge = first <= 2 or last >= len(rows) - 2
+                signs = [self._sign(page, row, left) for row in run]
+                if len(run) < 2 or not (
+                        edge and min(signs) >= 1 and steps[0] <= self.VERSE if len(run) == 2
+                        else statistics.median(steps) <= self.VERSE
+                        or max(signs) >= 3 or 2 * sum(x >= 2 for x in signs) > len(run)):
+                    block[first:last + 1] = [False] * len(run)
+            first = last + 1
+        return block
+
+
 LAYOUTS: dict[str, Layout] = {SingleColumn.name: SingleColumn(), ParallelLeft.name: ParallelLeft(),
                               ParallelRight.name: ParallelRight(), TwoColumn.name: TwoColumn(),
                               StackedLower.name: StackedLower(),
                               TwoColumnNotes.name: TwoColumnNotes(),
-                              ThreeColumn.name: ThreeColumn()}
+                              ThreeColumn.name: ThreeColumn(),
+                              VerseColumns.name: VerseColumns()}
 
 
 def get_layout(name: str) -> Layout:
