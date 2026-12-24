@@ -78,7 +78,15 @@ MARMION_MYSTERIES = Book(
     "Edinburgh: Sands; St. Louis: B. Herder, 1924), Internet Archive scan, OCR checked against "
     "the page images (1.2f)")
 
-BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES)
+CONTRA_GENTILES_1 = Book(
+    "dominican-aquinas-contra-gentiles-1", "summacontragenti01thomuoft", "contra-gentiles-1",
+    "Summa Contra Gentiles, Book I", "Thomas Aquinas", 1259, "treatise",
+    "The Summa Contra Gentiles of Saint Thomas Aquinas, the First Book, literally translated by "
+    "the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & "
+    "Washbourne, 1924), Internet Archive scan, OCR checked against the page images (1.2f)",
+    date_display="1259 to 1265")
+
+BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

@@ -83104,6 +83104,48 @@
   "card_translator": "Translated by a Priest of Mount Melleray (1920)"
  },
  {
+  "work_id": "medieval/theologians-summacontragenti01thomuoft-contra-gentiles-1",
+  "document_id": "efe306e3-2d39-5227-aa51-40502d3605e3",
+  "collection": "medieval",
+  "source_key": "theologians/summacontragenti01thomuoft/contra-gentiles-1",
+  "title": "Summa Contra Gentiles, Book I",
+  "author": "Thomas Aquinas",
+  "frozen_on": "2026-12-24",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1259,
+  "date_display": "1259 to 1265",
+  "translation": "",
+  "source_credit": "Translated by the English Dominican Fathers (1923)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by the English Dominican Fathers (1923)"
+ },
+ {
   "work_id": "medieval/theologians-suso-susolife",
   "document_id": "0a111134-2ea8-5605-b8fd-d5e2aa6e4773",
   "collection": "medieval",
