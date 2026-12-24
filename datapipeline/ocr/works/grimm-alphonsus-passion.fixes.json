@@ -11434,5 +11434,57 @@
   "find": "conspectibus Annæ. Caiphæ. Pilati",
   "replace": "conspectibus Annæ, Caiphæ, Pilati",
   "why": "p. 469: commas with worn tails read as full stops. Checked against the page image."
+ },
+ {
+  "passage": "0242",
+  "find": "shame: / have come",
+  "replace": "shame: I have come",
+  "why": "p. 242: OCR '/' for the italic 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0265",
+  "find": "theirs that that tread",
+  "replace": "theirs that tread",
+  "why": "p. 265: the print doubles 'that', a typesetting slip; one kept. Checked against the page image."
+ },
+ {
+  "passage": "0295",
+  "continues": true,
+  "why": "pp. 293-294: the sentence runs on over the page ('aids them with his / inward grace')."
+ },
+ {
+  "passage": "0317",
+  "continues": true,
+  "why": "pp. 315-316: the sentence runs on over the page ('were laid open / by the earthquake')."
+ },
+ {
+  "passage": "0447",
+  "find": "but now. my Jesus",
+  "replace": "but now, my Jesus",
+  "why": "p. 440: a comma with a worn tail read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0458",
+  "find": "me too. who",
+  "replace": "me too, who",
+  "why": "p. 451: a comma with a worn tail read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0474",
+  "find": "to his Mother,\n\n6",
+  "replace": "to his Mother.\n\n6",
+  "why": "p. 467: the entry ends in a mark like a comma, where every other ends in a full stop; set as one."
+ },
+ {
+  "passage": "0478",
+  "find": "h. O sorrowing Mary, pray to Jesus for me.\n\nOur Father, etc.\n\nBy all the wounds which Thou didst bear\nWith so much love and so much pain,\nOh. let",
+  "replace": "h. O sorrowing Mary, pray to Jesus for me.\n\nOur Father, etc.\n\nBy all the wounds which Thou didst bear\nWith so much love and so much pain,\nOh, let",
+  "why": "pp. 472-473: commas with worn tails read as full stops; the same line has its comma elsewhere on these pages."
+ },
+ {
+  "passage": "0478",
+  "find": "e. O sorrowing Mary, pray to Jesus for me.\n\nOur Father, etc.\n\nBy all the wounds which Thou didst bear\nWith so much love and so much pain,\nOh. let",
+  "replace": "e. O sorrowing Mary, pray to Jesus for me.\n\nOur Father, etc.\n\nBy all the wounds which Thou didst bear\nWith so much love and so much pain,\nOh, let",
+  "why": "pp. 472-473: commas with worn tails read as full stops; the same line has its comma elsewhere on these pages."
  }
 ]
