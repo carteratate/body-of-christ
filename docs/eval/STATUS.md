@@ -43,7 +43,7 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 23 Dec | `exp006-preview*` | Does Experiment 006's machinery work on real data? | A preview made from earlier searches. About half its passages have no grade, so it proves nothing about quality |
 | 24 Dec | `exp006-dev-30` | Which rules and which prompt show the best passages? | No rules: +6.7 (95% range 4.1 to 9.9). The new prompt instead of today's: −0.7 without rules, +0.3 with them, both unclear |
 | 24 Dec | `exp006-dev-30-draw1`, `-draw2` | Does a second and third AI answer change that? | No for the rules (+9.4, +9.0, +9.1 on ten questions). The better prompt switched on 6 of the 10 |
-| 24 Dec | `exp006-dev-30-c5` | Is a place for every collection worth keeping once the limits go? (exploratory) | Not as it stands: −0.8 (95% range −1.6 to −0.1, unclear on the stricter range) against no rules when lists are cut to production's length, and the judge preferred no rules on 21 questions to 2. Uncut, −0.04 |
+| 24 Dec | `exp006-dev-30-c5` | Is a place for every collection worth keeping once the limits go? (exploratory) | Not as it stands: −0.8 (95% range −1.6 to −0.1, unclear on the stricter range) against no rules when lists are cut to production's length, and the judge preferred no rules on 21 questions to 2. Uncut, −0.04, counting the passages alone |
 
 ## Known limits of the measures
 

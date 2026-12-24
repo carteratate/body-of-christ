@@ -281,7 +281,7 @@ export default async function FollowUpPage({ params }: { params: Promise<{ runId
           own. Production has no such step.
         </p>
         <p>
-          <strong>So the cost below depends on the cut.</strong> Without it, the guarantee pushes nothing out and costs almost nothing, but lists
+          <strong>So the cost above depends on the cut.</strong> Without it, the guarantee pushes nothing out and costs almost nothing, but lists
           without the two limits are far longer than production&apos;s. Dropping those limits for readers would need a new rule for length.
         </p>
       </Explain>
