@@ -205,3 +205,27 @@ def test_summa_contra_gentiles_book_2():
     assert "SECOND BOOK" not in text
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
     assert text.endswith("and endureth through all ages. Amen.")
+
+
+@pytest.mark.skipif(not all((TEXTS_DIR / f"{w}.json").exists() for w in
+                            (M.CONTRA_GENTILES_3.work, *M.CONTRA_GENTILES_3.parts)),
+                    reason="frozen OCR text not present")
+def test_summa_contra_gentiles_book_3():
+    doc = M.build_document(M.CONTRA_GENTILES_3)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # 163 chapters over two volumes; the edition prints V and VI, VIII and IX, XCV and XCVI,
+    # CXXXVI and CXXXVII as one.
+    numbers = [n for x in labels for n in re.findall(r"\d+", x.split(".")[0])]
+    assert numbers == [str(n) for n in range(1, 164)] and len(labels) == 159
+    # Each passage names the scan its volume was read from; Part II opens at LXXXIV.
+    scans = {int(re.search(r"\d+", p.chapter_label)[0]): p.metadata["scan_id"]
+             for p in doc.passages}
+    assert {s for n, s in scans.items() if n < 84} == {"summacontragenti0000lond"}
+    assert {s for n, s in scans.items() if n >= 84} == {"summacontragenti0000unse_l9e4"}
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Slips of the print put right by the Leonine Latin, one in each volume.
+    assert "A cause may be known through its effect in several ways" in text
+    assert "the principle in speculative matters must always be necessary" in text
+    assert "THIRD BOOK" not in text
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+    assert text.endswith("to Him be honour and glory for ever. Amen.")

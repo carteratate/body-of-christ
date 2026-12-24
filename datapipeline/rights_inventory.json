@@ -20856,6 +20856,39 @@
   "planned_for": null
  },
  {
+  "work": "Summa Contra Gentiles, Book III",
+  "author": "Thomas Aquinas",
+  "collection": "medieval",
+  "source_path": "theologians/summacontragenti0000lond/",
+  "document_id": "4d65a652-0990-509e-8a22-23e51865c3c5",
+  "edition": "The Summa Contra Gentiles of Saint Thomas Aquinas, the Third Book, Part I (chapters I–LXXXIII), literally translated by the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & Washbourne, 1928; imprimatur 10 May 1928); Internet Archive scan summacontragenti0000lond",
+  "translator": "English Dominican Fathers (Laurence Shapcote)",
+  "first_published": 1928,
+  "source_url": "https://archive.org/details/summacontragenti0000lond",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Translated by the English Dominican Fathers (1928)",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null,
+  "also_from": [
+   {
+    "texts": "chapters LXXXIV to CLXIII (Part II, printed as a separate volume)",
+    "edition": "The Summa Contra Gentiles of Saint Thomas Aquinas, the Third Book, Part II (chapters LXXXIV–CLXIII), literally translated by the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & Washbourne, 1928; imprimatur 11 June 1928); Internet Archive scan summacontragenti0000unse_l9e4",
+    "translator": "English Dominican Fathers (Laurence Shapcote)",
+    "first_published": 1928,
+    "source_path": "theologians/summacontragenti0000unse_l9e4/",
+    "source_url": "https://archive.org/details/summacontragenti0000unse_l9e4",
+    "status": "pd-us-pre-1931",
+    "renewal_search": null,
+    "credit_line": "Translated by the English Dominican Fathers (1928)",
+    "checked_by": null,
+    "checked_on": null
+   }
+  ]
+ },
+ {
   "work": "Summa Contra Gentiles, Book II",
   "author": "Thomas Aquinas",
   "collection": "medieval",
@@ -26735,39 +26768,6 @@
   "checked_by": null,
   "checked_on": null,
   "planned_for": "5.6c"
- },
- {
-  "work": "Summa Contra Gentiles, Book III",
-  "author": "Thomas Aquinas",
-  "collection": "theologians",
-  "source_path": "theologians/summacontragenti0000lond/",
-  "document_id": null,
-  "edition": "The Summa Contra Gentiles of Saint Thomas Aquinas, the Third Book, Part I (chapters I–LXXXIII), literally translated by the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & Washbourne, 1928; imprimatur 10 May 1928); Internet Archive scan summacontragenti0000lond",
-  "translator": "English Dominican Fathers (Laurence Shapcote)",
-  "first_published": 1928,
-  "source_url": "https://archive.org/details/summacontragenti0000lond",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": "Translated by the English Dominican Fathers (1928)",
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6c",
-  "also_from": [
-   {
-    "texts": "chapters LXXXIV to CLXIII (Part II, printed as a separate volume)",
-    "edition": "The Summa Contra Gentiles of Saint Thomas Aquinas, the Third Book, Part II (chapters LXXXIV–CLXIII), literally translated by the English Dominican Fathers from the latest Leonine edition (London: Burns Oates & Washbourne, 1928; imprimatur 11 June 1928); Internet Archive scan summacontragenti0000unse_l9e4",
-    "translator": "English Dominican Fathers (Laurence Shapcote)",
-    "first_published": 1928,
-    "source_path": "theologians/summacontragenti0000unse_l9e4/",
-    "source_url": "https://archive.org/details/summacontragenti0000unse_l9e4",
-    "status": "pd-us-pre-1931",
-    "renewal_search": null,
-    "credit_line": "Translated by the English Dominican Fathers (1928)",
-    "checked_by": null,
-    "checked_on": null
-   }
-  ]
  },
  {
   "work": "Symbolism",

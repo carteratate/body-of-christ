@@ -11985,6 +11985,50 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/summacontragenti0000lond/summacontragenti0000lond_djvu.xml",
+  "sha256": "944047237234c3199eb71eeedd039083e75933bea422d05985d3efb20e6365de",
+  "bytes": 6102280,
+  "url": "https://archive.org/download/summacontragenti0000lond/summacontragenti0000lond_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/summacontragenti0000lond/summacontragenti0000lond_page_numbers.json",
+  "sha256": "8e57791ec0867607603d2c20029ea8107a0d622e8c6c62de6f94a2e5f8b4f696",
+  "bytes": 38774,
+  "url": "https://archive.org/download/summacontragenti0000lond/summacontragenti0000lond_page_numbers.json",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/summacontragenti0000unse_l9e4/summacontragenti0000unse_l9e4_djvu.xml",
+  "sha256": "b9e59c15f643fa52a2536749b75cbecda8c5346afd59b1ab414580d48cd1f577",
+  "bytes": 6436983,
+  "url": "https://archive.org/download/summacontragenti0000unse_l9e4/summacontragenti0000unse_l9e4_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/summacontragenti0000unse_l9e4/summacontragenti0000unse_l9e4_page_numbers.json",
+  "sha256": "05d732902f445854b484d197c6f4ea3efabbb973f188680da661db57e5adaf1b",
+  "bytes": 39970,
+  "url": "https://archive.org/download/summacontragenti0000unse_l9e4/summacontragenti0000unse_l9e4_page_numbers.json",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/summacontragenti0002unse/summacontragenti0002unse_djvu.xml",
   "sha256": "132f7dfd7fd9efe318515371287bd197185a544b697e28096a2367085491278b",
   "bytes": 8889932,
