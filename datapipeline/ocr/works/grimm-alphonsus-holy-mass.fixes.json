@@ -9436,5 +9436,23 @@
   "find": "the poor out of the dunghill.",
   "replace": "the poor out of the dunghill.)",
   "why": "p. 302: the closing bracket the print leaves out."
+ },
+ {
+  "passage": "0166",
+  "find": "St. Thomas: \" Tune magis",
+  "replace": "St. Thomas: \" Tunc magis",
+  "why": "p. 255: OCR 'Tune' for 'Tunc'."
+ },
+ {
+  "passage": "0166",
+  "find": "Thomas says: \"Tune magis",
+  "replace": "Thomas says: \"Tunc magis",
+  "why": "p. 255: OCR 'Tune' for 'Tunc'."
+ },
+ {
+  "passage": "0251",
+  "find": "autem ilium Herodes",
+  "replace": "autem illum Herodes",
+  "why": "p. 349: OCR 'ilium' for 'illum'."
  }
 ]

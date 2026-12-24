@@ -21,7 +21,9 @@ paragraphs that print it, what it is, and how the reader shows it. An entry is
 - `head`: a heading inside a section (a numbered sub-head, "HYMN." and the hymn's title,
   a prayer's title), kept in the text and marked;
 - `epigraph`: the texts printed over a chapter's title (vol. VI's Practice), marked as
-  epigraphs at the head of the section they open.
+  epigraphs at the head of the section they open;
+- `cut`: text left out whole, from the paragraph that starts with `starts` to the one that
+  ends with `ends` (vol. XIII's Latin rubrics and prayers, its editor's appendix).
 
 The build walks the text and the outline together and refuses any heading out of place,
 so a fix that breaks a heading stops the build instead of mislabelling a chapter.

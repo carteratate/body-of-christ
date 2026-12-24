@@ -372,6 +372,49 @@ def test_dignity_and_duties_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_the_holy_mass_builds_whole():
+    vol = A.HOLY_MASS
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    assert len(chapters) == 34
+    groups = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The account of a miracle, the seventeen chapters of the Ceremonies, the Honorarium of
+    # Masses, Preparation and Thanksgiving, and the Mass and the Office hurriedly said.
+    assert groups == {"account": 1, "ceremonies": 17, "honorarium-of-masses": 1,
+                      "preparation": 8, "hurriedly-said": 7}
+    assert doc.year == 1761 and doc.metadata["genre"] == "treatise"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Left out whole: the rubrics each heading opens with and the Latin prayers and litanies
+    # (rule E), the editor's appendix and his notices (rule G).
+    for gone in ("Rub. Miss. tit", "Litaniæ", "Præparatio ad Missam", "Forma Intentionis",
+                 "Aliena Ecclesia", "— Ed.", "—Ed."):
+        assert gone not in text, gone
+    assert "The priest who wishes to say Mass should previously have recited" in text
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|\S[\"'.,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
+def test_a_cut_names_its_text_by_its_first_and_last_words():
+    data = {"metadata": {"scan_id": "a"}, "passages": [
+        {"id": "0001", "pages": ["1"], "leaves": [1],
+         "text": "ONE.\n\nKept.\n\n\"Latina prima\n\nLatina ultima.\"\n\nKept too."}]}
+    outline = [{"kind": "section", "key": "one", "level": 1, "label": "One",
+                "paras": ["ONE."], "show": ["One"]},
+               {"kind": "cut", "starts": '"Latina prima', "ends": 'ultima."'}]
+    (section,) = A.sections(WAY, data, outline)
+    assert section.paragraphs == ["One", "Kept.", "Kept too."]
+    outline[1]["ends"] = "nowhere"
+    with pytest.raises(ValueError, match="no end to the cut"):
+        A.sections(WAY, data, outline)
+
+
 def test_a_part_splices_into_another_part():
     import dataclasses
     vol = dataclasses.replace(WAY, parts=("second", "gap"))
