@@ -886,6 +886,7 @@ def test_eschatology_builds_whole():
         "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1918,
         "copyright": 1917, "nihil_obstat": "17 May 1918", "imprimatur": "18 May 1918"}
     assert doc.collection == "medieval" and doc.author == P.POHLE
+    assert ", adapted and edited by Arthur Preuss, " in doc.metadata["source"]
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{volume.slug}/part-1/chapter-1"] == "Part I, Chapter I: Death"
     # Part II has text of its own before its first chapter (p. 102).
