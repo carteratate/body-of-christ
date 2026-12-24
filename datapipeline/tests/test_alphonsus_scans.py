@@ -742,3 +742,9 @@ def test_a_heading_printed_twice_in_a_section_takes_each_level_in_reading_order(
     shown = [(passage.content[m["at"]:m["end"]], m["level"]) for m in marks]
     assert shown == [("I.", 1), ("Prayers", 1), ("Antiphona", 2), ("I.", 3)]
     assert problems(passage.content, marks) == []
+
+
+@pytest.mark.parametrize("text", ["Chapter VII., § 2.", "at the end of § iv.: you must",
+                                  "(Praxis Confess. cap. vii. § vii. n. 110 seq.)"])
+def test_a_section_sign_before_its_number_stays(text):
+    assert A.strip_calls(text) == text
