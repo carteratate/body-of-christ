@@ -1,8 +1,8 @@
 # Experiment 006: does the last step of a search show the right passages?
 
 **Status, 24 Dec 2026: stages 0, 1 and 2 are done, with the ten repeats and two follow-up studies on the same 30
-questions: setup C5, then the final study (C6 and G). $1.12 of the $8 is spent. The recommendation is to stop here
-without stage 3; Carter decides.** Results are under
+questions: setup C5, then the final study (C6 and G). $1.12 of the $8 is spent. The recommendation is to keep
+production as it is and stop without stage 3; Carter decides.** Results are under
 "Results so far"; the plan below them is as it was agreed before any result.
 
 The goal it serves: how effectively does a search connect a person with the most worthwhile
@@ -82,31 +82,42 @@ The main comparison is **uncut**: each list as its own rules leave it, as a read
 
 | Change | Points, uncut (95% range) | Equal length | Better / same / worse | Judge: first / second / tie / flips / same list |
 |---|---|---|---|---|
-| Both rules off, today's prompt (B → C6) | +0.8 (0.0 to 2.1) | +1.0 | 8 / 16 / 4 | 5 / 14 / 4 / 1 / 4 |
+| Both rules off, today's prompt (B → C6) | +0.8 (−0.01 to 2.1) | +1.0 | 8 / 16 / 4 | 5 / 14 / 4 / 1 / 4 |
 | Both rules off, new prompt (F → G) | +0.5 (−0.6 to 1.9) | +0.7 | 8 / 16 / 4 | 4 / 14 / 4 / 1 / 5 |
 | New prompt, both rules on (B → F) | +0.2 (−0.8 to 1.3) | +0.2 | 12 / 5 / 11 | not asked |
 | New prompt, both rules off (C6 → G) | −0.1 (−1.0 to 0.9) | 0.0 | 12 / 4 / 12 | 7 / 15 / 1 / 5 / 0 |
 | Everything (B → G) | +0.8 (−0.6 to 2.4) | +0.9 | 12 / 4 / 12 | 8 / 16 / 0 / 4 / 0 |
 
-None is clear on the stricter range. Neither pair of changes acts together: beyond the sum, prompt and rules give −0.3 (−1.1 to 0.4), and
-the two rules 0.0 (−0.1 to 0.0).
+None of these five is clear on the stricter range. Neither pair of changes acts together: beyond the sum, prompt and rules give −0.3
+(−1.1 to 0.4), and the two rules 0.0 (−0.1 to 0.0).
 
 - **One question carries the average.** `new-005`, which asks about Augustine's *Confessions*, gains 14.9 from B to C6: the third
   passage from the book is let in. Without it the gain is 0.3 over 27 questions, and the middle question does not change.
-- **The limit per work** helps nobody clearly. Off, it gains on questions about one work or a named source (3 questions) and changes
-  nothing on the 18 broad ones (0.0), against the worry that it protects them. Lists hold about one work fewer. At a limit of 3 per
-  collection the rule can only ever swap 2 for 3, so **this says nothing about 5, or 10 from one collection**, where it could let in many more.
+- **The limit per work.** Off, it gains 0.6 (−0.2 to 1.9). `new-005` (+14.3), `new-009` (+3.5), which names two encyclicals, and
+  `legacy-000` (+3.9) gain; `new-013` (−2.5) and three others lose about 1. On the 18 broad questions the average is 0.0, made of gains and losses
+  from +3.9 to −2.5. Lists hold about one work fewer.
 - **A place for every collection** put 7 cards in production's lists on 6 questions, and 7 in the new prompt's: none strong, one supporting in
-  each, and the judge said every one "adds nothing". Dropping it gains 0.24 (0.04 to 0.58, never worse), by losing those
-  cards. No worthwhile collection disappeared.
+  each, and the judge said every one "adds nothing useful". Dropping it is harmless here (never worse) and removes those cards; no worthwhile collection
+  disappeared. The gain, 0.24 (0.04 to 0.58), passes the strict test but is tiny and more than half of it is one question (`legacy-058`, where the
+  variety grade rose a step). From the passages alone it is 0.1.
+- **Side by side** the judge preferred C6 to B 14 to 5. On the 6 questions where the guarantee's cards left it was 5 to 0, with a tie; on the rest,
+  where only the limit per work differs, 9 to 5.
 - **The new prompt** shows fewer weak cards (−0.6, C6 → G) and the judge leans to it side by side (15 to 7), but it also shows
-  slightly fewer exceptional ones, ranks them a little lower, and scores no better. The better of the two prompts switched between repeated answers on 6 of 10 questions.
-- **Repeats.** Points from the passages alone, three answers on ten questions: C6 over B +1.2, +1.0, +1.2; G over C6 +0.8, −0.4, 0.0.
+  slightly fewer exceptional ones, ranks them a little lower, and scores no better. Its clearest advantage is outside the averages: on `new-019`, about a
+  book the library lacks, production and C6 show 14 cards, all weak, F shows 1 and G 3. That is one question.
+- **Repeats.** Points from the passages alone, three answers on ten questions: C6 over B +1.2, +1.0, +1.2, but `new-005` is one of the ten; without it
+  +0.4, +0.3, +0.4. G over C6 +0.8, −0.4, 0.0, and the better of the two switched on 6 of the 10.
 - **Weights.** C6 is first and production last under all three weightings, but the gaps stay under a point.
 
-**What this supports.** Keep today's prompt. Drop the guaranteed place: simpler, never worse here. The limit per work is worth dropping
-only after a test at higher limits, which saved answers allow without new API spend, because the reader's limit does not change what
-reaches the final AI step in a standard search. Stage 3 is not worth its cost for differences this small.
+**Not tested.** Every question searched all nine collections at 3 passages each. So nothing here covers:
+- searches of two or three collections, where a reader could see nothing from one they chose if no place is guaranteed;
+- 4 or 5 passages per collection. The reader's limit does not change what reaches the final AI step in a standard search, so the saved answers could be
+  replayed at 4 and 5 with a small code change and new list grading, at no API cost;
+- 10 passages from one collection, where the limit per work is 4 and the candidates differ. That needs new searches and answers.
+
+**What this supports.** Keep production as it is: no change is worth a point, and the two rules are untested where they matter most. The guaranteed
+place is the better one to drop later, after a check on narrow searches. Keep today's prompt, and remember the new one if questions the
+library cannot answer become a priority. Stage 3 would add more broad questions at 3 passages, which would not settle any of this.
 
 ### What the scores miss
 

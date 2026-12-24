@@ -8,12 +8,13 @@ Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.m
 changed.** Carter settled that readers' own limit per collection (3, 4, 5, or 10 from one) stays, so setups without it are for
 understanding only. With that limit kept, on 28 questions, everything still open is worth less than a point of 100:
 
-- **The new prompt:** no better overall (+0.2 with the rules, −0.1 without them).
-- **A place for every collection:** brought in 7 cards for production and 7 for the new prompt, none strong. Dropping it gains 0.2.
-- **At most 2 passages per work:** dropping it gains 0.6, almost all from one question that names a single book. Tested at 3
-  passages per collection only.
+- **The new prompt:** no better overall (+0.2 with the rules, −0.1 without them). It did show far fewer weak cards on the one
+  question the library cannot answer.
+- **A place for every collection:** brought in 7 cards for production and 7 for the new prompt, none strong. Dropping it did no harm.
+- **At most 2 passages per work:** dropping it gains 0.6, mostly from one question that names a single book.
 
-Recommended: keep today's prompt, drop the guaranteed place, keep the limit per work until it is tested at 4, 5 and 10.
+Recommended: keep production as it is and close the experiment without the other 45 questions. Not tested: searches of two or
+three collections (where a guaranteed place matters most to a reader) and 10 passages from one collection.
 $1.12 of the $8 is spent and the 25 held-back questions are untouched. Results and limits:
 [`experiment-006.md`](experiment-006.md). Planned next, not started: other models for the final AI step.
 
