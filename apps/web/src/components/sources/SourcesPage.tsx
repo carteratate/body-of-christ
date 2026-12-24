@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { ExternalLink, Search } from "lucide-react";
+import { ExternalLink, Search, X } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppShell";
+import { useGuestGate } from "@/components/layout/guestGate";
+import { guestSearchDocumentIds, subscribeGuestSearches } from "@/lib/search-experience/useSearchPageExperience";
 import { LibrarySkeleton } from "@/components/common/PageSkeletons";
 import { listReadingProgress, type ReadingProgress, type SourceDocument } from "@/lib/api";
 import { canonicalDocuments, COLLECTIONS, getCollectionMeta } from "@/lib/collections";
@@ -15,16 +17,38 @@ import { OverviewNotes } from "@/components/common/PassageFacts";
 import { parseOverviewNotes } from "@/lib/card-notes";
 import { certaintyTag, formatAttribution, formatDate, formatTranslation } from "@/lib/attribution";
 import { heldCountLabel } from "@/lib/held-texts";
+import { buildLibraryIndex, searchLibrary } from "@/lib/library-search";
+import { useLibrarySearchAnalytics } from "@/lib/useLibrarySearchAnalytics";
 
 // Continue Reading lists the most recent reading places the API returns, the first
 // two until the person asks for the rest.
 const PROGRESS_LIMIT = 6;
 const PROGRESS_COLLAPSED = 2;
 
+// The Library's search and collection, kept for the tab so they are still there on
+// returning from a document.
+// The guest Library keeps its own, so signing out never shows the account's search.
+const searchStateKey = (isGuest: boolean) => isGuest ? "theocorpus-guest-library-search" : "theocorpus-library-search";
+
+function readSearchState(isGuest: boolean): { query: string; collection: string } | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const parsed: unknown = JSON.parse(sessionStorage.getItem(searchStateKey(isGuest)) ?? "null");
+    if (!parsed || typeof parsed !== "object") return null;
+    const { query, collection } = parsed as Record<string, unknown>;
+    return typeof query === "string" && typeof collection === "string" ? { query, collection } : null;
+  } catch {
+    return null;
+  }
+}
+
 /** How the Library's rows link to the reader: one href per document, one same-tab hook. */
 interface DocOpener {
   href: (docId: string) => string;
   onNavigate: () => void;
+  /** For a guest: the documents they cannot open yet, which ask them to sign up instead. */
+  locked?: (doc: SourceDocument) => boolean;
+  onLocked?: () => void;
 }
 
 // Opens a document: in the reader, or, for an excerpt-only document (issue #265), at
@@ -44,6 +68,13 @@ function DocLink({ doc, opener, className, children }: {
          title="The full text isn't available on TheoCorpus. Read it at the source.">
         {children}
       </a>
+    );
+  }
+  if (opener.locked?.(doc)) {
+    return (
+      <button type="button" onClick={opener.onLocked} className={`${className} w-full text-left`}>
+        {children}
+      </button>
     );
   }
   return (
@@ -95,6 +126,14 @@ const BOOK_RANK: Record<string, number> = Object.fromEntries(
 );
 export function bookRank(title: string): number {
   return BOOK_RANK[title] ?? BOOK_ORDER.length; // unknown titles sort to the end
+}
+
+/** The documents in the order the Library lists them: the API's, with Bible books in
+ *  canonical order. Library search keeps this order among equal matches. */
+export function libraryOrder(docs: SourceDocument[]): SourceDocument[] {
+  const bible = docs.filter((d) => d.collection === "bible").sort((a, b) => bookRank(a.title) - bookRank(b.title));
+  let next = 0;
+  return docs.map((d) => (d.collection === "bible" ? bible[next++] : d));
 }
 
 // A collapsible group row: a header you click to expand, revealing a grid of
@@ -379,15 +418,29 @@ function CollectionSection({ collectionKey, docs, opener }: { collectionKey: str
   return <GenericSection collectionKey={collectionKey} docs={docs} opener={opener} />;
 }
 
-export function SourcesPage() {
+export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
   const {
     token, sources: storedSources, sourcesLoading, sourcesReady, sourcesError, reloadSources,
   } = useAppContext();
+  const guestGate = useGuestGate();
+  // The documents the guest's searches found, read again when a search completes in
+  // another tab (or the session moves into an account).
+  const [guestDocs, setGuestDocs] = useState<Set<string>>(() => (isGuest && typeof window !== "undefined" ? guestSearchDocumentIds() : new Set()));
+  useEffect(() => {
+    if (!isGuest) return;
+    return subscribeGuestSearches(() => setGuestDocs(guestSearchDocumentIds()));
+  }, [isGuest]);
   // Old stored keys read as new ones, so the papal documents form one section (5.1b.2).
   const sources = useMemo(() => canonicalDocuments(storedSources), [storedSources]);
   const loading = sourcesLoading || !sourcesReady;
-  const [query, setQuery] = useState("");
-  const [collection, setCollection] = useState("all");
+  // The page renders only in the browser (its shell waits for the account), so the
+  // saved search can be read while the state is created.
+  const [query, setQuery] = useState(() => readSearchState(isGuest)?.query ?? "");
+  const [collection, setCollection] = useState(() => {
+    const saved = readSearchState(isGuest)?.collection;
+    return saved && COLLECTIONS.some((c) => c.key === saved) ? saved : "all";
+  });
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<ReadingProgress[]>([]);
   const [progressLoading, setProgressLoading] = useState(true);
   const [progressError, setProgressError] = useState(false);
@@ -400,10 +453,19 @@ export function SourcesPage() {
   // same-tab navigation; a new tab takes the reader's deep-link fallback.
   const { returnKey, markReturn } = useReaderReturnKey("library");
   const libraryHref = useCallback(
-    (docId: string, chapter?: string) => readerHref({ docId, origin: "library", returnKey, chapter }),
-    [returnKey],
+    (docId: string, chapter?: string) => readerHref({ docId, origin: "library", returnKey, chapter, guest: isGuest }),
+    [isGuest, returnKey],
   );
-  const opener = useMemo<DocOpener>(() => ({ href: (docId) => libraryHref(docId), onNavigate: markReturn }), [libraryHref, markReturn]);
+  const opener = useMemo<DocOpener>(() => ({
+    href: (docId) => libraryHref(docId),
+    onNavigate: markReturn,
+    // A guest reads only the documents their own search found; the rest ask them to sign up.
+    ...(isGuest ? {
+      // Public-domain full-text documents open for everyone (the API checks the same).
+      locked: (doc: SourceDocument) => !doc.open_to_guests && !guestDocs.has(doc.id),
+      onLocked: () => guestGate?.requestSignup("library"),
+    } : {}),
+  }), [guestDocs, guestGate, isGuest, libraryHref, markReturn]);
 
   const fetchProgress = useCallback((signal?: AbortSignal) => {
     if (!token) return Promise.resolve();
@@ -447,15 +509,26 @@ export function SourcesPage() {
   const visibleProgressLoading = progressToken !== token || progressLoading;
   const visibleProgressError = progressToken === token && progressError;
 
-  const filteredSources = useMemo(() => {
-    const term = query.trim().toLocaleLowerCase();
-    return sources.filter((source) => {
-      if (collection !== "all" && source.collection !== collection) return false;
-      if (!term) return true;
-      return [source.title, source.author, source.translation, getCollectionMeta(source.collection)?.label]
-        .some((value) => value?.toLocaleLowerCase().includes(term));
-    });
-  }, [collection, query, sources]);
+  useEffect(() => {
+    try {
+      if (query || collection !== "all") sessionStorage.setItem(searchStateKey(isGuest), JSON.stringify({ query, collection }));
+      else sessionStorage.removeItem(searchStateKey(isGuest));
+    } catch {
+      // Storage unavailable: the search still works, it just is not kept.
+    }
+  }, [collection, isGuest, query]);
+
+  const searchIndex = useMemo(() => buildLibraryIndex(libraryOrder(sources)), [sources]);
+  const filteredSources = useMemo(() => (
+    query.trim()
+      ? searchLibrary(searchIndex, query, collection)
+      : sources.filter((source) => collection === "all" || source.collection === collection)
+  ), [collection, query, searchIndex, sources]);
+  useLibrarySearchAnalytics(query, filteredSources.length);
+  const clearSearch = () => {
+    setQuery("");
+    searchInputRef.current?.focus();
+  };
   const filteredMode = query.trim().length > 0 || collection !== "all";
   // The text search lists matching documents flat; the drop-down alone shows the
   // collection's own section.
@@ -486,7 +559,27 @@ export function SourcesPage() {
             <label className="flex items-center gap-2 rounded-md border border-brand-muted/30 bg-brand-surface px-3 focus-within:border-brand-accent">
               <Search size={17} className="shrink-0 text-brand-muted" aria-hidden="true" />
               <span className="sr-only">Search the Library</span>
-              <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search documents, authors, or collections" className="min-w-0 flex-1 bg-transparent py-3 text-brand-primary outline-none placeholder:text-brand-muted" />
+              <input
+                ref={searchInputRef}
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(event) => { if (event.key === "Escape" && query) { event.preventDefault(); setQuery(""); } }}
+                placeholder="Search titles, authors, or collections"
+                autoComplete="off"
+                spellCheck={false}
+                className="min-w-0 flex-1 bg-transparent py-3 text-brand-primary outline-none placeholder:text-brand-muted [&::-webkit-search-cancel-button]:hidden"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={clearSearch}
+                  aria-label="Clear search"
+                  className="-mr-1 shrink-0 rounded p-1 text-brand-muted hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-brand-focus"
+                >
+                  <X size={17} aria-hidden="true" />
+                </button>
+              )}
             </label>
             <label className="flex items-center gap-3 text-sm text-brand-muted">
               <span>Collection</span>
@@ -498,7 +591,7 @@ export function SourcesPage() {
           </div>
         )}
 
-        {!loading && !sourcesError && !filteredMode && (visibleProgressLoading || visibleProgress.length > 0 || visibleProgressError) && (
+        {!loading && !sourcesError && !filteredMode && token && (visibleProgressLoading || visibleProgress.length > 0 || visibleProgressError) && (
           <section className="mb-8" aria-labelledby="continue-reading-heading">
             <div className="mb-3 flex items-center gap-2">
               <h2 id="continue-reading-heading" className="text-base font-semibold text-brand-primary">Continue Reading</h2>
@@ -560,7 +653,10 @@ export function SourcesPage() {
 
         {!loading && !sourcesError && filteredMode && filteredSources.length === 0 && (
           <div className="py-12 text-center">
-            <p className="text-sm text-brand-muted">No Library documents match those filters.</p>
+            <p className="text-sm text-brand-muted">
+              {query.trim() ? <>No documents match &ldquo;{query.trim()}&rdquo;{collection !== "all" && <> in {getCollectionMeta(collection)?.label ?? "this collection"}</>}.</> : "No Library documents match those filters."}
+            </p>
+            {query.trim() && <p className="mt-1 text-sm text-brand-muted">Try a title, an author&apos;s name, or fewer words.</p>}
             <button type="button" onClick={() => { setQuery(""); setCollection("all"); }} className="mt-3 text-sm text-brand-accent hover:underline">Clear filters</button>
           </div>
         )}

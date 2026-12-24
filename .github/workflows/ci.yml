@@ -28,6 +28,7 @@ jobs:
       web: ${{ steps.areas.outputs.web }}
       tests: ${{ steps.areas.outputs.tests }}
       image: ${{ steps.areas.outputs.image }}
+      evaldash: ${{ steps.areas.outputs.evaldash }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -39,7 +40,7 @@ jobs:
           if [ "$EVENT" = pull_request ]; then
             git diff --name-only HEAD^1 HEAD | scripts/ci_changes.sh | tee -a "$GITHUB_OUTPUT"
           else
-            printf 'web=true\ntests=true\nimage=true\n' | tee -a "$GITHUB_OUTPUT"
+            printf 'web=true\ntests=true\nimage=true\nevaldash=true\n' | tee -a "$GITHUB_OUTPUT"
           fi
 
   web:
@@ -81,6 +82,31 @@ jobs:
           npm audit --json | jq -r '.metadata.vulnerabilities
             | "npm audit, all dependencies: \(.critical) critical, \(.high) high, \(.moderate) moderate, \(.low) low"' \
             | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # The local theoeval dashboard (#686). Never deployed; checked so a change to it alone
+  # still runs something.
+  eval-dashboard:
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.evaldash == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: apps/eval-dashboard
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/eval-dashboard/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
 
   api:
     needs: changes
@@ -140,11 +166,14 @@ jobs:
       # finding blocks: upgrade it (scripts/lock_python_deps.sh --upgrade-package NAME),
       # or, if it cannot apply to us, add `--ignore-vuln ID` to both lines with a comment
       # saying why. After the tests, so a new advisory does not hide their results.
+      # CVE-2026-137940 (Pillow 13.0.0): a crash in ImageMath's integer divide and modulo.
+      # Nothing here uses ImageMath, and 13.0.0 is the newest release. Remove this and
+      # upgrade once 13.1.0 is on PyPI.
       - name: pip-audit (lock files)
         if: ${{ !cancelled() }}
         run: |
-          pip-audit -r services/api/requirements.lock --require-hashes --disable-pip --progress-spinner off
-          pip-audit -r datapipeline/requirements.lock --require-hashes --disable-pip --progress-spinner off
+          pip-audit -r services/api/requirements.lock --require-hashes --disable-pip --progress-spinner off --ignore-vuln CVE-2026-137940
+          pip-audit -r datapipeline/requirements.lock --require-hashes --disable-pip --progress-spinner off --ignore-vuln CVE-2026-137940
 
   # Builds the image Railway deploys, so a broken Dockerfile or lock fails the PR rather
   # than the deploy. Nothing is pushed. Layers are kept in the GitHub Actions cache, so
