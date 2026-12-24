@@ -2218,5 +2218,65 @@
   "find": "TO HIM THEREFORE WHO IS SINGULARLY HAPPY, BE HONOUR AND GLORY FOR EVER AND EVER. AMEN.",
   "replace": "To Him therefore Who is singularly happy, be honour and glory for ever and ever. Amen.",
   "why": "p. 214: the closing doxology, printed in small capitals, set in ordinary type."
+ },
+ {
+  "passage": "0134",
+  "find": "\n\n1From these",
+  "replace": "\n\nFrom these",
+  "why": "p. 114: a note call printed before the paragraph's first word (it marks where chapter LII begins) taken off."
+ },
+ {
+  "passage": "0116",
+  "find": "He is perfect in goodness",
+  "replace": "He is infinite in goodness",
+  "why": "p. 96: the print has the slip \"perfect\" for \"infinite\", the conclusion the argument proves (\"Est igitur infinitus in bonitate\"). Read against the page image; checked against the Leonine Latin (corpusthomisticum.org)."
+ },
+ {
+  "passage": "0156",
+  "find": "every act discards",
+  "replace": "every art discards",
+  "why": "p. 134: the print has the slip \"act\" for \"art\" (\"Unde omnis ars infinita repudiat\"). Read against the page image; checked against the Leonine Latin (corpusthomisticum.org)."
+ },
+ {
+  "passage": "0205",
+  "find": "indifferent— the",
+  "replace": "indifferent — the",
+  "why": "p. 177: space before the dash, as after it."
+ },
+ {
+  "passage": "0236",
+  "find": "' quick '-silver",
+  "replace": "'quick'-silver",
+  "why": "p. 206: spaces inside the quotation marks closed up."
+ },
+ {
+  "passage": "0105",
+  "find": "(Wis. viii.):2",
+  "replace": "(Wis. vii. 11):",
+  "why": "p. 87: the print's own note 2 puts the reference right (\"Vulg., vii. 11\"). The page-foot note is left out of the build, so its reference is set in the text."
+ },
+ {
+  "passage": "0182",
+  "find": "(Wis. viii.)",
+  "replace": "(Wis. vii. 30)",
+  "why": "p. 157: the print's own note 1 puts the reference right (\"vii. 30\"). The page-foot note is left out of the build, so its reference is set in the text."
+ },
+ {
+  "passage": "0223",
+  "find": "(Prov. ix.)4:",
+  "replace": "(Prov. viii. 30):",
+  "why": "p. 194: the print's own note 4 puts the reference right (\"viii. 30\"). The page-foot note is left out of the build, so its reference is set in the text."
+ },
+ {
+  "passage": "0227",
+  "find": "(Mich. vi.):2",
+  "replace": "(Sophon. ii. 3):",
+  "why": "p. 198: the print's own note 2 puts the reference right (\"Sophon., ii. 3\"). The page-foot note is left out of the build, so its reference is set in the text."
+ },
+ {
+  "passage": "0238",
+  "find": "(1 Jo. v.):",
+  "replace": "(1 Jo. v. 20):",
+  "why": "p. 209: the verse is given in the print's own note 1 (\"Verse 20\"). The page-foot note is left out of the build, so its reference is set in the text."
  }
 ]

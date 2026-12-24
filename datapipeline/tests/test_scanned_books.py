@@ -171,5 +171,5 @@ def test_summa_contra_gentiles_book_1():
     assert "it is past or future" in text and "rejoices in Himself and in other things" in text
     # The translator's preface and the volume's title are left out, and no note call is left.
     assert "embarked" not in text and "FIRST BOOK" not in text
-    assert not re.search(r"[A-Za-z.,;:!?”)]\d", text)
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
     assert text.endswith("be honour and glory for ever and ever. Amen.")
