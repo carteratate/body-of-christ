@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useLayoutEffect, useRef, useSyncExternalStore, type KeyboardEvent } from "react";
 
 const subscribeNever = () => () => {};
@@ -111,7 +112,7 @@ export function SearchBar({
         disabled={isDisabled}
         title={disabled ? "Select at least one source to search." : undefined}
         aria-busy={loading || undefined}
-        className="grid min-h-11 place-items-center rounded-lg bg-brand-accent px-5 text-lg font-semibold text-brand-bg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 shrink-0 whitespace-nowrap font-brand"
+        className={`grid min-h-11 place-items-center rounded-lg bg-brand-accent px-5 text-lg font-semibold text-brand-bg disabled:cursor-not-allowed disabled:opacity-40 shrink-0 whitespace-nowrap font-brand ${GOLD_LIFT}`}
       >
         {/* The label keeps its place while loading so the button never changes width;
             the spinner draws over it in the same grid cell. */}

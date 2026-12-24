@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabase/client";
 import { claimGuestSession, getBookmarks, getPreferences, getSearchHistoryPage, getSources, GuestClaimHttpError, type Preferences, type SearchSummaryV2, type SourceDocument } from "@/lib/api";
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
+import { trackGuestClaim } from "@/lib/analytics";
+import { claimMovedWork } from "@/lib/analytics-rules";
 import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-style";
 import { MobileTopBar } from "./MobileTopBar";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
@@ -120,6 +122,12 @@ async function getSessionWithTimeout(
   }
 }
 
+/** Where a visitor without a session goes: the Library is public, so on it they browse
+ *  as a guest; every other signed-in page asks them to sign in. */
+function signedOutDestination(): string {
+  return window.location.pathname === "/sources" ? "/guest/sources" : "/login";
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [token, setToken] = useState<string | null>(null);
@@ -145,6 +153,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileNavTriggerId, setMobileNavTriggerId] = useState("mobile-nav-trigger");
   const [bookmarkIds, setBookmarkIds] = useState<Record<string, string>>({});
   const [guestTransferStatus, setGuestTransferStatus] = useState<"idle" | "transferring" | "failed" | "auth-required" | "auth-renewal-failed" | "ownership-conflict">("idle");
+  // A claim that ends short of success, once per attempt (success is counted where it happens).
+  useEffect(() => {
+    if (guestTransferStatus === "failed") trackGuestClaim("failed");
+    else if (guestTransferStatus === "auth-required") trackGuestClaim("auth_required");
+    else if (guestTransferStatus === "ownership-conflict") trackGuestClaim("ownership_conflict");
+  }, [guestTransferStatus]);
   const guestTransferPromiseRef = useRef<Promise<boolean> | null>(null);
   const guestTransferAbortRef = useRef<AbortController | null>(null);
   const searchHistoryRequestGeneration = useRef(0);
@@ -309,6 +323,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           setPreferences(claim.preferences);
           clearGuestSession();
           setGuestTransferStatus("idle");
+          // Only a claim that moved trial work; a repeat (a second tab) moves none.
+          if (claimMovedWork(claim)) trackGuestClaim("succeeded");
           return true;
         } catch (error) {
           if (!stillOwnsTransfer()) return false;
@@ -459,7 +475,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           setReady(true);
         });
       } else {
-        window.location.replace("/login");
+        window.location.replace(signedOutDestination());
       }
     }).catch(() => {
       setAuthResolutionError(true);
@@ -494,7 +510,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         authUserIdRef.current = nextUserId;
         const recoveryTarget = authRecoveryTargetRef.current;
         authRecoveryTargetRef.current = null;
-        window.location.replace(nextUserId ? "/search" : recoveryTarget ?? "/login");
+        window.location.replace(nextUserId ? "/search" : recoveryTarget ?? signedOutDestination());
         return;
       }
       authUserIdRef.current = nextUserId;
@@ -503,7 +519,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       setToken(t);
       if (event === "SIGNED_OUT" || !session) {
         clearFeedbackContext();
-        const recoveryTarget = authRecoveryTargetRef.current ?? "/login";
+        const recoveryTarget = authRecoveryTargetRef.current ?? signedOutDestination();
         authRecoveryTargetRef.current = null;
         window.location.replace(recoveryTarget);
       }

@@ -1,0 +1,54 @@
+{
+  "_comment": "Curated example searches (pre-outreach sprint WS5). Read by app/curated_examples.py; see CLAUDE.md section 4. Passage text is never stored here: GET /v1/examples/{slug} reads it from the corpus by chunk id. `reference` and `content_sha256` must match the live row or the passage is dropped (a republish that changes them needs the example reviewed again). Guests may open the reader for these documents only (routes/documents.py).",
+  "examples": [
+    {
+      "slug": "why-pray",
+      "question": "Why do I need to pray if God already knows what I need?",
+      "passages": [
+        {
+          "chunk_id": "5dbb9e91-45f5-518f-a2b9-b5e1333f9ffa",
+          "document_id": "0c26d540-c66c-526c-9d8a-2f831f0b2277",
+          "collection": "bible",
+          "reference": "Matthew 6:5–15",
+          "content_sha256": "caf4e3779480288299dd56b4a2520fb77c05dd7312b9093e8da5f5a945f17408"
+        },
+        {
+          "chunk_id": "5cd56005-c38d-5b34-a7a7-5c20d67720f2",
+          "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
+          "collection": "summa",
+          "reference": "Summa Theologiae II-II, q. 83, a. 2, ad 1: Whether it is becoming to pray?",
+          "content_sha256": "ea55b0d4473fad04708a0ec1325e33798246cc26ec65fe3dea83faaf5fe5dcca",
+          "expanded": true
+        },
+        {
+          "chunk_id": "9ae4de4a-5572-594b-b655-b6e98239ee39",
+          "document_id": "17e3727c-a24c-5ee6-b1d6-cc170c25c86d",
+          "collection": "church-fathers",
+          "reference": "Letters of Augustine, Letter CXXX · To Proba (part 9 of 17)",
+          "content_sha256": "20c5a5dd341bfff0e686781e779ca632a63137c35dcf20ec2167d0a46374eda6"
+        },
+        {
+          "chunk_id": "fd90b872-08d3-5493-8e7b-b945d5ca3e46",
+          "document_id": "800373b1-d6c8-5a26-8910-8d1485b224c2",
+          "collection": "catechism",
+          "reference": "Compendium of the Catechism, Q. 575",
+          "content_sha256": "71358611bdfd6719272209000f1cbb02d4401577070eee99fe76ee2e9285470b"
+        },
+        {
+          "chunk_id": "7de85d5a-bb0d-5188-b7a7-281ae495a525",
+          "document_id": "f6c464a4-98e0-52be-9599-49d778fca15e",
+          "collection": "bible",
+          "reference": "Philippians 4:1–9",
+          "content_sha256": "eae7b73bec875c3f23d749ed46dc3b0ea1afc313e8408b2cfae6f7ebfb2408cd"
+        },
+        {
+          "chunk_id": "7f44449e-582d-5476-9543-9ce0aa10edde",
+          "document_id": "31b2bc0a-0b16-5002-822a-26d3215dd256",
+          "collection": "summa",
+          "reference": "Summa Theologiae II-II, q. 83, a. 2, ad 3: Whether it is becoming to pray?",
+          "content_sha256": "9e102facc132492bd4d6e3a69d7e35b327d3838dc7ed9b229b140a879e6407c8"
+        }
+      ]
+    }
+  ]
+}

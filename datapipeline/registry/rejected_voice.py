@@ -7,6 +7,12 @@ label as `unit_label`, through its passage-registry row (2.1's overrides, D11), 
 `scripts/rejected_voice_rows.py` writes from a build. `check` is the build check
 `roles.rejected_voice`.
 
+A range may name its `voice`: `rejected` (the default, and every range before 5.6a), or
+`condemned` (Carter, 9 Dec 2026): a document by a writer the Church condemned that a
+history quotes as a record rather than to refute it, labelled with the document's own name
+("Letter of Arius to Eusebius of Nicomedia"). A history that quotes such a document in
+order to refute it keeps `rejected`.
+
 A label pattern may hold `{n}`, the number that ends the passage's unit anchor
 (`exsurge-domine/10` → 10), for lists whose passages are one numbered proposition each.
 
@@ -27,8 +33,11 @@ from model import Document, Passage
 REGISTRY_DIR = os.path.dirname(os.path.abspath(__file__))
 RANGES_FILE = os.path.join(REGISTRY_DIR, "rejected_voice_ranges.json")
 VOICE = "rejected"
+CONDEMNED = "condemned"
+RANGE_VOICES = (VOICE, CONDEMNED)
 FIELDS = ("collection", "document_id", "title", "first_anchor", "last_anchor", "label",
           "basis")
+OPTIONAL = ("voice",)
 _NUMBER = re.compile(r"(\d+)$")
 _PLACEHOLDER = re.compile(r"\{(\w*)\}")
 
@@ -42,6 +51,7 @@ class Range:
     last_anchor: str
     label: str
     basis: str
+    voice: str = VOICE
 
     def label_for(self, passage: Passage) -> str:
         if "{n}" not in self.label:
@@ -54,7 +64,7 @@ class Range:
 
 def load_ranges(path: str = RANGES_FILE) -> list[Range]:
     with open(path, encoding="utf-8") as f:
-        return [Range(**{k: r[k] for k in FIELDS}) for r in json.load(f)]
+        return [Range(**{k: r[k] for k in FIELDS + OPTIONAL if k in r}) for r in json.load(f)]
 
 
 def validate(ranges: list[Range], works: list[dict]) -> list[str]:
@@ -73,6 +83,8 @@ def validate(ranges: list[Range], works: list[dict]) -> list[str]:
                 out.append(f"{name}: no {k}")
         if collection_of.get(r.document_id) != r.collection:
             out.append(f"{name}: document {r.document_id} is not in {r.collection}")
+        if r.voice not in RANGE_VOICES:
+            out.append(f"{name}: voice {r.voice!r}")
         if any(p != "n" for p in _PLACEHOLDER.findall(r.label)):
             out.append(f"{name}: label {r.label!r} holds a placeholder other than {{n}}")
     return out
@@ -91,11 +103,12 @@ def expand(document: Document, r: Range) -> list[Passage]:
     return document.passages[i:j + 1]
 
 
-def labels(documents: list[Document], ranges: list[Range]) -> dict[tuple[str, str], str]:
-    """(document ID, anchor) → label for every passage in a range of these documents;
-    ValueError if a range does not resolve or two ranges share a passage."""
+def voiced(documents: list[Document], ranges: list[Range]
+           ) -> dict[tuple[str, str], tuple[str, str]]:
+    """(document ID, anchor) → (voice, label) for every passage in a range of these
+    documents; ValueError if a range does not resolve or two ranges share a passage."""
     by_id = {d.id: d for d in documents}
-    out: dict[tuple[str, str], str] = {}
+    out: dict[tuple[str, str], tuple[str, str]] = {}
     for r in ranges:
         d = by_id.get(r.document_id)
         if d is None:
@@ -103,8 +116,13 @@ def labels(documents: list[Document], ranges: list[Range]) -> dict[tuple[str, st
         for p in expand(d, r):
             if (d.id, p.anchor) in out:
                 raise ValueError(f"{r.title}: {p.anchor} is in two ranges")
-            out[(d.id, p.anchor)] = r.label_for(p)
+            out[(d.id, p.anchor)] = (r.voice, r.label_for(p))
     return out
+
+
+def labels(documents: list[Document], ranges: list[Range]) -> dict[tuple[str, str], str]:
+    """(document ID, anchor) → label, as `voiced` without the voice."""
+    return {k: label for k, (_, label) in voiced(documents, ranges).items()}
 
 
 # Documents whose adapter marks its rejected passages (Carter, 5 Dec 2026): Cyril's Five
@@ -133,19 +151,21 @@ def check(collection: str, documents: list[Document], ranges: list[Range]
         if r.document_id not in built:
             units.append(f"{r.document_id}: {r.title} is not in the build")
     try:
-        wanted = labels(documents, mine)
+        wanted = voiced(documents, mine)
     except ValueError as e:
         units.append(str(e))
         wanted = {}
     for d in documents:
         for p in d.passages:
-            label = wanted.get((d.id, p.anchor))
+            voice, label = wanted.get((d.id, p.anchor), (None, None))
             if label is not None:
-                if p.voice != VOICE:
-                    units.append(f"{d.id}#{p.anchor}: no rejected voice")
+                if p.voice != voice:
+                    units.append(f"{d.id}#{p.anchor}: no {voice} voice")
                 if p.unit_label != label:
                     units.append(f"{d.id}#{p.anchor}: label {p.unit_label!r}, not {label!r}")
             elif p.voice == VOICE and not summa_objection(collection, p) \
                     and d.id not in ADAPTER_MARKED:
                 units.append(f"{d.id}#{p.anchor}: rejected voice outside every range")
+            elif p.voice == CONDEMNED:
+                units.append(f"{d.id}#{p.anchor}: condemned voice outside every range")
     return {f"roles.rejected_voice:{collection}": units} if units else {}

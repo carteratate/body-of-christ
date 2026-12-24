@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { markReaderReturn, newReaderReturnKey, type ReaderOrigin } from "./readerNavigation";
 
 /**
@@ -10,9 +10,15 @@ import { markReaderReturn, newReaderReturnKey, type ReaderOrigin } from "./reade
  * A key is therefore marked at most once, and a later new-tab open of the same
  * link (whose tab may inherit this tab's sessionStorage) never finds a marker
  * that would make its Back call router.back() with no history behind it.
+ *
+ * A link rendered on the server (the curated example's cards) has no key until it
+ * hydrates: the server and the browser would each make a different one, and the
+ * browser would keep the server's href while marking its own key.
  */
 export function useReaderReturnKey(origin: ReaderOrigin) {
-  const [returnKey, setReturnKey] = useState(newReaderReturnKey);
+  const [returnKey, setReturnKey] = useState<string | null>(null);
+  // Made in the browser after mount, so server HTML and hydration agree on the href.
+  useEffect(() => { queueMicrotask(() => setReturnKey(newReaderReturnKey())); }, []);
   const markReturn = useCallback(() => {
     markReaderReturn(returnKey, origin);
     // After the click, not during it: a synchronous update would re-render every

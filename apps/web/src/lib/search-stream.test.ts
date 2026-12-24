@@ -222,6 +222,15 @@ describe("consumeSearchStream", () => {
     ), callbacksWithoutReadiness)).resolves.toBeUndefined();
   });
 
+  it("passes on the API's count of a guest session's searches with results readiness", async () => {
+    const cb = callbacks();
+    await consumeSearchStream(streamFromText(
+      data({ type: "results_ready", result_count: 2, trial_searches_used: 3 })
+      + data({ type: "done", search_id: null, result_count: 2, persisted: false }),
+    ), cb);
+    expect(cb.onResultsReady).toHaveBeenCalledWith(2, 3);
+  });
+
   it("decodes split multibyte text and arbitrary byte fragmentation", async () => {
     const cb = callbacks();
     const encoded = new TextEncoder().encode(
@@ -530,6 +539,10 @@ describe("passage voice (corpus cleanup 2.4d)", () => {
 
   it("decodes a rejected passage", async () => {
     expect(await decodedVoice("rejected")).toBe("rejected");
+  });
+
+  it("decodes a condemned passage (5.6a)", async () => {
+    expect(await decodedVoice("condemned")).toBe("condemned");
   });
 
   it("treats an absent or unknown voice as none, never failing the passage", async () => {
