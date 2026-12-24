@@ -60,6 +60,7 @@ def _average(values: Sequence[float | None]) -> float | None:
 def setup(arm: str, draws: Mapping[str, Sequence[Mapping[str, Any]]]) -> dict[str, Any]:
     """One setup over the questions. ``draws``: question -> its analysis under each answer."""
     pairs: list[dict[str, float | None]] = []
+    sometimes: Counter[str] = Counter()
     ranges: dict[str, list[float]] = {"first_strong": [], "first_exceptional": [], "exceptional": [], "strong": []}
     for qs in draws.values():
         grade = {c["passage_id"]: c["grade"] for c in qs[0]["candidates"]}
@@ -68,6 +69,8 @@ def setup(arm: str, draws: Mapping[str, Sequence[Mapping[str, Any]]]) -> dict[st
             got = [m.get(name) for q in qs if (m := q["setups"][arm]["measures"])]
             if len(got) == len(qs) and None not in got:
                 into.append(max(got) - min(got))
+            elif len(got) == len(qs) and set(got) != {None}:
+                sometimes[name] += 1
         for a, b in combinations(lists, 2):
             swapped = max(len(set(a) - set(b)), len(set(b) - set(a)))
             row: dict[str, float | None] = {"all": _share(a, b), "top3": _share(a[:3], b[:3]), "top5": _share(a[:5], b[:5]),
@@ -86,7 +89,7 @@ def setup(arm: str, draws: Mapping[str, Sequence[Mapping[str, Any]]]) -> dict[st
         "scored": sum(len(g) == len(qs) for g, qs in zip(scores["Q"], draws.values(), strict=True)),
         "overlap": {k: _average([p[k] for p in pairs]) for k in ("all", "top3", "top5", "exceptional_kept", "strong_kept")},
         "swapped": _average([p["swapped"] for p in pairs]), "regraded": _average([p["regraded"] for p in pairs]),
-        "moves": {k: {"mean": _average(v), "questions": len(v)} for k, v in ranges.items()},
+        "moves": {k: {"mean": _average(v), "questions": len(v), "sometimes": sometimes[k]} for k, v in ranges.items()},
     }
 
 
@@ -121,7 +124,8 @@ def _comparison(draws: Mapping[str, Sequence[Mapping[str, Any]]], a: str, b: str
     return {"first": a, "second": b, "questions": len(diffs),
             "by_answer": [mean(d[i] for d in diffs) for i in range(n)] if diffs else [],
             "flipped": sum({1, -1} <= {side(v) for v in d} for d in diffs), "spread": spread,
-            # How far chance in the model's answers alone moves an average over this many questions.
+            # How far one set of answers usually leaves an average over this many questions from
+            # what many sets would give. Holds the judge's variation on newly made lists too.
             "noise_in_average": None if spread is None else 1.96 * spread / sqrt(planned), "planned": planned}
 
 
@@ -139,18 +143,21 @@ def compare(by_draw: Sequence[Mapping[str, Mapping[str, Any]]], *, planned: int)
     }
 
 
-async def write(run_id: str, home: Path | None = None, only: Sequence[str] | None = None) -> dict[str, Any]:
-    """Compare ``run_id`` with its repeats and save it beside the run's analysis. ``only``
-    is for a rehearsal that holds some of the ten questions."""
+async def write(run_id: str, home: Path | None = None, only: Sequence[str] | None = None, *,
+                repeats_of: str | None = None) -> dict[str, Any]:
+    """Compare ``run_id`` with its repeats and save it beside the run's analysis. A later
+    stage holds the same first answers, so it reads the repeats built for an earlier one,
+    ``repeats_of``. ``only`` is for a rehearsal that holds some of the ten questions."""
     want = set(only or load_suite(SUITE).case_ids)
     by_draw = []
     for draw in (0, *REPEATS):
-        _, questions = await analysis.analyse(run_of(run_id, draw), home)
+        name = run_of(repeats_of or run_id, draw) if draw else run_id
+        _, questions = await analysis.analyse(name, home)
         by_draw.append({c: q for c, q in questions.items() if c in want})
         if lacking := want - set(by_draw[-1]):
-            raise ArtifactError(f"{run_of(run_id, draw)} lacks {len(lacking)} of the {len(want)} repeated questions")
+            raise ArtifactError(f"{name} lacks {len(lacking)} of the {len(want)} repeated questions")
         if draw and any(a.get("draw") != draw for q in by_draw[-1].values() for a in q["answers"].values()):
-            raise ArtifactError(f"{run_of(run_id, draw)} was not built from repeat {draw}")
+            raise ArtifactError(f"{name} was not built from repeat {draw}")
     planned = sum(c.profile == "open" for c in load_suite("development-75").cases)
     out = compare(by_draw, planned=planned)
     atomic_write_text(RunDir.open(run_id, home).path / "derived" / analysis.FOLDER / "stability.json",

@@ -456,7 +456,9 @@ def test_other_passages_of_the_same_worth_are_told_from_a_change_in_quality():
     assert (a["regraded"], a["spread"]["Q"]) == (0, 0) and b["regraded"] == 1
     assert b["spread"]["Q"] == pytest.approx(200 ** 0.5)
     assert a["overlap"]["exceptional_kept"] == 0 and a["overlap"]["strong_kept"] == 50
-    assert b["moves"]["first_strong"] == {"mean": 1, "questions": 1}
+    assert b["moves"]["first_strong"] == {"mean": 1, "questions": 1, "sometimes": 0}
+    gone = stability.compare([{"q": _answer(["p30"], 60)}, {"q": _answer(["p10"], 40)}], planned=73)
+    assert gone["setups"][arms.B]["moves"]["first_strong"] == {"mean": None, "questions": 0, "sometimes": 1}
     # The better setup switched in the second pair only, and no repeat counted as a question.
     pick = [next(c for c in x["comparisons"] if c["second"] == arms.C4) for x in (same_worth, worse)]
     assert [(c["flipped"], c["questions"]) for c in pick] == [(0, 1), (1, 1)]
@@ -474,14 +476,31 @@ def test_passages_shown_with_more_text_are_counted_and_bounded(done):
     assert attached and all(i.split("-")[2] == "summa" for i in attached)
     for s in q["setups"].values():
         assert s["attached"] == [i for i in s["shown"] if i in attached]
-        assert s["context"]["higher"] is not None and s["context"]["lower"] is not None
     assert report["context"]["setups"][arms.B]["cards"] == sum(question(home, c)["matched_count"] for c in ("legacy-007", "legacy-019"))
-    # With nothing attached, the bounds are the score itself.
-    grades = {"a": 4, "b": 2, "c": 1}
-    plain = analysis.measures(["a", "b"], grades, count=2, whole=(3, 3))["Q"]
-    assert set(analysis._context_bounds(["a", "b"], grades, {}, 2, (3, 3)).values()) == {plain}
-    moved = analysis._context_bounds(["a", "b"], grades, {"b": "answers"}, 2, (3, 3))
-    assert moved["lower"] < plain < moved["higher"]
+    now = {(c["first"], c["second"]): c["measures"]["Q"]["mean"] for c in report["comparisons"]}
+    for c in report["context"]["comparisons"]:
+        assert c["range"]["lowest"] - 1e-9 <= now[c["first"], c["second"]] <= c["range"]["highest"] + 1e-9 or not any(
+            x["attached"] for x in report["context"]["setups"].values())
+
+
+def test_the_worst_case_of_a_misgraded_passage_is_tried_not_only_a_shared_one():
+    """Shared errors cancel in a comparison; the damage is one setup too low and the other too high."""
+    grades = {"a": 3, "b": 3, "c": 2, "d": 1}
+    q = {"candidates": [{"passage_id": i, "grade": g} for i, g in grades.items()], "matched_count": 2, "attached": ["a", "b"],
+         "setups": {x: {"shown": [i, "c"], "attached": [i], "whole_list": {"variety": 3, "usefulness": 3}} for x, i in (("X", "a"), ("Y", "b"))}}
+    got = analysis.context_range([q], "X", "Y")
+    assert got["lowest"] < -1 and got["highest"] > 1 and got["lowest"] == pytest.approx(-got["highest"])
+    assert analysis.context_range([{**q, "attached": [], "setups": {x: {**s, "attached": []} for x, s in q["setups"].items()}}], "X", "Y") == {
+        "lowest": 0, "highest": 0}
+
+
+def test_a_later_stage_reads_the_repeats_of_an_earlier_one(done):
+    home, _ = done
+    asyncio.run(build.build_run("exp006-later", "smoke-5", [freeze.read("legacy-019", home)], home=home))
+    judging.reuse("exp006-later", home)
+    judging.plan("exp006-later", home)
+    got = asyncio.run(stability.write("exp006-later", home, ["legacy-019"], repeats_of="exp006-rehearsal"))
+    assert got["setups"] == _saved(home)["setups"]
 
 
 def test_the_checks_on_the_scores_read_every_open_graded_question(done):

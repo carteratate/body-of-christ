@@ -17,7 +17,8 @@ from theoeval.scoring import ORIGINAL, score_open
 
 PARTS = ("R", "Y", "P", "C", "H")
 FULL = 95.0  # a part this high has almost nothing left to give
-# Standard deviation of repeated judging of one list's overall score (calibration, 22 Dec 2026).
+# Standard deviation of the overall score when one list's whole-list grades are asked again: 20
+# lists of run final-pick-free-judge, 22 Dec 2026. Passage grades were not repeated there.
 JUDGE_SPREAD = 0.74
 
 
@@ -83,10 +84,11 @@ def _upgrade(rows: Sequence[Mapping[str, Any]], arm: str) -> dict[str, Any]:
 
 def _discovery(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     """Whether lists with more passages the judge called distinct, each worth reading, score
-    higher on variety and overall."""
+    higher on variety and overall, between setups of one question."""
     share, variety, overall = [], [], []
+    moved: list[tuple[float, float, float]] = []  # the same three, each question's average taken out
     for q in rows:
-        g = _grades(q)
+        g, first = _grades(q), len(share)
         for s in q["setups"].values():
             w = s["whole_list"]
             if not w or not s["measures"] or s["measures"]["Q"] is None or not s["shown"]:
@@ -94,9 +96,14 @@ def _discovery(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             share.append(100 * mean((w["labels"].get(i) or {}).get("label") == "distinct" and g[i] >= 2 for i in s["shown"]))
             variety.append(float(w["variety"]))
             overall.append(s["measures"]["Q"])
+        if len(share) > first:
+            mine = list(zip(share[first:], variety[first:], overall[first:], strict=True))
+            mid = [mean(col) for col in zip(*mine, strict=True)]
+            moved += [(x - mid[0], y - mid[1], z - mid[2]) for x, y, z in mine]
+    a, b, c = ([m[i] for m in moved] for i in range(3))
     counts = {str(v): sum(x == v for x in variety) for v in sorted(set(variety))}
     return {"lists": len(share), "distinct_and_useful": mean(share) if share else None,
-            "with_variety": _correlation(share, variety), "with_overall": _correlation(share, overall), "variety_grades": counts}
+            "with_variety": _correlation(a, b), "with_overall": _correlation(a, c), "variety_grades": counts}
 
 
 def _agreement(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:

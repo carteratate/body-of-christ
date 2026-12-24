@@ -234,8 +234,6 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
             "measures": m, "set_hash": a.displayed_set_hash,
             "natural_measures": measures(natural, grades, count=None) if whole_pool else None,
             "top10_measures": measures(shown[:10], grades, count=10) if whole_pool else None,
-            "context": _context_bounds(shown, grades, side.get("attached", {}), count, (s[0], s[1]) if s else None)
-            if whole_pool else None,
             "attached": [i for i in shown if i in side.get("attached", {})],
             "guaranteed": [e.passage_id for e in events if e.stage == "collection_guarantee" and e.decision == "added"],
             "cut_by": dict(Counter(f["fate"] for f in fates[arm].values())),
@@ -269,6 +267,7 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
         "case_id": case_id, "question": case.question, "profile": case.profile, "difficulty": case.difficulty,
         "category": case.category, "family": case.family_id, "matched_count": count,
         "pool": {"size": len(pool), "graded": len(grades), "by_grade": {str(g): n for g, n in Counter(grades.values()).items()}},
+        "attached": [i for i in pool if i in side.get("attached", {})],
         "complete": whole_pool, "candidates": candidates, "setups": setups, "reference": reference,
         "answers": side["answers"], "cohere_only_product": side["cohere_only_product"], "source": side["source"],
         "stages": {arm: _stage_table(pool, grades, ranks, BY_ID[arm].ranking, setups[arm]["shown"]) for arm in ev.arms},
@@ -285,16 +284,31 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
     return out
 
 
-def _context_bounds(shown: Sequence[str], grades: Mapping[str, int], attached: Mapping[str, str], count: int | None,
-                    whole: tuple[int, int] | None) -> dict[str, float | None]:
-    """The overall score had every passage readers see with an objection or an answer been
-    graded one step higher, or one lower, for being read with it. The judge read them alone,
-    so the truth lies somewhere between."""
-    out: dict[str, float | None] = {}
-    for name, step in (("higher", 1), ("lower", -1)):
-        moved = {i: min(4, max(0, g + step)) if i in attached else g for i, g in grades.items()}
-        out[name] = (measures(shown, moved, count=count, whole=whole) or {}).get("Q")
-    return out
+def _regraded(q: Mapping[str, Any], arm: str, up: Sequence[str], down: Sequence[str]) -> float | None:
+    """The overall score of ``arm`` had ``up`` been graded one step higher and ``down`` one lower."""
+    s, step = q["setups"][arm], {**dict.fromkeys(up, 1), **dict.fromkeys(down, -1)}
+    grades = {c["passage_id"]: min(4, max(0, c["grade"] + step.get(c["passage_id"], 0))) for c in q["candidates"]}
+    w = s["whole_list"]
+    return (measures(s["shown"], grades, count=q["matched_count"], whole=(w["variety"], w["usefulness"]) if w else None) or {}).get("Q")
+
+
+def context_range(rows: Sequence[Mapping[str, Any]], a: str, b: str) -> dict[str, float] | None:
+    """How far ``b`` minus ``a`` moves if passages readers see with an objection or an answer,
+    which the judge read alone, were each graded one step off. Four cases: all of them one step
+    higher, all one lower, and the two that hurt a comparison most: the ones only ``a`` shows
+    higher while the ones only ``b`` shows are lower, and the reverse."""
+    cases: list[list[float]] = [[], [], [], []]
+    for q in rows:
+        every = q["attached"]
+        only_a, only_b = [[i for i in q["setups"][x]["attached"] if i not in q["setups"][y]["attached"]] for x, y in ((a, b), (b, a))]
+        for into, up, down in zip(cases, (every, [], only_a, only_b), ([], every, only_b, only_a), strict=True):
+            x, y = _regraded(q, a, up, down), _regraded(q, b, up, down)
+            if x is not None and y is not None:
+                into.append(y - x)
+    if not cases[0]:
+        return None
+    means = [mean(c) for c in cases]
+    return {"lowest": min(means), "highest": max(means)}
 
 
 def _context(rows: Sequence[Mapping[str, Any]], arms: Sequence[str], has: Sequence[tuple[str, str, str]]) -> dict[str, Any]:
@@ -302,18 +316,11 @@ def _context(rows: Sequence[Mapping[str, Any]], arms: Sequence[str], has: Sequen
     each comparison."""
     open_q = [q for q in rows if q["profile"] == "open"]
     done = [q for q in open_q if q["complete"]]
-
-    def moved(a: str, b: str, how: str) -> float | None:
-        d = [y - x for q in done if (x := q["setups"][a]["context"][how]) is not None
-             and (y := q["setups"][b]["context"][how]) is not None]
-        return mean(d) if d else None
-
     return {
         "setups": {a: {"cards": sum(len(q["setups"][a]["shown"]) for q in open_q),
                        "attached": sum(len(q["setups"][a]["attached"]) for q in open_q),
                        "questions": sum(bool(q["setups"][a]["attached"]) for q in open_q)} for a in arms},
-        "comparisons": [{"first": a, "second": b, "higher": moved(a, b, "higher"), "lower": moved(a, b, "lower")}
-                        for a, b, _ in has]}
+        "comparisons": [{"first": a, "second": b, "range": context_range(done, a, b)} for a, b, _ in has]}
 
 
 def _stage_table(pool: Sequence[str], grades: Mapping[str, int], ranks: Mapping[str, Any], ranking: str,

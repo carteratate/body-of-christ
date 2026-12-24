@@ -1028,6 +1028,8 @@ export type SelectionView = {
 };
 
 type Moved = { mean: number | null; questions: number };
+/** `sometimes`: questions where such a card was there after some answers and gone after others. */
+type FirstMoved = Moved & { sometimes: number };
 /** The same request answered more than once: how far the answers alone move the results. */
 export type SelectionStability = {
   answers: number;
@@ -1040,7 +1042,7 @@ export type SelectionStability = {
       overlap: Record<string, number | null>;
       swapped: number | null;
       regraded: number | null;
-      moves: Record<string, Moved>;
+      moves: Record<string, FirstMoved>;
     }
   >;
   winners: {
@@ -1082,5 +1084,5 @@ export type SelectionMethods = {
 /** Cards readers see with an objection or answer attached, which the judge graded alone. */
 export type SelectionContext = {
   setups: Record<string, { cards: number; attached: number; questions: number }>;
-  comparisons: { first: string; second: string; higher: number | null; lower: number | null }[];
+  comparisons: { first: string; second: string; range: { lowest: number; highest: number } | null }[];
 };

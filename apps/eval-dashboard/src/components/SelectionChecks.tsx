@@ -5,6 +5,8 @@ import type { SelectionReport, SelectionStability } from "@/lib/types";
 
 const NTH = ["First", "Second", "Third"];
 const PARTS = ["R", "Y", "P", "C", "H"];
+const firstMoved = (m: { mean: number | null; questions: number; sometimes: number }) =>
+  `${num(m.mean)} (${m.questions} q.)${m.sometimes ? `; came and went in ${m.sometimes}` : ""}`;
 const pct = (v: number | null | undefined) => (v === null || v === undefined ? "—" : `${Math.round(v)}%`);
 const name = (r: SelectionReport, id: string) => r.arms.find((a) => a.arm_id === id)?.label ?? id;
 
@@ -12,8 +14,8 @@ export function Stability({ r, s }: { r: SelectionReport; s: SelectionStability 
   if (!s)
     return (
       <p className="empty">
-        Not measured yet. After the 30-question stage, ten of its questions are asked three times with each prompt, to
-        see how much of any difference is the AI answering differently.
+        No repeats are attached to this run. After the 30-question stage, ten of its questions are asked three times with
+        each prompt, to see how much of any difference is the AI answering differently.
       </p>
     );
   const moved = s.questions.filter((q) => new Set(q.places).size > 1).length;
@@ -53,20 +55,20 @@ export function Stability({ r, s }: { r: SelectionReport; s: SelectionStability 
             </tr>
           </thead>
           <tbody>
-            {row("Same cards shown", "share of the list, in any order", (x) => pct(x.overlap.all))}
+            {row("Same cards shown", "in both lists, as a share of the longer one", (x) => pct(x.overlap.all))}
             {row("Same top 3", "in any order", (x) => pct(x.overlap.top3))}
             {row("Same top 5", "in any order", (x) => pct(x.overlap.top5))}
-            {row("Cards swapped", "average per list", (x) => num(x.swapped))}
-            {row("Swaps that changed quality", "the new card has a different grade from the one it replaced", (x) =>
+            {row("Cards replaced or added", "average per list; a longer list adds cards", (x) => num(x.swapped))}
+            {row("Of those, a change in quality", "a card added, or replaced by one with another grade", (x) =>
               num(x.regraded),
             )}
-            {row("Same exceptional cards", "share still shown", (x) => pct(x.overlap.exceptional_kept))}
-            {row("Same strong or better cards", "share still shown", (x) => pct(x.overlap.strong_kept))}
-            {row("First strong card moves by", "places, between the highest and lowest answer", (x) =>
-              num(x.moves.first_strong.mean),
+            {row("Same exceptional cards", "in both lists, as a share of the longer set", (x) => pct(x.overlap.exceptional_kept))}
+            {row("Same strong or better cards", "in both lists, as a share of the longer set", (x) => pct(x.overlap.strong_kept))}
+            {row("First strong card moves by", "places, in the questions (q.) that always have one", (x) =>
+              firstMoved(x.moves.first_strong),
             )}
-            {row("First exceptional card moves by", "places, between the highest and lowest answer", (x) =>
-              num(x.moves.first_exceptional.mean),
+            {row("First exceptional card moves by", "places, in the questions (q.) that always have one", (x) =>
+              firstMoved(x.moves.first_exceptional),
             )}
             {["Q", "base", ...PARTS].map((m) =>
               row(`${r.measures[m].label}: typical wobble`, "points above or below the question's own average", (x) =>
@@ -109,7 +111,7 @@ export function Stability({ r, s }: { r: SelectionReport; s: SelectionStability 
                     </th>
                   ))}
                   <th className="n">Questions where the better setup switched</th>
-                  <th className="n">Chance alone could move the full average by</th>
+                  <th className="n">Usual chance error in the full average</th>
                 </tr>
               </thead>
               <tbody>
@@ -145,9 +147,11 @@ export function Stability({ r, s }: { r: SelectionReport; s: SelectionStability 
           AI&apos;s alone.
         </p>
         <p>
-          The last column works out, from the wobble in these questions, how far the average over all{" "}
-          {s.comparisons[0]?.planned ?? "the"} open questions could move if the AI were simply asked again. A
-          difference smaller than that is not worth acting on.
+          The last column estimates, from the wobble in these questions, how close the average over all{" "}
+          {s.comparisons[0]?.planned ?? "the"} open questions usually is to what many sets of answers would give. It
+          includes the judge&apos;s own variation on new lists. A difference smaller than this may be nothing. Being
+          larger is needed but not enough: the likely range in &ldquo;What each change does&rdquo;, which also covers
+          the choice of questions, must stay off 0 too.
         </p>
       </Explain>
     </>
@@ -179,7 +183,7 @@ export function ScoreChecks({ r }: { r: SelectionReport }) {
               <td>
                 {pct(m.yield.share_full)} of lists score {m.yield.full_from} or more out of 100. Under &ldquo;
                 {name(r, "B-production")}&rdquo; it averages{" "}
-                {y.map(([n, x]) => `${num(x.mean)} after ${n} cards`).join(", ") || "—"}.
+                {y.map(([n, x]) => `${num(x.mean)} after ${n} cards (${x.questions} questions)`).join(", ") || "—"}. Only lists that long count.
               </td>
             </tr>
             <tr>
@@ -196,7 +200,7 @@ export function ScoreChecks({ r }: { r: SelectionReport }) {
               <td>
                 {pct(m.discovery.distinct_and_useful)} of shown cards add something different and worth reading. How
                 closely that share follows the variety score: {num(m.discovery.with_variety, 2)}. The overall score:{" "}
-                {num(m.discovery.with_overall, 2)}. (1 is in step, 0 is unrelated.)
+                {num(m.discovery.with_overall, 2)}. (1 is in step, 0 is unrelated. Variety comes from the same reading by the judge, so some agreement is built in.)
               </td>
             </tr>
             <tr>
@@ -206,13 +210,13 @@ export function ScoreChecks({ r }: { r: SelectionReport }) {
             <tr>
               <td className="arm-meaning">Does it agree with the judge&apos;s grade of the whole list?</td>
               <td>
-                Leaving that grade&apos;s own 10% out of the score: {split(m.agreement.whole_list)}.
+                Leaving that grade&apos;s own 10% out of the score (its variety grade, from the same reading, stays in): {split(m.agreement.whole_list)}.
               </td>
             </tr>
             <tr>
               <td className="arm-meaning">How big must a difference be to matter?</td>
               <td>
-                Grading the same list again moves one list&apos;s overall score by about {num(m.judge_spread, 2)} points. Asking
+                Grading the same list again moved its overall score by about {num(m.judge_spread, 2)} points, measured on 20 lists. Asking
                 the AI again moves it by the &ldquo;typical wobble&rdquo; in the section above.
               </td>
             </tr>
@@ -222,7 +226,7 @@ export function ScoreChecks({ r }: { r: SelectionReport }) {
       <Explain label="Do the five parts measure different things?" testid="part-correlation">
         <p>
           How closely each pair of parts moves together when only the setup changes: 1 means always together (the score
-          counts one thing twice), 0 unrelated, below 0 one rises as the other falls.
+          may be counting one thing twice), 0 unrelated, below 0 one rises as the other falls.
         </p>
         <div className="scroll">
           <table className="gradetable">
@@ -257,7 +261,7 @@ export function ScoreChecks({ r }: { r: SelectionReport }) {
 
 export function ContextCheck({ r }: { r: SelectionReport }) {
   const c = r.context;
-  const known = c.comparisons.filter((x) => x.higher !== null && x.lower !== null);
+  const known = c.comparisons.filter((x) => x.range !== null);
   return (
     <>
       <p className="small">
@@ -292,17 +296,18 @@ export function ContextCheck({ r }: { r: SelectionReport }) {
       {known.length > 0 && (
         <Explain label="Could it change a result?" testid="context-bounds">
           <p>
-            Each comparison worked out again as if every such passage, shown or not, deserved one grade more, then one
-            grade less. If the sign holds, the missing text does not matter to that result. The whole-list grades stay as
-            they were.
+            Each comparison worked out again with those passages graded one step off, in four ways: all of them higher,
+            all lower, and the two worst cases, where one setup&apos;s were graded too low and the other&apos;s too
+            high. If the whole range stays on one side of 0, a one-step error would not reverse that result. The
+            whole-list grades stay as they were.
           </p>
           <ul>
             {known.map((x) => {
               const now = r.comparisons.find((k) => k.first === x.first && k.second === x.second)?.measures.Q.mean;
               return (
                 <li key={`${x.first}>${x.second}`}>
-                  From &ldquo;{name(r, x.first)}&rdquo; to &ldquo;{name(r, x.second)}&rdquo;: {signed(now ?? null)} as graded,{" "}
-                  {signed(x.higher)} one grade more, {signed(x.lower)} one grade less.
+                  From &ldquo;{name(r, x.first)}&rdquo; to &ldquo;{name(r, x.second)}&rdquo;: {signed(now ?? null)} as graded, between{" "}
+                  {signed(x.range!.lowest)} and {signed(x.range!.highest)} if those grades were one step off.
                 </li>
               );
             })}

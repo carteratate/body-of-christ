@@ -92,8 +92,9 @@ answer and two more. Candidates, order, cards, model and settings are identical.
   exceptional and strong cards kept, how far the first strong and first exceptional card move, and the typical distance of
   each score from its question's own average (the standard deviation within a question).
 - **Would the conclusion change?** The best setup under each set of answers, every declared comparison under each, the questions where
-  the better of two setups switched, and how far chance in the answers alone could move an average over all 73 open questions
-  (1.96 × spread ÷ √73).
+  the better of two setups switched, and how close an average over all 73 open questions usually is to what many
+  sets of answers would give (1.96 × spread ÷ √73; the judge's variation on new lists is in it). Passing that figure is
+  needed but not enough: the main range, which covers the choice of questions, must also stay off 0.
 - Every passage keeps its one grade, so "points from the passages alone" moves only because of the model. Variety and
   usefulness come from a fresh reading of each new list, so their movement includes the judge's own.
 - A repeat is never a question: the repeats are runs of their own and enter no average or range of the main result.
@@ -134,7 +135,7 @@ including that stage; the repeats come on top, during stage 2.
 | Side-by-side choices | 20 | 120 | 300 | 0 | 300 |
 | Judge tokens (subscription) | 1.8M | 12.2M | 33.5M | 2.8M | **36.3M** |
 
-The hard limit is Carter's cap, **$8 for the whole experiment**. The code reserves each call's worst case
+The hard limit is the cap Carter agreed to on 24 Dec, **$8 for the whole experiment** (he still approves the start). The code reserves each call's worst case
 before sending it and stops when the cap cannot cover it, so $17.03 cannot happen.
 
 **It stops** when the approved cap cannot cover the next request's worst case; when the corpus is no
@@ -171,10 +172,11 @@ passage alone. In the preview (19 open real questions, about 427 cards per setup
 - The new prompt tells the model to count dependence on missing context against a passage, and the model does not know that
   readers get a reply's objection beside it. If the new prompt shows clearly fewer replies than today's, this is one likely reason.
 
-**What is done about it.** Grades and rubric stay as they are. Each comparison is also worked out as if every such
-passage deserved one grade more, then one grade less (`analysis.py`, `context`). If a comparison changes sign, or
-moves by more than half a point, the affected passages get a second, separate grade with the text readers see, reported beside the first and
-never replacing it. The right moment for a permanent change is a new rubric version after this experiment.
+**What is done about it.** Grades and rubric stay as they are. Each comparison is also worked out with those
+passages graded one step off, in four ways: all higher, all lower, and the two worst cases, where one setup's were
+graded too low and the other's too high (`analysis.py`, `context_range`). If that range crosses 0 for a comparison that is otherwise clear, the
+affected passages get a second, separate grade with the text readers see, reported beside the first and never replacing it.
+The right moment for a permanent change is a new rubric version after this experiment.
 
 ## Relevance and priority are different things
 
@@ -210,12 +212,16 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge judge --run
     --concurrency 6 --extra-usage-off-confirmed YYYY-MM-DD   # the day Carter last saw extra usage off (24 Dec 2026)
 ... analyse --run exp006-dev-30            # scores and saves for the dashboard; rerun any time
 
-# The ten repeated questions, after stage 2 is graded. Then judge-plan and judge exp006-dev-30-draw1
-# and -draw2 as above (whole lists only: every passage already has its grade).
+# The ten repeated questions, after stage 2 is graded (whole lists only: every passage has its grade)
 ... ask --suite stability-10 --draws 1 2 --paid --cap USD --authorized-by Carter
-... build --suite stability-10 --run exp006-dev-30-draw1 --draw 1
-... build --suite stability-10 --run exp006-dev-30-draw2 --draw 2
+# for N = 1, then 2:
+... build --suite stability-10 --run exp006-dev-30-drawN --draw N
+... judge-plan --run exp006-dev-30-drawN
+CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge judge --run exp006-dev-30-drawN-judge \
+    --concurrency 6 --extra-usage-off-confirmed YYYY-MM-DD
+# then
 ... stability --run exp006-dev-30
+... stability --run exp006-dev-75 --repeats-of exp006-dev-30    # after stage 3: the same repeats beside the final result
 ```
 
 `--cap` is one cap for the whole experiment: every search and answer so far counts against it, so give

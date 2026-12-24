@@ -2424,20 +2424,26 @@
    "comparisons": [
     {
      "first": "A-cohere-only",
-     "higher": 33.23457606557435,
-     "lower": 32.68804619296957,
+     "range": {
+      "highest": 33.23457606557435,
+      "lowest": 32.68804619296957
+     },
      "second": "B-production"
     },
     {
      "first": "B-production",
-     "higher": 1.0020035909292204,
-     "lower": 1.0489935619164754,
+     "range": {
+      "highest": 1.0489935619164754,
+      "lowest": 1.0020035909292204
+     },
      "second": "C1-no-source-cap"
     },
     {
      "first": "B-production",
-     "higher": 0.32500000000000284,
-     "lower": 0.32500000000000284,
+     "range": {
+      "highest": 0.32500000000000284,
+      "lowest": 0.32500000000000284
+     },
      "second": "C2-no-guarantee"
     }
    ],
@@ -3042,7 +3048,7 @@
     "variety_grades": {
      "3.0": 16
     },
-    "with_overall": 0.9866422732270453,
+    "with_overall": 0.9900883117312467,
     "with_variety": null
    },
    "judge_spread": 0.74,
@@ -5812,19 +5818,23 @@
     "moves": {
      "exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      }
     },
     "overlap": {
@@ -5851,19 +5861,23 @@
     "moves": {
      "exceptional": {
       "mean": 1,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "strong": {
       "mean": 1,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      }
     },
     "overlap": {
@@ -5890,19 +5904,23 @@
     "moves": {
      "exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      }
     },
     "overlap": {
@@ -5929,19 +5947,23 @@
     "moves": {
      "exceptional": {
       "mean": 1,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "strong": {
       "mean": 1,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      }
     },
     "overlap": {
@@ -5968,19 +5990,23 @@
     "moves": {
      "exceptional": {
       "mean": 1,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "strong": {
       "mean": 1,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      }
     },
     "overlap": {
@@ -6007,19 +6033,23 @@
     "moves": {
      "exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      }
     },
     "overlap": {
@@ -6046,19 +6076,23 @@
     "moves": {
      "exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "strong": {
       "mean": 1,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      }
     },
     "overlap": {
@@ -6085,19 +6119,23 @@
     "moves": {
      "exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_exceptional": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "first_strong": {
       "mean": 0,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      },
      "strong": {
       "mean": 2,
-      "questions": 1
+      "questions": 1,
+      "sometimes": 0
      }
     },
     "overlap": {
