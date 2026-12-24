@@ -19,8 +19,10 @@ reader shows it. An entry is
 - `section`: a chapter or conference, the reader's unit (its `key` and `label`);
 - `head`: a heading inside a section, kept in the text and marked.
 
-The build walks the text and the outline together and refuses any heading out of place,
-so a fix that breaks a heading stops the build instead of mislabelling a chapter.
+The build walks the text and the outline together and refuses an outline heading that is
+missing or out of order, so a fix that breaks a heading stops the build instead of
+mislabelling a chapter. It cannot know a printed heading the outline leaves out: that one
+stays in the text as a paragraph, so each book's test counts its headings.
 """
 from __future__ import annotations
 
@@ -71,12 +73,22 @@ MARMION_LIFE = Book(
 BOOKS: tuple[Book, ...] = (MARMION_LIFE,)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
-# "light,2"). A figure the text means stands after a space ("chapter 3", "1. The").
+# "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
+# after another figure or a reference's abbreviation ("3:16", "1,000", "q.23", "Ps.118"): those
+# stay (`_NUMBERED`), and a book's fixes take off a call the print sets there.
 _CALL = re.compile(r"(?<=[A-Za-zÀ-ÖØ-öø-ÿ.,;:!?'’\"”»)\]…])\d{1,3}(?=[\s.,;:!?'’\"”)\]—]|$)")
+_NUMBERED = re.compile(
+    r"(?:\d[.,:]|\b(?:A\.D|a|art|c|cap|ch|chap|d|dist|lect|lib|n|no|nn|p|pp|q|qu|v|vv|ver|vol"
+    r"|Ps|Gen|Ex|Exod|Lev|Num|Deut|Jos|Judg|Reg|Par|Tob|Prov|Eccl|Eccles|Cant|Sap|Wis|Eccli"
+    r"|Is|Isa|Jer|Lam|Bar|Ezech|Dan|Os|Mich|Hab|Zach|Mal|Mach|Matth?|Marc|Luc|Joan|Rom|Cor"
+    r"|Gal|Eph|Ephes|Phil|Col|Thess|Tim|Tit|Hebr?|Jac|Petr?|Apoc|Serm|Ep|Epist|Tract|Hom|Op"
+    r"|Dist|Sess)\.)$")
 
 
 def strip_calls(text: str) -> str:
-    return strip_marks(re.sub(r"[ ]{2,}", " ", _CALL.sub("", text)))
+    text = _CALL.sub(lambda m: m.group() if _NUMBERED.search(text[max(0, m.start() - 12):m.start()])
+                     else "", text)
+    return strip_marks(re.sub(r"[ ]{2,}", " ", text))
 
 
 _QUOTES = "\"“”«»"
@@ -87,7 +99,10 @@ def curl_quotes(text: str) -> str:
     one mark to open and to close, so each is read in order through the paragraph. A mark
     glued to the word after it opens; one glued to the word before it, or standing before a
     stop, closes; one set off by spaces opens where no quotation is open and otherwise
-    closes. An opening mark is written “ and closed up to its word; a closing one ”."""
+    closes. An opening mark is written “ and closed up to its word; a closing one ”.
+    A quotation inside a quotation cannot be told from a new one: a book's fixes write its
+    marks single. Where the print leaves out marks, the pairs can come out wrong and still
+    balance, so a fix supplies the missing mark."""
     out: list[str] = []
     open_ = False
     i = 0
@@ -178,8 +193,11 @@ def sections(book: Book, data: dict, outline: list[dict] | None = None,
         if entry and [p.text for p in paras[k:k + len(printed)]] == printed:
             shown = entry.get("show", printed)
             kind, level = entry["kind"], entry.get("level", 1)
-            for para, text in zip(paras[k:k + len(printed)], [*shown, *[None] * len(printed)]):
-                if kind == "drop" or text is None:
+            if kind not in ("drop", "group", "section", "head") or len(shown) != len(printed):
+                raise ValueError(f"{book.title}: outline entry {i} ({printed!r}): unknown "
+                                 "kind, or not one line shown for each printed")
+            for para, text in zip(paras[k:k + len(printed)], shown):
+                if kind == "drop":
                     trace.append((para, para.text, "dropped"))
                 elif kind == "group":
                     held.append((para, text, level))

@@ -1,5 +1,7 @@
 """Scanned books built from an outline (5.6c): the shared adapter, `ingest/scanned_books.py`.
 The tests of a real book read its frozen text and skip without it."""
+import re
+
 import pytest
 
 from headings import problems
@@ -69,6 +71,19 @@ def test_note_calls_come_off_and_figures_stay():
         "The Son”. In chapter 3 of 1. Cor., light, and 12 men.")
 
 
+@pytest.mark.parametrize("text", ["John 3:16 and", "q.23, a.1", "Ps.118, 5", "A.D.70, it",
+                                  "1,000 men", "1 Cor.3, 4"])
+def test_a_figure_closed_up_to_its_reference_is_no_note_call(text):
+    assert M.strip_calls(text) == text
+
+
+@pytest.mark.parametrize("change", [{"kind": "heading"}, {"show": ["Part I"]},
+                                    {"show": ["Part I", "The", "Plan"]}])
+def test_a_faulty_outline_entry_is_refused(change):
+    with pytest.raises(ValueError, match="outline entry 0"):
+        M.sections(BOOK, _book(), [{**OUTLINE[0], **change}, *OUTLINE[1:]])
+
+
 def test_dots_are_one_ellipsis():
     assert M._text("Lord ..... have mercy") == "Lord … have mercy"
     assert M._text("Lord... have mercy...") == "Lord… have mercy…"
@@ -86,6 +101,8 @@ def test_a_book_builds_from_its_checked_text(book):
         assert all(p.metadata["pages"]), p.anchor
         assert not any(mark in p.content for mark in "^|*†‡«»"), p.anchor
         assert p.content.count("“") == p.content.count("”"), p.anchor
+        # A mark turned the wrong way stands against a space or a word on its wrong side.
+        assert not re.search(r"“[\s’]|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.MARMION_LIFE.work}.json").exists(),
@@ -102,5 +119,8 @@ def test_marmion_christ_the_life_of_the_soul():
         assert f"{group}\n\n{conference}" in text
     # Others' matter before the text and the epigraph after it are left out (rule G).
     assert "Mercier" not in text and "Imprimatur" not in text
+    # The Parts, groups and conferences with their subtitles; the numerals and Notes (100).
+    heads = [h for p in doc.passages for h in p.metadata.get("headings", [])]
+    assert len(heads) == 128
     # Marmion's own notes at the end of a conference stay.
     assert sum("Note" in p.content.split("\n\n") for p in doc.passages) == 4

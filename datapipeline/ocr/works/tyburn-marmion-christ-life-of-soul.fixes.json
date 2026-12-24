@@ -13451,5 +13451,59 @@
   "find": "nobis donavit?3. From",
   "replace": "nobis donavit?3 From",
   "why": "The question mark closes the sentence; the stop after the note call is dropped."
+ },
+ {
+  "passage": "0506",
+  "find": "the Son of God2; this Man-God",
+  "replace": "the Son of God2”; this Man-God",
+  "why": "p. 373: the print leaves out the closing quotation mark; supplied where the quotation ends."
+ },
+ {
+  "passage": "0506",
+  "find": "should come to me3? Mary",
+  "replace": "should come to me3?” Mary",
+  "why": "p. 373: the print leaves out the closing quotation mark; supplied where the quotation ends."
+ },
+ {
+  "passage": "0174",
+  "find": "this faith! ’” Amen",
+  "replace": "this faith! ” Amen",
+  "why": "p. 135: a speck read as an apostrophe."
+ },
+ {
+  "passage": "0180",
+  "find": "Him: ”’Thou",
+  "replace": "Him: ”Thou",
+  "why": "p. 139: the print's stray single mark after the opening quotation mark."
+ },
+ {
+  "passage": "0216",
+  "find": "Christ, ”’to put",
+  "replace": "Christ, ”to put",
+  "why": "p. 164: the print's stray single mark after the opening quotation mark."
+ },
+ {
+  "passage": "0309",
+  "find": "which ”’eye",
+  "replace": "which ”eye",
+  "why": "p. 234: the print's stray single mark after the opening quotation mark."
+ },
+ {
+  "passage": "0016",
+  "find": "from Thee !…",
+  "replace": "from Thee!…",
+  "why": "p. 17: closed up."
+ },
+ {
+  "passage": "0222",
+  "find": "Christ's sufferings",
+  "replace": "Christ’s sufferings",
+  "why": "p. 169: the apostrophe set as elsewhere in the book."
+ },
+ {
+  "passage": "0349",
+  "find": "offer ?",
+  "replace": "offer?",
+  "why": "p. 262: closed up."
  }
 ]
