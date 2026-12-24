@@ -213,8 +213,9 @@ def strip_calls(text: str) -> str:
     text = text.translate(_STRAIGHT)
     text = _CALL.sub("", text)
     text = _SPACED_CALL.sub(lambda m: m.group() if _keeps(text, m.start()) else "", text)
-    # A section's sign before its number is the print's ("Chapter VII., § 2"), not a stray mark.
-    text = re.sub(r"§ ?(?=[\dIVX]|ult\.)", "\ue000", re.sub(r"[ ]{2,}", " ", text))
+    # A section's sign before its number is the print's ("Chapter VII., § 2", "§ iv."), not a
+    # stray mark.
+    text = re.sub(r"§ ?(?=[\dIVX]|[ivxl]+\b|ult\.)", "\ue000", re.sub(r"[ ]{2,}", " ", text))
     return strip_marks(text).replace("\ue000", "§ ")
 
 
