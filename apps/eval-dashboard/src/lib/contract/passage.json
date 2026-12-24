@@ -1,0 +1,155 @@
+{
+ "arm_id": "a111",
+ "attempt_id": "contract-judging:a111:0",
+ "events": [
+  {
+   "attached_to": null,
+   "collection": "church-fathers",
+   "cutoff": null,
+   "decision": "kept",
+   "eligible": true,
+   "input_rank": null,
+   "merged_into": null,
+   "output_rank": 5,
+   "parent_stage_ids": [],
+   "path": "query",
+   "path_label": "query",
+   "raw_score": null,
+   "reason": null,
+   "relation": null,
+   "score_source": null,
+   "source_cap": null,
+   "stage": "retrieve:query",
+   "stage_id": "contract-judging:a111:0:retrieve:query",
+   "stage_seq": 2
+  },
+  {
+   "attached_to": null,
+   "collection": "church-fathers",
+   "cutoff": null,
+   "decision": "kept",
+   "eligible": true,
+   "input_rank": null,
+   "merged_into": null,
+   "output_rank": 4,
+   "parent_stage_ids": [],
+   "path": "hyde",
+   "path_label": "hyde",
+   "raw_score": null,
+   "reason": null,
+   "relation": null,
+   "score_source": null,
+   "source_cap": null,
+   "stage": "retrieve:hyde",
+   "stage_id": "contract-judging:a111:0:retrieve:hyde",
+   "stage_seq": 3
+  },
+  {
+   "attached_to": null,
+   "collection": "church-fathers",
+   "cutoff": null,
+   "decision": "kept",
+   "eligible": true,
+   "input_rank": null,
+   "merged_into": null,
+   "output_rank": 7,
+   "parent_stage_ids": [
+    "contract-judging:a111:0:retrieve:fts",
+    "contract-judging:a111:0:retrieve:query",
+    "contract-judging:a111:0:retrieve:hyde"
+   ],
+   "path": null,
+   "path_label": null,
+   "raw_score": 0.081667,
+   "reason": null,
+   "relation": null,
+   "score_source": null,
+   "source_cap": null,
+   "stage": "fuse",
+   "stage_id": "contract-judging:a111:0:fuse",
+   "stage_seq": 4
+  },
+  {
+   "attached_to": null,
+   "collection": "church-fathers",
+   "cutoff": 3,
+   "decision": "dropped",
+   "eligible": true,
+   "input_rank": 4,
+   "merged_into": null,
+   "output_rank": null,
+   "parent_stage_ids": [
+    "contract-judging:a111:0:fuse"
+   ],
+   "path": null,
+   "path_label": null,
+   "raw_score": null,
+   "reason": "rank 4 in church-fathers is past the col",
+   "relation": null,
+   "score_source": null,
+   "source_cap": null,
+   "stage": "collection_trim",
+   "stage_id": "contract-judging:a111:0:collection_trim",
+   "stage_seq": 5
+  }
+ ],
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "passage": {
+  "access": "full",
+  "author": "Augustine",
+  "collection": "church-fathers",
+  "content_sha256": "f0475d664bcf974f0095ca60ec38c8c7f38743ad",
+  "date": "c. 393, early in his priesthood",
+  "document_id": "9f9e37c9-cc43-53ee-82dc-c61b22151839",
+  "document_title": "Our Lord’s Sermon on the Mount",
+  "excerpt_only": false,
+  "genre": "commentary",
+  "grade": 4,
+  "judgment_ids": [
+   "synthetic:passage:e6ecda70-a4c6-536b-8c7",
+   "job-173bc659099f5918a58617ae#2:P8"
+  ],
+  "lifecycle": "live",
+  "passage_id": "e6ecda70-a4c6-536b-8c72-c0da877b6cb0",
+  "reference": "Our Lord’s Sermon on the Mount, Book II ",
+  "speaker": null,
+  "text": "13. But since, however few they may be, ",
+  "text_withheld": null,
+  "voice": null
+ },
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "fixture-2026-12-20",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-judging",
+  "suite": "fixture-prayer"
+ }
+}

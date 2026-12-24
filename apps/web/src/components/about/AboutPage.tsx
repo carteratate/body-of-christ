@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { COLLECTIONS } from "@/lib/collections";
+import { SITE_DESCRIPTION } from "@/lib/site-description";
 
 const COLLECTION_DESCRIPTIONS: Record<string, string> = {
   bible:
@@ -34,14 +35,7 @@ export function AboutPage({ isGuest = false }: { isGuest?: boolean }) {
             Our Mission
           </p>
           <p className="text-brand-primary text-sm leading-relaxed">
-            For over two thousand years, Christians have wrestled with questions
-            surrounding suffering, virtue, justice, grace, salvation, human
-            nature, and more. Those conversations have occurred over
-            Scripture, catechisms, encyclicals, writings of the early church
-            fathers, church councils, etc. TheoCorpus
-            brings their wisdom together into one place, allowing you to explore
-            the Catholic tradition through the people who built, defended, and
-            passed down the fullness of the faith.
+            {SITE_DESCRIPTION}
           </p>
         </section>
 

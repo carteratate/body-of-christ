@@ -16,6 +16,11 @@ A work names its transcription in its config:
 
 `volume` is the printed volume the work's `pages` belong to, where the files run on from
 one volume into the next.
+
+The reader `lectionary` reads Lectionary Central's transcriptions (Gregory's Morals on Job,
+5.6a; `ocr/lectionary.py`), which carry no page markers: each paragraph's page comes from
+aligning its words with the scan's OCR, so the config's `leaf_pages` range must cover the
+files' text.
 """
 from __future__ import annotations
 
@@ -30,6 +35,7 @@ from ocr.work import PASSAGE_WORDS, SOURCES, WORKS_DIR, OcrPassage, WorkDir, gro
 from ocr.words import english_words, fold
 
 PEARSE = "pearse"
+LECTIONARY = "lectionary"     # Lectionary Central (ocr/lectionary.py)
 
 
 @dataclass(frozen=True)
@@ -191,7 +197,12 @@ def _in_marker(node) -> bool:
                for a in node.parents)
 
 
-def read_typed(source: TypedSource, sources: Path = SOURCES) -> list[TypedParagraph]:
+def read_typed(source: TypedSource, sources: Path = SOURCES, config=None
+               ) -> list[TypedParagraph]:
+    if source.reader == LECTIONARY:
+        if config is None:
+            raise ValueError("the lectionary reader finds its pages in the work's scan")
+        return read_lectionary_typed(source, sources, config)
     if source.reader != PEARSE:
         raise ValueError(f"no reader {source.reader!r}")
     out: list[TypedParagraph] = []
@@ -199,6 +210,27 @@ def read_typed(source: TypedSource, sources: Path = SOURCES) -> list[TypedParagr
     for rel in source.files:
         paras, volume, page = read_pearse(sources / rel, volume, page, source.start)
         out += paras
+    return out
+
+
+def read_lectionary_typed(source: TypedSource, sources: Path, config) -> list[TypedParagraph]:
+    """Lectionary Central's pages (`ocr/lectionary.py`), each paragraph given the printed
+    pages its words fall on in the scan."""
+    from ocr.lectionary import assign_pages, ocr_words, read_lectionary
+    from ocr.pages import read_djvu_xml
+
+    page_of_leaf = {int(leaf): page for leaf, page in config.leaf_pages.items()}
+    leaves = range(min(page_of_leaf), max(page_of_leaf) + 1)
+    pages = [p for p in read_djvu_xml(sources / config.djvu_xml, leaves)
+             if p.leaf in page_of_leaf]
+    ocr = ocr_words(pages, page_of_leaf)
+    out: list[TypedParagraph] = []
+    at = 0
+    for rel in source.files:
+        paras = read_lectionary(sources / rel)
+        found, at = assign_pages([text for text, _ in paras], ocr, at)
+        out += [TypedParagraph(text, source.volume, pages, italics=italics)
+                for (text, italics), pages in zip(paras, found)]
     return out
 
 
@@ -217,7 +249,7 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | 
     source = TypedSource.from_dict(config.typed)
     if any(p.correction.status != "pending" for p in workdir.passages()):
         raise RuntimeError(f"{config.work}: passages already corrected")
-    paras = [p for p in read_typed(source, sources)
+    paras = [p for p in read_typed(source, sources, config)
              if p.volume == source.volume and _in_pages(p.pages[0], config.pages)]
     leaf_of = {page: int(leaf) for leaf, page in config.leaf_pages.items()}
     # The scan's OCR, cleaned as for any scanned work, aside.
