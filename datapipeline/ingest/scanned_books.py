@@ -61,6 +61,9 @@ class Book:
     genre: str
     source: str          # the document's `source` line
     date_display: str | None = None
+    # The OCR works of a book printed in more than one volume, after the first, in order: each
+    # is its own scan, and the one outline (named after `work`) covers them all.
+    parts: tuple[str, ...] = ()
 
 
 MARMION_LIFE = Book(
@@ -94,7 +97,16 @@ CONTRA_GENTILES_2 = Book(
     "Washbourne, 1923), Internet Archive scan, OCR checked against the page images (1.2f)",
     date_display="1259 to 1265")
 
-BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2)
+CONTRA_GENTILES_3 = Book(
+    "dominican-aquinas-contra-gentiles-3a", "summacontragenti0000lond", "contra-gentiles-3",
+    "Summa Contra Gentiles, Book III", "Thomas Aquinas", 1259, "treatise",
+    "The Summa Contra Gentiles of Saint Thomas Aquinas, the Third Book, literally translated by "
+    "the English Dominican Fathers from the latest Leonine edition, in two volumes (London: Burns "
+    "Oates & Washbourne, 1928), Internet Archive scans, OCR checked against the page images (1.2f)",
+    date_display="1259 to 1265", parts=("dominican-aquinas-contra-gentiles-3b",))
+
+BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
+                           CONTRA_GENTILES_3)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
@@ -178,6 +190,19 @@ def _text(para: str) -> str:
     return "\n".join(curl_quotes(line) for line in text.split("\n"))
 
 
+def read_book(book: Book, texts: dict[str, dict] | None = None) -> dict:
+    """The book's text as one frozen text. Where it has parts, their passages follow the first
+    volume's: each ID carries its work's name and each passage its scan, for its label.
+    `texts` stands in for the frozen text of the works it names."""
+    texts = texts or {}
+    works = {w: texts.get(w) or read_text(w) for w in (book.work, *book.parts)}
+    if not book.parts:
+        return works[book.work]
+    return {"work": book.work, "metadata": works[book.work]["metadata"], "passages": [
+        {**p, "id": f"{w}/{p['id']}", "scan": data["metadata"]["scan_id"]}
+        for w, data in works.items() for p in data["passages"]]}
+
+
 def load_outline(work: str) -> list[dict]:
     with open(os.path.join(OUTLINE_DIR, f"{work}.json"), encoding="utf-8") as f:
         return json.load(f)
@@ -191,11 +216,13 @@ class _Section:
     paragraphs: list[str] = field(default_factory=list)
     heads: dict[int, int] = field(default_factory=dict)   # paragraph index → level
     pages: list[str] = field(default_factory=list)
+    scans: list[str] = field(default_factory=list)       # each paragraph's scan
 
     def add(self, para: _Para, text: str, level: int | None = None) -> None:
         if level:
             self.heads[len(self.paragraphs)] = level
         self.paragraphs.append(text)
+        self.scans.append(para.scan)
         for page in para.pages:
             if page and page not in self.pages:
                 self.pages.append(page)
@@ -264,7 +291,7 @@ def source_key(book: Book) -> str:
 
 def build_document(book: Book, data: dict | None = None,
                    outline: list[dict] | None = None) -> Document:
-    data = data if data is not None else read_text(book.work)
+    data = data if data is not None else read_book(book)
     did = resolve_document_id(SOURCE, source_key(book), (SOURCE, book.slug))
     passages: list[Passage] = []
     for section in sections(book, data, outline):
@@ -288,7 +315,8 @@ def build_document(book: Book, data: dict | None = None,
                 anchor=anchor, chapter_key=chapter_key, chapter_label=label,
                 position=len(passages), unit_label=None,
                 metadata=with_headings({"pages": section.pages}, marks))
-            passages.append(label_passage(passage, data["metadata"]["scan_id"]))
+            passages.append(label_passage(
+                passage, section.scans[first] or data["metadata"]["scan_id"]))
     return Document(
         id=did, collection=SOURCE, title=book.title, author=book.author, year=book.year,
         metadata={"source": book.source, "source_key": source_key(book),
@@ -301,7 +329,10 @@ def build_document(book: Book, data: dict | None = None,
 
 def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
     """A checked passage as the build sets it, for the check page (1.2f)."""
-    book = next(b for b in BOOKS if b.work == data["work"])
+    book = next(b for b in BOOKS if data["work"] in (b.work, *b.parts))
+    if book.parts:
+        passage_id = f"{data['work']}/{passage_id}"
+        data = read_book(book, {data["work"]: data})
     trace: list[tuple[_Para, str, str]] = []
     sections(book, data, trace=trace)
     return [(clean_text(text), role) for para, text, role in trace

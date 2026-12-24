@@ -1,5 +1,6 @@
 """Scanned books built from an outline (5.6c): the shared adapter, `ingest/scanned_books.py`.
 The tests of a real book read its frozen text and skip without it."""
+import dataclasses
 import re
 
 import pytest
@@ -40,6 +41,19 @@ def test_an_outline_makes_the_sections_and_their_headings():
     assert first.heads == {0: 1, 1: 1, 2: 2, 3: 2, 5: 3}
     assert (first.pages, second.pages) == (["1"], ["2"])
     assert [t for _, t, role in trace if role == "dropped"] == ["THE END."]
+
+
+def test_a_book_in_two_volumes_is_read_as_one_and_each_passage_names_its_scan():
+    book = dataclasses.replace(BOOK, parts=("work-b",))
+    a = _data(["I", "THE PLAN", "I. THE DESIGN.", "CAUSA", "Of grace1.", "I.", "Text."])
+    b = {**_data(["II. THE MODEL.", "More text.", "THE END."]), "work": "work-b",
+         "metadata": {"scan_id": "scan-b"}}
+    data = M.read_book(book, {"work": a, "work-b": b})
+    assert [p["id"] for p in data["passages"]] == ["work/0001", "work-b/0001"]
+    first, second = M.sections(book, data, OUTLINE)
+    assert set(first.scans) == {"scan"} and set(second.scans) == {"scan-b"}
+    # A book of one volume is read as it stands.
+    assert M.read_book(BOOK, {"work": a}) is a
 
 
 @pytest.mark.parametrize("paragraphs, problem", [
