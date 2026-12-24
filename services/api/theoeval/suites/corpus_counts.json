@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-12-21",
+  "source": "live corpus",
+  "counts": {
+    "bible": 3535,
+    "catechism": 2411,
+    "church-fathers": 31462,
+    "church-law": 3143,
+    "councils": 1744,
+    "papal": 15589,
+    "roman-curia": 2466,
+    "summa": 27730,
+    "theologians": 20639
+  }
+}

@@ -162,7 +162,7 @@ def _keeps(text: str, at: int) -> bool:
     a book or a reference's marker with its stop, or after another figure and a comma."""
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
-    if re.fullmatch(r"\d+,", word) :
+    if re.fullmatch(r"\d+,", word):
         return True
     if word.endswith(".") and (bare := word[:-1]):
         # A saint's name ending a sentence ("says St. John. 3 And") is no citation.

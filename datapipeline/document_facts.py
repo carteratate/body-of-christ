@@ -346,11 +346,23 @@ FATHERS_DATES = {
         730, "726 to 730", "not in Quasten; Leo III's iconoclast measures, 726 to 730"),
     _CF + "stjohndamasceneo00alliuoft-three-sermons-on-the-assumption": (
         727, "about 727", "not in Quasten; Allies, preface, p. xi"),
+    # Boethius's Theological Tractates (5.6a): Quasten, Patrología IV (BAC 2000), p. 257.
+    # Against Eutyches and Nestorius answers the question Pope Symmachus's Roman synod of
+    # 512 took up; the first three belong to the Theopaschite controversy, shortly before
+    # 523; De fide catholica, whose attribution is disputed, is not dated.
+    **{f"{_CF}boethius-tractates-pg13316-txt/{slug}": (
+        None, "shortly before 523", "Quasten, Patrología IV (BAC 2000), p. 257")
+       for slug in ("trinity", "father-son-spirit", "how-substances-are-good")},
+    _CF + "boethius-tractates-pg13316-txt/eutyches-nestorius": (
+        512, "about 512", "Quasten, Patrología IV (BAC 2000), p. 257"),
     # NPNF2-09 (5.6a part 2): Quasten vol. IV, read in the Spanish edition (Patrología III,
     # BAC 1981): De Trinitate written in exile (356 to 360), De Synodis early in 359, the
     # Homilies on the Psalms after his return. John of Damascus's Exposition, the third part
     # of the Fount of Knowledge, dedicated to Cosmas, bishop of Maiuma from about 743; John
     # died before 754 (Schaff-Herzog).
+    # NPNF2-02 (5.6a): the editors' introductions.
+    _CF + "npnf202/ii": (439, "after 439", "NPNF2-02, Zenos's introduction"),
+    _CF + "npnf202/iii": (443, "about 443 to 444", "NPNF2-02, Hartranft's introduction"),
     # NPNF2-03 (5.6a): Quasten vol. IV, read in the Spanish edition (Patrología III).
     _CF + "npnf203/v.iii": (393, "393", "III (Spanish), Jerome, pp. 268-269"),
     _CF + "npnf203/v.iv": (477, "between 477 and 494", "III (Spanish), pp. 307-308"),
@@ -362,6 +374,11 @@ FATHERS_DATES = {
        for div, year in (("vi.v", 397), ("vi.vi", 397), ("vi.vii", 398), ("vi.viii", 398),
                          ("vi.ix", 400), ("vi.xiii", 400))},
     _CF + "npnf203/vi.xv": (None, "before 401", "III (Spanish), Rufinus, p. 297"),
+    # Theodoret (5.6a; Spanish vol. II, English vol. III): the History finished in exile at
+    # Apamea, 449 to 450; the Eranistes about 447. The letters span his episcopate, with no
+    # one date (most of Sakkelion's about 449, the appeal to Leo 449, Letter 145 450).
+    _CF + "npnf203/iv.viii": (449, "449 to 450", "II (Spanish), Theodoret, p. 612"),
+    _CF + "npnf203/iv.ix": (447, "about 447", "II (Spanish), Theodoret, p. 607"),
     _CF + "npnf209/ii.iv.ii": (359, "early 359", "III (Spanish), Hilary of Poitiers, pp. 50-51"),
     _CF + "npnf209/ii.v.ii": (356, "c. 356 to 360", "III (Spanish), Hilary of Poitiers, "
                                                    "pp. 46-49"),
@@ -370,6 +387,11 @@ FATHERS_DATES = {
     _CF + "npnf209/iii.iv": (743, "c. 743 to 754", "Schaff-Herzog, John of Damascus"),
     # Bede finished the History in 731, as he says in its last chapter (V 24).
     _CF + "bede-history/v": (731, "731", "Bede, Ecclesiastical History V 24"),
+    # Written after Against Heresies, as it says (c. 99): Robinson's dating. Quasten (vol.
+    # I, Spanish, pp. 292-293) gives no year.
+    _CF + "irenaeus-demonstr/iv": (180, "about 180", "J. A. Robinson, The Demonstration "
+                                                     "of the Apostolic Preaching (1920), "
+                                                     "Introduction, I"),
     # NPNF2-05 (5.6a part 2): Quasten vol. III, read in the Spanish edition (Patrología II,
     # BAC 1978), else the volume's own table of dates.
     _CF + "npnf205/viii.i": (380, "c. 380 to 383", "II (Spanish), Gregory of Nyssa, p. 286"),
@@ -390,6 +412,13 @@ FATHERS_DATES = {
     # heading). Quasten dates no discourse; his preaching there ran from 386 to 398.
     _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": (
         386, "at Antioch, between 386 and 398", "II (Spanish), John Chrysostom, p. 502"),
+    # 5.6a: Salvian's On the Government of God (Sanford, 1930). Quasten: an allusion to the
+    # battle of Toulouse puts it after 440 (Pellegrino: 439 to 451; Griffe: about 445).
+    _CF + "ongovernmentofgo00salv-on-the-government-of-god": (
+        440, "after 440", "III (Spanish), Salvian of Marseilles, p. 648"),
+    # 5.6a: Palladius's Lausiac History (Clarke, 1918), written in 419-420.
+    _CF + "lausiachistoryof00palluoft-the-lausiac-history": (
+        420, "419 to 420", "II (Spanish), Palladius, p. 194"),
 }
 # Works inside a container, by (work_id, work_key), as FATHERS_DATES.
 FATHERS_WORK_DATES = {
@@ -483,11 +512,17 @@ FATHERS_GENRES = {
                                        "npnf204/xi.ii",
                                        "commentaryongosp01cyri-commentary-on-john")},
     _CF + "fourdiscoursesc00johngoog-four-discourses-on-lazarus": "sermon",
+    _CF + "ongovernmentofgo00salv-on-the-government-of-god": "treatise",
+    _CF + "lausiachistoryof00palluoft-the-lausiac-history": "other",   # 5.6a
+    _CF + "moralsonbookofj01greg-morals-on-the-book-of-job": "commentary",   # 5.6a
     **{_CF + f"fivetomesagainst47cyri-{k}": "treatise"
        for k in ("five-tomes-against-nestorius", "scholia-on-the-incarnation",
                  "that-christ-is-one", "against-diodore-and-theodore")},
     _CF + "stjohndamasceneo00alliuoft-apologia-against-those-who-decry-holy-images": "treatise",
     _CF + "stjohndamasceneo00alliuoft-three-sermons-on-the-assumption": "sermon",
+    **{f"{_CF}boethius-tractates-pg13316-txt/{slug}": "treatise"
+       for slug in ("trinity", "father-son-spirit", "how-substances-are-good",
+                    "catholic-faith", "eutyches-nestorius")},
     **{_CF + k: "sermon" for k in ("on-the-holy-trinity/iv.vii", "third-century-3/xi.ix",
                                    "third-century-3/xi.x", "npnf208/viii", "npnf207/ii",
                                    "npnf207/iii", "npnf210/iv.iii", "npnf212/ii.v", "npnf106/vii",
@@ -509,7 +544,9 @@ FATHERS_GENRES = {
                                   # 5.6a, NPNF2-04: the Life of Antony, the History of the
                                   # Arians, the Historia Acephala and the Festal Index.
                                   "npnf204/xvi.ii", "npnf204/xx.ii", "npnf204/xxv.ii.ii",
-                                  "npnf204/xxv.iii.ii")},
+                                  "npnf204/xxv.iii.ii",
+                                  # 5.6a, NPNF2-02: the histories of Socrates and Sozomen.
+                                  "npnf202/ii", "npnf202/iii")},
     # NPNF2-09 (5.6a part 2): De Synodis is a letter to the bishops of Gaul and Britain;
     # the Homilies on the Psalms are Hilary's commentary.
     _CF + "npnf209/ii.iv.ii": "letter",
@@ -517,10 +554,14 @@ FATHERS_GENRES = {
     _CF + "npnf209/ii.vi.ii": "commentary",
     _CF + "npnf209/iii.iv": "treatise",
     _CF + "bede-history/v": "other",
+    _CF + "irenaeus-demonstr/iv": "treatise",
     _CF + "npnf203/v.iii": "other", _CF + "npnf203/v.iv": "other",
     _CF + "npnf203/vi.x": "letter", _CF + "npnf203/vi.xii": "treatise",
     **{_CF + f"npnf203/{d}": "treatise" for d in ("vi.vi", "vi.ix", "vi.xiii")},
     **{_CF + f"npnf203/{d}": "other" for d in ("vi.v", "vi.vii", "vi.viii", "vi.xv")},
+    # Theodoret: the History a chronicle (other), the Eranistes dialogues (a treatise).
+    _CF + "npnf203/iv.viii": "other", _CF + "npnf203/iv.ix": "treatise",
+    _CF + "npnf203/iv.x": "letter",
     # NPNF2-05 (5.6a part 2): the treatises addressed to one person (To Eustathius, To
     # Ablabius, To Simplicius, On Pilgrimages) are letters; On the Soul and the Resurrection
     # is a dialogue.
@@ -613,6 +654,7 @@ TRANSLATION = {
     "church-fathers/npnf213.xml": "James Barmby (1898)",
     "church-fathers/dionysius-works.xml": "John Parker (1897 and 1899)",
     "church-fathers/bede-history.xml": "A. M. Sellar, revising J. A. Giles (1907)",
+    "church-fathers/irenaeus-demonstr.xml": "J. Armitage Robinson, from the Armenian (1920)",
     "church-fathers/confessions.xml": "E. B. Pusey (1838)",
     "medieval/consolation-of-philosophy.xml": "W. V. Cooper (1902)",
     "medieval/imitation-of-christ.xml": "Aloysius Croft and Harold Bolton (1940)",
@@ -721,6 +763,10 @@ TRANSLATION_BY_KEY = {
     "church-fathers/npnf204.xml#xvi.ii": "H. Ellershaw (1892)",
     **{f"church-fathers/npnf204.xml#{k}": _BURGESS for k in ("xxv.iii.ii", "xxv.iii.iii")},
     # NPNF2-09 (5.6a part 2): Sanday's preface names each work's translator.
+    "church-fathers/npnf202.xml#ii": "revised by A. C. Zenos (1890)",
+    **{f"church-fathers/npnf203.xml#{d}": "Blomfield Jackson (1892)"
+       for d in ("iv.viii", "iv.ix", "iv.x")},
+    "church-fathers/npnf202.xml#iii": "revised by Chester D. Hartranft (1890)",
     "church-fathers/npnf203.xml#v.iii": "Ernest Cushing Richardson (1892)",
     "church-fathers/npnf203.xml#v.iv": "Ernest Cushing Richardson (1892)",
     "church-fathers/npnf203.xml#vi.x": "W. H. Fremantle (1892)",
