@@ -1509,5 +1509,11 @@
   "find": "not self -defamation",
   "replace": "not self-defamation",
   "why": "p. 177: stray space before the hyphen removed. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "which it frequently ascribed",
+  "replace": "which is frequently ascribed",
+  "why": "p. 150: misprint: the print has 'it'. Checked against the page image."
  }
 ]
