@@ -11404,5 +11404,23 @@
   "find": "by St. Aiphonsus, who",
   "replace": "by St. Alphonsus, who",
   "why": "p. 495: OCR 'Aiphonsus' for 'Alphonsus'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "deny himself and follow Me Since, then",
+  "replace": "deny himself and follow Me.2 Since, then",
+  "why": "p. 108: the stop and note call 2 after 'follow Me' were lost; restored. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "obedient unto death. even",
+  "replace": "obedient unto death, even",
+  "why": "p. 199: a comma with a worn tail read as a full stop; two other copies of the printing show the comma."
+ },
+ {
+  "passage": "0276",
+  "find": "without the camp. bearing",
+  "replace": "without the camp, bearing",
+  "why": "p. 276: a comma with a worn tail read as a full stop; two other copies of the printing show the comma."
  }
 ]
