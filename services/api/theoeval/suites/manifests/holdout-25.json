@@ -1,0 +1,38 @@
+{
+  "name": "holdout-25",
+  "description": "The holdout partition: 25 questions kept back to check a finished design once. Prospective from Experiment 006 (23 Dec 2026): many were searched before then. A paid run over it needs --holdout.",
+  "subset_of": [
+    "full-100"
+  ],
+  "expect_count": 25,
+  "requires": [
+    "new_cases.jsonl"
+  ],
+  "case_ids": [
+    "legacy-001",
+    "legacy-009",
+    "legacy-010",
+    "legacy-014",
+    "legacy-022",
+    "legacy-023",
+    "legacy-027",
+    "legacy-034",
+    "legacy-042",
+    "legacy-043",
+    "legacy-047",
+    "legacy-050",
+    "legacy-052",
+    "legacy-056",
+    "legacy-057",
+    "legacy-060",
+    "legacy-068",
+    "legacy-073",
+    "legacy-077",
+    "legacy-078",
+    "new-002",
+    "new-008",
+    "new-012",
+    "new-014",
+    "new-020"
+  ]
+}

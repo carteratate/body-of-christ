@@ -6,7 +6,7 @@ import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from app import card_notes, corpus_lifecycle, corpus_schema, headings, held_texts
+from app import card_notes, corpus_lifecycle, corpus_schema, curated_examples, headings, held_texts, public_domain
 from app.auth.verify import verify_supabase_jwt
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
 from app.models.auth import AuthUser
@@ -130,9 +130,17 @@ async def require_document_access(
     request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
 ) -> None:
-    """Allow authenticated readers or a guest who retrieved this document."""
+    """Allow authenticated readers, a guest who retrieved this document, or anyone for
+    a full-text document a curated example names or the rights inventory classifies as
+    public domain (`_open_reader_document`)."""
     if credentials is not None:
         await verify_supabase_jwt(credentials.credentials)
+        return
+    if await _open_reader_document(doc_id):
+        # Read by the reader's redirects: this visitor may follow one only into another
+        # document open the same way (`_follow_location`); `_require_full_reader` still
+        # refuses an excerpt-only target.
+        request.state.example_documents = curated_examples.document_ids() | public_domain.document_ids()
         return
     guest_token = request.headers.get("x-theocorpus-guest-token")
     if not guest_token or not 32 <= len(guest_token) <= 128:
@@ -151,6 +159,33 @@ async def require_document_access(
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
     if not allowed:
         raise HTTPException(status_code=403, detail="Document is not part of this guest session")
+
+
+async def _open_reader_document(doc_id: str) -> bool:
+    """The reader exceptions for visitors without an account, while the document's
+    `reader_access` is `full`: a document named in `curated_examples.json` (pre-outreach
+    WS5), or one whose English edition the rights inventory classifies as public domain
+    (`app.public_domain`). An excerpt-only one, and every other document, take the guest
+    session check. Reading never touches a guest's search quota."""
+    try:
+        doc_uuid = uuid.UUID(doc_id)
+    except ValueError:
+        return False
+    if (str(doc_uuid) not in curated_examples.document_ids()
+            and not public_domain.is_public_domain(str(doc_uuid))):
+        return False
+    pool = _require_pool()
+    try:
+        async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
+            try:
+                access = await conn.fetchval(
+                    "SELECT reader_access FROM documents WHERE id = $1", doc_uuid)
+            except asyncpg.UndefinedColumnError:
+                access = "full"   # a database without 0041 reads every document as full
+    except Exception as exc:
+        logger.error("curated example access check failed (%s)", exc.__class__.__name__)
+        raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
+    return access == "full"
 
 
 _GUEST_SESSION = """FROM guest_trials gt
@@ -200,10 +235,15 @@ def _require_pool() -> asyncpg.Pool:
 
 
 async def _fetch_document(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
-                          schema: CorpusSchema = corpus_schema.LEGACY) -> asyncpg.Record:
+                          schema: CorpusSchema = corpus_schema.LEGACY, *,
+                          example_documents: frozenset[str] | None = None) -> asyncpg.Record:
     """The document row, or the reader's answer for one that is gone: 410 with its
     tombstone when it was removed, 404 with its redirect when it moved (2.4a), and
     today's 404 otherwise."""
+    if example_documents is not None and not schema.lifecycle:
+        # The example exception reads without an account; without the retirement columns
+        # (a failed schema probe answers LEGACY) it could serve withdrawn text.
+        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
     # Fall back one migration at a time, and only for the column actually missing:
     # a missing outline must never also switch off the reader_access check. A missing
     # 0042 column reaches `run_with_fallback`, which retries the request without 0042.
@@ -226,6 +266,12 @@ async def _fetch_document(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
                 raise
     if doc_row is None or doc_row.get("retired"):
         resolution = await corpus_lifecycle.resolve_document(conn, doc_uuid, schema)
+        if (resolution is not None and example_documents is not None
+                and resolution.status == "moved" and resolution.redirect is not None
+                and resolution.redirect.document_id not in example_documents):
+            # A visitor let in by the curated example exception is not sent on to a
+            # document the examples do not name (see `_follow_location`).
+            raise HTTPException(status_code=404, detail="Document not found")
         if resolution is not None:
             raise CorpusLifecycleError(resolution)
         if doc_row is not None:
@@ -352,14 +398,17 @@ async def _neighbor_keys(
 async def get_document(
     doc_id: str,
     user: AuthUser | None = Depends(require_document_access),
+    request: Request = None,  # type: ignore[assignment]
 ) -> DocumentResponse:
     """Return metadata for a single document."""
     doc_uuid = _parse_doc_id(doc_id)
+    example_documents = getattr(request.state, "example_documents", None) if request else None
     pool = _require_pool()
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):
-                doc_row = await _fetch_document(conn, doc_uuid, schema)
+                doc_row = await _fetch_document(conn, doc_uuid, schema,
+                                                example_documents=example_documents)
                 return doc_row, await _fetch_works(conn, doc_uuid, schema)
 
             doc_row, works = await corpus_schema.run_with_fallback(load, conn)
@@ -433,16 +482,19 @@ def _contents_tree(doc_uuid: uuid.UUID, rows: list, chapter_keys: list[str],
 async def get_document_toc(
     doc_id: str,
     user: AuthUser | None = Depends(require_document_access),
+    request: Request = None,  # type: ignore[assignment]
 ) -> TocResponse:
     """Ordered chapter list for the reader's pickers + Contents drawer, the document's
     contents tree when it has a current one, and its held texts (4.3) when their list
     is current."""
     doc_uuid = _parse_doc_id(doc_id)
+    example_documents = getattr(request.state, "example_documents", None) if request else None
     pool = _require_pool()
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):
-                doc_row = await _fetch_document(conn, doc_uuid, schema)
+                doc_row = await _fetch_document(conn, doc_uuid, schema,
+                                                example_documents=example_documents)
                 _require_full_reader(doc_row)
                 toc_sql = (_OUTLINE_TOC_SQL if doc_row["outline_ready"]
                            else _with_visible(_LEGACY_TOC_SQL, schema))
@@ -493,7 +545,8 @@ async def _anchor_chapter(conn, doc_uuid: uuid.UUID, anchor: str,
 
 
 async def _follow_location(conn, doc_row, doc_uuid: uuid.UUID, *, anchor: str | None,
-                           chapter: str | None, schema: CorpusSchema):
+                           chapter: str | None, schema: CorpusSchema,
+                           example_documents: frozenset[str] | None = None):
     """An anchor or chapter the document no longer shows: the location its redirect
     names, as (document row, document id, chapter_key, anchor, redirected_from), or
     None when nothing explains it. A removed passage raises 410 with its tombstone."""
@@ -506,7 +559,11 @@ async def _follow_location(conn, doc_row, doc_uuid: uuid.UUID, *, anchor: str | 
     target = resolution.redirect
     target_uuid = uuid.UUID(target.document_id)
     if target_uuid != doc_uuid:
-        doc_row = await _fetch_document(conn, target_uuid, schema)
+        # A visitor let in by the curated example exception reaches no other document.
+        if example_documents is not None and str(target_uuid) not in example_documents:
+            raise HTTPException(status_code=404, detail="Chapter not found")
+        doc_row = await _fetch_document(conn, target_uuid, schema,
+                                        example_documents=example_documents)
         _require_full_reader(doc_row)
     chapter_key = target.chapter_key
     if chapter_key is None and target.anchor:
@@ -522,6 +579,7 @@ async def get_document_reader(
     anchor: str | None = Query(default=None, description="Deep-link passage anchor"),
     chapter: str | None = Query(default=None, description="chapter_key to load directly"),
     user: AuthUser | None = Depends(require_document_access),
+    request: Request = None,  # type: ignore[assignment]
 ) -> ReaderChapter:
     """Return one chapter section of clean passages, with prev/next chapter keys.
 
@@ -530,11 +588,13 @@ async def get_document_reader(
     a removed passage, including one carrying 2.2w's `#retired-<release>` suffix, is
     410 with the passage's tombstone."""
     doc_uuid = _parse_doc_id(doc_id)
+    example_documents = getattr(request.state, "example_documents", None) if request else None
     pool = _require_pool()
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):
-                doc_row = await _fetch_document(conn, doc_uuid, schema)
+                doc_row = await _fetch_document(conn, doc_uuid, schema,
+                                                example_documents=example_documents)
                 _require_full_reader(
                     doc_row, await _restricted_passage(conn, doc_row, anchor, schema, chapter))
                 target_uuid, highlight, redirected_from = doc_uuid, anchor, None
@@ -545,7 +605,8 @@ async def get_document_reader(
                     chapter_key = await _anchor_chapter(conn, doc_uuid, anchor, schema)
                     if chapter_key is None:
                         followed = await _follow_location(
-                            conn, doc_row, doc_uuid, anchor=anchor, chapter=None, schema=schema)
+                            conn, doc_row, doc_uuid, anchor=anchor, chapter=None, schema=schema,
+                            example_documents=example_documents)
                         if followed is not None:
                             (doc_row, target_uuid, chapter_key, highlight,
                              redirected_from) = followed
@@ -560,7 +621,8 @@ async def get_document_reader(
                 passage_rows = await conn.fetch(_passages_sql(schema), target_uuid, chapter_key)
                 if not passage_rows and chapter is not None and redirected_from is None:
                     followed = await _follow_location(
-                        conn, doc_row, doc_uuid, anchor=None, chapter=chapter, schema=schema)
+                        conn, doc_row, doc_uuid, anchor=None, chapter=chapter, schema=schema,
+                        example_documents=example_documents)
                     if followed is not None and followed[2] is not None:
                         (doc_row, target_uuid, chapter_key, _,
                          redirected_from) = followed

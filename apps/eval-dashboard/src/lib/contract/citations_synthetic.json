@@ -1,0 +1,138 @@
+{
+ "arms": [
+  {
+   "arm_id": "a000",
+   "code": "000",
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
+  },
+  {
+   "arm_id": "a100",
+   "code": "100",
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
+  },
+  {
+   "arm_id": "a010",
+   "code": "010",
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
+  }
+ ],
+ "arms_data": [],
+ "baseline": "a111",
+ "budget_groups": {
+  "bigger pool": [],
+  "same budget": []
+ },
+ "categories": [
+  "fasting",
+  "prayer",
+  "suffering"
+ ],
+ "cohort": [
+  "a000",
+  "a100",
+  "a010"
+ ],
+ "cohort_limited": false,
+ "empty": "This run has no citation setups (setups ",
+ "exploratory": false,
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "final_selection": false,
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "no_comparison": null,
+ "outcome_names": {
+  "ambiguous": "could mean more than one passage",
+  "corpus_gap": "a real work we do not hold",
+  "edition_mismatch": "numbered for another edition or translat",
+  "ineligible": "found, but none of its passages may be s",
+  "not_found": "not found (it may not exist)",
+  "other": "other problem",
+  "resolved": "found in the corpus",
+  "unsupported_form": "written in a form the lookup does not re"
+ },
+ "paired_cases": [
+  "synthetic-00",
+  "synthetic-02"
+ ],
+ "pool": {
+  "frozen": false,
+  "label": null,
+  "note": "Scores use this run's own grades (when i"
+ },
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "questions": {
+  "synthetic-00": "Why do I need to pray if God already kno",
+  "synthetic-01": "Where does Paul say to have no anxiety a",
+  "synthetic-02": "What did the early Church teach about fa",
+  "synthetic-03": "Why did the Fathers fast on Wednesdays a",
+  "synthetic-04": "What did Pope Gregory XX teach about pri"
+ },
+ "reference_arm": "a111",
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "synthetic",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-syn",
+  "suite": "synthetic-5-seed0"
+ },
+ "status_names": {
+  "admitted": "went into the search",
+  "duplicate": "already brought by an earlier citation",
+  "excluded_by_scope": "outside the chosen kinds of document or ",
+  "ineligible": "may not be shown (retired, hidden, or ri",
+  "no_row": "the lookup returned no passage details",
+  "not_in_corpus": "no longer in the corpus",
+  "not_searchable": "hidden from search",
+  "out_of_scope": "in a collection this search does not cov",
+  "over_cap": "left out: over the limit of cited passag",
+  "scope_unchecked": "left out: could not check it is inside t",
+  "visibility_unchecked": "left out: could not check it may be show"
+ },
+ "thresholds": [
+  1,
+  3,
+  5
+ ],
+ "version": "citations-v1",
+ "view": "citations"
+}

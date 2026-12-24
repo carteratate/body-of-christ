@@ -159,13 +159,13 @@ services/api/        FastAPI backend (Railway, Docker)
   app/auth/          Supabase JWT verification + JWKS cache
   tests/             pytest suite
 
-supabase/migrations/ SQL migrations only (0001–0034 committed). Additive, RLS
-                     everywhere. 0035 is drafted but uncommitted — see Data model.
+supabase/migrations/ SQL migrations only. Additive, RLS everywhere.
 
 datapipeline/        Standalone corpus publication tools (run locally/CI, not deployed)
   ingest/            Per-collection source adapters
   publication.py     Canonical collection-publication runner
-  run_collection.py  Sole supported non-V5 publication CLI
+  run_collection.py  Dry-run build and checks (writes to neither store)
+  publish.py         Publication: stage, report, apply, rollback
   scripts/           Narrow repair tools (dry-run by default)
   stages/            SQLite-cached V5 experiment, separate from the above
 
@@ -317,7 +317,7 @@ cd services/api && uvicorn app.main:app --reload   # dev server on :8000
 cd services/api && python3 -m pytest tests/
 
 # Data pipeline
-cd datapipeline && python3 run_collection.py --collection bible --target both
+cd datapipeline && python3 run_collection.py --collection bible --dry-run   # publishing: datapipeline/README.md
 ```
 
 ---
@@ -379,7 +379,7 @@ annotations).
 `chat_sessions` / `chat_messages` (the removed V1 chat API). The tables and their rows
 stay; dropping them would be a separate migration.
 
-**Drafted but not yet committed:** `studies`, `study_blocks` — see `CLAUDE.md` §4.
+**Drafted but not merged:** `studies`, `study_blocks` — migration `0035_studies.sql` on the branch `draft/studies-schema`.
 
 > ⚠️ `app/db.py` registers a jsonb codec, so asyncpg serialises jsonb parameters itself.
 > **Never call `json.dumps` on a value bound to a jsonb column from the API** — that
@@ -395,8 +395,11 @@ The codebase is documented in-repo. Start here:
 
 | File | What it covers |
 |---|---|
-| `CLAUDE.md` | Authoritative architectural invariants, API routes, data model, and the two-theme design system. **The root `AGENTS.md` is a symlink to it** — one file, no drift. |
-| `apps/web/AGENTS.md` | Frontend-scoped rules: networking, the three modules that own behavior, shells, styling. A real file, not a symlink; it points back at root sections rather than restating them. |
+| `CLAUDE.md` | Authoritative repo-wide invariants: architecture, auth, data model, focused search, collections. **The root `AGENTS.md` is a symlink to it** — one file, no drift. |
+| `apps/web/AGENTS.md` | Frontend rules: networking, the modules that own behavior, the search runtime and stream, AppContext, shells, styling, CSP. |
+| `services/api/AGENTS.md` | Backend rules: schema-tolerant reads, corpus reads, search scopes, evaluation, focused-search details. |
+| `datapipeline/AGENTS.md` | Corpus build and publishing rules; `datapipeline/README.md` holds the procedures. |
+| `apps/web/CLAUDE.md`, `services/api/CLAUDE.md`, `datapipeline/CLAUDE.md` | One line each, `@AGENTS.md`, so Claude Code loads the folder's rules. |
 | `CONTEXT.md` | Domain vocabulary: the terms this project uses deliberately, and what to avoid |
 | `datapipeline/README.md` | Supported collection publication, repair, reset, and wipe commands |
 | `datapipeline/SOURCES.md` | Corpus source provenance and re-ingestion per collection |

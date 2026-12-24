@@ -1,0 +1,333 @@
+{
+ "arm": "a111",
+ "arms": [
+  {
+   "arm_id": "a000",
+   "code": "000",
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
+  },
+  {
+   "arm_id": "a100",
+   "code": "100",
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
+  },
+  {
+   "arm_id": "a010",
+   "code": "010",
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
+  }
+ ],
+ "baseline": "a111",
+ "case_id": null,
+ "cohort": [
+  "a000",
+  "a100",
+  "a010"
+ ],
+ "cohort_limited": false,
+ "exploratory": false,
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "final_selection": false,
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "no_comparison": null,
+ "note": "Place in: where the passage stood in the",
+ "paired_cases": [
+  "synthetic-00",
+  "synthetic-02"
+ ],
+ "pool": {
+  "frozen": false,
+  "label": null,
+  "note": "Scores use this run's own grades (when i"
+ },
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "questions": [
+  {
+   "attempt_id": "contract-syn:synthetic-00:a111:0",
+   "case_id": "synthetic-00",
+   "instances": [
+    {
+     "approximations": [],
+     "collection": null,
+     "figures": {
+      "cap_cost": null,
+      "efficiency": null,
+      "k": null,
+      "legal_best_gain": null,
+      "n_in": null,
+      "n_out": 8,
+      "retained_gain": null,
+      "strong_in": null,
+      "strong_out": 4,
+      "topk_incoming_gain": null,
+      "unconstrained_best_gain": null
+     },
+     "in_grades": null,
+     "out_grades": {
+      "0": 0,
+      "1": 2,
+      "2": 2,
+      "3": 3,
+      "4": 1,
+      "unjudged": 0
+     },
+     "passages": [
+      {
+       "collection": "theologians",
+       "decision": "kept",
+       "grade": 4,
+       "input_rank": null,
+       "merged_into": null,
+       "output_rank": 1,
+       "passage_id": "syn-00-02",
+       "path_label": "fts",
+       "reason": null,
+       "reference": "Synthetic theologians §0.2",
+       "substitute": null
+      },
+      {
+       "collection": "theologians",
+       "decision": "kept",
+       "grade": 3,
+       "input_rank": null,
+       "merged_into": null,
+       "output_rank": 2,
+       "passage_id": "syn-00-12",
+       "path_label": "fts",
+       "reason": null,
+       "reference": "Synthetic theologians §0.12",
+       "substitute": null
+      },
+      {
+       "collection": "bible",
+       "decision": "kept",
+       "grade": 1,
+       "input_rank": null,
+       "merged_into": null,
+       "output_rank": 3,
+       "passage_id": "syn-00-08",
+       "path_label": "fts",
+       "reason": null,
+       "reference": "Synthetic bible §0.8",
+       "substitute": null
+      }
+     ],
+     "stage_id": "contract-syn:synthetic-00:a111:0:retriev",
+     "stage_seq": 1
+    }
+   ],
+   "question": "Why do I need to pray if God already kno",
+   "repetition": 0
+  },
+  {
+   "attempt_id": "contract-syn:synthetic-01:a111:0",
+   "case_id": "synthetic-01",
+   "instances": [
+    {
+     "approximations": [],
+     "collection": null,
+     "figures": {
+      "cap_cost": null,
+      "efficiency": null,
+      "k": null,
+      "legal_best_gain": null,
+      "n_in": null,
+      "n_out": 6,
+      "retained_gain": null,
+      "strong_in": null,
+      "strong_out": 3,
+      "topk_incoming_gain": null,
+      "unconstrained_best_gain": null
+     },
+     "in_grades": null,
+     "out_grades": {
+      "0": 1,
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 2,
+      "unjudged": 0
+     },
+     "passages": [
+      {
+       "collection": "summa",
+       "decision": "kept",
+       "grade": 4,
+       "input_rank": null,
+       "merged_into": null,
+       "output_rank": 1,
+       "passage_id": "syn-01-15",
+       "path_label": "fts",
+       "reason": null,
+       "reference": "Synthetic summa §1.15",
+       "substitute": null
+      },
+      {
+       "collection": "summa",
+       "decision": "kept",
+       "grade": 4,
+       "input_rank": null,
+       "merged_into": null,
+       "output_rank": 2,
+       "passage_id": "syn-01-03",
+       "path_label": "fts",
+       "reason": null,
+       "reference": "Synthetic summa §1.3",
+       "substitute": null
+      },
+      {
+       "collection": "bible",
+       "decision": "kept",
+       "grade": 3,
+       "input_rank": null,
+       "merged_into": null,
+       "output_rank": 3,
+       "passage_id": "syn-01-17",
+       "path_label": "fts",
+       "reason": null,
+       "reference": "Synthetic bible §1.17",
+       "substitute": null
+      }
+     ],
+     "stage_id": "contract-syn:synthetic-01:a111:0:retriev",
+     "stage_seq": 1
+    }
+   ],
+   "question": "Where does Paul say to have no anxiety a",
+   "repetition": 0
+  },
+  {
+   "attempt_id": "contract-syn:synthetic-02:a111:0",
+   "case_id": "synthetic-02",
+   "instances": [
+    {
+     "approximations": [],
+     "collection": null,
+     "figures": {
+      "cap_cost": null,
+      "efficiency": null,
+      "k": null,
+      "legal_best_gain": null,
+      "n_in": null,
+      "n_out": 7,
+      "retained_gain": null,
+      "strong_in": null,
+      "strong_out": 3,
+      "topk_incoming_gain": null,
+      "unconstrained_best_gain": null
+     },
+     "in_grades": null,
+     "out_grades": {
+      "0": 1,
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "4": 2,
+      "unjudged": 0
+     },
+     "passages": [
+      {
+       "collection": "bible",
+       "decision": "kept",
+       "grade": 4,
+       "input_rank": null,
+       "merged_into": null,
+       "output_rank": 1,
+       "passage_id": "syn-02-14",
+       "path_label": "fts",
+       "reason": null,
+       "reference": "Synthetic bible §2.14",
+       "substitute": null
+      },
+      {
+       "collection": "theologians",
+       "decision": "kept",
+       "grade": 2,
+       "input_rank": null,
+       "merged_into": null,
+       "output_rank": 2,
+       "passage_id": "syn-02-06",
+       "path_label": "fts",
+       "reason": null,
+       "reference": "Synthetic theologians §2.6",
+       "substitute": null
+      },
+      {
+       "collection": "theologians",
+       "decision": "kept",
+       "grade": 3,
+       "input_rank": null,
+       "merged_into": null,
+       "output_rank": 3,
+       "passage_id": "syn-02-13",
+       "path_label": "fts",
+       "reason": null,
+       "reference": "Synthetic theologians §2.13",
+       "substitute": null
+      }
+     ],
+     "stage_id": "contract-syn:synthetic-02:a111:0:retriev",
+     "stage_seq": 1
+    }
+   ],
+   "question": "What did the early Church teach about fa",
+   "repetition": 0
+  }
+ ],
+ "retrieval": true,
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "synthetic",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-syn",
+  "suite": "synthetic-5-seed0"
+ },
+ "stage": "retrieve:fts",
+ "stages": [
+  "retrieve:fts",
+  "retrieve:query",
+  "retrieve:hyde"
+ ],
+ "view": "transition"
+}

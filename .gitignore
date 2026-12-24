@@ -46,3 +46,14 @@ docs/superpowers/
 docs/eval/*
 !docs/eval/ROUND3_REPORT.md
 !docs/eval/eval80-round3-final.jsonl
+!docs/eval/eval-platform-contracts.md
+!docs/eval/judging.md
+!docs/eval/runbook.md
+!docs/eval/review-guide.md
+!docs/eval/trials.md
+!docs/eval/STATUS.md
+!docs/eval/experiment-006.md
+!docs/eval/exhaustive.md
+!docs/eval/stabilization-study.md
+!docs/eval/citation-screening.md
+!docs/eval/gap-audit.md

@@ -1,0 +1,2016 @@
+{
+ "arms": [
+  {
+   "arm_id": "a000",
+   "code": "000",
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
+  },
+  {
+   "arm_id": "a100",
+   "code": "100",
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
+  },
+  {
+   "arm_id": "a010",
+   "code": "010",
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
+  }
+ ],
+ "arms_data": [
+  {
+   "Q": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "synthetic:passage:syn-00-08",
+     "synthetic:passage:syn-00-13"
+    ],
+    "denominator": 2,
+    "exclusions": [
+     "exact_lookup case: not scored by Q (it h",
+     "gap case: not scored by Q (it has its ow",
+     "\"Why did the Fathers fast on Wednesdays "
+    ],
+    "key": "Q",
+    "n_contributing": 22,
+    "numerator": 98.76731519014513,
+    "scope": "the average of this setup's scores on th",
+    "uncertainty": {
+     "interval": [
+      42.70407785690681,
+      56.06323733323832
+     ],
+     "kind": "bootstrap",
+     "level": 0.95,
+     "note": "Worked out by redrawing the 2 question(s"
+    },
+    "unit": null,
+    "value": 49.38365759507256,
+    "version": "scoring-v1/original-v1"
+   },
+   "arm_id": "a000",
+   "blocks": [
+    {
+     "attempt_id": "contract-syn:synthetic-02:a000:0",
+     "case_id": "synthetic-02",
+     "detail": "judge: misleading attribution",
+     "kind": "attribution",
+     "passage_id": "syn-02-09"
+    }
+   ],
+   "categories": {
+    "fasting": {
+     "mean_q": 42.70407785690681,
+     "n": 1
+    },
+    "prayer": {
+     "mean_q": 56.06323733323832,
+     "n": 1
+    }
+   },
+   "collections": {
+    "bible": {
+     "cards": 6,
+     "strong": 2
+    },
+    "church-fathers": {
+     "cards": 4,
+     "strong": 2
+    },
+    "summa": {
+     "cards": 3,
+     "strong": 1
+    },
+    "theologians": {
+     "cards": 5,
+     "strong": 2
+    }
+   },
+   "components": {
+    "C": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "C",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       25.0,
+       75.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 50.0,
+     "version": "scoring-v1/original-v1"
+    },
+    "H": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "H",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       50.0,
+       75.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 62.5,
+     "version": "scoring-v1/original-v1"
+    },
+    "P": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "P",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       50.0,
+       54.54545454545455
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 52.27272727272727,
+     "version": "scoring-v1/original-v1"
+    },
+    "R": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "R",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       36.90890670169979,
+       44.592743721396566
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 40.750825211548175,
+     "version": "scoring-v1/original-v1"
+    },
+    "Y": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "Y",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       42.30501896195133,
+       61.32589765454988
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 51.815458308250605,
+     "version": "scoring-v1/original-v1"
+    },
+    "ndcg3": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "ndcg3",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       22.86082654899754,
+       35.631402647555355
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 29.24611459827645,
+     "version": "scoring-v1/original-v1"
+    },
+    "ndcg5": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "ndcg5",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       29.074952343011425,
+       43.99369852504846
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 36.53432543402994,
+     "version": "scoring-v1/original-v1"
+    }
+   },
+   "diagnostics": {
+    "first_strong_rank": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "first_strong_rank",
+     "n_contributing": 2,
+     "numerator": 5,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 2.5,
+     "version": "metrics-v1"
+    },
+    "known_recall": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "known_recall",
+     "n_contributing": 2,
+     "numerator": 1.125,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.5625,
+     "version": "metrics-v1"
+    },
+    "reciprocal_rank": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "reciprocal_rank",
+     "n_contributing": 2,
+     "numerator": 0.8333333333333333,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.41666666666666663,
+     "version": "metrics-v1"
+    },
+    "strong_precision": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "strong_precision",
+     "n_contributing": 2,
+     "numerator": 0.7402597402597402,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.3701298701298701,
+     "version": "metrics-v1"
+    },
+    "weak_burden": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "weak_burden",
+     "n_contributing": 2,
+     "numerator": 0.6493506493506493,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.3246753246753247,
+     "version": "metrics-v1"
+    }
+   },
+   "exact": [
+    {
+     "attempt_id": "contract-syn:synthetic-01:a000:0",
+     "case_id": "synthetic-01",
+     "citation_correct": true,
+     "components": {
+      "citation": 100.0,
+      "rank": 63.092975357145754,
+      "success": 100.0
+     },
+     "rank": 2,
+     "success": true,
+     "value": 88.92789260714372
+    }
+   ],
+   "gap": [
+    {
+     "abstained": true,
+     "approximate": false,
+     "attempt_id": "contract-syn:synthetic-04:a000:0",
+     "case_id": "synthetic-04",
+     "justified": true,
+     "misleading": [],
+     "unjudged": [],
+     "weak_burden": 1.0
+    }
+   ],
+   "grade_histogram": {
+    "0": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 18,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "scoring-v1/original-v1"
+    },
+    "1": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 18,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 5,
+     "version": "scoring-v1/original-v1"
+    },
+    "2": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 18,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 5,
+     "version": "scoring-v1/original-v1"
+    },
+    "3": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 18,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 5,
+     "version": "scoring-v1/original-v1"
+    },
+    "4": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 18,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 2,
+     "version": "scoring-v1/original-v1"
+    }
+   },
+   "hit": {
+    "1": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@1",
+     "n_contributing": 2,
+     "numerator": 0,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0,
+     "version": "metrics-v1"
+    },
+    "10": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@10",
+     "n_contributing": 2,
+     "numerator": 2,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "metrics-v1"
+    },
+    "3": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@3",
+     "n_contributing": 2,
+     "numerator": 2,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "metrics-v1"
+    },
+    "5": {
+     "contributing": [
+      "contract-syn:synthetic-00:a000:0",
+      "contract-syn:synthetic-02:a000:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@5",
+     "n_contributing": 2,
+     "numerator": 2,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "metrics-v1"
+    }
+   },
+   "rank_curve": [
+    {
+     "mean_grade": 0.5,
+     "n": 2,
+     "rank": 1
+    },
+    {
+     "mean_grade": 3,
+     "n": 2,
+     "rank": 2
+    },
+    {
+     "mean_grade": 2,
+     "n": 2,
+     "rank": 3
+    }
+   ],
+   "regressions": [
+    {
+     "arm": 42.70407785690681,
+     "baseline": 74.99852252065698,
+     "case_id": "synthetic-02",
+     "diff": -32.29444466375017,
+     "question": "What did the early Church teach about fa"
+    },
+    {
+     "arm": 56.06323733323832,
+     "baseline": 76.07122847515107,
+     "case_id": "synthetic-00",
+     "diff": -20.007991141912754,
+     "question": "Why do I need to pray if God already kno"
+    }
+   ],
+   "requested_works_missing": [],
+   "vs_baseline": {
+    "baseline": "a111",
+    "candidate": "a000",
+    "figure": {
+     "contributing": [
+      "synthetic-00",
+      "synthetic-02"
+     ],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "paired_diff",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "a000's score minus a111's, averaged over",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": -26.151217902831462,
+     "version": "paired-bootstrap-v1"
+    },
+    "interval": [
+     -32.29444466375017,
+     -20.007991141912754
+    ],
+    "iterations": 5000,
+    "level": 0.95,
+    "losses": 2,
+    "mean_diff": -26.151217902831462,
+    "n_cases": 2,
+    "n_families": 2,
+    "seed": 0,
+    "tie_margin": 0.5,
+    "ties": 0,
+    "unpaired": [
+     "synthetic-03"
+    ],
+    "verdict": "baseline better",
+    "version": "paired-bootstrap-v1",
+    "wins": 0
+   }
+  },
+  {
+   "Q": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "synthetic:passage:syn-00-08",
+     "synthetic:passage:syn-00-05"
+    ],
+    "denominator": 2,
+    "exclusions": [
+     "exact_lookup case: not scored by Q (it h",
+     "attempt degraded",
+     "gap case: not scored by Q (it has its ow"
+    ],
+    "key": "Q",
+    "n_contributing": 24,
+    "numerator": 129.77958291539497,
+    "scope": "the average of this setup's scores on th",
+    "uncertainty": {
+     "interval": [
+      59.921689807425054,
+      69.85789310796991
+     ],
+     "kind": "bootstrap",
+     "level": 0.95,
+     "note": "Worked out by redrawing the 2 question(s"
+    },
+    "unit": null,
+    "value": 64.88979145769748,
+    "version": "scoring-v1/original-v1"
+   },
+   "arm_id": "a100",
+   "blocks": [
+    {
+     "attempt_id": "contract-syn:synthetic-02:a100:0",
+     "case_id": "synthetic-02",
+     "detail": "judge: misleading attribution",
+     "kind": "attribution",
+     "passage_id": "syn-02-09"
+    }
+   ],
+   "categories": {
+    "fasting": {
+     "mean_q": 69.85789310796991,
+     "n": 1
+    },
+    "prayer": {
+     "mean_q": 59.921689807425054,
+     "n": 1
+    }
+   },
+   "collections": {
+    "bible": {
+     "cards": 6,
+     "strong": 3
+    },
+    "church-fathers": {
+     "cards": 5,
+     "strong": 2
+    },
+    "summa": {
+     "cards": 4,
+     "strong": 1
+    },
+    "theologians": {
+     "cards": 5,
+     "strong": 4
+    }
+   },
+   "components": {
+    "C": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "C",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       50.0,
+       75.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 62.5,
+     "version": "scoring-v1/original-v1"
+    },
+    "H": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "H",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       75.0,
+       100.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 87.5,
+     "version": "scoring-v1/original-v1"
+    },
+    "P": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "P",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       59.09090909090909,
+       61.111111111111114
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 60.101010101010104,
+     "version": "scoring-v1/original-v1"
+    },
+    "R": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "R",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       47.839839056740395,
+       78.51398824036744
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 63.17691364855392,
+     "version": "scoring-v1/original-v1"
+    },
+    "Y": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "Y",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       61.32589765454988,
+       65.00622508888448
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 63.16606137171718,
+     "version": "scoring-v1/original-v1"
+    },
+    "ndcg3": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "ndcg3",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       31.885729496846043,
+       55.42851438682733
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 43.657121941836685,
+     "version": "scoring-v1/original-v1"
+    },
+    "ndcg5": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "ndcg5",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       35.786146196884395,
+       60.67349116386505
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 48.22981868037472,
+     "version": "scoring-v1/original-v1"
+    }
+   },
+   "diagnostics": {
+    "first_strong_rank": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "first_strong_rank",
+     "n_contributing": 2,
+     "numerator": 3,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1.5,
+     "version": "metrics-v1"
+    },
+    "known_recall": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "known_recall",
+     "n_contributing": 2,
+     "numerator": 1.75,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.875,
+     "version": "metrics-v1"
+    },
+    "reciprocal_rank": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "reciprocal_rank",
+     "n_contributing": 2,
+     "numerator": 1.5,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.75,
+     "version": "metrics-v1"
+    },
+    "strong_precision": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "strong_precision",
+     "n_contributing": 2,
+     "numerator": 0.9898989898989898,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.4949494949494949,
+     "version": "metrics-v1"
+    },
+    "weak_burden": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "weak_burden",
+     "n_contributing": 2,
+     "numerator": 0.5858585858585859,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.29292929292929293,
+     "version": "metrics-v1"
+    }
+   },
+   "exact": [
+    {
+     "attempt_id": "contract-syn:synthetic-01:a100:0",
+     "case_id": "synthetic-01",
+     "citation_correct": true,
+     "components": {
+      "citation": 100.0,
+      "rank": 63.092975357145754,
+      "success": 100.0
+     },
+     "rank": 2,
+     "success": true,
+     "value": 88.92789260714372
+    }
+   ],
+   "gap": [
+    {
+     "abstained": true,
+     "approximate": false,
+     "attempt_id": "contract-syn:synthetic-04:a100:0",
+     "case_id": "synthetic-04",
+     "justified": true,
+     "misleading": [],
+     "unjudged": [],
+     "weak_burden": 1.0
+    }
+   ],
+   "grade_histogram": {
+    "0": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 20,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "scoring-v1/original-v1"
+    },
+    "1": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 20,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 5,
+     "version": "scoring-v1/original-v1"
+    },
+    "2": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 20,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 4,
+     "version": "scoring-v1/original-v1"
+    },
+    "3": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 20,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 7,
+     "version": "scoring-v1/original-v1"
+    },
+    "4": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 20,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 3,
+     "version": "scoring-v1/original-v1"
+    }
+   },
+   "hit": {
+    "1": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@1",
+     "n_contributing": 2,
+     "numerator": 1,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.5,
+     "version": "metrics-v1"
+    },
+    "10": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@10",
+     "n_contributing": 2,
+     "numerator": 2,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "metrics-v1"
+    },
+    "3": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@3",
+     "n_contributing": 2,
+     "numerator": 2,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "metrics-v1"
+    },
+    "5": {
+     "contributing": [
+      "contract-syn:synthetic-00:a100:0",
+      "contract-syn:synthetic-02:a100:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@5",
+     "n_contributing": 2,
+     "numerator": 2,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "metrics-v1"
+    }
+   },
+   "rank_curve": [
+    {
+     "mean_grade": 2.5,
+     "n": 2,
+     "rank": 1
+    },
+    {
+     "mean_grade": 1.5,
+     "n": 2,
+     "rank": 2
+    },
+    {
+     "mean_grade": 2,
+     "n": 2,
+     "rank": 3
+    }
+   ],
+   "regressions": [
+    {
+     "arm": 59.921689807425054,
+     "baseline": 76.07122847515107,
+     "case_id": "synthetic-00",
+     "diff": -16.14953866772602,
+     "question": "Why do I need to pray if God already kno"
+    },
+    {
+     "arm": 69.85789310796991,
+     "baseline": 74.99852252065698,
+     "case_id": "synthetic-02",
+     "diff": -5.140629412687062,
+     "question": "What did the early Church teach about fa"
+    }
+   ],
+   "requested_works_missing": [],
+   "vs_baseline": {
+    "baseline": "a111",
+    "candidate": "a100",
+    "figure": {
+     "contributing": [
+      "synthetic-00",
+      "synthetic-02"
+     ],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "paired_diff",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "a100's score minus a111's, averaged over",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": -10.645084040206541,
+     "version": "paired-bootstrap-v1"
+    },
+    "interval": [
+     -16.14953866772602,
+     -5.140629412687062
+    ],
+    "iterations": 5000,
+    "level": 0.95,
+    "losses": 2,
+    "mean_diff": -10.645084040206541,
+    "n_cases": 2,
+    "n_families": 2,
+    "seed": 0,
+    "tie_margin": 0.5,
+    "ties": 0,
+    "unpaired": [
+     "synthetic-03"
+    ],
+    "verdict": "baseline better",
+    "version": "paired-bootstrap-v1",
+    "wins": 0
+   }
+  },
+  {
+   "Q": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "synthetic:passage:syn-00-13",
+     "synthetic:passage:syn-00-11"
+    ],
+    "denominator": 2,
+    "exclusions": [
+     "exact_lookup case: not scored by Q (it h",
+     "gap case: not scored by Q (it has its ow",
+     "\"Why did the Fathers fast on Wednesdays "
+    ],
+    "key": "Q",
+    "n_contributing": 17,
+    "numerator": 119.49981215854388,
+    "scope": "the average of this setup's scores on th",
+    "uncertainty": {
+     "interval": [
+      52.15157426658453,
+      67.34823789195934
+     ],
+     "kind": "bootstrap",
+     "level": 0.95,
+     "note": "Worked out by redrawing the 2 question(s"
+    },
+    "unit": null,
+    "value": 59.74990607927194,
+    "version": "scoring-v1/original-v1"
+   },
+   "arm_id": "a010",
+   "blocks": [
+    {
+     "attempt_id": "contract-syn:synthetic-02:a010:0",
+     "case_id": "synthetic-02",
+     "detail": "judge: misleading attribution",
+     "kind": "attribution",
+     "passage_id": "syn-02-09"
+    }
+   ],
+   "categories": {
+    "fasting": {
+     "mean_q": 52.15157426658453,
+     "n": 1
+    },
+    "prayer": {
+     "mean_q": 67.34823789195934,
+     "n": 1
+    }
+   },
+   "collections": {
+    "bible": {
+     "cards": 4,
+     "strong": 2
+    },
+    "church-fathers": {
+     "cards": 3,
+     "strong": 2
+    },
+    "summa": {
+     "cards": 2,
+     "strong": 1
+    },
+    "theologians": {
+     "cards": 4,
+     "strong": 2
+    }
+   },
+   "components": {
+    "C": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "C",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       50.0,
+       75.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 62.5,
+     "version": "scoring-v1/original-v1"
+    },
+    "H": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "H",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       50.0,
+       100.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 75.0,
+     "version": "scoring-v1/original-v1"
+    },
+    "P": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "P",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       60.0,
+       75.0
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 67.5,
+     "version": "scoring-v1/original-v1"
+    },
+    "R": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "R",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       52.55587826107291,
+       59.38280253133455
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 55.969340396203734,
+     "version": "scoring-v1/original-v1"
+    },
+    "Y": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "Y",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       39.346934028736655,
+       61.32589765454988
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 50.336415841643266,
+     "version": "scoring-v1/original-v1"
+    },
+    "ndcg3": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "ndcg3",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       39.037795869339895,
+       68.41283968253023
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 53.72531777593507,
+     "version": "scoring-v1/original-v1"
+    },
+    "ndcg5": {
+     "contributing": [],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "ndcg5",
+     "n_contributing": 0,
+     "numerator": null,
+     "scope": "the average over the 2 question(s) every",
+     "uncertainty": {
+      "interval": [
+       41.723215895199054,
+       67.15627819826828
+      ],
+      "kind": "bootstrap",
+      "level": 0.95,
+      "note": "Worked out by redrawing the 2 question(s"
+     },
+     "unit": null,
+     "value": 54.43974704673367,
+     "version": "scoring-v1/original-v1"
+    }
+   },
+   "diagnostics": {
+    "first_strong_rank": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "first_strong_rank",
+     "n_contributing": 2,
+     "numerator": 3,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1.5,
+     "version": "metrics-v1"
+    },
+    "known_recall": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "known_recall",
+     "n_contributing": 2,
+     "numerator": 1.125,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.5625,
+     "version": "metrics-v1"
+    },
+    "reciprocal_rank": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "reciprocal_rank",
+     "n_contributing": 2,
+     "numerator": 1.5,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.75,
+     "version": "metrics-v1"
+    },
+    "strong_precision": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "strong_precision",
+     "n_contributing": 2,
+     "numerator": 1.025,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.5125,
+     "version": "metrics-v1"
+    },
+    "weak_burden": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "weak_burden",
+     "n_contributing": 2,
+     "numerator": 0.325,
+     "scope": "the average over 2 of 2 searches, those ",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.1625,
+     "version": "metrics-v1"
+    }
+   },
+   "exact": [
+    {
+     "attempt_id": "contract-syn:synthetic-01:a010:0",
+     "case_id": "synthetic-01",
+     "citation_correct": true,
+     "components": {
+      "citation": 100.0,
+      "rank": 100.0,
+      "success": 100.0
+     },
+     "rank": 1,
+     "success": true,
+     "value": 100.0
+    }
+   ],
+   "gap": [
+    {
+     "abstained": true,
+     "approximate": false,
+     "attempt_id": "contract-syn:synthetic-04:a010:0",
+     "case_id": "synthetic-04",
+     "justified": true,
+     "misleading": [],
+     "unjudged": [],
+     "weak_burden": 1.0
+    }
+   ],
+   "grade_histogram": {
+    "0": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 13,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0,
+     "version": "scoring-v1/original-v1"
+    },
+    "1": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 13,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 2,
+     "version": "scoring-v1/original-v1"
+    },
+    "2": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 13,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 4,
+     "version": "scoring-v1/original-v1"
+    },
+    "3": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 13,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 5,
+     "version": "scoring-v1/original-v1"
+    },
+    "4": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 13,
+     "exclusions": [],
+     "key": "grade_histogram",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "cards shown on the questions every setup",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 2,
+     "version": "scoring-v1/original-v1"
+    }
+   },
+   "hit": {
+    "1": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@1",
+     "n_contributing": 2,
+     "numerator": 1,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 0.5,
+     "version": "metrics-v1"
+    },
+    "10": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@10",
+     "n_contributing": 2,
+     "numerator": 2,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "metrics-v1"
+    },
+    "3": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@3",
+     "n_contributing": 2,
+     "numerator": 2,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "metrics-v1"
+    },
+    "5": {
+     "contributing": [
+      "contract-syn:synthetic-00:a010:0",
+      "contract-syn:synthetic-02:a010:0"
+     ],
+     "denominator": 2,
+     "exclusions": [],
+     "key": "hit@5",
+     "n_contributing": 2,
+     "numerator": 2,
+     "scope": "searches with a card graded 3 or 4 among",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": 1,
+     "version": "metrics-v1"
+    }
+   },
+   "rank_curve": [
+    {
+     "mean_grade": 3,
+     "n": 2,
+     "rank": 1
+    },
+    {
+     "mean_grade": 2,
+     "n": 2,
+     "rank": 2
+    },
+    {
+     "mean_grade": 3,
+     "n": 2,
+     "rank": 3
+    }
+   ],
+   "regressions": [
+    {
+     "arm": 52.15157426658453,
+     "baseline": 74.99852252065698,
+     "case_id": "synthetic-02",
+     "diff": -22.846948254072444,
+     "question": "What did the early Church teach about fa"
+    },
+    {
+     "arm": 67.34823789195934,
+     "baseline": 76.07122847515107,
+     "case_id": "synthetic-00",
+     "diff": -8.72299058319173,
+     "question": "Why do I need to pray if God already kno"
+    }
+   ],
+   "requested_works_missing": [],
+   "vs_baseline": {
+    "baseline": "a111",
+    "candidate": "a010",
+    "figure": {
+     "contributing": [
+      "synthetic-00",
+      "synthetic-02"
+     ],
+     "denominator": 2,
+     "exclusions": [
+      "\"Why did the Fathers fast on Wednesdays "
+     ],
+     "key": "paired_diff",
+     "n_contributing": 2,
+     "numerator": null,
+     "scope": "a010's score minus a111's, averaged over",
+     "uncertainty": {
+      "interval": null,
+      "kind": "none",
+      "level": null,
+      "note": "No range is worked out for this figure: "
+     },
+     "unit": null,
+     "value": -15.784969418632087,
+     "version": "paired-bootstrap-v1"
+    },
+    "interval": [
+     -22.846948254072444,
+     -8.72299058319173
+    ],
+    "iterations": 5000,
+    "level": 0.95,
+    "losses": 2,
+    "mean_diff": -15.784969418632087,
+    "n_cases": 2,
+    "n_families": 2,
+    "seed": 0,
+    "tie_margin": 0.5,
+    "ties": 0,
+    "unpaired": [
+     "synthetic-03"
+    ],
+    "verdict": "baseline better",
+    "version": "paired-bootstrap-v1",
+    "wins": 0
+   }
+  }
+ ],
+ "baseline": "a111",
+ "cohort": [
+  "a000",
+  "a100",
+  "a010"
+ ],
+ "cohort_limited": false,
+ "exploratory": false,
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "final_selection": false,
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "no_comparison": null,
+ "paired_cases": [
+  "synthetic-00",
+  "synthetic-02"
+ ],
+ "pool": {
+  "frozen": false,
+  "label": null,
+  "note": "Scores use this run's own grades (when i"
+ },
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "questions": {
+  "synthetic-00": "Why do I need to pray if God already kno",
+  "synthetic-01": "Where does Paul say to have no anxiety a",
+  "synthetic-02": "What did the early Church teach about fa",
+  "synthetic-03": "Why did the Fathers fast on Wednesdays a",
+  "synthetic-04": "What did Pope Gregory XX teach about pri"
+ },
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "synthetic",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-syn",
+  "suite": "synthetic-5-seed0"
+ },
+ "view": "quality"
+}

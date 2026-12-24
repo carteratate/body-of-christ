@@ -1,0 +1,15 @@
+{
+  "name": "smoke-5",
+  "description": "Five of smoke-10 for checking the machinery, not quality: two broad questions, a specific author, an exact reference and a question the library cannot answer.",
+  "subset_of": [
+    "smoke-10"
+  ],
+  "expect_count": 5,
+  "case_ids": [
+    "legacy-007",
+    "legacy-019",
+    "new-003",
+    "new-007",
+    "new-019"
+  ]
+}

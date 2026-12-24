@@ -123,3 +123,11 @@ def test_john_builds_from_its_checked_text():
     assert any(p.passage_author == "Augustine"
                and "He saith to him again the second time" in p.content
                for p in doc.passages)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{C.WORK}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_luke_frozen_text_passed_its_gate():
+    # Carter's check of the 20-passage sample, all matching (14 Dec 2026).
+    from ocr.fixes import read_text
+    assert read_text(C.WORK)["gate"] == "pass"

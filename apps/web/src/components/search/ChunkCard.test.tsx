@@ -23,8 +23,9 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   submitLabel: mocks.submitLabel,
 }));
 vi.mock("@/lib/analytics", () => ({
-  trackBookmarkCreated: vi.fn(), trackBookmarkDeleted: vi.fn(),
-  trackDocumentOpened: vi.fn(),
+  trackDocumentOpened: vi.fn(), trackPassageCopied: vi.fn(), trackPassageExpanded: vi.fn(),
+  trackPassageSaved: vi.fn(), trackPassageUnsaved: vi.fn(), trackExplanationOpened: vi.fn(),
+  trackExternalSourceOpened: vi.fn(),
 }));
 
 beforeEach(() => mocks.submitLabel.mockResolvedValue({ label_id: "label" }));
@@ -539,7 +540,7 @@ describe("ChunkCard Open in Context link", () => {
 
     await userEvent.click(link);
     expect(hasReaderReturnMarker(key, "search")).toBe(true);
-    expect(trackDocumentOpened).toHaveBeenCalledWith({ documentId: RESULT.source.document_id, collection: "bible", source: "chunk_card" });
+    expect(trackDocumentOpened).toHaveBeenCalledWith({ collection: "bible", source: "chunk_card", isGuest: false, example: false });
   });
 
   it("leaves a cmd/ctrl-click to the browser without a return marker", async () => {
@@ -846,6 +847,16 @@ describe("ChunkCard rejected voice (corpus cleanup 2.4d)", () => {
     expect(screen.queryByText(LABEL)).toBeNull();
   });
 
+  it("captions a condemned writer's document with the history's author (5.6a)", async () => {
+    const label = "Letter of Arius to Eusebius of Nicomedia";
+    renderResult(condemned({ voice: "condemned", unit_label: label, author: "Socrates Scholasticus",
+                             collection: "church-fathers" }));
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    expect(screen.getByText(label).closest("p")!.textContent).toBe(
+      `${label} · by a writer the Church condemned; recorded by Socrates Scholasticus`);
+    expect(screen.getByText(TEXT).closest("[data-voice='condemned']")).not.toBeNull();
+  });
+
   it("sets the opened text off as a quotation under a caption naming whose it is", async () => {
     renderResult(condemned());
     await userEvent.click(screen.getByRole("button", { expanded: false }));
@@ -856,6 +867,18 @@ describe("ChunkCard rejected voice (corpus cleanup 2.4d)", () => {
     expect(quoted.className).toContain("border-l-2");
     expect(quoted.className).toContain("italic");
     expect(caption.compareDocumentPosition(quoted) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("copies a condemned writer's document with the caption's words (Carter, 10 Dec 2026)", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    const label = "Letter of Arius to Eusebius of Nicomedia";
+    renderResult(condemned({ voice: "condemned", unit_label: label, author: "Socrates Scholasticus",
+                             collection: "church-fathers" }));
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    await userEvent.click(screen.getByRole("button", { name: "Copy passage" }));
+    expect(writeText.mock.calls[0][0]).toContain(
+      `[${label} · by a writer the Church condemned; recorded by Socrates Scholasticus]`);
   });
 
   it("adds the label to the copied citation in brackets", async () => {

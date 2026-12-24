@@ -1,0 +1,448 @@
+{
+ "arms": [
+  {
+   "arm_id": "a000",
+   "code": "000",
+   "label": "keyword + vector only",
+   "meaning": "sample-answer search off · Cohere reorde"
+  },
+  {
+   "arm_id": "a100",
+   "code": "100",
+   "label": "HyDE",
+   "meaning": "sample-answer search on · Cohere reorder"
+  },
+  {
+   "arm_id": "a010",
+   "code": "010",
+   "label": "Cohere",
+   "meaning": "sample-answer search off · Cohere reorde"
+  }
+ ],
+ "arms_data": [
+  {
+   "arm_id": "a000",
+   "degraded": [],
+   "experienced_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "experienced_success",
+    "n_contributing": 5,
+    "numerator": 5,
+    "scope": "questions where the reader got results i",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "failures": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a000:0",
+     "contract-syn:synthetic-01:a000:0",
+     "contract-syn:synthetic-02:a000:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 5,
+    "scope": "searches that finished on their first tr",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "first_attempts": 5,
+   "missing_set_judgments": [],
+   "retries": [],
+   "unjudged_cards": 0
+  },
+  {
+   "arm_id": "a100",
+   "degraded": [
+    {
+     "attempt_id": "contract-syn:synthetic-03:a100:0",
+     "case_id": "synthetic-03",
+     "degradations": [
+      "hyde_partial"
+     ],
+     "reason": "one HyDE draw failed (synthetic)"
+    }
+   ],
+   "experienced_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "experienced_success",
+    "n_contributing": 5,
+    "numerator": 4,
+    "scope": "questions where the reader got results i",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": null,
+    "value": 0.8,
+    "version": "reliability-v1"
+   },
+   "failures": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a100:0",
+     "contract-syn:synthetic-01:a100:0",
+     "contract-syn:synthetic-02:a100:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 4,
+    "scope": "searches that finished on their first tr",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": null,
+    "value": 0.8,
+    "version": "reliability-v1"
+   },
+   "first_attempts": 5,
+   "missing_set_judgments": [],
+   "retries": [],
+   "unjudged_cards": 0
+  },
+  {
+   "arm_id": "a010",
+   "degraded": [],
+   "experienced_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "experienced_success",
+    "n_contributing": 5,
+    "numerator": 5,
+    "scope": "questions where the reader got results i",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "failures": [],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a010:0",
+     "contract-syn:synthetic-01:a010:0",
+     "contract-syn:synthetic-02:a010:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 5,
+    "scope": "searches that finished on their first tr",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "first_attempts": 5,
+   "missing_set_judgments": [],
+   "retries": [],
+   "unjudged_cards": 0
+  },
+  {
+   "arm_id": "a001",
+   "degraded": [],
+   "experienced_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "experienced_success",
+    "n_contributing": 6,
+    "numerator": 5,
+    "scope": "questions where the reader got results i",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": null,
+    "value": 1.0,
+    "version": "reliability-v1"
+   },
+   "failures": [
+    {
+     "attempt_id": "contract-syn:synthetic-02:a001:0:first",
+     "case_id": "synthetic-02",
+     "completion": "failed",
+     "reason": "listwise timed out (synthetic)"
+    }
+   ],
+   "first_attempt_success": {
+    "contributing": [
+     "contract-syn:synthetic-00:a001:0",
+     "contract-syn:synthetic-01:a001:0",
+     "contract-syn:synthetic-02:a001:0:first"
+    ],
+    "denominator": 5,
+    "exclusions": [],
+    "key": "reliability",
+    "n_contributing": 5,
+    "numerator": 4,
+    "scope": "searches that finished on their first tr",
+    "uncertainty": {
+     "interval": null,
+     "kind": "none",
+     "level": null,
+     "note": "No range is worked out for this figure: "
+    },
+    "unit": null,
+    "value": 0.8,
+    "version": "reliability-v1"
+   },
+   "first_attempts": 5,
+   "missing_set_judgments": [],
+   "retries": [
+    {
+     "attempt_id": "contract-syn:synthetic-02:a001:0",
+     "case_id": "synthetic-02",
+     "completion": "completed",
+     "parent": "contract-syn:synthetic-02:a001:0:first"
+    }
+   ],
+   "unjudged_cards": 0
+  }
+ ],
+ "baseline": "a111",
+ "cohort": [
+  "a000",
+  "a100",
+  "a010"
+ ],
+ "cohort_limited": false,
+ "exploratory": false,
+ "indicators": {
+  "billing": [
+   "fake"
+  ],
+  "final_selection": false,
+  "fixture": true,
+  "judge_backends": [
+   "synthetic"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Practice data: the passages found, their",
+   "Made-up grades: no judge read these pass",
+   "No real calls: every call to an AI or se"
+  ],
+  "replay": false,
+  "sources": [
+   "fixture"
+  ],
+  "synthetic_judgments": true
+ },
+ "judge": {
+  "calibration": null,
+  "calibration_note": "No passage was graded twice in this run,",
+  "context": {
+   "disagreements": [
+    {
+     "case_id": "synthetic-00",
+     "displayed": 2,
+     "passage_id": "syn-00-05",
+     "raw": 3,
+     "reference": "Synthetic bible §0.5",
+     "subject_hash": "c50a54c020129dc742b3400d8b84ef2fd717c608"
+    },
+    {
+     "case_id": "synthetic-00",
+     "displayed": 2,
+     "passage_id": "syn-00-11",
+     "raw": 3,
+     "reference": "Synthetic bible §0.11",
+     "subject_hash": "69ef9a95e09d0216ca9cacc44ec94ae1990fd164"
+    },
+    {
+     "case_id": "synthetic-00",
+     "displayed": 2,
+     "passage_id": "syn-00-16",
+     "raw": 3,
+     "reference": "Synthetic summa §0.16",
+     "subject_hash": "e2cea20bb2041ad12a555cd0e020bb36b14c7da0"
+    }
+   ],
+   "higher": 4,
+   "judged_both": 24,
+   "lower": 10,
+   "note": "Each passage graded alone (raw: the qual"
+  },
+  "preferences": 0,
+  "statuses": {
+   "valid": 123
+  },
+  "swapped": 0
+ },
+ "judging": {
+  "available": false,
+  "calibration": null,
+  "error": null,
+  "pools": {
+   "errors": [],
+   "note": "Every grade list saved on this computer ",
+   "pools": [
+    {
+     "name": "synthetic-prayer-pool",
+     "synthetic": true,
+     "versions": [
+      {
+       "added": 12,
+       "added_contexts": 0,
+       "cases": 1,
+       "contexts": 0,
+       "created_at": "2026-01-01T00:00:00+00:00",
+       "digest": "30d63cd1cc27",
+       "entries": 12,
+       "parent_version": null,
+       "used_by_run": false,
+       "version": 1
+      },
+      {
+       "added": 1,
+       "added_contexts": 0,
+       "cases": 1,
+       "contexts": 0,
+       "created_at": "2026-01-01T00:00:00+00:00",
+       "digest": "89ed506c01df",
+       "entries": 13,
+       "parent_version": 1,
+       "used_by_run": false,
+       "version": 2
+      }
+     ]
+    }
+   ],
+   "root": "$THEOEVAL_HOME/pools",
+   "rubrics": [
+    "passage-v1@6b89093f14fe"
+   ]
+  },
+  "preflight": null,
+  "queue": null,
+  "version": "judgeview-v1"
+ },
+ "no_comparison": null,
+ "paired_cases": [
+  "synthetic-00",
+  "synthetic-02"
+ ],
+ "pool": {
+  "frozen": false,
+  "label": null,
+  "note": "Scores use this run's own grades (when i"
+ },
+ "profile": {
+  "name": "original-v1",
+  "signal": "original",
+  "weights": {
+   "C": 0.15,
+   "H": 0.1,
+   "P": 0.2,
+   "R": 0.3,
+   "Y": 0.25
+  },
+  "yield_scale": 4.0
+ },
+ "questions": {
+  "synthetic-00": "Why do I need to pray if God already kno",
+  "synthetic-01": "Where does Paul say to have no anxiety a",
+  "synthetic-02": "What did the early Church teach about fa",
+  "synthetic-03": "Why did the Fathers fast on Wednesdays a",
+  "synthetic-04": "What did Pope Gregory XX teach about pri"
+ },
+ "quota_note": "Grading never had to pause for the subsc",
+ "quota_pauses": [],
+ "run": {
+  "collection_order": [
+   "bible",
+   "summa",
+   "church-fathers"
+  ],
+  "corpus_publication": "synthetic",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": "synthetic",
+  "metric_version": "scoring-v1",
+  "mode": "offline",
+  "run_id": "contract-syn",
+  "suite": "synthetic-5-seed0"
+ },
+ "stability": [
+  {
+   "arm_id": "a000",
+   "case_id": "synthetic-00",
+   "overlap": 0.3333333333333333,
+   "q_diff": -20.007991141912754,
+   "same_first_strong": true
+  },
+  {
+   "arm_id": "a100",
+   "case_id": "synthetic-00",
+   "overlap": 0.45454545454545453,
+   "q_diff": -16.14953866772602,
+   "same_first_strong": false
+  },
+  {
+   "arm_id": "a010",
+   "case_id": "synthetic-00",
+   "overlap": 0.4444444444444444,
+   "q_diff": -8.72299058319173,
+   "same_first_strong": true
+  }
+ ],
+ "view": "reliability"
+}
