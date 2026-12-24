@@ -1,0 +1,288 @@
+"""Scanned books read through 1.2f's OCR tool with an outline (corpus-cleanup 5.6c): one
+document and one PR per book, for the works that need no adapter of their own (Marmion,
+the Summa contra Gentiles and the others of the lane that started with them).
+
+Each book is read from 1.2f's frozen OCR text, `ocr/texts/<work>.json`, which its config
+(`ocr/works/<work>.json`) cleans from the book's Internet Archive scan and its tracked fixes
+settle against the page images. Left out (rule G): what lies outside the pages the config
+reads (front matter by others, contents, indexes) and every page-foot note, which the
+clean-up keeps apart; the figures and marks that call the notes are taken off here. Every
+passage carries the scanned-text label (`ocr.label`).
+
+A book's headings are not guessed from their look. Each book has an outline,
+`ingest/scanned_outline/<work>.json`, as the Alphonsus volumes do (`alphonsus_scans`): its
+headings in reading order, each with the paragraphs that print it, what it is, and how the
+reader shows it. An entry is
+
+- `drop`: a heading left out;
+- `group`: a Part, whose headings open the first section under it;
+- `section`: a chapter or conference, the reader's unit (its `key` and `label`);
+- `head`: a heading inside a section, kept in the text and marked.
+
+The build walks the text and the outline together and refuses an outline heading that is
+missing or out of order, so a fix that breaks a heading stops the build instead of
+mislabelling a chapter. It cannot know a printed heading the outline leaves out: that one
+stays in the text as a paragraph, so each book's test counts its headings.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+from dataclasses import dataclass, field
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from headings import mark, paragraphs, with_headings  # noqa: E402
+from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
+from ingest.alphonsus_scans import _Para, _pieces, read_paragraphs  # noqa: E402
+from ingest.pieces import piece_reference  # noqa: E402
+from ingest.teresa_scans import strip_marks  # noqa: E402
+from ingest.thml_doc import _clip as clip_label  # noqa: E402
+from model import Document, Passage  # noqa: E402
+from normalize.text import clean_text  # noqa: E402
+from ocr.fixes import read_text  # noqa: E402
+from ocr.label import label_passage  # noqa: E402
+from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
+
+# Registered under `medieval` until 5.1b.4 renames it; published as `theologians`.
+SOURCE = "medieval"
+OUTLINE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scanned_outline")
+
+
+@dataclass(frozen=True)
+class Book:
+    work: str            # the OCR work (`ocr/works/<work>.json`) and its outline's name
+    scan: str            # the Internet Archive item
+    slug: str            # the source key's last part and the anchors' first
+    title: str
+    author: str          # as the rights row names the author
+    year: int            # the year the work was first published
+    genre: str
+    source: str          # the document's `source` line
+    date_display: str | None = None
+
+
+MARMION_LIFE = Book(
+    "tyburn-marmion-christ-life-of-soul", "christlifeofsoul0000marm", "christ-the-life-of-the-soul",
+    "Christ the Life of the Soul", "Columba Marmion", 1917, "treatise",
+    "Christ the Life of the Soul: Spiritual Conferences, by D. Columba Marmion, Abbot of "
+    "Maredsous, translated by a nun of Tyburn Convent (London and Edinburgh: Sands; St. Louis: "
+    "B. Herder, 1922), Internet Archive scan, OCR checked against the page images (1.2f)")
+
+BOOKS: tuple[Book, ...] = (MARMION_LIFE,)
+
+# A note call: one to three figures set close after a word or its punctuation ("Son1”.",
+# "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
+# after another figure or a reference's abbreviation ("3:16", "1,000", "q.23", "Ps.118"): those
+# stay (`_NUMBERED`), and a book's fixes take off a call the print sets there.
+_CALL = re.compile(r"(?<=[A-Za-zÀ-ÖØ-öø-ÿ.,;:!?'’\"”»)\]…])\d{1,3}(?=[\s.,;:!?'’\"”)\]—]|$)")
+_NUMBERED = re.compile(
+    r"(?:\d[.,:]|\b(?:A\.D|a|art|c|cap|ch|chap|d|dist|lect|lib|n|no|nn|p|pp|q|qu|v|vv|ver|vol"
+    r"|Ps|Gen|Ex|Exod|Lev|Num|Deut|Jos|Judg|Reg|Par|Tob|Prov|Eccl|Eccles|Cant|Sap|Wis|Eccli"
+    r"|Is|Isa|Jer|Lam|Bar|Ezech|Dan|Os|Mich|Hab|Zach|Mal|Mach|Matth?|Marc|Luc|Joan|Rom|Cor"
+    r"|Gal|Eph|Ephes|Phil|Col|Thess|Tim|Tit|Hebr?|Jac|Petr?|Apoc|Serm|Ep|Epist|Tract|Hom|Op"
+    r"|Dist|Sess)\.)$")
+
+
+def strip_calls(text: str) -> str:
+    text = _CALL.sub(lambda m: m.group() if _NUMBERED.search(text[max(0, m.start() - 12):m.start()])
+                     else "", text)
+    return strip_marks(re.sub(r"[ ]{2,}", " ", text))
+
+
+_QUOTES = "\"“”«»"
+
+
+def curl_quotes(text: str) -> str:
+    """Double quotation marks set the way the book reads them: the print (and the OCR) uses
+    one mark to open and to close, so each is read in order through the paragraph. A mark
+    glued to the word after it opens; one glued to the word before it, or standing before a
+    stop, closes; one set off by spaces opens where no quotation is open and otherwise
+    closes. An opening mark is written “ and closed up to its word; a closing one ”.
+    A quotation inside a quotation cannot be told from a new one: a book's fixes write its
+    marks single. Where the print leaves out marks, the pairs can come out wrong and still
+    balance, so a fix supplies the missing mark."""
+    out: list[str] = []
+    open_ = False
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        if ch not in _QUOTES:
+            out.append(ch)
+            i += 1
+            continue
+        before = text[i - 1] if i else " "
+        after = text[i + 1] if i + 1 < len(text) else " "
+        loose_before = before in " —([\n‘'" or i == 0
+        loose_after = after in " —)\n" or i + 1 == len(text)
+        if loose_before and not loose_after:
+            opens = after not in ",.;:?!)"
+        elif not loose_before:
+            # An opening mark the OCR closed up to the word before it ("say:” I live”"): no
+            # quotation is open, and the paragraph's next mark closes one.
+            rest = text[i + 1:]
+            nxt = re.search(f"[{_QUOTES}]", rest)
+            opens = (not open_ and after == " " and rest.lstrip()[:1].isalpha()
+                     and nxt is not None and rest[nxt.start() - 1] not in " —(["
+                     and (rest[nxt.end():nxt.end() + 1] or " ") in " \n,.;:?!)")
+            if opens:
+                out.append(" ")
+        else:
+            opens = not open_
+        if opens:
+            out.append("“")
+            while i + 1 < len(text) and text[i + 1] == " ":
+                i += 1
+            open_ = True
+        else:
+            while out and out[-1] == " " and before == " ":
+                out.pop()
+            out.append("”")
+            open_ = False
+        i += 1
+    return "".join(out)
+
+
+def _text(para: str) -> str:
+    """A paragraph as the reader shows it: note calls off, dashes and quotation marks set,
+    and a printed row of dots kept as an ellipsis."""
+    text = re.sub(r"[ ]*(?:\.[ ]?){4,}[ ]*", " … ", strip_calls(para))
+    text = re.sub(r"[ ]*\.{2,3}(?!\.)", "…", text)
+    text = re.sub(r"…[ ]*(?=[^\s”\")\],.;:?!])", "… ", text)
+    text = re.sub(r"[ ]+—[ ]+", " — ", text)
+    return "\n".join(curl_quotes(line) for line in text.split("\n"))
+
+
+def load_outline(work: str) -> list[dict]:
+    with open(os.path.join(OUTLINE_DIR, f"{work}.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+@dataclass
+class _Section:
+    key: str
+    label: str
+    short: str
+    paragraphs: list[str] = field(default_factory=list)
+    heads: dict[int, int] = field(default_factory=dict)   # paragraph index → level
+    pages: list[str] = field(default_factory=list)
+
+    def add(self, para: _Para, text: str, level: int | None = None) -> None:
+        if level:
+            self.heads[len(self.paragraphs)] = level
+        self.paragraphs.append(text)
+        for page in para.pages:
+            if page and page not in self.pages:
+                self.pages.append(page)
+
+
+def sections(book: Book, data: dict, outline: list[dict] | None = None,
+             trace: list[tuple[_Para, str, str]] | None = None) -> list[_Section]:
+    """The book's sections in order. `trace`, where given, gets each paragraph as the build
+    sets it: (the paragraph read, its text, its role: text, heading or dropped)."""
+    outline = outline if outline is not None else load_outline(book.work)
+    paras = read_paragraphs(data)
+    trace = trace if trace is not None else []
+    out: list[_Section] = []
+    held: list[tuple[_Para, str, int]] = []   # a group's headings, for its first section
+    i = k = 0
+    while k < len(paras):
+        entry = outline[i] if i < len(outline) else None
+        printed = entry["paras"] if entry else []
+        if entry and [p.text for p in paras[k:k + len(printed)]] == printed:
+            shown = entry.get("show", printed)
+            kind, level = entry["kind"], entry.get("level", 1)
+            if kind not in ("drop", "group", "section", "head") or len(shown) != len(printed):
+                raise ValueError(f"{book.title}: outline entry {i} ({printed!r}): unknown "
+                                 "kind, or not one line shown for each printed")
+            for para, text in zip(paras[k:k + len(printed)], shown):
+                if kind == "drop":
+                    trace.append((para, para.text, "dropped"))
+                elif kind == "group":
+                    held.append((para, text, level))
+                    trace.append((para, text, "heading"))
+                elif kind == "section":
+                    if para is paras[k]:
+                        out.append(_Section(entry["key"], entry["label"],
+                                            entry.get("short", entry["label"])))
+                        for p, t, lv in held:
+                            out[-1].add(p, t, lv)
+                        held.clear()
+                    out[-1].add(para, text, level)
+                    trace.append((para, text, "heading"))
+                else:                                  # head
+                    if not out or held:
+                        raise ValueError(f"{book.title}: {text!r} outside a section")
+                    out[-1].add(para, text, level)
+                    trace.append((para, text, "heading"))
+            k += len(printed)
+            i += 1
+            continue
+        if not out or held:
+            raise ValueError(f"{book.title}: text outside a section, or a heading out of "
+                             f"place: {paras[k].text[:80]!r} (next heading {printed!r})")
+        text = _text(paras[k].text)
+        out[-1].add(paras[k], text)
+        trace.append((paras[k], text, "text"))
+        k += 1
+    if i != len(outline) or held:
+        raise ValueError(f"{book.title}: outline entry {i} of {len(outline)} not found: "
+                         f"{outline[i]['paras'] if i < len(outline) else held!r}")
+    if empty := [s.key for s in out if len(s.heads) == len(s.paragraphs)]:
+        raise ValueError(f"{book.title}: sections with no text: {empty}")
+    return out
+
+
+def source_key(book: Book) -> str:
+    return f"theologians/{book.scan}/{book.slug}"
+
+
+def build_document(book: Book, data: dict | None = None,
+                   outline: list[dict] | None = None) -> Document:
+    data = data if data is not None else read_text(book.work)
+    did = resolve_document_id(SOURCE, source_key(book), (SOURCE, book.slug))
+    passages: list[Passage] = []
+    for section in sections(book, data, outline):
+        chapter_key = make_anchor(book.slug, *section.key.split("/"))
+        heads = {clean_text(section.paragraphs[j]): lv for j, lv in section.heads.items()}
+        pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        label = clip_label(section.label)
+        seen: dict[int, int] = {}
+        for n, (first, body) in enumerate(pieces, 1):
+            seen[first] = seen.get(first, 0) + 1
+            anchor = chapter_key if n == 1 else (
+                f"{chapter_key}{PIECE_MARK}p{first + 1}"
+                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+            content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
+            marks = [mark(a, b, level=heads[content[a:b]])
+                     for a, b in paragraphs(content) if content[a:b] in heads]
+            passage = Passage(
+                content=content,
+                reference=piece_reference(f"{book.title}, {section.short}",
+                                          None, None, n, len(pieces)),
+                anchor=anchor, chapter_key=chapter_key, chapter_label=label,
+                position=len(passages), unit_label=None,
+                metadata=with_headings({"pages": section.pages}, marks))
+            passages.append(label_passage(passage, data["metadata"]["scan_id"]))
+    return Document(
+        id=did, collection=SOURCE, title=book.title, author=book.author, year=book.year,
+        metadata={"source": book.source, "source_key": source_key(book),
+                  # The scan lies in `sources/theologians/`, beside this source key's folder.
+                  "source_file": f"../theologians/{book.scan}/",
+                  "url": f"https://archive.org/details/{book.scan}",
+                  "genre": book.genre, "anchor_scheme": ANCHOR_SCHEME},
+        passages=passages, date_display=book.date_display)
+
+
+def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
+    """A checked passage as the build sets it, for the check page (1.2f)."""
+    book = next(b for b in BOOKS if b.work == data["work"])
+    trace: list[tuple[_Para, str, str]] = []
+    sections(book, data, trace=trace)
+    return [(clean_text(text), role) for para, text, role in trace
+            if para.from_passage(passage_id)]
+
+
+def build_documents() -> list[Document]:
+    return [build_document(b) for b in BOOKS]

@@ -10975,6 +10975,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/christlifeofsoul0000marm/christlifeofsoul0000marm_djvu.xml",
+  "sha256": "111f3a5f3357849d4e4b08aea22ee3fc64439dc6275a251cce113219c5a8b6cb",
+  "bytes": 14346393,
+  "url": "https://archive.org/download/christlifeofsoul0000marm/christlifeofsoul0000marm_djvu.xml",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/christlifeofsoul0000marm/christlifeofsoul0000marm_page_numbers.json",
+  "sha256": "f1ba5e19de09e8824ecdcc6b261c1d7b8e60841c3b781865e9f75ed4e62ce9c1",
+  "bytes": 76516,
+  "url": "https://archive.org/download/christlifeofsoul0000marm/christlifeofsoul0000marm_page_numbers.json",
+  "acquired": "2026-12-13",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/christology00pohluoft/christology00pohluoft_djvu.xml",
   "sha256": "66b9f2d975f44bb77c8c8286f32a64448720654e34aa92f214c1929e1652ff09",
   "bytes": 7564506,

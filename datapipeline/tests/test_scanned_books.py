@@ -1,0 +1,126 @@
+"""Scanned books built from an outline (5.6c): the shared adapter, `ingest/scanned_books.py`.
+The tests of a real book read its frozen text and skip without it."""
+import re
+
+import pytest
+
+from headings import problems
+from ingest import scanned_books as M
+from ocr.fixes import TEXTS_DIR
+
+BOOK = M.Book("work", "scan", "a-book", "A Book", "An Author", 1900, "treatise", "source")
+OUTLINE = [
+    {"kind": "group", "paras": ["I", "THE PLAN"], "show": ["Part I", "The Plan"], "level": 1},
+    {"kind": "section", "key": "part-1/i", "label": "Part I, I. The Design", "short": "Part I, I",
+     "paras": ["I. THE DESIGN.", "CAUSA"], "show": ["I. The Design", "Causa"], "level": 2},
+    {"kind": "head", "paras": ["I."], "show": ["I."], "level": 3},
+    {"kind": "section", "key": "part-1/ii", "label": "Part I, II. The Model",
+     "short": "Part I, II", "paras": ["II. THE MODEL."], "show": ["II. The Model"], "level": 2},
+    {"kind": "drop", "paras": ["THE END."]},
+]
+
+
+def _data(*paragraphs):
+    return {"work": "work", "metadata": {"scan_id": "scan"},
+            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group)}
+                         for k, group in enumerate(paragraphs, 1)]}
+
+
+def _book():
+    return _data(["I", "THE PLAN", "I. THE DESIGN.", "CAUSA", "Of grace1.", "I.", "Text."],
+                 ["II. THE MODEL.", "More text.", "THE END."])
+
+
+def test_an_outline_makes_the_sections_and_their_headings():
+    trace = []
+    first, second = M.sections(BOOK, _book(), OUTLINE, trace)
+    assert (first.key, second.key) == ("part-1/i", "part-1/ii")
+    assert first.paragraphs == ["Part I", "The Plan", "I. The Design", "Causa", "Of grace.",
+                                "I.", "Text."]
+    assert first.heads == {0: 1, 1: 1, 2: 2, 3: 2, 5: 3}
+    assert (first.pages, second.pages) == (["1"], ["2"])
+    assert [t for _, t, role in trace if role == "dropped"] == ["THE END."]
+
+
+@pytest.mark.parametrize("paragraphs, problem", [
+    (["Text before any heading."], "outside a section"),
+    (["I", "THE PLAN", "Text under the Part."], "outside a section"),
+    (["I", "THE PLAN", "I. THE DESIGN.", "CAUSA", "Text.", "I.", "Text."], "not found"),
+    (["I", "THE PLAN", "I. THE DESIGN.", "CAUSA", "I.", "II. THE MODEL.", "Text.", "THE END."],
+     "no text"),
+])
+def test_a_text_that_does_not_follow_its_outline_is_refused(paragraphs, problem):
+    with pytest.raises(ValueError, match=problem):
+        M.sections(BOOK, _data(paragraphs), OUTLINE)
+
+
+@pytest.mark.parametrize("read, shown", [
+    # The print sets one mark to open and to close.
+    ("He says: ” I live ”, and goes.", "He says: “I live”, and goes."),
+    ("He says:” I live” and goes.", "He says: “I live” and goes."),
+    ("”Father”, He said, ” I thank Thee”.", "“Father”, He said, “I thank Thee”."),
+    ("” ‘I live’, he says” (ibid.).", "“‘I live’, he says” (ibid.)."),
+    ("« Si scires » and «donum Dei».", "“Si scires” and “donum Dei”."),
+])
+def test_one_way_quotation_marks_are_paired(read, shown):
+    assert M.curl_quotes(read) == shown
+
+
+def test_note_calls_come_off_and_figures_stay():
+    assert M._text("The Son1”. In chapter 3 of 1. Cor., light,2 and 12 men.") == (
+        "The Son”. In chapter 3 of 1. Cor., light, and 12 men.")
+
+
+@pytest.mark.parametrize("text", ["John 3:16 and", "q.23, a.1", "Ps.118, 5", "A.D.70, it",
+                                  "1,000 men", "1 Cor.3, 4"])
+def test_a_figure_closed_up_to_its_reference_is_no_note_call(text):
+    assert M.strip_calls(text) == text
+
+
+@pytest.mark.parametrize("change", [{"kind": "heading"}, {"show": ["Part I"]},
+                                    {"show": ["Part I", "The", "Plan"]}])
+def test_a_faulty_outline_entry_is_refused(change):
+    with pytest.raises(ValueError, match="outline entry 0"):
+        M.sections(BOOK, _book(), [{**OUTLINE[0], **change}, *OUTLINE[1:]])
+
+
+def test_dots_are_one_ellipsis():
+    assert M._text("Lord ..... have mercy") == "Lord … have mercy"
+    assert M._text("Lord... have mercy...") == "Lord… have mercy…"
+
+
+@pytest.mark.parametrize("book", M.BOOKS, ids=lambda b: b.slug)
+def test_a_book_builds_from_its_checked_text(book):
+    if not (TEXTS_DIR / f"{book.work}.json").exists():
+        pytest.skip("frozen OCR text not present")
+    doc = M.build_document(book)
+    assert (doc.title, doc.author) == (book.title, book.author)
+    assert len({p.anchor for p in doc.passages}) == len(doc.passages)
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert all(p.metadata["pages"]), p.anchor
+        assert not any(mark in p.content for mark in "^|*†‡«»"), p.anchor
+        assert p.content.count("“") == p.content.count("”"), p.anchor
+        # A mark turned the wrong way stands against a space or a word on its wrong side.
+        assert not re.search(r"“[\s’]|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.MARMION_LIFE.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_marmion_christ_the_life_of_the_soul():
+    doc = M.build_document(M.MARMION_LIFE)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert [sum(x.startswith(f"Part {n}, ") for x in labels) for n in ("I", "II")] == [6, 13]
+    assert labels[0].startswith("Part I, I. The Divine Plan of Our Adoptive Predestination")
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The Part's two groups open the conferences they stand over.
+    for group, conference in (("A. Death to Sin", "III. Delicta Quis Intelligit?"),
+                              ("B. Life for God", "V. The Truth in Charity")):
+        assert f"{group}\n\n{conference}" in text
+    # Others' matter before the text and the epigraph after it are left out (rule G).
+    assert "Mercier" not in text and "Imprimatur" not in text
+    # The Parts, groups and conferences with their subtitles; the numerals and Notes (100).
+    heads = [h for p in doc.passages for h in p.metadata.get("headings", [])]
+    assert len(heads) == 128
+    # Marmion's own notes at the end of a conference stay.
+    assert sum("Note" in p.content.split("\n\n") for p in doc.passages) == 4
