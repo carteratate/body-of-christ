@@ -132,14 +132,14 @@ LETTERS = tuple(
         (5, "thecompleteascet22liguuoft",
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
-STAGED = (HOLY_MASS, PREACHING, MISCELLANY, *LETTERS)
+STAGED = (PREACHING, MISCELLANY, *LETTERS)
 
 VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
-           VICTORIES, TRUE_SPOUSE, DIGNITY)
+           VICTORIES, TRUE_SPOUSE, DIGNITY, HOLY_MASS)
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").
-_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—]|$)")
+_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—*]|$)")
 # A call the OCR set off by a space ("kindled? 1 And", "Sales 3 set"): figures between
 # spaces, or before a dash or bracket. Alphonsus's own counts stand before a comma ("acts:
 # 1, Of the presence") or a stop ("1. The avoidance") and stay. Each volume's test pins
@@ -153,12 +153,12 @@ _ROMAN = re.compile(r"(?i)^(?=[ivxlc]+$)c{0,3}(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3
 # Books and works are cited capitalized ("Cant.", "Serm.", "Is."); a lowercase word with a
 # stop ends a sentence ("it is. 2"), save the reference's own markers ("v.", "chap.", "p.").
 _BOOKS = frozenset("""
-    Art Book Cap Chap Dist Ep Epist Hom Ibid Lib Op Sect Serm St Tom Tract Ver Vol Gen Ex
+    Art Book Cap Chap Dist Ep Epist Hom Ib Ibid Lib Op Sect Serm St Tom Tract Ver Vol Gen Ex
     Exod Lev Num Deut Jos Judg Kings Ps Psalm Prov Eccles Eccl Cant Wis Ecclus Is Isa Jer
     Lam Ezech Ezek Dan Os Joel Am Jon Mich Nah Hab Soph Agg Zach Mal Mach Matt Mark Luke
     John Act Acts Rom Cor Gal Eph Phil Col Thess Tim Tit Heb Jas Pet Apoc Rev
 """.split())
-_MARKERS = frozenset("v ver chap cap ch c l lib n p pp q a art d dist sec sect tom".split())
+_MARKERS = frozenset("v ver chap cap ch c l lect lib n p pp q a art d dist sec sect tom".split())
 # A day stands after its month ("September 2 or 10").
 _MONTHS = frozenset("""January February March April May June July August September October
     November December""".split())
@@ -387,7 +387,22 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
     i = k = 0
     while k < len(paras):
         entry = outline[i] if i < len(outline) else None
-        printed = entry["paras"] if entry else []
+        if entry and entry["kind"] == "cut":
+            # Text left out whole, named by how its first paragraph starts and how its last
+            # one ends: the Latin rubrics and prayers (rule E), an editor's appendix (rule G).
+            if paras[k].text.startswith(entry["starts"]):
+                last = next((j for j in range(k, len(paras))
+                             if paras[j].text.endswith(entry["ends"])), None)
+                if last is None:
+                    raise ValueError(f"{volume.title}: no end to the cut at "
+                                     f"{entry['starts']!r}")
+                trace += [(p, p.text, "dropped") for p in paras[k:last + 1]]
+                k = last + 1
+                i += 1
+                continue
+            printed = [entry["starts"]]
+        else:
+            printed = entry["paras"] if entry else []
         if entry and not printed:
             # A section the print gives no heading (the Dedication's inscription): its
             # `show` is the heading supplied, set on the section's first paragraph's page.
@@ -402,7 +417,8 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
                 out[-1].add(paras[k], text, entry.get("level", 1))
             i += 1
             continue
-        if entry and [p.text for p in paras[k:k + len(printed)]] == printed:
+        if entry and entry["kind"] != "cut" and (
+                [p.text for p in paras[k:k + len(printed)]] == printed):
             shown = entry.get("show", printed)
             kind, level = entry["kind"], entry.get("level", 1)
             for para, text in zip(paras[k:k + len(printed)], [*shown, *[None] * len(printed)]):
@@ -440,7 +456,7 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
         k += 1
     if i != len(outline) or held:
         raise ValueError(f"{volume.title}: outline entry {i} of {len(outline)} not found: "
-                         f"{outline[i]['paras'] if i < len(outline) else held!r}")
+                         f"{outline[i] if i < len(outline) else held!r}")
     if empty := [s.key for s in out if len(s.heads) == len(s.paragraphs)]:
         raise ValueError(f"{volume.title}: sections with no text: {empty}")
     return out
