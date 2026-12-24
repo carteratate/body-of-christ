@@ -197,6 +197,7 @@ SACRAMENTS_3 = Volume("preuss-pohle-10-sacraments-3", "sacramentsdogmat03pohluof
                               "Adapted and edited by Arthur Preuss; second, revised edition",
                               copyright=1917, nihil_obstat="15 Nov. 1917",
                               imprimatur="16 Nov. 1917", publisher="B. Herder Book Co."),
+                      adaptation="adapted and edited by Arthur Preuss",
                       first_published=1917)
 
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
