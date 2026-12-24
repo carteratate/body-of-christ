@@ -593,6 +593,9 @@ def test_letters_4_builds_whole():
     labels = dict((p.chapter_key.split("/")[-1], p.chapter_label) for p in doc.passages)
     assert not any("the same" in label.lower() for label in labels.values())
     assert doc.year == 1746 and doc.metadata["genre"] == "letter"
+    # Every letter of this volume prints its year.
+    dated = {p.chapter_key for p in doc.passages if re.search(r"1[67]\d\d", p.content)}
+    assert dated == set(chapters)
     text = "\n\n".join(p.content for p in doc.passages)
     # The editor's summaries and source lines (rule G), and the Latin letters.
     for gone in ("After the original", "After an old copy", "Si forsan opus",
@@ -600,7 +603,10 @@ def test_letters_4_builds_whole():
         assert gone not in text, gone
     # Numbers the text means, not note calls: money, pages, a count, a range.
     for kept in ("(deducting 43 carlini for binding), 30.10", "85.85", "look at page 8 of my work",
-                 "In all, 17 volumes", "De consensu, 26 to 31"):
+                 "In all, 17 volumes", "De consensu, 26 to 31",
+                 # His own place and date, which open like a source line ("From the original").
+                 "From the Mission at Nola, February 10, 1759.",
+                 "From the Mission at Nola, February 15, 1759."):
         assert kept in text, kept
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
