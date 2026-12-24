@@ -482,3 +482,42 @@ describe("library search: behaviour", () => {
     expect(perSearch).toBeLessThan(50);
   }, 30_000);
 });
+
+describe("Library search by a work's full title", () => {
+  // Pohle and Preuss's volumes as the pipeline builds them: a short title, and the title
+  // page's whole one in metadata.bibliography. Not in the live Library yet.
+  const volume = (title: string, full_title?: unknown) => ({
+    id: `pohle-${title}`, collection: "theologians", title, author: "Joseph Pohle, adapted by Arthur Preuss",
+    year: 1913, translation: null, chunk_count: 10, reader_access: "full",
+    metadata: { bibliography: full_title === undefined ? { publisher: "B. Herder" } : { full_title, publisher: "Nowhere Press" } },
+  }) as unknown as SourceDocument;
+  const added = [
+    volume("Christology", "Christology: A Dogmatic Treatise on the Incarnation"),
+    volume("Soteriology", "Soteriology: A Dogmatic Treatise on the Redemption"),
+    volume("Eschatology", "Eschatology, or The Catholic Doctrine of the Last Things: A Dogmatic Treatise"),
+    volume("Untitled Volume"),
+    volume("Odd Volume", 7),
+  ];
+  const extended = buildLibraryIndex(libraryOrder([...docs, ...added]));
+  const found = (query: string) => searchLibrary(extended, query).map((d) => d.title);
+
+  it("finds a work by words only its full title has", () => {
+    expect(found("Incarnation")).toContain("Christology");
+    expect(found("incarn")).toContain("Christology");
+    expect(found("treatise on the redemption")[0]).toBe("Soteriology");
+    expect(found("Pohle last things")).toEqual(["Eschatology"]);
+    expect(found("Christology: A Dogmatic Treatise on the Incarnation")[0]).toBe("Christology");
+  });
+
+  it("ranks a title that shows the words above a full title that hides them", () => {
+    const results = found("On the Incarnation");
+    expect(results[0]).toMatch(/incarnation/i);
+    expect(results.indexOf("Christology")).toBeGreaterThan(0);
+  });
+
+  it("reads nothing else of the bibliography, and copes without a full title", () => {
+    expect(found("Nowhere Press")).toEqual([]);
+    expect(found("Untitled Volume")).toEqual(["Untitled Volume"]);
+    expect(found("Odd Volume")).toEqual(["Odd Volume"]);
+  });
+});

@@ -133,6 +133,17 @@ def test_public_library_sends_only_the_public_metadata():
     assert pool.conn.fetch.await_args_list[0].args[0].startswith(sources._SOURCES_SQL.split("{")[0])
 
 
+def test_public_library_sends_only_the_full_title_of_a_bibliography():
+    sent = sources._public_metadata({
+        "source_key": "k", "bibliography": {
+            "full_title": "Christology: A Dogmatic Treatise on the Incarnation",
+            "publisher": "B. Herder", "supplied_pages": [{"scan": "x", "leaf": 10}]}})
+    assert sent == {"bibliography": {
+        "full_title": "Christology: A Dogmatic Treatise on the Incarnation"}}
+    for none in ({}, {"publisher": "B. Herder"}, {"full_title": None}, "text", None):
+        assert sources._public_metadata({"bibliography": none}) is None
+
+
 def test_public_library_does_not_reach_the_database_while_fresh():
     pool = FakePool()
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
