@@ -570,6 +570,10 @@ def test_letters_3_builds_whole():
     assert "I must give 10 per cent. of my pension" in text
     assert A._keeps("sub die 23 Septembris", 7)
     assert "In § 2 and 3 of this Rule" in text
+    # A heading's year is no note number.
+    assert "The Same Rule approved by the King, but under another Form, in 1780" in text
+    # The label that says the secretary wrote Letter 845.
+    assert "(Letter written by order of the saint.)" in text
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p)
