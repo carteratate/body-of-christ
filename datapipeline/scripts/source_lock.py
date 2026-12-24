@@ -137,6 +137,10 @@ _UNREGISTERED_NOTES = {
     "apostolic-exhortations/amoris-laetitia.html":
         "the English page, which only links the PDF; the text is read from "
         "amoris-laetitia.pdf (5.4)",
+    # R6 planned Koch-Preuss vol. V from this copy; docs/research/R6-editions.md says why not.
+    "_incoming/theologians/bwb_C0-BOH-771_5/bwb_C0-BOH-771_5_djvu.txt":
+        "Koch-Preuss vol. V's second edition, the scan R6 planned; the work is read from "
+        "bwb_S0-EJP-278 instead (5.6c)",
     # Chadwick's Stromata III (#399), read through the OCR tool's frozen text.
     **{f"church-fathers/alexandrianchris012826mbp/alexandrianchris012826mbp_{kind}":
        "the scan Stromata III's English is read from, through ocr/texts/"

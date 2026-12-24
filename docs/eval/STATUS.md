@@ -4,10 +4,13 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (24 Dec 2026): Experiment 006 is built, rehearsed and revised after Carter's review (a second
-version of the new prompt, and ten questions asked three times). It has bought nothing and judged nothing.
-It waits for his approval of the final prompt and the spend.** Everything about it is in
-[`experiment-006.md`](experiment-006.md).
+**Now (24 Dec 2026): Experiment 006 has answered its first 30 questions, the ten repeated ones, and a
+follow-up on the same 30. It waits for Carter's decision on the remaining 45 development questions.**
+Without the three rules that pick cards after the AI ranking, results scored about 6.7 points of 100 higher on
+the 28 averaged questions, with every list cut to production's length. The new prompt was not better than today's.
+Adding back a place for every collection lost about 0.8 of a point (exploratory). That is mostly the effect of the cut: uncut,
+the place costs almost nothing, but the lists then average about 60 cards instead of 23. $1.12 of the $8 is spent. Production is
+unchanged, and the 25 held-back questions are untouched. Results and limits: [`experiment-006.md`](experiment-006.md).
 
 ## Questions
 
@@ -38,6 +41,9 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 22 Dec | `stabilization`, `stability-prod*` | How much do results move when nothing changed? ([`stabilization-study.md`](stabilization-study.md)) | Not reported here yet; the runs are saved |
 | 22 Dec | `final-pick-free`, `final-pick-30*`, `final-pick-100` | Is the final AI step worth having? | Better by 3 to 4 points of 100 on 21 open questions (+4.4, range +0.7 to +7.9, on 13; +2.4, range −1.1 to +5.8, on 8). The setup without it showed more cards (about 27 against 23), so part of the gap may be length. Experiment 006 removes that difference |
 | 23 Dec | `exp006-preview*` | Does Experiment 006's machinery work on real data? | A preview made from earlier searches. About half its passages have no grade, so it proves nothing about quality |
+| 24 Dec | `exp006-dev-30` | Which rules and which prompt show the best passages? | No rules: +6.7 (95% range 4.1 to 9.9). The new prompt instead of today's: −0.7 without rules, +0.3 with them, both unclear |
+| 24 Dec | `exp006-dev-30-draw1`, `-draw2` | Does a second and third AI answer change that? | No for the rules (+9.4, +9.0, +9.1 on ten questions). The better prompt switched on 6 of the 10 |
+| 24 Dec | `exp006-dev-30-c5` | Is a place for every collection worth keeping once the limits go? (exploratory) | Not as it stands: −0.8 (95% range −1.6 to −0.1, unclear on the stricter range) against no rules when lists are cut to production's length, and the judge preferred no rules on 21 questions to 2. Uncut, −0.04, counting the passages alone |
 
 ## Known limits of the measures
 
@@ -46,9 +52,15 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 - "Useful passages" is nearly full at about 23 cards, so it hardly separates good long lists.
 - The two grades of a whole list (variety, usefulness as a whole) are mostly 3 of 4, so they
   separate little.
+- **A missing central source barely costs anything.** A question that names a book can score well without it
+  ([`experiment-006.md`](experiment-006.md), "What the scores miss").
+- **An exceptional passage earns little more than a strong one outside the first ten places:** on average 1 point in a list of 5 and
+  0.2 in a list of 20, before ranking. Ranking adds to that in the first ten places, and nothing after them.
 
 ## Deferred
 
+- **Question fulfilment as a dimension of its own:** did the list contain what the question named or could not do without?
+  Recorded from Experiment 006's follow-up; no score changes until Carter decides.
 - **Relevance and priority as separate scores.** Compare one score (as now), two scores from one answer
   (how relevant a passage is; how much it adds to this selection), and possibly an ordered selection made by
   the model. Needed before any prompt that scores priority could feed the relevance percentage readers see. Why:

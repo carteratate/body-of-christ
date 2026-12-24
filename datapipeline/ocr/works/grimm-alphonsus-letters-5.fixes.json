@@ -1,0 +1,4483 @@
+[
+ {
+  "passage": "0001",
+  "find": "Signer Giam",
+  "replace": "Signor Giam",
+  "why": "p. 3: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "ARIENZO, July 8, 1771.",
+  "replace": "Arienzo, July 8, 1771.",
+  "why": "p. 3: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "this note book",
+  "replace": "this note-book",
+  "why": "p. 4: 'note-/book' is broken at the line end; the book prints 'note-book' inside a line (p. 6). Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Agata. P. S. I",
+  "replace": "Agata.\n\n[P. S.] I",
+  "why": "p. 5: '[P. S.]' stands in brackets and opens its own paragraph in the print. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Moschini. After the original",
+  "replace": "Moschini.\n\nAfter the original",
+  "why": "p. 5: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "ARIENZO, July 28, 1771.",
+  "replace": "Arienzo, July 28, 1771.",
+  "why": "p. 5: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Sant' Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 6: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "ARIENZO, August 1, 1771.",
+  "replace": "Arienzo, August 1, 1771.",
+  "why": "p. 6: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "the proofreader to",
+  "replace": "the proof-reader to",
+  "why": "p. 6-7: 'proof-/reader' is broken at the page turn; the book prints 'proof-reader' inside a line. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "Sant' Agata. [P. S.]",
+  "replace": "Sant' Agata.\n\n[P. S.]",
+  "why": "p. 7: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "Rome. LETTER 245.",
+  "replace": "Rome.\n\nLETTER 245.",
+  "why": "p. 8: the letter's heading is its own line in the print; the OCR joined it to the source line. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "ARIENZO, August 18, 1771. Most",
+  "replace": "Arienzo, August 18, 1771.\n\nMost",
+  "why": "p. 8: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "Sant' Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 9: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "ARIENZO, September 1, 1771.",
+  "replace": "Arienzo, September 1, 1771.",
+  "why": "p. 9: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "Sant' Agata. [P. S.]",
+  "replace": "Sant' Agata.\n\n[P. S.]",
+  "why": "p. 10: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "archives of Father\n\n",
+  "replace": "archives of Father General at Rome.\n\n",
+  "why": "p. 10: the last line of the source line, 'General at Rome.', was filed as a note; restored. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "ARIENZO, October 3, 1771.",
+  "replace": "Arienzo, October 3, 1771.",
+  "why": "p. 11: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "proof reader",
+  "replace": "proof-reader",
+  "why": "p. 11: 'proof-/reader' is broken at the line end; the book prints 'proof-reader' inside a line. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "Sant' Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 12: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "ARIENZO, October 3, 1771. Most",
+  "replace": "Arienzo, October 3, 1771.\n\nMost",
+  "why": "p. 12: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "more to add. With best",
+  "replace": "more to add.\n\nWith best",
+  "why": "p. 13: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Sant' Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 13: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "[ARIENZO, November, 1771.]",
+  "replace": "[Arienzo, November, 1771.]",
+  "why": "p. 13: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "teaching, but\n\no * because",
+  "replace": "teaching, but because",
+  "why": "p. 14-15: the sentence runs on over the page turn; the OCR broke the paragraph and read specks as 'o *'. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Heresies^ which",
+  "replace": "Heresies, which",
+  "why": "p. 15: OCR misread the comma as a caret. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "near ing",
+  "replace": "nearing",
+  "why": "p. 15: OCR split the word. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "Sant' A gat a.",
+  "replace": "Sant' Agata.",
+  "why": "p. 15: OCR split the word. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "secretary.^ Don",
+  "replace": "secretary.]1 Don",
+  "why": "p. 16: OCR misread the closing bracket and the note call. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "back ground",
+  "replace": "background",
+  "why": "p. 16: the word is broken at the line end in the print. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "Naples. * To",
+  "replace": "Naples. To",
+  "why": "p. 16: a speck was read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "[ARIENZO, January, 1772.]",
+  "replace": "[Arienzo, January, 1772.]",
+  "why": "p. 17: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Sant' Agata. [P. S.]",
+  "replace": "Sant' Agata.\n\n[P. S.]",
+  "why": "p. 18: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "ARIENZO, February 22, 1772. Illustrious",
+  "replace": "Arienzo, February 22, 1772.\n\nIllustrious",
+  "why": "p. 19: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "\"'Let the",
+  "replace": "\"Let the",
+  "why": "p. 19: a speck was read as a second quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "I ask, you to",
+  "replace": "I ask you to",
+  "why": "p. 20: a stray stroke between the words was read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "an answer at much pleased",
+  "replace": "an answer at once. I am sending you a special messenger. I should be much pleased",
+  "why": "p. 20-21: the last line of p. 20 was filed as a note; restored to the text. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "o'clock. I remain",
+  "replace": "o'clock.\n\nI remain",
+  "why": "p. 21: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "Sant' Agata. After an old",
+  "replace": "Sant' Agata.\n\nAfter an old",
+  "why": "p. 21: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "[ARIENZO, beginning of April, 1772.]",
+  "replace": "[Arienzo, beginning of April, 1772.]",
+  "why": "p. 21: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "Heresies?",
+  "replace": "Heresies.2",
+  "why": "p. 22: the full stop and the raised note figure 2 were read as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "ARIENZO, 1772. Your",
+  "replace": "Arienzo, 1772.\n\nYour",
+  "why": "p. 22: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "ad-given to the famous Tanucci by the saint in this letter. But we have here a dedicatory epistle in which fulsomeness usually abounds; besides\", the saint employs this means to further influence the minister to favor good books and prevent the circulation of dangerous ones. It must be said, furthermore, that Tanucci, though a regalist of the most advanced school, and, as such, opposed to the Church and Religious Orders in very many respects, was not a renegade, nor an avowedly impious man. He possessed, indeed, deep feelings of piety which he manifested particularly at his death, as may be seen in his \" Life\" written by Signor Pietro Ulloa, the Duke of Lauria. It appears that he had already done much for the good of religion, for which he deserved the praise given him by the saint. The following we take from Father Tannoia: \" Alphonsus had frequently represented to Marquis Tanucci, the Prime Minister, the great evils resulting from the introduction of bad books into the kingdom, and the wise and religious minister did not fail to apply suitable legislation to the matter. The introduction of these books was prohibited.\" — \" Life of St. Alphonsus\", vol. ii. b. iii. ch. 50. mirable zeal",
+  "replace": "admirable zeal",
+  "why": "p. 23-24: the foot-note on Tanucci ('given to the famous Tanucci ... b. iii. ch. 50.') ran into the text; removed, and 'ad-/mirable' joined over the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "Sant' Agata. After the folio",
+  "replace": "Sant' Agata.\n\nAfter the folio",
+  "why": "p. 24: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "House at\n\nGirgenti",
+  "replace": "House at Girgenti",
+  "why": "p. 25: the addressee runs over two lines in the print; the OCR split it into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "ARIENZO, May 14, 1772.",
+  "replace": "Arienzo, May 14, 1772.",
+  "why": "p. 25: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "\n\n1 The letter of Father Blasucci, to which the saint replies, is as follows:\n\n\" Live Jesus, Mary, and Joseph!\n\nRight Reverend and Most Dear Father: If I have delayed writing to you for reasons which I shall presently mention, let this long letter compensate for my remissness. In the first place, however, let me wish you the fulness of the joys of Easter-tide, and beg our dear Lord to preserve you and shower upon you his choicest blessings. My health is much better than usual. Father Guiliano and Brother Vincenzo have frequently been down with the tertian fever since last November; but, at present, they are convalescent. The other members of the Community are still on the missions, which, thanks be to God, are very successful, being well-attended and productive of much good. The Fathers will return home toward the end of May. They are working, as they have been all along, with pleasure and in harmony, without sparing themselves.",
+  "replace": "",
+  "why": "p. 25: the foot-note (Father Blasucci's letter) ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "continues": true,
+  "why": "p. 25-26: 'not having informed me' continues 0019's sentence ('thankful to your Reverence for'). Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "\" I come now to what is of particular interest. God has been pleased to try us in a fierce tempest of persecution which lasted from February 16 to April 3. On the latter date, thanks to the special protection of God and our most holy Mother Mary, a great calm ensued. I did not wish to let you know of this storm till the end, whether favorable or adverse, had been reached. Indeed, I should only have grieved you by my recital, and should not have been able to console you until it was too late.\n\n\"The cause of this persecution was as follows:' Mgr. Lanza dismissed from his seminary a professor of Holy Scripture named, Don Giuseppe Cannella, a chaplain of the cathedral and a native of not",
+  "replace": "not",
+  "why": "p. 25: the foot-note (Father Blasucci's letter) ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "\n\nGirgenti. The reason for this was, as is now current among the people, that he taught the young theologians and others in the seminary, erroneous, heretical, and Jansenistic doctrines, in contradiction to the Bull Unigenitus of Clement XI., which condemns the one hundred and one propositions of Quesnelle, Michael Baius, and others. After vainly admonishing the professor twice to be more cautious in his expressions, his Lordship, as report has it, expelled him from the seminary, and forbade him to hear confessions.",
+  "replace": "",
+  "why": "p. 26: the foot-note (Father Blasucci's letter) ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "continues": true,
+  "why": "p. 27: 'caused me much anxiety' continues 0020's sentence ('such knowledge would have'). Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "\" At first, this action of the prelate was considered unjust, im prudent, and ill-advised; for his Lordship, having received secret denunciations against the professor from the seminary, and not wishing to reveal to anyone the real reasons for the removal, has maintained a silence that is still unbroken. Accordingly, the townspeople, a curious, discontented set, knowing only what was on the surface, and imagining according to their own caprice the motives that could induce the bishop to such an action, began to revile first the prelate, then Signor Papi and myself, thinking that both of us had counselled and approved this step. They called us foolish, ignorant, senseless, etc. Seeing, however, that they could not in any way injure his Lordship, or the dean, Signor Papi, com-Diota est nniversa civitas contra me, folium qjtod vcnto rapitur [they turned against me, the leaf made the sport of the wind], determined to scatter the fragments of that poor leaf through the air, and, if possible, annihilate me. The principal personages of the place, therefore, in order to cast an insult in the face of the bishop and cause him grief at our removal from Girgenti, and at having himself known in Palermo as an ignorant and ill-advised prelate, instigated Cannella to repair to Palermo, to publish and denounce the alleged misconduct of his Lordship, of myself, and of my companions. The charges against us, thanks be to God, were, that we taught Probabilism, were followers of the Jesuits, and maintained the doctrine of Molina on grace rather than the sound teaching which is, according to the extravagant and fanatical notions of Cannella, that of Jansenius, Quesnelle, and their adherents.\n\n\"Cannella departed for Palermo on the 22d of February, taking with him fourteen letters of introduction to persons in the capital, renowned for their dignity, learning, and standing. Post after post, he wrote to his patrons and friends at Girgenti of the triumphs he caused",
+  "replace": "caused",
+  "why": "p. 26-27: the foot-note (Father Blasucci's letter) ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "had achieved, the applause with which he was received, and the praises lavished upon his doctrines and extravagant vagaries. With equal effrontery, he announced the speedy expulsion of those resuscitated Jesuits and Molinists, meaning ourselves, who, even as their predecessors had once persecuted the ablest theologians of the Jansenistic tenets in France, were now persecuting the most renowned exponent of that School at Girgenti.\n\n\" These crafty and meaningless communications set our adversaries all aglow with enthusiasm, and they began their song of triumph before the victory was gained. All this time, I said nothing, but remaining quiet, as one unaffected by such uproar, continued in peace and tranquillity, perfectly resigned to the holy will of God. I did not neglect, however, by prayers, novenas, disciplines in common, and generous alms, to implore God and the Blessed Virgin to allay the tempest.\n\n\" As soon as it became known in the town that our departure was only a matter of time, many pious persons made vows, novenas, fasts on bread and water, and had Masses said, etc., that Satan, justly offended at the immense good we were effecting here by our missions, might not exult in our expulsion.\n\n\" A good priest at Palermo, one from whom I did not expect such kindness, kept me informed of all that Cannella said and did against us in his endeavors to induce a member of the Council, Signor Targianni, to have a memorial against us presented at the court of Naples. Acting upon this positive information, I wrote to Signor Targianni acquainting him of the true state of affairs. I explained to him the system of doctrine we follow, and our manner of life at Girgenti, in nowise contrary to the decrees of the king. This last I mentioned because our enemies had threatened to accuse us of making a foundation without the royal approbation.",
+  "replace": "",
+  "why": "p. 27: the whole passage is foot-note (Father Blasucci's letter); removed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "continues": true,
+  "why": "p. 28: 'gone about the ruin of our house' continues 0021's sentence ('Our friends had, indeed,'); 0022 is all foot-note. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "\" Signor Targianni answered me very kindly that he was quite indifferent with regard to the whole proceeding, and that he would not interfere in the least. As I enclose his letter copied by Father Giuliano, you will be able to judge for yourself. Certain it is, that this member of the Council is pleased with our manner of life and the other items mentioned in my letter to him. But as he writes to me in the capacity of a minister of the king, using the royal seal, and superscribing ' Official', he writes somewhat re-gone",
+  "replace": "gone",
+  "why": "p. 27-28: the foot-note (Father Blasucci's letter) ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0023",
+  "find": "\n\nservedly, though with sufficient clearness for one to divine his meaning. His reply has pleased Mgr. Lanza very much. At present, quiet is completely restored. At Palermo the people are un deceived, and everyone is speaking in the highest terms of the prelate. Cannella, abandoned by all, is in the hands of the Tribunal of the Holy Office to defend, if he can, his heretical propositions.\n\n\" Now that the criminality of Cannella is known, the people speak of his Lordship and myself in a very different strain. For six weeks, they have called after me: Crucifige; [Crucify him!] now they chant, Hosanna, and Benedictus qui venit [Blessed is he that cometh]! Their execration of us was changed into veneration, particularly after the exercises, which I conducted for the nobility of Girgenti, who came in crowds, and derived much fruit and satisfaction from them. Digitus Dei est hic [The finger of God is here]. It is, indeed, his pure goodness, and a tender proof of his special protection, for which I have thanked him, and shall thank him eternally, and I ask your Lordship to unite with me.",
+  "replace": "",
+  "why": "p. 28: the foot-note (Father Blasucci's letter) ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "continues": true,
+  "why": "p. 29: 'much on these subjects' continues 0023's sentence ('when I, who have written so'). Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "\" I have been told that a brother of Cannella, a Capuchin, has written to your Lordship all manner of evil about me. Do not believe a word of it. God, the Defender of innocence, has brought the truth to light. He knows the prudence, disinterestedness, and caution I maintain in my relations with the bishop, and that I do not meddle in anything that does not pertain to my ministry. Vice wishes to triumph without opposition; but when there is question of faith, of religion, and of the common weal, every good Christian is a soldier of Jesus Christ.\n\n\" I intended to visit you after Easter, but his Lordship is unwilling that I should go just now, and I must obey. No more at present. I kiss your Lordship's hand, and on my knees, crave your blessing.\n\nYour Lordship's\n\nMost unworthy servant and son in Jesus Christ,\n\nPIETRO PAOLO BLASUCCI, GIRGENTI, April 12, 1772. of the Most Holy Redeemer.\" much",
+  "replace": "much",
+  "why": "p. 28-29: the foot-note (Father Blasucci's letter) ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "\n\nMarco has passed an easy night, and will continue to get well, as Mgr. Lucci, the Bishop of Bovino, who loved him so much, has obtained this favor for him.' He then took two small pictures, one of the crucifixion, the other of our Lady, and said that they should be sent to the marquis, to be placed under his pillow, and that we should rest assured that the marquis would recover his health. The courier was despatched with the pictures, and in reply was told that on the same night on which the servant of God had said the above, the marquis had improved. He afterward recovered perfect health, as the servant of God had foretold.\"",
+  "replace": "",
+  "why": "p. 30: the second half of the foot-note on Marquis de Marco ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Holy Redeemer. After the original",
+  "replace": "Holy Redeemer.\n\nAfter the original",
+  "why": "p. 31: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0027",
+  "find": "Signer Giam",
+  "replace": "Signor Giam",
+  "why": "p. 32: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "ARIENZO, May 31, 1772.",
+  "replace": "Arienzo, May 31, 1772.",
+  "why": "p. 32: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "responsibility. I shall send",
+  "replace": "responsibility.\n\nI shall send",
+  "why": "p. 33-34: 'I shall send you' opens a new paragraph at the top of p. 34; the OCR joined it to the one before. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "Sant' Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 34: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "ARIENZO, June 15, 1772. Most",
+  "replace": "Arienzo, June 15, 1772.\n\nMost",
+  "why": "p. 34: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "as many of the\n\n1 \" Practice of the Confessor for the Worthy Exercise of his Letter,",
+  "replace": "as many of the Letter,",
+  "why": "p. 34-35: the foot-note ran into the text in the middle of a sentence; removed and the sentence joined. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "Sant' Agata. [P. S.]",
+  "replace": "Sant' Agata.\n\n[P. S.]",
+  "why": "p. 35: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "second Volume",
+  "replace": "second volume",
+  "why": "p. 35: the print has a small 'v'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "mark - -.",
+  "replace": "mark -|-.",
+  "why": "p. 35: the printed mark is a cross made of two dashes and an upright stroke; the OCR lost the upright. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "ARIENZO, June 15, 1772.",
+  "replace": "Arienzo, June 15, 1772.",
+  "why": "p. 36: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "Sant' Agata. [P. S.]",
+  "replace": "Sant' Agata.\n\n[P. S.]",
+  "why": "p. 38: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0034",
+  "find": "ARIENZO, July 12, 1772.",
+  "replace": "Arienzo, July 12, 1772.",
+  "why": "p. 39: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "Signer Mos",
+  "replace": "Signor Mos",
+  "why": "p. 39: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "heard from you. With sincerest",
+  "replace": "heard from you.\n\nWith sincerest",
+  "why": "p. 40: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Sant' Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 40: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "ARIENZO, July 15, 1772.",
+  "replace": "Arienzo, July 15, 1772.",
+  "why": "p. 41: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Sant' Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 43: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "ARIENZO, July 30, 1772.",
+  "replace": "Arienzo, July 30, 1772.",
+  "why": "p. 43: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Signer Mos",
+  "replace": "Signor Mos",
+  "why": "p. 43: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Signer Oro",
+  "replace": "Signor Oro",
+  "why": "p. 43: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "every - one",
+  "replace": "everyone",
+  "why": "p. 45-46: the word is broken at the page turn ('every-/one'); the book prints 'everyone' inside a line. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "I fit were",
+  "replace": "If it were",
+  "why": "p. 46: OCR misdivided the words. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "previous ones. With the",
+  "replace": "previous ones.\n\nWith the",
+  "why": "p. 47: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "Sant' Agata. [P. S.]",
+  "replace": "Sant' Agata.\n\n[P. S.]",
+  "why": "p. 47: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "House at\n\nGirgenti.",
+  "replace": "House at Girgenti.",
+  "why": "p. 47: the addressee runs over two lines in the print; the OCR split it into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "ARIENZO, August 5, 1772.",
+  "replace": "Arienzo, August 5, 1772.",
+  "why": "p. 47: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "[ARIENZO, August, 1772.] Reverend",
+  "replace": "[Arienzo, August, 1772.]\n\nReverend",
+  "why": "p. 49: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "Signer Fat",
+  "replace": "Signor Fat",
+  "why": "p. 50: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "(in a lo tengono",
+  "replace": "(ma lo tengono",
+  "why": "p. 50: OCR misread the Italian 'ma'. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "since sic-mil malitiam",
+  "replace": "since sumit malitiam",
+  "why": "p. 51-52: OCR misread the Latin 'su-/mit', broken at the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "qucest. 74",
+  "replace": "quæst. 74",
+  "why": "p. 52: OCR misread the Latin. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "potcst",
+  "replace": "potest",
+  "why": "p. 52: OCR misread the Latin. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "alio modo dc ipsa",
+  "replace": "alio modo de ipsa",
+  "why": "p. 52: OCR misread the Latin. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "non est pcccatum mortalc; into quandoque est venialc tan-turn,",
+  "replace": "non est peccatum mortale; imo quandoque est veniale tantum,",
+  "why": "p. 52: OCR misread the Latin; 'tan-/tum' is broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "pec cato",
+  "replace": "peccato",
+  "why": "p. 52: OCR split the word. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "pr&dicare",
+  "replace": "prædicare",
+  "why": "p. 52: OCR misread the Latin. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "delectatio, qua? sic est dc cogitatione",
+  "replace": "delectatio, quæ sic est de cogitatione",
+  "why": "p. 52: OCR misread the Latin. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "mortalis, scd quandoque",
+  "replace": "mortalis, sed quandoque",
+  "why": "p. 52: OCR misread the Latin. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "Unde nee consensus in talent",
+  "replace": "Unde nec consensus in talem",
+  "why": "p. 52: OCR misread the Latin. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "words: nee consensus",
+  "replace": "words: nec consensus",
+  "why": "p. 52: OCR misread the Latin. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "not in -the object",
+  "replace": "not in the object",
+  "why": "p. 52: a speck was read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "objecti malt.",
+  "replace": "objecti mali.",
+  "why": "p. 52: OCR misread the Latin. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "Stampo in",
+  "replace": "Stampò in",
+  "why": "p. 52: OCR lost the accent. Checked against the page image."
+ },
+ {
+  "passage": "0049",
+  "find": "nid absit periculum prox-imum",
+  "replace": "nisi absit periculum proximum",
+  "why": "p. 52-53: OCR misread 'nisi'; 'prox-/imum' is broken at the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "conclude there from",
+  "replace": "conclude therefrom",
+  "why": "p. 53: the word is broken at the line end in the print. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "state of natnra pura",
+  "replace": "state of natura pura",
+  "why": "p. 53: OCR misread the Latin. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "''Which are the two feet",
+  "replace": "\"Which are the two feet",
+  "why": "p. 54: OCR read the opening quotation mark as two apostrophes. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "criminal. \"Serm. in illud Sap: Sapient? a vincit ma/itiam\" See",
+  "replace": "criminal.\" Serm. in illud Sap: Sapientia vincit malitiam. See",
+  "why": "p. 54: OCR misread 'Sapientia vincit malitiam.'; the print also misplaces the quotation marks ('criminal. \"Serm. ... malitiam.\"'): the quotation from St. Bernard ends at 'criminal', and the reference after it has no opening mark, so the mark after 'criminal.' closes the quotation and the one after 'malitiam.' is left out (printer's slip). Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "sincerely for it. I have nothing",
+  "replace": "sincerely for it.\n\nI have nothing",
+  "why": "p. 54: 'I have nothing more to say' opens a new paragraph in the print; the OCR joined it to the one before. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Jesus Christ. With the",
+  "replace": "Jesus Christ.\n\nWith the",
+  "why": "p. 54: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "Sant' Agata. After an old",
+  "replace": "Sant' Agata.\n\nAfter an old",
+  "why": "p. 54: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "To Signer Giambattista. emondini.",
+  "replace": "To Signor Giambattista Remondini.",
+  "why": "p. 54: OCR 'Signer' for 'Signor'; the 'R' of 'Remondini' failed to print (only a trace of it shows). Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "ARIKN/.O, August",
+  "replace": "Arienzo, August",
+  "why": "p. 54: OCR misread the small capitals of the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0052",
+  "find": "Passion.* I",
+  "replace": "Passion.2 I",
+  "why": "p. 55: the raised note figure 2 was read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "misinterpretation. With",
+  "replace": "misinterpretation.\n\nWith",
+  "why": "p. 57: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "Sant' Agata. [P. S.]",
+  "replace": "Sant' Agata.\n\n[P. S.]",
+  "why": "p. 57: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "ARIENZO, September 7, 1772.",
+  "replace": "Arienzo, September 7, 1772.",
+  "why": "p. 58: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "continues": true,
+  "why": "p. 59: 'serves as the foundation' continues 0055's sentence ('in a clear light, and'). Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "\" Dissertatio de usu moderate opinionis probabilis.\" serves",
+  "replace": "serves",
+  "why": "p. 58-59: the foot-note of p. 58 ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "question i, after",
+  "replace": "question 1, after",
+  "why": "p. 59: the print has the figure 1 (old style), read as 'i'. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "sheet.which",
+  "replace": "sheet which",
+  "why": "p. 60: a speck was read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Sant' Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 60: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Signer Giu",
+  "replace": "Signor Giu",
+  "why": "p. 61: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "ARIENZO, October 19, 1772. Most",
+  "replace": "Arienzo, October 19, 1772.\n\nMost",
+  "why": "p. 61: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "to be bound. With",
+  "replace": "to be bound.\n\nWith",
+  "why": "p. 62: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "Sant' Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 62: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "Signer Giam",
+  "replace": "Signor Giam",
+  "why": "p. 62: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0059",
+  "find": "ARIENZO, October 29, 1772.",
+  "replace": "Arienzo, October 29, 1772.",
+  "why": "p. 62: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "Sant' Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 64: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "ARIENZO, November 17, 1772.",
+  "replace": "Arienzo, November 17, 1772.",
+  "why": "p. 64: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "piu Dei",
+  "replace": "più Dei",
+  "why": "p. 65: the print has the accent, 'più'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "Agata. \\P. S.~\\ I",
+  "replace": "Agata.\n\n[P. S.] I",
+  "why": "p. 66: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before and misread the brackets. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "ARIENZO, January 31, 1773.",
+  "replace": "Arienzo, January 31, 1773.",
+  "why": "p. 66: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "work 3 contains",
+  "replace": "work 1 contains",
+  "why": "p. 68: the raised note figure is 1 in the print, read as 3. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "Thomas a Kempis",
+  "replace": "Thomas à Kempis",
+  "why": "p. 68: the print has the accent, 'à Kempis'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 69: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "ARIENZO, March 2, 1773.",
+  "replace": "Arienzo, March 2, 1773.",
+  "why": "p. 69: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "of your books. With sentiments",
+  "replace": "of your books.\n\nWith sentiments",
+  "why": "p. 70: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "Agata. P. S. I",
+  "replace": "Agata.\n\n[P. S.] I",
+  "why": "p. 70: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before and lost the square brackets. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "ARIENZO, March 27, 1773. Most IllustiB^us Sir: ^Only",
+  "replace": "Arienzo, March 27, 1773.\n\nMost Illustrious Sir: Only",
+  "why": "p. 70: the dateline is its own line in the print, with the place in small capitals, written in normal case; a library stamp garbled 'Illustrious' and put a mark before 'Only'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "some serio<^?liifss^uight be",
+  "replace": "some serious illness might be",
+  "why": "p. 70: 'serious illness might' garbled by the library stamp. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "and' particularly",
+  "replace": "and particularly",
+  "why": "p. 71: a speck was read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "cost me -a great",
+  "replace": "cost me a great",
+  "why": "p. 71: a speck was read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "Whenthewholebookisfinished",
+  "replace": "When the whole book is finished",
+  "why": "p. 71: words run together by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 72: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "ARIENZO, April 25, 1773.",
+  "replace": "Arienzo, April 25, 1773.",
+  "why": "p. 72: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 73: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "ARIENZO, May 8, 1773. Most",
+  "replace": "Arienzo, May 8, 1773.\n\nMost",
+  "why": "p. 74: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 74: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "ARIENZO, May 27, 1773.",
+  "replace": "Arienzo, May 27, 1773.",
+  "why": "p. 75: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "Divine Office. I remain",
+  "replace": "Divine Office.\n\nI remain",
+  "why": "p. 76: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "Agata. After the original preserved in the archives of Father General at Rome.\n\nLETTER 274.",
+  "replace": "Agata.\n\nAfter the original preserved in the archives of Father General at Rome.\n\nLETTER 274.",
+  "why": "p. 76: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "[ARIENZO, June 1773.] Most",
+  "replace": "[Arienzo, June 1773.]\n\nMost",
+  "why": "p. 76: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "Passion']",
+  "replace": "Passion]",
+  "why": "p. 76: the print has only the closing bracket; the OCR added an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "Agata. After",
+  "replace": "Agata.\n\nAfter",
+  "why": "p. 76: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "ARIENZO, June 19, 1773. Most",
+  "replace": "Arienzo, June 19, 1773.\n\nMost",
+  "why": "p. 77: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 77: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "ARIENZO, July 10, 1773.",
+  "replace": "Arienzo, July 10, 1773.",
+  "why": "p. 78: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "Fenelon's",
+  "replace": "Fénelon's",
+  "why": "p. 78: the print has the accent, 'Fénelon's'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "matter, I\n\npray you.",
+  "replace": "matter, I pray you.",
+  "why": "p. 78: no new paragraph in the print; the OCR split the sentence. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 78: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "To Signer",
+  "replace": "To Signor",
+  "why": "p. 79: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "ENZO, beginning",
+  "replace": "[Arienzo, beginning",
+  "why": "p. 79: the OCR lost the bracket and first letters of the dateline '[Arienzo' (small capitals, written in normal case). Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "Signer Moschini",
+  "replace": "Signor Moschini",
+  "why": "p. 79: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 80: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "ARIENZO, August 21, 1773.",
+  "replace": "Arienzo, August 21, 1773.",
+  "why": "p. 80: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "Fenelon's",
+  "replace": "Fénelon's",
+  "why": "p. 81: the print has the accent, 'Fénelon's'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "XIV. 's Pontificate",
+  "replace": "XIV.'s Pontificate",
+  "why": "p. 81: 'XIV.'s' is one word in the print. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 82: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "insertion.\n\n0\n\nLive",
+  "replace": "insertion.\n\nLive",
+  "why": "p. 82: a speck was read as '0'; removed. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "ARIENZO, August 26, 1773.",
+  "replace": "Arienzo, August 26, 1773.",
+  "why": "p. 82: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "therefore> not",
+  "replace": "therefore, not",
+  "why": "p. 83: a comma was read as '>'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "approbations et confir-matfone Congregation is SS.",
+  "replace": "approbatione et confirmatione Congregationis SS.",
+  "why": "p. 83: OCR misread the italic Latin; 'confirmatione' is broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "mis-sionibus, prcesertim",
+  "replace": "missionibus, præsertim",
+  "why": "p. 83: OCR misread 'præsertim'; 'missionibus' is broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "addicto-rum",
+  "replace": "addictorum",
+  "why": "p. 83: 'addictorum' is broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "To the same.",
+  "replace": "To the Same.",
+  "why": "p. 84: the print has 'Same' with a capital (the S is damaged). Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "ARIENZO, September 23, 1773.",
+  "replace": "Arienzo, September 23, 1773.",
+  "why": "p. 84: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "Mandri-cardo",
+  "replace": "Mandricardo",
+  "why": "p. 85: the name is broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "Sant* Agata. After the original preserved infcthe",
+  "replace": "Sant' Agata.\n\nAfter the original preserved in the",
+  "why": "p. 85: the apostrophe was read as an asterisk and a speck as letters; the editor's source line is its own paragraph in the print. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "LETTER 28l.",
+  "replace": "LETTER 281.",
+  "why": "p. 85: the figure 1 was read as 'l'. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "ARIENZO, October 7, 1773.",
+  "replace": "Arienzo, October 7, 1773.",
+  "why": "p. 85: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "2oth",
+  "replace": "20th",
+  "why": "p. 85: the figure 0 was read as 'o'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "Agata. [P. S.] For",
+  "replace": "Agata.\n\n[P. S.] For",
+  "why": "p. 86: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "ARIENZO, October 21, 1773.",
+  "replace": "Arienzo, October 21, 1773.",
+  "why": "p. 87: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "Agata. After an old",
+  "replace": "Agata.\n\nAfter an old",
+  "why": "p. 87: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "ARIENZO, November 14, 1773. Most",
+  "replace": "Arienzo, November 14, 1773.\n\nMost",
+  "why": "p. 87: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "profound respect, I remain",
+  "replace": "profound respect,\n\nI remain",
+  "why": "p. 88: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Agata. After an old",
+  "replace": "Agata.\n\nAfter an old",
+  "why": "p. 88: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "Villani. 1",
+  "replace": "Villani.1",
+  "why": "p. 89: the raised note figure stands against the name, no space. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "[ARIENZO, November 21, 1773.]",
+  "replace": "[Arienzo, November 21, 1773.]",
+  "why": "p. 89: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0084",
+  "find": "\n\ntime he studied unremittingly for nearly twenty years, as he writes to Father Villani, before he composed his System. In 1762, he published his \"Short Dissertation on the Moderate Use of the Probable Opinion\", of which we have spoken in a note to the letter of December 27, 1762 (Special Correspondence, vol. i. p. 203). The attacks, accusations, in a word, the relentless war waged upon him, especially by Father Patuzzi, far from casting him down, only served as occasions to the saint, as far as the year 1773, and even later, to confirm and elucidate with greater clearness than ever his Moral System in a series of Apologies and Dissertations, and resulted in a complete triumph over all his adversaries. He is, therefore, perfectly correct in saying, as he does in this letter, that he had labored twenty years composing his System; and in the \"Declaration of his System\" against Magli, counting the years he had spent in defending that System, he could say at number 49: \"During the course of thirty years, I have read innumerable authors, Rigorist and Laxist, upon this subject, and all this time I have besought God for light, to fix upon a system that I might follow without fear of error. At length, I have determined upon my System.\"",
+  "replace": "",
+  "why": "p. 90: the second half of p. 89's foot-note 2 ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "by this time. Recommend me",
+  "replace": "by this time.\n\nRecommend me",
+  "why": "p. 93: 'Recommend me' opens a new paragraph at the head of p. 93; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "ARIENZO, December 2, 1773.",
+  "replace": "Arienzo, December 2, 1773.",
+  "why": "p. 92: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "Agata. After an old",
+  "replace": "Agata.\n\nAfter an old",
+  "why": "p. 93: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "ARIENZO, May 22, 1774.",
+  "replace": "Arienzo, May 22, 1774.",
+  "why": "p. 93: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "through Signer",
+  "replace": "through Signor",
+  "why": "p. 93: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "you for so many\n\n",
+  "replace": "you for so many years.\n\n",
+  "why": "p. 93: the page's last line, 'years.', was filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 95: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "It it not my",
+  "replace": "It is not my",
+  "why": "p. 95: the print has the slip 'It it not my intention'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "most holy blessing. Of Your Holiness",
+  "replace": "most holy blessing.\n\nOf Your Holiness",
+  "why": "p. 96: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "Agata. After the page",
+  "replace": "Agata.\n\nAfter the page",
+  "why": "p. 96: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "To Signer",
+  "replace": "To Signor",
+  "why": "p. 97: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "ARIENZO, June 30, 1774.",
+  "replace": "Arienzo, June 30, 1774.",
+  "why": "p. 97: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "than myself. Recommend me",
+  "replace": "than myself.\n\nRecommend me",
+  "why": "p. 98: 'Recommend me to God' opens a new paragraph at the head of p. 98; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 98: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "ARIENZO, August 3, 1774.",
+  "replace": "Arienzo, August 3, 1774.",
+  "why": "p. 98: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 99: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "ARIENZO, September 28, 1774.",
+  "replace": "Arienzo, September 28, 1774.",
+  "why": "p. 99: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "San F*e-dele",
+  "replace": "San Fedele",
+  "why": "p. 100: 'Fedele' is broken at the line end; the OCR added an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "voluipes",
+  "replace": "volumes",
+  "why": "p. 100: OCR misread a damaged 'm'. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "Sanf A gat a. [P. S.~\\ I have",
+  "replace": "Sant' Agata.\n\n[P. S.] I have",
+  "why": "p. 100: OCR misread 'Sant' Agata.' and the brackets; '[P. S.]' opens its own paragraph in the print. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "ARIENZO, November 3, 1774.",
+  "replace": "Arienzo, November 3, 1774.",
+  "why": "p. 101: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "Fenelon's",
+  "replace": "Fénelon's",
+  "why": "p. 101: the print has the accent, 'Fénelon'. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "send it to you. I am at your",
+  "replace": "send it to you.\n\nI am at your",
+  "why": "p. 102: 'I am at your service' opens a new paragraph at the head of p. 102; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 102: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0093",
+  "find": "ARIENZO, November 20, 1774. Most",
+  "replace": "Arienzo, November 20, 1774.\n\nMost",
+  "why": "p. 102: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "[ The signature of the saint is wanting^",
+  "replace": "[The signature of the saint is wanting.]",
+  "why": "p. 103: OCR misread the stop and the closing bracket. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "Mattel's",
+  "replace": "Mattei's",
+  "why": "p. 103: OCR 'Mattel' for 'Mattei'. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "\n\ntst qui frangat]. Above all I am glad that you have faithfully adhered to the literal sense, which is the true one, and that you have added those moral and spiritual reflections which inseparably accompany that sense, without giving heed to so many subtle questions, and frequently false speculations, of which the simplicity of the word of God, more penetrating than a two-edged sword \\_pene-trabilior omni gladio ancipiti], stands nowise in need.\n\nMy purpose was to instruct, but much more to attract the people, and I have succeeded. 1 had the happiness of rendering the most dissipated attentive to the recitation of the Psalms accompanied by music, and of making them lose all taste for profane poetry and profane music. Praise be to God from whom every good thing comes, and to whom I beg your Lordship to recommend me in your prayers.\n\nHumbly asking your paternal blessing, I have the honor to be\n\nYour Lordship's most humble and devoted servant, NAPLES, November 15, 1774. SAVERIO MATTEL",
+  "replace": "",
+  "why": "p. 103: the second half of p. 102's foot-note 1 (Mattei's letter) ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "[ARIEXZO, December",
+  "replace": "[Arienzo, December",
+  "why": "p. 104: OCR misread the small capitals of the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 104: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "To Signer",
+  "replace": "To Signor",
+  "why": "p. 105: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "ARIENZO, January 5, 1775.",
+  "replace": "Arienzo, January 5, 1775.",
+  "why": "p. 105: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Mgr. Fenelon.",
+  "replace": "Mgr. Fénelon.",
+  "why": "p. 105: the print has the accent, 'Fénelon'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "Agata. [P. S.] I",
+  "replace": "Agata.\n\n[P. S.] I",
+  "why": "p. 106: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "ARIENZO, February 9, 1775.",
+  "replace": "Arienzo, February 9, 1775.",
+  "why": "p. 106: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 107: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "NOCERA, September 8, 1775.",
+  "replace": "Nocera, September 8, 1775.",
+  "why": "p. 107: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "continues": true,
+  "why": "p. 109: 'know, also, the price' continues 0098's sentence ('Let me'). Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Student preparing for the Ecclesiastical State\"; \" Letter to a Young Man seeking Advice with Regard to the Choice of a State of Life\"; \" Exhortations to a Nun to advance in the Love of her Divine Spouse, Jesus Christ\"; \"Considerations for a Young Girl in Doubt as to the Choice of a State of Life\"; \" Exhortation to Religious Communities to practise Prayer before the Most Blessed Sacrament\"; \"Advice to All who would Secure their Eternal Salvation\"; \" Suggestions for Priests called upon to assist Condemned Criminals\"; and \" Novena for the Souls in Purgatory\". ",
+  "replace": "",
+  "why": "p. 108: the second half of p. 107's foot-note 1 ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Bishop. After the original",
+  "replace": "Bishop.\n\nAfter the original",
+  "why": "p. 109: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "Bishop. After the folio",
+  "replace": "Bishop.\n\nAfter the folio",
+  "why": "p. 110: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "To Signer",
+  "replace": "To Signor",
+  "why": "p. 111: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "NOCERA, February 12, 1776.",
+  "replace": "Nocera, February 12, 1776.",
+  "why": "p. 111: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "cannot remain the end of the world;",
+  "replace": "cannot remain idle. I have, accordingly, commenced a very extensive work which will treat of the particular and general judgments, purgatory, Antichrist, the resurrection, the signs of the end of the world;",
+  "why": "p. 111: the last four lines of the page's text were filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "Bishop.\n\nI received this letter open",
+  "replace": "Bishop.\n\n[Postscript of Brother Michele.] Most Illustrious Sir: I have received from Monsignor, our Father, an order directing me to forward to you by the courier a work which he has recently published; but when I made inquiries as to the manner of sending it, my informant told me that the courier stops in Rome. I have, therefore, concluded to send it to Signor Moschini, as he told me he would have an opportunity of forwarding it this week. You will, then, receive it through him. In a few days, I shall make the final payment for the rest of the books in my charge. One hundred copies of the Instruction are still on hand, but they are selling gradually.\n\nShould you have occasion to write to me, direct your letters, Naples. Those for Monsignor should be directed, Nocera de' Pagani, via Naples, as he receives all his letters from the post-office here.\n\nDo not forget about the book that I ordered from you lately. When you send it, direct it to Signor Moschini.\n\nI received this letter open",
+  "why": "p. 113: Brother Michele's postscript, body matter in smaller type at the foot of the page, was filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "has been arranged. Your very humble servant,",
+  "replace": "has been arranged.\n\nYour very humble servant,",
+  "why": "p. 114: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "NAPLES, February",
+  "replace": "Naples, February",
+  "why": "p. 114: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "NOCERA DE' PAGANI, March 7, 1776. Most",
+  "replace": "Nocera de' Pagani, March 7, 1776.\n\nMost",
+  "why": "p. 114: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "through Signer Moschini",
+  "replace": "through Signor Moschini",
+  "why": "p. 114: OCR 'Signer' for 'Signor'. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "Bishop. After the original preserved in the archives of Father\n\n",
+  "replace": "Bishop.\n\nAfter the original preserved in the archives of Father General at Rome.\n\n",
+  "why": "p. 114: the source line is its own paragraph, and its last line, 'General at Rome.', was filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "in the University at\n\nNaples.",
+  "replace": "in the University at Naples.",
+  "why": "p. 115: the addressee runs over two lines in the print; the OCR split it in two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0104",
+  "find": "[NOCERA], July",
+  "replace": "[Nocera], July",
+  "why": "p. 115: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "Patience! With profound respect",
+  "replace": "Patience!\n\nWith profound respect",
+  "why": "p. 116: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "NOCERA, July",
+  "replace": "Nocera, July",
+  "why": "p. 116: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "theologi-cis, disp. j, de car it., sect. j.",
+  "replace": "theologicis, disp. 3, de carit., sect. 3.",
+  "why": "p. 116: broken words and italic figures 3 read as 'j'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "(in j, dist. j) and St. Thomas (/. 2., qu<zst. 67, art. 6}, that",
+  "replace": "(in 3, dist. 3) and St. Thomas (1. 2., quæst. 67, art. 6), that",
+  "why": "p. 116: garbled italic figures and 'quæst.'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "namely God\"* The",
+  "replace": "namely God.\"3 The",
+  "why": "p. 117: lost full stop, and the note figure 3 read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "\n\n1 \"Charitas non evacuatur per gloriæ perfectionem, sed eadem numero manet.\" — i, 2, qu. 67, art. 6, in corp.\n\n* \" Remote autem eo quod est per accidens, nihilominus remanet substantia rei.\" — Ibid, ad i.",
+  "replace": "",
+  "why": "p. 117: foot-notes 1 and 2 of the page ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "continues": true,
+  "why": "p. 118: the paragraph runs over from p. 117 ('inasmuch as it will be free'). Checked against the page image."
+ },
+ {
+  "passage": "0107",
+  "find": "3 \"Charitas non habet pro objecto ipsam cognitionem; sic enim non esset eadem in via et in patria: sed habet pro objecto ipsam rem cognitam, quce est eadem, scilicet ipstim Deum.\" — Ibid, ad 2. ",
+  "replace": "",
+  "why": "p. 117: foot-note 3 of the page ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "Bishop. After the original",
+  "replace": "Bishop.\n\nAfter the original",
+  "why": "p. 119: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "NOCERA DE' PAGANI, August 28, 1776.",
+  "replace": "Nocera de' Pagani, August 28, 1776.",
+  "why": "p. 119: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "invalid - chair",
+  "replace": "invalid-chair",
+  "why": "p. 119: one hyphened word in the print. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "Italy..If",
+  "replace": "Italy. If",
+  "why": "p. 120: one full stop in the print. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "annoy you further. With sentiments",
+  "replace": "annoy you further.\n\nWith sentiments",
+  "why": "p. 121: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "Hi shop.",
+  "replace": "Bishop.",
+  "why": "p. 121: garbled 'Bishop.'. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "\\_P. S.~\\ One",
+  "replace": "[P. S.] One",
+  "why": "p. 121: garbled '[P. S.]'. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "as they are snail.",
+  "replace": "as they are small.",
+  "why": "p. 121: OCR 'snail' for 'small'; the m is damaged in the print. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "NOCERA DE' PAGANI, October 9, 1776.",
+  "replace": "Nocera de' Pagani, October 9, 1776.",
+  "why": "p. 121: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "Bishop. After the original",
+  "replace": "Bishop.\n\nAfter the original",
+  "why": "p. 122: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "NOCERA DE' PAGANI, October 17, 1776.",
+  "replace": "Nocera de' Pagani, October 17, 1776.",
+  "why": "p. 122: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "Bishop. After the original",
+  "replace": "Bishop.\n\nAfter the original",
+  "why": "p. 123: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "NOCERA DE' PAGANI, November 15, 1776.",
+  "replace": "Nocera de' Pagani, November 15, 1776.",
+  "why": "p. 123: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "with delight. Pardon my",
+  "replace": "with delight.\n\nPardon my",
+  "why": "p. 125: 'Pardon my wearisomeness' opens a new paragraph at the head of p. 125; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "Bishop. After the original",
+  "replace": "Bishop.\n\nAfter the original",
+  "why": "p. 125: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "NOCERA DE' PAGANI, November 21, 1776. Most",
+  "replace": "Nocera de' Pagani, November 21, 1776.\n\nMost",
+  "why": "p. 125: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "Treatises shortly. With renewed",
+  "replace": "Treatises shortly.\n\nWith renewed",
+  "why": "p. 125: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "Bishop. [P. S.] After",
+  "replace": "Bishop.\n\n[P. S.] After",
+  "why": "p. 125: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "archives of Father\n\n",
+  "replace": "archives of Father General at Rome.\n\n",
+  "why": "p. 125: the last line of the source line, 'General at Rome.', was filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "NOCERA, December 4, 1776. Most",
+  "replace": "Nocera, December 4, 1776.\n\nMost",
+  "why": "p. 126: the dateline is its own line in the print, with the place in small capitals, written in normal case; the OCR joined it to the opening of the letter. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "infallibilty",
+  "replace": "infallibility",
+  "why": "p. 126: the print has the slip 'infallibilty'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "on all sides. With sentiments",
+  "replace": "on all sides.\n\nWith sentiments",
+  "why": "p. 126: the closing opens its own paragraph in the print; the OCR joined it to the sentence before. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "Bishop. [P. S.~\\ I have",
+  "replace": "Bishop.\n\n[P. S.] I have",
+  "why": "p. 126: '[P. S.]' opens its own paragraph in the print; the OCR joined it to the line before and garbled the bracket. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "tedificabo cccle.u'am meam. [upon",
+  "replace": "ædificabo ecclesiam meam [upon",
+  "why": "p. 127: garbled Latin italics; no full stop before the bracket. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "[NocEKA DE' PAG AMI, end",
+  "replace": "[Nocera de' Pagani, end",
+  "why": "p. 128: garbled small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "the yth instant",
+  "replace": "the 7th instant",
+  "why": "p. 128: figure 7 read as 'y'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "as I wrote. you,",
+  "replace": "as I wrote you,",
+  "why": "p. 128: a speck on the page read as a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "finished j1 for",
+  "replace": "finished;1 for",
+  "why": "p. 128: semicolon before the note figure read as 'j'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "to Ixxvi.1",
+  "replace": "to lxxvi.1",
+  "why": "p. 129: OCR 'I' for 'l' in the Roman numeral. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "Monitum?- all",
+  "replace": "Monitum,2 all",
+  "why": "p. 129: comma and note figure 2 garbled. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "[A few words arc missing ^\\ But",
+  "replace": "[A few words are missing.] But",
+  "why": "p. 129: garbled italics and bracket. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "probable one*",
+  "replace": "probable one.4",
+  "why": "p. 129: full stop and note figure 4 read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "Bene-dictXIV.5",
+  "replace": "Benedict XIV.5",
+  "why": "p. 129: word broken at the line end and run together with the numeral. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Your very, humble",
+  "replace": "Your very humble",
+  "why": "p. 130: a speck on the page read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Bishop. After the original",
+  "replace": "Bishop.\n\nAfter the original",
+  "why": "p. 130: the editor's source line is its own paragraph in the print; the OCR joined it to the line before. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Chiara. 1",
+  "replace": "Chiara.1",
+  "why": "p. 131: the raised note figure belongs right after the name. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "[NOCERA, end",
+  "replace": "[Nocera, end",
+  "why": "p. 131: small capitals in the dateline, written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Don Niccolo Sarnelli",
+  "replace": "Don Niccolò Sarnelli",
+  "why": "p. 131: the print has the accent. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "My Adherence to\n\nthe Doctrine of the Jesuits, and the System of Prob\n\nabilism",
+  "replace": "My Adherence to the Doctrine of the Jesuits, and the System of Probabilism",
+  "why": "p. 132: the title runs over three lines in the print; the OCR split it in three paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "(Sess. v.)",
+  "replace": "(Sess. vi.)",
+  "why": "p. 132: the numeral is 'vi.' in the print. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "n. usque.)",
+  "replace": "n. 110 sq.)",
+  "why": "p. 132: '110 sq.' read as 'usque.'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "from the mere prob\n\n",
+  "replace": "from the mere probability of an opinion.\n\n",
+  "why": "p. 132: the page's last line, 'ability of an opinion.', was filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "a Monitum I added",
+  "replace": "a Monitum 1 added",
+  "why": "p. 133: the raised note figure 1 read as 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "to act.\" * He",
+  "replace": "to act.\"1 He",
+  "why": "p. 134: note figure 1 read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "of the other.\" l",
+  "replace": "of the other.\"1",
+  "why": "p. 135: note figure 1 read as 'l'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "promulgation.\" 2 Gonet",
+  "replace": "promulgation.\"2 Gonet",
+  "why": "p. 135: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "precept.\" 3 Louis",
+  "replace": "precept.\"3 Louis",
+  "why": "p. 135: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "law,\" 4 —",
+  "replace": "law,\"4 —",
+  "why": "p. 135: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "exception.\" 5 Inn",
+  "replace": "exception.\"5 Inn",
+  "why": "p. 135: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "binding force.\" 6",
+  "replace": "binding force.\"6",
+  "why": "p. 135: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "avoid.\" * Gerson",
+  "replace": "avoid.\"1 Gerson",
+  "why": "p. 136: note figure 1 read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "undone.\" 2 Wherefore",
+  "replace": "undone.\"2 Wherefore",
+  "why": "p. 136: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "obedience.\" 4",
+  "replace": "obedience.\"4",
+  "why": "p. 136: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "divine will.\" 1 Father",
+  "replace": "divine will.\"1 Father",
+  "why": "p. 138: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "precept.\" 2 So",
+  "replace": "precept.\"2 So",
+  "why": "p. 138: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "the principle passages",
+  "replace": "the principal passages",
+  "why": "p. 138: the print has the slip 'principle' for 'principal'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "precept.\" ' The holy",
+  "replace": "precept.\"1 The holy",
+  "why": "p. 139: note figure 1 read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "Advocate' s Mem\n\norial against",
+  "replace": "Advocate's Memorial against",
+  "why": "p. 139: the heading's two lines ('Mem-orial') split over two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "lib. 1, tract. 2, de Praecept.",
+  "replace": "lib. 3, tract. 2, de Præcept.",
+  "why": "p. 139: 'lib. 3' read as 'lib. 1'; 'Præcept.' misread. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "two fold sense",
+  "replace": "twofold sense",
+  "why": "p. 140: 'two-fold' broken at the line end, left as two words. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "question of law suits",
+  "replace": "question of law-suits",
+  "why": "p. 141: 'law-suits' broken at the line end; the book prints 'law-suits' inside a line on p. 140. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "the Father!* Here",
+  "replace": "the Father.6 Here",
+  "why": "p. 142: stop and note figure 6 read as '!*'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "wisdom and knowledge? The",
+  "replace": "wisdom and knowledge.7 The",
+  "why": "p. 142: stop and note figure 7 read as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "know it,\" 8 —",
+  "replace": "know it,\"8 —",
+  "why": "p. 142: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "disciples.\" 9 In",
+  "replace": "disciples.\"9 In",
+  "why": "p. 142: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "to this festival day? Still",
+  "replace": "to this festival day.2 Still",
+  "why": "p. 143: stop and note figure 2 read as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "up to the feast? Interpreters",
+  "replace": "up to the feast.3 Interpreters",
+  "why": "p. 143: stop and note figure 3 read as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "testify.\" 1 The",
+  "replace": "testify.\"1 The",
+  "why": "p. 144: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "Tamburini and Potesta teach",
+  "replace": "Tamburini and Potestà teach",
+  "why": "p. 145: lost accent. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "n. 154, is as follows",
+  "replace": "n. 18, is as follows",
+  "why": "p. 147: the print has 'n. 18'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "(cap. 2, n. 143)",
+  "replace": "(cap. 2, n. 138)",
+  "why": "p. 147: 'n. 138' read as 'n. 143'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "rightly assert, - - then",
+  "replace": "rightly assert, — then",
+  "why": "p. 148: dash read as two hyphens. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "Queer itur",
+  "replace": "Quæritur",
+  "why": "p. 149: 'Quæritur' misread. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "(^Homo Apostolicus, tract. 8, dc 5 prcecept., cap. 2, n. 12 seq^},",
+  "replace": "(Homo Apostolicus, tract. 8, de 5 præcept., cap. 2, n. 12 seq.),",
+  "why": "p. 149: italic reference misread. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "that w.e should",
+  "replace": "that we should",
+  "why": "p. 149: a speck read as a stop inside 'we'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "habit of virtue … [ The rest is wanting^}",
+  "replace": "habit of virtue. … [The rest is wanting.]",
+  "why": "p. 150: stop lost before the dots; '.]' read as '^}'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "To Signer",
+  "replace": "To Signor",
+  "why": "p. 150: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "NocERA,",
+  "replace": "Nocera,",
+  "why": "p. 150: small capitals misread. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "Bishop. After the original preserved",
+  "replace": "Bishop.\n\nAfter the original preserved",
+  "why": "p. 151: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "NOCERA DE' PAGANI,",
+  "replace": "Nocera de' Pagani,",
+  "why": "p. 151: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "Bishop. After the original preserved",
+  "replace": "Bishop.\n\nAfter the original preserved",
+  "why": "p. 152: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "NOCERA, June",
+  "replace": "Nocera, June",
+  "why": "p. 152: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "pastebord",
+  "replace": "pasteboard",
+  "why": "p. 153: the print has the slip 'pastebord'. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "Bishop. After the original preserved",
+  "replace": "Bishop.\n\nAfter the original preserved",
+  "why": "p. 153: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "PAGANI, June 19, 1777. Most",
+  "replace": "Pagani, June 19, 1777.\n\nMost",
+  "why": "p. 154: small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "Signer Cervone",
+  "replace": "Signor Cervone",
+  "why": "p. 154: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0141",
+  "find": "[ Two lines are missing. ]",
+  "replace": "[Two lines are missing.]",
+  "why": "p. 154: stray spaces inside the bracket. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "Signer Moschini",
+  "replace": "Signor Moschini",
+  "why": "p. 155: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "word from you. With sentiments",
+  "replace": "word from you.\n\nWith sentiments",
+  "why": "p. 155: a new paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "NOCERA, ",
+  "replace": "Nocera, ",
+  "why": "p. 156: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "so much, indeed, upon the recommendation and instance of Our beloved son, Cardinal Francesco Banditi, whom We mention with all honor and respect, as from Our own spontaneous good will, freely and gladly. For We are not ignorant of the continuous examples of all religious virtues, and the remarkable proofs of learning, especially in the sacred sciences, which commend you and your companions, and make you worthy of some special token of Our munificence. Your letter conveying your most heartfelt thanks for this late favor, was particularly pleasing to Us, and We have received with every demonstration of affection your son, Reverend Father Fabricio Cimino, whom you sent hither to attend properly to this matter in concert with Our treasurer and the Treasurer of Our Apostolic Camera. The book which you have published even at this advanced age in defence of the dignity and authority of the Holy See, is a beautiful testimonial, indeed, of a spirit never wearied in the discharge of the duties of religion. We have received this work with joy, and shall read it when the multifarious occupations by which We are encompassed, leave Us the necessary leisure. For the rest, Venerable Brother, We lovingly impart to you and your Congregation the Apostolic Benediction. — Given at ROME, at St. Peter's, May 15, 1777, in the third year of Our Pontificate.\"",
+  "replace": "",
+  "why": "p. 156: the whole passage is foot-note (the end of Pius VI.'s letter, begun on p. 155); removed. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "1 It was in truth the last, for in the ninth edition, published two years before his death, the saint made no additions or alterations whatever. All the modifications made were for the eighth edition, which appeared in 1779. The saint speaks of these very frequently ",
+  "replace": "",
+  "why": "p. 156: the beginning of p. 156's foot-note 1 ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "continues": true,
+  "why": "p. 157: 'ready to send it to you' continues 0142's 'I should be' (0143 between them is all foot-note). Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "added or reformed,",
+  "replace": "added or reformed.",
+  "why": "p. 157: the stop read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "in the remaining letters, and we have wished to call attention to them also, in order to make clear why the saint considered them so important at the time in which he wrote. The learned a la mode, as he himself was wont to style them, had rendered odious the very name of the lesuits, now suppressed, and of Probabilism, as something intimately connected with them; so that it was all over with any work which presented even a shadow of either name. The saint thus placed, as we have frequently remarked, in the necessity of striking out from his works every pretext that might give occasion to such accusations, endeavored in this, his last work, to explain in still more unequivocal terms his doctrine of Equiprobalnlism. and to omit all that he could of the works of Father Zaccaria, and Busenbaum in the treatise dc Conscicntia. Accordingly, I. he retained only the third chapter of the second part of the Prolegomena of Father Zaccaria, namely, dc Komanorum J^ontijicum decrctis; 2. he omitted Busenbaum's entire treatise dc Conscientia; 3. at page 304, at the end of the second volume, he added to the second list of retracted opinions three others, namely, numbers 15, 16, and 17; 4. he composed, as we have seen in Letter 263, p. 55, the Morale Systema pro delectu opinionum, quas licitc sectari possumus (Moral System for the Choice of Opinions which we may Licitly Embrace), consisting of two parts, the Monititm, and the Dissertatio de USH moderate opinionis probabilis (Dissertation on the Moderate Use of the Probable Opinion), which had been inserted in the two preceding editions, though with some differences, as may be seen in the I'indicitr Alphonsiana, P. I. cap. ii. § iv.",
+  "replace": "",
+  "why": "p. 157: the whole passage is foot-note (the rest of p. 156's note 1); removed. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "In this way, the saint thought and with perfect correctness, that he had completed his work, and omitted from it whatever might prove injurious to it in the eyes of those who at that time formed public opinion, if we may venture to use the expression, with regard to Moral Theology. ",
+  "replace": "",
+  "why": "p. 157: the end of the foot-note ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "continues": true,
+  "why": "p. 158: 'If Signor Moschini' continues 0144's paragraph (no indent in print; 0145 between them is all foot-note). Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "Signer Moschini will",
+  "replace": "Signor Moschini will",
+  "why": "p. 158: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "Bishop. [P. SJ]",
+  "replace": "Bishop.\n\n[P. S.]",
+  "why": "p. 159: the postscript is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "Michele Ilardo,]",
+  "replace": "Michele Ilardo.]",
+  "why": "p. 159: the print has the slip of a comma for the stop. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "Congregation of the\n\nMissions",
+  "replace": "Congregation of the Missions",
+  "why": "p. 160: the addressee's two lines split over two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "NOCERA DE' PAGANI, ",
+  "replace": "Nocera de' Pagani, ",
+  "why": "p. 160: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "\n\n1 See letter of March 28, 1767, Special Corresp., vol. i., p. 363, note. ",
+  "replace": " ",
+  "why": "p. 160: the page's foot-note 1 ran into the text; removed, and the sentence joined. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "deserving Congregation. I commend",
+  "replace": "deserving Congregation.\n\nI commend",
+  "why": "p. 161: a new paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "Bishop. After the original preserved",
+  "replace": "Bishop.\n\nAfter the original preserved",
+  "why": "p. 161: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "Signer Giuseppe",
+  "replace": "Signor Giuseppe",
+  "why": "p. 161: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "NOCERA, ",
+  "replace": "Nocera, ",
+  "why": "p. 161: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0149",
+  "find": "\n\n1 The seventh edition, published in 1773.",
+  "replace": "",
+  "why": "p. 161: the page's foot-note 1 ran into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "n particularly the case",
+  "replace": "particularly the case",
+  "why": "p. 162: the printer's signature 11 at the foot of p. 161 read as 'n'. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "continues": true,
+  "why": "p. 162: 'particularly the case' continues 0149's sentence 'This is'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "Signer Onofrio",
+  "replace": "Signor Onofrio",
+  "why": "p. 163: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "at Naples. The publication",
+  "replace": "at Naples.\n\nThe publication",
+  "why": "p. 163: the editor's summary is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "NOCERA, ",
+  "replace": "Nocera, ",
+  "why": "p. 163: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "withhold the rod. I speak",
+  "replace": "withhold the rod.\n\nI speak",
+  "why": "p. 165: a new paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "gaining ground. With sentiments",
+  "replace": "gaining ground.\n\nWith sentiments",
+  "why": "p. 165: a new paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "Bishop. [P. S.]",
+  "replace": "Bishop.\n\n[P. S.]",
+  "why": "p. 165: the postscript is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "Signer Giuseppe",
+  "replace": "Signor Giuseppe",
+  "why": "p. 165: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "NOCERA DE' PAGANI, ",
+  "replace": "Nocera de' Pagani, ",
+  "why": "p. 165: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "Signer Elia's",
+  "replace": "Signor Elia's",
+  "why": "p. 165: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "ever sent\n\nme.",
+  "replace": "ever sent me.",
+  "why": "p. 166: one paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "Bishop. After an old copy",
+  "replace": "Bishop.\n\nAfter an old copy",
+  "why": "p. 166: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "Signer Onofrio",
+  "replace": "Signor Onofrio",
+  "why": "p. 166: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "NOCERA, ",
+  "replace": "Nocera, ",
+  "why": "p. 166: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "regard, etc. After",
+  "replace": "regard, etc.\n\nAfter",
+  "why": "p. 167: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "NOCERA, December 21, 1777. I desire",
+  "replace": "Nocera, December 21, 1777.\n\nI desire",
+  "why": "p. 167: small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "After an old copy,",
+  "replace": "After an old copy.",
+  "why": "p. 168: the print has the slip of a comma for the stop. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "Signer Giuseppe",
+  "replace": "Signor Giuseppe",
+  "why": "p. 168: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "NOCERA DE' PAGANI, ",
+  "replace": "Nocera de' Pagani, ",
+  "why": "p. 168: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "Bishop. After the original preserved",
+  "replace": "Bishop.\n\nAfter the original preserved",
+  "why": "p. 169: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "NOCERA, ",
+  "replace": "Nocera, ",
+  "why": "p. 169: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "Signer Elia",
+  "replace": "Signor Elia",
+  "why": "p. 169: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "Bishop. After the original preserved in the archives of Father General at Rome.\n\nLETTER 323.",
+  "replace": "Bishop.\n\nAfter the original preserved in the archives of Father General at Rome.\n\nLETTER 323.",
+  "why": "p. 170: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "NOCERA, ",
+  "replace": "Nocera, ",
+  "why": "p. 171: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "[A line is missing\n",
+  "replace": "[A line is missing.]\n",
+  "why": "p. 171: the end of the bracket lost. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "pray for you always. With feelings",
+  "replace": "pray for you always.\n\nWith feelings",
+  "why": "p. 171: a new paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "Bishop. After the original",
+  "replace": "Bishop.\n\nAfter the original",
+  "why": "p. 171: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "NOCERA, May 28, 1778. Most",
+  "replace": "Nocera, May 28, 1778.\n\nMost",
+  "why": "p. 172: small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "Abbe Nonnotte 1 to",
+  "replace": "Abbé Nonnotte1 to",
+  "why": "p. 172: lost accent; note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "Bishop. [P. S.]",
+  "replace": "Bishop.\n\n[P. S.]",
+  "why": "p. 173: the postscript is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "NOCERA DE' PAGANI, July 9, 1778. Most",
+  "replace": "Nocera de' Pagani, July 9, 1778.\n\nMost",
+  "why": "p. 174: small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "Bishop. After the original preserved",
+  "replace": "Bishop.\n\nAfter the original preserved",
+  "why": "p. 175: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "NOCERA DE' PAGANI,",
+  "replace": "Nocera de' Pagani,",
+  "why": "p. 175: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "Bishop. After an old copy",
+  "replace": "Bishop.\n\nAfter an old copy",
+  "why": "p. 176: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "Signer Giuseppe",
+  "replace": "Signor Giuseppe",
+  "why": "p. 176: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "NOCERA DE PAGANI,",
+  "replace": "Nocera de Pagani,",
+  "why": "p. 176: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "revised form. With sentiments",
+  "replace": "revised form.\n\nWith sentiments",
+  "why": "p. 177: a new paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "Bishop. After the original preserved",
+  "replace": "Bishop.\n\nAfter the original preserved",
+  "why": "p. 177: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "NOCERA DE' PAGANI,",
+  "replace": "Nocera de' Pagani,",
+  "why": "p. 177: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "Bishop. [P. S.]",
+  "replace": "Bishop.\n\n[P. S.]",
+  "why": "p. 178: the postscript is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "than the bound. After the original preserved",
+  "replace": "than the bound.\n\nAfter the original preserved",
+  "why": "p. 178: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "NOCERA, December 27, 1779. Most",
+  "replace": "Nocera, December 27, 1779.\n\nMost",
+  "why": "p. 178: small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "of the Morale, the same figure",
+  "replace": "of the Moral at the same figure",
+  "why": "p. 178: 'Moral at' read as 'Morale,'. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "as a present. Placing myself",
+  "replace": "as a present.\n\nPlacing myself",
+  "why": "p. 179: a new paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "Bishop. After the original preserved",
+  "replace": "Bishop.\n\nAfter the original preserved",
+  "why": "p. 179: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "PAGANI, March",
+  "replace": "Pagani, March",
+  "why": "p. 179: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "Bishop. After the original in the convent",
+  "replace": "Bishop.\n\nAfter the original in the convent",
+  "why": "p. 179: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "NOCERA DE' PAGANI, January 8, 1781. My",
+  "replace": "Nocera de' Pagani, January 8, 1781.\n\nMy",
+  "why": "p. 180: small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "Signer Chiappori",
+  "replace": "Signor Chiappori",
+  "why": "p. 180: 'Signor' misread. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "let me know. I remain",
+  "replace": "let me know.\n\nI remain",
+  "why": "p. 180: a new paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "Bishop. After the original preserved",
+  "replace": "Bishop.\n\nAfter the original preserved",
+  "why": "p. 180: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "General at Rome. Special (Corrcsponbcme.\n\nii.\n\nP A S 7\" 0 R A L LETTERS,\n\n(1744",
+  "replace": "General at Rome.\n\nSpecial Correspondence.\n\nII.\n\nPASTORAL LETTERS.\n\n(1744",
+  "why": "p. 181: the black-letter and letter-spaced half-title garbled and run into the source line. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "Special (Correspondence.",
+  "replace": "Special Correspondence.",
+  "why": "p. 183: black-letter title misread. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "SECOND SERIES.— PASTORAL",
+  "replace": "SECOND SERIES.—PASTORAL",
+  "why": "p. 183: stray space in the title. Checked against the page image."
+ },
+ {
+  "passage": "0165",
+  "find": "[CIORANI, 1744.] In",
+  "replace": "[Ciorani, 1744.]\n\nIn",
+  "why": "p. 183: small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "General Chapter J (p.",
+  "replace": "General Chapter1 (p.",
+  "why": "p. 190: note figure 1 read as 'J'. Checked against the page image."
+ },
+ {
+  "passage": "0174",
+  "find": "misericordice, etc.",
+  "replace": "misericordiæ, etc.",
+  "why": "p. 191: 'misericordiæ' misread. Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "preparation and thankgiving",
+  "replace": "preparation and thanksgiving",
+  "why": "p. 192: the print has the slip 'thankgiving'. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "one another. - - Holy",
+  "replace": "one another. — Holy",
+  "why": "p. 193: dash read as two hyphens. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "[About 1756.] Our",
+  "replace": "[About 1756.]\n\nOur",
+  "why": "p. 197: the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "cheer up the heart': I",
+  "replace": "cheer up the heart: I",
+  "why": "p. 197: a speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "enlarge my heart. 2 It",
+  "replace": "enlarge my heart.2 It",
+  "why": "p. 197: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "chapter i. § i, beginning with n. 5,",
+  "replace": "chapter i. § 1, beginning with n. 3,",
+  "why": "p. 198: figures misread ('i' for 1, '5' for 3). Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "Practice, n. 77)",
+  "replace": "Practice, n. 17)",
+  "why": "p. 199: '17' misread as '77'. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "Di piu,",
+  "replace": "Di più,",
+  "why": "p. 199: accent lost. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "virgins. 1 Or",
+  "replace": "virgins.1 Or",
+  "why": "p. 199: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "reverence and gravity-",
+  "replace": "reverence and gravity.",
+  "why": "p. 201: full stop read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "cap. 5, de Reform?)",
+  "replace": "cap. 5, de Reform.)",
+  "why": "p. 201: full stop read as a question mark. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "such disrepect by",
+  "replace": "such disrespect by",
+  "why": "p. 201: the print has the slip 'disrepect'. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "in the Visits} where",
+  "replace": "in the Visits,1 where",
+  "why": "p. 201: comma and note figure 1 read as a brace. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "[SANT' AGATA, July 30, 1762.] Alfonso",
+  "replace": "[Sant' Agata, July 30, 1762.]\n\nAlfonso",
+  "why": "p. 204: dateline in normal case and its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "Bishop of Sanf Agata",
+  "replace": "Bishop of Sant' Agata",
+  "why": "p. 204: 'Sant'' misread. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "Bagnoli, and\n\nRector Major of the Congregation of the Most Holy\n\nRedeemer.",
+  "replace": "Bagnoli, and Rector Major of the Congregation of the Most Holy Redeemer.",
+  "why": "p. 204: one paragraph with a hanging indent, split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "celebrating- this",
+  "replace": "celebrating this",
+  "why": "p. 204: a speck read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "De-cernit sancta",
+  "replace": "Decernit sancta",
+  "why": "p. 204: word broken at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "teneantur, quce vel avaritia vel irreverentia, qu& ab impietate vix sejuncta esse potest, vel S2iperstitio induxit.",
+  "replace": "teneantur, quæ vel avaritia … vel irreverentia, quæ ab impietate vix sejuncta esse potest, vel superstitio induxit.",
+  "why": "p. 204: Latin misread and the row of dots lost. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "deer, de observ. et evitand. in celcbrat. Misscc.",
+  "replace": "decr. de observ. et evitand. in celebrat. Missæ.",
+  "why": "p. 204: Latin reference misread. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "Archipresbytcri quoque, plcbani et quicumgue … cur am animarum habentes … per se vcl altos, si legitime impc-diti fuerint, dicbus saltern dominicis et festis solemnibus, plebes sibi commissas pro S2ia et earum capacitate pascant sahdaribus vcrbis.",
+  "replace": "Archipresbyteri quoque, plebani et quicumque … curam animarum habentes … per se vel alios, si legitime impediti fuerint, diebus saltem dominicis et festis solemnibus, plebes sibi commissas pro sua et earum capacitate pascant salutaribus verbis.",
+  "why": "p. 207: Latin misread. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "sacristy oi their",
+  "replace": "sacristy of their",
+  "why": "p. 207: 'of' misread. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "Given at SANT' AGATA DE' GOTI,",
+  "replace": "Given at Sant' Agata de' Goti,",
+  "why": "p. 208: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "Bishop of S ant' Agata.",
+  "replace": "Bishop of Sant' Agata.",
+  "why": "p. 208: word split. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "Chancellor. After the original",
+  "replace": "Chancellor.\n\nAfter the original",
+  "why": "p. 208: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "SANT' AGATA DE' GOTI, August 30",
+  "replace": "Sant' Agata de' Goti, August 30",
+  "why": "p. 208: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "SANT' AGATA, September 7",
+  "replace": "Sant' Agata, September 7",
+  "why": "p. 211: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "xxii., deer, de observ. et evitand. in cclebrat. Miss<z)",
+  "replace": "xxii., decr. de observ. et evitand. in celebrat. Missæ)",
+  "why": "p. 211: Latin reference misread. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "Synodo potcstatc, ac etiam ut delegati Scdis Apostolicte,",
+  "replace": "Synodo potestate, ac etiam ut delegati Sedis Apostolicæ,",
+  "why": "p. 211: Latin misread. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "atque ad ca inviolate",
+  "replace": "atque ad ea inviolate",
+  "why": "p. 211: Latin misread. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "pcenis, qua illorum arbitrio constituantur,fidclempopulumcompellant,",
+  "replace": "pœnis, quæ illorum arbitrio constituantur, fidelem populum compellant,",
+  "why": "p. 211: Latin misread and words run together. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "Chancellor. After the original",
+  "replace": "Chancellor.\n\nAfter the original",
+  "why": "p. 212: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "SANT' AGATA, September 14",
+  "replace": "Sant' Agata, September 14",
+  "why": "p. 212: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "SANT' AGATA, November 7",
+  "replace": "Sant' Agata, November 7",
+  "why": "p. 213: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "arch priests",
+  "replace": "archpriests",
+  "why": "p. 214: word split. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "[SANT' AGATA, 1762.]",
+  "replace": "[Sant' Agata, 1762.]",
+  "why": "p. 215: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "\n\ni. The point",
+  "replace": "\n\n1. The point",
+  "why": "p. 215: figure 1 read as 'i'. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "Confessors of the\n\nDiocese.",
+  "replace": "Confessors of the Diocese.",
+  "why": "p. 218: addressee printed over two lines, split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "SANT' AGATA, February 20",
+  "replace": "Sant' Agata, February 20",
+  "why": "p. 218: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "blessing. After the Roman",
+  "replace": "blessing.\n\nAfter the Roman",
+  "why": "p. 222: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "SANT' AGATA, November 28",
+  "replace": "Sant' Agata, November 28",
+  "why": "p. 222: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "Dccernit sancttz Synodus",
+  "replace": "Decernit sancta Synodus",
+  "why": "p. 222: Latin misread; the print has the slip 'sanctæ' (p. 204 has 'sancta Synodus'). Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "prohibcre atqite e media tollere",
+  "replace": "prohibere atque e medio tollere",
+  "why": "p. 222: Latin misread. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "qinz vel avaritia … vel irreverentia, qu& ab impietate vix sejuncta cssc potest, vel super-stitio … induxit.",
+  "replace": "quæ vel avaritia … vel irreverentia, quæ ab impietate vix sejuncta esse potest, vel superstitio … induxit.",
+  "why": "p. 222: Latin misread. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "Htzc igitur omnia … Ordinariis proponunhtr ut",
+  "replace": "Hæc igitur omnia … Ordinariis proponuntur ut",
+  "why": "p. 222: Latin misread. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "pote state ac eticm ut delegati Sedis apostolica, prohibeant",
+  "replace": "potestate ac etiam ut delegati Sedis apostolicæ, prohibeant",
+  "why": "p. 222: Latin misread; the print has the slip 'eticm' for 'etiam'. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "scrvanda censuris ecclesiasticis aliisquc pcc-nis, qu<z illorum",
+  "replace": "servanda censuris ecclesiasticis aliisque pœnis, quæ illorum",
+  "why": "p. 222: Latin misread. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "privilegiis> exemptionibus",
+  "replace": "privilegiis, exemptionibus",
+  "why": "p. 222: comma misread. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "Now, according\" to",
+  "replace": "Now, according to",
+  "why": "p. 223: a stray quotation mark not in the print. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "benediction. After the Roman",
+  "replace": "benediction.\n\nAfter the Roman",
+  "why": "p. 223: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "[SANT' AGATA, December, 1763.] Very",
+  "replace": "[Sant' Agata, December, 1763.]\n\nVery",
+  "why": "p. 223: dateline in normal case and its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "SANT' AGATA, February 28",
+  "replace": "Sant' Agata, February 28",
+  "why": "p. 225: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "benediction. After the Roman",
+  "replace": "benediction.\n\nAfter the Roman",
+  "why": "p. 227: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "SAN AGATA, June 8",
+  "replace": "Sant' Agata, June 8",
+  "why": "p. 227: dateline misread (damaged type), small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "benediction. After the Roman",
+  "replace": "benediction.\n\nAfter the Roman",
+  "why": "p. 228: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "FRASSO, during the Canonical Visitation, July 22, 1764. Alfonso",
+  "replace": "Frasso, during the Canonical Visitation, July 22, 1764.\n\nAlfonso",
+  "why": "p. 228: dateline in normal case and its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "Sant ' Agata",
+  "replace": "Sant' Agata",
+  "why": "p. 228: space before the apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "and Rector\n\nMajor of the Congregation of the Most Holy Re\n\ndeemer.",
+  "replace": "and Rector Major of the Congregation of the Most Holy Redeemer.",
+  "why": "p. 228: one paragraph with a hanging indent, split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "shall be en forced",
+  "replace": "shall be enforced",
+  "why": "p. 228: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "who dis obeys",
+  "replace": "who disobeys",
+  "why": "p. 228: word split at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "for the High\n\nMasses, etc.",
+  "replace": "for the High Masses, etc.",
+  "why": "p. 230: heading printed over two lines, split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "other members\n\npresent.",
+  "replace": "other members present.",
+  "why": "p. 230: last line of the paragraph split off by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "Masses, Pro\n\ncessions, and",
+  "replace": "Masses, Processions, and",
+  "why": "p. 231: heading printed over two lines, split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "Ferial Masses\n\nduring Lent",
+  "replace": "Ferial Masses during Lent",
+  "why": "p. 232: heading printed over two lines, split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "all Holy days of Obligation",
+  "replace": "all Holydays of Obligation",
+  "why": "p. 237: 'Holydays' split in the heading. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "Sant' Agata. After the Roman",
+  "replace": "Sant' Agata.\n\nAfter the Roman",
+  "why": "p. 238: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "SANT' AGATA DE' GOTI, November 2, 1764. Alfonso Maria de Liguori, by the grace of God, Bishop,\n\netc.",
+  "replace": "Sant' Agata de' Goti, November 2, 1764.\n\nAlfonso Maria de Liguori, by the grace of God, Bishop, etc.",
+  "why": "p. 239: dateline in normal case and its own paragraph; the bishop's title joined into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "Ouanto inviti",
+  "replace": "Quanto inviti",
+  "why": "p. 239: Q read as O. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "plea of ignorance. After the Roman",
+  "replace": "plea of ignorance.\n\nAfter the Roman",
+  "why": "p. 240: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "[SANT' AGATA, November, 1764.] We",
+  "replace": "[Sant' Agata, November, 1764.]\n\nWe",
+  "why": "p. 240: dateline in normal case and its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "Canons of the\n\nDiocese.",
+  "replace": "Canons of the Diocese.",
+  "why": "p. 241: addressee printed over two lines, split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "Notification 7.1",
+  "replace": "Notification I.1",
+  "why": "p. 241: roman I read as 7. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "[End of 1764.] I.",
+  "replace": "[End of 1764.]\n\nI.",
+  "why": "p. 241: dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "the choir to-gether",
+  "replace": "the choir together",
+  "why": "p. 242: word broken at the line end; the print has the slip 'togother'. Checked against the page image."
+ },
+ {
+  "passage": "0227",
+  "find": "are intention, and granted a plenary indulgence to all the faithful who should approach the sacraments on the day of the opening of the synod (Brief of June 21, 1764, Cum, sicut accepimus). Nevertheless, after mature reflection the saint was obliged to abandon the execution of this idea, foreseeing the obstacles which the civil power would prepare by its interference in ecclesiastical affairs. It was to obtain the results he thus anxiously desired that he published these notifications. \" I will effect through these notifications,\" he writes to Father Tannoia, who records the fact in the \" Life of St. Alphonsus\", \" what I should have wished to bring about in the synod. In this way, I shall not be troubled by every crack-brain who might take it into his head to annoy me, and prevent me from obtaining from Naples the royal consent to hold the synod.\" understood all",
+  "replace": "are understood all",
+  "why": "p. 242: the second half of the page-foot note of p. 241, run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0228",
+  "find": "inter prasentes",
+  "replace": "inter præsentes",
+  "why": "p. 243: Latin misread. Checked against the page image."
+ },
+ {
+  "passage": "0228",
+  "find": "and Confessors\n\nof the Diocese.",
+  "replace": "and Confessors of the Diocese.",
+  "why": "p. 244: addressee printed over two lines, split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0229",
+  "find": "[End of 1764.] I.",
+  "replace": "[End of 1764.]\n\nI.",
+  "why": "p. 244: dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "our Instruction 1 in",
+  "replace": "our Instruction1 in",
+  "why": "p. 246: note figure set apart by a space. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "Euchologium Graecorum",
+  "replace": "Euchologium Græcorum",
+  "why": "p. 248: ligature as printed. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "rectors, economes,",
+  "replace": "rectors, économes,",
+  "why": "p. 249: accent lost. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "proximate Occasion of sin",
+  "replace": "proximate occasion of sin",
+  "why": "p. 251: small o read as a capital. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "[End of 1764.] I.",
+  "replace": "[End of 1764.]\n\nI.",
+  "why": "p. 252: dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0242",
+  "find": "of Per\n\nseverance.",
+  "replace": "of Perseverance.",
+  "why": "p. 256: a word broken at a line end was split over two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0242",
+  "find": "[End of 1764.] I. Our",
+  "replace": "[End of 1764.]\n\nI. Our",
+  "why": "p. 256: the date line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0242",
+  "find": "assimiant, qui saltern theologies moralis",
+  "replace": "assumant, qui saltem theologiæ moralis",
+  "why": "p. 256: Latin misreads ('assumant', 'saltem', 'theologiæ'). Checked against the page image."
+ },
+ {
+  "passage": "0242",
+  "find": "ejus. — Mal.",
+  "replace": "ejus.—Mal.",
+  "why": "p. 256: the dash is set close in print. Checked against the page image."
+ },
+ {
+  "passage": "0245",
+  "find": "present. After the Roman",
+  "replace": "present.\n\nAfter the Roman",
+  "why": "p. 259: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0245",
+  "find": "Notification K\n\n[End of 1764.] One",
+  "replace": "Notification V.\n\n[End of 1764.]\n\nOne",
+  "why": "p. 259: 'V.' misread as 'K'; the date line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0246",
+  "find": "Concordat l it",
+  "replace": "Concordat1 it",
+  "why": "p. 259: the note figure read as a letter. Checked against the page image."
+ },
+ {
+  "passage": "0248",
+  "find": "dealing1 with the remaining1 Commandments",
+  "replace": "dealing with the remaining Commandments",
+  "why": "p. 262: stray figures the print does not have. Checked against the page image."
+ },
+ {
+  "passage": "0248",
+  "find": "Matrinrony",
+  "replace": "Matrimony",
+  "why": "p. 262: misread word. Checked against the page image."
+ },
+ {
+  "passage": "0248",
+  "find": "Apostolici minister ii",
+  "replace": "Apostolici ministerii",
+  "why": "p. 262: a word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0248",
+  "find": "saltern theologicc",
+  "replace": "saltem theologiæ",
+  "why": "p. 262: Latin misreads. Checked against the page image."
+ },
+ {
+  "passage": "0249",
+  "find": "Notification VI,\n\n[End of 1764.] Vanity",
+  "replace": "Notification VI.\n\n[End of 1764.]\n\nVanity",
+  "why": "p. 263: full stop misread; the date line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0249",
+  "find": "honcsta clerJ)",
+  "replace": "honesta cler.)",
+  "why": "p. 263: Latin misreads. Checked against the page image."
+ },
+ {
+  "passage": "0249",
+  "find": "Clcrici",
+  "replace": "Clerici",
+  "why": "p. 263: Latin misread. Checked against the page image."
+ },
+ {
+  "passage": "0249",
+  "find": "tonde-antur",
+  "replace": "tondeantur",
+  "why": "p. 263: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0250",
+  "find": "gar ment",
+  "replace": "garment",
+  "why": "p. 264: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0250",
+  "find": "c. 8, n. i.",
+  "replace": "c. 8, n. 1.",
+  "why": "p. 264: figure 1 read as 'i'. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "but hive had regard for the circa nstances",
+  "replace": "but have had regard for the circumstances",
+  "why": "p. 265: damaged type misread. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "SANT' AGATA, April",
+  "replace": "Sant' Agata, April",
+  "why": "p. 265: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "been- absent",
+  "replace": "been absent",
+  "why": "p. 265: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "punishment Were",
+  "replace": "punishment were",
+  "why": "p. 265: damaged 'w' read as a capital. Checked against the page image."
+ },
+ {
+  "passage": "0252",
+  "find": "SANT' AGATA DE' GOTI, July 8, 1765. Most Eminent",
+  "replace": "Sant' Agata de' Goti, July 8, 1765.\n\nMost Eminent",
+  "why": "p. 266: small capitals to normal case; the date line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0252",
+  "find": "fifty-ninfrh",
+  "replace": "fifty-ninth",
+  "why": "p. 266: blotted type misread. Checked against the page image."
+ },
+ {
+  "passage": "0252",
+  "find": "knowledge there of.",
+  "replace": "knowledge thereof.",
+  "why": "p. 266: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0253",
+  "find": "be de frayed",
+  "replace": "be defrayed",
+  "why": "p. 267: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "the<e priests",
+  "replace": "these priests",
+  "why": "p. 269: damaged type misread. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "dis charges",
+  "replace": "discharges",
+  "why": "p. 269: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0257",
+  "find": "acts of piety-",
+  "replace": "acts of piety.",
+  "why": "p. 271: full stop read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0258",
+  "find": "miles oft\", whose",
+  "replace": "miles off, whose",
+  "why": "p. 271: 'off,' misread. Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "remaining- five",
+  "replace": "remaining five",
+  "why": "p. 272: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0260",
+  "find": "Sant* Agata",
+  "replace": "Sant' Agata",
+  "why": "p. 272: apostrophe misread. Checked against the page image."
+ },
+ {
+  "passage": "0260",
+  "find": "who. must",
+  "replace": "who must",
+  "why": "p. 272: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0260",
+  "find": "della Pieta,",
+  "replace": "della Pietà,",
+  "why": "p. 273: accent printed. Checked against the page image."
+ },
+ {
+  "passage": "0264",
+  "find": "St. Eliza beth",
+  "replace": "St. Elizabeth",
+  "why": "p. 276: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0264",
+  "find": "annuties",
+  "replace": "annuities",
+  "why": "p. 276: the print has the slip 'annuties'. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "submit ting",
+  "replace": "submitting",
+  "why": "p. 277: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "churchers",
+  "replace": "churches",
+  "why": "p. 278: the print has the slip 'churchers'. Checked against the page image."
+ },
+ {
+  "passage": "0267",
+  "find": "the magnificent structure which the servant of God had erected in the hamlet of Santa Maria a Vico, in spite of all opposition, which was very great indeed, he also had the parish church of S. Agnese, a dependency of the collegiate church of Arienzo, restored and embellished, devoting to this great work all his wonted zeal. He, moreover, endeavored to induce the Duke of Maddaloni to enlarge a country chapel that existed in Taverna di Cancello, a dependency of the duke's, in order that he might erect it into a parish. In fact, the chapel was enlarged and the duke had a few rooms added for the intended pastor. But the parish priest of San Felice in the district of Arienzo, to whose church Taverna di Cancello belonged, would not give his consent to the proposed change, and the design of the servant of God could not be carried out. In order, therefore, not to be obliged to see those country people, in all a few hundreds, entirely deprived of spiritual assistance, on account of being so far away from their parish church, the servant of God engaged the chaplain whom the Duke of Maddaloni retained, to say Mass there on all days of obligation, to preach to the people on feasts, to hear confessions, and to instruct them in the mysteries of faith, allowing him for these services a sum of six ducats annually. The servant of God wished, also, to erect another parish in Crisci, a hamlet centrally situated among the other dependencies belonging to the district of Arienzo, and subject to the archpriest's church of that place. He could not endure the sight of the people being deprived of spiritual assistance which in any case could not be very great, as they could reach the church of the archpriest only with extreme difficulty, especially in winter, when through the large valleys rushed great floods of water. He obtained from the Canons of the collegiate church of Arienzo the ground required for this purpose, and at his own expense laid the foundation of the new edifice. He was unable, however, to continue the work, because the people being very poor could not contribute anything toward it, and alone he was himself quite unequal to the task. At the same time, he was attacked by a most serious illness that seemed mortal. To meet the exigencies of the case, therefore, in another way, he ordained some good and zealous priests belonging to these dependencies of Arienzo, to preach to the people, hear their confessions, and instruct them. He did not neglect to send thither every Sunday one of these priests to discharge such duties.\" ",
+  "replace": "",
+  "why": "p. 279: the second half of the foot-note begun on p. 278, run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0267",
+  "continues": true,
+  "why": "p. 280: 'church of the archpriest' continues 0266's sentence ('another church or chapel besides the'). Checked against the page image."
+ },
+ {
+  "passage": "0267",
+  "find": "(cap. iv. scss. ^/)",
+  "replace": "(cap. iv. sess. 21)",
+  "why": "p. 280: 'sess. 21' misread. Checked against the page image."
+ },
+ {
+  "passage": "0268",
+  "find": "conditon",
+  "replace": "condition",
+  "why": "p. 280: the print has the slip 'conditon'. Checked against the page image."
+ },
+ {
+  "passage": "0268",
+  "find": "has* already",
+  "replace": "has already",
+  "why": "p. 281: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0269",
+  "find": "de tested",
+  "replace": "detested",
+  "why": "p. 281: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0269",
+  "find": "im proven? ent",
+  "replace": "improvement",
+  "why": "p. 282: damaged type misread. Checked against the page image."
+ },
+ {
+  "passage": "0269",
+  "find": "and 1 have placed",
+  "replace": "and I have placed",
+  "why": "p. 282: 'I' read as a figure. Checked against the page image."
+ },
+ {
+  "passage": "0272",
+  "find": "so ne of the clerics",
+  "replace": "some of the clerics",
+  "why": "p. 285: damaged type misread. Checked against the page image."
+ },
+ {
+  "passage": "0273",
+  "find": "pronunce",
+  "replace": "pronounce",
+  "why": "p. 285: the print has the slip 'pronunce'. Checked against the page image."
+ },
+ {
+  "passage": "0273",
+  "find": "insti-stutions",
+  "replace": "institutions",
+  "why": "p. 285: the print has the slip 'insti-stutions' over a line end. Checked against the page image."
+ },
+ {
+  "passage": "0274",
+  "find": "Spcculatores",
+  "replace": "Speculatores",
+  "why": "p. 286: Latin misread. Checked against the page image."
+ },
+ {
+  "passage": "0275",
+  "find": "de* Goti",
+  "replace": "de' Goti",
+  "why": "p. 287: apostrophe misread. Checked against the page image."
+ },
+ {
+  "passage": "0275",
+  "find": "San? Agata",
+  "replace": "Sant' Agata",
+  "why": "p. 287: misread italic. Checked against the page image."
+ },
+ {
+  "passage": "0275",
+  "find": "of.your",
+  "replace": "of your",
+  "why": "p. 287: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0275",
+  "find": "What is therein the whole",
+  "replace": "What is there in the whole",
+  "why": "p. 288: two words run together. Checked against the page image."
+ },
+ {
+  "passage": "0276",
+  "find": "departements",
+  "replace": "departments",
+  "why": "p. 288: the print has the slip 'departements'. Checked against the page image."
+ },
+ {
+  "passage": "0276",
+  "find": "tire less",
+  "replace": "tireless",
+  "why": "p. 289: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0276",
+  "find": "man fully",
+  "replace": "manfully",
+  "why": "p. 289: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0277",
+  "find": "un bounded",
+  "replace": "unbounded",
+  "why": "p. 289: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0277",
+  "find": "hut, on",
+  "replace": "but, on",
+  "why": "p. 290: misread letter. Checked against the page image."
+ },
+ {
+  "passage": "0277",
+  "find": "Given at ROME",
+  "replace": "Given at Rome",
+  "why": "p. 290: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0277",
+  "find": "ARIENZO, March",
+  "replace": "Arienzo, March",
+  "why": "p. 290: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "several charges. Blessing you",
+  "replace": "several charges.\n\nBlessing you",
+  "why": "p. 291: a new paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "Agata. After an old",
+  "replace": "Agata.\n\nAfter an old",
+  "why": "p. 291: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "festivals. — Punishment",
+  "replace": "festivals.—Punishment",
+  "why": "p. 291: the dash is set close in print. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "[ARIENZO, June 10, 1767.] Alfonso",
+  "replace": "[Arienzo, June 10, 1767.]\n\nAlfonso",
+  "why": "p. 291: small capitals to normal case; the date line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "Agata de Goti and Sues-suta",
+  "replace": "Agata de' Goti and Suessula",
+  "why": "p. 291: apostrophe dropped; a word broken at a line end, joined; the print has the slip 'Suessuta' for the see it prints 'Suessula' on p. 311. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "Rector Major of the\n\nCongregation",
+  "replace": "Rector Major of the Congregation",
+  "why": "p. 291: one paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "mid day",
+  "replace": "mid-day",
+  "why": "p. 291: broken at a line end; the book prints 'mid-day' inside a line (p. 297). Checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "ARIENZO, from",
+  "replace": "Arienzo, from",
+  "why": "p. 292: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 292: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0280",
+  "find": "[AiROLA, June 27, 1767.] Very",
+  "replace": "[Airola, June 27, 1767.]\n\nVery",
+  "why": "p. 292: small capitals to normal case; the date line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0280",
+  "find": "ser vices",
+  "replace": "services",
+  "why": "p. 293: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0281",
+  "find": "Notification} as",
+  "replace": "Notification,1 as",
+  "why": "p. 293: the comma and note figure read as a brace. Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "residence at AIROLA,",
+  "replace": "residence at Airola,",
+  "why": "p. 295: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "Agata. After the original",
+  "replace": "Agata.\n\nAfter the original",
+  "why": "p. 295: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "processions. — Penalties for the dis obedient",
+  "replace": "processions.—Penalties for the disobedient",
+  "why": "p. 295: a word broken at a line end, joined; the dash is set close in print. Checked against the page image."
+ },
+ {
+  "passage": "0283",
+  "find": "SANT' AGATA DE' GOTI, June",
+  "replace": "Sant' Agata de' Goti, June",
+  "why": "p. 295: small capitals to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0283",
+  "find": "Sanf Agata. After the original",
+  "replace": "Sant' Agata.\n\nAfter the original",
+  "why": "p. 296: \"Sant'\" misread; the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0284",
+  "find": "SANT* AGATA DE' GOTI, July n, 1767.",
+  "replace": "Sant' Agata de' Goti, July 11, 1767.",
+  "why": "p. 297: small capitals to normal case; apostrophe and the day '11' misread. Checked against the page image."
+ },
+ {
+  "passage": "0286",
+  "find": "express- •ly",
+  "replace": "expressly",
+  "why": "p. 299: a word broken at a line end, joined; a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0286",
+  "find": "night fall",
+  "replace": "nightfall",
+  "why": "p. 300: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0288",
+  "find": "SANT' AGATA OK* GOTI, April 28, 1768. I should",
+  "replace": "Sant' Agata de' Goti, April 28, 1768.\n\nI should",
+  "why": "p. 301: small capitals to normal case; \"de'\" misread; the date line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "another, parish church",
+  "replace": "another parish church",
+  "why": "p. 303: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0290",
+  "find": "lofty. campanile",
+  "replace": "lofty campanile",
+  "why": "p. 303: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0291",
+  "find": "in fringing",
+  "replace": "infringing",
+  "why": "p. 304: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0292",
+  "find": "Sanf Agata de1 Goti",
+  "replace": "Sant' Agata de' Goti",
+  "why": "p. 306: misread italics. Checked against the page image."
+ },
+ {
+  "passage": "0292",
+  "find": "following\n\nresponse:",
+  "replace": "following response:",
+  "why": "p. 306: one paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0292",
+  "find": "San f Agata de\" Goti",
+  "replace": "Sant' Agata de' Goti",
+  "why": "p. 306: misread italics. Checked against the page image."
+ },
+ {
+  "passage": "0293",
+  "find": "are sfill going",
+  "replace": "are still going",
+  "why": "p. 306: damaged type misread. Checked against the page image."
+ },
+ {
+  "passage": "0293",
+  "find": "vine yard",
+  "replace": "vineyard",
+  "why": "p. 307: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0294",
+  "find": "1 'With the expression",
+  "replace": "\"With the expression",
+  "why": "p. 307: opening quotation mark misread as a figure and an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0294",
+  "find": "innumerahle",
+  "replace": "innumerable",
+  "why": "p. 307: the print has the slip 'innumerahle'. Checked against the page image."
+ },
+ {
+  "passage": "0295",
+  "find": "P. Hi. tit. 14, I. 8.",
+  "replace": "P. iii. tit. 14, l. 8.",
+  "why": "p. 308: reference misread ('iii.', 'l.'). Checked against the page image."
+ },
+ {
+  "passage": "0296",
+  "find": "secj^id",
+  "replace": "second",
+  "why": "p. 309: blotted type misread. Checked against the page image."
+ },
+ {
+  "passage": "0296",
+  "find": "position^ ABut",
+  "replace": "position. But",
+  "why": "p. 309: specks read as marks and a letter. Checked against the page image."
+ },
+ {
+  "passage": "0297",
+  "find": "wrill",
+  "replace": "will",
+  "why": "p. 309: misread word. Checked against the page image."
+ },
+ {
+  "passage": "0297",
+  "find": "Episcopal Palace, ARIENZO, December 29, 1770. Alfonso",
+  "replace": "Episcopal Palace, Arienzo, December 29, 1770.\n\nAlfonso",
+  "why": "p. 311: small capitals to normal case; the date line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0297",
+  "find": "Congregation\n\nof the Most",
+  "replace": "Congregation of the Most",
+  "why": "p. 311: one paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0299",
+  "find": "and riot r leave",
+  "replace": "and not leave",
+  "why": "p. 312: blotted type misread. Checked against the page image."
+ },
+ {
+  "passage": "0299",
+  "find": "burdened. •- V. As",
+  "replace": "burdened.\n\nV. As",
+  "why": "p. 312: a new numbered paragraph in print; specks read as marks. Checked against the page image."
+ },
+ {
+  "passage": "0300",
+  "find": "offcasts of",
+  "replace": "of feasts of",
+  "why": "p. 313: 'of feasts' misread. Checked against the page image."
+ },
+ {
+  "passage": "0300",
+  "find": "con sciences",
+  "replace": "consciences",
+  "why": "p. 313: a word broken at a line end, joined. Checked against the page image."
+ },
+ {
+  "passage": "0300",
+  "find": "shall, observe",
+  "replace": "shall observe",
+  "why": "p. 313: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0301",
+  "find": "shall be preserved in the archives of the chancery, so that, etc …",
+  "replace": "shall be preserved in the archives of the chancery, so that, etc. …",
+  "why": "p. 314: the stop of 'etc.' lost before the dots. Checked against the page image."
+ },
+ {
+  "passage": "0301",
+  "find": "Bishop of SanV Agata. After",
+  "replace": "Bishop of Sant' Agata.\n\nAfter",
+  "why": "p. 314: 'Sant'' misread; the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0303",
+  "find": "living •as",
+  "replace": "living as",
+  "why": "p. 315: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0304",
+  "find": "magnificient",
+  "replace": "magnificent",
+  "why": "p. 316: misprint in the print, 'magnificient'. Checked against the page image."
+ },
+ {
+  "passage": "0304",
+  "find": "con tended",
+  "replace": "contended",
+  "why": "p. 317: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "I am, Your most humble, devoted",
+  "replace": "I am,\n\nYour most humble, devoted",
+  "why": "p. 319: the closing line of the letter is its own paragraph in the print. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "de' Goti. Given at Sant' Agata de' Goti.. {the date is wanting],",
+  "replace": "de' Goti.\n\nGiven at Sant' Agata de' Goti … [the date is wanting].",
+  "why": "p. 319: the dateline after the signature is its own paragraph; brackets and dots misread. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "Congrega-gation",
+  "replace": "Congregation",
+  "why": "p. 319: misprint in the print, the syllable 'ga' set at both sides of the line end ('Congrega-|gation'). Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "copy. •",
+  "replace": "copy.",
+  "why": "p. 319: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "ecclesiasticul",
+  "replace": "ecclesiastical",
+  "why": "p. 320: misprint in the print, 'ecclesiasticul'. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "ARIENZO, October",
+  "replace": "Arienzo, October",
+  "why": "p. 320: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0307",
+  "find": "amen able",
+  "replace": "amenable",
+  "why": "p. 320: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0307",
+  "find": "ARIENZO, November",
+  "replace": "Arienzo, November",
+  "why": "p. 321: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0308",
+  "find": "Bishop of Sanf Agata. After",
+  "replace": "Bishop of Sant' Agata.\n\nAfter",
+  "why": "p. 321: 'Sant'' misread; the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0308",
+  "find": "Barna-bite",
+  "replace": "Barnabite",
+  "why": "p. 321: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0308",
+  "find": "allovV",
+  "replace": "allow",
+  "why": "p. 322: misread word. Checked against the page image."
+ },
+ {
+  "passage": "0308",
+  "find": "[I772-]",
+  "replace": "[1772.]",
+  "why": "p. 322: the year misread. Checked against the page image."
+ },
+ {
+  "passage": "0308",
+  "find": "municipali\n\nty-",
+  "replace": "municipality.",
+  "why": "p. 322: a word split at a line end, its last syllable set off as a paragraph and its stop misread. Checked against the page image."
+ },
+ {
+  "passage": "0309",
+  "find": "call attention. Humbly",
+  "replace": "call attention.\n\nHumbly",
+  "why": "p. 323: a new paragraph opens at the page turn (indented). Checked against the page image."
+ },
+ {
+  "passage": "0309",
+  "find": "Agata de1 Goti. After",
+  "replace": "Agata de' Goti.\n\nAfter",
+  "why": "p. 323: apostrophe read as a figure; the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0309",
+  "find": "ARTENZO, March 12, 1772. The",
+  "replace": "Arienzo, March 12, 1772.\n\nThe",
+  "why": "p. 323: the place misread, its small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0311",
+  "find": "candinates",
+  "replace": "candidates",
+  "why": "p. 325: misprint in the print, 'candinates'. Checked against the page image."
+ },
+ {
+  "passage": "0311",
+  "find": "-any who",
+  "replace": "any who",
+  "why": "p. 325: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0312",
+  "find": "and 1 insist",
+  "replace": "and I insist",
+  "why": "p. 326: 'I' read as a figure. Checked against the page image."
+ },
+ {
+  "passage": "0312",
+  "find": "subdeacon ship",
+  "replace": "subdeaconship",
+  "why": "p. 326: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0312",
+  "find": "wjthout",
+  "replace": "without",
+  "why": "p. 326: misread word. Checked against the page image."
+ },
+ {
+  "passage": "0312",
+  "find": "faculties that, they",
+  "replace": "faculties that they",
+  "why": "p. 326: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0313",
+  "find": "wheil I",
+  "replace": "when I",
+  "why": "p. 327: misread word. Checked against the page image."
+ },
+ {
+  "passage": "0314",
+  "find": "to do fur you",
+  "replace": "to do for you",
+  "why": "p. 328: misread word. Checked against the page image."
+ },
+ {
+  "passage": "0314",
+  "find": "I remain Your most",
+  "replace": "I remain\n\nYour most",
+  "why": "p. 328: the closing line of the letter is its own paragraph in the print. Checked against the page image."
+ },
+ {
+  "passage": "0314",
+  "find": "Bishop of Sant' Agata. After",
+  "replace": "Bishop of Sant' Agata.\n\nAfter",
+  "why": "p. 328: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0314",
+  "find": "ARIENZO, November",
+  "replace": "Arienzo, November",
+  "why": "p. 328: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0314",
+  "find": "adjoining-hamlet",
+  "replace": "adjoining hamlet",
+  "why": "p. 328: two words; the mark at the line end is not a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0315",
+  "find": "Bishop of Sant* Agata. After",
+  "replace": "Bishop of Sant' Agata.\n\nAfter",
+  "why": "p. 329: apostrophe misread; the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0315",
+  "find": "at Sant1 Agata",
+  "replace": "at Sant' Agata",
+  "why": "p. 329: apostrophe read as a figure. Checked against the page image."
+ },
+ {
+  "passage": "0315",
+  "find": "ARIENZO, March",
+  "replace": "Arienzo, March",
+  "why": "p. 329: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0315",
+  "find": "tomoli l of",
+  "replace": "tomoli1 of",
+  "why": "p. 330: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0315",
+  "find": "s milar",
+  "replace": "similar",
+  "why": "p. 330: a letter damaged in the print. Checked against the page image."
+ },
+ {
+  "passage": "0316",
+  "find": "a.state",
+  "replace": "a state",
+  "why": "p. 330: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0316",
+  "find": "ARIENZO, May",
+  "replace": "Arienzo, May",
+  "why": "p. 330: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "Vbiprimum",
+  "replace": "Ubi primum",
+  "why": "p. 331: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "ad dressed",
+  "replace": "addressed",
+  "why": "p. 331: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "diocese.\" 1",
+  "replace": "diocese.\"1",
+  "why": "p. 331: space before the note figure. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "Aga ta,",
+  "replace": "Agata,",
+  "why": "p. 331: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "the. present",
+  "replace": "the present",
+  "why": "p. 331: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "filling-vacancies",
+  "replace": "filling vacancies",
+  "why": "p. 331: two words, no hyphen in the print. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "concur sus",
+  "replace": "concursus",
+  "why": "p. 331: a word split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "citizens of Sant Agata",
+  "replace": "citizens of Sant' Agata",
+  "why": "p. 331: misprint in the print, the apostrophe left out. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "they are not un-",
+  "replace": "they are not",
+  "why": "p. 331: 'unworthy' is broken over the page turn; the whole word is put at the head of 0318. Checked against the page image."
+ },
+ {
+  "passage": "0318",
+  "find": "1 Oportet, ut personalem in ecclesia vestra, vel dicecesi servetis residentiam. worthy of",
+  "replace": "unworthy of",
+  "why": "p. 332: a page-foot note of p. 331 leaked into the text; 'unworthy', broken over the page turn, made whole. Checked against the page image."
+ },
+ {
+  "passage": "0318",
+  "continues": true,
+  "why": "p. 332: 'unworthy of the position' runs on from 0317 (no indent in the print). Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "Bencf.",
+  "replace": "Benef.",
+  "why": "p. 333: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "more worthy^",
+  "replace": "more worthy.1",
+  "why": "p. 333: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "Custos dc officio",
+  "replace": "Custos de officio",
+  "why": "p. 333: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "(of custodian]",
+  "replace": "(of custodian)",
+  "why": "p. 333: bracket misread. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "ivhose",
+  "replace": "whose",
+  "why": "p. 333: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "than others?",
+  "replace": "than others.2",
+  "why": "p. 333: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0320",
+  "find": "more holy? 3",
+  "replace": "more holy?3",
+  "why": "p. 333: space before the note figure. Checked against the page image."
+ },
+ {
+  "passage": "0320",
+  "find": "most fit*",
+  "replace": "most fit.4",
+  "why": "p. 333: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0320",
+  "find": "art. y,",
+  "replace": "art. 9,",
+  "why": "p. 333: the article number misread. Checked against the page image."
+ },
+ {
+  "passage": "0320",
+  "find": "Innocent XL's",
+  "replace": "Innocent XI.'s",
+  "why": "p. 333: the numeral misread. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "2 ad /) where",
+  "replace": "2 ad 1) where",
+  "why": "p. 334: a figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "\\yorthy",
+  "replace": "worthy",
+  "why": "p. 334: misread word. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "ivho",
+  "replace": "who",
+  "why": "p. 334: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "dispenser^",
+  "replace": "dispenser.1",
+  "why": "p. 334: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "dc con-suetud. n. 79",
+  "replace": "de consuetud. n. 19",
+  "why": "p. 334: italics misread, the word broken at the line end; the number is 19. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "de Appell^",
+  "replace": "de Appell.1",
+  "why": "p. 335: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "in corp.~)",
+  "replace": "in corp.)",
+  "why": "p. 335: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "the Church? And",
+  "replace": "the Church.2 And",
+  "why": "p. 335: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "art. 2 ad j>, he",
+  "replace": "art. 2 ad 3, he",
+  "why": "p. 335: a figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "the. conscience",
+  "replace": "the conscience",
+  "why": "p. 335: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "general welfare?",
+  "replace": "general welfare.3",
+  "why": "p. 335: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "torn, j, sect, j, tit. 12, cap. 2, n. j>, says",
+  "replace": "tom. 3, sect. 3, tit. 12, cap. 2, n. 3, says",
+  "why": "p. 335: italics and figures misread. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "Appcllat.",
+  "replace": "Appellat.",
+  "why": "p. 336: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "Innoc. XL}",
+  "replace": "Innoc. XI.)",
+  "why": "p. 336: numeral and bracket misread. Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "Canonic<z: by",
+  "replace": "Canonicæ: by",
+  "why": "p. 336: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "be conducted? And",
+  "replace": "be conducted.2 And",
+  "why": "p. 336: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "his qiice fiunt a Pralato], writes",
+  "replace": "his quæ fiunt a Prælato), writes",
+  "why": "p. 336: italics and bracket misread. Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "the members? True",
+  "replace": "the members.3 True",
+  "why": "p. 336: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "num-her",
+  "replace": "number",
+  "why": "p. 337: a word broken over the page turn, misread. Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "(Cone. Trid. scss. xxv.",
+  "replace": "(Conc. Trid. sess. xxv.",
+  "why": "p. 337: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "dc rcb. eccles. non alien.']",
+  "replace": "de reb. eccles. non alien.)",
+  "why": "p. 337: italics and bracket misread. Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "(Cone. Trid. sess. xxiv. de Ref., cap. 6}",
+  "replace": "(Conc. Trid. sess. xxiv. de Ref., cap. 6)",
+  "why": "p. 337: italics and bracket misread. Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "be. fully",
+  "replace": "be fully",
+  "why": "p. 337: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0323",
+  "find": "teach others^",
+  "replace": "teach others.1",
+  "why": "p. 337: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0324",
+  "find": "dio\n\ncese",
+  "replace": "diocese",
+  "why": "p. 338: a word split at a line end, its last syllable set off as a paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0324",
+  "find": "Bishop of Sant' Agata. After",
+  "replace": "Bishop of Sant' Agata.\n\nAfter",
+  "why": "p. 338: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0324",
+  "find": "ARIENZO, September",
+  "replace": "Arienzo, September",
+  "why": "p. 339: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "ever yone",
+  "replace": "everyone",
+  "why": "p. 339: a word set with a gap in the print. Checked against the page image."
+ },
+ {
+  "passage": "0325",
+  "find": "Pa-lomba",
+  "replace": "Palomba",
+  "why": "p. 339: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "Sanf Agata",
+  "replace": "Sant' Agata",
+  "why": "p. 341: 'Sant'' misread. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "pro- Chancellor. I, Brother FYancesco",
+  "replace": "pro-Chancellor.\n\nI, Brother Francesco",
+  "why": "p. 341: space after the hyphen; the attestation is its own paragraph; the name misread. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "de Liguori. After",
+  "replace": "de Liguori.\n\nAfter",
+  "why": "p. 341: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "canon-\n\nry.",
+  "replace": "canonry.",
+  "why": "p. 341: a word split at a line end, its last syllable set off as a paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "ARIENZO, December 4, 1774. With",
+  "replace": "Arienzo, December 4, 1774.\n\nWith",
+  "why": "p. 341: small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "concur sus",
+  "replace": "concursus",
+  "why": "p. 342: a word split by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "ARIENZO, February",
+  "replace": "Arienzo, February",
+  "why": "p. 343: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0329",
+  "find": "therr",
+  "replace": "their",
+  "why": "p. 343: a damaged letter misread. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "ARIENZO, February",
+  "replace": "Arienzo, February",
+  "why": "p. 344: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "upon a stranger. With",
+  "replace": "upon a stranger.\n\nWith",
+  "why": "p. 345: a new paragraph opens at the page turn (indented). Checked against the page image."
+ },
+ {
+  "passage": "0330",
+  "find": "NOCERA DE' PAGANI, July 2r",
+  "replace": "Nocera de' Pagani, July 21",
+  "why": "p. 345: small capitals to normal case; the day misread. Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "{Praxis Confess, cap. vii. § vii. n. no seq.\\ and",
+  "replace": "(Praxis Confess. cap. vii. § vii. n. 110 seq.), and",
+  "why": "p. 345: italics and brackets misread; the number is 110. Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "take place?",
+  "replace": "take place.2",
+  "why": "p. 346: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "violen-titz occur runt, sinerc oportet ut satanas operctur … etiam-si",
+  "replace": "violentiæ occurrunt, sinere oportet ut satanas operetur … etiamsi",
+  "why": "p. 346: Latin in italics misread, two words broken at line ends. Checked against the page image."
+ },
+ {
+  "passage": "0331",
+  "find": "he cannot* that",
+  "replace": "he cannot,3 that",
+  "why": "p. 346: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0332",
+  "find": "\n\n\" Respondeo dicendum, quod diabolus propria virtute, nisi re-frrenetur a Deo, potest aliquem inducere ex necessitate ad faciendum aliquem actum, qui de suo genere peccatum est.\" 1-2. qu. 80. art. 3. in corp.",
+  "replace": " ",
+  "why": "p. 346: a page-foot note leaked into the middle of the sentence 'many very devout souls'. Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "Exsurgat ficus",
+  "replace": "Exsurgat Deus",
+  "why": "p. 347: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "inimici e/us",
+  "replace": "inimici ejus",
+  "why": "p. 347: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "the. sign",
+  "replace": "the sign",
+  "why": "p. 347: a speck read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "fore head",
+  "replace": "forehead",
+  "why": "p. 347: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "closing\",",
+  "replace": "closing,",
+  "why": "p. 348: a stray quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "dishearten ed",
+  "replace": "disheartened",
+  "why": "p. 348: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "oi:r",
+  "replace": "our",
+  "why": "p. 348: a damaged letter misread. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "fruit ful",
+  "replace": "fruitful",
+  "why": "p. 348: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "LIGUORI, Bishop. After",
+  "replace": "LIGUORI, Bishop.\n\nAfter",
+  "why": "p. 348: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "NOCERA, October",
+  "replace": "Nocera, October",
+  "why": "p. 349: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "old copy. Supplementary £etter0.",
+  "replace": "old copy.\n\nSupplementary Letters.",
+  "why": "p. 350: the black-letter title misread and joined to the source line. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "LETTER I.1",
+  "replace": "LETTER 1.1",
+  "why": "p. 350: the letter's number is the old-style figure 1 (the next is 'LETTER 2.'), then the note call. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "Novices,\n\nat Ciorani.",
+  "replace": "Novices, at Ciorani.",
+  "why": "p. 350: the addressee, over two lines, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "three exhortations. Live",
+  "replace": "three exhortations.\n\nLive",
+  "why": "p. 350: the closing prayer is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0335",
+  "find": "Most Holy Redeemer. After",
+  "replace": "Most Holy Redeemer.\n\nAfter",
+  "why": "p. 350: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": "iMoral",
+  "replace": "Moral",
+  "why": "p. 351: misread word. Checked against the page image."
+ },
+ {
+  "passage": "0336",
+  "find": " 1754, after three months lost the grace of vocation, and having sought in vain for a dispensation from his vows (see Letters 184, 185, 186, General Correspondence, vol. i. pp. 346-9), went to the extreme of running away from the Congregation. The saint, however, remained firm in refusing the dispensation which he had repeatedly asked for, and after six months Manfredonia found himself obliged in conscience to return to our house at Pagani where the saint resided. It is in allusion to this fact that the saint writes to Father Picone (Letter 204): \" Francesco Antonio is coming etc.,\" and a few days later the present letter. But as D. Francesco Antonio, to quote the deposition of Father Picone, \" was in poor health, I informed the saint thereof, and in reply he wrote me: 'Certainly, grant to Manfredonia some solace etc.,' \" that is, Letter 205. All this charity and kindness, however, were unavailing, and Manfredonia was finally dismissed from the Congregation as incorrigible.",
+  "replace": "",
+  "why": "p. 351: the end of a page-foot note (to Letter 1) leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "1 To understand the solicitude of the saint that all the Fathers, and particularly the younger ones, should possess the most complete knowledge of Moral Theology, a science so necessary to the missionary, it will be worth while to cite the deposition of Father Picone in the process of beatification. \"To educate our students,\" these are his words, \" according to the spirit of the Institute, the servant of God himself taught our young men Moral Theology, and conducted the academies of Cases of Conscience, which he desired should always be maintained in our houses. He had made me Master of Novices. But in a letter to me he wrote as follows: ' I would not wish that on account of the novitiate you should neglect Moral Theology, especially as you have not completed your studies therein. The novices, it is true, are many, yet a quarter of an hour is not so much.' And then he adds: 'Remind Father Basil to attend the academy with Father Caproli.' \" ",
+  "replace": "",
+  "why": "p. 351: a page-foot note (to Letter 2) leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "continues": true,
+  "why": "p. 352: 'not occupied with missions' runs on from 0336, 'when you are' (no indent in the print). Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "new Moral? which",
+  "replace": "new Moral,1 which",
+  "why": "p. 352: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "pcenitentia> de",
+  "replace": "pœnitentia, de",
+  "why": "p. 352: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0337",
+  "find": "[Year uncertain]. Live",
+  "replace": "[Year uncertain].\n\nLive",
+  "why": "p. 352: the dateline, printed before the prayer here, is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "profouno!",
+  "replace": "profound",
+  "why": "p. 352: a damaged letter misread. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "MARIA. 1 He alludes to the second edition of the Moral, which had appeared a short time before.",
+  "replace": "MARIA.",
+  "why": "p. 352: a page-foot note leaked into the text. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "Panit.",
+  "replace": "Pœnit.",
+  "why": "p. 353: italics misread. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "Clement XIII. 1",
+  "replace": "Clement XIII.1",
+  "why": "p. 353: space before the note figure. Checked against the page image."
+ },
+ {
+  "passage": "0338",
+  "find": "NOCERA, October",
+  "replace": "Nocera, October",
+  "why": "p. 353: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "so:ne out of the w.iy",
+  "replace": "some out of the way",
+  "why": "p. 354: damaged letters misread. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "I remain Your most humble",
+  "replace": "I remain\n\nYour most humble",
+  "why": "p. 354: the closing line of the letter is its own paragraph in the print. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "possesion of Mgr. Antonio Tessa-",
+  "replace": "possession of Mgr. Antonio Tessarin, parish priest of Santa Maria dei Frari, in Venice.",
+  "why": "p. 354: the last line of the source line had been filed as a note, and is put back; 'possesion' is a misprint in the print. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "SANT' AGATA, May",
+  "replace": "Sant' Agata, May",
+  "why": "p. 355: small capitals of the dateline to normal case. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "Sanf Agata",
+  "replace": "Sant' Agata",
+  "why": "p. 355: 'Sant'' misread. Checked against the page image."
+ },
+ {
+  "passage": "0340",
+  "find": "archives of Father",
+  "replace": "archives of Father General at Rome.",
+  "why": "p. 355: the last line of the source line had been filed as a note, and is put back. Checked against the page image."
+ },
+ {
+  "passage": "0341",
+  "find": "ARIENZO, August 22, 1771. I have",
+  "replace": "Arienzo, August 22, 1771.\n\nI have",
+  "why": "p. 356: small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0341",
+  "find": "hern'a",
+  "replace": "hernia",
+  "why": "p. 356: a damaged letter misread. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "Way of Salvation. Love of",
+  "replace": "Way of Salvation, Love of",
+  "why": "p. 357: misprint in the print, a stop for a comma in the list of titles. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "ro-toli",
+  "replace": "rotoli",
+  "why": "p. 357: a word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "ALFONSO MARIA, After",
+  "replace": "ALFONSO MARIA.\n\nAfter",
+  "why": "p. 357: misprint in the print, a comma for a stop after the signature; the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0342",
+  "find": "Vico. »",
+  "replace": "Vico.1",
+  "why": "p. 358: the raised note figure misread. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "ARIKNZO, July 19, 1775. Since",
+  "replace": "Arienzo, July 19, 1775.\n\nSince",
+  "why": "p. 358: the place misread, its small capitals to normal case; the dateline is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "Bishop of Sant' Agata. After",
+  "replace": "Bishop of Sant' Agata.\n\nAfter",
+  "why": "p. 358: the editor's source line is its own paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "p. 720,",
+  "replace": "p. 720.",
+  "why": "p. 358: misprint in the print, a comma for the final stop. Checked against the page image."
+ }
+]

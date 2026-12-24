@@ -6,11 +6,12 @@ import { Grade } from "@/components/Grade";
 import { Indicators } from "@/components/Indicators";
 import { ContextCheck, ScoreChecks, Stability } from "@/components/SelectionChecks";
 import { RunNav } from "@/components/RunNav";
+import { WeightsPanel } from "@/components/WeightsPanel";
 import { MeasureName } from "@/components/MeasureName";
 import { num } from "@/lib/format";
 import { GRADE_HELP, TAB_LABEL, VIEW_INTRO } from "@/lib/plain";
 import { FEW, GRADE_ROWS, VERDICT_TEXT, range, signed, swings, verdict } from "@/lib/selection";
-import type { PairedDifference, SelectionReport, SelectionRule, SelectionView } from "@/lib/types";
+import type { PairedDifference, SelectionReport, SelectionRule, SelectionView, SelectionWeights } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -69,6 +70,7 @@ function Comparisons({ r }: { r: SelectionReport }) {
                 <tr key={`${c.first}>${c.second}`}>
                   <td className="arm-meaning">
                     <strong>{c.asks}</strong>
+                    {c.exploratory && <span className="explore-label small"> Added after the results were read</span>}
                     <div className="small muted">
                       From &ldquo;{label(c.first)}&rdquo; to &ldquo;{label(c.second)}&rdquo;
                     </div>
@@ -105,7 +107,7 @@ function Comparisons({ r }: { r: SelectionReport }) {
         </p>
         <p>
           <strong>How sure</strong> is stricter. With {r.comparisons.length} comparisons made at once, one can look real
-          by luck, so &ldquo;clear&rdquo; needs a wider range (Bonferroni correction for nine) to stay away from 0. Below {FEW}{" "}
+          by luck, so &ldquo;clear&rdquo; needs a wider range (Bonferroni correction) to stay away from 0. Below {FEW}{" "}
           questions it never claims a difference.
         </p>
         <p>
@@ -400,11 +402,19 @@ function Online({ r }: { r: SelectionReport }) {
   );
 }
 
-export default async function SelectionPage({ params }: { params: Promise<{ runId: string }> }) {
+export default async function SelectionPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ runId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { runId } = await params;
+  const { weights: start } = await searchParams;
   let v: SelectionView;
+  let w: SelectionWeights;
   try {
-    v = await api.selection(runId);
+    [v, w] = await Promise.all([api.selection(runId), api.selectionWeights(runId)]);
   } catch (e) {
     return <ErrorBox error={e} />;
   }
@@ -450,6 +460,14 @@ export default async function SelectionPage({ params }: { params: Promise<{ runI
       )}
       <RunNav runId={v.run.run_id} active="Selection" query="" selection />
 
+      {v.follow_up && (
+        <p>
+          <Link href={`/runs/${run}/selection/follow-up`} data-testid="follow-up-link">
+            Follow-up study: is a place for every collection worth it, and does the score measure the right thing?
+          </Link>
+        </p>
+      )}
+
       <p className={c.scored < c.open ? "empty" : "small"} data-testid="coverage">
         {c.graded.toLocaleString()} of {c.passages.toLocaleString()} candidate passages are graded.{" "}
         <strong>
@@ -466,6 +484,13 @@ export default async function SelectionPage({ params }: { params: Promise<{ runI
         <>
           <h2>What each change does</h2>
           <Comparisons r={r} />
+
+          <h2 id="weights">Weigh the score yourself</h2>
+          <p className="small">
+            The overall score is one opinion about what matters. Move the weights to see which results depend on it. Everything else on this
+            page keeps the official score.
+          </p>
+          <WeightsPanel runId={v.run.run_id} data={w} arms={r.arms} start={typeof start === "string" ? start : null} />
 
           <h2>Setups in full</h2>
           <Averages r={r} />

@@ -45,6 +45,10 @@ def _document(passages, **fields) -> Document:
     ("Sourced via CCEL.org", "Fathers of the English Dominican Province (1920)",
      "Translated by the Fathers of the English Dominican Province (1920)"),
     ("Sourced via CCEL.org", "E. B. Pusey (1838)", "Translated by E. B. Pusey (1838)"),
+    ("Authorized English version by Arthur Preuss (1911)", "",
+     "Authorized English version by Arthur Preuss (1911)"),
+    ("Adapted and edited by Arthur Preuss (1925)", "",
+     "Adapted and edited by Arthur Preuss (1925)"),
 ])
 def test_the_card_translator_is_written_once_from_the_credit_or_the_translation(
         credit, translation, expected):

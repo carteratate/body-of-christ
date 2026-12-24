@@ -1,0 +1,891 @@
+[
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-1",
+  "paras": [
+   "PART I",
+   "MAN’S DUTIES TO HIS FELLOWMEN INDIVIDUALLY"
+  ],
+  "show": [
+   "Part I",
+   "Man’s Duties to His Fellowmen Individually"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "THE FUNDAMENTAL VIRTUES GOVERNING MAN’S RELATIONS WITH HIS FELLOWMEN"
+  ],
+  "show": [
+   "Chapter I",
+   "The Fundamental Virtues Governing Man’s Relations with his Fellowmen"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1",
+  "label": "Part I, Chapter I, Section 1: Respect",
+  "short": "Part I, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "RESPECT"
+  ],
+  "show": [
+   "Section 1",
+   "Respect"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2",
+  "label": "Part I, Chapter I, Section 2: Justice",
+  "short": "Part I, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "JUSTICE"
+  ],
+  "show": [
+   "Section 2",
+   "Justice"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-3",
+  "label": "Part I, Chapter I, Section 3: Charity",
+  "short": "Part I, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "CHARITY"
+  ],
+  "show": [
+   "Section 3",
+   "Charity"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "MAN’S DUTIES WITH REGARD TO THE SPIRITUAL WELFARE OF HIS FELLOWMEN"
+  ],
+  "show": [
+   "Chapter II",
+   "Man’s Duties with Regard to the Spiritual Welfare of his Fellowmen"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1",
+  "label": "Part I, Chapter II, Section 1: The Spiritual Works of Mercy",
+  "short": "Part I, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE SPIRITUAL WORKS OF MERCY"
+  ],
+  "show": [
+   "Section 1",
+   "The Spiritual Works of Mercy"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2",
+  "label": "Part I, Chapter II, Section 2: Sins Against the Spiritual Welfare of Others",
+  "short": "Part I, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "SINS AGAINST THE SPIRITUAL WELFARE OF OTHERS"
+  ],
+  "show": [
+   "Section 2",
+   "Sins Against the Spiritual Welfare of Others"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3",
+  "label": "Part I, Chapter II, Section 3: Duties with Regard to the Giving and Taking of Scandal",
+  "short": "Part I, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "DUTIES WITH REGARD TO THE GIVING AND TAKING OF SCANDAL"
+  ],
+  "show": [
+   "Section 3",
+   "Duties with Regard to the Giving and Taking of Scandal"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-4",
+  "label": "Part I, Chapter II, Section 4: The Duty and Virtue of Veracity",
+  "short": "Part I, Chapter II, Section 4",
+  "paras": [
+   "SECTION 4",
+   "THE DUTY AND VIRTUE OF VERACITY"
+  ],
+  "show": [
+   "Section 4",
+   "The Duty and Virtue of Veracity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-5",
+  "label": "Part I, Chapter II, Section 5: The Sin of Lying",
+  "short": "Part I, Chapter II, Section 5",
+  "paras": [
+   "SECTION 5",
+   "THE SIN OF LYING"
+  ],
+  "show": [
+   "Section 5",
+   "The Sin of Lying"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-6",
+  "label": "Part I, Chapter II, Section 6: The Duty of Keeping Secrets",
+  "short": "Part I, Chapter II, Section 6",
+  "paras": [
+   "SECTION 6",
+   "THE DUTY OF KEEPING SECRETS"
+  ],
+  "show": [
+   "Section 6",
+   "The Duty of Keeping Secrets"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-7",
+  "label": "Part I, Chapter II, Section 7: The Duty and Virtue of Fidelity",
+  "short": "Part I, Chapter II, Section 7",
+  "paras": [
+   "SECTION 7",
+   "THE DUTY AND VIRTUE OF FIDELITY"
+  ],
+  "show": [
+   "Section 7",
+   "The Duty and Virtue of Fidelity"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-3",
+  "paras": [
+   "CHAPTER III",
+   "DUTIES WITH REGARD TO THE IDEAL POSSESSIONS OF OTHERS"
+  ],
+  "show": [
+   "Chapter III",
+   "Duties with Regard to the Ideal Possessions of Others"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-1",
+  "label": "Part I, Chapter III, Section 1: The Duty of Respecting the Honor and Good Name of Others",
+  "short": "Part I, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE DUTY OF RESPECTING THE HONOR AND GOOD NAME OF OTHERS"
+  ],
+  "show": [
+   "Section 1",
+   "The Duty of Respecting the Honor and Good Name of Others"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-2",
+  "label": "Part I, Chapter III, Section 2: Sins Against the Honor and Good Name of Others",
+  "short": "Part I, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "SINS AGAINST THE HONOR AND GOOD NAME OF OTHERS"
+  ],
+  "show": [
+   "Section 2",
+   "Sins Against the Honor and Good Name of Others"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-3/section-3",
+  "label": "Part I, Chapter III, Section 3: The Duty of Restitution Arising from Calumny and Detraction",
+  "short": "Part I, Chapter III, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE DUTY OF RESTITUTION ARISING FROM CALUMNY AND DETRACTION"
+  ],
+  "show": [
+   "Section 3",
+   "The Duty of Restitution Arising from Calumny and Detraction"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-4",
+  "paras": [
+   "CHAPTER IV",
+   "DUTIES WITH REGARD TO THE MATERIAL POSSESSIONS OF OTHERS"
+  ],
+  "show": [
+   "Chapter IV",
+   "Duties with Regard to the Material Possessions of Others"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-1",
+  "label": "Part I, Chapter IV, Section 1: The Right to Life",
+  "short": "Part I, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE RIGHT TO LIFE"
+  ],
+  "show": [
+   "Section 1",
+   "The Right to Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-2",
+  "label": "Part I, Chapter IV, Section 2: The Right of Self-Defense",
+  "short": "Part I, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE RIGHT OF SELF-DEFENSE"
+  ],
+  "show": [
+   "Section 2",
+   "The Right of Self-Defense"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-3",
+  "label": "Part I, Chapter IV, Section 3: The Moral Principles Involved in War",
+  "short": "Part I, Chapter IV, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE MORAL PRINCIPLES INVOLVED IN WAR"
+  ],
+  "show": [
+   "Section 3",
+   "The Moral Principles Involved in War"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-4",
+  "label": "Part I, Chapter IV, Section 4: Capital Punishment",
+  "short": "Part I, Chapter IV, Section 4",
+  "paras": [
+   "SECTION 4",
+   "CAPITAL PUNISHMENT"
+  ],
+  "show": [
+   "Section 4",
+   "Capital Punishment"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-5",
+  "label": "Part I, Chapter IV, Section 5: Man’s Right to the Necessities of Life",
+  "short": "Part I, Chapter IV, Section 5",
+  "paras": [
+   "SECTION 5",
+   "MAN’S RIGHT TO THE NECESSITIES OF LIFE"
+  ],
+  "show": [
+   "Section 5",
+   "Man’s Right to the Necessities of Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-6",
+  "label": "Part I, Chapter IV, Section 6: The Duty of Giving Alms",
+  "short": "Part I, Chapter IV, Section 6",
+  "paras": [
+   "SECTION 6",
+   "THE DUTY OF GIVING ALMS"
+  ],
+  "show": [
+   "Section 6",
+   "The Duty of Giving Alms"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-7",
+  "label": "Part I, Chapter IV, Section 7: Duties with Regard to the Mortal Remains of the Dead",
+  "short": "Part I, Chapter IV, Section 7",
+  "paras": [
+   "SECTION 7",
+   "DUTIES WITH REGARD TO THE MORTAL REMAINS OF THE DEAD"
+  ],
+  "show": [
+   "Section 7",
+   "Duties with Regard to the Mortal Remains of the Dead"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-4/section-8",
+  "label": "Part I, Chapter IV, Section 8: Duties with Regard to the Bodily Life of Others",
+  "short": "Part I, Chapter IV, Section 8",
+  "paras": [
+   "SECTION 8",
+   "DUTIES WITH REGARD TO THE BODILY LIFE OF OTHERS"
+  ],
+  "show": [
+   "Section 8",
+   "Duties with Regard to the Bodily Life of Others"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-5",
+  "paras": [
+   "CHAPTER V",
+   "MAN’S DUTIES WITH REGARD TO THE TEMPORAL POSSESSIONS OF HIS FELLOWMEN"
+  ],
+  "show": [
+   "Chapter V",
+   "Man’s Duties with Regard to the Temporal Possessions of his Fellowmen"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-1",
+  "label": "Part I, Chapter V, Section 1: The Original Titles of Private Ownership",
+  "short": "Part I, Chapter V, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE ORIGINAL TITLES OF PRIVATE OWNERSHIP"
+  ],
+  "show": [
+   "Section 1",
+   "The Original Titles of Private Ownership"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-2",
+  "label": "Part I, Chapter V, Section 2: The Derivative Titles of Ownership",
+  "short": "Part I, Chapter V, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE DERIVATIVE TITLES OF OWNERSHIP"
+  ],
+  "show": [
+   "Section 2",
+   "The Derivative Titles of Ownership"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-3",
+  "label": "Part I, Chapter V, Section 3: Nature and Division of Contracts",
+  "short": "Part I, Chapter V, Section 3",
+  "paras": [
+   "SECTION 3",
+   "NATURE AND DIVISION OF CONTRACTS"
+  ],
+  "show": [
+   "Section 3",
+   "Nature and Division of Contracts"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-4",
+  "label": "Part I, Chapter V, Section 4: The So-Called Gratuitous Contracts",
+  "short": "Part I, Chapter V, Section 4",
+  "paras": [
+   "SECTION 4",
+   "THE SO-CALLED GRATUITOUS CONTRACTS"
+  ],
+  "show": [
+   "Section 4",
+   "The So-Called Gratuitous Contracts"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-5",
+  "label": "Part I, Chapter V, Section 5: The So-Called Onerous Contracts",
+  "short": "Part I, Chapter V, Section 5",
+  "paras": [
+   "SECTION 5",
+   "THE SO-CALLED ONEROUS CONTRACTS"
+  ],
+  "show": [
+   "Section 5",
+   "The So-Called Onerous Contracts"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-6",
+  "label": "Part I, Chapter V, Section 6: Subsidiary Contracts",
+  "short": "Part I, Chapter V, Section 6",
+  "paras": [
+   "SECTION 6",
+   "SUBSIDIARY CONTRACTS"
+  ],
+  "show": [
+   "Section 6",
+   "Subsidiary Contracts"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-7",
+  "label": "Part I, Chapter V, Section 7: Partnerships and Stock Companies",
+  "short": "Part I, Chapter V, Section 7",
+  "paras": [
+   "SECTION 7",
+   "PARTNERSHIPS AND STOCK COMPANIES"
+  ],
+  "show": [
+   "Section 7",
+   "Partnerships and Stock Companies"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-8",
+  "label": "Part I, Chapter V, Section 8: Gaming and Wagering Contracts",
+  "short": "Part I, Chapter V, Section 8",
+  "paras": [
+   "SECTION 8",
+   "GAMING AND WAGERING CONTRACTS"
+  ],
+  "show": [
+   "Section 8",
+   "Gaming and Wagering Contracts"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-9",
+  "label": "Part I, Chapter V, Section 9: Sins Against the Property of Others",
+  "short": "Part I, Chapter V, Section 9",
+  "paras": [
+   "SECTION 9",
+   "SINS AGAINST THE PROPERTY OF OTHERS"
+  ],
+  "show": [
+   "Section 9",
+   "Sins Against the Property of Others"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10",
+  "paras": [
+   "SECTION 10",
+   "THE DUTY OF RESTITUTION"
+  ],
+  "show": [
+   "Section 10",
+   "The Duty of Restitution"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/general",
+  "label": "Part I, Chapter V, Section 10, Restitution in General",
+  "short": "Part I, Chapter V, Section 10, Restitution in General",
+  "paras": [
+   "A. RESTITUTION IN GENERAL"
+  ],
+  "show": [
+   "A. Restitution in General"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/general/article-1",
+  "label": "Part I, Chapter V, Section 10, Restitution in General, Article 1: The Duty of Restoring Property Belonging to Others",
+  "short": "Part I, Chapter V, Section 10, Restitution in General, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "THE DUTY OF RESTORING PROPERTY BELONGING TO OTHERS"
+  ],
+  "show": [
+   "Article 1",
+   "The Duty of Restoring Property Belonging to Others"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/general/article-2",
+  "label": "Part I, Chapter V, Section 10, Restitution in General, Article 2: The Duty of Repairing Unjust Damage or Loss Inflicted on Others",
+  "short": "Part I, Chapter V, Section 10, Restitution in General, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE DUTY OF REPAIRING UNJUST DAMAGE OR LOSS INFLICTED ON OTHERS"
+  ],
+  "show": [
+   "Article 2",
+   "The Duty of Repairing Unjust Damage or Loss Inflicted on Others"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/general/article-3",
+  "label": "Part I, Chapter V, Section 10, Restitution in General, Article 3: The Circumstances of Restitution",
+  "short": "Part I, Chapter V, Section 10, Restitution in General, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE CIRCUMSTANCES OF RESTITUTION"
+  ],
+  "show": [
+   "Article 3",
+   "The Circumstances of Restitution"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/general/article-4",
+  "label": "Part I, Chapter V, Section 10, Restitution in General, Article 4: Causes Which Excuse from Restitution",
+  "short": "Part I, Chapter V, Section 10, Restitution in General, Article 4",
+  "paras": [
+   "ARTICLE 4",
+   "CAUSES WHICH EXCUSE FROM RESTITUTION"
+  ],
+  "show": [
+   "Article 4",
+   "Causes Which Excuse from Restitution"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/particular",
+  "paras": [
+   "B. RESTITUTION IN PARTICULAR"
+  ],
+  "show": [
+   "B. Restitution in Particular"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/particular/article-1",
+  "label": "Part I, Chapter V, Section 10, Restitution in Particular, Article 1: Restitution for Damage Caused to Life and Limb",
+  "short": "Part I, Chapter V, Section 10, Restitution in Particular, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "RESTITUTION FOR DAMAGE CAUSED TO LIFE AND LIMB"
+  ],
+  "show": [
+   "Article 1",
+   "Restitution for Damage Caused to Life and Limb"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/particular/article-2",
+  "label": "Part I, Chapter V, Section 10, Restitution in Particular, Article 2: The Duty of Restitution Arising from Broken Matrimonial Engagements",
+  "short": "Part I, Chapter V, Section 10, Restitution in Particular, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE DUTY OF RESTITUTION ARISING FROM BROKEN MATRIMONIAL ENGAGEMENTS"
+  ],
+  "show": [
+   "Article 2",
+   "The Duty of Restitution Arising from Broken Matrimonial Engagements"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/particular/article-3",
+  "label": "Part I, Chapter V, Section 10, Restitution in Particular, Article 3: The Duty of Restitution Arising from Fornication and Adultery",
+  "short": "Part I, Chapter V, Section 10, Restitution in Particular, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE DUTY OF RESTITUTION ARISING FROM FORNICATION AND ADULTERY"
+  ],
+  "show": [
+   "Article 3",
+   "The Duty of Restitution Arising from Fornication and Adultery"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/particular/article-4",
+  "label": "Part I, Chapter V, Section 10, Restitution in Particular, Article 4: Restitution for Damage Done to the Property of Others",
+  "short": "Part I, Chapter V, Section 10, Restitution in Particular, Article 4",
+  "paras": [
+   "ARTICLE 4",
+   "RESTITUTION FOR DAMAGE DONE TO THE PROPERTY OF OTHERS"
+  ],
+  "show": [
+   "Article 4",
+   "Restitution for Damage Done to the Property of Others"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/particular/article-5",
+  "label": "Part I, Chapter V, Section 10, Restitution in Particular, Article 5: Restitution for Damage Done in the Choice of a Vocation or the Pursuit of an Occupation",
+  "short": "Part I, Chapter V, Section 10, Restitution in Particular, Article 5",
+  "paras": [
+   "ARTICLE 5",
+   "RESTITUTION FOR DAMAGE DONE IN THE CHOICE OF A VOCATION OR THE PURSUIT OF AN OCCUPATION"
+  ],
+  "show": [
+   "Article 5",
+   "Restitution for Damage Done in the Choice of a Vocation or the Pursuit of an Occupation"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-5/section-10/particular/article-6",
+  "label": "Part I, Chapter V, Section 10, Restitution in Particular, Article 6: Restitution for Spiritual Damage",
+  "short": "Part I, Chapter V, Section 10, Restitution in Particular, Article 6",
+  "paras": [
+   "ARTICLE 6",
+   "RESTITUTION FOR SPIRITUAL DAMAGE"
+  ],
+  "show": [
+   "Article 6",
+   "Restitution for Spiritual Damage"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-2",
+  "paras": [
+   "PART II",
+   "MAN’S DUTIES TO HIS FELLOWMEN AS A WHOLE, OR TO SOCIETY"
+  ],
+  "show": [
+   "Part II",
+   "Man’s Duties to His Fellowmen as a Whole, or to Society"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "label": "Part II, Chapter I: Definition and Division of Society",
+  "short": "Part II, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "DEFINITION AND DIVISION OF SOCIETY"
+  ],
+  "show": [
+   "Chapter I",
+   "Definition and Division of Society"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "THE CHRISTIAN FAMILY"
+  ],
+  "show": [
+   "Chapter II",
+   "The Christian Family"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1",
+  "label": "Part II, Chapter II, Section 1: The Mutual Duties of the Married",
+  "short": "Part II, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE MUTUAL DUTIES OF THE MARRIED"
+  ],
+  "show": [
+   "Section 1",
+   "The Mutual Duties of the Married"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2",
+  "label": "Part II, Chapter II, Section 2: The Social Position of Woman",
+  "short": "Part II, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE SOCIAL POSITION OF WOMAN"
+  ],
+  "show": [
+   "Section 2",
+   "The Social Position of Woman"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-3",
+  "label": "Part II, Chapter II, Section 3: The Duties of Parents to their Children",
+  "short": "Part II, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE DUTIES OF PARENTS TO THEIR CHILDREN"
+  ],
+  "show": [
+   "Section 3",
+   "The Duties of Parents to their Children"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-4",
+  "label": "Part II, Chapter II, Section 4: The Duties of Children to their Parents",
+  "short": "Part II, Chapter II, Section 4",
+  "paras": [
+   "SECTION 4",
+   "THE DUTIES OF CHILDREN TO THEIR PARENTS"
+  ],
+  "show": [
+   "Section 4",
+   "The Duties of Children to their Parents"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-5",
+  "label": "Part II, Chapter II, Section 5: The Mutual Duties of Brothers and Sisters and Other Relatives, and of Masters and Servants",
+  "short": "Part II, Chapter II, Section 5",
+  "paras": [
+   "SECTION 5",
+   "THE MUTUAL DUTIES OF BROTHERS AND SISTERS AND OTHER RELATIVES, AND OF MASTERS AND SERVANTS"
+  ],
+  "show": [
+   "Section 5",
+   "The Mutual Duties of Brothers and Sisters and Other Relatives, and of Masters and Servants"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "paras": [
+   "CHAPTER III",
+   "THE CHRISTIAN STATE"
+  ],
+  "show": [
+   "Chapter III",
+   "The Christian State"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-1",
+  "label": "Part II, Chapter III, Section 1: Nature and Purpose of the State",
+  "short": "Part II, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "NATURE AND PURPOSE OF THE STATE"
+  ],
+  "show": [
+   "Section 1",
+   "Nature and Purpose of the State"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-2",
+  "label": "Part II, Chapter III, Section 2: The Duties of Public Officials",
+  "short": "Part II, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE DUTIES OF PUBLIC OFFICIALS"
+  ],
+  "show": [
+   "Section 2",
+   "The Duties of Public Officials"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-3/section-3",
+  "label": "Part II, Chapter III, Section 3: The Duties of Citizens",
+  "short": "Part II, Chapter III, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE DUTIES OF CITIZENS"
+  ],
+  "show": [
+   "Section 3",
+   "The Duties of Citizens"
+  ]
+ }
+]
