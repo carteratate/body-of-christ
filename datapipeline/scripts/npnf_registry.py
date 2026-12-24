@@ -87,8 +87,12 @@ ITEM = "5.6a"
 # ANF III's Tertullian (5.6a) took rm-21701 to rm-21799.
 # Bede's Ecclesiastical History (5.6a) took rm-21801 to rm-21899.
 # NPNF2-03's Jerome, Gennadius and Anastasius (5.6a) took rm-21901 to rm-21910.
-# NPNF2-03's Rufinus (5.6a) takes rm-21911 to rm-21950.
-IDS = ((21911, 21950),)
+# NPNF2-03's Rufinus (5.6a) took rm-21911 to rm-21930.
+# NPNF2-02's Socrates and Sozomen (5.6a, the sweep's section 5) took rm-22001 to rm-22999
+# (Carter, 9 Dec 2026). Irenaeus's Demonstration (Robinson, 1920; 5.6a) took rm-23001
+# to rm-23099.
+# NPNF2-03's Theodoret (5.6a) takes rm-21931 to rm-21999 (Carter, 10 Dec 2026).
+IDS = ((21931, 21999), (22001, 22999), (23001, 23099))
 COLLECTION = "church-fathers"
 NOTE_RULE = "common._p_text_without_notes"
 NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
@@ -148,6 +152,7 @@ R1_AUGUSTINE_101 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-01)")
 R1_AUGUSTINE_104 = R1_ADDENDUM.replace("(Basil)", "(Augustine, NPNF1-04)")
 R1_HILARY = R1_ADDENDUM.replace("(Basil)", "(Hilary and John of Damascus, NPNF2-09)")
 R1_BEDE = R1_ADDENDUM.replace("(Basil)", "(Bede)")
+R1_IRENAEUS = "docs/research/R1-rule-a-dating.md, table: Irenaeus, born; Doctor 2022"
 R1_NPNF203 = R1_ADDENDUM.replace("(Basil)", "(Jerome, Gennadius and Anastasius, NPNF2-03)")
 R1_NYSSA = R1_ADDENDUM.replace("(Basil)", "(Gregory of Nyssa, NPNF2-05)")
 T_NYSSA = ("Removed because this letter is Gregory of Nyssa's {}, which TheoCorpus gives among "
@@ -169,6 +174,8 @@ NICAEA_II = {"issuer": "Second Council of Nicaea", "date": "0787-10-06",
              "citation": "Mendham, The Seventh General Council (1850), p. 346"}
 # The letters 5.6a takes out, by div: (reason, detail, tombstone, Church act).
 EXCLUDED = {
+    # NPNF2-02: nothing read here leaves under rule A.
+    "npnf202.xml": {},
     # NPNF1-01: the four pagans' letters Augustine's collection keeps; the Christians'
     # stay, credited to their writers (Carter, 5 Dec 2026).
     "npnf101.xml": {
@@ -230,7 +237,11 @@ EXCLUDED = {
     "dionysius-works.xml": {},
     # Bede, a Doctor: nothing leaves under rule A.
     "bede-history.xml": {},
-    # NPNF2-03: nothing read here leaves under rule A; Theodoret and Rufinus are not read.
+    # Irenaeus, a Doctor (Francis, 2022): nothing leaves under rule A.
+    "irenaeus-demonstr.xml": {},
+    # NPNF2-03: nothing read here leaves under rule A. Rufinus's works after 401 and
+    # Theodoret's writings against Cyril and Ephesus (the Counter-statements, letters 151 to
+    # 182) are not read (`ingest.npnf203`; Carter, 9 Dec 2026).
     "npnf203.xml": {},
     "npnf208.xml": {
         **{div: ("rule-a",
@@ -384,6 +395,36 @@ _PRESUMED = {"applies": False, "communion_start": None, "communion_end": None,
              "work_date": None, "chronology_source": None, "church_acts": [],
              "decision": "include"}
 RULE_A = {
+    # NPNF2-02 (Carter, 9 Dec 2026): Socrates and Sozomen, lay historians whom no Church act
+    # names; included (Decision log "Rule A: Rufinus, Socrates, Sozomen and Theodoret
+    # (5.6a)"). The documents they quote are credited to their writers, with the condemned
+    # or rejected voice where rule A leaves the writer out (`ingest.npnf202.QUOTES`).
+    "church-fathers/npnf202/ii": {
+        **_PRESUMED, "work_date": "0439-01-01",
+        "chronology_source": "NPNF2-02, Zenos's introduction (the history ends at Theodosius's "
+                             "seventeenth consulate, 439)",
+        "decision_basis": "Socrates Scholasticus, a layman of Constantinople; no Church act "
+                          "names him, and Carter included him (9 Dec 2026)."},
+    "church-fathers/npnf202/iii": {
+        **_PRESUMED, "work_date": "0443-01-01",
+        "chronology_source": "NPNF2-02, Hartranft's introduction (written about 443 to 444)",
+        "decision_basis": "Sozomen, a lawyer of Constantinople; no Church act names him, and "
+                          "Carter included him (9 Dec 2026)."},
+    # Theodoret of Cyrus (Carter, 9 Dec 2026): included (Decision log "Rule A: Rufinus,
+    # Socrates, Sozomen and Theodoret (5.6a)"). Constantinople II condemned his writings
+    # against Cyril and Ephesus, not him, and Chalcedon received him (R1); those writings
+    # are not built. The documents he quotes are credited to their writers, with the
+    # condemned voice where rule A leaves the writer out (`ingest.npnf203.QUOTES`).
+    **{f"church-fathers/npnf203/{div}": {
+        **_PRESUMED, "work_date": date, "chronology_source": source,
+        "decision_basis": "Theodoret, bishop of Cyrus: Constantinople II (553) condemned his "
+                          "writings against Cyril and the Council of Ephesus, not him, and "
+                          "Chalcedon received him; this work is not among those writings, and "
+                          "Carter included it (9 Dec 2026)."}
+       for div, date, source in (
+           ("iv.viii", "0449-01-01", f"{QUASTEN}, Theodoret, p. 612 (finished 449 to 450)"),
+           ("iv.ix", "0447-01-01", f"{QUASTEN}, Theodoret, p. 607 (about 447)"),
+           ("iv.x", None, f"{QUASTEN}, Theodoret, pp. 613-614 (letters 1 to 150; no one date)"))},
     # ANF III (5.6a): Tertullian, a convert (about 193) who turned to Montanism about 207
     # (Quasten); R1 dates his works on Quasten's chronology and keeps only those written
     # before the turn (the 3.1 and 1.8 precedent). Only those are built (`ingest.anf03`).
@@ -451,6 +492,11 @@ RULE_A = {
         **_DOCTOR_RULE_A,
         "decision_basis": "Bede is a Doctor of the Church: limit 2 passes his works whatever "
                           f"their date ({R1_BEDE})."},
+    "church-fathers/irenaeus-demonstr/iv": {
+        **_DOCTOR_RULE_A,
+        "decision_basis": "Irenaeus of Lyons is a Doctor of the Church (Pope Francis, 21 "
+                          "January 2022): limit 2 passes his works whatever their date "
+                          f"({R1_IRENAEUS})."},
     **{f"church-fathers/npnf203/{div}": {
         **_DOCTOR_RULE_A,
         "decision_basis": "Jerome is a Doctor of the Church: limit 2 passes his works "
@@ -1135,7 +1181,9 @@ def lifted(before: registry.WorkRegistry, staged: registry.WorkRegistry,
 
 
 # A work's translator where the volume's row names several (its title page).
-TRANSLATORS = {"anf09.xml#xiii": "D. M. Kay",
+TRANSLATORS = {"npnf202.xml#ii": "revised by A. C. Zenos",
+               "npnf202.xml#iii": "revised by Chester D. Hartranft",
+               "anf09.xml#xiii": "D. M. Kay",
                "anf09.xml#xiv": "J. Armitage Robinson",
                **{f"anf03.xml#{k}": "S. Thelwall" for k in (
                    "iv.iii", "iv.v", "iv.x", "v.xi", "vi.ii", "vi.iii", "vi.iv", "vi.v",
@@ -1147,6 +1195,7 @@ TRANSLATORS = {"anf09.xml#xiii": "D. M. Kay",
                "npnf203.xml#vi.x": "W. H. Fremantle",
                "npnf203.xml#vi.xii": "W. H. Fremantle",
                **{f"npnf203.xml#{div}": "W. H. Fremantle" for div, _, _ in npnf203.RUFINUS},
+               **{f"npnf203.xml#{div}": "Blomfield Jackson" for div, _ in npnf203.THEODORET},
                "npnf110.xml#iii": "George Prevost; revised by M. B. Riddle",
                "npnf111.xml#vi": "J. Walker, J. Sheppard and H. Browne; revised by George B. "
                                  "Stevens",

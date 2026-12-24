@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ChevronLeft, Search } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -15,7 +16,7 @@ import { OverviewNotes } from "@/components/common/PassageFacts";
 import { parseOverviewNotes } from "@/lib/card-notes";
 import { canonicalCollectionKey, getCollectionMeta } from "@/lib/collections";
 import { LIFT } from "@/lib/lift";
-import { hasReaderReturnMarker, isReaderReturnKey, movedReaderHref, readerSectionCollection, type ReaderOrigin } from "@/lib/readerNavigation";
+import { hasReaderReturnMarker, isReaderReturnKey, movedReaderHref, parseReaderOrigin, READER_BACK_TARGET, readerSectionCollection } from "@/lib/readerNavigation";
 import { NavPendingBar } from "@/components/common/NavPending";
 import { useReaderBack } from "./useReaderBack";
 import { getGuestSessionToken } from "@/lib/trial";
@@ -24,7 +25,6 @@ import { ContentsTree } from "./ContentsTree";
 import { heldCountLabel, placeHeldTexts, type OverviewEntry } from "@/lib/held-texts";
 import { HeldCell } from "./HeldText";
 
-const ORIGINS = new Set(["search", "saved", "library", "history"]);
 const SECTION_BATCH_SIZE = 30;
 
 const KIND_PLURALS: Record<string, string> = {
@@ -87,7 +87,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
   const guideBack = params.get("guideBack") === "1";
   const preview = params.get("preview") === "1";
   const originParam = params.get("from");
-  const origin = (originParam && ORIGINS.has(originParam) ? originParam : "library") as ReaderOrigin;
+  const origin = parseReaderOrigin(originParam);
   const returnKey = params.get("returnKey");
   const [documentInfo, setDocumentInfo] = useState<DocumentInfo | null>(null);
   const [chapters, setChapters] = useState<TocEntry[]>([]);
@@ -199,7 +199,7 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
 
   const { goBack, pending: backPending } = useReaderBack({ isGuest, origin, returnKey, preview: params.get("preview") === "1" });
 
-  const backLabel = origin === "saved" ? "Saved Passages" : origin === "history" ? "Search History" : origin === "search" ? "Search" : "Library";
+  const backLabel = READER_BACK_TARGET[origin];
 
   if (loading) {
     return (
@@ -322,14 +322,14 @@ export function DocumentOverview({ docId, mobileHeader, isGuest = false }: Props
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {progress && (
-                <button type="button" onClick={() => openChapter(progress.chapter_key)} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary">
+                <button type="button" onClick={() => openChapter(progress.chapter_key)} className={`inline-flex min-h-11 items-center gap-2 rounded-md bg-brand-accent px-4 py-2 text-sm font-semibold text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${GOLD_LIFT}`}>
                   <BookOpen size={17} aria-hidden="true" /> Continue at {progress.chapter_label}
                 </button>
               )}
               {/* With saved progress, "Continue at" is the only action: the contents below
                   already lead back to the beginning. */}
               {!progress && (
-                <button type="button" onClick={() => openChapter(chapters[0].chapter_key)} className="min-h-11 rounded-md bg-brand-accent px-4 py-2 text-sm font-medium text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+                <button type="button" onClick={() => openChapter(chapters[0].chapter_key)} className={`min-h-11 rounded-md bg-brand-accent px-4 py-2 text-sm font-medium text-brand-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}>
                   Start reading
                 </button>
               )}

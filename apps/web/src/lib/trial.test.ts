@@ -20,11 +20,12 @@ describe("guest preference draft", () => {
     });
   });
 
-  it("starts with the six current collections and quota 3", () => {
+  it("starts with every collection and quota 3", () => {
     expect(getGuestPreferenceDraft()).toEqual({
       preferred_translation: "WEB-C",
       default_collections: [
-        "bible", "catechism", "church-fathers", "summa", "councils", "papal",
+        "bible", "catechism", "summa", "papal", "councils", "church-fathers",
+        "theologians", "church-law", "roman-curia",
       ],
       default_quota: 3,
       last_standard_quota: 3,

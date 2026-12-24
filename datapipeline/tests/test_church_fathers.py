@@ -8,7 +8,7 @@ import build_cache
 import registry
 from checks import source_text
 from ingest import church_fathers as cf
-from ingest import npnf211, theologians
+from ingest import npnf203, npnf211, theologians
 from ingest import stromata_chadwick
 from ingest.common import _block_text, _display_terminal_char, iter_chapters
 from ingest.church_fathers import build_documents, build_all
@@ -115,8 +115,9 @@ def test_split_passages_have_complete_reader_boundaries():
     # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11); 263 with Sulpicius Severus's four works and the
     # Pseudo-Sulpician letters (two more, the Pelagian letters to Claudia, are built only to
     # be recorded as left out); 265 with ANF IX's Aristides and Scillitan martyrs; 278 with ANF III's Tertullian (eleven works, the Passion of
-    # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar); 283 with NPNF2-03's Jerome, Gennadius and Anastasius; 290 with Rufinus's seven works before 401.
-    assert len(docs) == 290
+    # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar); 283 with NPNF2-03's Jerome, Gennadius and Anastasius; 290 with Rufinus's seven works before 401; 291 with Irenaeus's Demonstration (Robinson); 293 with Socrates's and Sozomen's
+    # histories (NPNF2-02); 296 with Theodoret's History, Eranistes and letters (NPNF2-03).
+    assert len(docs) == 296
     for doc in docs:
         groups = defaultdict(list)
         for passage in doc.passages:
@@ -513,6 +514,11 @@ def test_volume_scope_matches_the_adapter():
         # 5.6a part 2: NPNF2-11's works are read from more source divs than they are works
         # (the Institutes' preface, the Conferences' second and third parts).
         npnf211.FILE: npnf211.SOURCE_DIVS,
+        # NPNF2-03: Theodoret's letters are read from the letter divs before the Ephesus
+        # dossier, not from the letters' div (`npnf203.THEODORET_SOURCE_DIVS`).
+        "npnf203.xml": (*(w.div for w in cf.NPNF_WORKS["npnf203.xml"]
+                          if not w.div.startswith("iv.")),
+                        *npnf203.THEODORET_SOURCE_DIVS),
         # ANF IX: 1 Clement's text and the two works it adds, read from their text divs (the
         # editors' title pages and introductions, and Aristides's Greek, are not read).
         "anf09.xml": ("xii.iv", "xiii.iv", "xiv.iii"),
@@ -2103,6 +2109,95 @@ def test_npnf205_scripture_notes_in_the_editions_forms_are_footnotes(nyssa):
     assert any(r.startswith("S. John ") for r in refs)            # Moore and Wilson's "S."
     assert any(r.startswith("Cf. S. Matt. ") for r in refs)
     assert "1 Cor. iii. 19; cf. Job v. 13." in refs                # read to its end
+
+
+# ---------------------------------------------------------------- NPNF2-02 (5.6a)
+@pytest.fixture(scope="module")
+def npnf202_docs():
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_cache.cached(build_documents, os.path.join(_SRC, "npnf202.xml"))}
+
+
+def test_npnf202_builds_the_two_histories(npnf202_docs):
+    assert {k: d.author for k, d in npnf202_docs.items()} == {
+        "ii": "Socrates Scholasticus", "iii": "Sozomen"}
+    socrates, sozomen = npnf202_docs["ii"], npnf202_docs["iii"]
+    text = "\n".join(p.content for d in npnf202_docs.values() for p in d.passages)
+    # The editors' title pages, introductions and Valesius's memoir go (rule G), and the
+    # head lines over the chapters.
+    assert "Professor of New Testament Exegesis" not in text
+    assert "ECCLESIASTICAL" not in text and "Chapter II.—" not in text
+    labels = list(dict.fromkeys(p.chapter_label for p in socrates.passages))
+    assert labels[:2] == ["Book I, Chapter I. Introduction to the Work",
+                          "Book I, Chapter II. By what Means the Emperor Constantine became a "
+                          "Christian"]
+    assert sozomen.passages[0].content.startswith("The popular saying is")
+
+
+def test_npnf202_credits_each_quoted_document_to_its_writer(npnf202_docs):
+    from ingest import npnf202
+    sozomen = npnf202_docs["iii"]
+    works = {w.work_key: w for d in npnf202_docs.values() for w in d.works}
+    assert len(works) == len(npnf202.QUOTES)
+    by_title = {w.title: w for w in works.values()}
+    assert by_title["Letter of Constantine to Alexander and Arius"].author == "Constantine I"
+    assert by_title["The Long Creed (Macrostich)"].author == "Council of Antioch (344)"
+    # A document that shares a paragraph with the historian's lead-in starts at its own
+    # words, and his comment after it stays his.
+    [retract] = [p for p in sozomen.passages
+                 if p.work_key and works[p.work_key].title.startswith("Retractation")]
+    assert retract.content.startswith("“Although we have been condemned without a trial")
+    assert retract.content.endswith("what is agreeable to you concerning us.”")
+    after = sozomen.passages[sozomen.passages.index(retract) + 1]
+    assert after.work_key is None
+    assert after.content.startswith("It was by these means that Eusebius and Theognis")
+    # Each voiced document is a condemned writer's (recorded) or one refuted.
+    voiced = {q.title: q.voice for q in npnf202.QUOTES if q.voice}
+    assert voiced["The Long Creed (Macrostich)"] == "condemned"
+    assert voiced["Answer of the Macedonians through Sophronius of Pompeiopolis"] == "rejected"
+    assert "Letter of Ursacius and Valens to Julius" not in voiced
+    assert all(v in ("condemned", "rejected") for v in voiced.values())
+    # Antioch's creeds of 341 carry Hilary's note with Socrates's name, not a voice
+    # (Carter, 13 Dec 2026); its canon carries neither.
+    antioch = [w for w in works.values() if w.author == "Council of Antioch (341)"]
+    assert sorted((w.title.split(" of the")[0], w.notes) for w in antioch) == [
+        ("Canon 18", None), ("First Creed", npnf202.ANTIOCH_341),
+        ("Second Creed", npnf202.ANTIOCH_341)]
+    assert not {w.title for w in antioch} & set(voiced)
+
+
+def test_npnf202_continuations_keep_their_chapter_title(npnf202_docs):
+    """The historian's text after a document is labelled with his chapter, never with the
+    document, even where a document opens the chapter (Libanius in III.23, the Council's
+    letter in I.9), and a long title is cut so ", continued" survives."""
+    from ingest import npnf202
+    labels = {}
+    for d in npnf202_docs.values():
+        for p in d.passages:
+            if p.work_key is None and "/after-" in p.chapter_key:
+                labels[p.chapter_key] = p.chapter_label
+    quoted = {q.title for q in npnf202.QUOTES}
+    assert labels and not [k for k, v in labels.items()
+                           if any(t in v for t in quoted)]
+    refutation = [v for k, v in labels.items() if k.startswith("ii.vi.xxiii/")]
+    assert {v.split(", continued")[0] for v in refutation} == {
+        "Book III, Chapter XXIII. Refutation of what Libanius the Sophist said concerning "
+        "Julian"}
+    assert all(", continued" in v for v in labels.values())
+    assert not [v for v in labels.values()
+                if v.split(", continued")[0].split()[-1].lower() in ("the", "and", "with")]
+
+
+def test_npnf202_voice_ranges_follow_the_quotes(npnf202_docs):
+    from ingest import npnf202
+    from registry import rejected_voice as rv
+    ids = {d.id for d in npnf202_docs.values()}
+    ranges = [r for r in rv.load_ranges() if r.document_id in ids]
+    assert len(ranges) == sum(1 for q in npnf202.QUOTES if q.voice)
+    assert {r.voice for r in ranges} == {"condemned", "rejected"}
+    assert {r.label for r in ranges if r.voice == "condemned"} >= {
+        "The Long Creed (Macrostich)", "Letter of Arius and Euzoius to Constantine (Their "
+        "Confession of Faith)"}
 # ------------------------------------------------------------------ 5.6a part 2: NPNF2-11
 
 @pytest.fixture(scope="module")
@@ -2281,6 +2376,41 @@ def test_bede_builds_the_history_without_the_editors_matter(bede):
     assert bede.passages[0].content.startswith("To the most glorious king Ceolwulf.")
     assert "And fruitful Britain noble Alban rears." in text      # Fortunatus's line, I 7
     assert "[pg" not in text
+
+
+@pytest.fixture(scope="module")
+def demonstration():
+    docs = build_documents(os.path.join(_SRC, "irenaeus-demonstr.xml"))
+    assert len(docs) == 1
+    return docs[0]
+
+
+def test_irenaeus_demonstration_follows_the_1920_print(demonstration):
+    """Robinson's hundred sections, read from CCEL with the print followed where three scans
+    of the 1920 printing agree against the transcription (`ingest.irenaeus`)."""
+    import re
+    from ingest import irenaeus
+    d = demonstration
+    # "Irenaeus", as Against Heresies is labelled (ANF I's "Irenæus", folded).
+    assert (d.title, d.author) == ("The Demonstration of the Apostolic Preaching", "Irenaeus")
+    assert {p.chapter_label for p in d.passages} == {"The Demonstration of the Apostolic "
+                                                    "Preaching"}
+    text = "\n".join(p.content for p in d.passages)
+    numbers = [int(n) for n in re.findall(r"(?:^|\s)(\d{1,3})\. (?=[A-Z“‘])", text)]
+    assert numbers == list(range(1, 101))
+    assert d.passages[0].content.startswith("1. Knowing, my beloved Marcianus")
+    assert text.rstrip().endswith("attain the redemption that is from Him.")
+    # The fixes, the margin references and Robinson's notes and Additional Note.
+    for _, old, new in irenaeus.FIXES:
+        assert new in text
+    for phrase in ("said unto any Lord", "process of tithe", "should longer", "corneth",
+                   "who has said", "four- footed"):
+        assert phrase not in text
+    assert "(Acts vii. 3)" not in text and "(Cf. Rom xiii. 10)" not in text
+    assert "ADDITIONAL NOTE" not in text and "Patrologia Orientalis" not in text
+    assert "Thackeray" not in text            # a note's own paragraph (the seven heavens)
+
+
 @pytest.fixture(scope="module")
 def npnf203_docs():
     return {d.metadata["source_key"].split("#")[1]: d
@@ -2290,7 +2420,8 @@ def npnf203_docs():
 def test_npnf203_builds_jerome_gennadius_and_anastasius(npnf203_docs):
     from ingest import npnf203
     assert set(npnf203_docs) == ({div for div, _, _ in npnf203.WORKS}
-                                 | {div for div, _, _ in npnf203.RUFINUS})
+                                 | {div for div, _, _ in npnf203.RUFINUS}
+                                 | {div for div, _ in npnf203.THEODORET})
     authors = {k: d.author for k, d in npnf203_docs.items()
                if k in {div for div, _, _ in npnf203.WORKS}}
     assert authors == {"v.iii": "Jerome", "v.iv": "Gennadius of Marseilles",
@@ -2338,3 +2469,79 @@ def test_npnf203_builds_rufinus_before_401(npnf203_docs):
     assert rufinus["vi.v"].passages[0].chapter_label == (
         "Preface to the Translation of Pamphilus's Defence of Origen")
     assert rufinus["vi.ix"].passages[0].content.startswith("1. It has been brought to my knowledge")
+
+
+def test_npnf203_builds_theodoret_but_his_writings_against_cyril(npnf203_docs):
+    """The History, the Eranistes and the letters before the Ephesus dossier (Carter, 9 Dec
+    2026); not the Counter-statements to Cyril's anathemas, nor letters 151 to 182."""
+    from ingest import npnf203
+    theodoret = {k: d for k, d in npnf203_docs.items() if d.author == "Theodoret of Cyrus"}
+    assert {k: d.title for k, d in theodoret.items()} == dict(npnf203.THEODORET)
+    text = "\n".join(p.content for d in theodoret.values() for p in d.passages)
+    assert "Counter-statement" not in text
+    letters = theodoret["iv.x"]
+    keys = {p.chapter_key.split("/")[0] for p in letters.passages}
+    assert "iv.x.cxlviii" in keys and not keys & npnf203.THEODORET_SKIP
+    # Each letter a work; the one Leo wrote to him is Leo's.
+    leo = [w for w in letters.works if w.author == "Leo the Great"]
+    assert len(leo) == 1 and len(letters.works) == 148
+    labels = list(dict.fromkeys(p.chapter_label for p in letters.passages))
+    assert labels[3].startswith("Letter IV")
+    history = theodoret["iv.viii"]
+    labels = list(dict.fromkeys(p.chapter_label for p in history.passages))
+    assert labels[:3] == ["Book I. Prologue. Design of the History",
+                          "Book I, Chapter I. Origin of the Arian Heresy",
+                          "Book I, Chapter II. List of the Principal Bishops"]
+    eranistes = theodoret["iv.ix"]
+    labels = list(dict.fromkeys(p.chapter_label for p in eranistes.passages))
+    assert labels[:2] == ["Prologue", "Dialogue I. The Immutable"]
+    assert "Demonstration III. Proof that the Divinity of the Saviour is Impassible" in labels
+
+
+def test_npnf203_credits_each_document_theodoret_quotes(npnf203_docs):
+    from ingest import npnf203
+    history, eranistes = npnf203_docs["iv.viii"], npnf203_docs["iv.ix"]
+    works = {w.work_key: w for d in (history, eranistes) for w in d.works}
+    assert len(works) == len(npnf203.QUOTES)
+    by_title = {w.title: w for w in works.values()}
+    assert by_title["Letter of Arius to Eusebius of Nicomedia"].author == "Arius"
+    assert by_title["Tome of Damasus: Confession of Faith Sent to Paulinus"].author == "Damasus I"
+    # A testimony of the florilegium goes with the heading lines the volume prints over
+    # it, which leave the text (the label carries them); the speech the first ends stays.
+    ignatius = next(p for p in eranistes.passages if p.work_key
+                    and works[p.work_key].title == "Ignatius of Antioch, Epistle to the Smyrnaeans")
+    assert ignatius.content.startswith("“Having a full conviction with respect to our Lord")
+    before = eranistes.passages[eranistes.passages.index(ignatius) - 1]
+    assert before.work_key is None
+    assert before.content.endswith("Orth.—Hear them now bringing forward the apostolic teaching.")
+    text = "\n".join(p.content for p in eranistes.passages)
+    assert "Testimony of Saint Ignatius" not in text
+    assert "From the letter to the Smyrnæans" not in text
+    # A testimony's repeated title is numbered, so references stay distinct.
+    assert "Irenaeus, Against Heresies, Book III (7)" in by_title
+    refs = [p.reference for p in eranistes.passages]
+    assert len(refs) == len(set(refs))
+    # Flat ids: within the database's limits (document_works.work_key 200, a reading
+    # position's chapter 500), however many testimonies a dialogue cuts.
+    assert max(len(w.work_key) for w in works.values()) <= 200
+    assert max(len(p.chapter_key) for d in (history, eranistes) for p in d.passages) <= 500
+    # A heading the History prints over a document goes with it ("Synodical Epistle.").
+    assert "Synodical Epistle." not in "\n".join(p.content for p in history.passages)
+
+
+def test_npnf203_theodoret_voices(npnf203_docs):
+    """Condemned: the documents of writers rule A leaves out that Theodoret records (Arius,
+    Eusebius of Nicomedia, Eusebius of Caesarea, the Arian synods) or cites as a witness
+    the other side concedes (Apollinaris); Eusebius of Emesa, whom no act names, is not."""
+    from ingest import npnf203
+    from registry import rejected_voice as rv
+    voiced = [q for q in npnf203.QUOTES if q.voice]
+    assert {q.voice for q in voiced} == {"condemned"} and len(voiced) == 38
+    writers = {q.writer for q in npnf203.QUOTES if q.voice}
+    assert writers == {"Arius", "Eusebius of Nicomedia", "Eusebius of Caesarea",
+                       "Council of Nike (359)", "Council of Constantinople (360)",
+                       "Apollinaris of Laodicea"}
+    assert not [q for q in npnf203.QUOTES if q.writer == "Eusebius of Emesa" and q.voice]
+    ids = {npnf203_docs[k].id for k in ("iv.viii", "iv.ix")}
+    ranges = [r for r in rv.load_ranges() if r.document_id in ids]
+    assert len(ranges) == len(voiced) and {r.voice for r in ranges} == {"condemned"}
