@@ -12,7 +12,7 @@ import rights_inventory as R
 ENTRIES = R.load()
 # md5 of the sorted document IDs of a master build, joined with commas: the 421 live
 # documents as of 0.2. A PR that changes the published document set updates it on purpose.
-LIVE_DOCUMENT_IDS_MD5 = "249049a0457482e4d03a4c25b0476246"   # 1105: master's 1,092, #661, #656, #663, #664, #653 and Theodoret's three works
+LIVE_DOCUMENT_IDS_MD5 = "d694aae29fb516d0ce43247da1be2d83"   # 1106: 5.6c adds Marmion's Christ the Life of the Soul to master's 1105
 
 
 def test_every_entry_has_required_fields_and_known_status():
