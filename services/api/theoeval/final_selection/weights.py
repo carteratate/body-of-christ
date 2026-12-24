@@ -41,8 +41,8 @@ Rows = Sequence[Mapping[str, Any]]
 
 def normalised(weights: Mapping[str, float]) -> dict[str, float]:
     """The weights scaled so they add up to 1, whatever they added up to."""
-    if set(weights) != set(PARTS) or any(not math.isfinite(v) or v < 0 for v in weights.values()):
-        raise ValueError("give one weight of 0 or more for each of R, Y, P, C and H")
+    if set(weights) != set(PARTS) or any(not 0 <= v <= 1e6 for v in weights.values()):
+        raise ValueError("give one weight of 0 or more (at most a million) for each of R, Y, P, C and H")
     if (total := math.fsum(weights.values())) <= 0:
         raise ValueError("at least one weight must be above 0")
     return {k: weights[k] / total for k in PARTS}

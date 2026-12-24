@@ -280,6 +280,10 @@ export default async function FollowUpPage({ params }: { params: Promise<{ runId
           the lowest-ranked cards but spares a collection&apos;s last one. That kept {g.by_how.held_at_cut.cards} cards that had passed on their
           own. Production has no such step.
         </p>
+        <p>
+          <strong>So the cost below depends on the cut.</strong> Without it, the guarantee pushes nothing out and costs almost nothing, but lists
+          without the two limits are far longer than production&apos;s. Dropping those limits for readers would need a new rule for length.
+        </p>
       </Explain>
 
       <h3>The cards that came in, and the ones that made way</h3>
@@ -462,8 +466,8 @@ export default async function FollowUpPage({ params }: { params: Promise<{ runId
       <h2>How the score behaves</h2>
       <h3>One more good card is worth less and less</h3>
       <p className="small">
-        Points added to the overall score by one more card, when production&apos;s list already has this many. Ranking is left out, because it
-        reads only the first ten.
+        Points added to the overall score by one more card, when production&apos;s list already has this many. Ranking is left out, so
+        these figures are too low for a card that would stand in the first ten places, where ranking also counts it.
       </p>
       <div className="scroll">
         <table className="wrap-head" data-testid="saturation">

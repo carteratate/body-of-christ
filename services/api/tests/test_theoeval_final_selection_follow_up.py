@@ -126,7 +126,7 @@ def test_the_quick_range_is_the_official_one(families):
 def test_weights_are_scaled_to_the_whole_and_nonsense_is_refused():
     assert weights.normalised({"R": 30, "Y": 25, "P": 20, "C": 15, "H": 10}) == pytest.approx(weights.PRESETS["original"]["weights"])
     for bad in (dict.fromkeys(weights.PARTS, 0), {**dict.fromkeys(weights.PARTS, 1), "R": -1},
-                {**dict.fromkeys(weights.PARTS, 1), "R": float("nan")}, {"R": 1}):
+                {**dict.fromkeys(weights.PARTS, 1), "R": float("nan")}, {"R": 1}, dict.fromkeys(weights.PARTS, 1e308)):
         with pytest.raises(ValueError):
             weights.normalised(bad)
 
@@ -163,7 +163,8 @@ def test_the_page_can_ask_for_any_weights_and_changes_nothing(home):
     assert api.get(f"/api/runs/{RUN}/selection/follow-up").json()["study"]["guarantee"]
     assert api.get(f"/api/runs/{RUN}/selection").json()["follow_up"] is True
     assert api.get("/api/runs/exp006-rehearsal/selection").json()["follow_up"] is False
-    assert api.get("/api/runs/exp006-rehearsal/selection/follow-up").status_code == 404
+    missing = api.get("/api/runs/exp006-rehearsal/selection/follow-up")
+    assert missing.status_code == 404 and "follow-up --run" in missing.text
     assert all(p.read_bytes() == b for p, b in files.items())
 
 

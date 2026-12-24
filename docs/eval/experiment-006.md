@@ -16,7 +16,7 @@ Ranges are 95%; "clear" means the stricter range, which allows for the number of
 |---|---|---|---|---|
 | Adding the AI ranking (A → B) | +3.4 | 1.8 to 5.1 | yes | 22 / 3 / 3 |
 | No limit per work (B → C1) | +0.9 | 0.0 to 2.2 | no | 8 / 16 / 4 |
-| No place for every collection (B → C2) | +0.2 | 0.0 to 0.6 | no | 4 / 24 / 0 |
+| No place for every collection (B → C2) | +0.24 | 0.04 to 0.58 | yes, but tiny (stricter range from 0.01) | 4 / 24 / 0 |
 | No limit per collection (B → C3) | +3.1 | 1.8 to 4.5 | yes | 23 / 3 / 2 |
 | None of the three rules (B → C4) | +6.7 | 4.1 to 9.9 | yes | 25 / 2 / 1 |
 | New prompt, no rules (C4 → E) | −0.7 | −1.9 to +0.3 | no | 11 / 4 / 13 |
@@ -41,10 +41,15 @@ bought nothing; the judge read 28 new lists and made 120 side-by-side choices on
 | C5 against no rules (C4) | −0.8 | −1.6 to −0.1 | −2.0 to +0.2 | 4 / 9 / 15 | 2 / 21 / 3 / 2 |
 
 - **What it swaps.** Over 28 questions, 50 passages come in and 50 go out. In: 7 strong, 18 supporting, 25 weak. Out: 3
-  exceptional, 23 strong, 16 supporting, 8 weak. 33 of the 50 bring a new collection and nothing else.
+  exceptional, 23 strong, 16 supporting, 8 weak. All 50 bring a collection the
+  list lacked; 33 of them came with a card that was weak, repeated another or added nothing useful.
 - **Two mechanisms, to be kept apart.** Production's own rule added 7 passages on 6 questions: none strong, 6 weak. The other
   43 were kept by this experiment: when it cuts a list to production's length, it spares a collection's last card.
-  Production has no such cut. So most of the measured cost belongs to the comparison's design, not to production's rule.
+  Production has no such cut, so most of the measured cost comes from the comparison's design.
+- **The cost depends on how long a list may be.** Uncut, the 7 passages displace nothing, and the place costs 0.04 points on the passages alone
+  (range −0.08 to −0.01) instead of 0.78. But without the two limits a list averages about 60 cards, against 23 in production:
+  those limits are what keep it short. **Removing them on the site would need a new rule for length**, and whether that rule spares a collection's
+  last card is an open choice with about this cost.
 - **The threshold.** The 10 introduced passages with an AI score of 0.60 or more were 7 strong and 3 supporting. The 40 below it had no
   strong one. This is a reason to test a higher threshold, not evidence for a number: ten passages, looked at afterwards.
 - **Weights.** Three weightings (original 30/25/20/15/10, balanced 25/20/15/20/20, reader-focused 20/15/15/25/25 for ranking, useful
@@ -52,8 +57,8 @@ bought nothing; the judge read 28 new lists and made 120 side-by-side choices on
   C4's and C5's gains over production stay clear. C5 against C4 is about −0.8 under all three, never clear.
 - **Concentration.** Without rules a list averages 12.8 works instead of 16.2, and 34 to 36% of it from one collection instead
   of 14%. Repeats rise from 3.7 to 5.0, while passages that add nothing fall from 3.4 to 0.9.
-- **Kinds of question** (small groups, descriptive). C4 gains most on questions about one work (+26, 2 questions) or one author
-  (+15, 2), and least on broad theological ones (+3.0, 18), where repeats rise.
+- **Kinds of question** (small groups, descriptive). C4 gains most on questions about one work (+26, 2 questions), the one
+  comparison (+18; also the question with a missing source, below) and one author (+15, 2), and least on broad theological ones (+3.0, 18), where repeats rise.
 
 ### What the scores miss
 
@@ -63,8 +68,9 @@ bought nothing; the judge read 28 new lists and made 120 side-by-side choices on
 - **Useful passages fills up:** it reaches 95 with 12 exceptional or 20 strong cards.
 - **Three parts overlap.** From setup to setup, ranking, useful passages and precision move together (0.61 to 0.81), and together
   hold 75% of the original weight. Variety and usefulness hardly move with them (0.35 or less).
-- **Exceptional passages earn little:** swapping a strong card for an exceptional one adds 1.0 point in a list of 5 and 0.2
-  in a list of 20. Precision counts the two alike, and 23% of exceptional cards stand after place 10, where ranking stops counting.
+- **Exceptional passages earn little outside the first ten places.** Ranking apart, swapping a strong card for an exceptional one adds on
+  average 1.0 point in a list of 5 and 0.2 in a list of 20, and precision counts the two alike. In the first ten places ranking adds to that: it gives
+  an exceptional card 2.1 times a strong one's credit. 23% of exceptional cards stand after place 10, where ranking stops counting.
 - **Variety and usefulness are coarse:** mostly 3 of 4, and often unchanged when the overall score moves by 5 points or more.
 - **Discovery is only partly measured.** Saved grades say whether a passage is good and different from the rest of its list, not
   whether the reader would have met it anyway. That needs new grading.

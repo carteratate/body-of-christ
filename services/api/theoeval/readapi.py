@@ -509,6 +509,9 @@ class RunReader:
 
     def _selection(self, name: str) -> dict[str, Any]:
         path = self.path / SELECTION / f"{name}.json"
+        if name == "follow_up" and not path.is_file():
+            raise NotFound("this run has no saved follow-up study; build the run with --follow-up, then make it with: "
+                           f"python -m theoeval.final_selection follow-up --run {self.path.name}")
         if not path.is_file():
             raise NotFound("this run has no saved final-selection analysis" + ("" if name == "report" else f" for {name}")
                            + f"; make it with: python -m theoeval.final_selection analyse {self.path.name}")

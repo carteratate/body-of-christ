@@ -7,8 +7,9 @@ Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.m
 **Now (24 Dec 2026): Experiment 006 has answered its first 30 questions, the ten repeated ones, and a
 follow-up on the same 30. It waits for Carter's decision on the remaining 45 development questions.**
 Without the three rules that pick cards after the AI ranking, results scored about 6.7 points of 100 higher on
-the 28 averaged questions. The new prompt was not better than today's. A place for every collection cost about
-0.8 of a point, mostly by swapping strong passages for weak ones (exploratory). $1.12 of the $8 is spent. Production is
+the 28 averaged questions, with every list cut to production's length. The new prompt was not better than today's.
+Adding back a place for every collection lost about 0.8 of a point (exploratory). That is mostly the effect of the cut: uncut,
+the place costs almost nothing, but the lists then average about 60 cards instead of 23. $1.12 of the $8 is spent. Production is
 unchanged, and the 25 held-back questions are untouched. Results and limits: [`experiment-006.md`](experiment-006.md).
 
 ## Questions
@@ -42,7 +43,7 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 23 Dec | `exp006-preview*` | Does Experiment 006's machinery work on real data? | A preview made from earlier searches. About half its passages have no grade, so it proves nothing about quality |
 | 24 Dec | `exp006-dev-30` | Which rules and which prompt show the best passages? | No rules: +6.7 (95% range 4.1 to 9.9). The new prompt instead of today's: −0.7 without rules, +0.3 with them, both unclear |
 | 24 Dec | `exp006-dev-30-draw1`, `-draw2` | Does a second and third AI answer change that? | No for the rules (+9.4, +9.0, +9.1 on ten questions). The better prompt switched on 6 of the 10 |
-| 24 Dec | `exp006-dev-30-c5` | Is a place for every collection worth keeping once the limits go? (exploratory) | Not as it stands: −0.8 (95% range −1.6 to −0.1, unclear on the stricter range) against no rules, and the judge preferred no rules on 21 questions to 2 |
+| 24 Dec | `exp006-dev-30-c5` | Is a place for every collection worth keeping once the limits go? (exploratory) | Not as it stands: −0.8 (95% range −1.6 to −0.1, unclear on the stricter range) against no rules when lists are cut to production's length, and the judge preferred no rules on 21 questions to 2. Uncut, −0.04 |
 
 ## Known limits of the measures
 
@@ -53,7 +54,8 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
   separate little.
 - **A missing central source barely costs anything.** A question that names a book can score well without it
   ([`experiment-006.md`](experiment-006.md), "What the scores miss").
-- **An exceptional passage earns little more than a strong one:** at most a point, and nothing in ranking after place 10.
+- **An exceptional passage earns little more than a strong one outside the first ten places:** on average 1 point in a list of 5 and
+  0.2 in a list of 20, before ranking. Ranking adds to that in the first ten places, and nothing after them.
 
 ## Deferred
 
