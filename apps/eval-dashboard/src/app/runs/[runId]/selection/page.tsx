@@ -571,8 +571,8 @@ export default async function SelectionPage({ params }: { params: Promise<{ runI
 
       <h2>Every question</h2>
       <p className="small">
-        Under each setup is its overall score, out of 100. A dash means the question is not fully graded, or is one the
-        score does not apply to.
+        Under each setup is its overall score, out of 100. A dash means the question or that setup&apos;s whole list is
+        not graded yet, or the score does not apply to the question.
       </p>
       <div className="scroll">
         <table className="wrap-head" data-testid="questions">

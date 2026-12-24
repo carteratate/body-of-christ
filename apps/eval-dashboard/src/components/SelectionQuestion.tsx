@@ -589,7 +589,7 @@ export function SelectionQuestionView({
         </p>
       )}
 
-      {v.question.profile !== "open" && (
+      {(v.question.profile === "exact_lookup" || (v.question.profile !== "open" && !hide)) && (
         <>
           <h2>{v.question.profile === "exact_lookup" ? "Was the passage shown?" : "Was the reader misled?"}</h2>
           <Special v={v} />
