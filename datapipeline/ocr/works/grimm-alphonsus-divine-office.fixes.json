@@ -16982,5 +16982,35 @@
   "find": "habuit regent ante",
   "replace": "habuit regem ante",
   "why": "p. 211: OCR misreading \"regent\". Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "(Is. liii. 2)",
+  "replace": "(Is. liii. 11)",
+  "why": "p. 189: the print's misprint, the verse quoted is Is. liii. 11. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "(Ecclus. lxiii. 7)",
+  "replace": "(Ecclus. xliii. 7)",
+  "why": "p. 302: the print's misprint, the book has 51 chapters. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "(Exod. xxii. 10)",
+  "replace": "(Exod. xxxii. 10)",
+  "why": "p. 316: the print's misprint, the golden calf is in chapter xxxii. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "Avertit faciem tuam a peccatis meis",
+  "replace": "Averte faciem tuam a peccatis meis",
+  "why": "p. 367: the print's misprint, the verse (Ps. l. 11), as Englished here, is an imperative. Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "(Luke, xxiv. 4)",
+  "replace": "(Luke, xxiv. 47)",
+  "why": "p. 448: the print's misprint, the verse quoted is Luke xxiv. 47. Checked against the page image."
  }
 ]

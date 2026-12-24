@@ -670,6 +670,8 @@ def test_divine_office_builds_whole():
     # The editor's directions to a psalm printed elsewhere (rule G).
     for gone in ("(For Psalm", "Here the first six verses", "Which Is Psalm XXX. Of"):
         assert gone not in text, gone
+    assert any(p.content.startswith("Explanation of the Psalms and Canticles\n\n") for p in doc.passages)
+    assert min(len(p.content) for p in doc.passages) >= 110
     # Figures the text means, not note calls.
     for kept in ("Dan. iii. 40", "in verses 1-5", "verses 5, 11, 12", "described in verses 26, 27",
                  "in verse 25.", "hom. 4)", "verse 17, in which", "nullum habuit regem"):

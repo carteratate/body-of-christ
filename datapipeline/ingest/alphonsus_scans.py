@@ -541,8 +541,9 @@ def build_document(volume: Volume, data: dict | None = None,
             heads.setdefault(clean_text(section.paragraphs[j]), []).append(section.heads[j])
         pieces = _pieces(section.paragraphs, frozenset(section.heads))
         # A letter's last line or two of signature stay with the letter ("Bishop of Sant'
-        # Agata, …"): alone they would be a search result that says nothing.
-        if volume.genre == "letter" and len(pieces) > 1 and len(pieces[-1][1]) < 110:
+        # Agata, …"): alone they would be a search result that says nothing. So does a
+        # commentary's last sentence.
+        if volume.genre in ("letter", "commentary") and len(pieces) > 1 and len(pieces[-1][1]) < 110:
             (first, body), (_, tail) = pieces[-2:]
             pieces[-2:] = [(first, f"{body}\n\n{tail}")]
         label = clip_label(section.label)
