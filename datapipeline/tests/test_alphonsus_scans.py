@@ -258,6 +258,16 @@ def test_the_passion_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+@pytest.mark.parametrize("vol", A.VOLUMES, ids=lambda v: v.slug)
+def test_references_are_unique_and_labels_plain(vol):
+    # The source checks refuse these too, but CI, without the source files, skips them.
+    doc = _frozen(vol)
+    references = [p.reference for p in doc.passages]
+    assert sorted({r for r in references if references.count(r) > 1}) == []
+    assert not [p.anchor for p in doc.passages
+                if re.search("[æœÆŒ]", p.chapter_label + p.reference)]
+
+
 def test_the_holy_eucharist_builds_whole():
     vol = A.HOLY_EUCHARIST
     doc = _frozen(vol)

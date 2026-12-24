@@ -2624,8 +2624,8 @@
   "kind": "section",
   "key": "visits-hymns/jesus-in-the-tabernacle",
   "level": 2,
-  "label": "Hymns, I: Jesus in the Blessed Sacrament enclosed in the Tabernacle",
-  "short": "Hymns, I",
+  "label": "Visits, Hymns, I: Jesus in the Blessed Sacrament enclosed in the Tabernacle",
+  "short": "Visits, Hymns, I",
   "paras": [
    "I.",
    "Jesus in the Blessed Sacrament enclosed in the Tabernacle."
@@ -2639,8 +2639,8 @@
   "kind": "section",
   "key": "visits-hymns/visit-to-jesus",
   "level": 2,
-  "label": "Hymns, II: The Visit to Jesus on the Altar",
-  "short": "Hymns, II",
+  "label": "Visits, Hymns, II: The Visit to Jesus on the Altar",
+  "short": "Visits, Hymns, II",
   "paras": [
    "II.",
    "The Visit to Jesus on the Altar."
