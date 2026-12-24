@@ -1,4 +1,8 @@
+"use client";
+
 import { ExternalLink } from "lucide-react";
+import { trackExternalSourceOpened } from "@/lib/analytics";
+import { useGuestGate } from "@/components/layout/guestGate";
 
 /** The rights holder's credit line, placed right after an excerpt-only passage. */
 export function SourceCredit({ text }: { text: string }) {
@@ -7,12 +11,18 @@ export function SourceCredit({ text }: { text: string }) {
 
 /** Takes the place of "Open in Context" for an excerpt-only document (issue #265):
  *  the passage is shown here, the full text is read at its official source. */
-export function SourceLink({ href, className = "" }: { href: string; className?: string }) {
+export function SourceLink({ href, className = "", surface }: {
+  href: string;
+  className?: string;
+  surface: "result_card" | "reader_notice";
+}) {
+  const isGuest = useGuestGate() !== null;
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackExternalSourceOpened({ surface, isGuest })}
       className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-brand-accent border border-brand-accent hover:bg-brand-accent hover:text-brand-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${className}`}
     >
       Read the full text at the source

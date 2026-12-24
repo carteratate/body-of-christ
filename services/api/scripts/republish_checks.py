@@ -174,68 +174,8 @@ class Registry:
 
 # --------------------------------------------------------------------------- matchers
 
-@dataclass(frozen=True)
-class Match:
-    """A passage, described by the facts that identify it. Every field set must hold."""
-
-    document: str | None = None
-    collection: str | None = None
-    # The unit and its later pieces: "nostra-aetate/4" matches "nostra-aetate/4" and
-    # "nostra-aetate/4/from-e18", not "nostra-aetate/40".
-    anchor: str | None = None
-    reference: str | None = None    # regex, searched
-    label: str | None = None        # regex on unit_label, searched
-    text: str | None = None         # substring of the text, any case
-    voice: str | None = None
-    text_source: str | None = None
-    text_status: str | None = None
-    work_key: str | None = None
-    author: str | None = None       # regex on the author the card shows
-    what: str = ""                  # how --list names it; generated when empty
-
-    def matches(self, hit: Hit, registry: Registry | None = None) -> bool:
-        if self.document and hit.document_id != self.document:
-            return False
-        if self.collection and hit.collection != self.collection:
-            return False
-        if self.anchor and not (
-            hit.anchor == self.anchor or (hit.anchor or "").startswith(self.anchor + "/")
-        ):
-            return False
-        if self.reference and not re.search(self.reference, hit.reference or ""):
-            return False
-        if self.label and not re.search(self.label, hit.unit_label or ""):
-            return False
-        if self.text and self.text.lower() not in hit.content.lower():
-            return False
-        for name in ("voice", "text_source", "text_status", "work_key"):
-            wanted = getattr(self, name)
-            if wanted and getattr(hit, name) != wanted:
-                return False
-        if self.author and not re.search(self.author, hit.author or ""):
-            return False
-        return True
-
-    def describe(self) -> str:
-        if self.what:
-            return self.what
-        parts = []
-        if self.anchor:
-            parts.append(f"anchor {self.anchor}")
-        if self.reference:
-            parts.append(f"citation /{self.reference}/")
-        if self.label:
-            parts.append(f"label /{self.label}/")
-        if self.text:
-            parts.append(f'text "{self.text}"')
-        for name in ("voice", "text_source", "text_status", "work_key", "collection"):
-            if getattr(self, name):
-                parts.append(f"{name} {getattr(self, name)}")
-        if self.author:
-            parts.append(f"author /{self.author}/")
-        if self.document:
-            parts.append(f"in document {self.document[:8]}")
-        return "a passage with " + ", ".join(parts)
+# The passage matcher is shared with the evaluation (theoeval/matchers.py, gap G20).
+from theoeval.matchers import Match  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -704,6 +644,9 @@ CONFESSIONS = "7f04ae49-2ffe-5cdf-acd9-2b7e8576b441"
 INCARNATION = "cf235300-e37d-5a7a-a421-f50efff38355"
 OCTAVIUS = "9e93f3ef-cd33-598f-9aac-f2a5886d3e21"
 ARCHELAUS = "0e326c02-a623-538c-898b-56623197c955"
+# NPNF2-02 (#653): the two documents Socrates quotes to refute, Libanius's praise of Julian
+# and the Macedonians' answer, kept as rejected voice. Its condemned voice is not counted here.
+SOCRATES_HISTORY = "ef7fc070-dae9-5ac1-8186-80c52d9b93a8"
 # Athanasius (NPNF2-04, #565): the documents his works quote to refute, kept as rejected
 # voice (Carter, 3 Dec 2026; R1 addendum "Athanasius").
 ATHANASIUS_DE_SYNODIS = "74d752e6-92eb-5fa0-a504-a84e227a79b2"
@@ -1560,11 +1503,13 @@ CHECKS: list[Check] = [
              ATHANASIUS_DISCOURSES: 1, ATHANASIUS_DEFENCE: 1, HISTORIA_ACEPHALA: 1,
              JEROME_LETTERS: 9, AGAINST_JOVINIANUS: 7, PERPETUAL_VIRGINITY: 3,
              AGAINST_JOHN_OF_JERUSALEM: 2,
+             SOCRATES_HISTORY: 2,
              **{d: n for d, (_, n) in BATCH_11_REJECTED.items()}},
             at_least={SUMMA: 10_000},
             names={EXSURGE_DOMINE: "Exsurge Domine", SYLLABUS: "Syllabus",
                    CONSTANCE: "Constance", EPHESUS: "Ephesus", OCTAVIUS: "Octavius",
                    ARCHELAUS: "Acts of Archelaus", SUMMA: "Summa",
+                   SOCRATES_HISTORY: "Socrates's History",
                    ATHANASIUS_DE_SYNODIS: "De Synodis", ATHANASIUS_LETTERS: "Athanasius's Letters",
                    ATHANASIUS_DISCOURSES: "Discourses against the Arians",
                    ATHANASIUS_DEFENCE: "Defence against the Arians",
