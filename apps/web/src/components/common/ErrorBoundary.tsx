@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import React from "react";
 import { trackErrorOccurred } from "@/lib/analytics";
 
@@ -38,7 +39,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
           <p className="text-center text-brand-primary text-base">We couldn&apos;t open this page. Anything you already saved is still safe.</p>
           <p className="text-center text-sm text-brand-muted">Try loading it again.</p>
           <button
-            className="text-brand-bg bg-brand-accent font-semibold py-2 px-4 rounded hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            className={`text-brand-bg bg-brand-accent font-semibold py-2 px-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${GOLD_LIFT}`}
             onClick={() => window.location.reload()}
           >
             Try again

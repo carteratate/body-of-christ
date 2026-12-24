@@ -61,7 +61,7 @@ def test_every_rejected_row_sits_in_a_listed_document_under_its_label(ranges, sh
         text = re.escape(r.label).replace(re.escape("{n}"), r"\d+")
         patterns.setdefault(r.document_id, []).append(re.compile(f"^{text}$"))
     wrong = [(row["document_id"], row["anchor"], row.get("unit_label"))
-             for row in shipped.passages if row.get("voice") == rv.VOICE
+             for row in shipped.passages if row.get("voice") in rv.RANGE_VOICES
              and not any(p.match(row.get("unit_label") or "")
                          for p in patterns.get(row["document_id"], []))]
     assert wrong == []
@@ -72,7 +72,7 @@ def test_each_range_ends_on_rows_that_carry_the_role(ranges, shipped):
         for anchor in (r.first_anchor, r.last_anchor):
             row = shipped.row_by_anchor.get((r.document_id, anchor))
             assert row is not None and row["status"] == "active", anchor
-            assert row.get("voice") == rv.VOICE, anchor
+            assert row.get("voice") == r.voice, anchor
 
 
 def test_the_document_keeps_its_own_notes_out_of_the_syllabus_ranges(ranges, shipped):
@@ -205,3 +205,42 @@ def test_generator_refuses_a_missing_row_and_a_stray_role():
         rows_script.updated_rows([_row("x/1", voice="rejected")], {}, {DOC})
     out, changed = rows_script.updated_rows([_row("x/1", voice="rejected")], {}, {"other"})
     assert changed == 0
+
+
+# --------------------------------------------------------------------------- condemned (5.6a)
+def _condemned(first, last, label="Letter of Arius to Eusebius of Nicomedia"):
+    return rv.Range(collection="church-fathers", document_id=DOC, title="A History",
+                    first_anchor=first, last_anchor=last, label=label, basis="Recorded.",
+                    voice="condemned")
+
+
+def test_a_range_may_carry_the_condemned_voice():
+    label = "Letter of Arius to Eusebius of Nicomedia"
+    d = _doc(_p("h/1"), _p("h/2", label, "condemned"), _p("h/3"), collection="church-fathers")
+    assert rv.check("church-fathers", [d], [_condemned("h/2", "h/2")]) == {}
+    # The wrong voice in the range, and the voice outside every range, both fail.
+    wrong = _doc(_p("h/1", None, "condemned"), _p("h/2", label, "rejected"),
+                 collection="church-fathers")
+    units = rv.check("church-fathers", [wrong], [_condemned("h/2", "h/2")])[
+        "roles.rejected_voice:church-fathers"]
+    assert units == [f"{DOC}#h/1: condemned voice outside every range",
+                     f"{DOC}#h/2: no condemned voice"]
+    assert rv.validate([rv.Range("church-fathers", DOC, "A", "a", "b", "L", "B", "heretic")],
+                       [{"document_id": DOC, "collection": "church-fathers"}]) == [
+        "A a: voice 'heretic'"]
+
+
+def test_load_ranges_defaults_the_voice_to_rejected(ranges):
+    assert {r.voice for r in ranges} <= set(rv.RANGE_VOICES)
+    assert rv.Range("c", DOC, "t", "a", "b", "L", "B").voice == "rejected"
+
+
+def test_generator_writes_each_ranges_voice():
+    rows = [_row("h/1"), _row("h/2")]
+    wanted = {(DOC, "h/1"): ("condemned", "Letter of Arius"), (DOC, "h/2"): "Objection 1"}
+    out, changed = rows_script.updated_rows(rows, wanted, {DOC})
+    assert changed == 2
+    assert out[0] == _row("h/1", voice="condemned", unit_label="Letter of Arius")
+    assert out[1] == _row("h/2", voice="rejected", unit_label="Objection 1")
+    with pytest.raises(ValueError, match="outside every range"):
+        rows_script.updated_rows([_row("h/1", voice="condemned")], {}, {DOC})

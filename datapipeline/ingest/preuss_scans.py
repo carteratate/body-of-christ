@@ -74,6 +74,7 @@ class Volume:
     series: str          # "Dogmatic Theology, vol. I"
     imprint: Imprint
     genre: str = "treatise"
+    adaptation: str = "authorized English version by Arthur Preuss"   # how `source` names Preuss's part
     first_published: int | None = None   # the document's date when the scanned edition is a
     #                                      later one (Carter, 14 Dec 2026); else `year`
 
@@ -84,8 +85,11 @@ class Volume:
     @property
     def source(self) -> str:
         author = self.author.split(",")[0]
-        return (f"{self.imprint.full_title}, by {author}, authorized English version by Arthur Preuss, "
-                f"{self.series} (St. Louis: {self.imprint.publisher}, {self.year}), Internet Archive scan, "
+        # A volume whose full title opens with its series' name says it once.
+        named = self.imprint.full_title.startswith(self.series.rsplit(",", 1)[0])
+        series = "" if named else f", {self.series}"
+        return (f"{self.imprint.full_title}, by {author}, {self.adaptation}{series} "
+                f"(St. Louis: {self.imprint.publisher}, {self.year}), Internet Archive scan, "
                 "OCR checked against the page images (1.2f)")
 
 
@@ -179,6 +183,7 @@ SACRAMENTS_2 = Volume("preuss-pohle-9-sacraments-2", "sacramentsdogmat02pohluoft
                               # Both copies compared, 22 Dec 2026: the same title page, edition
                               # statement, publisher, imprimatur, copyright and pages around it.
                               supplied=(("58", "thesacraments02pohluoft", 69, "illegible"),)),
+                      adaptation="adapted and edited by Arthur Preuss",
                       first_published=1916)
 
 # The second edition. Dated by the first edition's title page, 1917, which is its copyright
@@ -192,6 +197,7 @@ SACRAMENTS_3 = Volume("preuss-pohle-10-sacraments-3", "sacramentsdogmat03pohluof
                               "Adapted and edited by Arthur Preuss; second, revised edition",
                               copyright=1917, nihil_obstat="15 Nov. 1917",
                               imprimatur="16 Nov. 1917", publisher="B. Herder Book Co."),
+                      adaptation="adapted and edited by Arthur Preuss",
                       first_published=1917)
 
 # The second edition. Dated by the first edition's title page, 1917, which is its copyright

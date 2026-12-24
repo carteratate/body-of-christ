@@ -8,7 +8,10 @@ from app.translations import BIBLE_TRANSLATION, canonical_translation
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_COLLECTIONS = ["bible", "catechism", "church-fathers", "papal", "church-law", "summa"]
+# A new account searches every collection until it chooses otherwise (Carter, 17 Dec
+# 2026), in the order the web lists them (apps/web/src/lib/collections.ts).
+DEFAULT_COLLECTIONS = ["bible", "catechism", "summa", "papal", "councils", "church-fathers",
+                       "theologians", "church-law", "roman-curia"]
 
 StandardQuota = Literal[3, 4, 5]
 PreferenceQuota = Literal[3, 4, 5, 10]
