@@ -81,8 +81,9 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
     "encyclicals": lambda: _build_from("encyclicals", "build_documents"),
     # The medieval works, then 5.6b's theologians and spiritual writers, then 5.6c's
     # scanned John of the Cross, Teresa, Francis de Sales, Bernard, Bonaventure, Bellarmine,
-    # Alphonsus, Louis of Granada, Montfort, the Catena Aurea on Luke and the Pohle-Preuss
-    # volumes, under the source key in `ingest.keys`; published as `theologians` below.
+    # Alphonsus, Louis of Granada, Montfort, the Catena Aurea on Luke and John and the
+    # Pohle-Preuss volumes, under the source key in `ingest.keys`; published as
+    # `theologians` below.
     THEOLOGIANS: lambda: (_build_from("medieval", "build_documents")
                           + _build_from("theologians", "build_documents")
                           + _build_from("john_of_the_cross", "build_documents")

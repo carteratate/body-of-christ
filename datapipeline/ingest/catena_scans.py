@@ -1,6 +1,9 @@
-"""Aquinas's Catena Aurea on St. Luke, read from the Oxford translation's scanned volume III
-(corpus-cleanup 5.6c): Part I (pp. 1–384) from the first edition (Oxford: John Henry Parker,
-1843), Part II (pp. 385–795) from the second (1865), as the Internet Archive copy binds them.
+"""Aquinas's Catena Aurea on St. Luke and St. John, read from the Oxford translation's scanned
+volumes (corpus-cleanup 5.6c). Luke is volume III: Part I (pp. 1–384) from the first edition
+(Oxford: John Henry Parker, 1843), Part II (pp. 385–795) from the second (1865), as the
+Internet Archive copy binds them. John is volume IV (1845). Each is a `Work` below; what
+differs between them (names, margin credits, the Gospel lines John prints without a name) is
+data on it, and the cut is one.
 
 The work is read from 1.2f's frozen OCR text, `ocr/texts/<work>.json`, which its config
 (`ocr/works/<work>.json`) cleans from the scan. Its proofreaders set each Gospel verse as its own
@@ -20,11 +23,13 @@ its `unit_label` ("Ver. 1–4"), and the reference cites both ("Catena Aurea: Go
 Chapter 1, Ver. 1–4, Bede"). The quotations rule A leaves out (`catena.EXCLUDED`: Origen,
 Theophylact, Eusebius, "Theod.", Josephus) are left out with their paragraphs, and a verse
 whose quotations are all left out heads no passage. Aquinas's own words in the Preface, before
-the first name, are credited to the work's author.
+the first name, are credited to the work's author, and so is the one paragraph John prints
+with no name in the text or the margin (p. 580).
 """
 from __future__ import annotations
 
 import os
+import difflib
 import re
 import sys
 from dataclasses import dataclass, field
@@ -46,79 +51,172 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 SOURCE = "medieval"
 AUTHOR = "Thomas Aquinas (compiler)"
 
-WORK = "oxford-catena-luke"
-SCAN = "catenaaureacomme03thom"
-SLUG = "catena-luke"
-TITLE = "Catena Aurea: Gospel of Luke"
-YEAR = 1266
-GENRE = "commentary"
-CHAPTERS = 24
-SOURCE_LINE = ("Catena Aurea: Commentary on the Four Gospels, collected out of the Works of the "
-               "Fathers by S. Thomas Aquinas, vol. III, St. Luke, Oxford translation edited by "
-               "John Henry Newman: Part I (Oxford: John Henry Parker, 1843), Part II (2nd "
-               "edition, 1865), Internet Archive scan, OCR checked against the page images (1.2f)")
-
 PSEUDO_CHRYSOSTOM = "Pseudo-Chrysostom"
-# The names Luke prints that Matthew and Mark do not, and those it reads otherwise, -> the
-# author a card shows (the Oxford editors' margins identify them).
-_LUKE_AUTHORS: dict[str, str] = {
-    "Greek Expositor": "Greek Expositor", "Greek Ex": "Greek Expositor",
-    "Pseudo-Basil": "Pseudo-Basil", "Basil": "Basil the Great",
-    "Athanasius": "Athanasius", "Athanas": "Athanasius", "Athan": "Athanasius",
-    "Greg. Naz": "Gregory of Nazianzus",
-    "Titus Bostrensis": "Titus of Bostra", "Titus Bost": "Titus of Bostra",
-    "Titus Bos": "Titus of Bostra", "Tit. Bost": "Titus of Bostra",
-    "Tit. Bos": "Titus of Bostra",
-    "Cyril of Jerus": "Cyril of Jerusalem",
-    "Epiphanius": "Epiphanius of Salamis", "Epiphan": "Epiphanius of Salamis",
-    "Epiph": "Epiphanius of Salamis",
-    # The margins cite Maximus's exposition of the Lord's Prayer ("Max. in Orat.", p. 391):
-    # the Confessor, from the Greek catenae, not Matthew's Maximus of Turin.
-    "Maximus": "Maximus the Confessor", "Maxim": "Maximus the Confessor",
-    "Max": "Maximus the Confessor",
-    # Luke's Isidore is the letter-writer of Pelusium throughout ("Isid. Pel.", "Isid. l.
-    # Ep." in the margins); Isidore of Seville left no such letters.
-    "Isidore Peleus": "Isidore of Pelusium", "Isid. Peleus": "Isidore of Pelusium",
-    "Isid. Pel": "Isidore of Pelusium", "Isidore": "Isidore of Pelusium",
-    "Isid": "Isidore of Pelusium",
-    "Dionysius Ar": "Pseudo-Dionysius",
-    "Clem. Alex": "Clement of Alexandria", "Dion. Alex": "Dionysius of Alexandria",
-    "Damascene": "John of Damascus",
-    "Theophyl": catena.THEOPHYLACT, "Orig": catena.ORIGEN, "Eusebius": catena.EUSEBIUS,
-    # Luke's Pseudo-Chrys. is not the Opus imperfectum, which comments on Matthew only: the
-    # margins cite spurious homilies ("Hom. de cæco et Zacchæo").
-    "Pseudo-Chrys": PSEUDO_CHRYSOSTOM,
-}
-AUTHORS: dict[str, str] = {**{k: v for k, v in catena.AUTHORS.items()
-                              if v != catena.OPUS_IMPERFECTUM}, **_LUKE_AUTHORS}
-# A quotation the print sets with no name, which the margin credits: on p. 28 after Luke
-# 1:30-33, "Photius." Photius, deposed and condemned by the Fourth Council of Constantinople
-# (869-870), is left out with the Catena's other excluded authors (provisional, for Carter).
 PHOTIUS = "Photius"
-# On p. 514, after Ambrose, a paragraph whose margin reads "Greg. Hom. 36." (Gregory's
-# homily on the great supper): Gregory's.
-_MARGIN_AUTHORS = {("0037", "When the angel saw that she was troubled"): PHOTIUS,
-                   ("0693", "Because then the proud refuse to come"): "Gregory the Great"}
-EXCLUDED = catena.EXCLUDED | {PHOTIUS}
-_KEYS = sorted(AUTHORS, key=len, reverse=True)
-_BY_CASE = {k.casefold(): v for k, v in AUTHORS.items()}
-_NAMES = "|".join(re.escape(k) for k in _KEYS)
-# A quotation's name, then its stop: "Bede.", "Ambrose;", "Bede:", "Greg. Naz.", "Maximus ;".
-# "Id." is the author before. Case is not significant ("BEDE.").
-_LABEL = re.compile(rf"^(?:({_NAMES})|(Id))\s?[.;:]\s*", re.IGNORECASE)
-# A second quotation's name inside a paragraph, after a sentence end ("… the mount of Olives.
-# Cyril. By day …"), set as a paragraph of its own.
-_INNER = re.compile(rf"(?<=[.?!\"”’])\s+(?=(?:{_NAMES})[.;:]\s+[A-Z“\"‘])")
+_SHARED = {k: v for k, v in catena.AUTHORS.items() if v != catena.OPUS_IMPERFECTUM}
+
+
+@dataclass(frozen=True)
+class Work:
+    """One Gospel's catena from its scan, and what its print needs."""
+    work: str  # the OCR work (`ocr/works/<work>.json`)
+    scan: str
+    slug: str
+    title: str
+    gospel: str  # as the heads print it: "LUKE"
+    year: int
+    chapters: int
+    source_line: str
+    # The names this volume prints beyond Matthew's and Mark's, or reads otherwise.
+    names: dict[str, str]
+    # Unnamed quotations the margin credits: (OCR passage, opening words) -> author; None is
+    # a paragraph neither text nor margin names, credited to Aquinas, as the work's own words.
+    margin_authors: dict[tuple[str, str], str | None] = field(default_factory=dict)
+    excluded: frozenset[str] = catena.EXCLUDED
+    # Words the printer broke at a real hyphen across two passages, kept hyphenated.
+    hyphenated: frozenset[str] = frozenset()
+    # John prints a verse's words again, as a paragraph of their own with no number and no
+    # name, before the quotations on them (and once a verse again with its number, p. 473).
+    # Such a paragraph, whose words are all words of a verse the chapter has printed, is a
+    # lemma heading over the next quotation, not the quotation before it continued.
+    repeats_verses: bool = False
+    genre: str = "commentary"
+
+    @property
+    def authors(self) -> dict[str, str]:
+        return {**_SHARED, **self.names}
+
+
+LUKE = Work(
+    work="oxford-catena-luke", scan="catenaaureacomme03thom", slug="catena-luke",
+    title="Catena Aurea: Gospel of Luke", gospel="LUKE", year=1266, chapters=24,
+    source_line=(
+        "Catena Aurea: Commentary on the Four Gospels, collected out of the Works of the "
+        "Fathers by S. Thomas Aquinas, vol. III, St. Luke, Oxford translation edited by "
+        "John Henry Newman: Part I (Oxford: John Henry Parker, 1843), Part II (2nd "
+        "edition, 1865), Internet Archive scan, OCR checked against the page images (1.2f)"),
+    names={
+        "Greek Expositor": "Greek Expositor", "Greek Ex": "Greek Expositor",
+        "Pseudo-Basil": "Pseudo-Basil", "Basil": "Basil the Great",
+        "Athanasius": "Athanasius", "Athanas": "Athanasius", "Athan": "Athanasius",
+        "Greg. Naz": "Gregory of Nazianzus",
+        "Titus Bostrensis": "Titus of Bostra", "Titus Bost": "Titus of Bostra",
+        "Titus Bos": "Titus of Bostra", "Tit. Bost": "Titus of Bostra",
+        "Tit. Bos": "Titus of Bostra",
+        "Cyril of Jerus": "Cyril of Jerusalem",
+        "Epiphanius": "Epiphanius of Salamis", "Epiphan": "Epiphanius of Salamis",
+        "Epiph": "Epiphanius of Salamis",
+        # The margins cite Maximus's exposition of the Lord's Prayer ("Max. in Orat.", p. 391):
+        # the Confessor, from the Greek catenae, not Matthew's Maximus of Turin.
+        "Maximus": "Maximus the Confessor", "Maxim": "Maximus the Confessor",
+        "Max": "Maximus the Confessor",
+        # Luke's Isidore is the letter-writer of Pelusium throughout ("Isid. Pel.", "Isid. l.
+        # Ep." in the margins); Isidore of Seville left no such letters.
+        "Isidore Peleus": "Isidore of Pelusium", "Isid. Peleus": "Isidore of Pelusium",
+        "Isid. Pel": "Isidore of Pelusium", "Isidore": "Isidore of Pelusium",
+        "Isid": "Isidore of Pelusium",
+        "Dionysius Ar": "Pseudo-Dionysius",
+        "Clem. Alex": "Clement of Alexandria", "Dion. Alex": "Dionysius of Alexandria",
+        "Damascene": "John of Damascus",
+        "Theophyl": catena.THEOPHYLACT, "Orig": catena.ORIGEN, "Eusebius": catena.EUSEBIUS,
+        # Luke's Pseudo-Chrys. is not the Opus imperfectum, which comments on Matthew only:
+        # the margins cite spurious homilies ("Hom. de cæco et Zacchæo").
+        "Pseudo-Chrys": PSEUDO_CHRYSOSTOM,
+    },
+    # p. 28, after Luke 1:30-33, "Photius." in the margin: Photius, deposed and condemned by
+    # the Fourth Council of Constantinople (869-870), is left out with the Catena's other
+    # excluded authors (provisional, for Carter). p. 514, after Ambrose, "Greg. Hom. 36."
+    # (Gregory's homily on the great supper): Gregory's.
+    margin_authors={("0037", "When the angel saw that she was troubled"): PHOTIUS,
+                    ("0693", "Because then the proud refuse to come"): "Gregory the Great"},
+    excluded=catena.EXCLUDED | {PHOTIUS},
+    hyphenated=frozenset({"faint-hearted", "first-born", "mouth-piece", "new-born"}),
+)
+JOHN = Work(
+    work="oxford-catena-john", scan="catenaaureacomme04thom", slug="catena-john",
+    title="Catena Aurea: Gospel of John", gospel="JOHN", year=1268, chapters=21,
+    source_line=(
+        "Catena Aurea: Commentary on the Four Gospels, collected out of the Works of the "
+        "Fathers by S. Thomas Aquinas, vol. IV, St. John, Oxford translation edited by "
+        "John Henry Newman (Oxford: John Henry Parker; London: J. G. F. and J. Rivington, "
+        "1845), Internet Archive scan, OCR checked against the page images (1.2f)"),
+    names={
+        "Alcuin": "Alcuin of York", "Didymus": "Didymus the Blind",
+        "Basil": "Basil the Great",
+        # A council's acts quoted like a Father ("Ex Gestis Concilii Ephesini;", p. 6).
+        "Ex Gestis Concilii Ephesini": "Council of Ephesus",
+        "Ex Gestis Conc. Eph": "Council of Ephesus",
+        "Theophyl": catena.THEOPHYLACT, "Orig": catena.ORIGEN,
+    },
+    # p. 580, after John 19:23-24, a paragraph with no name in the text or the margin
+    # (provisional, for Carter: it reads as Augustine's).
+    # p. 623, a lemma ("He saith to him again the second time …") that runs on into
+    # commentary with no name, the margin citing Augustine's Tractates ("Tract. cxxii."):
+    # Augustine's (provisional).
+    margin_authors={("0784", "On Pilate giving sentence, the soldiers"): None,
+                    ("0841", "He saith to him again the second time"): "Augustine"},
+    hyphenated=frozenset({"vain-glory"}),
+    repeats_verses=True,
+)
+WORKS = {w.work: w for w in (LUKE, JOHN)}
+
+
+def _words(text: str) -> list[str]:
+    """A text's words, lower case, for finding a verse's words again."""
+    return re.findall(r"[a-z]+", text.lower())
+
+
+def _repeats(text: list[str], printed: list[str]) -> bool:
+    """Whether a paragraph is a Gospel line printed again: at most 45 words, at least four
+    fifths of them, in order, words of the chapter's verses. The Catena quotes its lemma in
+    the Vulgate's words, which the verses' English does not always match ("And he said, I am
+    not." for "And he saith, I am not."), and a Father's paraphrase carries words of his own."""
+    if not 2 <= len(text) <= 45 or not printed:
+        return False
+    match = difflib.SequenceMatcher(None, text, printed, autojunk=False)
+    return sum(b.size for b in match.get_matching_blocks()) >= 0.8 * len(text)
+
+# Luke's names, kept for callers that read them from the module.
+WORK, SCAN, SLUG, TITLE, YEAR, GENRE, CHAPTERS = (
+    LUKE.work, LUKE.scan, LUKE.slug, LUKE.title, LUKE.year, LUKE.genre, LUKE.chapters)
+SOURCE_LINE, AUTHORS, EXCLUDED = LUKE.source_line, LUKE.authors, LUKE.excluded
+
+
+@dataclass(frozen=True)
+class _Patterns:
+    by_case: dict[str, str]
+    label: re.Pattern
+    inner: re.Pattern
+    preface: re.Pattern
+    commentary: re.Pattern
+
+
+_PATTERNS: dict[str, _Patterns] = {}
+
+
+def _patterns(w: Work) -> _Patterns:
+    if w.work not in _PATTERNS:
+        names = "|".join(re.escape(k) for k in sorted(w.authors, key=len, reverse=True))
+        _PATTERNS[w.work] = _Patterns(
+            by_case={k.casefold(): v for k, v in w.authors.items()},
+            # A quotation's name, then its stop: "Bede.", "Ambrose;", "Bede:", "Greg. Naz.",
+            # "Maximus ;". "Id." is the author before. Case is not significant ("BEDE.").
+            label=re.compile(rf"^(?:({names})|(Id))\s?[.;:]\s*", re.IGNORECASE),
+            # A second quotation's name inside a paragraph, after a sentence end ("… the mount
+            # of Olives. Cyril. By day …"), set as a paragraph of its own.
+            inner=re.compile(rf"(?<=[.?!\"”’])\s+(?=(?:{names})[.;:]\s+[A-Z“\"‘])"),
+            preface=re.compile(rf"^PREFACE TO THE GOSPEL ACCORDING TO ST\. {w.gospel}\.?$"),
+            commentary=re.compile(
+                rf"^COMMENTARY ON THE GOSPEL ACCORDING TO ST\. {w.gospel}\.?$"))
+    return _PATTERNS[w.work]
+
 
 # A Gospel verse: its number, a stop the print sometimes lacks ("24 And to offer"), and its
-# text; "Ver. 1." once.
-_VERSE = re.compile(r"^(?:Ver\.\s?)?(\d+)(?:\s?[-–]\s?(\d+))?[.,:]?\s+(?=[A-Z“\"‘'(])")
-_PREFACE = re.compile(r"^PREFACE TO THE GOSPEL ACCORDING TO ST\. LUKE\.?$")
-_COMMENTARY = re.compile(r"^COMMENTARY ON THE GOSPEL ACCORDING TO ST\. LUKE\.?$")
+# text; "Ver. 1." once. John opens a verse the lemma before broke off with a dash ("32. —and
+# no man receiveth his testimony.").
+_VERSE = re.compile(r"^(?:Ver\.\s?)?(\d+)(?:\s?[-–]\s?(\d+))?[.,:]?\s+"
+                    r"(?=[A-Z“\"‘'(]|—\s?[A-Za-z])")
 _CHAPTER = re.compile(r"^CHAP\. ([IVXL]+)\.?$")
-
-# Words the printer broke at a real hyphen across two passages, kept hyphenated.
-_HYPHENATED = frozenset({"faint-hearted", "first-born", "mouth-piece", "new-born"})
 
 
 @dataclass
@@ -136,17 +234,17 @@ class _Para:
         return passage_id == self.source or passage_id in self.also
 
 
-def _join(paragraph: str, rest: str) -> str:
+def _join(paragraph: str, rest: str, hyphenated: frozenset[str] = frozenset()) -> str:
     """A paragraph and its continuation in the next passage; a word the printer broke
-    across them is joined whole, unless it is one of `_HYPHENATED`."""
+    across them is joined whole, unless it is one of `hyphenated`."""
     if re.search(r"[A-Za-z]-$", paragraph) and rest[:1].islower():
         word = (re.search(r"[A-Za-z]+-$", paragraph).group().lower()
                 + re.match(r"[A-Za-z]+", rest).group().lower())
-        return paragraph + rest if word in _HYPHENATED else paragraph[:-1] + rest
+        return paragraph + rest if word in hyphenated else paragraph[:-1] + rest
     return f"{paragraph} {rest}"
 
 
-def read_paragraphs(data: dict) -> list[_Para]:
+def read_paragraphs(data: dict, w: Work = LUKE) -> list[_Para]:
     """The work's paragraphs in order; a passage that opens inside the paragraph before it
     (`continues`) is joined to it, and a paragraph holding a second quotation's name is cut
     before it."""
@@ -156,14 +254,14 @@ def read_paragraphs(data: dict) -> list[_Para]:
             if not q:
                 continue
             if k == 0 and p.get("continues") and out:
-                out[-1].text = _join(out[-1].text, q)
+                out[-1].text = _join(out[-1].text, q, w.hyphenated)
                 out[-1].also.append(p["id"])
                 out[-1].pages += [pg for pg in p["pages"] if pg not in out[-1].pages]
                 continue
             out.append(_Para(q, list(p["pages"]), p["id"]))
     split: list[_Para] = []
     for para in out:
-        for k, part in enumerate(_INNER.split(para.text)):
+        for k, part in enumerate(_patterns(w).inner.split(para.text)):
             split.append(_Para(part, para.pages, para.source, para.also) if k else para)
             if k == 0:
                 para.text = part
@@ -179,17 +277,18 @@ def _close_up(text: str) -> str:
     return re.sub(r"[ ]{2,}", " ", text).strip()
 
 
-def label(text: str, previous: str | None) -> tuple[str, int] | None:
+def label(text: str, previous: str | None, w: Work = LUKE) -> tuple[str, int] | None:
     """The author a paragraph's opening name gives, and where its own text starts; None for
     a paragraph that continues the quotation before it. "Id." is `previous`."""
-    m = _LABEL.match(text)
+    pat = _patterns(w)
+    m = pat.label.match(text)
     if not m:
         return None
     if m.group(2):
         if previous is None:
-            raise ValueError(f"{TITLE}: 'Id.' with no author before it: {text[:60]!r}")
+            raise ValueError(f"{w.title}: 'Id.' with no author before it: {text[:60]!r}")
         return previous, m.end()
-    return _BY_CASE[m.group(1).casefold()], m.end()
+    return pat.by_case[m.group(1).casefold()], m.end()
 
 
 @dataclass
@@ -217,10 +316,13 @@ def _verse_label(numbers: list[str]) -> str | None:
 
 
 def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
-             chapters: int = CHAPTERS) -> list[Section]:
+             chapters: int | None = None, w: Work | None = None) -> list[Section]:
     """Aquinas's Preface and the Gospel's chapters, in order, each its groups. `trace`, where
     given, gets each paragraph as the build sets it: (the paragraph read, its text, its role:
     text, heading or dropped), a quotation's text after its author in brackets."""
+    w = w or WORKS.get(data.get("work"), LUKE)
+    chapters = chapters if chapters is not None else w.chapters
+    pat = _patterns(w)
     trace = trace if trace is not None else []
     out: list[Section] = []
     author: str | None = None
@@ -229,59 +331,78 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
     current: Group | None = None
     last_verse = False
     chapter = chapter_verse = 0
-    for para in read_paragraphs(data):
+    printed: list[str] = []  # the words of the chapter's verses so far (`repeats_verses`)
+    for para in read_paragraphs(data, w):
         text = _close_up(para.text)
-        if _PREFACE.match(text) and not out:
+        if pat.preface.match(text) and not out:
             out.append(Section("preface", "Preface"))
-            lemma, numbers = [(para, "Preface to the Gospel according to St. Luke")], []
+            lemma = [(para, f"Preface to the Gospel according to St. {w.gospel.title()}")]
+            numbers = []
             trace.append((para, lemma[0][1], "heading"))
             continue
-        if _COMMENTARY.match(text):
+        if pat.commentary.match(text):
             trace.append((para, para.text, "dropped"))
             continue
         if m := _CHAPTER.match(text):
             if roman(m.group(1)) != chapter + 1:
-                raise ValueError(f"{TITLE}: {text!r} after chapter {chapter}")
+                raise ValueError(f"{w.title}: {text!r} after chapter {chapter}")
             chapter += 1
             out.append(Section(f"chapter-{chapter}", f"Chapter {chapter}"))
             author, lemma, numbers, current, last_verse = None, [], [], None, False
-            chapter_verse = 0
+            chapter_verse, printed = 0, []
             trace.append((para, para.text, "dropped"))
             continue
         if not out:
-            raise ValueError(f"{TITLE}: text before the Preface: {text[:60]!r}")
-        if chapter and (m := _VERSE.match(text)):
+            raise ValueError(f"{w.title}: text before the first section: {text[:60]!r}")
+        m = _VERSE.match(text) if chapter else None
+        # A verse's words printed again (with or without its number) before the quotations
+        # on them: a lemma heading, which moves no verse number.
+        if (w.repeats_verses and chapter and (not m or int(m.group(1)) <= chapter_verse)
+                and not label(text, author, w)
+                and not any(para.source == source and text.startswith(start)
+                            for source, start in w.margin_authors)
+                and _repeats(_words(text[m.end():] if m else text), printed)):
+            if not last_verse:
+                lemma = []
+            last_verse = True
+            lemma.append((para, text))
+            trace.append((para, text, "heading"))
+            current = None
+            continue
+        if m:
             if not last_verse:
                 lemma, numbers = [], []
             last_verse = True
             if numbers and int(m.group(1)) <= int(numbers[-1]) or (
                     int(m.group(1)) < chapter_verse):
-                raise ValueError(f"{TITLE}, chapter {chapter}: verse {m.group(1)} after "
+                raise ValueError(f"{w.title}, chapter {chapter}: verse {m.group(1)} after "
                                  f"{numbers[-1] if numbers else chapter_verse}: {text[:60]!r}")
             numbers += [m.group(1)] + ([m.group(2)] if m.group(2) else [])
             chapter_verse = int(numbers[-1])
+            printed += _words(text[m.end():])
             lemma.append((para, text))
             trace.append((para, text, "heading"))
             current = None
             continue
         # A chapter opens on verse 1, which the print sets without its number (Luke 24).
-        if chapter and not out[-1].groups and not lemma and not label(text, author):
+        if chapter and not out[-1].groups and not lemma and not label(text, author, w):
             numbers, last_verse = ["1"], True
             lemma.append((para, text))
             trace.append((para, text, "heading"))
             continue
-        named = label(text, author)
-        margin = next((who for (source, start), who in _MARGIN_AUTHORS.items()
-                       if para.source == source and text.startswith(start)), None)
-        if last_verse and not named and not margin:
-            raise ValueError(f"{TITLE}, chapter {chapter}: no author after the verses: "
+        named = label(text, author, w)
+        credited = [who for (source, start), who in w.margin_authors.items()
+                     if para.source == source and text.startswith(start)]
+        margin = credited[0] if credited else None
+        if last_verse and not named and not credited:
+            raise ValueError(f"{w.title}, chapter {chapter}: no author after the verses: "
                              f"{text[:60]!r}")
         last_verse = False
-        if margin:
+        if credited:
             named = (margin, 0)
         if named:
             author, text = named[0], text[named[1]:]
-        if author in EXCLUDED:
+        if author in w.excluded:
             current = None
             trace.append((para, f"[{author}] {text}", "dropped"))
             continue
@@ -292,35 +413,35 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
         current.paras.append((para, text))
         trace.append((para, f"[{author or AUTHOR}] {text}", "text"))
     if chapter != chapters:
-        raise ValueError(f"{TITLE}: {chapter} chapters, the Gospel has {chapters}")
+        raise ValueError(f"{w.title}: {chapter} chapters, the Gospel has {chapters}")
     if empty := [s.key for s in out if not s.groups]:
-        raise ValueError(f"{TITLE}: sections with no passages: {empty}")
+        raise ValueError(f"{w.title}: sections with no passages: {empty}")
     return out
 
 
-def source_key() -> str:
-    return f"theologians/{SCAN}/{SLUG}"
+def source_key(w: Work = LUKE) -> str:
+    return f"theologians/{w.scan}/{w.slug}"
 
 
-def build_document(data: dict | None = None) -> Document:
-    data = data if data is not None else read_text(WORK)
-    did = resolve_document_id(SOURCE, source_key(), (SOURCE, SLUG))
+def build_document(data: dict | None = None, w: Work = LUKE) -> Document:
+    data = data if data is not None else read_text(w.work)
+    did = resolve_document_id(SOURCE, source_key(w), (SOURCE, w.slug))
     passages: list[Passage] = []
-    for section in sections(data):
-        chapter_key = make_anchor(SLUG, section.key)
+    for section in sections(data, w=w):
+        chapter_key = make_anchor(w.slug, section.key)
         seen: dict[str, int] = {}
         for g, group in enumerate(section.groups, 1):
             heads = [clean_text(t) for _, t in group.lemma]
             body = heads + [clean_text(t) for _, t in group.paras]
             pages = list(dict.fromkeys(pg for p, _ in group.lemma + group.paras for pg in p.pages))
             pieces = split_display_passage("\n\n".join(body), MAX_CHARS)
-            base = f"{TITLE}, {section.label}"
+            base = f"{w.title}, {section.label}"
             cite = ", ".join(x for x in (base, group.verse, group.author) if x)
             seen[cite] = seen.get(cite, 0) + 1
             cite += f" ({seen[cite]})" if seen[cite] > 1 else ""
             first = (group.lemma + group.paras)[0][0]
             unit = (chapter_key if g == 1
-                    else make_anchor(SLUG, section.key, f"{first.source}-{first.n}"))
+                    else make_anchor(w.slug, section.key, f"{first.source}-{first.n}"))
             joined, cursor, named = "\n\n".join(body), 0, {}
             for k, content in enumerate(pieces, 1):
                 # A later piece is named by the paragraph its opening falls in, numbered on
@@ -344,12 +465,12 @@ def build_document(data: dict | None = None) -> Document:
                     metadata=with_headings({"pages": pages}, marks))
                 passages.append(label_passage(passage, data["metadata"]["scan_id"]))
     return Document(
-        id=did, collection=SOURCE, title=TITLE, author=AUTHOR, year=YEAR,
-        metadata={"source": SOURCE_LINE, "source_key": source_key(),
+        id=did, collection=SOURCE, title=w.title, author=AUTHOR, year=w.year,
+        metadata={"source": w.source_line, "source_key": source_key(w),
                   # The scan lies in `sources/theologians/`, beside this source key's folder.
-                  "source_file": f"../theologians/{SCAN}/",
-                  "url": f"https://archive.org/details/{SCAN}",
-                  "genre": GENRE, "anchor_scheme": ANCHOR_SCHEME},
+                  "source_file": f"../theologians/{w.scan}/",
+                  "url": f"https://archive.org/details/{w.scan}",
+                  "genre": w.genre, "anchor_scheme": ANCHOR_SCHEME},
         passages=passages)
 
 
@@ -357,10 +478,10 @@ def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
     """A checked passage as the build sets it, for the check page (1.2f): each quotation
     after the author it is credited to, in brackets."""
     trace: list[tuple[_Para, str, str]] = []
-    sections(data, trace)
+    sections(data, trace)  # the work is the one `data` names
     return [(clean_text(text), role) for para, text, role in trace
             if para.from_passage(passage_id)]
 
 
 def build_documents() -> list[Document]:
-    return [build_document()]
+    return [build_document(w=w) for w in WORKS.values()]

@@ -1,5 +1,6 @@
-"""Aquinas's Catena Aurea on St. Luke from its scanned Oxford volume (5.6c): the adapter,
-`ingest/catena_scans.py`. The last test reads the frozen text and skips without it."""
+"""Aquinas's Catena Aurea on St. Luke and St. John from their scanned Oxford volumes (5.6c):
+the adapter, `ingest/catena_scans.py`. The last tests read the frozen texts and skip without
+them."""
 import pytest
 
 from headings import problems
@@ -7,8 +8,8 @@ from ingest import catena_scans as C
 from ocr.fixes import TEXTS_DIR
 
 
-def _data(*paragraphs, continues=()):
-    return {"work": C.WORK, "metadata": {"scan_id": "scan"},
+def _data(*paragraphs, continues=(), work=C.WORK):
+    return {"work": work, "metadata": {"scan_id": "scan"},
             "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group),
                           **({"continues": True} if k in continues else {})}
                          for k, group in enumerate(paragraphs, 1)]}
@@ -59,6 +60,32 @@ def test_an_unnamed_paragraph_after_verses_is_refused():
         C.sections(data, chapters=1)
 
 
+def test_john_sets_a_verse_printed_again_as_a_heading():
+    data = _data(["COMMENTARY ON THE GOSPEL ACCORDING TO ST. JOHN.", "CHAP. I.",
+                  "1. And they asked him, What then? Art thou Elias? And he saith, I am not.",
+                  "2. Then said they unto him, Who art thou?",
+                  "Aug. A quotation on the verses.",
+                  # The Vulgate's words for verse 1 again, with no number and no name.
+                  "And he said, I am not.", "Chrys. On that line.",
+                  # A Father's paraphrase carries words of his own: his quotation continued.
+                  "And he said he was not Elias, meaning in person, though in spirit.",
+                  "32. —and no man receiveth his testimony.", "Alcuin. On the dash verse.",
+                  "On Pilate giving sentence, the soldiers did it."],
+                 work=C.JOHN.work)
+    john = C.Work(**{**C.JOHN.__dict__, "margin_authors": {
+        ("0001", "On Pilate giving sentence"): None}})
+    trace = []
+    (one,) = C.sections(data, trace, chapters=1, w=john)
+    assert [(g.author, g.verse, [t for _, t in g.lemma]) for g in one.groups] == [
+        ("Augustine", "Ver. 1–2", [
+            "1. And they asked him, What then? Art thou Elias? And he saith, I am not.",
+            "2. Then said they unto him, Who art thou?"]),
+        ("Chrysostom", "Ver. 1–2", ["And he said, I am not."]),
+        ("Alcuin of York", "Ver. 32", ["32. —and no man receiveth his testimony."]),
+        (None, "Ver. 32", [])]
+    assert [t for _, t in one.groups[1].paras][-1].startswith("And he said he was not Elias")
+
+
 @pytest.mark.skipif(not (TEXTS_DIR / f"{C.WORK}.json").exists(),
                     reason="frozen OCR text not present")
 def test_luke_builds_from_its_checked_text():
@@ -76,6 +103,25 @@ def test_luke_builds_from_its_checked_text():
     # The p. 514 paragraph the margin gives to Gregory.
     assert any(p.passage_author == "Gregory the Great"
                and p.content.startswith("Because then the proud refuse to come")
+               for p in doc.passages)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{C.JOHN.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_john_builds_from_its_checked_text():
+    doc = C.build_document(w=C.JOHN)
+    assert len({p.anchor for p in doc.passages}) == len(doc.passages)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels == [f"Chapter {n}" for n in range(1, 22)]
+    authors = {p.passage_author for p in doc.passages}
+    assert not authors & C.JOHN.excluded
+    assert {"Alcuin of York", "Didymus the Blind", "Council of Ephesus"} <= authors
+    for p in doc.passages:
+        assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
+        assert p.reference.startswith(f"{C.JOHN.title}, {p.chapter_label}")
+    # p. 623's paragraph the margin gives to Augustine.
+    assert any(p.passage_author == "Augustine"
+               and "He saith to him again the second time" in p.content
                for p in doc.passages)
 
 
