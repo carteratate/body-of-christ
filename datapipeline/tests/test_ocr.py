@@ -1948,3 +1948,16 @@ def test_a_note_running_on_from_the_page_before_is_left_out_by_its_closer_lines(
     # An introduction is set as close, under its psalm's title.
     title = Line("PSALM III., WHICH IS PSALM XX. OF THE PSALTER.", 500, 2020, 1500, 2060)
     assert _read(*text[:19], title, *rest) == [ln.text for ln in [*text[:19], title, *rest]]
+
+
+def test_a_running_head_split_from_its_page_number_is_joined_and_taken_out():
+    """Growth in Holiness's scan reads "14" and "TRUE SIGNS OF PROGRESS", on one row, as two
+    lines (5.6c). Without the option the head stays in the text."""
+    lines = [Line("14", 200, 100, 260, 140), Line("TRUE SIGNS OF PROGRESS", 500, 102, 1400, 141),
+             Line("desire, provided it be not inordinate.", 200, 220, 1900, 270)]
+    page = Page(leaf=19, number="14", width=2100, height=3200, lines=lines)
+    joined = clean_pages([page], split_head=True)
+    assert [p.text for p in joined.paragraphs] == ["desire, provided it be not inordinate."]
+    assert [(r.kind, r.text) for r in joined.removals] == [
+        ("running_head", "14 TRUE SIGNS OF PROGRESS")]
+    assert "TRUE SIGNS OF PROGRESS" in [p.text for p in clean_pages([page]).paragraphs]
