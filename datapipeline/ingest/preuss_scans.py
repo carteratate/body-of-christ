@@ -228,6 +228,7 @@ ESCHATOLOGY = Volume("preuss-pohle-12-eschatology", "eschatology00pohluoft", "es
                              "Adapted and edited by Arthur Preuss; second, revised edition",
                              copyright=1917, nihil_obstat="17 May 1918",
                              imprimatur="18 May 1918", publisher="B. Herder Book Co."),
+                     adaptation="adapted and edited by Arthur Preuss",
                      first_published=1917)
 
 VOLUMES = (GOD, TRINITY, AUTHOR, CHRISTOLOGY, SOTERIOLOGY, MARIOLOGY, GRACE, SACRAMENTS_1,
