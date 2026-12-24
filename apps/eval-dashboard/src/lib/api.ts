@@ -4,6 +4,7 @@ import type {
   CitationsView,
   CaseView,
   CostView,
+  FinalStudyView,
   FollowUpView,
   Definition,
   LatencyView,
@@ -56,6 +57,7 @@ export const api = {
     get<PassageTrace>(`/api/runs/${enc(run)}/attempts/${enc(attempt)}/passages/${enc(passage)}`),
   selection: (run: string) => get<SelectionView>(`/api/runs/${enc(run)}/selection`),
   selectionWeights: (run: string) => get<SelectionWeights>(`/api/runs/${enc(run)}/selection/weights`),
+  finalStudy: (run: string) => get<FinalStudyView>(`/api/runs/${enc(run)}/selection/final-study`),
   followUp: (run: string) => get<FollowUpView>(`/api/runs/${enc(run)}/selection/follow-up`),
   selectionCase: (run: string, caseId: string) =>
     get<SelectionCase>(`/api/runs/${enc(run)}/selection/${enc(caseId)}`),

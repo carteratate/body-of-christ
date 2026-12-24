@@ -4,13 +4,18 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (24 Dec 2026): Experiment 006 has answered its first 30 questions, the ten repeated ones, and a
-follow-up on the same 30. It waits for Carter's decision on the remaining 45 development questions.**
-Without the three rules that pick cards after the AI ranking, results scored about 6.7 points of 100 higher on
-the 28 averaged questions, with every list cut to production's length. The new prompt was not better than today's.
-Adding back a place for every collection lost about 0.8 of a point (exploratory). That is mostly the effect of the cut: uncut,
-the place costs almost nothing, but the lists then average about 60 cards instead of 23. $1.12 of the $8 is spent. Production is
-unchanged, and the 25 held-back questions are untouched. Results and limits: [`experiment-006.md`](experiment-006.md).
+**Now (24 Dec 2026): Experiment 006 has its last study and waits for Carter's decision. Nothing in production has
+changed.** Carter settled that readers' own limit per collection (3, 4, 5, or 10 from one) stays, so setups without it are for
+understanding only. With that limit kept, on 28 questions, everything still open is worth less than a point of 100:
+
+- **The new prompt:** no better overall (+0.2 with the rules, −0.1 without them).
+- **A place for every collection:** brought in 7 cards for production and 7 for the new prompt, none strong. Dropping it gains 0.2.
+- **At most 2 passages per work:** dropping it gains 0.6, almost all from one question that names a single book. Tested at 3
+  passages per collection only.
+
+Recommended: keep today's prompt, drop the guaranteed place, keep the limit per work until it is tested at 4, 5 and 10.
+$1.12 of the $8 is spent and the 25 held-back questions are untouched. Results and limits:
+[`experiment-006.md`](experiment-006.md). Planned next, not started: other models for the final AI step.
 
 ## Questions
 
@@ -44,6 +49,7 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 24 Dec | `exp006-dev-30` | Which rules and which prompt show the best passages? | No rules: +6.7 (95% range 4.1 to 9.9). The new prompt instead of today's: −0.7 without rules, +0.3 with them, both unclear |
 | 24 Dec | `exp006-dev-30-draw1`, `-draw2` | Does a second and third AI answer change that? | No for the rules (+9.4, +9.0, +9.1 on ten questions). The better prompt switched on 6 of the 10 |
 | 24 Dec | `exp006-dev-30-c5` | Is a place for every collection worth keeping once the limits go? (exploratory) | Not as it stands: −0.8 (95% range −1.6 to −0.1, unclear on the stricter range) against no rules when lists are cut to production's length, and the judge preferred no rules on 21 questions to 2. Uncut, −0.04, counting the passages alone |
+| 24 Dec | `exp006-dev-30-quota` (uncut), `-quota-matched` | With the reader's limit kept, are the other two rules and the new prompt worth having? (exploratory) | All six setups score 76.9 to 77.7. Dropping both rules: +0.8 (0.0 to 2.1), +0.3 without one question; the judge preferred it 14 to 5. The new prompt: no gain |
 
 ## Known limits of the measures
 

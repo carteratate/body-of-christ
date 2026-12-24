@@ -31,8 +31,8 @@ from theoeval.artifacts import RunDir, atomic_write_text
 from theoeval.bootstrap import paired_bootstrap
 from theoeval.calibration.sources import Source
 from theoeval.final_selection import EXPERIMENT, methods, prompts
-from theoeval.final_selection.arms import (B, BY_ID, C1, C2, C3, COHERE, COMPARISONS, D, FACTORIAL, FOLLOW_UP_COMPARISONS,
-                                           FOLLOW_UP_HEAD_TO_HEAD, HEAD_TO_HEAD, WITH_FOLLOW_UP)
+from theoeval.final_selection.arms import (B, BY_ID, C1, C2, C3, COHERE, COMPARISONS, D, EVERY, FACTORIAL, asked,
+                                           side_by_side)
 from theoeval.final_selection.build import sidecars
 from theoeval.final_selection.freeze import Frozen, read
 from theoeval.final_selection.judging import POOL, _judging_runs, _passage_key, passage_notes, pool_version
@@ -149,6 +149,8 @@ class _Evidence:
         self.cases = {c.case_id: c for c in self.run.iter(Case)}
         self.side = sidecars(self.run)
         self.arms = [a.arm_id for a in self.run.manifest().arms]
+        # Lists as each setup's own rules leave them, not cut to production's length.
+        self.uncut = self.run.manifest().scope.get("length") == "natural"
         self.version = pool_version(run_id, home)
         self.grades: dict[str, dict[str, int]] = defaultdict(dict)
         self.judgments: list[Judgment] = []
@@ -210,7 +212,10 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
     ranks = {name: {row[0]: {"rank": i, "score": row[1], "fit": row[2]} for i, row in enumerate(rows, 1)}
              for name, rows in side["rankings"].items()}
     notes = {i: ev.notes.get((case_id, _passage_key(passages[i])), {}) for i in pool}
-    best = best_points(sorted(grades.values(), reverse=True), list(grades.values()), count) if whole_pool else None
+    # What the most earning list of ``n`` cards could score. Uncut lists are each held to their own length.
+    best_of = {n: best_points(sorted(grades.values(), reverse=True), list(grades.values()), n)
+               for n in ({count} | {len(s) for s in side["shown"].values()} if ev.uncut else {count})} if whole_pool else {}
+    best = best_of.get(count)
 
     setups: dict[str, dict[str, Any]] = {}
     fates: dict[str, dict[str, dict[str, Any]]] = {}
@@ -221,17 +226,19 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
         lost = {pid: e for pid, e in lost_at(events, a.attempt_id).items() if pid in ranks[COHERE]}
         fates[arm] = {pid: {"fate": fate(e), "held_by": side["held_slots"][arm].get(pid, [])} for pid, e in lost.items()}
         s = ev.sets.get(a.displayed_set_hash or "")
-        m = measures(shown, grades, count=count, whole=(s[0], s[1]) if s else None) if whole_pool else None
+        places = len(shown) if ev.uncut else count
+        m = measures(shown, grades, count=places, whole=(s[0], s[1]) if s else None) if whole_pool else None
         labels = ev.set_notes.get(a.displayed_set_hash or "", {})
         if m is not None:
             floor = min((grades[i] for i in shown), default=-1)
             m["avoidable_misses"] = sum(1 for i in pool if i not in shown and grades[i] >= STRONG and grades[i] > floor)
-            m["regret"] = None if best is None or m["base"] is None else best[0] - m["base"]
+            most = best_of.get(places)
+            m["regret"] = None if most is None or m["base"] is None else most[0] - m["base"]
             m["collections"] = len({passages[i].collection for i in shown})
             m["cautions"] = sum(1 for i in shown if notes[i].get("voice_risk") or notes[i].get("misleading_attribution"))
             m["repeats"] = sum(1 for x in labels["labels"].values() if x["label"] == "repetition") if labels else None
         setups[arm] = {
-            "shown": shown, "natural": natural, "short_by": max(0, count - len(shown)),
+            "shown": shown, "natural": natural, "short_by": 0 if ev.uncut else max(0, count - len(shown)),
             "measures": m, "set_hash": a.displayed_set_hash,
             "natural_measures": measures(natural, grades, count=None) if whole_pool else None,
             "top10_measures": measures(shown[:10], grades, count=10) if whole_pool else None,
@@ -273,10 +280,8 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
         "answers": side["answers"], "cohere_only_product": side["cohere_only_product"], "source": side["source"],
         "stages": {arm: _stage_table(pool, grades, ranks, BY_ID[arm].ranking, setups[arm]["shown"]) for arm in ev.arms},
         "missed": {arm: _missed(pool, grades, setups[arm]["shown"], fates[arm]) for arm in ev.arms},
-        "changes": {f"{a}>{b}": _change(setups, ranks, a, b, grades) for a, b, _ in (*COMPARISONS, *FOLLOW_UP_COMPARISONS)
-                    if {a, b} <= set(ev.arms)},
-        "preferences": {f"{a}>{b}": _preference(ev, case_id, setups, a, b) for a, b in (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD)
-                        if {a, b} <= set(ev.arms)},
+        "changes": {f"{a}>{b}": _change(setups, ranks, a, b, grades) for a, b, _ in asked(ev.arms)},
+        "preferences": {f"{a}>{b}": _preference(ev, case_id, setups, a, b) for a, b in side_by_side(ev.arms)},
     }
     if case.profile == "exact_lookup":
         out["special"] = {arm: asdict(score_exact(case, [passages[i] for i in setups[arm]["shown"]])) for arm in ev.arms}
@@ -478,14 +483,15 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
     open_q = [q for q in questions if q["profile"] == "open"]
     complete = [q for q in open_q if q["complete"]]
     arms = ev.arms
-    has = [c for c in (*COMPARISONS, *FOLLOW_UP_COMPARISONS) if {c[0], c[1]} <= set(arms)]
-    # The nine declared before any result, and any the follow-up added.
+    has = asked(arms)
+    # The nine declared before any result, and any a later study added.
     planned = max(len(COMPARISONS), len(has))
     names = [m for m in MEASURES if m not in ("length", "collections")]
     out: dict[str, Any] = {
         "version": VERSION, "run_id": ev.run.path.name, "pool": ev.label, "experiment": EXPERIMENT,
+        "length": "natural" if ev.uncut else "matched",
         "arms": [{"arm_id": a.arm_id, "letter": a.letter, "label": a.label, "plain": a.plain,
-                  "ranking": a.ranking, "dropped": list(a.policy.dropped)} for a in WITH_FOLLOW_UP if a.arm_id in arms],
+                  "ranking": a.ranking, "dropped": list(a.policy.dropped)} for a in EVERY if a.arm_id in arms],
         "reference_arm": {"arm_id": D, "letter": "D", "label": ORACLE.label, "plain": ORACLE.plain},
         "measures": MEASURES, "fates": FATES,
         "judges": sorted({f"{j.backend}: {j.model}" for j in ev.judgments if j.status == "valid"}),
@@ -501,7 +507,7 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
         "averages": {a: _average(complete, a) for a in arms},
         "natural": {a: _average(complete, a, "natural_measures") for a in arms},
         "top10": {a: _average(complete, a, "top10_measures") for a in arms},
-        "comparisons": [{"first": a, "second": b, "asks": why, "exploratory": (a, b, why) in FOLLOW_UP_COMPARISONS, "measures": {m: _paired(complete, a, b, m) for m in names},
+        "comparisons": [{"first": a, "second": b, "asks": why, "exploratory": ev.uncut or (a, b, why) not in COMPARISONS, "measures": {m: _paired(complete, a, b, m) for m in names},
                          # With nine comparisons, one 95% range in about two sets of nine misses
                          # by chance. This range is wide enough for all of them at once.
                          "strict_interval": _paired(complete, a, b, "Q", level=1 - 0.05 / planned)["interval"],
@@ -513,7 +519,7 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
                   if {arm, B} <= set(arms) and complete},
         "interaction": {m: _interaction(complete, m) for m in ("Q", "base", "R", "Y", "P")}
         if set(FACTORIAL.values()) <= set(arms) and complete else None,
-        "preferences": [_preference_totals(open_q, a, b) for a, b in (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD) if {a, b} <= set(arms)],
+        "preferences": [_preference_totals(open_q, a, b) for a, b in side_by_side(arms)],
         "losses": {a: _losses(complete, a) for a in arms},
         "stages": {a: _sum_tables([q["stages"][a] for q in questions if q["profile"] == "open"]) for a in arms},
         "reference": _reference(complete),

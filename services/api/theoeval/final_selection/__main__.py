@@ -171,7 +171,7 @@ def cmd_preview(run_id: str, home: Path | None) -> int:
     return 0
 
 
-def cmd_build(suite: str, run_id: str, draw: int, follow_up: bool, home: Path | None) -> int:
+def cmd_build(suite: str, run_id: str, draw: int, setups: str | None, home: Path | None) -> int:
     from theoeval.final_selection import arms, build
     from theoeval.final_selection.freeze import read
     from theoeval.suites.suite import load_suite
@@ -181,7 +181,9 @@ def cmd_build(suite: str, run_id: str, draw: int, follow_up: bool, home: Path | 
         return REFUSED
     rd = asyncio.run(build.build_run(run_id, suite, [read(c, home) for c in load_suite(suite).case_ids], home=home,
                                      rankings=lambda f: build.saved_rankings(f, home, draw),
-                                     arms=arms.WITH_FOLLOW_UP if follow_up else arms.ARMS,
+                                     arms={"follow-up": arms.WITH_FOLLOW_UP, "final": arms.SHIPPABLE,
+                                           "final-matched": arms.EVERY}.get(setups or "", arms.ARMS),
+                                     uncut=setups == "final",
                                      note=f"repeat {draw} of the final AI step's answers" if draw else None))
     print(f"run {run_id}: {len(build.sidecars(rd))} questions, {len(rd.manifest().arms)} setups each, nothing sent")
     return 0
@@ -237,6 +239,14 @@ def cmd_follow_up(run_id: str, home: Path | None) -> int:
     return 0
 
 
+def cmd_final_study(run_id: str, matched: str | None, home: Path | None) -> int:
+    from theoeval.final_selection import final_study
+
+    got = asyncio.run(final_study.write(run_id, home, matched=matched))
+    print(f"{got['questions']} questions, {len(got['comparisons'])} comparisons" + (f"; at equal length from {matched}" if matched else ""))
+    return 0
+
+
 def cmd_rehearse() -> int:
     from theoeval.final_selection.rehearsal import rehearse
     from theoeval.suites.suite import load_suite
@@ -258,12 +268,17 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_parser(name)
     for name in ("freeze", "proposal", "search", "ask", "build"):
         sub.add_parser(name).add_argument("--suite", required=True, choices=(*DEVELOPMENT_LADDER, "stability-10"))
-    for name in ("search", "build", "preview", "judge-plan", "analyse", "stability", "follow-up"):
+    for name in ("search", "build", "preview", "judge-plan", "analyse", "stability", "follow-up", "final-study"):
         p = sub.choices.get(name) or sub.add_parser(name)
         p.add_argument("--run", required=True)
     sub.choices["stability"].add_argument("--repeats-of", help="the earlier stage's run whose -draw1 and -draw2 to read")
+    sub.choices["final-study"].add_argument("--matched", help="the same setups at production's length (build --final-matched)")
     sub.choices["build"].add_argument("--draw", type=int, default=0, choices=(0, 1, 2))
-    sub.choices["build"].add_argument("--follow-up", action="store_true", help="add setup C5, proposed after the 30 were read")
+    more = sub.choices["build"].add_mutually_exclusive_group()
+    for flag, what in (("follow-up", "add setup C5, proposed after the 30 were read"),
+                       ("final", "the six setups that keep the reader's limit per collection, each list as its own rules leave it"),
+                       ("final-matched", "every setup of the experiment, cut to production's length")):
+        more.add_argument(f"--{flag}", dest="setups", action="store_const", const=flag, help=what)
     sub.choices["freeze"].add_argument("--from", dest="runs", nargs="+")
     for name in ("search", "ask"):
         p = sub.choices[name]
@@ -310,13 +325,15 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "preview":
         return cmd_preview(a.run, home)
     if a.cmd == "build":
-        return cmd_build(a.suite, a.run, a.draw, a.follow_up, home)
+        return cmd_build(a.suite, a.run, a.draw, a.setups, home)
     if a.cmd == "judge-plan":
         return cmd_judge_plan(a.run, home)
     if a.cmd == "stability":
         return cmd_stability(a.run, a.repeats_of, home)
     if a.cmd == "follow-up":
         return cmd_follow_up(a.run, home)
+    if a.cmd == "final-study":
+        return cmd_final_study(a.run, a.matched, home)
     if a.cmd == "analyse":
         return cmd_analyse(a.run, home)
 

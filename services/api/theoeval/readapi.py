@@ -509,9 +509,10 @@ class RunReader:
 
     def _selection(self, name: str) -> dict[str, Any]:
         path = self.path / SELECTION / f"{name}.json"
-        if name == "follow_up" and not path.is_file():
-            raise NotFound("this run has no saved follow-up study; build the run with --follow-up, then make it with: "
-                           f"python -m theoeval.final_selection follow-up --run {self.path.name}")
+        if name in ("follow_up", "final_study") and not path.is_file():
+            what, flag = ("follow-up study", "follow-up") if name == "follow_up" else ("final study", "final")
+            raise NotFound(f"this run has no saved {what}; build the run with --{flag}, then make it with: "
+                           f"python -m theoeval.final_selection {name.replace('_', '-')} --run {self.path.name}")
         if not path.is_file():
             raise NotFound("this run has no saved final-selection analysis" + ("" if name == "report" else f" for {name}")
                            + f"; make it with: python -m theoeval.final_selection analyse {self.path.name}")
@@ -522,7 +523,17 @@ class RunReader:
         works it out and saves it; this only reads it)."""
         return {"run": self.run_summary(), "indicators": self.indicators(), "report": self._selection("report"),
                 "stability": self._selection("stability") if (self.path / SELECTION / "stability.json").is_file() else None,
-                "follow_up": (self.path / SELECTION / "follow_up.json").is_file()}
+                "follow_up": (self.path / SELECTION / "follow_up.json").is_file(),
+                "final_study": (self.path / SELECTION / "final_study.json").is_file()}
+
+    def selection_final_study(self) -> dict[str, Any]:
+        """What ``final_selection/final_study.py`` saved, with the titles of the cards it names."""
+        study = self._selection("final_study")
+        named = {c["passage_id"] for x in study["comparisons"] for m in (*x["best"], *x["worst"]) for k in ("gained", "lost") for c in m[k]}
+        named |= {c["passage_id"] for x in study["comparisons"] for g in x["collections_lost"] for c in g["cards"]}
+        named |= {c["passage_id"] for g in study["guaranteed"].values() for c in g["list"]}
+        return {"run": self.run_summary(), "indicators": self.indicators(), "study": study,
+                "references": {i: p.reference for i, p in self.passage_records.items() if i in named}}
 
     def selection_follow_up(self) -> dict[str, Any]:
         """What ``final_selection/follow_up.py`` saved, with the titles of the cards it names."""
@@ -1071,6 +1082,10 @@ def make_app(home: Path | None = None) -> FastAPI:
     @app.get("/api/runs/{run_id}/selection/weights")
     def selection_weights(run_id: str, request: Request):
         return with_reader(run_id, lambda r: r.selection_weights(dict(request.query_params)))
+
+    @app.get("/api/runs/{run_id}/selection/final-study")
+    def selection_final_study(run_id: str):
+        return with_reader(run_id, lambda r: r.selection_final_study())
 
     @app.get("/api/runs/{run_id}/selection/follow-up")
     def selection_follow_up(run_id: str):

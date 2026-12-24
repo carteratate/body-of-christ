@@ -1,7 +1,8 @@
 # Experiment 006: does the last step of a search show the right passages?
 
-**Status, 24 Dec 2026: stages 0, 1 and 2 are done, with the ten repeats and a follow-up study of one more
-setup (C5) on the same 30 questions. $1.12 of the $8 is spent. Stage 3 waits for Carter's decision.** Results are under
+**Status, 24 Dec 2026: stages 0, 1 and 2 are done, with the ten repeats and two follow-up studies on the same 30
+questions: setup C5, then the final study (C6 and G). $1.12 of the $8 is spent. The recommendation is to stop here
+without stage 3; Carter decides.** Results are under
 "Results so far"; the plan below them is as it was agreed before any result.
 
 The goal it serves: how effectively does a search connect a person with the most worthwhile
@@ -60,6 +61,53 @@ bought nothing; the judge read 28 new lists and made 120 side-by-side choices on
 - **Kinds of question** (small groups, descriptive). C4 gains most on questions about one work (+26, 2 questions), the one
   comparison (+18; also the question with a missing source, below) and one author (+15, 2), and least on broad theological ones (+3.0, 18), where repeats rise.
 
+### Final study: with the reader's limit kept (C6 and G, exploratory)
+
+**Settled by Carter, 24 Dec:** readers choose how many passages they get per collection, so that limit is a promise. C3, C4, C5
+and E break it and are no longer candidates. The question left: can the final AI step replace the site's own two rules (at most 2
+per work, a place for every collection)? C6 is today's prompt with only the reader's limit; G is the new prompt with the same.
+
+The main comparison is **uncut**: each list as its own rules leave it, as a reader would get it (run `exp006-dev-30-quota`). The run
+`exp006-dev-30-quota-matched` has every setup at production's length. Everything was replayed from saved answers at the frozen limit of
+3. The judge read 45 new lists and made 208 side-by-side choices.
+
+| | Score | Cards | Collections | Works |
+|---|---|---|---|---|
+| B, production | 76.9 | 22.6 | 8.3 | 16.2 |
+| C1, no limit per work | 77.5 | 23.0 | 8.3 | 15.2 |
+| C2, no guaranteed place | 77.1 | 22.4 | 8.1 | 15.9 |
+| C6, neither | 77.7 | 22.8 | 8.1 | 15.0 |
+| F, new prompt, both rules | 77.1 | 22.3 | 8.1 | 15.8 |
+| G, new prompt, neither | 77.6 | 22.4 | 7.9 | 14.6 |
+
+| Change | Points, uncut (95% range) | Equal length | Better / same / worse | Judge: first / second / tie / flips / same list |
+|---|---|---|---|---|
+| Both rules off, today's prompt (B → C6) | +0.8 (0.0 to 2.1) | +1.0 | 8 / 16 / 4 | 5 / 14 / 4 / 1 / 4 |
+| Both rules off, new prompt (F → G) | +0.5 (−0.6 to 1.9) | +0.7 | 8 / 16 / 4 | 4 / 14 / 4 / 1 / 5 |
+| New prompt, both rules on (B → F) | +0.2 (−0.8 to 1.3) | +0.2 | 12 / 5 / 11 | not asked |
+| New prompt, both rules off (C6 → G) | −0.1 (−1.0 to 0.9) | 0.0 | 12 / 4 / 12 | 7 / 15 / 1 / 5 / 0 |
+| Everything (B → G) | +0.8 (−0.6 to 2.4) | +0.9 | 12 / 4 / 12 | 8 / 16 / 0 / 4 / 0 |
+
+None is clear on the stricter range. Neither pair of changes acts together: beyond the sum, prompt and rules give −0.3 (−1.1 to 0.4), and
+the two rules 0.0 (−0.1 to 0.0).
+
+- **One question carries the average.** `new-005`, which asks about Augustine's *Confessions*, gains 14.9 from B to C6: the third
+  passage from the book is let in. Without it the gain is 0.3 over 27 questions, and the middle question does not change.
+- **The limit per work** helps nobody clearly. Off, it gains on questions about one work or a named source (3 questions) and changes
+  nothing on the 18 broad ones (0.0), against the worry that it protects them. Lists hold about one work fewer. At a limit of 3 per
+  collection the rule can only ever swap 2 for 3, so **this says nothing about 5, or 10 from one collection**, where it could let in many more.
+- **A place for every collection** put 7 cards in production's lists on 6 questions, and 7 in the new prompt's: none strong, one supporting in
+  each, and the judge said every one "adds nothing". Dropping it gains 0.24 (0.04 to 0.58, never worse), by losing those
+  cards. No worthwhile collection disappeared.
+- **The new prompt** shows fewer weak cards (−0.6, C6 → G) and the judge leans to it side by side (15 to 7), but it also shows
+  slightly fewer exceptional ones, ranks them a little lower, and scores no better. The better of the two prompts switched between repeated answers on 6 of 10 questions.
+- **Repeats.** Points from the passages alone, three answers on ten questions: C6 over B +1.2, +1.0, +1.2; G over C6 +0.8, −0.4, 0.0.
+- **Weights.** C6 is first and production last under all three weightings, but the gaps stay under a point.
+
+**What this supports.** Keep today's prompt. Drop the guaranteed place: simpler, never worse here. The limit per work is worth dropping
+only after a test at higher limits, which saved answers allow without new API spend, because the reader's limit does not change what
+reaches the final AI step in a standard search. Stage 3 is not worth its cost for differences this small.
+
 ### What the scores miss
 
 - **Fulfilment.** `new-009` compares two encyclicals. *Rerum Novarum* never reached the last step: the search found 12
@@ -100,8 +148,10 @@ setup reads. So a difference between setups can only come from the last step.
 | C3 | `C3-no-quota` | Today's ranking, no limit per collection | today’s prompt | all but the limit per collection |
 | C4 | `C4-relaxed` | Today's ranking, none of the three rules | today’s prompt | none |
 | C5 | `C5-guarantee-only` | Follow-up, added after stage 2 | today’s prompt | only the place for every collection |
+| C6 | `C6-quota-only` | Final study | today’s prompt | only the reader's limit per collection |
 | E | `E-holistic-relaxed` | New prompt, none of the three rules | new prompt | none |
 | F | `F-holistic-constrained` | New prompt, with the three rules | new prompt | all three |
+| G | `G-holistic-quota-only` | Final study | new prompt | only the reader's limit per collection |
 | D | `D-judge-pick` | The judge's own pick | the judge's grades | none |
 
 D is a yardstick, not a competitor. It is chosen after grading, from the same grades that score it,
@@ -298,6 +348,12 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge judge --run
 ... judge-plan --run exp006-dev-30-c5       # then judge exp006-dev-30-c5-judge as above
 ... analyse --run exp006-dev-30-c5
 ... follow-up --run exp006-dev-30-c5        # swaps, weights, kinds of question; free, rerun any time
+
+# The final study: the six setups that keep the reader's limit, uncut, and every setup at production's length.
+# Judge the uncut run first: lists both runs share are then graded once.
+... build --suite development-30 --run exp006-dev-30-quota --final                     # then judge-plan, judge, analyse
+... build --suite development-30 --run exp006-dev-30-quota-matched --final-matched     # the same
+... final-study --run exp006-dev-30-quota --matched exp006-dev-30-quota-matched
 ```
 
 `--cap` is one cap for the whole experiment: every search and answer so far counts against it, so give
@@ -316,7 +372,7 @@ Use at most two database connections and one run at a time (the commands do the 
 | Answers and spend | `.../exp006/answers/<question>/`, `.../exp006/ledger.jsonl` |
 | Runs | `~/.local/share/theoeval/runs/exp006-*`; grades in `<run>-earlier` (reused) and `<run>-judge` (new) |
 | Grade pool | `~/.local/share/theoeval/pools/exp006-pool` |
-| Dashboard | a run's **Final selection** tab: `/runs/<run>/selection`, and `/runs/<run>/selection/<question>`; the follow-up at `/runs/<run>/selection/follow-up`; try other weights at `/runs/<run>/selection#weights` |
+| Dashboard | a run's **Final selection** tab: `/runs/<run>/selection`, and `/runs/<run>/selection/<question>`; the follow-up at `/runs/<run>/selection/follow-up`; the final study at `/runs/<run>/selection/final-study`; try other weights at `/runs/<run>/selection#weights` |
 
 21 of the 75 questions are frozen, rebuilt from the runs `final-pick-30`, `stability-prod` and `trial3-live` against corpus
 `batch-15-2026-12` (`chunks-batch-15-2026-12`, 109,511 passages). Check that the live corpus is still that

@@ -13,7 +13,7 @@ run each came from, so the pool can count them and nobody mistakes them for new 
 from __future__ import annotations
 
 import json
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,7 +21,7 @@ from pathlib import Path
 from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text, default_home
 from theoeval.calibration.sources import TEXTS, Source, write_texts
 from theoeval.final_selection import EXPERIMENT
-from theoeval.final_selection.arms import FOLLOW_UP_HEAD_TO_HEAD, HEAD_TO_HEAD
+from theoeval.final_selection.arms import FINAL_HEAD_TO_HEAD, side_by_side
 from theoeval.final_selection.build import SIDECAR, sidecars
 from theoeval.hashing import passage_subject_hash, request_hash
 from theoeval.judge.captured import (PreparedJudging, _held, _judged_elsewhere, create_judging_run, pool_version_for,
@@ -167,12 +167,20 @@ def _list_grades(home: Path | None) -> dict[str, tuple[str, Judgment]]:
     return out
 
 
+def pairs_for(arms: Collection[str], *, uncut: bool) -> list[tuple[str, str]]:
+    """The pairs a run puts side by side. The final study's are asked once, on the uncut lists."""
+    return [p for p in side_by_side(arms) if (p in FINAL_HEAD_TO_HEAD) == uncut]
+
+
 def plan(source_run: str, home: Path | None = None, *, at: datetime | None = None,
-         pairs: Sequence[tuple[str, str]] = (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD)) -> PreparedJudging:
-    """Plan everything still ungraded for ``source_run`` into ``<run>-judge``. Sends nothing."""
+         pairs: Sequence[tuple[str, str]] | None = None) -> PreparedJudging:
+    """Plan everything still ungraded for ``source_run`` into ``<run>-judge``. Sends nothing.
+    ``pairs`` defaults to ``pairs_for`` its setups."""
     if not (RunDir.open(source_run, home).path / SIDECAR).is_dir():
         raise ArtifactError(f"{source_run} is not a final-selection run")
     arms = {a.arm_id for a in RunDir.open(source_run, home).manifest().arms}
+    if pairs is None:
+        pairs = pairs_for(arms, uncut=RunDir.open(source_run, home).manifest().scope.get("length") == "natural")
     if any(a.get("draw") for s in sidecars(RunDir.open(source_run, home)).values() for a in s["answers"].values()):
         pairs = ()  # a repeat measures the answers' variation: its lists are graded, never put head to head
     return prepare_captured_run(

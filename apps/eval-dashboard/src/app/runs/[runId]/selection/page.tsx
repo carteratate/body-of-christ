@@ -5,6 +5,7 @@ import { Explain } from "@/components/Explain";
 import { Grade } from "@/components/Grade";
 import { Indicators } from "@/components/Indicators";
 import { ContextCheck, ScoreChecks, Stability } from "@/components/SelectionChecks";
+import { Rulebook } from "@/components/Rulebook";
 import { RunNav } from "@/components/RunNav";
 import { WeightsPanel } from "@/components/WeightsPanel";
 import { MeasureName } from "@/components/MeasureName";
@@ -424,7 +425,8 @@ export default async function SelectionPage({
   const intro = VIEW_INTRO.Selection;
   const has = (id: string) => r.arms.some((a) => a.arm_id === id);
   const label = (id: string) => r.arms.find((a) => a.arm_id === id)?.label ?? id;
-  const rival = has("E-holistic-relaxed") ? "E-holistic-relaxed" : "C4-relaxed";
+  const uncut = r.length === "natural";
+  const rival = uncut && has("G-holistic-quota-only") ? "G-holistic-quota-only" : has("E-holistic-relaxed") ? "E-holistic-relaxed" : "C4-relaxed";
   const top = has("B-production") && has(rival) ? swings(r, "B-production", rival) : [];
   const missed = r.questions
     .filter((q) => (q.avoidable ?? 0) > 0)
@@ -460,6 +462,29 @@ export default async function SelectionPage({
       )}
       <RunNav runId={v.run.run_id} active="Selection" query="" selection />
 
+      <h2>Which rules each setup keeps</h2>
+      <Rulebook arms={r.arms.map((a) => ({ ...a, source_cap: !a.dropped.includes("source_cap"), guarantee: !a.dropped.includes("guarantee"), quota: !a.dropped.includes("quota") }))} />
+      <p className="small" data-testid="length-note">
+        {uncut ? (
+          <>
+            <strong>Uncut lists.</strong> Every list is as long as its setup&apos;s own rules leave it: what a reader would get. Lengths may
+            differ between setups.
+          </>
+        ) : (
+          <>
+            <strong>Lists at equal length.</strong> Every list is cut to production&apos;s number of cards for the question. A reader would not
+            get exactly these lists.
+          </>
+        )}
+      </p>
+
+      {v.final_study && (
+        <p>
+          <Link href={`/runs/${run}/selection/final-study`} data-testid="final-study-link">
+            Final study: are the site&apos;s own two rules, and the new prompt, worth having?
+          </Link>
+        </p>
+      )}
       {v.follow_up && (
         <p>
           <Link href={`/runs/${run}/selection/follow-up`} data-testid="follow-up-link">
@@ -524,8 +549,12 @@ export default async function SelectionPage({
         </>
       )}
 
-      <h2>Does the new prompt make the rules unnecessary?</h2>
-      <Interaction r={r} />
+      {!uncut && (
+        <>
+          <h2>Does the new prompt make the rules unnecessary?</h2>
+          <Interaction r={r} />
+        </>
+      )}
 
       {r.preferences.length > 0 && (
         <>
@@ -536,7 +565,7 @@ export default async function SelectionPage({
           </p>
           <ul>
             {r.preferences.map((p) => (
-              <li key={p.second}>
+              <li key={`${p.first}>${p.second}`}>
                 {p.not_judged === c.open ? (
                   <>
                     &ldquo;{label(p.first)}&rdquo; or &ldquo;{label(p.second)}&rdquo;: not judged yet.
@@ -658,8 +687,9 @@ export default async function SelectionPage({
             show up here as missed.
           </li>
           <li>
-            Every setup is cut to production&apos;s number of cards for each question, so that a longer list cannot win by
-            length. Without that cut some setups would show more.
+            {uncut
+              ? "Lists may differ in length. A longer list can earn more for useful passages and lose on precision, so read the number of cards beside the score."
+              : "Every setup is cut to production's number of cards for each question, so that a longer list cannot win by length. Without that cut some setups would show more."}
           </li>
           <li>One AI judge made all the grades. It can be consistently wrong in ways these ranges do not show.</li>
           <li>
