@@ -1,0 +1,902 @@
+[
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-1",
+  "paras": [
+   "PART I",
+   "THE DUTY OF INTERNAL WORSHIP"
+  ],
+  "show": [
+   "Part I",
+   "The Duty of Internal Worship"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/theological-virtues",
+  "paras": [
+   "A. THE THEOLOGICAL VIRTUES"
+  ],
+  "show": [
+   "A. The Theological Virtues"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "FAITH"
+  ],
+  "show": [
+   "Chapter I",
+   "Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-1/section-1",
+  "label": "Part I, The Theological Virtues, Chapter I, Section 1: Nature and Necessity of Faith",
+  "short": "Part I, The Theological Virtues, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "NATURE AND NECESSITY OF FAITH"
+  ],
+  "show": [
+   "Section 1",
+   "Nature and Necessity of Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-1/section-2",
+  "label": "Part I, The Theological Virtues, Chapter I, Section 2: Duty and Extent of Faith",
+  "short": "Part I, The Theological Virtues, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "DUTY AND EXTENT OF FAITH"
+  ],
+  "show": [
+   "Section 2",
+   "Duty and Extent of Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-1/section-3",
+  "label": "Part I, The Theological Virtues, Chapter I, Section 3: Qualities and Fruits of Faith",
+  "short": "Part I, The Theological Virtues, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "QUALITIES AND FRUITS OF FAITH"
+  ],
+  "show": [
+   "Section 3",
+   "Qualities and Fruits of Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-1/section-4",
+  "label": "Part I, The Theological Virtues, Chapter I, Section 4: Sins Against Faith",
+  "short": "Part I, The Theological Virtues, Chapter I, Section 4",
+  "paras": [
+   "SECTION 4",
+   "SINS AGAINST FAITH"
+  ],
+  "show": [
+   "Section 4",
+   "Sins Against Faith"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "HOPE"
+  ],
+  "show": [
+   "Chapter II",
+   "Hope"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-2/section-1",
+  "label": "Part I, The Theological Virtues, Chapter II, Section 1: Nature, Object, and Necessity of Hope",
+  "short": "Part I, The Theological Virtues, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "NATURE, OBJECT, AND NECESSITY OF HOPE"
+  ],
+  "show": [
+   "Section 1",
+   "Nature, Object, and Necessity of Hope"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-2/section-2",
+  "label": "Part I, The Theological Virtues, Chapter II, Section 2: Qualities and Fruits of Hope",
+  "short": "Part I, The Theological Virtues, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "QUALITIES AND FRUITS OF HOPE"
+  ],
+  "show": [
+   "Section 2",
+   "Qualities and Fruits of Hope"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-2/section-3",
+  "label": "Part I, The Theological Virtues, Chapter II, Section 3: Sins Against Hope",
+  "short": "Part I, The Theological Virtues, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "SINS AGAINST HOPE"
+  ],
+  "show": [
+   "Section 3",
+   "Sins Against Hope"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-3",
+  "paras": [
+   "CHAPTER III",
+   "CHARITY"
+  ],
+  "show": [
+   "Chapter III",
+   "Charity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-3/section-1",
+  "label": "Part I, The Theological Virtues, Chapter III, Section 1: Nature, Motive, and Object of Charity",
+  "short": "Part I, The Theological Virtues, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "NATURE, MOTIVE, AND OBJECT OF CHARITY"
+  ],
+  "show": [
+   "Section 1",
+   "Nature, Motive, and Object of Charity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-3/section-2",
+  "label": "Part I, The Theological Virtues, Chapter III, Section 2: Necessity of Charity",
+  "short": "Part I, The Theological Virtues, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "NECESSITY OF CHARITY"
+  ],
+  "show": [
+   "Section 2",
+   "Necessity of Charity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-3/section-3",
+  "label": "Part I, The Theological Virtues, Chapter III, Section 3: Fruits and Effects of Charity",
+  "short": "Part I, The Theological Virtues, Chapter III, Section 3",
+  "paras": [
+   "SECTION 3",
+   "FRUITS AND EFFECTS OF CHARITY"
+  ],
+  "show": [
+   "Section 3",
+   "Fruits and Effects of Charity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/theological-virtues/chapter-3/section-4",
+  "label": "Part I, The Theological Virtues, Chapter III, Section 4: Sins Against Charity",
+  "short": "Part I, The Theological Virtues, Chapter III, Section 4",
+  "paras": [
+   "SECTION 4",
+   "SINS AGAINST CHARITY"
+  ],
+  "show": [
+   "Section 4",
+   "Sins Against Charity"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/prayer",
+  "paras": [
+   "B. PRAYER"
+  ],
+  "show": [
+   "B. Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/prayer/chapter-1",
+  "label": "Part I, Prayer, Chapter I: The Nature, Efficacy, and Object of Prayer",
+  "short": "Part I, Prayer, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "THE NATURE, EFFICACY, AND OBJECT OF PRAYER"
+  ],
+  "show": [
+   "Chapter I",
+   "The Nature, Efficacy, and Object of Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/prayer/chapter-2",
+  "label": "Part I, Prayer, Chapter II: The Necessity of Prayer and the Duty of Praying",
+  "short": "Part I, Prayer, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE NECESSITY OF PRAYER AND THE DUTY OF PRAYING"
+  ],
+  "show": [
+   "Chapter II",
+   "The Necessity of Prayer and the Duty of Praying"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/prayer/chapter-3",
+  "label": "Part I, Prayer, Chapter III: The Qualities of Prayer",
+  "short": "Part I, Prayer, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "THE QUALITIES OF PRAYER"
+  ],
+  "show": [
+   "Chapter III",
+   "The Qualities of Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/prayer/chapter-4",
+  "label": "Part I, Prayer, Chapter IV: Kinds of Prayer",
+  "short": "Part I, Prayer, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "KINDS OF PRAYER"
+  ],
+  "show": [
+   "Chapter IV",
+   "Kinds of Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/prayer/chapter-5",
+  "label": "Part I, Prayer, Chapter V: Various Forms of Prayer",
+  "short": "Part I, Prayer, Chapter V",
+  "paras": [
+   "CHAPTER V",
+   "VARIOUS FORMS OF PRAYER"
+  ],
+  "show": [
+   "Chapter V",
+   "Various Forms of Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/prayer/chapter-6",
+  "label": "Part I, Prayer, Chapter VI: The Sins Opposed to Prayer",
+  "short": "Part I, Prayer, Chapter VI",
+  "paras": [
+   "CHAPTER VI",
+   "THE SINS OPPOSED TO PRAYER"
+  ],
+  "show": [
+   "Chapter VI",
+   "The Sins Opposed to Prayer"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-2",
+  "paras": [
+   "PART II",
+   "THE DUTY OF EXTERNAL WORSHIP"
+  ],
+  "show": [
+   "Part II",
+   "The Duty of External Worship"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "label": "Part II, Chapter I: Sacrifice",
+  "short": "Part II, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "SACRIFICE"
+  ],
+  "show": [
+   "Chapter I",
+   "Sacrifice"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "VOWS"
+  ],
+  "show": [
+   "Chapter II",
+   "Vows"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-1",
+  "label": "Part II, Chapter II, Section 1: Definition of a Vow",
+  "short": "Part II, Chapter II, Section 1",
+  "paras": [
+   "SECTION 1",
+   "DEFINITION OF A VOW"
+  ],
+  "show": [
+   "Section 1",
+   "Definition of a Vow"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-2",
+  "label": "Part II, Chapter II, Section 2: Division of Vows",
+  "short": "Part II, Chapter II, Section 2",
+  "paras": [
+   "SECTION 2",
+   "DIVISION OF VOWS"
+  ],
+  "show": [
+   "Section 2",
+   "Division of Vows"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-3",
+  "label": "Part II, Chapter II, Section 3: Object of Vows",
+  "short": "Part II, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "OBJECT OF VOWS"
+  ],
+  "show": [
+   "Section 3",
+   "Object of Vows"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-4",
+  "label": "Part II, Chapter II, Section 4: Conditions of Validity",
+  "short": "Part II, Chapter II, Section 4",
+  "paras": [
+   "SECTION 4",
+   "CONDITIONS OF VALIDITY"
+  ],
+  "show": [
+   "Section 4",
+   "Conditions of Validity"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-5",
+  "label": "Part II, Chapter II, Section 5: The Obligation of Vows",
+  "short": "Part II, Chapter II, Section 5",
+  "paras": [
+   "SECTION 5",
+   "THE OBLIGATION OF VOWS"
+  ],
+  "show": [
+   "Section 5",
+   "The Obligation of Vows"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-2/section-6",
+  "label": "Part II, Chapter II, Section 6: Cessation of Vows",
+  "short": "Part II, Chapter II, Section 6",
+  "paras": [
+   "SECTION 6",
+   "CESSATION OF VOWS"
+  ],
+  "show": [
+   "Section 6",
+   "Cessation of Vows"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "label": "Part II, Chapter III: Sacrilege",
+  "short": "Part II, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "SACRILEGE"
+  ],
+  "show": [
+   "Chapter III",
+   "Sacrilege"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-4",
+  "label": "Part II, Chapter IV: Simony",
+  "short": "Part II, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "SIMONY"
+  ],
+  "show": [
+   "Chapter IV",
+   "Simony"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-5",
+  "paras": [
+   "CHAPTER V",
+   "OATHS"
+  ],
+  "show": [
+   "Chapter V",
+   "Oaths"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-5/section-1",
+  "label": "Part II, Chapter V, Section 1: Definition and Division of Oaths",
+  "short": "Part II, Chapter V, Section 1",
+  "paras": [
+   "SECTION 1",
+   "DEFINITION AND DIVISION OF OATHS"
+  ],
+  "show": [
+   "Section 1",
+   "Definition and Division of Oaths"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-5/section-2",
+  "label": "Part II, Chapter V, Section 2: Lawfulness of Oaths",
+  "short": "Part II, Chapter V, Section 2",
+  "paras": [
+   "SECTION 2",
+   "LAWFULNESS OF OATHS"
+  ],
+  "show": [
+   "Section 2",
+   "Lawfulness of Oaths"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-5/section-3",
+  "label": "Part II, Chapter V, Section 3: Conditions of Validity and Licitness",
+  "short": "Part II, Chapter V, Section 3",
+  "paras": [
+   "SECTION 3",
+   "CONDITIONS OF VALIDITY AND LICITNESS"
+  ],
+  "show": [
+   "Section 3",
+   "Conditions of Validity and Licitness"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-5/section-4",
+  "label": "Part II, Chapter V, Section 4: Sins Committed in Connection with Oaths",
+  "short": "Part II, Chapter V, Section 4",
+  "paras": [
+   "SECTION 4",
+   "SINS COMMITTED IN CONNECTION WITH OATHS"
+  ],
+  "show": [
+   "Section 4",
+   "Sins Committed in Connection with Oaths"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-6",
+  "paras": [
+   "CHAPTER VI",
+   "SUPERSTITION"
+  ],
+  "show": [
+   "Chapter VI",
+   "Superstition"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-6/section-1",
+  "label": "Part II, Chapter VI, Section 1: Nature of Superstition",
+  "short": "Part II, Chapter VI, Section 1",
+  "paras": [
+   "SECTION 1",
+   "NATURE OF SUPERSTITION"
+  ],
+  "show": [
+   "Section 1",
+   "Nature of Superstition"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-6/section-2",
+  "label": "Part II, Chapter VI, Section 2: Superstition in the Natural Order",
+  "short": "Part II, Chapter VI, Section 2",
+  "paras": [
+   "SECTION 2",
+   "SUPERSTITION IN THE NATURAL ORDER"
+  ],
+  "show": [
+   "Section 2",
+   "Superstition in the Natural Order"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-6/section-3",
+  "label": "Part II, Chapter VI, Section 3: Superstition in the Preternatural Order",
+  "short": "Part II, Chapter VI, Section 3",
+  "paras": [
+   "SECTION 3",
+   "SUPERSTITION IN THE PRETERNATURAL ORDER"
+  ],
+  "show": [
+   "Section 3",
+   "Superstition in the Preternatural Order"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-6/section-4",
+  "label": "Part II, Chapter VI, Section 4: Superstition in the Supernatural Order",
+  "short": "Part II, Chapter VI, Section 4",
+  "paras": [
+   "SECTION 4",
+   "SUPERSTITION IN THE SUPERNATURAL ORDER"
+  ],
+  "show": [
+   "Section 4",
+   "Superstition in the Supernatural Order"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 1,
+  "key": "part-3",
+  "paras": [
+   "PART III",
+   "THE COMMANDMENTS OF THE CHURCH"
+  ],
+  "show": [
+   "Part III",
+   "The Commandments of the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-1",
+  "label": "Part III, Chapter I: Object, History, Number, and Obligation of the Commandments of the Church",
+  "short": "Part III, Chapter I",
+  "paras": [
+   "CHAPTER I",
+   "OBJECT, HISTORY, NUMBER, AND OBLIGATION OF THE COMMANDMENTS OF THE CHURCH"
+  ],
+  "show": [
+   "Chapter I",
+   "Object, History, Number, and Obligation of the Commandments of the Church"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-2",
+  "label": "Part III, Chapter II: The Observance of Sundays and Holydays of Obligation",
+  "short": "Part III, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "THE OBSERVANCE OF SUNDAYS AND HOLYDAYS OF OBLIGATION"
+  ],
+  "show": [
+   "Chapter II",
+   "The Observance of Sundays and Holydays of Obligation"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-3/chapter-3",
+  "paras": [
+   "CHAPTER III",
+   "THE LAW OF FASTING AND ABSTINENCE"
+  ],
+  "show": [
+   "Chapter III",
+   "The Law of Fasting and Abstinence"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-3/section-1",
+  "label": "Part III, Chapter III, Section 1: Definition and Significance of Fasting",
+  "short": "Part III, Chapter III, Section 1",
+  "paras": [
+   "SECTION 1",
+   "DEFINITION AND SIGNIFICANCE OF FASTING"
+  ],
+  "show": [
+   "Section 1",
+   "Definition and Significance of Fasting"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-3/section-2",
+  "label": "Part III, Chapter III, Section 2: The Subject-Matter of the Ecclesiastical Fast",
+  "short": "Part III, Chapter III, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE SUBJECT-MATTER OF THE ECCLESIASTICAL FAST"
+  ],
+  "show": [
+   "Section 2",
+   "The Subject-Matter of the Ecclesiastical Fast"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-3/section-2/article-1",
+  "label": "Part III, Chapter III, Section 2, Article 1: Days of Fasting and Abstinence",
+  "short": "Part III, Chapter III, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "DAYS OF FASTING AND ABSTINENCE"
+  ],
+  "show": [
+   "Article 1",
+   "Days of Fasting and Abstinence"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-3/section-2/article-2",
+  "label": "Part III, Chapter III, Section 2, Article 2: In What Fasting and Abstinence Consists",
+  "short": "Part III, Chapter III, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "IN WHAT FASTING AND ABSTINENCE CONSISTS"
+  ],
+  "show": [
+   "Article 2",
+   "In What Fasting and Abstinence Consists"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-3/section-3",
+  "label": "Part III, Chapter III, Section 3: Obligation of the Law of Fasting and Abstinence",
+  "short": "Part III, Chapter III, Section 3",
+  "paras": [
+   "SECTION 3",
+   "OBLIGATION OF THE LAW OF FASTING AND ABSTINENCE"
+  ],
+  "show": [
+   "Section 3",
+   "Obligation of the Law of Fasting and Abstinence"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-4",
+  "label": "Part III, Chapter IV: The Precept of Annual Confession and Communion",
+  "short": "Part III, Chapter IV",
+  "paras": [
+   "CHAPTER IV",
+   "THE PRECEPT OF ANNUAL CONFESSION AND COMMUNION"
+  ],
+  "show": [
+   "Chapter IV",
+   "The Precept of Annual Confession and Communion"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-4/section-1",
+  "label": "Part III, Chapter IV, Section 1: The Annual Confession",
+  "short": "Part III, Chapter IV, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE ANNUAL CONFESSION"
+  ],
+  "show": [
+   "Section 1",
+   "The Annual Confession"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-4/section-2",
+  "label": "Part III, Chapter IV, Section 2: The Easter Communion",
+  "short": "Part III, Chapter IV, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE EASTER COMMUNION"
+  ],
+  "show": [
+   "Section 2",
+   "The Easter Communion"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-5",
+  "label": "Part III, Chapter V: The Precept of Contributing to the Support of Church and Pastor",
+  "short": "Part III, Chapter V",
+  "paras": [
+   "CHAPTER V",
+   "THE PRECEPT OF CONTRIBUTING TO THE SUPPORT OF CHURCH AND PASTOR"
+  ],
+  "show": [
+   "Chapter V",
+   "The Precept of Contributing to the Support of Church and Pastor"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-3/chapter-6",
+  "label": "Part III, Chapter VI: The Law of the Church Concerning Books",
+  "short": "Part III, Chapter VI",
+  "paras": [
+   "CHAPTER VI",
+   "THE LAW OF THE CHURCH CONCERNING BOOKS"
+  ],
+  "show": [
+   "Chapter VI",
+   "The Law of the Church Concerning Books"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-6/section-1",
+  "label": "Part III, Chapter VI, Section 1: The Preventive Censorship of Books",
+  "short": "Part III, Chapter VI, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE PREVENTIVE CENSORSHIP OF BOOKS"
+  ],
+  "show": [
+   "Section 1",
+   "The Preventive Censorship of Books"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-6/section-2",
+  "label": "Part III, Chapter VI, Section 2: The Prohibition of Books",
+  "short": "Part III, Chapter VI, Section 2",
+  "paras": [
+   "SECTION 2",
+   "THE PROHIBITION OF BOOKS"
+  ],
+  "show": [
+   "Section 2",
+   "The Prohibition of Books"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-3/chapter-6/section-3",
+  "label": "Part III, Chapter VI, Section 3: The Index of Forbidden Books",
+  "short": "Part III, Chapter VI, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE INDEX OF FORBIDDEN BOOKS"
+  ],
+  "show": [
+   "Section 3",
+   "The Index of Forbidden Books"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "appendix",
+  "label": "Appendix",
+  "short": "Appendix",
+  "paras": [
+   "APPENDIX"
+  ],
+  "show": [
+   "Appendix"
+  ]
+ }
+]

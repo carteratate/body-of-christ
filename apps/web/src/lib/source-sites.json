@@ -5038,6 +5038,11 @@
      "collection": "medieval"
     },
     {
+     "document_id": "0b818002-e5d2-59b8-aeee-c47ff0918617",
+     "title": "Catena Aurea: Gospel of John",
+     "collection": "medieval"
+    },
+    {
      "document_id": "bd7527e4-6931-579f-961f-864ae00d69db",
      "title": "Catena Aurea: Gospel of Luke",
      "collection": "medieval"
@@ -5053,8 +5058,63 @@
      "collection": "medieval"
     },
     {
+     "document_id": "a399e1c3-2b63-5bdb-a711-536ec5318f21",
+     "title": "Christology",
+     "collection": "medieval"
+    },
+    {
      "document_id": "ae8f8af2-d268-5888-84d4-b91870b6cf8a",
      "title": "Concerning Grace and Free Will",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "63dae19d-cc69-51b6-a665-b1328193eaf1",
+     "title": "Dignity and Duties of the Priest; or, Selva",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "63846728-be2b-533d-9dd8-70251cbe21a2",
+     "title": "Eschatology",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "9a27559c-f03a-55e9-b483-e755273ae75e",
+     "title": "God",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "b0f117c0-2938-5bbd-902e-2920b2f3647d",
+     "title": "God, the Author of Nature and the Supernatural",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "bf78a3b8-5381-5ad6-b64a-f4331dd8077d",
+     "title": "Grace, Actual and Habitual",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "85219db8-a169-5380-a4f6-99eff942b311",
+     "title": "Letters of St. Alphonsus, General Correspondence: Before the Episcopate",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "ae948290-d868-52d0-9f1c-346ea4fbb7f7",
+     "title": "Letters of St. Alphonsus, General Correspondence: During the Episcopate",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "53d49446-7095-57d5-ad23-54edad1f2b1d",
+     "title": "Letters of St. Alphonsus, General Correspondence: Last Years",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
+     "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "3b801d6c-fad2-5120-871d-5eaee40aeba4",
+     "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II, and Pastoral Letters",
      "collection": "medieval"
     },
     {
@@ -5063,8 +5123,48 @@
      "collection": "medieval"
     },
     {
+     "document_id": "7604c0e5-a364-53d4-bfe4-ff73f81e1774",
+     "title": "Mariology",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "60a2e32b-bce3-5e86-80f9-7b9bfdd086a5",
+     "title": "Miscellany",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "5e82052d-a521-5155-9e52-661c867bcbc2",
+     "title": "Moral Theology: Introduction and Morality",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "d0681f74-d4bc-5fc7-bfcc-3be8f498005b",
+     "title": "Moral Theology: Man's Duties to God",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "47cb1558-a337-5c12-ba78-3039b0546820",
+     "title": "Moral Theology: Man's Duties to Himself",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "4a9ad275-8da2-5471-97aa-b2fda17f7763",
+     "title": "Moral Theology: Man's Duties to His Fellowmen",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "786041b8-ecb5-528f-8313-d06688a54d93",
+     "title": "Moral Theology: Sin and the Means of Grace",
+     "collection": "medieval"
+    },
+    {
      "document_id": "4ce5c26d-9cf1-5833-8c35-2994def67b89",
      "title": "On Consideration",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "68a81abe-48ef-5a8c-a3d7-f7055b22ac7a",
+     "title": "Preaching",
      "collection": "medieval"
     },
     {
@@ -5075,6 +5175,11 @@
     {
      "document_id": "c1c4a2d5-e093-51c6-9e04-c1f01f02bc78",
      "title": "Sermons on the Canticle of Canticles",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "e4234764-0a5c-5f4a-a572-6138b0d4886a",
+     "title": "Soteriology",
      "collection": "medieval"
     },
     {
@@ -5108,6 +5213,16 @@
      "collection": "medieval"
     },
     {
+     "document_id": "0bafd4ef-20a8-5836-a9db-02a98a77fbe5",
+     "title": "The Divine Office: Explanation of the Psalms and Canticles",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "32aec1c2-37a6-55a1-8a66-9b6c50cde27f",
+     "title": "The Divine Trinity",
+     "collection": "medieval"
+    },
+    {
      "document_id": "cdf55667-33d2-52c3-8e4c-63cabb47ce2b",
      "title": "The Eternal Happiness of the Saints",
      "collection": "medieval"
@@ -5115,6 +5230,16 @@
     {
      "document_id": "d9b5cb58-c453-5627-89f8-f5c34799427e",
      "title": "The Great Means of Salvation and of Perfection",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+     "title": "The Holy Eucharist",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "fce79ac6-ee67-50f0-95fc-212019a7ab25",
+     "title": "The Holy Mass",
      "collection": "medieval"
     },
     {
@@ -5138,8 +5263,38 @@
      "collection": "medieval"
     },
     {
+     "document_id": "9d751546-86ea-5ac6-94d1-4765dcd92cb2",
+     "title": "The Passion and the Death of Jesus Christ",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "b008fe22-98b5-5f5a-816f-d1a9d7816758",
+     "title": "The Sacraments: Extreme Unction, Holy Orders, Matrimony",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "8d350531-70ce-5bb1-969f-2eba8e7b4c49",
+     "title": "The Sacraments: In General, Baptism, Confirmation",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "63bc70f9-34cc-5503-98de-14bd8c680e42",
+     "title": "The Sacraments: Penance",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "a0236220-c065-5265-b79c-4501b23fa393",
+     "title": "The Sacraments: The Holy Eucharist",
+     "collection": "medieval"
+    },
+    {
      "document_id": "7277d3ce-2dce-50fa-8bcb-fcff68ebd2f9",
      "title": "The Sinner's Guide",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "7128bd15-6daa-550f-a7c8-dfafb445134b",
+     "title": "The True Spouse of Jesus Christ",
      "collection": "medieval"
     },
     {
@@ -5150,6 +5305,11 @@
     {
      "document_id": "54a57b83-126f-5c69-8aa6-1863ff0c2e3f",
      "title": "The Way of Salvation and of Perfection",
+     "collection": "medieval"
+    },
+    {
+     "document_id": "14696c6f-392f-5a51-8835-ce56383be026",
+     "title": "Victories of the Martyrs",
      "collection": "medieval"
     },
     {

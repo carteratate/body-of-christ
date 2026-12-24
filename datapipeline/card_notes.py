@@ -256,6 +256,12 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "edition.": (
         overview("Written between 1875 and 1889 and first published in 1918, in Robert "
                  "Bridges's edition."),),
+    # 5.6c's Divine Office (`ingest.alphonsus_scans.DIVINE_OFFICE_NOTE`).
+    "The psalms are numbered as in the Vulgate, for most of the Psalter one lower than in "
+    "modern Bibles. The edition also prints each psalm's own text, which is left out here.": (
+        overview("The psalms are numbered as in the Vulgate, for most of the Psalter one lower "
+                 "than in modern Bibles. The edition also prints each psalm's own text, which "
+                 "is left out here."),),
     # Balmes prepared the French edition himself (his appendix was written for it), so
     # an English made from it is no caution on the passages.
     "Written in Spanish (1842–1844) and published in French at the same time; this English "
@@ -787,9 +793,13 @@ _TRANSLATIONS = {
     "Art and Book Company edition (1901)": "Art and Book Company edition (1901)",
 }
 _TAILS = re.compile(r"(?:\.\s+(?:Sourced via|Text:).*|;.*|,\s*(?:abridged|extract)\s*)$")
+# "Authorized English version by Arthur Preuss (1911)", "Adapted and edited by Arthur Preuss
+# (1917)": the Pohle-Preuss and Koch-Preuss volumes, adapted as well as translated (5.6c).
 # The Catena Aurea's scanned Oxford volumes name no single translator: the credit names the
 # series and its editor (5.6c).
-_SENTENCE = re.compile(r"^(Translated (?:by|in)|Translation|Official English|From Hefele|Oxford translation, edited by)")
+_SENTENCE = re.compile(r"^(Translated (?:by|in)|Translation|Official English|From Hefele|"
+                       r"Oxford translation, edited by|Authorized English version|"
+                       r"Adapted and edited by)")
 _SERIES = ("Ante-Nicene Fathers", "Nicene and Post-Nicene Fathers")
 # Translators that are a community, read with "the": "the Benedictines of Stanbrook" (5.6b).
 _BODIES = ("Fathers of ", "Benedictines of ")
