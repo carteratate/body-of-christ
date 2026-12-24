@@ -1,5 +1,18 @@
 [
  {
+  "kind": "section",
+  "key": "foreword",
+  "level": 1,
+  "label": "Foreword",
+  "short": "Foreword",
+  "paras": [
+   "FOREWORD TO THE 1st EDITION."
+  ],
+  "show": [
+   "Foreword to the First Edition"
+  ]
+ },
+ {
   "kind": "group",
   "level": 1,
   "paras": [

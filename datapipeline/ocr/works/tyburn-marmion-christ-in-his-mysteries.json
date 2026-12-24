@@ -1,13 +1,15 @@
 {
  "work": "tyburn-marmion-christ-in-his-mysteries",
- "title": "Christ in His Mysteries: Spiritual and Liturgical Conferences, by D. Columba Marmion, Abbot of Maredsous, translated by a nun of Tyburn Convent (London and Edinburgh: Sands; St. Louis: B. Herder, 1924), pp. 1–407",
+ "title": "Christ in His Mysteries: Spiritual and Liturgical Conferences, by D. Columba Marmion, Abbot of Maredsous, translated by a nun of Tyburn Convent (London and Edinburgh: Sands; St. Louis: B. Herder, 1924), pp. xi–xii and 1–407",
  "scan": "christinhismyste0000righ",
  "djvu_xml": "theologians/christinhismyste0000righ/christinhismyste0000righ_djvu.xml",
  "pages": [
-  "1",
+  "xi",
   "407"
  ],
  "leaf_pages": {
+  "14": "xi",
+  "15": "xii",
   "18": "1",
   "19": "2",
   "20": "3",
@@ -422,7 +424,7 @@
   "start": "^Hitherto you have been wont to seek prayers",
   "end": "^1:6 16:2"
  },
- "check_note": "Each passage is about 350 words of Columba Marmion's Christ in His Mysteries (English translation, 1924), headings and each conference's printed Summary included. Left out on purpose: running heads and page numbers, the notes at the foot of the page and the figures that call them, the Pope's letter, the foreword, the contents and the analytical index. Judge only the words of the conferences and their headings.",
+ "check_note": "Each passage is about 350 words of Columba Marmion's Christ in His Mysteries (English translation, 1924), headings and each conference's printed Summary included. Left out on purpose: running heads and page numbers, the notes at the foot of the page and the figures that call them, the Pope's letter, the contents and the analytical index. Judge only the words of the conferences and their headings.",
  "model": "claude-sonnet-5-5",
  "ceiling_usd": 0.0,
  "sample": {

@@ -132,6 +132,7 @@ def test_marmion_christ_in_his_mysteries():
     doc = M.build_document(M.MARMION_MYSTERIES)
     labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
     # Twenty conferences numbered through the book; the mysteries' carry their season.
+    assert labels.pop(0) == "Foreword"   # Marmion's own; the Pope's letter is left out
     assert [x.split(".")[0] for x in labels] == [
         *(f"Preliminary, {n}" for n in ("I", "II")), *(f"Part I, {n}" for n in ("III", "IV", "V")),
         *(f"Part II, {n}" for n in ("VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV",
@@ -142,9 +143,9 @@ def test_marmion_christ_in_his_mysteries():
     heads = [p.content[h["at"]:h["end"]] for p in doc.passages
              for h in p.metadata.get("headings", [])]
     assert sum(h.startswith(("I. Jesus Is Condemned", "XIV. Jesus Is Laid")) for h in heads) == 2
-    assert len(heads) == 151
+    assert len(heads) == 152
     # The epigraph after the text is left out, and the print's corrigenda are made.
-    assert "VERBUM MANENS" not in text and "Foreword" not in text
+    assert "VERBUM MANENS" not in text and "Pontificate" not in text
     assert "your eternal bond of love" in text and "the reality of His human nature" in text
     # Every figure left is one the text means.
-    assert re.findall(r"\d+", text) == ["1913", "91", "90", "90"]
+    assert re.findall(r"\d+", text) == ["25", "1919", "1913", "91", "90", "90"]
