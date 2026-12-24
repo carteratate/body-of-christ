@@ -352,7 +352,7 @@ def test_dignity_and_duties_builds_whole():
     vol = A.DIGNITY
     doc = _frozen(vol)
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    assert len(chapters) == 79
+    assert len(chapters) == 78
     groups = {}
     for k in chapters:
         group = k.split("/")[1]

@@ -1560,16 +1560,19 @@
   ]
  },
  {
-  "kind": "section",
-  "key": "appendix",
+  "kind": "group",
   "level": 1,
-  "label": "Appendix",
-  "short": "Appendix",
   "paras": [
    "APPENDIX."
   ],
   "show": [
    "Appendix"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "St. Alphonsus himself has added, as an appendix to his Collection of Materials for Ecclesiastical Retreats, the three following little works: RULE OF LIFE, SPIRITUAL RULES, and SPIRITUAL MAXIMS. To them we have added an EXHORTATION TO YOUNG MEN WHO ARE DEVOTING THEMSELVES TO THE STUDY OF THE ECCLESIASTICAL SCIENCES.—EDITOR."
   ]
  },
  {
