@@ -121,6 +121,52 @@ ALLOW_EMPTY = {
     "reliability.judging.pools.errors",
     "reliability.judging.queue.limits.refused",
     "reliability.judging.queue.session_error",
+    # the final-selection rehearsal: every candidate graded, no paid call, and invented passages
+    # with no date or genre; its few questions leave some rules without a change to report
+    "selection.indicators.billing",
+    "selection.report.cohere_only.outside_pool",
+    "selection.report.coverage.left_out",
+    "selection.report.coverage.no_whole_list_grade.*",
+    "selection.report.preferences[].share_second",
+    "selection.report.rules.guarantee.reordered",
+    "selection.report.rules.guarantee.swapped_in",
+    "selection.report.rules.guarantee.when_changed.*.effect",
+    "selection.report.rules.guarantee.when_changed.*.interval",
+    "selection.report.rules.quota.reordered",
+    "selection.report.rules.source_cap.reordered",
+    "selection.run.judge_version",
+    "selection.run.metric_version",
+    "selection_case.cards.*.date",
+    "selection_case.cards.*.genre",
+    "selection_case.cards.*.judgment_ids",
+    "selection_case.cards.*.speaker",
+    "selection_case.cards.*.text_withheld",
+    "selection_case.cards.*.voice",
+    "selection_case.indicators.billing",
+    "selection_case.question.answers.production.refused_tries",
+    "selection_case.question.candidates[].note.reused_from",
+    "selection_case.question.cohere_only_product.outside_pool",
+    "selection_case.question.setups.*.whole_list.labels.*.insight",
+    "selection_case.run.judge_version",
+    # the stand-in judge gives every whole list the same grades, so nothing can correlate with them
+    "selection.report.methods.correlation.CH.across_lists",
+    "selection.report.methods.correlation.CH.across_setups",
+    "selection.report.methods.correlation.PC.across_lists",
+    "selection.report.methods.correlation.PC.across_setups",
+    "selection.report.methods.correlation.PH.across_lists",
+    "selection.report.methods.correlation.PH.across_setups",
+    "selection.report.methods.correlation.RC.across_lists",
+    "selection.report.methods.correlation.RC.across_setups",
+    "selection.report.methods.correlation.RH.across_lists",
+    "selection.report.methods.correlation.RH.across_setups",
+    "selection.report.methods.correlation.YC.across_lists",
+    "selection.report.methods.correlation.YC.across_setups",
+    "selection.report.methods.correlation.YH.across_lists",
+    "selection.report.methods.correlation.YH.across_setups",
+    "selection.report.methods.discovery.with_variety",
+    # no invented Summa objection is shown for the sample question
+    "selection_case.question.setups.*.attached",
+    "selection_case.run.metric_version",
     # the step-1 overview's optional fields, unused by the offline arms
     "step1_overview.arms[].pipeline",
     "step1_overview.exclusions",
@@ -149,6 +195,25 @@ def _trim(v: Any, key: str | None = None) -> Any:
     return v
 
 
+def _selection_samples(home: Path) -> dict[str, Any]:
+    """The final-selection study's two payloads, from its rehearsal on invented passages."""
+    import asyncio
+
+    from theoeval.final_selection.rehearsal import rehearse
+    from theoeval.readapi import make_app
+
+    asyncio.run(rehearse(home, ["legacy-007", "legacy-019", "new-019"], run_id="exp006-contract", repeats=True))
+    client = TestClient(make_app(home))
+    out = {}
+    for name, path in (("selection", "selection"), ("selection_case", "selection/legacy-007")):
+        r = client.get(f"/api/runs/exp006-contract/{path}")
+        if r.status_code != 200:
+            raise RuntimeError(f"{path}: {r.status_code} {r.text[:200]}")
+        out[name] = r.json()
+    out["selection_case"]["cards"] = dict(sorted(out["selection_case"]["cards"].items())[:2])
+    return out
+
+
 def build() -> dict[str, Any]:
     from theoeval.judging_sample import run_judging_sample
     from theoeval.readapi import make_app
@@ -157,6 +222,7 @@ def build() -> dict[str, Any]:
 
     with tempfile.TemporaryDirectory(prefix="theoeval-contract-") as tmp:
         home = Path(tmp)
+        selection = _selection_samples(home / "selection")
         run_synthetic(home=home, run_id="contract-syn", n_cases=5, seed=0)
         judging = run_judging_sample(home, run_id="contract-judging")
         run_citation_synthetic(home=home, run_id="contract-cites", n_cases=6, seed=0)
@@ -205,6 +271,7 @@ def build() -> dict[str, Any]:
             # The eight-arm synthetic run has no citation setups: the view's empty state.
             "citations_synthetic": get(f"{syn}/views/citations"),
             "step1_overview": get(f"/api/runs/{judging.path.name}/overview"),
+            **selection,
         }
     return {k: _trim(v) for k, v in out.items()}
 
@@ -268,7 +335,15 @@ def gaps(samples: dict[str, Any]) -> list[str]:
     """Fields tsc never sees a value of: null in every occurrence, or a list or object empty
     in every occurrence, across all samples. A figure's fields are pooled under "Figure", since
     the dashboard has one Figure type for them all."""
+    from theoeval.final_selection.analysis import MEASURES
+
     seen: dict[str, set[str]] = {}
+
+    def keyed(k: str, p: str) -> str:
+        """The final-selection payloads are maps by setup, measure, question or passage: one
+        type for every key, so their values are pooled under "*"."""
+        by_name = k in MEASURES or k[:1] in "ABCDEF" and "-" in k or k.startswith("legacy-")
+        return "*" if p.startswith("selection") and by_name else k
 
     def walk(x: Any, p: str) -> None:
         kind = "null" if x is None else "empty" if x == [] or x == {} else "value"
@@ -276,7 +351,7 @@ def gaps(samples: dict[str, Any]) -> list[str]:
         if isinstance(x, dict):
             base = "Figure" if FIGURE_KEYS <= set(x) else p
             for k, y in x.items():
-                walk(y, f"{base}.{k}")
+                walk(y, f"{base}.{keyed(k, p)}")
         elif isinstance(x, list):
             for y in x:
                 walk(y, f"{p}[]")

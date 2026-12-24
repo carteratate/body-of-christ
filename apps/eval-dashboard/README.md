@@ -30,7 +30,7 @@ connects, with no switch to stop it).
 
 ## What it shows
 
-Every run page has six views, one tab each. Every number is a button: it opens the figure's
+Every run page has seven views, one tab each, and a run of the final-selection study an eighth. Every number is a button: it opens the figure's
 definition, numerator, denominator, scope, version, exclusions and the records it came from.
 Double-click a number to open it straight at its records.
 
@@ -65,6 +65,10 @@ Double-click a number to open it straight at its records.
   The counts come from `services/api/theoeval/funnel.py`. The collection sizes are a dated count
   of the live corpus (`theoeval/suites/corpus_counts.json`), refreshed with
   `services/api/scripts/count_corpus_passages.py --write` (one read-only query) after a publish.
+- **Final selection** (only on a run of that study, `docs/eval/experiment-006.md`): what the last step of a
+  search did with one fixed list of candidates under several setups. The study page compares the
+  setups; a question page shows where each grade of passage went, the good ones left out and why,
+  and two setups side by side, with a switch that hides every grade.
 - **Question inspector**: per arm, the displayed cards with their grades and text, the
   passages it lost, its stage flow, and both profiles' scores. Click a lost passage (or
   focus it and press Enter; arrow keys move, Escape closes) to see the stage that removed

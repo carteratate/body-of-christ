@@ -9,6 +9,7 @@ export type Indicators = {
   billing: string[];
   mode: string;
   notes: string[];
+  final_selection: boolean;
 };
 
 export type RunSummary = {
@@ -781,4 +782,307 @@ export type Judging = {
     forecast: string | null;
     note?: string;
   } | null;
+};
+
+// The final-selection study (services/api/theoeval/final_selection/analysis.py): what the last
+// step of a search did with one saved list of candidates, under several setups.
+export type SelectionArm = {
+  arm_id: string;
+  letter: string;
+  label: string;
+  plain: string;
+  ranking: string;
+  dropped: string[];
+};
+export type SelectionMeasure = {
+  label: string;
+  plain: string;
+  formula: string;
+  better: "up" | "down" | null;
+  margin: number;
+  unit: string;
+};
+export type SelectionGuide = {
+  arms: SelectionArm[];
+  reference_arm: { arm_id: string; letter: string; label: string; plain: string };
+  measures: Record<string, SelectionMeasure>;
+  fates: Record<string, string>;
+  judges: string[];
+};
+export type StageCounts = { available: number; passed: number; shown: number };
+export type SelectionFate = { fate: string; held_by: string[] };
+export type SelectionPlace = { shown: number } | SelectionFate;
+export type SelectionRank = { rank: number; score: number; fit: boolean };
+export type SelectionCandidate = {
+  passage_id: string;
+  grade: number | null;
+  note: {
+    why?: string | null;
+    voice_risk?: boolean | null;
+    misleading_attribution?: boolean | null;
+    context_sufficient?: boolean | null;
+    fit?: string | null;
+    reused_from?: string | null;
+  };
+  collection: string;
+  cohere: SelectionRank;
+  rankings: Record<string, SelectionRank>;
+  work: string;
+  same_chapter: string[];
+  setups: Record<string, SelectionPlace>;
+};
+export type MeasureValues = Record<string, number | null>;
+export type SelectionSetup = {
+  shown: string[];
+  natural: string[];
+  short_by: number;
+  measures: MeasureValues | null;
+  natural_measures: MeasureValues | null;
+  top10_measures: MeasureValues | null;
+  set_hash: string | null;
+  guaranteed: string[];
+  cut_by: Record<string, number>;
+  whole_list: {
+    variety: number;
+    usefulness: number;
+    why: string | null;
+    labels: Record<string, { label: string; reason: string | null; insight: string | null }>;
+  } | null;
+};
+export type SelectionMissed = { passage_id: string; grade: number; beats: string[] } & SelectionFate;
+export type SelectionPreference = {
+  result: string;
+  answers: { shown_first: string; chose: string; why: string | null }[];
+};
+export type SelectionAnswer = {
+  model: string;
+  effort: string;
+  cost_usd: string;
+  input_tokens: number;
+  output_tokens: number;
+  seconds: number;
+  try_no: number;
+  refused_tries: string[];
+};
+export type SelectionQuestion = {
+  case_id: string;
+  question: string;
+  profile: string;
+  difficulty: string | null;
+  category: string | null;
+  family: string;
+  matched_count: number;
+  pool: { size: number; graded: number; by_grade: Record<string, number> };
+  complete: boolean;
+  candidates: SelectionCandidate[];
+  setups: Record<string, SelectionSetup>;
+  reference: { shown: string[]; measures: MeasureValues | null; best_points: [number, number] | number[] | null } | null;
+  answers: Record<string, SelectionAnswer>;
+  cohere_only_product: { shown: string[]; outside_pool: string[] };
+  stages: Record<string, Record<string, StageCounts>>;
+  missed: Record<string, SelectionMissed[]>;
+  preferences: Record<string, SelectionPreference>;
+  // An exact-passage question: whether the passage was among the candidates at all.
+  special_available?: boolean;
+  // Only a question that is not open: one exact passage, or something the library lacks.
+  special?: Record<
+    string,
+    {
+      success?: boolean;
+      rank?: number | null;
+      expected?: string[];
+      abstained?: boolean;
+      misleading?: string[];
+      weak_burden?: number | null;
+    }
+  >;
+};
+export type SelectionCase = {
+  run: RunSummary;
+  indicators: Indicators;
+  question: SelectionQuestion;
+  cards: Record<string, Card>;
+  guide: SelectionGuide;
+  cases: { case_id: string; question: string; profile: string; complete: boolean }[];
+};
+export type PairedDifference = {
+  n: number;
+  mean: number | null;
+  median: number | null;
+  interval: number[] | null;
+  wins: number;
+  ties: number;
+  losses: number;
+  better: string | null;
+  effect: number | null;
+  per_question: Record<string, number>;
+};
+export type SelectionRule = {
+  arm: string;
+  questions: number;
+  acted: number;
+  changed: string[];
+  reordered: string[];
+  passages_stopped: number;
+  swapped_in: Record<string, number>;
+  swapped_out: Record<string, number>;
+  all: Record<string, PairedDifference>;
+  when_changed: Record<string, PairedDifference>;
+};
+export type SelectionReport = SelectionGuide & {
+  run_id: string;
+  experiment: string;
+  pool: string | null;
+  prompts: Record<string, { text: string; sha256: string; words: number }>;
+  prompt_diff: string[];
+  coverage: {
+    questions: number;
+    open: number;
+    scored: number;
+    special: string[];
+    passages: number;
+    graded: number;
+    left_out: { case_id: string; why: string }[];
+    no_whole_list_grade: Record<string, string[]>;
+  };
+  averages: Record<string, Record<string, { mean: number | null; n: number }>>;
+  natural: Record<string, Record<string, { mean: number | null; n: number }>>;
+  top10: Record<string, Record<string, { mean: number | null; n: number }>>;
+  comparisons: {
+    first: string;
+    second: string;
+    asks: string;
+    measures: Record<string, PairedDifference>;
+    strict_interval: number[] | null;
+    same_length: number;
+    at_natural_length: Record<string, PairedDifference>;
+    top10: Record<string, PairedDifference>;
+  }[];
+  rules: Record<string, SelectionRule>;
+  context: SelectionContext;
+  methods: SelectionMethods | null;
+  interaction: Record<
+    string,
+    {
+      n: number;
+      cells: Record<string, number | null>;
+      prompt_with_rules: number | null;
+      prompt_without_rules: number | null;
+      interaction: number | null;
+      interval: number[] | null;
+    }
+  > | null;
+  preferences: {
+    first: string;
+    second: string;
+    prefers_first: number;
+    prefers_second: number;
+    tie: number;
+    depends_on_order: number;
+    same_list: number;
+    not_judged: number;
+  }[];
+  losses: Record<
+    string,
+    {
+      by_fate: Record<string, Record<string, number>>;
+      avoidable: Record<string, number>;
+      available: Record<string, number>;
+    }
+  >;
+  stages: Record<string, Record<string, StageCounts>>;
+  reference: Record<string, number | null> | null;
+  lengths: Record<string, Record<string, number>>;
+  online_cost: Record<
+    string,
+    {
+      answers: number;
+      cost_per_search: number;
+      seconds_median: number;
+      seconds_slowest: number;
+      input_tokens: number;
+      output_tokens: number;
+      refused_answers: number;
+    }
+  >;
+  cohere_only: { questions: number; outside_pool: string[]; passages: number };
+  questions: {
+    case_id: string;
+    question: string;
+    profile: string;
+    difficulty: string | null;
+    complete: boolean;
+    matched_count: number;
+    pool: { size: number; graded: number; by_grade: Record<string, number> };
+    scores: Record<string, Record<string, number | null>>;
+    missed_exceptional: number | null;
+    avoidable: number | null;
+    changed: Record<string, boolean>;
+  }[];
+};
+export type SelectionView = {
+  run: RunSummary;
+  indicators: Indicators;
+  report: SelectionReport;
+  stability: SelectionStability | null;
+};
+
+type Moved = { mean: number | null; questions: number };
+/** `sometimes`: questions where such a card was there after some answers and gone after others. */
+type FirstMoved = Moved & { sometimes: number };
+/** The same request answered more than once: how far the answers alone move the results. */
+export type SelectionStability = {
+  answers: number;
+  questions: { case_id: string; question: string; places: number[] }[];
+  setups: Record<
+    string,
+    {
+      spread: Record<string, number | null>;
+      scored: number;
+      overlap: Record<string, number | null>;
+      swapped: number | null;
+      regraded: number | null;
+      moves: Record<string, FirstMoved>;
+    }
+  >;
+  winners: {
+    questions: number;
+    by_answer: { averages: Record<string, number>; best: string; level_with_best: string[] }[];
+    same_question_winner: number;
+  };
+  comparisons: {
+    first: string;
+    second: string;
+    questions: number;
+    by_answer: number[];
+    flipped: number;
+    spread: number | null;
+    noise_in_average: number | null;
+    planned: number;
+  }[];
+};
+
+type Agreement = { same: number; opposite: number; score_level: number };
+/** Whether the scores themselves reward the right thing. */
+export type SelectionMethods = {
+  questions: number;
+  yield: { after: Record<string, Moved>; share_full: number | null; full_from: number };
+  upgrade: Record<string, Moved>;
+  discovery: {
+    lists: number;
+    distinct_and_useful: number | null;
+    with_variety: number | null;
+    with_overall: number | null;
+    variety_grades: Record<string, number>;
+  };
+  correlation: Record<string, { across_setups: number | null; across_lists: number | null }>;
+  spread: Record<string, number | null>;
+  agreement: { head_to_head: Agreement; whole_list: Agreement };
+  judge_spread: number;
+};
+
+/** Cards readers see with an objection or answer attached, which the judge graded alone. */
+export type SelectionContext = {
+  setups: Record<string, { cards: number; attached: number; questions: number }>;
+  comparisons: { first: string; second: string; range: { lowest: number; highest: number } | null }[];
 };

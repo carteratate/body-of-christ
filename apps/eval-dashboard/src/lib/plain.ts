@@ -13,6 +13,7 @@ export const TAB_LABEL: Record<Tab, string> = {
   Cost: "Cost",
   Reliability: "Reliability",
   Citations: "Citations",
+  Selection: "Final selection",
 };
 
 // Each view opens with the question it answers and how to read it.
@@ -63,6 +64,13 @@ export const VIEW_INTRO: Record<Tab, { question: string; read: string }> = {
       "them in the search in its own way. The tables count what the AI named, what was found, which strong " +
       "passages production did not show, how far they got, and what it cost. Setups that keep production's " +
       "number of candidates and setups that add more are listed apart and never ranked together.",
+  },
+  Selection: {
+    question: "When the search already has good passages in hand, does its last step show the reader the right ones?",
+    read:
+      "Every setup here gets exactly the same candidates for a question, and the same number of places to fill. " +
+      "Only the last step differs: how the candidates are ranked, and which rules then pick from the ranking. So " +
+      "any difference comes from that step alone.",
   },
 };
 
@@ -205,6 +213,10 @@ export const STAGE: Record<string, { name: string; help: string }> = {
     help: "adds the best passage of a chosen collection that would otherwise show none.",
   },
   quota_cap: { name: "Limit per collection", help: "keeps at most the chosen number of cards per collection." },
+  display_budget: {
+    name: "Places filled",
+    help: "in the final-selection study, every setup shows as many cards as production did for the question.",
+  },
   display: { name: "Cards shown", help: "what the reader saw, in order." },
   // Spans that serve several steps, as the cost and speed views name them.
   embed: { name: "Turning text into vectors", help: "the question is turned into numbers for meaning search." },
@@ -229,6 +241,7 @@ export const REASON: Record<string, string> = {
   not_searchable: "hidden from search",
   not_guaranteed: "not needed to fill a collection",
   citation_substituted: "replaced by a passage the AI named",
+  display_budget: "ranked below the last place",
   fusion_cutoff: "cut when the lists were merged",
 };
 

@@ -28,6 +28,7 @@ describe("runs listing", () => {
           billing: ["fake"],
           mode: "offline",
           notes: [],
+  final_selection: false,
         },
       },
     ];

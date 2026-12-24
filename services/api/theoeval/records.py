@@ -88,6 +88,8 @@ STAGES: tuple[str, ...] = (
     "explain", "judge",
     # #728, evaluation only: the citations a search admitted, and what injecting them did.
     "citations", "citation_inject",
+    # Experiment 006, evaluation only: a list held to the question's matched length.
+    "display_budget",
 )
 
 

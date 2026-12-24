@@ -9,7 +9,7 @@ kept outside the 100, which no benchmark score averages in.
 
 A suite is a manifest in ``manifests/``: explicit ``case_ids`` or a ``select`` (tags,
 profiles, all). ``subset_of`` names the suites it must sit inside, ``expect_count`` its
-size and ``requires`` the case files it needs; :func:`validate` checks them, so smoke-10 ⊂ development-30 ⊂ full-100 and
+size and ``requires`` the case files it needs; :func:`validate` checks them, so smoke-5 ⊂ smoke-10 ⊂ development-30 ⊂ development-75 ⊂ full-100 and
 legacy-80 ⊂ full-100 hold or nothing loads. A suite's cases always come in file order,
 whatever order its manifest lists them in.
 """
