@@ -830,6 +830,7 @@ def test_the_sacraments_vol_4_builds_whole():
         "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1918,
         "copyright": 1917, "nihil_obstat": "2 Apr. 1918", "imprimatur": "3 Apr. 1918"}
     assert doc.collection == "medieval" and doc.author == P.POHLE
+    assert ", adapted and edited by Arthur Preuss, " in doc.metadata["source"]
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{volume.slug}/part-2/introduction"] == "Part II, Introduction"
     assert labels[f"{volume.slug}/part-3/chapter-5"] == \
