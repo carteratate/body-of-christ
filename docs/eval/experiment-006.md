@@ -117,7 +117,7 @@ None of these five is clear on the stricter range. Neither pair of changes acts 
 
 **What this supports.** Keep production as it is: no change is worth a point, and the two rules are untested where they matter most. The guaranteed
 place is the better one to drop later, after a check on narrow searches. Keep today's prompt, and remember the new one if questions the
-library cannot answer become a priority. Stage 3 would add more broad questions at 3 passages, which would not settle any of this.
+library cannot answer become a priority. Stage 3 would add mostly broad questions, all at 3 passages, which would not settle any of this.
 
 ### What the scores miss
 

@@ -14,7 +14,8 @@ understanding only. With that limit kept, on 28 questions, everything still open
 - **At most 2 passages per work:** dropping it gains 0.6, mostly from one question that names a single book.
 
 Recommended: keep production as it is and close the experiment without the other 45 questions. Not tested: searches of two or
-three collections (where a guaranteed place matters most to a reader) and 10 passages from one collection.
+three collections (where a guaranteed place matters most to a reader),
+4 or 5 passages per collection, and 10 from one collection.
 $1.12 of the $8 is spent and the 25 held-back questions are untouched. Results and limits:
 [`experiment-006.md`](experiment-006.md). Planned next, not started: other models for the final AI step.
 
