@@ -79272,6 +79272,48 @@
   "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1890)"
  },
  {
+  "work_id": "medieval/theologians-alphonsusworks18liguuoft-letters-1",
+  "document_id": "85219db8-a169-5380-a4f6-99eff942b311",
+  "collection": "medieval",
+  "source_key": "theologians/alphonsusworks18liguuoft/letters-1",
+  "title": "Letters of St. Alphonsus, General Correspondence: Before the Episcopate",
+  "author": "Alphonsus Liguori",
+  "frozen_on": "2026-12-24",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "letter",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1730,
+  "date_display": "1730 to 1762",
+  "translation": "",
+  "source_credit": "Translation edited by Eugene Grimm (Centenary Edition, 1891)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1891)"
+ },
+ {
   "work_id": "medieval/theologians-anonymous2-cloud",
   "document_id": "29c6659f-a7ce-51c1-a485-863b4160e457",
   "collection": "medieval",

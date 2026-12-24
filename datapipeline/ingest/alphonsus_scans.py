@@ -134,11 +134,11 @@ LETTERS = tuple(
         (5, "thecompleteascet22liguuoft",
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
-STAGED = LETTERS
+STAGED = LETTERS[1:]
 
 VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
            VICTORIES, TRUE_SPOUSE, DIGNITY, HOLY_MASS, PREACHING,
-           MISCELLANY)
+           MISCELLANY, LETTERS[0])
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most"), save
@@ -166,18 +166,20 @@ _MARKERS = frozenset("v ver chap cap ch c l lect lib n p pp q a art d dist sec s
 # A day stands after its month ("September 2 or 10").
 _MONTHS = frozenset("""January February March April May June July August September October
     November December""".split())
+# Words the text numbers with a figure ("chapter 10 of the Foundations", "decision 32").
+_NUMBERED = frozenset(("year", "chapter", "decision", "§"))
 
 
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
     a book or a reference's marker with its stop, after another figure and a comma, after
-    a month, "year" ("the year 33") or "§", or closing a range ("5 to 7"); or before "sent.",
+    a month, a word that numbers ("the year 33", "chapter 10") or "§", or closing a range ("5 to 7"); or before "sent.",
     a book of the Sentences ("In 4 sent."), or an hour ("at 13 o'clock")."""
     if re.match(r" \d sent\.| \d{1,2}(?: or at \d\.\d\d)? o'clock", text[at:]):
         return True
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
-    if re.fullmatch(r"\d+,", word) or word in ("year", "§") or word in _MONTHS:
+    if re.fullmatch(r"\d+,", word) or word in _NUMBERED or word in _MONTHS:
         return True
     if word == "to" and len(before) > 1 and before[-2].isdigit():
         return True

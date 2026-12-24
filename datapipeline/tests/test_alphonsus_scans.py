@@ -479,6 +479,37 @@ def test_miscellany_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_letters_1_builds_whole():
+    vol = A.LETTERS[0]
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # One section for each of the volume's 373 letters, in order.
+    assert [k.split("/")[-1] for k in chapters] == [f"letter-{n}" for n in range(1, 374)]
+    labels = dict((p.chapter_key.split("/")[-1], p.chapter_label) for p in doc.passages)
+    # "To the Same" names the person in the label, for a reader who sees that letter alone.
+    assert labels["letter-11"] == "Letter 11: To the Priest Giuseppe Cerchia at Castellammare"
+    assert not any("the Same" in label for label in labels.values())
+    assert doc.year == 1730 and doc.metadata["genre"] == "letter"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The editor's summary over each letter, his source line under it and his remarks (rule G);
+    # the documents by others he prints with seven of them.
+    for gone in ("After the original", "After an old copy", "Quoted by Tannoia", "Same source",
+                 "written in the name of the saint", "The archbishop answered",
+                 "Cardinal gave the following answer", "Letter of the Sovereign Pontiff",
+                 "Answer of the Congregation", "the Pope sent the following answer",
+                 "eulogy pronounced", "archbishop gave the following answer"):
+        assert gone not in text, gone
+    # A chapter's and a decision's numbers are not note calls.
+    for kept in ("in chapter 10 of the Foundations", "decision 32 of the Rota"):
+        assert kept in text, kept
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_cut_names_its_text_by_its_first_and_last_words():
     data = {"metadata": {"scan_id": "a"}, "passages": [
         {"id": "0001", "pages": ["1"], "leaves": [1],
