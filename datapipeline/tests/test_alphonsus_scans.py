@@ -582,6 +582,34 @@ def test_letters_3_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_letters_4_builds_whole():
+    vol = A.LETTERS[3]
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    # Letters 1 to 241 with "151 (bis)"; 2, 3 and 5 are wholly Latin and left out (rule E).
+    numbers = [str(n) for n in range(1, 242) if n not in (2, 3, 5)]
+    numbers.insert(numbers.index("151") + 1, "151-bis")
+    assert [k.split("/")[-1] for k in chapters] == [f"letter-{n}" for n in numbers]
+    labels = dict((p.chapter_key.split("/")[-1], p.chapter_label) for p in doc.passages)
+    assert not any("the same" in label.lower() for label in labels.values())
+    assert doc.year == 1746 and doc.metadata["genre"] == "letter"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The editor's summaries and source lines (rule G), and the Latin letters.
+    for gone in ("After the original", "After an old copy", "Si forsan opus",
+                 "Pluribus abhinc annis", "Tuae dignitatis majestas"):
+        assert gone not in text, gone
+    # Numbers the text means, not note calls: money, pages, a count, a range.
+    for kept in ("(deducting 43 carlini for binding), 30.10", "85.85", "look at page 8 of my work",
+                 "In all, 17 volumes", "De consensu, 26 to 31"):
+        assert kept in text, kept
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_cut_names_its_text_by_its_first_and_last_words():
     data = {"metadata": {"scan_id": "a"}, "passages": [
         {"id": "0001", "pages": ["1"], "leaves": [1],

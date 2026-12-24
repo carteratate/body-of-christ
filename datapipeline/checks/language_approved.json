@@ -1470,6 +1470,96 @@
   "sha1": "9a95d970db03b8c7a4a01863d8f085f288fe99ce"
  },
  {
+  "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
+  "anchor": "letters-4/letter-1",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I",
+  "language": "it",
+  "words": 12,
+  "starts": "neapolitan dialect mannaggia san n mannaggia",
+  "sha1": "06b0043b421269109badf8d523b51088d958e1cb"
+ },
+ {
+  "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
+  "anchor": "letters-4/letter-122/from-p11",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I",
+  "language": "la",
+  "words": 16,
+  "starts": "corpore operis textus alterius antiqui professoris",
+  "sha1": "aaf5d66c4e50b423ca553d403ce7e2bfe58c85eb"
+ },
+ {
+  "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
+  "anchor": "letters-4/letter-142",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I",
+  "language": "it",
+  "words": 8,
+  "starts": "terms illustriss e reverendiss signore e",
+  "sha1": "84ada5572ce6123fc360f8d52b1e9a46036de15d"
+ },
+ {
+  "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
+  "anchor": "letters-4/letter-144",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I",
+  "language": "it",
+  "words": 10,
+  "starts": "printed illustriss e reverendiss sign sign",
+  "sha1": "790079c179200481b0cab2029b065e894a85cc50"
+ },
+ {
+  "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
+  "anchor": "letters-4/letter-201",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I",
+  "language": "la",
+  "words": 22,
+  "starts": "printed possunt etiam tributa imponere concilia",
+  "sha1": "ce4f95de074f7293acb8eeb1818da468e65b9fc3"
+ },
+ {
+  "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
+  "anchor": "letters-4/letter-236",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I",
+  "language": "la",
+  "words": 14,
+  "starts": "fine prorsus non posse episcopum absolvere",
+  "sha1": "3df2651d7fca82e5959ee75d0b9e56f71089e5b4"
+ },
+ {
+  "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
+  "anchor": "letters-4/letter-236",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I",
+  "language": "la",
+  "words": 27,
+  "starts": "mortis articulo absolvi nequeant sed re",
+  "sha1": "89d898179a042cbadd614d83090e9ea1e0727ae3"
+ },
+ {
+  "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
+  "anchor": "letters-4/letter-27",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I",
+  "language": "la",
+  "words": 10,
+  "starts": "quod satis benevole lector tibi suadere",
+  "sha1": "8fc6245267e94176613f88ae4ba0c1ad41851491"
+ },
+ {
+  "document_id": "3c82080a-9174-5c8b-a3bf-a29a9d4fbe76",
+  "anchor": "letters-4/letter-87",
+  "collection": "medieval",
+  "title": "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, I",
+  "language": "la",
+  "words": 7,
+  "starts": "tract ii num p possunt etiam",
+  "sha1": "5a87f6550043072f493686302faaeaeee14e0d1c"
+ },
+ {
   "document_id": "3fba95bb-f1a7-50e2-a5ac-8320cad6f428",
   "anchor": "responses-to-some-questions-regarding-certain-aspects-of-the-doctrine-on-the-church/sec-1/part-1",
   "collection": "roman-curia",
