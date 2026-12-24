@@ -2,6 +2,7 @@
 adapter, `ingest/alphonsus_scans.py`, and each volume's outline. The volume tests read the
 frozen text and skip without it."""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -123,7 +124,7 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     context: those it takes off as note calls and those it keeps as numbers the text means."""
     out: dict[str, list[str]] = {"removed": [], "kept": []}
     for p in read_text(volume.work)["passages"]:
-        text = A._CALL.sub("", p["text"])
+        text = A._CALL.sub("", p["text"].translate(A._STRAIGHT))
         for m in A._SPACED_CALL.finditer(text):
             kind = "kept" if A._keeps(text, m.start()) else "removed"
             out[kind].append(f"{p['id']}: {text[max(0, m.start() - 30):m.end() + 12]}")
@@ -246,8 +247,14 @@ def test_the_passion_builds_whole():
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p)
+    # The proofreaders' curly marks are folded, so no call stays behind a closing one.
+    assert not any(re.search(r"[“”‘’]|[\"'.,;!?]\d", p.content) for p in doc.passages)
     pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(vol) == pinned
+
+
+def test_a_note_call_after_a_curly_closing_mark_comes_off():
+    assert A.strip_calls("“ Sitio,”2 he said; “and why?” 4 Who") == '" Sitio," he said; "and why?" Who'
 
 
 def test_a_volume_splices_a_part_at_its_marker_and_appends_the_rest():
