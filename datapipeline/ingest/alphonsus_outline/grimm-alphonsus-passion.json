@@ -1459,7 +1459,7 @@
   "kind": "section",
   "key": "exposition/chapter-3",
   "level": 2,
-  "label": "Simple Exposition of the Passion, Chapter III: The Last Supper of Jesus with His Disciples. — The Washing of the Feet",
+  "label": "Simple Exposition of the Passion, Chapter III: The Last Supper of Jesus with His Disciples.—The Washing of the Feet",
   "short": "Simple Exposition, Chapter III",
   "paras": [
    "CHAPTER III.",
@@ -1467,7 +1467,7 @@
   ],
   "show": [
    "Chapter III",
-   "The Last Supper of Jesus with His Disciples. — The Washing of the Feet"
+   "The Last Supper of Jesus with His Disciples.—The Washing of the Feet"
   ]
  },
  {
@@ -1574,7 +1574,7 @@
   "kind": "section",
   "key": "exposition/chapter-6",
   "level": 2,
-  "label": "Simple Exposition of the Passion, Chapter VI: Jesus Is Taken and Bound. — Flight of the Disciples",
+  "label": "Simple Exposition of the Passion, Chapter VI: Jesus Is Taken and Bound.—Flight of the Disciples",
   "short": "Simple Exposition, Chapter VI",
   "paras": [
    "CHAPTER VI.",
@@ -1582,7 +1582,7 @@
   ],
   "show": [
    "Chapter VI",
-   "Jesus Is Taken and Bound. — Flight of the Disciples"
+   "Jesus Is Taken and Bound.—Flight of the Disciples"
   ]
  },
  {
@@ -2321,6 +2321,16 @@
   ],
   "show": [
    "III"
+  ]
+ },
+ {
+  "kind": "head",
+  "level": 3,
+  "paras": [
+   "The Death of Jesus Christ is our Salvation. It is an Instruction and an Example; it is a Motive of Confidence and of Love."
+  ],
+  "show": [
+   "The Death of Jesus Christ is our Salvation. It is an Instruction and an Example; it is a Motive of Confidence and of Love"
   ]
  },
  {
