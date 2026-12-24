@@ -8,10 +8,12 @@ import { EmptyState } from "@/components/search/EmptyState";
 import { SearchResults } from "@/components/search/SearchResults";
 import { LoadingAnimation } from "@/components/search/LoadingAnimation";
 import { SearchFailureScreen } from "@/components/search/SearchFailureScreen";
-import { RateLimitModal } from "@/components/common";
+import { IntentLink, RateLimitModal } from "@/components/common";
 import { updatePreferences } from "@/lib/api";
 import { createPreferenceWriter } from "@/lib/preference-writer";
-import { getGuestPreferenceDraft, saveGuestPreferenceDraft } from "@/lib/trial";
+import {
+  getGuestPreferenceDraft, GUEST_SEARCH_LIMIT, guestSearchesLeftLabel, saveGuestPreferenceDraft,
+} from "@/lib/trial";
 import {
   createSearchDraft,
   DEFAULT_GUEST_SEARCH_PREFERENCES,
@@ -24,6 +26,7 @@ import { saveFeedbackContext } from "@/lib/feedbackContext";
 import { trackCollectionToggled, trackQuotaChanged } from "@/lib/analytics";
 import { useAuthenticatedSearchRoute } from "@/lib/search-experience/useAuthenticatedSearchRoute";
 import {
+  findGuestSearch,
   readGuestSearch,
   useSearchPageExperience,
 } from "@/lib/search-experience/useSearchPageExperience";
@@ -171,6 +174,21 @@ function SearchPageInner({
     setVisibleCollections([]);
     setDraft((current) => transitionSearchDraft(current, { type: "scopes-cleared" }));
   }, [experience, searchExperienceSlot, searchKey]);
+
+  // ── A guest's earlier search, opened from the sidebar ─────────────────────
+
+  const requestedGuestSearch = guestGate?.requestedSearchKey ?? null;
+  useEffect(() => {
+    // The server-rendered first mount is replaced at once; leave the request to its successor.
+    if (!isGuest || !readGuestStorage || !requestedGuestSearch || !guestGate) return;
+    guestGate.clearRequestedSearch();
+    const before = experience.read().runId;
+    experience.send({ type: "open-guest-search", key: requestedGuestSearch });
+    if (experience.read().runId === before) return;
+    // Show the result filter that search was last read with.
+    const visible = findGuestSearch(requestedGuestSearch)?.visibleCollections;
+    if (visible) rememberVisibleCollections(visible);
+  }, [experience, guestGate, isGuest, readGuestStorage, rememberVisibleCollections, requestedGuestSearch]);
 
   // ── Search ────────────────────────────────────────────────────────────────
 
@@ -403,6 +421,20 @@ function SearchPageInner({
 
       </div>
 
+      {isGuest && guestGate && !searchView.submittedQuery && !searchView.loading && (
+        <p className="shrink-0 px-4 pb-1 text-center text-xs text-brand-muted" role="status">
+          {guestGate.searchCount >= GUEST_SEARCH_LIMIT ? (
+            <>
+              You’ve used your trial searches.{" "}
+              <IntentLink href="/signup" className="font-medium text-brand-accent hover:underline">
+                Create a free account
+              </IntentLink>
+              {" "}to keep searching; your trial searches come with you.
+            </>
+          ) : guestSearchesLeftLabel(guestGate.searchCount)}
+        </p>
+      )}
+
       <BottomBar
         activeCollections={searchView.loading && searchView.submittedCollections.length > 0 ? [...searchView.submittedCollections] : activeCollections}
         onToggleCollection={handleToggleCollection}
@@ -424,6 +456,7 @@ function SearchPageInner({
       {searchView.rateLimit && (
         <RateLimitModal
           limitType={searchView.rateLimit.type}
+          isGuest={isGuest}
           retryAfter={searchView.rateLimit.retryAfter}
           onDismiss={() => {
             experience.send({ type: "dismiss-rate-limit" });

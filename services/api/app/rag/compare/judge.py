@@ -10,9 +10,7 @@ from dataclasses import dataclass, field
 import anthropic
 
 from app.config import settings
-from app.rag.steps.passage_role import (
-    REJECTED_INSTRUCTION, any_rejected, display_role, rejected_note,
-)
+from app.rag.steps.passage_role import display_role, voice_instructions, voice_note
 from app.rag.compare.overlap import OverlapReport
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.types import PipelineResult
@@ -291,8 +289,8 @@ def _build_prompt(
             # display_role when the reference already carries it.
             role = display_role(chunk.unit_label, chunk.reference)
             role_part = f" role={role}" if role else ""
-            # The note production's models see for a rejected passage (2.4d).
-            note = rejected_note(chunk.voice, chunk.unit_label)
+            # The note production's models see for a rejected or condemned passage.
+            note = voice_note(chunk.voice, chunk.unit_label)
             note_part = f"\n      {note}" if note else ""
             lines.append(
                 f"  [{i+1}] ({attribution}) score={chunk.reranker_score:.3f} "
@@ -311,8 +309,9 @@ def _system_blocks(results: list[PipelineResult]) -> list[dict]:
         "text": _JUDGE_SYSTEM,
         "cache_control": {"type": "ephemeral"},
     }]
-    if any(any_rejected(result.chunks) for result in results):
-        blocks.append({"type": "text", "text": REJECTED_INSTRUCTION})
+    instructions = voice_instructions(c for result in results for c in result.chunks)
+    if instructions:
+        blocks.append({"type": "text", "text": instructions})
     return blocks
 
 

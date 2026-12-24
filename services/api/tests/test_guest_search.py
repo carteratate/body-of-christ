@@ -1,5 +1,6 @@
 """Tests for the /v1/search/guest endpoint."""
 import asyncio
+import json
 import pytest
 import uuid
 from unittest.mock import AsyncMock, patch, MagicMock
@@ -102,7 +103,8 @@ async def test_trial_slot_taken():
     """DB returns a row → slot was successfully claimed → returns True."""
     from app.routes.guest_search import _try_record_trial
 
-    mock_row = {"id": CLAIM_ID}
+    # One search spent, one more still running in another tab (it may be refunded).
+    mock_row = {"id": CLAIM_ID, "ip_used": 2, "session_used": 2, "session_spent": 1}
     mock_conn = AsyncMock()
     mock_conn.fetchrow = AsyncMock(return_value=mock_row)
     mock_conn.transaction = MagicMock(return_value=AsyncMock(
@@ -114,8 +116,8 @@ async def test_trial_slot_taken():
     with patch("app.routes.guest_search.get_pool", return_value=mock_pool):
         result = await _try_record_trial("somehash", _hash_ip(GUEST_TOKEN))
 
-    assert result == ALLOWED_CLAIM
-    assert mock_conn.fetchrow.await_args.args[3:] == (2, 2)
+    assert result == TrialClaim(allowed=True, claim_id=CLAIM_ID, searches_used=2)
+    assert mock_conn.fetchrow.await_args.args[3:] == (3, 3)
     lock_sql = mock_conn.execute.await_args.args[0]
     assert "pg_advisory_xact_lock" in lock_sql
     assert "hashtextextended" in lock_sql
@@ -138,7 +140,44 @@ async def test_trial_slot_exhausted():
     with patch("app.routes.guest_search.get_pool", return_value=mock_pool):
         result = await _try_record_trial("somehash", _hash_ip(GUEST_TOKEN))
 
-    assert result == DENIED_CLAIM
+    assert result == TrialClaim(allowed=False, claim_id=None, denial="trial_exhausted")
+
+
+@pytest.mark.parametrize(("used", "denial"), [
+    # Three searches spent (results shown, or a reservation long abandoned): final.
+    ({"ip_used": 3, "session_used": 3, "session_spent": 3}, "trial_exhausted"),
+    # The third is still running and may yet be refunded: not final.
+    ({"ip_used": 3, "session_used": 3, "session_spent": 2}, "trial_pending"),
+    # This network's daily cap, with searches left in the session: not final.
+    ({"ip_used": 3, "session_used": 1, "session_spent": 1}, "guest_ip_limit"),
+])
+@pytest.mark.asyncio
+async def test_refused_trial_says_whether_the_session_is_spent_for_good(used, denial):
+    from app.routes.guest_search import _try_record_trial
+
+    mock_conn = AsyncMock()
+    mock_conn.fetchrow = AsyncMock(return_value={"id": None, **used})
+    mock_conn.transaction = MagicMock(return_value=AsyncMock(
+        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
+    mock_pool = MagicMock()
+    mock_pool.acquire = MagicMock(return_value=AsyncMock(__aenter__=AsyncMock(return_value=mock_conn), __aexit__=AsyncMock(return_value=False)))
+
+    with patch("app.routes.guest_search.get_pool", return_value=mock_pool):
+        result = await _try_record_trial("somehash", _hash_ip(GUEST_TOKEN))
+
+    assert result == TrialClaim(allowed=False, claim_id=None, denial=denial)
+
+
+def test_guest_search_429_names_a_temporary_refusal(client):
+    refused = TrialClaim(allowed=False, claim_id=None, denial="guest_ip_limit")
+    with patch("app.routes.guest_search._try_record_trial", AsyncMock(return_value=refused)):
+        response = client.post(
+            "/v1/search/guest",
+            json={"session_token": GUEST_TOKEN, "query": "What is grace?", "filters": {"collections": ["bible"]}},
+        )
+
+    assert response.status_code == 429
+    assert response.json()["detail"] == "guest_ip_limit"
 
 
 @pytest.mark.asyncio
@@ -346,13 +385,15 @@ async def test_results_ready_is_emitted_before_explanations_finish():
             quota=3,
             ip_hash="somehash",
             session_token_hash="sessionhash",
-            claim=ALLOWED_CLAIM,
+            claim=TrialClaim(allowed=True, claim_id=CLAIM_ID, searches_used=3),
         ))
         first = await queue.get()
         second = await queue.get()
         await explanations_blocked.wait()
         assert '"type": "chunk"' in first
-        assert '"type": "results_ready"' in second
+        assert json.loads(second.removeprefix("data: ")) == {
+            "type": "results_ready", "result_count": 1, "trial_searches_used": 3,
+        }
         assert not task.done()
         release_explanations.set()
         await task
@@ -723,6 +764,46 @@ async def test_claim_imports_only_transfer_ready_searches_and_their_saved_chunks
 
 
 @pytest.mark.asyncio
+async def test_claim_imports_all_three_guest_searches():
+    """Each of a session's three trial searches becomes a search in the new account,
+    with its own results, and a saved passage from any of them becomes a bookmark."""
+    from app.routes.guest_search import claim_guest_session
+
+    trial_ids = [uuid.UUID(f"00000000-0000-0000-0000-00000000032{i}") for i in range(3)]
+    chunk_ids = [uuid.UUID(f"00000000-0000-0000-0000-00000000065{i}") for i in range(3)]
+    conn = AsyncMock()
+    conn.fetchval.side_effect = [False, None]
+    conn.fetch.side_effect = [
+        [{
+            "id": trial_id,
+            "query": f"question {i}",
+            "filters": {"collections": ["bible"], "translation": "CPDV", "quota": 3},
+            "result_count": 1,
+            "created_at": f"2026-12-1{i}T12:00:00Z",
+        } for i, trial_id in enumerate(trial_ids)],
+        *[[{"chunk_id": chunk_id, "rank": 1, "reranker_score": 0.9, "explanation": "Relevant"}]
+          for chunk_id in chunk_ids],
+    ]
+    conn.transaction = MagicMock(return_value=AsyncMock(
+        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
+    pool = MagicMock()
+    pool.acquire = MagicMock(return_value=AsyncMock(
+        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+
+    with patch("app.routes.guest_search.get_pool", return_value=pool):
+        result = await claim_guest_session(
+            ClaimGuestSessionRequest(session_token=GUEST_TOKEN, saved_chunk_ids=[chunk_ids[0], chunk_ids[2]]),
+            AuthUser(user_id="00000000-0000-0000-0000-000000000789"),
+        )
+
+    assert result.searches_imported == 3
+    assert result.passages_saved == 2
+    inserted = [call.args for call in conn.execute.await_args_list if "INSERT INTO searches" in call.args[0]]
+    assert [args[3] for args in inserted] == ["question 0", "question 1", "question 2"]
+    assert [call.args[1] for call in conn.fetch.await_args_list[1:]] == trial_ids
+
+
+@pytest.mark.asyncio
 async def test_claim_saves_and_confirms_the_complete_guest_preference_draft():
     from app.routes.guest_search import claim_guest_session
 
@@ -768,6 +849,53 @@ async def test_claim_saves_and_confirms_the_complete_guest_preference_draft():
     assert preference_upsert.args[2:] == (
         "WEB-C", ["bible"], 10, 3,
     )
+
+
+@pytest.mark.asyncio
+async def test_claim_keeps_an_existing_accounts_saved_preferences():
+    """Signing in to an account that already has settings keeps them; the guest's
+    draft only seeds an account with none (Carter, 20 Dec 2026). The claim still
+    returns the account's settings, which the web needs to finish the transfer."""
+    from app.routes.guest_search import claim_guest_session
+
+    current_user = "00000000-0000-0000-0000-000000000789"
+    account_preferences = {
+        "preferred_translation": "CPDV",
+        "default_collections": ["catechism", "summa"],
+        "default_quota": 5,
+        "last_standard_quota": 5,
+        "theme": "light",
+    }
+    conn = AsyncMock()
+    conn.fetchval.side_effect = [False, None]
+    conn.fetch.return_value = []
+    conn.fetchrow.side_effect = [None, account_preferences]  # the insert found a row
+    conn.transaction = MagicMock(return_value=AsyncMock(
+        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
+    pool = MagicMock()
+    pool.acquire = MagicMock(return_value=AsyncMock(
+        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+
+    with patch("app.routes.guest_search.get_pool", return_value=pool):
+        result = await claim_guest_session(
+            ClaimGuestSessionRequest(
+                session_token=GUEST_TOKEN,
+                preferences=GuestDraftPreferences(
+                    preferred_translation="CPDV",
+                    default_collections=["bible"],
+                    default_quota=10,
+                    last_standard_quota=3,
+                ),
+            ),
+            AuthUser(user_id=current_user),
+        )
+
+    assert result.preferences is not None
+    assert result.preferences.default_collections == ["catechism", "summa"]
+    assert result.preferences.default_quota == 5
+    insert, select = conn.fetchrow.await_args_list
+    assert "ON CONFLICT (user_id) DO NOTHING" in insert.args[0]
+    assert select.args[0].startswith("SELECT") and select.args[1:] == (uuid.UUID(current_user),)
 
 
 def test_claim_public_route_saves_and_confirms_guest_preferences(client):

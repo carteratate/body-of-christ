@@ -39,6 +39,16 @@ describe("Passage", () => {
     expect(container.querySelector("sup")).toBeNull();
   });
 
+  it("captions a condemned writer's document with its recorder (5.6a)", () => {
+    const label = "Letter of Arius to Eusebius of Nicomedia";
+    render(<Passage passage={passage({ voice: "condemned", unit_label: label })} highlighted={false}
+                    recordedBy="Socrates Scholasticus" />);
+    const caption = screen.getByText(label).closest("p")!;
+    expect(caption.textContent).toBe(
+      `${label} · by a writer the Church condemned; recorded by Socrates Scholasticus`);
+    expect(screen.getByText(TEXT).closest("[data-voice='condemned']")!.className).toContain("italic");
+  });
+
   it("renders exactly as today without the field", () => {
     // Recorded from master's Passage, before 2.4d.
     const { container } = render(<Passage passage={passage({ voice: undefined })} highlighted />);

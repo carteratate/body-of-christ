@@ -1,5 +1,6 @@
 "use client";
 
+import { GOLD_LIFT } from "@/lib/lift";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAppContext } from "@/components/layout/AppShell";
 import { RelevanceChart } from "@/components/discover/RelevanceChart";
@@ -137,7 +138,7 @@ export function DiscoverPage() {
             onClick={handleSubmit}
             disabled={loading || !query.trim()}
             aria-busy={loading || undefined}
-            className="grid min-h-9 place-items-center bg-brand-accent text-brand-bg rounded-lg px-4 text-base font-semibold hover:opacity-90 transition-opacity disabled:opacity-40 font-brand shrink-0"
+            className={`grid min-h-9 place-items-center bg-brand-accent text-brand-bg rounded-lg px-4 text-base font-semibold disabled:opacity-40 font-brand shrink-0 ${GOLD_LIFT}`}
           >
             {/* As on the search page: the label holds the width while the spinner shows. */}
             <span aria-hidden={loading || undefined} className={`brand-caps-trim col-start-1 row-start-1 ${loading ? "invisible" : ""}`}>Score</span>

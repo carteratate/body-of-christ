@@ -330,6 +330,29 @@ _RESTORE_PASSAGE_SQL = f"""
 """
 
 
+def saved_source(row, content: str | None, access, facts) -> ChunkSource:
+    """A stored passage row (`_RESTORE_COLUMNS`) as the `source` a result card reads:
+    reader access, source link and credit (#265, 2.4e), then the facts and passage
+    fields (2.4a), whose author, from the document or its work, replaces the row's.
+    Shared by history restore and the curated examples (`routes/examples.py`)."""
+    passage = facts.get(str(row["chunk_id"]))
+    card_access = access_fields(access, row["document_id"], row["unit_label"],
+                                chunk_id=row["chunk_id"], content=content)
+    return ChunkSource(**{
+        "collection": row["collection"],
+        "document_title": row["document_title"],
+        "author": row["author"],
+        "reference": row["reference"],
+        "document_id": str(row["document_id"]),
+        "position": row["position"],
+        "anchor": row["anchor"],
+        "chapter_key": row["chapter_key"],
+        "unit_label": row["unit_label"],
+        **card_access,
+        **(passage.source_fields(card_access["source_credit"]) if passage else {}),
+    })
+
+
 @router.get("/searches/{search_id}/results", response_model=SearchResultsResponse)
 async def get_search_results(
     search_id: str,
@@ -416,24 +439,7 @@ async def get_search_results(
         else None
     )
     def source(row, content: str | None) -> ChunkSource:
-        passage = facts.get(str(row["chunk_id"]))
-        card_access = access_fields(access, row["document_id"], row["unit_label"],
-                                    chunk_id=row["chunk_id"], content=content)
-        return ChunkSource(**{
-            "collection": row["collection"],
-            "document_title": row["document_title"],
-            "author": row["author"],
-            "reference": row["reference"],
-            "document_id": str(row["document_id"]),
-            "position": row["position"],
-            "anchor": row["anchor"],
-            "chapter_key": row["chapter_key"],
-            "unit_label": row["unit_label"],
-            **card_access,
-            # Facts and passage fields (2.4a); their author, from the document or its
-            # work, replaces the row's.
-            **(passage.source_fields(card_access["source_credit"]) if passage else {}),
-        })
+        return saved_source(row, content, access, facts)
 
     results = []
     for row in rows:

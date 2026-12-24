@@ -56,9 +56,8 @@ const STANDARD_QUOTAS = new Set<unknown>([3, 4, 5]);
 
 export const DEFAULT_GUEST_SEARCH_PREFERENCES: SearchPreferenceDraft = {
   preferred_translation: BIBLE_TRANSLATION,
-  default_collections: [
-    "bible", "catechism", "church-fathers", "summa", "councils", "papal",
-  ],
+  // A first search covers every collection (Carter, 17 Dec 2026).
+  default_collections: [...ALL_COLLECTION_KEYS],
   default_quota: 3,
   last_standard_quota: 3,
 };

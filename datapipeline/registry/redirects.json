@@ -26562,6 +26562,76 @@
   "added_by": "1.10b"
  },
  {
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "old_passage_id": "488d2938-65dc-5cd4-8960-f12b92d31bef",
+  "old_anchor": "ii.iv.ix/after-p4/after-p9/after-p13/after-p20/after-p24/after-p28/q-p32",
+  "new_passage_id": "6a8b411b-65d3-55b4-9053-d3b48aaebf87",
+  "new_anchor": "ii.iv.ix/after-p4/after-p9/after-p13/after-p20/after-p24/after-p28",
+  "kind": "moved",
+  "reason": "the volume's heading over the letter now opens its passage, so the letter takes the heading's place",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "old_passage_id": "9108489c-b8b2-59d5-b328-2905bdfd9a5a",
+  "old_anchor": "ii.iv.ix/after-p4/after-p9/after-p13/after-p20/q-p23",
+  "new_passage_id": "841f6156-0352-5e82-b78a-2662f1b14f30",
+  "new_anchor": "ii.iv.ix/after-p4/after-p9/after-p13/after-p20",
+  "kind": "moved",
+  "reason": "the volume's heading over the letter now opens its passage, so the letter takes the heading's place",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "old_passage_id": "8a63c89d-a999-5814-9170-6a13224d6680",
+  "old_anchor": "ii.iv.ix/after-p4/after-p9/after-p13/q-p17",
+  "new_passage_id": "88c63b36-f370-54f5-b9a9-ad9b2f358c6d",
+  "new_anchor": "ii.iv.ix/after-p4/after-p9/after-p13",
+  "kind": "moved",
+  "reason": "the volume's heading over the letter now opens its passage, so the letter takes the heading's place",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "old_passage_id": "37d263de-6956-5b98-adf6-39310bf358ba",
+  "old_anchor": "ii.iv.ix/after-p4/after-p9/after-p13/q-p17/from-ii.iv.ix-p18-2",
+  "new_passage_id": "5ab13a4c-305c-5849-b2a5-d04d20d55e8d",
+  "new_anchor": "ii.iv.ix/after-p4/after-p9/after-p13/from-ii.iv.ix-p18-2",
+  "kind": "moved",
+  "reason": "the volume's heading over the letter now opens its passage, so the letter takes the heading's place",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "old_passage_id": "67a32dd7-07c2-536a-8d5a-7e75d4808d5b",
+  "old_anchor": "ii.v.xxiii/after-p6/after-p9/after-p13/after-p18/after-p24/q-p27",
+  "new_passage_id": "627980b9-dcc5-5bf1-b169-2b687720da97",
+  "new_anchor": "ii.v.xxiii/after-p6/after-p9/after-p13/after-p18/after-p24",
+  "kind": "moved",
+  "reason": "the volume's heading over the letter now opens its passage, so the letter takes the heading's place",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "old_passage_id": "e536c006-8959-598f-a9a9-980845e20eef",
+  "old_anchor": "ii.v.xxiii/after-p6/after-p9/q-p12",
+  "new_passage_id": "a7cfbc93-6eb9-541b-8b03-3213a5ba8192",
+  "new_anchor": "ii.v.xxiii/after-p6/after-p9",
+  "kind": "moved",
+  "reason": "the volume's heading over the letter now opens its passage, so the letter takes the heading's place",
+  "added_by": "5.6a"
+ },
+ {
+  "document_id": "ef7fc070-dae9-5ac1-8186-80c52d9b93a8",
+  "old_passage_id": "4dc97b28-e282-57fd-86ef-921d1c7c033d",
+  "old_anchor": "ii.v.xxiii/after-p6/q-p8",
+  "new_passage_id": "07e77e54-3205-572d-8f0a-ff2e96b10a86",
+  "new_anchor": "ii.v.xxiii/after-p6",
+  "kind": "moved",
+  "reason": "the volume's heading over the letter now opens its passage, so the letter takes the heading's place",
+  "added_by": "5.6a"
+ },
+ {
   "document_id": "efc282b4-fe6a-5162-9e1b-8748c686dde1",
   "old_passage_id": "a1c0f0df-9196-5db2-9415-c5c552e6e3bc",
   "old_anchor": "vii.ii.vi/from-p2-2",
