@@ -148,6 +148,36 @@ export const PART: Record<"R" | "Y" | "P" | "C" | "H", { name: string; help: str
   },
 };
 
+// How each part is worked out, and what giving it more weight favours.
+export const PART_MATH: Record<"R" | "Y" | "P" | "C" | "H", { formula: string; rewards: string }> = {
+  R: {
+    formula: "100 × nDCG@10: grades of the first ten cards, earlier places counting more, against the best possible order.",
+    rewards: "putting exceptional passages first. Cards after the tenth earn nothing here.",
+  },
+  Y: {
+    formula: "100 × (1 − e^(−V/4)), where V adds 1 for an exceptional card, 0.6 for a strong one, 0.2 for a supporting one.",
+    rewards: "showing more good passages, though each adds less than the last. Long lists nearly all score high.",
+  },
+  P: {
+    formula: "100 × the average of 1 for a strong or exceptional card, 0.5 for a supporting one, 0 for a weaker one.",
+    rewards: "leaving out weak cards. A strong and an exceptional card count the same.",
+  },
+  C: {
+    formula: "25 × the judge's grade, 0 to 4, for how well the cards add to each other.",
+    rewards: "lists whose cards say different things. Most lists get a 3, so this part separates few.",
+  },
+  H: {
+    formula: "25 × the judge's grade, 0 to 4, for the whole list as a starting point.",
+    rewards: "lists the judge found good overall, gaps included. Most lists get a 3 here too.",
+  },
+};
+
+export const PRESETS: Record<string, { label: string; weights: Record<"R" | "Y" | "P" | "C" | "H", number> }> = {
+  original: { label: "Original", weights: { R: 0.3, Y: 0.25, P: 0.2, C: 0.15, H: 0.1 } },
+  balanced: { label: "Balanced", weights: { R: 0.25, Y: 0.2, P: 0.15, C: 0.2, H: 0.2 } },
+  reader: { label: "Reader-focused", weights: { R: 0.2, Y: 0.15, P: 0.15, C: 0.25, H: 0.25 } },
+};
+
 // The scoring controls (ProfileBar).
 export const WEIGHTS_HELP =
   "The overall score adds five parts, each out of 100, by these weights. Change a weight to see how the ranking " +

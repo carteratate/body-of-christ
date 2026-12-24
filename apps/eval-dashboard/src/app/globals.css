@@ -906,3 +906,68 @@ pre.prompt {
   border-color: var(--explore-line);
   background: var(--explore-bg);
 }
+
+/* The weighting controls of the final-selection view. */
+.weights {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+  max-width: 640px;
+}
+.weight {
+  display: grid;
+  grid-template-columns: 11em minmax(90px, 1fr) 4.5em auto;
+  gap: 8px;
+  align-items: center;
+}
+.weight input[type="number"] {
+  width: 4.5em;
+}
+@media (max-width: 560px) {
+  .weight {
+    grid-template-columns: 1fr 4.5em auto;
+  }
+  .weight label {
+    grid-column: 1 / -1;
+  }
+}
+button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  font-weight: 600;
+}
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  width: 260px;
+}
+.stack span {
+  height: 100%;
+  border-radius: 2px;
+}
+.nums span {
+  white-space: nowrap;
+  margin-right: 10px;
+}
+.key {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.part-R {
+  background: #2f5f9e;
+}
+.part-Y {
+  background: #1f8a70;
+}
+.part-P {
+  background: #c98a1b;
+}
+.part-C {
+  background: #8a5fb8;
+}
+.part-H {
+  background: #c4553b;
+}

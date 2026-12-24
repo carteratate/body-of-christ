@@ -1,11 +1,74 @@
 # Experiment 006: does the last step of a search show the right passages?
 
-**Status, 24 Dec 2026: stage 0 is done (built, tested, rehearsed), and Carter's review of it is worked
-in: a second version of the new prompt, and ten questions asked three times. Stage 1 waits for his
-approval of the final prompt and of the spend. No paid call and no judge request has been made.**
+**Status, 24 Dec 2026: stages 0, 1 and 2 are done, with the ten repeats and a follow-up study of one more
+setup (C5) on the same 30 questions. $1.12 of the $8 is spent. Stage 3 waits for Carter's decision.** Results are under
+"Results so far"; the plan below them is as it was agreed before any result.
 
 The goal it serves: how effectively does a search connect a person with the most worthwhile
 passages they could read to investigate their question for themselves?
+
+## Results so far
+
+On `development-30`: 28 averaged questions, two special ones reported apart. Points of 100, same number of cards everywhere.
+Ranges are 95%; "clear" means the stricter range, which allows for the number of comparisons, also stays off 0.
+
+| Change | Points | 95% range | Clear? | Better / same / worse |
+|---|---|---|---|---|
+| Adding the AI ranking (A → B) | +3.4 | 1.8 to 5.1 | yes | 22 / 3 / 3 |
+| No limit per work (B → C1) | +0.9 | 0.0 to 2.2 | no | 8 / 16 / 4 |
+| No place for every collection (B → C2) | +0.2 | 0.0 to 0.6 | no | 4 / 24 / 0 |
+| No limit per collection (B → C3) | +3.1 | 1.8 to 4.5 | yes | 23 / 3 / 2 |
+| None of the three rules (B → C4) | +6.7 | 4.1 to 9.9 | yes | 25 / 2 / 1 |
+| New prompt, no rules (C4 → E) | −0.7 | −1.9 to +0.3 | no | 11 / 4 / 13 |
+| New prompt, with rules (B → F) | +0.3 | −0.7 to +1.3 | no | 12 / 5 / 11 |
+| New prompt and no rules (B → E) | +6.0 | 3.1 to 9.3 | yes | 21 / 3 / 4 |
+
+- **Why all three together beat the sum:** the limit per work and the limit per collection block many of the same
+  passages, so lifting one leaves the other in the way.
+- **The new prompt** showed fewer exceptional passages without rules (−0.6 a question, 95% range −1.0 to −0.2).
+- **Repeats.** Removing the rules gained 9.4, 9.0 and 9.1 points on the ten repeated questions. The prompts differed by
+  less than a point, and the better one switched on 6 of 10. A repeated answer shows about 79% of the same cards.
+
+### Follow-up: only the place for every collection (C5, exploratory)
+
+**Exploratory: C5 was chosen after the stage-2 results, on the same questions.** It uses today's prompt and the saved
+answers, with no limit per work or per collection and the place for every collection kept, its thresholds unchanged. It
+bought nothing; the judge read 28 new lists and made 120 side-by-side choices on the subscription.
+
+| | Points | 95% range | Stricter range | Better / same / worse | Judge prefers C5 / other / tie / flips with order |
+|---|---|---|---|---|---|
+| C5 against production (B) | +5.9 | 3.2 to 9.1 | 2.5 to 10.6 | 25 / 1 / 2 | 24 / 2 / 0 / 2 |
+| C5 against no rules (C4) | −0.8 | −1.6 to −0.1 | −2.0 to +0.2 | 4 / 9 / 15 | 2 / 21 / 3 / 2 |
+
+- **What it swaps.** Over 28 questions, 50 passages come in and 50 go out. In: 7 strong, 18 supporting, 25 weak. Out: 3
+  exceptional, 23 strong, 16 supporting, 8 weak. 33 of the 50 bring a new collection and nothing else.
+- **Two mechanisms, to be kept apart.** Production's own rule added 7 passages on 6 questions: none strong, 6 weak. The other
+  43 were kept by this experiment: when it cuts a list to production's length, it spares a collection's last card.
+  Production has no such cut. So most of the measured cost belongs to the comparison's design, not to production's rule.
+- **The threshold.** The 10 introduced passages with an AI score of 0.60 or more were 7 strong and 3 supporting. The 40 below it had no
+  strong one. This is a reason to test a higher threshold, not evidence for a number: ten passages, looked at afterwards.
+- **Weights.** Three weightings (original 30/25/20/15/10, balanced 25/20/15/20/20, reader-focused 20/15/15/25/25 for ranking, useful
+  passages, precision, variety and usefulness) give the same order of all nine setups and the same best setup on all 28 questions.
+  C4's and C5's gains over production stay clear. C5 against C4 is about −0.8 under all three, never clear.
+- **Concentration.** Without rules a list averages 12.8 works instead of 16.2, and 34 to 36% of it from one collection instead
+  of 14%. Repeats rise from 3.7 to 5.0, while passages that add nothing fall from 3.4 to 0.9.
+- **Kinds of question** (small groups, descriptive). C4 gains most on questions about one work (+26, 2 questions) or one author
+  (+15, 2), and least on broad theological ones (+3.0, 18), where repeats rise.
+
+### What the scores miss
+
+- **Fulfilment.** `new-009` compares two encyclicals. *Rerum Novarum* never reached the last step: the search found 12
+  passages, and the limit of 10 per collection before the last step went to *Centesimus Annus*. C4 still scores 77.5 and C5 81.2. No
+  setup under test can repair this. Fulfilment is recorded as a possible future dimension; no score changed.
+- **Useful passages fills up:** it reaches 95 with 12 exceptional or 20 strong cards.
+- **Three parts overlap.** From setup to setup, ranking, useful passages and precision move together (0.61 to 0.81), and together
+  hold 75% of the original weight. Variety and usefulness hardly move with them (0.35 or less).
+- **Exceptional passages earn little:** swapping a strong card for an exceptional one adds 1.0 point in a list of 5 and 0.2
+  in a list of 20. Precision counts the two alike, and 23% of exceptional cards stand after place 10, where ranking stops counting.
+- **Variety and usefulness are coarse:** mostly 3 of 4, and often unchanged when the overall score moves by 5 points or more.
+- **Discovery is only partly measured.** Saved grades say whether a passage is good and different from the rest of its list, not
+  whether the reader would have met it anyway. That needs new grading.
+- **One judge** gave the grades and the side-by-side choices, so their agreement is not independent evidence.
 
 ## The step under test
 
@@ -30,6 +93,7 @@ setup reads. So a difference between setups can only come from the last step.
 | C2 | `C2-no-guarantee` | Today's ranking, no guaranteed collections | today’s prompt | all but the place for every collection |
 | C3 | `C3-no-quota` | Today's ranking, no limit per collection | today’s prompt | all but the limit per collection |
 | C4 | `C4-relaxed` | Today's ranking, none of the three rules | today’s prompt | none |
+| C5 | `C5-guarantee-only` | Follow-up, added after stage 2 | today’s prompt | only the place for every collection |
 | E | `E-holistic-relaxed` | New prompt, none of the three rules | new prompt | none |
 | F | `F-holistic-constrained` | New prompt, with the three rules | new prompt | all three |
 | D | `D-judge-pick` | The judge's own pick | the judge's grades | none |
@@ -222,6 +286,12 @@ CLAUDE_CONFIG_DIR=$HOME/.claude-a .venv/bin/python -m theoeval.judge judge --run
 # then
 ... stability --run exp006-dev-30
 ... stability --run exp006-dev-75 --repeats-of exp006-dev-30    # after stage 3: the same repeats beside the final result
+
+# The follow-up with C5: a run of its own, so exp006-dev-30 stays as it was
+... build --suite development-30 --run exp006-dev-30-c5 --follow-up
+... judge-plan --run exp006-dev-30-c5       # then judge exp006-dev-30-c5-judge as above
+... analyse --run exp006-dev-30-c5
+... follow-up --run exp006-dev-30-c5        # swaps, weights, kinds of question; free, rerun any time
 ```
 
 `--cap` is one cap for the whole experiment: every search and answer so far counts against it, so give
@@ -240,7 +310,7 @@ Use at most two database connections and one run at a time (the commands do the 
 | Answers and spend | `.../exp006/answers/<question>/`, `.../exp006/ledger.jsonl` |
 | Runs | `~/.local/share/theoeval/runs/exp006-*`; grades in `<run>-earlier` (reused) and `<run>-judge` (new) |
 | Grade pool | `~/.local/share/theoeval/pools/exp006-pool` |
-| Dashboard | a run's **Final selection** tab: `/runs/<run>/selection`, and `/runs/<run>/selection/<question>` |
+| Dashboard | a run's **Final selection** tab: `/runs/<run>/selection`, and `/runs/<run>/selection/<question>`; the follow-up at `/runs/<run>/selection/follow-up`; try other weights at `/runs/<run>/selection#weights` |
 
 21 of the 75 questions are frozen, rebuilt from the runs `final-pick-30`, `stability-prod` and `trial3-live` against corpus
 `batch-15-2026-12` (`chunks-batch-15-2026-12`, 109,511 passages). Check that the live corpus is still that

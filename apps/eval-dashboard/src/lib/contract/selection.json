@@ -1,4 +1,5 @@
 {
+ "follow_up": false,
  "indicators": {
   "billing": [],
   "final_selection": true,
@@ -881,6 +882,7 @@
       "wins": 2
      }
     },
+    "exploratory": false,
     "first": "A-cohere-only",
     "measures": {
      "C": {
@@ -1419,6 +1421,7 @@
       "wins": 2
      }
     },
+    "exploratory": false,
     "first": "B-production",
     "measures": {
      "C": {
@@ -1957,6 +1960,7 @@
       "wins": 1
      }
     },
+    "exploratory": false,
     "first": "B-production",
     "measures": {
      "C": {

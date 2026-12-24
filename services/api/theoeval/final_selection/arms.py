@@ -37,6 +37,7 @@ ALL, NONE = Policy(), Policy(source_cap=False, guarantee=False, quota=False)
 
 A, B = "A-cohere-only", "B-production"
 C1, C2, C3, C4 = "C1-no-source-cap", "C2-no-guarantee", "C3-no-quota", "C4-relaxed"
+C5 = "C5-guarantee-only"
 E, F = "E-holistic-relaxed", "F-holistic-constrained"
 D = "D-judge-pick"  # not an arm: built from the grades (oracle.py), never ranked beside these
 
@@ -64,7 +65,16 @@ ARMS: tuple[Arm, ...] = (
     Arm(F, "F", "New prompt, with the three rules",
         "The new prompt's answer, with production's three rules picking from it.", HOLISTIC, ALL),
 )
-BY_ID = {a.arm_id: a for a in ARMS}
+# Added after the development-30 results were read, so what it shows is exploratory. A run holds
+# it only when built with ``--follow-up``; the experiment's own stages keep their eight setups.
+FOLLOW_UP: tuple[Arm, ...] = (
+    Arm(C5, "C5", "Today's ranking, only the guaranteed collections",
+        "The same AI answer as production, without the limits per work and per collection. The rule that "
+        "gives every collection with something fit to show one place is kept.",
+        PRODUCTION, Policy(source_cap=False, quota=False)),
+)
+WITH_FOLLOW_UP = (*ARMS[:6], *FOLLOW_UP, *ARMS[6:])
+BY_ID = {a.arm_id: a for a in WITH_FOLLOW_UP}
 
 # (first, second, what the difference tells). Declared before any result: these are the
 # comparisons the report leads with, and anything else is exploratory.
@@ -79,7 +89,12 @@ COMPARISONS: tuple[tuple[str, str, str], ...] = (
     (F, E, "Removing the rules from the new prompt's ranking"),
     (B, E, "The whole change: the new prompt and no rules"),
 )
+FOLLOW_UP_COMPARISONS: tuple[tuple[str, str, str], ...] = (
+    (B, C5, "Removing both limits, keeping every collection's place"),
+    (C4, C5, "Putting back a place for every collection"),
+)
 # Reversible pairs judged side by side, both ways round.
 HEAD_TO_HEAD = ((B, E), (B, C4))
+FOLLOW_UP_HEAD_TO_HEAD = ((B, C5), (C4, C5))
 # prompt x rules: (production, rules), (production, none), (new, rules), (new, none)
 FACTORIAL = {"today_rules": B, "today_free": C4, "new_rules": F, "new_free": E}
