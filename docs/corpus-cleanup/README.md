@@ -54,7 +54,7 @@ How:
 
 ## 4. Review before the PR
 
-Before opening the PR, run a Sol loop on the change (the `sol-loop` skill, `.agents/skills/sol-loop/SKILL.md`). Sol reviews through the Codex CLI, the implementer fixes what holds up, and the loop repeats until Sol would merge the change or the skill's round budget ends. The intent given to Sol names the item and asks it to check two things:
+Before opening the PR, run a Sol loop on the change (the `sol-loop` skill, `.agents/skills/sol-loop/SKILL.md`). An Opus 5.6 subagent reviews, the implementer fixes what holds up, and the loop repeats until the reviewer would merge the change or the skill's round budget ends. The intent given to the reviewer names the item and asks it to check two things:
 - the code against the item's spec and acceptance checks;
 - the spec commit against D1 to D12 and the rules in section 3.
 

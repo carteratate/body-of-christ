@@ -19,6 +19,8 @@
   /* A raised (hovered or focused) card: darker than the surface, still above the page. */
   --color-brand-surface-hover: color-mix(in srgb, var(--color-brand-surface), var(--color-brand-contrast-dark) 12%);
   --color-brand-accent:  #C4972A;
+  /* A raised (hovered or focused) gold button: the accent brightened toward white. */
+  --color-brand-accent-hover: color-mix(in srgb, var(--color-brand-accent), var(--color-brand-contrast-light) 14%);
   --color-brand-primary: #EAE6DC;
   /* Secondary text. The lightest of its hue that reads at WCAG's 4.5:1 on every collection
      card tint and on the page and panel backgrounds (20 Nov 2026; was #7A8099, 2.1:1). */
@@ -84,6 +86,7 @@ body {
     --color-brand-surface: #e3dbc8;
     --color-brand-surface-hover: color-mix(in srgb, var(--color-brand-surface), var(--color-brand-primary) 6%);
     --color-brand-accent:  #C4972A;
+    --color-brand-accent-hover: color-mix(in srgb, var(--color-brand-accent), var(--color-brand-contrast-light) 14%);
     --color-brand-primary: #1a1610;
     /* The same rule for Ivory Vault (20 Nov 2026; was #6a6050, 3.3:1). */
     --color-brand-muted:   #534B3F;

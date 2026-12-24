@@ -1,17 +1,19 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { SourcesPage } from "./SourcesPage";
 import { navigations } from "@/test/next-link-mock";
 import { hasReaderReturnMarker } from "@/lib/readerNavigation";
 import type { SourceDocument } from "@/lib/api";
+import { peekGuestSessionTag } from "@/lib/trial";
 
 const state = vi.hoisted(() => ({
   token: "user-a",
   listReadingProgress: vi.fn(),
   sources: [] as SourceDocument[],
+  guestGate: null as null | { requestSignup: ReturnType<typeof vi.fn> },
 }));
 
 vi.mock("next/link", () => import("@/test/next-link-mock"));
@@ -26,6 +28,7 @@ vi.mock("@/components/layout/AppShell", () => ({
     reloadSources: vi.fn(),
   }),
 }));
+vi.mock("@/components/layout/guestGate", () => ({ useGuestGate: () => state.guestGate }));
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   listReadingProgress: state.listReadingProgress,
@@ -35,12 +38,14 @@ beforeEach(() => {
   state.token = "user-a";
   state.listReadingProgress.mockReset();
   state.sources = [];
+  state.guestGate = null;
 });
 
 afterEach(() => {
   cleanup();
   navigations.length = 0;
   sessionStorage.clear();
+  localStorage.clear();
 });
 
 describe("SourcesPage Continue Reading", () => {
@@ -304,15 +309,52 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
   });
 
   it("keeps the text search's flat list, limited to the chosen collection", async () => {
-    // "um" matches Rerum Novarum (encyclicals) as well as two Vatican II documents.
+    // "Vatican II" reads the council field; the chosen collection still limits the list.
     await choose("councils");
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "um" } });
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "vatican ii" } });
 
-    expect(screen.getByText("2 documents")).toBeTruthy();
+    expect(screen.getByText("3 documents")).toBeTruthy();
     expect(screen.queryByRole("button", { name: /Second Vatican Council/ })).toBeNull();
     expect(screen.queryByText(/councils ·/)).toBeNull();
     expect(screen.getAllByRole("link").map((a) => a.textContent?.split(/\d/)[0].trim()))
-      .toEqual(["Sacrosanctum Concilium", "Lumen Gentium"]);
+      .toEqual(VAT2);
+
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "rerum novarum" } });
+    expect(screen.getByText(/No documents match .rerum novarum. in Councils\./)).toBeTruthy();
+  });
+
+  it("ranks the best match first and forgives spelling", async () => {
+    render(<SourcesPage />);
+    const search = await screen.findByRole("searchbox");
+    fireEvent.change(search, { target: { value: "aquinas summa" } });
+    expect(screen.getAllByRole("link").map((a) => a.textContent)).toEqual([expect.stringContaining("Summa Theologiae")]);
+    fireEvent.change(search, { target: { value: "luman gentium" } });
+    expect(screen.getAllByRole("link").map((a) => a.textContent?.split(/\d/)[0].trim())).toEqual(["Lumen Gentium"]);
+  });
+
+  it("clears the search with its button or Escape", async () => {
+    render(<SourcesPage />);
+    const search = await screen.findByRole("searchbox");
+    expect(screen.queryByRole("button", { name: "Clear search" })).toBeNull();
+    fireEvent.change(search, { target: { value: "trent" } });
+    fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect((search as HTMLInputElement).value).toBe("");
+    expect(document.activeElement).toBe(search);
+    fireEvent.change(search, { target: { value: "trent" } });
+    fireEvent.keyDown(search, { key: "Escape" });
+    expect((search as HTMLInputElement).value).toBe("");
+  });
+
+  it("keeps the search and collection for the tab, as on returning from a document", async () => {
+    const first = render(<SourcesPage />);
+    fireEvent.change(await screen.findByRole("combobox"), { target: { value: "councils" } });
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "trent" } });
+    first.unmount();
+
+    render(<SourcesPage />);
+    expect(((await screen.findByRole("searchbox")) as HTMLInputElement).value).toBe("trent");
+    expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("councils");
+    expect(screen.getAllByRole("link").map((a) => a.textContent?.split(/\d/)[0].trim())).toEqual(["Council of Trent"]);
   });
 });
 
@@ -339,5 +381,113 @@ describe("SourcesPage held texts (corpus cleanup 4.3)", () => {
     expect(levate.textContent).toContain("· Unofficial· 1 text read online");
     expect(levate.getAttribute("href")).toMatch(/^\/reader\/levate\?/);
     expect(screen.getAllByTestId("held-count")).toHaveLength(2);
+  });
+});
+
+
+describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
+  const library = [
+    { id: "doc-found", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "papal", translation: null, chunk_count: 50, metadata: {}, reader_access: "full" },
+    { id: "doc-other", title: "Quadragesimo Anno", author: "Pope Pius XI", year: 1931, collection: "papal", translation: null, chunk_count: 60, metadata: {}, reader_access: "full" },
+    { id: "doc-excerpt", title: "Libertas", author: "Pope Leo XIII", year: 1888, collection: "papal", translation: null, chunk_count: 40, metadata: {},
+      reader_access: "excerpt", source_url: "https://www.vatican.va/libertas.html" },
+  ] as unknown as SourceDocument[];
+
+  beforeEach(() => localStorage.setItem("tc_guest_session", "guest-session-token-with-at-least-32-chars"));
+
+  function saveGuestResults(documentIds: string[]) {
+    sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
+      savedAt: Date.now(), query: "just wage", searchId: null, collections: ["papal"], translation: "vatican",
+      quota: 3, visibleCollections: ["papal"], outcome: "success", collectionOutcomes: {},
+      passages: documentIds.map((id, i) => ({ chunk_id: `c${i}`, content: "", score: 1, source: { collection: "papal", document_id: id, document_title: "", author: null } })),
+    }));
+  }
+
+  it("opens the documents the guest's search found in the guest reader, and asks to sign up for the rest", async () => {
+    state.token = null as unknown as string;
+    state.sources = library;
+    state.guestGate = { requestSignup: vi.fn() };
+    saveGuestResults(["doc-found"]);
+    render(<SourcesPage isGuest />);
+
+    const found = await screen.findByRole("link", { name: /Rerum Novarum/ });
+    expect(found.getAttribute("href")).toMatch(/^\/reader\/guest\/doc-found\?from=library&/);
+
+    const other = screen.getByRole("button", { name: /Quadragesimo Anno/ });
+    fireEvent.click(other);
+    expect(state.guestGate.requestSignup).toHaveBeenCalledWith("library");
+
+    // An excerpt-only document still links to its source, for anyone.
+    expect(screen.getByRole("link", { name: /Libertas/ }).getAttribute("href")).toBe("https://www.vatican.va/libertas.html");
+  });
+
+  it("never opens on the signed-in Library's saved search", async () => {
+    sessionStorage.setItem("theocorpus-library-search", JSON.stringify({ query: "augustine", collection: "all" }));
+    state.token = null as unknown as string;
+    state.sources = library;
+    state.guestGate = { requestSignup: vi.fn() };
+    render(<SourcesPage isGuest />);
+
+    await screen.findByRole("button", { name: /Rerum Novarum/ });
+    expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
+    sessionStorage.clear();
+  });
+
+  it("opens the documents of every guest search kept in this browser, and of one completed in another tab", async () => {
+    state.token = null as unknown as string;
+    state.sources = library;
+    state.guestGate = { requestSignup: vi.fn() };
+    saveGuestResults(["doc-found"]);
+    const kept = (key: string, documentId: string) => JSON.stringify({
+      session: peekGuestSessionTag(), key, startedAt: Date.now() - 60_000, savedAt: Date.now() - 60_000,
+      query: key, searchId: null, collections: ["papal"], translation: "vatican",
+      quota: 3, visibleCollections: ["papal"], outcome: "success", collectionOutcomes: {},
+      passages: [{ chunk_id: `c-${key}`, content: "", score: 1, source: { collection: "papal", document_id: documentId, document_title: "", author: null } }],
+    });
+    localStorage.setItem("theocorpus-guest-search:earlier", kept("earlier", "doc-other"));
+    render(<SourcesPage isGuest />);
+    expect((await screen.findByRole("link", { name: /Rerum Novarum/ })).getAttribute("href"))
+      .toMatch(/^\/reader\/guest\/doc-found\?/);
+    expect(screen.getByRole("link", { name: /Quadragesimo Anno/ }).getAttribute("href"))
+      .toMatch(/^\/reader\/guest\/doc-other\?/);
+
+    // Another tab completes a search: its storage event unlocks that search's documents.
+    const other = { ...library[1], id: "doc-third", title: "Mater et Magistra" } as SourceDocument;
+    state.sources = [...library, other];
+    cleanup();
+    render(<SourcesPage isGuest />);
+    expect(await screen.findByRole("button", { name: /Mater et Magistra/ })).toBeTruthy();
+    localStorage.setItem("theocorpus-guest-search:third", kept("third", "doc-third"));
+    act(() => { window.dispatchEvent(new StorageEvent("storage", { key: "theocorpus-guest-search:third" })); });
+    expect((await screen.findByRole("link", { name: /Mater et Magistra/ })).getAttribute("href"))
+      .toMatch(/^\/reader\/guest\/doc-third\?/);
+  });
+
+  it("shows no Continue Reading and asks for no reading places without an account", async () => {
+    state.token = null as unknown as string;
+    state.sources = library;
+    state.guestGate = { requestSignup: vi.fn() };
+    render(<SourcesPage isGuest />);
+
+    await screen.findByRole("button", { name: /Rerum Novarum/ });
+    expect(screen.queryByText("Continue Reading")).toBeNull();
+    expect(state.listReadingProgress).not.toHaveBeenCalled();
+    // No account banner: public-domain documents open without one.
+    expect(screen.queryByRole("button", { name: "create a free account" })).toBeNull();
+  });
+
+  it("opens public-domain full-text documents for a guest; others still ask to sign up", async () => {
+    state.token = null as unknown as string;
+    state.sources = library.map((d) => (/Rerum Novarum/.test(d.title) ? { ...d, open_to_guests: true } : d));
+    state.guestGate = { requestSignup: vi.fn() };
+    render(<SourcesPage isGuest />);
+
+    const open = await screen.findByRole("link", { name: /Rerum Novarum/ });
+    expect(open.getAttribute("href")).toContain("/reader/guest/");
+    // A full-text document not marked open (e.g. not public domain) still asks to sign up.
+    fireEvent.click(screen.getByRole("button", { name: /Quadragesimo Anno/ }));
+    expect(state.guestGate.requestSignup).toHaveBeenCalledWith("library");
+    // An excerpt-only one still links to its official source.
+    expect(screen.getByRole("link", { name: /Libertas/ }).getAttribute("href")).toBe("https://www.vatican.va/libertas.html");
   });
 });
