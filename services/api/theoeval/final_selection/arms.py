@@ -69,15 +69,15 @@ BY_ID = {a.arm_id: a for a in ARMS}
 # (first, second, what the difference tells). Declared before any result: these are the
 # comparisons the report leads with, and anything else is exploratory.
 COMPARISONS: tuple[tuple[str, str, str], ...] = (
-    (A, B, "What the final AI step adds"),
-    (B, C1, "What the limit per work does"),
-    (B, C2, "What guaranteeing every collection does"),
-    (B, C3, "What the limit per collection does"),
-    (B, C4, "What the three rules do together"),
-    (C4, E, "What the new prompt does without the rules"),
-    (B, F, "What the new prompt does with the rules"),
-    (F, E, "What the rules do to the new prompt's ranking"),
-    (B, E, "The whole change: new prompt and no rules, against production"),
+    (A, B, "Adding the final AI step"),
+    (B, C1, "Removing the limit per work"),
+    (B, C2, "Removing the place for every collection"),
+    (B, C3, "Removing the limit per collection"),
+    (B, C4, "Removing all three rules"),
+    (C4, E, "The new prompt, when there are no rules"),
+    (B, F, "The new prompt, with the rules kept"),
+    (F, E, "Removing the rules from the new prompt's ranking"),
+    (B, E, "The whole change: the new prompt and no rules"),
 )
 # Reversible pairs judged side by side, both ways round.
 HEAD_TO_HEAD = ((B, E), (B, C4))

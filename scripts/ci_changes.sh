@@ -15,7 +15,8 @@
 #
 # Documentation is docs/ and any *.md, except docs/adr/, which datapipeline tests read
 # (tests/test_papal_held.py checks ADR 0001's table), and docs/eval/trials.md, whose
-# commands services/api/tests/test_theoeval_trials.py holds equal to `trial show`. The workflow file counts for both.
+# commands services/api/tests/test_theoeval_trials.py holds equal to `trial show`, and
+# docs/eval/experiment-006.md, whose two prompts test_theoeval_final_selection.py checks. The workflow file counts for both.
 # When a test starts reading a file outside these rules, add it here.
 #
 #   git diff --name-only HEAD^1 HEAD | scripts/ci_changes.sh
@@ -32,7 +33,7 @@ while IFS= read -r path; do
       web=true ;;
   esac
   case "$path" in
-    docs/adr/*|docs/eval/trials.md) tests=true ;;
+    docs/adr/*|docs/eval/trials.md|docs/eval/experiment-006.md) tests=true ;;
     docs/*|*.md) ;;
     *) tests=true ;;
   esac

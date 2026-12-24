@@ -1,0 +1,5577 @@
+{
+ "indicators": {
+  "billing": [],
+  "final_selection": true,
+  "fixture": false,
+  "judge_backends": [
+   "claude-subscription"
+  ],
+  "mode": "offline",
+  "notes": [
+   "Replayed: the searches repeat a recorded"
+  ],
+  "replay": true,
+  "sources": [
+   "replay"
+  ],
+  "synthetic_judgments": false
+ },
+ "report": {
+  "arms": [
+   {
+    "arm_id": "A-cohere-only",
+    "dropped": [],
+    "label": "No final AI ranking",
+    "letter": "A",
+    "plain": "Skips the final AI step. Candidates stay",
+    "ranking": "cohere"
+   },
+   {
+    "arm_id": "B-production",
+    "dropped": [],
+    "label": "Production today",
+    "letter": "B",
+    "plain": "What the site does now: the final AI ste",
+    "ranking": "production"
+   },
+   {
+    "arm_id": "C1-no-source-cap",
+    "dropped": [
+     "source_cap"
+    ],
+    "label": "Today's ranking, no limit per work",
+    "letter": "C1",
+    "plain": "The same AI answer as production, withou",
+    "ranking": "production"
+   }
+  ],
+  "averages": {
+   "A-cohere-only": {
+    "C": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "H": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "P": {
+     "mean": 35.41666666666667,
+     "n": 2
+    },
+    "Q": {
+     "mean": 51.444072551046766,
+     "n": 2
+    },
+    "R": {
+     "mean": 24.24837075911963,
+     "n": 2
+    },
+    "Y": {
+     "mean": 73.34491195991018,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": 15,
+     "n": 2
+    },
+    "base": {
+     "mean": 32.694072551046766,
+     "n": 2
+    },
+    "cautions": {
+     "mean": 5.5,
+     "n": 2
+    },
+    "collections": {
+     "mean": 8,
+     "n": 2
+    },
+    "exceptional": {
+     "mean": 2,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 46.66666666666667,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 46.66666666666667,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 5.5,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 5.5,
+     "n": 2
+    },
+    "length": {
+     "mean": 24,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 18.603443310417205,
+     "n": 2
+    },
+    "regret": {
+     "mean": 41.531639701448405,
+     "n": 2
+    },
+    "repeats": {
+     "mean": 0,
+     "n": 2
+    },
+    "strong": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 22.916666666666668,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 6,
+     "n": 2
+    },
+    "weak": {
+     "mean": 12.5,
+     "n": 2
+    }
+   },
+   "B-production": {
+    "C": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "H": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "P": {
+     "mean": 76.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": 84.67864861662112,
+     "n": 2
+    },
+    "R": {
+     "mean": 89.91627165288597,
+     "n": 2
+    },
+    "Y": {
+     "mean": 95.01506848302134,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": 4.5,
+     "n": 2
+    },
+    "base": {
+     "mean": 65.92864861662112,
+     "n": 2
+    },
+    "cautions": {
+     "mean": 0,
+     "n": 2
+    },
+    "collections": {
+     "mean": 9,
+     "n": 2
+    },
+    "exceptional": {
+     "mean": 3,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 25,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": 8.297063635874053,
+     "n": 2
+    },
+    "repeats": {
+     "mean": 0,
+     "n": 2
+    },
+    "strong": {
+     "mean": 13,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 64.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 6,
+     "n": 2
+    },
+    "weak": {
+     "mean": 3,
+     "n": 2
+    }
+   },
+   "C1-no-source-cap": {
+    "C": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "H": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "P": {
+     "mean": 77.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": 85.68065220755034,
+     "n": 2
+    },
+    "R": {
+     "mean": 92.19430116092533,
+     "n": 2
+    },
+    "Y": {
+     "mean": 95.48944743709094,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": 4,
+     "n": 2
+    },
+    "base": {
+     "mean": 66.93065220755034,
+     "n": 2
+    },
+    "cautions": {
+     "mean": 0,
+     "n": 2
+    },
+    "collections": {
+     "mean": 9,
+     "n": 2
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 25,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": 7.295060044944833,
+     "n": 2
+    },
+    "repeats": {
+     "mean": 0,
+     "n": 2
+    },
+    "strong": {
+     "mean": 13,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 66.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 5.5,
+     "n": 2
+    },
+    "weak": {
+     "mean": 3,
+     "n": 2
+    }
+   },
+   "C2-no-guarantee": {
+    "C": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "H": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "P": {
+     "mean": 77.625,
+     "n": 2
+    },
+    "Q": {
+     "mean": 85.00364861662112,
+     "n": 2
+    },
+    "R": {
+     "mean": 89.91627165288597,
+     "n": 2
+    },
+    "Y": {
+     "mean": 95.01506848302134,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": 4.5,
+     "n": 2
+    },
+    "base": {
+     "mean": 66.25364861662112,
+     "n": 2
+    },
+    "cautions": {
+     "mean": 0,
+     "n": 2
+    },
+    "collections": {
+     "mean": 8.5,
+     "n": 2
+    },
+    "exceptional": {
+     "mean": 3,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 24.5,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": 7.972063635874051,
+     "n": 2
+    },
+    "repeats": {
+     "mean": 0,
+     "n": 2
+    },
+    "strong": {
+     "mean": 13,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 65.33333333333334,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 6,
+     "n": 2
+    },
+    "weak": {
+     "mean": 2.5,
+     "n": 2
+    }
+   },
+   "C3-no-quota": {
+    "C": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "H": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "P": {
+     "mean": 82.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": 86.10072687343082,
+     "n": 2
+    },
+    "R": {
+     "mean": 89.91627165288597,
+     "n": 2
+    },
+    "Y": {
+     "mean": 95.90338151026012,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "base": {
+     "mean": 67.35072687343082,
+     "n": 2
+    },
+    "cautions": {
+     "mean": 0,
+     "n": 2
+    },
+    "collections": {
+     "mean": 9,
+     "n": 2
+    },
+    "exceptional": {
+     "mean": 3,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 25,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": 6.874985379064356,
+     "n": 2
+    },
+    "repeats": {
+     "mean": 0,
+     "n": 2
+    },
+    "strong": {
+     "mean": 14,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 68.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 7,
+     "n": 2
+    },
+    "weak": {
+     "mean": 1,
+     "n": 2
+    }
+   },
+   "C4-relaxed": {
+    "C": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "H": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "P": {
+     "mean": 87.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": 88.0146494388259,
+     "n": 2
+    },
+    "R": {
+     "mean": 92.19430116092533,
+     "n": 2
+    },
+    "Y": {
+     "mean": 96.8254363621932,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": 2,
+     "n": 2
+    },
+    "base": {
+     "mean": 69.2646494388259,
+     "n": 2
+    },
+    "cautions": {
+     "mean": 0,
+     "n": 2
+    },
+    "collections": {
+     "mean": 8,
+     "n": 2
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 25,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": 4.961062813669265,
+     "n": 2
+    },
+    "repeats": {
+     "mean": 0,
+     "n": 2
+    },
+    "strong": {
+     "mean": 15,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 74.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 6.5,
+     "n": 2
+    },
+    "weak": {
+     "mean": 0,
+     "n": 2
+    }
+   },
+   "E-holistic-relaxed": {
+    "C": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "H": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "P": {
+     "mean": 87.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": 89.42336085850258,
+     "n": 2
+    },
+    "R": {
+     "mean": 96.89000589318093,
+     "n": 2
+    },
+    "Y": {
+     "mean": 96.8254363621932,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": 2,
+     "n": 2
+    },
+    "base": {
+     "mean": 70.67336085850258,
+     "n": 2
+    },
+    "cautions": {
+     "mean": 0,
+     "n": 2
+    },
+    "collections": {
+     "mean": 8,
+     "n": 2
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 25,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "regret": {
+     "mean": 3.5523513939925877,
+     "n": 2
+    },
+    "repeats": {
+     "mean": 0,
+     "n": 2
+    },
+    "strong": {
+     "mean": 15,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 74.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 6.5,
+     "n": 2
+    },
+    "weak": {
+     "mean": 0,
+     "n": 2
+    }
+   },
+   "F-holistic-constrained": {
+    "C": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "H": {
+     "mean": 75.0,
+     "n": 2
+    },
+    "P": {
+     "mean": 79.16666666666666,
+     "n": 2
+    },
+    "Q": {
+     "mean": 87.46636199150909,
+     "n": 2
+    },
+    "R": {
+     "mean": 96.89000589318093,
+     "n": 2
+    },
+    "Y": {
+     "mean": 95.2641075608859,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": 4.5,
+     "n": 2
+    },
+    "base": {
+     "mean": 68.71636199150909,
+     "n": 2
+    },
+    "cautions": {
+     "mean": 0,
+     "n": 2
+    },
+    "collections": {
+     "mean": 8.5,
+     "n": 2
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 24,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "regret": {
+     "mean": 5.509350260986082,
+     "n": 2
+    },
+    "repeats": {
+     "mean": 0,
+     "n": 2
+    },
+    "strong": {
+     "mean": 12.5,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 66.66666666666667,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 6,
+     "n": 2
+    },
+    "weak": {
+     "mean": 2,
+     "n": 2
+    }
+   }
+  },
+  "cohere_only": {
+   "outside_pool": [],
+   "passages": 0,
+   "questions": 3
+  },
+  "comparisons": [
+   {
+    "asks": "Adding the final AI step",
+    "at_natural_length": {
+     "P": {
+      "better": "up",
+      "effect": 13.244653939917246,
+      "interval": [
+       38.416666666666664,
+       42.75
+      ],
+      "losses": 0,
+      "mean": 40.58333333333333,
+      "median": 40.58333333333333,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 38.416666666666664,
+       "legacy-019": 42.75
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "R": {
+      "better": "up",
+      "effect": 39.53332474309464,
+      "interval": [
+       64.4933420037661,
+       66.84245978376659
+      ],
+      "losses": 0,
+      "mean": 65.66790089376634,
+      "median": 65.66790089376634,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 64.4933420037661,
+       "legacy-019": 66.84245978376659
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "Y": {
+      "better": "up",
+      "effect": 8.774353419279823,
+      "interval": [
+       19.92380395504655,
+       23.41650909117577
+      ],
+      "losses": 0,
+      "mean": 21.67015652311116,
+      "median": 21.67015652311116,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 19.92380395504655,
+       "legacy-019": 23.41650909117577
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "base": {
+      "better": "up",
+      "effect": 19.226542469856064,
+      "interval": [
+       32.01228692322479,
+       34.45686520792391
+      ],
+      "losses": 0,
+      "mean": 33.23457606557435,
+      "median": 33.23457606557435,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 32.01228692322479,
+       "legacy-019": 34.45686520792391
+      },
+      "ties": 0,
+      "wins": 2
+     }
+    },
+    "first": "A-cohere-only",
+    "measures": {
+     "C": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "H": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "P": {
+      "better": "up",
+      "effect": 13.244653939917246,
+      "interval": [
+       38.416666666666664,
+       42.75
+      ],
+      "losses": 0,
+      "mean": 40.58333333333333,
+      "median": 40.58333333333333,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 38.416666666666664,
+       "legacy-019": 42.75
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "Q": {
+      "better": "up",
+      "effect": 19.226542469856064,
+      "interval": [
+       32.01228692322479,
+       34.45686520792391
+      ],
+      "losses": 0,
+      "mean": 33.23457606557435,
+      "median": 33.23457606557435,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 32.01228692322479,
+       "legacy-019": 34.45686520792391
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "R": {
+      "better": "up",
+      "effect": 39.53332474309464,
+      "interval": [
+       64.4933420037661,
+       66.84245978376659
+      ],
+      "losses": 0,
+      "mean": 65.66790089376634,
+      "median": 65.66790089376634,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 64.4933420037661,
+       "legacy-019": 66.84245978376659
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "Y": {
+      "better": "up",
+      "effect": 8.774353419279823,
+      "interval": [
+       19.92380395504655,
+       23.41650909117577
+      ],
+      "losses": 0,
+      "mean": 21.67015652311116,
+      "median": 21.67015652311116,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 19.92380395504655,
+       "legacy-019": 23.41650909117577
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "avoidable_misses": {
+      "better": "down",
+      "effect": -4.949747468305833,
+      "interval": [
+       -12.0,
+       -9.0
+      ],
+      "losses": 2,
+      "mean": -10.5,
+      "median": -10.5,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -9,
+       "legacy-019": -12
+      },
+      "ties": 0,
+      "wins": 0
+     },
+     "base": {
+      "better": "up",
+      "effect": 19.226542469856064,
+      "interval": [
+       32.01228692322479,
+       34.45686520792391
+      ],
+      "losses": 0,
+      "mean": 33.23457606557435,
+      "median": 33.23457606557435,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 32.01228692322479,
+       "legacy-019": 34.45686520792391
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "cautions": {
+      "better": "down",
+      "effect": -2.5927248643506746,
+      "interval": [
+       -7.0,
+       -4.0
+      ],
+      "losses": 2,
+      "mean": -5.5,
+      "median": -5.5,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -7,
+       "legacy-019": -4
+      },
+      "ties": 0,
+      "wins": 0
+     },
+     "exceptional": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       2.0
+      ],
+      "losses": 0,
+      "mean": 1.0,
+      "median": 1.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 2,
+       "legacy-019": 0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "exceptional_recall": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       66.66666666666666
+      ],
+      "losses": 0,
+      "mean": 33.33333333333333,
+      "median": 33.33333333333333,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 66.66666666666666,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "exceptional_retention": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       66.66666666666666
+      ],
+      "losses": 0,
+      "mean": 33.33333333333333,
+      "median": 33.33333333333333,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 66.66666666666666,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "first_exceptional": {
+      "better": "down",
+      "effect": -1.2727922061357855,
+      "interval": [
+       -7.0,
+       -2.0
+      ],
+      "losses": 2,
+      "mean": -4.5,
+      "median": -4.5,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -2,
+       "legacy-019": -7
+      },
+      "ties": 0,
+      "wins": 0
+     },
+     "first_strong": {
+      "better": "down",
+      "effect": -1.2727922061357855,
+      "interval": [
+       -7.0,
+       -2.0
+      ],
+      "losses": 2,
+      "mean": -4.5,
+      "median": -4.5,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -2,
+       "legacy-019": -7
+      },
+      "ties": 0,
+      "wins": 0
+     },
+     "ndcg3": {
+      "better": "up",
+      "effect": 1.977617864959554,
+      "interval": [
+       39.18076602727351,
+       82.79311337916559
+      ],
+      "losses": 0,
+      "mean": 60.98693970321955,
+      "median": 60.98693970321955,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 39.18076602727351,
+       "legacy-019": 82.79311337916559
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "regret": {
+      "better": "down",
+      "effect": -19.226542469856064,
+      "interval": [
+       -34.45686520792391,
+       -32.01228692322479
+      ],
+      "losses": 2,
+      "mean": -33.23457606557435,
+      "median": -33.23457606557435,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -32.01228692322479,
+       "legacy-019": -34.45686520792391
+      },
+      "ties": 0,
+      "wins": 0
+     },
+     "repeats": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "strong": {
+      "better": "up",
+      "effect": 2.6870057685088806,
+      "interval": [
+       7.0,
+       12.0
+      ],
+      "losses": 0,
+      "mean": 9.5,
+      "median": 9.5,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 7,
+       "legacy-019": 12
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "strong_precision": {
+      "better": "up",
+      "effect": 4.648048574999572,
+      "interval": [
+       34.83333333333333,
+       47.33333333333333
+      ],
+      "losses": 0,
+      "mean": 41.08333333333333,
+      "median": 41.08333333333333,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 34.83333333333333,
+       "legacy-019": 47.33333333333333
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "supporting": {
+      "better": null,
+      "effect": 0.0,
+      "interval": [
+       -2.0,
+       2.0
+      ],
+      "losses": 1,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 2,
+       "legacy-019": -2
+      },
+      "ties": 0,
+      "wins": 1
+     },
+     "weak": {
+      "better": "down",
+      "effect": -13.435028842544401,
+      "interval": [
+       -10.0,
+       -9.0
+      ],
+      "losses": 2,
+      "mean": -9.5,
+      "median": -9.5,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -10,
+       "legacy-019": -9
+      },
+      "ties": 0,
+      "wins": 0
+     }
+    },
+    "same_length": 0,
+    "second": "B-production",
+    "strict_interval": [
+     32.01228692322479,
+     34.45686520792391
+    ],
+    "top10": {
+     "P": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       70.0,
+       70.0
+      ],
+      "losses": 0,
+      "mean": 70.0,
+      "median": 70.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 70.0,
+       "legacy-019": 70.0
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "R": {
+      "better": "up",
+      "effect": 39.53332474309464,
+      "interval": [
+       64.4933420037661,
+       66.84245978376659
+      ],
+      "losses": 0,
+      "mean": 65.66790089376634,
+      "median": 65.66790089376634,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 64.4933420037661,
+       "legacy-019": 66.84245978376659
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "Y": {
+      "better": "up",
+      "effect": 20.77290363759303,
+      "interval": [
+       44.12317714910469,
+       47.23292634001868
+      ],
+      "losses": 0,
+      "mean": 45.678051744561685,
+      "median": 45.678051744561685,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 44.12317714910469,
+       "legacy-019": 47.23292634001868
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "base": {
+      "better": "up",
+      "effect": 43.05109229128686,
+      "interval": [
+       44.37879688840601,
+       45.860969520134645
+      ],
+      "losses": 0,
+      "mean": 45.11988320427032,
+      "median": 45.11988320427032,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 44.37879688840601,
+       "legacy-019": 45.860969520134645
+      },
+      "ties": 0,
+      "wins": 2
+     }
+    }
+   },
+   {
+    "asks": "Removing the limit per work",
+    "at_natural_length": {
+     "P": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       2.0
+      ],
+      "losses": 0,
+      "mean": 1.0,
+      "median": 1.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 2.0,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "R": {
+      "better": "up",
+      "effect": 0.7071067811865476,
+      "interval": [
+       0.0,
+       4.556059016078734
+      ],
+      "losses": 0,
+      "mean": 2.278029508039367,
+      "median": 2.278029508039367,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 4.556059016078734
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "Y": {
+      "better": "up",
+      "effect": 14.153918773035388,
+      "interval": [
+       0.45067975241008185,
+       0.4980781557291465
+      ],
+      "losses": 0,
+      "mean": 0.47437895406961417,
+      "median": 0.47437895406961417,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.45067975241008185,
+       "legacy-019": 0.4980781557291465
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "base": {
+      "better": "up",
+      "effect": 1.4479354318397328,
+      "interval": [
+       0.5126699381025333,
+       1.4913372437559076
+      ],
+      "losses": 0,
+      "mean": 1.0020035909292204,
+      "median": 1.0020035909292204,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.5126699381025333,
+       "legacy-019": 1.4913372437559076
+      },
+      "ties": 0,
+      "wins": 2
+     }
+    },
+    "first": "B-production",
+    "measures": {
+     "C": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "H": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "P": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       2.0
+      ],
+      "losses": 0,
+      "mean": 1.0,
+      "median": 1.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 2.0,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "Q": {
+      "better": "up",
+      "effect": 1.4479354318397328,
+      "interval": [
+       0.5126699381025333,
+       1.4913372437559076
+      ],
+      "losses": 0,
+      "mean": 1.0020035909292204,
+      "median": 1.0020035909292204,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.5126699381025333,
+       "legacy-019": 1.4913372437559076
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "R": {
+      "better": "up",
+      "effect": 0.7071067811865476,
+      "interval": [
+       0.0,
+       4.556059016078734
+      ],
+      "losses": 0,
+      "mean": 2.278029508039367,
+      "median": 2.278029508039367,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 4.556059016078734
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "Y": {
+      "better": "up",
+      "effect": 14.153918773035388,
+      "interval": [
+       0.45067975241008185,
+       0.4980781557291465
+      ],
+      "losses": 0,
+      "mean": 0.47437895406961417,
+      "median": 0.47437895406961417,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.45067975241008185,
+       "legacy-019": 0.4980781557291465
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "avoidable_misses": {
+      "better": "down",
+      "effect": -0.7071067811865475,
+      "interval": [
+       -1.0,
+       0.0
+      ],
+      "losses": 1,
+      "mean": -0.5,
+      "median": -0.5,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -1,
+       "legacy-019": 0
+      },
+      "ties": 1,
+      "wins": 0
+     },
+     "base": {
+      "better": "up",
+      "effect": 1.4479354318397328,
+      "interval": [
+       0.5126699381025333,
+       1.4913372437559076
+      ],
+      "losses": 0,
+      "mean": 1.0020035909292204,
+      "median": 1.0020035909292204,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.5126699381025333,
+       "legacy-019": 1.4913372437559076
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "cautions": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "exceptional": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       1.0
+      ],
+      "losses": 0,
+      "mean": 0.5,
+      "median": 0.5,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 1
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "exceptional_recall": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       20.0
+      ],
+      "losses": 0,
+      "mean": 10.0,
+      "median": 10.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 20.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "exceptional_retention": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       20.0
+      ],
+      "losses": 0,
+      "mean": 10.0,
+      "median": 10.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 20.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "first_exceptional": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "first_strong": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "ndcg3": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "regret": {
+      "better": "down",
+      "effect": -1.4479354318397328,
+      "interval": [
+       -1.4913372437559076,
+       -0.5126699381025333
+      ],
+      "losses": 2,
+      "mean": -1.0020035909292204,
+      "median": -1.0020035909292204,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -0.5126699381025333,
+       "legacy-019": -1.4913372437559076
+      },
+      "ties": 0,
+      "wins": 0
+     },
+     "repeats": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "strong": {
+      "better": "up",
+      "effect": 0.0,
+      "interval": [
+       -1.0,
+       1.0
+      ],
+      "losses": 1,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 1,
+       "legacy-019": -1
+      },
+      "ties": 0,
+      "wins": 1
+     },
+     "strong_precision": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       4.0
+      ],
+      "losses": 0,
+      "mean": 2.0,
+      "median": 2.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 4.0,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "supporting": {
+      "better": null,
+      "effect": -0.7071067811865475,
+      "interval": [
+       -1.0,
+       0.0
+      ],
+      "losses": 1,
+      "mean": -0.5,
+      "median": -0.5,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -1,
+       "legacy-019": 0
+      },
+      "ties": 1,
+      "wins": 0
+     },
+     "weak": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     }
+    },
+    "same_length": 2,
+    "second": "C1-no-source-cap",
+    "strict_interval": [
+     0.5126699381025333,
+     1.4913372437559076
+    ],
+    "top10": {
+     "P": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "R": {
+      "better": "up",
+      "effect": 0.7071067811865476,
+      "interval": [
+       0.0,
+       4.556059016078734
+      ],
+      "losses": 0,
+      "mean": 2.278029508039367,
+      "median": 2.278029508039367,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 4.556059016078734
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "Y": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       1.5730268998951402
+      ],
+      "losses": 0,
+      "mean": 0.7865134499475701,
+      "median": 0.7865134499475701,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 1.5730268998951402
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "base": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       1.760074429797399
+      ],
+      "losses": 0,
+      "mean": 0.8800372148986995,
+      "median": 0.8800372148986995,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 1.760074429797399
+      },
+      "ties": 1,
+      "wins": 1
+     }
+    }
+   },
+   {
+    "asks": "Removing the place for every collection",
+    "at_natural_length": {
+     "P": {
+      "better": "up",
+      "effect": 0.7071067811865476,
+      "interval": [
+       0.0,
+       3.25
+      ],
+      "losses": 0,
+      "mean": 1.625,
+      "median": 1.625,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 3.25,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "R": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "Y": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "base": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       0.6500000000000057
+      ],
+      "losses": 0,
+      "mean": 0.32500000000000284,
+      "median": 0.32500000000000284,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.6500000000000057,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     }
+    },
+    "first": "B-production",
+    "measures": {
+     "C": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "H": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "P": {
+      "better": "up",
+      "effect": 0.7071067811865476,
+      "interval": [
+       0.0,
+       3.25
+      ],
+      "losses": 0,
+      "mean": 1.625,
+      "median": 1.625,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 3.25,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "Q": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       0.6500000000000057
+      ],
+      "losses": 0,
+      "mean": 0.32500000000000284,
+      "median": 0.32500000000000284,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.6500000000000057,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "R": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "Y": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "avoidable_misses": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "base": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       0.6500000000000057
+      ],
+      "losses": 0,
+      "mean": 0.32500000000000284,
+      "median": 0.32500000000000284,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.6500000000000057,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "cautions": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "exceptional": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "exceptional_recall": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "exceptional_retention": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "first_exceptional": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "first_strong": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "ndcg3": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "regret": {
+      "better": "down",
+      "effect": -0.7071067811865475,
+      "interval": [
+       -0.6500000000000057,
+       0.0
+      ],
+      "losses": 1,
+      "mean": -0.32500000000000284,
+      "median": -0.32500000000000284,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -0.6500000000000057,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 0
+     },
+     "repeats": {
+      "better": "down",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "strong": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "strong_precision": {
+      "better": "up",
+      "effect": 0.7071067811865476,
+      "interval": [
+       0.0,
+       2.6666666666666714
+      ],
+      "losses": 0,
+      "mean": 1.3333333333333357,
+      "median": 1.3333333333333357,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 2.6666666666666714,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "supporting": {
+      "better": null,
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0,
+       "legacy-019": 0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "weak": {
+      "better": "down",
+      "effect": -0.7071067811865475,
+      "interval": [
+       -1.0,
+       0.0
+      ],
+      "losses": 1,
+      "mean": -0.5,
+      "median": -0.5,
+      "n": 2,
+      "per_question": {
+       "legacy-007": -1,
+       "legacy-019": 0
+      },
+      "ties": 1,
+      "wins": 0
+     }
+    },
+    "same_length": 1,
+    "second": "C2-no-guarantee",
+    "strict_interval": [
+     0.0,
+     0.6500000000000057
+    ],
+    "top10": {
+     "P": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "R": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "Y": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "base": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     }
+    }
+   }
+  ],
+  "coverage": {
+   "graded": 195,
+   "left_out": [],
+   "no_whole_list_grade": {
+    "A-cohere-only": [],
+    "B-production": [],
+    "C1-no-source-cap": [],
+    "C2-no-guarantee": [],
+    "C3-no-quota": [],
+    "C4-relaxed": [],
+    "E-holistic-relaxed": [],
+    "F-holistic-constrained": []
+   },
+   "open": 2,
+   "passages": 195,
+   "questions": 3,
+   "scored": 2,
+   "special": [
+    "new-019"
+   ]
+  },
+  "experiment": "exp006",
+  "fates": {
+   "display_budget": "It ranked below the last place",
+   "near_duplicate": "It is nearly the same text as a neighbou",
+   "other": "Left out",
+   "quota_cap": "Its collection already had 3 passages",
+   "score_floor": "The ranking scored it too low to show",
+   "source_cap": "Its work already had 2 passages"
+  },
+  "interaction": {
+   "P": {
+    "cells": {
+     "new_free": 87.0,
+     "new_rules": 79.16666666666666,
+     "today_free": 87.0,
+     "today_rules": 76.0
+    },
+    "interaction": -3.1666666666666643,
+    "interval": [
+     -3.25,
+     -3.0833333333333286
+    ],
+    "n": 2,
+    "prompt_with_rules": 3.1666666666666643,
+    "prompt_without_rules": 0.0
+   },
+   "Q": {
+    "cells": {
+     "new_free": 89.42336085850258,
+     "new_rules": 87.46636199150909,
+     "today_free": 88.0146494388259,
+     "today_rules": 84.67864861662112
+    },
+    "interaction": -1.3790019552112938,
+    "interval": [
+     -2.108003910422582,
+     -0.6500000000000057
+    ],
+    "n": 2,
+    "prompt_with_rules": 2.7877133748879714,
+    "prompt_without_rules": 1.4087114196766777
+   },
+   "R": {
+    "cells": {
+     "new_free": 96.89000589318093,
+     "new_rules": 96.89000589318093,
+     "today_free": 92.19430116092533,
+     "today_rules": 89.91627165288597
+    },
+    "interaction": -2.278029508039367,
+    "interval": [
+     -4.556059016078734,
+     0.0
+    ],
+    "n": 2,
+    "prompt_with_rules": 6.973734240294959,
+    "prompt_without_rules": 4.695704732255592
+   },
+   "Y": {
+    "cells": {
+     "new_free": 96.8254363621932,
+     "new_rules": 95.2641075608859,
+     "today_free": 96.8254363621932,
+     "today_rules": 95.01506848302134
+    },
+    "interaction": -0.24903907786457324,
+    "interval": [
+     -0.4980781557291465,
+     0.0
+    ],
+    "n": 2,
+    "prompt_with_rules": 0.24903907786457324,
+    "prompt_without_rules": 0.0
+   },
+   "base": {
+    "cells": {
+     "new_free": 70.67336085850258,
+     "new_rules": 68.71636199150909,
+     "today_free": 69.2646494388259,
+     "today_rules": 65.92864861662112
+    },
+    "interaction": -1.3790019552112938,
+    "interval": [
+     -2.108003910422582,
+     -0.6500000000000057
+    ],
+    "n": 2,
+    "prompt_with_rules": 2.7877133748879714,
+    "prompt_without_rules": 1.4087114196766777
+   }
+  },
+  "judges": [
+   "claude-subscription: claude-opus-5-6"
+  ],
+  "lengths": {
+   "legacy-007": {
+    "A-cohere-only": 24,
+    "B-production": 25,
+    "C1-no-source-cap": 25,
+    "C2-no-guarantee": 24,
+    "C3-no-quota": 25,
+    "C4-relaxed": 25,
+    "E-holistic-relaxed": 25,
+    "F-holistic-constrained": 24,
+    "matched": 25
+   },
+   "legacy-019": {
+    "A-cohere-only": 24,
+    "B-production": 25,
+    "C1-no-source-cap": 25,
+    "C2-no-guarantee": 25,
+    "C3-no-quota": 25,
+    "C4-relaxed": 25,
+    "E-holistic-relaxed": 25,
+    "F-holistic-constrained": 24,
+    "matched": 25
+   },
+   "new-019": {
+    "A-cohere-only": 24,
+    "B-production": 25,
+    "C1-no-source-cap": 25,
+    "C2-no-guarantee": 24,
+    "C3-no-quota": 25,
+    "C4-relaxed": 25,
+    "E-holistic-relaxed": 25,
+    "F-holistic-constrained": 25,
+    "matched": 25
+   }
+  },
+  "losses": {
+   "A-cohere-only": {
+    "available": {
+     "3": 33,
+     "4": 8
+    },
+    "avoidable": {
+     "3": 26,
+     "4": 4
+    },
+    "by_fate": {
+     "3": {
+      "near_duplicate": 4,
+      "quota_cap": 10,
+      "source_cap": 12
+     },
+     "4": {
+      "near_duplicate": 3,
+      "source_cap": 1
+     }
+    }
+   },
+   "B-production": {
+    "available": {
+     "3": 33,
+     "4": 8
+    },
+    "avoidable": {
+     "3": 7,
+     "4": 2
+    },
+    "by_fate": {
+     "3": {
+      "near_duplicate": 3,
+      "quota_cap": 2,
+      "source_cap": 2
+     },
+     "4": {
+      "near_duplicate": 1,
+      "source_cap": 1
+     }
+    }
+   },
+   "C1-no-source-cap": {
+    "available": {
+     "3": 33,
+     "4": 8
+    },
+    "avoidable": {
+     "3": 7,
+     "4": 1
+    },
+    "by_fate": {
+     "3": {
+      "near_duplicate": 3,
+      "quota_cap": 4
+     },
+     "4": {
+      "near_duplicate": 1
+     }
+    }
+   },
+   "C2-no-guarantee": {
+    "available": {
+     "3": 33,
+     "4": 8
+    },
+    "avoidable": {
+     "3": 7,
+     "4": 2
+    },
+    "by_fate": {
+     "3": {
+      "near_duplicate": 3,
+      "quota_cap": 2,
+      "source_cap": 2
+     },
+     "4": {
+      "near_duplicate": 1,
+      "source_cap": 1
+     }
+    }
+   },
+   "C3-no-quota": {
+    "available": {
+     "3": 33,
+     "4": 8
+    },
+    "avoidable": {
+     "3": 5,
+     "4": 2
+    },
+    "by_fate": {
+     "3": {
+      "near_duplicate": 3,
+      "source_cap": 2
+     },
+     "4": {
+      "near_duplicate": 1,
+      "source_cap": 1
+     }
+    }
+   },
+   "C4-relaxed": {
+    "available": {
+     "3": 33,
+     "4": 8
+    },
+    "avoidable": {
+     "3": 3,
+     "4": 1
+    },
+    "by_fate": {
+     "3": {
+      "near_duplicate": 3
+     },
+     "4": {
+      "near_duplicate": 1
+     }
+    }
+   },
+   "E-holistic-relaxed": {
+    "available": {
+     "3": 33,
+     "4": 8
+    },
+    "avoidable": {
+     "3": 3,
+     "4": 1
+    },
+    "by_fate": {
+     "3": {
+      "near_duplicate": 3
+     },
+     "4": {
+      "near_duplicate": 1
+     }
+    }
+   },
+   "F-holistic-constrained": {
+    "available": {
+     "3": 33,
+     "4": 8
+    },
+    "avoidable": {
+     "3": 8,
+     "4": 1
+    },
+    "by_fate": {
+     "3": {
+      "near_duplicate": 3,
+      "quota_cap": 2,
+      "source_cap": 3
+     },
+     "4": {
+      "near_duplicate": 1
+     }
+    }
+   }
+  },
+  "measures": {
+   "C": {
+    "better": "up",
+    "formula": "25 × the judge's 0–4 grade",
+    "label": "Variety",
+    "margin": 0.5,
+    "plain": "Do the passages add different things? Th",
+    "unit": "points"
+   },
+   "H": {
+    "better": "up",
+    "formula": "25 × the judge's 0–4 grade",
+    "label": "Usefulness as a whole",
+    "margin": 0.5,
+    "plain": "The judge's grade of the whole list as a",
+    "unit": "points"
+   },
+   "P": {
+    "better": "up",
+    "formula": "100 × mean of [0, 0, 0.5, 1, 1] by grade",
+    "label": "Precision",
+    "margin": 0.5,
+    "plain": "How much of what is shown is worth readi",
+    "unit": "points"
+   },
+   "Q": {
+    "better": "up",
+    "formula": "0.30 R + 0.25 Y + 0.20 P + 0.15 C + 0.10",
+    "label": "Overall score",
+    "margin": 0.5,
+    "plain": "The five quality parts, weighted and add",
+    "unit": "points"
+   },
+   "R": {
+    "better": "up",
+    "formula": "100 × nDCG@10 against the best order of ",
+    "label": "Ranking",
+    "margin": 0.5,
+    "plain": "Are the best passages near the top?",
+    "unit": "points"
+   },
+   "Y": {
+    "better": "up",
+    "formula": "100 × (1 − e^(−V/4)), V = Σ [0, 0, 0.2, ",
+    "label": "Useful passages",
+    "margin": 0.5,
+    "plain": "How much valuable material is shown; eac",
+    "unit": "points"
+   },
+   "avoidable_misses": {
+    "better": "down",
+    "formula": "count of missed passages graded 3 or 4 w",
+    "label": "Strong passages passed over for weaker o",
+    "margin": 0,
+    "plain": "Strong or exceptional passages left out ",
+    "unit": "passages"
+   },
+   "base": {
+    "better": "up",
+    "formula": "0.30 R + 0.25 Y + 0.20 P (out of 75)",
+    "label": "Points from the passages alone",
+    "margin": 0.5,
+    "plain": "Ranking, useful passages and precision t",
+    "unit": "points"
+   },
+   "cautions": {
+    "better": "down",
+    "formula": "count",
+    "label": "Cards with an attribution warning",
+    "margin": 0,
+    "plain": "Cards where the judge saw a risk of misl",
+    "unit": "cards"
+   },
+   "collections": {
+    "better": null,
+    "formula": "count",
+    "label": "Collections shown",
+    "margin": 0,
+    "plain": "How many of the nine collections appear.",
+    "unit": "collections"
+   },
+   "exceptional": {
+    "better": "up",
+    "formula": "count",
+    "label": "Exceptional cards",
+    "margin": 0,
+    "plain": "Cards graded 4.",
+    "unit": "cards"
+   },
+   "exceptional_recall": {
+    "better": "up",
+    "formula": "100 × exceptional shown ÷ exceptional in",
+    "label": "Exceptional passages shown",
+    "margin": 0.5,
+    "plain": "Of the exceptional passages available, t",
+    "unit": "%"
+   },
+   "exceptional_retention": {
+    "better": "up",
+    "formula": "100 × exceptional shown ÷ min(exceptiona",
+    "label": "Exceptional places used",
+    "margin": 0.5,
+    "plain": "The same, but fair when there are more e",
+    "unit": "%"
+   },
+   "first_exceptional": {
+    "better": "down",
+    "formula": "position; no value when none is shown",
+    "label": "First exceptional card at",
+    "margin": 0,
+    "plain": "Position of the first card graded 4.",
+    "unit": "position"
+   },
+   "first_strong": {
+    "better": "down",
+    "formula": "position; no value when none is shown",
+    "label": "First strong card at",
+    "margin": 0,
+    "plain": "Position of the first card graded 3 or 4",
+    "unit": "position"
+   },
+   "length": {
+    "better": null,
+    "formula": "count",
+    "label": "Cards shown",
+    "margin": 0,
+    "plain": "How long the list is.",
+    "unit": "cards"
+   },
+   "ndcg3": {
+    "better": "up",
+    "formula": "100 × nDCG@3",
+    "label": "Ranking, top 3",
+    "margin": 0.5,
+    "plain": "The ranking score for the first three ca",
+    "unit": "points"
+   },
+   "regret": {
+    "better": "down",
+    "formula": "best possible passage points − this setu",
+    "label": "Points short of the best possible",
+    "margin": 0.5,
+    "plain": "How far the passage points fall below th",
+    "unit": "points"
+   },
+   "repeats": {
+    "better": "down",
+    "formula": "count",
+    "label": "Cards that repeat",
+    "margin": 0,
+    "plain": "Cards the judge of the whole list called",
+    "unit": "cards"
+   },
+   "strong": {
+    "better": "up",
+    "formula": "count",
+    "label": "Strong cards",
+    "margin": 0,
+    "plain": "Cards graded 3.",
+    "unit": "cards"
+   },
+   "strong_precision": {
+    "better": "up",
+    "formula": "100 × cards graded 3 or 4 ÷ cards shown",
+    "label": "Share of cards that are strong",
+    "margin": 0.5,
+    "plain": "Of the cards shown, the share graded 3 o",
+    "unit": "%"
+   },
+   "supporting": {
+    "better": null,
+    "formula": "count",
+    "label": "Supporting cards",
+    "margin": 0,
+    "plain": "Cards graded 2.",
+    "unit": "cards"
+   },
+   "weak": {
+    "better": "down",
+    "formula": "count",
+    "label": "Weak or irrelevant cards",
+    "margin": 0,
+    "plain": "Cards graded 0 or 1.",
+    "unit": "cards"
+   }
+  },
+  "natural": {
+   "A-cohere-only": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 35.41666666666667,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 24.24837075911963,
+     "n": 2
+    },
+    "Y": {
+     "mean": 73.34491195991018,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 32.694072551046766,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 2,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 46.66666666666667,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 46.66666666666667,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 5.5,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 5.5,
+     "n": 2
+    },
+    "length": {
+     "mean": 24,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 18.603443310417205,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 22.916666666666668,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 6,
+     "n": 2
+    },
+    "weak": {
+     "mean": 12.5,
+     "n": 2
+    }
+   },
+   "B-production": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 76.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 89.91627165288597,
+     "n": 2
+    },
+    "Y": {
+     "mean": 95.01506848302134,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 65.92864861662112,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 25,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 13,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 64.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 6,
+     "n": 2
+    },
+    "weak": {
+     "mean": 3,
+     "n": 2
+    }
+   },
+   "C1-no-source-cap": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 77.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 92.19430116092533,
+     "n": 2
+    },
+    "Y": {
+     "mean": 95.48944743709094,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 66.93065220755034,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 25,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 13,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 66.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 5.5,
+     "n": 2
+    },
+    "weak": {
+     "mean": 3,
+     "n": 2
+    }
+   },
+   "C2-no-guarantee": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 77.625,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 89.91627165288597,
+     "n": 2
+    },
+    "Y": {
+     "mean": 95.01506848302134,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 66.25364861662112,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 24.5,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 13,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 65.33333333333334,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 6,
+     "n": 2
+    },
+    "weak": {
+     "mean": 2.5,
+     "n": 2
+    }
+   },
+   "C3-no-quota": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 70.3125,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 89.91627165288597,
+     "n": 2
+    },
+    "Y": {
+     "mean": 96.62505762570193,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 65.19364590229128,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 32,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 14,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 53.125,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 11,
+     "n": 2
+    },
+    "weak": {
+     "mean": 4,
+     "n": 2
+    }
+   },
+   "C4-relaxed": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 61.04651162790698,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 92.19430116092533,
+     "n": 2
+    },
+    "Y": {
+     "mean": 97.9732780893118,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 64.36091219618694,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 43,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 15,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 43.02325581395349,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 15.5,
+     "n": 2
+    },
+    "weak": {
+     "mean": 9,
+     "n": 2
+    }
+   },
+   "E-holistic-relaxed": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 59.015151515151516,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 96.89000589318093,
+     "n": 2
+    },
+    "Y": {
+     "mean": 97.9732780893118,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 65.36335159331253,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 44.5,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 15,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 41.59090909090909,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 15.5,
+     "n": 2
+    },
+    "weak": {
+     "mean": 10.5,
+     "n": 2
+    }
+   },
+   "F-holistic-constrained": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 79.16666666666666,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 96.89000589318093,
+     "n": 2
+    },
+    "Y": {
+     "mean": 95.2641075608859,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 68.71636199150909,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 24,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 12.5,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 66.66666666666667,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 6,
+     "n": 2
+    },
+    "weak": {
+     "mean": 2,
+     "n": 2
+    }
+   }
+  },
+  "online_cost": {
+   "holistic-v1": {
+    "answers": 3,
+    "cost_per_search": 0.00669,
+    "input_tokens": 29250,
+    "output_tokens": 700,
+    "refused_answers": 1,
+    "seconds_median": 0.0,
+    "seconds_slowest": 0.0
+   },
+   "production": {
+    "answers": 3,
+    "cost_per_search": 0.00669,
+    "input_tokens": 29250,
+    "output_tokens": 700,
+    "refused_answers": 0,
+    "seconds_median": 0.0,
+    "seconds_slowest": 0.0
+   }
+  },
+  "pool": "exp006-pool/v1+58302d1609be",
+  "preferences": [
+   {
+    "depends_on_order": 2,
+    "first": "B-production",
+    "not_judged": 0,
+    "prefers_first": 0,
+    "prefers_second": 0,
+    "same_list": 0,
+    "second": "E-holistic-relaxed",
+    "share_second": null,
+    "tie": 0
+   },
+   {
+    "depends_on_order": 2,
+    "first": "B-production",
+    "not_judged": 0,
+    "prefers_first": 0,
+    "prefers_second": 0,
+    "same_list": 0,
+    "second": "C4-relaxed",
+    "share_second": null,
+    "tie": 0
+   }
+  ],
+  "prompt_diff": [
+   "--- production",
+   "+++ holistic-v1",
+   "@@ -1 +1,3 @@"
+  ],
+  "prompts": {
+   "holistic-v1": {
+    "sha256": "446556d4d4e7afc38376632d1e65f28be73ba4c9",
+    "text": "Help the reader investigate this questio",
+    "words": 937
+   },
+   "production": {
+    "sha256": "0892abc655b218192b6c783935b9fdcdbe9727c8",
+    "text": "Score Catholic theological passages for ",
+    "words": 592
+   }
+  },
+  "questions": [
+   {
+    "avoidable": 5,
+    "case_id": "legacy-007",
+    "changed": {
+     "A-cohere-only>B-production": true,
+     "B-production>C1-no-source-cap": true,
+     "B-production>C2-no-guarantee": true,
+     "B-production>C3-no-quota": true,
+     "B-production>C4-relaxed": true,
+     "B-production>E-holistic-relaxed": true,
+     "B-production>F-holistic-constrained": true,
+     "C4-relaxed>E-holistic-relaxed": true,
+     "F-holistic-constrained>E-holistic-relaxed": true
+    },
+    "complete": true,
+    "difficulty": "medium",
+    "matched_count": 25,
+    "missed_exceptional": 0,
+    "pool": {
+     "by_grade": {
+      "0": 12,
+      "1": 15,
+      "2": 17,
+      "3": 18,
+      "4": 3
+     },
+     "graded": 65,
+     "size": 65
+    },
+    "profile": "open",
+    "question": "What does the Church teach about killing",
+    "scores": {
+     "A-cohere-only": {
+      "Q": 54.135854230286895,
+      "base": 35.385854230286895
+     },
+     "B-production": {
+      "Q": 86.14814115351169,
+      "base": 67.39814115351169
+     },
+     "C1-no-source-cap": {
+      "Q": 86.66081109161422,
+      "base": 67.91081109161422
+     },
+     "C2-no-guarantee": {
+      "Q": 86.7981411535117,
+      "base": 68.0481411535117
+     },
+     "C3-no-quota": {
+      "Q": 87.61003507825922,
+      "base": 68.86003507825922
+     },
+     "C4-relaxed": {
+      "Q": 88.53847335383853,
+      "base": 69.78847335383853
+     },
+     "E-holistic-relaxed": {
+      "Q": 90.55635909054831,
+      "base": 71.80635909054831
+     },
+     "F-holistic-constrained": {
+      "Q": 88.81602689022148,
+      "base": 70.06602689022148
+     }
+    }
+   },
+   {
+    "avoidable": 4,
+    "case_id": "legacy-019",
+    "changed": {
+     "A-cohere-only>B-production": true,
+     "B-production>C1-no-source-cap": true,
+     "B-production>C2-no-guarantee": false,
+     "B-production>C3-no-quota": true,
+     "B-production>C4-relaxed": true,
+     "B-production>E-holistic-relaxed": true,
+     "B-production>F-holistic-constrained": true,
+     "C4-relaxed>E-holistic-relaxed": true,
+     "F-holistic-constrained>E-holistic-relaxed": true
+    },
+    "complete": true,
+    "difficulty": "easy",
+    "matched_count": 25,
+    "missed_exceptional": 2,
+    "pool": {
+     "by_grade": {
+      "0": 7,
+      "1": 23,
+      "2": 15,
+      "3": 15,
+      "4": 5
+     },
+     "graded": 65,
+     "size": 65
+    },
+    "profile": "open",
+    "question": "I get distracted every single time I try",
+    "scores": {
+     "A-cohere-only": {
+      "Q": 48.752290871806636,
+      "base": 30.002290871806636
+     },
+     "B-production": {
+      "Q": 83.20915607973055,
+      "base": 64.45915607973055
+     },
+     "C1-no-source-cap": {
+      "Q": 84.70049332348646,
+      "base": 65.95049332348646
+     },
+     "C2-no-guarantee": {
+      "Q": 83.20915607973055,
+      "base": 64.45915607973055
+     },
+     "C3-no-quota": {
+      "Q": 84.59141866860242,
+      "base": 65.84141866860242
+     },
+     "C4-relaxed": {
+      "Q": 87.49082552381329,
+      "base": 68.74082552381329
+     },
+     "E-holistic-relaxed": {
+      "Q": 88.29036262645685,
+      "base": 69.54036262645685
+     },
+     "F-holistic-constrained": {
+      "Q": 86.1166970927967,
+      "base": 67.3666970927967
+     }
+    }
+   },
+   {
+    "avoidable": 3,
+    "case_id": "new-019",
+    "changed": {
+     "A-cohere-only>B-production": true,
+     "B-production>C1-no-source-cap": true,
+     "B-production>C2-no-guarantee": true,
+     "B-production>C3-no-quota": true,
+     "B-production>C4-relaxed": true,
+     "B-production>E-holistic-relaxed": true,
+     "B-production>F-holistic-constrained": true,
+     "C4-relaxed>E-holistic-relaxed": true,
+     "F-holistic-constrained>E-holistic-relaxed": true
+    },
+    "complete": true,
+    "difficulty": "medium",
+    "matched_count": 25,
+    "missed_exceptional": 0,
+    "pool": {
+     "by_grade": {
+      "0": 8,
+      "1": 13,
+      "2": 25,
+      "3": 12,
+      "4": 7
+     },
+     "graded": 65,
+     "size": 65
+    },
+    "profile": "gap",
+    "question": "What does C. S. Lewis say about pain in ",
+    "scores": {
+     "A-cohere-only": {
+      "Q": 57.1150882633589,
+      "base": 38.3650882633589
+     },
+     "B-production": {
+      "Q": 86.96163182731371,
+      "base": 68.21163182731371
+     },
+     "C1-no-source-cap": {
+      "Q": 87.40033815120744,
+      "base": 68.65033815120744
+     },
+     "C2-no-guarantee": {
+      "Q": 87.6116318273137,
+      "base": 68.8616318273137
+     },
+     "C3-no-quota": {
+      "Q": 87.87217967558308,
+      "base": 69.12217967558308
+     },
+     "C4-relaxed": {
+      "Q": 89.22327932580598,
+      "base": 70.47327932580598
+     },
+     "E-holistic-relaxed": {
+      "Q": 89.77293661445563,
+      "base": 71.02293661445563
+     },
+     "F-holistic-constrained": {
+      "Q": 87.90063564889351,
+      "base": 69.15063564889351
+     }
+    }
+   }
+  ],
+  "reference": {
+   "P": 87.0,
+   "R": 97.20646520421757,
+   "Y": 96.8254363621932,
+   "base": 70.76829865181358,
+   "best_points": 74.22571225249517,
+   "exceptional": 3.5,
+   "exceptional_recall": 90.0,
+   "exceptional_retention": 90.0,
+   "first_exceptional": 1,
+   "length": 25,
+   "n": 2,
+   "ndcg3": 100.0,
+   "strong": 15,
+   "supporting": 6.5,
+   "weak": 0
+  },
+  "reference_arm": {
+   "arm_id": "D-judge-pick",
+   "label": "The judge's own pick (a yardstick)",
+   "letter": "D",
+   "plain": "Not a real setup: the best-graded passag"
+  },
+  "rules": {
+   "guarantee": {
+    "acted": 1,
+    "all": {
+     "P": {
+      "better": "up",
+      "effect": 0.7071067811865476,
+      "interval": [
+       0.0,
+       3.25
+      ],
+      "losses": 0,
+      "mean": 1.625,
+      "median": 1.625,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 3.25,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "Q": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       0.6500000000000057
+      ],
+      "losses": 0,
+      "mean": 0.32500000000000284,
+      "median": 0.32500000000000284,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.6500000000000057,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "R": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "Y": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "base": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       0.6500000000000057
+      ],
+      "losses": 0,
+      "mean": 0.32500000000000284,
+      "median": 0.32500000000000284,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.6500000000000057,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     }
+    },
+    "arm": "C2-no-guarantee",
+    "changed": [
+     "legacy-007"
+    ],
+    "passages_stopped": 1,
+    "questions": 2,
+    "reordered": [],
+    "swapped_in": {},
+    "swapped_out": {
+     "1": 1
+    },
+    "when_changed": {
+     "P": {
+      "better": "up",
+      "effect": null,
+      "interval": null,
+      "losses": 0,
+      "mean": 3.25,
+      "median": 3.25,
+      "n": 1,
+      "per_question": {
+       "legacy-007": 3.25
+      },
+      "ties": 0,
+      "wins": 1
+     },
+     "Q": {
+      "better": "up",
+      "effect": null,
+      "interval": null,
+      "losses": 0,
+      "mean": 0.6500000000000057,
+      "median": 0.6500000000000057,
+      "n": 1,
+      "per_question": {
+       "legacy-007": 0.6500000000000057
+      },
+      "ties": 0,
+      "wins": 1
+     },
+     "R": {
+      "better": "up",
+      "effect": null,
+      "interval": null,
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 1,
+      "per_question": {
+       "legacy-007": 0.0
+      },
+      "ties": 1,
+      "wins": 0
+     },
+     "Y": {
+      "better": "up",
+      "effect": null,
+      "interval": null,
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 1,
+      "per_question": {
+       "legacy-007": 0.0
+      },
+      "ties": 1,
+      "wins": 0
+     },
+     "base": {
+      "better": "up",
+      "effect": null,
+      "interval": null,
+      "losses": 0,
+      "mean": 0.6500000000000057,
+      "median": 0.6500000000000057,
+      "n": 1,
+      "per_question": {
+       "legacy-007": 0.6500000000000057
+      },
+      "ties": 0,
+      "wins": 1
+     }
+    }
+   },
+   "quota": {
+    "acted": 2,
+    "all": {
+     "P": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       6.0,
+       6.0
+      ],
+      "losses": 0,
+      "mean": 6.0,
+      "median": 6.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 6.0,
+       "legacy-019": 6.0
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "Q": {
+      "better": "up",
+      "effect": 25.25541403294309,
+      "interval": [
+       1.3822625888718676,
+       1.4618939247475282
+      ],
+      "losses": 0,
+      "mean": 1.422078256809698,
+      "median": 1.422078256809698,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 1.4618939247475282,
+       "legacy-019": 1.3822625888718676
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "R": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "Y": {
+      "better": "up",
+      "effect": 3.9440011803750292,
+      "interval": [
+       0.729050355487459,
+       1.0475756989901015
+      ],
+      "losses": 0,
+      "mean": 0.8883130272387803,
+      "median": 0.8883130272387803,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 1.0475756989901015,
+       "legacy-019": 0.729050355487459
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "base": {
+      "better": "up",
+      "effect": 25.25541403294309,
+      "interval": [
+       1.3822625888718676,
+       1.4618939247475282
+      ],
+      "losses": 0,
+      "mean": 1.422078256809698,
+      "median": 1.422078256809698,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 1.4618939247475282,
+       "legacy-019": 1.3822625888718676
+      },
+      "ties": 0,
+      "wins": 2
+     }
+    },
+    "arm": "C3-no-quota",
+    "changed": [
+     "legacy-007",
+     "legacy-019"
+    ],
+    "passages_stopped": 14,
+    "questions": 2,
+    "reordered": [],
+    "swapped_in": {
+     "2": 4,
+     "3": 2
+    },
+    "swapped_out": {
+     "1": 4,
+     "2": 2
+    },
+    "when_changed": {
+     "P": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       6.0,
+       6.0
+      ],
+      "losses": 0,
+      "mean": 6.0,
+      "median": 6.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 6.0,
+       "legacy-019": 6.0
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "Q": {
+      "better": "up",
+      "effect": 25.25541403294309,
+      "interval": [
+       1.3822625888718676,
+       1.4618939247475282
+      ],
+      "losses": 0,
+      "mean": 1.422078256809698,
+      "median": 1.422078256809698,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 1.4618939247475282,
+       "legacy-019": 1.3822625888718676
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "R": {
+      "better": "up",
+      "effect": null,
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "losses": 0,
+      "mean": 0.0,
+      "median": 0.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 0.0
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "Y": {
+      "better": "up",
+      "effect": 3.9440011803750292,
+      "interval": [
+       0.729050355487459,
+       1.0475756989901015
+      ],
+      "losses": 0,
+      "mean": 0.8883130272387803,
+      "median": 0.8883130272387803,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 1.0475756989901015,
+       "legacy-019": 0.729050355487459
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "base": {
+      "better": "up",
+      "effect": 25.25541403294309,
+      "interval": [
+       1.3822625888718676,
+       1.4618939247475282
+      ],
+      "losses": 0,
+      "mean": 1.422078256809698,
+      "median": 1.422078256809698,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 1.4618939247475282,
+       "legacy-019": 1.3822625888718676
+      },
+      "ties": 0,
+      "wins": 2
+     }
+    }
+   },
+   "source_cap": {
+    "acted": 2,
+    "all": {
+     "P": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       2.0
+      ],
+      "losses": 0,
+      "mean": 1.0,
+      "median": 1.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 2.0,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "Q": {
+      "better": "up",
+      "effect": 1.4479354318397328,
+      "interval": [
+       0.5126699381025333,
+       1.4913372437559076
+      ],
+      "losses": 0,
+      "mean": 1.0020035909292204,
+      "median": 1.0020035909292204,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.5126699381025333,
+       "legacy-019": 1.4913372437559076
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "R": {
+      "better": "up",
+      "effect": 0.7071067811865476,
+      "interval": [
+       0.0,
+       4.556059016078734
+      ],
+      "losses": 0,
+      "mean": 2.278029508039367,
+      "median": 2.278029508039367,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 4.556059016078734
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "Y": {
+      "better": "up",
+      "effect": 14.153918773035388,
+      "interval": [
+       0.45067975241008185,
+       0.4980781557291465
+      ],
+      "losses": 0,
+      "mean": 0.47437895406961417,
+      "median": 0.47437895406961417,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.45067975241008185,
+       "legacy-019": 0.4980781557291465
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "base": {
+      "better": "up",
+      "effect": 1.4479354318397328,
+      "interval": [
+       0.5126699381025333,
+       1.4913372437559076
+      ],
+      "losses": 0,
+      "mean": 1.0020035909292204,
+      "median": 1.0020035909292204,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.5126699381025333,
+       "legacy-019": 1.4913372437559076
+      },
+      "ties": 0,
+      "wins": 2
+     }
+    },
+    "arm": "C1-no-source-cap",
+    "changed": [
+     "legacy-007",
+     "legacy-019"
+    ],
+    "passages_stopped": 23,
+    "questions": 2,
+    "reordered": [],
+    "swapped_in": {
+     "2": 1,
+     "3": 1,
+     "4": 1
+    },
+    "swapped_out": {
+     "2": 2,
+     "3": 1
+    },
+    "when_changed": {
+     "P": {
+      "better": "up",
+      "effect": 0.7071067811865475,
+      "interval": [
+       0.0,
+       2.0
+      ],
+      "losses": 0,
+      "mean": 1.0,
+      "median": 1.0,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 2.0,
+       "legacy-019": 0.0
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "Q": {
+      "better": "up",
+      "effect": 1.4479354318397328,
+      "interval": [
+       0.5126699381025333,
+       1.4913372437559076
+      ],
+      "losses": 0,
+      "mean": 1.0020035909292204,
+      "median": 1.0020035909292204,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.5126699381025333,
+       "legacy-019": 1.4913372437559076
+      },
+      "ties": 0,
+      "wins": 2
+     },
+     "R": {
+      "better": "up",
+      "effect": 0.7071067811865476,
+      "interval": [
+       0.0,
+       4.556059016078734
+      ],
+      "losses": 0,
+      "mean": 2.278029508039367,
+      "median": 2.278029508039367,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.0,
+       "legacy-019": 4.556059016078734
+      },
+      "ties": 1,
+      "wins": 1
+     },
+     "Y": {
+      "better": "up",
+      "effect": 14.153918773035388,
+      "interval": [
+       0.45067975241008185,
+       0.4980781557291465
+      ],
+      "losses": 0,
+      "mean": 0.47437895406961417,
+      "median": 0.47437895406961417,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.45067975241008185,
+       "legacy-019": 0.4980781557291465
+      },
+      "ties": 2,
+      "wins": 0
+     },
+     "base": {
+      "better": "up",
+      "effect": 1.4479354318397328,
+      "interval": [
+       0.5126699381025333,
+       1.4913372437559076
+      ],
+      "losses": 0,
+      "mean": 1.0020035909292204,
+      "median": 1.0020035909292204,
+      "n": 2,
+      "per_question": {
+       "legacy-007": 0.5126699381025333,
+       "legacy-019": 1.4913372437559076
+      },
+      "ties": 0,
+      "wins": 2
+     }
+    }
+   }
+  },
+  "run_id": "exp006-contract",
+  "stages": {
+   "A-cohere-only": {
+    "0": {
+     "available": 19,
+     "passed": 19,
+     "shown": 11
+    },
+    "1": {
+     "available": 38,
+     "passed": 36,
+     "shown": 14
+    },
+    "2": {
+     "available": 32,
+     "passed": 32,
+     "shown": 12
+    },
+    "3": {
+     "available": 33,
+     "passed": 33,
+     "shown": 7
+    },
+    "4": {
+     "available": 8,
+     "passed": 8,
+     "shown": 4
+    },
+    "ungraded": {
+     "available": 0,
+     "passed": 0,
+     "shown": 0
+    }
+   },
+   "B-production": {
+    "0": {
+     "available": 19,
+     "passed": 0,
+     "shown": 0
+    },
+    "1": {
+     "available": 38,
+     "passed": 21,
+     "shown": 6
+    },
+    "2": {
+     "available": 32,
+     "passed": 32,
+     "shown": 12
+    },
+    "3": {
+     "available": 33,
+     "passed": 33,
+     "shown": 26
+    },
+    "4": {
+     "available": 8,
+     "passed": 8,
+     "shown": 6
+    },
+    "ungraded": {
+     "available": 0,
+     "passed": 0,
+     "shown": 0
+    }
+   },
+   "C1-no-source-cap": {
+    "0": {
+     "available": 19,
+     "passed": 0,
+     "shown": 0
+    },
+    "1": {
+     "available": 38,
+     "passed": 21,
+     "shown": 6
+    },
+    "2": {
+     "available": 32,
+     "passed": 32,
+     "shown": 11
+    },
+    "3": {
+     "available": 33,
+     "passed": 33,
+     "shown": 26
+    },
+    "4": {
+     "available": 8,
+     "passed": 8,
+     "shown": 7
+    },
+    "ungraded": {
+     "available": 0,
+     "passed": 0,
+     "shown": 0
+    }
+   },
+   "C2-no-guarantee": {
+    "0": {
+     "available": 19,
+     "passed": 0,
+     "shown": 0
+    },
+    "1": {
+     "available": 38,
+     "passed": 21,
+     "shown": 5
+    },
+    "2": {
+     "available": 32,
+     "passed": 32,
+     "shown": 12
+    },
+    "3": {
+     "available": 33,
+     "passed": 33,
+     "shown": 26
+    },
+    "4": {
+     "available": 8,
+     "passed": 8,
+     "shown": 6
+    },
+    "ungraded": {
+     "available": 0,
+     "passed": 0,
+     "shown": 0
+    }
+   },
+   "C3-no-quota": {
+    "0": {
+     "available": 19,
+     "passed": 0,
+     "shown": 0
+    },
+    "1": {
+     "available": 38,
+     "passed": 21,
+     "shown": 2
+    },
+    "2": {
+     "available": 32,
+     "passed": 32,
+     "shown": 14
+    },
+    "3": {
+     "available": 33,
+     "passed": 33,
+     "shown": 28
+    },
+    "4": {
+     "available": 8,
+     "passed": 8,
+     "shown": 6
+    },
+    "ungraded": {
+     "available": 0,
+     "passed": 0,
+     "shown": 0
+    }
+   },
+   "C4-relaxed": {
+    "0": {
+     "available": 19,
+     "passed": 0,
+     "shown": 0
+    },
+    "1": {
+     "available": 38,
+     "passed": 21,
+     "shown": 0
+    },
+    "2": {
+     "available": 32,
+     "passed": 32,
+     "shown": 13
+    },
+    "3": {
+     "available": 33,
+     "passed": 33,
+     "shown": 30
+    },
+    "4": {
+     "available": 8,
+     "passed": 8,
+     "shown": 7
+    },
+    "ungraded": {
+     "available": 0,
+     "passed": 0,
+     "shown": 0
+    }
+   },
+   "E-holistic-relaxed": {
+    "0": {
+     "available": 19,
+     "passed": 0,
+     "shown": 0
+    },
+    "1": {
+     "available": 38,
+     "passed": 25,
+     "shown": 0
+    },
+    "2": {
+     "available": 32,
+     "passed": 32,
+     "shown": 13
+    },
+    "3": {
+     "available": 33,
+     "passed": 33,
+     "shown": 30
+    },
+    "4": {
+     "available": 8,
+     "passed": 8,
+     "shown": 7
+    },
+    "ungraded": {
+     "available": 0,
+     "passed": 0,
+     "shown": 0
+    }
+   },
+   "F-holistic-constrained": {
+    "0": {
+     "available": 19,
+     "passed": 0,
+     "shown": 0
+    },
+    "1": {
+     "available": 38,
+     "passed": 25,
+     "shown": 4
+    },
+    "2": {
+     "available": 32,
+     "passed": 32,
+     "shown": 12
+    },
+    "3": {
+     "available": 33,
+     "passed": 33,
+     "shown": 25
+    },
+    "4": {
+     "available": 8,
+     "passed": 8,
+     "shown": 7
+    },
+    "ungraded": {
+     "available": 0,
+     "passed": 0,
+     "shown": 0
+    }
+   }
+  },
+  "top10": {
+   "A-cohere-only": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 30.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 24.24837075911963,
+     "n": 2
+    },
+    "Y": {
+     "mean": 37.79205943327966,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 22.7225260860558,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 26.666666666666668,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 26.666666666666668,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 5.5,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 5.5,
+     "n": 2
+    },
+    "length": {
+     "mean": 10,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 18.603443310417205,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 0.5,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 15.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 3,
+     "n": 2
+    },
+    "weak": {
+     "mean": 5.5,
+     "n": 2
+    }
+   },
+   "B-production": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 89.91627165288597,
+     "n": 2
+    },
+    "Y": {
+     "mean": 83.47011117784135,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 67.84240929032613,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 10,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 7,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 0,
+     "n": 2
+    },
+    "weak": {
+     "mean": 0,
+     "n": 2
+    }
+   },
+   "C1-no-source-cap": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 92.19430116092533,
+     "n": 2
+    },
+    "Y": {
+     "mean": 84.25662462778891,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 68.72244650522484,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 10,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 6.5,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 0,
+     "n": 2
+    },
+    "weak": {
+     "mean": 0,
+     "n": 2
+    }
+   },
+   "C2-no-guarantee": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 89.91627165288597,
+     "n": 2
+    },
+    "Y": {
+     "mean": 83.47011117784135,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 67.84240929032613,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 10,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 7,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 0,
+     "n": 2
+    },
+    "weak": {
+     "mean": 0,
+     "n": 2
+    }
+   },
+   "C3-no-quota": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 89.91627165288597,
+     "n": 2
+    },
+    "Y": {
+     "mean": 83.47011117784135,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 67.84240929032613,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 80.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 10,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 7,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 0,
+     "n": 2
+    },
+    "weak": {
+     "mean": 0,
+     "n": 2
+    }
+   },
+   "C4-relaxed": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 92.19430116092533,
+     "n": 2
+    },
+    "Y": {
+     "mean": 84.25662462778891,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 68.72244650522484,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 10,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 79.59038301363675,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 6.5,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 0,
+     "n": 2
+    },
+    "weak": {
+     "mean": 0,
+     "n": 2
+    }
+   },
+   "E-holistic-relaxed": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 96.89000589318093,
+     "n": 2
+    },
+    "Y": {
+     "mean": 84.25662462778891,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 70.1311579249015,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 10,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 6.5,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 0,
+     "n": 2
+    },
+    "weak": {
+     "mean": 0,
+     "n": 2
+    }
+   },
+   "F-holistic-constrained": {
+    "C": {
+     "mean": null,
+     "n": 0
+    },
+    "H": {
+     "mean": null,
+     "n": 0
+    },
+    "P": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "Q": {
+     "mean": null,
+     "n": 0
+    },
+    "R": {
+     "mean": 96.89000589318093,
+     "n": 2
+    },
+    "Y": {
+     "mean": 84.25662462778891,
+     "n": 2
+    },
+    "avoidable_misses": {
+     "mean": null,
+     "n": 0
+    },
+    "base": {
+     "mean": 70.1311579249015,
+     "n": 2
+    },
+    "cautions": {
+     "mean": null,
+     "n": 0
+    },
+    "collections": {
+     "mean": null,
+     "n": 0
+    },
+    "exceptional": {
+     "mean": 3.5,
+     "n": 2
+    },
+    "exceptional_recall": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "exceptional_retention": {
+     "mean": 90.0,
+     "n": 2
+    },
+    "first_exceptional": {
+     "mean": 1,
+     "n": 2
+    },
+    "first_strong": {
+     "mean": 1,
+     "n": 2
+    },
+    "length": {
+     "mean": 10,
+     "n": 2
+    },
+    "ndcg3": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "regret": {
+     "mean": null,
+     "n": 0
+    },
+    "repeats": {
+     "mean": null,
+     "n": 0
+    },
+    "strong": {
+     "mean": 6.5,
+     "n": 2
+    },
+    "strong_precision": {
+     "mean": 100.0,
+     "n": 2
+    },
+    "supporting": {
+     "mean": 0,
+     "n": 2
+    },
+    "weak": {
+     "mean": 0,
+     "n": 2
+    }
+   }
+  },
+  "unique_lists": 23,
+  "version": 1
+ },
+ "run": {
+  "collection_order": [
+   "bible",
+   "catechism",
+   "summa"
+  ],
+  "corpus_publication": "rehearsal",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": null,
+  "metric_version": null,
+  "mode": "offline",
+  "run_id": "exp006-contract",
+  "suite": "smoke-5"
+ }
+}

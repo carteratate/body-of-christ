@@ -225,6 +225,7 @@ class NotFound(LookupError):
     pass
 
 
+SELECTION = Path("derived") / "final_selection"  # final_selection/analysis.py writes it
 TEXTS_FILE = "texts.jsonl"
 
 
@@ -503,7 +504,34 @@ class RunReader:
             notes.append("No real calls: every call to an AI or search service was simulated, and no money was spent.")
         return {"fixture": "fixture" in sources, "replay": "replay" in sources,
                 "synthetic_judgments": "synthetic" in backends, "sources": sources, "judge_backends": backends,
-                "billing": billing, "mode": self.manifest.mode, "notes": notes}
+                "billing": billing, "mode": self.manifest.mode, "notes": notes,
+                "final_selection": (self.path / SELECTION / "report.json").is_file()}
+
+    def _selection(self, name: str) -> dict[str, Any]:
+        path = self.path / SELECTION / f"{name}.json"
+        if not path.is_file():
+            raise NotFound("this run has no saved final-selection analysis" + ("" if name == "report" else f" for {name}")
+                           + f"; make it with: python -m theoeval.final_selection analyse {self.path.name}")
+        return json.loads(path.read_text("utf-8"))
+
+    def selection(self) -> dict[str, Any]:
+        """The final-selection study over all its questions (``final_selection/analysis.py``
+        works it out and saves it; this only reads it)."""
+        return {"run": self.run_summary(), "indicators": self.indicators(), "report": self._selection("report")}
+
+    def selection_case(self, case_id: str) -> dict[str, Any]:
+        """One question of the study, with every candidate's text. A card's grade is the
+        study's own (its judging runs), not the grade this run's score table uses."""
+        if case_id not in self.cases:  # also keeps a path out of the file name
+            raise NotFound(f"no question {case_id} in this run")
+        report, question = self._selection("report"), self._selection(case_id)
+        grades = {c["passage_id"]: c["grade"] for c in question["candidates"]}
+        rows = self.passages(sorted(grades))
+        return {"run": self.run_summary(), "indicators": self.indicators(), "question": question,
+                "cards": {i: {**self._card(rows[i], case_id), "grade": g, "judgment_ids": []}
+                          for i, g in grades.items() if i in rows},
+                "guide": {k: report[k] for k in ("arms", "reference_arm", "measures", "fates", "judges")},
+                "cases": [{k: q[k] for k in ("case_id", "question", "profile", "complete")} for q in report["questions"]]}
 
     def run_summary(self) -> dict[str, Any]:
         m = self.manifest
@@ -1008,6 +1036,14 @@ def make_app(home: Path | None = None) -> FastAPI:
     @app.get("/api/runs/{run_id}/attempts/{attempt_id}/funnel/{part}")
     def funnel_part(run_id: str, attempt_id: str, part: str, collection: str | None = None):
         return with_reader(run_id, lambda r: r.funnel_part(attempt_id, part, collection))
+
+    @app.get("/api/runs/{run_id}/selection")
+    def selection(run_id: str):
+        return with_reader(run_id, lambda r: r.selection())
+
+    @app.get("/api/runs/{run_id}/selection/{case_id}")
+    def selection_case(run_id: str, case_id: str):
+        return with_reader(run_id, lambda r: r.selection_case(case_id))
 
     @app.get("/api/runs/{run_id}/views/{name}")
     def view(run_id: str, name: str, request: Request):

@@ -84,7 +84,7 @@ def _patterns(email: str | None, workdir: Path, model: str, today: date) -> list
         rf"Primary working directory: (?:{dirs})",
         rf"Platform: {re.escape(sys.platform)}",
         r"Shell: (?:bash|zsh|sh|fish)",
-        re.escape(f"OS Version: {platform.uname()[0]} {platform.release()}"),
+        re.escape(f"OS Version: {platform.system()} {platform.release()}"),
         rf"Assistant knowledge cutoff is {_MONTH} \d{{4}}\.",
         rf"Today's date is (?:{days})\.",
     ]

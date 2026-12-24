@@ -9,17 +9,29 @@ const TABS = [
   ["/cost", "Cost"],
   ["/reliability", "Reliability"],
   ["/citations", "Citations"],
+  ["/selection", "Selection"],
 ] as const;
 
 export type Tab = (typeof TABS)[number][1];
 
 // The views. The scoring profile and baseline travel in the query string, so a
 // reweighting follows you from view to view, and Reset (or dropping the query) ends it.
-export function RunNav({ runId, active, query }: { runId: string; active: Tab; query: string }) {
+// The Selection tab appears only on a run that has a saved final-selection study.
+export function RunNav({
+  runId,
+  active,
+  query,
+  selection = false,
+}: {
+  runId: string;
+  active: Tab;
+  query: string;
+  selection?: boolean;
+}) {
   const base = `/runs/${encodeURIComponent(runId)}`;
   return (
     <nav className="tabs" aria-label="Views">
-      {TABS.map(([path, label]) => (
+      {TABS.filter(([, label]) => label !== "Selection" || selection).map(([path, label]) => (
         <Link
           key={label}
           href={`${base}${path}${query ? `?${query}` : ""}`}

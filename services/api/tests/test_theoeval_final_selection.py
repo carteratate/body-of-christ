@@ -1,0 +1,328 @@
+"""Experiment 006: one rule at a time, the same cards for both prompts, no answer or grade
+lost or invented, and money that cannot run past its cap. All offline, on the rehearsal's
+invented passages."""
+
+from __future__ import annotations
+
+import asyncio
+import dataclasses
+import json
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.rag.steps.llm_rerank.base import ScoreResult
+
+from theoeval.artifacts import ArtifactError, RunDir
+from theoeval.final_selection import analysis, arms, build, freeze, judging, live_steps, prompts, responses
+from theoeval.final_selection.oracle import best_points, oracle
+from theoeval.final_selection.rehearsal import StandInModel, frozen_question, rehearse
+from theoeval.final_selection.select import SelectionError, select, trim
+from theoeval.records import Judgment
+from theoeval.scoring_run import set_grades
+from theoeval.suites.partitions import HoldoutRefused, holdout_ids
+
+CASE = "legacy-007"
+CASES = ["legacy-007", "legacy-019", "new-019"]
+
+
+@pytest.fixture(scope="module")
+def done(tmp_path_factory):
+    """One rehearsal, judged and analysed: (home, report)."""
+    home = tmp_path_factory.mktemp("exp006")
+    return home, asyncio.run(rehearse(home, CASES))
+
+
+@pytest.fixture(scope="module")
+def frozen():
+    return frozen_question(CASE)
+
+
+def question(home, case_id=CASE):
+    path = home / "runs" / "exp006-rehearsal" / "derived" / "final_selection" / f"{case_id}.json"
+    return json.loads(path.read_text("utf-8"))
+
+
+def arm(arm_id):
+    return arms.BY_ID[arm_id]
+
+
+def ids(chunks):
+    return [c.chunk_id for c in chunks]
+
+
+# --- the cut to a matched count ---------------------------------------------------------------
+
+
+def cards(spec):
+    return [SimpleNamespace(chunk_id=f"{c}{i}", collection=c) for i, c in enumerate(spec)]
+
+
+def test_trim_keeps_the_top_and_never_pads():
+    x = cards("aabbc")
+    assert trim(x, 3, keep_collections=False) == x[:3]
+    assert trim(x, 9, keep_collections=False) == x and trim(x, None, keep_collections=True) == x
+
+
+def test_trim_spares_a_collections_last_passage_while_another_can_go():
+    x = cards("aabbc")
+    assert ids(trim(x, 4, keep_collections=True)) == ["a0", "a1", "b2", "c4"]
+    assert ids(trim(x, 3, keep_collections=True)) == ["a0", "b2", "c4"]
+    assert ids(trim(x, 2, keep_collections=True)) == ["a0", "b2"]  # more collections than places
+
+
+# --- the setups -------------------------------------------------------------------------------
+
+
+def test_each_setup_drops_only_the_rule_it_names():
+    assert arm(arms.B).policy == arms.ALL and arm(arms.A).policy == arms.ALL and arm(arms.F).policy == arms.ALL
+    assert {a: arm(a).policy.dropped for a in (arms.C1, arms.C2, arms.C3)} == {
+        arms.C1: ("source_cap",), arms.C2: ("guarantee",), arms.C3: ("quota",)}
+    assert arm(arms.C4).policy == arm(arms.E).policy == arms.NONE
+    assert {a.arm_id for a in arms.ARMS if a.ranking == prompts.HOLISTIC} == {arms.E, arms.F}
+
+
+async def test_a_dropped_rule_makes_no_decision_and_the_others_still_hold(frozen):
+    ranked = build.cohere_ranking(frozen)
+    rule_stage = {"source_cap": "source_cap", "guarantee": "collection_guarantee", "quota": "quota_cap"}
+    for arm_id in (arms.B, arms.C1, arms.C2, arms.C3, arms.C4):
+        a = dataclasses.replace(arm(arm_id), ranking=arms.COHERE)
+        s = await select(frozen, a, ranked, budget=None)
+        acted = {t.stage for t in s.trace.stages for d in t.decisions if d.decision in ("dropped", "added")}
+        for rule in a.policy.dropped:
+            assert rule_stage[rule] not in acted
+        works, cols = Counter((c.collection, c.document_id) for c in s.shown), Counter(c.collection for c in s.shown)
+        if a.policy.source_cap:
+            assert max(works.values()) <= 2
+        if a.policy.quota:
+            assert max(cols.values()) <= 3
+        # kept in every setup: nothing below the ranking's floor, no near-identical neighbour
+        assert all(c.include for c in s.shown)
+        assert not any({f"{CASE}-{col}-1", f"{CASE}-{col}-2"} <= set(ids(s.shown)) for col in cols)
+
+
+async def test_a_ranking_over_other_candidates_is_refused(frozen):
+    ranked = build.cohere_ranking(frozen)
+    with pytest.raises(SelectionError, match="not over the frozen pool"):
+        await select(frozen, arm(arms.A), ranked[1:], budget=None)
+
+
+# --- frozen inputs ----------------------------------------------------------------------------
+
+
+def test_a_frozen_input_is_written_once_and_a_changed_file_is_refused(tmp_path, frozen):
+    path = freeze.write(frozen, tmp_path)
+    assert freeze.write(frozen, tmp_path) == path and freeze.read(CASE, tmp_path).digest == frozen.digest
+    with pytest.raises(ArtifactError, match="never change"):
+        freeze.write(dataclasses.replace(frozen, quota=4), tmp_path)
+    path.write_text(path.read_text("utf-8").replace('"quota":3', '"quota":5'), "utf-8")
+    with pytest.raises(ArtifactError, match="changed after"):
+        freeze.read(CASE, tmp_path)
+
+
+async def test_both_prompts_read_the_same_cards_in_the_same_order(frozen):
+    a, b = [await responses.request_for(frozen, p) for p in prompts.PROMPTS]
+    assert a.user == b.user and a.system != b.system
+    assert dataclasses.replace(a, system="") == dataclasses.replace(b, system="")
+
+
+def test_the_write_up_holds_both_prompts_as_they_are_sent():
+    """A changed prompt is a new version, never an edit: Carter approves the text in the write-up."""
+    doc = (Path(__file__).resolve().parents[3] / "docs" / "eval" / "experiment-006.md").read_text("utf-8")
+    for p in prompts.versions().values():
+        assert p["text"] in doc and p["sha256"][:12] in doc
+
+
+# --- the model's answers ----------------------------------------------------------------------
+
+
+def wants(*names):
+    return [responses.Want(CASE, p) for p in names or prompts.PROMPTS]
+
+
+async def bought(home, frozen, send, *, cap="5", names=()):
+    return await responses.buy(wants(*names), {CASE: frozen}, cap_usd=Decimal(cap), authorized_by="test", send=send, home=home)
+
+
+async def test_a_saved_answer_gives_the_ranking_again_and_is_never_bought_twice(tmp_path, frozen):
+    model = StandInModel()
+    assert (await bought(tmp_path, frozen, model))["still_missing"] == 0
+    asked = sum(model.asked.values())
+    answer = responses.chosen(CASE, prompts.PRODUCTION, home=tmp_path)
+    first = await responses.ranking(frozen, answer)
+    assert ids(first) == ids(await responses.ranking(frozen, answer))
+    assert sorted(ids(first)) == sorted(frozen.pool)
+    assert (await bought(tmp_path, frozen, model))["asked"] == 0 and sum(model.asked.values()) == asked
+
+
+async def test_an_answer_to_other_cards_or_another_prompt_is_refused(tmp_path, frozen):
+    await bought(tmp_path, frozen, StandInModel())
+    a = responses.chosen(CASE, prompts.PRODUCTION, home=tmp_path)
+    for change in ({"frozen": "x"}, {"system_sha256": "x"}, {"user_sha256": "x"}, {"model": "x"}):
+        with pytest.raises(ArtifactError, match="different inputs"):
+            await responses.ranking(frozen, dataclasses.replace(a, **change))
+
+
+async def test_an_answer_that_breaks_the_contract_is_kept_marked_and_asked_again(tmp_path, frozen):
+    async def always_short(r):
+        return ScoreResult('{"results": []}', 100, 10)
+
+    said = await bought(tmp_path, frozen, always_short, names=[prompts.PRODUCTION])
+    tries = responses.saved(CASE, tmp_path)
+    assert said["valid"] == 0 and said["still_missing"] == 0  # out of tries, not still to buy
+    assert [a.try_no for a in tries] == [1, 2, 3] and not any(a.valid for a in tries)
+    assert responses.chosen(CASE, prompts.PRODUCTION, home=tmp_path) is None
+    with pytest.raises(responses.AnswerInvalid):
+        await responses.ranking(frozen, tries[0])
+
+
+async def test_buying_stops_before_the_cap(tmp_path, frozen):
+    r = await responses.request_for(frozen, prompts.PRODUCTION)
+    cap = responses.worst_case(r) / 2
+    model = StandInModel()
+    said = await bought(tmp_path, frozen, model, cap=str(cap))
+    assert said["stopped"] and said["asked"] == 0 and not model.asked and responses.spent(tmp_path) == 0
+
+
+async def test_a_failed_request_and_a_crash_count_at_their_worst_case(tmp_path, frozen):
+    async def fails(r):
+        raise TimeoutError
+
+    worst = responses.worst_case(await responses.request_for(frozen, prompts.PRODUCTION))
+    await bought(tmp_path, frozen, fails, names=[prompts.PRODUCTION])
+    assert responses.spent(tmp_path) == worst
+    responses._log(tmp_path, id="crashed", state="reserved", usd="0.05")  # reserved, never settled
+    assert responses.spent(tmp_path) == worst + Decimal("0.05")
+
+
+async def test_the_holdout_questions_are_refused(tmp_path):
+    held = sorted(holdout_ids())[0]
+    with pytest.raises(HoldoutRefused):
+        await live_steps.ask([held], prompts.PROMPTS, cap_usd=Decimal(1), authorized_by="test", home=tmp_path)
+    with pytest.raises(HoldoutRefused):
+        await build.build_run("x", "holdout-25", [dataclasses.replace(frozen_question(CASE), case_id=held)], home=tmp_path)
+
+
+# --- the whole experiment, rehearsed ----------------------------------------------------------
+
+
+def test_every_setup_reads_the_same_pool_and_is_held_to_productions_count(done):
+    home, report = done
+    assert report["coverage"]["graded"] == report["coverage"]["passages"]
+    for case_id in CASES:
+        q = question(home, case_id)
+        assert len(q["setups"][arms.B]["shown"]) == q["matched_count"]
+        for a, s in q["setups"].items():
+            assert len(s["shown"]) + s["short_by"] == q["matched_count"], a
+            assert set(s["shown"]) <= {c["passage_id"] for c in q["candidates"]}
+
+
+def test_every_candidate_is_shown_or_has_a_reason_in_every_setup(done):
+    q = question(done[0])
+    for c in q["candidates"]:
+        for a, p in c["setups"].items():
+            assert ("shown" in p) == (c["passage_id"] in q["setups"][a]["shown"])
+            if "shown" not in p:
+                assert p["fate"] in analysis.FATES and p["fate"] != "other"
+                if p["fate"] in ("source_cap", "quota_cap", "near_duplicate"):
+                    assert p["held_by"]
+
+
+def test_the_scores_are_the_platforms_own(done):
+    """The study's overall score is the one the run's score table holds."""
+    import duckdb
+
+    home, _ = done
+    q = question(home)
+    got = dict(duckdb.sql(f"""SELECT arm_id, value FROM '{home}/runs/exp006-rehearsal/tables/scores.parquet'
+                              WHERE case_id = '{CASE}' AND profile = 'original-v1'""").fetchall())
+    assert set(got) == set(q["setups"])
+    for a, s in q["setups"].items():
+        assert s["measures"]["Q"] == pytest.approx(got[a])
+
+
+def test_missed_passages_name_only_weaker_cards(done):
+    q = question(done[0])
+    grade = {c["passage_id"]: c["grade"] for c in q["candidates"]}
+    for a, rows in q["missed"].items():
+        shown = q["setups"][a]["shown"]
+        assert {m["passage_id"] for m in rows} == {i for i, g in grade.items() if g >= 3 and i not in shown}
+        for m in rows:
+            assert m["beats"] == [i for i in shown if grade[i] < m["grade"]]
+
+
+async def test_the_judges_pick_shows_nothing_weak_and_no_list_beats_the_best_possible(done, frozen):
+    q = question(done[0])
+    grades = {c["passage_id"]: c["grade"] for c in q["candidates"]}
+    s = await oracle(frozen, grades, q["matched_count"])
+    assert all(grades[c.chunk_id] >= 2 for c in s.shown) and len(s.shown) <= q["matched_count"]
+    best, _ = best_points(sorted(grades.values(), reverse=True), list(grades.values()), q["matched_count"])
+    assert all(x["measures"]["base"] <= best + 1e-9 for x in [*q["setups"].values(), q["reference"]])
+    with pytest.raises(ValueError, match="have no grade"):
+        await oracle(frozen, dict(list(grades.items())[1:]), 5)
+
+
+def test_an_ungraded_candidate_leaves_the_question_out_instead_of_counting_as_bad(done, monkeypatch):
+    home, _ = done
+    real = analysis._Evidence
+
+    class OneMissing(real):
+        def __init__(self, *a):
+            super().__init__(*a)
+            self.grades[CASE].pop(self.side[CASE]["pool"][0])
+
+    monkeypatch.setattr(analysis, "_Evidence", OneMissing)
+    report, questions = asyncio.run(analysis.analyse("exp006-rehearsal", home))
+    assert not questions[CASE]["complete"] and all(s["measures"] is None for s in questions[CASE]["setups"].values())
+    assert [x["case_id"] for x in report["coverage"]["left_out"]] == [CASE] and report["coverage"]["scored"] == 1
+
+
+def test_special_questions_stay_out_of_every_average(done):
+    _, report = done
+    assert report["coverage"]["special"] == ["new-019"] and report["coverage"]["scored"] == 2
+    assert all(set(c["measures"]["Q"]["per_question"]) <= {"legacy-007", "legacy-019"} for c in report["comparisons"])
+
+
+def test_identical_lists_are_judged_once(done):
+    home, report = done
+    book = [j for j in RunDir.open("exp006-rehearsal-judge", home).iter(Judgment) if j.task == "set"]
+    assert len(book) == len({(j.case_id, j.subject_hash) for j in book}) == report["unique_lists"]
+    assert set_grades(book)
+
+
+def test_a_second_run_reuses_every_grade_it_can(done):
+    """The next stage includes this one's questions: nothing already graded is asked again."""
+    home, _ = done
+    asyncio.run(build.build_run("exp006-next", "smoke-5", [freeze.read(c, home) for c in CASES], home=home))
+    judging.reuse("exp006-next", home)
+    assert judging.summary(judging.plan("exp006-next", home)) == {}
+    report, _ = asyncio.run(analysis.analyse("exp006-next", home))
+    assert report["coverage"]["graded"] == report["coverage"]["passages"]
+
+
+def test_a_flip_with_the_order_is_no_preference(done):
+    # The stand-in judge always picks the list it reads first.
+    q = question(done[0])
+    assert {p["result"] for p in q["preferences"].values()} <= {"depends_on_order", "same_list"}
+
+
+# --- the read API -----------------------------------------------------------------------------
+
+
+def test_the_read_api_serves_the_study_and_its_texts(done):
+    from theoeval.readapi import make_app
+
+    client = TestClient(make_app(done[0]))
+    base = "/api/runs/exp006-rehearsal/selection"
+    whole = client.get(base).json()
+    assert whole["indicators"]["final_selection"] and whole["report"]["coverage"]["scored"] == 2
+    one = client.get(f"{base}/{CASE}").json()
+    assert set(one["cards"]) == {c["passage_id"] for c in one["question"]["candidates"]}
+    assert all(c["text"].startswith("Invented passage") for c in one["cards"].values())
+    assert client.get(f"{base}/report").status_code == 404
+    assert client.get(f"{base}/legacy-000").status_code == 404
+    assert client.get("/api/runs/exp006-rehearsal-judge/selection").status_code == 404

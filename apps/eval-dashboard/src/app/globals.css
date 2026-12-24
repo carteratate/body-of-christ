@@ -802,3 +802,103 @@ button:focus-visible > .ftip {
     gap: 0 0.4rem;
   }
 }
+
+/* The final-selection view (components/SelectionQuestion.tsx) */
+.selcontrols select,
+.controls select {
+  max-width: 100%;
+  font: inherit;
+}
+button.cell {
+  min-width: 2.75rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+button.cell.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+.gradetable {
+  max-width: 44rem;
+  margin-bottom: 0.75rem;
+}
+td.sure {
+  min-width: 10rem;
+}
+.selrow {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.selname {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.place {
+  min-width: 1.5rem;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+p.why {
+  margin: 0.2rem 0;
+}
+button.linkish {
+  display: block;
+  background: none;
+  border: none;
+  padding: 0.2rem 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+.seldetail {
+  border-left: 3px solid var(--line);
+  padding-left: 0.75rem;
+}
+.tag {
+  margin-left: 0.4rem;
+  font-size: 0.72rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 0.3rem;
+  white-space: nowrap;
+}
+.tag.added {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+.tag.removed {
+  border-color: var(--explore-line);
+  color: var(--explore-line);
+  font-weight: 700;
+}
+td.picked {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+pre.prompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.diff p {
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  border-left: 3px solid transparent;
+}
+.diff .add {
+  border-color: #2f7d32;
+  background: color-mix(in srgb, #2f7d32 10%, transparent);
+}
+.diff .del {
+  border-color: var(--explore-line);
+  background: var(--explore-bg);
+}

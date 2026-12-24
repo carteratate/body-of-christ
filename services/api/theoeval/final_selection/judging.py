@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from theoeval.artifacts import ArtifactError, RunDir, default_home
+from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text, default_home
 from theoeval.calibration.sources import TEXTS, Source, write_texts
 from theoeval.final_selection import EXPERIMENT
 from theoeval.final_selection.arms import HEAD_TO_HEAD
@@ -108,6 +108,7 @@ def reuse(source_run: str, home: Path | None = None, at: datetime | None = None)
     known = earlier_grades(home)
     run = create_judging_run(source, run_id, at, home)
     pool = _pool(source, run, home, at)
+    _remember(run, pool.version)
     held = _judged_elsewhere(run, POOL) | {(c, h) for c, h, _ in _held(JobBook.load(run), POOL)}
     mine = {a.case_id for a in source.attempts}
     run.append_all([c for c in RunDir.open(source_run, home).iter(Case)])
@@ -169,16 +170,24 @@ def summary(prepared: PreparedJudging) -> dict[str, dict[str, int]]:
     return out
 
 
+def _remember(run: RunDir, version: int) -> None:
+    """Which pool version the run belongs to. Its jobs say so too, but a run with nothing
+    left to grade has no jobs."""
+    atomic_write_text(run.path / "pool.json", json.dumps({"pool": POOL, "version": version}) + "\n")
+
+
 def pool_version(source_run: str, home: Path | None = None) -> int | None:
     """The pool version this run's judging named."""
     for name in (f"{source_run}-judge", f"{source_run}-earlier"):
         try:
-            jobs = list(RunDir.open(name, home).iter(JudgeJob))
+            run = RunDir.open(name, home)
         except ArtifactError:
             continue
-        for j in jobs:
+        for j in run.iter(JudgeJob):
             if j.pool_name == POOL and j.pool_version:
                 return j.pool_version
+        if (path := run.path / "pool.json").exists():
+            return json.loads(path.read_text("utf-8"))["version"]
     return None
 
 

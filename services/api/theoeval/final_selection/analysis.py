@@ -435,6 +435,7 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
                   "ranking": a.ranking, "dropped": list(a.policy.dropped)} for a in ARMS if a.arm_id in arms],
         "reference_arm": {"arm_id": D, "letter": "D", "label": ORACLE.label, "plain": ORACLE.plain},
         "measures": MEASURES, "fates": FATES,
+        "judges": sorted({f"{j.backend}: {j.model}" for j in ev.judgments if j.status == "valid"}),
         "prompts": prompts.versions(), "prompt_diff": prompts.diff(),
         "coverage": {
             "questions": len(questions), "open": len(open_q), "scored": len(complete),
@@ -489,7 +490,8 @@ def _reference(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any] | None:
     refs = [q["reference"] for q in rows if q["reference"]]
     if not refs:
         return None
-    keep = ("R", "Y", "P", "base", "ndcg3", "exceptional", "strong", "supporting", "weak", "length", "exceptional_recall")
+    keep = ("R", "Y", "P", "base", "ndcg3", "exceptional", "strong", "supporting", "weak", "length", "exceptional_recall", "exceptional_retention",
+            "first_exceptional")
     out: dict[str, Any] = {"n": len(refs), "best_points": mean(r["best_points"][0] for r in refs)}
     for m in keep:
         got = [r["measures"][m] for r in refs if r["measures"] and r["measures"][m] is not None]
