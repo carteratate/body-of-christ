@@ -148,6 +148,24 @@ ALLOW_EMPTY = {
     "selection_case.question.cohere_only_product.outside_pool",
     "selection_case.question.setups.*.whole_list.labels.*.insight",
     "selection_case.run.judge_version",
+    # the stand-in judge gives every whole list the same grades, so nothing can correlate with them
+    "selection.report.methods.correlation.CH.across_lists",
+    "selection.report.methods.correlation.CH.across_setups",
+    "selection.report.methods.correlation.PC.across_lists",
+    "selection.report.methods.correlation.PC.across_setups",
+    "selection.report.methods.correlation.PH.across_lists",
+    "selection.report.methods.correlation.PH.across_setups",
+    "selection.report.methods.correlation.RC.across_lists",
+    "selection.report.methods.correlation.RC.across_setups",
+    "selection.report.methods.correlation.RH.across_lists",
+    "selection.report.methods.correlation.RH.across_setups",
+    "selection.report.methods.correlation.YC.across_lists",
+    "selection.report.methods.correlation.YC.across_setups",
+    "selection.report.methods.correlation.YH.across_lists",
+    "selection.report.methods.correlation.YH.across_setups",
+    "selection.report.methods.discovery.with_variety",
+    # no invented Summa objection is shown for the sample question
+    "selection_case.question.setups.*.attached",
     "selection_case.run.metric_version",
     # the step-1 overview's optional fields, unused by the offline arms
     "step1_overview.arms[].pipeline",
@@ -184,7 +202,7 @@ def _selection_samples(home: Path) -> dict[str, Any]:
     from theoeval.final_selection.rehearsal import rehearse
     from theoeval.readapi import make_app
 
-    asyncio.run(rehearse(home, ["legacy-007", "legacy-019", "new-019"], run_id="exp006-contract"))
+    asyncio.run(rehearse(home, ["legacy-007", "legacy-019", "new-019"], run_id="exp006-contract", repeats=True))
     client = TestClient(make_app(home))
     out = {}
     for name, path in (("selection", "selection"), ("selection_case", "selection/legacy-007")):
