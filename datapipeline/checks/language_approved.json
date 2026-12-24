@@ -3641,7 +3641,7 @@
  },
  {
   "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations/from-p63",
+  "anchor": "holy-eucharist/loving-aspirations/from-p64",
   "collection": "medieval",
   "title": "The Holy Eucharist",
   "language": "la",
@@ -3651,7 +3651,7 @@
  },
  {
   "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations/from-p63",
+  "anchor": "holy-eucharist/loving-aspirations/from-p64",
   "collection": "medieval",
   "title": "The Holy Eucharist",
   "language": "la",
@@ -3661,7 +3661,7 @@
  },
  {
   "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations/from-p76",
+  "anchor": "holy-eucharist/loving-aspirations/from-p77",
   "collection": "medieval",
   "title": "The Holy Eucharist",
   "language": "la",
@@ -3671,7 +3671,7 @@
  },
  {
   "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/loving-aspirations/from-p88",
+  "anchor": "holy-eucharist/loving-aspirations/from-p89",
   "collection": "medieval",
   "title": "The Holy Eucharist",
   "language": "la",
@@ -3688,6 +3688,16 @@
   "words": 45,
   "starts": "anathema cor xvi charitas patiens est",
   "sha1": "79b35d6223b85e9d7fceeccd0c4888d3fcf2db58"
+ },
+ {
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "anchor": "holy-eucharist/practice/chapter-1",
+  "collection": "medieval",
+  "title": "The Holy Eucharist",
+  "language": "la",
+  "words": 10,
+  "starts": "si quis non amat dominum nostrum",
+  "sha1": "8e96e43ab1ac35461fb12581e0ebb51c3dbede43"
  },
  {
   "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
@@ -3718,16 +3728,6 @@
   "words": 12,
   "starts": "truth charitas non cogitat malum non",
   "sha1": "f64bf27541793fd526495172e6ef775b74a8e94a"
- },
- {
-  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
-  "anchor": "holy-eucharist/practice/introduction-4/from-p15",
-  "collection": "medieval",
-  "title": "The Holy Eucharist",
-  "language": "la",
-  "words": 11,
-  "starts": "hope si quis non amat dominum",
-  "sha1": "f89e67bc837b4bb790f8d583724c7b4e02080e84"
  },
  {
   "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",

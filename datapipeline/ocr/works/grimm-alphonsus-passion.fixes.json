@@ -11486,5 +11486,17 @@
   "find": "e. O sorrowing Mary, pray to Jesus for me.\n\nOur Father, etc.\n\nBy all the wounds which Thou didst bear\nWith so much love and so much pain,\nOh. let",
   "replace": "e. O sorrowing Mary, pray to Jesus for me.\n\nOur Father, etc.\n\nBy all the wounds which Thou didst bear\nWith so much love and so much pain,\nOh, let",
   "why": "pp. 472-473: commas with worn tails read as full stops; the same line has its comma elsewhere on these pages."
+ },
+ {
+  "passage": "0478",
+  "find": "Thy mercy. Lord, obtain!",
+  "replace": "Thy mercy, Lord, obtain!",
+  "why": "p. 473: the print has a comma. Checked against the page image."
+ },
+ {
+  "passage": "0491",
+  "find": "We adore Thee. O Christ",
+  "replace": "We adore Thee, O Christ",
+  "why": "p. 486: the print has a comma. Checked against the page image."
  }
 ]

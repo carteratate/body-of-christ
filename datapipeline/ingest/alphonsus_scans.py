@@ -19,7 +19,9 @@ paragraphs that print it, what it is, and how the reader shows it. An entry is
 - `section`: a meditation, reflection or chapter, the reader's unit (its `key` and
   `label`); a treatise with no chapters is itself a section;
 - `head`: a heading inside a section (a numbered sub-head, "HYMN." and the hymn's title,
-  a prayer's title), kept in the text and marked.
+  a prayer's title), kept in the text and marked;
+- `epigraph`: the texts printed over a chapter's title (vol. VI's Practice), marked as
+  epigraphs at the head of the section they open.
 
 The build walks the text and the outline together and refuses any heading out of place,
 so a fix that breaks a heading stops the build instead of mislabelling a chapter.
@@ -48,6 +50,7 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 # Registered under `medieval` until 5.1b.4 renames it; published as `theologians`.
 SOURCE = "medieval"
 AUTHOR = "Alphonsus Liguori"
+EPIGRAPH = "epigraph"   # a `heads` value: the paragraph is marked as an epigraph, not a heading
 OUTLINE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "alphonsus_outline")
 
 
@@ -348,11 +351,11 @@ class _Section:
     label: str
     short: str
     paragraphs: list[str] = field(default_factory=list)
-    heads: dict[int, int] = field(default_factory=dict)   # paragraph index → level
+    heads: dict[int, int | str] = field(default_factory=dict)   # paragraph index → level, or EPIGRAPH
     pages: list[str] = field(default_factory=list)
     scans: list[str] = field(default_factory=list)       # each paragraph's scan
 
-    def add(self, para: _Para, text: str, level: int | None = None) -> None:
+    def add(self, para: _Para, text: str, level: int | str | None = None) -> None:
         if level:
             self.heads[len(self.paragraphs)] = level
         self.paragraphs.append(text)
@@ -370,7 +373,8 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
     paras = read_paragraphs(data)
     trace = trace if trace is not None else []
     out: list[_Section] = []
-    held: list[tuple[_Para, str, int]] = []   # a group's headings, for its first section
+    held: list[tuple[_Para, str, int | str]] = []   # a group's headings and the epigraphs
+    # printed over a section's title, for the section they open
     i = k = 0
     while k < len(paras):
         entry = outline[i] if i < len(outline) else None
@@ -398,6 +402,9 @@ def sections(volume: Volume, data: dict, outline: list[dict] | None = None,
                 elif kind == "group":
                     held.append((para, text, level))
                     trace.append((para, text, "heading"))
+                elif kind == EPIGRAPH:
+                    held.append((para, _text(text), EPIGRAPH))
+                    trace.append((para, _text(text), EPIGRAPH))
                 elif kind == "section":
                     if para is paras[k]:
                         out.append(_Section(entry["key"], entry["label"],
@@ -458,7 +465,7 @@ def source_key(volume: Volume) -> str:
     return f"theologians/{volume.scan}/{volume.slug}"
 
 
-def _next_level(levels: list[int]) -> int:
+def _next_level(levels: list[int | str]) -> int | str:
     """The level of a heading text's next occurrence (the last one repeats)."""
     return levels.pop(0) if len(levels) > 1 else levels[0]
 
@@ -472,7 +479,7 @@ def build_document(volume: Volume, data: dict | None = None,
         chapter_key = make_anchor(volume.slug, *section.key.split("/"))
         # A heading's level by its text, in reading order: the same text can head at two
         # levels in one section (vol. XIII: a part's "I." and its prayers' "I.").
-        heads: dict[str, list[int]] = {}
+        heads: dict[str, list[int | str]] = {}
         for j in sorted(section.heads):
             heads.setdefault(clean_text(section.paragraphs[j]), []).append(section.heads[j])
         pieces = _pieces(section.paragraphs, frozenset(section.heads))
@@ -484,8 +491,10 @@ def build_document(volume: Volume, data: dict | None = None,
                 f"{chapter_key}{PIECE_MARK}p{first + 1}"
                 + (f"-{seen[first]}" if seen[first] > 1 else ""))
             content = "\n\n".join(clean_text(q) for q in body.split("\n\n"))
-            marks = [mark(a, b, level=_next_level(heads[content[a:b]]))
-                     for a, b in paragraphs(content) if content[a:b] in heads]
+            levels = [(a, b, _next_level(heads[content[a:b]]))
+                      for a, b in paragraphs(content) if content[a:b] in heads]
+            marks = [mark(a, b, role=EPIGRAPH) if level == EPIGRAPH else mark(a, b, level=level)
+                     for a, b, level in levels]
             passage = Passage(
                 content=content,
                 reference=piece_reference(f"{volume.title}, {section.short}",
