@@ -79062,6 +79062,48 @@
   "card_translator": "Translated by James Gardiner Vose (1854-1855)"
  },
  {
+  "work_id": "medieval/theologians-alphonsusworks06alfouoft-holy-eucharist",
+  "document_id": "82c0c8c3-a2b8-5c1d-901c-86a87518b38b",
+  "collection": "medieval",
+  "source_key": "theologians/alphonsusworks06alfouoft/holy-eucharist",
+  "title": "The Holy Eucharist",
+  "author": "Alphonsus Liguori",
+  "frozen_on": "2026-12-23",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1745,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translation edited by Eugene Grimm (Centenary Edition, 1887)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translation edited by Eugene Grimm (Centenary Edition, 1887)"
+ },
+ {
   "work_id": "medieval/theologians-anonymous2-cloud",
   "document_id": "29c6659f-a7ce-51c1-a485-863b4160e457",
   "collection": "medieval",
