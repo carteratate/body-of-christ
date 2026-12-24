@@ -1,0 +1,84 @@
+[
+ {
+  "passage": "0001",
+  "find": "SPOUSE OP CHRIST.\n\nwhich he states, that this pious practice was preserved in Rome and Spain even in his own time. By degrees the piety of the faithful began to grow cold; such Vas their lukewarmness in the time of Pope Fabian, that he had to command all Christians to approach the holy communion at least three times in the year, that is, on the festivals of Easter, Pentecost, and Christmas. In after ages the tepidity of Christians became so great, that Innocent the Third obliged all the faithful, under very severe penalties, to communicate at least at Easter. The decree of Innocent was afterwards confirmed by the Council of Trent — Sess. 13, chap. 9. These enactments of popes and councils do not prove that the practice of frequent communion is not very laudable; they only show the decay of the fervour which animated the first Christians.",
+  "replace": "",
+  "why": "p. 361: the running head and the end of the paragraph before the restored pages, which the volume's own scan prints. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "5. Among the spiritual writers of the present day some are favourable and others opposed to frequent communion. I agree with the former, because, as the learned Petavius has shown in his work against the rigid Arnald, their opinion appears to be that of the holy fathers and of the Church. ",
+  "replace": "",
+  "why": "p. 361: the start of paragraph 5, which the volume's own scan prints. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "devotion.\n\nTHE TRUE",
+  "replace": "devotion.",
+  "why": "p. 362: the running head. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "continues": true,
+  "why": "p. 362 carries on p. 361's paragraph (no indent in print)."
+ },
+ {
+  "passage": "0003",
+  "find": "of tha week",
+  "replace": "of the week",
+  "why": "p. 362: \"the\", a worn letter. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "wouid",
+  "replace": "would",
+  "why": "p. 362. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "6. In the life",
+  "replace": "In the life",
+  "why": "p. 362: the paragraph's number, which the Centenary Edition does not print. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "1. According",
+  "replace": "According",
+  "why": "p. 362: the paragraph's number (7), which the Centenary Edition does not print. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "if she ab-\n\nSPOJSE OF CHRIST.",
+  "replace": "if she ab-",
+  "why": "p. 363: the running head. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "continues": true,
+  "why": "p. 363 carries on p. 362's word \"abstains\"."
+ },
+ {
+  "passage": "0005",
+  "find": "con-, quered",
+  "replace": "conquered",
+  "why": "p. 363: the word broken at the line end, with a speck. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "the Intro, to",
+  "replace": "the Intro. to",
+  "why": "p. 363. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "8. To regulate",
+  "replace": "To regulate",
+  "why": "p. 363: the paragraph's number, which the Centenary Edition does not print. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": " The preparation for frequent communion is two-fold: remote and proximate. The remote preparation consists in detachment from creatures. In his commentary on Psalm cxxxi., St. Augustine says: If you expected a visit from a great personage, to whom certain objects in your house should be offensive, would you not remove them before his arrival? When, then, you wish to receive Jesus Christ, you should remove from your heart all earthly affections which you know to be displeasing to him. He who wishes to communicate often must empty his heart of the things of the earth. This is precisely what our Lord once said to St. Gertrude: \"I want nothing more from you than that you come to receive me with a heart divested of all self-love.\" As to the immediate preparation, you should begin it the evening before communion, by acts of love and of desire. As soon as you awake in the morning, consider that you are to receive Jesus Christ, and with a fervent aspiration invite your spouse to hasten into your soul. Immediately before com-",
+  "replace": "",
+  "why": "p. 363: the text after the restored pages, which the volume's own scan prints. Checked against the page image."
+ }
+]

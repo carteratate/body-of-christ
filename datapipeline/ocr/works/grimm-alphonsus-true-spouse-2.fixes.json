@@ -1,0 +1,5067 @@
+[
+ {
+  "passage": "0001",
+  "find": "CHAPTER -XVIT.",
+  "replace": "CHAPTER XVII.",
+  "why": "p. 513: OCR 'CHAPTER -XVIT.' for 'CHAPTER XVII.'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "SPIRITUAL READING,",
+  "replace": "SPIRITUAL READING",
+  "why": "p. 513: heading has no stop in print; OCR read a comma. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "not Jess useful",
+  "replace": "not less useful",
+  "why": "p. 513: OCR 'Jess' for 'less'. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "practice of virtue … Hence",
+  "replace": "practice of virtue.1 Hence",
+  "why": "p. 513: OCR read the stop and note call 1 as an ellipsis. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "paradise won.” We",
+  "replace": "paradise won.2 We",
+  "why": "p. 513: OCR read note call 2 as a closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "access toa spiritual",
+  "replace": "access to a spiritual",
+  "why": "p. 513: words run together ('toa'). Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "spiritual reading.” Hence all",
+  "replace": "spiritual reading.3 Hence all",
+  "why": "p. 513: OCR read note call 3 as a closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "<A/ttend unto reading. Mark the word Aftend,",
+  "replace": "Attend unto reading.1 Mark the word Attend,",
+  "why": "p. 514: OCR garbled 'Attend' twice and dropped note call 1. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "A wise author has said * that",
+  "replace": "A wise author has said that",
+  "why": "p. 515: spurious asterisk (a speck in the margin); no note call printed. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "Ina letter",
+  "replace": "In a letter",
+  "why": "p. 515: words run together ('Ina'). Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "“TI am,”",
+  "replace": "“I am,”",
+  "why": "p. 515-516: OCR 'TI' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "‘ No,” rejoined",
+  "replace": "“No,” rejoined",
+  "why": "p. 516: OCR read the opening double quotation mark as a single one. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "‘“‘What need",
+  "replace": "“What need",
+  "why": "p. 516: OCR tripled the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "mire,” * when",
+  "replace": "mire,”1 when",
+  "why": "p. 516: OCR read note call 1 as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "seek and you shall find, he says",
+  "replace": "seek and you shall find,1 he says",
+  "why": "p. 517: OCR dropped note call 1. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "masticated by meditation.”",
+  "replace": "masticated by meditation.”2",
+  "why": "p. 517: OCR dropped note call 2. Checked against the page image."
+ },
+ {
+  "passage": "0006",
+  "find": "against bad thoughts.”",
+  "replace": "against bad thoughts.”1",
+  "why": "p. 518: OCR dropped note call 1. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "recommended De-metriade",
+  "replace": "recommended Demetriade",
+  "why": "p. 518: line-end break 'De-|metriade'; the name is one word. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "as of a mirror. He",
+  "replace": "as of a mirror.2 He",
+  "why": "p. 518: OCR dropped note call 2. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "says: ‘‘ There we",
+  "replace": "says: “There we",
+  "why": "p. 518: OCR read the opening double quotation mark as two single ones. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "way of God.” *",
+  "replace": "way of God.”3",
+  "why": "p. 518: OCR read note call 3 as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "speaks to us.‘ St. Ambrose",
+  "replace": "speaks to us.4 St. Ambrose",
+  "why": "p. 518: OCR read note call 4 as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "when we read.” * In prayer",
+  "replace": "when we read.”5 In prayer",
+  "why": "p. 518: OCR read note call 5 as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "writes® that",
+  "replace": "writes6 that",
+  "why": "p. 518: OCR read note call 6 as '®'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "St. Augustine relates that two",
+  "replace": "St. Augustine relates1 that two",
+  "why": "p. 519: OCR dropped note call 1. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "continues": true,
+  "why": "p. 520: 'of St. Teresa, and afterwards' continues 0008's sentence and paragraph ('to read the works', p. 519; no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Conf. Ae, C6. of St. Teresa",
+  "replace": "of St. Teresa",
+  "why": "p. 519: leaked page-foot note ('Conf. l. 8, c. 6.') at the passage's start; removed. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "saying, “‘ These books",
+  "replace": "saying, “These books",
+  "why": "p. 520: OCR doubled the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "Thomas a Kempis",
+  "replace": "Thomas à Kempis",
+  "why": "p. 520: print has 'à'. Checked against the page image."
+ },
+ {
+  "passage": "0009",
+  "find": "remaining in acorner",
+  "replace": "remaining in a corner",
+  "why": "p. 520: words run together ('acorner'). Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "himself: ‘‘ My God",
+  "replace": "himself: “My God",
+  "why": "p. 521: OCR read the opening double quotation mark as two single ones. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "holy love.”* Of",
+  "replace": "holy love.”1 Of",
+  "why": "p. 521: OCR read note call 1 as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "writes: ‘‘ By the",
+  "replace": "writes: “By the",
+  "why": "p. 522: OCR read the opening double quotation mark as two single ones. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "love for God:”*",
+  "replace": "love for God.”1",
+  "why": "p. 522: OCR read the stop as a colon and note call 1 as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0011",
+  "find": "also relates' that",
+  "replace": "also relates2 that",
+  "why": "p. 522: OCR read note call 2 as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "servant heareth.’ Speak",
+  "replace": "servant heareth.3 Speak",
+  "why": "p. 522: OCR read note call 3 as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "been reading.’ Hence",
+  "replace": "been reading.1 Hence",
+  "why": "p. 523: OCR read note call 1 as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "divine lectures.”’? Now",
+  "replace": "divine lectures.”2 Now",
+  "why": "p. 523: OCR read note call 2 as '’?'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "impression on ou: St. Ephrem",
+  "replace": "impression on you, St. Ephrem",
+  "why": "p. 523: OCR 'ou:' for 'you,'. Checked against the page image."
+ },
+ {
+  "passage": "0012",
+  "find": "second time.*",
+  "replace": "second time.3",
+  "why": "p. 523: OCR read note call 3 as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "to in- - terrupt",
+  "replace": "to interrupt",
+  "why": "p. 523: line-end break left split with a stray hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "pray_as_long",
+  "replace": "pray as long",
+  "why": "p. 524: OCR read underlining as underscores. Checked against the page image."
+ },
+ {
+  "passage": "0013",
+  "find": "impression lasts.’ Let",
+  "replace": "impression lasts.1 Let",
+  "why": "p. 524: OCR read note call 1 as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "make mea saint",
+  "replace": "make me a saint",
+  "why": "p. 524: words run together ('mea'). Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "closely to Thee … When",
+  "replace": "closely to Thee. When",
+  "why": "p. 524: print has a stop, not an ellipsis. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "which J shall",
+  "replace": "which I shall",
+  "why": "p. 524: OCR 'J' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "of my-soul!",
+  "replace": "of my soul!",
+  "why": "p. 524: spurious hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "Cvreate a clean heart tn -me, O God.",
+  "replace": "Create a clean heart in me, O God.",
+  "why": "p. 524: OCR 'Cvreate', 'tn -me' for 'Create', 'in me'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "than if 1 had",
+  "replace": "than if I had",
+  "why": "p. 524: OCR '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "do not forget me. CHAPTER XVIII.\n\nTHE FREQUENTATION OF THE SACRAMENTS.\n\nLe\n\nConfession.\n\nI po not",
+  "replace": "do not forget me.\n\nCHAPTER XVIII.\n\nTHE FREQUENTATION OF THE SACRAMENTS.\n\nI.\n\nConfession.\n\nI do not",
+  "why": "p. 524-525: chapter heading run into the prayer's last paragraph; section numeral 'I.' misread 'Le'; small-capital 'I DO' read 'I po'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "stain of venial sins,",
+  "replace": "stain of venial sins.",
+  "why": "p. 525: print has a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "his service.’ Cassian says” that",
+  "replace": "his service.1 Cassian says2 that",
+  "why": "p. 525: OCR read note calls 1 and 2 as quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "consist ina total.exemption",
+  "replace": "consist in a total exemption",
+  "why": "p. 525: words run together ('ina') and a spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0015",
+  "find": "all offend.—But",
+  "replace": "all offend.1—But",
+  "why": "p. 526: OCR dropped note call 1. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "St. John Climacus relates that",
+  "replace": "St. John Climacus relates2 that",
+  "why": "p. 526: OCR dropped note call 2. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "conscience,. many",
+  "replace": "conscience, many",
+  "why": "p. 527: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "they. communicate",
+  "replace": "they communicate",
+  "why": "p. 527: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0017",
+  "find": "SORROW OR- CONTRITION, AND Pur-\n\nPOSE OF AMENDMENT.",
+  "replace": "SORROW OR CONTRITION, AND PURPOSE OF AMENDMENT.",
+  "why": "p. 527: two-line heading split in two with a spurious hyphen; joined as one heading ('PUR-|POSE' joined). Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "sorrow, and without and guard against",
+  "replace": "sorrow, and without any thought of amendment.\n\nFor spiritual souls that go frequently to confession, and guard against",
+  "why": "p. 527: the page's last two lines were filed as a note; restored, with the paragraph break the print shows. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "point. ‘Be not troubled",
+  "replace": "point. “Be not troubled",
+  "why": "p. 528: OCR read the opening double quotation mark as a single one. Checked against the page image."
+ },
+ {
+  "passage": "0018",
+  "find": "imperceptibly,” * that is",
+  "replace": "imperceptibly,”1 that is",
+  "why": "p. 528: OCR read note call 1 as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "St. Gregory,' not",
+  "replace": "St. Gregory,2 not",
+  "why": "p. 528: OCR read note call 2 as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "another who believes.' Speaking",
+  "replace": "another who believes.1 Speaking",
+  "why": "p. 529: OCR read note call 1 as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "part of the soul.' Whenever",
+  "replace": "part of the soul.2 Whenever",
+  "why": "p. 529: OCR read note call 2 as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "peacefully.® Hence",
+  "replace": "peacefully.3 Hence",
+  "why": "p. 529: OCR read note call 3 as '®'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "my bitterness — most bitter. He",
+  "replace": "my bitterness most bitter.4 He",
+  "why": "p. 529: spurious dash; OCR dropped note call 4. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "it is‘enough",
+  "replace": "it is enough",
+  "why": "p. 530: spurious quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "pardon of-all",
+  "replace": "pardon of all",
+  "why": "p. 530: spurious hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "go. in peace",
+  "replace": "go in peace",
+  "why": "p. 530: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "it must be frm.",
+  "replace": "it must be firm.",
+  "why": "p. 530: OCR 'frm' for 'firm'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "offend God.. Alas!",
+  "replace": "offend God. Alas!",
+  "why": "p. 530: doubled stop. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "expression, 7 would wish,",
+  "replace": "expression, I would wish,",
+  "why": "p. 530: OCR '7' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "be wziversal,",
+  "replace": "be universal,",
+  "why": "p. 530: OCR 'wziversal' for 'universal'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "avoid it, Spiritual",
+  "replace": "avoid it. Spiritual",
+  "why": "p. 530: the print has a full stop after 'it', OCR comma. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "be efficact-ous;",
+  "replace": "be efficacious;",
+  "why": "p. 531: line-end break 'efficaci-|ous' misjoined as 'efficact-ous'. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "others. - It is — not enough",
+  "replace": "others. It is not enough",
+  "why": "p. 531: spurious dash marks read from specks; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "Moral Theology,’ he",
+  "replace": "Moral Theology,1 he",
+  "why": "p. 531: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "with-eut.a firm",
+  "replace": "without a firm",
+  "why": "p. 531: line-end break 'with-|out' misread 'with-eut.a'. Checked against the page image."
+ },
+ {
+  "passage": "0022",
+  "find": "serves me; and relieves me",
+  "replace": "serves me, and relieves me",
+  "why": "p. 531: the print has a comma after 'serves me', OCR semicolon. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "in my confessor, Go, then",
+  "replace": "in my confessor. Go, then",
+  "why": "p. 535: the print has a full stop after 'confessor', OCR comma. Checked against the page image."
+ },
+ {
+  "passage": "0026",
+  "find": "from the bishop.’ But",
+  "replace": "from the bishop.1 But",
+  "why": "p. 535: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "Moral Theology.’",
+  "replace": "Moral Theology.1",
+  "why": "p. 537: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "certain thata rere) sin has peen committed",
+  "replace": "certain that a mortal sin has been committed",
+  "why": "p. 537: OCR garbled 'that a mortal sin has been' as 'thata rere) sin has peen'. Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "sufficiently confessed.'. He",
+  "replace": "sufficiently confessed.1 He",
+  "why": "p. 538: note call misread as \"'.\". Checked against the page image."
+ },
+ {
+  "passage": "0030",
+  "find": "But sucha person",
+  "replace": "But such a person",
+  "why": "p. 538: 'such a' run together. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "What I\n\nWL1O OG, Te 477. would advise is, that all would explain to their confes. sors,",
+  "replace": "What I would advise is, that all would explain to their confessors,",
+  "why": "pp. 538-539: the p. 538 foot-note ('Lib. 6, n. 477.', garbled) leaked into the sentence and split the paragraph; removed and the paragraph rejoined; line-end break 'confes-|sors' misread 'confes. sors'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "the images of’ the bad",
+  "replace": "the images of the bad",
+  "why": "p. 539: spurious apostrophe after 'of'; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "For,as",
+  "replace": "For, as",
+  "why": "Missing space after the comma; the print has it."
+ },
+ {
+  "passage": "0034",
+  "find": "teacher of error.”’* Virtue",
+  "replace": "teacher of error.”2 Virtue",
+  "why": "p. 541: note call 2 misread as \"’*\". Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "Cassian relates' that",
+  "replace": "Cassian relates1 that",
+  "why": "p. 542: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "of little use.”* When",
+  "replace": "of little use.”2 When",
+  "why": "p. 542: note call 2 misread as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "think little of their de-",
+  "replace": "think little of their defects.",
+  "why": "pp. 542-543: 'de-|fects.' is broken over the page; the word is joined here and its second half removed from 0036. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "continues": true,
+  "why": "p. 543: 'fects. If, then, dear sister' continues 0035's paragraph from p. 542 (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "Wr Coll a2 C10;: ® Life, ch: 13. fects. If, then,",
+  "replace": "If, then,",
+  "why": "p. 543: the p. 542 foot-notes ('Coll. 2, c. 6.', 'Life, ch. 13.', garbled) leaked into the text; removed, and 'fects.' joined to 'de-' at the end of 0035. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "have assured you.’ In",
+  "replace": "have assured you.1 In",
+  "why": "p. 543: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "to err. “Though your confessor",
+  "replace": "to err. Though your confessor",
+  "why": "p. 543: spurious opening quotation mark; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "used to say: ‘Io me every confessor appears\n\nA religious for the peace of her soul and for greater spiritual progress may ask the Ordinary for a special confessor or spiritual directors Citic Canw520., TZ. the same,",
+  "replace": "used to say: “To me every confessor appears the same,",
+  "why": "pp. 543-544: OCR '‘Io' for '“To'; the p. 543 foot-note ('A religious for the peace of her soul … Cfr. Can. 520. n. 2.') leaked into the sentence and split the paragraph; removed and rejoined. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "it will be.enough",
+  "replace": "it will be enough",
+  "why": "p. 544: spurious stop between 'be' and 'enough'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "\n\nPrayer,",
+  "replace": "\n\nPrayer.",
+  "why": "p. 544: heading 'Prayer.' ends with a full stop, OCR comma. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "Asszs¢, we beseech Thee Thy servants whom Thou hast redeemed by Thy precious blood.» 1 am sorry",
+  "replace": "Assist, we beseech Thee Thy servants whom Thou hast redeemed by Thy precious blood.1 I am sorry",
+  "why": "p. 544: OCR 'Asszs¢' for 'Assist', note call misread '»', and '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "offended Thy.infinite goodness",
+  "replace": "offended Thy infinite goodness",
+  "why": "p. 544: spurious stop between words. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "increase*my sorrow",
+  "replace": "increase my sorrow",
+  "why": "p. 544: speck read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "IT accept ail Thy",
+  "replace": "I accept all Thy",
+  "why": "p. 545: OCR 'IT accept ail' for 'I accept all'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "temptations, | may",
+  "replace": "temptations, I may",
+  "why": "p. 545: OCR '|' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0038",
+  "find": "I. WHAT ARE REAL SCRUPLES",
+  "replace": "1. WHAT ARE REAL SCRUPLES",
+  "why": "p. 545: the sub-heading is numbered with the figure '1.' (as the book notes give it), OCR 'I.'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "conversion. Fora soul",
+  "replace": "conversion. For a soul",
+  "why": "p. 545: 'For a' run together. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "purity of conscience.’",
+  "replace": "purity of conscience.1",
+  "why": "p. 545: note call misread as a quotation mark; the print has the call and no closing quote. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "not advancea single",
+  "replace": "not advance a single",
+  "why": "p. 545: 'advance a' run together. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "has writ-tent {! Be diligent",
+  "replace": "has written: “Be diligent",
+  "why": "p. 545: line-end break 'writ-|ten:' misread 'writ-tent', and the opening quotation mark misread '{!'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "advancement in perfection.” ”",
+  "replace": "advancement in perfection.”2",
+  "why": "p. 545: note call 2 misread as a second quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "hell like sheep … To refuse",
+  "replace": "hell like sheep.1 To refuse",
+  "why": "p. 546: the print has 'sheep.' with note call 1, OCR an ellipsis. Checked against the page image."
+ },
+ {
+  "passage": "0041",
+  "find": "Scaramelli,’ relates",
+  "replace": "Scaramelli,1 relates",
+  "why": "p. 547: OCR read note call 1 as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "ITIP GSGH tie) awl, Ca2s and if possible",
+  "replace": "and if possible",
+  "why": "p. 548: garbage at the passage start (page-top specks and running head misread); the page opens 'and if possible'. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "2. OBEDIENCE TO THE DIRECTOR IS THE GREAT REMEDY AGAINST\n\nSCRUPLES.",
+  "replace": "2. OBEDIENCE TO THE DIRECTOR IS THE GREAT REMEDY AGAINST SCRUPLES.",
+  "why": "p. 548: heading printed over two lines is one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0043",
+  "find": "despiseth me.” Hence",
+  "replace": "despiseth me.1 Hence",
+  "why": "p. 548: OCR read note call 1 as a closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Let them} he would say",
+  "replace": "Let them, he would say",
+  "why": "p. 549: OCR '}' for ','. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "undera learned",
+  "replace": "under a learned",
+  "why": "p. 549: words run together ('undera'). Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Hence thesaint",
+  "replace": "Hence the saint",
+  "why": "p. 549: words run together ('thesaint'). Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "become biind",
+  "replace": "become blind",
+  "why": "p. 549: OCR 'biind' for 'blind'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "givenit,and ought",
+  "replace": "given it, and ought",
+  "why": "p. 549: words run together ('givenit,and'). Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "I say, dy the guide",
+  "replace": "I say, by the guide",
+  "why": "p. 549: OCR 'dy' for 'by'. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "Behold, that confusion, and losing",
+  "replace": "Behold, that word will again throw her conscience into a state of confusion, and losing",
+  "why": "p. 549-550: the page's last line 'word will again throw her conscience into a state of' was filed as a note; restored. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "but as God.”* You who",
+  "replace": "but as God.”1 You who",
+  "why": "p. 551: OCR read note call 1 as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "lawfully ap proved",
+  "replace": "lawfully approved",
+  "why": "p. 552: word split at the line end ('ap proved'). Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "cannot eri in",
+  "replace": "cannot err in",
+  "why": "p. 552: OCR 'eri' for 'err'. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "say, Iam not",
+  "replace": "say, I am not",
+  "why": "p. 552: words run together ('Iam'). Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "disturbed by them.. Cast",
+  "replace": "disturbed by them. Cast",
+  "why": "p. 552: doubled stop; print has one. Checked against the page image."
+ },
+ {
+  "passage": "0047",
+  "find": "state of your conscience..",
+  "replace": "state of your conscience.",
+  "why": "p. 552: doubled stop (specks after it); print has one. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "of your doubts, Hence",
+  "replace": "of your doubts. Hence",
+  "why": "p. 553: OCR read the full stop as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0048",
+  "find": "‘Tell me,”",
+  "replace": "“Tell me,”",
+  "why": "p. 553: OCR read the opening double quotation mark as a single one. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "PRACTICAL APPLICATION,",
+  "replace": "PRACTICAL APPLICATION.",
+  "why": "p. 554: heading ends in a full stop in print; OCR read a comma. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "shall Ibe saved",
+  "replace": "shall I be saved",
+  "why": "p. 555: words run together ('Ibe'). Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "St. Thomas,’ teach",
+  "replace": "St. Thomas,1 teach",
+  "why": "p. 555: OCR read note call 1 as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "she ts not obliged",
+  "replace": "she is not obliged",
+  "why": "p. 556: OCR 'ts' for 'is'. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "And whena penitent",
+  "replace": "And when a penitent",
+  "why": "p. 556: words run together ('whena'). Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "he once permic them",
+  "replace": "he once permit them",
+  "why": "p. 556: OCR 'permic' for 'permit' (letters damaged in print). Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "when they!5 not explain",
+  "replace": "when they do not explain",
+  "why": "p. 556: OCR '!5' for 'do' (word damaged in print, but legible as 'do'). Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "said elsewhere,” ought",
+  "replace": "said elsewhere,2 ought",
+  "why": "p. 557: OCR read note call 2 as a closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "grievously, un less they",
+  "replace": "grievously, unless they",
+  "why": "p. 557: word split at the line end ('un less'). Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "they have con sented",
+  "replace": "they have consented",
+  "why": "p. 557: word split at the line end ('con sented'). Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "to remark, ie for certain",
+  "replace": "to remark, that for certain",
+  "why": "p. 557: OCR 'ie' for 'that'. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "for example\n\nI SeSs Id, Cap, bos « fs % Page 32, of temptations",
+  "replace": "for example of temptations",
+  "why": "p. 557-558: page-foot notes ('Sess. 14, cap. 5' and 'Page 32') leaked into the text and split the paragraph; removed and the paragraph joined. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "already explained,’ by",
+  "replace": "already explained,1 by",
+  "why": "p. 558: OCR read note call 1 as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "given anew consent",
+  "replace": "given a new consent",
+  "why": "p. 558: words run together ('anew'). Checked against the page image."
+ },
+ {
+  "passage": "0053",
+  "find": "St. Antonine*, Nayarre*, Suarez*,",
+  "replace": "St. Antonine2, Navarre3, Suarez4,",
+  "why": "p. 558: OCR read note calls 2, 3, 4 as asterisks and 'Navarre' as 'Nayarre'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "extinguished.” Hence, when",
+  "replace": "extinguished.”—Hence, when",
+  "why": "p. 559: print has a dash after the quotation (and note call 1, which the OCR dropped and is left out). Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "treat God asatyrant",
+  "replace": "treat God as a tyrant",
+  "why": "p. 561: words run together ('asatyrant'). Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "love for you?) Oh!",
+  "replace": "love for you? Oh!",
+  "why": "p. 562: spurious ')' after the question mark. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "good is God toa soul",
+  "replace": "good is God to a soul",
+  "why": "p. 562: words run together ('toa'). Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "royal prophet, 7s God to Israel, to them that are of a right heart!’",
+  "replace": "royal prophet, is God to Israel, to them that are of a right heart!1",
+  "why": "p. 562: OCR '7s' for 'is' and note call 1 read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "Zhe Lord, says Jeremias, 7s good … to the soul that seeketh him.?",
+  "replace": "The Lord, says Jeremias, is good … to the soul that seeketh him.2",
+  "why": "p. 562: OCR 'Zhe' for 'The', '7s' for 'is', and note call 2 read as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0058",
+  "find": "never to offend him.” *",
+  "replace": "never to offend him.”4",
+  "why": "p. 562: OCR read note call 4 as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "troubles_of my",
+  "replace": "troubles of my",
+  "why": "p. 563: spurious underscore (a speck). Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "There was atime",
+  "replace": "There was a time",
+  "why": "p. 563: words run together ('atime'). Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "I recommend it.’ Thou",
+  "replace": "I recommend it.1 Thou",
+  "why": "p. 563: OCR read note call 1 as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "Jz thee, O Lord",
+  "replace": "In thee, O Lord",
+  "why": "p. 563: OCR 'Jz' for 'In'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "be confounded.” My Jesus, 1 wish",
+  "replace": "be confounded.2 My Jesus, I wish",
+  "why": "p. 563: OCR read note call 2 as a closing quotation mark, and '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "love Thee. e Mary, my hope",
+  "replace": "love Thee.\n\nMary, my hope",
+  "why": "p. 563: spurious 'e' (a speck); 'Mary, my hope' opens a new indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "It.\n\nCommunion, Spiritual Communion, and Visiting of the\n\nBlessed Sacrament.\n\nI. EXCELLENCE OF THE Hoty EucHARIST; Errects or Hoty\n\nCOMMUNION.\n\n‘Of all",
+  "replace": "III.\n\nCommunion, Spiritual Communion, and Visiting of the Blessed Sacrament.\n\n1. EXCELLENCE OF THE HOLY EUCHARIST; EFFECTS OF HOLY COMMUNION.\n\nOf all",
+  "why": "p. 563: OCR 'It.' for section numeral 'III.'; the section title and the small-capitals heading each printed over two lines are joined into one paragraph; the heading's small capitals misread ('Hoty EucHARIST; Errects or Hoty') retyped in full capitals, and its numeral is the figure '1.'; spurious opening quotation mark before 'Of all'. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "The other sacraments con-",
+  "replace": "The other sacraments contain",
+  "why": "p. 563: the word breaks across the page into 0061, whose fragment 'tain' part 04 removed; completed here."
+ },
+ {
+  "passage": "0061",
+  "continues": true,
+  "why": "p. 564: 'the gifts of God' continues the sentence 'The other sacraments con-[tain]' at the end of 0060 (no indent in print) Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "_.1\\** In manus tuas, Domine, commendo spiritum meum.”—Ps. xxx, 6, - 2¢¢ Tn te Domine speravi; non confundar in eternum.’’—/ézd. i. tain ",
+  "replace": "",
+  "why": "p. 563: foot-notes 1 and 2 of p. 563 leaked into the passage's start; removed, with the fragment 'tain' (the end of 'con-|tain'), which the coordinator completes at the end of 0060 Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "Thomas says’ that",
+  "replace": "Thomas says1 that",
+  "why": "p. 564: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "my flesh … abtdeth in me and I in him.”",
+  "replace": "my flesh … abideth in me and I in him.2",
+  "why": "p. 564: OCR 'abtdeth' for 'abideth'; the note call after 'him.' misread as a quotation mark (the print has no quotation marks here) Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "Jesus Christ.*",
+  "replace": "Jesus Christ.4",
+  "why": "p. 564: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "what Iam by nature.” *",
+  "replace": "what I am by nature.”5",
+  "why": "p. 564: OCR 'Iam' for 'I am'; note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "changed into me.”’*",
+  "replace": "changed into me.”6",
+  "why": "p. 564: note call misread as marks Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "\n\nWPS.ig. Gh taeg, Gals an 3!\n\n2“ Qui manducat meam carnem, … in me manet, et ego in illo.’ —John, vi. 57.\n\n3 “* Corpus suum in nos contemperavit, ut unum quid simus.”—4d pop. Ant. hom. 61.",
+  "replace": "",
+  "why": "p. 564: junk line and foot-notes 2 and 3 of p. 564 leaked into the text; removed Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "continues": true,
+  "why": "p. 565: 'The principal effect' opens p. 565 flush with the margin, no indent: it continues 0061's paragraph Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "4 Ut unum quid ex utrisque factum videatur.’’—/ JOA. To, E33. 5 “ Comedite, et eritis vos gratia quod ego sum natura,”\"—Jn Exod. LS Gwl2,\n\n6 Nec tu me in te mutabis, sed tu mutaberis in me.”—Conf. 1. 7, Cc. 10, ",
+  "replace": "",
+  "why": "p. 564: foot-notes 4, 5 and 6 of p. 564 leaked into the passage's start; removed Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "mortal sins.’ Like",
+  "replace": "mortal sins.1 Like",
+  "why": "p. 565: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "“Tf any of you,”",
+  "replace": "“If any of you,”",
+  "why": "p. 565: OCR 'Tf' for 'If' Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "in his soul.”* The",
+  "replace": "in his soul.”2 The",
+  "why": "p. 565: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "of the demons.”* St.",
+  "replace": "of the demons.”3 St.",
+  "why": "p. 565: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0062",
+  "find": "Chrysostom asserts’ that",
+  "replace": "Chrysostom asserts4 that",
+  "why": "p. 565: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "as St. Thomas teaches,’ infuses",
+  "replace": "as St. Thomas teaches,5 infuses",
+  "why": "p. 565: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "J came to cast fire on the earth, and what will I but that tt be kindled 2+ The",
+  "replace": "I came to cast fire on the earth, and what will I but that it be kindled?1 The",
+  "why": "p. 566: OCR 'J' for 'I', 'tt' for 'it', and '2+' for the question mark and note call Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "says: /esus knowing",
+  "replace": "says: Jesus knowing",
+  "why": "p. 566: OCR '/esus' for 'Jesus' Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "even to the end.’ He loved",
+  "replace": "even to the end.2 He loved",
+  "why": "p. 566: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "divine love towards man.” * Holy",
+  "replace": "divine love towards man.”3 Holy",
+  "why": "p. 566: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "“ the sacrament of love; * and",
+  "replace": "“ the sacrament of love;”4 and",
+  "why": "p. 566: closing quotation mark and note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "“ the love of loves.”* St.",
+  "replace": "“ the love of loves.”5 St.",
+  "why": "p. 566: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "“it is consummated.” * For",
+  "replace": "“it is consummated.”6 For",
+  "why": "p. 566: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "anything else from him. first ages",
+  "replace": "anything else from him.\n\n2. TEACHING OF THE CHURCH IN REGARD TO FREQUENT COMMUNION.\n\nShould not all, then, ardently desire to receive Jesus as often as possible in holy Communion?\n\nWe know from the Acts of the Apostles that in the first ages",
+  "why": "p. 566: the heading and the page's last two lines ('Should not all … holy Communion?' and 'We know from the Acts of the Apostles that in the') were filed as notes; put back, each paragraph as printed Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "blessed bread,” ’ which",
+  "replace": "blessed bread,”2 which",
+  "why": "p. 567: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "St. Thomas,’ it 1s certain",
+  "replace": "St. Thomas,3 it is certain",
+  "why": "p. 567: note call misread as an apostrophe; OCR '1s' for 'is' Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "the Areopagite,* a",
+  "replace": "the Areopagite,4 a",
+  "why": "p. 567: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "by St. Jerome,*° who",
+  "replace": "by St. Jerome,5 who",
+  "why": "p. 567: note call misread as marks Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "Pope Fabian,° that",
+  "replace": "Pope Fabian,6 that",
+  "why": "p. 567: note call misread as a degree sign Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "the tepidity of Christmas became",
+  "replace": "the tepidity of Christians became",
+  "why": "p. 567: the print has the slip 'tepidity of Christmas' (repeating 'Christmas' from the line above); the sense is plainly 'Christians' Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "in 1215,’ obliged",
+  "replace": "in 1215,7 obliged",
+  "why": "p. 567: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "Council of Trent.* These",
+  "replace": "Council of Trent.8 These",
+  "why": "p. 567: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "COUNCIL ON\n\nRECEIVING DAILY",
+  "replace": "COUNCIL ON RECEIVING DAILY",
+  "why": "p. 568: the heading runs over two lines; one paragraph Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "shall live forever.’ (John",
+  "replace": "shall live forever.” (John",
+  "why": "p. 568: OCR single for closing double quotation mark Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "from deadly sins.’ (Sess.",
+  "replace": "from deadly sins.” (Sess.",
+  "why": "p. 569: OCR single for closing double quotation mark Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "‘They were persevering",
+  "replace": "“They were persevering",
+  "why": "p. 569: OCR single for opening double quotation mark Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "“Cum ad aures’’,",
+  "replace": "“Cum ad aures”,",
+  "why": "p. 570: closing double quotation mark read as two apostrophes Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "“Sanctissimus Dominus’’,",
+  "replace": "“Sanctissimus Dominus”,",
+  "why": "p. 570: closing double quotation mark read as two apostrophes Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "requisite for daily\n\nCommunion; so that",
+  "replace": "requisite for daily Communion; so that",
+  "why": "p. 571: paragraph wrongly split inside a sentence; the print runs on Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "declared as follows: - 1. Frequent",
+  "replace": "declared as follows:\n\n1. Frequent",
+  "why": "p. 571: spurious dash; '1. Frequent' opens a new indented paragraph in print Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "the decree ‘““(Quemadmo-dum”’, issued",
+  "replace": "the decree “Quemadmodum”, issued",
+  "why": "p. 573: spurious marks around the title; 'Quemadmo-|dum' is one word broken at the line end Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "of Syuateych kind",
+  "replace": "of whatever kind",
+  "why": "p. 573: OCR 'Syuateych' for 'whatever' Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "directive and not perceptive.",
+  "replace": "directive and not preceptive.",
+  "why": "p. 573: the print has the slip 'perceptive' for 'preceptive' (set against 'directive'; the decree's sense leaves no doubt) Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "religious. ‘Therefore,",
+  "replace": "religious. Therefore,",
+  "why": "p. 573: spurious quotation mark Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "His’ Holiness _ Pope",
+  "replace": "His Holiness Pope",
+  "why": "p. 573: spurious marks Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "concerning..the state. ‘of their",
+  "replace": "concerning the state of their",
+  "why": "p. 573: spurious stops and quotation mark read from specks Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "should ‘inform",
+  "replace": "should inform",
+  "why": "p. 573: spurious quotation mark Checked against the page image."
+ },
+ {
+  "passage": "0070",
+  "find": "execution-of",
+  "replace": "execution of",
+  "why": "p. 574: spurious hyphen read from a speck Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "self-love.” *",
+  "replace": "self-love.”2",
+  "why": "p. 574: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "Council of Trent,’ that",
+  "replace": "Council of Trent,1 that",
+  "why": "p. 575: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "infant! ‘ Let those,”",
+  "replace": "infant! “ Let those,”",
+  "why": "p. 575: OCR single for opening double quotation mark Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "Lord, Lam not worthy that Thou shouldst enter under my roof?*",
+  "replace": "Lord, I am not worthy that Thou shouldst enter under my roof?2",
+  "why": "p. 575: OCR 'Lam' for 'I am'; note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0072",
+  "find": "of hope,\n\nU (SoS TE ee TE\n\n2 <*Domine, non sum dignus ut intres sub tectum meum.”—JZa7t. viii. 8. ",
+  "replace": "of hope, ",
+  "why": "p. 575: junk line and foot-note 2 of p. 575 leaked into the text, splitting the sentence; removed and the sentence joined Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "de Sales’ used",
+  "replace": "de Sales1 used",
+  "why": "p. 576: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "St. Mechtilde: ‘When",
+  "replace": "St. Mechtilde: “When",
+  "why": "p. 576: OCR single for opening double quotation mark Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "accept your-love",
+  "replace": "accept your love",
+  "why": "p. 576: unsure break 'your-|love': the print has 'your' at the line end and 'love' on the next line, no hyphen; two words Checked against the page image."
+ },
+ {
+  "passage": "0073",
+  "find": "wished for it.”?",
+  "replace": "wished for it.”2",
+  "why": "p. 576: note call misread as a question mark Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "life; itis the",
+  "replace": "life; it is the",
+  "why": "p. 576: OCR 'itis' for 'it is' Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "we have.no need",
+  "replace": "we have no need",
+  "why": "p. 576: spurious stop read from a speck Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "love him,”’* St. Teresa",
+  "replace": "love him.”3 St. Teresa",
+  "why": "p. 576: the print has a full stop after 'him', OCR comma; note call misread as marks Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "Communion iet us",
+  "replace": "Communion let us",
+  "why": "p. 576: OCR 'iet' for 'let' Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "well received.””* In",
+  "replace": "well received.”1 In",
+  "why": "p. 577: note call misread as marks Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "and_appears",
+  "replace": "and appears",
+  "why": "p. 577: spurious underscore Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "do to thee?? Beloved",
+  "replace": "do to thee?2 Beloved",
+  "why": "p. 577: note call misread as a question mark Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "Valentia,\n\ntps > Lugo, and others, that as long as the sacramental species ‘increased",
+  "replace": "Valentia, Lugo, and others, that as long as the sacramental species remain the fruit of the sacrament and divine love are increased",
+  "why": "p. 577: paragraph wrongly split with junk; and the OCR lost the line 'remain the fruit of the sacrament and divine love are'; restored from the print Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "St. Margaret of Sena our Lord",
+  "replace": "St. Margaret of Cortona our Lord",
+  "why": "p. 577: the text has 'Sena' where the print has 'Cortona' Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "treat me.’",
+  "replace": "treat me.”",
+  "why": "p. 577: OCR single for closing double quotation mark Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "continues": true,
+  "why": "p. 577: 'least for half an hour' continues the sentence '… remain with Jesus Christ at' that ends 0074 (same paragraph in print) Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "f) least for halftan hour",
+  "replace": "least for half an hour",
+  "why": "p. 577: spurious 'f)' and OCR 'halftan' for 'half an' Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "proper time for, thanksgiving",
+  "replace": "proper time for thanksgiving",
+  "why": "p. 577: spurious comma Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "after Communion acts of",
+  "replace": "after Communion in acts of",
+  "why": "p. 577: the OCR dropped 'in' ('Com-|munion in acts') Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "of thanksgiving, of. love,",
+  "replace": "of thanksgiving, of love,",
+  "why": "p. 577: spurious stop Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "all that’you Possess; but,above all,",
+  "replace": "all that you possess; but, above all,",
+  "why": "p. 577: spurious apostrophe; OCR 'Possess' for 'possess' Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "gift of | final ‘perseverance",
+  "replace": "gift of final perseverance",
+  "why": "p. 577: spurious marks Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "and when. you",
+  "replace": "and when you",
+  "why": "p. 577: spurious stop Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "read a book | that contains",
+  "replace": "read a book that contains",
+  "why": "p. 577: spurious bar Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "“The entire\n\nn 1 Way of Perf. ch. 35. oA\n\n2 « Ouid tibi vis faciam?”—/Mark. x. 51. ",
+  "replace": "The entire ",
+  "why": "p. 577: spurious opening quotation mark (the print has none) and foot-notes 1 and 2 of p. 577 leaked into the sentence; removed Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "recollection be - diminished",
+  "replace": "recollection be diminished",
+  "why": "p. 578: spurious dash Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "frequently; _ on the contrary, the oftener_you receive the Lord the ~ more closely",
+  "replace": "frequently; on the contrary, the oftener you receive the Lord the more closely",
+  "why": "p. 578: spurious marks read from underlining in the scan Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "FOR NOT\n\nCOMMUNICATING",
+  "replace": "FOR NOT COMMUNICATING",
+  "why": "p. 578: the heading runs over two lines; one paragraph Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "“Ido not",
+  "replace": "“I do not",
+  "why": "p. 578: OCR 'Ido' for 'I do' Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "after a year.”* But",
+  "replace": "after a year.”1 But",
+  "why": "p. 578: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "longer -you",
+  "replace": "longer you",
+  "why": "p. 578: spurious hyphen Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "says Cassian,’ is the more > humble",
+  "replace": "says Cassian,1 is the more humble",
+  "why": "p. 579: note call misread as an apostrophe; spurious '>' Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "the p person",
+  "replace": "the person",
+  "why": "p. 579: spurious 'p' Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "his ‘infirmities",
+  "replace": "his infirmities",
+  "why": "p. 579: spurious quotation mark Checked against the page image."
+ },
+ {
+  "passage": "0076",
+  "find": "The angélic Doctor says that though to. abstain. _from Communion\n\nmore acceptable in his Sie “However,",
+  "replace": "The angelic Doctor says that though to abstain from Communion through humility and fear is pleasing to God, still the love and confidence that induce a soul to receive him are more acceptable in his sight. “However,",
+  "why": "p. 579: OCR 'angélic', spurious stops; the lines 'through humility and fear is pleasing to God, still the' and 'love and confidence that induce a soul to receive him are' were lost and the sentence split; 'Sie' for 'sight.'; restored from the print Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "given above.*\n\nEi Colatm 2a Cr 20.",
+  "replace": "given above.3",
+  "why": "p. 579: note call misread as an asterisk; foot-note 1 of p. 579 leaked as a garbled paragraph; removed Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "continues": true,
+  "why": "p. 580: 'If your faults' opens p. 580 flush with the margin: it continues point 3 at the end of 0077 Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "2<« Amor tamen et spes, ad que semper Scriptura nos provocat, preferuntur timori.”—P. 3, q. 80, a. Io. 8 Page 66. ",
+  "replace": "",
+  "why": "p. 579: foot-notes 2 and 3 of p. 579 leaked into the passage's start; removed Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "uneasiness abont your",
+  "replace": "uneasiness about your",
+  "why": "p. 580: the print has the slip 'abont' (turned letter) Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "use a remedy.”’ We buttress walis",
+  "replace": "use a remedy.”1 We buttress walls",
+  "why": "p. 580: note call misread as an apostrophe; OCR 'walis' for 'walls' Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "I say that is not “necessary: it is enough t to have fervor in the will, ora\n\nQui semper pecco, semper debeo habere eneuieinan? sy Sace",
+  "replace": "I say that is not necessary: it is enough to have fervor in the will, or a",
+  "why": "p. 580: spurious quotation mark and 't'; OCR 'ora' for 'or a'; foot-note 1 of p. 580 leaked at the end; removed Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "continues": true,
+  "why": "p. 581: 'determination to do what you know' continues the sentence '… fervor in the will, or a' that ends 0078 Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "1“\n\nPAM. Vets Ge OF ",
+  "replace": "",
+  "why": "p. 580/581: the end of foot-note 1 of p. 580 and a junk line leaked into the passage's start; removed Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "devotion and_fervor",
+  "replace": "devotion and fervor",
+  "why": "p. 581: spurious underscore Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "this fervor | of_ the wil,",
+  "replace": "this fervor of the will,",
+  "why": "p. 581: spurious marks; OCR 'wil' for 'will' Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "Gerson says,’ imitate",
+  "replace": "Gerson says,1 imitate",
+  "why": "p. 581: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "Justinian,’ this",
+  "replace": "Justinian,2 this",
+  "why": "p. 581: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "of a physician.”* Do",
+  "replace": "of a physician.”3 Do",
+  "why": "p. 581: note call misread as an asterisk Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "Seek -not, then, sen-\n\n7 sible devotion in yourCommunions. ‘Communicate only for the purpose of uniting your soul more closely to“ g: God, and be assured that, as often as you communicate * with that view, your Communions will be productive of “ great fruit.",
+  "replace": "Seek not, then, sensible devotion in your Communions. Communicate only for the purpose of uniting your soul more closely to God, and be assured that, as often as you communicate with that view, your Communions will be productive of great fruit.",
+  "why": "p. 581: paragraph wrongly split inside 'sen-|sible'; spurious marks from the scan's margin; 'yourCommunions' run together Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "5. Il abstain from Communion to escape the censure of 7 others that see my imperfections and rebuke me fox pe\n\nVy communicating so frequently. To this pretext I an/ swer: If you communicate with the advice of your di-\n\nre la 1 De Prep. ad M. cons. 4.",
+  "replace": "5. I abstain from Communion to escape the censure of others that see my imperfections and rebuke me for communicating so frequently. To this pretext I answer: If you communicate with the advice of your director,",
+  "why": "p. 581: OCR 'Il' for 'I', 'fox' for 'for', margin junk and a wrong paragraph split; 'an-|swer' joined; foot-note 1 of p. 581 removed; the word 'di-|rector' broken over pp. 581–582 is completed here (0080 starts after it) Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "continues": true,
+  "why": "p. 582: 'and through a motive of advancing' continues point 5 at the end of 0079 (whose last word, 'director,', now holds the word broken over the page) Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "2 De Discipl. mon. c. 19. 3 ««Ticet tepide, tamen fiducialiter accedat; quia tanto magis «ger necesse habet requirere medicurn, quanto magis senserit se zegrotum.”’ —De Prof. rel. p. 2, c. 76. rector, ",
+  "replace": "",
+  "why": "p. 581/582: foot-notes 2 and 3 of p. 581 leaked into the passage's start, and 'rector,' (the end of 'di-|rector') moved to 0079; removed Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "already said,’ that",
+  "replace": "already said,1 that",
+  "why": "p. 582: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "pay atten. tion",
+  "replace": "pay attention",
+  "why": "p. 582: line-end break 'atten-|tion' misread as 'atten. tion' Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "two classes of f persons",
+  "replace": "two classes of persons",
+  "why": "p. 582: spurious 'f' Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "the perfect, 1 to ‘preserve perfection, and the imperfect, to attain in perfection; the strong not to become weak, and the ‘weak to _grow strong; the_sick to be _cured,",
+  "replace": "the perfect, to preserve perfection, and the imperfect, to attain perfection; the strong not to become weak, and the weak to grow strong; the sick to be cured,",
+  "why": "p. 582: spurious marks read from underlining in the scan; spurious 'in' (the print has 'to attain perfec-|tion') Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "you will’ become all pure.”?",
+  "replace": "you will become all pure.”2",
+  "why": "p. 582: spurious apostrophe; note call misread as a question mark Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "said: ‘“ How can",
+  "replace": "said: “ How can",
+  "why": "p. 582: spurious quotation mark Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "receive the _ Immaculate",
+  "replace": "receive the Immaculate",
+  "why": "p. 582: spurious underscore Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "catechism teaches,’ that venial sins are remitted’ by",
+  "replace": "catechism teaches,3 that venial sins are remitted by",
+  "why": "p. 582–583: note call misread as an apostrophe; spurious apostrophe after 'remitted' Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "Eucharist-excites",
+  "replace": "Eucharist excites",
+  "why": "p. 583: spurious hyphen read from a speck Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "are pardoned.’",
+  "replace": "are pardoned.1",
+  "why": "p. 583: note call misread as an apostrophe Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "be employed | in performing",
+  "replace": "be employed in performing",
+  "why": "p. 583: stray '|' from the page edge. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "perform Z them wwith the intention of pleasing him and communi- | cate.",
+  "replace": "perform them with the intention of pleasing him and communicate.",
+  "why": "p. 583: OCR specks 'Z', 'wwith', and a line-end hyphen with '|' left in 'communicate'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "the ser service of the Community, i in the care",
+  "replace": "the service of the Community, in the care",
+  "why": "p. 583: OCR doubled 'ser service' and 'i in'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "cannot be. deferred, d, you",
+  "replace": "cannot be deferred, you",
+  "why": "p. 583: spurious stop and stray 'd,' (pencil marks on the scan). Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "consequence. of not",
+  "replace": "consequence of not",
+  "why": "p. 583: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "conversations and ¢/ amusements",
+  "replace": "conversations and amusements",
+  "why": "p. 583: stray '¢/' from pencil marks. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "in the morning’ _you will",
+  "replace": "in the morning you will",
+  "why": "p. 583: stray marks after 'morning'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "endeavor ¢ on the",
+  "replace": "endeavor on the",
+  "why": "p. 583: stray '¢'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "by making the acts before the usual hour",
+  "replace": "by making the acts that ought to be made in the morning; or rise a little before the usual hour",
+  "why": "p. 583: OCR dropped the line 'that ought to be made in the morning; or rise a little'. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "disorderly life: In a word",
+  "replace": "disorderly life. In a word",
+  "why": "p. 585: OCR ':' for the printed full stop. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "St. Thomas says,’ consists",
+  "replace": "St. Thomas says,1 consists",
+  "why": "p. 586: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "Council of Trent* extols",
+  "replace": "Council of Trent2 extols",
+  "why": "p. 586: note call misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "how pleasing it ‘is to him",
+  "replace": "how pleasing it is to him",
+  "why": "p. 586: stray quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "spiritual Communions.\n\nESCO na Le 7 Sess. 13, capeSs On another occasion",
+  "replace": "spiritual Communions. On another occasion",
+  "why": "p. 587: p. 586's foot-note ('Sess. 13, cap. 8.') leaked as garbled text; p. 587 opens 'On another occasion' without an indent, continuing p. 586's paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "communicated spiritu-- ally,",
+  "replace": "communicated spiritually,",
+  "why": "p. 587: line-end hyphen left in 'spiritually'. Checked against the page image."
+ },
+ {
+  "passage": "0085",
+  "find": "life,and",
+  "replace": "life, and",
+  "why": "Missing space after the comma; the print has it."
+ },
+ {
+  "passage": "0086",
+  "find": "used to say’ that spiritual Communions area very",
+  "replace": "used to say1 that spiritual Communions are a very",
+  "why": "p. 587: note call misread as an apostrophe; 'area' for 'are a'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "what I say.” * Give me",
+  "replace": "what I say.”2 Give me",
+  "why": "p. 587: note call misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "used therefore to say: ““O my Lord",
+  "replace": "used therefore to say: “O my Lord",
+  "why": "p. 588: doubled opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "as often as you hear »Mass",
+  "replace": "as often as you hear Mass",
+  "why": "p. 588: stray '»' from a speck. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "an act of fazth,",
+  "replace": "an act of faith,",
+  "why": "p. 588: OCR 'fazth' (italic). Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "an act of Jove,",
+  "replace": "an act of love,",
+  "why": "p. 588: OCR 'Jove' (italic). Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "Youcan make",
+  "replace": "You can make",
+  "why": "p. 588: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "g. THE VisiTs TO THE Most Hoty SACRAMENT.",
+  "replace": "9. THE VISITS TO THE MOST HOLY SACRAMENT.",
+  "why": "p. 588: garbled small-capital heading; the print has '9. The Visits to the Most Holy Sacrament.' in small capitals, written in capitals like the other section headings. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "souls that love him. - The holy Church",
+  "replace": "souls that love him. The holy Church",
+  "why": "p. 588: stray '-' from a speck. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "in the state of grace.”?",
+  "replace": "in the state of grace.”1",
+  "why": "p. 589: note call misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0087",
+  "find": "in which he him. self remained",
+  "replace": "in which he himself remained",
+  "why": "p. 589: line-end hyphen read as a stop in 'himself'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "Behold Lam with you",
+  "replace": "Behold I am with you",
+  "why": "p. 589: OCR 'Lam' for 'I am'. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "consummation of the world.’ St. Peter",
+  "replace": "consummation of the world.2 St. Peter",
+  "why": "p. 589: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "alone at sucha distance",
+  "replace": "alone at such a distance",
+  "why": "p. 589: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "‘St. Teresa says that all",
+  "replace": "St. Teresa says that all",
+  "why": "p. 589: stray quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "clothed himself ' with",
+  "replace": "clothed himself with",
+  "why": "p. 590: stray mark. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "Jesus Christ -have suffered",
+  "replace": "Jesus Christ have suffered",
+  "why": "p. 590: stray '-' from a margin speck. Checked against the page image."
+ },
+ {
+  "passage": "0088",
+  "find": "into the mire. -He foresaw",
+  "replace": "into the mire. He foresaw",
+  "why": "p. 590: stray '-'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "related in his Life,’ after",
+  "replace": "related in his Life,1 after",
+  "why": "p. 590: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "John Francis Regis’ used",
+  "replace": "John Francis Regis1 used",
+  "why": "p. 591: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "at least ata distance",
+  "replace": "at least at a distance",
+  "why": "p. 591: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "sacrament was preserved.” In a word",
+  "replace": "sacrament was preserved.2 In a word",
+  "why": "p. 591: note call misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "her religious: ““ We who",
+  "replace": "her religious: “ We who",
+  "why": "p. 591: doubled opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "most holy sacrament.’* And what",
+  "replace": "most holy sacrament.”3 And what",
+  "why": "p. 591: closing quotation mark and note call misread as '’*'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "to see ‘him face",
+  "replace": "to see him face",
+  "why": "p. 591: stray quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "his spouses _who enjoy",
+  "replace": "his spouses who enjoy",
+  "why": "p. 591: stray '_'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "Saying, where ts he that ts born Xing of the Jews?*—To visit",
+  "replace": "Saying, where is he that is born King of the Jews?4—To visit",
+  "why": "p. 591: italic misreads 'ts', 'Xing'; note call read as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0090",
+  "find": "permitted todwellin the palace",
+  "replace": "permitted to dwell in the palace",
+  "why": "p. 592: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "consecrated to me.”’ In these",
+  "replace": "consecrated to me.”1 In these",
+  "why": "p. 593: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "\n\nLPAYET..",
+  "replace": "\n\nPrayer.",
+  "why": "p. 595: garbled heading; the print has 'Prayer.' (italic). Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "because Thou lovest. me,",
+  "replace": "because Thou lovest me,",
+  "why": "p. 595: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "tabernacle asa prison",
+  "replace": "tabernacle as a prison",
+  "why": "p. 595: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "what canI say?",
+  "replace": "what can I say?",
+  "why": "p. 595: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "in heaven forall eternity. Iwill say",
+  "replace": "in heaven for all eternity. I will say",
+  "why": "p. 595: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "every affection » that is not",
+  "replace": "every affection that is not",
+  "why": "p. 595: stray '»'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "remain always near Fhee;",
+  "replace": "remain always near Thee;",
+  "why": "p. 596: OCR 'Fhee' for 'Thee'. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "Thee,and",
+  "replace": "Thee, and",
+  "why": "Missing space after the comma; the print has it."
+ },
+ {
+  "passage": "0096",
+  "find": "Jf, said our Lord",
+  "replace": "If, said our Lord",
+  "why": "p. 597: OCR 'Jf' (italic 'If'). Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "shall be darksome.’ By theeye",
+  "replace": "shall be darksome.1 By the eye",
+  "why": "p. 597: note call misread as an apostrophe; 'theeye' run together. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "lightsome. Butif thy eye",
+  "replace": "lightsome. But if thy eye",
+  "why": "p. 597: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "by the dody they",
+  "replace": "by the body they",
+  "why": "p. 597: OCR 'dody' (italic 'body'). Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "performed. or man seeth",
+  "replace": "performed. For man seeth",
+  "why": "p. 597: OCR dropped the italic 'F' of 'For'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "says: Jf I should deliver my body to be burned, and have not - charity, it profiteth me nothing.» Though",
+  "replace": "says: If I should deliver my body to be burned, and have not charity, it profiteth me nothing.1 Though",
+  "why": "p. 598: OCR 'Jf' for 'If', stray '-', note call read as '»'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "that make a martyr.”",
+  "replace": "that make a martyr.2",
+  "why": "p. 598: note call misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "said: 7 w2// offer up to thee holocausts full of marrow.’",
+  "replace": "said: I will offer up to thee holocausts full of marrow.3",
+  "why": "p. 598: garbled italic 'I will'; note call read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "God re- “wards our actions",
+  "replace": "God rewards our actions",
+  "why": "p. 598: line-end hyphen and a stray mark left in 'rewards'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "what aman does",
+  "replace": "what a man does",
+  "why": "p. 598: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "of his conduct:”* for",
+  "replace": "of his conduct:”4 for",
+  "why": "p. 598: note call misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "for the divine glory.°",
+  "replace": "for the divine glory.5",
+  "why": "p. 598: note call misread as '°'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "of the perfumer?® Myrrh",
+  "replace": "of the perfumer?6 Myrrh",
+  "why": "p. 598: note call misread as '®'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "actions have-no other end",
+  "replace": "actions have no other end",
+  "why": "p. 598: stray hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "a@ woman having an tissue of blood",
+  "replace": "a woman having an issue of blood",
+  "why": "p. 599: OCR '@' and 'tissue' (italic 'issue'). Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "He asked: Who ts it",
+  "replace": "He asked: Who is it",
+  "why": "p. 599: OCR 'ts' (italic 'is'). Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "but few touch him.”* Many",
+  "replace": "but few touch him.”1 Many",
+  "why": "p. 599: note call misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Amen, / say to you",
+  "replace": "Amen, I say to you",
+  "why": "p. 599: OCR '/' for italic 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "cast into the treasury.’ In his",
+  "replace": "cast into the treasury.2 In his",
+  "why": "p. 599: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "with which it is performed.’",
+  "replace": "with which it is performed.3",
+  "why": "p. 599: note call misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "novices: “‘ Never seek",
+  "replace": "novices: “ Never seek",
+  "why": "p. 600: stray mark after the quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "a bag with holes. ' He, says",
+  "replace": "a bag with holes. He, says",
+  "why": "p. 600: stray mark. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "put them into a bag with holes.\" That is, she loses all ‘her works.",
+  "replace": "put them into a bag with holes.1 That is, she loses all her works.",
+  "why": "p. 600: note call misread as a quotation mark; stray mark before 'her'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Zake heed that",
+  "replace": "Take heed that",
+  "why": "p. 600: OCR 'Zake' (italic 'Take'). Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "to be seen by them.” Be careful",
+  "replace": "to be seen by them.2 Be careful",
+  "why": "p. 600: note call misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "to the devil.” - But let us examine",
+  "replace": "to the devil.”\n\nBut let us examine",
+  "why": "p. 600: stray '-'; the print opens a new indented paragraph at 'But let us examine'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "me,I",
+  "replace": "me, I",
+  "why": "Missing space after the comma; the print has it."
+ },
+ {
+  "passage": "0101",
+  "find": "heaven.’ All",
+  "replace": "heaven.1 All",
+  "why": "p. 601: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "it:’’’ in preaching",
+  "replace": "it:”1 in preaching",
+  "why": "p. 602: note call 1 misread as '’’’' (print: closing quotation mark and call 1). Checked against the page image."
+ },
+ {
+  "passage": "0101",
+  "find": "vainglory.”*",
+  "replace": "vainglory.”2",
+  "why": "p. 602: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "says,’ they",
+  "replace": "says,2 they",
+  "why": "p. 603: note call 2 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "Lord.’ Hence",
+  "replace": "Lord.3 Hence",
+  "why": "p. 603: note call 3 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0103",
+  "find": "Bernard,’ a person",
+  "replace": "Bernard,4 a person",
+  "why": "p. 603: note call 4 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "sent me.\" In",
+  "replace": "sent me.1 In",
+  "why": "p. 604: note call 1 misread as '\"'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "please him.\" Hence",
+  "replace": "please him.2 Hence",
+  "why": "p. 604: note call 2 misread as '\"'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "well.* And",
+  "replace": "well.3 And",
+  "why": "p. 604: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0105",
+  "find": "Chrysostom,' if",
+  "replace": "Chrysostom,4 if",
+  "why": "p. 604: note call 4 misread as \"'\". Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "Augustine’ says",
+  "replace": "Augustine1 says",
+  "why": "p. 605: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "nothing: to give",
+  "replace": "nothing to give",
+  "why": "p. 605: spurious colon (speck) after 'nothing'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "arm.’ If",
+  "replace": "arm.2 If",
+  "why": "p. 605: note call 2 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "asa seal",
+  "replace": "as a seal",
+  "why": "p. 605: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "Zhou hast",
+  "replace": "Thou hast",
+  "why": "p. 605: OCR 'Zhou' for italic 'Thou'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "men.* Thus",
+  "replace": "men.4 Thus",
+  "why": "p. 605: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "Zherefore,",
+  "replace": "Therefore,",
+  "why": "p. 605: OCR 'Zherefore' for italic 'Therefore'. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "glory of God.*",
+  "replace": "glory of God.5",
+  "why": "p. 605: note call 5 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "for God | shall",
+  "replace": "for God shall",
+  "why": "p. 607: stray '|' from the line end. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "found tn them.”",
+  "replace": "found in them.2",
+  "why": "p. 607: OCR 'tn' for italic 'in'; note call 2 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "days.“ A holy",
+  "replace": "days.3 A holy",
+  "why": "p. 607: note call 3 misread as '“'. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "religious, ° answered",
+  "replace": "religious, answered",
+  "why": "p. 607: stray degree sign (speck). Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "beena true",
+  "replace": "been a true",
+  "why": "p. 607: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "fora single",
+  "replace": "for a single",
+  "why": "p. 607: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "purity;’*",
+  "replace": "purity;”4",
+  "why": "p. 607: note call 4 misread as '’*' (print: closing quotation mark and call 4). Checked against the page image."
+ },
+ {
+  "passage": "0109",
+  "find": "and should\n\n_ 1 Life, ch. 2.\n\n3 ««Explevit tempora multa.”— Wisd. iv. 13.",
+  "replace": "and should",
+  "why": "p. 607: page-foot notes 1 and 2 leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "& «Viri sanguinum et dolosi non dimidiabunt dies suos.’’—Ps. liv. 24. 4««Tilum diem vixisse te computa, qui puritatis habuit lucem,”— ad Monach. hom. 9. you find",
+  "replace": "you find",
+  "why": "p. 607: page-foot notes 3 and 4 leaked into the passage's start; removed. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "continues": true,
+  "why": "p. 608: 'you find that hitherto' continues 0109's paragraph 'and should' from p. 607 (no indent in print). Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "Lord.’ Rejoice",
+  "replace": "Lord.1 Rejoice",
+  "why": "p. 608: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "I am _ sorry",
+  "replace": "I am sorry",
+  "why": "p. 608: stray '_'. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "thenumber",
+  "replace": "the number",
+  "why": "p. 608: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "dieamong",
+  "replace": "die among",
+  "why": "p. 608: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0110",
+  "find": "PRAYER,",
+  "replace": "PRAYER.",
+  "why": "p. 609: heading's full stop misread as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "I HAVE several",
+  "replace": "I have several",
+  "why": "p. 609: chapter opening in small capitals written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "Vistts",
+  "replace": "Visits",
+  "why": "p. 609: OCR 'Vistts' for 'Visits'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "Ask and tt shall",
+  "replace": "Ask and it shall",
+  "why": "p. 609: OCR 'tt' for italic 'it'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "a/ways to pray.”",
+  "replace": "always to pray.2",
+  "why": "p. 609: OCR 'a/ways' for italic 'always'; note call 2 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "temptation.* Ask",
+  "replace": "temptation.3 Ask",
+  "why": "p. 609: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "receive.\" The words",
+  "replace": "receive.4 The words",
+  "why": "p. 609: note call 4 misread as '\"'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "asked.”’ A person",
+  "replace": "asked.”1 A person",
+  "why": "p. 610: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0111",
+  "find": "mortal sin.”",
+  "replace": "mortal sin.2",
+  "why": "p. 610: note call 2 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "life.”* Hence",
+  "replace": "life.”3 Hence",
+  "why": "p. 610: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "Scriptures.‘",
+  "replace": "Scriptures.4",
+  "why": "p. 610: note call 4 misread as '‘'. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "heaven.”® Because",
+  "replace": "heaven.”5 Because",
+  "why": "p. 610: note call 5 misread as '®'. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "life.’’*",
+  "replace": "life.”6",
+  "why": "p. 610: note call 6 misread as '’’*' (print: closing quotation mark and call 6). Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "anathema.”* It",
+  "replace": "anathema.”1 It",
+  "why": "p. 611: note call 1 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0113",
+  "find": "them.’’? In",
+  "replace": "them.”2 In",
+  "why": "p. 611: note call 2 misread as '’’?' (print: closing quotation mark and call 2). Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "St. John, Chrysostom says",
+  "replace": "St. John Chrysostom says",
+  "why": "p. 612: spurious comma after 'John'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "thing.' The",
+  "replace": "thing.1 The",
+  "why": "p. 612: note call 1 misread as \"'\". Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "help me.” Lord",
+  "replace": "help me.2 Lord",
+  "why": "p. 612: note call 2 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "given you.* He makes",
+  "replace": "given you.3 He makes",
+  "why": "p. 612: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "ask.*° Devout",
+  "replace": "ask.5 Devout",
+  "why": "p. 612: note call 5 misread as '*°'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "from me? St. Augustine",
+  "replace": "from me.2 St. Augustine",
+  "why": "p. 613: note call 2 misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "from you.”* When",
+  "replace": "from you.”3 When",
+  "why": "p. 613: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "prayers.* For",
+  "replace": "prayers.4 For",
+  "why": "p. 613: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "I will hear.*",
+  "replace": "I will hear.5",
+  "why": "p. 613: note call 5 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "humble.' God",
+  "replace": "humble.6 God",
+  "why": "p. 613: note call 6 misread as \"'\". Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "confounded o1 not heard",
+  "replace": "confounded or not heard",
+  "why": "p. 614: OCR 'o1' for 'or'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Vo one hath",
+  "replace": "No one hath",
+  "why": "p. 614: OCR 'Vo' for italic 'No'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "confounded.’ We",
+  "replace": "confounded.2 We",
+  "why": "p. 614: note call 2 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Left Aim ask",
+  "replace": "Let him ask",
+  "why": "p. 614: OCR 'Left Aim' for italic 'Let him'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "which ts moved",
+  "replace": "which is moved",
+  "why": "p. 614: OCR 'ts' for italic 'is'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Lord.“ He says",
+  "replace": "Lord.4 He says",
+  "why": "p. 614: note call 4 misread as '“'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "Al things",
+  "replace": "All things",
+  "why": "p. 615: OCR 'Al' for italic 'All'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "shall recetve:",
+  "replace": "shall receive:",
+  "why": "p. 615: OCR 'recetve' for italic 'receive'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "to him?? In",
+  "replace": "to him?2 In",
+  "why": "p. 615: note call 2 misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "exhorts usin the",
+  "replace": "exhorts us in the",
+  "why": "p. 615: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "of him?* No",
+  "replace": "of him?3 No",
+  "why": "p. 615: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "debtor.” *",
+  "replace": "debtor.”4",
+  "why": "p. 615: note call 4 misread as ' *'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "say, 1] am a sinner",
+  "replace": "say, I am a sinner",
+  "why": "p. 615: OCR '1]' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "God.’ Hence",
+  "replace": "God.5 Hence",
+  "why": "p. 615: note call 5 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "bea just man orasinner.’’’",
+  "replace": "be a just man or a sinner.”7",
+  "why": "p. 615: words run together; note call 7 misread as '’’’' after the closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "say tv you, tf you",
+  "replace": "say to you, if you",
+  "why": "p. 615: OCR 'tv', 'tf' for italic 'to', 'if'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "give tt you.",
+  "replace": "give it you.",
+  "why": "p. 615: OCR 'tt' for italic 'it'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "giveth-to all",
+  "replace": "giveth to all",
+  "why": "p. 616: spurious hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "upbratideth not.’",
+  "replace": "upbraideth not.1",
+  "why": "p. 616: OCR 'upbratideth' for italic 'upbraideth'; note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "he upébraideth not * that is",
+  "replace": "he upbraideth not;2 that is",
+  "why": "p. 616: OCR 'upébraideth' for italic 'upbraideth'; the print has 'not ;' with note call 2, read as ' *'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "prayer.*° The Lord",
+  "replace": "prayer.3 The Lord",
+  "why": "p. 616: note call 3 misread as '*°'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "Trent teaches*)",
+  "replace": "Trent teaches4)",
+  "why": "p. 616: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "obtained.* But",
+  "replace": "obtained.5 But",
+  "why": "p. 616: note call 5 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "is necessary,’’ CHAP. XX.] Prayer. Vrs, MET.\n\nAnd before him",
+  "replace": "is necessary,”6 And before him",
+  "why": "p. 617: running head of p. 617 ('CHAP. XX.] Prayer.') and scan noise leaked; removed. 'And before him' opens p. 617 with no indent, so it continues the paragraph; note call 6 restored from the misread closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "IVe ought",
+  "replace": "We ought",
+  "why": "p. 617: OCR 'IVe' for italic 'We'. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "ceasing.” It is",
+  "replace": "ceasing.2 It is",
+  "why": "p. 617: note call 2 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "every day.* On",
+  "replace": "every day.3 On",
+  "why": "p. 617: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "give u's perseverance",
+  "replace": "give us perseverance",
+  "why": "p. 617: speck read as an apostrophe in 'us'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "‘ God,”",
+  "replace": "“ God,”",
+  "why": "p. 617: opening double quotation mark misread as a single one. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "importunity.’”*",
+  "replace": "importunity.”4",
+  "why": "p. 617: note call 4 misread as '’”*' (print: closing quotation mark and call 4). Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "Ask and you shall recetve; seck and you",
+  "replace": "Ask and you shall receive; seek and you",
+  "why": "p. 617: OCR 'recetve', 'seck' for italic 'receive', 'seek'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "knock and tt shall",
+  "replace": "knock and it shall",
+  "why": "p. 617: OCR 'tt' for italic 'it'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "to you.” Ask",
+  "replace": "to you.5 Ask",
+  "why": "p. 617: note call 5 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "from Thee.,",
+  "replace": "from Thee.",
+  "why": "p. 617: spurious comma (speck). Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "And J will pour",
+  "replace": "And I will pour",
+  "why": "p. 617: OCR 'J' for italic 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "prayers.” Mark",
+  "replace": "prayers.6 Mark",
+  "why": "p. 617: note call 6 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "A netis spreadin vain",
+  "replace": "A net is spread in vain",
+  "why": "p. 618: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "wings.’ In vain,says",
+  "replace": "wings.1 In vain, says",
+  "why": "p. 618: note call 1 misread as '’'; words run together. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "he had. not strength",
+  "replace": "he had not strength",
+  "why": "p. 618: spurious stop after 'had'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "able to doit.”*",
+  "replace": "able to do it.”2",
+  "why": "p. 618: OCR 'doit' for 'do it' and note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "he admonishés us to ask",
+  "replace": "he admonishes us to ask",
+  "why": "p. 618: speck read as an accent; print 'admonishes'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "injurious ta the soul",
+  "replace": "injurious to the soul",
+  "why": "p. 618: OCR 'ta' for 'to'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "“The physician,’ says",
+  "replace": "“The physician,” says",
+  "why": "p. 618: closing quotation mark misread as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "useful for him.’’* It is",
+  "replace": "useful for him.”3 It is",
+  "why": "p. 618: note call 3 misread as '’*'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "graces: /f you then",
+  "replace": "graces: If you then",
+  "why": "p. 619: OCR '/f' for italic 'If'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "to them that ask it!’ Tf you",
+  "replace": "to them that ask it!1 If you",
+  "why": "p. 619: note call 1 misread as '’' and OCR 'Tf' for 'If'. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "that are profit- _ able",
+  "replace": "that are profitable",
+  "why": "p. 619: line-end hyphen with a stray '_'; one word 'profitable'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "Cry to me and L will hear thee.’ Call on me …and",
+  "replace": "Cry to me and I will hear thee.1 Call on me … and",
+  "why": "p. 620: OCR 'L' for 'I'; note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "given you.’ All things",
+  "replace": "given you.3 All things",
+  "why": "p. 620: note call 3 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "whatsoever you ask -when you pray",
+  "replace": "whatsoever you ask when you pray",
+  "why": "p. 620: stray '-'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "come unto you.\" You shall",
+  "replace": "come unto you.4 You shall",
+  "why": "p. 620: note call 4 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "be done unto you.’ If you",
+  "replace": "be done unto you.5 If you",
+  "why": "p. 620: note call 5 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0124",
+  "find": "in my name, that J will do.\" There",
+  "replace": "in my name, that I will do.1 There",
+  "why": "p. 621: OCR 'J' for 'I'; note call 1 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "little prayer, JZy /esus, mercy!",
+  "replace": "little prayer, My Jesus, mercy!",
+  "why": "p. 622: italic 'My Jesus' misread 'JZy /esus'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "act of sorrow,and a prayer",
+  "replace": "act of sorrow, and a prayer",
+  "why": "p. 622: missing space after the comma. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "little work, Zhe Sacred Manual",
+  "replace": "little work, The Sacred Manual",
+  "why": "p. 622: italic 'The' misread 'Zhe'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "he knew aholy man",
+  "replace": "he knew a holy man",
+  "why": "p. 622: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "these words, JZy Jesus, mercy!",
+  "replace": "these words, My Jesus, mercy!",
+  "why": "p. 622: italic 'My' misread 'JZy'. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "three hundred times ina quarter",
+  "replace": "three hundred times in a quarter",
+  "why": "p. 622: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "she cannot be disappointed.”?",
+  "replace": "she cannot be disappointed.”1",
+  "why": "p. 622: note call 1 misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "prayer every day.) Eternal Father",
+  "replace": "prayer every day.)\n\nEternal Father",
+  "why": "p. 622: the bracketed direction is a line of its own (smaller type, centred) under 'Prayer.'; 'Eternal Father' opens an indented paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "Kindle the fire of Thy love in my heart.\"",
+  "replace": "Enkindle the fire of Thy love in my heart.1",
+  "why": "p. 623: print 'Enkindle'; note call 1 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "Fifthly, | ask holy",
+  "replace": "Fifthly, I ask holy",
+  "why": "p. 623: OCR '|' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "separated from Thee. J purpose, in all my.emptations",
+  "replace": "separated from Thee.2 I purpose, in all my temptations",
+  "why": "p. 623: note call 2 dropped into 'J' read for 'I'; 'my.emptations' for 'my temptations' (first letter faint on the scan). Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "as often as 1 recommend",
+  "replace": "as often as I recommend",
+  "why": "p. 623: OCR '1' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "but I fearthat I shall",
+  "replace": "but I fear that I shall",
+  "why": "p. 623: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "repeating, JZy God, assist me: my Fesus, mercy:",
+  "replace": "repeating, My God, assist me: my Jesus, mercy:",
+  "why": "p. 623: italic 'My' and 'Jesus' misread 'JZy', 'Fesus'. Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "CHAP PERE\n\nDEVOTION",
+  "replace": "CHAPTER XXI.\n\nDEVOTION",
+  "why": "p. 624: chapter heading garbled; print 'CHAPTER XXI.' Checked against the page image."
+ },
+ {
+  "passage": "0128",
+  "find": "1, Atrue servant of Mary cannot be lost.",
+  "replace": "1. A true servant of Mary cannot be lost.",
+  "why": "p. 624: OCR '1,' for '1.' and 'Atrue' run together. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "regarded by her with love.”*",
+  "replace": "regarded by her with love.”2",
+  "why": "p. 624: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "are necessarily saved.*",
+  "replace": "are necessarily saved.3",
+  "why": "p. 624: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "written in the book of life.*",
+  "replace": "written in the book of life.4",
+  "why": "p. 624: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "guided to paradise by Mary.’",
+  "replace": "guided to paradise by Mary.1",
+  "why": "p. 625: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "nor the will.”? It is",
+  "replace": "nor the will.”2 It is",
+  "why": "p. 625: note call 2 misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "title of Powerful Virgin.* Yes",
+  "replace": "title of Powerful Virgin.3 Yes",
+  "why": "p. 625: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "He fhat ts mighty hath done great things tome.’ Hence St. Theophilus,. Bishop",
+  "replace": "He that is mighty hath done great things to me.4 Hence St. Theophilus, Bishop",
+  "why": "p. 625: OCR 'fhat ts' for 'that is', 'tome' for 'to me', note call 4 misread as '’', spurious stop after 'Theophilus,'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "has written: ‘“‘ The Son",
+  "replace": "has written: “The Son",
+  "why": "p. 625: stray quotation marks; print has one opening mark. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "in giving him flesh.* St. Bridget",
+  "replace": "in giving him flesh.5 St. Bridget",
+  "why": "p. 625: note call 5 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "nothing to you in heaven.”’ You",
+  "replace": "nothing to you in heaven.”7 You",
+  "why": "p. 625: note call 7 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "it is right.that I refuse you nothing now that you are with me in heaven. ' But what",
+  "replace": "it is right that I refuse you nothing now that you are with me in heaven.\n\nBut what",
+  "why": "p. 626: spurious stop in 'right.that'; 'But what is the principal reason' opens an indented paragraph (stray mark at the indent read as '''). Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "should not be heard.” * The prayers",
+  "replace": "should not be heard.”1 The prayers",
+  "why": "p. 626: note call 1 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "to have mercy on us.* Cosmas",
+  "replace": "to have mercy on us.3 Cosmas",
+  "why": "p. 626: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0130",
+  "find": "in the power of the Son? The Son",
+  "replace": "in the power of the Son.5 The Son",
+  "why": "p. 626: stop and note call 5 misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "regards your glory as his own.”* O mother",
+  "replace": "regards your glory as his own.”6 O mother",
+  "why": "p. 626: note call 6 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "with hopes of salvation.’ As often",
+  "replace": "with hopes of salvation.1 As often",
+  "why": "p. 627: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "the mother of true life.””",
+  "replace": "the mother of true life.”2",
+  "why": "p. 627: note call 2 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "for our salvation.* ‘And who, O Lady,”",
+  "replace": "for our salvation.3 “And who, O Lady,”",
+  "why": "p. 627: note call 3 misread as '*'; opening quotation mark misread as '‘'. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "cannot comprehend it.”* St. Andrew",
+  "replace": "cannot comprehend it.”4 St. Andrew",
+  "why": "p. 627: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "what does she doin heaven?",
+  "replace": "what does she do in heaven?",
+  "why": "p. 627: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "“Iam called, an dI really am",
+  "replace": "“I am called, and I really am",
+  "why": "p. 627: 'Iam' run together; the print itself has the slip 'an dI' for 'and I' (space set one letter early). Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "has made me.”* “And who",
+  "replace": "has made me.”5 “And who",
+  "why": "p. 627: note call 5 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0132",
+  "find": "this great protectress,”' Miserable",
+  "replace": "this great protectress.”1 Miserable",
+  "why": "p. 628: stop misread as a comma and note call 1 as '''. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "coming to her relief.* It was",
+  "replace": "coming to her relief.2 It was",
+  "why": "p. 628: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "they have no wine;* and",
+  "replace": "they have no wine;3 and",
+  "why": "p. 628: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "compassion for our afflictions.*",
+  "replace": "compassion for our afflictions.4",
+  "why": "p. 628: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "always ready to help us.”®",
+  "replace": "always ready to help us.”5",
+  "why": "p. 628: note call 5 misread as '®'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "recommend themselves to her.?- And",
+  "replace": "recommend themselves to her.2 And",
+  "why": "p. 629: note call 2 misread as '?-'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "In-me ts all hope of life and of virtue: come over to: me all.",
+  "replace": "In me is all hope of life and of virtue: come over to me all.",
+  "why": "p. 629: stray '-' and ':' (specks; the print has a dot between 'to' and 'me'), OCR 'ts' for 'is'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "the just and sinners.” * The devil",
+  "replace": "the just and sinners.”4 The devil",
+  "why": "p. 629: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "whom he may devour,’ but",
+  "replace": "whom he may devour,5 but",
+  "why": "p. 629: note call 5 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0134",
+  "find": "seeking whom she may save.’",
+  "replace": "seeking whom she may save.6",
+  "why": "p. 629: note call 6 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "ask favors from her.’ Hence",
+  "replace": "ask favors from her.7 Hence",
+  "why": "p. 629: note call 7 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "up from his miseries.’ For",
+  "replace": "up from his miseries.1 For",
+  "why": "p. 630: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "who recommends himself to her.’",
+  "replace": "who recommends himself to her.2",
+  "why": "p. 630: note call 2 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "ask what you wish from me.” * And",
+  "replace": "ask what you wish from me.”3 And",
+  "why": "p. 630: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "mercy for the miserable.”* As if",
+  "replace": "mercy for the miserable.”4 As if",
+  "why": "p. 630: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "are upon the just,° and",
+  "replace": "are upon the just,5 and",
+  "why": "p. 630: note call 5 misread as '°'. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "raise him up should he fall.*",
+  "replace": "raise him up should he fall.6",
+  "why": "p. 630: note call 6 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "of all. ‘“ As,” says Idiota, “she is the queen of. all, so she is the advocate of all.’”\"’ Denis",
+  "replace": "of all. “As,” says Idiota, “she is the queen of all, so she is the advocate of all.”7 Denis",
+  "why": "p. 630: stray quotation marks, a spurious stop after 'of', and note call 7 misread as quotation marks. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "succor than'the innocent",
+  "replace": "succor than the innocent",
+  "why": "p. 631: stray apostrophe for a space. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "invoke her intercession.’ And",
+  "replace": "invoke her intercession.1 And",
+  "why": "p. 631: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "all who fly to her.”* Hence",
+  "replace": "all who fly to her.”2 Hence",
+  "why": "p. 631: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "your eyes to Mary;”* and",
+  "replace": "your eyes to Mary;”3 and",
+  "why": "p. 631: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "thou art fhe advocate",
+  "replace": "thou art the advocate",
+  "why": "p. 631: OCR 'fhe' for 'the'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "most miserable of all.”’* “Let us,”",
+  "replace": "most miserable of all.”4 “Let us,”",
+  "why": "p. 631: note call 4 misread as '’*'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "ask it through Mary.” °® The grace",
+  "replace": "ask it through Mary.”5 The grace",
+  "why": "p. 631: note call 5 misread as '°®'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "in order to recover it.°. When",
+  "replace": "in order to recover it.6 When",
+  "why": "p. 631: note call 6 misread as '°.'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "thou hast found grace with God.\" But how",
+  "replace": "thou hast found grace with God.7 But how",
+  "why": "p. 631: note call 7 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "because she al- ‘ways possessed it, but she found it for us who had mis-serably lost it.",
+  "replace": "because she always possessed it, but she found it for us who had miserably lost it.",
+  "why": "pp. 631–632: line-end breaks 'al-|ways' (with a stray '‘') and 'mis-|erably' (the 'unsure' break; the print has 'mis-' then 'erably') joined. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "property which you have found.” *",
+  "replace": "property which you have found.”1",
+  "why": "p. 632: note call 1 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "were he to ask it with humility.”* The proud",
+  "replace": "were he to ask it with humility.”2 The proud",
+  "why": "p. 632: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "calls her ‘‘a public hospital.’’* Public",
+  "replace": "calls her “a public hospital.”3 Public",
+  "why": "p. 632: double quotation marks misread as pairs of single marks; note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "the state of perdition.\" Our Lord",
+  "replace": "the state of perdition.1 Our Lord",
+  "why": "p. 633: note call 1 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "sinners, to his love.? Mary herself",
+  "replace": "sinners, to his love.2 Mary herself",
+  "why": "p. 633: note call 2 misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0137",
+  "find": "God the hardest hearts.‘",
+  "replace": "God the hardest hearts.4",
+  "why": "p. 633: note call 4 misread as '‘'. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "this divine mother our hope.” The impious",
+  "replace": "this divine mother our hope.5 The impious",
+  "why": "p. 633: note call 5 misread as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "with God. For,says St. Bernard",
+  "replace": "with God. For, says St. Bernard",
+  "why": "p. 633: missing space after the comma. ('medi-|atress', an 'unsure' break, checked: one word 'mediatress'.) Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "to dispense to men.* Hence",
+  "replace": "to dispense to men.6 Hence",
+  "why": "p. 633: note call 6 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "the entire ground of his hope.’ St. Bonaventure",
+  "replace": "the entire ground of his hope.1 St. Bonaventure",
+  "why": "p. 634: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "of them who invoke her.* Hence",
+  "replace": "of them who invoke her.2 Hence",
+  "why": "p. 634: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "may I not be confounded forever.”* In thee",
+  "replace": "may I not be confounded forever.”3 In thee",
+  "why": "p. 634: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "she wishes him to be saved.*",
+  "replace": "she wishes him to be saved.4",
+  "why": "p. 634: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "carnal mother to assist you.” * The Virgin",
+  "replace": "carnal mother to assist you.”5 The Virgin",
+  "why": "p. 634: note call 5 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "truly am, the Mother of Mercy.”’ Mother of Mercy!",
+  "replace": "truly am, the Mother of Mercy.”1 Mother of Mercy!",
+  "why": "p. 635: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "that she isa mother only",
+  "replace": "that she is a mother only",
+  "why": "p. 635: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "to amend their lives.’ Hence",
+  "replace": "to amend their lives.2 Hence",
+  "why": "p. 635: note call 2 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "resolved to renounce sin,’ but",
+  "replace": "resolved to renounce sin, but",
+  "why": "p. 635: stray mark after the comma; no note call here in print. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "will stretch out. her hand",
+  "replace": "will stretch out her hand",
+  "why": "p. 635: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "depart from you without consolation.” *;",
+  "replace": "depart from you without consolation.”3",
+  "why": "p. 635: note call 3 misread as '*;'. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "perform in her honor.’ Let us",
+  "replace": "perform in her honor.4 Let us",
+  "why": "p. 635: note call 4 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "purity of body and-sanctity of soul",
+  "replace": "purity of body and sanctity of soul",
+  "why": "p. 636: stray '-' for a space (speck in print). Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "to salute her. with a",
+  "replace": "to salute her with a",
+  "why": "p. 636: spurious stop (speck in the margin). Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "which is so-pleasing to her",
+  "replace": "which is so pleasing to her",
+  "why": "p. 636: stray '-' for a space. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "recourse 'to her",
+  "replace": "recourse to her",
+  "why": "p. 638: spurious mark before 'to'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "Blessed ts the man, Says",
+  "replace": "Blessed is the man, says",
+  "why": "p. 638: OCR 'ts' for 'is' and 'Says' for 'says'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "daily at my gates … Happy",
+  "replace": "daily at my gates.1 Happy",
+  "why": "p. 638: stop and note call 1 misread as '…'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "watchesat",
+  "replace": "watches at",
+  "why": "p. 638: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "but sno wishes",
+  "replace": "but she wishes",
+  "why": "p. 638: OCR 'sno' for 'she'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "Albertus Mag-\n\n1“ Beatus homo qui audit me, et qui vigilat ad fores meas quotidie.” —Prov, Vill. 34. nus,’ in",
+  "replace": "Albertus Magnus,1 in",
+  "why": "pp. 638–639: page-foot note 1 leaked into the text and split 'Magnus' across the page; note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "succor.”* The",
+  "replace": "succor.”2 The",
+  "why": "p. 639: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "intercession.” * St.",
+  "replace": "intercession.”3 St.",
+  "why": "p. 639: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "some grace.”* And",
+  "replace": "some grace.”4 And",
+  "why": "p. 639: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "soul. ‘ As,” says the Saint, ‘“‘ respiration",
+  "replace": "soul. “As,” says the saint, “respiration",
+  "why": "p. 639: opening quotation marks misread; print has 'saint' in lower case. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "herservants",
+  "replace": "her servants",
+  "why": "p. 639: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "proof ot life",
+  "replace": "proof of life",
+  "why": "p. 639: the print has the slip 'ot' for 'of'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "grace.” * All",
+  "replace": "grace.”5 All",
+  "why": "p. 639: note call 5 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "TZhey that work",
+  "replace": "They that work",
+  "why": "p. 639: OCR 'TZhey' for 'They'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "everlasting.® How",
+  "replace": "everlasting.6 How",
+  "why": "p. 639: note call 6 misread as '®'. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "in honor\n\nhie Pouanda est ut velit; quia, si vult, necesse est fieri.’.—De Laud, Bi Meh? Cad.\n\n2««Tn periculis, in angustiis, in rebus dubiis, Mariam'a invoca.’ 3** Non recedat ab ore, non recedat a corde.”—De Laud, V. M. hom. 2.\n\n4 Nomen tuum devote nominari non potest, sine nominantis utili-tate.” — Spec. B. V. lect. 9.: _ 5 De Zona Deip.\n\n$«* Qui operantur in me, non peccabunt; qui elucidant me, vitam zternam habebunt.”—LZcclus. xxiv. 30. of Mary.",
+  "replace": "in honor of Mary.",
+  "why": "pp. 639–640: page-foot notes 1–6 of p. 639 leaked into the text between 'honor' and 'of Mary'; removed. Checked against the page image."
+ },
+ {
+  "passage": "0144",
+  "find": "“OQ Mother",
+  "replace": "“O Mother",
+  "why": "p. 640: OCR 'OQ' for 'O'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "soul to.thee",
+  "replace": "soul to thee",
+  "why": "p. 640: spurious stop for a space. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "thee,O my Queen",
+  "replace": "thee, O my Queen",
+  "why": "p. 640: missing space after the comma. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "cease to. assist",
+  "replace": "cease to assist",
+  "why": "p. 640: spurious stop (a speck in the margin). Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "help meas often",
+  "replace": "help me as often",
+  "why": "p. 640: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "to youl recommend",
+  "replace": "to you I recommend",
+  "why": "p. 640: OCR 'youl' for 'you I'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "TE LOW Be EO Re. jE S 0S,",
+  "replace": "THE LOVE FOR JESUS.",
+  "why": "p. 641: spaced-capital heading garbled; retyped as printed. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "\n\n1\n\nThe “Obligation",
+  "replace": "\n\nI.\n\nThe Obligation",
+  "why": "p. 641: section numeral 'I.' misread as '1'; spurious quotation mark (a speck) before 'Obligation'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "THE sole",
+  "replace": "The sole",
+  "why": "p. 641: small-capital opening written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "us is ' to love",
+  "replace": "us is to love",
+  "why": "p. 641: spurious mark (a speck in the margin). Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "whole heart.\" Because",
+  "replace": "whole heart.1 Because",
+  "why": "p. 641: note call 1 misread as '\"'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "JMZy son, give Me thy heart.?",
+  "replace": "My son, give Me thy heart.2",
+  "why": "p. 641: OCR 'JMZy' for 'My'; note call 2 misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "re-guire",
+  "replace": "require",
+  "why": "p. 641: word broken at the line end ('re-|quire'), misread 'guire'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "love Him,and",
+  "replace": "love Him, and",
+  "why": "p. 641: missing space after the comma. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "heart?* To",
+  "replace": "heart?3 To",
+  "why": "p. 641: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "asa reward. J am thy reward exceeding great. To",
+  "replace": "as a reward. I am thy reward exceeding great. To",
+  "why": "p. 641: 'asa' run together; OCR 'J' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "J dove them that love Me.’ In",
+  "replace": "I love them that love Me.5 In",
+  "why": "p. 641: OCR 'J dove' for 'I love'; note call 5 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "God in him.’ And",
+  "replace": "God in him.1 And",
+  "why": "p. 642: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0146",
+  "find": "said: “He that lov-eth Me, shall be loved by My Father; and I will love him.",
+  "replace": "said: He that loveth Me, shall be loved by My Father; and I will love him.",
+  "why": "p. 642: no quotation mark in print (italic Scripture); 'lov-|eth' joined as 'loveth'. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "to God.’ All",
+  "replace": "to God.3 All",
+  "why": "p. 642: note call 3 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "teaches,* it",
+  "replace": "teaches,4 it",
+  "why": "p. 642: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "the law.* Hence",
+  "replace": "the law.5 Hence",
+  "why": "p. 642: note call 5 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "wish.” * He",
+  "replace": "wish.”6 He",
+  "why": "p. 642: note call 6 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "toa single",
+  "replace": "to a single",
+  "why": "p. 644: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "love.‘ Our",
+  "replace": "love.1 Our",
+  "why": "p. 644: note call 1 misread as '‘'. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "ora thousand",
+  "replace": "or a thousand",
+  "why": "p. 644: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "lover.” * When",
+  "replace": "lover.”2 When",
+  "why": "p. 644: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "on this earth. ’ But he",
+  "replace": "on this earth.\n\nBut he",
+  "why": "p. 645: 'But he was not content' opens a new paragraph (indented in print); spurious mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "for us … From",
+  "replace": "for us.1 From",
+  "why": "p. 645: stop and note call 1 misread as '…'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "a servant,\n\n. and in habit found as man:* at",
+  "replace": "a servant, … and in habit found as man:2 at",
+  "why": "p. 645: false paragraph break; printed '. . .' written as '…'; note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "made flesh.’",
+  "replace": "made flesh.3",
+  "why": "p. 645: note call 3 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "infinite number he wished to gain allour love.",
+  "replace": "infinite number of worlds. But no; Jesus Christ wished not only to save us, but through the immense love that he bore us, he wished to gain all our love.",
+  "why": "pp. 645–646: the last two lines of p. 645 ('of worlds. But no; … that he bore us,') were filed as a note; restored. 'allour' run together. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "the cross.’",
+  "replace": "the cross.1",
+  "why": "p. 646: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "his friends.” What",
+  "replace": "his friends.2 What",
+  "why": "p. 646: note call 2 misread as '”' (italic Scripture, no quotation in print). Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "Howcould",
+  "replace": "How could",
+  "why": "p. 646: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0152",
+  "find": "aGod born ina stable",
+  "replace": "a God born in a stable",
+  "why": "p. 646: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "J have a baptism wherewith Lam to be",
+  "replace": "I have a baptism wherewith I am to be",
+  "why": "p. 646: OCR 'J' for 'I' and 'Lam' for 'I am'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "accomplished?* Yam to be",
+  "replace": "accomplished?3 I am to be",
+  "why": "p. 646: note call 3 misread as '*'; OCR 'Yam' for 'I am'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "Ze charity of Christ presseth us.’",
+  "replace": "The charity of Christ presseth us.1",
+  "why": "p. 647: OCR 'Ze' for 'The'; note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "‘‘ We have seen,”",
+  "replace": "“ We have seen,”",
+  "why": "p. 647: opening quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "love.”* We have",
+  "replace": "love.”2 We have",
+  "why": "p. 647: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "my Jesus,’ she",
+  "replace": "my Jesus,” she",
+  "why": "p. 647: closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "foolishness.“ Yes",
+  "replace": "foolishness.3 Yes",
+  "why": "p. 647: note call 3 misread as '“'. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "for man.’ How",
+  "replace": "for man.1 How",
+  "why": "p. 648: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0154",
+  "find": "himself for us.”",
+  "replace": "himself for us.2",
+  "why": "p. 648: note call 2 misread as '”' (italic Scripture, no quotation in print). Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "bears him.* And",
+  "replace": "bears him.3 And",
+  "why": "p. 648: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "kindled?“ I have",
+  "replace": "kindled?4 I have",
+  "why": "p. 648: note call 4 misread as '“'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "exclaimed, ‘‘ My Jesus",
+  "replace": "exclaimed, “ My Jesus",
+  "why": "p. 648: opening quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "chains?” ® These",
+  "replace": "chains?”5 These",
+  "why": "p. 648: note call 5 misread as '®'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "beloved.”* In",
+  "replace": "beloved.”6 In",
+  "why": "p. 648: note call 6 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "‘“ Love triumphs",
+  "replace": "“ Love triumphs",
+  "why": "p. 649: opening quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "Christ:* “Tell",
+  "replace": "Christ:2 “Tell",
+  "why": "p. 649: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "cross?’ But",
+  "replace": "cross?” But",
+  "why": "p. 649: closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "Thy love.* Thy",
+  "replace": "Thy love.3 Thy",
+  "why": "p. 649: note call 3 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "whats man",
+  "replace": "what is man",
+  "why": "p. 649: OCR 'whats' for 'what is'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "upon him?* My",
+  "replace": "upon him?4 My",
+  "why": "p. 649: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "everconferred",
+  "replace": "ever conferred",
+  "why": "p. 649: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "happy;”* as",
+  "replace": "happy;”5 as",
+  "why": "p. 649: note call 5 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "the living.* He",
+  "replace": "the living.1 He",
+  "why": "p. 650: note call 1 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "died for them.” Contemplating",
+  "replace": "died for them.2 Contemplating",
+  "why": "p. 650: note call 2 misread as '”' (italic Scripture, no quotation in print). Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "the love of a God or token",
+  "replace": "the love of a God who had died for the love of them!\n\nAnd do you, dear sister, think that you have as yet done anything for the love of Jesus Christ? What proof or token",
+  "why": "pp. 650–651: the last three lines of p. 650 were filed as a note; restored, with the paragraph break the print shows before 'And do you'. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "Love that\n\na Religious",
+  "replace": "Love that a Religious",
+  "why": "p. 652: heading run over two lines is one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "“‘ Let our thoughts",
+  "replace": "“ Let our thoughts",
+  "why": "p. 653: opening quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "shall come.’’ In",
+  "replace": "shall come.” In",
+  "why": "p. 653: closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "attained.”’ She",
+  "replace": "attained.”1 She",
+  "why": "p. 653: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "“‘ The Lord",
+  "replace": "“ The Lord",
+  "why": "p. 653: opening quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "Gregory says,’ that",
+  "replace": "Gregory says,2 that",
+  "why": "p. 653: note call 2 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "relates’ that",
+  "replace": "relates3 that",
+  "why": "p. 653: note call 3 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "our whole\n\nLEAN Gey. 2 In Evang. hom. 30. 8 De Coms. Ev. \\. 2, c: 18, hearts.",
+  "replace": "our whole hearts.",
+  "why": "pp. 653–654: page-foot notes of p. 653 leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "pluck it out.”*",
+  "replace": "pluck it out.”1",
+  "why": "p. 654: note call 1 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "find him.”*",
+  "replace": "find him.”2",
+  "why": "p. 654: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "Zhe Lord ts good",
+  "replace": "The Lord is good",
+  "why": "p. 654: OCR 'Zhe' and 'ts' for italic 'The' and 'is'. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "seeketh Him.” *",
+  "replace": "seeketh Him.”3",
+  "why": "p. 654: note call 3 misread as ' *'. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "all yours.”*",
+  "replace": "all yours.”4",
+  "why": "p. 654: note call 4 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "alone,O my Lord",
+  "replace": "alone, O my Lord",
+  "why": "p. 654: missing space after comma; the print has it. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "God is love.”*",
+  "replace": "God is love.”5",
+  "why": "p. 654: note call 5 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "weep over _ the death",
+  "replace": "weep over the death",
+  "why": "p. 654: spurious '_' (a speck in the margin). Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "my all;”?",
+  "replace": "my all;”1",
+  "why": "p. 655: note call 1 misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "heart inclined.”*",
+  "replace": "heart inclined.”2",
+  "why": "p. 655: note call 2 misread as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0164",
+  "find": "perfect day.” The Wise",
+  "replace": "perfect day.2 The Wise",
+  "why": "p. 656: note call 2 misread as a closing quotation mark (the print has no quotation marks round the italic text). Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "consolation in ‘knowing",
+  "replace": "consolation in knowing",
+  "why": "p. 658: spurious quotation mark before 'knowing'. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "tender love.\n\nel Be\n\n# lle that loves",
+  "replace": "tender love.\n\n2. He that loves",
+  "why": "p. 658: the point number '2.' and 'He' garbled into 'el Be' and '# lle'. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "love of denevolence",
+  "replace": "love of benevolence",
+  "why": "p. 659: OCR 'denevolence' for 'benevolence'. Checked against the page image."
+ },
+ {
+  "passage": "0168",
+  "find": "from our God.’ He",
+  "replace": "from our God.1 He",
+  "why": "p. 660: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "Ina word",
+  "replace": "In a word",
+  "why": "p. 660: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "unite thesoul that loves more closely _toher God. Zo them that love God, ail things work together unto good.” It",
+  "replace": "unite the soul that loves more closely to her God. To them that love God, all things work together unto good.2 It",
+  "why": "p. 660: words run together ('thesoul', 'toher'), spurious '_', OCR 'Zo' and 'ail' for 'To' and 'all', and note call 2 misread as a closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0169",
+  "find": "adversity. which",
+  "replace": "adversity which",
+  "why": "p. 660: spurious stop after 'adversity'. Checked against the page image."
+ },
+ {
+  "passage": "0170",
+  "find": "peace. ‘‘ Love your Spouse,”",
+  "replace": "peace. “ Love your Spouse,”",
+  "why": "p. 661: opening double quotation mark misread as two single quotes. Checked against the page image."
+ },
+ {
+  "passage": "0170",
+  "find": "your welfare.”’*",
+  "replace": "your welfare.”1",
+  "why": "p. 661: note call 1 misread as '’*'. Checked against the page image."
+ },
+ {
+  "passage": "0170",
+  "find": "may be prescribed.” Hence",
+  "replace": "may be prescribed.2 Hence",
+  "why": "p. 661: note call 2 misread as a closing quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0171",
+  "find": "love of aspiration, Endeavor",
+  "replace": "love of aspiration. Endeavor",
+  "why": "p. 661: comma for the printed full stop. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "altar. <And the fire on the altar shall always burn.’ St. Gregory says’ that",
+  "replace": "altar. And the fire on the altar shall always burn.1 St. Gregory says2 that",
+  "why": "p. 662: spurious '<', and note calls 1 and 2 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "Zhou shalt love",
+  "replace": "Thou shalt love",
+  "why": "p. 662: OCR 'Zhou' for italic 'Thou'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "which IL command",
+  "replace": "which I command",
+  "why": "p. 662: OCR 'IL' for 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "sitting tn thy house",
+  "replace": "sitting in thy house",
+  "why": "p. 662: OCR 'tn' for italic 'in'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "write them tn the entry",
+  "replace": "write them in the entry",
+  "why": "p. 662: OCR 'tn' for italic 'in'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "of thy house.’ Mark",
+  "replace": "of thy house.3 Mark",
+  "why": "p. 662: note call 3 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "on your-hands",
+  "replace": "on your hands",
+  "why": "p. 662: spurious hyphen; the print has a space. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "and-fulfil it",
+  "replace": "and fulfil it",
+  "why": "p. 662: spurious hyphen (a speck); the print has a space. Checked against the page image."
+ },
+ {
+  "passage": "0172",
+  "find": "ought os make",
+  "replace": "ought to make",
+  "why": "p. 663: OCR 'os' for 'to'. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "say, 'I can do all things in him who strengtheneth me.' Say,",
+  "replace": "say, I can do all things in him who strengtheneth me.1 Say,",
+  "why": "p. 665: the print sets the text in italics without quotation marks; note call 1 after 'me.' was read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0177",
+  "find": "and I to Him.’ Thou",
+  "replace": "and I to Him.1 Thou",
+  "why": "p. 667: note call 1 misread as '’'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "my Mother.\n\n1 <¢ Dilectus meus mihi, et ego illi.”\n\naX\n\nCHAPTER",
+  "replace": "my Mother.\n\nCHAPTER",
+  "why": "pp. 667-668: removed the leaked page-foot note ('Dilectus meus mihi…') and the signature mark at the foot of p. 667. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "Attendant at the ¢wrn, Iafirmarian, and",
+  "replace": "Attendant at the turn, Infirmarian, and",
+  "why": "p. 668: heading misreads '¢wrn' and 'Iafirmarian' for 'turn' and 'Infirmarian'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "Lay-sisters.\n\nre\n\n.For the Superior.",
+  "replace": "Lay-sisters.\n\nI.\n\nFor the Superior.",
+  "why": "p. 668: section numeral 'I.' misread as 're'; spurious stop before 'For the Superior.'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "I. I wILt suppose",
+  "replace": "I. I will suppose",
+  "why": "p. 668: small capitals 'WILL' misread as 'wILt'; written in normal case. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "Father Doria, a Dis-\n\n<p eda Oe calced Carmelite",
+  "replace": "Father Doria, a Discalced Carmelite",
+  "why": "pp. 668-669: 'Discalced' broken at the page end with garbage ('<p eda Oe') and a false paragraph break; p. 669 opens without an indent. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "with less restraint. II. Watch over",
+  "replace": "with less restraint.\n\nII. Watch over",
+  "why": "p. 669: 'II. Watch over' opens a new indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "each one in a separate bed,",
+  "replace": "each one in a separate bed.",
+  "why": "p. 670: comma for the printed full stop; the sentence ends here. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "say: ‘“ Woe",
+  "replace": "say: “ Woe",
+  "why": "p. 671: spurious ‘ before the opening quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "portion of food» one",
+  "replace": "portion of food, one",
+  "why": "p. 671: OCR '»' for the comma. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "will probably — Ss\n\noccur.\n\niets\n\nAbstain",
+  "replace": "will probably occur.\n\nAbstain",
+  "why": "p. 671–672: page-end word 'occur.' split off and specks ('— Ss', 'iets') read as text; 'occur.' ends the paragraph, 'Abstain' opens a new one on p. 672. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "enemy.” ' A friendly",
+  "replace": "enemy.”1 A friendly",
+  "why": "p. 673: note call 1 misread as \"'\". Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "says: ‘Do you wish",
+  "replace": "says: “Do you wish",
+  "why": "p. 673: OCR ‘ for the opening double quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "cured.”? Endeavor",
+  "replace": "cured.”1 Endeavor",
+  "why": "p. 674: note call 1 misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "St. Gregory,’ it",
+  "replace": "St. Gregory,2 it",
+  "why": "p. 674: note call 2 misread as ’. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "his letters,’ “It",
+  "replace": "his letters,1 “It",
+  "why": "p. 675: note call 1 misread as ’. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "rebuke.” In her",
+  "replace": "rebuke.2 In her",
+  "why": "p. 675: note call 2 misread as a closing quotation mark (the italic quotation has no quotation marks). Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "particularly caretul",
+  "replace": "particularly careful",
+  "why": "p. 678: the print's damaged 'f' reads as 't' ('caretul'); a non-word. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "stand inneed. Thecare",
+  "replace": "stand in need. The care",
+  "why": "p. 678: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "special _ manner",
+  "replace": "special manner",
+  "why": "p. 678: stray '_' read from a speck. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "observance. ie\n\nSo much regarding the care of the temporalities; but\n\nIEA ES Ah Sey SUSE you should",
+  "replace": "observance.\n\nSo much regarding the care of the temporalities; but you should",
+  "why": "p. 678–679: stray specks read as 'ie' and 'IEA ES Ah Sey SUSE' (page-foot note area) and the sentence broken across the page; it runs on 'but you should pay' in one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "than God: Some one",
+  "replace": "than God. Some one",
+  "why": "p. 680: OCR ':' for the full stop. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "as may be. Seen in",
+  "replace": "as may be seen in",
+  "why": "p. 680: spurious stop and capital; the print has 'be seen'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "Port Maurice.'. While",
+  "replace": "Port Maurice.1 While",
+  "why": "p. 680: note call 1 misread as \"'.\". Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "vanity in: the church",
+  "replace": "vanity in the church",
+  "why": "p. 681: spurious colon. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "was heard,saying",
+  "replace": "was heard, saying",
+  "why": "p. 681: missing space after the comma. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "because 1am an enemy",
+  "replace": "because I am an enemy",
+  "why": "p. 681: OCR '1am' for 'I am'. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "you expect - them",
+  "replace": "you expect them",
+  "why": "p. 681: stray '-' read from a speck. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "regarding, their duties",
+  "replace": "regarding their duties",
+  "why": "p. 681–682: spurious comma at the page end. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "Il.\n\nFor the Vicar",
+  "replace": "II.\n\nFor the Vicar",
+  "why": "p. 682: OCR 'Il.' for the section numeral 'II.'. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "feela reluctance",
+  "replace": "feel a reluctance",
+  "why": "p. 682: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0194",
+  "find": "Ill.\n\nFor the Mistress",
+  "replace": "III.\n\nFor the Mistress",
+  "why": "p. 682: OCR 'Ill.' for the section numeral 'III.'. Checked against the page image."
+ },
+ {
+  "passage": "0196",
+  "find": "him: ‘ Behold",
+  "replace": "him: “ Behold",
+  "why": "p. 684: OCR ‘ for the opening double quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "VI.\n\nFor the Sacristan,",
+  "replace": "V.\n\nFor the Sacristan.",
+  "why": "p. 685: section numeral is 'V.' and the heading ends with a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0198",
+  "find": "for your Office,",
+  "replace": "for your office,",
+  "why": "p. 685: OCR capital 'O'; the print has 'office'. Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "at the “urn, or",
+  "replace": "at the turn, or",
+  "why": "p. 686: OCR '“urn' for italic 'turn'. Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "looking occasionally. at",
+  "replace": "looking occasionally at",
+  "why": "p. 686: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "to ex- — pose yourself to a thousand faults and a thousand | temptations..",
+  "replace": "to expose yourself to a thousand faults and a thousand temptations.",
+  "why": "p. 686: line-end hyphen and specks ('—', '|', doubled stop) left in. Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "these com, plaints",
+  "replace": "these complaints",
+  "why": "p. 687: line-end hyphen read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "given to himself. was sick and you visited Me.\"\n\n1\" Infirmus (eram) et visitastis me.\" —Matt. xxv. 36",
+  "replace": "given to himself. I was sick and you visited Me.1",
+  "why": "p. 687: OCR dropped 'I' of the italic 'I was sick'; the note call 1 was read as '\"'; the page-foot note ('Infirmus (eram) et visitastis me.' —Matt. xxv. 36) leaked into the text and is removed. Checked against the page image."
+ },
+ {
+  "passage": "0201",
+  "find": "the medicines prescribed Should she",
+  "replace": "the medicines prescribed. Should she",
+  "why": "p. 688: misprint (provisional). The print drops the full stop before the new sentence."
+ },
+ {
+  "passage": "0203",
+  "find": "God.\n\nFor the Counsellors.",
+  "replace": "God.\n\nVIII.\n\nFor the Counsellors.",
+  "why": "p. 690: the section numeral 'VIII.' printed above 'For the Counsellors.' was lost; restored as its own heading paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "considera~- tion",
+  "replace": "consideration",
+  "why": "p. 690: word broken at line end with OCR noise; joined. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "apply aremedy",
+  "replace": "apply a remedy",
+  "why": "p. 690: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0204",
+  "find": "Youarethecauseof this. Youkeepthem",
+  "replace": "You are the cause of this. You keep them",
+  "why": "p. 691: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "damnation. CHAPTER XXIV.",
+  "replace": "damnation.",
+  "why": "p. 694: the chapter heading 'CHAPTER XXIV.' ran onto the last line of p. 693; moved to the start of 0207 where it is printed. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "RULE OF LIFE FOR A RELIGIOUS THAT DESIRES TO BECOME\n\nA SAINT.\n\n6\n\nRising",
+  "replace": "CHAPTER XXIV.\n\nRULE OF LIFE FOR A RELIGIOUS THAT DESIRES TO BECOME A SAINT.\n\nI.\n\nRising",
+  "why": "p. 694: 'CHAPTER XXIV.' restored above the title (moved from 0206's end); the two-line title joined into one heading; '6' is OCR for the section numeral 'I.'. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "My God,I wish",
+  "replace": "My God, I wish",
+  "why": "p. 694: missing space after comma. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "do well - to use",
+  "replace": "do well to use",
+  "why": "p. 694: stray dash; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "It\n\nMental Prayer.",
+  "replace": "II.\n\nMental Prayer.",
+  "why": "p. 695: OCR 'It' for the section numeral 'II.'. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "I willonly saya few",
+  "replace": "I will only say a few",
+  "why": "p. 695: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0208",
+  "find": "mental prayer.\n\nIII.",
+  "replace": "mental prayer.",
+  "why": "p. 695: section numeral 'III.' belongs to the Divine Office heading that opens 0209; moved there. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "The Divine Office. It is necessary",
+  "replace": "III.\n\nThe Divine Office.\n\nIt is necessary",
+  "why": "p. 695: numeral 'III.' (moved from 0208) and heading 'The Divine Office.' each their own paragraph; the text begins below. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "body of the work. All men",
+  "replace": "body of the work.\n\nAll men",
+  "why": "p. 695: 'All men should be continually' opens a new indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "asking the’ graces",
+  "replace": "asking the graces",
+  "why": "p. 696: stray apostrophe; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "that in - her name",
+  "replace": "that in her name",
+  "why": "p. 696: stray dash; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "Hence,a hundred",
+  "replace": "Hence, a hundred",
+  "why": "p. 696: missing space after comma. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "every Occupation, she ran to the choir,thinking",
+  "replace": "every occupation, she ran to the choir, thinking",
+  "why": "p. 696: OCR capital 'O' (print 'occupation'); missing space after comma. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "sinners. / St. Catharine",
+  "replace": "sinners. St. Catharine",
+  "why": "p. 696: stray slash; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "reverence and at tention",
+  "replace": "reverence and attention",
+  "why": "p. 696: 'at-tention' broken at the line end (the print shows no hyphen); joined. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "toa companion",
+  "replace": "to a companion",
+  "why": "p. 696: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "St. Antonine’ relates that a holy Father once saw a devil in the choir- putting several things into a bag. » Being, asked what he was: doing",
+  "replace": "St. Antonine1 relates that a holy Father once saw a devil in the choir putting several things into a bag. Being asked what he was doing",
+  "why": "pp. 696-697: note call misread as apostrophe (print 'Antonine¹'); stray hyphen, '»', comma and colon not in the print removed. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "syllables.omitted or badly pronounced. by",
+  "replace": "syllables omitted or badly pronounced by",
+  "why": "p. 697: spurious stops; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "life of. St. Lutgarde’ we",
+  "replace": "life of St. Lutgarde1 we",
+  "why": "p. 697: spurious stop removed; note call misread as apostrophe (print 'Lutgarde¹'). Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "they-recited the office. - Prayer",
+  "replace": "they recited the office.\n\nPrayer",
+  "why": "p. 697: stray hyphen and dash removed; 'Prayer made with attention' opens a new indented paragraph in print. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "prayer made. without",
+  "replace": "prayer made without",
+  "why": "p. 697: spurious stop; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "St. Thomas says* that",
+  "replace": "St. Thomas says2 that",
+  "why": "p. 697: note call misread as '*' (print 'says²'). Checked against the page image."
+ },
+ {
+  "passage": "0210",
+  "find": "with con-yempt",
+  "replace": "with contempt",
+  "why": "p. 697: 'con-tempt' broken at the line end, 't' misread as 'y'; joined. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "St. Thomas says' that",
+  "replace": "St. Thomas says1 that",
+  "why": "p. 698: note call misread as apostrophe (print 'says¹'). Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "to involuntary\n\ndistractions.",
+  "replace": "to involuntary distractions.",
+  "why": "pp. 698-699: one sentence split at the page break; joined. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "beginning of each Psalm,",
+  "replace": "beginning of each Psalm.",
+  "why": "p. 699: the print has a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "Zo God, by",
+  "replace": "To God, by",
+  "why": "p. 699: OCR 'Zo' for 'To'. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "attention is attention to. God",
+  "replace": "attention is attention to God",
+  "why": "p. 699: spurious stop; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "with such _ application of the mind as to fatigue’the head. They should. be. made",
+  "replace": "with such application of the mind as to fatigue the head. They should be made",
+  "why": "pp. 699-700: stray underscore, apostrophe and stops removed; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "in this. life",
+  "replace": "in this life",
+  "why": "p. 700: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "sicut in celo et",
+  "replace": "sicut in cœlo et",
+  "why": "p. 700: the print has the ligature 'cœlo'. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "in heaven. -In saying",
+  "replace": "in heaven. In saying",
+  "why": "p. 700: stray dash; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "the 4ve Marta so often",
+  "replace": "the Ave Maria so often",
+  "why": "p. 700: OCR '4ve Marta' for 'Ave Maria'. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "call it so.~For",
+  "replace": "call it so. For",
+  "why": "p. 700: stray tilde. Checked against the page image."
+ },
+ {
+  "passage": "0214",
+  "find": "relieve them from SEC DTT Divine Office. ‘701\n\nuneasiness",
+  "replace": "relieve them from uneasiness",
+  "why": "pp. 700-701: running head and page number of p. 701 leaked; removed and the sentence rejoined. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "and two-Credos",
+  "replace": "and two Credos",
+  "why": "p. 701: stray hyphen (a speck in the print). Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "the office of iay~ sisters when there is any reasonable cause,such",
+  "replace": "the office of lay-sisters when there is any reasonable cause, such",
+  "why": "p. 701: OCR 'iay~ sisters' for 'lay-sisters' (hyphenated within the line elsewhere, e.g. p. 691); missing space after comma. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "part of the 4 day",
+  "replace": "part of the day",
+  "why": "p. 701: stray '4' (a speck in the margin). Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "without any condition.\"\n\nThe Hearing of Mass.",
+  "replace": "without any condition.1",
+  "why": "p. 701: note call misread as quotation mark (print 'condition.¹'); the heading 'The Hearing of Mass.' is printed on p. 702 and moved to the start of 0216 with its numeral. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "In order to hear Mass",
+  "replace": "IV.\n\nThe Hearing of Mass.\n\nIn order to hear Mass",
+  "why": "p. 702: section numeral 'IV.' (lost) and heading 'The Hearing of Mass.' (moved from 0215's end) restored above the text. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "for fourends",
+  "replace": "for four ends",
+  "why": "p. 702: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "person of )esus Christ, Gou and man",
+  "replace": "person of Jesus Christ, God and man",
+  "why": "p. 702: OCR ')esus' and 'Gou' for 'Jesus' and 'God'. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "would receive _from",
+  "replace": "would receive from",
+  "why": "p. 702: stray underscore. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "for all. the sins",
+  "replace": "for all the sins",
+  "why": "p. 702: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0216",
+  "find": "Mass is of. infinite",
+  "replace": "Mass is of infinite",
+  "why": "p. 702: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0217",
+  "find": "AFTER THE GOSPEL. Offer the sacrifice",
+  "replace": "AFTER THE GOSPEL.\n\nOffer the sacrifice",
+  "why": "p. 703: the heading '1. From the Beginning till After the Gospel.' is its own line in print; split from the text. Checked against the page image."
+ },
+ {
+  "passage": "0218",
+  "find": "Chapter XVIII.\n\nThe Refectory.",
+  "replace": "Chapter XVIII.\n\nV.\n\nThe Refectory.",
+  "why": "p. 705: the section numeral 'V.' above 'The Refectory.' was lost; restored. Checked against the page image."
+ },
+ {
+  "passage": "0219",
+  "find": "Read Chapter VIII, § III., on",
+  "replace": "Read Chapter VIII., § III.,1 on",
+  "why": "p. 706: the print has 'VIII.,' and a note call after 'III.,'. Checked against the page image."
+ },
+ {
+  "passage": "0220",
+  "find": "1. AMfoderation,",
+  "replace": "1. Moderation,",
+  "why": "p. 706: OCR 'AMfoderation' for 'Moderation'. Checked against the page image."
+ },
+ {
+  "passage": "0220",
+  "find": "spend itasI please",
+  "replace": "spend it as I please",
+  "why": "p. 706: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0220",
+  "find": "in measure, ~ and",
+  "replace": "in measure, and",
+  "why": "p. 706: stray tilde. Checked against the page image."
+ },
+ {
+  "passage": "0220",
+  "find": "speaking of\n\nVVol. X. p. 229. ' 2“ Letamini in Domino et exsultate, justi.’—Ps. xxxi, 11. things",
+  "replace": "speaking of things",
+  "why": "pp. 706-707: the page-foot notes of p. 706 leaked between the pages; removed and the sentence rejoined. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": " in 1 True Spouse of Christ, Vol. 1. page 226.",
+  "replace": " in",
+  "why": "p. 707: page-foot note 1 ('True Spouse of Christ, Vol. I. page 226.') leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0222",
+  "find": "OLS ASOT Ge ¥ Every one sees that there is question here of very great abuses that existed in certain relaxed convents of Italy.—Ep. this condition",
+  "replace": "this condition",
+  "why": "p. 707–708: page-foot note * ('Every one sees ... —Ed.') and scanner noise leaked at the passage's start; removed. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "todance",
+  "replace": "to dance",
+  "why": "p. 708: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "as much a& possible",
+  "replace": "as much as possible",
+  "why": "p. 708: OCR 'a&' for 'as'. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "praise you.’ Never",
+  "replace": "praise you.1 Never",
+  "why": "p. 709: note call misread as a quotation mark; print has figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "risk of-seeing",
+  "replace": "risk of seeing",
+  "why": "p. 709: spurious hyphen; print 'of seeing'. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "Chapter XVIII. § II.* Attend",
+  "replace": "Chapter XVIII. § II.2 Attend",
+  "why": "p. 709: note call misread as '*'; print has figure 2. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "Chapter XVI. § II.* You",
+  "replace": "Chapter XVI. § II.3 You",
+  "why": "p. 709: note call misread as '*'; print has figure 3. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "Read Chapter XXI.*",
+  "replace": "Read Chapter XXI.4",
+  "why": "p. 709: note call misread as '*'; print has figure 4. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "\n\nWaT:\n\n",
+  "replace": "\n\nVII.\n\n",
+  "why": "p. 709: section numeral garbled as 'WaT:'; print 'VII.'. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "continues": true,
+  "why": "p. 710: 'the faults you have committed' continues 0223's sentence ('to enable you to discover'); no indent in print. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "1 «¢ Maledicent illi, et tu benedices.”—Ps. cviii. 28. the faults",
+  "replace": "the faults",
+  "why": "p. 709: page-foot note 1 ('Maledicent illi ...—Ps. cviii. 28.') leaked at the passage's start; removed. Checked against the page image."
+ },
+ {
+  "passage": "0225",
+  "find": "my spirit:’ intending",
+  "replace": "my spirit:1 intending",
+  "why": "p. 711: note call misread as a quotation mark; print has figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "spiritual ‘reading",
+  "replace": "spiritual reading",
+  "why": "p. 712: speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "Mecekness in",
+  "replace": "Meekness in",
+  "why": "p. 712: OCR 'Mecekness' for 'Meekness'. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "Odedience in",
+  "replace": "Obedience in",
+  "why": "p. 712: OCR 'Odedience' for 'Obedience'. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "or of.the love",
+  "replace": "or of the love",
+  "why": "p. 712: speck read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "her Inclination..",
+  "replace": "her Inclination.",
+  "why": "p. 712: doubled stop; print has one. Checked against the page image."
+ },
+ {
+  "passage": "0227",
+  "find": "Chapter XIV.’ You",
+  "replace": "Chapter XIV.1 You",
+  "why": "p. 713: note call misread as a quotation mark; print has figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0227",
+  "find": "How shall 1 die? Havel confessed all mysins?",
+  "replace": "How shall I die? Have I confessed all my sins?",
+  "why": "p. 713: OCR '1' for 'I' and words run together ('Havel', 'mysins'). Checked against the page image."
+ },
+ {
+  "passage": "0227",
+  "find": "the usuai tales",
+  "replace": "the usual tales",
+  "why": "p. 713: 'usuai' (broken l in print, a non-word); corrected to 'usual'. Checked against the page image."
+ },
+ {
+  "passage": "0228",
+  "find": "Chapter XVIII. § II.' I here",
+  "replace": "Chapter XVIII. § II.1 I here",
+  "why": "p. 714: note call misread as an apostrophe; print has figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0228",
+  "find": "his divine pleasure.\"",
+  "replace": "his divine pleasure.2",
+  "why": "p. 714: note call misread as a quotation mark; print has figure 2. Checked against the page image."
+ },
+ {
+  "passage": "0230",
+  "find": "liberty of the\n\nchildren of God",
+  "replace": "liberty of the children of God",
+  "why": "p. 715–716: paragraph wrongly broken at the page turn; 'children' continues the sentence. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "content if have not",
+  "replace": "content if I have not",
+  "why": "p. 716: OCR dropped 'I'. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "after a-life of",
+  "replace": "after a life of",
+  "why": "p. 716: spurious hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "but Thee,O my Jesus",
+  "replace": "but Thee, O my Jesus",
+  "why": "p. 717: missing space after comma. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "establish mein Thy love",
+  "replace": "establish me in Thy love",
+  "why": "p. 717: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "may be no. longer",
+  "replace": "may be no longer",
+  "why": "p. 717: speck read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "It isin this",
+  "replace": "It is in this",
+  "why": "p. 717: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "impossible.\n\nHD\n\nSummary",
+  "replace": "impossible.\n\nSummary",
+  "why": "p. 718–719: stray 'HD' (specks/noise); nothing printed there. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "A SAINT\n\nSHOULD PRACTISE.*",
+  "replace": "A SAINT SHOULD PRACTISE.*",
+  "why": "p. 719: heading run over two lines split into two paragraphs; joined. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "\n\n* This summary is an appendix that belongs to the work, as may be seen, page 160, The author has made a similar one for the faithful in general, as we may see in Vol. III., page 360.—Ed.\n\n",
+  "replace": "\n\n",
+  "why": "p. 719: page-foot note * ('This summary is an appendix ...—Ed.') leaked into the text; removed. Checked against the page image."
+ },
+ {
+  "passage": "0235",
+  "find": "consider that you will one day",
+  "replace": "consider that there you will one day",
+  "why": "p. 721: OCR dropped 'there'. Checked against the page image."
+ },
+ {
+  "passage": "0236",
+  "find": "Toanswer",
+  "replace": "To answer",
+  "why": "p. 721: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0236",
+  "find": "you ‘will commit",
+  "replace": "you will commit",
+  "why": "p. 721: speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0236",
+  "find": "perceiving them. _27. In",
+  "replace": "perceiving them.\n\n27. In",
+  "why": "p. 721: point 27 opens its own paragraph in print; stray underscore removed. Checked against the page image."
+ },
+ {
+  "passage": "0236",
+  "find": "Toassist",
+  "replace": "To assist",
+  "why": "p. 722: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0236",
+  "find": "that_are",
+  "replace": "that are",
+  "why": "p. 722: speck read as an underscore. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "according: to",
+  "replace": "according to",
+  "why": "p. 722: speck read as a colon. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "Toconform",
+  "replace": "To conform",
+  "why": "p. 723: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "torecommend",
+  "replace": "to recommend",
+  "why": "p. 723: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "for a Religions.*",
+  "replace": "for a Religious.*",
+  "why": "p. 723: black-letter heading misread 'Religions'; print 'Religious'. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "has no end. - All may be lost, provided God be not lost. » No.sin, however",
+  "replace": "has no end.\n\nAll may be lost, provided God be not lost.\n\nNo sin, however",
+  "why": "p. 723: each maxim is its own indented paragraph in print; specks '-', '»' and '.' removed. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "deny ourselves. ’ That which is done for our own satisfaction is all loss. In order",
+  "replace": "deny ourselves.\n\nThat which is done for our own satisfaction is all loss.\n\nIn order",
+  "why": "p. 724: each maxim is its own indented paragraph; stray quotation mark removed. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "please God. The only evil that we ought to fearis sin. All that God wills is.good, and therefore to be desired. He who desires",
+  "replace": "please God.\n\nThe only evil that we ought to fear is sin. All that God wills is good, and therefore to be desired.\n\nHe who desires",
+  "why": "p. 724: maxims are separate indented paragraphs; 'fearis' run together; speck read as a stop in 'is good'. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "in prayer … He who prays",
+  "replace": "in prayer. He who prays",
+  "why": "p. 724: print has a full stop, not an ellipsis. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "mental prayer. ‘He who leaves off praying,” says St. Teresa, ‘casts himself into hell of his own accord.” Let us not pass",
+  "replace": "mental prayer. “He who leaves off praying,” says St. Teresa, “casts himself into hell of his own accord.”\n\nLet us not pass",
+  "why": "p. 724: opening double quotation marks misread as single; 'Let us not pass a day' is its own indented paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "Points of honorare",
+  "replace": "Points of honor are",
+  "why": "p. 724: words run together. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "in the- | things of God",
+  "replace": "in the things of God",
+  "why": "p. 724: stray hyphen and bar from the line end. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "delight of God..",
+  "replace": "delight of God.",
+  "why": "p. 724: doubled stop. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "Of what. use",
+  "replace": "Of what use",
+  "why": "p. 725: speck read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0239",
+  "find": "his holy love. God does not leave a single good desire unrewarded. All attachment",
+  "replace": "his holy love.\n\nGod does not leave a single good desire unrewarded.\n\nAll attachment",
+  "why": "p. 725: each maxim is its own indented paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0239",
+  "find": "trusts in him. Let us beg",
+  "replace": "trusts in him.\n\nLet us beg",
+  "why": "p. 725: separate indented maxim. Checked against the page image."
+ },
+ {
+  "passage": "0239",
+  "find": "He who loved God most",
+  "replace": "He who loves God most",
+  "why": "p. 725: OCR 'loved' for print 'loves'. Checked against the page image."
+ },
+ {
+  "passage": "0239",
+  "find": "turns to pain. No kind of disquietude, if for a good end, comes from God.",
+  "replace": "turns to pain.\n\nNo kind of disquietude, although for a good end, comes from God.",
+  "why": "p. 725: 'No kind of disquietude' is its own indented paragraph; print reads 'although for a good end', not 'if'. Checked against the page image."
+ },
+ {
+  "passage": "0239",
+  "find": "arrive in the end. He who desires only God is rich and happy: he is in want of nothing, and may laugh at the whole world. Nothing can satisfy one whom God does not satisfy. God, God, and nothing more.",
+  "replace": "arrive in the end.\n\nHe who desires only God is rich and happy: he is in want of nothing, and may laugh at the whole world.\n\nNothing can satisfy one whom God does not satisfy.\n\nGod, God, and nothing more.",
+  "why": "p. 725–726: each maxim is its own indented paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0239",
+  "find": "sufficient for me. My Love",
+  "replace": "sufficient for me.\n\nMy Love",
+  "why": "p. 726: separate indented aspiration. Checked against the page image."
+ },
+ {
+  "passage": "0240",
+  "find": "my Jesus? Here I am, Lord; dispose of me as Thou pleasest. Give me",
+  "replace": "my Jesus?\n\nHere I am, Lord; dispose of me as Thou pleasest.\n\nGive me",
+  "why": "p. 726: each aspiration is its own indented paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0240",
+  "find": "entirely for me. If I had died",
+  "replace": "entirely for me.\n\nIf I had died",
+  "why": "p. 726: separate indented aspiration. Checked against the page image."
+ },
+ {
+  "passage": "0240",
+  "find": "O eternal God! Oh, that I had always",
+  "replace": "O eternal God!\n\nOh, that I had always",
+  "why": "p. 727: separate indented aspiration. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "I love Thee.” ‘-I desire to love Thee without reserve, and to do all that I know to be*pleasing to Thee.",
+  "replace": "I love Thee.”\n\nI desire to love Thee without reserve, and to do all that I know to be pleasing to Thee.",
+  "why": "p. 728: 'I desire to love Thee' opens a new indented paragraph at the page head; the OCR ran it into the last paragraph of p. 727 with a speck read as ‘- and read a speck in 'be pleasing' as '*'. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "as Thou didst die for me! Oh, that I could make",
+  "replace": "as Thou didst die for me!\n\nOh, that I could make",
+  "why": "p. 728: 'Oh, that I could make all men love Thee' is its own indented paragraph in print; the OCR joined it to the one before. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "O will of God! thou art my love. O God of love! give me love. O Mary! draw me all to God. O my Mother!",
+  "replace": "O will of God! thou art my love.\n\nO God of love! give me love.\n\nO Mary! draw me all to God.\n\nO my Mother!",
+  "why": "p. 728: each of these aspirations is its own indented line in print; the OCR joined them into one paragraph. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "make me asaint.",
+  "replace": "make me a saint.",
+  "why": "p. 728: OCR ran 'a saint' together. Checked against the page image."
+ },
+ {
+  "passage": "0118",
+  "find": "St. James: /f any",
+  "replace": "St. James: If any",
+  "why": "p. 616: OCR '/' for the italic 'I'."
+ },
+ {
+  "passage": "0042",
+  "continues": true,
+  "why": "p. 547: the sentence runs on ('to say the divine Office, / and if possible')."
+ },
+ {
+  "passage": "0048",
+  "find": "say in reply. the defect",
+  "replace": "say in reply, the defect",
+  "why": "p. 552: the print sets a full stop inside the sentence, a typesetting slip; a comma."
+ },
+ {
+  "passage": "0063",
+  "find": "who died in420, in",
+  "replace": "who died in 420, in",
+  "why": "p. 566: a lost space."
+ },
+ {
+  "passage": "0163",
+  "find": "before they forsake us,",
+  "replace": "before they forsake us.",
+  "why": "p. 656: the print has a full stop. Checked against the page image."
+ },
+ {
+  "passage": "0064",
+  "find": "This controversy, so long and bitterly carried on by Theologians, was settled definitely and for all time by the following Decree issued by the Venerable Vicar of Christ, Pius X.\n\n3. DECREE OF THE SACRED CONGREGATION OF THE COUNCIL ON RECEIVING DAILY THE MOST HOLY EUCHARIST.\n\nThe Council of Trent, having in view the unspeakable treasures of grace which are offered to the faithful who receive the Most Holy Eucharist, makes the following declaration:\n\n“The holy Synod would desire that at every Mass the Faithful who are present should communicate, not only spiritually, by way of internal affection, but sacramentally, by the actual reception of the Eucharist.” (Sess. XXII, cap. 6) Which words declare plainly enough the wish of the Church that all Christians should be daily nourished by this heavenly banquet, and should derive therefrom abundant fruit for their sanctification.",
+  "replace": "⟦grimm-alphonsus-true-spouse-communion⟧",
+  "why": "pp. 568–574: the 1929 printing's editor replaced Alphonsus's pages on frequent Communion with the decree of 20 December 1905 (his notice, p. 14); left out (rule G), and Alphonsus's own pages set back from Callan's printing (`grimm-alphonsus-true-spouse-communion`)."
+ },
+ {
+  "passage": "0065",
+  "find": "And this wish of the Council is in entire agreement with that desire wherewith Christ our Lord was inflamed when He instituted this Divine Sacrament. For He Himself more than once, in no ambiguous terms, pointed out the necessity of eating His Flesh and drinking His Blood frequently, especially in these words: “This is the bread that cometh down from heaven; not as your fathers did eat manna, and are dead. He that eateth this bread, shall live forever.” (John VI. 59).\n\nNow, from this comparison of the food of the angels with bread and with manna, it was easily understood by His disciples that, as the body is daily nourished with bread, and as the Hebrews were daily nourished with manna in the desert, so the Christian soul might daily partake of this heavenly bread, and be refreshed thereby. Moreover, whereas in the Lord’s Prayer we are bidden to ask for “our daily bread”, the holy Fathers of the Church all but unanimously teach that by these words must be understood, not so much that material bread which is the support of the body as the Eucharistic bread which ought to be our daily food.\n\nMoreover, the desire of Jesus Christ and of the Church that all the faithful should daily approach the sacred banquet is directed chiefly to this end, that the faithful being united to God by means of the Sacrament, may thence derive strength to resist their sensual passions, to cleanse themselves from the stains of daily faults, and to avoid those graver sins to which human frailty is liable; so that its primary purpose is not that the honor and reverence due to our Lord may be safeguarded, or that the Sacrament may serve as a reward of virtue bestowed on the recipients (St. Aug. Serm. 57 in St. Matth., “De Orat. Dom.” n. 7). Hence the holy Council of Trent calls the Eucharist “the antidote whereby we are delivered from daily faults and preserved from deadly sins.” (Sess. XIII., cap. 2).",
+  "replace": "",
+  "why": "pp. 568–574: the 1929 printing's editor replaced Alphonsus's pages on frequent Communion with the decree of 20 December 1905 (his notice, p. 14); left out (rule G), and Alphonsus's own pages set back from Callan's printing (`grimm-alphonsus-true-spouse-communion`)."
+ },
+ {
+  "passage": "0066",
+  "find": "The desire on the part of God was so well understood by the first Christians that they daily flocked to the Holy Table as to a source of life and strength. “They were persevering in the doctrine of the Apostles, and in the communication of the breaking of bread.” (Acts. II. 42). And that this practice was continued into later ages, not without great fruit of holiness and perfection, the holy Fathers and ecclesiastical writers bear witness.\n\nBut when in later times piety grew cold, and more especially under the plague of Jansenism, disputes began to arise concerning the dispositions with which it was proper to receive Communion frequently or daily; and writers vied with one another in imposing more and more stringent conditions as necessary to be fulfilled. The result of such disputes was that very few were considered worthy to communicate daily, and to derive from this most healing Sacrament its most abundant fruits, the rest being content to partake of it once a year, or once a month, or at the utmost weekly. Nay, to such a pitch was rigorism carried that whole classes of persons were excluded from a frequent approach to the Holy Table; for instance, those who were engaged in trade, or even those who were living in the state of matrimony.\n\nOthers, however, went to the opposite extreme. Under the persuasion that daily Communion was a divine precept, and in order that no day might pass without the reception of the Sacrament, besides other practices contrary to the approved usage of the Church, they held that the Holy Eucharist ought to be received, and in fact administered it, even on Good Friday.",
+  "replace": "",
+  "why": "pp. 568–574: the 1929 printing's editor replaced Alphonsus's pages on frequent Communion with the decree of 20 December 1905 (his notice, p. 14); left out (rule G), and Alphonsus's own pages set back from Callan's printing (`grimm-alphonsus-true-spouse-communion`)."
+ },
+ {
+  "passage": "0067",
+  "find": "Under these circumstances the Holy See did not fail in its duty of vigilance, for by a decree of this Sacred Congregation, which begins with the words “Cum ad aures”, issued on February 12, A. D. 1679, with the approbation of Innocent XI, it condemned these errors, and put a stop to such abuses, at the same time declaring that all the faithful of whatever class—merchants or tradesmen or married persons not excepted—might be admitted to frequent Communion according to the devotion of each one and the judgment of his confessor. And on December 7, 1690, by the decree of Pope Alexander VIII, “Sanctissimus Dominus”, the proposition of Baius postulating a perfectly pure love of God, without any admixture of defect, as requisite on the part of those who wished to approach the Holy Table, was condemned.\n\nYet the poison of Jansenism, which, under the pretext of showing due honor and reverence to the Holy Eucharist, had infected the minds of even good men, did not entirely disappear. The controversy as to the dispositions requisite for the lawful and laudable frequentation of the Sacrament survived the declarations of the Holy See; so much so, indeed that certain theologians of good repute judged that daily Communion should be allowed to the faithful only in rare cases, and under many conditions.\n\nOn the other hand, there were not wanting men of learning and piety who more readily granted permission for this practice, so salutary and so pleasing to God. In accordance with the teaching of the Fathers, they maintained that there was no precept of the Church which prescribed more perfect dispositions in the case of daily than of weekly or monthly Communion; while the good effects of daily Communion would, they alleged, be far more abundant than those of Communion received weekly or monthly.",
+  "replace": "",
+  "why": "pp. 568–574: the 1929 printing's editor replaced Alphonsus's pages on frequent Communion with the decree of 20 December 1905 (his notice, p. 14); left out (rule G), and Alphonsus's own pages set back from Callan's printing (`grimm-alphonsus-true-spouse-communion`)."
+ },
+ {
+  "passage": "0068",
+  "find": "In our own day the controversy has been carried on with increased warmth, and not without bitterness, so that the minds of the confessors and the consciences of the faithful have been disturbed, to the no small detriment of Christian piety and devotion. Accordingly, certain distinguished men, themselves pastors of souls, have urgently besought His Holiness Pius X, to deign to settle, by his supreme authority, the question concerning the dispositions requisite for daily Communion; so that this usage so salutary and so pleasing to God, might not only suffer no decrease among the faithful, but might rather be promoted and everywhere propagated—a thing most desirable in these days, when religion and the Catholic faith are attacked on all sides, and the true love of God and genuine piety are so lacking in many quarters. And His Holiness, being most earnestly desirous, out of his abundant solicitude and zeal, that the faithful should be invited to partake of the sacred banquet as often as possible, and even daily, and should profit to the utmost by its fruits, committed the aforesaid question to this Sacred Congregation to be looked into and decided once for all (definiendum).\n\nAccordingly the Sacred Congregation of the Council, in a plenary Session, held on December 16, 1905, submitted the whole matter to a very careful scrutiny; and after sedulously examining the reasons adduced on either side, determined and declared as follows:\n\n1. Frequent and daily Communion, as a thing most earnestly desired by Christ our Lord and by the Catholic Church, should be open to all the faithful of whatever rank and condition of life; so that no one who is in the state of grace, and who approaches the Holy Table with a right and devout intention, can lawfully be hindered therefrom.",
+  "replace": "",
+  "why": "pp. 568–574: the 1929 printing's editor replaced Alphonsus's pages on frequent Communion with the decree of 20 December 1905 (his notice, p. 14); left out (rule G), and Alphonsus's own pages set back from Callan's printing (`grimm-alphonsus-true-spouse-communion`)."
+ },
+ {
+  "passage": "0069",
+  "find": "2. A right intention consists in this: that he who approaches the Holy Table should do so, not out of routine, or vain glory, or human respect, but for the purpose of pleasing God, of being more closely united with Him by charity and of seeking this divine remedy for his weakness and defects.\n\n3. Although it is most expedient that those who communicate frequently or daily should be free from venial sins, especially from such as are fully deliberate, and from any affection thereto, nevertheless, it is sufficient that they be free from mortal sin, with the purpose of never sinning in future; and, if they have this sincere purpose, it is impossible but that daily communicants should gradually emancipate themselves even from venial sins, and from all affection thereto.\n\n4. But whereas the Sacraments of the New Law, though they take effect ex opere operato, nevertheless produce a greater effect in proportion as the dispositions of the recipient are better; therefore, care is to be taken that Holy Communion be preceded by serious preparation, and followed by a suitable thanksgiving, according to each one’s strength, circumstances and duties.\n\n5. That the practice of frequent and daily Communion may be carried out with greater prudence and more abundant merit, the confessor’s advice should be asked. Confessors, however, are to be careful not to dissuade any one (ne quemquam avertant) from frequent and daily Communion, provided that he is in the state of grace and approaches with a right intention.\n\n6. But since it is plain that by frequent or daily reception of the Holy Eucharist union with Christ is fostered, the spiritual life more abundantly sustained, the soul more richly endowed with virtues, and an even surer pledge of everlasting happiness bestowed on the recipient, therefore parish priests, confessors, and preachers—in accordance with the approved teaching of the Roman Catechism (Part II. cap. 4. n. 60)—are frequently and with great zeal to exhort the faithful to this devout and salutary practice.",
+  "replace": "",
+  "why": "pp. 568–574: the 1929 printing's editor replaced Alphonsus's pages on frequent Communion with the decree of 20 December 1905 (his notice, p. 14); left out (rule G), and Alphonsus's own pages set back from Callan's printing (`grimm-alphonsus-true-spouse-communion`)."
+ },
+ {
+  "passage": "0070",
+  "find": "7. Frequent and daily Communion is to be promoted especially in religious Orders and Congregations of all kinds; with regard to which, however, the decree “Quemadmodum”, issued on December 17, 1890, by the Sacred Congregation of Bishops and Regulars, is to remain in force. It is also to be promoted especially in ecclesiastical seminaries, where students are preparing for the service of the altar; as also in all Christian establishments, of whatever kind, for the training of youth.\n\n8. In the case of religious institutes, whether of solemn or simple vows, in whose rules, or constitutions, or calendars Communion is assigned to certain fixed days, such regulations are to be regarded as directive and not preceptive. In such cases the appointed number of Communions should be regarded as a minimum, and not as setting a limit to the devotion of the religious. Therefore, freedom of access to the Eucharistic Table, whether more frequently or daily, must always be allowed them, according to the principles above laid down in this decree. And in order that all religious of both sexes may clearly understand the provisions of this decree, the Superior of each house is to see that it is read in community, in the vernacular, every year within the octave of the Feast of Corpus Christi.\n\n9. Finally after the publication of this decree, all ecclesiastical writers are to cease from contentious controversies concerning the dispositions requisite for frequent and daily Communion.\n\nAll this having been reported to His Holiness Pope Pius X, by the undersigned Secretary of the Sacred Congregation in an audience held on December 17, 1905, His Holiness ratified and confirmed the present decree and ordered it to be published, anything to the contrary notwithstanding. He further ordered that it should be sent to all local ordinaries and regular prelates, to be communicated by them to their respective seminaries, parishes, religious institutes, and priests; and that in their reports concerning the state of their respective dioceses or institutes they should inform the Holy See concerning the execution of the matters therein determined.",
+  "replace": "",
+  "why": "pp. 568–574: the 1929 printing's editor replaced Alphonsus's pages on frequent Communion with the decree of 20 December 1905 (his notice, p. 14); left out (rule G), and Alphonsus's own pages set back from Callan's printing (`grimm-alphonsus-true-spouse-communion`)."
+ },
+ {
+  "passage": "0071",
+  "find": "Given at Rome, the 20th day of December, 1905.\n\nVincent, Card. Bishop of Palestrina, Prefect.\n\nL. S. Cajetan De Lai, Secretary.\n\n",
+  "replace": "",
+  "why": "pp. 568–574: the 1929 printing's editor replaced Alphonsus's pages on frequent Communion with the decree of 20 December 1905 (his notice, p. 14); left out (rule G), and Alphonsus's own pages set back from Callan's printing (`grimm-alphonsus-true-spouse-communion`)."
+ }
+]

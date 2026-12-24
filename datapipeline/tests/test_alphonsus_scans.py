@@ -123,11 +123,14 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     """Every figure set off by a space that the call rule weighs in a volume, with its
     context: those it takes off as note calls and those it keeps as numbers the text means."""
     out: dict[str, list[str]] = {"removed": [], "kept": []}
-    for p in read_text(volume.work)["passages"]:
-        text = A._CALL.sub("", p["text"].translate(A._STRAIGHT))
-        for m in A._SPACED_CALL.finditer(text):
-            kind = "kept" if A._keeps(text, m.start()) else "removed"
-            out[kind].append(f"{p['id']}: {text[max(0, m.start() - 30):m.end() + 12]}")
+    for work in (volume.work, *volume.parts):
+        name = "" if work == volume.work else f"{work}/"
+        for p in read_text(work)["passages"]:
+            text = A._CALL.sub("", p["text"].translate(A._STRAIGHT))
+            for m in A._SPACED_CALL.finditer(text):
+                kind = "kept" if A._keeps(text, m.start()) else "removed"
+                out[kind].append(
+                    f"{name}{p['id']}: {text[max(0, m.start() - 30):m.end() + 12]}")
     return out
 
 
@@ -306,6 +309,48 @@ def test_the_victories_of_the_martyrs_builds_whole():
     assert any("September 2 or 10" in p.content for p in doc.passages)
     pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(vol) == pinned
+
+
+def test_the_true_spouse_builds_whole():
+    vol = A.TRUE_SPOUSE
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    assert len(chapters) == 68
+    assert doc.year == 1760 and doc.metadata["genre"] == "treatise"
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The 1929 printing sets the decree of 1905 for Alphonsus's own pages on frequent
+    # Communion; the decree is left out (rule G) and his pages are set back from Callan's.
+    assert "1905" not in text and "Pius X," not in text and "settled definitely" not in text
+    restored = [p for p in doc.passages
+                if p.metadata["scan_id"] == "truespousechrist00liguuoft"]
+    assert restored and all(p.chapter_key.endswith("chapter-18/section-3") for p in restored)
+    own = "\n\n".join(p.content for p in restored)
+    before = text.index("their opinion is that of the holy Fathers and of the Church.")
+    assert before < text.index("St. Basil, in a letter to a friend, states")
+    assert (text.index("find in you the dispositions necessary for frequent communion.")
+            < text.index("4. Preparation for Communion"))
+    # Its references keep their figures.
+    assert "cap. 6, sec. 1)" in own and "In 4 sent. 2. Distin. 2. q. 3." in own
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[\"'.,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
+def test_a_part_splices_into_another_part():
+    import dataclasses
+    vol = dataclasses.replace(WAY, parts=("second", "gap"))
+    def passage(k, text):
+        return {"id": k, "pages": ["1"], "leaves": [1], "text": text}
+    texts = {WAY.work: {"metadata": {"scan_id": "a"}, "passages": [passage("0001", "One.")]},
+             "second": {"metadata": {"scan_id": "b"},
+                        "passages": [passage("0001", "Two.\n\n⟦gap⟧\n\nFour.")]},
+             "gap": {"metadata": {"scan_id": "c"}, "passages": [passage("0001", "Three.")]}}
+    data = A.read_volume(vol, texts)
+    assert [(p["scan"], p["text"]) for p in data["passages"]] == [
+        ("a", "One."), ("b", "Two."), ("c", "Three."), ("b", "Four.")]
 
 
 def test_a_year_and_a_range_keep_their_figures():

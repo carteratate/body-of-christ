@@ -62,8 +62,8 @@ class Volume:
     source: str          # the document's `source` line
     date_display: str | None = None
     # Further OCR works read into the same document, in order (vol. XI after vol. X), or
-    # spliced where the main text holds a marker paragraph naming one (`_SPLICE`: the leaf
-    # a scan lacks, read from another copy).
+    # spliced where a text holds a marker paragraph naming one (`_SPLICE`: the leaf a scan
+    # lacks, or the pages a later editor replaced, read from another copy).
     parts: tuple[str, ...] = ()
 
 
@@ -100,7 +100,8 @@ VICTORIES = _vol("grimm-alphonsus-victories-martyrs", "victoriesmartyrs09liguuof
                  "victories-of-the-martyrs", "Victories of the Martyrs", 1776, "other", "IX", 1888)
 TRUE_SPOUSE = _vol("grimm-alphonsus-true-spouse-1", "thecompleteascet01grimuoft", "true-spouse",
                    "The True Spouse of Jesus Christ", 1760, "treatise", "X and XI", 1888,
-                   parts=("grimm-alphonsus-true-spouse-2",))
+                   parts=("grimm-alphonsus-true-spouse-2",
+                          "grimm-alphonsus-true-spouse-communion"))
 DIGNITY = _vol("grimm-alphonsus-dignity-priest", "alphonsusworks12liguuoft", "dignity-and-duties",
                "Dignity and Duties of the Priest; or, Selva", 1760, "treatise", "XII", 1888)
 HOLY_MASS = _vol("grimm-alphonsus-holy-mass", "alphonsusworks13liguuoft", "holy-mass",
@@ -128,11 +129,11 @@ LETTERS = tuple(
         (5, "thecompleteascet22liguuoft",
          "Letters of St. Alphonsus, Special Correspondence: Scientific Letters, II", 1771,
          "XXII", 1897, "1771 to 1787")))
-STAGED = (TRUE_SPOUSE, DIGNITY,
+STAGED = (DIGNITY,
           HOLY_MASS, PREACHING, MISCELLANY, *LETTERS)
 
 VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
-           VICTORIES)
+           VICTORIES, TRUE_SPOUSE)
 
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most").
@@ -155,7 +156,7 @@ _BOOKS = frozenset("""
     Lam Ezech Ezek Dan Os Joel Am Jon Mich Nah Hab Soph Agg Zach Mal Mach Matt Mark Luke
     John Act Acts Rom Cor Gal Eph Phil Col Thess Tim Tit Heb Jas Pet Apoc Rev
 """.split())
-_MARKERS = frozenset("v ver chap cap ch c l lib n p pp q a art d dist sect tom".split())
+_MARKERS = frozenset("v ver chap cap ch c l lib n p pp q a art d dist sec sect tom".split())
 # A day stands after its month ("September 2 or 10").
 _MONTHS = frozenset("""January February March April May June July August September October
     November December""".split())
@@ -164,7 +165,10 @@ _MONTHS = frozenset("""January February March April May June July August Septemb
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
     a book or a reference's marker with its stop, after another figure and a comma, after
-    a month or "year" ("the year 33"), or closing a range ("5 to 7")."""
+    a month or "year" ("the year 33"), or closing a range ("5 to 7"); or before "sent.", a book of the
+    Sentences ("In 4 sent.")."""
+    if re.match(r" \d sent\.", text[at:]):
+        return True
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
     if re.fullmatch(r"\d+,", word) or word == "year" or word in _MONTHS:
@@ -297,7 +301,7 @@ _SPLICE = re.compile(r"^⟦([a-z0-9-]+)⟧$")
 
 def read_volume(volume: "Volume", texts: dict[str, dict] | None = None) -> dict:
     """The volume's text as one frozen text: its main work's passages, each part's spliced in
-    at its marker paragraph or, where the main text holds none, appended after it. Passage
+    at its marker paragraph or, where no text holds one, appended after it. Passage
     IDs carry their work's name where there is more than one; each passage carries its
     scan, for its label."""
     names = (volume.work, *volume.parts)
@@ -310,29 +314,35 @@ def read_volume(volume: "Volume", texts: dict[str, dict] | None = None) -> dict:
 
     out: list[dict] = []
     spliced: set[str] = set()
-    for p in passages(volume.work):
-        paras = p["text"].split("\n\n")
-        marks = [k for k, q in enumerate(paras) if _SPLICE.match(q.strip())]
-        if not marks:
-            out.append(p)
-            continue
-        if len(marks) > 1:
-            raise ValueError(f"{volume.title}: passage {p['id']} holds {len(marks)} markers")
-        k = marks[0]
-        part = _SPLICE.match(paras[k].strip()).group(1)
-        if part not in volume.parts:
-            raise ValueError(f"{volume.title}: {paras[k]!r} names no part of the volume")
-        out.append({**p, "text": "\n\n".join(paras[:k])})
-        out += passages(part)
-        # The text after the marker carries on the spliced leaf's last sentence when it
-        # opens in lower case ("favors. Prayer…"): a paragraph never does.
-        rest = "\n\n".join(paras[k + 1:])
-        out.append({**p, "id": p["id"] + "+", "text": rest,
-                    "continues": rest[:1].islower()})
-        spliced.add(part)
-    for part in volume.parts:
-        if part not in spliced:
-            out += passages(part)
+
+    def read(work: str) -> None:
+        for p in passages(work):
+            paras = p["text"].split("\n\n")
+            marks = [k for k, q in enumerate(paras) if _SPLICE.match(q.strip())]
+            if not marks:
+                out.append(p)
+                continue
+            if len(marks) > 1:
+                raise ValueError(f"{volume.title}: passage {p['id']} holds {len(marks)} markers")
+            k = marks[0]
+            part = _SPLICE.match(paras[k].strip()).group(1)
+            if part not in volume.parts or part in spliced:
+                raise ValueError(f"{volume.title}: {paras[k]!r} names no part of the volume")
+            out.append({**p, "text": "\n\n".join(paras[:k])})
+            spliced.add(part)
+            read(part)
+            # The text after the marker carries on the spliced leaf's last sentence when it
+            # opens in lower case ("favors. Prayer…"): a paragraph never does.
+            rest = "\n\n".join(paras[k + 1:])
+            out.append({**p, "id": p["id"] + "+", "text": rest,
+                        "continues": rest[:1].islower()})
+
+    # A part named by a marker, in the main text or in another part, goes there; the rest
+    # follow in order.
+    marked = {m.group(1) for w in names for p in texts[w]["passages"]
+              for q in p["text"].split("\n\n") if (m := _SPLICE.match(q.strip()))}
+    for work in (volume.work, *(w for w in volume.parts if w not in marked)):
+        read(work)
     return {"work": volume.work, "passages": out,
             "metadata": texts[volume.work]["metadata"]}
 

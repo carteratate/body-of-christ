@@ -12012,6 +12012,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/truespousechrist00liguuoft/truespousechrist00liguuoft_djvu.xml",
+  "sha256": "02a98731edc2970b93cce365c97d9dbaf593dbccba802574e2d2beb31a8292d0",
+  "bytes": 12434914,
+  "url": "https://archive.org/download/truespousechrist00liguuoft/truespousechrist00liguuoft_djvu.xml",
+  "acquired": "2026-12-23",
+  "hashed_on": "2026-12-23",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/truespouseofjesu1011stal/truespouseofjesu1011stal_djvu.xml",
   "sha256": "9b24e4e33affa6ac2f96f9114dfe950722d047cfb86fb816689cf3602bf8fa45",
   "bytes": 19355118,
