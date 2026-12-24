@@ -143,12 +143,12 @@ VOLUMES = (WAY_OF_SALVATION, GREAT_MEANS, INCARNATION, PASSION, HOLY_EUCHARIST,
 # A note call: one or two figures set close after a word or its punctuation ("bread.2",
 # "Lord?1"). A figure the text means stands after a space ("chap. 1", "1. Our most"), save
 # the minutes of an hour ("at 3.30").
-_CALL = re.compile(r"(?!(?<=at \d\.)\d\d)(?<=[A-Za-z.…,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—*]|$)")
+_CALL = re.compile(r"(?!(?<=at \d\.)\d\d)(?<=[A-Za-zÀ-ÖØ-öø-ÿ.…,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]—*]|$)")
 # A call the OCR set off by a space ("kindled? 1 And", "Sales 3 set"): figures between
 # spaces, or before a dash or bracket. Alphonsus's own counts stand before a comma ("acts:
 # 1, Of the presence") or a stop ("1. The avoidance") and stay. Each volume's test pins
 # every figure this takes off, so a new volume's PR shows them.
-_SPACED_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]]) \d{1,2}(?=[ —)]|$)")
+_SPACED_CALL = re.compile(r"(?<=[A-Za-zÀ-ÖØ-öø-ÿ.,;:!?'’\")\]]) \d{1,2}(?=[ —)]|$)")
 # A figure after a reference's book, chapter or abbreviation is a number the text means:
 # "(Cant. v. 2)", "—Serm. 83", "(iv. 12, 13)" (the second of a range), "chap. 8".
 # A chapter's numeral, as references print it ("v.", "xii.", "cxviii."): up to c, and not the
@@ -174,7 +174,10 @@ def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
     a book or a reference's marker with its stop, after another figure and a comma, after
     a month, a word that numbers ("the year 33", "chapter 10") or "§", or closing a range ("5 to 7"); or before "sent.",
-    a book of the Sentences ("In 4 sent."), or an hour ("at 13 o'clock")."""
+    a book of the Sentences ("In 4 sent."), or an hour ("at 13 o'clock"); or ending a
+    paragraph after a colon ("Lady pies: 4")."""
+    if re.match(r" \d{1,2}(?=\n|$)", text[at:]) and text[:at].endswith(":"):
+        return True
     if re.match(r" \d sent\.| \d{1,2}(?: or at \d\.\d\d)? o'clock", text[at:]):
         return True
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
@@ -516,6 +519,11 @@ def build_document(volume: Volume, data: dict | None = None,
         for j in sorted(section.heads):
             heads.setdefault(clean_text(section.paragraphs[j]), []).append(section.heads[j])
         pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        # A letter's last line or two of signature stay with the letter ("Bishop of Sant'
+        # Agata, …"): alone they would be a search result that says nothing.
+        if volume.genre == "letter" and len(pieces) > 1 and len(pieces[-1][1]) < 110:
+            (first, body), (_, tail) = pieces[-2:]
+            pieces[-2:] = [(first, f"{body}\n\n{tail}")]
         label = clip_label(section.label)
         seen: dict[int, int] = {}
         for n, (first, body) in enumerate(pieces, 1):

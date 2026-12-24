@@ -7989,5 +7989,47 @@
   "find": "hands of ecclesiastics. accept the house",
   "replace": "hands of ecclesiastics. […] accept the house",
   "why": "pp. 64-65: the edition lost words at the turn of the page (p. 64 ends 'ecclesiastics.', p. 65 opens 'accept the house'); the gap is marked. Checked against both page images."
+ },
+ {
+  "passage": "0126",
+  "find": "\n\n. . . . . If I could",
+  "replace": "\n\n… If I could",
+  "why": "p. 159: the row of dots that opens the extract, written as an ellipsis."
+ },
+ {
+  "passage": "0126",
+  "find": "of the Church? . . . . . .",
+  "replace": "of the Church? …",
+  "why": "p. 159: the row of dots that closes the extract, written as an ellipsis so that it is not lost."
+ },
+ {
+  "passage": "0176",
+  "find": "\n\n. . . About the",
+  "replace": "\n\n… About the",
+  "why": "the row of dots that opens the extract, written as an ellipsis."
+ },
+ {
+  "passage": "0401",
+  "find": "Maria N. . .",
+  "replace": "Maria N. …",
+  "why": "the row of dots after the initial, written as an ellipsis."
+ },
+ {
+  "passage": "0406",
+  "find": "only feigned. . . .",
+  "replace": "only feigned. …",
+  "why": "the row of dots that closes the extract, written as an ellipsis."
+ },
+ {
+  "passage": "0184",
+  "find": "yield 200. )3 Then",
+  "replace": "yield 200.) Then",
+  "why": "p. 233: the bracket closes up to the stop in the print; the raised 3 is a note call."
+ },
+ {
+  "passage": "0244",
+  "find": "Holy Redeemer. [P. S.] When",
+  "replace": "Holy Redeemer.\n\n[P. S.] When",
+  "why": "p. 302: the postscript starts its own line in the print."
  }
 ]

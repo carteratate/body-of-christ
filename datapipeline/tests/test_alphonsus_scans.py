@@ -127,10 +127,15 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
         name = "" if work == volume.work else f"{work}/"
         for p in read_text(work)["passages"]:
             text = A._CALL.sub("", p["text"].translate(A._STRAIGHT))
-            for m in A._SPACED_CALL.finditer(text):
-                kind = "kept" if A._keeps(text, m.start()) else "removed"
+            # The rule reads a paragraph at a time, so a figure may end one.
+            ends = [m.end() for m in re.finditer(r"\n\n|$", text)]
+            starts = [0, *ends[:-1]]
+            found = [(a, m) for a, b in zip(starts, ends)
+                     for m in A._SPACED_CALL.finditer(text[a:b].rstrip("\n"))]
+            for a, m in found:
+                kind = "kept" if A._keeps(text[a:], m.start()) else "removed"
                 out[kind].append(
-                    f"{name}{p['id']}: {text[max(0, m.start() - 30):m.end() + 12]}")
+                    f"{name}{p['id']}: {text[max(0, a + m.start() - 30):a + m.end() + 12]}")
     return out
 
 
@@ -529,6 +534,12 @@ def test_letters_2_builds_whole():
         assert gone not in text, gone
     # Letter 423: the edition lost words where p. 64 turns, and the gap is marked.
     assert "hands of ecclesiastics. […] accept the house at Corato" in text
+    # A list's figures at the end of their paragraphs are the saint's; a figure after an
+    # accented letter is a note call.
+    assert "Superfine gingerbreads: 4\n\nQueen's biscuits: 4" in text
+    assert "a tarì a day" in text and not re.search(r"tarì ?\d", text)
+    # A letter's signature is not left as a passage of its own.
+    assert min(len(p.content) for p in doc.passages) >= 110
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p)
