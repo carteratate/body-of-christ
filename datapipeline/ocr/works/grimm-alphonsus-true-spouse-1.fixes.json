@@ -6644,5 +6644,11 @@
   "find": "will be unprofitable",
   "replace": "will be unprofitable.",
   "why": "p. 478: the sentence's full stop is missing in the print."
+ },
+ {
+  "passage": "0405",
+  "find": "confined by sickness who had",
+  "replace": "confined by sickness, who had",
+  "why": "p. 376: the comma at the line's end, dropped a little below the line in the print."
  }
 ]
