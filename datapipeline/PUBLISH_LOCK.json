@@ -3,38 +3,26 @@
   "reason": "Live writes only for a collection and release listed below, added in a reviewed PR. See docs/2026-09-28-corpus-cleanup-plan.md, D2 and D7.",
   "approved_applies": [
     {
-      "collection": "church-fathers",
-      "release": "batch-15-2026-12",
-      "steps": [
-        "stage",
-        "apply",
-        "rollback"
-      ],
-      "reason": "Batch 15 (Carter, 14 Dec 2026): #660 (Irenaeus's Demonstration of the Apostolic Preaching, Robinson 1920; Carter approved the pre-1931 CCEL download and keeping CCEL's modernized spelling), #661 (Boethius's five Theological Tractates, Stewart and Rand 1918; Carter approved the pre-1931 Gutenberg download, De fide catholica labelled 'disputed', and Boethius's Greek kept in Latin letters), #656 (Salvian's On the Government of God, Sanford 1930), #663 (Palladius's Lausiac History, Lowther Clarke 1918), #664 (Gregory the Great's Morals on the Book of Job, vol. I, 1844), #653 (Socrates's and Sozomen's Ecclesiastical Histories, NPNF2-02, with the condemned voice; migration 0050 live since 10 Dec) and #655 (Theodoret's History, Eranistes and letters, NPNF2-03) (Church Fathers); #658 (Aquinas's Catena Aurea on St. Luke, Oxford translation) (Theology & Spirituality). The OCR works' sample checks were confirmed by Carter. Merged one at a time and staged together as one release from master. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
-      "approved_by": "Carter",
-      "pr": 669
-    },
-    {
       "collection": "theologians",
-      "release": "batch-15-2026-12",
+      "release": "batch-16-2026-12",
       "steps": [
         "stage",
         "apply",
         "rollback"
       ],
-      "reason": "Batch 15 (Carter, 14 Dec 2026): #660 (Irenaeus's Demonstration of the Apostolic Preaching, Robinson 1920; Carter approved the pre-1931 CCEL download and keeping CCEL's modernized spelling), #661 (Boethius's five Theological Tractates, Stewart and Rand 1918; Carter approved the pre-1931 Gutenberg download, De fide catholica labelled 'disputed', and Boethius's Greek kept in Latin letters), #656 (Salvian's On the Government of God, Sanford 1930), #663 (Palladius's Lausiac History, Lowther Clarke 1918), #664 (Gregory the Great's Morals on the Book of Job, vol. I, 1844), #653 (Socrates's and Sozomen's Ecclesiastical Histories, NPNF2-02, with the condemned voice; migration 0050 live since 10 Dec) and #655 (Theodoret's History, Eranistes and letters, NPNF2-03) (Church Fathers); #658 (Aquinas's Catena Aurea on St. Luke, Oxford translation) (Theology & Spirituality). The OCR works' sample checks were confirmed by Carter. Merged one at a time and staged together as one release from master. Each live step still needs Carter's approval when it runs; the stage goes ahead when its embedding cost is under $1, reported after.",
+      "reason": "Batch 16 (Carter, 24 Dec 2026), Theology & Spirituality only: #645, #657, #659, #662, #683 to #685 and #788 to #798 (Pohle-Preuss's Dogmatic Theology, twelve volumes, and Koch-Preuss's Handbook of Moral Theology, five); #666 (Aquinas's Catena Aurea on St. John); #799 to #804, #806, #807, #809 to #813 and #815 (the volumes of Alphonsus's Centenary Edition not yet published); #814 and #816 (Marmion's Christ the Life of the Soul and Christ in His Mysteries). The samples of the scanned books were checked by AI readers, not by a person (Carter dropped his own sample check on 23 Dec 2026). Staged together as one release from master. The stage goes ahead when its embedding cost is under $1; the apply waits for Carter's approval after the stage.",
       "approved_by": "Carter",
-      "pr": 669
+      "pr": 818
     },
     {
       "collection": "all",
-      "release": "batch-15-2026-12",
+      "release": "batch-16-2026-12",
       "steps": [
         "apply"
       ],
-      "reason": "Only to delete the Qdrant collection batch 15's publish replaces, chunks-batch-14-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 14's entries are removed here: its smoke checks passed and chunks-batch-13-2026-12 was deleted on 10 Dec 2026 (#205).",
+      "reason": "Only to delete the Qdrant collection batch 16's publish replaces, chunks-batch-15-2026-12, once its smoke checks pass (Carter's standing decision, 23 Nov 2026). Batch 15's entries are removed here: its smoke checks passed and chunks-batch-14-2026-12 was deleted on 15 Dec 2026 (#205).",
       "approved_by": "Carter",
-      "pr": 669
+      "pr": 818
     }
   ]
 }

@@ -509,6 +509,9 @@ class RunReader:
 
     def _selection(self, name: str) -> dict[str, Any]:
         path = self.path / SELECTION / f"{name}.json"
+        if name == "follow_up" and not path.is_file():
+            raise NotFound("this run has no saved follow-up study; build the run with --follow-up, then make it with: "
+                           f"python -m theoeval.final_selection follow-up --run {self.path.name}")
         if not path.is_file():
             raise NotFound("this run has no saved final-selection analysis" + ("" if name == "report" else f" for {name}")
                            + f"; make it with: python -m theoeval.final_selection analyse {self.path.name}")
@@ -518,7 +521,29 @@ class RunReader:
         """The final-selection study over all its questions (``final_selection/analysis.py``
         works it out and saves it; this only reads it)."""
         return {"run": self.run_summary(), "indicators": self.indicators(), "report": self._selection("report"),
-                "stability": self._selection("stability") if (self.path / SELECTION / "stability.json").is_file() else None}
+                "stability": self._selection("stability") if (self.path / SELECTION / "stability.json").is_file() else None,
+                "follow_up": (self.path / SELECTION / "follow_up.json").is_file()}
+
+    def selection_follow_up(self) -> dict[str, Any]:
+        """What ``final_selection/follow_up.py`` saved, with the titles of the cards it names."""
+        study = self._selection("follow_up")
+        named = {c["passage_id"] for s in study["guarantee"]["swaps"] for k in ("introduced", "displaced") for c in s[k]}
+        return {"run": self.run_summary(), "indicators": self.indicators(), "study": study,
+                "references": {i: p.reference for i, p in self.passage_records.items() if i in named}}
+
+    def selection_weights(self, params: dict[str, Any]) -> dict[str, Any]:
+        """The study's scores under other weights, worked out on request and never saved. The
+        parts come from the saved analysis, so no grade, score or file changes."""
+        from theoeval.final_selection import weights
+
+        report = self._selection("report")
+        chosen = dict(weights.PRESETS["original"]["weights"])
+        for k in chosen:
+            if params.get(k) not in (None, ""):
+                chosen[k] = float(params[k])
+        data = weights.rows([self._selection(q["case_id"]) for q in report["questions"] if q["profile"] == "open"])
+        arms = [a["arm_id"] for a in report["arms"]]
+        return {"view": weights.view(data, arms, chosen), "rows": data, "presets": weights.PRESETS, "margin": weights.MARGIN}
 
     def selection_case(self, case_id: str) -> dict[str, Any]:
         """One question of the study, with every candidate's text. A card's grade is the
@@ -1041,6 +1066,15 @@ def make_app(home: Path | None = None) -> FastAPI:
     @app.get("/api/runs/{run_id}/selection")
     def selection(run_id: str):
         return with_reader(run_id, lambda r: r.selection())
+
+    # Before the route below, which would take the last part for a question's name.
+    @app.get("/api/runs/{run_id}/selection/weights")
+    def selection_weights(run_id: str, request: Request):
+        return with_reader(run_id, lambda r: r.selection_weights(dict(request.query_params)))
+
+    @app.get("/api/runs/{run_id}/selection/follow-up")
+    def selection_follow_up(run_id: str):
+        return with_reader(run_id, lambda r: r.selection_follow_up())
 
     @app.get("/api/runs/{run_id}/selection/{case_id}")
     def selection_case(run_id: str, case_id: str):

@@ -145,10 +145,12 @@ def cmd_serve(args) -> int:
 
 
 def _wait(url: str, seconds: float) -> bool:
+    """Whether ``url`` answers in time. One try may use all the time left: listing the runs
+    takes over a second with a few dozen of them, so a short limit per try never succeeds."""
     deadline = time.monotonic() + seconds
-    while time.monotonic() < deadline:
+    while (left := deadline - time.monotonic()) > 0:
         try:
-            with urllib.request.urlopen(url, timeout=1):
+            with urllib.request.urlopen(url, timeout=max(left, 0.1)):
                 return True
         except OSError:
             time.sleep(0.3)
@@ -244,7 +246,7 @@ def _dashboard(args) -> int:
     procs: list[subprocess.Popen] = []
     try:
         procs.append(subprocess.Popen(cmd, cwd=Path(__file__).resolve().parents[1], start_new_session=True))
-        if not _wait(f"{api}/api/runs", 20) or procs[0].poll() is not None:
+        if not _wait(f"{api}/api/runs", 45) or procs[0].poll() is not None:
             print("the read API did not start", file=sys.stderr)
             return 1
         script = "dev" if args.dev else "start"

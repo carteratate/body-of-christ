@@ -1,3 +1,4 @@
+import type { ComponentKey } from "./format";
 // Shapes the Python read API answers (services/api/theoeval/readapi.py).
 
 export type Indicators = {
@@ -952,6 +953,8 @@ export type SelectionReport = SelectionGuide & {
     first: string;
     second: string;
     asks: string;
+    /** Added after the results were read. Absent in reports saved before there were any. */
+    exploratory?: boolean;
     measures: Record<string, PairedDifference>;
     strict_interval: number[] | null;
     same_length: number;
@@ -1025,6 +1028,200 @@ export type SelectionView = {
   indicators: Indicators;
   report: SelectionReport;
   stability: SelectionStability | null;
+  /** Whether the run also holds the follow-up study (setup C5 and what the lists are made of). */
+  follow_up: boolean;
+};
+
+export type PartValues = Record<ComponentKey, number>;
+export type WeightRow = {
+  case_id: string;
+  question: string;
+  family: string;
+  parts: Record<string, PartValues>;
+  preferences: Record<string, string>;
+};
+export type WeightedDifference = {
+  first: string;
+  second: string;
+  n: number;
+  mean: number | null;
+  wins: number;
+  ties: number;
+  losses: number;
+  interval: number[] | null;
+  strict_interval: number[] | null;
+};
+export type WeightAgreement = {
+  same: number;
+  opposite: number;
+  score_level: number;
+  judge_tie: number;
+  depends_on_order: number;
+  same_list: number;
+  not_judged: number;
+};
+export type WeightView = {
+  weights: PartValues;
+  official: boolean;
+  questions: number;
+  setups: {
+    arm_id: string;
+    score: number | null;
+    official_score: number | null;
+    place: number;
+    official_place: number;
+    points: Record<ComponentKey, number | null>;
+    against_production: WeightedDifference | null;
+  }[];
+  comparisons: (WeightedDifference & { asks: string; exploratory: boolean })[];
+  planned: number;
+  agreement: Record<string, WeightAgreement>;
+  winner_changes: { case_id: string; question: string; official: string[]; now: string[]; level: boolean }[];
+};
+export type WeightPreset = { label: string; plain: string; weights: PartValues };
+export type SelectionWeights = {
+  view: WeightView;
+  rows: WeightRow[];
+  presets: Record<string, WeightPreset>;
+  margin: number;
+};
+
+export type SwapCard = {
+  passage_id: string;
+  work: string;
+  collection: string;
+  grade: number;
+  luna_score: number;
+  luna_rank: number;
+  label: string | null;
+  reason: string | null;
+  insight: string | null;
+  place: number;
+  how?: "brought_in" | "held_at_cut";
+};
+export type Swap = {
+  case_id: string;
+  question: string;
+  introduced: SwapCard[];
+  displaced: SwapCard[];
+  collections: number[];
+  gained: string[];
+  change: Record<string, number | null>;
+  prefers: string | null;
+};
+export type SwapTally = {
+  cards: number;
+  mean_grade: number | null;
+  strong: number;
+  supporting: number;
+  weak: number;
+  useful_and_different: number;
+  redundant: number;
+  grades: Record<string, number>;
+  labels: Record<string, number>;
+};
+export type MadeOf = Record<string, number | null>;
+export type FollowUp = {
+  run_id: string;
+  questions: number;
+  arms: Record<string, string>;
+  guarantee: {
+    questions: number;
+    changed: number;
+    acted: string[];
+    swaps: Swap[];
+    introduced: SwapTally;
+    displaced: SwapTally;
+    by_how: Record<"brought_in" | "held_at_cut", SwapTally>;
+    by_score: (SwapTally & { from: number; to: number })[];
+    breadth_only: number;
+    new_collections: number;
+    effect: Record<
+      string,
+      Record<string, { n: number; mean: number | null; interval: number[] | null; wins: number; ties: number; losses: number }>
+    >;
+  };
+  weights: { profiles: Record<string, WeightView> };
+  composition: {
+    averages: Record<string, MadeOf>;
+    types: {
+      type: string;
+      label: string;
+      cases: string[];
+      setups: Record<string, MadeOf>;
+      change: Record<string, MadeOf & { judge: { setup: number; production: number; neither: number } }>;
+    }[];
+  };
+  fulfilment: {
+    case_id: string;
+    question: string;
+    asks: string;
+    how: string;
+    found: number;
+    seated: number;
+    stage: "not_found" | "cut_before_final_step" | "discarded" | "shown";
+    shown: Record<string, number>;
+    strong_shown: Record<string, number>;
+    scores: Record<string, number | null>;
+    generous: string[];
+  }[];
+  score: {
+    saturation: {
+      full: Record<string, Record<string, number>>;
+      lists: Record<
+        string,
+        Record<
+          string,
+          {
+            questions: number;
+            useful_passages: number | null;
+            gain: Record<string, { useful_passages: number; precision: number; score: number } | null>;
+          }
+        >
+      >;
+    };
+    correlation: Record<
+      string,
+      { across_lists: number | null; across_setups: number | null; in_changes: number | null } | number
+    >;
+    exceptional: {
+      credit: Record<string, number>;
+      shown: number;
+      after_ten: number;
+      share_after_ten: number | null;
+      level_despite_more: {
+        case_id: string;
+        question: string;
+        more: string;
+        fewer: string;
+        extra: number;
+        score_change: number;
+        exceptional: number[];
+        ranking_change: number;
+        precision_change: number;
+      }[];
+    };
+    discovery: Record<
+      string,
+      { cards: number; strong: number | null; useful: number | null; different: number | null; strong_and_different: number | null }
+    >;
+    disagreements: {
+      case_id: string;
+      question: string;
+      first: string;
+      second: string;
+      score_change: number;
+      variety: number[];
+      usefulness: number[];
+      judge: string | null;
+    }[];
+  };
+};
+export type FollowUpView = {
+  run: RunSummary;
+  indicators: Indicators;
+  study: FollowUp;
+  references: Record<string, string | null>;
 };
 
 type Moved = { mean: number | null; questions: number };

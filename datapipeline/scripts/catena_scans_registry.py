@@ -1,10 +1,10 @@
-"""Register Aquinas's *Catena Aurea* on St. Luke, read from its scanned edition
-(corpus-cleanup 5.6c), in the work registry.
+"""Register Aquinas's *Catena Aurea* on St. Luke and St. John, read from their scanned
+volumes (corpus-cleanup 5.6c), in the work registry.
 
     cd datapipeline
     python3 scripts/catena_scans_registry.py [--today YYYY-MM-DD]
 
-For the work `ingest.catena_scans` builds, adds the works.json entry that
+For each work `ingest.catena_scans` builds, adds the works.json entry that
 freezes its document ID under its source key (`theologians/<scan>/<slug>`), and marks its
 rights-inventory row built: the document ID filled in, `planned_for` cleared and its
 collection set to the build's source key (`medieval` until 5.1b.4). Idempotent. Then, as
@@ -64,13 +64,14 @@ def main(argv: list[str] | None = None) -> int:
     reg = registry.load_registry()
     rows = rights_inventory.load()
     changed_reg = changed_rows = False
-    document = catena_scans.build_document()
-    if register(reg, document, args.today):
-        changed_reg = True
-        print(f"registered {document.title} as {document.id}")
-    if mark_built(rows, document, catena_scans.SCAN):
-        changed_rows = True
-        print(f"marked the rights-inventory row of {document.title} built")
+    for work in catena_scans.WORKS.values():
+        document = catena_scans.build_document(w=work)
+        if register(reg, document, args.today):
+            changed_reg = True
+            print(f"registered {document.title} as {document.id}")
+        if mark_built(rows, document, work.scan):
+            changed_rows = True
+            print(f"marked the rights-inventory row of {document.title} built")
     if changed_reg:
         problems = registry.validate(reg)
         if problems:

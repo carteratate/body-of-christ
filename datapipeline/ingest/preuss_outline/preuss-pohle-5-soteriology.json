@@ -1,0 +1,337 @@
+[
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "introduction",
+  "label": "Introduction",
+  "short": "Introduction",
+  "paras": [
+   "INTRODUCTION"
+  ],
+  "show": [
+   "Introduction"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-1",
+  "label": "Part I: The Work of Redemption",
+  "short": "Part I",
+  "paras": [
+   "PART I",
+   "THE WORK OF REDEMPTION",
+   "PREFATORY REMARKS"
+  ],
+  "show": [
+   "Part I",
+   "The Work of Redemption",
+   "Prefatory Remarks"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "CHRIST'S MEDIATORSHIP AS A CONDITION OF OUR REDEMPTION"
+  ],
+  "show": [
+   "Chapter I",
+   "Christ's Mediatorship as a Condition of Our Redemption"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-1",
+  "label": "Part I, Chapter I, Section 1: The Possibility of the Redemption",
+  "short": "Part I, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "THE POSSIBILITY OF THE REDEMPTION"
+  ],
+  "show": [
+   "Section 1",
+   "The Possibility of the Redemption"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-2",
+  "label": "Part I, Chapter I, Section 2: Congruity and Necessity of the Redemption",
+  "short": "Part I, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "CONGRUITY AND NECESSITY OF THE REDEMPTION"
+  ],
+  "show": [
+   "Section 2",
+   "Congruity and Necessity of the Redemption"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-1/section-3",
+  "label": "Part I, Chapter I, Section 3: Predestination of the Redeemer",
+  "short": "Part I, Chapter I, Section 3",
+  "paras": [
+   "SECTION 3",
+   "PREDESTINATION OF THE REDEEMER"
+  ],
+  "show": [
+   "Section 3",
+   "Predestination of the Redeemer"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-1/chapter-2",
+  "paras": [
+   "CHAPTER II",
+   "THE REDEMPTION OF THE HUMAN RACE THROUGH CHRIST'S VICARIOUS ATONEMENT"
+  ],
+  "show": [
+   "Chapter II",
+   "The Redemption of the Human Race Through Christ's Vicarious Atonement"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1",
+  "paras": [
+   "SECTION 1",
+   "THE REALITY OF CHRIST'S VICARIOUS ATONEMENT"
+  ],
+  "show": [
+   "Section 1",
+   "The Reality of Christ's Vicarious Atonement"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1/article-1",
+  "label": "Part I, Chapter II, Section 1, Article 1: Vicarious Atonement Defined",
+  "short": "Part I, Chapter II, Section 1, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "VICARIOUS ATONEMENT DEFINED"
+  ],
+  "show": [
+   "Article 1",
+   "Vicarious Atonement Defined"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-1/article-2",
+  "label": "Part I, Chapter II, Section 1, Article 2: The Dogma of Christ's Vicarious Atonement Proved from Revelation",
+  "short": "Part I, Chapter II, Section 1, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "THE DOGMA OF CHRIST'S VICARIOUS ATONEMENT PROVED FROM REVELATION."
+  ],
+  "show": [
+   "Article 2",
+   "The Dogma of Christ's Vicarious Atonement Proved from Revelation"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2",
+  "paras": [
+   "SECTION 2",
+   "THE PROPERTIES OF CHRIST'S VICARIOUS ATONEMENT"
+  ],
+  "show": [
+   "Section 2",
+   "The Properties of Christ's Vicarious Atonement"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2/article-1",
+  "label": "Part I, Chapter II, Section 2, Article 1: Intrinsic Perfection of the Atonement",
+  "short": "Part I, Chapter II, Section 2, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "INTRINSIC PERFECTION OF THE ATONEMENT"
+  ],
+  "show": [
+   "Article 1",
+   "Intrinsic Perfection of the Atonement"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-2/article-2",
+  "label": "Part I, Chapter II, Section 2, Article 2: Extrinsic Perfection or Universality of the Atonement",
+  "short": "Part I, Chapter II, Section 2, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "EXTRINSIC PERFECTION OR UNIVERSALITY OF THE ATONEMENT"
+  ],
+  "show": [
+   "Article 2",
+   "Extrinsic Perfection or Universality of the Atonement"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3",
+  "label": "Part I, Chapter II, Section 3: The Concrete Realization of Christ's Vicarious Atonement",
+  "short": "Part I, Chapter II, Section 3",
+  "paras": [
+   "SECTION 3",
+   "THE CONCRETE REALIZATION OF CHRIST'S VICARIOUS ATONEMENT"
+  ],
+  "show": [
+   "Section 3",
+   "The Concrete Realization of Christ's Vicarious Atonement"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3/article-1",
+  "label": "Part I, Chapter II, Section 3, Article 1: Christ's Death on the Cross",
+  "short": "Part I, Chapter II, Section 3, Article 1",
+  "paras": [
+   "ARTICLE 1",
+   "CHRIST'S DEATH ON THE CROSS"
+  ],
+  "show": [
+   "Article 1",
+   "Christ's Death on the Cross"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3/article-2",
+  "label": "Part I, Chapter II, Section 3, Article 2: Christ's Descent into Hell",
+  "short": "Part I, Chapter II, Section 3, Article 2",
+  "paras": [
+   "ARTICLE 2",
+   "CHRIST'S DESCENT INTO HELL"
+  ],
+  "show": [
+   "Article 2",
+   "Christ's Descent into Hell"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-1/chapter-2/section-3/article-3",
+  "label": "Part I, Chapter II, Section 3, Article 3: The Resurrection",
+  "short": "Part I, Chapter II, Section 3, Article 3",
+  "paras": [
+   "ARTICLE 3",
+   "THE RESURRECTION"
+  ],
+  "show": [
+   "Article 3",
+   "The Resurrection"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 1,
+  "key": "part-2",
+  "label": "Part II: The Three Offices of the Redeemer",
+  "short": "Part II",
+  "paras": [
+   "PART II",
+   "THE THREE OFFICES OF THE REDEEMER"
+  ],
+  "show": [
+   "Part II",
+   "The Three Offices of the Redeemer"
+  ]
+ },
+ {
+  "kind": "group",
+  "level": 2,
+  "key": "part-2/chapter-1",
+  "paras": [
+   "CHAPTER I",
+   "CHRIST'S PRIESTHOOD"
+  ],
+  "show": [
+   "Chapter I",
+   "Christ's Priesthood"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-1",
+  "label": "Part II, Chapter I, Section 1: Christ's Death a True Sacrifice",
+  "short": "Part II, Chapter I, Section 1",
+  "paras": [
+   "SECTION 1",
+   "CHRIST'S DEATH A TRUE SACRIFICE"
+  ],
+  "show": [
+   "Section 1",
+   "Christ's Death a True Sacrifice"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 3,
+  "key": "part-2/chapter-1/section-2",
+  "label": "Part II, Chapter I, Section 2: Christ a True Priest",
+  "short": "Part II, Chapter I, Section 2",
+  "paras": [
+   "SECTION 2",
+   "CHRIST A TRUE PRIEST"
+  ],
+  "show": [
+   "Section 2",
+   "Christ a True Priest"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-2",
+  "label": "Part II, Chapter II: Christ's Prophetical Office",
+  "short": "Part II, Chapter II",
+  "paras": [
+   "CHAPTER II",
+   "CHRIST'S PROPHETICAL OFFICE"
+  ],
+  "show": [
+   "Chapter II",
+   "Christ's Prophetical Office"
+  ]
+ },
+ {
+  "kind": "section",
+  "level": 2,
+  "key": "part-2/chapter-3",
+  "label": "Part II, Chapter III: Christ's Kingship",
+  "short": "Part II, Chapter III",
+  "paras": [
+   "CHAPTER III",
+   "CHRIST'S KINGSHIP"
+  ],
+  "show": [
+   "Chapter III",
+   "Christ's Kingship"
+  ]
+ }
+]
