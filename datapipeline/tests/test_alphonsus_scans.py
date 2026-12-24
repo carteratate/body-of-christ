@@ -437,7 +437,7 @@ def test_preaching_builds_whole():
         assert gone not in text, gone
     # Hours and a section's sign are the print's own numbers, not note calls.
     for kept in ("in the morning at 13 o'clock", "Supper at 3.30.", "at 1 or at 1.30 o'clock",
-                 "Chapter VII., § 2.", "it in, § 6 which"):
+                 "Chapter VII., § 2.", "it in § 6 which"):
         assert kept in text, kept
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor

@@ -7077,5 +7077,65 @@
   "find": "be,by",
   "replace": "be, by",
   "why": "p. 315: word space after the comma."
+ },
+ {
+  "passage": "0338",
+  "find": "five \"Our Fathers \"and five \" Hail Marys \" are",
+  "replace": "five \"Our Fathers\" and five \"Hail Marys\" are",
+  "why": "p. 336: the spaces stand outside the quotation marks."
+ },
+ {
+  "passage": "0205",
+  "find": "HOMŒOPTOTON",
+  "replace": "HOMOEOPTOTON",
+  "why": "p. 211: a capital Œ inside a word in capitals reads OE, since the build writes the ligature as \"Oe\"."
+ },
+ {
+  "passage": "0205",
+  "find": "HOMŒOTELEUTON",
+  "replace": "HOMOEOTELEUTON",
+  "why": "p. 211: a capital Œ inside a word in capitals reads OE, since the build writes the ligature as \"Oe\"."
+ },
+ {
+  "passage": "0206",
+  "find": "PROSOPOPŒIA",
+  "replace": "PROSOPOPOEIA",
+  "why": "p. 213: a capital Œ inside a word in capitals reads OE, since the build writes the ligature as \"Oe\"."
+ },
+ {
+  "passage": "0171",
+  "find": "at my death\n\nCHAPTER VII.",
+  "replace": "at my death.\n\nCHAPTER VII.",
+  "why": "p. 178: the print's own slip, the paragraph's last stop left out."
+ },
+ {
+  "passage": "0291",
+  "find": "the glory of God\n\nCHAPTER XI.",
+  "replace": "the glory of God.\n\nCHAPTER XI.",
+  "why": "p. 291: the print's own slip, the chapter's last stop left out."
+ },
+ {
+  "passage": "0025",
+  "find": "in particularly in those",
+  "replace": "particularly in those",
+  "why": "p. 37: the print's own slip, a stray \"in\"."
+ },
+ {
+  "passage": "0334",
+  "find": "If the exercises of the mission has not",
+  "replace": "If the exercises of the mission have not",
+  "why": "p. 332: the print's own slip of number."
+ },
+ {
+  "passage": "0339",
+  "find": "contrition firm purpose",
+  "replace": "contrition, firm purpose",
+  "why": "p. 337: the print's own slip, a comma left out of the list."
+ },
+ {
+  "passage": "0252",
+  "find": "spoken of it in, § 6",
+  "replace": "spoken of it in § 6",
+  "why": "p. 254: the print's own slip, a stray comma."
  }
 ]
