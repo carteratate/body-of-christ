@@ -163,11 +163,13 @@ _MONTHS = frozenset("""January February March April May June July August Septemb
 
 def _keeps(text: str, at: int) -> bool:
     """Whether the spaced figure at `at` is a number the text means: after a Roman numeral,
-    a book or a reference's marker with its stop, after another figure and a comma, or after
-    a month."""
+    a book or a reference's marker with its stop, after another figure and a comma, after
+    a month or "year" ("the year 33"), or closing a range ("5 to 7")."""
     before = re.split(r"[\s(—\[\"']", text[:at].rstrip())
     word = before[-1]
-    if re.fullmatch(r"\d+,", word) or word in _MONTHS:
+    if re.fullmatch(r"\d+,", word) or word == "year" or word in _MONTHS:
+        return True
+    if word == "to" and len(before) > 1 and before[-2].isdigit():
         return True
     if word.endswith(".") and (bare := word[:-1]):
         # A saint's name ending a sentence ("says St. John. 3 And") is no citation.

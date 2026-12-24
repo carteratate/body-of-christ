@@ -7433,5 +7433,101 @@
   "find": "exclaimed: O love not known! O love not loved! \" And",
   "replace": "exclaimed: \"O love not known! O love not loved!\" And",
   "why": "p. 481: the print closes the quotation but drops its opening mark; supplied, and the closing mark set to its word. Checked against the page image."
+ },
+ {
+  "passage": "0456",
+  "find": "love him: / love them",
+  "replace": "love him: I love them",
+  "why": "p. 435: OCR '/' for the italic 'I'."
+ },
+ {
+  "passage": "0457",
+  "find": "disciples: / have called",
+  "replace": "disciples: I have called",
+  "why": "p. 437: OCR '/' for the italic 'I'."
+ },
+ {
+  "passage": "0459",
+  "find": "presence: / adjure",
+  "replace": "presence: I adjure",
+  "why": "p. 439: OCR '/' for the italic 'I'."
+ },
+ {
+  "passage": "0533",
+  "find": "Ah, how blessed is he",
+  "replace": "Ah, how blessèd is he",
+  "why": "p. 505: print has the grave accent (scan check, 23 Dec)."
+ },
+ {
+  "passage": "0086",
+  "find": "delightful than you: I have",
+  "replace": "delightful than you; I have",
+  "why": "p. 98: a semicolon with a worn tail (scan check, 23 Dec)."
+ },
+ {
+  "passage": "0301",
+  "find": "my Mother and my hope! \"Si quis",
+  "replace": "my Mother and my hope!\n\n\"Si quis",
+  "why": "pp. 302-304: the epigraph opens a page of its own; its paragraph break was lost (scan check, 23 Dec)."
+ },
+ {
+  "passage": "0072",
+  "find": "with Thy holy love Ah, what",
+  "replace": "with Thy holy love. Ah, what",
+  "why": "p. 84: the print drops the full stop; supplied."
+ },
+ {
+  "passage": "0072",
+  "find": "forever He shall abide",
+  "replace": "forever. He shall abide",
+  "why": "p. 85: the print drops the full stop; supplied."
+ },
+ {
+  "passage": "0429",
+  "find": "and in eternity Wherefore",
+  "replace": "and in eternity. Wherefore",
+  "why": "p. 414: the print drops the full stop; supplied."
+ },
+ {
+  "passage": "0526",
+  "find": "world without end. Amen\n",
+  "replace": "world without end. Amen.\n",
+  "why": "p. 498: the print drops the full stop; supplied."
+ },
+ {
+  "passage": "0524",
+  "find": "for me, O Mary, the most",
+  "replace": "for me. O Mary, the most",
+  "why": "p. 496: a comma with a sentence's space after it; the sentence ends here, as in the volume's other prayers to Mary."
+ },
+ {
+  "passage": "0077",
+  "find": "electus et millibus",
+  "replace": "electus ex millibus",
+  "why": "p. 90: the print has the slip 'et' for 'ex' (Cant. v. 10; its own English, 'chosen out of thousands')."
+ },
+ {
+  "passage": "0532",
+  "find": "Thou in toil are comfort",
+  "replace": "Thou in toil art comfort",
+  "why": "p. 503: the print has the slip 'are' for 'art'."
+ },
+ {
+  "passage": "0532",
+  "find": "Sine tuo nomine",
+  "replace": "Sine tuo numine",
+  "why": "p. 503: the print has the slip 'nomine' for 'numine' in the Veni Sancte Spiritus."
+ },
+ {
+  "passage": "0532",
+  "find": "emitte cœlitus.\n",
+  "replace": "emitte cœlitus\n",
+  "why": "p. 503: a stray full stop in the middle of the Veni Sancte Spiritus's first sentence taken out."
+ },
+ {
+  "passage": "0001",
+  "find": "I ACKNOWLEDGE to have",
+  "replace": "I acknowledge to have",
+  "why": "p. 15: opening word in small capitals, set in lower case as elsewhere."
  }
 ]

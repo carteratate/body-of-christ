@@ -242,8 +242,10 @@ def test_the_passion_builds_whole():
         "exposition": 17, "considerations": 12, "week": 7, "eight": 8, "fifteen": 15,
         "paradise": 3, "exercises": 5, "way-of-the-cross": 1, "hymns": 3}
     assert doc.year == 1761 and doc.metadata["genre"] == "treatise"
-    # The editor's note on the Cantata and its Italian text are left out (rules G and E).
-    assert not any("Redentore" in p.content for p in doc.passages)
+    # The editor's introduction to the Way of the Cross, his note on the Cantata and its
+    # Italian text are left out (rules G and E).
+    assert not any(t in p.content for p in doc.passages
+                   for t in ("Redentore", "Blessed Alvarez", "Ed."))
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert is_scanned(p)
@@ -281,6 +283,35 @@ def test_the_holy_eucharist_builds_whole():
     assert not any(re.search(r"[“”‘’]|[\"'.,;!?]\d", p.content) for p in doc.passages)
     pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
     assert _spaced_figures(vol) == pinned
+
+
+def test_the_victories_of_the_martyrs_builds_whole():
+    vol = A.VICTORIES
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    assert len(chapters) == 118
+    groups = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # Part II is the martyrs of Japan: its notice and thirty-two chapters.
+    assert groups == {
+        "introduction": 3, "preface": 1, "part-1": 75, "part-2": 33, "conclusion": 1, "hymns": 5}
+    assert doc.year == 1776 and doc.metadata["genre"] == "other"
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[\"'.,;!?]\d", p.content) for p in doc.passages)
+    # A day after its month is a number the text means ("In 1622, September 2 or 10").
+    assert any("September 2 or 10" in p.content for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
+def test_a_year_and_a_range_keep_their_figures():
+    text = "in the year 33 after the birth of Christ.\n\n5 to 7 Jesus, having taken leave"
+    assert A.strip_calls(text) == text
+    assert A.strip_calls("he came to 3 the city") == "he came to the city"
 
 
 def test_a_note_call_after_a_curly_closing_mark_comes_off():

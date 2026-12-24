@@ -3514,5 +3514,41 @@
   "find": "Pardon and grace I offer thee; Perchance thine hour of death draws nigh:\n\nFor thy soul's sake, ah! list to me. The God of mercy calleth thee;\n\nTurn not deaf ear and rebel heart: If now His call rejected be\n\nHis grace He'll ne'er again impart.\n\nPoor sinful one! can'st thou remain\n\nIn God's disgrace, yet tremble not? Depart from sin and pleasures vain\n\nEre hell becomes thy dreadful lot.\n\nLong-suffering is thy Saviour dear,\n\nBut not forever will He wait; If suddenly thy death draws near,\n\nSay, sinner, what shall be thy fate?\n\nOur Jesus is so sweet, so mild,\n\nHow canst thou turn from Him away? Haste, then, with God be reconciled;\n\nPoor sinner, make no vain delay.\n\nHow canst thou tranquil, joyous dwell;\n\nUnmindful of eternity?\n\nAnd on the very brink of hell\n\nSlight ev'ry grace God offers thee?\n\nEre long thy life must pass away;\n\nKnow'st thou the hour when thou shalt die? Perchance ere dawns another day\n\nThou wilt behold eternity!\n\nMy son, while yet thou hast the povv'r\n\nReflect how soon thy life must end — How on its last sad, solemn hour\n\nEternal pains or joys depend. If thou pursue thy careless way,\n\nHe who is now despis'd by thee Will meet thee on that dying day\n\nAnd thy Eternal Judge will be.\n\nThen, sinner, wilt thou trembling stand,\n\nRecalling past iniquity,\n\nDreading to fall into His hand\n\nWho wrathful stands in majesty.\n\nThey who so blindly risk'd their all,\n\nNor thought on hell's eternal fire, Now after death too surely fall\n\nInto th' abyss so dark and dire.\n\nAnd when shall hell's sharp pains be o'er?\n\nThe insult to God's majesty Has been so deep that evermore\n\nThose pains shall last, eternally.\n\nThink on that dread eternity\n\nTo which thou art hast'ning ever; Think of that long futurity\n\nOf pains that will leave thee never.",
   "replace": "Pardon and grace I offer thee;\nPerchance thine hour of death draws nigh:\nFor thy soul's sake, ah! list to me.\n\nThe God of mercy calleth thee;\nTurn not deaf ear and rebel heart:\nIf now His call rejected be\nHis grace He'll ne'er again impart.\n\nPoor sinful one! can'st thou remain\nIn God's disgrace, yet tremble not?\nDepart from sin and pleasures vain\nEre hell becomes thy dreadful lot.\n\nLong-suffering is thy Saviour dear,\nBut not forever will He wait;\nIf suddenly thy death draws near,\nSay, sinner, what shall be thy fate?\n\nOur Jesus is so sweet, so mild,\nHow canst thou turn from Him away?\nHaste, then, with God be reconciled;\nPoor sinner, make no vain delay.\n\nHow canst thou tranquil, joyous dwell;\nUnmindful of eternity?\nAnd on the very brink of hell\nSlight ev'ry grace God offers thee?\n\nEre long thy life must pass away;\nKnow'st thou the hour when thou shalt die?\nPerchance ere dawns another day\nThou wilt behold eternity!\n\nMy son, while yet thou hast the pow'r\nReflect how soon thy life must end —\nHow on its last sad, solemn hour\nEternal pains or joys depend.\n\nIf thou pursue thy careless way,\nHe who is now despis'd by thee\nWill meet thee on that dying day\nAnd thy Eternal Judge will be.\n\nThen, sinner, wilt thou trembling stand,\nRecalling past iniquity,\nDreading to fall into His hand\nWho wrathful stands in majesty.\n\nThey who so blindly risk'd their all,\nNor thought on hell's eternal fire,\nNow after death too surely fall\nInto th' abyss so dark and dire.\n\nAnd when shall hell's sharp pains be o'er?\nThe insult to God's majesty\nHas been so deep that evermore\nThose pains shall last, eternally.\n\nThink on that dread eternity\nTo which thou art hast'ning ever;\nThink of that long futurity\nOf pains that will leave thee never.",
   "why": "pp. 440-442: verse set one printed line per line, one stanza per paragraph; OCR 'povv'r' for 'pow'r'. Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "grace of God. asked for",
+  "replace": "grace of God, asked for",
+  "why": "p. 372: the print sets a full stop inside the sentence ('enlightened with the grace of God. asked for baptism'), a typesetting slip; a comma."
+ },
+ {
+  "passage": "0381",
+  "find": "A GENEROUS servant of ",
+  "replace": "A generous servant of ",
+  "why": "opening word in small capitals, set in lower case as elsewhere in the volume."
+ },
+ {
+  "passage": "0385",
+  "find": "ON August 25, ",
+  "replace": "On August 25, ",
+  "why": "opening word in small capitals, set in lower case as elsewhere in the volume."
+ },
+ {
+  "passage": "0387",
+  "find": "I REFRAIN from speaki",
+  "replace": "I refrain from speaki",
+  "why": "opening word in small capitals, set in lower case as elsewhere in the volume."
+ },
+ {
+  "passage": "0391",
+  "find": "A YOUNG woman, twen",
+  "replace": "A young woman, twen",
+  "why": "opening word in small capitals, set in lower case as elsewhere in the volume."
+ },
+ {
+  "passage": "0393",
+  "find": "A CHRISTIAN woman, call",
+  "replace": "A christian woman, call",
+  "why": "opening word in small capitals, set in lower case as elsewhere in the volume."
  }
 ]
