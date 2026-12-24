@@ -137,6 +137,24 @@ def _frozen(volume):
     return P.build_document(volume)
 
 
+@pytest.mark.parametrize("volume", P.VOLUMES, ids=lambda v: v.work)
+def test_no_passage_is_cut_at_a_saints_name(volume):
+    doc = _frozen(volume)
+    # Not inside the name ("the lead of St. | Thomas").
+    assert not [p.anchor for p in doc.passages if re.search(r"\bS[ts]\.$", p.content)]
+    # Nor just before one, in the middle of the sentence ("Let us again quote | St. Thomas").
+    assert not [q.anchor for p, q in zip(doc.passages, doc.passages[1:])
+                if re.match(r"S[ts]\. ", q.content) and not re.search(r"""[.!?:]["”’')]*$""", p.content)]
+
+
+def test_a_saints_name_is_kept_with_its_sentence():
+    def kept(text):
+        return P._SAINT.search(text)[0]
+    assert kept("It is so. Let us quote St. Thomas here.") == "Let us quote St. Thomas"
+    assert kept("(It is so.) Let us quote St. Thomas here.") == "Let us quote St. Thomas"
+    assert kept("It is so. This all hold (Cfr. St. Thomas).") == "This all hold (Cfr. St. Thomas)."
+
+
 def test_god_his_knowability_builds_whole():
     doc = _frozen(GOD)
     assert doc.id == "9a27559c-f03a-55e9-b483-e755273ae75e"
@@ -164,11 +182,6 @@ def test_god_his_knowability_builds_whole():
         "edition": "Authorized English version with some abridgement and added references",
         "place": "St. Louis", "publisher": "B. Herder", "year": 1911, "copyright": 1911,
         "nihil_obstat": "14 Dec. 1910", "imprimatur": "15 Dec. 1910"}
-    # No passage ends inside a saint's name ("the lead of St. | Thomas").
-    assert not [p.anchor for p in doc.passages if re.search(r"\bS[ts]\.$", p.content)]
-    # Nor just before one, in the middle of the sentence ("Let us again quote | St. Thomas").
-    assert not [q.anchor for p, q in zip(doc.passages, doc.passages[1:])
-                if re.match(r"S[ts]\. ", q.content) and not re.search(r"""[.!?:]["”’')]*$""", p.content)]
     # The Readings lists are left out (Carter, 9 Dec 2026), the one the OCR garbled too.
     text = "\n\n".join(p.content for p in doc.passages)
     assert not [q for q in text.split("\n\n") if P.is_readings(q)]

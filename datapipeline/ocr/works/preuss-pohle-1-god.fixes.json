@@ -10602,8 +10602,8 @@
  {
   "passage": "0236",
   "find": "27 sq.: Ipsi [coeli]",
-  "replace": "27 sq.: “Ipsi [coeli]",
-  "why": "p. 299: slip found by the independent scan check, 22 Dec 2026. Read blind on the page image."
+  "replace": "27 sq.: \"Ipsi [coeli]",
+  "why": "p. 299: opening quotation mark lost; found by the independent scan check, 22 Dec 2026, and set straight like the rest of the volume's. Read blind on the page image."
  },
  {
   "passage": "0253",
@@ -10982,5 +10982,17 @@
   "find": " or zeroes (אַיִן). Also when",
   "replace": " or zeroes (אֵין). Also when",
   "why": "p. 193: the print has אֵין. Read blind on the page image and seen again, 22 Dec 2026 (all the Hebrew of vols. I to VI, IX and XI read again)."
+ },
+ {
+  "passage": "0168",
+  "find": "et quern misisti",
+  "replace": "et quem misisti",
+  "why": "p. 215: OCR 'quern' for 'quem'. Checked against the page image."
+ },
+ {
+  "passage": "0287",
+  "find": "hast forseen all",
+  "replace": "hast foreseen all",
+  "why": "p. 362: misprint: the print has 'forseen'. Checked against the page image."
  }
 ]

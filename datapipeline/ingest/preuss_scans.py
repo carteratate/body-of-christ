@@ -93,8 +93,10 @@ VOLUMES = (GOD,)
 
 # A saint's name with its sentence as far as the name. The stop of "St." reads as a sentence's
 # end to the splitter, and a cut inside a kept span moves to the span's start: so the span opens
-# with the sentence, and the passage ends at the real stop before it.
-_SAINT = re.compile(r"""(?:(?:(?<=[.!?] )|(?<=[.!?]["”’'] ))[^.!?\n]{1,400}?)?\bS[ts]\. \S+"""
+# with the sentence, and the passage ends at the real stop before it. A sentence may follow a
+# bracket (".)"), and the stop of "(Cfr. St. Thomas" is an abbreviation's too.
+_SAINT = re.compile(r"""(?:(?:(?<=[.!?] )|(?<=[.!?]["”’')] ))(?<!\b[Cc]fr\. )"""
+                    r"""(?:[^.!?\n]|(?<=\b[Cc]fr)\.){1,400}?)?\bS[ts]\. \S+"""
                     r"""(?:[^.!?\n]{0,200}?\bS[ts]\. \S+)*""")
 
 # A "Readings" list opens with its word, the general list of a chapter with "General".
