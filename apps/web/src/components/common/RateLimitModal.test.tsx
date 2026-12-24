@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { RateLimitModal } from "./RateLimitModal";
 
 vi.mock("@/lib/analytics", () => ({ trackRateLimitHit: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ prefetch: vi.fn(), push: vi.fn() }) }));
 
 describe("RateLimitModal", () => {
   beforeEach(() => vi.useFakeTimers());
@@ -51,5 +52,17 @@ describe("RateLimitModal", () => {
 
     fireEvent.click(screen.getByRole("dialog").parentElement!);
     expect(onDismiss).toHaveBeenCalledTimes(2);
+  });
+
+  it("tells a guest why a trial search must wait, without the signed-in quotas", () => {
+    const view = render(<RateLimitModal limitType="daily" retryAfter={null} onDismiss={vi.fn()} isGuest />);
+    expect(screen.getByText(/This network has used today.s trial searches\./)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Create a free account" }).getAttribute("href")).toBe("/signup");
+    expect(screen.queryByText(/30 searches|midnight/)).toBeNull();
+    view.unmount();
+
+    render(<RateLimitModal limitType="per_minute" retryAfter={null} onDismiss={vi.fn()} isGuest />);
+    expect(screen.getByText("Your last search is still finishing. Try again in a moment.")).toBeTruthy();
+    expect(screen.queryByText(/5 searches|resets in/)).toBeNull();
   });
 });

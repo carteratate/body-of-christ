@@ -148,6 +148,8 @@ export type SearchExperienceCommand =
   | { readonly type: "detach-page" }
   | { readonly type: "dismiss-rate-limit" }
   | { readonly type: "guest-visible-collections-changed"; readonly collections: readonly string[] }
+  /** Show one of this browser's earlier guest searches again (no search is spent). */
+  | { readonly type: "open-guest-search"; readonly key: string }
   | { readonly type: "cancel" }
   | { readonly type: "reset" }
   | { readonly type: "identity-changed"; readonly userId: string | null }
@@ -157,7 +159,7 @@ export type SearchExperienceCommand =
 export interface SearchTransportCallbacks {
   readonly onStatus: (phase: SearchPhase) => void;
   readonly onPassage: (passage: Passage) => void;
-  readonly onPassagesReady: (resultCount: number) => void;
+  readonly onPassagesReady: (resultCount: number, trialSearchesUsed?: number) => void;
   readonly onExplanationDelta: (passageId: string, delta: string) => void;
   readonly onDone: (
     searchId: string | null,
@@ -251,10 +253,18 @@ export interface GuestSearchExperiencePorts extends SharedSearchExperiencePorts 
   readonly guestAccess?: {
     readonly canSearch: () => boolean;
     readonly requestSignup: (reason: "limit") => void | Promise<void>;
-    readonly recordCompletedSearch: (resultCount: number) => void | Promise<void>;
+    /** `trialSearchesUsed`: the API's count of the session's searches, when it sent one. */
+    readonly recordCompletedSearch: (
+      resultCount: number,
+      trialSearchesUsed?: number,
+    ) => void | Promise<void>;
   };
   readonly guestContinuity?: {
     readonly restore?: () => GuestContinuitySnapshot | null;
+    /** The guest session a search submitted now belongs to (its tag), if any. */
+    readonly session?: () => string | null;
+    /** An earlier guest search kept in this browser, by its `key`. */
+    readonly find?: (key: string) => GuestContinuitySnapshot | null;
     readonly save: (snapshot: GuestContinuitySnapshot) => void | Promise<void>;
     readonly clear: () => void | Promise<void>;
   };
@@ -270,6 +280,14 @@ export type SearchExperiencePorts =
   | GuestSearchExperiencePorts;
 
 export interface GuestContinuitySnapshot {
+  /** Names one guest search across saves, so a browser can keep several. Absent in a
+   *  snapshot saved before guests had three searches. */
+  readonly key?: string;
+  /** When the search was submitted; absent in older snapshots. */
+  readonly startedAt?: number;
+  /** The guest session that ran it (`guestContinuity.session`); saves for another
+   *  session are dropped. */
+  readonly session?: string;
   readonly savedAt: number;
   readonly request: SearchRequest;
   readonly searchId: string | null;

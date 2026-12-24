@@ -14,7 +14,7 @@ narrative. Do not reach for `annotation_prose()` in this module.
 """
 from __future__ import annotations
 
-from app.rag.steps.passage_role import display_role, rejected_note
+from app.rag.steps.passage_role import display_role, voice_note
 from app.rag.steps.types import ChunkCandidate
 
 
@@ -33,7 +33,7 @@ def cohere_document(candidate: ChunkCandidate) -> str:
         head = f"{head} [{role}]"
     # A rejected passage's note is its own line straight after the header, ahead of
     # anything Cohere might truncate (2.4d).
-    note = rejected_note(candidate.voice, candidate.unit_label)
+    note = voice_note(candidate.voice, candidate.unit_label)
     if note:
         head = f"{head}\n{note}\n"
     else:
@@ -63,7 +63,7 @@ def llm_card(candidate: ChunkCandidate) -> str:
         head = f"{head} — {role}"
 
     lines = [head]
-    note = rejected_note(candidate.voice, candidate.unit_label)
+    note = voice_note(candidate.voice, candidate.unit_label)
     if note:
         lines.append(note)
     if candidate.annotation:

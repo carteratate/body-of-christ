@@ -6,6 +6,7 @@ import time
 
 from app import corpus_schema
 from app.db import get_pool
+from app.rag.pipelines import trace as stage_trace
 from app.rag.steps import degradation
 from app.rag.steps.types import ChunkCandidate
 
@@ -119,6 +120,7 @@ async def run(
 
     # Any looked-up id NOT returned by the query has no chunks row → orphan.
     present_ids = set(pos_map)
+    trace = stage_trace.current()
     filtered: dict[str, list[ChunkCandidate]] = {}
     dropped = 0
     dropped_by_collection: dict[str, int] = {}
@@ -130,9 +132,13 @@ async def run(
                 if c.chunk_id not in present_ids:
                     dropped += 1
                     dropped_by_collection[col] = dropped_by_collection.get(col, 0) + 1
+                    if trace is not None:
+                        trace.note_reason("eligibility", c.chunk_id, "not_in_corpus")
                     continue
                 if c.chunk_id in hidden_ids:
                     hidden += 1
+                    if trace is not None:
+                        trace.note_reason("eligibility", c.chunk_id, "not_searchable")
                     continue
                 c.position = pos_map[c.chunk_id]
                 # Qdrant payloads carry no annotation; FTS rows already have one
