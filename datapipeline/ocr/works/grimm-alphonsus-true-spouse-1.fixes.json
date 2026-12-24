@@ -6626,5 +6626,23 @@
   "find": "the life of St Anthony",
   "replace": "the life of St. Anthony",
   "why": "p. 87: the print drops the stop of \"St.\""
+ },
+ {
+  "passage": "0109",
+  "find": "is in despair.'1",
+  "replace": "is in despair.\"1",
+  "why": "p. 120: a single closing mark printed for the double one that opens the quotation."
+ },
+ {
+  "passage": "0397",
+  "find": "' If,\" says",
+  "replace": "\" If,\" says",
+  "why": "p. 370: a single opening mark printed for the double one that closes the quotation."
+ },
+ {
+  "passage": "0521",
+  "find": "will be unprofitable",
+  "replace": "will be unprofitable.",
+  "why": "p. 478: the sentence's full stop is missing in the print."
  }
 ]

@@ -29,7 +29,7 @@
  {
   "kind": "section",
   "key": "chapter-1",
-  "level": 2,
+  "level": 1,
   "label": "Chapter I: The Merit of Virgins who Have Consecrated Themselves to God",
   "short": "Chapter I",
   "paras": [
@@ -94,7 +94,7 @@
  {
   "kind": "section",
   "key": "chapter-2",
-  "level": 2,
+  "level": 1,
   "label": "Chapter II: The Advantages of the Religious State",
   "short": "Chapter II",
   "paras": [
@@ -139,7 +139,7 @@
  {
   "kind": "section",
   "key": "chapter-3",
-  "level": 2,
+  "level": 1,
   "label": "Chapter III: The Religious Should Belong Entirely to God",
   "short": "Chapter III",
   "paras": [
@@ -184,7 +184,7 @@
  {
   "kind": "section",
   "key": "chapter-4",
-  "level": 2,
+  "level": 1,
   "label": "Chapter IV: The Desire of Perfection",
   "short": "Chapter IV",
   "paras": [
@@ -229,7 +229,7 @@
  {
   "kind": "section",
   "key": "chapter-5",
-  "level": 2,
+  "level": 1,
   "label": "Chapter V: The Danger to which an Imperfect Religious Exposes Herself",
   "short": "Chapter V",
   "paras": [
@@ -274,7 +274,7 @@
  {
   "kind": "section",
   "key": "chapter-6",
-  "level": 2,
+  "level": 1,
   "label": "Chapter VI: Continuation of the Same Subject",
   "short": "Chapter VI",
   "paras": [
@@ -355,7 +355,7 @@
   ],
   "show": [
    "Chapter VII",
-   "Interior Mortification, or Abnegation of Self-love.—obedience"
+   "Interior Mortification, or Abnegation of Self-love.—Obedience"
   ]
  },
  {
@@ -1387,7 +1387,7 @@
  {
   "kind": "section",
   "key": "chapter-16",
-  "level": 2,
+  "level": 1,
   "label": "Chapter XVI: Silence, Solitude, and the Presence of God",
   "short": "Chapter XVI",
   "paras": [
@@ -1517,7 +1517,7 @@
  {
   "kind": "section",
   "key": "chapter-17",
-  "level": 2,
+  "level": 1,
   "label": "Chapter XVII: Spiritual Reading",
   "short": "Chapter XVII",
   "paras": [
@@ -1783,7 +1783,7 @@
    "9. THE VISITS TO THE MOST HOLY SACRAMENT."
   ],
   "show": [
-   "9. the Visits to the Most Holy Sacrament"
+   "9. The Visits to the Most Holy Sacrament"
   ]
  },
  {
@@ -1799,7 +1799,7 @@
  {
   "kind": "section",
   "key": "chapter-19",
-  "level": 2,
+  "level": 1,
   "label": "Chapter XIX: Purity of Intention",
   "short": "Chapter XIX",
   "paras": [
@@ -1824,7 +1824,7 @@
  {
   "kind": "section",
   "key": "chapter-20",
-  "level": 2,
+  "level": 1,
   "label": "Chapter XX: Prayer",
   "short": "Chapter XX",
   "paras": [
@@ -1849,7 +1849,7 @@
  {
   "kind": "section",
   "key": "chapter-21",
-  "level": 2,
+  "level": 1,
   "label": "Chapter XXI: Devotion to the Blessed Virgin Mary",
   "short": "Chapter XXI",
   "paras": [
@@ -2179,7 +2179,7 @@
    "1. FROM THE BEGINNING TILL AFTER THE GOSPEL."
   ],
   "show": [
-   "1. from the Beginning Till After the Gospel"
+   "1. From the Beginning Till After the Gospel"
   ]
  },
  {

@@ -5075,5 +5075,34 @@
   "find": "his own Spouse.",
   "replace": "his own spouse.",
   "why": "p. 663: the print has a small letter (checked against the page image)."
+ },
+ {
+  "passage": "0222",
+  "continues": true,
+  "why": "p. 708: 'this condition at the grate' goes on with 0221's sentence (no indent in print)."
+ },
+ {
+  "passage": "0111",
+  "find": "shall be given you.’ He",
+  "replace": "shall be given you.1 He",
+  "why": "p. 609: the note call 1 (John xvi. 24) read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "from the Lord.’ He",
+  "replace": "from the Lord.1 He",
+  "why": "p. 624: the note call 1 (Prov. viii. 35) read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0171",
+  "find": " [See Aspirations of love, page 220.]",
+  "replace": "",
+  "why": "p. 662: the edition's bracketed cross-reference, to a page the volume does not have; left out (rule G)."
+ },
+ {
+  "passage": "0175",
+  "find": "summary of virtues [see page 213].",
+  "replace": "summary of virtues.",
+  "why": "p. 666: the edition's bracketed cross-reference, to a page the volume does not have; left out (rule G)."
  }
 ]

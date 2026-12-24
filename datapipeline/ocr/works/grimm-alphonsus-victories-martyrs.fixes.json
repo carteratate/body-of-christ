@@ -3550,5 +3550,17 @@
   "find": "A CHRISTIAN woman, call",
   "replace": "A christian woman, call",
   "why": "opening word in small capitals, set in lower case as elsewhere in the volume."
+ },
+ {
+  "passage": "0079",
+  "find": "\"Yes,' answered",
+  "replace": "\"Yes,\" answered",
+  "why": "p. 99: a single closing mark printed for the double one that opens the quotation."
+ },
+ {
+  "passage": "0314",
+  "find": "predecessor in cruelty1",
+  "replace": "predecessor in cruelty.1",
+  "why": "p. 329: the sentence's full stop is missing in the print."
  }
 ]
