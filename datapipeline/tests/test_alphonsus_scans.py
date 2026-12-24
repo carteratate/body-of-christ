@@ -488,7 +488,7 @@ def test_letters_1_builds_whole():
     labels = dict((p.chapter_key.split("/")[-1], p.chapter_label) for p in doc.passages)
     # "To the Same" names the person in the label, for a reader who sees that letter alone.
     assert labels["letter-11"] == "Letter 11: To the Priest Giuseppe Cerchia at Castellammare"
-    assert not any("the Same" in label for label in labels.values())
+    assert not any("the same" in label.lower() for label in labels.values())
     assert doc.year == 1730 and doc.metadata["genre"] == "letter"
     text = "\n\n".join(p.content for p in doc.passages)
     # The editor's summary over each letter, his source line under it and his remarks (rule G);
