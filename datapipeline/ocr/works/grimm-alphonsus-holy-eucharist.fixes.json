@@ -7415,5 +7415,23 @@
   "find": "Who beholds Thy sweet face there in heaven above! Oh! when shall I too come Thy beauty to see,\n\nAnd enjoy Thee forever in transports of love! O infinite love! haste to draw me to Thee.",
   "replace": "Who beholds Thy sweet face there in heaven above!\nOh! when shall I too come Thy beauty to see,\nAnd enjoy Thee forever in transports of love!\nO infinite love! haste to draw me to Thee.",
   "why": "p. 505: the stanza's lines run together by the OCR; one printed line per line. Checked against the page image."
+ },
+ {
+  "passage": "0459",
+  "find": "firmer is our hope. hope, on",
+  "replace": "firmer is our hope. Hope, on",
+  "why": "p. 439: the print opens the sentence with a small letter ('hope . / hope, on the other hand'), a typesetting slip; capital supplied. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "in nothing my own!')",
+  "replace": "in nothing my own!\")",
+  "why": "p. 81: the print closes the double quotation with a single mark, a typesetting slip; doubled. Checked against the page image."
+ },
+ {
+  "passage": "0509",
+  "find": "exclaimed: O love not known! O love not loved! \" And",
+  "replace": "exclaimed: \"O love not known! O love not loved!\" And",
+  "why": "p. 481: the print closes the quotation but drops its opening mark; supplied, and the closing mark set to its word. Checked against the page image."
  }
 ]

@@ -253,6 +253,36 @@ def test_the_passion_builds_whole():
     assert _spaced_figures(vol) == pinned
 
 
+def test_the_holy_eucharist_builds_whole():
+    vol = A.HOLY_EUCHARIST
+    doc = _frozen(vol)
+    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
+    assert len(chapters) == 101
+    groups = {}
+    for k in chapters:
+        group = k.split("/")[1]
+        groups[group] = groups.get(group, 0) + 1
+    # The Visits' thirty-one, with their dedication, address, introduction and manner; the
+    # Practice of the Love of Jesus Christ's four introductory sections, thirteen chapters
+    # and the Abstract of the Virtues; the Novena to the Holy Spirit's introduction and ten.
+    assert groups == {
+        "sacrifice": 4, "hearing-mass": 1, "confession": 1, "communion": 2,
+        "indulgenced-prayers": 1, "loving-aspirations": 1, "hymns": 2, "visits": 35,
+        "visits-hymns": 2, "corpus-christi": 8, "sacred-heart": 10,
+        "affections-to-the-sacred-heart": 1, "sacred-heart-hymns": 2, "practice": 18,
+        "holy-spirit": 11, "seven-gifts": 1, "hymn-to-the-holy-ghost": 1}
+    assert doc.year == 1745 and doc.metadata["genre"] == "treatise"
+    # The editor's notices before the Visits and the Practice are left out (rule G).
+    assert not any("masterpieces of St. Alphonsus" in p.content or "ED." in p.content
+                   for p in doc.passages)
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p)
+    assert not any(re.search(r"[“”‘’]|[\"'.,;!?]\d", p.content) for p in doc.passages)
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
+
+
 def test_a_note_call_after_a_curly_closing_mark_comes_off():
     assert A.strip_calls("“ Sitio,”2 he said; “and why?” 4 Who") == '" Sitio," he said; "and why?" Who'
 
