@@ -19,6 +19,7 @@ has it, so an answer without it left something out and proves nothing.
 
 from __future__ import annotations
 
+import os
 import platform
 import re
 import sys
@@ -84,7 +85,7 @@ def _patterns(email: str | None, workdir: Path, model: str, today: date) -> list
         rf"Primary working directory: (?:{dirs})",
         rf"Platform: {re.escape(sys.platform)}",
         r"Shell: (?:bash|zsh|sh|fish)",
-        re.escape(f"OS Version: {platform.system()} {platform.release()}"),
+        re.escape(f"OS Version: {os.uname().sysname} {platform.release()}"),
         rf"Assistant knowledge cutoff is {_MONTH} \d{{4}}\.",
         rf"Today's date is (?:{days})\.",
     ]
