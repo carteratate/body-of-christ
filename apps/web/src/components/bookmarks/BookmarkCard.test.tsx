@@ -16,7 +16,6 @@ vi.mock("@/lib/api", async (importOriginal) => ({
   updateBookmarkNote: mocks.updateBookmarkNote,
 }));
 vi.mock("@/lib/analytics", () => ({
-  trackBookmarkDeleted: vi.fn(),
   trackDocumentOpened: vi.fn(),
 }));
 
@@ -361,6 +360,8 @@ describe("BookmarkCard open in context", () => {
   it("links to the reader with a stable href and marks a same-tab return", async () => {
     const { rerender } = renderCard();
     const link = screen.getByRole("link", { name: "Open passage in context" }) as HTMLAnchorElement;
+    // The return key is made after mount (useReaderReturnKey), so wait for it.
+    await waitFor(() => expect(link.getAttribute("href")).toContain("returnKey="));
     const href = link.getAttribute("href")!;
     expect(href).toMatch(/^\/reader\/11111111-1111-4111-8111-111111111111\?from=saved&returnKey=[0-9a-f-]{36}&anchor=ccc-1000$/);
     rerender(<BookmarkCard bookmark={bookmark} token="token" onRemove={vi.fn().mockResolvedValue(undefined)} onNoteUpdated={vi.fn()} showToast={vi.fn()} />);
@@ -371,7 +372,7 @@ describe("BookmarkCard open in context", () => {
     await userEvent.click(link);
     expect(navigations).toEqual([href]);
     expect(hasReaderReturnMarker(key, "saved")).toBe(true);
-    expect(trackDocumentOpened).toHaveBeenCalledWith({ documentId: bookmark.chunk.source.document_id, collection: "catechism", source: "saved" });
+    expect(trackDocumentOpened).toHaveBeenCalledWith({ collection: "catechism", source: "saved" });
   });
 
   it("leaves a cmd-click to the browser without a return marker", () => {
@@ -624,10 +625,26 @@ describe("BookmarkCard rejected voice (corpus cleanup 2.4d)", () => {
     );
   });
 
-  it("renders exactly as today without the field", () => {
+  it("copies a condemned writer's document with the caption's words (Carter, 10 Dec 2026)", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    renderBookmark({ voice: "condemned", unit_label: "Letter of Arius to Eusebius of Nicomedia",
+                     author: "Socrates Scholasticus", document_title: "The Ecclesiastical History of Socrates Scholasticus",
+                     reference: "Book I, Chapter VI" });
+    expect(screen.getByText("Letter of Arius to Eusebius of Nicomedia").closest("p")!.textContent).toBe(
+      "Letter of Arius to Eusebius of Nicomedia · by a writer the Church condemned; recorded by Socrates Scholasticus");
+    await userEvent.click(screen.getByRole("button", { name: "Copy passage" }));
+    expect(writeText.mock.calls[0][0]).toBe(
+      `${TEXT} — Book I, Chapter VI [Letter of Arius to Eusebius of Nicomedia · by a writer the Church `
+      + "condemned; recorded by Socrates Scholasticus] (Church Fathers)",
+    );
+  });
+
+  it("renders exactly as today without the field", async () => {
     // Recorded from master's BookmarkCard, before 2.4d.
     vi.spyOn(crypto, "randomUUID").mockReturnValue("11111111-1111-4111-8111-111111111111");
     const { container } = renderBookmark({ voice: undefined });
+    await waitFor(() => expect(container.innerHTML).toContain("returnKey="));
     expect(container.innerHTML.replace(/_r_[0-9a-z]+_|«r[0-9a-z]+»|:r[0-9a-z]+:/g, "«id»"))
       .toMatchSnapshot();
   });

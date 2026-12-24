@@ -735,6 +735,23 @@ PASSAGE_NOTES: dict[tuple[str, str], str] = {
         "which is left out because the Council of Sardica condemned their leaders by name.",
 }
 
+# ---------------------------------------------------------- 5.6a: Boethius's tractates
+
+# Stewart and Rand (Loeb, 1918). Quasten lists Tractates I to III and Against Eutyches
+# among Boethius's theological treatises and De fide catholica, which the best manuscripts
+# give no title or author, among the works of disputed attribution (p. 256); the Loeb
+# editors held it genuine (their note to its title).
+QUASTEN_BOETHIUS = "Quasten, Patrología IV (BAC 2000), p. 256"
+_BOETHIUS = "church-fathers/boethius-tractates-pg13316-txt"
+for _slug in ("trinity", "father-son-spirit", "how-substances-are-good", "eutyches-nestorius"):
+    DOCUMENTS[f"{_BOETHIUS}/{_slug}"] = {"certainty": "genuine", "basis": QUASTEN_BOETHIUS}
+DOCUMENTS[f"{_BOETHIUS}/catholic-faith"] = {
+    "certainty": "disputed",
+    "attribution_note": "Its attribution to Boethius is disputed: the best manuscripts give "
+                        "it no title or author, though they hold it among his theological "
+                        "works.",
+    "basis": f"{QUASTEN_BOETHIUS}; Stewart and Rand (1918), note to its title"}
+
 # Fields the registry's `attribution` object takes from DOCUMENTS; the rest are facts.
 ATTRIBUTION_KEYS = ("credited_as", "certainty", "clavis", "basis")
 # Fields of a works.json `works` row this module sets (model.Work's label fields).

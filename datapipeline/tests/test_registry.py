@@ -273,7 +273,9 @@ def test_voice_values_validate():
         passages=[row(w["document_id"], "ii.i", voice="rejected")])) == []
     assert registry.validate(valid_registry(
         passages=[row(w["document_id"], "ii.i", voice="objection")]))
-    assert registry.VOICES == ("rejected",)
+    assert registry.validate(valid_registry(
+        passages=[row(w["document_id"], "ii.i", voice="condemned")])) == []
+    assert registry.VOICES == ("rejected", "condemned")
 
 
 def test_registry_voice_override_wins():
@@ -856,3 +858,13 @@ def test_without_a_live_redirect_the_old_document_is_the_live_one():
     _, b, redirects = _moved_passage_stage()
     assert [(r["old_document_id"], r["old_anchor"]) for r in redirects] == [
         (b["document_id"], "a/1")]
+
+
+def test_every_work_inside_a_document_has_a_title():
+    # staging.document_works.title is NOT NULL: an untitled work stops a stage partway
+    # (batch 15, 15 Dec 2026: Theodoret's Letter CXXX, whose number line the adapter missed).
+    with open(os.path.join(os.path.dirname(registry.__file__), "works.json")) as f:
+        entries = json.load(f)
+    untitled = [(entry["title"], w["work_key"]) for entry in entries
+                for w in entry.get("works") or [] if not w.get("title")]
+    assert untitled == []

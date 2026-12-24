@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { Bookmark, Copy, ThumbsUp, ThumbsDown, ChevronDown, ChevronUp } from "lucide-react";
 import ReactDOM from "react-dom";
 import { IntentLink, ThemedTooltip, Toast, useToast } from "@/components/common";
@@ -13,14 +13,16 @@ import {
 } from "@/lib/api";
 import { passageTextLabels } from "@/lib/search-stream";
 import {
-  trackBookmarkCreated,
-  trackBookmarkDeleted,
   trackDocumentOpened,
+  trackPassageCopied,
+  trackPassageExpanded,
+  trackPassageSaved,
+  trackPassageUnsaved,
 } from "@/lib/analytics";
 import { AttachedPassage } from "./AttachedPassage";
 import { RelevanceExplanation } from "./RelevanceExplanation";
 import { canonicalCollectionKey, getCollectionMeta } from "@/lib/collections";
-import { displayRole, opensWithRole, rejectedLabel } from "@/lib/passageRole";
+import { displayRole, opensWithRole, voiceCaption, voiceCopyLabel } from "@/lib/passageRole";
 import { RejectedVoice, RoleCaption } from "@/components/common/RejectedVoice";
 import { stripVerseMarkers } from "@/lib/verse-markers";
 import { contentWithMarkers, footnotesCopyText, parseFootnotes } from "@/lib/footnotes";
@@ -111,6 +113,12 @@ interface ChunkCardProps {
   onExpand?: () => void;
   showOpenContextHint?: boolean;
   onDismissOpenContextHint?: () => void;
+  /** Opened when first drawn (a curated example's chosen passage). */
+  defaultExpanded?: boolean;
+  /** A card of a curated example (pre-outreach WS5), not a search result: saving asks
+   *  for an account instead of keeping the passage for a trial, and its analytics say
+   *  so. */
+  example?: boolean;
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -215,7 +223,7 @@ function RemovedChunkCard({ result, tombstone, isGuest = false }: {
   );
 }
 
-function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onExpand, showOpenContextHint = false, onDismissOpenContextHint }: ChunkCardProps) {
+function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onExpand, showOpenContextHint = false, onDismissOpenContextHint, defaultExpanded = false, example = false }: ChunkCardProps) {
   const searchParams = useSearchParams();
   const cardStyle = useResultCardStyle();
   const { chunk_id, content, source } = result;
@@ -234,7 +242,8 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const role = displayRole(collection, source.unit_label, reference);
   // A position the document rejects (2.4d): marked in the opened card, above the text,
   // and in brackets in the copied citation. The collapsed header stays as it was.
-  const rejected = rejectedLabel(source);
+  const voice = voiceCaption(source);
+  const rejected = voice?.label ?? null;
 
   const collectionMeta = getCollectionMeta(collection);
   const color = collectionMeta?.color ?? "var(--color-brand-accent)";
@@ -264,7 +273,8 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const { bookmarkIds, setBookmarkForChunk } = useAppContext();
   const guestGate = useGuestGate();
 
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
+  const expandTracked = useRef(false);
 
   // ── Bookmark state ────────────────────────────────────────────────────────
   const bookmarkId = bookmarkIds[chunk_id] ?? null;
@@ -272,11 +282,20 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const [bookmarkPending, setBookmarkPending] = useState(false);
 
   async function handleBookmark() {
+    // An example's passages belong to no trial, so a guest's save could not move into
+    // an account (the claim keeps only the trial's own results): ask for one instead.
+    if (example && isGuest) {
+      guestGate?.requestSignup("feature");
+      return;
+    }
     if (isGuest) {
       const saved = guestGate?.toggleSavedChunk(chunk_id) ?? false;
       if (saved) {
+        trackPassageSaved({ collection, rank: index + 1, isGuest: true });
         showToast("Saved for this trial");
         guestGate?.requestSignup("saved");
+      } else {
+        trackPassageUnsaved({ collection, isGuest: true });
       }
       return;
     }
@@ -287,12 +306,12 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
       if (isBookmarked && bookmarkId) {
         setBookmarkForChunk(chunk_id, null);
         await removeBookmark(token, bookmarkId);
-        trackBookmarkDeleted({ collection });
+        trackPassageUnsaved({ collection, isGuest: false });
       } else {
         setBookmarkForChunk(chunk_id, "pending");
         const res = await addBookmark(token, chunk_id);
         setBookmarkForChunk(chunk_id, res.id);
-        trackBookmarkCreated({ collection, rankPositionWhenSaved: index });
+        trackPassageSaved({ collection, rank: index + 1, isGuest: false });
         showToast("Saved to your passages");
       }
     } catch {
@@ -311,7 +330,9 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
       ? `${primaryReference} (${attribution})` : primaryReference;
     // The role goes in the citation, not the body: the body is the passage as written,
     // and the clipboard is the one place this text leaves the app entirely.
-    const cited = rejected ? `${citation} [${rejected}]` : role ? `${citation}, ${role}` : citation;
+    // A condemned writer's document carries the caption's words too (Carter, 10 Dec 2026).
+    const bracket = voiceCopyLabel(voice, author);
+    const cited = bracket ? `${citation} [${bracket}]` : role ? `${citation}, ${role}` : citation;
     // The rights holder's credit travels with the text (the USCCB requires it after
     // any Catechism excerpt). With a 4.4 card, only the required notice does.
     const copyCredit = copiedCredit(card, sourceCredit);
@@ -323,7 +344,10 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
     // "Theology & Spirituality").
     const text = `${body} — ${cited} (${collectionMeta?.label ?? collection})${notes}${credited}`;
     navigator.clipboard.writeText(text)
-      .then(() => showToast("Copied"))
+      .then(() => {
+        trackPassageCopied({ collection, isGuest, example });
+        showToast("Copied");
+      })
       .catch(() => showToast("Copy failed", "error"));
   }
 
@@ -332,7 +356,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   // navigations, so it is exactly the URL a hover prefetch warmed. The marker is
   // written only for a same-tab navigation (see useReaderReturnKey); a new tab
   // takes the reader's deep-link fallback.
-  const { returnKey, markReturn } = useReaderReturnKey("search");
+  const { returnKey, markReturn } = useReaderReturnKey(example ? "example" : "search");
   // An excerpt-only document has no reader; the card links to its source (#265).
   const excerptOnly = isExcerptOnly(source);
   const sourceHref = excerptSourceUrl(source);
@@ -343,7 +367,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const canOpenContext = UUID_RE.test(document_id) && !excerptOnly;
   const contextHref = readerHref({
     docId: document_id,
-    origin: "search",
+    origin: example ? "example" : "search",
     returnKey,
     anchor: source.anchor,
     chapter: source.chapter_key,
@@ -353,7 +377,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   });
   function handleOpenContextClick() {
     onDismissOpenContextHint?.();
-    trackDocumentOpened({ documentId: document_id, collection, source: "chunk_card" });
+    trackDocumentOpened({ collection, source: "chunk_card", isGuest, example });
   }
 
   // ── Feedback state ────────────────────────────────────────────────────────
@@ -410,7 +434,14 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
         <button
           type="button"
           onClick={() => {
-            if (!isExpanded) onExpand?.();
+            if (!isExpanded) {
+              onExpand?.();
+              // Once per card: re-opening the same passage is not new engagement.
+              if (!expandTracked.current) {
+                expandTracked.current = true;
+                trackPassageExpanded({ collection, rank: index + 1, isGuest, example });
+              }
+            }
             setIsExpanded((value) => !value);
           }}
           aria-label={isExpanded ? `Collapse result: ${accessibleSummary}` : `Expand result: ${accessibleSummary}`}
@@ -481,7 +512,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
           )}
           {result.status === "moved" && <MovedNote kind={result.redirect?.kind} />}
           {!rejected && role && !opensWithRole(content, role) && <RoleCaption role={role} />}
-          <RejectedVoice label={rejected}><PassageText content={content} footnotes={footnotes} headings={headings} /></RejectedVoice>
+          <RejectedVoice caption={voice} recordedBy={author}><PassageText content={content} footnotes={footnotes} headings={headings} /></RejectedVoice>
           <PassageNotes footnotes={footnotes} />
           {attached?.relation === "answered_by" && (
             <AttachedPassage context={attached} color={color} rgb={rgb} />
@@ -498,7 +529,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
               : null}
           />
 
-          <RelevanceExplanation explanation={result.explanation} chunkId={chunk_id} rgb={rgb} />
+          <RelevanceExplanation explanation={result.explanation} chunkId={chunk_id} rgb={rgb} isGuest={isGuest} />
 
           {/* Action row */}
           <div className="flex items-center justify-between mt-3 gap-2 max-md:flex-wrap">
@@ -541,7 +572,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
                     Open in Context
                   </IntentLink>
                 )}
-                {sourceHref && <SourceLink href={sourceHref} />}
+                {sourceHref && <SourceLink href={sourceHref} surface="result_card" />}
               </div>
             </div>
           </div>
