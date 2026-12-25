@@ -4,6 +4,9 @@
 platform's own paid runner. It runs the setup without the final AI step (arm 110), whose
 retrieval is production's, because the experiment asks the model itself, on the frozen
 cards. ``ask`` sends those requests to the model.
+
+A set of searches is one corpus. When the live one has moved on, new questions start a set
+of their own (``--set exp010-searches``), with its own folder, its own cap and runs named after it.
 """
 
 from __future__ import annotations
@@ -23,37 +26,38 @@ from theoeval.suites.partitions import refuse_holdout
 from theoeval.suites.suite import load_suite
 
 
-def unfrozen(suite: str, home: Path | None = None) -> list[str]:
-    have = set(frozen_ids(home))
+def unfrozen(suite: str, home: Path | None = None, *, experiment: str | None = None) -> list[str]:
+    have = set(frozen_ids(home, experiment=experiment))
     return [c for c in load_suite(suite).case_ids if c not in have]
 
 
-def search_plan(suite: str, corpus: Any, home: Path | None = None) -> Any:
+def search_plan(suite: str, corpus: Any, home: Path | None = None, *, experiment: str | None = None) -> Any:
     """The paid plan for ``suite``'s questions that are not frozen yet."""
     from theoeval.suites.__main__ import EIGHT_ARMS
     from theoeval.suites.plan import build_plan
 
     refuse_holdout(load_suite(suite).case_ids)
-    todo = set(unfrozen(suite, home))
+    todo = set(unfrozen(suite, home, experiment=experiment))
     whole = load_suite(suite)
     part = dataclasses.replace(whole, cases=tuple(c for c in whole.cases if c.case_id in todo))
     return build_plan(part, "fresh-visitor", [a for a in EIGHT_ARMS if a.code == "110"], corpus=corpus)
 
 
-def check_corpus(now: dict[str, str], home: Path | None = None) -> None:
+def check_corpus(now: dict[str, str], home: Path | None = None, *, experiment: str | None = None) -> None:
     """Refuse a live corpus that is not the one every frozen question came from: the new
     searches could never be compared with them."""
-    if other := sorted(c for c in frozen_ids(home) if read(c, home).corpus != now):
+    if other := sorted(c for c in frozen_ids(home, experiment=experiment) if read(c, home, experiment=experiment).corpus != now):
         raise PolicyRefused(f"the live corpus is {now}, but {len(other)} frozen questions ({other[0]}, ...) came from "
-                            f"{read(other[0], home).corpus}; nothing was bought")
+                            f"{read(other[0], home, experiment=experiment).corpus}; nothing was bought")
 
 
-def search_cap(run_id: str, cap_usd: Decimal, home: Path | None = None) -> Decimal:
+def search_cap(run_id: str, cap_usd: Decimal, home: Path | None = None, *, experiment: str | None = None) -> Decimal:
     """The part of the experiment's cap this search run may use: what the answers and the
     other search runs have not. A run being resumed keeps the cap it was started with."""
-    if not run_id.startswith(EXPERIMENT):
-        raise PolicyRefused(f"name the run {EXPERIMENT}-...: its cost counts toward the experiment's cap by that name")
-    left = cap_usd - spent(home) - search_spent(home, but=run_id)
+    name = experiment or EXPERIMENT
+    if not run_id.startswith(name):
+        raise PolicyRefused(f"name the run {name}-...: its cost counts toward the experiment's cap by that name")
+    left = cap_usd - spent(home, experiment=experiment) - search_spent(home, but=run_id, experiment=experiment)
     if left <= 0:
         raise PolicyRefused(f"the experiment has spent its ${cap_usd} cap")
     try:
@@ -65,7 +69,8 @@ def search_cap(run_id: str, cap_usd: Decimal, home: Path | None = None) -> Decim
     return started
 
 
-def search(suite: str, run_id: str, *, cap_usd: Decimal, authorized_by: str, home: Path | None = None) -> Any:
+def search(suite: str, run_id: str, *, cap_usd: Decimal, authorized_by: str, home: Path | None = None,
+           experiment: str | None = None) -> Any:
     from theoeval import corpus_identity
     from theoeval.forecast import MAX_CARD_TOKENS
     from theoeval.live import run_live
@@ -73,8 +78,9 @@ def search(suite: str, run_id: str, *, cap_usd: Decimal, authorized_by: str, hom
 
     with spending(home):
         corpus = corpus_identity.resolve_now()
-        check_corpus(corpus.to_json(), home)
-        return run_live(search_plan(suite, corpus, home), cap_usd=search_cap(run_id, cap_usd, home),
+        check_corpus(corpus.to_json(), home, experiment=experiment)
+        return run_live(search_plan(suite, corpus, home, experiment=experiment),
+                        cap_usd=search_cap(run_id, cap_usd, home, experiment=experiment),
                         authorized_by=authorized_by, run_id=run_id, home=home, cache=StageCache(home),
                         max_card_tokens=MAX_CARD_TOKENS)
 

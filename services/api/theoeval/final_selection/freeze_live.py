@@ -216,7 +216,7 @@ def _seat_code() -> dict[str, str]:
     return {rel: sha256((API_ROOT / rel).read_text("utf-8"))}
 
 
-async def freeze_all(todo: Sequence[tuple[Found, str]], home: Path | None = None) -> list[str]:
+async def freeze_all(todo: Sequence[tuple[Found, str]], home: Path | None = None, *, experiment: str | None = None) -> list[str]:
     """Rebuild and save each (search, folder). Returns what was saved."""
     from app.db import close_pool, init_pool
     from app.rag.qdrant_client import close_qdrant, init_qdrant
@@ -237,16 +237,17 @@ async def freeze_all(todo: Sequence[tuple[Found, str]], home: Path | None = None
     finally:
         await close_qdrant()
         await close_pool()
-    return [str(write(f, home, folder)) for f, folder in built]
+    return [str(write(f, home, folder, experiment=experiment)) for f, folder in built]
 
 
-def choose(found: Sequence[Found], graded: dict[str, set[str]], home: Path | None = None) -> list[Found]:
+def choose(found: Sequence[Found], graded: dict[str, set[str]], home: Path | None = None, *,
+           experiment: str | None = None) -> list[Found]:
     """One search per question not frozen yet: the one with the most passages already graded
     (how many, never how well), then the earliest."""
     best: dict[str, tuple[int, int, Found]] = {}
     for n, f in enumerate(found):
         case = f.attempt.case_id
-        if path_for(case, home).exists():
+        if path_for(case, home, experiment=experiment).exists():
             continue
         seated = {e.passage_id for e in f.events if e.stage == "seat_trim" and e.decision == "kept"}
         rank = (len(seated & graded.get(case, set())), -n)

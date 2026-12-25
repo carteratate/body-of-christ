@@ -96,7 +96,7 @@ def cmd_status(home: Path | None) -> int:
     return 0
 
 
-def cmd_freeze(suite: str, runs: list[str] | None, home: Path | None) -> int:
+def cmd_freeze(suite: str, runs: list[str] | None, home: Path | None, experiment: str | None = None) -> int:
     from theoeval.final_selection import freeze_live as live
     from theoeval.final_selection.judging import graded_ids
     from theoeval.suites.partitions import refuse_holdout
@@ -105,11 +105,11 @@ def cmd_freeze(suite: str, runs: list[str] | None, home: Path | None) -> int:
     ids = load_suite(suite).case_ids
     refuse_holdout(ids)
     found = [f for f in live.find(runs or live.SOURCES, home) if f.attempt.case_id in ids]
-    picked = live.choose(found, graded_ids(home), home)
+    picked = live.choose(found, graded_ids(home), home, experiment=experiment)
     if not picked:
         print("nothing new to freeze")
         return 0
-    saved = asyncio.run(live.freeze_all([(f, "frozen") for f in picked], home))
+    saved = asyncio.run(live.freeze_all([(f, "frozen") for f in picked], home, experiment=experiment))
     print(f"{len(saved)} questions frozen: " + ", ".join(f.attempt.case_id for f in picked))
     return 0
 
@@ -280,6 +280,8 @@ def main(argv: list[str] | None = None) -> int:
                        ("final-matched", "every setup of the experiment, cut to production's length")):
         more.add_argument(f"--{flag}", dest="setups", action="store_const", const=flag, help=what)
     sub.choices["freeze"].add_argument("--from", dest="runs", nargs="+")
+    for name in ("freeze", "search"):
+        sub.choices[name].add_argument("--set", dest="experiment", help="a set of searches of its own, for another corpus than Experiment 006's")
     for name in ("search", "ask"):
         p = sub.choices[name]
         p.add_argument("--paid", action="store_true")
@@ -319,7 +321,7 @@ def main(argv: list[str] | None = None) -> int:
             print(render_repeats(asyncio.run(repeats(home))))
         return 0
     if a.cmd == "freeze":
-        return cmd_freeze(a.suite, a.runs, home)
+        return cmd_freeze(a.suite, a.runs, home, a.experiment)
     if a.cmd == "verify":
         return cmd_verify(home)
     if a.cmd == "preview":
@@ -343,10 +345,11 @@ def main(argv: list[str] | None = None) -> int:
     if (cap := _paid(a)) is None:
         return REFUSED
     if a.cmd == "search":
-        if not live_steps.unfrozen(a.suite, home):
+        if not live_steps.unfrozen(a.suite, home, experiment=a.experiment):
             print(f"nothing to buy: every question of {a.suite} is already searched and saved")
             return 0
-        rd = live_steps.search(a.suite, a.run, cap_usd=cap, authorized_by=a.authorized_by.strip(), home=home)
+        rd = live_steps.search(a.suite, a.run, cap_usd=cap, authorized_by=a.authorized_by.strip(), home=home,
+                               experiment=a.experiment)
         print(f"run {rd.path.name}: searched. Next: freeze --suite {a.suite} --from {a.run}")
         return 0
     ids = [c for c in load_suite(a.suite).case_ids if a.cases is None or c in a.cases]
