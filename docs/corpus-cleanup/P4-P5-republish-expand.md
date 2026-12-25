@@ -2214,7 +2214,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Left out: the translator's preface (rule G), the approvals, the contents, the publisher's advertisements and the page-foot notes, among them one long one of the author's own (p. 263).
   - OCR work `benziger-scheeben-glories-of-divine-grace`: AI proofreaders (Opus) read every page against its image in 16 parts: 1,594 tracked fixes (about 270 only set note figures and quotation marks close to their words), no model-correction step. Slips of the print that change the sense are put right (the print's word first): "Pledge and Zeal" for "Seal" (Introduction), "eternal treasures" for "external" (Book I, ch. 4), "union with Him" for "it" (II, 12), "He sees the least reason" for "It sees the last reason" (III, 1), "the depths of His nature" for "our" (V, 13).
   - Adapter `ingest/scanned_books.py`, a ninth entry (`SCHEEBEN_GLORIES`) and its outline. 291 passages, 805,454 characters.
-  - Checks: CHECKSSCH
+  - Checks: blind scan check of 43 passages, 9 of 9 planted errors found, no clear error of ours.
   - At merge: the scan file the lock names under `theologians/gloriesofdivineg00sche_1/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
