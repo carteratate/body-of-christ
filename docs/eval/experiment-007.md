@@ -1,7 +1,8 @@
 # Experiment 007: which AI model should do the final ranking?
 
-**Status, 24 Dec 2026: stage 1 is done ($0.76). Stage 2 waits for Carter's approval.** No model ranks clearly better or worse than
-production's. Two do the same job in less than half the time for about half the price. See [Stage 1 results](#stage-1-results).
+**Status, 24 Dec 2026: stage 1 is done ($0.76). Stage 2 waits for Carter's approval.** On ten questions no model ranks
+clearly better or worse than production's. Two of them take less than half the time and cost about half as much; being about a point
+worse is not ruled out. See [Stage 1 results](#stage-1-results).
 
 Experiment 006 kept production's rules and prompt. This one changes only the model that scores the candidates, and its reasoning
 setting. How to run it: [`model-comparison.md`](model-comparison.md).
@@ -72,22 +73,28 @@ Quality is out of 100. The change is against production's fresh answers to the s
 | GPT-6.1 Terra, low | 77.4 | +1.7 (0.0 to +3.5) | 7 / 1 / 2 | +1.4 (+0.2 to +2.7) | 10.5 s | $0.0492 (+360%) |
 | Production's saved answers (Experiment 006) | 75.3 | −0.3 (−1.7 to +1.0) | 4 / 2 / 4 | 0.0 (−1.4 to +1.2) | | |
 
-- **Quality is a tie** for the two cheap, fast models. Their gaps are smaller than the 0.9 production's model showed against itself.
+"Equal length" cuts both lists to the shorter one's length and counts the passages alone, because the judge never read the cut lists.
+
+- **No clear difference in quality** for the two cheap, fast models. Their gaps are smaller than the 0.9 production's model once showed
+  against itself (on another ten questions, below). Up to about a point worse, or two on the stricter range, is not ruled out.
 - **Terra may be a little better.** Its range only just clears zero, and the stricter range, which allows for five comparisons, does not
   (−0.4 to +4.0). It costs 4.6 times as much and would nearly double the cost of a whole search.
-- **GPT-6 Luna at medium has no case:** without reasoning it scores the same, 12 seconds sooner and for less.
+- **GPT-6 Luna at medium stops here.** The rule above would keep it: it fails nothing and costs less than production. But without
+  reasoning the same model scores the same, 12 seconds sooner and for less, so testing both further would teach little.
 - **Whole search, estimated:** about 11.8 s with Haiku and 12.7 s with GPT-6 Luna (none), against 19.3 s; about $0.035 against $0.040.
   These add the measured step to the other steps' usual time and cost. They are not timed searches.
 
-| On average, per question | Production | Luna 6, none | Luna 6, medium | Haiku 5.5 | Terra 6.1 |
-|---|---|---|---|---|---|
-| Passages shown | 20.8 | 18.2 | 19.1 | 19.8 | 19.6 |
-| Exceptional | 4.3 | 4.2 | 4.4 | 4.0 | 4.6 |
-| Strong | 7.3 | 7.4 | 7.6 | 7.2 | 7.5 |
-| Supporting | 6.0 | 4.5 | 4.8 | 6.5 | 4.9 |
-| Weak | 3.2 | 2.1 | 2.3 | 2.1 | 2.6 |
-| Collections shown | 7.6 | 7.0 | 7.2 | 7.4 | 7.6 |
-| Best passages first, top 3 (nDCG@3) | 84.1 | 89.1 | 83.4 | 90.4 | 88.0 |
+| On average, per question | Production | Production, saved answers | Luna 6, none | Luna 6, medium | Haiku 5.5 | Terra 6.1 |
+|---|---|---|---|---|---|---|
+| Passages shown | 20.8 | 21.4 | 18.2 | 19.1 | 19.8 | 19.6 |
+| Exceptional | 4.3 | 4.5 | 4.2 | 4.4 | 4.0 | 4.6 |
+| Strong | 7.3 | 7.0 | 7.4 | 7.6 | 7.2 | 7.5 |
+| Supporting | 6.0 | 5.9 | 4.5 | 4.8 | 6.5 | 4.9 |
+| Weak | 3.2 | 4.0 | 2.1 | 2.3 | 2.1 | 2.6 |
+| Collections shown | 7.6 | 7.8 | 7.0 | 7.2 | 7.4 | 7.6 |
+| Best passages first, top 3 (nDCG@3) | 84.1 | 87.2 | 89.1 | 83.4 | 90.4 | 88.0 |
+
+The two production columns differ by luck alone, so a gap of that size in another column means nothing.
 
 **Watch in stage 2:**
 
@@ -95,8 +102,10 @@ Quality is out of 100. The change is against production's fresh answers to the s
   question was the two encyclicals compared (−5.7).
 - GPT-6 Luna without reasoning shows shorter lists: 2.6 fewer passages (−4.4 to −0.9), nearly all supporting or weak ones, and 0.6 fewer
   collections (−1.0 to −0.2). Its worst question was Jacob at the Jabbok (−5.5), where production's own saved answer was also 5.1 lower.
+- On the two encyclicals compared, GPT-6 Luna (none) and Terra each showed 6 passages against production's 14, for 1.0 point less.
 - Every model's lists held what each question named, except *Rerum Novarum*: it was cut before the final step, so no model could show it.
-- GPT-6.1 Terra at low used no reasoning at all on any question.
+- Claude Haiku 5.5 and GPT-6.1 Terra, both set to low, used no reasoning on any question. If they start to on others, their time and
+  cost will rise.
 
 **Going to stage 2 (proposed):** GPT-6 Luna without reasoning, Claude Haiku 5.5 and, to learn whether a dearer model buys anything,
 GPT-6.1 Terra. GPT-6 Luna at medium stops here.

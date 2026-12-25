@@ -60,6 +60,7 @@ each other. A new model appears everywhere by itself; a test holds this true
 (`test_adding_a_model_needs_one_entry_and_shows_up_in_the_plan_and_the_dashboard`).
 
 `--models KEY ...` keeps only some models (the baseline always stays). `--repeat 3` asks each question three times.
+Repeat `--questions`, `--models` and `--repeat` on every command (`plan`, `ask`, `status`, `build`).
 
 ## What a spec says
 
@@ -70,11 +71,12 @@ each other. A new model appears everywhere by itself; a test holds this true
 | `experiment` | `exp` and three digits. Names the folder of answers and starts every run's name |
 | `questions` | a suite, or a list of question IDs |
 | `candidates` | whose saved candidates every model reads (`exp006`) |
-| `prompt`, `selection`, `scoring` | production's instructions, rules and the original weights, unless said otherwise |
-| `baseline` | the key of the model the others are read against (model name, dash, reasoning) |
+| `prompt` | production's instructions, unless another is named |
+| `selection`, `scoring` | production's rules and the original weights; nothing else is accepted |
+| `baseline` | the key of the model the others are read against (model name, dash, reasoning, or its `name`). Saved answers add `-saved-exp006`, and `-repeat-N` for a repeat |
 | `models` | one entry each: `provider`, `model`, `reasoning`; if wanted `max_output_tokens`, `params` (extra request fields, from a short allowed list), `label` |
 | `repetitions`, `seed` | answers per question; the order the models take turns in |
-| `judge.side_by_side` | `none`, or `baseline`: the judge also compares each model's list with the baseline's, both ways round |
+| `judge.side_by_side` | `baseline` (what you get if you leave it out): the judge also compares each model's list with the baseline's, both ways round. `none` saves that judging. Saved answers are never compared this way |
 | `limits` | `max_usd` (no command can pass it), `concurrency` (1 keeps times clean), `tries`, `timeout_seconds` |
 
 A run records the whole resolved setup with a fingerprint: every price, the instructions, each question's candidates, the judge.
