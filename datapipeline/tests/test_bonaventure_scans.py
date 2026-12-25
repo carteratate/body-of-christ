@@ -1,24 +1,19 @@
 """St. Bonaventure's Life of Saint Francis from its scanned edition (5.6c): the adapter,
-`ingest/bonaventure_scans.py`. The last test reads the frozen text and skips without it."""
+`ingest/bonaventure_scans.py`. The last test reads the frozen text."""
 import dataclasses
 import re
+from functools import partial
 
 import pytest
 
 from headings import problems
 from ingest import bonaventure_scans as B, scan_text
-from ocr.fixes import TEXTS_DIR
+from tests.scan_world import frozen_text
 
 LF = B.LIFE_OF_ST_FRANCIS
 SMALL = dataclasses.replace(
     LF, parts=(("life", "", 2), ("miracles", "Miracles after His Death", 1)))
-
-
-def _data(*paragraphs, continues=()):
-    return {"work": LF.work, "metadata": {"scan_id": "scan"},
-            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group),
-                          **({"continues": True} if k in continues else {})}
-                         for k, group in enumerate(paragraphs, 1)]}
+_data = partial(frozen_text, work=LF.work)
 
 
 def _life():
@@ -103,8 +98,6 @@ def test_the_check_page_shows_the_build(monkeypatch):
                        "memory is blessed.", "text")
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{LF.work}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_life_builds_from_its_checked_text():
     doc = B.build_document(LF)
     assert doc.author == "Bonaventure" and doc.date_display == "1260 to 1263"

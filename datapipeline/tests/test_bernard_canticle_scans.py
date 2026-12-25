@@ -1,12 +1,11 @@
 """St. Bernard's Sermons on the Canticle from the Mount Melleray scans (5.6c): the adapter,
-`ingest/bernard_canticle_scans.py`. The last test reads the frozen text and skips without it."""
+`ingest/bernard_canticle_scans.py`. The last test reads the frozen text."""
 import dataclasses
 
 import pytest
 
 from headings import problems
 from ingest import bernard_canticle_scans as B
-from ocr.fixes import TEXTS_DIR
 
 W = B.CANTICLE
 
@@ -132,8 +131,6 @@ def test_the_check_page_shows_each_volume_as_the_build_sets_it(monkeypatch):
     assert B.reader_view(two, "0002")[0] == ("PREFACE TO SERMONS LXV. AND LXVI.", "dropped")
 
 
-@pytest.mark.skipif(not all((TEXTS_DIR / f"{w}.json").exists() for w in W.works),
-                    reason="frozen OCR text not present")
 def test_the_sermons_build_from_their_checked_text():
     doc = B.build_document(W)
     assert doc.author == "Bernard of Clairvaux" and doc.date_display == "1135 to 1153"

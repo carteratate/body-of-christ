@@ -6,7 +6,7 @@ import os
 import pytest
 
 from checks import report
-from tests.source_checks.conftest import needs_sources
+from tests.source_checks.conftest import known_defect_params, needs_sources
 
 pytestmark = [pytest.mark.sources, needs_sources]
 
@@ -48,10 +48,7 @@ def test_no_unexpected_coverage_failures(checks_run, collection):
     assert sorted(failing - set(KNOWN)) == []
 
 
-@pytest.mark.parametrize("check_id", [
-    pytest.param(k, marks=pytest.mark.xfail(strict=True, reason=f"fixed by {KNOWN[k]['fixed_by']}"))
-    for k in KNOWN_COVERAGE
-])
+@pytest.mark.parametrize("check_id", known_defect_params(KNOWN_COVERAGE, KNOWN))
 def test_known_coverage_defect(checks_run, check_id):
     # Strict xfail: once the file reaches COVERAGE_ENTRY_BELOW, delete its entry.
     assert check_id not in report.coverage_failing(checks_run)

@@ -1,5 +1,5 @@
 """Teresa's works from scanned editions (5.6c): the adapter, `ingest/teresa_scans.py`.
-The last tests read the frozen texts and skip without them."""
+The last tests read the frozen texts."""
 import json
 import os
 import re
@@ -66,9 +66,8 @@ def test_a_chapter_out_of_order_or_a_missing_one_fails():
 
 # --------------------------------------------------------------------------- frozen text
 
-FROZEN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                      "ocr", "texts", f"{WAY.work}.json")
-needs_text = pytest.mark.skipif(not os.path.exists(FROZEN), reason="no frozen text")
+REGISTRY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "registry", "passages", "medieval.jsonl")
 
 
 @pytest.fixture(scope="module")
@@ -76,13 +75,6 @@ def way():
     return T.build_document(WAY)
 
 
-@needs_text
-def test_the_frozen_text_passed_its_gate():
-    from ocr.fixes import read_text
-    assert read_text(WAY.work)["gate"] == "pass"
-
-
-@needs_text
 def test_the_way_holds_its_introduction_and_42_chapters_without_the_outlines(way):
     from headings import problems
     keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in way.passages))
@@ -104,13 +96,13 @@ def test_the_way_holds_its_introduction_and_42_chapters_without_the_outlines(way
     assert len({p.anchor for p in way.passages}) == len(way.passages)
 
 
-@needs_text
-def test_the_passage_registry_holds_exactly_the_built_anchors(way):
-    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
-    with open(path, encoding="utf-8") as f:
+@pytest.mark.parametrize("work", ["way", "foundations", "letters"])
+def test_the_passage_registry_holds_exactly_the_built_anchors(work, request):
+    document = request.getfixturevalue(work)
+    with open(REGISTRY, encoding="utf-8") as f:
         rows = [json.loads(line) for line in f if line.strip()]
-    active = {r["anchor"] for r in rows if r["document_id"] == way.id and r["status"] == "active"}
-    assert active == {p.anchor for p in way.passages}
+    active = {r["anchor"] for r in rows if r["document_id"] == document.id and r["status"] == "active"}
+    assert active == {p.anchor for p in document.passages}
 
 
 # --------------------------------------------------------------------------- the Foundations
@@ -156,8 +148,6 @@ def test_the_foundations_reader():
         ("chapter-2", "Chapter II. Of Avila", ["1. Text."])]
 
 
-FOUNDATIONS_FROZEN = FROZEN.replace(WAY.work, FOUNDATIONS.work)
-needs_foundations = pytest.mark.skipif(not os.path.exists(FOUNDATIONS_FROZEN), reason="no frozen text")
 
 
 @pytest.fixture(scope="module")
@@ -165,13 +155,6 @@ def foundations():
     return T.build_document(FOUNDATIONS)
 
 
-@needs_foundations
-def test_the_foundations_frozen_text_passed_its_gate():
-    from ocr.fixes import read_text
-    assert read_text(FOUNDATIONS.work)["gate"] == "pass"
-
-
-@needs_foundations
 def test_the_foundations_hold_their_prologue_and_31_chapters(foundations):
     from headings import problems
     keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in foundations.passages))
@@ -183,15 +166,6 @@ def test_the_foundations_hold_their_prologue_and_31_chapters(foundations):
         assert not re.search(r"[*†‡¶|{}¢®©~_+%€\\/^<>]|\b[a-z]+\d|[a-z]- [a-z]|END OF THE BOOK",
                              p.content), p.anchor
     assert len({p.anchor for p in foundations.passages}) == len(foundations.passages)
-
-
-@needs_foundations
-def test_the_passage_registry_holds_exactly_the_foundations_anchors(foundations):
-    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
-    with open(path, encoding="utf-8") as f:
-        rows = [json.loads(line) for line in f if line.strip()]
-    active = {r["anchor"] for r in rows if r["document_id"] == foundations.id and r["status"] == "active"}
-    assert active == {p.anchor for p in foundations.passages}
 
 
 # --------------------------------------------------------------------------- the Letters
@@ -254,9 +228,6 @@ def test_the_avisos_after_the_last_letter_are_a_chapter_of_their_own():
 # --------------------------------------------------------------------------- the Letters' frozen text
 
 LETTERS = T.WORKS[2]
-needs_letters = pytest.mark.skipif(
-    not all(os.path.exists(FROZEN.replace(WAY.work, ocr)) for _, ocr, _ in LETTERS.volumes),
-    reason="no frozen text")
 
 
 @pytest.fixture(scope="module")
@@ -264,13 +235,13 @@ def letters():
     return T.build_document(LETTERS)
 
 
-@needs_letters
-def test_the_letters_four_frozen_texts_passed_their_gates():
+@pytest.mark.parametrize("text", [WAY.work, FOUNDATIONS.work,
+                                  *(ocr for _, ocr, _ in LETTERS.volumes)])
+def test_each_frozen_text_passed_its_gate(text):
     from ocr.fixes import read_text
-    assert [read_text(ocr)["gate"] for _, ocr, _ in LETTERS.volumes] == ["pass"] * 4
+    assert read_text(text)["gate"] == "pass"
 
 
-@needs_letters
 def test_the_letters_run_one_to_469_then_the_avisos(letters):
     from headings import problems
     keys = list(dict.fromkeys(p.chapter_key.split("/", 1)[1] for p in letters.passages))
@@ -312,12 +283,3 @@ def test_the_letters_run_one_to_469_then_the_avisos(letters):
     for p in letters.passages:
         texts = [p.content[m["at"]:m["end"]] for m in (p.metadata or {}).get("headings") or []]
         assert len(texts) == len(set(texts)), p.anchor
-
-
-@needs_letters
-def test_the_passage_registry_holds_exactly_the_letters_anchors(letters):
-    path = os.path.join(os.path.dirname(FROZEN), "..", "..", "registry", "passages", "medieval.jsonl")
-    with open(path, encoding="utf-8") as f:
-        rows = [json.loads(line) for line in f if line.strip()]
-    active = {r["anchor"] for r in rows if r["document_id"] == letters.id and r["status"] == "active"}
-    assert active == {p.anchor for p in letters.passages}
