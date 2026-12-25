@@ -189,7 +189,10 @@ class Settings(BaseSettings):
         # score so a failed collection cannot outrank a healthy one.
         default=0.24, validation_alias="LLM_FALLBACK_SCORE_BASE",
     )
-    rerank_luna_model: str = Field(default="gpt-5.6-luna", validation_alias="RERANK_LUNA_MODEL")
+    # Changed from gpt-5.6-luna at medium reasoning (Experiment 007): about 8 s faster
+    # and half the price, quality not clearly different. Runs at
+    # `openai_provider.REASONING_EFFORT`, so roll back both together, not this alone.
+    rerank_luna_model: str = Field(default="gpt-6-luna", validation_alias="RERANK_LUNA_MODEL")
 
     # Hard deadline for one judge call. The judge streams, so this bounds a stuck
     # request rather than normal generation; a batch suite must not stall on one

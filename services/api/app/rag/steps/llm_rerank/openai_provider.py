@@ -15,10 +15,10 @@ from app.rag.steps.llm_rerank.base import ScoreResult
 
 logger = logging.getLogger(__name__)
 
-# Pinned rather than inherited: GPT-5.6 Luna ran here with no reasoning_effort,
-# i.e. the model default of "medium", and that is the configuration the round-3
-# eval measured. Naming it keeps a model swap from silently changing effort.
-REASONING_EFFORT = "medium"
+# Pinned rather than inherited, and chosen together with `rerank_luna_model`:
+# GPT-6 Luna without reasoning is what Experiment 007 measured
+# (docs/eval/experiment-007.md). GPT-5.6 Luna ran here at "medium" before it.
+REASONING_EFFORT = "none"
 
 _client: openai.AsyncOpenAI | None = None
 

@@ -115,8 +115,8 @@ async def test_records_runner_and_explanation_cost_with_models(monkeypatch):
     assert row["cost_eligible"] is True
     assert row["pricing_effective_date"] == datetime.date.fromisoformat(PRICING_EFFECTIVE_DATE)
     models = row["models"]
-    assert models["rerank"] == "gpt-5.6-luna"
-    assert models["rerank_reasoning_effort"] == "medium"
+    assert models["rerank"] == "gpt-6-luna"
+    assert models["rerank_reasoning_effort"] == "none"
     assert models["explain"] == "gpt-6-luna"
     assert models["explain_reasoning_effort"] == "none"
     assert models["hyde_genre"] == "gpt-5.6-luna"
