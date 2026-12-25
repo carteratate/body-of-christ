@@ -22,6 +22,7 @@ import logging
 import math
 import os
 import re
+import threading
 from collections import defaultdict
 from dataclasses import asdict
 from functools import cached_property
@@ -297,7 +298,11 @@ def profile_from(params: dict[str, Any]) -> Profile:
 
 # The frozen pool a run is scored against, per process: rebuilding it scans every run under the
 # home, so it is kept until the choice or any judgments or judge-jobs file changes.
+# One can take a gigabyte, so only the last few are kept.
 _BASIS_CACHE: dict[tuple[Any, ...], tuple[Any, list[Any], dict[str, Any]]] = {}
+_BASES_KEPT = 2
+# Who made the grades behind each of them, which is all the run list needs. Small, so all are kept.
+_GRADERS_CACHE: dict[tuple[Any, ...], list[str]] = {}
 
 
 def _judging_stamp(runs: Path) -> tuple[tuple[str, float], ...]:
@@ -374,6 +379,35 @@ class RunReader:
     def pools(self) -> dict[str, list[str]]:
         return case_pools(self.attempts, self.events, self.passage_records)
 
+    def _basis_key(self, choice: dict[str, Any]) -> tuple[Any, ...]:
+        runs = self.path.parent
+        try:
+            pool_stamp = (runs.parent / "pools" / str(choice.get("pool"))).stat().st_mtime
+        except OSError:
+            pool_stamp = None  # a deleted pool is a new key, so the views notice at once
+        return str(self.path), json.dumps(choice, sort_keys=True), _judging_stamp(runs), pool_stamp
+
+    def graders(self, own: list[str]) -> list[str]:
+        """Who made the grades the scores use. ``own`` made the run's own."""
+        from theoeval.cli_ops import read_frozen_choice
+
+        try:
+            choice = read_frozen_choice(self.path)
+        except (OSError, ValueError):
+            return own
+        if choice is None:
+            return own
+        key = (*self._basis_key(choice), (self.path / "tables" / "export.json").stat().st_mtime)
+        if key not in _GRADERS_CACHE:
+            frozen, basis, _ = self.scoring_basis
+            if not frozen:
+                return own
+            # The passage grades the saved list counts, and every set grade (scoring reads set grades
+            # from all the basis judgments, the run's own included), not the run's other own grades.
+            counted = set(getattr(frozen, "counted", ()))
+            _GRADERS_CACHE[key] = sorted({str(j.backend) for j in basis if j.judgment_id in counted or j.task == "set"})
+        return _GRADERS_CACHE[key]
+
     @cached_property
     def scoring_basis(self) -> tuple[Any, list[Any], dict[str, Any]]:
         """Carter's review item 2: what every score of this run is measured against.
@@ -396,14 +430,8 @@ class RunReader:
                 "note": "Scores use this run's own grades (when it has any). A ranking holds within this run; comparing its "
                         "scores with another run's may mislead, because each run's grades differ. To compare runs, "
                         "rescore them against one fixed set of graded passages (the theoeval score command)."}
-        runs = self.path.parent
-        pool_dir = runs.parent / "pools" / str(choice.get("pool"))
-        try:
-            pool_stamp = pool_dir.stat().st_mtime
-        except OSError:
-            pool_stamp = None  # a deleted pool is a new key, so the views notice at once
-        key = (str(self.path), json.dumps(choice, sort_keys=True), _judging_stamp(runs), pool_stamp)
-        if key not in _BASIS_CACHE:
+        runs, key = self.path.parent, self._basis_key(choice)
+        if (kept := _BASIS_CACHE.get(key)) is None:
             try:
                 frozen, judgments, _ = frozen_pool_for(self.path.name, runs.parent, pool=choice["pool"],
                                                        version=choice["version"], rubric=choice["rubric"])
@@ -424,8 +452,10 @@ class RunReader:
                     "note": f"Scored against a fixed set of graded passages, '{choice['pool']}' (version "
                             f"{choice['version']}). Any other run scored against this same set can be compared with "
                             "this one fairly (the theoeval compare command does it)."})
-            _BASIS_CACHE[key] = basis
-        return _BASIS_CACHE[key]
+            while len(_BASIS_CACHE) >= _BASES_KEPT:
+                _BASIS_CACHE.pop(next(iter(_BASIS_CACHE)), None)
+            kept = _BASIS_CACHE[key] = basis
+        return kept
 
     @cached_property
     def basis_grades(self) -> tuple[dict[tuple[str, str], tuple[int, list[str]]], dict[str, list[str]]]:
@@ -481,13 +511,7 @@ class RunReader:
                    (SELECT list(DISTINCT billing) FILTER (WHERE billing IS NOT NULL) FROM provider_spans) AS billing
         """)[0]
         sources, backends, billing = (sorted(r[k] or []) for k in ("sources", "backends", "billing"))
-        frozen, basis, _ = self.scoring_basis
-        if frozen:
-            # Scored against a saved grade list: say what made the grades the scores use: the
-            # passage grades that list counts, and every set grade (scoring reads set grades from
-            # all the basis judgments, the run's own included), not the run's other own grades.
-            counted = set(getattr(frozen, "counted", ()))
-            backends = sorted({str(j.backend) for j in basis if j.judgment_id in counted or j.task == "set"})
+        backends = self.graders(backends)
         notes = []
         if "fixture" in sources:
             notes.append("Practice data: the passages found, their scores and the timings are test data (written "
@@ -1012,6 +1036,7 @@ class RunStore:
 
     def __init__(self, home: Path | None = None):
         self.root = (home or default_home()) / "runs"
+        self._listing = threading.Lock()  # a page that gave up waiting does not stop its request, so they would pile up
 
     def _path(self, run_id: str) -> Path:
         if not _RUN_ID.match(run_id):
@@ -1028,6 +1053,10 @@ class RunStore:
         return path
 
     def runs(self) -> list[dict[str, Any]]:
+        with self._listing:
+            return self._runs()
+
+    def _runs(self) -> list[dict[str, Any]]:
         out = []
         if not self.root.exists():
             return out
