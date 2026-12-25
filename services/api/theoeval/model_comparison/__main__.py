@@ -53,7 +53,7 @@ async def _check(plan: Any) -> int:
             adapter = providers.ADAPTERS[e.provider](plan.spec.limits.timeout_seconds)
             words = f"reachable as {await adapter.available(e.model)}"
             if hasattr(adapter, "count"):
-                n = await adapter.count(adapter.body(await ask_for(plan.frozen[longest], plan.spec.prompt, e)))
+                n = await adapter.count(adapter.body(await ask_for(plan.frozen[longest], plan.spec.prompt_of(e), e)))
                 words += f"; the longest question is {n} tokens"
         except Exception as exc:  # noqa: BLE001 - each model is reported by itself
             words, bad = f"NOT reachable: {providers.failure(exc).text if hasattr(exc, 'status_code') or hasattr(exc, 'response') else exc}", bad + 1

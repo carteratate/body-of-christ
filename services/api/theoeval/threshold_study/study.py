@@ -227,7 +227,7 @@ async def repeats(run: RunDir, home: Path | None, arms: Mapping[str, Arm], cases
     for i in await items(plan, Store(spec.experiment, home)):
         if i.answer is None or i.case_id not in cases or i.entry.key not in arms:
             continue
-        ranked = await ranked_by(plan, i.entry, i.case_id, i.tries)
+        ranked = await ranked_by(plan, i.entry, i.case_id, i.tries, i.draw)
         assert ranked is not None
         got[i.entry.key][i.draw][i.case_id] = ranked[0]
     return got
