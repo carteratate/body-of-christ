@@ -19,7 +19,7 @@ from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.llm_rerank import openai_provider
 from app.rag.steps.rerank import RerankConfig
 from app.rag.steps.types import RetrievalPath
-from tests.helpers import luna_completion
+from tests.helpers import capture_steps, luna_completion, retrieval_row
 
 
 # --- production defaults ----------------------------------------------------
@@ -144,16 +144,6 @@ def test_hybrid_arm_pins_todays_production_genre_pick_and_reranker():
 
 # --- shared evaluation capture ----------------------------------------------
 
-def _row(i: int) -> dict:
-    return {
-        "id": f"00000000-0000-0000-0000-{i:012d}", "content": f"chunk {i}",
-        "reference": f"Ref {i}", "collection": "bible",
-        "document_id": "00000000-0000-0000-0000-000000000099",
-        "document_title": "Doc", "author": None, "anchor": None,
-        "position": i, "annotation": None,
-    }
-
-
 async def test_shared_capture_draws_hyde_once_per_distinct_hyde_config():
     configs = [
         PIPELINES["hyde_cohere_luna"],
@@ -162,32 +152,22 @@ async def test_shared_capture_draws_hyde_once_per_distinct_hyde_config():
         PIPELINES["hyde_cohere_luna_hydesample"],  # production HyDE, independent draw
     ]
     # Distinct rows per HyDE draw so a pool built from the wrong draw is detectable.
-    draws = iter([[_row(i) for i in range(0, 50)],
-                  [_row(i) for i in range(100, 150)],
-                  [_row(i) for i in range(200, 250)]])
+    draws = iter([[retrieval_row(i) for i in range(0, 50)],
+                  [retrieval_row(i) for i in range(100, 150)],
+                  [retrieval_row(i) for i in range(200, 250)]])
 
     async def vectors(*_a, **_kw):
         return {"bible": [RetrievalPath("hyde", next(draws))]}
 
-    with (
-        patch("app.rag.compare.shared_runner.embed.run", new=AsyncMock(return_value=[0.1])),
-        patch("app.rag.compare.shared_runner.hyde_s25.run",
-              new=AsyncMock(return_value={"bible": [[0.2]]})) as hyde,
-        patch("app.rag.compare.shared_runner.retrieve_vector.run",
-              new=AsyncMock(side_effect=vectors)),
-        patch("app.rag.compare.shared_runner.retrieve_fts.run",
-              new=AsyncMock(return_value={"bible": []})),
-        patch("app.rag.compare.shared_runner.fetch_positions.run",
-              new=AsyncMock(side_effect=lambda candidates: candidates)),
-    ):
+    with capture_steps(vector=AsyncMock(side_effect=vectors)) as steps:
         artifacts = await shared_runner.capture("q", ["bible"], 4, configs)
 
-    assert hyde.await_count == 3
-    assert hyde.await_args_list[0].kwargs == {}
-    assert hyde.await_args_list[1].kwargs == {
+    assert steps.hyde.await_count == 3
+    assert steps.hyde.await_args_list[0].kwargs == {}
+    assert steps.hyde.await_args_list[1].kwargs == {
         "passage_model": "gpt-6-luna", "genre_model": "gpt-5.6-luna",
     }
-    assert hyde.await_args_list[2].kwargs == {}
+    assert steps.hyde.await_args_list[2].kwargs == {}
 
     def ids(name: str) -> set[str]:
         return {c.chunk_id for c in artifacts.candidate_pools[name]["bible"]}
@@ -207,16 +187,7 @@ async def test_each_arm_reports_the_cost_of_its_own_hyde_draw():
         tracker.record("hyde", model, input_tokens=1_000_000, output_tokens=0)
         return {}
 
-    with (
-        patch("app.rag.compare.shared_runner.embed.run", new=AsyncMock(return_value=[0.1])),
-        patch("app.rag.compare.shared_runner.hyde_s25.run", new=hyde),
-        patch("app.rag.compare.shared_runner.retrieve_vector.run",
-              new=AsyncMock(return_value={"bible": []})),
-        patch("app.rag.compare.shared_runner.retrieve_fts.run",
-              new=AsyncMock(return_value={"bible": []})),
-        patch("app.rag.compare.shared_runner.fetch_positions.run",
-              new=AsyncMock(side_effect=lambda candidates: candidates)),
-    ):
+    with capture_steps(hyde=hyde):
         artifacts = await shared_runner.capture("q", ["bible"], 4, configs)
 
     assert artifacts.hyde_costs["hyde_cohere_luna"]["hyde"] == pytest.approx(0.20)

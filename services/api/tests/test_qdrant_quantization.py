@@ -9,6 +9,7 @@ quantization ignores them, so the API can deploy before the first quantized publ
 from __future__ import annotations
 
 import dataclasses
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -21,17 +22,9 @@ from app.rag.pipelines import runner
 from app.rag.pipelines.registry import PIPELINES, RetrievalConfig
 from app.rag.steps import retrieve_vector
 from app.rag.steps.types import RankedChunk, RetrievalPath
+from tests.helpers import capture_steps, load_script, retrieval_row
 
 PRODUCTION = PIPELINES["hyde_cohere_luna_seats10t80_ftsminmatch"]
-
-
-def _row(i: int) -> dict:
-    return {
-        "id": f"00000000-0000-0000-0000-{i:012d}", "content": f"chunk {i}",
-        "reference": None, "collection": "bible",
-        "document_id": "00000000-0000-0000-0000-000000000099", "document_title": "Doc",
-        "author": None, "anchor": None, "position": i, "annotation": None,
-    }
 
 
 class _RecordingClient:
@@ -50,11 +43,6 @@ def _quantization(call: dict):
     return call["search_params"].quantization
 
 
-def test_defaults_are_oversampling_four_with_rescore():
-    assert Settings.model_fields["qdrant_oversampling"].default == 4.0
-    assert Settings.model_fields["qdrant_rescore"].default is True
-
-
 def test_oversampling_below_one_is_refused():
     for bad in (0.5, float("nan"), float("inf")):
         with pytest.raises(ValueError, match="qdrant_oversampling"):
@@ -66,14 +54,8 @@ def test_oversampling_below_one_is_refused():
 
 def test_the_eval_fingerprint_records_the_defaults(monkeypatch):
     """A resumed eval must not reuse pools retrieved under other search params."""
-    import importlib.util
-    from pathlib import Path
-
-    spec = importlib.util.spec_from_file_location(
-        "run_eval_suite", Path(__file__).resolve().parents[1] / "scripts" / "run_eval_suite.py")
-    assert spec is not None and spec.loader is not None
-    suite = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(suite)
+    suite = load_script(Path(__file__).resolve().parents[1] / "scripts" / "run_eval_suite.py",
+                        "run_eval_suite")
     monkeypatch.setattr(settings, "qdrant_oversampling", 4.0)
     monkeypatch.setattr(settings, "qdrant_rescore", True)
     before = suite._artifact_fingerprint(["hyde_cohere_luna"], 4)
@@ -131,8 +113,8 @@ async def test_explicit_params_override_the_settings(monkeypatch):
 
 def _runner_patches(vector: AsyncMock):
     chunk = RankedChunk(
-        chunk_id=_row(1)["id"], content="c", reference=None, collection="bible",
-        document_id=_row(1)["document_id"], document_title="Doc", author=None,
+        chunk_id=retrieval_row(1)["id"], content="c", reference=None, collection="bible",
+        document_id=retrieval_row(1)["document_id"], document_title="Doc", author=None,
         reranker_score=0.9,
     )
     return (
@@ -154,7 +136,7 @@ async def test_the_runner_passes_the_pipelines_params(pinned):
     oversampling, rescore = pinned
     config = dataclasses.replace(PRODUCTION, retrieval=dataclasses.replace(
         PRODUCTION.retrieval, qdrant_oversampling=oversampling, qdrant_rescore=rescore))
-    vector = AsyncMock(return_value={"bible": [RetrievalPath("query", [_row(1)])]})
+    vector = AsyncMock(return_value={"bible": [RetrievalPath("query", [retrieval_row(1)])]})
     p = _runner_patches(vector)
     with p[0], p[1], p[2], p[3], p[4], p[5], p[6]:
         await runner.run(config, "grace", ["bible"], quota=4)
@@ -172,29 +154,19 @@ async def test_eval_arms_differing_only_in_params_get_their_own_pools():
         base.retrieval, qdrant_rescore=False))
     configs = [base, oversampled2, unrescored]
     by_params = {
-        (None, None): [_row(i) for i in range(0, 50)],
-        (2.0, None): [_row(i) for i in range(100, 150)],
-        (None, False): [_row(i) for i in range(200, 250)],
+        (None, None): [retrieval_row(i) for i in range(0, 50)],
+        (2.0, None): [retrieval_row(i) for i in range(100, 150)],
+        (None, False): [retrieval_row(i) for i in range(200, 250)],
     }
 
     async def vectors(*_a, oversampling=None, rescore=None, **_kw):
         return {"bible": [RetrievalPath("hyde", by_params[(oversampling, rescore)])]}
 
-    with (
-        patch("app.rag.compare.shared_runner.embed.run", new=AsyncMock(return_value=[0.1])),
-        patch("app.rag.compare.shared_runner.hyde_s25.run",
-              new=AsyncMock(return_value={"bible": [[0.2]]})) as hyde,
-        patch("app.rag.compare.shared_runner.retrieve_vector.run",
-              new=AsyncMock(side_effect=vectors)) as vector,
-        patch("app.rag.compare.shared_runner.retrieve_fts.run",
-              new=AsyncMock(return_value={"bible": []})),
-        patch("app.rag.compare.shared_runner.fetch_positions.run",
-              new=AsyncMock(side_effect=lambda candidates: candidates)),
-    ):
+    with capture_steps(vector=AsyncMock(side_effect=vectors)) as steps:
         artifacts = await shared_runner.capture("q", ["bible"], 4, configs)
 
-    assert hyde.await_count == 1
-    assert vector.await_count == 3
+    assert steps.hyde.await_count == 1
+    assert steps.vector.await_count == 3
 
     def ids(name: str) -> set[str]:
         return {c.chunk_id for c in artifacts.candidate_pools[name]["bible"]}

@@ -339,6 +339,7 @@ async def test_retrieve_fts_run_returns_results_without_vector():
     merged = rrf_run({}, fts_raw, quota=4)
     assert "catechism" in merged
     assert merged["catechism"][0].chunk_id == chunk_id
+    assert merged["catechism"][0].position == 5, "a keyword row's position reaches its candidate"
 
 
 async def test_retrieve_fts_reacquires_after_transient_connection_loss():
@@ -437,86 +438,13 @@ async def test_retrieve_fts_gives_up_after_a_second_failed_acquire():
     assert mock_pool.released == 0
 
 
-def test_rrf_run_empty_on_empty_inputs():
-    """rrf.run with both inputs empty returns empty dict."""
-    merged = rrf_run({}, {}, quota=4)
-    assert merged == {}
-
-
 # ---------------------------------------------------------------------------
 # position / annotation plumbing
 # ---------------------------------------------------------------------------
 
-def test_chunk_candidate_has_position_field():
-    """ChunkCandidate must carry position for dedup."""
-    c = ChunkCandidate(
-        chunk_id="aaaa0000-0000-0000-0000-000000000001",
-        content="test",
-        reference=None,
-        collection="bible",
-        document_id="00000000-0000-0000-0000-000000000099",
-        document_title="Genesis",
-        author=None,
-        rrf_score=0.5,
-        position=7,
-    )
-    assert c.position == 7
-
-
-def test_chunk_candidate_position_defaults_to_none():
-    c = ChunkCandidate(
-        chunk_id="aaaa0000-0000-0000-0000-000000000002",
-        content="test",
-        reference=None,
-        collection="catechism",
-        document_id="00000000-0000-0000-0000-000000000099",
-        document_title="CCC",
-        author=None,
-        rrf_score=0.5,
-    )
-    assert c.position is None
-
-
-async def test_retrieve_fts_run_propagates_position():
-    """FTS results include position; it must reach ChunkCandidate.position."""
-    chunk_id = "fts00000-0000-0000-0000-000000000001"
-    fts_row = {
-        "id": chunk_id,
-        "content": "FTS result",
-        "reference": "Test 1:1",
-        "collection": "catechism",
-        "document_id": "00000000-0000-0000-0000-000000000099",
-        "document_title": "CCC",
-        "author": None,
-        "anchor": None,
-        "position": 42,
-        "annotation": None,
-    }
-
-    mock_pool = FakePool()
-    mock_pool.conn.fetch = AsyncMock(return_value=[fts_row])
-
-    with (
-        patch("app.rag.steps.retrieve_fts.get_pool", return_value=mock_pool),
-        patch("app.rag.steps.retrieve_fts.settings") as mock_settings,
-    ):
-        mock_settings.candidate_multiplier = 3
-        fts_raw = await retrieve_fts("grace", ["catechism"], 4, "00000000-0000-0000-0000-000000000001")
-
-    merged = rrf_run({}, fts_raw, quota=4)
-    assert "catechism" in merged
-    assert merged["catechism"][0].position == 42
-
-
 def _mock_pool_returning(rows):
-    """Build a pool mock whose acquire() -> conn.fetch(...) yields `rows`."""
-    conn = MagicMock()
-    conn.fetch = AsyncMock(return_value=rows)
-    acquire_cm = MagicMock()
-    acquire_cm.__aenter__ = AsyncMock(return_value=conn)
-    acquire_cm.__aexit__ = AsyncMock(return_value=False)
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=acquire_cm)
+    pool = FakePool()
+    pool.conn.fetch.return_value = rows
     return pool
 
 

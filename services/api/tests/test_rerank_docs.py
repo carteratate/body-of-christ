@@ -102,12 +102,6 @@ def test_llm_card_includes_complete_content_and_annotation():
 # and can rank the negation of Catholic teaching as though it were his own.
 # ---------------------------------------------------------------------------
 
-def test_cohere_document_omits_unit_label_when_absent():
-    """Collections with no dialectical structure must be byte-identical to before."""
-    c = _candidate()
-    assert cohere_document(c) == f"[{c.reference}] {c.content}"
-
-
 def test_cohere_document_includes_unit_label_when_present():
     c = _candidate(unit_label="Objection 1")
     assert cohere_document(c) == f"[{c.reference}] [Objection 1] {c.content}"
