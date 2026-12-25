@@ -65,10 +65,6 @@ class Retirements:
     problems: list[str] = field(default_factory=list)
 
 
-def rule_for(reason: str) -> str:
-    return _RULES.get(reason, "other")
-
-
 def render_church_act(act: dict | None) -> str | None:
     """"Second Council of Constantinople, anathema 11, 553": the issuer, the act and the
     year of the registry entry's Church act."""
@@ -89,7 +85,7 @@ def tombstone(entry: dict, *, entity: str, id: str, document_id: str, snapshot: 
     """The tombstone row a removal-registry entry yields (D11)."""
     return {"entity": entity, "id": id, "document_id": document_id, "retired_at": at,
             "publish_id": release, "removal_key": entry["id"],
-            "rule": rule_for(entry["reason"]), "reason_code": entry["reason"],
+            "rule": _RULES.get(entry["reason"], "other"), "reason_code": entry["reason"],
             "public_reason": entry["tombstone"],
             "church_act": render_church_act(entry.get("church_act")), "snapshot": snapshot}
 

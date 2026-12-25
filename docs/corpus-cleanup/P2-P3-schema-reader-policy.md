@@ -497,7 +497,7 @@ The query that produced this table is kept in 3.1's Acceptance checks so it can 
     - `test_every_live_id_is_kept_or_explained`: a build that drops a live ID with no registry entry and no redirect fails the report, and one that re-keys a known unit fails it too.
     - `test_only_unknown_units_get_new_ids`: a restored verse gets a new ID from `identity.passage_id`, and the stage lists it.
     - `test_new_ids_are_inserted` and `test_removed_ids_are_retired_with_tombstones`, with the user rows still present.
-    - `test_unexplained_retirement_stops_the_stage` (D4), and `test_failed_apply_leaves_live_untouched`, which forces a failure after step 4 and asserts live rows are byte-identical to before.
+    - `test_unexplained_retirement_stops_the_stage` (D4), and `test_a_failing_remap_rolls_the_apply_back`, which forces a failure after the retirements and asserts live rows are byte-identical to before.
     - `test_redirects_written_for_renumbered_and_split`.
     - `test_retired_positions_never_collide`: two successive publishes that each retire rows of the same document, and a third that adds passages, all succeed.
     - `test_reappearing_id_is_unretired`.

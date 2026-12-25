@@ -5,17 +5,13 @@ import asyncio
 import gzip
 import json
 import os
-import shutil
-import subprocess
-import tempfile
 from contextlib import asynccontextmanager
-from pathlib import Path
 
 import pytest
 
 from checks.health import load_snapshot
 from scripts import export_live_snapshot as E
-from tests.pg_corpus import postgres_unavailable
+from tests import pg_corpus
 
 DOC = "11111111-1111-1111-1111-111111111111"
 P1 = "22222222-2222-2222-2222-222222222222"
@@ -230,30 +226,11 @@ SCHEMA = f"""
 """
 
 
-def _run(args):
-    result = subprocess.run(args, capture_output=True, text=True, timeout=30)
-    assert result.returncode == 0, result.stdout + result.stderr
-
-
 @pytest.fixture()
 def database():
-    if os.geteuid() == 0:
-        postgres_unavailable("initdb cannot run as root")
-    if not all(shutil.which(c) for c in ("initdb", "pg_ctl")):
-        postgres_unavailable("local PostgreSQL tools are unavailable")
-    short_tmp = "/private/tmp" if Path("/private/tmp").is_dir() else "/tmp"
-    with tempfile.TemporaryDirectory(prefix="tc-export-", dir=short_tmp) as directory:
-        root = Path(directory)
-        (root / "socket").mkdir()
-        _run(["initdb", "-D", str(root / "data"), "-U", "postgres", "-A", "trust",
-              "--no-instructions"])
-        _run(["pg_ctl", "-D", str(root / "data"), "-o",
-              f"-c listen_addresses='' -c unix_socket_directories='{root / 'socket'}' "
-              "-c fsync=off", "-l", str(root / "server.log"), "-w", "start"])
-        try:
-            yield str(root / "socket")
-        finally:
-            _run(["pg_ctl", "-D", str(root / "data"), "-m", "immediate", "-w", "stop"])
+    cluster, stop = pg_corpus.start_server()
+    yield str(cluster.socket)
+    stop()
 
 
 def test_export_against_postgres_reads_everything_and_cannot_write(database, tmp_path):

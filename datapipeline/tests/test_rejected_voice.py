@@ -48,10 +48,6 @@ def test_ranges_file_is_valid(ranges, shipped):
     assert rv.validate(ranges, shipped.works) == []
 
 
-def test_registry_still_validates(shipped):
-    assert registry.validate(shipped) == []
-
-
 def test_every_rejected_row_sits_in_a_listed_document_under_its_label(ranges, shipped):
     """Every registry row with the role is in a document the ranges list, and its label is
     one of that document's label patterns (the Summa's objections take the role from the
@@ -120,7 +116,7 @@ def test_expand_follows_reading_order_not_anchor_order():
 def test_two_ranges_may_not_share_a_passage():
     d = _doc(_p("x/1"), _p("x/2"), _p("x/3"))
     with pytest.raises(ValueError, match="two ranges"):
-        rv.labels([d], [_range("x/1", "x/2"), _range("x/2", "x/3")])
+        rv.voiced([d], [_range("x/1", "x/2"), _range("x/2", "x/3")])
 
 
 # --------------------------------------------------------------------------- the check

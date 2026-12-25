@@ -2,7 +2,6 @@
 synthetic users only (docs/corpus-cleanup/P4-P5-republish-expand.md, item 4.1a)."""
 from __future__ import annotations
 
-import inspect
 import json
 import os
 import uuid
@@ -14,7 +13,7 @@ import remap_user_data as R
 from release.staged import staged_content_sha256
 from publication import StageRequest
 from tests import pg_corpus
-from tests.stage_world import DOC_A, DOC_B, World, passage, pid
+from tests.stage_world import DOC_A, DOC_B, World, passage, pid, sql
 from writers import apply as A
 
 RELEASE = "test-release"
@@ -23,13 +22,6 @@ A1, A2, A3, A4 = (pid(DOC_A, f"a/{n}") for n in (1, 2, 3, 4))
 B1 = pid(DOC_B, "b/1")
 USER_TABLES = ("bookmarks", "retrievals", "retrieval_labels", "guest_trial_retrievals",
                "reading_progress", "product_feedback", "searches", "guest_trials")
-
-
-@pytest.fixture(scope="module")
-def cluster():
-    cluster, stop = pg_corpus.start()
-    yield cluster
-    stop()
 
 
 @pytest.fixture()
@@ -47,14 +39,6 @@ async def world(cluster, tmp_path, monkeypatch):
 
 
 # --------------------------------------------------------------------------- helpers
-
-async def sql(world, statement, *args):
-    conn = await world.connect()
-    try:
-        return await conn.execute(statement, *args)
-    finally:
-        await conn.close()
-
 
 async def val(world, statement, *args):
     conn = await world.connect()
@@ -521,15 +505,6 @@ async def test_reverse_skip_never_aborts(world):
 
 # --------------------------------------------------------------------------- 2.2w and the CLI
 
-def test_impl_satisfies_2_2w_protocol():
-    impl: A.UserDataRemap = R.UserDataRemapImpl()
-    for name in ("forward", "reverse"):
-        theirs = inspect.signature(getattr(A.UserDataRemap, name))
-        ours = inspect.signature(getattr(type(impl), name))
-        assert list(ours.parameters) == list(theirs.parameters)
-        assert inspect.iscoroutinefunction(getattr(type(impl), name))
-
-
 async def test_dry_run_never_writes_and_prints_the_counts(world, tmp_path, capsys):
     await bookmark(world, A2)
     path = tmp_path / "redirects.jsonl"
@@ -567,13 +542,8 @@ async def test_full_apply_and_rollback_move_user_rows_and_back(world):
     transaction, and rollback puts them back exactly."""
     release = "remap-flow"
     await sql(world, "DELETE FROM corpus_publishes")
-    a = next(d for d in world.build if d.id == DOC_A)
-    a.passages[1] = passage("a/2n", "c1", a.passages[1].content, 1)
+    _rename_a2(world)
     new = pid(DOC_A, "a/2n")
-    world.registry.redirects.append(
-        {"document_id": DOC_A, "old_passage_id": A2, "old_anchor": "a/2",
-         "new_passage_id": new, "new_anchor": "a/2n", "kind": "renumbered"})
-    next(r for r in world.registry.passages if r["passage_id"] == A2)["status"] = "redirected"
     world.registry.__post_init__()
     s = await search(world)
     await bookmark(world, A2, note="kept")

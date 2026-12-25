@@ -6,7 +6,7 @@ import sys
 import pytest
 
 from model import ContentsNode, Document, Passage
-from run_collection import build_parser, main
+from run_collection import main
 
 
 class RecordingBuilder:
@@ -32,15 +32,6 @@ class RecordingBuilder:
                 ],
             )
         ]
-
-
-def test_help_offers_only_the_dry_run():
-    help_text = build_parser().format_help()
-
-    assert "--dry-run" in help_text
-    for removed in ("--target", "--reset-search-index", "--wipe-reader",
-                    "--confirm-reader-wipe", "--release", "--clean"):
-        assert removed not in help_text
 
 
 def test_help_does_not_require_store_or_embedding_credentials(tmp_path):

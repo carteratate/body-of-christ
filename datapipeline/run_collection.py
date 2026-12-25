@@ -1,9 +1,6 @@
 """Build and check one TheoCorpus collection without writing anything (a dry run).
 
-Publishing goes through `publish.py` (2.2w): stage, report, apply. This command no
-longer writes, and its old `--target`, `--wipe-reader`, `--confirm-reader-wipe` and
-`--reset-search-index` flags are gone, since each wrote to or deleted from the live
-stores.
+Publishing goes through `publish.py` (2.2w): stage, report, apply.
 """
 from __future__ import annotations
 
