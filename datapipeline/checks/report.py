@@ -56,7 +56,6 @@ COVERAGE_ENTRY_BELOW = 95.0
 # their check ids and known defects keep the source names.
 COLLECTIONS = tuple(sorted(SOURCE_BUILDS))
 SECTION_COLLECTIONS = ("apostolic-exhortations", "councils", "encyclicals", "papal-documents")
-THML_COLLECTIONS = ("church-fathers", "medieval")
 FAMILIES = ("bible_verses", "ccc_paragraphs", "canons", "summa_articles",
             "numbered_paragraphs", "thml_chapters")
 
@@ -194,13 +193,13 @@ def run(collections: list[str] | tuple[str, ...] = COLLECTIONS,
         elif collection == "summa":
             articles = seq.summa_article_list(os.path.join(sources, "summa", "summa.xml"))
             result.sequence.setdefault("summa_articles", {})[collection] = \
-                seq.summa_articles(documents, units, articles)
+                seq.summa_articles(documents, articles)
             result.summa_articles = seq.summa_article_coverage(
-                documents, units, {a[0] for a in articles})
-        if collection in SECTION_COLLECTIONS or collection in THML_COLLECTIONS:
+                documents, units, set(articles))
+        if collection in SECTION_COLLECTIONS or collection in content.THML_COLLECTIONS:
             placed = documents_by_file(collection, documents, files, sources)
             for f in files:
-                if collection in THML_COLLECTIONS:
+                if collection in content.THML_COLLECTIONS:
                     result.sequence.setdefault("thml_chapters", {})[f"{collection}/{f}"] = \
                         seq.thml_chapters(placed[f], units_by_file[f], editorial_divs(f))
                 elif collection != "councils" or f.startswith("vat2-"):
@@ -393,8 +392,6 @@ def baseline_json(result: RunResult, measured_on: str, previous: dict | None = N
     previous = previous or {}
     ran = set(result.coverage)
     old_measured = previous.get("measured_on") or {}
-    if isinstance(old_measured, str):      # an older baseline: one label for all
-        old_measured = {k.split("/", 1)[0]: old_measured for k in previous.get("files", {})}
     measured = {c: m for c, m in old_measured.items() if c not in ran}
     files = {k: v for k, v in previous.get("files", {}).items()
              if k.split("/", 1)[0] not in ran}

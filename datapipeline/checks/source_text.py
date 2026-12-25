@@ -28,6 +28,7 @@ import html
 import json
 import os
 import re
+from functools import cache
 from glob import glob
 from typing import NamedTuple
 
@@ -143,43 +144,36 @@ def editorial_own_text(source_file: str, path: str = EDITORIAL_DIVS_PATH) -> set
                 if r["file"] == source_file and r.get("own_text")}
 
 
-REMOVALS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                             "registry", "removals.json")
-_removed_paragraphs: dict[str, frozenset[str]] = {}
+REGISTRY_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "registry")
+REMOVALS_PATH = os.path.join(REGISTRY_DIR, "removals.json")
+WORKS_PATH = os.path.join(REGISTRY_DIR, "works.json")
 
 
-def removed_paragraphs(path: str = REMOVALS_PATH) -> frozenset[str]:
+@cache
+def removed_paragraphs() -> frozenset[str]:
     """The sha1s of whole paragraphs the removal registry's `span` entries take out of a
     chapter that stays, as `ingest.editorial.span_sha1` keys them: rule G's editor lines
     (1.8a: a translator's credit, an "Argument", a letter's title line), the longer
     Ignatian recension (rule B) and the commentators in Peter's canons (1.8c). The
     registry explains them, so they are apparatus, not body the build lost."""
-    if path not in _removed_paragraphs:
-        with open(path, encoding="utf-8") as f:
-            _removed_paragraphs[path] = frozenset(
-                e["span"]["sha1"] for e in json.load(f)
-                if e.get("scope") == "span" and (e.get("span") or {}).get("sha1"))
-    return _removed_paragraphs[path]
+    with open(REMOVALS_PATH, encoding="utf-8") as f:
+        return frozenset(e["span"]["sha1"] for e in json.load(f)
+                         if e.get("scope") == "span" and (e.get("span") or {}).get("sha1"))
 
 
-_withheld_canons: dict[str, frozenset[str]] = {}
-
-
-def withheld_canons(path: str = REMOVALS_PATH) -> frozenset[str]:
+@cache
+def withheld_canons() -> frozenset[str]:
     """The canon numbers whose passage the removal registry retires because their current
     text has no English (rule E, 1.5b)."""
-    if path not in _withheld_canons:
-        with open(path, encoding="utf-8") as f:
-            _withheld_canons[path] = frozenset(
-                e["anchor"].split("/")[1] for e in json.load(f)
-                if e.get("collection") == "canon-law" and e.get("scope") == "passage"
-                and e.get("reason") == "translation-in-preparation"
-                and re.fullmatch(r"can/\d+", e.get("anchor") or "")
-                and not e.get("closed_by"))
-    return _withheld_canons[path]
+    with open(REMOVALS_PATH, encoding="utf-8") as f:
+        return frozenset(
+            e["anchor"].split("/")[1] for e in json.load(f)
+            if e.get("collection") == "canon-law" and e.get("scope") == "passage"
+            and e.get("reason") == "translation-in-preparation"
+            and re.fullmatch(r"can/\d+", e.get("anchor") or "")
+            and not e.get("closed_by"))
 
-
-_withheld_chapters: dict[str, frozenset[tuple[str, str]]] = {}
 
 # (ThML file, div id) of each chapter whose untranslated text another edition's English
 # replaces: ANF's Latin Stromata III, built from Chadwick's translation (#399). Its Latin
@@ -193,73 +187,67 @@ def _norm_title(text: str) -> str:
     return " ".join(re.findall(r"\w+", text.lower()))
 
 
-def withheld_chapters(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
+def _fathers_source_keys() -> dict[str, str]:
+    """Each Church Fathers document's `source_key` without its collection, by document ID."""
+    with open(WORKS_PATH, encoding="utf-8") as f:
+        return {w["document_id"]: w["source_key"].split("/", 1)[1]
+                for w in json.load(f) if w["collection"] == "church-fathers"}
+
+
+def _chapters_retired_whole(retired: set[str]) -> set[tuple[str, str]]:
+    """(ThML file, div id) of each Church Fathers chapter every registry row of which is
+    in `retired` (passage IDs). A row's anchor is `<div>` or `<div>/<piece>`, and its work's
+    `source_key` names the file."""
+    keys = _fathers_source_keys()
+    chapters: dict[tuple[str, str], bool] = {}
+    rows_path = os.path.join(REGISTRY_DIR, "passages", "church-fathers.jsonl")
+    if os.path.exists(rows_path):
+        with open(rows_path, encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                if r["status"] == "redirected" or r["document_id"] not in keys:
+                    continue
+                key = (keys[r["document_id"]].split("#")[0],
+                       r["anchor"].split("#")[0].split("/")[0])
+                chapters[key] = chapters.get(key, True) and r["passage_id"] in retired
+    return {k for k, whole in chapters.items() if whole}
+
+
+@cache
+def withheld_chapters() -> frozenset[tuple[str, str]]:
     """(ThML file, div id) of each chapter every passage of which the removal registry
     retires because no English exists (rule E, 3.3): Divine
     Institutes VI.23, On the Workmanship of God 12. A chapter that keeps a passage is
-    not listed; its Latin paragraphs are `mostly_foreign`. Read from the registry files
-    beside `path`: a passage row's anchor is `<div>` or `<div>/<piece>`, and its work's
-    `source_key` names the file."""
-    if path not in _withheld_chapters:
-        folder = os.path.dirname(path)
-        with open(path, encoding="utf-8") as f:
-            retired = {e["passage_id"] for e in json.load(f)
-                       if e.get("collection") == "church-fathers"
-                       and e.get("scope") == "passage" and not e.get("closed_by")
-                       and e.get("reason") == "translation-in-preparation"}
-        with open(os.path.join(folder, "works.json"), encoding="utf-8") as f:
-            files = {w["document_id"]: w["source_key"].split("/", 1)[1].split("#")[0]
-                     for w in json.load(f) if w["collection"] == "church-fathers"}
-        rows_path = os.path.join(folder, "passages", "church-fathers.jsonl")
-        chapters: dict[tuple[str, str], bool] = {}     # → every row retired for rule E
-        if os.path.exists(rows_path):
-            with open(rows_path, encoding="utf-8") as f:
-                for line in f:
-                    r = json.loads(line)
-                    if r["status"] == "redirected" or r["document_id"] not in files:
-                        continue
-                    key = (files[r["document_id"]], r["anchor"].split("/")[0])
-                    chapters[key] = chapters.get(key, True) and r["passage_id"] in retired
-        _withheld_chapters[path] = frozenset(k for k, v in chapters.items() if v)
-    return _withheld_chapters[path]
+    not listed; its Latin paragraphs are `mostly_foreign`. Read from the registry
+    files."""
+    with open(REMOVALS_PATH, encoding="utf-8") as f:
+        retired = {e["passage_id"] for e in json.load(f)
+                   if e.get("collection") == "church-fathers"
+                   and e.get("scope") == "passage" and not e.get("closed_by")
+                   and e.get("reason") == "translation-in-preparation"}
+    return frozenset(_chapters_retired_whole(retired))
 
 
 # A duplicate (5.6a: Basil's Letter 167, kept as Gregory of Nazianzus's Letter 66 in his
 # own letters) is taken out on purpose too.
 _EXCLUDING_REASONS = ("rule-a", "rule-b", "rule-c", "duplicate")
-_excluded_divs: dict[str, frozenset[tuple[str, str]]] = {}
 
 
-def excluded_divs(path: str = REMOVALS_PATH) -> frozenset[tuple[str, str]]:
+@cache
+def excluded_divs() -> frozenset[tuple[str, str]]:
     """(ThML file, div id) of each unit rules A to C take out of the corpus (3.1): the
     work div of a document an open `document` entry retires, and each chapter every
     passage of which open `passage` entries retire (Treatises I and III among Cyprian's,
     Hippolytus's undatable works, Book VIII before its canons). Everything inside one is
-    "excluded". Read from the registry files beside `path`, as `withheld_chapters` is."""
-    if path not in _excluded_divs:
-        folder = os.path.dirname(path)
-        with open(path, encoding="utf-8") as f:
-            entries = [e for e in json.load(f) if e.get("collection") == "church-fathers"
-                       and e.get("reason") in _EXCLUDING_REASONS and not e.get("closed_by")]
-        with open(os.path.join(folder, "works.json"), encoding="utf-8") as f:
-            keys = {w["document_id"]: w["source_key"].split("/", 1)[1]
-                    for w in json.load(f) if w["collection"] == "church-fathers"}
-        out = {tuple(keys[e["document_id"]].split("#", 1)) for e in entries
-               if e["scope"] == "document" and "#" in keys[e["document_id"]]}
-        retired = {e["passage_id"] for e in entries if e["scope"] == "passage"}
-        chapters: dict[tuple[str, str], bool] = {}     # → every row retired by 3.1
-        rows_path = os.path.join(folder, "passages", "church-fathers.jsonl")
-        if os.path.exists(rows_path):
-            with open(rows_path, encoding="utf-8") as f:
-                for line in f:
-                    r = json.loads(line)
-                    if r["status"] == "redirected" or r["document_id"] not in keys:
-                        continue
-                    key = (keys[r["document_id"]].split("#")[0],
-                           r["anchor"].split("#")[0].split("/")[0])
-                    chapters[key] = chapters.get(key, True) and r["passage_id"] in retired
-        _excluded_divs[path] = frozenset(out | {k for k, v in chapters.items() if v})
-    return _excluded_divs[path]
+    "excluded". Read from the registry files."""
+    with open(REMOVALS_PATH, encoding="utf-8") as f:
+        entries = [e for e in json.load(f) if e.get("collection") == "church-fathers"
+                   and e.get("reason") in _EXCLUDING_REASONS and not e.get("closed_by")]
+    keys = _fathers_source_keys()
+    out = {tuple(keys[e["document_id"]].split("#", 1)) for e in entries
+           if e["scope"] == "document" and "#" in keys[e["document_id"]]}
+    return frozenset(out | _chapters_retired_whole(
+        {e["passage_id"] for e in entries if e["scope"] == "passage"}))
 
 
 # Volumes only some works of which are built, by file: the work divs measured. Text outside
@@ -561,28 +549,6 @@ def description_leaks(descriptions: dict[str, str], passages) -> list[tuple[str,
                     if content[i:i + n] in windows), None)
         if hit is not None:
             out.append((hit, p.anchor))
-    return out
-
-
-def thml_divs(path: str) -> list[tuple[str, int, str, str]]:
-    """Every div1 to div6 of a ThML file as (id, level, title, region), in order."""
-    root = _read_thml(path)
-    out: list[tuple[str, int, str, str]] = []
-
-    def walk(el, region: str) -> None:
-        for child in el:
-            tag = child.tag if isinstance(child.tag, str) else ""
-            if tag in _THML_DIVS:
-                r = _thml_div_region(child.get("title") or "", region)
-                if (os.path.basename(path), child.get("id")) in _MISTITLED_DIVS:
-                    r = region
-                out.append((child.get("id") or "", int(tag[3:]),
-                            " ".join((child.get("title") or "").split()), r))
-                walk(child, r)
-            else:
-                walk(child, region)
-
-    walk(root, "body")
     return out
 
 
@@ -1131,65 +1097,6 @@ def usfm_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
 
 # --------------------------------------------------------------------------- CCC
 
-def _ccc_heading(para: dict, text: str) -> bool:
-    """An unnumbered, unindented short line not ending in ":" or ";" is a heading in
-    ccc.json; indented lines are quotations inside the paragraph before them."""
-    t = text.strip()
-    return ("indent" not in (para.get("attrs") or {}) and len(t) < 120
-            and not t.endswith((":", ";", ",")))
-
-
-def ccc_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
-    """ccc.json (Catechism). One unit per numbered paragraph, unit_id the CCC number.
-    Unnumbered paragraphs that follow a numbered one (indented quotations, the
-    continuation of a paragraph) belong to it; unnumbered paragraphs before the first
-    number of a page are "heading". Footnotes are "note"."""
-    source_file = source_file or os.path.basename(path)
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    nodes = data.get("page_nodes", {})
-
-    def order(key: str) -> int:
-        try:
-            return int(key.split("-", 1)[1])
-        except (IndexError, ValueError):
-            return 0
-
-    units: list[SourceUnit] = []
-    for key in sorted(nodes, key=order):
-        node = nodes[key]
-        number: int | None = None
-        parts: list[str] = []
-
-        def flush() -> None:
-            if number is not None and parts:
-                units.append(SourceUnit(source_file, str(number), "\n".join(parts), "body"))
-
-        for para in node.get("paragraphs", []):
-            elements = para.get("elements", [])
-            refs = [e.get("ref_number") for e in elements
-                    if e.get("type") == "ref-ccc" and e.get("ref_number") is not None]
-            text = " ".join(e.get("text", "") for e in elements
-                            if e.get("type") == "text" and e.get("text"))
-            if refs:
-                flush()
-                number, parts = refs[0], [text] if text.strip() else []
-            elif not text.strip():
-                continue
-            elif number is None or _ccc_heading(para, text):
-                flush()          # keep source order: the paragraph so far, then the heading
-                parts = []
-                units.append(SourceUnit(source_file, None, text, "heading"))
-            else:
-                parts.append(text)
-        flush()
-        for note_number, note in (node.get("footnotes") or {}).items():
-            text = " ".join(r.get("text") or "" for r in note.get("refs", []))
-            if text.strip():
-                units.append(SourceUnit(source_file, f"n{note_number}", text, "note"))
-    return units
-
-
 def ccc_us_units(path: str, source_file: str | None = None) -> list[SourceUnit]:
     """us-edition/ccc-us.json (the Catechism's words since #279). One "body" unit per
     numbered paragraph, unit_id the CCC number; headings and Part, Section, Chapter and
@@ -1391,6 +1298,4 @@ def file_units(collection: str, source_file: str, sources: str = SOURCES) -> lis
         return usfm_units(path, source_file)
     if source_file.endswith("ccc-us.json"):
         return ccc_us_units(path, source_file)
-    if source_file.endswith(".json"):
-        return ccc_units(path, source_file)
     raise ValueError(f"no extractor for {source_file}")

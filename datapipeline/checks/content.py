@@ -86,6 +86,7 @@ from checks.structure import (load_summa_corrections, summa_articles_built,
                               summa_role)
 import registry
 from identity import unit_anchor
+from ingest.editorial import AUTHORIAL_ARGUMENTS, CHAPTER_TITLE_WORKS
 from ingest.pieces import unit_reference
 from model import Document
 from registry import rejected_voice as rv
@@ -239,25 +240,10 @@ def summa_reference_has_question(documents: list[Document]) -> Failures:
 
 # --------------------------------------------------------------------------- editorial
 
+# The patterns are the check's own, apart from the adapter's in `ingest.editorial`; the
+# lists of works are decisions, so it reads the adapter's.
 ARGUMENT_LINE = re.compile(r"^(Chapter [IVXLC]+\.?\s*[—-]*\s*)?Argument\s*[.:—]")
-# R4 (docs/research/R4-refutation.md): the Refutation's book summaries are Hippolytus's own.
-AUTHORIAL_ARGUMENTS = frozenset({"church-fathers/third-century-2.xml#iii.iii"})
 CHAPTER_TITLE_LINE = re.compile(r"^(?:Chapter|Chap\.) [IVXLC\d]+\.?\s*[—–-]+\s*\S")
-# The works whose chapter titles are a later editor's (Decision log "Editors' chapter
-# titles in passage text", 9 Oct 2026), by source key: On the Trinity, the Enchiridion, On
-# the Catechising of the Uninstructed, Faith and the Creed and On Christian Doctrine (NPNF,
-# 1.8b, which split the treatise volume into its works); the Banquet, On the Apparel of
-# Women and To His Wife (ANF, 1.8a). City of God's titles are the ancient capitula and stay.
-CHAPTER_TITLE_WORKS = frozenset({
-    "church-fathers/on-the-holy-trinity.xml#iv.i",
-    "church-fathers/on-the-holy-trinity.xml#iv.ii",
-    "church-fathers/on-the-holy-trinity.xml#iv.iii",
-    "church-fathers/on-the-holy-trinity.xml#iv.iv",
-    "church-fathers/city-of-god.xml#v",
-    "church-fathers/third-century-3.xml#xi.iii",
-    "church-fathers/third-century.xml#iii.iii",
-    "church-fathers/third-century.xml#iii.v",
-})
 PROVENANCE_LINE = re.compile(
     r"(?<![\w\[])(?:Mai|Script\.\s?[Vv]et\.|Gallandi|Galland|Apud|Fabricius|Combefis|Pitra|"
     r"Bandini|Routh|Lambecius|Ex Leontio|Ex Leontii|Spicil\.)(?=\W).*?"
@@ -508,8 +494,6 @@ def narrative_of_author_death(works: list[dict]) -> Failures:
 
 
 def load_works(path: str = WORKS_PATH) -> list[dict]:
-    if not os.path.exists(path):
-        return []
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 

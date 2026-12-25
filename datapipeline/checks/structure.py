@@ -276,11 +276,9 @@ def summa_role(label: str | None) -> str | None:
     return None
 
 
-def load_summa_corrections(path: str = SUMMA_CORRECTIONS) -> dict:
+def load_summa_corrections() -> dict:
     """R7's reviewed corrections file (docs/research/R7-summa-structure.md, section 8)."""
-    if not os.path.exists(path):
-        return {"paragraphs": {}, "articles": {}}
-    with open(path, encoding="utf-8") as f:
+    with open(SUMMA_CORRECTIONS, encoding="utf-8") as f:
         return json.load(f)
 
 
