@@ -229,3 +229,30 @@ def test_summa_contra_gentiles_book_3():
     assert "THIRD BOOK" not in text
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
     assert text.endswith("to Him be honour and glory for ever. Amen.")
+
+
+def test_a_section_sign_in_the_text_stays_and_one_that_calls_a_note_goes():
+    assert M.strip_calls("as we saw (see § xvi.;) — part") == "as we saw (see § xvi.;) — part"
+    assert M.strip_calls("signification (§ 29;) the notion") == "signification (§ 29;) the notion"
+    assert M.strip_calls("originally constituted.§ In despite") == "originally constituted. In despite"
+    assert M.strip_calls("in wrath.”|| Who will") == "in wrath.” Who will"
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.MOEHLER_SYMBOLISM.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_moehler_symbolism():
+    doc = M.build_document(M.MOEHLER_SYMBOLISM)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # The author's four prefaces, the Introduction's two parts and the 94 numbered sections.
+    assert len(labels) == 100 and labels[0] == "Author's Preface to the First Edition"
+    assert labels[4].startswith("Introduction, Part I. Nature")
+    assert [x.split(".")[0] for x in labels[6:]] == [f"§ {n}" for n in range(1, 95)]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The German editor's preface and the appendix are others' words or notes, and left out.
+    assert "fifth edition of this work was in the press" not in text and "APPENDIX" not in text
+    # Slips of the print put right by the sense.
+    assert "the former is sinful according to the flesh" in text
+    assert "abominable therefore are the apostates" in text
+    assert "Part II\n\nThe Smaller Protestant Sects" in text
+    assert not re.search(r"[*†‡|^]|[^\s(]§|[A-Za-z.,;:!?”)]\d", text)
+    assert text.endswith("very general diffusion.")
