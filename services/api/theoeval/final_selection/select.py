@@ -17,7 +17,7 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from types import SimpleNamespace
 from typing import Any
 from unittest import mock
@@ -91,7 +91,8 @@ async def select(frozen: Frozen, arm: Arm, ranked: Sequence[RankedChunk], *, bud
     """``arm``'s list. ``ranked`` is its ranking of the frozen pool, best first."""
     if {c.chunk_id for c in ranked} != set(frozen.pool) or len(ranked) != len(frozen.pool):
         raise SelectionError(f"{frozen.case_id}: the ranking is not over the frozen pool")
-    ranked = list(ranked)
+    floor_at = arm.policy.floor
+    ranked = list(ranked) if floor_at is None else [replace(c, include=c.reranker_score >= floor_at) for c in ranked]
     pool = frozen.pool_chunks()
     trace = stage_trace.StageTrace()
     by_collection: dict[str, list[RankedChunk]] = {}

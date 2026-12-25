@@ -546,13 +546,17 @@ class RunReader:
                 "synthetic_judgments": "synthetic" in backends, "sources": sources, "judge_backends": backends,
                 "billing": billing, "mode": self.manifest.mode, "notes": notes,
                 "final_selection": (self.path / SELECTION / "report.json").is_file(),
-                "model_comparison": (self.path / SELECTION / "models.json").is_file()}
+                "model_comparison": (self.path / SELECTION / "models.json").is_file(),
+                "threshold_study": (self.path / SELECTION / "thresholds.json").is_file()}
 
     def _selection(self, name: str) -> dict[str, Any]:
         path = self.path / SELECTION / f"{name}.json"
         if name == "models" and not path.is_file():
             raise NotFound("this run compares no models; a comparison is made with: python -m theoeval.model_comparison "
                            "(docs/eval/model-comparison.md)")
+        if name.startswith("thresholds") and not path.is_file():
+            raise NotFound(f"this run has no saved threshold study{'' if name == 'thresholds' else ' for this question'}; make it with: "
+                           f"python -m theoeval.threshold_study study --run {self.path.name}")
         if name in ("follow_up", "final_study") and not path.is_file():
             what, flag = ("follow-up study", "follow-up") if name == "follow_up" else ("final study", "final")
             raise NotFound(f"this run has no saved {what}; build the run with --{flag}, then make it with: "
@@ -570,6 +574,18 @@ class RunReader:
                 "follow_up": (self.path / SELECTION / "follow_up.json").is_file(),
                 "final_study": (self.path / SELECTION / "final_study.json").is_file(),
                 "models": (self.path / SELECTION / "models.json").is_file()}
+
+    def selection_thresholds(self, case_id: str | None = None) -> dict[str, Any]:
+        """What ``threshold_study/study.py`` saved: every setup at every cut-off, or one question's passages."""
+        study = self._selection("thresholds")
+        out = {"run": self.run_summary(), "indicators": self.indicators()}
+        if case_id is None:
+            return {**out, "study": study}
+        if case_id not in {q["case_id"] for q in study["questions"]}:
+            raise NotFound(f"the threshold study has no question {case_id}")
+        return {**out, "question": self._selection(f"thresholds/{case_id}"),
+                "guide": {"grid": study["grid"], "place_kept_from": study["place_kept_from"], "losses": study["losses"],
+                          "titles": {s["key"]: s["title"] for s in study["setups"]}}}
 
     def selection_models(self) -> dict[str, Any]:
         """The model comparison ``model_comparison/report.py`` saved, with the titles of the cards it names."""
@@ -1150,6 +1166,14 @@ def make_app(home: Path | None = None) -> FastAPI:
     @app.get("/api/runs/{run_id}/selection/models")
     def selection_models(run_id: str):
         return with_reader(run_id, lambda r: r.selection_models())
+
+    @app.get("/api/runs/{run_id}/selection/thresholds")
+    def selection_thresholds(run_id: str):
+        return with_reader(run_id, lambda r: r.selection_thresholds())
+
+    @app.get("/api/runs/{run_id}/selection/thresholds/{case_id}")
+    def selection_thresholds_case(run_id: str, case_id: str):
+        return with_reader(run_id, lambda r: r.selection_thresholds(case_id))
 
     @app.get("/api/runs/{run_id}/selection/follow-up")
     def selection_follow_up(run_id: str):

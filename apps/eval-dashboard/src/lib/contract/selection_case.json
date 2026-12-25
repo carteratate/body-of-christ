@@ -319,7 +319,8 @@
   "sources": [
    "replay"
   ],
-  "synthetic_judgments": false
+  "synthetic_judgments": false,
+  "threshold_study": false
  },
  "question": {
   "answers": {
@@ -333,7 +334,7 @@
     "refused_tries": [
      "structured_contract_failed"
     ],
-    "seconds": 0.0,
+    "seconds": 0.001,
     "try_no": 2
    },
    "production": {

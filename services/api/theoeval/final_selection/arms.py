@@ -13,12 +13,14 @@ COHERE = "cohere"  # a ranking source beside the two prompts: the Cohere scores 
 
 @dataclass(frozen=True)
 class Policy:
-    """The three selection rules under test. Everything else (eligibility floor, merging of
-    near-identical neighbours, the last-resort minimum) is kept in every setup."""
+    """The three selection rules under test, and the score a passage needs to be shown at all.
+    Everything else (merging of near-identical neighbours, the last-resort minimum) is kept in
+    every setup."""
 
     source_cap: bool = True   # at most 2 passages per work (or chapter)
     guarantee: bool = True    # each collection with something fit to show gets one passage
     quota: bool = True        # at most 3 passages per collection
+    floor: float | None = None  # lowest score shown; None is the site's own, as the ranking applied it
 
     @property
     def dropped(self) -> tuple[str, ...]:
@@ -186,6 +188,7 @@ def design_of(manifest: Any) -> Design:
         return Design(manifest.scope.get("experiment", "exp006"), tuple(a for a in EVERY if a.arm_id in ids), has,
                       tuple(side_by_side(ids)), B, frozenset(COMPARISONS), max(len(COMPARISONS), len(has)))
     arms = tuple(Arm(a.arm_id, a.settings["letter"], a.label, a.settings["plain"], a.settings["ranking"],
-                     Policy(a.settings["source_cap"], a.settings["guarantee"], a.settings["quota"])) for a in manifest.arms)
+                     Policy(a.settings["source_cap"], a.settings["guarantee"], a.settings["quota"],
+                            a.settings.get("floor"))) for a in manifest.arms)
     return declare(manifest.scope["experiment"], arms, saved["baseline"], [(a, b, why) for a, b, why in saved["comparisons"]],
                    [(a, b) for a, b in saved["head_to_head"]])

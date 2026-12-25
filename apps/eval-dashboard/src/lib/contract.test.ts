@@ -20,6 +20,8 @@ import type {
   RunListing,
   SelectionCase,
   SelectionView,
+  ThresholdsCaseView,
+  ThresholdsView,
   TraceView,
   TransitionView,
 } from "./types";
@@ -44,6 +46,8 @@ import models from "./contract/models.json";
 import selection from "./contract/selection.json";
 import selectionCase from "./contract/selection_case.json";
 import step1 from "./contract/step1_overview.json";
+import thresholds from "./contract/thresholds.json";
+import thresholdsCase from "./contract/thresholds_case.json";
 import trace from "./contract/trace.json";
 import transition from "./contract/transition.json";
 import transitionSynthetic from "./contract/transition_synthetic.json";
@@ -84,6 +88,8 @@ const checked = {
   funnelPartSynthetic: funnelPartSynthetic satisfies Widen<FunnelDetail>,
   selection: selection satisfies Widen<SelectionView>,
   models: models satisfies Widen<ModelsView>,
+  thresholds: thresholds satisfies Widen<ThresholdsView>,
+  thresholdsCase: thresholdsCase satisfies Widen<ThresholdsCaseView>,
   selectionCase: selectionCase satisfies Widen<SelectionCase>,
   step1: step1 satisfies Widen<Overview>,
 };

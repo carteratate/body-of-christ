@@ -524,7 +524,8 @@
   "sources": [
    "fixture"
   ],
-  "synthetic_judgments": true
+  "synthetic_judgments": true,
+  "threshold_study": false
  },
  "judge": {
   "billing": [

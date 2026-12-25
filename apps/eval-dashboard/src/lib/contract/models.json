@@ -15,7 +15,8 @@
   "sources": [
    "replay"
   ],
-  "synthetic_judgments": false
+  "synthetic_judgments": false,
+  "threshold_study": true
  },
  "measures": {
   "Q": {
@@ -2021,7 +2022,7 @@
      "supporting": 4.666666666666667,
      "weak": 1.3333333333333333
     },
-    "search_seconds": 7.600499999999999,
+    "search_seconds": 7.6,
     "speed": {
      "each": [
       {
@@ -2032,19 +2033,19 @@
       {
        "case_id": "new-019",
        "draw": 0,
-       "seconds": 0.001
+       "seconds": 0.0
       },
       {
        "case_id": "legacy-019",
        "draw": 0,
-       "seconds": 0.001
+       "seconds": 0.0
       }
      ],
      "left_out": 0,
      "lost_to_failed_tries": 10.0,
      "max": 0.001,
-     "mean": 0.0005,
-     "median": 0.0005,
+     "mean": 0.000125,
+     "median": 0.0,
      "min": 0.0,
      "n": 8,
      "over_production_limit": 0,
@@ -2284,13 +2285,13 @@
       {
        "case_id": "legacy-019",
        "draw": 0,
-       "seconds": 0.0
+       "seconds": 0.001
       }
      ],
      "left_out": 0,
-     "lost_to_failed_tries": 5.001,
-     "max": 0.0,
-     "mean": 0.0,
+     "lost_to_failed_tries": 5.0,
+     "max": 0.001,
+     "mean": 0.000125,
      "median": 0.0,
      "min": 0.0,
      "n": 8,
@@ -2536,8 +2537,8 @@
      ],
      "left_out": 0,
      "lost_to_failed_tries": 10.0,
-     "max": 0.001,
-     "mean": 0.00025,
+     "max": 0.0,
+     "mean": 0.0,
      "median": 0.0,
      "min": 0.0,
      "n": 8,

@@ -509,7 +509,8 @@
   "sources": [
    "fixture"
   ],
-  "synthetic_judgments": true
+  "synthetic_judgments": true,
+  "threshold_study": false
  },
  "no_comparison": null,
  "paired_cases": [

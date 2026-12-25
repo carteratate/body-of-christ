@@ -15,6 +15,7 @@ export const TAB_LABEL: Record<Tab, string> = {
   Citations: "Citations",
   Selection: "Final selection",
   Models: "Models",
+  Thresholds: "Thresholds",
 };
 
 // Each view opens with the question it answers and how to read it.
@@ -72,6 +73,12 @@ export const VIEW_INTRO: Record<Tab, { question: string; read: string }> = {
       "Every setup here gets exactly the same candidates for a question, and the same number of places to fill. " +
       "Only the last step differs: how the candidates are ranked, and which rules then pick from the ranking. So " +
       "any difference comes from that step alone.",
+  },
+  Thresholds: {
+    question: "How high should a passage have to score before a reader sees it?",
+    read:
+      "Each model gives every candidate passage a score from 0 to 1. The threshold is the score a passage needs to be shown. " +
+      "Here the models' saved answers are replayed at every threshold; the scores and the site's other rules stay as they were.",
   },
   Models: {
     question: "Which AI model should do the last ranking step, given what each one costs and how long it takes?",

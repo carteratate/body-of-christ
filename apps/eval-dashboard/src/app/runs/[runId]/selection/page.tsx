@@ -461,7 +461,7 @@ export default async function SelectionPage({
       {madeUp && c.graded > 0 && (
         <p className="empty">Rehearsal: these passages and grades are invented, so the numbers mean nothing.</p>
       )}
-      <RunNav runId={v.run.run_id} active="Selection" query="" selection models={v.models} />
+      <RunNav runId={v.run.run_id} active="Selection" query="" selection models={v.models} thresholds={v.indicators.threshold_study} />
 
       <h2>Which rules each setup keeps</h2>
       <Rulebook arms={r.arms.map((a) => ({ ...a, source_cap: !a.dropped.includes("source_cap"), guarantee: !a.dropped.includes("guarantee"), quota: !a.dropped.includes("quota") }))} />
