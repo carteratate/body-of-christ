@@ -8914,5 +8914,17 @@
   "find": "commisseration",
   "replace": "commiseration",
   "why": "p. 240: the print has 'commisseration', a misspelling."
+ },
+ {
+  "passage": "0320",
+  "find": "our besotting sin",
+  "replace": "our besetting sin",
+  "why": "p. 249: the print has \"besetting\" with a broken e; the scan read \"besotting\". Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "ceaselesness",
+  "replace": "ceaselessness",
+  "why": "p. 149: the print has \"ceaselesness\", a misspelling."
  }
 ]
