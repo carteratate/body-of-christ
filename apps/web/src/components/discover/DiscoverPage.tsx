@@ -57,7 +57,7 @@ export function DiscoverPage() {
     setExplanations({});
     setExplanationsDone(false);
 
-    let fetchedScores: CollectionScore[] | null = null;
+    let fetchedScores: CollectionScore[];
 
     try {
       const res = await evaluateCollections(token, q);
@@ -71,7 +71,6 @@ export function DiscoverPage() {
       } else {
         setError("We couldn't compare the collections right now. Please try again.");
       }
-      setScores(null);
       setLoading(false);
       return;
     }
@@ -79,7 +78,7 @@ export function DiscoverPage() {
     setLoading(false);
 
     // Phase 2: stream explanations immediately after scores arrive
-    if (fetchedScores && fetchedScores.length > 0) {
+    if (fetchedScores.length > 0) {
       const controller = new AbortController();
       explainAbortRef.current = controller;
 
@@ -121,7 +120,6 @@ export function DiscoverPage() {
           Type a question to see which sources are most likely to have relevant answers.
         </p>
 
-        {/* Input */}
         <div className="flex gap-2 items-end mb-6">
           <textarea
             ref={textareaRef}
@@ -151,14 +149,12 @@ export function DiscoverPage() {
           </button>
         </div>
 
-        {/* Remaining count */}
         {remaining !== null && (
           <p className="text-xs text-brand-muted mb-4">
             {remaining} evaluation{remaining !== 1 ? "s" : ""} remaining today
           </p>
         )}
 
-        {/* Error */}
         {error && (
           <div className="text-sm text-red-400 mb-4">{error}</div>
         )}
@@ -202,7 +198,6 @@ export function DiscoverPage() {
           </>
         )}
 
-        {/* Results */}
         {scores && !loading && (
           <RelevanceChart
             scores={scores}
@@ -211,7 +206,6 @@ export function DiscoverPage() {
           />
         )}
 
-        {/* Empty state */}
         {!scores && !loading && !error && (
           <div className="text-center py-12 text-brand-muted text-sm">
             Enter a theological question above to discover which sources

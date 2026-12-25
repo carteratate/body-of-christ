@@ -1,10 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { ExternalLink, Search, X } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppShell";
 import { useGuestGate } from "@/components/layout/guestGate";
 import { guestSearchDocumentIds, subscribeGuestSearches } from "@/lib/search-experience/useSearchPageExperience";
+import { CertaintyTag } from "@/components/common/CertaintyTag";
+import { LoadError } from "@/components/common/LoadError";
+import { SearchField } from "@/components/common/SearchField";
 import { LibrarySkeleton } from "@/components/common/PageSkeletons";
 import { listReadingProgress, type ReadingProgress, type SourceDocument } from "@/lib/api";
 import { canonicalDocuments, COLLECTIONS, getCollectionMeta } from "@/lib/collections";
@@ -104,14 +107,12 @@ function HeldCount({ doc }: { doc: SourceDocument }) {
 
 // Canonical Catholic ordering of the 73 books, used to sort the Bible book grid
 // (the /v1/sources API returns books alphabetically since they carry no year).
-// A book with two names lists both at one rank: 1.4a renames "Song of Solomon" to
-// "Song of Songs" at the Phase 4 publish, and either may be live (C-24).
-const BOOK_ORDER: (string | string[])[] = [
+const BOOK_ORDER = [
   "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy",
   "Joshua", "Judges", "Ruth", "1 Samuel", "2 Samuel", "1 Kings", "2 Kings",
   "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah", "Tobit", "Judith",
   "Esther", "1 Maccabees", "2 Maccabees",
-  "Job", "Psalms", "Proverbs", "Ecclesiastes", ["Song of Songs", "Song of Solomon"], "Wisdom", "Sirach",
+  "Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Songs", "Wisdom", "Sirach",
   "Isaiah", "Jeremiah", "Lamentations", "Baruch", "Ezekiel", "Daniel",
   "Hosea", "Joel", "Amos", "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk",
   "Zephaniah", "Haggai", "Zechariah", "Malachi",
@@ -121,9 +122,7 @@ const BOOK_ORDER: (string | string[])[] = [
   "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter",
   "1 John", "2 John", "3 John", "Jude", "Revelation",
 ];
-const BOOK_RANK: Record<string, number> = Object.fromEntries(
-  BOOK_ORDER.flatMap((names, i) => (Array.isArray(names) ? names : [names]).map((name) => [name, i])),
-);
+const BOOK_RANK: Record<string, number> = Object.fromEntries(BOOK_ORDER.map((name, i) => [name, i]));
 export function bookRank(title: string): number {
   return BOOK_RANK[title] ?? BOOK_ORDER.length; // unknown titles sort to the end
 }
@@ -185,8 +184,33 @@ function ExpandableGroup({
   );
 }
 
+/** A section's collection pill, how many `noun`s it lists, and its passages. */
+function SectionHeader({ collectionKey, docs, count, noun }: {
+  collectionKey: string;
+  docs: SourceDocument[];
+  count: number;
+  noun: string;
+}) {
+  const meta = getCollectionMeta(collectionKey);
+  const passages = docs.reduce((sum, d) => sum + d.chunk_count, 0);
+  return (
+    <div className="flex items-center gap-3 mb-3 pb-2 border-b border-brand-surface">
+      <span
+        className="text-xs font-semibold px-2.5 py-0.5 rounded-full border"
+        style={{ color: meta?.color, borderColor: meta?.color }}
+      >
+        {meta?.label ?? collectionKey}
+      </span>
+      <span className="text-brand-muted text-xs">
+        {count === 1 ? `1 ${noun}` : `${count} ${noun}s`}
+        {" · "}
+        {passages.toLocaleString()} passages
+      </span>
+    </div>
+  );
+}
+
 function BibleSection({ docs, opener }: { docs: SourceDocument[]; opener: DocOpener }) {
-  const meta = getCollectionMeta("bible");
   const [expanded, setExpanded] = useState<string | null>(null);
 
   // Group by translation code
@@ -197,28 +221,13 @@ function BibleSection({ docs, opener }: { docs: SourceDocument[]; opener: DocOpe
     return acc;
   }, {});
 
-  const sectionPassages = docs.reduce((sum, d) => sum + d.chunk_count, 0);
-
   return (
     <section>
-      <div className="flex items-center gap-3 mb-3 pb-2 border-b border-brand-surface">
-        <span
-          className="text-xs font-semibold px-2.5 py-0.5 rounded-full border"
-          style={{ color: meta?.color, borderColor: meta?.color }}
-        >
-          {meta?.label ?? "bible"}
-        </span>
-        <span className="text-brand-muted text-xs">
-          {Object.keys(byTranslation).length === 1 ? "1 translation" : `${Object.keys(byTranslation).length} translations`}
-          {" · "}
-          {sectionPassages.toLocaleString()} passages
-        </span>
-      </div>
+      <SectionHeader collectionKey="bible" docs={docs} count={Object.keys(byTranslation).length} noun="translation" />
       <ul className="space-y-1.5">
         {Object.entries(byTranslation).map(([code, books]) => {
           const totalPassages = books.reduce((sum, b) => sum + b.chunk_count, 0);
           const label = formatTranslation(code) ?? code;
-          const orderedBooks = [...books].sort((a, b) => bookRank(a.title) - bookRank(b.title));
           return (
             <ExpandableGroup
               key={code}
@@ -227,7 +236,7 @@ function BibleSection({ docs, opener }: { docs: SourceDocument[]; opener: DocOpe
               title={label}
               subLabel={`${books.length} books · ${code}`}
               rightLabel={`${totalPassages.toLocaleString()} passages`}
-              items={orderedBooks}
+              items={books}
               opener={opener}
             />
           );
@@ -245,7 +254,6 @@ function vat2Year(d: SourceDocument): number {
 }
 
 function CouncilsSection({ docs, opener }: { docs: SourceDocument[]; opener: DocOpener }) {
-  const meta = getCollectionMeta("councils");
   const [vat2Open, setVat2Open] = useState(false);
 
   // The re-ingest stores Vatican II documents with metadata.council === "Second
@@ -259,17 +267,14 @@ function CouncilsSection({ docs, opener }: { docs: SourceDocument[]; opener: Doc
     | { kind: "single"; sortYear: number; doc: SourceDocument }
     | { kind: "vatican2"; sortYear: number };
 
+  const vat2Years = vaticanIIDocs.map(vat2Year).filter((y) => y > 0);
   const entries: Entry[] = standalone.map((d) => ({ kind: "single", sortYear: d.year ?? 0, doc: d }));
   if (vaticanIIDocs.length > 0) {
-    const years = vaticanIIDocs.map(vat2Year).filter((y) => y > 0);
-    entries.push({ kind: "vatican2", sortYear: years.length ? Math.min(...years) : 1962 });
+    entries.push({ kind: "vatican2", sortYear: vat2Years.length ? Math.min(...vat2Years) : 1962 });
   }
   entries.sort((a, b) => a.sortYear - b.sortYear);
 
   const councilCount = standalone.length + (vaticanIIDocs.length > 0 ? 1 : 0);
-  const sectionPassages = docs.reduce((sum, d) => sum + d.chunk_count, 0);
-
-  const vat2Years = vaticanIIDocs.map(vat2Year).filter((y) => y > 0);
   const vat2Range = vat2Years.length
     ? `${Math.min(...vat2Years)}–${Math.max(...vat2Years)}`
     : "";
@@ -278,19 +283,7 @@ function CouncilsSection({ docs, opener }: { docs: SourceDocument[]; opener: Doc
 
   return (
     <section>
-      <div className="flex items-center gap-3 mb-3 pb-2 border-b border-brand-surface">
-        <span
-          className="text-xs font-semibold px-2.5 py-0.5 rounded-full border"
-          style={{ color: meta?.color, borderColor: meta?.color }}
-        >
-          {meta?.label ?? "councils"}
-        </span>
-        <span className="text-brand-muted text-xs">
-          {councilCount === 1 ? "1 council" : `${councilCount} councils`}
-          {" · "}
-          {sectionPassages.toLocaleString()} passages
-        </span>
-      </div>
+      <SectionHeader collectionKey="councils" docs={docs} count={councilCount} noun="council" />
       <ul className="space-y-1.5">
         {entries.map((entry) => {
           if (entry.kind === "vatican2") {
@@ -364,9 +357,7 @@ function DocRow({ doc, opener }: { doc: SourceDocument; opener: DocOpener }) {
           {attribution && (
             <span className="text-brand-muted text-xs ml-2">{attribution}</span>
           )}
-          {certainty && (
-            <span className="ml-1.5 rounded border border-brand-muted/40 px-1 text-[10px] text-brand-muted">{certainty}</span>
-          )}
+          {certainty && <CertaintyTag tag={certainty} />}
           {doc.translation && (
             <span className="text-brand-muted text-xs ml-1">· {doc.translation}</span>
           )}
@@ -382,24 +373,9 @@ function DocRow({ doc, opener }: { doc: SourceDocument; opener: DocOpener }) {
 }
 
 function GenericSection({ collectionKey, docs, opener }: { collectionKey: string; docs: SourceDocument[]; opener: DocOpener }) {
-  const meta = getCollectionMeta(collectionKey);
-  const sectionPassages = docs.reduce((sum, d) => sum + d.chunk_count, 0);
-
   return (
     <section>
-      <div className="flex items-center gap-3 mb-3 pb-2 border-b border-brand-surface">
-        <span
-          className="text-xs font-semibold px-2.5 py-0.5 rounded-full border"
-          style={{ color: meta?.color, borderColor: meta?.color }}
-        >
-          {meta?.label ?? collectionKey}
-        </span>
-        <span className="text-brand-muted text-xs">
-          {docs.length === 1 ? "1 document" : `${docs.length} documents`}
-          {" · "}
-          {sectionPassages.toLocaleString()} passages
-        </span>
-      </div>
+      <SectionHeader collectionKey={collectionKey} docs={docs} count={docs.length} noun="document" />
       <ul className="space-y-1.5">
         {docs.map((doc) => (
           <DocRow key={doc.id} doc={doc} opener={opener} />
@@ -431,7 +407,7 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
     return subscribeGuestSearches(() => setGuestDocs(guestSearchDocumentIds()));
   }, [isGuest]);
   // Old stored keys read as new ones, so the papal documents form one section (5.1b.2).
-  const sources = useMemo(() => canonicalDocuments(storedSources), [storedSources]);
+  const sources = useMemo(() => libraryOrder(canonicalDocuments(storedSources)), [storedSources]);
   const loading = sourcesLoading || !sourcesReady;
   // The page renders only in the browser (its shell waits for the account), so the
   // saved search can be read while the state is created.
@@ -440,7 +416,6 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
     const saved = readSearchState(isGuest)?.collection;
     return saved && COLLECTIONS.some((c) => c.key === saved) ? saved : "all";
   });
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<ReadingProgress[]>([]);
   const [progressLoading, setProgressLoading] = useState(true);
   const [progressError, setProgressError] = useState(false);
@@ -518,17 +493,13 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
     }
   }, [collection, isGuest, query]);
 
-  const searchIndex = useMemo(() => buildLibraryIndex(libraryOrder(sources)), [sources]);
+  const searchIndex = useMemo(() => buildLibraryIndex(sources), [sources]);
   const filteredSources = useMemo(() => (
     query.trim()
       ? searchLibrary(searchIndex, query, collection)
       : sources.filter((source) => collection === "all" || source.collection === collection)
   ), [collection, query, searchIndex, sources]);
   useLibrarySearchAnalytics(query, filteredSources.length);
-  const clearSearch = () => {
-    setQuery("");
-    searchInputRef.current?.focus();
-  };
   const filteredMode = query.trim().length > 0 || collection !== "all";
   // The text search lists matching documents flat; the drop-down alone shows the
   // collection's own section.
@@ -545,42 +516,21 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
     <div className="flex flex-col h-full overflow-y-auto">
       <div className="mx-auto w-full min-w-0 max-w-3xl px-4 py-5 sm:px-6 sm:py-6">
         <h1 className="text-2xl font-semibold text-brand-primary mb-1">Library</h1>
-        {!loading && !sourcesError && totalPassages > 0 && (
-          <p className="text-brand-muted text-sm mb-6">
-            {totalDocuments} documents · {totalPassages.toLocaleString()} total passages
-          </p>
-        )}
-        {(loading || sourcesError || totalPassages === 0) && (
-          <p className="text-brand-muted text-sm mb-6">All documents included in the search corpus.</p>
-        )}
+        <p className="text-brand-muted text-sm mb-6">
+          {!sourcesError && totalPassages > 0
+            ? `${totalDocuments} documents · ${totalPassages.toLocaleString()} total passages`
+            : "All documents included in the search corpus."}
+        </p>
 
-        {!loading && !sourcesError && totalPassages > 0 && (
+        {!sourcesError && totalPassages > 0 && (
           <div className="mb-7 space-y-3">
-            <label className="flex items-center gap-2 rounded-md border border-brand-muted/30 bg-brand-surface px-3 focus-within:border-brand-accent">
-              <Search size={17} className="shrink-0 text-brand-muted" aria-hidden="true" />
-              <span className="sr-only">Search the Library</span>
-              <input
-                ref={searchInputRef}
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => { if (event.key === "Escape" && query) { event.preventDefault(); setQuery(""); } }}
-                placeholder="Search titles, authors, or collections"
-                autoComplete="off"
-                spellCheck={false}
-                className="min-w-0 flex-1 bg-transparent py-3 text-brand-primary outline-none placeholder:text-brand-muted [&::-webkit-search-cancel-button]:hidden"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={clearSearch}
-                  aria-label="Clear search"
-                  className="-mr-1 shrink-0 rounded p-1 text-brand-muted hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-brand-focus"
-                >
-                  <X size={17} aria-hidden="true" />
-                </button>
-              )}
-            </label>
+            <SearchField
+              label="Search the Library"
+              value={query}
+              onChange={setQuery}
+              placeholder="Search titles, authors, or collections"
+              onClear={() => setQuery("")}
+            />
             <label className="flex items-center gap-3 text-sm text-brand-muted">
               <span>Collection</span>
               <select value={collection} onChange={(event) => setCollection(event.target.value)} className="min-w-0 flex-1 rounded-md border border-brand-muted/30 bg-brand-surface px-3 py-2 text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
@@ -591,7 +541,7 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
           </div>
         )}
 
-        {!loading && !sourcesError && !filteredMode && token && (visibleProgressLoading || visibleProgress.length > 0 || visibleProgressError) && (
+        {!sourcesError && !filteredMode && token && (visibleProgressLoading || visibleProgress.length > 0 || visibleProgressError) && (
           <section className="mb-8" aria-labelledby="continue-reading-heading">
             <div className="mb-3 flex items-center gap-2">
               <h2 id="continue-reading-heading" className="text-base font-semibold text-brand-primary">Continue Reading</h2>
@@ -631,19 +581,11 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
           </section>
         )}
 
-        {!loading && sourcesError && (
-          <div className="text-center py-12">
-            <p className="text-brand-muted text-sm mb-4">Couldn&apos;t load the sources list. Please try again.</p>
-            <button
-              onClick={() => reloadSources()}
-              className="px-4 py-2 rounded text-sm text-brand-accent border border-brand-accent hover:bg-brand-accent hover:text-brand-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-            >
-              Retry
-            </button>
-          </div>
+        {sourcesError && (
+          <LoadError message="Couldn't load the sources list. Please try again." onRetry={() => reloadSources()} />
         )}
 
-        {!loading && !sourcesError && totalPassages === 0 && (
+        {!sourcesError && totalPassages === 0 && (
           <div className="rounded-md border border-brand-muted/20 bg-brand-surface px-5 py-10 text-center">
             <p className="text-sm text-brand-primary">The Library is currently empty.</p>
             <p className="mt-2 text-sm text-brand-muted">The Library may be temporarily unavailable. Try loading it again.</p>
@@ -651,7 +593,7 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
           </div>
         )}
 
-        {!loading && !sourcesError && filteredMode && filteredSources.length === 0 && (
+        {!sourcesError && filteredMode && filteredSources.length === 0 && (
           <div className="py-12 text-center">
             <p className="text-sm text-brand-muted">
               {query.trim() ? <>No documents match &ldquo;{query.trim()}&rdquo;{collection !== "all" && <> in {getCollectionMeta(collection)?.label ?? "this collection"}</>}.</> : "No Library documents match those filters."}
@@ -661,7 +603,7 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
           </div>
         )}
 
-        {!loading && !sourcesError && listMode && filteredSources.length > 0 && (
+        {!sourcesError && listMode && filteredSources.length > 0 && (
           <section>
             <p className="mb-3 text-xs text-brand-muted">{filteredSources.length} {filteredSources.length === 1 ? "document" : "documents"}</p>
             <ul className="space-y-1.5">
@@ -670,7 +612,7 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
           </section>
         )}
 
-        {!loading && !sourcesError && totalPassages > 0 && !listMode && filteredSources.length > 0 && (
+        {!sourcesError && totalPassages > 0 && !listMode && filteredSources.length > 0 && (
           <div className="space-y-8">
             {shownCollections.map((key) => {
               const docs = sources.filter((s) => s.collection === key);

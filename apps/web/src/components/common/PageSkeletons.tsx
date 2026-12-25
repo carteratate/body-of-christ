@@ -92,7 +92,5 @@ export function DestinationPageSkeleton() {
   if (pathname === "/login") return <AuthPageSkeleton />;
   if (pathname === "/signup") return <AuthPageSkeleton signUp />;
   if (pathname === "/update-password") return <PasswordResetSkeleton />;
-  if (pathname === "/" || pathname.startsWith("/onboarding-preview")) return <LandingPageSkeleton />;
-  if (pathname.startsWith("/auth/callback")) return <PasswordResetSkeleton />;
   return <LandingPageSkeleton />;
 }

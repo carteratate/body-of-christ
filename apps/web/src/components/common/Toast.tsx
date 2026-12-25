@@ -17,7 +17,7 @@ export function Toast({ message, type = "success", onDismiss }: ToastProps) {
   const textColor = type === "error" ? "text-brand-danger" : "text-brand-accent";
 
   return (
-    <div role="status" className="fixed bottom-6 right-6 z-50 animate-in fade-in slide-in-from-bottom-2 duration-200">
+    <div role="status" className="fixed bottom-6 right-6 z-50">
       <div className={`bg-brand-surface ${textColor} rounded-lg px-4 py-3 shadow-lg text-sm font-medium max-w-xs`}>
         {message}
       </div>

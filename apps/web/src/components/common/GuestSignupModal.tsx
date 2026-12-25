@@ -5,12 +5,12 @@ import { useEffect } from "react";
 import ReactDOM from "react-dom";
 import { useRouter } from "next/navigation";
 import { IntentLink } from "./NavPending";
-import { trackSignupPromptClicked, trackSignupPromptShown } from "@/lib/analytics";
+import { trackSignupPromptClicked, trackSignupPromptShown, type SignupReason } from "@/lib/analytics";
 
 interface GuestSignupModalProps {
   isOpen: boolean;
   onDismiss: () => void;
-  reason?: "limit" | "library" | "saved" | "history" | "notes" | "feature";
+  reason?: SignupReason;
 }
 
 const COPY = {
@@ -29,10 +29,6 @@ const COPY = {
   history: {
     title: "Keep your search history",
     body: "Create a free account to access your trial searches, return to the sources you found, and read the Library’s full-text documents.",
-  },
-  notes: {
-    title: "Add private notes",
-    body: "Create a free account to keep your saved passages, add private notes alongside them, and read the Library’s full-text documents.",
   },
   feature: {
     title: "Continue with TheoCorpus",
