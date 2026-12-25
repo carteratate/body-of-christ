@@ -5,7 +5,7 @@ Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
 **Now (24 Dec 2026): Experiment 006 is closed. Experiment 007, which AI model should do the final ranking, has finished its three stages
-($3.06), and Carter decides what follows.** Production is unchanged. GPT-6.1 Terra scores clearly better (+2.9 of 100), though not yet
+($3.06), and Carter decides what follows.** Production is unchanged. GPT-6.1 Terra scores clearly better (+2.9 of 100), though not
 compared side by side, and doubles the cost of a search. GPT-6 Luna without reasoning saves 8 seconds and 15% of the cost, with fewer collections and probably slightly
 fewer of the best passages. Claude Haiku 5.5 is not worth
 taking further.

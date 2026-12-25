@@ -3,7 +3,7 @@
 **Status, 24 Dec 2026: all three stages are done ($3.06). Production is unchanged; the choice is Carter's.**
 
 - **GPT-6.1 Terra ranks better than production's model:** +2.9 points of 100 on 28 questions (95% range +1.5 to +4.3), and the lead
-  held when ten of them were asked again. The judge has not yet compared its lists side by side with production's. It is a little quicker,
+  held when ten of them were asked again. Its lists were not compared side by side with production's. It is a little quicker,
   and it doubles the cost of a whole search, from about $0.041 to $0.080.
 - **GPT-6 Luna without reasoning is the fast, cheap option:** 8 seconds sooner and 15% cheaper a search. Its score is not clearly lower
   (−0.5, −2.4 to +1.2), but it shows fewer collections and probably slightly fewer of the best passages, and the judge leaned
@@ -143,7 +143,7 @@ for neither.
 | Claude Haiku 5.5, low | 17 | 8 | 3 |
 
 Either split could still be luck (about 1 chance in 6 and 1 in 9). Terra was not compared
-this way: that needs about 2M more subscription tokens and Carter's approval, so its lead rests on the score alone.
+this way: Carter decided against it (about 2M more subscription tokens), so its lead rests on the score alone.
 
 **The five parts of the score, and the start of the list**
 
