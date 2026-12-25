@@ -5,15 +5,12 @@ convention (steps/embed.py and steps/explain.py each hold their own).
 """
 from __future__ import annotations
 
-import logging
 from typing import Any
 
 import openai
 
 from app.config import settings
 from app.rag.steps.llm_rerank.base import ScoreResult
-
-logger = logging.getLogger(__name__)
 
 # Pinned rather than inherited: GPT-5.6 Luna ran here with no reasoning_effort,
 # i.e. the model default of "medium", and that is the configuration the round-3

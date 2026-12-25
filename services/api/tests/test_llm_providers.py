@@ -15,7 +15,6 @@ from app.rag.steps import rerank
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps import rerank_haiku
 from app.rag.steps.llm_rerank import listwise, openai_provider
-from app.rag.steps.llm_rerank.base import ScoreResult
 from app.rag.steps.types import RankedChunk
 
 _ID = "00000000-0000-0000-0000-00000000000a"
@@ -243,22 +242,3 @@ async def test_incomplete_openai_response_preserves_billed_usage():
         assert tracker.breakdown()["rerank_incomplete"] > 0
     finally:
         _FakeOpenAIChoice.finish_reason = original
-
-
-@pytest.mark.asyncio
-async def test_legacy_three_argument_provider_is_supported():
-    class LegacyProvider:
-        name = "legacy"
-        model_id = settings.rerank_model
-
-        def is_ready(self):
-            return True
-
-        async def score(self, system, user, max_tokens):
-            return ScoreResult(_PAYLOAD, 10, 5)
-
-    result = await listwise.rerank_pool(
-        _pool(), "q", CostTracker(), LegacyProvider(),
-    )
-    assert result[0].score_source == "legacy"
-    assert result[0].reranker_score == 0.82

@@ -418,9 +418,6 @@ async def run_search_pipeline(
             completed = True
             return
 
-        # ------------------------------------------------------------------
-        # Step 6 — Yield chunk events
-        # ------------------------------------------------------------------
         # Four independent lookups, each best-effort, run together: every round trip
         # here is time before the first card.
         access, notes, facts, marks = await asyncio.gather(
@@ -484,9 +481,6 @@ async def run_search_pipeline(
                 **({"headings": marks[chunk.chunk_id]} if marks.get(chunk.chunk_id) else {}),
             }
 
-        # ------------------------------------------------------------------
-        # Step 7 — Persist search + retrievals to DB (authenticated users only)
-        # ------------------------------------------------------------------
         search_id = str(uuid.uuid4())
         persisted = False
         if user_id is not None:
@@ -541,9 +535,6 @@ async def run_search_pipeline(
                 except Exception:
                     logger.exception("persist failed; returning results without saving search history")
 
-        # ------------------------------------------------------------------
-        # Step 8 — Yield done
-        # ------------------------------------------------------------------
         yield {
             "type": "done",
             "search_id": search_id if persisted else None,
@@ -555,9 +546,7 @@ async def run_search_pipeline(
             "requested_quota": quota,
         }
 
-        # ------------------------------------------------------------------
-        # Step 9 — Sequential streaming explanations
-        # ------------------------------------------------------------------
+        # Step 9 (rag/dedup.py names it): the explanations, one passage after another.
         _t_explanations = time.perf_counter()
         explanation_cost = CostTracker()
         for chunk in final_results:

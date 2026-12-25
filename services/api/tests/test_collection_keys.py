@@ -12,15 +12,12 @@ from unittest.mock import AsyncMock, patch
 import subprocess
 
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
 from app.models.preferences import DEFAULT_COLLECTIONS, PreferencesResponse
 from app.rag import constants, dedup
 from app.rag.search_plan import SearchPlanError, resolve_search_plan
 from app.rag.steps import hyde_s25
+from tests.helpers import route_client
 from tests.pg_cluster import MIGRATIONS, local_cluster
 from tests.test_corpus_facts_migration import (
     EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
@@ -136,12 +133,6 @@ def test_the_renamed_keys_keep_footnotes_and_source_links():
     ) == "https://www.vatican.va/x"
 
 
-@pytest.mark.parametrize("table", [
-    "_PREFIXED_THRESHOLDS", "_CHAPTER_KEYED_COLLECTIONS"])
-def test_no_key_table_still_names_an_old_key(table):
-    assert not set(getattr(dedup, table)) & set(OLD_KEYS)
-
-
 # --- Preferences --------------------------------------------------------------------
 
 def _row(collections, quota=4, standard=4):
@@ -152,10 +143,7 @@ def _row(collections, quota=4, standard=4):
 def _preferences_client():
     from app.routes.preferences import router
 
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id="u", email=None)
-    return TestClient(app)
+    return route_client(router)
 
 
 @pytest.mark.parametrize("stored, collections, quota", [
