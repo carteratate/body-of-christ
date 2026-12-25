@@ -2206,7 +2206,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Left out: the bishop's approval, the contents, the index and the page-foot notes (rule G).
   - OCR work `murphy-faber-all-for-jesus`: AI proofreaders (Opus) read every page against its image in 12 parts: 508 tracked fixes, no model-correction step. Seven printed lines that the clean-up had filed with the foot-notes are back in the text. Slips of the print that change the sense are put right (the print's word first): "We not already gain" for "not only gain" (ch. 2), "sole or worse defect" for "worst" (ch. 6), "effect mystical books" for "affect" (ch. 8), "harden … then melt" for "than melt" (ch. 7).
   - Adapter `ingest/scanned_books.py`, an eighth entry (`FABER_ALL_FOR_JESUS`) and its outline. 276 passages, 707,327 characters.
-  - Checks: CHECKSFA
+  - Checks: blind scan check of 43 passages, 9 of 9 planted errors found, no error of ours.
   - At merge: the scan file the lock names under `theologians/allforjesusoreas00fabeuoft/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
