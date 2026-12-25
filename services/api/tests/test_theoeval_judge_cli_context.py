@@ -82,8 +82,7 @@ class ContextCli(FakeCli):
 
 def check(tmp_path, context, **kw):
     cli = ContextCli(context, **kw)
-    r = preflight(cli, workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date.today())
+    r = passing_preflight(tmp_path, cli)
     assert all(c.ok for c in r.checks if c.name != "canary"), r.failures
     return r, next(c for c in r.checks if c.name == "canary").detail
 
@@ -193,8 +192,7 @@ def test_the_other_canary_checks_still_apply_beside_known_context(tmp_path):
     assert not r.ok and "tools it can call" in detail
 
     cli = ContextCli(lambda cwd: real(cwd) + "\n" + (Path(cwd) / "CLAUDE.md").read_text())
-    r = preflight(cli, workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date.today())
+    r = passing_preflight(tmp_path, cli)
     detail = next(c for c in r.checks if c.name == "canary").detail
     assert not r.ok and "planted CLAUDE.md" in detail and "beyond the system prompt" in detail
 
@@ -256,7 +254,7 @@ def test_every_judge_call_is_a_fresh_session_holding_only_its_own_prompt(prep, t
         if "-p" in argv and "configuration check" not in kw["stdin"]:
             assert list(kw_cwd.iterdir()) == []  # nothing for the session to find
         out = original(argv, **kw)
-        return CliResult(out.returncode, out.stdout.replace("Direct progress.", f"Direct progress. {marker}"), "")
+        return CliResult(out.returncode, out.stdout.replace("Rehearsal grade.", f"Rehearsal grade. {marker}"), "")
 
     cli.run = run
     report = passing_preflight(tmp_path, cli)

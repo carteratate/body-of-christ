@@ -75,23 +75,15 @@ def test_no_module_keeps_the_real_claude_port_during_a_rehearsal(tmp_path):
     assert holding == []
 
 
-def test_trial_show_names_the_account_on_judging_steps_only():
-    import contextlib
-    import io
-
-    from theoeval.__main__ import main
-    from theoeval.trials import trials
-
+def test_trial_show_names_the_account_on_judging_steps_only(capsys):
     for account in (None, "$HOME/.claude-b"):
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            assert main(["trial", "show", "all", *(["--account", account] if account else [])]) == 0
-        lines = out.getvalue().splitlines()
+        assert main(["trial", "show", "all", *(["--account", account] if account else [])]) == 0
+        lines = capsys.readouterr().out.splitlines()
         named = [ln.strip() for ln in lines if "CLAUDE_CONFIG_DIR=" in ln]
-        wanted = sum(1 for t in trials().values() for s in t.steps if s.kind == "subscription")
+        wanted = sum(1 for t in trials.trials().values() for s in t.steps if s.kind == "subscription")
         assert len(named) == wanted
         assert all(ln.startswith(f"CLAUDE_CONFIG_DIR={account or '$HOME/.claude-a'} ") for ln in named)
-    for t in trials().values():
+    for t in trials.trials().values():
         for s in t.steps:
             assert ("CLAUDE_CONFIG_DIR=" in s.command(**_values())) == (s.kind == "subscription"), s
 
@@ -100,33 +92,22 @@ def _values():
     return {"date": "D", "cap": "10", "who": "w", "case": "c", "usage_before": "S/W", "usage_after": "S/W"}
 
 
-def test_trial_show_takes_a_or_b_as_shorthand_and_refuses_what_the_preflight_would():
-    import contextlib
-    import io
-
-    import pytest
-
-    from theoeval.__main__ import main
-
+def test_trial_show_takes_a_or_b_as_shorthand_and_refuses_what_the_preflight_would(capsys):
     for given, printed in (("a", "$HOME/.claude-a"), ("b", "$HOME/.claude-b"), ("/srv/claude", "/srv/claude"),
                            ("$HOME/.claude-x", "$HOME/.claude-x")):
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            assert main(["trial", "show", "1", "--account", given]) == 0
-        named = [ln.strip() for ln in out.getvalue().splitlines() if "CLAUDE_CONFIG_DIR=" in ln]
+        assert main(["trial", "show", "1", "--account", given]) == 0
+        named = [ln.strip() for ln in capsys.readouterr().out.splitlines() if "CLAUDE_CONFIG_DIR=" in ln]
         assert named and all(ln.startswith(f"CLAUDE_CONFIG_DIR={printed} ") for ln in named)
     for bad in ("c", "claude-b", ".claude-b", "~/.claude-b", "", "HOME/.claude-a", "/srv/my claude",
                 "/srv/$(x)", "$HOMEX/.claude-a"):
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err), pytest.raises(SystemExit) as stop:
+        with pytest.raises(SystemExit) as stop:
             main(["trial", "show", "1", "--account", bad])
-        assert stop.value.code == 2 and "not an account" in err.getvalue()
+        assert stop.value.code == 2 and "not an account" in capsys.readouterr().err
 
 
-def test_the_doc_gives_exactly_the_commands_trial_show_prints():
+def test_the_doc_gives_exactly_the_commands_trial_show_prints(capsys):
     """docs/eval/trials.md is followed word for word: each trial's command lines there must be
     exactly the ones `trial show` prints, in order (both keep YYYY-MM-DD and S/W as typed)."""
-    import io
     import re
     from pathlib import Path
 
@@ -137,10 +118,8 @@ def test_the_doc_gives_exactly_the_commands_trial_show_prints():
         body = re.split(r"^## ", body, flags=re.M)[0]  # up to the next section, not the end of the file
         documented = [ln.strip() for ln in body.splitlines()
                       if ln.strip().startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR=", "QDRANT_READ_COLLECTION="))]
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            assert main(["trial", "show", number]) == 0
-        shown = [ln.strip() for ln in out.getvalue().splitlines()
+        assert main(["trial", "show", number]) == 0
+        shown = [ln.strip() for ln in capsys.readouterr().out.splitlines()
                  if ln.strip().startswith((".venv/bin/python", "CLAUDE_CONFIG_DIR=", "QDRANT_READ_COLLECTION="))]
         assert documented and documented == shown, f"trial {number}"
 

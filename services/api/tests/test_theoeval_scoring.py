@@ -7,9 +7,10 @@ the plan's own figures, to two decimals.
 
 from __future__ import annotations
 
-import pytest
-
 import random
+import shutil
+
+import pytest
 
 from theoeval.scoring import ORIGINAL, POSITION, IncompleteJudgments, score_open
 from theoeval.sensitivity import LAYOUT, SetGrades, perturbations, winner_sensitivity
@@ -106,6 +107,31 @@ def _pooled_sample(home, run_id, pool_name, drop_displayed=False):
     return rd
 
 
+def _split(tmp_path):
+    """A capture run that holds only its set judgments, and a judging run that holds the passage
+    judgments and a job naming the pool: frozen scores differ from the capture's own grades."""
+    from theoeval.export import export_run
+    from theoeval.judge.jobs import JobItem, JudgeJob
+    from theoeval.records import Judgment
+
+    rd = _pooled_sample(tmp_path, "capture", "split-pool")
+    judgments = list(rd.iter(Judgment))
+    passage = [j for j in judgments if j.task == "passage"]
+    (rd.path / "judgments.jsonl").write_text(
+        "".join(j.model_dump_json() + "\n" for j in judgments if j.task != "passage"), "utf-8")
+    judge = _pooled_sample(tmp_path, "judging", "unused-pool")
+    (judge.path / "judgments.jsonl").write_text("".join(j.model_dump_json() + "\n" for j in passage), "utf-8")
+    first = passage[0]
+    judge.append(JudgeJob(
+        job_id="judging:p0", run_id="judging", case_id=first.case_id, task="passage", rubric_version="synthetic-0",
+        model="m", context_variant="raw",
+        items=(JobItem(anon_id="A", passage_id=first.passage_id or "p", content_sha256="0" * 64,
+                       subject_hash=first.subject_hash, request_hash="r" * 64),),
+        pool_name="split-pool", pool_version=1, est_tokens=1))
+    export_run(rd)
+    return rd, judge, passage
+
+
 def test_a_run_rescored_against_its_own_frozen_pool_keeps_its_scores_and_names_the_version(tmp_path):
     from theoeval.artifacts import read_jsonl
     from theoeval.cli_ops import score_against_pool
@@ -156,29 +182,11 @@ def test_judgments_from_the_judging_run_grade_the_capture_run(tmp_path):
     """Judging runs in its own run: the capture run is graded by that run's judgments, and the
     label changes with the judgments counted, so compare never pairs different grade sets."""
     from theoeval.cli_ops import score_against_pool
-    from theoeval.judge.jobs import JobItem, JudgeJob
-    from theoeval.records import Judgment
 
-    rd = _pooled_sample(tmp_path, "capture", "split-pool")
-    judgments = list(rd.iter(Judgment))
-    passage = [j for j in judgments if j.task == "passage"]
-    # The capture run keeps only its set judgments; a second run holds the passage judgments
-    # and a passage job that names the pool.
-    (rd.path / "judgments.jsonl").write_text(
-        "".join(j.model_dump_json() + "\n" for j in judgments if j.task != "passage"), "utf-8")
-    judge = _pooled_sample(tmp_path, "judging", "unused-pool")
-    (judge.path / "judgments.jsonl").write_text("".join(j.model_dump_json() + "\n" for j in passage), "utf-8")
-    first = passage[0]
-    judge.append(JudgeJob(
-        job_id="judging:p0", run_id="judging", case_id=first.case_id, task="passage", rubric_version="synthetic-0",
-        model="m", context_variant="raw",
-        items=(JobItem(anon_id="A", passage_id=first.passage_id or "p", content_sha256="0" * 64,
-                       subject_hash=first.subject_hash, request_hash="r" * 64),),
-        pool_name="split-pool", pool_version=1, est_tokens=1))
+    capture, _, _ = _split(tmp_path)
     alone = tmp_path / "alone"
     _pooled_sample(alone, "capture", "split-pool")
-    (alone / "runs" / "capture" / "judgments.jsonl").write_text(
-        "".join(j.model_dump_json() + "\n" for j in judgments if j.task != "passage"), "utf-8")
+    shutil.copyfile(capture.path / "judgments.jsonl", alone / "runs" / "capture" / "judgments.jsonl")
     with pytest.raises(SystemExit, match="nothing in run capture"):
         score_against_pool("capture", alone, pool="split-pool", version=1, rubric="synthetic-0")
     label, counts = score_against_pool("capture", tmp_path)

@@ -3,7 +3,6 @@ an uncertainty field on every figure (a seeded family bootstrap for means over q
 
 from __future__ import annotations
 
-import socket
 
 import pytest
 from fastapi.testclient import TestClient
@@ -15,13 +14,7 @@ from theoeval.transitions import transitions
 from theoeval.views import Views
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("no network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")

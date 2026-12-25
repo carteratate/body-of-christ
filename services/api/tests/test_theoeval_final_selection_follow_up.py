@@ -14,7 +14,7 @@ from theoeval.artifacts import ArtifactError, RunDir
 from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 from theoeval.final_selection import analysis, arms, build, follow_up, freeze, guarantee, judging, score_study, weights
 from theoeval.final_selection.question_facts import REQUIREMENTS, TYPE_OF, TYPES
-from theoeval.final_selection.rehearsal import judge_with_stand_in, rehearse
+from theoeval.final_selection.rehearsal import judge_and_score, rehearse
 from theoeval.readapi import make_app
 from theoeval.suites.suite import load_suite
 
@@ -29,14 +29,8 @@ def home(tmp_path_factory):
     asyncio.run(rehearse(home, CASES))
 
     async def again():
-        await build.build_run(RUN, "smoke-5", [freeze.read(c, home) for c in CASES], home=home, arms=arms.WITH_FOLLOW_UP)
-        judging.reuse(RUN, home)
-        prepared = judging.plan(RUN, home)
-        planned = Counter(j.task for j in prepared.run.iter(judging.JudgeJob))
-        judge_with_stand_in(prepared.run, home)
-        from theoeval.cli_ops import score_against_pool
-
-        score_against_pool(RUN, home, pool=judging.POOL, version=judging.pool_version(RUN, home))
+        rd = await build.build_run(RUN, "smoke-5", [freeze.read(c, home) for c in CASES], home=home, arms=arms.WITH_FOLLOW_UP)
+        planned = Counter(j.task for j in judge_and_score(rd, home).run.iter(judging.JudgeJob))
         await analysis.write(RUN, home)
         return planned, await follow_up.write(RUN, home)
 
@@ -70,7 +64,7 @@ def test_every_swap_is_counted_once_and_explained(home):
     root, _, study, _ = home
     g = study["guarantee"]
     for s in g["swaps"]:
-        shown = build.sidecar(RunDir.open(RUN, root), s["case_id"])["shown"]
+        shown = build.sidecars(RunDir.open(RUN, root))[s["case_id"]]["shown"]
         assert {c["passage_id"] for c in s["introduced"]} == set(shown[arms.C5]) - set(shown[arms.C4])
         assert {c["passage_id"] for c in s["displaced"]} == set(shown[arms.C4]) - set(shown[arms.C5])
         assert all(c["how"] in ("brought_in", "held_at_cut") for c in s["introduced"])

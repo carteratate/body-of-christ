@@ -11,20 +11,13 @@ When this fails after a deliberate view change, refresh the samples and let tsc 
 from __future__ import annotations
 
 import json
-import socket
 
 import pytest
 
 from theoeval.contract_samples import OUT, build, differences, shape
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("no network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")

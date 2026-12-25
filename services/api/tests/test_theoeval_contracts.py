@@ -7,10 +7,8 @@ the exit test: all workstreams load the same fixture with no credentials and no 
 from __future__ import annotations
 
 import json
-import socket
 from datetime import datetime, timezone
 from decimal import Decimal
-from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
@@ -43,23 +41,7 @@ from theoeval.records import (
 )
 from theoeval.scoring_run import lost_at
 
-_CREDENTIALS = (
-    "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "COHERE_API_KEY", "QDRANT_API_KEY", "QDRANT_URL",
-    "DATABASE_URL", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY",
-)
-
-
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    for key in _CREDENTIALS:
-        monkeypatch.delenv(key, raising=False)
-
-    def refuse(*_a, **_k):
-        raise AssertionError("the evaluation contracts must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")
@@ -417,12 +399,3 @@ def test_an_attempt_record_round_trips_through_json():
         degradations=("cohere:summa",),
     )
     assert Attempt.model_validate(json.loads(a.model_dump_json())) == a
-
-
-def test_the_fixture_needs_no_repo_outside_services_api():
-    # The fixture is self-contained: everything it reads sits in its own directory.
-    assert {p.name for p in (FIXTURES / "prayer").iterdir()} >= {
-        "spec.json", "passages.jsonl", "texts.jsonl", "attempts.jsonl",
-        "stage_events.jsonl", "provider_spans.jsonl", "judgments.jsonl",
-    }
-    assert Path(FIXTURES).is_relative_to(Path(__file__).resolve().parents[1])

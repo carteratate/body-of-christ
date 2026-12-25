@@ -7,7 +7,6 @@ answer attached) or ``answers`` (a reply card, with the objection it answers att
 from __future__ import annotations
 
 import json
-import socket
 
 import pytest
 from fastapi.testclient import TestClient
@@ -26,13 +25,7 @@ RETIRED = "A withdrawn translation of the same reply."
 RUN_ONLY = "Text that only this run carries, for a passage the fixtures never stored."
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("the read API must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 def _passage(base: Passage, pid: str, text: str, **kw) -> Passage:

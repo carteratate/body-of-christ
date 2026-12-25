@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pytest
 
-from tests.test_theoeval_calibration import MODEL, FakeJudge, _no_fsync, make_source, offline  # noqa: F401
+from tests.test_theoeval_calibration import MODEL, FakeJudge, make_source, offline  # noqa: F401
 from tests.test_theoeval_judge_captured import _queue
 from theoeval.calibration.sources import TEXTS, JsonlTextStore
 from theoeval.judge.captured import plan_groups, prepare_captured_run
@@ -86,7 +86,7 @@ def test_even_draws_are_refused(judged):
         _plan(judged, draws=4)
 
 
-# --- Review round 1 regressions ---------------------------------------------------------------
+# --- Rounds that follow one another -----------------------------------------------------------
 
 
 def test_every_displayed_card_is_influential_whatever_its_grade(judged):

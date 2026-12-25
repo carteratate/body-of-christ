@@ -8,7 +8,6 @@ is checked against the records it came from. The network is blocked throughout.
 from __future__ import annotations
 
 import json
-import socket
 from pathlib import Path
 
 import pytest
@@ -32,18 +31,7 @@ from theoeval.scoring import ORIGINAL, POSITION, Profile, score_open
 from theoeval.scoring_run import lost_at, score_attempts
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    for key in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "COHERE_API_KEY", "QDRANT_API_KEY", "QDRANT_URL",
-                "DATABASE_URL", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"):
-        monkeypatch.delenv(key, raising=False)
-
-    def refuse(*_a, **_k):
-        raise AssertionError("the vertical slice must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")
@@ -295,7 +283,7 @@ def test_the_store_lists_only_exported_runs(home, run):
     assert "slice-test" in ids and "half-written" not in ids
 
 
-# --- Review round 1: edge cases a multi-case, failing run hits ---------------------------
+# --- Edge cases a multi-case, failing run hits -------------------------------------------
 
 
 def _clone_case(fx, case_id: str, run_id: str, *, set_for: tuple[str, ...] = ("a111", "a110"), grade=None):
@@ -322,8 +310,14 @@ def _clone_case(fx, case_id: str, run_id: str, *, set_for: tuple[str, ...] = ("a
 
 
 def _base(fx, run_id: str):
-    attempts = [a.model_copy(update={"run_id": run_id}) for a in latest_attempts(fx.attempts)]
-    return attempts, list(fx.stage_events), list(fx.judgments)
+    """The fixture's records as run ``run_id``'s, its attempt ids included."""
+    def renamed(attempt_id: str) -> str:
+        return attempt_id.replace(fx.manifest.run_id, run_id)
+
+    attempts = [a.model_copy(update={"run_id": run_id, "attempt_id": renamed(a.attempt_id)})
+                for a in latest_attempts(fx.attempts)]
+    events = [e.model_copy(update={"attempt_id": renamed(e.attempt_id)}) for e in fx.stage_events]
+    return attempts, events, list(fx.judgments)
 
 
 def test_arms_are_averaged_only_over_the_questions_every_arm_scored(fx):
@@ -378,10 +372,6 @@ def _write_run(home: Path, fx, run_id: str, attempts, events, judgments, spans=(
 
 def test_a_failed_attempt_with_no_provider_call_is_shown_and_disclosed_not_a_500(home, fx):
     attempts, events, judgments = _base(fx, "slice-failed")
-    attempts = [a.model_copy(update={"attempt_id": a.attempt_id.replace(fx.manifest.run_id, "slice-failed")})
-                for a in attempts]
-    events = [e.model_copy(update={"attempt_id": e.attempt_id.replace(fx.manifest.run_id, "slice-failed")})
-              for e in events]
     failed = attempts[1].model_copy(update={"attempt_id": "slice-failed:a110:1", "repetition": 1,
                                             "completion": "failed", "reason": "timeout", "displayed_set_hash": None})
     _write_run(home, fx, "slice-failed", [*attempts, failed], events, judgments)
@@ -398,9 +388,6 @@ def test_a_failed_attempt_with_no_provider_call_is_shown_and_disclosed_not_a_500
 
 def test_a_passage_dropped_on_one_path_but_kept_on_another_is_lost_where_it_finally_went(home, fx):
     attempts, events, judgments = _base(fx, "slice-paths")
-    rid = fx.manifest.run_id
-    attempts = [a.model_copy(update={"attempt_id": a.attempt_id.replace(rid, "slice-paths")}) for a in attempts]
-    events = [e.model_copy(update={"attempt_id": e.attempt_id.replace(rid, "slice-paths")}) for e in events]
     a111 = "slice-paths:a111:0"
     lost = next(e for e in events if e.attempt_id == a111 and e.stage == "listwise" and e.decision == "not_selected")
     early = StageEvent(attempt_id=a111, stage="retrieve:fts", stage_seq=1, stage_id="x", path="fts", path_label="fts",
@@ -555,9 +542,6 @@ def test_a_card_outside_the_pool_can_never_push_ranked_quality_past_100():
 def test_a_question_one_arm_could_not_score_is_disclosed(home, fx):
     a0, e0, j0 = _base(fx, "slice-unpaired")
     a1, e1, j1 = _clone_case(fx, "second", "slice-unpaired", set_for=("a110",))
-    rid = fx.manifest.run_id
-    a0 = [a.model_copy(update={"attempt_id": a.attempt_id.replace(rid, "slice-unpaired")}) for a in a0]
-    e0 = [e.model_copy(update={"attempt_id": e.attempt_id.replace(rid, "slice-unpaired")}) for e in e0]
     _write_run(home, fx, "slice-unpaired", a0 + a1, e0 + e1, j0 + j1)
     ex = TestClient(make_app(home)).get("/api/runs/slice-unpaired/overview").json()["exclusions"]
     assert any(x["case_id"] == "second" and "left out for every setup" in x["reason"] for x in ex)
