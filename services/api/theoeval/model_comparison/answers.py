@@ -50,7 +50,7 @@ GIVE_UP_AFTER = 3  # failed questions in a row before a model is left alone for 
 
 
 def settings_id(e: Entry) -> str:
-    return sha256(json.dumps([e.provider, e.model, e.reasoning, e.max_output_tokens, e.params], sort_keys=True))[:10]
+    return sha256(json.dumps([e.provider, e.model, e.reasoning, e.max_output_tokens, e.params, *([e.prompt] if e.prompt else [])], sort_keys=True))[:10]
 
 
 @dataclass(frozen=True)
@@ -238,8 +238,9 @@ async def items(plan: Plan, store: Store | None = None) -> list[Item]:
     out = []
     for case, key, draw in plan.schedule():
         e = plan.spec.entry(key)
-        ask = await ask_for(plan.frozen[case], plan.spec.prompt, e, draw)
-        out.append(Item(case, e, draw, ask, store.tries(case, e, draw, ask, plan.frozen[case])))
+        cards = plan.cards(case, draw)
+        ask = await ask_for(cards, plan.spec.prompt_of(e), e, draw)
+        out.append(Item(case, e, draw, ask, store.tries(case, e, draw, ask, cards)))
     return out
 
 
@@ -321,7 +322,7 @@ async def _one_try(plan: Plan, store: Store, policy: SpendPolicy, i: Item, held:
     body = providers.ADAPTERS[e.provider].body(i.ask)
     base = Saved(
         case_id=i.case_id, provider=e.provider, model=e.model, reasoning=e.reasoning, max_output_tokens=e.max_output_tokens,
-        params=dict(e.params), settings=settings_id(e), draw=i.draw, try_no=try_no, order=order, frozen=plan.frozen[i.case_id].digest,
+        params=dict(e.params), settings=settings_id(e), draw=i.draw, try_no=try_no, order=order, frozen=plan.cards(i.case_id, i.draw).digest,
         system_sha256=sha256(i.ask.system), user_sha256=sha256(i.ask.user), schema_sha256=_schema_id(i.ask.schema),
         at=datetime.now(UTC).isoformat(), seconds=0.0, waited=round(waited, 3), prices=catalog().version)
     store.log(id=key, state="reserved", usd=str(held))
@@ -345,7 +346,7 @@ async def _one_try(plan: Plan, store: Store, policy: SpendPolicy, i: Item, held:
             kind, problem = found
         if problem is None:
             try:
-                await ranking(plan.frozen[i.case_id], plan.spec.prompt, got.text)
+                await ranking(plan.cards(i.case_id, i.draw), plan.spec.prompt_of(e), got.text)
             except responses.AnswerInvalid as exc:
                 kind, problem = "refused_by_production", str(exc)
         a = dataclasses.replace(

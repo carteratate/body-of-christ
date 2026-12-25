@@ -144,7 +144,7 @@ async def repeats(plan: Plan, questions: Mapping[str, Mapping[str, Any]], by: Ma
             shown = []
             for d in plan.draws:
                 i = by.get((c, e.key, d))
-                got = await ranked_by(plan, e, c, i.tries) if i and not e.saved_answers else None
+                got = await ranked_by(plan, e, c, i.tries, d) if i and not e.saved_answers else None
                 if got:
                     s = (await _lists(plan, c, {e.key: got[0], plan.spec.baseline: got[0]}, True))[e.key]
                     shown.append([x.chunk_id for x in s.shown])
@@ -163,7 +163,7 @@ async def repeats(plan: Plan, questions: Mapping[str, Mapping[str, Any]], by: Ma
 
 async def _request(plan: Plan, e: Entry) -> dict[str, Any]:
     case = plan.case_ids[0]
-    ask = await ask_for(plan.frozen[case], plan.spec.prompt, e)
+    ask = await ask_for(plan.frozen[case], plan.spec.prompt_of(e), e)
     return {"case_id": case, "body": providers.shown(providers.ADAPTERS[e.provider].body(ask)), "system": ask.system}
 
 

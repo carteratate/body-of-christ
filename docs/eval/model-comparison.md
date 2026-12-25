@@ -74,8 +74,9 @@ Repeat `--questions`, `--models` and `--repeat` on every command (`plan`, `ask`,
 | `prompt` | production's instructions, unless another is named |
 | `selection`, `scoring` | production's rules and the original weights; nothing else is accepted |
 | `baseline` | the key of the model the others are read against (model name, dash, reasoning, or its `name`). Saved answers add `-saved-exp006`, and `-repeat-N` for a repeat |
-| `models` | one entry each: `provider`, `model`, `reasoning`; if wanted `max_output_tokens`, `params` (extra request fields, from a short allowed list), `label` |
+| `models` | one entry each: `provider`, `model`, `reasoning`; if wanted `max_output_tokens`, `params` (extra request fields, from a short allowed list), `label`, `prompt` (its own instructions, by name; two entries of one model then need a `name`) |
 | `repetitions`, `seed` | answers per question; the order the models take turns in |
+| `reshuffle` | `true` lays the cards out afresh for each repeat, the same way for every entry. Left out, every repeat reads the saved layout |
 | `judge.side_by_side` | `baseline` (what you get if you leave it out): the judge also compares each model's list with the baseline's, both ways round. `none` saves that judging, and a list of model keys compares only those. Saved answers are never compared this way |
 | `limits` | `max_usd` (no command can pass it), `concurrency` (1 keeps times clean), `tries`, `timeout_seconds` |
 
@@ -97,4 +98,4 @@ A run records the whole resolved setup with a fingerprint: every price, the inst
 
 - The time to the first word: production asks for the whole answer at once, so this does too.
 - The speed or cost of a whole search: it adds a measured figure for the other steps (`rest_of_search` in the catalogue) and says so.
-- Another prompt for one model only. Every model gets the same one.
+- Compare prompts written after seeing a question's grades fairly on that same question: use fresh questions for that.

@@ -133,6 +133,29 @@ def test_the_fingerprint_moves_with_what_is_asked_and_the_order_is_fair(home):
 # --- what is sent -----------------------------------------------------------------------------
 
 
+def test_an_entry_may_bring_its_own_prompt_and_repeats_may_lay_the_cards_out_afresh(home):
+    plain = Plan(spec(), home).resolved()
+    assert "reshuffle" not in plain["spec"] and all("prompt" not in e for e in plain["spec"]["models"])  # old fingerprints stand
+    s = spec({**LUNA, "name": "a"}, {**LUNA, "name": "b", "prompt": "direct-v1"}, repetitions=2, reshuffle=True)
+    plan = Plan(s, home)
+    got = {(i.case_id, i.entry.key, i.draw): i.ask for i in asyncio.run(answers.items(plan))}
+    c = CASES[1]
+    assert got[c, "a", 0].system != got[c, "b", 0].system and got[c, "a", 0].user == got[c, "b", 0].user
+    assert got[c, "a", 1].user == got[c, "b", 1].user != got[c, "a", 0].user
+    assert plan.cards(c, 0) is plan.frozen[c] and sorted(plan.cards(c, 1).order) == sorted(plan.frozen[c].pool)
+
+    async def by_place(provider, body):
+        n = len(json.loads(full(body, provider))["results"])
+        return Reply(json.dumps({"results": [{"position": i, "score": round(i / n, 3)} for i in range(n)]}), Tokens(1000, 200), body["model"], "r1")
+
+    assert buy(plan, by_place).valid == 12
+    for i in asyncio.run(answers.items(plan)):
+        ranked, _ = asyncio.run(build.ranked_by(plan, i.entry, i.case_id, i.tries, i.draw))
+        assert ranked[0].chunk_id == plan.cards(i.case_id, i.draw).order[-1]  # each score reached the card that was in its place
+    with pytest.raises(ValidationError, match="no prompt"):
+        spec({**LUNA, "prompt": "mine"})
+
+
 def test_openai_is_sent_exactly_what_production_sends(home, monkeypatch):
     """Field for field, but for the cache key (which changes no answer)."""
     from app.rag.steps.llm_rerank import openai_provider

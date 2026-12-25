@@ -3,6 +3,8 @@
 python -m theoeval.threshold_study study --run RUN
 python -m theoeval.threshold_study build --run RUN --as exp008-NAME SETUP@0.45 ... [--side-by-side SETUP@0.45 ...]
 python -m theoeval.threshold_study behaviour --run RUN --first SETUP --second SETUP    how two rankings differ, whatever the cut-off
+python -m theoeval.threshold_study repeated --run RUN    setups asked several times: all their answers together, and averaged into one
+python -m theoeval.threshold_study repeated --run RUN --as expNNN-NAME --average SETUP --answers 2    a run of it for the judge
 
 A built run is judged and analysed like any other: ``theoeval.final_selection judge-plan``,
 ``theoeval.judge judge``, ``theoeval.final_selection analyse``."""
@@ -33,6 +35,11 @@ def main(argv: list[str] | None = None) -> int:
     w.add_argument("--run", required=True)
     w.add_argument("--first", required=True)
     w.add_argument("--second", required=True)
+    r = sub.add_parser("repeated", help="read every setup on all its answers, at today's cut-off and at a matched one")
+    r.add_argument("--run", required=True)
+    r.add_argument("--as", dest="name", help="also write a run for the judge, with one setup's answers averaged")
+    r.add_argument("--average", metavar="SETUP")
+    r.add_argument("--answers", type=int, default=2)
     a = ap.parse_args(argv)
     from theoeval.threshold_study import study
     from theoeval.threshold_study.build import build
@@ -42,6 +49,17 @@ def main(argv: list[str] | None = None) -> int:
             from theoeval.threshold_study.behaviour import compare, text
 
             print(text(asyncio.run(compare(a.run, a.first, a.second, a.home))))
+            return 0
+        if a.cmd == "repeated":
+            from theoeval.threshold_study import repeated
+
+            if a.name:
+                if not a.average:
+                    ap.error("--as needs --average SETUP")
+                rd = asyncio.run(repeated.build(a.run, a.name, a.average, a.answers, a.home))
+                print(f"run {rd.path.name} built; no model was asked")
+                return 0
+            print(repeated.text(asyncio.run(repeated.read(a.run, a.home))))
             return 0
         if a.cmd == "build":
             rd = asyncio.run(build(a.run, a.name, a.setups, a.side_by_side, a.home))

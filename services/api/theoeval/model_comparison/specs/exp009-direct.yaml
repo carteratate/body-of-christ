@@ -1,0 +1,13 @@
+# Experiment 009: GPT-6 Luna with today's instructions and with direct-v1, three card layouts each.
+# Approved by Carter on 25 Dec 2026: $1.50 of API money, up to 2.5M subscription tokens of judging.
+experiment: exp009
+title: Do clearer instructions help GPT-6 Luna rank?
+questions: development-30
+baseline: luna-today
+models:
+  - {provider: openai, model: gpt-6-luna, reasoning: none, max_output_tokens: 16384, name: luna-today, label: "GPT-6 Luna, today's prompt"}
+  - {provider: openai, model: gpt-6-luna, reasoning: none, max_output_tokens: 16384, name: luna-direct, prompt: direct-v1, label: "GPT-6 Luna, new prompt"}
+repetitions: 3
+reshuffle: true
+seed: 9
+limits: {max_usd: 1.5}

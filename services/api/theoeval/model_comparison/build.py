@@ -26,9 +26,9 @@ def _said(a: Saved, tries: Sequence[Saved]) -> dict[str, Any]:
             "refused_tries": [t.problem for t in tries if not t.valid]}
 
 
-async def ranked_by(plan: Plan, e: Entry, case_id: str, tries: Sequence[Saved]) -> tuple[list[RankedChunk], dict[str, Any]] | None:
+async def ranked_by(plan: Plan, e: Entry, case_id: str, tries: Sequence[Saved], draw: int = 0) -> tuple[list[RankedChunk], dict[str, Any]] | None:
     """One model's ranking of one question and what its answer took, or None without an answer."""
-    f, prompt = plan.frozen[case_id], plan.spec.prompt
+    f, prompt = plan.cards(case_id, draw), plan.spec.prompt_of(e)
     if e.saved_answers:
         a = await archived(e, case_id, prompt, f, plan.home)
         return await ranking(f, prompt, a.text), {
