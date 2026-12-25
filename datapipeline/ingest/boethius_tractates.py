@@ -31,7 +31,7 @@ from dataclasses import dataclass
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.cyril_scans import MAX_CHARS, _pieces  # noqa: E402
+from ingest.cyril_scans import _pieces  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
@@ -209,6 +209,3 @@ def build_documents(path: str = _SRC) -> list[Document]:
     with open(path, encoding="utf-8") as f:
         lines = book_lines(f.read())
     return [build_document(t, lines) for t in TRACTATES]
-
-
-__all__ = ["MAX_CHARS", "TRACTATES", "build_document", "build_documents", "sections"]

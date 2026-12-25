@@ -70,6 +70,15 @@ def _anselm_front_matter(title: str) -> bool:
     return t != "preface" and _cf_skippable(t)
 
 
+def _drop_summaries(elem, edit: ChapterEdit) -> None:
+    """Drop the editor's summaries (`SectionInfo`) among `elem`'s blocks, unless already dropped."""
+    for block in elem:
+        if block.tag == "p" and block.get("class") == "SectionInfo" \
+                and id(block) not in edit.dropped:
+            edit.dropped[id(block)] = "summary"
+            edit.removed.append(Removed(edit.locators[id(block)], "summary", _block_text(block)))
+
+
 class _MedievalEditor(Editor):
     """Rule G for a medieval work. A preface of Anselm's opens with the editor's summary
     of the work ("In this brief work the author aims at…", class `SectionInfo`), which
@@ -78,11 +87,7 @@ class _MedievalEditor(Editor):
     def chapter(self, elem, label: str) -> ChapterEdit:
         edit = super().chapter(elem, label)
         if (elem.get("title") or "").strip().lower() == "preface":
-            for block in elem:
-                if block.tag == "p" and block.get("class") == "SectionInfo":
-                    edit.dropped[id(block)] = "summary"
-                    edit.removed.append(Removed(edit.locators[id(block)], "summary",
-                                                _block_text(block)))
+            _drop_summaries(elem, edit)
         return edit
 
 
@@ -117,13 +122,11 @@ def build_documents() -> list[Document]:
         if entry.get("fix_author"):
             # Multi-work single-author file (Anselm): each work is a div1 marked
             # type="Book"; front-matter (Title Page, Introduction, Appendix,
-            # Indexes) is unmarked and excluded. Fall back to the front-matter
-            # filter if a file marks no works.
+            # Indexes) is unmarked and excluded.
             works = [d for d in root.iter("div1")
                      if (d.get("type") or "").strip().lower() == "book"]
             if not works:
-                works = [d for d in root.iter("div1")
-                         if not _cf_skippable(d.get("title") or "")]
+                raise ValueError(f"{filename}: no div1 is marked as a work")
             for d1 in works:
                 source_title = smart_title_case((d1.get("title") or "").strip())
                 work = _WORK_TITLES.get(source_title, source_title) or entry["title"]
@@ -211,12 +214,7 @@ class _GauniloEditor(_MedievalEditor):
                 edit.removed = [x for x in edit.removed
                                 if x.block != edit.locators[id(block)]]
         if elem.tag == "div3":
-            for block in elem:
-                if block.tag == "p" and block.get("class") == "SectionInfo" \
-                        and id(block) not in edit.dropped:
-                    edit.dropped[id(block)] = "summary"
-                    edit.removed.append(Removed(edit.locators[id(block)], "summary",
-                                                _block_text(block)))
+            _drop_summaries(elem, edit)
         return edit
 
 

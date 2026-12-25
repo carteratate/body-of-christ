@@ -130,6 +130,12 @@ class _Chapter:
     # Headings the chapter's text holds (a speaker, a sub-head), by their text: its level.
     heads: dict[str, int] = field(default_factory=dict)
 
+    def add_pages(self, pages: list[str]) -> None:
+        """The pages of a passage this chapter takes text from, once each."""
+        for page in pages:
+            if page and page not in self.pages:
+                self.pages.append(page)
+
 
 _STANZA_HEAD = re.compile(r"^STANZA ([IVXL]+)\.$")
 _STANZAS_HEAD = re.compile(r"^STANZAS ([IVXL]+)\., ([IVXL]+)\.$")
@@ -163,9 +169,7 @@ def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                 if target is None or not target.paragraphs:
                     raise ValueError(f"{treatise.work}: {p['id']} continues no paragraph")
                 target.paragraphs[-1] += " " + para
-                for pg in p["pages"]:     # the paragraph runs onto this passage's pages
-                    if pg and pg not in target.pages:
-                        target.pages.append(pg)
+                target.add_pages(p["pages"])     # the paragraph runs onto this passage's pages
                 continue
             if para == "PROLOGUE." and not out:
                 out.append(_Chapter("prologue", "Prologue"))
@@ -207,9 +211,7 @@ def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                 target.paragraphs.append(para)
             target = intro or (out[-1] if out else None)
             if target is not None:
-                for pg in p["pages"]:
-                    if pg and pg not in target.pages:
-                        target.pages.append(pg)
+                target.add_pages(p["pages"])
     if intro is not None:
         raise ValueError(f"{treatise.work}: an introduction with no stanza after it")
     if done != treatise.stanzas:
@@ -265,9 +267,7 @@ def maxim_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                     maxim += 1
                 out[-1].paragraphs.append(para)
             if out:
-                for pg in p["pages"]:
-                    if pg and pg not in out[-1].pages:
-                        out[-1].pages.append(pg)
+                out[-1].add_pages(p["pages"])
     if (section, maxim) != (treatise.sections, treatise.maxims):
         raise ValueError(f"{treatise.work}: {section} sections and {maxim} maxims, the book "
                          f"has {treatise.sections} and {treatise.maxims}")
@@ -346,9 +346,7 @@ def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                     raise ValueError(f"{treatise.work}: text outside a chapter in {p['id']}: {para[:60]!r}")
                 out[-1].paragraphs.append(para)
             if out:
-                for pg in p["pages"]:
-                    if pg and pg not in out[-1].pages:
-                        out[-1].pages.append(pg)
+                out[-1].add_pages(p["pages"])
     out = [c for c in out if c.key]
     counts = tuple(sum(1 for c in out if c.key.startswith(f"book-{b}/chapter-"))
                    for b in range(1, treatise.books + 1))

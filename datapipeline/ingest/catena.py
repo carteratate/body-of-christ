@@ -167,16 +167,21 @@ TEXT_FIXES = {"iii.xi-p34": (("[p 223\u201d /&gt; ", ""),),
 _VERSE = re.compile(r"^(?:Ver\.\s?)?(\d+)(?:\s?[-–]\s?(\d+))?[.:]\s")
 
 
+def verse_label(numbers: list[str]) -> str | None:
+    """"Ver. 3", or "Ver. 3–5" for a run."""
+    if not numbers:
+        return None
+    return f"Ver. {numbers[0]}" if numbers[0] == numbers[-1] else \
+        f"Ver. {numbers[0]}\u2013{numbers[-1]}"
+
+
 def _verse_label(lemma: list) -> str | None:
     numbers = []
     for para in lemma:
         m = _VERSE.match(para.text)
         if m:
             numbers += [m.group(1)] + ([m.group(2)] if m.group(2) else [])
-    if not numbers:
-        return None
-    return f"Ver. {numbers[0]}" if numbers[0] == numbers[-1] else \
-        f"Ver. {numbers[0]}\u2013{numbers[-1]}"
+    return verse_label(numbers)
 
 
 @dataclass
@@ -255,8 +260,6 @@ def _pieces(paras, labelled_at) -> list[Para]:
                 buf += c
             k += 1
         para.pieces.append(("note" if in_note else "text", buf))
-        if in_note:
-            buf = ""
         out.append(para)
     return out
 
@@ -389,9 +392,8 @@ def read_chapter(div) -> list[Group]:
             continue
         if not para.text:
             if para.notes:                 # an editor's note alone
-                target = current.paras[-1] if current and current.paras else None
-                if target is not None:
-                    target.pieces += [("note", n) for n in para.notes]
+                if current is not None:
+                    current.paras[-1].pieces += [("note", n) for n in para.notes]
                 else:
                     pending += para.notes
             continue

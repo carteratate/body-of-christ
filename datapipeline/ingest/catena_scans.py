@@ -178,10 +178,6 @@ def _repeats(text: list[str], printed: list[str]) -> bool:
     return sum(b.size for b in match.get_matching_blocks()) >= 0.8 * len(text)
 
 
-# Luke's names, kept for callers that read them from the module.
-WORK, SCAN, SLUG, TITLE, YEAR, GENRE, CHAPTERS = (
-    LUKE.work, LUKE.scan, LUKE.slug, LUKE.title, LUKE.year, LUKE.genre, LUKE.chapters)
-SOURCE_LINE, AUTHORS, EXCLUDED = LUKE.source_line, LUKE.authors, LUKE.excluded
 
 
 @dataclass(frozen=True)
@@ -300,13 +296,6 @@ class Section:
     groups: list[Group] = field(default_factory=list)
 
 
-def _verse_label(numbers: list[str]) -> str | None:
-    if not numbers:
-        return None
-    return f"Ver. {numbers[0]}" if numbers[0] == numbers[-1] else \
-        f"Ver. {numbers[0]}–{numbers[-1]}"
-
-
 def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
              chapters: int | None = None, w: Work | None = None) -> list[Section]:
     """Aquinas's Preface and the Gospel's chapters, in order, each its groups. `trace`, where
@@ -399,7 +388,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             trace.append((para, f"[{author}] {text}", "dropped"))
             continue
         if current is None or current.author != author:
-            current = Group(author, _verse_label(numbers), lemma)
+            current = Group(author, catena.verse_label(numbers), lemma)
             lemma = []
             out[-1].groups.append(current)
         current.paras.append((para, text))

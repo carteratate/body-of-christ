@@ -51,65 +51,8 @@ def _labels(doc) -> list[str]:
 
 def test_the_documents_under_the_collection_key():
     docs = _built()
-    assert sorted(docs) == ["A Little Book of Eternal Wisdom",
-                            "Abandonment, or Absolute Surrender to Divine Providence",
-                            "An Essay in Aid of a Grammar of Assent",
-                            "An Essay on the Development of Christian Doctrine",
-                            "Apologia pro Vita Sua",
-                            "Catena Aurea: Gospel of Mark",
-                            "Catena Aurea: Gospel of Matthew",
-                            "Europe and the Faith",
-                            "Fundamental Philosophy, Volume I",
-                            "Fundamental Philosophy, Volume II",
-                            "Introduction to the Devout Life",
-                            "Lectures on the History of the Turks in Their Relation to Europe",
-                            "Letters of Catherine Benincasa",
-                            "Life and Doctrine of Saint Catherine of Genoa",
-                            "Lourdes",
-                            "Maxims and Counsels of St. Francis de Sales",
-                            "Moral Philosophy: Ethics, Deontology and Natural Law",
-                            "New Poems",
-                            "Paradoxes of Catholicism",
-                            "Pensées",
-                            "Poems",
-                            "Poems of Gerard Manley Hopkins",
-                            "Principle in Art",
-                            "Protestantism and Catholicity Compared in Their Effects on the "
-                            "Civilization of Europe",
-                            "Revelations of Divine Love",
-                            "Selected Poems of Francis Thompson",
-                            "Sister Songs: An Offering to Two Sisters",
-                            "Some Letters of Saint Bernard",
-                            "St. Francis of Assisi",
-                            "Ten Reasons",
-                            "The Abiding Presence of the Holy Ghost in the Soul",
-                            "The Adornment of the Spiritual Marriage, The Sparkling Stone, "
-                            "The Book of Supreme Truth",
-                            "The Autobiography of St. Ignatius",
-                            "The Catholic Church and Conversion",
-                            "The Catholic Church and History",
-                            "The Cell of Self-Knowledge",
-                            "The Cloud of Unknowing",
-                            "The Devotions of Saint Anselm",
-                            "The Dream of Gerontius",
-                            "The Everlasting Man",
-                            "The Faith of Our Fathers",
-                            "The Fire of Love and The Mending of Life",
-                            "The Flowing Light of the Godhead (selections)",
-                            "The Glories of Mary",
-                            "The Grounds of Faith",
-                            "The Idea of a University",
-                            "The Inner Way",
-                            "The Interior Castle",
-                            "The Life of Blessed Henry Suso by Himself",
-                            "The Life of St. Teresa of Jesus",
-                            "The Practice of the Presence of God",
-                            "The Scale (or Ladder) of Perfection",
-                            "The Spiritual Exercises of St. Ignatius of Loyola",
-                            "The Story of a Soul",
-                            "The Unknown Eros",
-                            "Treatise Written to a Devout Man",
-                            "Treatise on the Love of God"]
+    assert sorted(d.metadata["source_key"] for d in docs.values()) == sorted(
+        w.source_key for w in T.WORKS)
     for d in docs.values():
         assert d.collection == T.COLLECTION
         assert d.author in ("Teresa of Avila", "Francis de Sales", "Julian of Norwich",
@@ -142,7 +85,7 @@ def test_castle_chapters_are_the_mansions_with_teresas_preface_and_epilogue():
     assert not any("Introductory" in label for label in labels)
 
 
-def _opening_marks(doc, key):
+def _opening_heads(doc, key):
     p = next(p for p in doc.passages if p.chapter_key == key)
     return [(p.content[m["at"]:m["end"]], m["level"])
             for m in (p.metadata or {}).get("headings", [])]
@@ -154,9 +97,9 @@ def test_castle_leaves_out_the_editors_and_keeps_teresas_headings_in_the_text_ma
     assert "No trace of these trials is to be found" not in text     # introduction
     assert "new edition the wording has been revised" not in text    # Zimmerman's note
     assert "Plan of this book" not in text                           # chapter outline
-    assert _opening_marks(_castle(), "iv")[0][0].startswith(
+    assert _opening_heads(_castle(), "iv")[0][0].startswith(
         "THIS TREATISE, STYLED THE INTERIOR CASTLE, WAS WRITTEN BY TERESA OF JESUS")
-    marks = _opening_marks(_castle(), "v.i")
+    marks = _opening_heads(_castle(), "v.i")
     assert marks[0] == ("THE FIRST MANSIONS", 1)                   # the mansion's own heading
     assert marks[1][0].startswith("THIS CHAPTER TREATS OF THE BEAUTY AND DIGNITY OF OUR SOULS")
     assert marks[1][1] == 2
@@ -168,13 +111,13 @@ def test_castle_leaves_out_the_editors_and_keeps_teresas_headings_in_the_text_ma
 
 def test_every_castle_chapter_keeps_teresas_heading():
     chapters = {p.chapter_key for p in _castle().passages if p.metadata.get("book")}
-    heads = {k: [t for t, level in _opening_marks(_castle(), k) if level == 2]
+    heads = {k: [t for t, level in _opening_heads(_castle(), k) if level == 2]
              for k in chapters}
     assert len(heads) == 27 and all(len(h) == 1 for h in heads.values())
     # An empty paragraph stands before the heading in IV ch. ii and VI ch. iv.
     assert heads["viii.ii"][0].startswith("CONTINUES THE SAME SUBJECT")
     assert heads["x.v"][0].startswith("TREATS OF HOW GOD SUSPENDS THE SOUL IN PRAYER")
-    mansions = [t for k in chapters for t, level in _opening_marks(_castle(), k) if level == 1]
+    mansions = [t for k in chapters for t, level in _opening_heads(_castle(), k) if level == 1]
     assert len(mansions) == 7
 
 
@@ -202,7 +145,7 @@ def test_life_has_its_prologue_forty_chapters_and_the_relations():
 
 
 def test_life_opens_each_chapter_with_teresas_own_heading():
-    (heading,) = _opening_marks(_life(), "viii.ii")
+    (heading,) = _opening_heads(_life(), "viii.ii")
     assert heading[1] == 2 and heading[0].startswith(
         "In which she tells how God began to dispose this soul from childhood for virtue")
     first = next(p for p in _life().passages if p.chapter_key == "viii.ii")
@@ -210,7 +153,7 @@ def test_life_opens_each_chapter_with_teresas_own_heading():
     with_heading = {p.chapter_key for p in _life().passages
                     if any(m["level"] == 2 for m in (p.metadata or {}).get("headings", []))}
     assert len(with_heading) == 40
-    assert _opening_marks(_life(), "ix.i") == [("The Relations.", 1)]
+    assert _opening_heads(_life(), "ix.i") == [("The Relations.", 1)]
     # The headings are not Lewis's (Zimmerman's introduction); the document says so.
     assert "left out of the original translation" in _life().notes
 
@@ -301,11 +244,6 @@ def _love():
     return _built()["Treatise on the Love of God"]
 
 
-def _marks(p):
-    return [(p.content[m["at"]:m["end"]], m["level"], m.get("chapter_title", False))
-            for m in (p.metadata or {}).get("headings", [])]
-
-
 def test_devout_life_is_the_preface_and_five_parts():
     labels = _labels(_devout())
     assert labels[0] == "Preface"
@@ -322,15 +260,15 @@ def test_devout_life_is_the_preface_and_five_parts():
 
 def test_devout_life_marks_its_meditations_headings():
     first = next(p for p in _devout().passages if p.chapter_key == "iii.ix")
-    assert _marks(first)[:3] == [("Of Creation.", 2, False), ("Preparation.", 3, False),
+    assert _heads(first)[:3] == [("Of Creation.", 2, False), ("Preparation.", 3, False),
                                  ("Considerations.", 3, False)]
     ninth = next(p for p in _devout().passages if p.chapter_key == "iii.xvii")
-    assert _marks(ninth)[0][0] == "On the Choice open to you between Heaven and Hell."
-    marked = [m for p in _devout().passages for m in _marks(p)]
+    assert _heads(ninth)[0][0] == "On the Choice open to you between Heaven and Hell."
+    marked = [m for p in _devout().passages for m in _heads(p)]
     assert sum(1 for m in marked if m[1] == 2) == 10          # one subject per meditation
     assert sum(1 for m in marked if m[1] == 3) == 36
     assert {p.chapter_key for p in _devout().passages
-            if any(m[1] > 1 for m in _marks(p))} == {
+            if any(m[1] > 1 for m in _heads(p))} == {
         f"iii.{n}" for n in ("ix", "x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii",
                              "xviii")}
 
@@ -358,11 +296,11 @@ def test_love_of_god_keeps_each_chapter_title_in_the_text_marked():
     openers = {}
     for p in _love().passages:
         openers.setdefault(p.chapter_key, p)
-    titled = [p for p in openers.values() if _marks(p)]
+    titled = [p for p in openers.values() if _heads(p)]
     assert len(titled) == 188
     cut = 0
     for p in titled:
-        title, level, repeats = _marks(p)[-1]      # a book's first also opens with the book's
+        title, level, repeats = _heads(p)[-1]      # a book's first also opens with the book's
         assert level == 1 and title in p.content
         # It repeats the label only where the label holds it whole; a cut label leaves it
         # for the reader to show.
@@ -378,7 +316,7 @@ def test_love_of_god_keeps_each_chapter_title_in_the_text_marked():
 
 def test_each_book_and_part_opens_with_its_own_heading():
     def opening(doc, key):
-        return _marks(next(p for p in doc.passages if p.chapter_key == key))[0]
+        return _heads(next(p for p in doc.passages if p.chapter_key == key))[0]
 
     assert opening(_love(), "ii.i") == (
         "BOOK I. CONTAINING A PREPARATION FOR THE WHOLE TREATISE.", 1, False)
@@ -386,8 +324,8 @@ def test_each_book_and_part_opens_with_its_own_heading():
         "THE SECOND BOOK. THE HISTORY OF THE GENERATION AND HEAVENLY BIRTH OF DIVINE LOVE."
     assert opening(_devout(), "v.i") == (
         "PART III. CONTAINING COUNSELS CONCERNING THE PRACTICE OF VIRTUE.", 1, False)
-    books = [m for p in _love().passages for m in _marks(p) if "BOOK" in m[0]]
-    parts = [m for p in _devout().passages for m in _marks(p) if m[0].startswith("PART ")]
+    books = [m for p in _love().passages for m in _heads(p) if "BOOK" in m[0]]
+    parts = [m for p in _devout().passages for m in _heads(p) if m[0].startswith("PART ")]
     assert (len(books), len(parts)) == (12, 5)
 
 
@@ -516,10 +454,6 @@ def _exercises():
     return _built()["The Spiritual Exercises of St. Ignatius of Loyola"]
 
 
-def _autobiography():
-    return _built()["The Autobiography of St. Ignatius"]
-
-
 def _passage(doc, anchor):
     return next(p for p in doc.passages if p.anchor == anchor)
 
@@ -586,7 +520,7 @@ def test_exercises_read_out_page_references_and_keep_the_examen_chart():
 
 
 def test_autobiography_is_da_camaras_preface_and_the_eight_chapters():
-    doc = _autobiography()
+    doc = _built()["The Autobiography of St. Ignatius"]
     labels = _labels(doc)
     assert labels[0] == "Preface of the Writer"
     assert labels[1] == ("Chapter I. His Military Life—He Is Wounded at the Siege of "
@@ -618,7 +552,7 @@ def _lawrence():
 
 def test_gutenberg_reader_cuts_the_licence_and_puts_notes_at_their_callers():
     from ingest import gutenberg_text as G
-    root = G.read_root(os.path.join(T._SRC, "pg72411.txt"), "FOOTNOTES")
+    root = G.read_root(os.path.join(T._SRC, "pg72411.txt"), G.NoteStyle(heading="FOOTNOTES"))
     paras = list(root[0])
     assert sum(1 for p in paras for c in p if c.tag == "note") == 1934
     text = " ".join("".join(p.itertext()) for p in paras)
@@ -845,10 +779,11 @@ def test_grammar_is_its_two_parts_and_closing_note():
     assert _note_count(doc) == 56 and (doc.year, doc.notes) == (1870, None)
 
 
-def test_newman_is_written_in_english_so_his_cards_name_no_translator():
+def test_works_written_in_english_name_no_translator_on_their_cards():
     import card_notes
     import document_facts
-    ids = {d.id for d in (_apologia(), _development(), _idea(), _grammar())}
+    ids = {d.id for d in (_apologia(), _development(), _idea(), _grammar(), _st_francis(),
+                          _conversion(), _everlasting())}
     assert ids <= card_notes.WRITTEN_IN_ENGLISH
     for i in ids:
         assert document_facts.card_translator(
@@ -862,20 +797,8 @@ def test_newman_is_written_in_english_so_his_cards_name_no_translator():
 
 # --------------------------------------------------------------------------- Cloud, Hilton
 
-def _cloud():
-    return _built()["The Cloud of Unknowing"]
-
-
-def _scale():
-    return _built()["The Scale (or Ladder) of Perfection"]
-
-
-def _treatise():
-    return _built()["Treatise Written to a Devout Man"]
-
-
 def test_cloud_is_the_prayer_prologue_and_75_chapters_with_its_rubrics():
-    doc = _cloud()
+    doc = _built()["The Cloud of Unknowing"]
     labels = _labels(doc)
     assert labels[:3] == ["Prayer on the Prologue", "Prologue",
                           "Chapter 1. Of four degrees of Christian men’s living; and of the "
@@ -900,7 +823,7 @@ def test_cloud_is_the_prayer_prologue_and_75_chapters_with_its_rubrics():
 
 
 def test_scale_is_its_two_books_with_their_printed_headings():
-    doc = _scale()
+    doc = _built()["The Scale (or Ladder) of Perfection"]
     labels = _labels(doc)
     assert labels[0] == ("Book I, Part I · Chapter I. That the inward State of the Soul "
                          "should be like the outward")
@@ -943,7 +866,7 @@ def test_scale_is_its_two_books_with_their_printed_headings():
 
 
 def test_treatise_is_its_sixteen_chapters():
-    doc = _treatise()
+    doc = _built()["Treatise Written to a Devout Man"]
     labels = _labels(doc)
     assert len(labels) == 16 and labels[0].startswith("Chapter I. That he who intends")
     first = doc.passages[0]
@@ -954,14 +877,6 @@ def test_treatise_is_its_sixteen_chapters():
 
 
 # --------------------------------------------------------------------------- Caussade, de Sales, Chesterton
-
-def _abandonment():
-    return _built()["Abandonment, or Absolute Surrender to Divine Providence"]
-
-
-def _maxims():
-    return _built()["Maxims and Counsels of St. Francis de Sales"]
-
 
 def _st_francis():
     return _built()["St. Francis of Assisi"]
@@ -983,7 +898,7 @@ def test_text_apparatus_ranges_run_to_the_end_and_in_order():
 
 
 def test_abandonment_is_ramieres_three_books_with_their_printed_headings():
-    doc = _abandonment()
+    doc = _built()["Abandonment, or Absolute Surrender to Divine Providence"]
     labels = _labels(doc)
     assert len(labels) == 33
     assert labels[0] == ("Book I · Chapter I. The Sanctity of the Righteous of the Old Law, "
@@ -1051,7 +966,7 @@ def test_a_note_under_its_caller_goes_back_to_it():
 
 
 def test_maxims_are_the_401_numbered_maxims():
-    doc = _maxims()
+    doc = _built()["Maxims and Counsels of St. Francis de Sales"]
     assert _labels(doc) == ["Maxims and Counsels"]
     marks = [(t, lvl) for p in doc.passages for t, lvl, _ in _heads(p)]
     assert [t for t, _ in marks] == [f"{n}." for n in range(1, 402)]
@@ -1102,20 +1017,6 @@ def test_conversion_is_its_six_chapters_without_the_series_matter():
         assert text.count(title) == 1                 # under the chapter's number only
     assert text.rstrip().endswith("with the great dome over all.")
     assert (doc.year, doc.translation) == (1926, None)
-
-
-def test_chestertons_english_originals_name_no_translator():
-    import card_notes
-    import document_facts
-    assert {_st_francis().id, _conversion().id} <= card_notes.WRITTEN_IN_ENGLISH
-    for doc in (_st_francis(), _conversion()):
-        assert document_facts.card_translator(
-            {"document_id": doc.id, "translation": "",
-             "source_credit": "Sourced via Project Gutenberg"}) == ""
-    # Any other document with no translation still names none and is refused.
-    assert document_facts.card_translator(
-        {"document_id": "x", "translation": "",
-         "source_credit": "Sourced via Project Gutenberg"}) is None
 
 
 # --------------------------------------------------------------------------- Catena Aurea
@@ -1314,16 +1215,6 @@ def test_everlasting_man_is_its_parts_conclusion_and_appendices():
             "clouds riven\nSo clear a paradise.\nEarth's creeds may be seventy times seven\n"
             "And blood have defiled each creed") in text
     assert doc.translation is None
-
-
-def test_english_originals_name_no_translator():
-    import document_facts
-    assert document_facts.card_translator(
-        {"document_id": _everlasting().id, "translation": "",
-         "source_credit": "Sourced via CCEL.org"}) == ""
-    # Any other document with no translation still names none and is refused.
-    assert document_facts.card_translator(
-        {"document_id": "x", "translation": "", "source_credit": "Sourced via CCEL.org"}) is None
 
 
 # --------------------------------------------------------------------------- Bernard
@@ -1542,10 +1433,6 @@ def _wisdom():
     return _built()["A Little Book of Eternal Wisdom"]
 
 
-def _suso_life():
-    return _built()["The Life of Blessed Henry Suso by Himself"]
-
-
 def test_wisdom_is_hiltons_parable_the_preface_and_three_parts():
     doc = _wisdom()
     assert (doc.author, doc.year) == ("Henry Suso", 1328)
@@ -1575,7 +1462,7 @@ def test_wisdom_is_hiltons_parable_the_preface_and_three_parts():
 
 
 def test_suso_life_chapters_and_the_chapter_printed_inside_another():
-    doc = _suso_life()
+    doc = _built()["The Life of Blessed Henry Suso by Himself"]
     assert (doc.author, doc.year, doc.translation) == ("Henry Suso", 1362, T.KNOX_1865)
     labels = _labels(doc)
     assert labels[:2] == ["Prologue", "Chapter I. Introductory"]
@@ -1615,12 +1502,8 @@ def test_wisdom_parable_is_dated_and_credited_as_hiltons_english():
     assert lines["ii.ii"] == card_notes.BAKER_ABRIDGEMENT
 # --------------------------------------------------------------------------- The Turks
 
-def _turks():
-    return _built()["Lectures on the History of the Turks in Their Relation to Europe"]
-
-
 def test_turks_are_the_notice_nine_lectures_and_two_notes():
-    doc = _turks()
+    doc = _built()["Lectures on the History of the Turks in Their Relation to Europe"]
     assert (doc.author, doc.year, doc.translation) == ("John Henry Newman", 1854, None)
     labels = _labels(doc)
     assert labels[0] == "Prefatory Notice"
@@ -1642,12 +1525,8 @@ def test_turks_are_the_notice_nine_lectures_and_two_notes():
 
 # --------------------------------------------------------------------------- Gerontius
 
-def _gerontius():
-    return _built()["The Dream of Gerontius"]
-
-
 def test_gerontius_is_the_poem_in_its_seven_sections_line_by_line():
-    doc = _gerontius()
+    doc = _built()["The Dream of Gerontius"]
     assert (doc.author, doc.year, doc.translation) == ("John Henry Newman", 1865, None)
     assert _labels(doc) == [f"§ {n}" for n in range(1, 8)]
     first = doc.passages[0]
@@ -1671,12 +1550,8 @@ def test_gerontius_is_the_poem_in_its_seven_sections_line_by_line():
     assert sum(p.metadata.get("editor_note_count", 0) for p in doc.passages) == 26
 # --------------------------------------------------------------------------- Catherine of Genoa
 
-def _genoa():
-    return _built()["Life and Doctrine of Saint Catherine of Genoa"]
-
-
 def test_genoa_is_three_works_credited_as_scholarship_holds():
-    doc = _genoa()
+    doc = _built()["Life and Doctrine of Saint Catherine of Genoa"]
     assert [(w.work_key, w.title, w.author) for w in doc.works] == [
         ("iv", "Life", "Cattaneo Marabotto and Ettore Vernazza"),
         ("v", "Spiritual Dialogue", "Battista Vernazza"),
@@ -1703,12 +1578,8 @@ def test_genoa_is_three_works_credited_as_scholarship_holds():
     assert "CHAPTER XLL" not in _text(doc)
 # --------------------------------------------------------------------------- Tauler
 
-def _tauler():
-    return _built()["The Inner Way"]
-
-
 def test_tauler_is_only_the_1498_sermons_and_the_instructions():
-    doc = _tauler()
+    doc = _built()["The Inner Way"]
     assert (doc.author, doc.year, doc.translation) == (
         "John Tauler", 1361, "Arthur Wollaston Hutton (1901)")
     labels = _labels(doc)
@@ -1735,13 +1606,9 @@ def test_tauler_is_only_the_1498_sermons_and_the_instructions():
 
 # --------------------------------------------------------------------------- Ruusbroec
 
-def _ruusbroec():
-    return _built()["The Adornment of the Spiritual Marriage, The Sparkling Stone, "
-                    "The Book of Supreme Truth"]
-
-
 def test_ruusbroec_is_three_works_with_the_adornments_books():
-    doc = _ruusbroec()
+    doc = _built()["The Adornment of the Spiritual Marriage, The Sparkling Stone, "
+                    "The Book of Supreme Truth"]
     assert (doc.author, doc.year, doc.translation) == (
         "John of Ruusbroec", 1381, "C. A. Wynschenk Dom (1916)")
     assert [(w.work_key, w.title) for w in doc.works] == [
@@ -1773,12 +1640,8 @@ def test_ruusbroec_is_three_works_with_the_adornments_books():
 
 # --------------------------------------------------------------------------- Rolle
 
-def _rolle():
-    return _built()["The Fire of Love and The Mending of Life"]
-
-
 def test_rolle_is_the_fire_of_love_and_the_mending_of_life():
-    doc = _rolle()
+    doc = _built()["The Fire of Love and The Mending of Life"]
     assert (doc.author, doc.year) == ("Richard Rolle", 1349)
     assert [(w.work_key, w.title) for w in doc.works] == [
         ("viii", "The Fire of Love"), ("ix", "The Mending of Life")]
@@ -1804,12 +1667,8 @@ def test_rolle_is_the_fire_of_love_and_the_mending_of_life():
 
 # --------------------------------------------------------------------------- The Cell
 
-def _cell():
-    return _built()["The Cell of Self-Knowledge"]
-
-
 def test_cell_is_six_treatises_credited_by_author():
-    doc = _cell()
+    doc = _built()["The Cell of Self-Knowledge"]
     assert [(w.work_key, w.title, w.author) for w in doc.works] == [
         ("iii", "A Treatise Named Benjamin", "Anonymous"),
         ("iv", "Doctrines of St. Katherin of Seenes", "Catherine of Siena"),
@@ -1831,12 +1690,8 @@ def test_cell_is_six_treatises_credited_by_author():
 
 # --------------------------------------------------------------------------- Mechthild
 
-def _mechthild():
-    return _built()["The Flowing Light of the Godhead (selections)"]
-
-
 def test_mechthild_is_only_bevans_selections_from_her_book():
-    doc = _mechthild()
+    doc = _built()["The Flowing Light of the Godhead (selections)"]
     assert (doc.author, doc.year, doc.translation) == (
         "Mechthild of Magdeburg", 1282, "Frances Bevan (1896)")
     labels = _labels(doc)
