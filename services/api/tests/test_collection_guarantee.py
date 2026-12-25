@@ -9,20 +9,12 @@ from app.config import settings
 from app.rag.search_plan import resolve_search_plan
 from app.rag.steps.collection_guarantee import run as guarantee
 from app.rag.steps.types import RankedChunk
-from tests.helpers import memory_qdrant
+from tests.helpers import memory_qdrant, ranked_chunk
 
 
 def _rc(cid: str, collection: str, score: float) -> RankedChunk:
-    return RankedChunk(
-        chunk_id=cid,
-        content="content",
-        reference="ref",
-        collection=collection,
-        document_id=cid,
-        document_title="title",
-        author=None,
-        reranker_score=score,
-    )
+    return ranked_chunk(chunk_id=cid, collection=collection, document_id=cid,
+                        reranker_score=score)
 
 
 def test_injects_absent_collection_and_resorts():

@@ -20,6 +20,7 @@ from app.deps.auth import get_current_user, get_optional_current_user
 from app.models.auth import AuthUser
 from app.rag import qdrant_client
 from app.rag.steps import retrieve_fts, retrieve_vector
+from app.rag.steps.types import ChunkCandidate, RankedChunk
 from tests.pg_cluster import pool_on
 
 
@@ -91,6 +92,24 @@ def luna_completion(content: str = "A passage.", prompt: int = 10, completion: i
         )],
         usage=SimpleNamespace(prompt_tokens=prompt, completion_tokens=completion),
     )
+
+
+_PASSAGE = {
+    "chunk_id": "00000000-0000-0000-0000-000000000001", "content": "content",
+    "reference": None, "collection": "bible",
+    "document_id": "00000000-0000-0000-0000-000000000099", "document_title": "T",
+    "author": None,
+}
+
+
+def ranked_chunk(**fields) -> RankedChunk:
+    """A ranked passage with placeholders for every field a test does not name."""
+    return RankedChunk(**{**_PASSAGE, "reranker_score": 0.9, **fields})
+
+
+def chunk_candidate(**fields) -> ChunkCandidate:
+    """A retrieved candidate with placeholders for every field a test does not name."""
+    return ChunkCandidate(**{**_PASSAGE, "rrf_score": 0.5, **fields})
 
 
 def retrieval_row(i: int) -> dict:

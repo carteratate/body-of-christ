@@ -5,6 +5,7 @@ import pytest
 
 from app.rag.dedup import _cosine_sim, apply_dedup
 from app.rag.steps.types import RankedChunk
+from tests.helpers import ranked_chunk
 
 
 def _chunk(
@@ -16,17 +17,9 @@ def _chunk(
     collection: str = "catechism",
     chapter_key: str | None = None,
 ) -> RankedChunk:
-    return RankedChunk(
-        chunk_id=chunk_id,
-        content="content",
-        reference="Ref 1:1",
-        collection=collection,
-        document_id=doc_id,
-        document_title=doc_title,
-        author=None,
-        reranker_score=score,
-        include=True,
-        position=position,
+    return ranked_chunk(
+        chunk_id=chunk_id, collection=collection, document_id=doc_id,
+        document_title=doc_title, reranker_score=score, position=position,
         chapter_key=chapter_key,
     )
 

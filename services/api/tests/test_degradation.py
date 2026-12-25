@@ -17,15 +17,13 @@ from app.rag.steps import degradation, rerank_cohere
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.llm_rerank import listwise
 from app.rag.steps.llm_rerank.base import ScoreResult
-from app.rag.steps.types import ChunkCandidate, RankedChunk
+from app.rag.steps.types import ChunkCandidate
+from tests.helpers import chunk_candidate, ranked_chunk
 
 
 def _cand(i: int, collection: str, content: str = "text") -> ChunkCandidate:
-    return ChunkCandidate(
-        chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=content, reference=None,
-        collection=collection, document_id="d1", document_title="T", author=None,
-        rrf_score=0.5,
-    )
+    return chunk_candidate(chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=content,
+                           collection=collection)
 
 
 class _Res:
@@ -97,11 +95,7 @@ class _StubProvider:
 
 
 def _chunk(i):
-    return RankedChunk(
-        chunk_id=f"00000000-0000-0000-0000-{i:012d}", content="c", reference=None,
-        collection="bible", document_id="d1", document_title="T", author=None,
-        reranker_score=0.5,
-    )
+    return ranked_chunk(chunk_id=f"00000000-0000-0000-0000-{i:012d}", reranker_score=0.5)
 
 
 async def test_listwise_malformed_response_is_recorded_even_though_cost_is_present():

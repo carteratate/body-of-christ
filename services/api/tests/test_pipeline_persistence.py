@@ -13,23 +13,14 @@ from app.rag.pipelines.runner import PipelineExecutionError
 from app.rag.search_plan import resolve_search_plan
 from app.rag.steps.types import RankedChunk
 from tests.fake_pool import mock_pool
-from tests.helpers import no_explanation
+from tests.helpers import no_explanation, ranked_chunk
 
 
 _USER = "00000000-0000-0000-0000-000000000abc"
 
 
 def _chunk(cid: str) -> RankedChunk:
-    return RankedChunk(
-        chunk_id=cid,
-        content="content",
-        reference="Gen 1:1",
-        collection="bible",
-        document_id="00000000-0000-0000-0000-000000000099",
-        document_title="Genesis",
-        author=None,
-        reranker_score=0.9,
-    )
+    return ranked_chunk(chunk_id=cid, reference="Gen 1:1", document_title="Genesis")
 
 
 def _pool() -> MagicMock:

@@ -16,6 +16,7 @@ from app.rag.steps.retrieve_vector import _search_vector, run as retrieve_vector
 from app.rag.steps.retrieve_fts import run as retrieve_fts
 from app.rag.steps.fetch_positions import run as fetch_positions
 from tests.fake_pool import FakePool
+from tests.helpers import chunk_candidate
 
 
 # ---------------------------------------------------------------------------
@@ -449,17 +450,7 @@ def _mock_pool_returning(rows):
 
 
 def _candidate(chunk_id: str) -> ChunkCandidate:
-    return ChunkCandidate(
-        chunk_id=chunk_id,
-        content="Vector result",
-        reference=None,
-        collection="bible",
-        document_id="00000000-0000-0000-0000-000000000099",
-        document_title="Genesis",
-        author=None,
-        rrf_score=0.5,
-        position=None,
-    )
+    return chunk_candidate(chunk_id=chunk_id, content="Vector result")
 
 
 async def test_fetch_positions_run_fills_missing_positions():

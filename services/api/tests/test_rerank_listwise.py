@@ -11,16 +11,14 @@ from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.llm_rerank import listwise
 from app.rag.steps.llm_rerank.base import ScoreResult
 from app.rag.steps.types import RankedChunk
+from tests.helpers import ranked_chunk
 
 _ID_A = "00000000-0000-0000-0000-00000000000a"
 _ID_B = "00000000-0000-0000-0000-00000000000b"
 
 
 def _chunk(chunk_id: str, score: float = 0.5) -> RankedChunk:
-    return RankedChunk(
-        chunk_id=chunk_id, content="text", reference="Ref 1:1", collection="bible",
-        document_id="d1", document_title="T", author=None, reranker_score=score,
-    )
+    return ranked_chunk(chunk_id=chunk_id, reference="Ref 1:1", reranker_score=score)
 
 
 def _payload(*scores) -> str:

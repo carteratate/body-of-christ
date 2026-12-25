@@ -11,22 +11,17 @@ from app.rag.steps import budget, rerank
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.rerank import RerankConfig
 from app.rag.steps.types import ChunkCandidate, RankedChunk
+from tests.helpers import chunk_candidate, ranked_chunk
 
 
 def _cand(i: int, collection: str = "bible") -> ChunkCandidate:
-    return ChunkCandidate(
-        chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=f"c{i}", reference=None,
-        collection=collection, document_id="d1", document_title="T", author=None,
-        rrf_score=1.0 - i * 0.01,
-    )
+    return chunk_candidate(chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=f"c{i}",
+                           collection=collection, rrf_score=1.0 - i * 0.01)
 
 
 def _ranked(i: int, score: float, collection: str = "bible") -> RankedChunk:
-    return RankedChunk(
-        chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=f"c{i}", reference=None,
-        collection=collection, document_id="d1", document_title="T", author=None,
-        reranker_score=score,
-    )
+    return ranked_chunk(chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=f"c{i}",
+                        collection=collection, reranker_score=score)
 
 
 # --- config validation ---
