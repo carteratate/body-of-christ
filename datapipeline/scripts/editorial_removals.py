@@ -26,12 +26,13 @@ word (`ingest.editorial.judgment`), unless `NOT_JUDGMENTS` records that the sent
 read and is not one. Each judgment is copied into its work's
 `attribution.editorial_judgments` in works.json with the verdict `VERDICTS` gives it
 (rule G: judgments first). `--dry-run` prints the counts and the judgments found.
-Run so, it writes 1.8a's entries; 1.8b's script, `scripts/augustine_registry.py`, calls
-`generate` and `plan` for the NPNF files with the volumes split into their works.
+Run so, it writes 1.8a's entries. `clement_registry.py`, `incarnation_registry.py` and
+`npnf_registry.py` call `generate` and `plan` for their own items' files.
 """
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import gzip
 import hashlib
 import json
@@ -72,7 +73,6 @@ ITEM_FILES = {"npnf204.xml": "5.6a", "npnf202.xml": "5.6a", "npnf109.xml": "5.6a
 ITEM_KEYS = {"npnf204.xml#vii.ii": "1.8d",
              # ANF IX's own additions beside 1 Clement's replacement (5.6a).
              "anf09.xml#xiii": "5.6a", "anf09.xml#xiv": "5.6a"}
-ITEMS = ("1.8a", "1.8b", "1.8d", "5.6a")
 REASON = "rule-g-editorial"
 TOMBSTONE = ("This passage was an editor's note and was removed because TheoCorpus shows "
              "only the authors' own words.")
@@ -460,12 +460,8 @@ def generate(reg: registry.WorkRegistry, documents: list, log: list, live: dict[
     div_entries: dict[tuple[str, str], tuple[str, list[dict], str]] = {}
 
     def entry(**kw) -> dict:
-        e = {"id": None, "scope": None, "collection": COLLECTION, "document_id": None,
-             "anchor": None, "passage_id": None, "reason": REASON, "detail": None,
-             "tombstone": None, "church_act": None, "span": None, "judgment": None,
-             "added_by": item, "added_on": today}
-        e.update(kw)
-        return e
+        return registry.removal_entry(**{"collection": COLLECTION, "reason": REASON,
+                                         "added_by": item, "added_on": today, **kw})
 
     # Chapters whose text was all the editors': no built passage holds them.
     kept_chapters = []
@@ -632,7 +628,7 @@ def sync_note_counts(removals: list[dict], documents: list, today: str,
                                             d.metadata["source_key"]) == item}
     for e in removals:
         if e["scope"] != "class" or (e.get("span") or {}).get("rule") != \
-                "common._p_text_without_notes" or e.get("closed_by") \
+                registry.NOTE_RULE or e.get("closed_by") \
                 or e["collection"] != COLLECTION or e["document_id"] not in counts:
             continue
         n = counts.get(e["document_id"], 0)
@@ -640,6 +636,14 @@ def sync_note_counts(removals: list[dict], documents: list, today: str,
             e["span"] = {**e["span"], "count": n}
         else:
             e["closed_by"], e["closed_on"] = item, today
+
+
+def pin(reg: registry.WorkRegistry, document_id: str,
+        source_key: str) -> registry.WorkRegistry:
+    """The registry with the document's entry under `source_key`, its new source."""
+    return dataclasses.replace(reg, works=[
+        {**w, "source_key": source_key} if w["document_id"] == document_id else w
+        for w in reg.works])
 
 
 def _entry_key(e: dict) -> tuple:
@@ -734,7 +738,8 @@ def plan(reg: registry.WorkRegistry, entries: list[dict], found: list, item: str
         listed.append(row)
     if unreviewed:
         return None, unreviewed
-    return registry.WorkRegistry(works, passages, redirects, removals, reg.kept_text, held_texts=reg.held_texts), []
+    return dataclasses.replace(reg, works=works, passages=passages, redirects=redirects,
+                               removals=removals), []
 
 
 def main(argv: list[str] | None = None) -> int:
