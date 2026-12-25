@@ -1,16 +1,14 @@
 import logging
-import hashlib
-import hmac
-import ipaddress
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
 from app.db import get_pool
-from app.config import settings
 from app.deps.auth import get_optional_current_user
+from app.guest_identity import hash_ip, trusted_proxy_ip
 from app.models.auth import AuthUser
 from app.models.product_feedback import ProductFeedbackCreate, ProductFeedbackResponse
+from app.routes.common import parse_uuid, require_pool
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -27,12 +25,7 @@ _ANONYMOUS_DAILY_LIMIT = 10
 
 
 def _optional_uuid(value: str | None, field: str) -> uuid.UUID | None:
-    if value is None:
-        return None
-    try:
-        return uuid.UUID(value)
-    except ValueError as exc:
-        raise HTTPException(status_code=422, detail=f"Invalid {field}: must be a UUID") from exc
+    return None if value is None else parse_uuid(value, field)
 
 
 def _normalize_route(route: str | None) -> str | None:
@@ -59,27 +52,9 @@ def _browser_family(user_agent: str) -> str:
     return "other"
 
 
-def _client_ip(request: Request) -> str:
-    proxy_ip = request.headers.get("x-theocorpus-client-ip")
-    supplied_secret = request.headers.get("x-internal-secret")
-    candidate = proxy_ip if settings.internal_api_secret and supplied_secret == settings.internal_api_secret and proxy_ip else request.client.host
-    try:
-        address = ipaddress.ip_address((candidate or "unknown").strip())
-        if isinstance(address, ipaddress.IPv6Address):
-            return str(ipaddress.ip_network(f"{address}/64", strict=False).network_address) + "/64"
-        return str(address)
-    except ValueError:
-        return (candidate or "unknown").strip()
-
-
 def _anonymous_rate_key(request: Request) -> str:
-    secret = settings.guest_ip_hash_secret or settings.internal_api_secret
-    if not secret:
-        if settings.app_env != "development":
-            raise RuntimeError("GUEST_IP_HASH_SECRET or INTERNAL_API_SECRET is required")
-        secret = "development-only-feedback-key"
-    digest = hmac.new(secret.encode(), _client_ip(request).encode(), hashlib.sha256).hexdigest()
-    return f"anonymous:{digest}"
+    ip = trusted_proxy_ip(request) or request.client.host or "unknown"  # pyright: ignore[reportOptionalMemberAccess]
+    return f"anonymous:{hash_ip(ip)}"
 
 
 @router.post("/product-feedback", response_model=ProductFeedbackResponse, status_code=201)
@@ -97,9 +72,7 @@ async def submit_product_feedback(
     chunk_id = _optional_uuid(body.chunk_id, "chunk_id")
     document_id = _optional_uuid(body.document_id, "document_id")
     route = _normalize_route(body.route)
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     try:
         async with pool.acquire() as conn:

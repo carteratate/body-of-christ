@@ -14,6 +14,7 @@ from app.models.preferences import (
     PreferencesResponse,
     PreferencesUpdate,
 )
+from app.routes.common import require_pool
 from app.translations import BIBLE_TRANSLATION
 
 logger = logging.getLogger(__name__)
@@ -81,9 +82,7 @@ async def get_preferences(
     user: AuthUser = Depends(get_current_user),
 ) -> PreferencesResponse:
     """Return user preferences, falling back to defaults if none are set."""
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
     return await _read_preferences(pool, user.user_id)
 
 
@@ -165,9 +164,7 @@ async def update_preferences(
     user: AuthUser = Depends(get_current_user),
 ) -> PreferencesResponse:
     """Upsert user preferences, merging with existing values."""
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     with_card_style = _card_style_column()
     try:
