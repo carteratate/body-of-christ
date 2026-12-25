@@ -4,20 +4,14 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (24 Dec 2026): Experiment 006 has its last study and waits for Carter's decision. Nothing in production has
-changed.** Carter settled that readers' own limit per collection (3, 4, 5, or 10 from one) stays, so setups without it are for
-understanding only. With that limit kept, on 28 questions, everything still open is worth less than a point of 100:
+**Now (24 Dec 2026): Experiment 006 is closed and production stays as it is (Carter). Experiment 007, which AI model should do the
+final ranking, is built and waits for his approval of its first paid stage.** Nothing has been bought or judged for it.
+Plan and limits: [`experiment-007.md`](experiment-007.md). Adding a model takes one line: [`model-comparison.md`](model-comparison.md).
 
-- **The new prompt:** no better overall (+0.2 with the rules, −0.1 without them). It did show far fewer weak cards on the one
-  question the library cannot answer.
-- **A place for every collection:** brought in 7 cards for production and 7 for the new prompt, none strong. Dropping it did no harm.
-- **At most 2 passages per work:** dropping it gains 0.6, mostly from one question that names a single book.
-
-Recommended: keep production as it is and close the experiment without the other 45 questions. Not tested: searches of two or
-three collections (where a guaranteed place matters most to a reader),
-4 or 5 passages per collection, and 10 from one collection.
-$1.12 of the $8 is spent and the 25 held-back questions are untouched. Results and limits:
-[`experiment-006.md`](experiment-006.md). Planned next, not started: other models for the final AI step.
+Experiment 006 in short, on 28 questions, with the readers' own limit per collection kept: the new prompt gained nothing, a guaranteed
+place for every collection brought in no strong card, and dropping the limit per work gained 0.6 of 100 points. It spent $1.12.
+Not tested: searches of two or three collections, 4 or 5 passages per collection, and 10 from one. The 25 held-back questions are
+untouched. Results: [`experiment-006.md`](experiment-006.md).
 
 ## Questions
 
@@ -29,6 +23,7 @@ $1.12 of the $8 is spent and the 25 held-back questions are untouched. Results a
 | `holdout-25` | 25 | one final, unbiased check. No experiment so far may use it |
 | `smoke-5` ⊂ `development-30` ⊂ `development-75` | 5, 30 | the stages of an experiment |
 | `stability-10` ⊂ `development-30` | 10 | Experiment 006's repeated answers: how much the ranking model varies |
+| `screening-10` ⊂ `development-30` | 10 | Experiment 007's first look at each model |
 | `smoke-10` | 10 | earlier runs; not part of the split |
 | `full-100` | 100 | both sets together |
 
@@ -73,5 +68,4 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
   (how relevant a passage is; how much it adds to this selection), and possibly an ordered selection made by
   the model. Needed before any prompt that scores priority could feed the relevance percentage readers see. Why:
   [`experiment-006.md`](experiment-006.md), "Relevance and priority are different things".
-- Citation-directed retrieval (#728), HyDE changes, other models. None starts before Experiment 006
-  is read.
+- Citation-directed retrieval (#728) and HyDE changes. None starts before Experiment 007 is read.

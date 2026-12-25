@@ -254,6 +254,9 @@ def failure(exc: Exception) -> Failure:
         wait = float(response.headers.get("retry-after"))  # type: ignore[union-attr]
     except (AttributeError, TypeError, ValueError):
         pass
+    if any(w in said.lower() for w in ("usage limit", "credit balance", "insufficient_quota", "exceeded your current quota")):
+        # The account has reached a limit or run out of credit: nothing about the model, and waiting does not help.
+        return Failure("no_access", said, False, False)
     if status == 429:
         return Failure("rate_limited", said, True, False, wait)
     if status in (401, 403, 404):

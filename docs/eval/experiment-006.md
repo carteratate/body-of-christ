@@ -2,7 +2,7 @@
 
 **Status, 24 Dec 2026: stages 0, 1 and 2 are done, with the ten repeats and two follow-up studies on the same 30
 questions: setup C5, then the final study (C6 and G). $1.12 of the $8 is spent. The recommendation is to keep
-production as it is and stop without stage 3; Carter decides.** Results are under
+production as it is and stop without stage 3. Carter agreed and closed the experiment the same day.** Results are under
 "Results so far"; the plan below them is as it was agreed before any result.
 
 The goal it serves: how effectively does a search connect a person with the most worthwhile

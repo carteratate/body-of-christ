@@ -177,6 +177,16 @@ def test_provider_errors_are_told_apart(status, kind, again, billed):
     assert (f.kind, f.again, f.billed) == (kind, again, billed)
 
 
+@pytest.mark.parametrize("status, words", [
+    (400, "You have reached your specified API usage limits. You will regain access on 2027-01-01"),
+    (429, "You exceeded your current quota, please check your plan"), (400, "Your credit balance is too low")])
+def test_an_account_at_its_limit_is_not_the_models_failure(status, words):
+    exc = RuntimeError()
+    exc.status_code, exc.message = status, words  # type: ignore[attr-defined]
+    f = providers.failure(exc)
+    assert (f.kind, f.again, f.billed) == ("no_access", False, False)
+
+
 def test_a_too_long_prompt_is_named_as_that():
     exc = RuntimeError()
     exc.status_code, exc.message = 400, "This model's maximum context length is 10"  # type: ignore[attr-defined]

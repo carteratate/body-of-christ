@@ -19,9 +19,9 @@ export function ModelTradeoff({ models }: { models: ModelRow[] }) {
   const [y, setY] = useState<AxisKey>("original");
   const pts = plotted(models, x, y);
   const pick = (label: string, value: AxisKey, set: (k: AxisKey) => void, keys: AxisKey[]) => (
-    <label>
+    <label style={{ maxWidth: "100%", flexWrap: "wrap" }}>
       {label}{" "}
-      <select value={value} onChange={(e) => set(e.target.value as AxisKey)}>
+      <select value={value} style={{ maxWidth: "100%" }} onChange={(e) => set(e.target.value as AxisKey)}>
         {keys.map((k) => (
           <option key={k} value={k}>
             {AXES[k].label}
@@ -68,12 +68,12 @@ export function ModelTradeoff({ models }: { models: ModelRow[] }) {
           <g key={t}>
             <line x1={L} x2={W - R} y1={sy(t)} y2={sy(t)} stroke="var(--line)" />
             <text x={L - 6} y={sy(t) + 4} textAnchor="end">
-              {t.toFixed(0)}
+              {t.toFixed(yhi - ylo < 8 ? 1 : 0)}
             </text>
           </g>
         ))}
-        {ticksOf(0, xhi).map((t) => (
-          <text key={t} x={sx(t)} y={H - B + 16} textAnchor="middle">
+        {ticksOf(0, xhi).map((t, i) => (
+          <text key={t} x={sx(t)} y={H - B + 16} textAnchor={i === 4 ? "end" : "middle"}>
             {AXES[x].show(t)}
           </text>
         ))}

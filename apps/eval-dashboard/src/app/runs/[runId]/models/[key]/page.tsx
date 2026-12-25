@@ -17,6 +17,7 @@ const BINS = 8;
 function Times({ seconds }: { seconds: number[] }) {
   const top = Math.max(...seconds);
   const step = top / BINS || 1;
+  const edge = (i: number) => (i * step).toFixed(step < 1 ? 1 : 0);
   const counts = Array.from({ length: BINS }, (_, i) => seconds.filter((s) => Math.min(BINS - 1, Math.floor(s / step)) === i).length);
   const most = Math.max(...counts);
   return (
@@ -31,7 +32,7 @@ function Times({ seconds }: { seconds: number[] }) {
               </text>
             )}
             <text x={36 + i * 58} y={138} textAnchor="middle">
-              {(i * step).toFixed(0)}–{((i + 1) * step).toFixed(0)} s
+              {edge(i)}–{edge(i + 1)} s
             </text>
           </g>
         ))}
@@ -72,7 +73,7 @@ export default async function ModelPage({ params }: { params: Promise<{ runId: s
   const moves = (list: StudyMove[], none: string) =>
     list.length ? (
       list.map((q) => (
-        <section key={q.case_id} className="panel">
+        <section key={q.case_id} className="panel" style={{ marginBottom: 12 }}>
           <h3>
             <Link href={open(q.case_id)}>{q.question}</Link> ({signed(q.change.Q)})
           </h3>
@@ -131,10 +132,12 @@ export default async function ModelPage({ params }: { params: Promise<{ runId: s
         {fact("Tokens read, average", tokens(m.tokens.prompt))}
         {fact("Tokens written, average", `${tokens(m.tokens.output)} (reasoning: ${tokens(m.tokens.reasoning)})`)}
       </dl>
+      <div>
       <Explain label="The exact instructions it was given" testid="instructions">
         <p>Every model gets these same words, the same candidates in the same order, and the same required form for its answer.</p>
         <pre className="prompt">{m.request.system}</pre>
       </Explain>
+      </div>
       <Explain label="The request as its provider receives it" testid="request">
         <p>For the question &ldquo;{text(m.request.case_id)}&rdquo;. Long texts are replaced by their length.</p>
         <pre className="prompt">{JSON.stringify(m.request.body, null, 2)}</pre>
@@ -155,7 +158,7 @@ export default async function ModelPage({ params }: { params: Promise<{ runId: s
         <ul data-testid="problems">
           {m.reliability.problems.map((p) => (
             <li key={`${p.case_id}-${p.draw}-${p.try_no}`}>
-              {text(p.case_id)}, try {p.try_no}: {PROBLEM[p.kind ?? ""] ?? p.kind}. <span className="small muted">{p.problem}</span>
+              &ldquo;{text(p.case_id)}&rdquo; try {p.try_no}: {PROBLEM[p.kind ?? ""] ?? p.kind}. <span className="small muted">{p.problem}</span>
             </li>
           ))}
         </ul>
@@ -181,7 +184,7 @@ export default async function ModelPage({ params }: { params: Promise<{ runId: s
               <th className="n">Overall score</th>
               {!m.baseline && <th className="n">{base.title}</th>}
               <th className="n">Answer took</th>
-              <th className="n" />
+              {!m.baseline && <th className="n">Difference</th>}
             </tr>
           </thead>
           <tbody>
@@ -196,7 +199,7 @@ export default async function ModelPage({ params }: { params: Promise<{ runId: s
                   <td className="n">{q.profile === "open" ? num(a) : "not averaged"}</td>
                   {!m.baseline && <td className="n">{q.profile === "open" ? num(b) : "—"}</td>}
                   <td className="n">{t ? `${t.seconds.toFixed(1)} s` : "—"}</td>
-                  <td className="n">{!m.baseline && typeof a === "number" && typeof b === "number" && q.profile === "open" ? signed(a - b) : ""}</td>
+                  {!m.baseline && <td className="n">{typeof a === "number" && typeof b === "number" && q.profile === "open" ? signed(a - b) : ""}</td>}
                 </tr>
               );
             })}
