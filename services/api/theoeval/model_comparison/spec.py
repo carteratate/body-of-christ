@@ -132,8 +132,8 @@ class JudgeSettings(_Strict):
     model: Literal["claude-opus-5-6"] = "claude-opus-5-6"
     effort: Literal["high"] = "high"
     via: Literal["claude-subscription"] = "claude-subscription"
-    # Which pairs of lists the judge also reads side by side: none, or each model against the baseline.
-    side_by_side: Literal["none", "baseline"] = "baseline"
+    # Whose lists the judge also reads side by side with the baseline's: nobody's, every model's, or those of the models named.
+    side_by_side: Literal["none", "baseline"] | tuple[str, ...] = "baseline"
 
 
 class Limits(_Strict):
@@ -188,6 +188,10 @@ class Spec(_Strict):
     def _whole(self) -> Spec:
         if self.baseline not in {e.key for e in self.models}:
             raise ValueError(f"baseline {self.baseline} is not one of the models: {', '.join(e.key for e in self.models)}")
+        if isinstance(named := self.judge.side_by_side, tuple):
+            can = [e.key for e in self.models if e.key != self.baseline and not e.saved_answers]
+            if wrong := sorted(set(named) - set(can)):
+                raise ValueError(f"side_by_side names {', '.join(wrong)}; it may name {', '.join(can)}")
         if self.experiment == self.candidates:
             raise ValueError(f"{self.experiment} already holds its own answers: give the comparison a number of its own")
         if self.prompt not in PROMPTS:
@@ -195,6 +199,13 @@ class Spec(_Strict):
         if self.selection not in SELECTIONS:
             raise ValueError(f"no selection policy {self.selection}; known: {', '.join(SELECTIONS)}")
         return self
+
+    @property
+    def side_by_side(self) -> list[str]:
+        """The models whose lists the judge reads next to the baseline's."""
+        named = self.judge.side_by_side
+        return [e.key for e in self.models if e.key != self.baseline and not e.saved_answers
+                and (named == "baseline" or (named != "none" and e.key in named))]
 
     def entry(self, key: str) -> Entry:
         return next(e for e in self.models if e.key == key)
@@ -218,7 +229,11 @@ def load(path: str | Path, *, questions: str | Sequence[str] | None = None, mode
     if models is not None:
         if unknown := set(models) - {e.key for e in spec.models}:
             raise SpecError(f"no model {', '.join(sorted(unknown))}; known: {', '.join(e.key for e in spec.models)}")
-        spec = spec.model_copy(update={"models": tuple(e for e in spec.models if e.key in {*models, spec.baseline})})
+        kept = tuple(e for e in spec.models if e.key in {*models, spec.baseline})
+        judge = spec.judge
+        if isinstance(judge.side_by_side, tuple):  # a model left out is not compared either
+            judge = judge.model_copy(update={"side_by_side": tuple(k for k in judge.side_by_side if k in {e.key for e in kept})})
+        spec = spec.model_copy(update={"models": kept, "judge": judge})
     return spec
 
 
@@ -284,7 +299,7 @@ class Plan:
                     + "Then production's own rules pick.", e.key, policy) for i, e in enumerate(s.models)]
         base = s.entry(s.baseline)
         others = [e for e in s.models if e.key != s.baseline]
-        pairs = [(s.baseline, e.key) for e in others if not e.saved_answers] if s.judge.side_by_side == "baseline" else []
+        pairs = [(s.baseline, k) for k in s.side_by_side]
         return declare(s.experiment, arms, s.baseline, [(s.baseline, e.key, f"{e.title} instead of {base.title}") for e in others], pairs)
 
     def schedule(self) -> list[tuple[str, str, int]]:

@@ -4,10 +4,11 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (24 Dec 2026): Experiment 006 is closed and production stays as it is (Carter). Experiment 007, which AI model should do the
-final ranking, has finished its first look at ten questions ($0.76); stage 2 waits for his approval.** GPT-6 Luna without reasoning and
-Claude Haiku 5.5 show no clear difference in quality from production's model, in less than half the time and for about half the price
-of that step.
+**Now (24 Dec 2026): Experiment 006 is closed. Experiment 007, which AI model should do the final ranking, has finished its three stages
+($3.06), and Carter decides what follows.** Production is unchanged. GPT-6.1 Terra scores clearly better (+2.9 of 100), though not
+compared side by side, and doubles the cost of a search. GPT-6 Luna without reasoning saves 8 seconds and 15% of the cost, with fewer collections and probably slightly
+fewer of the best passages. Claude Haiku 5.5 is not worth
+taking further.
 Plan and limits: [`experiment-007.md`](experiment-007.md). Adding a model takes one line: [`model-comparison.md`](model-comparison.md).
 
 Experiment 006 in short, on 28 questions, with the readers' own limit per collection kept: the new prompt gained nothing, a guaranteed
@@ -50,6 +51,8 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 24 Dec | `exp006-dev-30-c5` | Is a place for every collection worth keeping once the limits go? (exploratory) | Not as it stands: −0.8 (95% range −1.6 to −0.1, unclear on the stricter range) against no rules when lists are cut to production's length, and the judge preferred no rules on 21 questions to 2. Uncut, −0.04, counting the passages alone |
 | 24 Dec | `exp006-dev-30-quota` (uncut), `-quota-matched` | With the reader's limit kept, are the other two rules and the new prompt worth having? (exploratory) | All six setups score 76.9 to 77.7. Dropping both rules: +0.8 (0.0 to 2.1), +0.3 without one question; the judge preferred it 14 to 5. The new prompt: no gain |
 | 24 Dec | `exp007-screening` | Can another AI model do the final ranking? A first look, ten questions | No clear difference: +0.6 GPT-6 Luna (none), +0.8 Claude Haiku 5.5, at 5.1 s and 4.2 s against 11.7 s. GPT-6.1 Terra +1.7 (0.0 to 3.5) for 4.6 times the price |
+| 24 Dec | `exp007-stage-2` | The same on 30 questions, with the judge comparing lists side by side | Terra +2.9 (1.5 to 4.3). GPT-6 Luna (none) −0.5 (−2.4 to 1.2); the judge preferred production 17 to 9. Haiku −1.8 (−3.6 to −0.1); 17 to 8 |
+| 24 Dec | `exp007-repeats-two`, `-three` | Do more answers to ten of the questions change that? | Terra's lead holds on all ten (+2.8 of 75). The fast two show no clear difference on these ten |
 
 ## Known limits of the measures
 

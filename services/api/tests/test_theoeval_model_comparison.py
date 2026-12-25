@@ -106,6 +106,19 @@ def test_the_spec_can_be_narrowed_without_editing_it():
     assert case_ids(s) == ("legacy-012",)
 
 
+def test_the_judge_reads_side_by_side_only_whom_the_spec_names(home):
+    luna, haiku, base = "gpt-6-luna-none", "claude-haiku-5-5-low", "gpt-5.6-luna-medium"
+    for said, pairs in ({}, [(base, luna), (base, haiku)]), ({"side_by_side": [haiku]}, [(base, haiku)]), ({"side_by_side": "none"}, []):
+        plan = Plan(spec(LUNA, HAIKU, judge=said), home)
+        assert list(plan.design().head_to_head) == pairs
+        assert estimate.judging_needs(plan)["requests"]["preference"] == 2 * len(CASES) * len(pairs)
+    for wrong in "gpt-9", base:
+        with pytest.raises(ValidationError, match="side_by_side names"):
+            spec(LUNA, HAIKU, judge={"side_by_side": [wrong]})
+    # Leaving a model out leaves its comparison out too.
+    assert load("exp007-stage-2", models=[luna]).side_by_side == [luna]
+
+
 def test_the_fingerprint_moves_with_what_is_asked_and_the_order_is_fair(home):
     a = Plan(spec(LUNA, HAIKU), home)
     assert a.fingerprint == Plan(spec(LUNA, HAIKU), home).fingerprint

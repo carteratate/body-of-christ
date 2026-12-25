@@ -164,3 +164,21 @@ def test_made_up_grades_never_count_beside_real_ones(tmp_path):
     ind = RunReader(rd.path).indicators()
     assert ind["judge_backends"] == ["claude-subscription"] and ind["synthetic_judgments"] is False
     assert not any(n.startswith("Made-up grades") for n in ind["notes"])
+
+
+def test_the_run_list_reads_a_big_set_of_grades_once_and_few_stay_in_memory(tmp_path, monkeypatch):
+    from theoeval import cli_ops, readapi
+
+    rd, _, _ = _split(tmp_path)
+    score_against_pool("capture", tmp_path)
+    readapi._BASIS_CACHE.clear()
+    readapi._GRADERS_CACHE.clear()
+    reads, real = [], cli_ops.frozen_pool_for
+    monkeypatch.setattr(cli_ops, "frozen_pool_for", lambda *a, **kw: reads.append(a) or real(*a, **kw))
+    first = RunReader(rd.path).indicators()
+    for n in range(readapi._BASES_KEPT):  # other runs push it out
+        readapi._BASIS_CACHE.pop(next(iter(readapi._BASIS_CACHE)))
+        readapi._BASIS_CACHE[(n,)] = (None, [], {})
+    assert RunReader(rd.path).indicators() == first and len(reads) == 1
+    assert RunReader(rd.path).scoring_basis[0] and len(reads) == 2
+    assert len(readapi._BASIS_CACHE) <= readapi._BASES_KEPT
