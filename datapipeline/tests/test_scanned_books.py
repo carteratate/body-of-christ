@@ -1,6 +1,7 @@
 """Scanned books built from an outline (5.6c): the shared adapter, `ingest/scanned_books.py`.
 The tests of a real book read its frozen text and skip without it."""
 import dataclasses
+import json
 import re
 
 import pytest
@@ -294,7 +295,17 @@ def test_faber_all_for_jesus():
     # Lines the clean-up had filed with the foot-notes are back in the text.
     assert "It would be a waste of words to show how the practice" in text
     assert "It is not saying too much to call devotion to the" in text
+    # A word the scan read as "b}'": the adapter takes the brace off as a mark.
+    assert "That by this work we may worship" in text
     # A slip of the print put right by the sense.
     assert "We not only gain invaluable treasures for ourselves" in text
     assert "ALL FOR JESUS" not in text and "THE END" not in text
     assert not re.search(r"[*†‡|^§]|[A-Za-z.,;:!?”)]\d", text)
+
+
+@pytest.mark.parametrize("book", [b for b in M.BOOKS if (TEXTS_DIR / f"{b.work}.json").exists()],
+                         ids=lambda b: b.slug)
+def test_no_stray_signs_in_the_frozen_text(book):
+    """The adapter strips such a sign as a mark, which would hide a broken word ("b}'" for "by")."""
+    for passage in json.loads((TEXTS_DIR / f"{book.work}.json").read_text())["passages"]:
+        assert not re.search(r"[{}~<>\\_^]", passage["text"]), passage["id"]

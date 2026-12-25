@@ -3045,5 +3045,11 @@
   "find": "Son of God has spoken.”",
   "replace": "Son of God has spoken.",
   "why": "p. 269: no quotation mark is printed after the verse."
+ },
+ {
+  "passage": "0173",
+  "find": "That b}' this work",
+  "replace": "That by this work",
+  "why": "p. 195: the scan reads \"b}'\" for \"by\". Checked against the page image."
  }
 ]
