@@ -36,7 +36,9 @@ from the same data and is exploratory. These questions shaped the prompt, so a p
 ### Results, 25 Dec 2026: the new prompt does not pass
 
 180 answers, all usable at the first try, $0.90. The judge read 90 whole lists (1.59M subscription tokens). Runs `exp009-direct` and
-`exp009-averaged`; repeat the table with `python -m theoeval.threshold_study repeated --run exp009-direct`. 28 questions, three answers each,
+`exp009-averaged`; `python -m theoeval.threshold_study repeated --run exp009-direct` repeats the
+points, the ordering and the one- and three-answer averages; time comes from the saved answers, whole-list scores from analysing `exp009-averaged`, and the other mixtures
+and the two habits below were worked out once by script. 28 questions, three answers each,
 changes against today's prompt with 95% ranges.
 
 | | Today's prompt | `direct-v1` | Change | Rule |
@@ -44,12 +46,16 @@ changes against today's prompt with 95% ranges.
 | Points of 75, matched cut-off (0.38) | 59.4 | 59.2 | −0.2 (−0.9 to +0.5) | **fails** |
 | Pairs in the right order, no cut-off | 88.0% | 89.2% | +1.3 (+0.6 to +2.0) | passes |
 | Points at 0.30 | 59.4 | 58.7 | −0.7 (−1.5 to +0.05) | **fails** |
-| Exceptional in the first five | 2.87 | 2.85 | −0.02 (−0.21 to +0.16) | **fails**, by a hair |
+| Exceptional in the first five by score, before the site's rules | 2.87 | 2.85 | −0.02 (−0.21 to +0.16) | level |
+| Exceptional in the first five cards shown | 2.61 | 2.64 | +0.04 (−0.17 to +0.25) | level |
 | Typical time | 4.6 s | 5.0 s | +9% | passes |
 | Whole-list score of 100 (first layout) | 77.9 | 76.5 | −1.4 (−3.0 to −0.1) | not in the rule |
 
-**Why.** The better order is mostly at the bottom, where readers never look: "barely related above unrelated" went wrong 18% of the time instead
-of 25%. Scores rose for every kind of passage, so about 7 more candidates a question pass 0.30 and 0.7 more weak cards are shown. The two
+The rule's third point says "shows", which the second of those rows measures; the code committed with the rule computed the first. Either way the prompt fails on points.
+
+**Why.** Nearly half of the ordering gain is barely related passages set above unrelated ones, where readers seldom look, and there it broke ties rather than
+fixed mistakes: ties fell from 40% to 21% of such pairs, while pairs in the wrong order rose from 5% to 7%. About a third is strong passages above supporting
+ones. Scores rose for every kind of passage, so over the three answers about 7 more candidates a question pass 0.30 and 0.8 more weak cards are shown. The two
 things the prompt aimed at did not clearly move: passages that state rather than explain fell 0.7 places of 100 (−2.0 to +0.5), and strong ones with
 their evidence in the middle rose 1.1 (−0.5 to +2.6).
 
@@ -58,14 +64,14 @@ their evidence in the middle rose 1.1 (−0.5 to +2.6).
 | | Points | Against one Luna answer | Final step, a search |
 |---|---|---|---|
 | One Luna answer | 59.4 | | $0.005 |
-| Two averaged | 60.3 | +0.9 (0.5 to 1.3) | $0.010 |
+| Two averaged (all three pairs of answers) | 60.3 | +0.9 (0.5 to 1.3) | $0.010 |
 | Three averaged | 60.4 | +1.0 (0.5 to 1.5) | $0.015 |
 | Luna and Haiku averaged | 60.4 | +1.0 (0.4 to 1.7) | about $0.011 |
 | Production | 59.2 | −0.2 (−1.3 to +1.0) | $0.011 |
 | Luna's first 30, then Terra's scores | 62.3 | +3.0 (1.6 to 4.5) | about $0.024, estimated |
 | Terra alone | 61.8 | +2.4 (0.8 to 4.4) | $0.049 |
 
-Judged as whole lists, two averaged answers score +0.6 of 100 (−0.2 to +1.4): not clear. Haiku's, production's and Terra's scores are
+Judged as whole lists, the first two answers averaged (60.2 points) score +0.6 of 100 (−0.2 to +1.4): not clear. Haiku's, production's and Terra's scores are
 Experiment 007's single saved answers. Terra read the whole pool there, not a list of 30, so that row is a hint. Its lists are also shorter: 15.6
 cards against 19.1. The averaged setup was chosen for judging after its points were seen, in place of the side-by-side reading planned above.
 
