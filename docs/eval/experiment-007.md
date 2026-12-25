@@ -2,11 +2,14 @@
 
 **Status, 24 Dec 2026: all three stages are done ($3.06). Production is unchanged; the choice is Carter's.**
 
-- **GPT-6.1 Terra ranks better than production's model:** +2.9 points of 100 on 28 questions (95% range +1.5 to +4.3), and ahead on all ten
-  questions asked again. It is a little quicker, and it doubles the cost of a whole search, from about $0.041 to $0.080.
+- **GPT-6.1 Terra ranks better than production's model:** +2.9 points of 100 on 28 questions (95% range +1.5 to +4.3), and the lead
+  held when ten of them were asked again. The judge has not yet compared its lists side by side with production's. It is a little quicker,
+  and it doubles the cost of a whole search, from about $0.041 to $0.080.
 - **GPT-6 Luna without reasoning is the fast, cheap option:** 8 seconds sooner and 15% cheaper a search. Its score is not clearly lower
-  (−0.5, −2.4 to +1.2), but it shows fewer of the best passages and fewer collections, and the judge leaned to production.
-- **Claude Haiku 5.5 is not worth taking further:** it scores lower, costs more than GPT-6 Luna and is only one second faster.
+  (−0.5, −2.4 to +1.2), but it shows fewer collections and probably slightly fewer of the best passages, and the judge leaned
+  to production.
+- **Claude Haiku 5.5 is not worth taking further:** it probably scores lower than production, costs more than
+  GPT-6 Luna and is only one second faster.
 
 See [the results on 30 questions](#stage-2-results-30-questions) and [the repeats](#stage-3-results-the-same-questions-asked-again).
 
@@ -119,7 +122,7 @@ GPT-6.1 Terra. GPT-6 Luna at medium stops here.
 ## Stage 2 results: 30 questions
 
 Run `exp007-stage-2`, 24 Dec 2026: <http://lenovo:3100/runs/exp007-stage-2/models>. The 20 questions not asked in stage 1 took 80 requests and
-$1.46; stage 1's answers and grades were used again. The judge read 80 whole lists and 120 pairs of lists (5.27M subscription tokens).
+$1.46; stage 1's answers and grades were used again. The judge read 80 whole lists and 60 pairs of lists, each pair both ways round (5.27M subscription tokens).
 All 2,339 passages already had grades. 28 questions are averaged; two special ones are read apart.
 
 | Model | Quality | Change (95% range) | Stricter range | Better / same / worse | Same, equal length |
@@ -139,7 +142,8 @@ for neither.
 | GPT-6 Luna, none | 17 | 9 | 2 |
 | Claude Haiku 5.5, low | 17 | 8 | 3 |
 
-Either split could still be luck (about 1 chance in 6 and 1 in 9). Terra was not compared this way.
+Either split could still be luck (about 1 chance in 6 and 1 in 9). Terra was not compared
+this way: that needs about 2M more subscription tokens and Carter's approval, so its lead rests on the score alone.
 
 **The five parts of the score, and the start of the list**
 
@@ -160,7 +164,7 @@ Either split could still be luck (about 1 chance in 6 and 1 in 9). Terra was not
 | | Production | GPT-6 Luna, none | Haiku 5.5 | Terra 6.1 |
 |---|---|---|---|---|
 | Exceptional passages shown, of 210 offered | 136 | 131 | 125 | 147 |
-| Share shown, averaged by question | 69% | 64% (−4.9: −10.3 to −0.4) | 61% (−7.4: −13.5 to −1.6) | 74% (+5.5: +1.3 to +10.4) |
+| Share shown, averaged by question | 69% | 64% (−4.9: −10.3 to −0.4) | 61% (−7.4: −13.5 to −1.6) | 74% (+5.5: +1.3 to +10.5) |
 | Collections shown | 8.0 | 7.3 (−0.8: −1.2 to −0.4) | 7.6 (−0.4: −0.8 to 0.0) | 7.8 (−0.2: −0.5 to +0.1) |
 | Collections with a strong or exceptional passage | 5.6 | 5.3 | 5.4 | 5.7 |
 | Passages shown | 22.2 | 19.2 | 20.6 | 21.0 |
@@ -169,11 +173,15 @@ Either split could still be luck (about 1 chance in 6 and 1 in 9). Terra was not
 | Largest share from one work | 13% | 16% | 15% | 15% |
 | Cards that need a warning about source or context | 1.4 | 1.2 | 1.5 | 1.3 |
 
+The averaged share leaves out three questions with no exceptional passage on offer. By plain count, only Haiku's drop and Terra's gain are
+clear; GPT-6 Luna's is not (−0.2 a question, −0.4 to +0.1).
+
 The collections lost were nearly all weak or supporting material. GPT-6 Luna lost 21 across the 28 questions, and only two held a strong or
 exceptional passage, both on the question about Nicaea. For Haiku it was one of 15, for Terra none of 10.
 
 **Why the fast models show fewer passages.** Production drops any passage scored below a fixed mark. GPT-6 Luna scores lower, so that mark cut
-890 of its passages against 495 of production's (Haiku 661, Terra 639). The mark was set for production's model and, as agreed, not touched.
+890 of its passages against 495 of production's (Haiku 661, Terra 639). The mark was chosen before these models were tried and, as
+agreed, not touched.
 
 **Time and cost** (30 questions, each model in turn)
 
@@ -193,7 +201,7 @@ The whole-search figures add the measured step to the other steps' usual time an
 the first try: no failure, no fallback, none near production's 60-second limit.
 
 **Which are worth choosing between.** On quality, time and cost together, no model beats another on all three, so all four stay on the
-list of sensible trades. Production is the middle: Terra beats it on quality and time, the fast two on time and cost.
+list of possible trades. Haiku stays only for the one second it gains on GPT-6 Luna, at lower quality and a higher price. Production is the middle: Terra beats it on quality and time, the fast two on time and cost.
 
 **Biggest changes in one question**
 
@@ -203,12 +211,16 @@ list of sensible trades. Production is the middle: Terra beats it on quality and
 | Haiku 5.5 | Augustine's pears +6.4; Irenaeus +5.5 | Nicaea −12.0; `legacy-007` −8.5; `legacy-063` −8.2 |
 | Terra 6.1 | Nicaea +10.9; Augustine's pears +9.4; `legacy-067` +9.1 | `legacy-058` −5.7; `legacy-006` −3.1 |
 
-- On Nicaea, which rests on a false premise, GPT-6 Luna and Haiku each showed one passage about the council itself. Production showed 6 and Terra 9.
+- On Nicaea, which rests on a false premise, GPT-6 Luna and Haiku each showed one passage that mentions the council. Production
+  showed 6 and Terra 9.
 - Leaving out those two extreme questions, the changes are −0.4 (GPT-6 Luna), −1.7 (Haiku) and +2.3 (Terra).
-- The ten questions of stage 1 gave +0.6, +0.8 and +1.7. The 18 new ones gave −1.2, −3.2 and +3.5. The first look flattered the fast two.
+- The ten questions of stage 1 gave +0.6, +0.8 and +1.7. The 18 new ones gave −1.2, −3.2 and +3.5. The first look flattered
+  Haiku, and perhaps GPT-6 Luna.
+- Haiku reasoned on 1 of the 30 questions and Terra on 5, briefly, so the worry from stage 1 about time and cost did not come true.
 - Two sources a question named were never shown by any model: *Rerum Novarum*, cut before this step, and C. S. Lewis, who is not in the corpus.
-- **The two special questions.** Romans 8:28 came first with production and Terra, third with GPT-6 Luna, fourth with Haiku. On C. S. Lewis every
-  model rightly showed little; production let through three misleading passages, GPT-6 Luna one, Haiku and Terra none.
+- **The two special questions.** Romans 8:28 came first with production and Terra, third with GPT-6 Luna, fourth with Haiku. The corpus has no C. S. Lewis,
+  so a good answer there shows little: production showed 16 weak passages, three of them misleading. The others showed 3 each, one of
+  them misleading for GPT-6 Luna and none for Haiku and Terra.
 
 ## Stage 3 results: the same questions asked again
 
@@ -222,9 +234,11 @@ round would have passed the approved cap. These lists are scored on their passag
 | Claude Haiku 5.5, low (three) | +0.6 (−1.5 to +2.9) | 4 / 4 / 2 | 1.6 points | 70% |
 | GPT-6.1 Terra, low (two) | **+2.8 (+1.6 to +4.1)** | 10 / 0 / 0 | 1.4 points | 78% |
 
-- **Terra's lead is not one lucky answer:** +2.4 in the first round and +3.2 in the second, and ahead on all ten questions.
-- **The fast two hold level on these ten questions,** as they did the first time. Their weaker showing in stage 2 comes from other questions,
+- **Terra's lead is not one lucky answer:** +2.4 with its stage 2 answers and +3.2 with new ones, and ahead on all ten questions on average.
+  These ten are among the 28, so this rules out a lucky answer, not a lucky choice of questions.
+- **The fast two show no clear difference on these ten questions,** as they did the first time. Their weaker showing in stage 2 comes from other questions,
   which were asked once.
+  Their worst one, Nicaea, is among those.
 - **GPT-6 Luna changes its mind most:** the same search twice shares 58% of its passages.
 - Two answers differ less often than three, so Terra's 1.4 compares with production's 1.3 over two answers, not 1.6.
 
@@ -247,8 +261,8 @@ One question moved by 6 points. **So on ten questions, a gap of about a point be
 
 ## What could make the conclusions wrong
 
-- **Few questions.** Even 28 leave a point or two of doubt, and stage 1's ten pointed the wrong way for the two fast models.
-- **Only production's model had its rules tuned to it.** The fixed mark below which a passage is dropped cuts more from the others. A mark set
+- **Few questions.** Even 28 leave a point or two of doubt, and stage 1's ten made Haiku look better than all 28 do.
+- **One fixed mark for every model.** The mark below which a passage is dropped cuts more from the others. A mark set
   for each model might change their results; that is not tested here.
 - **The judge is a Claude model.** It may favour Haiku's choices. It grades passages without knowing who picked them, which helps.
 - **The prompt was written for production's model.** Another might do better with its own; that is not tested here.
