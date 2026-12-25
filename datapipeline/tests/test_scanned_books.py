@@ -303,6 +303,25 @@ def test_faber_all_for_jesus():
     assert not re.search(r"[*†‡|^§]|[A-Za-z.,;:!?”)]\d", text)
 
 
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.SCHEEBEN_GLORIES.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_scheeben_glories_of_divine_grace():
+    doc = M.build_document(M.SCHEEBEN_GLORIES)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[:3] == ["Author's Preface to the First Edition",
+                          "Author's Preface to the Fourth Edition", "Introduction"]
+    counts = {"I": 14, "II": 12, "III": 13, "IV": 8, "V": 13}
+    assert [x.split(".")[0] for x in labels[3:]] == [
+        f"Book {b}, Chapter {n}" for b, last in counts.items() for n in range(1, last + 1)]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The translator's own preface is left out (rule G).
+    assert "Of making many books" not in text
+    # A slip of the print put right by the sense.
+    assert "Such external treasures do not touch the nature of man" in text
+    # The scan sets the note figures apart from their words: none is left in the text.
+    assert not re.search(r"[*†‡|^§]|[”’.,;:!?] \d{1,2}(?=\s|$)(?!\.)", re.sub(r"Chapters? [\d, ]+", "", text))
+
+
 @pytest.mark.parametrize("book", [b for b in M.BOOKS if (TEXTS_DIR / f"{b.work}.json").exists()],
                          ids=lambda b: b.slug)
 def test_no_stray_signs_in_the_frozen_text(book):

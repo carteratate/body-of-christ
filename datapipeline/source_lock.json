@@ -11170,6 +11170,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/gloriesofdivineg00sche_1/gloriesofdivineg00sche_1_djvu.xml",
+  "sha256": "bb54f084346bf05e7aeab8fa1eb1c0abd07b3411c369e2785eb65d7367db4433",
+  "bytes": 12430892,
+  "url": "https://archive.org/download/gloriesofdivineg00sche_1/gloriesofdivineg00sche_1_djvu.xml",
+  "acquired": "2026-12-25",
+  "hashed_on": "2026-12-25",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/graceactualhabit07pohl/graceactualhabit07pohl_djvu.xml",
   "sha256": "e3aefabcf75be11545c8c8a57690e1f1897a45adeca5e7696aa3926c125e8a53",
   "bytes": 10879081,
