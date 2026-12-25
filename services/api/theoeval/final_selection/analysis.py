@@ -362,12 +362,10 @@ def _missed(pool: Sequence[str], grades: Mapping[str, int], shown: Sequence[str]
 
 
 def _change(setups: Mapping[str, Any], ranks: Mapping[str, Any], a: str, b: str, grades: Mapping[str, int]) -> dict[str, Any]:
-    """What going from setup ``a`` to ``b`` adds, removes and moves."""
+    """What going from setup ``a`` to ``b`` adds and removes."""
     x, y = setups[a]["shown"], setups[b]["shown"]
     added, removed = [i for i in y if i not in x], [i for i in x if i not in y]
-    moved = {i: x.index(i) - y.index(i) for i in x if i in y and x.index(i) != y.index(i)}
     return {"same_set": not added and not removed, "same_order": x == y, "added": added, "removed": removed,
-            "promoted": [i for i, n in moved.items() if n > 0], "demoted": [i for i, n in moved.items() if n < 0],
             "added_grades": [grades.get(i) for i in added], "removed_grades": [grades.get(i) for i in removed]}
 
 
@@ -502,9 +500,7 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
             "special": [q["case_id"] for q in questions if q["profile"] != "open"],
             "passages": sum(q["pool"]["size"] for q in questions), "graded": sum(q["pool"]["graded"] for q in questions),
             "left_out": [{"case_id": q["case_id"], "why": f"{q['pool']['size'] - q['pool']['graded']} of "
-                          f"{q['pool']['size']} candidates have no grade yet"} for q in open_q if not q["complete"]],
-            "no_whole_list_grade": {a: [q["case_id"] for q in complete if (q["setups"][a]["measures"] or {}).get("C") is None]
-                                    for a in arms}},
+                          f"{q['pool']['size']} candidates have no grade yet"} for q in open_q if not q["complete"]]},
         "averages": {a: _average(complete, a) for a in arms},
         "natural": {a: _average(complete, a, "natural_measures") for a in arms},
         "top10": {a: _average(complete, a, "top10_measures") for a in arms},
@@ -513,7 +509,6 @@ def report(ev: _Evidence, questions: Sequence[Mapping[str, Any]]) -> dict[str, A
                          # With several comparisons, one 95% range can miss by chance. This range
                          # is wide enough for all of them at once.
                          "strict_interval": _paired(complete, a, b, "Q", level=1 - 0.05 / planned)["interval"],
-                         "same_length": sum(1 for q in complete if len(q["setups"][a]["shown"]) == len(q["setups"][b]["shown"])),
                          "at_natural_length": {m: _paired(complete, a, b, m, of="natural_measures") for m in ("base", "R", "Y", "P")},
                          "top10": {m: _paired(complete, a, b, m, of="top10_measures") for m in ("base", "R", "Y", "P")}}
                         for a, b, why in has],
@@ -595,10 +590,14 @@ async def analyse(run_id: str, home: Path | None = None) -> tuple[dict[str, Any]
     return report(ev, list(questions.values())), questions
 
 
+def save(run_id: str, home: Path | None, name: str, value: Any) -> None:
+    atomic_write_text(RunDir.open(run_id, home).path / "derived" / FOLDER / f"{name}.json",
+                      json.dumps(value, ensure_ascii=False, sort_keys=True) + "\n")
+
+
 async def write(run_id: str, home: Path | None = None) -> dict[str, Any]:
     """Analyse and save beside the run: ``derived/final_selection/{report,<case>}.json``."""
     whole, questions = await analyse(run_id, home)
-    base = RunDir.open(run_id, home).path / "derived" / FOLDER
     for name, value in {"report": whole, **questions}.items():
-        atomic_write_text(base / f"{name}.json", json.dumps(value, ensure_ascii=False, sort_keys=True) + "\n")
+        save(run_id, home, name, value)
     return whole

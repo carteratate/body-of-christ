@@ -28,7 +28,7 @@ from theoeval.judge.captured import (PreparedJudging, _held, _judged_elsewhere, 
                                      prepare_captured_run)
 from theoeval.judge.jobs import JobEvent, JobItem, JudgeJob, _job_id
 from theoeval.judge.pools import PoolStore, candidates_from_run
-from theoeval.judge.queue import JobBook
+from theoeval.judge.queue import JobBook, judging_runs
 from theoeval.judge.rubrics import RUBRICS
 from theoeval.judge.splitting import Budget
 from theoeval.records import Case, Judgment
@@ -49,8 +49,7 @@ class Earlier:
 
 
 def _judging_runs(home: Path | None) -> list[Path]:
-    root = (home or default_home()) / "runs"
-    return sorted(p for p in root.iterdir() if (p / "judge_jobs.jsonl").exists()) if root.exists() else []
+    return judging_runs((home or default_home()) / "runs")
 
 
 def earlier_grades(home: Path | None = None) -> dict[str, Earlier]:

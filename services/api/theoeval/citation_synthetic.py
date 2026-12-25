@@ -1,7 +1,6 @@
 """A seeded synthetic run of citation-directed retrieval arms beside production (#728).
 
-Until eval2b's runner writes citation records from real offline runs, the citation view needs
-something to show. This builds on ``synthetic.run_synthetic``: production (all three switches)
+Practice data for the citation view, since citation setups cannot run paid yet. This builds on ``synthetic.run_synthetic``: production (all three switches)
 is the control, and six citation arms (configurations 1, 2a, 2b and 2c, in both budgets) get
 an invented proposer whose citations resolve to the question's synthetic passages, more often
 to well-graded ones. Each attempt gets:

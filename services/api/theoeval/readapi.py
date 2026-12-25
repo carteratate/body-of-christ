@@ -35,6 +35,7 @@ from pydantic import BaseModel
 
 from theoeval import corpus_counts, funnel
 from theoeval.artifacts import default_home
+from theoeval.calibration.sources import TEXTS
 from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
 from theoeval.hashing import sha256
@@ -226,7 +227,6 @@ class NotFound(LookupError):
 
 
 SELECTION = Path("derived") / "final_selection"  # final_selection/analysis.py writes it
-TEXTS_FILE = "texts.jsonl"
 
 
 def _read_texts(path: Path, out: dict[str, str], bad: set[str]) -> None:
@@ -255,7 +255,7 @@ def _read_texts(path: Path, out: dict[str, str], bad: set[str]) -> None:
 def _fixture_texts() -> tuple[dict[str, str], set[str]]:
     out: dict[str, str] = {}
     bad: set[str] = set()
-    for path in sorted(FIXTURES.glob(f"*/{TEXTS_FILE}")):
+    for path in sorted(FIXTURES.glob(f"*/{TEXTS}")):
         _read_texts(path, out, bad)
     return out, bad
 
@@ -408,7 +408,7 @@ class RunReader:
                 return own
             # The passage grades the saved list counts, and every set grade (scoring reads set grades
             # from all the basis judgments, the run's own included), not the run's other own grades.
-            counted = set(getattr(frozen, "counted", ()))
+            counted = set(frozen.counted)
             for old in [k for k in list(_GRADERS_CACHE) if k[0] == key[0]]:
                 _GRADERS_CACHE.pop(old, None)
             got = _GRADERS_CACHE[key] = sorted({str(j.backend) for j in basis if j.judgment_id in counted or j.task == "set"})
@@ -507,10 +507,6 @@ class RunReader:
                 out.append({"attempt_id": None, "arm_id": None, "case_id": case_id,
                             "reason": f"left out for every setup, because these have no score for it: {', '.join(lacking)}"})
         return out
-
-    @cached_property
-    def grades(self) -> dict[tuple[str, str], tuple[int, list[str]]]:
-        return passage_grades(self.judgments)
 
     # -- indicators ------------------------------------------------------------------
 
@@ -735,7 +731,7 @@ class RunReader:
         """The run's own texts.jsonl first, then the committed fixtures'."""
         out: dict[str, str] = {}
         bad: set[str] = set()
-        _read_texts(self.path / TEXTS_FILE, out, bad)
+        _read_texts(self.path / TEXTS, out, bad)
         fx, fx_bad = _fixture_texts()
         for h, t in fx.items():
             out.setdefault(h, t)
@@ -797,7 +793,7 @@ class RunReader:
             out.append({"relation": e.relation, "stage": e.stage, **self._card(p, case_id)})
         return out
 
-    def case(self, case_id: str, profile: Profile | None = None) -> dict[str, Any]:
+    def case(self, case_id: str) -> dict[str, Any]:
         attempts = [a for a in self.attempts if a.case_id == case_id]
         if not attempts:
             raise NotFound(f"no case {case_id} in run {self.manifest.run_id}")

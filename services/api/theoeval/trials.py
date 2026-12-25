@@ -22,10 +22,12 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import importlib
 import io
 import os
 import socket
 import subprocess
+import sys
 import tempfile
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
@@ -188,15 +190,7 @@ class Rehearsal:
 
 
 def _main(module: str) -> Callable[[list[str]], int]:
-    if module == "theoeval":
-        from theoeval.__main__ import main
-    elif module == "theoeval.judge":
-        from theoeval.judge.__main__ import main
-    elif module == "theoeval.calibration":
-        from theoeval.calibration.__main__ import main
-    else:  # pragma: no cover
-        raise ValueError(module)
-    return main
+    return importlib.import_module(f"{module}.__main__").main
 
 
 def _refuse_network(*_a: Any, **_k: Any) -> None:
@@ -214,51 +208,35 @@ def _only_git(real: Callable[..., Any]) -> Callable[..., Any]:
 
 def _provider_script():
     """Four passages in each fresh-visitor collection but the first, every provider healthy."""
-    from theoeval.ports import FakePassage, PortScript
+    from theoeval.ports import FakePassage, healthy_script
     from theoeval.suites.defaults import recorded
 
-    passages, vector, fts, cohere = [], {}, {}, {}
-    for col in recorded()["collections"]:
-        ids = [f"{col}-{n}" for n in range(4)]
-        passages += [FakePassage(i, col, f"doc-{col}", f"Work {col}", f"Rehearsal passage {i}.", position=10 * n,
-                                 chapter_key=f"{col}.{n}") for n, i in enumerate(ids)]
-        vector[(col, "query")] = ids
-        vector[(col, "hyde")] = ids[::-1]
-        fts[col] = ids[:2]
-        cohere[col] = {i: round(0.9 - 0.1 * n, 2) for n, i in enumerate(ids)}
+    text = "Rehearsal passage {}."
+    s = healthy_script(text)
     # One collection finds far more than the merge keeps, so the rehearsal meets passages a live run
     # names in its events but does not record.
     col = recorded()["collections"][0]
     many = [f"{col}-x{n}" for n in range(150)]
-    passages += [FakePassage(i, col, f"doc-{col}", f"Work {col}", f"Rehearsal passage {i}.", position=100 + n,
-                             chapter_key=f"{col}.x{n}") for n, i in enumerate(many)]
-    vector[(col, "query")], vector[(col, "hyde")], fts[col] = many[:50], many[50:100], many[100:]
-    cohere[col] = {i: round(0.9 - 0.001 * n, 3) for n, i in enumerate(many)}
-    return PortScript.of(passages, vector=vector, fts=fts, cohere=cohere,
-                         listwise={p.chunk_id: 0.8 for p in passages},
-                         hyde={c: 1 for c in recorded()["collections"]})
+    s.passages.update({i: FakePassage(i, col, f"doc-{col}", f"Work {col}", text.format(i), position=100 + n,
+                                      chapter_key=f"{col}.x{n}") for n, i in enumerate(many)})
+    s.vector[(col, "query")], s.vector[(col, "hyde")], s.fts[col] = many[:50], many[50:100], many[100:]
+    s.cohere[col] = {i: round(0.9 - 0.001 * n, 3) for n, i in enumerate(many)}
+    s.listwise.update(dict.fromkeys(many, 0.8))
+    return s
 
 
-def _modules_holding(real: Any, always: tuple[Any, ...]) -> list[Any]:
+def _modules_holding(real: Any) -> list[Any]:
     """Every loaded theoeval module that bound the real ``claude`` port by name (the
     judge CLI, its session, calibration...), so no refactor can start the real judge in
     a rehearsal. The modules the trials run are imported first."""
-    import importlib
-    import sys
-
     for name in ("theoeval.judge.session", "theoeval.calibration.__main__", "theoeval.judge.__main__"):
-        with contextlib.suppress(ImportError):
-            importlib.import_module(name)
-    found = {id(m): m for m in always}
-    for name, mod in list(sys.modules.items()):
-        if name.startswith("theoeval") and getattr(mod, "SubprocessPort", None) is real:
-            found[id(mod)] = mod
-    return list(found.values())
+        importlib.import_module(name)
+    return [mod for name, mod in list(sys.modules.items())
+            if name.startswith("theoeval") and getattr(mod, "SubprocessPort", None) is real]
 
 
 @contextlib.contextmanager
 def _stand_ins(home: Path, trial: int) -> Iterator[Any]:
-    from theoeval.judge import __main__ as judge_main
     from theoeval.judge import backend
     from theoeval.judge.rehearsal import RehearsalCli
 
@@ -271,7 +249,7 @@ def _stand_ins(home: Path, trial: int) -> Iterator[Any]:
     env.update({"THEOEVAL_HOME": str(home), "HOME": str(operator), "CLAUDE_CONFIG_DIR": str(operator / ".claude-a")})
     with contextlib.ExitStack() as stack:
         stack.enter_context(mock.patch.dict(os.environ, env, clear=True))
-        for target in _modules_holding(backend.SubprocessPort, (backend, judge_main)):
+        for target in _modules_holding(backend.SubprocessPort):
             stack.enter_context(mock.patch.object(target, "SubprocessPort", lambda: cli))
         stack.enter_context(mock.patch("theoeval.judge.preflight.MANAGED_SETTINGS", ()))
         stack.enter_context(mock.patch.object(socket.socket, "connect", _refuse_network))
@@ -312,18 +290,12 @@ def _view(rehearsal: Rehearsal, run_id: str) -> StepResult:
 
     client = TestClient(make_app(rehearsal.home))
     runs = client.get("/api/runs")
-    found = runs.status_code == 200 and any(r.get("run_id") == run_id for r in _run_list(runs.json()))
+    found = runs.status_code == 200 and any(r.get("run_id") == run_id for r in runs.json()["runs"])
     overview = client.get(f"/api/runs/{run_id}/overview")
     out = (f"GET /api/runs -> {runs.status_code}, run {run_id} {'listed' if found else 'NOT listed'}\n"
            f"GET /api/runs/{run_id}/overview -> {overview.status_code}")
     return StepResult(Step("view", "theoeval", ("dashboard",), "read API"), "(read API check)",
                       0 if found and overview.status_code == 200 else 1, out)
-
-
-def _run_list(payload: Any) -> list[dict]:
-    if isinstance(payload, dict):
-        payload = payload.get("runs", [])
-    return [r for r in payload if isinstance(r, dict)]
 
 
 def rehearse(number: int, home: Path | None = None, *, cap: str = "10") -> Rehearsal:

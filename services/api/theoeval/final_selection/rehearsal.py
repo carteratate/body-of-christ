@@ -23,6 +23,7 @@ from unittest import mock
 from app.rag.steps.llm_rerank.base import ScoreResult
 from app.rag.steps.types import RankedChunk
 
+from theoeval.artifacts import RunDir
 from theoeval.final_selection import analysis, build, judging, responses, stability
 from theoeval.final_selection.freeze import Frozen, card_order, write
 from theoeval.final_selection.prompts import PROMPTS
@@ -152,13 +153,26 @@ def judge_with_stand_in(run: Any, home: Path) -> None:
         raise RuntimeError("the rehearsal's judging did not finish: " + "; ".join([x for x in said if x[:3] != "ok "]))
 
 
+def judge_and_score(rd: RunDir, home: Path, *, judge: bool = True) -> judging.PreparedJudging:
+    """What follows a built run: reuse earlier grades, plan the rest, judge and score."""
+    from theoeval.cli_ops import score_against_pool
+    from theoeval.export import export_run
+
+    run_id = rd.path.name
+    judging.reuse(run_id, home)
+    prepared = judging.plan(run_id, home)
+    if judge:
+        judge_with_stand_in(prepared.run, home)
+        score_against_pool(run_id, home, pool=judging.POOL, version=judging.pool_version(run_id, home))
+    else:
+        export_run(rd)
+    return prepared
+
+
 async def rehearse(home: Path, case_ids: Sequence[str], run_id: str = "exp006-rehearsal", suite: str = "smoke-5",
                    judge: bool = True, repeats: bool = False) -> dict[str, Any]:
     """Every step of a stage, under ``home``, and with ``repeats`` the stability substudy for
     those of its ten questions it holds all of. Returns the analysis."""
-    from theoeval.cli_ops import score_against_pool
-    from theoeval.export import export_run
-
     frozen = {c: frozen_question(c) for c in case_ids}
     for f in frozen.values():
         write(f, home)
@@ -167,13 +181,7 @@ async def rehearse(home: Path, case_ids: Sequence[str], run_id: str = "exp006-re
     if bought["still_missing"]:
         raise RuntimeError(f"the rehearsal's model left {bought['still_missing']} answers missing: {bought}")
     rd = await build.build_run(run_id, suite, list(frozen.values()), home=home, note="rehearsal: invented passages and grades")
-    judging.reuse(run_id, home)
-    prepared = judging.plan(run_id, home)
-    if judge:
-        judge_with_stand_in(prepared.run, home)
-        score_against_pool(run_id, home, pool=judging.POOL, version=judging.pool_version(run_id, home))
-    else:
-        export_run(rd)
+    judge_and_score(rd, home, judge=judge)
     if repeats:
         ids = [c for c in case_ids if c in load_suite(stability.SUITE).case_ids]
         wants = [responses.Want(c, p, d) for d in stability.REPEATS for c in ids for p in PROMPTS]
