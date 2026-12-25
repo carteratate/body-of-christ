@@ -380,9 +380,8 @@ def embedded_work_labelled(collection: str, documents: list[Document]) -> Failur
 
 # --------------------------------------------------------------------------- report only
 
-def large_chapters(collection: str, documents: list[Document],
-                   limit: int = CHAPTER_SIZE_LIMIT) -> list[dict]:
-    """Report only: chapters over `limit` characters, largest first."""
+def large_chapters(collection: str, documents: list[Document]) -> list[dict]:
+    """Report only: chapters over `CHAPTER_SIZE_LIMIT` characters, largest first."""
     sizes: dict[tuple[str, str], list[int]] = {}
     for d in documents:
         for p in d.passages:
@@ -391,7 +390,7 @@ def large_chapters(collection: str, documents: list[Document],
             entry[1] += 1
     rows = [{"collection": collection, "document_id": doc, "chapter_key": key,
              "characters": chars, "passages": n}
-            for (doc, key), (chars, n) in sizes.items() if chars > limit]
+            for (doc, key), (chars, n) in sizes.items() if chars > CHAPTER_SIZE_LIMIT]
     return sorted(rows, key=lambda r: -r["characters"])
 
 

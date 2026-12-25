@@ -478,7 +478,7 @@ def source_key(work: Work) -> str:
     return f"theologians/{work.scan}/{work.slug}"
 
 
-def build_document(work: Work, text: dict | None = None) -> Document:
+def build_document(work: Work) -> Document:
     did = resolve_document_id(SOURCE, source_key(work), (SOURCE, work.slug))
     passages: list[Passage] = []
     if work.kind == "letters":
@@ -488,7 +488,7 @@ def build_document(work: Work, text: dict | None = None) -> Document:
         scan_ids = {scan: texts[vol]["metadata"]["scan_id"] for vol, _, scan in work.volumes}
         strip = strip_letter_marks
     else:
-        data = text if text is not None else read_text(work.work)
+        data = read_text(work.work)
         reader, strip = ((foundations_chapters, strip_marks) if work.kind == "foundations"
                          else (way_chapters, strip_calls))
         chapters = reader(work, data["passages"])
