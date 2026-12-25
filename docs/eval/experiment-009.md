@@ -41,7 +41,7 @@ chance. It is not a general dislike of lesser-known works: see where Luna does b
 fifth 3.3 too low. Terra shows the same, weaker: 3.3 and −2.5. The first fifth holds 23% of the exceptional passages and supplies 30% of Luna's top ten.
 
 **6. About half of Luna's ordering gap looks like chance.** On the ten questions asked three times, one Luna answer orders 88.3% of pairs right and the average of three 90.4%.
-Carried on to endless answers that is about 91.4%, against Terra's 94.3%. For the first five places it explains about a third: 83.0 for one answer, about 85.8
+Carried on to endless answers that is about 91.4%, against Terra's 94.3%. For the first five places it explains a quarter to a third: 83.0 for one answer, about 85.8
 without chance, against Terra's 91.2. These are estimates from ten questions.
 **Our repeats used the same passage order each time; production shuffles it for every search.** Given point 5, readers would see more variation than we measured.
 
@@ -102,8 +102,8 @@ included because baseline, A, B and C make a two-by-two table, which shows what 
 order each time, the same three orders for every prompt. 360 answers, the baseline's bought afresh so that time, cost and order are compared fairly. Every candidate is already graded.
 
 *Separating the prompt from the threshold.* A prompt that only shifts scores up or down could look like progress. So each is read three ways: (1) with no threshold,
-the share of pairs in the right order and the first three, five and ten; (2) at 0.30, as a reader would see it; (3) at the threshold that lets through as many candidates as the baseline does at 0.30. A
-real improvement shows in all three. The Thresholds tab shows the rest of the curve and what the scores mean.
+the share of pairs in the right order and the first three, five and ten; (2) at 0.30, as a reader would see it; (3) at the threshold that lets through as many candidates as the baseline does at 0.30: one threshold per prompt, set over all
+28 questions and three orders, as a site setting would be. A real improvement shows in all three. The Thresholds tab shows the rest of the curve and what the scores mean.
 
 | | Measured by |
 |---|---|
@@ -120,7 +120,7 @@ The judge then reads that variant's lists and the baseline's (one order) whole a
 *What it can detect.* Going by earlier comparisons, a gain of about 1.5 points, half of Terra's 3.1-point lead. Smaller gains would probably be missed.
 
 **Stage 2, on questions these experiments have not used.** The other 45 development questions are all open, and none was used in Experiments 006 to 008 or in
-writing these prompts. They are not untouched: 40 of them were in September's comparison of whole search pipelines. One is a near-twin of a question in the 30, which leaves
+writing these prompts. They are not untouched: 40 of them were in July's comparison of whole search pipelines (Round 3), and some again in September. One is a near-twin of a question in the 30, which leaves
 44, two of them near-twins of each other and counted as one. Winner against baseline, two orders each, everything graded afresh, one comparison, no changes after seeing results. Success is a gain at the matched threshold and in ordering
 without one, each with its 95% range above zero. After that these questions are no longer fresh for prompt work. The 25 held-back questions stay untouched.
 
@@ -133,7 +133,7 @@ without one, each with its 95% range above zero. After that these questions are 
 | **Together** | **about $4.10** | **about 13M** |
 
 Stage 1 asks for a cap of **$3**, stage 2 for another **$3.50**, approved separately. The account's weekly allowance stood at 84% on 25 Dec and resets on 28 Dec at 9 AM, so stage 2's judging
-waits until then. The longer prompts add under 1% to the cost of an answer.
+waits until then. The longer prompts add about 1% or less to the cost of an answer.
 
 ## The prompts in full
 
