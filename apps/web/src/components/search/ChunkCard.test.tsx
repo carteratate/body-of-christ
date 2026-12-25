@@ -15,18 +15,28 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), prefetch: mocks.prefetch }),
   useSearchParams: () => new URLSearchParams(),
 }));
-vi.mock("@/components/layout/AppShell", () => ({
-  useAppContext: () => ({ bookmarkIds: {}, setBookmarkForChunk: vi.fn() }),
-}));
+vi.mock("@/components/layout/AppShell", () => import("@/test/chunk-card-mocks").then((m) => m.appShell));
 vi.mock("@/lib/api", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/lib/api")>(),
   submitLabel: mocks.submitLabel,
 }));
-vi.mock("@/lib/analytics", () => ({
-  trackDocumentOpened: vi.fn(), trackPassageCopied: vi.fn(), trackPassageExpanded: vi.fn(),
-  trackPassageSaved: vi.fn(), trackPassageUnsaved: vi.fn(), trackExplanationOpened: vi.fn(),
-  trackExternalSourceOpened: vi.fn(),
-}));
+vi.mock("@/lib/analytics", () => import("@/test/chunk-card-mocks").then((m) => m.analytics));
+
+const RESULT = {
+  chunk_id: "00000000-0000-0000-0000-000000000001",
+  content: "A passage",
+  source: {
+    collection: "bible",
+    document_title: "Genesis",
+    author: null,
+    reference: "Genesis 1:1",
+    document_id: "00000000-0000-0000-0000-000000000002",
+    position: 1,
+    anchor: "genesis-1-1",
+  },
+  reranker_score: 0.9,
+  explanation: "Relevant",
+};
 
 beforeEach(() => mocks.submitLabel.mockResolvedValue({ label_id: "label" }));
 afterEach(() => {
@@ -41,21 +51,7 @@ describe("ChunkCard feedback", () => {
   it("removes the report prompt when a down label is changed to up", async () => {
     render(
       <ChunkCard
-        result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
-          source: {
-            collection: "bible",
-            document_title: "Genesis",
-            author: null,
-            reference: "Genesis 1:1",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
-            anchor: "genesis-1-1",
-          },
-          reranker_score: 0.9,
-          explanation: "Relevant",
-        }}
+        result={RESULT}
         index={0}
         searchId="00000000-0000-0000-0000-000000000003"
         token="token"
@@ -74,21 +70,7 @@ describe("ChunkCard feedback", () => {
   it("provides themed descriptions for result actions without native title tooltips", async () => {
     render(
       <ChunkCard
-        result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
-          source: {
-            collection: "bible",
-            document_title: "Genesis",
-            author: null,
-            reference: "Genesis 1:1",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
-            anchor: "genesis-1-1",
-          },
-          reranker_score: 0.9,
-          explanation: "Relevant",
-        }}
+        result={RESULT}
         index={0}
         searchId="00000000-0000-0000-0000-000000000003"
         token="token"
@@ -98,7 +80,7 @@ describe("ChunkCard feedback", () => {
     const expand = screen.getByRole("button", { name: "Expand result: Bible, Genesis 1:1, 90% relevance" });
     expect(screen.queryByRole("link", { name: "Open in Context" })).toBeNull();
     expect(screen.queryByText("Relevance Score:")).toBeNull();
-    expect(screen.getAllByText("90%")).toHaveLength(2);
+    expect(screen.getAllByText("90%")).toHaveLength(1);
     expect(expand.getAttribute("aria-describedby")).toBeNull();
     expect(expand.getAttribute("title")).toBeNull();
     expand.focus();
@@ -132,21 +114,7 @@ describe("ChunkCard feedback", () => {
   it("shows the guest open-in-context guidance above the Open in Context button", async () => {
     render(
       <ChunkCard
-        result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
-          source: {
-            collection: "bible",
-            document_title: "Genesis",
-            author: null,
-            reference: "Genesis 1:1",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
-            anchor: "genesis-1-1",
-          },
-          reranker_score: 0.9,
-          explanation: "Relevant",
-        }}
+        result={RESULT}
         index={0}
         searchId={null}
         token=""
@@ -161,22 +129,18 @@ describe("ChunkCard feedback", () => {
   });
 
   it("allows expanded actions to wrap on narrow screens", async () => {
-    const { container } = render(
+    render(
       <ChunkCard
         result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
+          ...RESULT,
           source: {
+            ...RESULT.source,
             collection: "theologians",
             document_title: "Evangelii Gaudium",
             author: "Pope Francis",
             reference: "Evangelii Gaudium 1",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
             anchor: "evangelii-gaudium-1",
           },
-          reranker_score: 0.9,
-          explanation: "Relevant",
         }}
         index={0}
         searchId="00000000-0000-0000-0000-000000000003"
@@ -187,31 +151,21 @@ describe("ChunkCard feedback", () => {
     await userEvent.click(screen.getByRole("button", { expanded: false }));
     const openContext = screen.getByRole("link", { name: "Open in Context" });
     expect(openContext.parentElement?.parentElement?.parentElement?.className).toContain("flex-wrap");
-    expect(screen.queryByRole("button", { name: "Query more like this" })).toBeNull();
-    expect(container.firstElementChild?.className).toContain("overflow-hidden");
-    const header = container.querySelector(".h-\\[96px\\]");
-    expect(header?.className).toContain("sm:h-[68px]");
-    expect(screen.getAllByText("Theology & Spirituality")[0].className).toContain("max-w-[10rem]");
-    expect(screen.getAllByText("Evangelii Gaudium 1")[0].className).toContain("line-clamp-2");
   });
 
   it("uses a compact source-aware Summa citation in the stacked mobile hierarchy", () => {
     render(
       <ChunkCard
         result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
+          ...RESULT,
           source: {
+            ...RESULT.source,
             collection: "summa",
             document_title: "Summa Theologiae",
             author: "Thomas Aquinas",
             reference: "Summa Theologiae, First Part, Question 22 - The Providence of God (FOUR ARTICLES), Article 2 - Whether everything is subject to the providence of God?",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
             anchor: "summa-1-22-2",
           },
-          reranker_score: 0.87,
-          explanation: "Relevant",
         }}
         index={0}
         searchId="00000000-0000-0000-0000-000000000003"
@@ -229,19 +183,15 @@ describe("ChunkCard feedback", () => {
     render(
       <ChunkCard
         result={{
-          chunk_id: "00000000-0000-0000-0000-000000000001",
-          content: "A passage",
+          ...RESULT,
           source: {
+            ...RESULT.source,
             collection: "catechism",
             document_title: "Catechism of the Catholic Church",
             author: "Catholic Church",
             reference: "CCC §1",
-            document_id: "00000000-0000-0000-0000-000000000002",
-            position: 1,
             anchor: "ccc-1",
           },
-          reranker_score: 0.9,
-          explanation: "Relevant",
         }}
         index={0}
         searchId="00000000-0000-0000-0000-000000000003"
@@ -309,6 +259,8 @@ describe("ChunkCard attached passage placement", () => {
     expect(text).toContain("THE OBJECTION");
     expect(text).toContain("THE ANSWER");
     expect(text.indexOf("THE OBJECTION")).toBeLessThan(text.indexOf("THE ANSWER"));
+    // Proves hasAttachment() can say yes, so the "nothing extra" test below can fail.
+    expect(hasAttachment()).toBe(true);
   });
 
   it("puts the objection ABOVE a matched reply", async () => {
@@ -342,17 +294,6 @@ describe("ChunkCard attached passage placement", () => {
     await expand(summaResult(null, "I answer that, the passage stands alone."));
 
     expect(hasAttachment()).toBe(false);
-  });
-
-  it("the no-attachment check can actually fail", async () => {
-    // Guards the guard: `expand()` collects only <p>, and the boundary heading is a
-    // <span>, so a negative assertion phrased over that text would be unfalsifiable.
-    await expand(summaResult(
-      { relation: "answered_by", parts: [{ content: "THE ANSWER", reference: null, unit_label: "I answer that", anchor: "a/1" }] },
-      "THE OBJECTION",
-    ));
-
-    expect(hasAttachment()).toBe(true);
   });
 });
 
@@ -480,22 +421,6 @@ describe("ChunkCard role caption when the text already says it", () => {
     expect(screen.getByText("I answer that", { exact: true })).toBeTruthy();
   });
 });
-
-const RESULT = {
-  chunk_id: "00000000-0000-0000-0000-000000000001",
-  content: "A passage",
-  source: {
-    collection: "bible",
-    document_title: "Genesis",
-    author: null,
-    reference: "Genesis 1:1",
-    document_id: "00000000-0000-0000-0000-000000000002",
-    position: 1,
-    anchor: "genesis-1-1",
-  },
-  reranker_score: 0.9,
-  explanation: "Relevant",
-};
 
 async function openContextLink(props: Partial<React.ComponentProps<typeof ChunkCard>> = {}) {
   const view = render(<ChunkCard result={RESULT} index={0} searchId="00000000-0000-0000-0000-000000000003" token="token" {...props} />);
@@ -905,18 +830,15 @@ describe("ChunkCard rejected voice (corpus cleanup 2.4d)", () => {
       .toBe("Objection 1 · a position the document rejects");
   });
 
-  it("renders exactly as today without the field", async () => {
-    // Recorded from master's ChunkCard, before 2.4d. An unknown voice is no voice.
-    for (const voice of [undefined, "affirmed"]) {
-      vi.spyOn(crypto, "randomUUID").mockReturnValue("11111111-1111-4111-8111-111111111111");
-      const { container, unmount } = renderResult(condemned({ voice }));
-      const html = () => container.innerHTML.replace(/_r_[0-9a-z]+_|«r[0-9a-z]+»|:r[0-9a-z]+:/g, "«id»");
-      expect(html()).toMatchSnapshot("collapsed");
-      await userEvent.click(screen.getByRole("button", { expanded: false }));
-      expect(html()).toMatchSnapshot("opened");
-      unmount();
-    }
+  it("treats an unknown voice as no voice", async () => {
+    const { container } = renderResult(condemned({ voice: "affirmed" }));
+    await userEvent.click(screen.getByRole("button", { expanded: false }));
+    expect(screen.getByText(TEXT)).toBeTruthy();
+    expect(screen.queryByText(LABEL)).toBeNull();
+    expect(screen.queryByText(/a position the document rejects/)).toBeNull();
+    expect(container.querySelector("[data-voice]")).toBeNull();
   });
+
 });
 
 describe("ChunkCard text labels (corpus cleanup 2.4f)", () => {

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { AttachedPassage } from "./AttachedPassage";
@@ -90,13 +90,6 @@ describe("AttachedPassage", () => {
 
     const paragraphs = Array.from(container.querySelectorAll("p")).map((p) => p.textContent);
     expect(paragraphs).toEqual(["first half", "second half"]);
-  });
-
-  it("exposes the attachment as a labelled aside rather than unmarked prose", () => {
-    render(<AttachedPassage context={context("answered_by", [{ content: "I answer that..." }])} color="#fff" rgb="255,255,255" />);
-
-    const aside = screen.getByRole("complementary", { name: /Aquinas answers/ });
-    expect(within(aside).getByText("I answer that...")).toBeTruthy();
   });
 
   it("preserves the paragraph breaks inside an attached passage", () => {

@@ -77,10 +77,6 @@
   color: var(--color-brand-contrast-dark);
 }
 
-:global([data-theme="dark"]) .themeSensitiveNumeral {
-  color: var(--color-brand-contrast-light);
-}
-
 .attachedPulse {
   animation: focused-quota-attached-pulse 1000ms ease-in-out 1;
 }
