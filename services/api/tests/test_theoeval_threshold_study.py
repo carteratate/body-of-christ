@@ -171,3 +171,14 @@ def test_luck_in_a_tie_changes_no_score_for_the_first_places():
     grades = {"a": 4, "b": 0}
     level = [ndcg(dict.fromkeys(order, 0.5), grades, 1) for order in (("a", "b"), ("b", "a"))]
     assert level == [50, 50]
+
+
+def test_a_matched_cutoff_lets_as_many_through_however_the_scores_shift():
+    from theoeval.threshold_study.repeated import averaged, matching
+
+    base = [{"a": 0.9, "b": 0.5, "c": 0.3, "d": 0.1}]
+    lower = [{k: round(v - 0.08, 2) for k, v in base[0].items()}]
+    t = matching(base, lower)
+    assert t == 0.22 and sum(s >= t for s in lower[0].values()) == 3
+    assert matching(base, base) == 0.30
+    assert averaged([{"a": 0.2}, {"a": 0.4}]) == {"a": pytest.approx(0.3)}

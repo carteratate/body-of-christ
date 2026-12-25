@@ -8,6 +8,7 @@ same things of the same models.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import random
 from collections.abc import Sequence
@@ -22,7 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from theoeval.final_selection.arms import ALL, Arm, Design, Policy, declare
 from theoeval.final_selection.freeze import Frozen, frozen_ids, read
-from theoeval.final_selection.prompts import PRODUCTION, PROMPTS, versions
+from theoeval.final_selection.prompts import COMPARABLE, PRODUCTION, version
 from theoeval.hashing import sha256
 from theoeval.judge.rubrics import RUBRICS
 from theoeval.suites.partitions import refuse_holdout
@@ -108,6 +109,7 @@ class Entry(_Strict):
     max_output_tokens: int = Field(default=8192, ge=1024)
     # Extra fields for that provider's request, sent as written; ``PARAMS`` lists the ones allowed.
     params: dict[str, Any] = Field(default_factory=dict)
+    prompt: str | None = None  # this entry's own instructions; the spec's when left out
     label: str | None = None
     name: str | None = Field(default=None, pattern=r"^[a-z0-9.-]+$")  # when two entries would share one
     # Use the answers an earlier experiment saved for this model instead of asking again.
@@ -156,6 +158,9 @@ class Spec(_Strict):
     models: tuple[Entry, ...] = Field(min_length=2)
     repetitions: int = Field(default=1, ge=1, le=5)
     seed: int = 0
+    # Lay the cards out afresh for every repeat, as production does for every search. Each entry reads
+    # the same layouts, and the first answer keeps the saved one.
+    reshuffle: bool = False
     scoring: Literal["original"] = "original"
     judge: JudgeSettings = JudgeSettings()
     limits: Limits
@@ -194,8 +199,11 @@ class Spec(_Strict):
                 raise ValueError(f"side_by_side names {', '.join(wrong)}; it may name {', '.join(can)}")
         if self.experiment == self.candidates:
             raise ValueError(f"{self.experiment} already holds its own answers: give the comparison a number of its own")
-        if self.prompt not in PROMPTS:
-            raise ValueError(f"no prompt {self.prompt}; known: {', '.join(PROMPTS)}")
+        for p in {self.prompt, *(e.prompt for e in self.models if e.prompt)}:
+            if p not in COMPARABLE:
+                raise ValueError(f"no prompt {p}; known: {', '.join(COMPARABLE)}")
+        if any(e.saved_answers and e.prompt for e in self.models):
+            raise ValueError("saved answers were given to the spec's prompt; they cannot name another")
         if self.selection not in SELECTIONS:
             raise ValueError(f"no selection policy {self.selection}; known: {', '.join(SELECTIONS)}")
         return self
@@ -209,6 +217,9 @@ class Spec(_Strict):
 
     def entry(self, key: str) -> Entry:
         return next(e for e in self.models if e.key == key)
+
+    def prompt_of(self, e: Entry) -> str:
+        return e.prompt or self.prompt
 
 
 def load(path: str | Path, *, questions: str | Sequence[str] | None = None, models: Sequence[str] | None = None,
@@ -271,13 +282,31 @@ class Plan:
     def draws(self) -> range:
         return range(self.spec.repetitions)
 
+    def cards(self, case_id: str, draw: int = 0) -> Frozen:
+        """The question's candidates, laid out as this repeat reads them."""
+        f = self.frozen[case_id]
+        if not (self.spec.reshuffle and draw):
+            return f
+        order = list(f.pool)
+        random.Random(f"{self.spec.experiment}:{case_id}:{draw}").shuffle(order)
+        return dataclasses.replace(f, order=order)
+
     def resolved(self) -> dict[str, Any]:
         """The whole configuration, as recorded with a run and shown on the dashboard."""
         s, cat = self.spec, self.catalog
+        said = json.loads(s.model_dump_json())
+        # Left out when unused, so a comparison made before these existed keeps its fingerprint.
+        if not s.reshuffle:
+            del said["reshuffle"]
+        for e in said["models"]:
+            if e["prompt"] is None:
+                del e["prompt"]
+        own = sorted({e.prompt for e in s.models if e.prompt})
         return {
-            "spec": json.loads(s.model_dump_json()), "questions": list(self.case_ids),
+            "spec": said, "questions": list(self.case_ids),
             "candidates": {c: f.digest for c, f in self.frozen.items()},
-            "prompt": {"name": s.prompt, "sha256": versions()[s.prompt]["sha256"]},
+            "prompt": {"name": s.prompt, "sha256": version(s.prompt)["sha256"]},
+            **({"own_prompts": {p: version(p)["sha256"] for p in own}} if own else {}),
             "judge": {**s.judge.model_dump(), "rubrics": {k: r.version for k, r in sorted(RUBRICS.items())}},
             "catalog": {"version": cat.version, "checked": cat.checked.isoformat(),
                         "models": {e.model: json.loads(cat.models[e.model].model_dump_json()) for e in s.models}},
@@ -294,7 +323,7 @@ class Plan:
         s = self.spec
         policy = SELECTIONS[s.selection]
         arms = [Arm(e.key, chr(65 + i) if i < 26 else str(i), e.title,
-                    f"{e.model} from {e.provider}, reasoning {e.reasoning}, scores the candidates with the {s.prompt} prompt. "
+                    f"{e.model} from {e.provider}, reasoning {e.reasoning}, scores the candidates with the {s.prompt_of(e)} prompt. "
                     + (f"Its answers were saved by {e.saved_answers}. " if e.saved_answers else "")
                     + "Then production's own rules pick.", e.key, policy) for i, e in enumerate(s.models)]
         base = s.entry(s.baseline)

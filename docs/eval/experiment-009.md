@@ -10,6 +10,29 @@ Repeat most of the figures with `python -m theoeval.threshold_study behaviour --
 Three things were worked out once by script and are not in that command: the first-five counts by kind of source, the word-overlap check
 and the check on the card just before.
 
+## The test Carter approved, 25 Dec 2026
+
+Carter read A, B and C and thought they would change little. A second look at the 87 widest disagreements agreed, so **all three are
+dropped** for one rewrite, `direct-v1` (554 words; its text is in `services/api/theoeval/final_selection/prompts.py`, exactly as he approved it). It:
+
+- removes the paragraph on annotations: none of the 117,985 live passages has one, which the first review missed;
+- removes the repeat and final-selection rules: they had no visible effect (426 pairs making the same point: extra penalty 0.000, −0.025 to +0.025);
+- separates explaining a teaching from stating it, and answering from background; drops "a central premise" from the top range;
+- tells the model that a passage about another period or person is worth less, not zero: Luna scores 65 useful passages under 0.10, Terra 8.
+
+**Design.** GPT-6 Luna without reasoning, today's prompt against `direct-v1`, 30 familiar questions, three card layouts each, the same for
+both: 180 answers. Cap $1.50 of API money and 2.5M subscription tokens.
+
+**The rule, written before any answer was bought.** Each question counts once, as the average of its three answers. The new prompt passes if:
+
+1. it gains at least 1 point of 75 at a matched cut-off (one that lets through as many candidates as today's prompt does), 95% range above zero;
+2. it orders candidates better before any cut-off, 95% range above zero;
+3. on average it loses no points at 0.30, and shows no fewer exceptional passages in the first five;
+4. its typical answer is at most 10% slower.
+
+The judge then reads the first layout's lists whole, and side by side as far as the token limit allows. Averaging several answers is read
+from the same data and is exploratory. These questions shaped the prompt, so a pass earns a test on fresh questions and nothing more.
+
 ## What we saw
 
 **1. Terra orders passages better, above all near the top.** Of two passages with different grades, Luna puts the right one first 87.7% of
