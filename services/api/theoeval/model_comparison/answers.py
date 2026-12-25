@@ -287,9 +287,10 @@ async def buy(plan: Plan, *, cap_usd: Decimal, authorized_by: str, send: Send, o
                         halt.set()
                         return
                     order += 1
-                    a, pause = await _one_try(plan, store, policy, i, held, send, order, waited)
+                    a, pause = await _one_try(plan, store, policy, i, held, send, order, waited, len(i.tries) - before)
                     out.asked += 1
-                    say(f"{i.case_id} {i.entry.key} repeat {i.draw}: {'ok' if a.valid else a.kind}, {a.seconds:.1f}s, ${Decimal(a.cost_usd):.4f}")
+                    say(f"{i.case_id} {i.entry.key} repeat {i.draw}: {'ok' if a.valid else a.kind}, {a.seconds:.1f}s, ${Decimal(a.cost_usd):.4f}"
+                        + (f", {a.cached_tokens} tokens remembered" if a.cached_tokens else ""))
                     if a.valid:
                         out.valid += 1
                         in_a_row[i.entry.key] = 0
@@ -312,7 +313,7 @@ async def buy(plan: Plan, *, cap_usd: Decimal, authorized_by: str, send: Send, o
 
 
 async def _one_try(plan: Plan, store: Store, policy: SpendPolicy, i: Item, held: Decimal, send: Send, order: int,
-                   waited: float) -> tuple[Saved, float | None]:
+                   waited: float, again: int) -> tuple[Saved, float | None]:
     """One request, settled and saved. Also how long to wait before another, or None not to ask again."""
     e, facts, limits = i.entry, catalog().models[i.entry.model], plan.spec.limits
     try_no = len(i.tries) + 1
@@ -331,7 +332,7 @@ async def _one_try(plan: Plan, store: Store, policy: SpendPolicy, i: Item, held:
     except Exception as exc:  # noqa: BLE001 - every provider error becomes a recorded try
         got = providers.failure(exc)
     seconds = round(time.perf_counter() - t0, 3)
-    pause: float | None = min(limits.backoff_seconds * 2 ** (try_no - 1), 120)
+    pause: float | None = min(limits.backoff_seconds * 2 ** again, 120)
     if isinstance(got, Failure):
         cost, known = (Decimal(0), True) if got.billed is False else (held, False)
         a = dataclasses.replace(base, seconds=seconds, cost_usd=str(cost), cost_known=known, kind=got.kind, problem=got.text)

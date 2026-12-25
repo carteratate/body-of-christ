@@ -1933,6 +1933,7 @@
       }
      ],
      "questions": 8,
+     "too_slow": 0,
      "tries": 12
     },
     "request": {
@@ -2020,7 +2021,7 @@
      "supporting": 4.666666666666667,
      "weak": 1.3333333333333333
     },
-    "search_seconds": 7.6,
+    "search_seconds": 7.600499999999999,
     "speed": {
      "each": [
       {
@@ -2031,19 +2032,19 @@
       {
        "case_id": "new-019",
        "draw": 0,
-       "seconds": 0.0
+       "seconds": 0.001
       },
       {
        "case_id": "legacy-019",
        "draw": 0,
-       "seconds": 0.0
+       "seconds": 0.001
       }
      ],
      "left_out": 0,
      "lost_to_failed_tries": 10.0,
-     "max": 0.0,
-     "mean": 0.0,
-     "median": 0.0,
+     "max": 0.001,
+     "mean": 0.0005,
+     "median": 0.0005,
      "min": 0.0,
      "n": 8,
      "over_production_limit": 0,
@@ -2179,6 +2180,7 @@
       }
      ],
      "questions": 8,
+     "too_slow": 0,
      "tries": 11
     },
     "request": {
@@ -2286,9 +2288,9 @@
       }
      ],
      "left_out": 0,
-     "lost_to_failed_tries": 5.0,
-     "max": 0.001,
-     "mean": 0.000125,
+     "lost_to_failed_tries": 5.001,
+     "max": 0.0,
+     "mean": 0.0,
      "median": 0.0,
      "min": 0.0,
      "n": 8,
@@ -2425,6 +2427,7 @@
       }
      ],
      "questions": 8,
+     "too_slow": 0,
      "tries": 11
     },
     "request": {
@@ -2532,9 +2535,9 @@
       }
      ],
      "left_out": 0,
-     "lost_to_failed_tries": 10.001000000000001,
+     "lost_to_failed_tries": 10.0,
      "max": 0.001,
-     "mean": 0.000125,
+     "mean": 0.00025,
      "median": 0.0,
      "min": 0.0,
      "n": 8,
@@ -2635,6 +2638,7 @@
      "outside": 0,
      "problems": [],
      "questions": 0,
+     "too_slow": 0,
      "tries": 0
     },
     "request": {

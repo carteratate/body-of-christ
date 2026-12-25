@@ -430,7 +430,10 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
                 </td>
                 <td className="n">{m.reliability.after_retry}</td>
                 <td className="n">{m.reliability.failed}</td>
-                <td className="n">{m.reliability.outside}</td>
+                <td className="n">
+                  {m.reliability.outside}
+                  {m.reliability.too_slow > 0 && <div className="small explore-label">{m.reliability.too_slow} gave no answer in time</div>}
+                </td>
                 <td className="small">
                   {m.reliability.problems.length ? <Link href={`/runs/${run}/models/${encodeURIComponent(m.key)}#problems`}>{m.reliability.problems.length} failed tries</Link> : "nothing"}
                 </td>
@@ -441,7 +444,8 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
       </div>
       <p className="small muted">
         A live search would not ask again: it would fall back to the order of the scoring step before this one. A failed answer never counts as a
-        success here. Provider trouble (busy, broken off, too slow) is counted apart, because the model did not get to answer.
+        success here. Provider trouble (busy or broken off) is counted apart, because the model did not get to
+        answer. &ldquo;No answer in time&rdquo; is listed there too, but it may be the model&apos;s own slowness.
       </p>
 
       {c.repeats.length > 0 && (

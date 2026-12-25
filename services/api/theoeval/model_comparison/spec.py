@@ -176,7 +176,7 @@ class Spec(_Strict):
                 raise ValueError(f"{e.model} writes at most {f.max_output} tokens")
             if extra := set(e.params) - PARAMS[e.provider]:
                 raise ValueError(f"params may set {', '.join(sorted(PARAMS[e.provider]))} for {e.provider}; not {', '.join(sorted(extra))}")
-        asked = [e.model_dump_json(exclude={"label", "name"}) for e in models]
+        asked = [json.dumps(e.model_dump(exclude={"label", "name"}), sort_keys=True) for e in models]
         if len(set(asked)) < len(asked):
             raise ValueError("two entries ask the same model with the same settings; to ask it more than once, use repetitions")
         keys = [e.key for e in models]

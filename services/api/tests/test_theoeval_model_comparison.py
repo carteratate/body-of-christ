@@ -71,6 +71,7 @@ async def good(provider, body):
     ({"models": [TODAY, LUNA, {**LUNA, "name": "again"}]}, "use repetitions"),
     ({"models": [TODAY, {**LUNA, "params": {"service_tier": "priority"}}]}, "params may set"),
     ({"models": [TODAY, {**LUNA, "params": {"model": "gpt-6.1-terra"}}]}, "params may set"),
+    ({"models": [TODAY, {**LUNA, "params": {"seed": 1, "top_p": 1}}, {**LUNA, "name": "x", "params": {"top_p": 1, "seed": 1}}]}, "use repetitions"),
     ({"experiment": "exp006"}, "a number of its own"),
     ({"baseline": "nobody"}, "is not one of the models"),
     ({"prompt": "mine"}, "no prompt"),

@@ -86,7 +86,7 @@ async def _ask(plan: Any, cap: Any, name: str, first_two: bool) -> int:
 
 def _status(plan: Any) -> int:
     from theoeval.model_comparison.answers import Store, items
-    from theoeval.model_comparison.report import reliability
+    from theoeval.model_comparison.report import reliability, reused
 
     store = Store(plan.spec.experiment, plan.home)
     wanted = asyncio.run(items(plan, store))
@@ -96,8 +96,10 @@ def _status(plan: Any) -> int:
             print(f"{e.key:34}answers saved by {e.saved_answers}")
             continue
         r = reliability(mine)
+        fast = sum(1 for i in mine if i.answer and reused(i.answer))
         print(f"{e.key:34}{r['first_try'] + r['after_retry']} of {len(mine)} answered ({r['first_try']} at the first try); "
-              f"{r['failed']} without an answer yet{'; ' + str(r['kinds']) if r['kinds'] else ''}")
+              f"{sum(i.answer is None for i in mine)} without an answer{'; ' + str(r['kinds']) if r['kinds'] else ''}"
+              + (f"; {fast} from a prompt the provider remembered, so not timed for any model" if fast else ""))
     print(f"spent so far: ${store.spent():.4f}")
     return 0
 

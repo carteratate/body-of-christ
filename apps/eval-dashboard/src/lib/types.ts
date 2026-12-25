@@ -1438,6 +1438,7 @@ export type ModelRow = {
     after_retry: number;
     failed: number;
     outside: number;
+    too_slow: number;
     never_reached: number;
     kinds: Partial<Record<string, number>>;
     problems: { case_id: string; draw: number; try_no: number; kind: string | null; problem: string | null }[];

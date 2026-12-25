@@ -70,7 +70,7 @@ def reliability(wanted: Sequence[Item]) -> dict[str, Any]:
     bad = [t for i in wanted for t in i.tries if not t.valid]
     return {"questions": len(asked), "tries": sum(len(i.tries) for i in wanted), "first_try": first, "after_retry": ok - first,
             "failed": len(asked) - ok,
-            "outside": sum(t.outside for t in bad), "never_reached": sum(bool(i.tries) and not own[id(i)] for i in wanted), "kinds": dict(Counter(t.kind for t in bad)),
+            "outside": sum(t.outside for t in bad), "too_slow": sum(t.kind == "timeout" for t in bad), "never_reached": sum(bool(i.tries) and not own[id(i)] for i in wanted), "kinds": dict(Counter(t.kind for t in bad)),
             "problems": [{"case_id": t.case_id, "draw": t.draw, "try_no": t.try_no, "kind": t.kind, "problem": t.problem} for t in bad]}
 
 

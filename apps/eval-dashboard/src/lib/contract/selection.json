@@ -4004,7 +4004,7 @@
     "output_tokens": 700,
     "refused_answers": 0,
     "seconds_median": 0.0,
-    "seconds_slowest": 0.001
+    "seconds_slowest": 0.0
    }
   },
   "pool": "exp006-pool/v1+58302d1609be",
