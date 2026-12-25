@@ -409,6 +409,18 @@ def forecast(plan_jobs: Sequence[JudgeJob], conditions: dict[str, str], *, pilot
                     unjudgeable=unjudgeable, max_tries=max_tries, tries_per_job=tpj, bases=bases)
 
 
+def open_forecast(book: JobBook, conditions: dict[str, str], pilot: str | None,
+                  tokens_per_window: int | None) -> tuple[str, list[JudgeJob]]:
+    """The forecast of what the queue would still send (before judging, every job; after, what
+    is left), and those jobs. Unjudgeable jobs are closed when planned; they stay in so the
+    forecast still counts them."""
+    open_jobs = [j for jid, j in book.jobs.items() if not j.jobable or book.sendable(jid)]
+    f = forecast(open_jobs, conditions, pilot=pilot_usage(RunDir.open(pilot)) if pilot else None,
+                 tokens_per_window=tokens_per_window)
+    f.used_tokens = book.tokens_used()
+    return render_forecast(f), open_jobs
+
+
 def render_forecast(f: Forecast) -> str:
     lines = ["# Calibration forecast", "",
              "Read this before starting. Judging uses the shared Claude subscription; it costs no dollars, and "

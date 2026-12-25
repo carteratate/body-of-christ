@@ -484,7 +484,7 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
     from theoeval.artifacts import ArtifactError, RunDir
     from theoeval.hashing import passage_subject_hash, sha256
     from theoeval.judge.pools import PoolGrades, PoolStore
-    from theoeval.judge.queue import JobBook
+    from theoeval.judge.queue import JobBook, judging_runs
     from theoeval.judge.rubrics import RUBRICS
     from theoeval.records import Judgment
     from theoeval.scoring_run import FrozenPool
@@ -494,8 +494,7 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
     judged_in: list[tuple[RunDir, JobBook]] = []
     used: set[tuple[str, int | None, str]] = set()
     # A loss sample (judge/losses.py) grades a biased few to measure what each stage lost: it never scores.
-    judging = sorted(p for p in rd.path.parent.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()
-                     and not (p / "loss_sample.json").exists())
+    judging = [p for p in judging_runs(rd.path.parent) if not (p / "loss_sample.json").exists()]
     for path in judging:
         try:
             other = RunDir.open(path.name, home)

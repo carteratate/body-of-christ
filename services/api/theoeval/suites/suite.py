@@ -97,6 +97,11 @@ def load_cases(source: str = "cases") -> tuple[Case, ...]:
     return cases
 
 
+def cases_by_id() -> dict[str, Case]:
+    """Every benchmark and diagnostic case."""
+    return {c.case_id: c for name in SOURCES for c in load_cases(name)}
+
+
 def dataset_hash(source: str = "cases") -> str:
     """Every case in a source, as stored: a changed word anywhere changes it."""
     records = sorted((c.model_dump(mode="json") for c in load_cases(source)), key=lambda r: r["case_id"])

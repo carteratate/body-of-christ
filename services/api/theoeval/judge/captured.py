@@ -31,8 +31,7 @@ from theoeval.hashing import passage_subject_hash
 from theoeval.calibration.sources import TEXTS, JsonlTextStore, Source, write_texts
 from theoeval.judge.jobs import JudgeJob, plan_passage_jobs, plan_preference_job, plan_set_job
 from theoeval.judge.pools import Pool, PoolStore, build_pool, candidates_from_run, extend_pool
-from theoeval.judge.jobs import TERMINAL
-from theoeval.judge.queue import JobBook, Limits, add_jobs
+from theoeval.judge.queue import JobBook, add_jobs, judging_runs
 from theoeval.judge.rubrics import RUBRICS
 from theoeval.judge.splitting import Budget
 from theoeval.records import Case, Manifest, Passage
@@ -60,7 +59,9 @@ class PreparedJudging:
 
 def pool_version_for(run: RunDir, store: PoolStore, name: str, cands, at: datetime) -> Pool:
     """The pool a judging run judges: the version its jobs already name, else the latest
-    version extended by these candidates (version 1 when the pool is new)."""
+    version extended by these candidates (version 1 when the pool is new). A resumed run keeps
+    its version: re-planning against a newer one would reshuffle its batches and judge passages
+    it already judged."""
     planned = {j.pool_version for j in run.iter(JudgeJob) if j.pool_name == name and j.pool_version}
     if len(planned) > 1:
         raise ArtifactError(f"run {run.path.name} has jobs for several versions of {name}")
@@ -80,13 +81,11 @@ def pool_version_for(run: RunDir, store: PoolStore, name: str, cands, at: dateti
 def _held(book: JobBook, pool_name: str) -> set[tuple[str, str, int]]:
     """(case, raw subject, repetition) of every raw passage job of this pool in one run that
     is judged or can still be judged: not unjudgeable, not out of tries."""
-    cap = Limits().max_tries
     out: set[tuple[str, str, int]] = set()
     for jid, j in book.jobs.items():
         if j.task != "passage" or j.context_variant != "raw" or j.pool_name != pool_name:
             continue
-        state = book.state(jid)
-        if state == "unjudgeable" or (state not in TERMINAL and book.tries(jid) >= cap):
+        if book.state(jid) == "unjudgeable" or book.exhausted(jid):
             continue
         out |= {(j.case_id, it.subject_hash, j.repetition) for it in j.items}
     return out
@@ -95,8 +94,8 @@ def _held(book: JobBook, pool_name: str) -> set[tuple[str, str, int]]:
 def _judged_elsewhere(run: RunDir, pool_name: str) -> set[tuple[str, str]]:
     """What other judging runs of this pool under the home hold (:func:`_held`)."""
     out: set[tuple[str, str]] = set()
-    for path in sorted(p for p in run.path.parent.iterdir() if p.is_dir() and p != run.path):
-        if not (path / "judge_jobs.jsonl").exists():
+    for path in judging_runs(run.path.parent):
+        if path == run.path:
             continue
         try:
             out |= {(c, h) for c, h, _ in _held(JobBook.load(RunDir(path)), pool_name)}
