@@ -52,11 +52,8 @@ class Settings:
     # set it only for a local run. The API reads through the alias, never the collection.
     QDRANT_WRITE_COLLECTION: str | None = None
     QDRANT_LIVE_ALIAS: str = "chunks_live"
-    EMBED_CONCURRENCY: int = 4
 
     # --- Chunking / cleaning ---
-    BIBLE_VERSE_GROUP_SIZE: int = 4   # legacy; retained for compatibility
-    MIN_CHUNK_LENGTH: int = 50        # skip chunks shorter than this (chars)
     MAX_PASSAGE_CHARS: int = 3500     # oversized units split into clean sub-passages
     # (tail_prev, head_next) characters of neighbor context added at embed time.
     DEFAULT_OVERLAP: tuple[int, int] = (200, 200)
@@ -101,23 +98,11 @@ class Settings:
     PASS1_EFFORT: str | None = None   # None -> omit (API default `high`)
 
     # --- Per-pass temperature ---
-    # No temperature was previously set anywhere, so every call defaulted to
-    # the Anthropic API's default of 1.0 for all three passes. That's a poor
-    # fit for the two structured-extraction passes: Pass 2 requires verbatim
-    # quote fidelity and strict list/enum adherence, and a chunk with heavy
-    # nested quotation (CCC 1373's Chrysostom block-quote) reproducibly caused
-    # the model to emit `labels` as a JSON-encoded string instead of a native
-    # array at temperature 1.0.
-    #
-    # Pass 1 has NO temperature setting on purpose. Opus 4.8 accepted only the
-    # default 1.0 and rejected every other value; Opus 5 removes the parameter
-    # outright, so sending it at all is a 400 (the earlier PASS1_TEMPERATURE
-    # setting existed to keep the per-pass intent visible, but a named knob
-    # that must never be sent is worse than no knob — client.py now omits
-    # temperature whenever it is None). Steer Pass 1 via the prompt and
-    # PASS1_EFFORT instead. Sonnet 4.6 (Pass 2/3) does support temperature,
-    # confirmed empirically.
-    PASS1_TEMPERATURE: float | None = None   # generation — must stay None; Opus 5 rejects the param
+    # Pass 1 must stay None: Opus 5 rejects the parameter, so sending it is a 400, and
+    # client.py omits a None. Steer Pass 1 by the prompt and PASS1_EFFORT. Pass 2 needs
+    # verbatim quotes and strict lists: at the API's default 1.0, a passage of nested
+    # quotation (CCC 1373) made the model return `labels` as a JSON string, not an array.
+    PASS1_TEMPERATURE: float | None = None   # generation
     PASS2_TEMPERATURE: float = 0.0   # classification — strict extraction, deterministic
     PASS3_TEMPERATURE: float = 0.3   # annotation — format-strict, some rephrasing variety
 
@@ -142,7 +127,6 @@ class Settings:
     OPUS_OUTPUT_COST_PER_M: float = 25.0
     SONNET_INPUT_COST_PER_M: float = 3.0
     SONNET_OUTPUT_COST_PER_M: float = 15.0
-    EMBED_COST_PER_M: float = 0.13
 
     def overlap_for(self, collection: str) -> tuple[int, int]:
         return self.PER_COLLECTION_OVERLAP.get(collection, self.DEFAULT_OVERLAP)

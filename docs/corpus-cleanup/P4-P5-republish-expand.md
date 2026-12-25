@@ -1536,7 +1536,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
      - One passage per quotation, because grouping several quotations would put one Father's words under another's name.
      - Passage-level author is the Father (map CCEL's abbreviations such as "Chrys.", "Aug.", "Greg." to full names with a tested table).
      - Display is "Chrysostom, quoted in Aquinas's Catena Aurea". The document author is "Thomas Aquinas (compiler)".
-     - Short quotations fall under `MIN_CHUNK_LENGTH` 50 (`datapipeline/config.py:54`). Exempt Catena passages rather than merge across Fathers, and merge only consecutive quotations from the same Father on the same verse.
+     - Short quotations fall under the 50-character minimum `datapipeline/config.py` named then (`MIN_CHUNK_LENGTH`, never enforced, since removed). Exempt Catena passages rather than merge across Fathers, and merge only consecutive quotations from the same Father on the same verse.
      - The passage-level author is `chunks.passage_author` (2.2a, D5), set to the quoted Father on each Catena passage.
      - **Carter to note (unverified, research before this PR).** The Catena often quotes "Pseudo-Chrysostom", the *Opus imperfectum in Matthaeum*, whose author most scholarship identifies as Arian. R1 should decide under rules A and B whether those quotations stay, labeled "Pseudo-Chrysostom (Opus imperfectum)", or go. The Glossa quotations need an attribution too.
      - Luke and John are only on IA or ecatholic2000, so they go to 5.6c.

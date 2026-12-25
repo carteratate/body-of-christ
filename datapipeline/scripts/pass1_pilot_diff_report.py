@@ -100,8 +100,7 @@ class CollectionStats:
     chunks_hard_failed: int = 0
 
 
-async def _generate_with_instrumentation(gen_client, gen_system: str, context: str,
-                                         passage_content: str):
+async def _generate_with_instrumentation(gen_client, gen_system: str, context: str):
     """Runs Pass 1 once, checking every facet's takeaway with check_takeaway().
     If any facet fails, retries once (mirroring production's retry-with-errors
     policy) and re-checks. Returns (final_generation_or_None,
@@ -115,7 +114,7 @@ async def _generate_with_instrumentation(gen_client, gen_system: str, context: s
     generation, _usage = await gen_client.generate(gen_system, context, settings.PASS1_TEMPERATURE)
     first_failures: dict[int, list[str]] = {}
     for i, f in enumerate(generation.facets):
-        failures = check_takeaway(f.takeaway, f.text, passage_content)
+        failures = check_takeaway(f.takeaway, f.text)
         if failures:
             first_failures[i] = failures
     facet_count = len(generation.facets)
@@ -128,7 +127,7 @@ async def _generate_with_instrumentation(gen_client, gen_system: str, context: s
     retry_generation, _usage2 = await gen_client.generate(
         gen_system, context, settings.PASS1_TEMPERATURE, retry_errors=error_text)
     retry_failed = any(
-        check_takeaway(f.takeaway, f.text, passage_content) for f in retry_generation.facets)
+        check_takeaway(f.takeaway, f.text) for f in retry_generation.facets)
     final = None if retry_failed else retry_generation
     return final, first_failures, True, (not retry_failed), facet_count
 
@@ -137,7 +136,7 @@ async def pass1_generations(gen_client, grouped: dict[str, list[str]]):
     """Yield (collection, anchor, the result of `_generate_with_instrumentation`) for each
     listed passage; an anchor the collection does not have is passed over."""
     from stages.parse import parse
-    from enrichment.render import build_context, enrichment_content
+    from enrichment.render import build_context
     from enrichment.prompts.generation import generation_system
 
     for collection, anchors in grouped.items():
@@ -147,8 +146,7 @@ async def pass1_generations(gen_client, grouped: dict[str, list[str]]):
             if anchor in by_anchor:
                 doc, passage = by_anchor[anchor]
                 yield collection, anchor, await _generate_with_instrumentation(
-                    gen_client, gen_system, build_context(doc, passage),
-                    enrichment_content(passage))
+                    gen_client, gen_system, build_context(doc, passage))
 
 
 def build_report(stats_by_collection: dict[str, CollectionStats],

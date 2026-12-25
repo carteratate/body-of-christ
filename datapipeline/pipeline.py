@@ -15,7 +15,6 @@ import argparse
 import asyncio
 import os
 import sys
-from dataclasses import dataclass
 
 from config import settings
 
@@ -35,26 +34,6 @@ class PipelineError(Exception):
     pass
 
 
-@dataclass(frozen=True)
-class StageSpec:
-    scope: str            # "collection" | "global"
-    depends_on: tuple[str, ...]
-
-
-STAGES: dict[str, StageSpec] = {
-    "parse": StageSpec("collection", ()),
-    "enrich": StageSpec("collection", ("parse",)),
-    "embed": StageSpec("collection", ("parse", "enrich")),
-    # Reads the published corpus out of Postgres; `publish.py` publishes it (2.2w).
-    "bm25-content-fit": StageSpec("global", ()),
-    "bm25-annotation-fit": StageSpec("global", ("enrich",)),
-    "bm25-index": StageSpec("collection", ("bm25-content-fit", "bm25-annotation-fit")),
-}
-
-_ALL_ORDER = ["parse", "enrich", "embed",
-              "bm25-content-fit", "bm25-annotation-fit", "bm25-index"]
-
-
 # Retired by 2.2w: it cleared and rewrote a live collection, which D2 forbids.
 _RETIRED_STAGES = {"reader": "the reader stage is retired; publish with "
                              "`publish.py stage` (2.2w), which writes only staging"}
@@ -66,8 +45,8 @@ def resolve_stages(requested: list[str]) -> list[str]:
     for s in requested:
         if s in _RETIRED_STAGES:
             raise PipelineError(_RETIRED_STAGES[s])
-        if s not in STAGES:
-            raise PipelineError(f"unknown stage '{s}'. valid: {sorted(STAGES)}")
+        if s not in _ALL_ORDER:
+            raise PipelineError(f"unknown stage '{s}'. valid: {sorted(_ALL_ORDER)}")
     return sorted(requested, key=_ALL_ORDER.index)
 
 
@@ -78,6 +57,7 @@ def resolve_stages(requested: list[str]) -> list[str]:
 _PRE_GLOBAL = ("parse", "enrich", "embed")
 _GLOBAL = ("bm25-content-fit", "bm25-annotation-fit")
 _POST_GLOBAL = ("bm25-index",)
+_ALL_ORDER = [*_PRE_GLOBAL, *_GLOBAL, *_POST_GLOBAL]
 
 
 def execution_plan(stages: list[str], collections: list[str]) -> list[tuple[str, str | None]]:
@@ -99,10 +79,6 @@ def execution_plan(stages: list[str], collections: list[str]) -> list[tuple[str,
             if s in stages:
                 order.append((s, c))
     return order
-
-
-def all_execution_order(collections: list[str]) -> list[tuple[str, str | None]]:
-    return execution_plan(_ALL_ORDER, collections)
 
 
 def validate_dependencies(collection, stage, cache, model_paths: dict) -> None:
@@ -313,9 +289,6 @@ def _parse_args(argv=None) -> argparse.Namespace:
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--yes", action="store_true")
     ap.add_argument("--sample", type=int)
-    ap.add_argument("--sample-offset", type=int, default=0)
-    ap.add_argument("--sample-random", action="store_true")
-    ap.add_argument("--sample-reclassify")
     ap.add_argument("--import-backup")
     ap.add_argument("--release", help="release named by the PUBLISH_LOCK.json entry that "
                     "approves a live embed, bm25-index or enrich run")
@@ -404,8 +377,6 @@ async def _main(args: argparse.Namespace) -> None:
             for col in (list(BUILDERS) if args.collection == "all" else [args.collection]):
                 parsed[col] = parse(col)
                 refuse_block_violations(col, parsed[col])
-        from cache import Cache
-        cache = Cache(CACHE_PATH); cache.init_schema()
         for s in stages:
             if s == "enrich" and args.collection and args.collection != "all":
                 docs = parsed.get(args.collection) or parse(args.collection)
@@ -413,7 +384,6 @@ async def _main(args: argparse.Namespace) -> None:
                 print(f"[dry-run] enrich {args.collection}: {estimate_enrich_cost(total)}")
             else:
                 print(f"[dry-run] {s}")
-        cache.close()
         return
 
     _guard_live_writes(args, stages)
