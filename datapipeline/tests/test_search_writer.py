@@ -36,11 +36,7 @@ def test_build_point_uses_a_bare_vector_for_the_deployed_collection():
 
 
 def test_build_point_carries_the_fields_the_pipeline_reads():
-    """`reconcile_qdrant_payloads` added chapter_key and unit_label to 53,747 live points
-    because this writer omitted them — so re-ingesting a collection silently undid that
-    repair, which is exactly what the canon-law run did.
-
-    `fetch_positions` backfills both from Postgres, but only on the healthy path: it is
+    """`fetch_positions` backfills both from Postgres only on the healthy path: it is
     skipped when the pipeline degrades, and `unit_label` is what tells the reranker a
     Summa passage is an objection Aquinas refutes rather than his own teaching.
     """
