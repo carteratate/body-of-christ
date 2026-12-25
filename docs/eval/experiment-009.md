@@ -1,7 +1,7 @@
 # Experiment 009: can better instructions make GPT-6 Luna rank more like Terra?
 
-**Status, 25 Dec 2026: investigation done, prompts drafted, waiting for Carter to read, edit and approve them. No model has been
-called with a new prompt.** Follows [`experiment-008.md`](experiment-008.md), which found that Luna's shortfall is in ordering passages, not in the threshold.
+**Status, 25 Dec 2026: done, $0.90. The rewritten prompt did not pass its test; production is unchanged. The first three drafts (A, B, C) were
+never sent to a model.** Follows [`experiment-008.md`](experiment-008.md), which found that Luna's shortfall is in ordering passages, not in the threshold.
 
 The models compared are GPT-6 Luna without reasoning and GPT-6.1 Terra at low reasoning, on the same candidates in the same order, with today's prompt
 (Experiment 007's saved answers, 28 open questions, 2,217 graded passages). "Right" means as the judge graded. The judge is one AI model, and Terra may simply share more of its taste.
