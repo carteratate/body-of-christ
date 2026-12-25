@@ -5,19 +5,16 @@ applied, first before a document is outlined (the fallback path) and then after
 refresh_document_outline (the outline path), and requires identical responses.
 """
 
-import contextlib
 from unittest.mock import patch
 
-import asyncpg
 import pytest
 from fastapi import HTTPException
 
-from app.db import _init_connection
 from app.models.auth import AuthUser
 from app.routes import sources
 from app.routes.documents import get_document, get_document_reader, get_document_toc
 from app.routes.sources import get_sources
-from tests.pg_cluster import CORPUS_SCHEMA, local_cluster
+from tests.pg_cluster import CORPUS_SCHEMA, local_cluster, pool_on
 
 DOC = "00000000-0000-0000-0000-00000000000a"
 USER = AuthUser(user_id="u", email=None)
@@ -39,19 +36,9 @@ SEED = f"""
 CHAPTERS = ["q1", "q2", "q3", "q4"]
 
 
-@contextlib.asynccontextmanager
-async def _routes_on(cluster):
+def _routes_on(cluster):
     """Point the routes' pool at `cluster` for the duration."""
-    db_pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=2, statement_cache_size=0, init=_init_connection,
-    )
-    try:
-        with patch("app.routes.documents.get_pool", return_value=db_pool), \
-             patch("app.routes.sources.get_pool", return_value=db_pool):
-            yield
-    finally:
-        await db_pool.close()
+    return pool_on(cluster, "app.routes.documents", "app.routes.sources", max_size=2)
 
 
 @pytest.fixture()

@@ -8,22 +8,19 @@ reaches half. It is checked against a real database under both definitions of
 """
 from __future__ import annotations
 
-import contextlib
 import dataclasses
 import logging
 from unittest.mock import AsyncMock, patch
 
-import asyncpg
 import pytest
 
 from app import corpus_schema
-from app.db import _init_connection
 from app.rag.compare import shared_runner
 from app.rag.pipelines import runner
 from app.rag.pipelines.registry import PIPELINES, RetrievalConfig
 from app.rag.steps import retrieve_fts
 from app.rag.steps.types import RankedChunk, RetrievalPath
-from tests.pg_cluster import local_cluster
+from tests.pg_cluster import local_cluster, pool_on
 from tests.test_corpus_facts_migration import (
     EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
 )
@@ -202,20 +199,8 @@ def cluster(request):
         yield running
 
 
-@contextlib.asynccontextmanager
-async def _pool_on(cluster):
-    pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=3, statement_cache_size=0, init=_init_connection,
-    )
-    try:
-        with (
-            patch("app.rag.steps.retrieve_fts.get_pool", return_value=pool),
-            patch("app.corpus_schema.get_pool", return_value=pool),
-        ):
-            yield pool
-    finally:
-        await pool.close()
+def _pool_on(cluster):
+    return pool_on(cluster, "app.rag.steps.retrieve_fts", "app.corpus_schema")
 
 
 async def _ids(cluster, query: str, mode: str, collection: str = "summa") -> list[str]:

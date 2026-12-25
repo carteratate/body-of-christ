@@ -3,16 +3,14 @@ from datetime import datetime, timezone
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
 from app.footnotes import fetch_footnotes, has_footnotes
-from app.models.auth import AuthUser
 from app.rag.pipeline import run_search_pipeline
 from app.rag.search_plan import resolve_search_plan
 from app.rag.steps.types import RankedChunk
 from app.reader_access import CATECHISM_TITLE
+from tests.fake_pool import mock_pool
+from tests.helpers import no_explanation, route_client
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
 SEARCH_ID = "00000000-0000-0000-0000-0000000000aa"
@@ -38,14 +36,8 @@ def _notes_pool(stored: dict[str, object] | None = None, error: Exception | None
         return [{"id": i, "footnotes": stored[i]} for i in args[0] if i in stored]
 
     conn = MagicMock(execute=AsyncMock(), executemany=AsyncMock())
-    conn.transaction.return_value = AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False),
-    )
-    pool = MagicMock()
+    pool = mock_pool(conn)
     pool.fetch = AsyncMock(side_effect=fetch)
-    pool.acquire.return_value = AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False),
-    )
     return pool
 
 
@@ -127,11 +119,6 @@ def _summa(n: int) -> RankedChunk:
     )
 
 
-async def _no_explanation(*args, **kwargs):
-    return
-    yield
-
-
 async def _events(chunks, pool, user_id):
     result = MagicMock()
     result.chunks = chunks
@@ -142,7 +129,7 @@ async def _events(chunks, pool, user_id):
     result.context = {}
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
             patch("app.rag.pipeline.get_pool", return_value=pool), \
-            patch("app.rag.pipeline.stream_explanation", _no_explanation):
+            patch("app.rag.pipeline.stream_explanation", no_explanation):
         return [
             event async for event in run_search_pipeline(
                 query="the death penalty", collections=["catechism", "summa"],
@@ -184,13 +171,6 @@ async def test_a_failed_footnote_query_still_completes_the_search():
 
 # ── History restore and bookmarks ────────────────────────────────────────────
 
-def _client(router) -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id=USER_ID)
-    return TestClient(app)
-
-
 def _row(n: int, collection="catechism", title=CATECHISM_TITLE):
     return {
         "chunk_id": _id(n), "content": CONTENT, "reference": f"CCC {n}",
@@ -223,7 +203,7 @@ def _restore(content_rows, stored):
     ]
     search = {"id": SEARCH_ID, "query": "q", "filters": {"quota": 4}, "result_count": len(rows)}
     with patch("app.routes.search.get_pool", return_value=_route_pool(rows, stored, fetchrow=search)):
-        response = _client(router).get(f"/v1/searches/{SEARCH_ID}/results")
+        response = route_client(router, USER_ID).get(f"/v1/searches/{SEARCH_ID}/results")
     assert response.status_code == 200
     return response.json()["results"]
 
@@ -237,7 +217,7 @@ def _bookmarks(content_rows, stored):
         for i, row in enumerate(content_rows)
     ]
     with patch("app.routes.bookmarks.get_pool", return_value=_route_pool(rows, stored)):
-        response = _client(router).get("/v1/bookmarks")
+        response = route_client(router, USER_ID).get("/v1/bookmarks")
     assert response.status_code == 200
     return [b["chunk"] for b in response.json()["bookmarks"]]
 

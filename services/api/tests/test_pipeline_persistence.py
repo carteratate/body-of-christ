@@ -13,6 +13,8 @@ from app.rag.pipeline import _persist_empty_search, run_search_pipeline
 from app.rag.pipelines.runner import PipelineExecutionError
 from app.rag.search_plan import resolve_search_plan
 from app.rag.steps.types import RankedChunk
+from tests.fake_pool import mock_pool
+from tests.helpers import no_explanation
 
 
 def _chunk(cid: str) -> RankedChunk:
@@ -33,11 +35,7 @@ def _failing_pool():
     conn = MagicMock()
     conn.execute = AsyncMock(side_effect=Exception("db boom"))
     conn.executemany = AsyncMock(side_effect=Exception("db boom"))
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
     return pool
 
 
@@ -55,7 +53,7 @@ async def test_focused_plan_reaches_runner_and_emits_delivery_metadata():
 
     with patch("app.rag.pipeline.run_pipeline", run), \
          patch("app.rag.pipeline.get_pool", return_value=None), \
-         patch("app.rag.pipeline.stream_explanation", _no_explanation):
+         patch("app.rag.pipeline.stream_explanation", no_explanation):
         events = [
             event async for event in run_search_pipeline(
                 query="grace",
@@ -87,18 +85,11 @@ async def test_focused_fallback_reason_is_saved_with_search_for_history():
     conn = MagicMock()
     conn.execute = AsyncMock()
     conn.executemany = AsyncMock()
-    conn.transaction.return_value = AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False),
-    )
-    pool = MagicMock()
-    pool.acquire.return_value = AsyncMock(
-        __aenter__=AsyncMock(return_value=conn),
-        __aexit__=AsyncMock(return_value=False),
-    )
+    pool = mock_pool(conn)
 
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
          patch("app.rag.pipeline.get_pool", return_value=pool), \
-         patch("app.rag.pipeline.stream_explanation", _no_explanation):
+         patch("app.rag.pipeline.stream_explanation", no_explanation):
         events = [
             event async for event in run_search_pipeline(
                 query="grace", collections=["bible"], translation="CPDV",
@@ -132,18 +123,11 @@ async def test_search_outcomes_are_saved_with_search_for_history():
     conn = MagicMock()
     conn.execute = AsyncMock()
     conn.executemany = AsyncMock()
-    conn.transaction.return_value = AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False),
-    )
-    pool = MagicMock()
-    pool.acquire.return_value = AsyncMock(
-        __aenter__=AsyncMock(return_value=conn),
-        __aexit__=AsyncMock(return_value=False),
-    )
+    pool = mock_pool(conn)
 
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
          patch("app.rag.pipeline.get_pool", return_value=pool), \
-         patch("app.rag.pipeline.stream_explanation", _no_explanation):
+         patch("app.rag.pipeline.stream_explanation", no_explanation):
         async for _ in run_search_pipeline(
             query="grace",
             collections=["bible", "catechism"],
@@ -164,11 +148,6 @@ async def test_search_outcomes_are_saved_with_search_for_history():
     }
 
 
-async def _no_explanation(*args, **kwargs):
-    return
-    yield  # makes this an async generator that yields nothing
-
-
 @pytest.mark.asyncio
 async def test_persist_failure_does_not_fail_search():
     result = MagicMock()
@@ -176,7 +155,7 @@ async def test_persist_failure_does_not_fail_search():
 
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
          patch("app.rag.pipeline.get_pool", return_value=_failing_pool()), \
-         patch("app.rag.pipeline.stream_explanation", _no_explanation):
+         patch("app.rag.pipeline.stream_explanation", no_explanation):
         events = [
             e async for e in run_search_pipeline(
                 query="grace",
@@ -204,7 +183,7 @@ async def test_pool_unavailable_still_returns_results():
 
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
          patch("app.rag.pipeline.get_pool", return_value=None), \
-         patch("app.rag.pipeline.stream_explanation", _no_explanation):
+         patch("app.rag.pipeline.stream_explanation", no_explanation):
         events = [
             e async for e in run_search_pipeline(
                 query="grace", collections=["bible"], translation="CPDV",
@@ -237,7 +216,7 @@ async def test_hung_persistence_is_bounded_and_results_still_complete():
     pool.acquire.return_value = HangingAcquire()
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
          patch("app.rag.pipeline.get_pool", return_value=pool), \
-         patch("app.rag.pipeline.stream_explanation", _no_explanation), \
+         patch("app.rag.pipeline.stream_explanation", no_explanation), \
          patch("app.rag.pipeline._PERSIST_TIMEOUT_SECONDS", 0.01):
         events = [
             e async for e in run_search_pipeline(

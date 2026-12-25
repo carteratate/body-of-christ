@@ -125,24 +125,8 @@ def test_llm_pool_guarantees_a_floor_per_contributing_collection():
     assert sum(allocation.values()) <= settings.llm_pool_global_cap
 
 
-def test_llm_pool_never_allocates_more_than_a_collection_has():
-    counts = {"bible": 1, "summa": 1}
-    assert budget.llm_pool(counts) == {"bible": 1, "summa": 1}
-
-
 def test_llm_pool_handles_empty_input():
     assert budget.llm_pool({}) == {}
-
-
-def test_llm_pool_ignores_collections_that_contributed_nothing():
-    allocation = budget.llm_pool({f"c{i}": 8 for i in range(10)} | {"empty": 0})
-    assert "empty" not in allocation
-
-
-@pytest.mark.parametrize("n_cols,per_col", [(10, 8), (4, 20), (2, 50)])
-def test_llm_pool_allocation_never_exceeds_cap(n_cols, per_col):
-    counts = {f"c{i}": per_col for i in range(n_cols)}
-    assert sum(budget.llm_pool(counts).values()) <= settings.llm_pool_global_cap
 
 
 # --- regression: bugs found by randomized stress testing ---
@@ -166,14 +150,7 @@ def test_llm_pool_honours_the_cap_when_the_floor_alone_would_exceed_it():
 
 def test_llm_pool_seats_largest_contributors_when_over_subscribed():
     counts = {"tiny": 1, "big": 50, "mid": 10}
-    with_cap = {"llm_pool_global_cap": 2}
-    original = settings.llm_pool_global_cap
-    try:
-        settings.llm_pool_global_cap = with_cap["llm_pool_global_cap"]
-        allocation = budget.llm_pool(counts)
-        assert set(allocation) == {"big", "mid"}
-    finally:
-        settings.llm_pool_global_cap = original
+    assert set(budget.llm_pool(counts, cap=2)) == {"big", "mid"}
 
 
 def test_llm_pool_never_exceeds_cap_or_over_allocates_across_random_shapes():

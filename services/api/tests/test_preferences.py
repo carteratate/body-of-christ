@@ -1,22 +1,18 @@
 from pathlib import Path
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, patch
 
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
 from app.routes.preferences import router
+from tests.fake_pool import mock_pool
+from tests.helpers import route_client
 
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
 
 
 def _client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id=USER_ID)
-    return TestClient(app)
+    return route_client(router, USER_ID)
 
 
 def _row(**overrides):
@@ -34,11 +30,7 @@ def _row(**overrides):
 def _transactional_pool(*rows):
     conn = AsyncMock()
     conn.fetchrow.side_effect = rows
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
     return pool, conn
 
 
@@ -112,11 +104,7 @@ def test_standard_and_focused_defaults_can_be_saved_and_reloaded_through_the_api
 
     conn = AsyncMock()
     conn.fetchrow.side_effect = fetchrow
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
     pool.fetchrow = AsyncMock(side_effect=fetchrow)
     client = _client()
 

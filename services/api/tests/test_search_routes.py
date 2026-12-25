@@ -3,15 +3,15 @@ import datetime
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from fastapi import FastAPI, HTTPException
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
 from app.models.search import SearchFilters, SearchRequest
 from app.rag.constants import VALID_COLLECTIONS
 from app.rag.steps.types import RankedChunk
 from app.routes.search import _resolve_search_plan, router
+from tests.fake_pool import mock_pool
+from tests.helpers import no_explanation, route_client
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
 SEARCH_ID = "00000000-0000-0000-0000-000000000009"
@@ -20,10 +20,7 @@ SEARCH_ID_3 = "00000000-0000-0000-0000-000000000011"
 
 
 def _client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id=USER_ID)
-    return TestClient(app)
+    return route_client(router, USER_ID)
 
 
 @pytest.mark.asyncio
@@ -133,11 +130,6 @@ def test_focused_search_normalizes_duplicates_and_reaches_pipeline():
     pool.fetchrow.assert_awaited_once()
 
 
-async def _no_explanation(*args, **kwargs):
-    return
-    yield
-
-
 def test_a_search_sent_with_an_old_translation_saves_web_c():
     result = MagicMock()
     result.chunks = [RankedChunk(
@@ -154,17 +146,13 @@ def test_a_search_sent_with_an_old_translation_saves_web_c():
     conn = MagicMock()
     conn.execute = AsyncMock()
     conn.executemany = AsyncMock()
-    conn.transaction.return_value = AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False))
-    pool = MagicMock()
+    pool = mock_pool(conn)
     pool.fetchrow = AsyncMock(return_value={"rate_count": 1, "quota_count": 1})
-    pool.acquire.return_value = AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False))
 
     with patch("app.routes.search.get_pool", return_value=pool), \
          patch("app.rag.pipeline.get_pool", return_value=pool), \
          patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
-         patch("app.rag.pipeline.stream_explanation", _no_explanation):
+         patch("app.rag.pipeline.stream_explanation", no_explanation):
         response = _client().post("/v1/search", json={
             "query": "grace",
             "filters": {"collections": ["bible"], "translation": "CPDV"},
