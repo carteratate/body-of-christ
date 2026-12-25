@@ -7390,6 +7390,26 @@
   "sha1": "14ba9ff9bd6eceb6c16960a351367891e3981487"
  },
  {
+  "document_id": "43f97e9a-4002-51a9-ac6c-740be8eaf6a2",
+  "anchor": "all-for-jesus/8/from-p11",
+  "collection": "medieval",
+  "title": "All for Jesus",
+  "language": "la",
+  "words": 12,
+  "starts": "dangerous nonnunquam animam gravius sauciunt et",
+  "sha1": "f5547c11f38718dddc9b39c084cbf7a98bdb83c0"
+ },
+ {
+  "document_id": "43f97e9a-4002-51a9-ac6c-740be8eaf6a2",
+  "anchor": "all-for-jesus/8/from-p14",
+  "collection": "medieval",
+  "title": "All for Jesus",
+  "language": "la",
+  "words": 6,
+  "starts": "loved non enim diligitur nisi cognitum",
+  "sha1": "4d04b1b1acadbd8d7eac6df644d32bca1e5b29b6"
+ },
+ {
   "document_id": "453ec4c8-6094-519d-8a06-2b2041f19d72",
   "anchor": "dives-in-misericordia/4/from-e44",
   "collection": "encyclicals",
