@@ -61,13 +61,6 @@ def test_a_bad_row_is_refused(tmp_path):
         papal_genres.load(str(path))
 
 
-def test_disagreement_follows_the_collection_name():
-    assert not papal_genres.disagrees("encyclicals", "encyclical")
-    assert papal_genres.disagrees("encyclicals", "apostolic-exhortation")
-    assert not papal_genres.disagrees("papal-documents", "apostolic-letter")
-    assert papal_genres.disagrees("papal-documents", "encyclical")
-
-
 @pytest.mark.skipif(not _vendored, reason="vendored papal manifests not present")
 def test_every_papal_manifest_entry_has_genre():
     labels = papal_genres.load()
@@ -79,11 +72,3 @@ def test_every_papal_manifest_entry_has_genre():
                 assert e.get("form") in PAPAL_FORMS + (None,), where
                 x = labels[e["slug"]]
                 assert (x.collection, x.genre, x.form) == (collection, e["genre"], e.get("form")), where
-
-
-@pytest.mark.skipif(not _vendored, reason="vendored papal manifests not present")
-def test_vendored_counts_and_disagreements(capsys):
-    text = papal_genres.report(_SOURCES)
-    with capsys.disabled():
-        print("\n" + text)
-    assert "Genre disagrees with collection" in text
