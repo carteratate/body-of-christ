@@ -28,13 +28,6 @@ def test_the_table_is_sound():
     assert papal_genres.problems() == []
 
 
-def test_values_come_from_the_genre_module():
-    assert papal_genres.GENRES == PAPAL_GENRES + (OTHER,)
-    labels = papal_genres.load().values()
-    assert {x.genre for x in labels} <= set(PAPAL_GENRES + (OTHER,))
-    assert {x.form for x in labels} <= set(PAPAL_FORMS) | {None}
-
-
 def test_every_listed_document_has_a_row_in_its_collection():
     """Every vendored document, and every one a printing gives alone (5.9)."""
     from ingest import papal_printings

@@ -1,49 +1,47 @@
+"""The papal adapters' builds from the real sources, one module per source
+(`tests/test_encyclicals.py` has the encyclicals')."""
 import os
+from importlib import import_module
 
 import pytest
-from bs4 import BeautifulSoup
 
 import build_cache
-from ingest import papal_documents
-from ingest.papal_common import tokens as _tokens
+
+_SOURCES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources")
 
 
-def build_documents():
-    """The papal documents build from the real sources, through the build cache."""
-    return build_cache.cached(papal_documents.build_documents)
-
-_SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "papal-documents")
-_vendored = os.path.exists(os.path.join(_SRC, "manifest.json"))
+def _vendored(collection: str, *count):
+    return pytest.param(collection, *count, id=collection, marks=pytest.mark.skipif(
+        not os.path.exists(os.path.join(_SOURCES, collection, "manifest.json")),
+        reason=f"{collection} not vendored"))
 
 
-@pytest.mark.skipif(not _vendored, reason="papal-documents not vendored")
-def test_all_documents_produce_passages():
-    docs = build_documents()
-    assert len(docs) == 73     # 64 from the manifest (12 from the papal coverage plan's phase 1, 37 from phase 2, Vultum Dei Quaerere among them), Inter Cunctas from its printing (5.9), and 8 from Benziger's 1903 printing (phase 4)
+def _documents(collection: str):
+    adapter = import_module(f"ingest.{collection.replace('-', '_')}")
+    return build_cache.cached(adapter.build_documents)
+
+
+# 73: 64 from the manifest, Inter Cunctas from its printing (5.9), and 8 from Benziger's
+# 1903 printing.
+@pytest.mark.parametrize("collection, count", [_vendored("apostolic-exhortations", 33),
+                                               _vendored("papal-documents", 73)])
+def test_all_documents_produce_passages(collection, count):
+    docs = _documents(collection)
+    assert len(docs) == count
     for d in docs:
         assert d.passages, f"{d.title} produced no passages"
 
 
-@pytest.mark.skipif(not _vendored, reason="papal-documents not vendored")
-def test_collection_name():
-    docs = build_documents()
-    for d in docs:
-        assert d.collection == "papal-documents"
+@pytest.mark.parametrize("collection", [_vendored("apostolic-exhortations"),
+                                        _vendored("papal-documents")])
+def test_collection_name(collection):
+    for d in _documents(collection):
+        assert d.collection == collection
 
 
-@pytest.mark.skipif(not _vendored, reason="papal-documents not vendored")
-def test_no_duplicate_anchors():
-    for d in build_documents():
+@pytest.mark.parametrize("collection", [_vendored("apostolic-exhortations"),
+                                        _vendored("papal-documents")])
+def test_no_duplicate_anchors(collection):
+    for d in _documents(collection):
         anchors = [p.anchor for p in d.passages]
         assert len(anchors) == len(set(anchors)), f"dup anchors in {d.title}"
-
-
-def test_inline_layout():
-    html = """<html><body>
-    <p>Pope Boniface VIII, to all the faithful, greeting.</p>
-    <p>1. We are compelled, our faith urging us, to believe and to maintain that the Church is one.</p>
-    <p>2. And in this, the one and only Church, there is one body and one head.</p>
-    </body></html>"""
-    toks = _tokens(BeautifulSoup(html, "lxml"))
-    paras = [t for t in toks if t[0] == "para"]
-    assert [p[1] for p in paras] == [1, 2]

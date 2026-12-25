@@ -48,7 +48,7 @@ from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.boilerplate import strip_boilerplate  # noqa: E402
-from normalize.caps import smart_title_case  # noqa: E402
+from normalize.caps import roman_capitals, smart_title_case  # noqa: E402
 from normalize.footnotes import strip_footnote_markers  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
@@ -66,6 +66,8 @@ def issuer_slug(office: str) -> str:
         if phrase in office:
             return slug
     raise ValueError(f"roman-curia: no issuer slug for {office!r}")
+
+
 _SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     "sources", COLLECTION)
 
@@ -531,17 +533,13 @@ def tokens(soup, start_after: str | None = None, start_at: str | None = None,
 _ENUMERATOR = re.compile(
     r"^((?:(?:Part|Chapter)\s+[IVXLC0-9]+\.?\s+|(?:[IVXLC]{1,6}|\d{1,3})\s*\.\s*"
     r"|[IVXLC]{1,6}\s+))([a-z])")
-_TITLE_CASED_ROMAN = re.compile(r"\b[IVXLC][ivxlc]*\b")
-_VALID_ROMAN = re.compile(r"^(?=[IVXLC])C{0,3}(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$")
 
 
 def _section_label(text: str) -> str:
     """A heading as a chapter label, title-cased, with its Roman numerals in capitals
     ("Chapter II", not "Chapter Ii") and its first word capitalized after a numeral
     ("I. The Nature of Marriage", not "I. the Nature")."""
-    label = smart_title_case(clean_text(text))
-    label = _TITLE_CASED_ROMAN.sub(
-        lambda m: m[0].upper() if _VALID_ROMAN.match(m[0].upper()) else m[0], label)
+    label = roman_capitals(smart_title_case(clean_text(text)))
     return _ENUMERATOR.sub(lambda m: m[1] + m[2].upper(), label)
 
 
@@ -558,6 +556,7 @@ def _restarts(toks: list[tuple[str, int | None, str]]) -> bool:
 
 
 # --------------------------------------------------------------------------- facts
+
 
 _MONTHS = ("January February March April May June July August September October "
            "November December").split()
@@ -690,6 +689,7 @@ def _sentences(text: str) -> list[str]:
 
 # --------------------------------------------------------------------------- headings
 
+
 _DIVISION_HEAD = re.compile(r"^(?:part|chapter)\b", re.IGNORECASE)
 _BARE_LABEL = re.compile(
     r"^(?:(?:part|chapter)\s+(?:[0-9]+|[IVXLC]+|one|two|three|four|five|six|seven|eight|nine|ten)\.?|[IVXLC]{1,6}\.?)$",
@@ -765,6 +765,7 @@ def heading_levels(runs: list[list[str]], lettered: bool = False
 
 # --------------------------------------------------------------------------- the build
 
+
 # Pages whose HTML carries characters encoded twice over and then escaped, each with the
 # character it stands for: the page prints "&Acirc;&laquo;People are called to joy", where
 # its other languages print «. Repaired in the markup before parsing, for the listed pages
@@ -801,9 +802,9 @@ def page_markup(slug: str, raw: bytes) -> bytes | str:
 
 
 
-def build_document(entry: dict, source_dir: str | None = None) -> Document:
+def build_document(entry: dict) -> Document:
     slug, title = entry["slug"], entry["title"]
-    with open(os.path.join(source_dir or _SRC, entry["file"]), "rb") as f:
+    with open(os.path.join(_SRC, entry["file"]), "rb") as f:
         soup = BeautifulSoup(page_markup(slug, f.read()), "lxml")
     start = (_START_AFTER.get(slug), _START_AT.get(slug), _END_BEFORE.get(slug))
     numbered_tail = slug not in NO_NUMBERED_NOTES
@@ -1000,10 +1001,10 @@ def build_document(entry: dict, source_dir: str | None = None) -> Document:
                     passages=passages, date_display=date_display(day))
 
 
-def manifest(source_dir: str | None = None) -> list[dict]:
-    with open(os.path.join(source_dir or _SRC, "manifest.json"), encoding="utf-8") as f:
+def manifest() -> list[dict]:
+    with open(os.path.join(_SRC, "manifest.json"), encoding="utf-8") as f:
         return json.load(f)
 
 
-def build_documents(source_dir: str | None = None) -> list[Document]:
-    return [build_document(e, source_dir) for e in manifest(source_dir)]
+def build_documents() -> list[Document]:
+    return [build_document(e) for e in manifest()]

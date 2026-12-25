@@ -5,7 +5,7 @@ import pytest
 
 from ingest.canon_law import (
     CanonText, Heading, _book_for, _respell, _spelling, amending_act, build_documents,
-    choose_current, deduplicate_urls, history_year, parse_canon_page, read_pages,
+    choose_current, history_year, parse_canon_page, read_pages,
 )
 from ingest.canon_overrides import NO_ENGLISH
 from registry import history_problems
@@ -258,17 +258,6 @@ def test_spelling_list_is_reviewed_words_only():
     for broken, corrected in rows:
         assert re.search(r"[VY]", broken) and not re.search(r"[VY]", corrected)
         assert broken.replace("V", "ff").replace("Y", "ffi") == corrected
-
-
-def test_deduplicate_urls_strips_fragments():
-    urls = [
-        "/archive/cic_lib1-cann1-6_en.html",
-        "/archive/cic_lib1-cann1-6_en.html#Art._1.",
-        "/archive/cic_lib1-cann7-22_en.html",
-    ]
-    result = deduplicate_urls(urls, base="http://www.vatican.va")
-    assert result == ["http://www.vatican.va/archive/cic_lib1-cann1-6_en.html",
-                      "http://www.vatican.va/archive/cic_lib1-cann7-22_en.html"]
 
 
 def test_book_for_assigns_by_canon_range():

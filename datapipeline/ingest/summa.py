@@ -43,7 +43,7 @@ from normalize.text import clean_text
 from normalize.caps import roman_capitals, title_case_shouting
 from normalize.summa import expand_apparatus
 from ingest.common import _block_text, read_thml
-from ingest.pieces import Segment, SourceMap, name_pieces, pack_units, piece_reference
+from ingest.pieces import Segment, name_pieces, pack_units, piece_reference
 from registry import ANCHOR_SCHEME, resolve_document_id
 
 _HERE = os.path.dirname(__file__)
@@ -452,7 +452,7 @@ class _Build:
             else:
                 unit = f"summa/{part.paras[0].div}/{part.paras[0].locator}{part.suffix}"
             pieces = [p.text for p in pack_units(units, self.maxc)]
-            named = name_pieces(unit, text, pieces, segments, SourceMap(text, segments))
+            named = name_pieces(unit, text, pieces, segments)
             base = _citation(cite_div, part.label, part.cited)
             if question:
                 base = f"{base}: {question}"

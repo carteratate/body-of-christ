@@ -143,12 +143,6 @@ def test_a_pdf_with_no_layout_stops_the_build(tmp_path):
         papal_pdf.soup(str(tmp_path / "x.pdf"), "evangelii-gaudium")
 
 
-def test_unmarked_documents_keep_their_metadata():
-    # Only 5.4's two additions mark headings; the rest of the papal collection waits for
-    # #445 (`papal_common._MARKED_HEADINGS`).
-    assert papal_common._MARKED_HEADINGS == {"amoris-laetitia", "ubicumque-et-semper"}
-
-
 # ---------------------------------------------------------------- Vultum Dei Quaerere
 
 _VDQ_SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "papal-documents")

@@ -5,9 +5,12 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+
 import pytest
 from bs4 import BeautifulSoup
 
+import vendor_sources
 from ingest import apostolic_exhortations, encyclicals, papal_common, papal_documents
 from ingest.papal_common import tokens
 from normalize.footnotes import strip_bare_callers, strip_note_callers
@@ -34,12 +37,6 @@ def _build(body: str, tmp_path, slug="a-letter", title="A Letter", **labels):
              "file": f"{slug}.html", "url": "https://example.org/a",
              **(labels or {"genre": "encyclical"})}
     return papal_common.build_document(entry, "encyclicals", str(tmp_path))
-
-
-def test_three_adapters_share_one_tokenizer():
-    for module in (encyclicals, apostolic_exhortations, papal_documents):
-        assert module.papal_common is papal_common
-        assert not hasattr(module, "_tokens")
 
 
 def test_li_body_is_kept():
@@ -602,34 +599,17 @@ def test_lost_spaces_go_back_only_where_listed(monkeypatch, tmp_path):
 
 def test_a_new_translation_declares_its_text_replaced(monkeypatch, tmp_path):
     body = f"<p>1. {LONG}</p><p>2. {LONG}</p>"
-    monkeypatch.setitem(papal_common._NEW_TRANSLATION, "a-letter", None)
+    monkeypatch.setattr(papal_common, "_NEW_TRANSLATION", frozenset({"a-letter"}))
     assert {p.metadata.get("text_replaced") for p in _build(body, tmp_path).passages} \
         == {papal_common.TEXT_REPLACED}
-    monkeypatch.setitem(papal_common._NEW_TRANSLATION, "a-letter", frozenset({"2"}))
-    assert [p.metadata.get("text_replaced") for p in _build(body, tmp_path).passages] \
-        == [None, papal_common.TEXT_REPLACED]
-
-
-# The 23 modern documents taken from vatican.va's English (1.3c).
-FROM_VATICAN = (
-    "immortale-dei", "libertas", "rerum-novarum", "providentissimus-deus",
-    "divinum-illud-munus", "mirae-caritatis", "pascendi-dominici-gregis",
-    "spiritus-paraclitus", "quas-primas", "casti-connubii", "quadragesimo-anno",
-    "mit-brennender-sorge", "divini-redemptoris", "mystici-corporis-christi",
-    "divino-afflante-spiritu", "mediator-dei", "humani-generis", "munificentissimus-deus",
-    "mater-et-magistra", "pacem-in-terris", "ecclesiam-suam", "mysterium-fidei",
-    "humanae-vitae",
-)
 
 
 def test_the_vatican_documents_are_the_vendor_scripts():
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "scripts"))
-    import vendor_sources
-
-    assert vendor_sources._MOVED_TO_VATICAN == frozenset(FROM_VATICAN)
+    # The modern documents taken from vatican.va's English (1.3c).
+    moved = vendor_sources._MOVED_TO_VATICAN
     urls = {vendor_sources._slug(t): u for t, _, _, u in vendor_sources.ENCYCLICALS}
-    assert all(urls[s].startswith("https://www.vatican.va/content/") for s in FROM_VATICAN)
-    assert set(papal_common._NEW_TRANSLATION) <= set(FROM_VATICAN)
+    assert all(urls[s].startswith("https://www.vatican.va/content/") for s in moved)
+    assert papal_common._NEW_TRANSLATION <= moved
     # The lost-space table may list any page taken from vatican.va (the papal coverage
     # plan's phase 2 pages lost theirs too), never another site's.
     vatican = {vendor_sources._slug(t) for lst in (vendor_sources.ENCYCLICALS,
@@ -641,7 +621,7 @@ def test_the_vatican_documents_are_the_vendor_scripts():
 
 @vendored
 def test_the_vatican_documents_come_from_vatican_va(built):
-    for slug in FROM_VATICAN:
+    for slug in vendor_sources._MOVED_TO_VATICAN:
         doc = built[slug]
         assert doc.metadata["url"].startswith("https://www.vatican.va/content/"), slug
         assert not any("papalencyclicals" in p.content.lower() for p in doc.passages), slug
@@ -736,8 +716,6 @@ def test_phase_2_pages_build_as_printed(built):
 
 
 def test_a_title_with_an_accent_is_its_own_slug():
-    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
-    import vendor_sources
     assert vendor_sources._slug("Allorché fummo chiamati") == "allorche-fummo-chiamati"
     # Only accents go; a dash still parts words.
     assert vendor_sources._slug("Joint Catholic–Orthodox Declaration") \

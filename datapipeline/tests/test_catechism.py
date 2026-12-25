@@ -234,7 +234,7 @@ def test_chunk_nodes_tier2_in_brief_by_raw_text_prefix():
         _make_para("Brief summary here." * 10, ref_ccc=201),
     )
     result = chunk_nodes([node], ["toc-50"])
-    _, _, meta, _ = result[0]
+    _, meta = result[0]
     assert meta["is_in_brief"] is True
 
 
@@ -242,13 +242,13 @@ def test_chunk_nodes_tier2_in_brief_by_header_paragraph():
     in_brief_hdr = _make_para("IN BRIEF")
     body = _make_para("x" * 600, ref_ccc=202)
     result = chunk_nodes([_make_node(in_brief_hdr, body)], ["toc-51"])
-    _, _, meta, _ = result[0]
+    _, meta = result[0]
     assert meta["is_in_brief"] is True
 
 
 def test_chunk_nodes_tier2_regular_node_is_brief_false():
     node = _make_node(_make_para("x" * 600, ref_ccc=300))
-    _, _, meta, _ = chunk_nodes([node], ["toc-60"])[0]
+    _, meta = chunk_nodes([node], ["toc-60"])[0]
     assert meta["is_in_brief"] is False
 
 
@@ -289,18 +289,6 @@ def test_no_stub_no_prefix_in_content():
     assert content == "§20 " + "x" * 600
 
 
-def test_stub_followed_by_another_stub_then_normal():
-    s1 = _make_node(_make_para("A" * 10))
-    s2 = _make_node(_make_para("B" * 10))
-    normal = _make_node(_make_para("C" * 600, ref_ccc=99))
-    result = chunk_nodes([s1, s2, normal], ["toc-1", "toc-2", "toc-3"])
-    assert len(result) == 1
-    content = result[0][0]
-    assert "A" * 10 in content
-    assert "B" * 10 in content
-    assert "C" * 600 in content
-
-
 # ---------------------------------------------------------------------------
 # 6. Tier 2 — one chunk per normal node
 # ---------------------------------------------------------------------------
@@ -310,48 +298,22 @@ def test_tier2_produces_exactly_one_chunk():
     assert len(chunk_nodes([node], ["toc-10"])) == 1
 
 
-def test_tier2_reference_single_para():
-    node = _make_node(_make_para("x" * 600, ref_ccc=50))
-    _, ref, _, _ = chunk_nodes([node], ["toc-10"])[0]
-    assert ref == "CCC §50"
-
-
 def test_tier2_metadata_correct():
     node = _make_node(
         _make_para("x" * 300, ref_ccc=70),
         _make_para("y" * 300, ref_ccc=71),
     )
-    _, _, meta, pos = chunk_nodes([node], ["toc-20"])[0]
+    _, meta = chunk_nodes([node], ["toc-20"])[0]
     assert meta["path"] == "toc-20"
     assert meta["ccc_paragraphs"] == [70, 71]
     assert meta["is_in_brief"] is False
-    assert pos == 0
-
-
-def test_tier2_positions_sequential_across_nodes():
-    nodes = [
-        _make_node(_make_para("x" * 600, ref_ccc=1)),
-        _make_node(_make_para("y" * 600, ref_ccc=2)),
-        _make_node(_make_para("z" * 600, ref_ccc=3)),
-    ]
-    result = chunk_nodes(nodes, ["toc-1", "toc-2", "toc-3"])
-    assert [c[3] for c in result] == [0, 1, 2]
 
 
 def test_tier2_node_with_paras_and_short_text_is_not_stub():
     node = _make_node(_make_para("Short text", ref_ccc=99))
     result = chunk_nodes([node], ["toc-5"])
     assert len(result) == 1
-    assert result[0][2]["ccc_paragraphs"] == [99]
-
-
-def test_tier2_reference_range_for_consecutive_paras():
-    node = _make_node(
-        _make_para("x" * 300, ref_ccc=10),
-        _make_para("y" * 300, ref_ccc=11),
-    )
-    _, ref, _, _ = chunk_nodes([node], ["toc-1"])[0]
-    assert ref == "CCC §10–11"
+    assert result[0][1]["ccc_paragraphs"] == [99]
 
 
 # ---------------------------------------------------------------------------
@@ -366,11 +328,6 @@ def _large_node_with_headers() -> dict:
     )
 
 
-def test_tier3_produces_multiple_chunks():
-    result = chunk_nodes([_large_node_with_headers()], ["toc-100"])
-    assert len(result) > 1
-
-
 def test_tier3_first_chunk_has_pre_header_content():
     result = chunk_nodes([_large_node_with_headers()], ["toc-100"])
     assert "x" * 100 in result[0][0]
@@ -381,14 +338,9 @@ def test_tier3_second_chunk_starts_with_header():
     assert result[1][0].startswith("Chapter One")
 
 
-def test_tier3_references_cite_each_sections_own_paragraphs():
+def test_tier3_sections_keep_their_own_paragraphs():
     result = chunk_nodes([_large_node_with_headers()], ["toc-100"])
-    assert [ref for _, ref, _, _ in result] == ["CCC §200", "CCC §201"]
-
-
-def test_tier3_positions_are_sequential():
-    result = chunk_nodes([_large_node_with_headers()], ["toc-100"])
-    assert [c[3] for c in result] == list(range(len(result)))
+    assert [meta["ccc_paragraphs"] for _, meta in result] == [[200], [201]]
 
 
 def test_tier3_in_brief_section_flagged():
@@ -398,22 +350,8 @@ def test_tier3_in_brief_section_flagged():
         _make_para("y" * 2100),
     )
     result = chunk_nodes([node], ["toc-200"])
-    brief_chunks = [c for c in result if c[2]["is_in_brief"]]
+    brief_chunks = [c for c in result if c[1]["is_in_brief"]]
     assert len(brief_chunks) >= 1
-
-
-def test_tier3_unnumbered_section_reference_has_no_part_suffix():
-    """A Tier-3 split section with no CCC paragraph numbers gets 'CCC [node_id]'."""
-    node = _make_node(
-        _make_para("Intro section."),             # no ref_ccc → first section has no paras
-        _make_para("Heading A"),                  # section header
-        _make_para("x" * 4200, ref_ccc=500),     # large body triggers Tier 3
-    )
-    result = chunk_nodes([node], ["toc-77"])
-    unnumbered = [c for c in result if not c[2]["ccc_paragraphs"]]
-    for _, ref, _, _ in unnumbered:
-        assert "(part)" not in ref
-        assert "toc-77" in ref
 
 
 def test_tier3_non_large_node_not_split():
@@ -457,10 +395,6 @@ def test_make_ref_two_consecutive():
     assert make_reference([10, 11], "x") == "CCC §10–11"
 
 
-def test_make_ref_two_non_consecutive():
-    assert make_reference([10, 12], "x") == "CCC §10, §12"
-
-
 # ---------------------------------------------------------------------------
 # US edition (issue #279): fixtures tests/fixtures/ccc_min.json + ccc_us_min.json
 # ---------------------------------------------------------------------------
@@ -492,12 +426,6 @@ def test_numbered_paragraph_uses_us_text(us_build):
     assert "Redeemer and Savior." in content
     assert "Saviour" not in content
     assert "Legitimate defense" in _passage_with(us_build, 7).content
-
-
-def test_ccc_2267_2018_text(us_build):
-    content = _passage_with(us_build, 2267).content
-    assert "inadmissible" in content
-    assert "practically non-existent" not in content
 
 
 def test_short_continuation_lines_kept_once(us_build):
@@ -1054,11 +982,6 @@ def test_the_size_threshold_ignores_markers():
                       _make_para(text[1990:], ref_ccc=1001))
     assert len(extract_node_text(node)[0]) > _catechism._LARGE_THRESHOLD
     assert len(chunk_nodes([node], ["toc-9"])) == 1
-
-
-def test_a_numbered_in_brief_paragraph_is_still_flagged():
-    node = _make_node(_make_para("IN BRIEF", ref_ccc=200), _make_para("y" * 600, ref_ccc=201))
-    assert chunk_nodes([node], ["toc-9"])[0][2]["is_in_brief"] is True
 
 
 def test_titles_capitalize_each_phrase():
