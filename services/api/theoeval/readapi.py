@@ -301,6 +301,7 @@ def profile_from(params: dict[str, Any]) -> Profile:
 # One can take a gigabyte, so only the last few are kept.
 _BASIS_CACHE: dict[tuple[Any, ...], tuple[Any, list[Any], dict[str, Any]]] = {}
 _BASES_KEPT = 2
+_BASIS_LOCK = threading.Lock()  # one is built at a time, for the same reason
 # Who made the grades behind each of them, which is all the run list needs. Small, so all are kept.
 _GRADERS_CACHE: dict[tuple[Any, ...], list[str]] = {}
 
@@ -320,6 +321,7 @@ class RunReader:
 
     def __init__(self, path: Path):
         self.path = path
+        self._key: tuple[Any, ...] | None = None
         tables = path / "tables"
         self.con = connect()
         try:
@@ -380,12 +382,15 @@ class RunReader:
         return case_pools(self.attempts, self.events, self.passage_records)
 
     def _basis_key(self, choice: dict[str, Any]) -> tuple[Any, ...]:
+        if self._key is not None:  # one key for the reader's life, so a grade is never filed under a later one
+            return self._key
         runs = self.path.parent
         try:
             pool_stamp = (runs.parent / "pools" / str(choice.get("pool"))).stat().st_mtime
         except OSError:
             pool_stamp = None  # a deleted pool is a new key, so the views notice at once
-        return str(self.path), json.dumps(choice, sort_keys=True), _judging_stamp(runs), pool_stamp
+        self._key = (str(self.path), json.dumps(choice, sort_keys=True), _judging_stamp(runs), pool_stamp)
+        return self._key
 
     def graders(self, own: list[str]) -> list[str]:
         """Who made the grades the scores use. ``own`` made the run's own."""
@@ -398,18 +403,25 @@ class RunReader:
         if choice is None:
             return own
         key = (*self._basis_key(choice), (self.path / "tables" / "export.json").stat().st_mtime)
-        if key not in _GRADERS_CACHE:
+        if (kept := _GRADERS_CACHE.get(key)) is None:
             frozen, basis, _ = self.scoring_basis
             if not frozen:
                 return own
             # The passage grades the saved list counts, and every set grade (scoring reads set grades
             # from all the basis judgments, the run's own included), not the run's other own grades.
             counted = set(getattr(frozen, "counted", ()))
-            _GRADERS_CACHE[key] = sorted({str(j.backend) for j in basis if j.judgment_id in counted or j.task == "set"})
-        return _GRADERS_CACHE[key]
+            for old in [k for k in list(_GRADERS_CACHE) if k[0] == key[0]]:
+                _GRADERS_CACHE.pop(old, None)
+            got = _GRADERS_CACHE[key] = sorted({str(j.backend) for j in basis if j.judgment_id in counted or j.task == "set"})
+            return got
+        return kept
 
     @cached_property
     def scoring_basis(self) -> tuple[Any, list[Any], dict[str, Any]]:
+        with _BASIS_LOCK:
+            return self._scoring_basis()
+
+    def _scoring_basis(self) -> tuple[Any, list[Any], dict[str, Any]]:
         """Carter's review item 2: what every score of this run is measured against.
         (FrozenPool, or None for the run's own grades, or False when nothing may be scored; the
         judgments that grade; what the page says.) The frozen pool is the one ``theoeval score``
