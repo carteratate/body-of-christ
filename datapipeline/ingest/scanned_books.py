@@ -105,8 +105,16 @@ CONTRA_GENTILES_3 = Book(
     "Oates & Washbourne, 1928), Internet Archive scans, OCR checked against the page images (1.2f)",
     date_display="1259 to 1265", parts=("dominican-aquinas-contra-gentiles-3b",))
 
+MOEHLER_SYMBOLISM = Book(
+    "robertson-moehler-symbolism", "symbolismorexpos00mhrich", "symbolism", "Symbolism",
+    "Johann Adam Möhler", 1832, "treatise",
+    "Symbolism: or, Exposition of the Doctrinal Differences between Catholics and Protestants, "
+    "as Evidenced by Their Symbolical Writings, by John Adam Moehler, D.D., translated from the "
+    "German by James Burton Robertson (New York: Edward Dunigan, 1844), Internet Archive scan, "
+    "OCR checked against the page images (1.2f)")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
-                           CONTRA_GENTILES_3)
+                           CONTRA_GENTILES_3, MOEHLER_SYMBOLISM)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close
@@ -121,10 +129,18 @@ _NUMBERED = re.compile(
     r"|Dist|Sess)\.)$")
 
 
+# A section sign the text means ("§ 5", "(see § xvi.;)") stands apart from the word before it and
+# has its number after it; one set close after a word calls a note, and `strip_marks` takes it
+# off with the other marks. It stands in the text under this sign while they go.
+_SECTION_SIGN = re.compile(r"(?<![^\s(—])§(?=\s?(?:\d|[ivxlc]+\b))")
+_HELD_SIGN = "\ue000"
+
+
 def strip_calls(text: str) -> str:
     text = _CALL.sub(lambda m: m.group() if _NUMBERED.search(text[max(0, m.start() - 12):m.start()])
                      else "", text)
-    return strip_marks(re.sub(r"[ ]{2,}", " ", text))
+    text = strip_marks(_SECTION_SIGN.sub(_HELD_SIGN, re.sub(r"[ ]{2,}", " ", text)))
+    return text.replace(_HELD_SIGN, "§")
 
 
 _QUOTES = "\"“”«»"
