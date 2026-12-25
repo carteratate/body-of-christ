@@ -87,7 +87,6 @@ async def _drain() -> None:
     await asyncio.gather(*list(pipeline._COST_WRITES))
 
 
-@pytest.mark.asyncio
 async def test_records_runner_and_explanation_cost_with_models(monkeypatch):
     pool = _Pool()
     monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
@@ -122,7 +121,6 @@ async def test_records_runner_and_explanation_cost_with_models(monkeypatch):
     assert models["hyde_genre"] == "gpt-5.6-luna"
 
 
-@pytest.mark.asyncio
 async def test_guest_and_unpersisted_searches_record_without_a_search_id(monkeypatch):
     pool = _Pool()
     monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
@@ -136,7 +134,6 @@ async def test_guest_and_unpersisted_searches_record_without_a_search_id(monkeyp
     assert row["explanation_cost"] == 0.0
 
 
-@pytest.mark.asyncio
 async def test_write_failure_is_logged_not_raised(monkeypatch, caplog):
     # e.g. migration 0036 not applied yet when the API deploys.
     pool = _Pool(fail=RuntimeError('relation "search_costs" does not exist'))
@@ -147,7 +144,6 @@ async def test_write_failure_is_logged_not_raised(monkeypatch, caplog):
     assert "search cost persist failed" in caplog.text
 
 
-@pytest.mark.asyncio
 async def test_a_malformed_breakdown_cannot_escape_the_finally(monkeypatch, caplog):
     """The recorder runs from the SSE generator's `finally`; raising there would
     replace whatever the generator was doing with an exception."""
@@ -226,7 +222,6 @@ async def _one_delta(*_a, cost_tracker=None, **_kw):
     yield "because"
 
 
-@pytest.mark.asyncio
 async def test_client_leaving_mid_explanations_still_records_cost(monkeypatch):
     pool = _Pool()
     monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
@@ -249,7 +244,6 @@ async def test_client_leaving_mid_explanations_still_records_cost(monkeypatch):
     assert row["explanation_cost"] == pytest.approx((1000 * 0.10 + 100 * 0.50) / 1e6)
 
 
-@pytest.mark.asyncio
 async def test_completed_search_records_once(monkeypatch):
     pool = _Pool()
     monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
@@ -266,7 +260,6 @@ async def test_completed_search_records_once(monkeypatch):
     assert row["explanation_cost"] == pytest.approx(2 * (1000 * 0.10 + 100 * 0.50) / 1e6)
 
 
-@pytest.mark.asyncio
 async def test_failed_runner_stage_records_what_it_had_spent(monkeypatch):
     pool = _Pool()
     monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
@@ -285,7 +278,6 @@ async def test_failed_runner_stage_records_what_it_had_spent(monkeypatch):
     assert row["delivered"] == 0
 
 
-@pytest.mark.asyncio
 async def test_runner_stage_failure_carries_the_cost_so_far():
     from app.rag.pipelines import runner
 
@@ -325,7 +317,6 @@ async def _consume(gen):
         pass
 
 
-@pytest.mark.asyncio
 async def test_client_leaving_during_ranking_records_what_was_spent(monkeypatch):
     """Production disconnects arrive as CancelledError on the consuming task."""
     pool = _Pool()
@@ -348,7 +339,6 @@ async def test_client_leaving_during_ranking_records_what_was_spent(monkeypatch)
     assert row["runner_cost"] == pytest.approx(10_000 * 0.20 / 1e6 + 2 * 0.0025)
 
 
-@pytest.mark.asyncio
 async def test_cancelled_mid_explanations_records_partial_explanation_cost(monkeypatch):
     pool = _Pool()
     monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
@@ -378,7 +368,6 @@ async def test_cancelled_mid_explanations_records_partial_explanation_cost(monke
     assert row["explanation_cost"] == pytest.approx((1000 * 0.10 + 100 * 0.50) / 1e6)
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("outcome,expected", [
     ("no_candidates", "no_candidates"),
     ("ranking_failed", "ranking_failed"),
@@ -400,7 +389,6 @@ async def test_early_exits_record_once(monkeypatch, outcome, expected):
     assert row["explanation_cost"] == 0.0
 
 
-@pytest.mark.asyncio
 async def test_authenticated_persisted_search_links_its_search_id(monkeypatch):
     pool = _Pool()
     monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
@@ -419,7 +407,6 @@ async def test_authenticated_persisted_search_links_its_search_id(monkeypatch):
     assert row["search_id"] == uuid.UUID(done["search_id"])
 
 
-@pytest.mark.asyncio
 async def test_unhandled_error_after_ranking_is_recorded_as_pipeline_failed(monkeypatch):
     pool = _Pool()
     monkeypatch.setattr(pipeline, "get_pool", lambda: pool)

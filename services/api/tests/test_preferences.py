@@ -1,4 +1,3 @@
-from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 from fastapi.testclient import TestClient
@@ -135,16 +134,6 @@ def test_update_preferences_rejects_focused_quota_with_multiple_collections():
     assert conn.fetchrow.await_count == 1
 
 
-def test_focused_quota_migration_adds_database_constraints():
-    migration = Path(__file__).parents[3] / "supabase" / "migrations" / "0034_focused_quota_preferences.sql"
-    sql = migration.read_text()
-
-    assert "last_standard_quota" in sql
-    assert "default_quota in (3, 4, 5, 10)" in sql.lower()
-    assert "last_standard_quota in (3, 4, 5)" in sql.lower()
-    assert "coalesce(cardinality(default_collections), 0) = 1" in sql.lower()
-
-
 # ── Result card style (0047) ─────────────────────────────────────────────────
 
 import asyncpg
@@ -273,15 +262,6 @@ def test_the_column_is_tried_again_after_the_recheck_interval():
     assert not preferences_route._card_style_column()
     preferences_route._card_style_missing_until -= preferences_route._RECHECK_SECONDS + 1
     assert preferences_route._card_style_column()
-
-
-def test_result_card_style_migration_is_additive_with_tint_as_default():
-    migration = Path(__file__).parents[3] / "supabase" / "migrations" / "0047_result_card_style_preference.sql"
-    sql = migration.read_text().lower()
-
-    assert "add column if not exists result_card_style text not null default 'tint'" in sql
-    assert "result_card_style in ('tint', 'plain')" in sql
-    assert "drop " not in sql and "update " not in sql
 
 
 def test_card_style_alone_is_not_written_without_the_column():

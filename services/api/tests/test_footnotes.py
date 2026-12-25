@@ -53,13 +53,11 @@ def test_footnotes_are_looked_up_for_the_catechism_and_the_thml_collections():
     assert not has_footnotes("papal", "Rerum Novarum")
 
 
-@pytest.mark.asyncio
 async def test_notes_are_read_from_metadata():
     pool = _notes_pool({_id(1): NOTES})
     assert await fetch_footnotes(pool, [(_id(1), CONTENT)]) == {_id(1): NOTES}
 
 
-@pytest.mark.asyncio
 async def test_missing_notes_give_none():
     pool = _notes_pool({_id(1): None})
     # _id(2) has no chunks row at all (a stale id).
@@ -68,7 +66,6 @@ async def test_missing_notes_give_none():
     }
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("value", [
     "not a list",
     {"n": 1},
@@ -85,7 +82,6 @@ async def test_malformed_or_out_of_range_notes_are_not_shown(value):
     assert await fetch_footnotes(pool, [(_id(1), CONTENT)]) == {_id(1): []}
 
 
-@pytest.mark.asyncio
 async def test_a_failed_query_gives_every_passage_no_notes():
     pool = _notes_pool(error=RuntimeError("db down"))
     assert await fetch_footnotes(pool, [(_id(1), CONTENT), (_id(2), CONTENT)]) == {
@@ -94,7 +90,6 @@ async def test_a_failed_query_gives_every_passage_no_notes():
     assert await fetch_footnotes(None, [(_id(1), CONTENT)]) == {_id(1): []}
 
 
-@pytest.mark.asyncio
 async def test_no_passages_makes_no_query():
     pool = _notes_pool()
     assert await fetch_footnotes(pool, []) == {}
@@ -139,7 +134,6 @@ async def _events(chunks, pool, user_id):
         ]
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("user_id", [USER_ID, None], ids=["authenticated", "guest"])
 async def test_each_chunk_event_carries_its_passages_footnotes(user_id):
     pool = _notes_pool({_id(1): NOTES, _id(3): None})
@@ -158,7 +152,6 @@ async def test_each_chunk_event_carries_its_passages_footnotes(user_id):
     assert notes_call.args[1] == [_id(1), _id(3)]
 
 
-@pytest.mark.asyncio
 async def test_a_failed_footnote_query_still_completes_the_search():
     pool = _notes_pool(error=RuntimeError("db down"))
     events = await _events([_ccc(1)], pool, None)

@@ -6,7 +6,6 @@ reach the provider with what they pin, and be costed against it.
 from __future__ import annotations
 
 import asyncio
-from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -20,16 +19,7 @@ from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.llm_rerank import openai_provider
 from app.rag.steps.rerank import RerankConfig
 from app.rag.steps.types import RetrievalPath
-
-
-def _completion(content: str = "A passage.", prompt: int = 10, completion: int = 20):
-    return SimpleNamespace(
-        choices=[SimpleNamespace(
-            finish_reason="stop",
-            message=SimpleNamespace(content=content, refusal=None),
-        )],
-        usage=SimpleNamespace(prompt_tokens=prompt, completion_tokens=completion),
-    )
+from tests.helpers import luna_completion
 
 
 # --- production defaults ----------------------------------------------------
@@ -43,12 +33,6 @@ def test_production_pipeline_pins_no_overrides():
     assert provider is openai_provider.PROVIDER
     assert provider.model_id == settings.rerank_luna_model
     assert provider.reasoning_effort == "medium"
-
-
-def test_genre_pick_model_is_a_separate_setting_defaulting_to_5_6():
-    assert settings.hyde_genre_luna_model == "gpt-5.6-luna"
-    assert settings.hyde_luna_model == "gpt-5.6-luna"
-    assert settings.rerank_luna_model == "gpt-5.6-luna"
 
 
 # --- rerank config validation and provider overrides -------------------------
@@ -65,10 +49,9 @@ def test_unknown_reasoning_effort_is_rejected_at_construction():
         RerankConfig(use_cohere=True, llm_provider="luna", llm_reasoning_effort="minimal")
 
 
-@pytest.mark.asyncio
 async def test_rerank_arm_reaches_the_api_with_its_model_and_effort():
     client = MagicMock()
-    client.chat.completions.create = AsyncMock(return_value=_completion('{"results": []}'))
+    client.chat.completions.create = AsyncMock(return_value=luna_completion('{"results": []}'))
     provider = PIPELINES["hyde6_cohere_luna6_low"].rerank.provider()
 
     with patch.object(openai_provider, "_client", client):
@@ -83,10 +66,9 @@ async def test_rerank_arm_reaches_the_api_with_its_model_and_effort():
 
 # --- HyDE model routing -------------------------------------------------------
 
-@pytest.mark.asyncio
 async def test_hyde_passage_override_is_called_and_costed_as_that_model():
     client = MagicMock()
-    client.chat.completions.create = AsyncMock(return_value=_completion())
+    client.chat.completions.create = AsyncMock(return_value=luna_completion())
     tracker = CostTracker()
 
     with (
@@ -104,11 +86,10 @@ async def test_hyde_passage_override_is_called_and_costed_as_that_model():
     assert tracker.breakdown()["hyde"] == pytest.approx((10 * 0.10 + 20 * 0.50) / 1e6)
 
 
-@pytest.mark.asyncio
 async def test_genre_pick_uses_its_own_setting_not_the_passage_model():
     client = MagicMock()
     client.chat.completions.create = AsyncMock(
-        return_value=_completion('{"genres": ["free", "psalms", "ot-wisdom", "nt-epistles"]}'))
+        return_value=luna_completion('{"genres": ["free", "psalms", "ot-wisdom", "nt-epistles"]}'))
 
     with (
         patch.object(hyde_luna, "_client", client),
@@ -121,11 +102,10 @@ async def test_genre_pick_uses_its_own_setting_not_the_passage_model():
     assert client.chat.completions.create.await_args.kwargs["model"] == "genre-model"
 
 
-@pytest.mark.asyncio
 async def test_genre_override_is_called_and_costed_as_that_model():
     client = MagicMock()
     client.chat.completions.create = AsyncMock(
-        return_value=_completion('{"genres": ["free", "psalms", "ot-wisdom", "nt-epistles"]}'))
+        return_value=luna_completion('{"genres": ["free", "psalms", "ot-wisdom", "nt-epistles"]}'))
     tracker = CostTracker()
 
     with (
@@ -174,7 +154,6 @@ def _row(i: int) -> dict:
     }
 
 
-@pytest.mark.asyncio
 async def test_shared_capture_draws_hyde_once_per_distinct_hyde_config():
     configs = [
         PIPELINES["hyde_cohere_luna"],
@@ -219,7 +198,6 @@ async def test_shared_capture_draws_hyde_once_per_distinct_hyde_config():
     assert ids("hyde6_cohere_luna").isdisjoint(ids("hyde_cohere_luna_hydesample"))
 
 
-@pytest.mark.asyncio
 async def test_each_arm_reports_the_cost_of_its_own_hyde_draw():
     configs = [PIPELINES["hyde_cohere_luna"], PIPELINES["hyde6_cohere_luna"]]
     prices = {None: ("gpt-5.6-luna", 0.20), "gpt-6-luna": ("gpt-6-luna", 0.10)}

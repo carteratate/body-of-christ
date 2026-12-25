@@ -204,7 +204,6 @@ def _excerpt_for(doc_id):
         str(doc_id): reader_access.DocumentAccess("excerpt", URL, reader_access.VATICAN_CREDIT)})
 
 
-@pytest.mark.asyncio
 async def test_search_chunk_events_carry_reader_access():
     from unittest.mock import MagicMock
 
@@ -232,7 +231,6 @@ async def test_search_chunk_events_carry_reader_access():
     assert event["source"]["source_credit"] == reader_access.VATICAN_CREDIT
 
 
-@pytest.mark.asyncio
 async def test_a_failed_access_lookup_degrades_to_the_reader_link():
     from unittest.mock import MagicMock
 

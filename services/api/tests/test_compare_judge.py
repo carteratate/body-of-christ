@@ -1,4 +1,3 @@
-import pytest
 from unittest.mock import MagicMock, patch
 from app.rag.compare.judge import (
     _build_prompt,
@@ -114,7 +113,6 @@ def _stub_streaming_client(response, capture: list | None = None):
     return _Client()
 
 
-@pytest.mark.asyncio
 async def test_judge_returns_multidimensional_report():
     overlap = OverlapReport(shared=[], unique={})
     results = [_make_result("s2_5_haiku"), _make_result("s4_haiku")]
@@ -134,7 +132,6 @@ async def test_judge_returns_multidimensional_report():
     assert report.comparative_analysis == "Comparing 2 pipeline(s)."
 
 
-@pytest.mark.asyncio
 async def test_judge_dimension_scores_parsed_correctly():
     overlap = OverlapReport(shared=[], unique={})
     results = [_make_result("s2_5_haiku")]
@@ -165,7 +162,6 @@ async def test_judge_dimension_scores_parsed_correctly():
     assert score.summary == "s2_5_haiku retrieval is strong."
 
 
-@pytest.mark.asyncio
 async def test_judge_falls_back_on_llm_error():
     overlap = OverlapReport(shared=[], unique={})
     results = [_make_result("s2_5_haiku"), _make_result("s4_haiku")]
@@ -187,7 +183,6 @@ async def test_judge_falls_back_on_llm_error():
     assert "failed" in report.comparative_analysis.lower()
 
 
-@pytest.mark.asyncio
 async def test_judge_falls_back_on_missing_output_block():
     overlap = OverlapReport(shared=[], unique={})
     results = [_make_result("s2_5_haiku")]
@@ -265,7 +260,6 @@ def test_judge_leaves_thinking_enabled():
     assert "disabled" not in code
 
 
-@pytest.mark.asyncio
 async def test_judge_randomises_presentation_order_and_records_it():
     """A listwise judge weights earlier items more, so a fixed order would give
     whichever pipeline sorts first a permanent advantage."""
@@ -294,7 +288,6 @@ async def test_judge_randomises_presentation_order_and_records_it():
     assert len({tuple(o) for o in orders}) > 1, "presentation order never varied"
 
 
-@pytest.mark.asyncio
 async def test_judge_streams_and_bounds_the_call():
     """A non-streaming judge call hung for 35 minutes in a batch run: Opus 5 with
     adaptive thinking on a large multi-pipeline prompt exceeded the SDK's 10-minute
@@ -313,7 +306,6 @@ async def test_judge_streams_and_bounds_the_call():
     assert settings.judge_timeout_s > 0
 
 
-@pytest.mark.asyncio
 async def test_judge_warns_when_a_pipeline_is_missing_from_its_scores(caplog):
     """A skipped pipeline is not a zero, so the batch harness's all-zeros guard
     cannot catch it; the aggregate would then average that pipeline over a
@@ -334,7 +326,6 @@ async def test_judge_warns_when_a_pipeline_is_missing_from_its_scores(caplog):
     assert {s.pipeline for s in report.scores} == {"hyde_haiku"}
 
 
-@pytest.mark.asyncio
 async def test_judge_drops_hallucinated_pipeline_names(caplog):
     """A name that was never sent would become a phantom pipeline in the aggregate."""
     import app.rag.compare.judge as judge_module
@@ -351,7 +342,6 @@ async def test_judge_drops_hallucinated_pipeline_names(caplog):
     assert "Pipeline 3" in caplog.text
 
 
-@pytest.mark.asyncio
 async def test_judge_is_silent_when_every_pipeline_is_scored(caplog):
     import app.rag.compare.judge as judge_module
 
@@ -426,7 +416,6 @@ def test_judge_prompt_omits_a_role_the_reference_already_carries():
     assert "role=" not in prompt
 
 
-@pytest.mark.asyncio
 async def test_judge_requests_structured_output_not_a_forced_tool():
     """Opus 5.5 returns 400 for forced tool_choice, so the judge must ask for its
     JSON through output_config.format, with every object closed (strict schema), and
@@ -449,7 +438,6 @@ async def test_judge_requests_structured_output_not_a_forced_tool():
     assert schema["properties"]["pipeline_scores"]["items"]["additionalProperties"] is False
 
 
-@pytest.mark.asyncio
 async def test_judge_treats_refusal_as_a_failed_judgement():
     import app.rag.compare.judge as judge_module
 

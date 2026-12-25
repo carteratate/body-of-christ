@@ -142,7 +142,6 @@ def test_no_miss_list_means_no_misses(tmp_path):
 
 # ── Every surface that carries source_url ───────────────────────────────────
 
-@pytest.mark.asyncio
 async def test_search_chunk_events_link_to_the_passage():
     from app.rag.pipeline import run_search_pipeline
     from app.rag.search_plan import resolve_search_plan

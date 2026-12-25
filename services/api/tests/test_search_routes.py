@@ -23,7 +23,6 @@ def _client() -> TestClient:
     return route_client(router, USER_ID)
 
 
-@pytest.mark.asyncio
 async def test_resolve_search_plan_returns_normalized_valid_subset():
     body = SearchRequest(
         query="grace",
@@ -34,7 +33,6 @@ async def test_resolve_search_plan_returns_normalized_valid_subset():
     assert result.collections == ("bible",)
 
 
-@pytest.mark.asyncio
 async def test_resolve_search_plan_keeps_400_when_all_collections_are_invalid():
     body = SearchRequest(
         query="grace",
@@ -46,7 +44,6 @@ async def test_resolve_search_plan_keeps_400_when_all_collections_are_invalid():
     assert exc_info.value.status_code == 400
 
 
-@pytest.mark.asyncio
 async def test_resolve_search_plan_keeps_400_when_collections_are_empty():
     body = SearchRequest(
         query="grace",
@@ -58,7 +55,6 @@ async def test_resolve_search_plan_keeps_400_when_collections_are_empty():
     assert exc_info.value.status_code == 400
 
 
-@pytest.mark.asyncio
 async def test_resolve_search_plan_accepts_all_valid():
     body = SearchRequest(
         query="grace",

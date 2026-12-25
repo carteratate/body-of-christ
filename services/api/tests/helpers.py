@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import contextlib
 import uuid
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from fastapi import FastAPI
@@ -75,3 +76,15 @@ async def keyword_document_ids(cluster, scope, collection: str, mode: str, quest
         found = await retrieve_fts.run(question, [collection], 4, k=10, mode=mode,
                                        scopes={collection: scope} if scope else None)
     return {row["document_id"] for row in found.get(collection, [])}
+
+
+def luna_completion(content: str = "A passage.", prompt: int = 10, completion: int = 20,
+                    finish_reason: str = "stop") -> SimpleNamespace:
+    """An OpenAI chat completion as the Luna steps read it."""
+    return SimpleNamespace(
+        choices=[SimpleNamespace(
+            finish_reason=finish_reason,
+            message=SimpleNamespace(content=content, refusal=None),
+        )],
+        usage=SimpleNamespace(prompt_tokens=prompt, completion_tokens=completion),
+    )

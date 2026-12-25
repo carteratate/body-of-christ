@@ -53,7 +53,6 @@ class _StubClient:
         return _Response(len(documents), self.units)
 
 
-@pytest.mark.asyncio
 async def test_one_call_per_collection():
     stub = _StubClient()
     candidates = {c: [_cand(i, c) for i in range(5)] for c in ("bible", "summa", "church-law")}
@@ -63,7 +62,6 @@ async def test_one_call_per_collection():
     assert set(out) == {"bible", "summa", "church-law"}
 
 
-@pytest.mark.asyncio
 async def test_passes_max_tokens_per_doc_from_settings():
     stub = _StubClient()
     with patch.object(rerank_cohere, "_client", stub):
@@ -73,7 +71,6 @@ async def test_passes_max_tokens_per_doc_from_settings():
     assert stub.calls[0]["max_tokens_per_doc"] == settings.cohere_max_tokens_per_doc
 
 
-@pytest.mark.asyncio
 async def test_pool_is_packed_not_fixed_and_respects_the_cap():
     """Short documents pack more per call than long ones — same search unit either way."""
     short = _StubClient()
@@ -94,7 +91,6 @@ async def test_pool_is_packed_not_fixed_and_respects_the_cap():
     assert n_short <= settings.cohere_max_pool
 
 
-@pytest.mark.asyncio
 async def test_billed_search_units_are_summed_across_collections():
     """A flat per-call charge would report 10 per-collection calls as costing the same
     as one global call."""
@@ -107,7 +103,6 @@ async def test_billed_search_units_are_summed_across_collections():
     assert tracker.breakdown()["rerank_cohere"] == pytest.approx(3 * 2 * 0.0025)
 
 
-@pytest.mark.asyncio
 async def test_missing_billed_units_defaults_to_one_unit():
     class _NoMeta(_StubClient):
         async def rerank(self, **kw):
@@ -124,7 +119,6 @@ async def test_missing_billed_units_defaults_to_one_unit():
     assert tracker.breakdown()["rerank_cohere"] == pytest.approx(0.0025)
 
 
-@pytest.mark.asyncio
 async def test_one_failing_collection_falls_back_without_losing_the_others():
     stub = _StubClient(fail_on={"POISON"})
     candidates = {
@@ -139,7 +133,6 @@ async def test_one_failing_collection_falls_back_without_losing_the_others():
     assert out["summa"][0].reranker_score > 0
 
 
-@pytest.mark.asyncio
 async def test_empty_candidates_makes_no_calls():
     stub = _StubClient()
     with patch.object(rerank_cohere, "_client", stub):
@@ -148,7 +141,6 @@ async def test_empty_candidates_makes_no_calls():
     assert out == {}
 
 
-@pytest.mark.asyncio
 async def test_uninitialised_client_falls_back_to_rrf_results():
     degradation.begin_degradation_accounting()
     with patch.object(rerank_cohere, "_client", None):
@@ -163,7 +155,6 @@ async def test_uninitialised_client_falls_back_to_rrf_results():
     ]
 
 
-@pytest.mark.asyncio
 async def test_annotation_is_carried_into_the_ranked_output():
     """A second-stage reranker needs the annotation; RankedChunk must not drop it."""
     stub = _StubClient()
@@ -221,7 +212,6 @@ def test_throttle_accounting_is_zero_before_any_wait():
     assert rc.throttle_wait_seconds() == 0.0
 
 
-@pytest.mark.asyncio
 async def test_limiter_records_a_wait_when_the_window_is_full():
     """Behavioural check that the limiter actually feeds the accountant."""
     from app.rag.steps import rerank_cohere as rc
@@ -235,7 +225,6 @@ async def test_limiter_records_a_wait_when_the_window_is_full():
     assert len(rc._rate_limiter._calls) >= 1
 
 
-@pytest.mark.asyncio
 async def test_429_is_retried_and_the_backoff_is_counted_not_hidden():
     import asyncio as _asyncio
 
@@ -273,7 +262,6 @@ async def test_429_is_retried_and_the_backoff_is_counted_not_hidden():
     assert rc.throttle_wait_seconds() == pytest.approx(sum(slept))
 
 
-@pytest.mark.asyncio
 async def test_non_429_errors_are_not_retried():
     """Only 429 is transient. Retrying a 400 or auth failure just delays the fallback."""
     from app.rag.steps import rerank_cohere as rc

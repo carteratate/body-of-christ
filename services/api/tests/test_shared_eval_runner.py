@@ -3,7 +3,6 @@ from __future__ import annotations
 import dataclasses
 from unittest.mock import AsyncMock, patch
 
-import pytest
 
 from app.rag.compare import shared_runner
 from app.rag.pipelines.registry import PIPELINES
@@ -34,7 +33,6 @@ def _row(i: int) -> dict:
     }
 
 
-@pytest.mark.asyncio
 async def test_capture_runs_shared_remote_steps_once_and_derives_pipeline_depths():
     configs = [
         _variant("hyde_cohere_haiku", "shallow", retrieval_k_override=12),
@@ -81,7 +79,6 @@ def test_shared_artifact_round_trip_preserves_candidates():
     assert restored == artifact
 
 
-@pytest.mark.asyncio
 async def test_capture_does_not_share_one_pool_across_differing_rrf_k():
     """Pools are cached by retrieval shape; `rrf_k` has to be part of that shape.
 

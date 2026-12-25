@@ -43,7 +43,6 @@ def test_accounting_starts_empty():
     assert degradation.degradations() == []
 
 
-@pytest.mark.asyncio
 async def test_partial_cohere_failure_is_recorded_even_though_cost_is_present():
     """4-of-5 collections succeeding leaves `rerank_cohere` in the cost breakdown, so
     the old cost-based flag reported this query as healthy."""
@@ -70,7 +69,6 @@ async def test_partial_cohere_failure_is_recorded_even_though_cost_is_present():
     assert event.action == "rrf_fallback_used"
 
 
-@pytest.mark.asyncio
 async def test_healthy_cohere_run_records_nothing():
     class _OK:
         async def rerank(self, **kw):
@@ -106,7 +104,6 @@ def _chunk(i):
     )
 
 
-@pytest.mark.asyncio
 async def test_listwise_malformed_response_is_recorded_even_though_cost_is_present():
     """Listwise records cost BEFORE extracting JSON, so a malformed response still
     bills — the pipeline silently becomes cohere_only for that query."""
@@ -120,7 +117,6 @@ async def test_listwise_malformed_response_is_recorded_even_though_cost_is_prese
     assert len(out) == 1, "upstream order must be preserved"
 
 
-@pytest.mark.asyncio
 async def test_listwise_wrong_coverage_is_recorded():
     degradation.begin_degradation_accounting()
     payload = json.dumps({"results": []})
@@ -128,7 +124,6 @@ async def test_listwise_wrong_coverage_is_recorded():
     assert any("structured_contract_failed" in d for d in degradation.degradations())
 
 
-@pytest.mark.asyncio
 async def test_listwise_transport_failure_is_recorded():
     degradation.begin_degradation_accounting()
     await listwise.rerank_pool([_chunk(0)], "q", CostTracker(),
@@ -136,7 +131,6 @@ async def test_listwise_transport_failure_is_recorded():
     assert any("provider_call_failed" in d for d in degradation.degradations())
 
 
-@pytest.mark.asyncio
 async def test_listwise_not_ready_is_recorded():
     degradation.begin_degradation_accounting()
     await listwise.rerank_pool([_chunk(0)], "q", CostTracker(),
@@ -144,7 +138,6 @@ async def test_listwise_not_ready_is_recorded():
     assert any("provider_not_ready" in d for d in degradation.degradations())
 
 
-@pytest.mark.asyncio
 async def test_healthy_listwise_records_nothing():
     degradation.begin_degradation_accounting()
     payload = json.dumps({"results": [{"position": 0, "score": 0.9}]})

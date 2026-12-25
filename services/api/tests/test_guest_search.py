@@ -105,7 +105,6 @@ def test_get_client_ip_falls_back_to_client_host():
 
 # ── _try_record_trial unit tests ──────────────────────────────────────────────
 
-@pytest.mark.asyncio
 async def test_trial_slot_taken():
     """DB returns a row → slot was successfully claimed → returns True."""
     from app.routes.guest_search import _try_record_trial
@@ -135,7 +134,6 @@ async def test_trial_slot_taken():
     # This network's daily cap, with searches left in the session: not final.
     ({"ip_used": 3, "session_used": 1, "session_spent": 1}, "guest_ip_limit"),
 ])
-@pytest.mark.asyncio
 async def test_refused_trial_says_whether_the_session_is_spent_for_good(used, denial):
     from app.routes.guest_search import _try_record_trial
 
@@ -161,7 +159,6 @@ def test_guest_search_429_names_a_temporary_refusal(client):
     assert response.json()["detail"] == "guest_ip_limit"
 
 
-@pytest.mark.asyncio
 async def test_trial_store_without_pool_fails_closed():
     from app.routes.guest_search import TrialStoreUnavailable, _try_record_trial
 
@@ -170,7 +167,6 @@ async def test_trial_store_without_pool_fails_closed():
         await _try_record_trial("somehash", hash_ip(GUEST_TOKEN))
 
 
-@pytest.mark.asyncio
 async def test_trial_store_database_error_fails_closed():
     from app.routes.guest_search import TrialStoreUnavailable, _try_record_trial
 
@@ -181,7 +177,6 @@ async def test_trial_store_database_error_fails_closed():
         await _try_record_trial("somehash", hash_ip(GUEST_TOKEN))
 
 
-@pytest.mark.asyncio
 async def test_refund_deletes_only_the_exact_claim():
     from app.routes.guest_search import _refund_trial
 
@@ -196,7 +191,6 @@ async def test_refund_deletes_only_the_exact_claim():
     assert delete_call.args[1:] == (CLAIM_ID, "somehash")
 
 
-@pytest.mark.asyncio
 async def test_client_closing_guest_stream_still_finalizes_for_transfer():
     from app.routes.guest_search import _stream_guest_events
 
@@ -225,7 +219,6 @@ async def test_client_closing_guest_stream_still_finalizes_for_transfer():
     finalize.assert_awaited_once_with(CLAIM_ID, "sessionhash", {})
 
 
-@pytest.mark.asyncio
 async def test_finalize_failure_never_emits_done_or_loses_failure_signal():
     from app.routes.guest_search import _produce_guest_events
 
@@ -251,7 +244,6 @@ async def test_finalize_failure_never_emits_done_or_loses_failure_signal():
     mark_failed.assert_awaited_once_with(CLAIM_ID, "sessionhash")
 
 
-@pytest.mark.asyncio
 async def test_double_database_failure_keeps_persisted_trial_instead_of_refunding():
     from app.routes.guest_search import _produce_guest_events
 
@@ -277,7 +269,6 @@ async def test_double_database_failure_keeps_persisted_trial_instead_of_refundin
     assert not any(isinstance(item, str) and '"type": "done"' in item for item in items)
 
 
-@pytest.mark.asyncio
 async def test_producer_that_loses_transfer_ownership_does_not_emit_done():
     from app.routes.guest_search import GuestTransferOwnershipLost, _produce_guest_events
 
@@ -298,7 +289,6 @@ async def test_producer_that_loses_transfer_ownership_does_not_emit_done():
     assert not any(isinstance(item, Exception) for item in items)
 
 
-@pytest.mark.asyncio
 async def test_results_ready_is_emitted_before_explanations_finish():
     from app.routes.guest_search import _produce_guest_events
 
@@ -338,7 +328,6 @@ async def test_results_ready_is_emitted_before_explanations_finish():
     assert any(isinstance(item, str) and '"type": "done"' in item for item in remaining)
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("persisted_before_cancel", [False, True])
 async def test_cancelled_producer_refunds_pre_and_post_persist_reservations(persisted_before_cancel):
     from app.routes.guest_search import _produce_guest_events
@@ -373,7 +362,6 @@ async def test_cancelled_producer_refunds_pre_and_post_persist_reservations(pers
         mark_failed.assert_not_awaited()
 
 
-@pytest.mark.asyncio
 async def test_finalize_guest_results_sets_ready_only_after_explanations():
     from app.routes.guest_search import _finalize_guest_results
 
@@ -395,7 +383,6 @@ async def test_finalize_guest_results_sets_ready_only_after_explanations():
     assert "transfer_ready_at=now()" in operations[-1][1]
 
 
-@pytest.mark.asyncio
 async def test_base_result_persistence_durably_marks_pending_before_display():
     from app.routes.guest_search import _persist_guest_results
 
@@ -610,7 +597,6 @@ def test_guest_search_rejects_disallowed_quota_without_consuming_trial(client):
     record_trial.assert_not_awaited()
 
 
-@pytest.mark.asyncio
 async def test_claim_waits_until_guest_search_is_transfer_ready():
     from app.routes.guest_search import claim_guest_session
 
@@ -631,7 +617,6 @@ async def test_claim_waits_until_guest_search_is_transfer_ready():
     conn.fetch.assert_awaited_once()  # checks for a recoverable failed finalization
 
 
-@pytest.mark.asyncio
 async def test_claim_imports_only_transfer_ready_searches_and_their_saved_chunks():
     from app.routes.guest_search import claim_guest_session
 
@@ -663,7 +648,6 @@ async def test_claim_imports_only_transfer_ready_searches_and_their_saved_chunks
     assert any("INSERT INTO bookmarks" in call.args[0] for call in conn.execute.await_args_list)
 
 
-@pytest.mark.asyncio
 async def test_claim_imports_all_three_guest_searches():
     """Each of a session's three trial searches becomes a search in the new account,
     with its own results, and a saved passage from any of them becomes a bookmark."""
@@ -699,7 +683,6 @@ async def test_claim_imports_all_three_guest_searches():
     assert [call.args[1] for call in conn.fetch.await_args_list[1:]] == trial_ids
 
 
-@pytest.mark.asyncio
 async def test_claim_saves_and_confirms_the_complete_guest_preference_draft():
     from app.routes.guest_search import claim_guest_session
 
@@ -743,7 +726,6 @@ async def test_claim_saves_and_confirms_the_complete_guest_preference_draft():
     )
 
 
-@pytest.mark.asyncio
 async def test_claim_keeps_an_existing_accounts_saved_preferences():
     """Signing in to an account that already has settings keeps them; the guest's
     draft only seeds an account with none (Carter, 20 Dec 2026). The claim still
@@ -828,7 +810,6 @@ def test_claim_public_route_saves_and_confirms_guest_preferences(client):
     }
 
 
-@pytest.mark.asyncio
 async def test_claim_rejects_session_already_transferred_to_another_account():
     from app.routes.guest_search import claim_guest_session
 
@@ -850,7 +831,6 @@ async def test_claim_rejects_session_already_transferred_to_another_account():
     conn.fetch.assert_not_awaited()
 
 
-@pytest.mark.asyncio
 async def test_claim_is_idempotent_for_session_already_transferred_to_current_account():
     from app.routes.guest_search import claim_guest_session
 
@@ -870,7 +850,6 @@ async def test_claim_is_idempotent_for_session_already_transferred_to_current_ac
     assert result.passages_saved == 0
 
 
-@pytest.mark.asyncio
 async def test_claim_recovers_displayed_search_after_finalization_failure():
     from app.routes.guest_search import claim_guest_session
 
