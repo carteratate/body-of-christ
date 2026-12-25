@@ -84,12 +84,10 @@ def verify_snapshot(directory: str, index_path: str = SNAPSHOT_INDEX) -> tuple[d
         if not os.path.exists(path):
             problems.append(f"{name} is missing")
             continue
-        h = hashlib.sha256()
         with open(path, "rb") as f:
-            for block in iter(lambda: f.read(1 << 20), b""):
-                h.update(block)
-        if h.hexdigest() != digest:
-            problems.append(f"{name} sha256 {h.hexdigest()[:12]}… differs from snapshot.json")
+            found = hashlib.file_digest(f, "sha256").hexdigest()
+        if found != digest:
+            problems.append(f"{name} sha256 {found[:12]}… differs from snapshot.json")
     meta["indexed"] = False
     if os.path.exists(index_path):
         with open(index_path, encoding="utf-8") as f:

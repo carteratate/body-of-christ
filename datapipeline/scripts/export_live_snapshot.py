@@ -190,11 +190,8 @@ async def _read(conn) -> dict:
 # --------------------------------------------------------------------------- write
 
 def _sha256(path: str) -> str:
-    h = hashlib.sha256()
     with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
+        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def _jsonl(rows: list[dict], fields: tuple[str, ...]) -> bytes:

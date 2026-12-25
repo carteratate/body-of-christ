@@ -34,23 +34,18 @@ Does NOT run against anything until you supply real chunk IDs via
 """
 from __future__ import annotations
 
-import argparse
-import asyncio
 import os
 import random
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from config import settings
 from enrichment.validation import check_takeaway, split_sentences
-from scripts.enrichment_sample_run import group_by_collection, read_chunk_list
-
-SAMPLE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "samples")
+from scripts.enrichment_sample_run import main, read_grouped_chunks, write_report
 
 _STOPWORDS = {
     "a", "an", "the", "and", "or", "but", "of", "in", "on", "at", "to", "for",
@@ -138,6 +133,24 @@ async def _generate_with_instrumentation(gen_client, gen_system: str, context: s
     return final, first_failures, True, (not retry_failed), facet_count
 
 
+async def pass1_generations(gen_client, grouped: dict[str, list[str]]):
+    """Yield (collection, anchor, the result of `_generate_with_instrumentation`) for each
+    listed passage; an anchor the collection does not have is passed over."""
+    from stages.parse import parse
+    from enrichment.render import build_context, enrichment_content
+    from enrichment.prompts.generation import generation_system
+
+    for collection, anchors in grouped.items():
+        by_anchor = {p.anchor: (d, p) for d in parse(collection) for p in d.passages}
+        gen_system = generation_system(collection)
+        for anchor in anchors:
+            if anchor in by_anchor:
+                doc, passage = by_anchor[anchor]
+                yield collection, anchor, await _generate_with_instrumentation(
+                    gen_client, gen_system, build_context(doc, passage),
+                    enrichment_content(passage))
+
+
 def build_report(stats_by_collection: dict[str, CollectionStats],
                  facet_records: list[FacetRecord]) -> str:
     lines = ["=" * 78, "PASS 1 TAKEAWAY PILOT DIFF REPORT", "=" * 78, ""]
@@ -199,78 +212,44 @@ def build_report(stats_by_collection: dict[str, CollectionStats],
 
 
 async def run(chunks_csv: str, out_path: str | None) -> str:
-    from stages.parse import parse
     from enrichment.client import EnrichmentClient
-    from enrichment.render import build_context, enrichment_content
-    from enrichment.prompts.generation import generation_system
 
-    rows = read_chunk_list(chunks_csv)
-    if not rows:
-        raise SystemExit(f"No chunk rows found in {chunks_csv}. Expected columns: collection,anchor")
-    grouped = group_by_collection(rows)
+    grouped = read_grouped_chunks(chunks_csv)
 
     api_key = settings.require_anthropic()
     gen_client = EnrichmentClient(api_key, settings.ANTHROPIC_ENRICH_MODEL, settings.OPUS_CONCURRENCY)
 
-    stats_by_collection: dict[str, CollectionStats] = defaultdict(CollectionStats)
+    stats_by_collection = {collection: CollectionStats() for collection in grouped}
     facet_records: list[FacetRecord] = []
 
     try:
-        for collection, anchors in grouped.items():
-            docs = parse(collection)
-            by_anchor = {p.anchor: (d, p) for d in docs for p in d.passages}
-            gen_system = generation_system(collection)
+        async for collection, anchor, result in pass1_generations(gen_client, grouped):
+            final, first_failures, retried, retry_succeeded, facet_count = result
             stats = stats_by_collection[collection]
+            stats.facets_checked += facet_count
+            for msgs in first_failures.values():
+                for msg in msgs:
+                    tag = msg.split(":", 1)[0]
+                    stats.check_failure_counts[tag] += 1
+            if retried:
+                stats.chunks_needing_retry += 1
+                if retry_succeeded:
+                    stats.chunks_retry_succeeded += 1
+                else:
+                    stats.chunks_hard_failed += 1
 
-            for anchor in anchors:
-                found = by_anchor.get(anchor)
-                if found is None:
-                    continue
-                doc, passage = found
-                context = build_context(doc, passage)
-                passage_content = enrichment_content(passage)
-
-                final, first_failures, retried, retry_succeeded, facet_count = \
-                    await _generate_with_instrumentation(gen_client, gen_system, context, passage_content)
-
-                stats.facets_checked += facet_count
-                for msgs in first_failures.values():
-                    for msg in msgs:
-                        tag = msg.split(":", 1)[0]
-                        stats.check_failure_counts[tag] += 1
-                if retried:
-                    stats.chunks_needing_retry += 1
-                    if retry_succeeded:
-                        stats.chunks_retry_succeeded += 1
-                    else:
-                        stats.chunks_hard_failed += 1
-
-                if final is not None:
-                    for f in final.facets:
-                        facet_records.append(FacetRecord(
-                            collection=collection, anchor=anchor,
-                            text=f.text, takeaway=f.takeaway, question=f.question))
+            if final is not None:
+                for f in final.facets:
+                    facet_records.append(FacetRecord(
+                        collection=collection, anchor=anchor,
+                        text=f.text, takeaway=f.takeaway, question=f.question))
     finally:
         await gen_client.close()
 
     report = build_report(stats_by_collection, facet_records)
 
-    if out_path is None:
-        os.makedirs(SAMPLE_DIR, exist_ok=True)
-        ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M")
-        out_path = os.path.join(SAMPLE_DIR, f"pass1_pilot_diff_report-{ts}.txt")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(report)
-        f.write("\n")
-    return out_path
+    return write_report("pass1_pilot_diff_report", report, out_path)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--chunks-csv", required=True,
-                    help="CSV with columns: collection,anchor (optional header row)")
-    ap.add_argument("--out", default=None,
-                    help="Output report path (default: samples/pass1_pilot_diff_report-<ts>.txt)")
-    args = ap.parse_args()
-    written_to = asyncio.run(run(args.chunks_csv, args.out))
-    print(f"Report written to {written_to}")
+    main(__doc__, run, "pass1_pilot_diff_report", "report")
