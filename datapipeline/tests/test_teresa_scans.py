@@ -134,9 +134,9 @@ def test_lewiss_note_marks_come_off(ocr, clean):
 
 
 def test_a_word_broken_across_passages_is_joined_and_numerals_keep_their_capitals():
-    assert T._join("which they were not able to con-", "trol; they") == (
+    assert T.join("which they were not able to con-", "trol; they") == (
         "which they were not able to control; they")
-    assert T._join("the Holy Ghost —", "and so") == "the Holy Ghost — and so"
+    assert T.join("the Holy Ghost —", "and so") == "the Holy Ghost — and so"
     assert T._title("THE FIRST MASS SAID APRIL XIX, OCTAVE OF EASTER 1582.") == (
         "The First Mass Said April XIX, Octave of Easter 1582.")
 

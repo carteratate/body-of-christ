@@ -111,10 +111,10 @@ def test_introductions_pairs_and_speakers_in_a_stanza_commentary():
 
 
 def test_a_speaker_is_marked_and_never_ends_a_piece():
-    assert [p for p, _ in J._pieces(["x " * 1700, "The Bride.", "y " * 1700], {"The Bride."})] \
+    assert [p for p, _ in J.pack(["x " * 1700, "The Bride.", "y " * 1700], {"The Bride."})] \
         == [0, 1]
     # A numeral and the speaker under it go on together.
-    assert [p for p, _ in J._pieces(["x " * 1700, "VI", "The Bride.", "y " * 1700],
+    assert [p for p, _ in J.pack(["x " * 1700, "VI", "The Bride.", "y " * 1700],
                                     {"VI", "The Bride."})] == [0, 1]
     content = "The Bride.\n\nWhere hast Thou hidden Thyself?"
     assert J._head_marks(content, {"The Bride.": 3}) == [

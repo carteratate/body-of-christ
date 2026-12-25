@@ -5,7 +5,7 @@ import dataclasses
 import pytest
 
 from headings import problems
-from ingest import bernard_scans as B
+from ingest import bernard_scans as B, scan_text
 from ocr.fixes import TEXTS_DIR
 
 OC = B.ON_CONSIDERATION
@@ -119,7 +119,7 @@ def test_on_consideration_builds_from_its_checked_text():
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡", " ' ")), p.anchor
     assert any("departures [from the senses]" in p.content for p in doc.passages)
     text = "\n\n".join(p.content for p in doc.passages)
-    assert not B._LONE_CALL.search(text)                     # no call left standing
+    assert not scan_text.LONE_CALL.search(text)                     # no call left standing
     assert "'The children have come to the birth,' saith the prophet" in text
 
 
@@ -163,7 +163,7 @@ def test_grace_and_free_will_builds_from_its_checked_text():
     assert labels[0] == "Preface" and len(labels) == 15
     assert labels[-1].startswith("Chapter XIV: What part is to be assigned to grace")
     text = "\n\n".join(p.content for p in doc.passages)
-    assert not B._LONE_CALL.search(text) and "TREATISE" not in text
+    assert not scan_text.LONE_CALL.search(text) and "TREATISE" not in text
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡", " ' ")), p.anchor

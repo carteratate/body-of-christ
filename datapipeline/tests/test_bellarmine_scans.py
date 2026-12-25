@@ -61,7 +61,7 @@ def test_the_preface_and_the_chapters_make_the_sections():
      'the glory "revealed in us;") but which is a "fountain of living water,"'),
 ])
 def test_quotation_marks_close_up(ocr, clean):
-    assert B._close_up(ocr) == clean
+    assert B.close_up(ocr) == clean
 
 
 @pytest.mark.parametrize("ocr, clean", [

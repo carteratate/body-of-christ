@@ -28,8 +28,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.common import split_display_passage  # noqa: E402
-from ingest.teresa_scans import MAX_CHARS, _capitals, strip_marks  # noqa: E402
+from ingest.scan_text import join, pack  # noqa: E402
+from ingest.teresa_scans import _capitals, strip_marks  # noqa: E402
 from ingest.teresa_scans import _title as teresa_title  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
@@ -167,16 +167,6 @@ class _Section:
 _HYPHENATED = frozenset({"guess-work"})
 
 
-def _join(paragraph: str, rest: str) -> str:
-    """A paragraph and its continuation in the next passage; a word the printer broke
-    across them ("touch-" / "stone") is joined whole."""
-    m = re.search(r"(\w+)-$", paragraph)
-    if m and rest[:1].islower():
-        word = m.group(1) + "-" + re.match(r"\w*", rest).group()
-        return paragraph + rest if word.lower() in _HYPHENATED else paragraph[:-1] + rest
-    return f"{paragraph} {rest}"
-
-
 def read_paragraphs(data: dict) -> list[_Para]:
     """The work's paragraphs in order; a passage that opens inside the paragraph before it
     (`continues`) is joined to it."""
@@ -186,7 +176,7 @@ def read_paragraphs(data: dict) -> list[_Para]:
             if not q:
                 continue
             if k == 0 and p.get("continues") and out:
-                out[-1].text = _join(out[-1].text, q)
+                out[-1].text = join(out[-1].text, q, _HYPHENATED)
                 out[-1].also.append(p.get("id", ""))
                 out[-1].more_pages += [pg for pg in p["pages"] if pg != out[-1].page]
                 continue
@@ -298,31 +288,6 @@ _SECTION_SIGN = re.compile(r"§(?=\s?\d)")
 def strip_note_calls(text: str) -> str:
     text = _SECTION_SIGN.sub("\x00", text)
     return strip_marks(_QUOTE_CALL.sub("", _LETTER_CALL.sub("", text))).replace("\x00", "§")
-
-
-def _packed(paragraphs: list[str], heads: frozenset[str]) -> list[tuple[int, str]]:
-    """Teresa's packing (`teresa_scans._pieces`), but headings never stand alone: those
-    ending a piece go on with the text under them, all of them."""
-    out: list[tuple[int, str]] = []
-    current: list[str] = []
-    first = 0
-    for i, para in enumerate(paragraphs):
-        if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            held = []
-            while current and current[-1] in heads:
-                held.insert(0, current.pop())
-            if current:
-                out.append((first, "\n\n".join(current)))
-            current, first = held, i - len(held)
-        if not current:
-            first = i
-        current.append(para)
-    if current:
-        out.append((first, "\n\n".join(current)))
-    pieces: list[tuple[int, str]] = []
-    for first, text in out:
-        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
-    return pieces
 
 
 def source_key(work: Work) -> str:
@@ -463,7 +428,7 @@ def build_document(work: Work, data: dict | None = None) -> Document:
     for section in sections(work, data):
         chapter_key = make_anchor(work.slug, *section.key.split("/"))
         heads = {clean_text(t).strip(): level for t, level in section.heads.items()}
-        pieces = _packed(section.paragraphs, frozenset(section.heads))
+        pieces = pack(section.paragraphs, frozenset(section.heads))
         label = clip_label(section.label)
         seen: dict[int, int] = {}
         for k, (first, body) in enumerate(pieces, 1):

@@ -27,14 +27,14 @@ from __future__ import annotations
 import os
 import re
 import sys
-from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, _title  # noqa: E402
+from ingest.scan_text import (  # noqa: E402
+    Para, Section, close_up_curly, pack, read_paragraphs, strip_calls)
+from ingest.teresa_scans import _title  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.roman import from_roman, to_roman  # noqa: E402
@@ -73,92 +73,9 @@ _INNER = re.compile(r"^(?:\d\. (?:On [^.]+|External Practices|Particular and Int
                     r"|MANNER OF PRACTISING [^a-z]+|CONSECRATION OF OURSELVES TO JESUS CHRIST[^a-z]+)"
                     r"\.?$")
 
-# A note call: figures set close after a word or its punctuation ("world,1"). The book calls
-# its notes with marks (*, †), which `_MARKS` takes off.
-_CALL = re.compile(r"(?<=[A-Za-z.,;:!?’”)\]])\d{1,2}(?=[\s.,;:!?’”)\]]|$)")
-
-
-def strip_calls(text: str) -> str:
-    text = _CALL.sub("", text)
-    return re.sub(r"[ ]{2,}", " ", _MARKS.sub(_mark, text)).strip()
-
-
-def _close_up(text: str) -> str:
-    """The print's spacing: a dash closed up, and each curly quotation mark closed up to the
-    words it encloses."""
-    text = re.sub(r"[ ]*—[ ]*", "—", text)
-    text = re.sub(r"([“‘])[ ]+", r"\1", text)
-    text = re.sub(r"[ ]+”", "”", text)
-    # A closing single mark before punctuation or a space; an apostrophe opening a word
-    # ("’tis") keeps its space.
-    return re.sub(r"[ ]+’(?=[\s;,.:!?”]|$)", "’", text)
-
 
 def _text(para_text: str) -> str:
-    return _close_up(strip_calls(para_text))
-
-
-@dataclass
-class _Para:
-    text: str
-    pages: list[str]
-    source: str
-    also: list[str] = field(default_factory=list)
-
-    def from_passage(self, passage_id: str) -> bool:
-        return passage_id == self.source or passage_id in self.also
-
-
-@dataclass
-class _Section:
-    key: str
-    label: str
-    short: str
-    paragraphs: list[str] = field(default_factory=list)
-    heads: dict[str, int] = field(default_factory=dict)
-    pages: list[str] = field(default_factory=list)
-
-    def add(self, para: _Para, text: str, level: int | None = None) -> None:
-        self.paragraphs.append(text)
-        if level:
-            self.heads[text] = level
-        for page in para.pages:
-            if page and page not in self.pages:
-                self.pages.append(page)
-
-
-# Words the printer broke at a real hyphen across two passages, kept hyphenated.
-_HYPHENATED: frozenset[str] = frozenset()
-
-
-def _join(paragraph: str, rest: str) -> str:
-    """A paragraph and its continuation in the next passage; a word the printer broke
-    across them is joined whole."""
-    if (re.search(r"[a-z]-$", paragraph) and rest[:1].islower()
-            or re.search(r"[A-Z]-$", paragraph) and rest[:2].isupper()):
-        word = (re.search(r"[A-Za-z]+-$", paragraph).group().lower()
-                + re.match(r"[A-Za-z]+", rest).group().lower())
-        if word in _HYPHENATED:
-            return paragraph + rest
-        return paragraph[:-1] + rest
-    return f"{paragraph} {rest}"
-
-
-def read_paragraphs(data: dict) -> list[_Para]:
-    """The work's paragraphs in order; a passage that opens inside the paragraph before it
-    (`continues`) is joined to it. A passage left empty has none."""
-    out: list[_Para] = []
-    for p in data["passages"]:
-        for k, q in enumerate(t.strip() for t in p["text"].split("\n\n")):
-            if not q:
-                continue
-            if k == 0 and p.get("continues") and out:
-                out[-1].text = _join(out[-1].text, q)
-                out[-1].also.append(p["id"])
-                out[-1].pages += [pg for pg in p["pages"] if pg not in out[-1].pages]
-                continue
-            out.append(_Para(q, list(p["pages"]), p["id"]))
-    return out
+    return close_up_curly(strip_calls(para_text))
 
 
 def _caps_title(text: str) -> str:
@@ -166,15 +83,15 @@ def _caps_title(text: str) -> str:
     return _title(text) if text.isupper() else text
 
 
-def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
-             chapters: tuple[int, ...] = CHAPTERS) -> list[_Section]:
+def sections(data: dict, trace: list[tuple[Para, str, str]] | None = None,
+             chapters: tuple[int, ...] = CHAPTERS) -> list[Section]:
     """The Introduction, Part II's preliminary observations and the chapters, in order.
     `trace`, where given, gets each paragraph as the build sets it: (the paragraph read, its
     text, its role: text, heading or dropped)."""
     paras = read_paragraphs(data)
     trace = trace if trace is not None else []
-    out: list[_Section] = []
-    held: list[tuple[_Para, str]] = []   # a Part's heading pair, waiting for its first section
+    out: list[Section] = []
+    held: list[tuple[Para, str]] = []   # a Part's heading pair, waiting for its first section
     part = chapter = 0
     counts = [0] * len(chapters)
     k = 0
@@ -182,7 +99,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
         para = paras[k]
         plain = strip_calls(para.text)
         if _INTRODUCTION.match(plain) and not out:
-            section = _Section("introduction", "Introduction", "Introduction")
+            section = Section("introduction", "Introduction", "Introduction")
             out.append(section)
             section.add(para, "Introduction", 1)
             trace.append((para, "Introduction", "heading"))
@@ -204,7 +121,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             counts[part - 1] = chapter
             title = f"{m.group(1)}. {_caps_title(m.group(2))}"
             short = f"Part {to_roman(part)}, Chapter {m.group(1)}"
-            section = _Section(f"part-{part}/chapter-{chapter}",
+            section = Section(f"part-{part}/chapter-{chapter}",
                                f"{short}: {_caps_title(m.group(2))}", short)
             out.append(section)
             for p, text in held:
@@ -221,7 +138,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
                 # Text under a Part's title before its first chapter: Part II's preliminary
                 # observations.
                 where = f"Part {to_roman(part)}"
-                section = _Section(f"part-{part}/preliminary",
+                section = Section(f"part-{part}/preliminary",
                                    f"{where}: Preliminary Observations",
                                    f"{where}, Preliminary Observations")
                 out.append(section)
@@ -241,31 +158,6 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
     return out
 
 
-def _pieces(paragraphs: list[str], heads: frozenset[str]) -> list[tuple[int, str]]:
-    """Paragraphs packed up to `MAX_CHARS`, a longer one cut on its own; headings never stand
-    alone: those ending a piece go on with the text under them."""
-    out: list[tuple[int, str]] = []
-    current: list[str] = []
-    first = 0
-    for i, para in enumerate(paragraphs):
-        if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            held = []
-            while current and current[-1] in heads:
-                held.insert(0, current.pop())
-            if current:
-                out.append((first, "\n\n".join(current)))
-            current, first = held, i - len(held)
-        if not current:
-            first = i
-        current.append(para)
-    if current:
-        out.append((first, "\n\n".join(current)))
-    pieces: list[tuple[int, str]] = []
-    for first, text in out:
-        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
-    return pieces
-
-
 def source_key() -> str:
     return f"theologians/{SCAN}/{SLUG}"
 
@@ -277,7 +169,7 @@ def build_document(data: dict | None = None) -> Document:
     for section in sections(data):
         chapter_key = make_anchor(SLUG, *section.key.split("/"))
         heads = {clean_text(t).strip(): v for t, v in section.heads.items()}
-        pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        pieces = pack(section.paragraphs, frozenset(section.heads))
         label = clip_label(section.label)
         seen: dict[int, int] = {}
         for k, (first, body) in enumerate(pieces, 1):
@@ -310,7 +202,7 @@ def build_document(data: dict | None = None) -> Document:
 
 def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
     """A checked passage as the build sets it, for the check page (1.2f)."""
-    trace: list[tuple[_Para, str, str]] = []
+    trace: list[tuple[Para, str, str]] = []
     sections(data, trace)
     return [(clean_text(text), role) for para, text, role in trace
             if para.from_passage(passage_id)]

@@ -35,13 +35,12 @@ import os
 import re
 import sys
 from dataclasses import dataclass, field
-from typing import Iterable
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from headings import Heading, mark, paragraphs, prepend, with_headings  # noqa: E402
-from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
+from ingest.scan_text import drop_mark, pack  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.caps import smart_title_case  # noqa: E402
@@ -55,7 +54,6 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 # `publication` publishes them as `theologians`.
 SOURCE = "medieval"
 AUTHOR = "John of the Cross"
-MAX_CHARS = 3500
 GENRE = "treatise"
 
 
@@ -110,13 +108,6 @@ _READ_CALL = re.compile(r"(?<=[.,;:!?’”'])\s?[tf](?=\s|$|—)")
 _FIGURE_CALL = re.compile(r"(?<=[.,;:!?][’”])\d(?=\s[A-Z])")
 
 
-def _call_mark(m: re.Match) -> str:
-    """A call mark goes; one standing between a space and the next word leaves the space
-    ("him.’ ††‘Be not afraid")."""
-    after = m.string[m.end():m.end() + 1]
-    return " " if m.group()[:1].isspace() and after and not after.isspace() else ""
-
-
 def _open_quotes(text: str) -> str:
     """Lewis's printer sets a thin space after an opening quote ("‘ How narrow"); the OCR
     reads it as a space, here and there. Closed up throughout."""
@@ -124,7 +115,7 @@ def _open_quotes(text: str) -> str:
 
 
 def strip_calls(text: str) -> str:
-    text = _FIGURE_CALL.sub("", _READ_CALL.sub("", _CALL_MARKS.sub(_call_mark, text)))
+    text = _FIGURE_CALL.sub("", _READ_CALL.sub("", _CALL_MARKS.sub(drop_mark, text)))
     # The page's specks the OCR read as "~" or "_" (Lewis prints neither).
     return re.sub(r"[ ]{2,}", " ", re.sub(r"\s*_+\s*", " ", text.replace("~", " "))).strip()
 
@@ -379,32 +370,6 @@ def _is_verse(para: str, out: list[_Chapter]) -> bool:
     return bool(_words(para)) and _words(para) in _words(poem)
 
 
-def _pieces(paragraphs: list[str], heads: Iterable[str] = ()) -> list[tuple[int, str]]:
-    """(first paragraph, text) of each piece: paragraphs packed up to `MAX_CHARS`, and a
-    longer paragraph cut on its own. A heading the text holds (`heads`) goes with the
-    paragraph under it, never ends a piece."""
-    heads = frozenset(heads)
-    out: list[tuple[int, str]] = []
-    current: list[str] = []
-    first = 0
-    for i, para in enumerate(paragraphs):
-        if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            held = []
-            while len(current) > 1 and current[-1] in heads:   # a numeral and its speaker
-                held.insert(0, current.pop())
-            out.append((first, "\n\n".join(current)))
-            current, first = held, i - len(held)
-        if not current:
-            first = i
-        current.append(para)
-    if current:
-        out.append((first, "\n\n".join(current)))
-    pieces: list[tuple[int, str]] = []
-    for first, text in out:
-        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
-    return pieces
-
-
 # Each poem's stanzas as Lewis prints them, line by line, with their numerals and, in the
 # Canticle, the speaker set over a stanza or inside it: read from the page images, since
 # the frozen texts join a stanza's lines into one paragraph.
@@ -504,7 +469,7 @@ def build_document(treatise: Treatise, text: dict | None = None) -> Document:
         paras, numerals = verse([_open_quotes(strip_calls(q)) for q in chapter.paragraphs],
                                 chapter.key, stanzas)
         chapter.heads.update(numerals)
-        pieces = _pieces(paras, chapter.heads)
+        pieces = pack(paras, frozenset(chapter.heads))
         # A label is clipped as the CCEL works' are (`thml_doc`); a title it cuts opens the
         # chapter's text as its heading, so the reader still shows it whole.
         label = clip_label(chapter.label)

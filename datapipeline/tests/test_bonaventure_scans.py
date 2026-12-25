@@ -6,7 +6,7 @@ import re
 import pytest
 
 from headings import problems
-from ingest import bonaventure_scans as B
+from ingest import bonaventure_scans as B, scan_text
 from ocr.fixes import TEXTS_DIR
 
 LF = B.LIFE_OF_ST_FRANCIS
@@ -93,7 +93,7 @@ def test_note_calls_come_off(ocr, clean):
     ("for righteousness' sake", "for righteousness' sake"),
 ])
 def test_quotation_marks_close_up_by_what_stands_beside_them(ocr, clean):
-    assert B._close_up(ocr) == clean
+    assert B.close_up(ocr) == clean
 
 
 def test_the_check_page_shows_the_build(monkeypatch):
@@ -114,7 +114,7 @@ def test_the_life_builds_from_its_checked_text():
     assert labels[1].startswith("Chapter I: Of His Manner of Life")
     assert labels[-1].startswith("Miracles after His Death, Chapter X: Of certain other")
     text = "\n\n".join(p.content for p in doc.passages)
-    assert not B._LONE_CALL.search(text) and "Digitized" not in text
+    assert not scan_text.LONE_CALL.search(text) and "Digitized" not in text
     assert "more than 5,000 Brethren" in text
     # No quotation mark is left set off by spaces, and none faces the wrong way where a
     # quotation resumes after "saith he," ("saith he," is" for "saith he, "is").

@@ -41,8 +41,8 @@ from dataclasses import dataclass, field
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import Heading, mark, paragraphs, prepend, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
+from ingest.scan_text import MARKS, drop_mark, join, pack  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.caps import smart_title_case  # noqa: E402
@@ -56,7 +56,6 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 # `publication` publishes them as `theologians`.
 SOURCE = "medieval"
 AUTHOR = "Teresa of Avila"
-MAX_CHARS = 3500
 
 
 @dataclass(frozen=True)
@@ -107,7 +106,6 @@ def strip_calls(text: str) -> str:
 
 # Lewis's note calls: the marks themselves (and the OCR's "^", "<", "{", "|" for them), and a
 # dagger read as a lone "t" or "f" after a sentence's or a quotation's end ("later on;f").
-_MARKS = re.compile(r"\s?[*†‡§¶‖^<>{}|¢]+")
 # A mark the OCR read as "/" swallowed the comma before it ("Friar Dominic/ who").
 _SLASH_CALL = re.compile(r"(?<=[A-Za-z])/(?=\s)")
 _MARK_LETTER = re.compile(r"(?<=[.,;:!?’”'\"])\s?[tf](?=\s|$|—)")
@@ -123,23 +121,10 @@ def _quoting(before: str) -> bool:
     return doubles or opened > closed
 
 
-def _mark(m: re.Match) -> str:
-    after = m.string[m.end():m.end() + 1]
-    return " " if m.group()[:1].isspace() and after and not after.isspace() else ""
-
-
 def strip_marks(text: str) -> str:
     text = _SLASH_CALL.sub(",", text)
     text = _COMMA_CALL.sub(lambda m: m.group() if _quoting(m.string[:m.start()]) else "", text)
-    return re.sub(r"[ ]{2,}", " ", _MARK_LETTER.sub("", _MARKS.sub(_mark, text))).strip()
-
-
-def _join(paragraph: str, rest: str) -> str:
-    """A paragraph and its continuation in the next passage; a word the printer broke
-    across them ("con-" / "trol") is joined whole."""
-    if re.search(r"[a-z]-$", paragraph) and rest[:1].islower():
-        return paragraph[:-1] + rest
-    return paragraph + " " + rest
+    return re.sub(r"[ ]{2,}", " ", _MARK_LETTER.sub("", MARKS.sub(drop_mark, text))).strip()
 
 
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
@@ -192,7 +177,7 @@ def foundations_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
             if k == 0 and p.get("continues"):
                 if not out or not out[-1].paragraphs:
                     raise ValueError(f"{work.work}: {p['id']} continues no paragraph")
-                out[-1].paragraphs[-1] = _join(out[-1].paragraphs[-1], para)
+                out[-1].paragraphs[-1] = join(out[-1].paragraphs[-1], para)
             elif para == "PROLOGUE." and not out:
                 out.append(_Chapter("prologue", "Prologue"))
             elif m := _CHAPTER.match(strip_marks(para)):
@@ -228,6 +213,7 @@ def foundations_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
 
 
 # --------------------------------------------------------------------------- the Letters
+
 
 # A letter opens with its number alone ("XX", "CCCXXXIV"), or "A LETTER" for one the
 # editors leave unnumbered.
@@ -271,7 +257,7 @@ _LETTER_MARKS = re.compile(r"\s?[\^*°†‡§¶|¢®]+")
 def strip_letter_marks(text: str) -> str:
     """The Letters' note calls the code takes off (the proofread took off the rest), and
     their dashes set close as printed: the OCR spaced them in one volume and not another."""
-    text = re.sub(r"(?<=\S) ?— ?(?=\S)", "—", _LETTER_MARKS.sub(_mark, text))
+    text = re.sub(r"(?<=\S) ?— ?(?=\S)", "—", _LETTER_MARKS.sub(drop_mark, text))
     return re.sub(r"[ ]{2,}", " ", text).strip()
 
 
@@ -304,7 +290,7 @@ def _volume_paragraphs(volume: str, passages: list[dict]) -> list[tuple[str, lis
         for k, para in enumerate(q.strip() for q in p["text"].split("\n\n") if q.strip()):
             if k == 0 and p.get("continues") and out:
                 text, seen = out[-1]
-                out[-1] = (_join(text, para), seen + [pg for pg in pages if pg not in seen])
+                out[-1] = (join(text, para), seen + [pg for pg in pages if pg not in seen])
             else:
                 out.append((para, list(pages)))
     return out
@@ -488,30 +474,6 @@ def way_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
     return out
 
 
-def _pieces(paragraphs: list[str], heads: frozenset[str]) -> list[tuple[int, str]]:
-    """(first paragraph, text) of each piece: paragraphs packed up to `MAX_CHARS`, a longer
-    paragraph cut on its own; a heading goes on with the paragraph under it."""
-    out: list[tuple[int, str]] = []
-    current: list[str] = []
-    first = 0
-    for i, para in enumerate(paragraphs):
-        if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            held = []
-            while len(current) > 1 and current[-1] in heads:
-                held.insert(0, current.pop())
-            out.append((first, "\n\n".join(current)))
-            current, first = held, i - len(held)
-        if not current:
-            first = i
-        current.append(para)
-    if current:
-        out.append((first, "\n\n".join(current)))
-    pieces: list[tuple[int, str]] = []
-    for first, text in out:
-        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
-    return pieces
-
-
 def source_key(work: Work) -> str:
     return f"theologians/{work.scan}/{work.slug}"
 
@@ -533,7 +495,7 @@ def build_document(work: Work, text: dict | None = None) -> Document:
         scan_ids = {None: data["metadata"]["scan_id"]}
     for chapter in chapters:
         chapter_key = make_anchor(work.slug, *chapter.key.split("/"))
-        pieces = _pieces([strip(q) for q in chapter.paragraphs], frozenset(chapter.heads))
+        pieces = pack([strip(q) for q in chapter.paragraphs], frozenset(chapter.heads))
         label = clip_label(chapter.label)
         held = ([Heading(chapter.title, level=1)]
                 if label != chapter.label and chapter.title not in chapter.heads else [])
