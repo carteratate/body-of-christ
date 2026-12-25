@@ -19113,6 +19113,24 @@
   "planned_for": null
  },
  {
+  "work": "Growth in Holiness",
+  "author": "Frederick William Faber",
+  "collection": "medieval",
+  "source_path": "theologians/GrowthInHoliness1855/",
+  "document_id": "9c2ad2a0-0e2a-53d9-8065-d50cc4eb9541",
+  "edition": "Baltimore and New York: John Murphy, American printing (first published 1854; IA date 1855); Internet Archive scan GrowthInHoliness1855",
+  "translator": null,
+  "first_published": 1854,
+  "source_url": "https://archive.org/details/GrowthInHoliness1855",
+  "status": "pd-us-pre-1931",
+  "rights_holder": null,
+  "renewal_search": null,
+  "credit_line": "Sourced via Internet Archive",
+  "checked_by": null,
+  "checked_on": null,
+  "planned_for": null
+ },
+ {
   "work": "The Passion and the Death of Jesus Christ",
   "author": "Alphonsus Liguori",
   "collection": "medieval",
@@ -26464,24 +26482,6 @@
   "planned_for": "5.6c"
  },
  {
-  "work": "Growth in Holiness",
-  "author": "Frederick William Faber",
-  "collection": "theologians",
-  "source_path": "theologians/GrowthInHoliness1855/",
-  "document_id": null,
-  "edition": "Baltimore and New York: John Murphy, American printing (first published 1854; IA date 1855); Internet Archive scan GrowthInHoliness1855",
-  "translator": null,
-  "first_published": 1854,
-  "source_url": "https://archive.org/details/GrowthInHoliness1855",
-  "status": "pd-us-pre-1931",
-  "rights_holder": null,
-  "renewal_search": null,
-  "credit_line": null,
-  "checked_by": null,
-  "checked_on": null,
-  "planned_for": "5.6c"
- },
- {
   "work": "The Lord's Prayer",
   "author": "Thomas Aquinas",
   "collection": "theologians",
@@ -26566,7 +26566,7 @@
   "status": "pd-us-pre-1931",
   "rights_holder": null,
   "renewal_search": null,
-  "credit_line": null,
+  "credit_line": "Sourced via Internet Archive",
   "checked_by": null,
   "checked_on": null,
   "planned_for": "5.6c"

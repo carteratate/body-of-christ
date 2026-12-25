@@ -832,6 +832,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "9b979088-9281-5c1d-93d5-8802b1e44852",   # Selected Poems of Francis Thompson
     "928c3580-57d8-5fed-8379-32a6b8163fd8",   # The Unknown Eros
     "210db2cb-b9b9-5550-be1b-4ca40934e0a8",   # Principle in Art
+    "9c2ad2a0-0e2a-53d9-8065-d50cc4eb9541",   # Growth in Holiness
 })
 
 

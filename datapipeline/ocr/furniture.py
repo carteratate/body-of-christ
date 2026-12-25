@@ -230,6 +230,19 @@ def _top_furniture(lines: list[Line], page: Page, heads: _Head) -> list[Removal]
     return out
 
 
+def _joined_head(lines: list[Line], page: Page) -> list[Line]:
+    """The page's lines with a running head the scan set apart from the page number on its
+    row put back as one line (`split_head`: Faber's Growth in Holiness, 5.6c)."""
+    if len(lines) < 2 or max(ln.top for ln in lines[:2]) >= HEAD_BAND * page.height:
+        return lines
+    left, right = sorted(lines[:2], key=lambda ln: ln.x0)
+    same_row = min(left.bottom, right.bottom) > max(left.top, right.top)
+    if not same_row or not any(_PAGE_NUMBER.match(ln.text) for ln in (left, right)):
+        return lines
+    return [replace(left, text=f"{left.text} {right.text}", top=min(left.top, right.top),
+                    x1=right.x1, bottom=max(left.bottom, right.bottom)), *lines[2:]]
+
+
 def _bottom_kind(line: Line, page: Page, next_first: str) -> str | None:
     text = line.text.strip()
     if _PAGE_NUMBER.match(text):
@@ -536,7 +549,7 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
                 note_opens: tuple[str, ...] = (),
                 watermark: str | None = None,
                 note_start: str | None = None,
-                lost_hyphens: bool = False) -> CleanResult:
+                lost_hyphens: bool = False, split_head: bool = False) -> CleanResult:
     """The pages' body paragraphs, notes and removals. With `max_paragraph_words`, a
     paragraph is cut at the first line ending a sentence or a clause once it holds that
     many words, and the part after the cut `continues` it: a page-long paragraph is too
@@ -591,6 +604,9 @@ def clean_pages(pages: list[Page], layout: Layout | None = None,
         for k, page in enumerate(pages):
             ordered[k], removed = _strip_margin_numbers(ordered[k], page)
             result.removals.extend(removed)
+
+    if split_head:
+        ordered = [_joined_head(lines, page) for page, lines in zip(pages, ordered)]
 
     tops = [lines[0].text for p, lines in zip(pages, ordered)
             if lines and lines[0].top < HEAD_BAND * p.height]
@@ -973,7 +989,8 @@ def clean_work(workdir, sources=None, force: bool = False,
     result = clean_pages(pages, get_layout(config.layout), config.broken_words_continue,
                          config.max_paragraph_words, config.margin_numbers,
                          config.paragraph_opens, config.rule_lines, config.note_opens,
-                         config.watermark, config.note_start, config.lost_hyphens)
+                         config.watermark, config.note_start, config.lost_hyphens,
+                         config.split_head)
     result.removals.extend(strips)
     number = {p.leaf: p.number for p in pages}
     result.removals.extend(Removal(c.leaf, number[c.leaf], "note_call", f"{c.after}|{c.text}")

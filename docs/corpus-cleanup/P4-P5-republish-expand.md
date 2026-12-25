@@ -2192,6 +2192,14 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a sixth entry (`MOEHLER_SYMBOLISM`) and its outline. New: a section sign the text means ("see § xvi.") stays, while one that calls a note is taken off; no other book's text changes. Labels give the section in arabic figures; the heading in the text keeps its roman numeral. 413 passages, 1,014,498 characters.
   - Checks: the blind AI scan check on 25 Dec 2026 (a reader who had not proofread it; page images and text only) covered 43 passages. It caught all nine planted errors and found no error of ours; the other differences are slips of the print corrected on purpose and marks supplied.
   - At merge: the scan files the lock names under `theologians/symbolismorexpos00mhrich/` are already in the shared `sources/theologians/`.
+- **As built (*Growth in Holiness*, PR, Frederick William Faber, 25 Dec 2026; held for a batch; stacked on Möhler's *Symbolism*):**
+  - Edition: the American printing (Baltimore: John Murphy, 1855) of the book first published in 1854, Internet Archive `GrowthInHoliness1855`, pp. vii–viii and 13–396. Rights row `pd-us-pre-1931`; written in English, so the card names no translator (`card_notes.WRITTEN_IN_ENGLISH`) and the credit is "Sourced via Internet Archive"; genre `treatise`; year 1854.
+  - What it holds: Faber's prefatory epistle and all 27 chapters.
+  - Left out: the publisher's notices, the dedication page to St. Raphael, the contents, the page-foot notes (rule G), and the three Latin epigraphs before chapter 1, which are whole paragraphs in Latin (rule E; provisional).
+  - OCR work `murphy-faber-growth-in-holiness`: AI proofreaders (Opus) read every page against its image in 15 parts: 1,491 tracked fixes, no model-correction step. New in the clean-up: `split_head`, for a scan that reads a running head and its page number as two lines. Slips of the print that change the sense are put right (the print's word first): "mental prayer is unnecessary" for "necessary to perfection" (ch. 15), "a natural motive" for "no natural motive" (ch. 19), "admit nothing" for "omit nothing" (ch. 24), "is not what it is" for "was" (ch. 11).
+  - Adapter `ingest/scanned_books.py`, a seventh entry (`FABER_GROWTH`) and its outline. 307 passages, 805,360 characters.
+  - Checks: blind scan check of 42 passages, 9 of 9 planted errors found, no error of ours.
+  - At merge: the scan file the lock names under `theologians/GrowthInHoliness1855/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

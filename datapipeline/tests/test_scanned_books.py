@@ -110,13 +110,19 @@ def test_a_book_builds_from_its_checked_text(book):
     doc = M.build_document(book)
     assert (doc.title, doc.author) == (book.title, book.author)
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
+    pieces: dict[str, list[str]] = {}
     for p in doc.passages:
         assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
         assert all(p.metadata["pages"]), p.anchor
         assert not any(mark in p.content for mark in "^|*†‡«»"), p.anchor
-        assert p.content.count("“") == p.content.count("”"), p.anchor
         # A mark turned the wrong way stands against a space or a word on its wrong side.
         assert not re.search(r"“[\s’]|[\w,;:.]“|[(]”|\s”(?!$)", p.content), p.anchor
+        pieces.setdefault(re.sub(r"(from-p\d+)-\d+$", r"\1", p.anchor), []).append(p.content)
+    # A paragraph too long for one passage can be cut inside a quotation, so its pieces are
+    # read together.
+    for anchor, texts in pieces.items():
+        whole = "".join(texts)
+        assert whole.count("“") == whole.count("”"), anchor
 
 
 @pytest.mark.skipif(not (TEXTS_DIR / f"{M.MARMION_LIFE.work}.json").exists(),
@@ -256,3 +262,20 @@ def test_moehler_symbolism():
     assert "Part II\n\nThe Smaller Protestant Sects" in text
     assert not re.search(r"[*†‡|^]|[^\s(]§|[A-Za-z.,;:!?”)]\d", text)
     assert text.endswith("very general diffusion.")
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.FABER_GROWTH.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_faber_growth_in_holiness():
+    doc = M.build_document(M.FABER_GROWTH)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[0] == "Prefatory Epistle"
+    assert [x.split(".")[0] for x in labels[1:]] == [f"Chapter {n}" for n in range(1, 28)]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # The Latin epigraphs before chapter 1 are whole paragraphs in Latin (rule E).
+    assert "Quin etiam juniores" not in text and "GROWTH IN HOLINESS" not in text
+    # Slips of the print put right by the sense.
+    assert "mental prayer is necessary to perfection" in text
+    assert "For it has no natural motive to feed upon" in text
+    assert "Google" not in text and "THE END" not in text
+    assert not re.search(r"[*†‡|^§]|[A-Za-z.,;:!?”)]\d", text)

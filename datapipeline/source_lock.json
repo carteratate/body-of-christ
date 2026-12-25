@@ -10509,6 +10509,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/GrowthInHoliness1855/GrowthInHoliness1855_djvu.xml",
+  "sha256": "1e7a1adb4fd68d1d25c4d7bcabc580dad228a78085ff7123e7d214945228281c",
+  "bytes": 8442847,
+  "url": "https://archive.org/download/GrowthInHoliness1855/GrowthInHoliness1855_djvu.xml",
+  "acquired": "2026-12-24",
+  "hashed_on": "2026-12-25",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/PassionDeathOfJesusChristV5/PassionDeathOfJesusChristV5_djvu.xml",
   "sha256": "8ed1aa70d10039d368c7657213422d688d1bca4a18ae7c99dfb6481dcaa7b3e0",
   "bytes": 13395544,
