@@ -1,7 +1,7 @@
 import logging
-from typing import Any, Literal, Mapping, Optional
+from typing import Annotated, Any, Literal, Mapping, Optional
 
-from pydantic import BaseModel, field_validator, model_validator
+from pydantic import AfterValidator, BaseModel, model_validator
 
 from app.rag.constants import VALID_COLLECTIONS
 from app.translations import BIBLE_TRANSLATION, canonical_translation
@@ -22,31 +22,33 @@ ResultCardStyle = Literal["tint", "plain"]
 DEFAULT_RESULT_CARD_STYLE: ResultCardStyle = "tint"
 
 
+def _known_translation(value: str) -> str:
+    translation = canonical_translation(value)
+    if translation is None:
+        raise ValueError(f"Unknown translation: {value!r}")
+    return translation
+
+
+def _known_collections(values: list[str]) -> list[str]:
+    invalid = [value for value in values if value not in VALID_COLLECTIONS]
+    if invalid:
+        raise ValueError(f"Unknown collections: {invalid}")
+    unique = list(dict.fromkeys(values))
+    if not unique:
+        raise ValueError("At least one collection is required")
+    return unique
+
+
+Translation = Annotated[str, AfterValidator(_known_translation)]
+Collections = Annotated[list[str], AfterValidator(_known_collections)]
+
+
 class PreferenceValues(BaseModel):
-    preferred_translation: str
-    default_collections: list[str]
+    preferred_translation: Translation
+    default_collections: Collections
     default_quota: PreferenceQuota
     last_standard_quota: StandardQuota
     theme: Theme = "dark"
-
-    @field_validator("preferred_translation")
-    @classmethod
-    def validate_translation(cls, value: str) -> str:
-        translation = canonical_translation(value)
-        if translation is None:
-            raise ValueError(f"Unknown translation: {value!r}")
-        return translation
-
-    @field_validator("default_collections")
-    @classmethod
-    def normalize_collections(cls, values: list[str]) -> list[str]:
-        invalid = [value for value in values if value not in VALID_COLLECTIONS]
-        if invalid:
-            raise ValueError(f"Unknown collections: {invalid}")
-        unique = list(dict.fromkeys(values))
-        if not unique:
-            raise ValueError("At least one collection is required")
-        return unique
 
     @model_validator(mode="after")
     def validate_focused_quota(self) -> "PreferenceValues":
@@ -89,37 +91,10 @@ class PreferencesResponse(PreferenceValues):
         )
 
 
-class GuestDraftPreferences(PreferenceValues):
-    theme: Theme = "dark"
-
-
 class PreferencesUpdate(BaseModel):
-    preferred_translation: Optional[str] = None
-    default_collections: Optional[list[str]] = None
+    preferred_translation: Optional[Translation] = None
+    default_collections: Optional[Collections] = None
     default_quota: Optional[PreferenceQuota] = None
     last_standard_quota: Optional[StandardQuota] = None
     theme: Optional[Theme] = None
     result_card_style: Optional[ResultCardStyle] = None
-
-    @field_validator("preferred_translation")
-    @classmethod
-    def validate_translation(cls, value: str | None) -> str | None:
-        if value is None:
-            return None
-        translation = canonical_translation(value)
-        if translation is None:
-            raise ValueError(f"Unknown translation: {value!r}")
-        return translation
-
-    @field_validator("default_collections")
-    @classmethod
-    def normalize_collections(cls, values: list[str] | None) -> list[str] | None:
-        if values is None:
-            return None
-        invalid = [value for value in values if value not in VALID_COLLECTIONS]
-        if invalid:
-            raise ValueError(f"Unknown collections: {invalid}")
-        unique = list(dict.fromkeys(values))
-        if not unique:
-            raise ValueError("At least one collection is required")
-        return unique
