@@ -1,5 +1,6 @@
 """Scanned books built from an outline (5.6c): the shared adapter, `ingest/scanned_books.py`.
 The tests of a real book read its frozen text and skip without it."""
+import dataclasses
 import re
 
 import pytest
@@ -40,6 +41,19 @@ def test_an_outline_makes_the_sections_and_their_headings():
     assert first.heads == {0: 1, 1: 1, 2: 2, 3: 2, 5: 3}
     assert (first.pages, second.pages) == (["1"], ["2"])
     assert [t for _, t, role in trace if role == "dropped"] == ["THE END."]
+
+
+def test_a_book_in_two_volumes_is_read_as_one_and_each_passage_names_its_scan():
+    book = dataclasses.replace(BOOK, parts=("work-b",))
+    a = _data(["I", "THE PLAN", "I. THE DESIGN.", "CAUSA", "Of grace1.", "I.", "Text."])
+    b = {**_data(["II. THE MODEL.", "More text.", "THE END."]), "work": "work-b",
+         "metadata": {"scan_id": "scan-b"}}
+    data = M.read_book(book, {"work": a, "work-b": b})
+    assert [p["id"] for p in data["passages"]] == ["work/0001", "work-b/0001"]
+    first, second = M.sections(book, data, OUTLINE)
+    assert set(first.scans) == {"scan"} and set(second.scans) == {"scan-b"}
+    # A book of one volume is read as it stands.
+    assert M.read_book(BOOK, {"work": a}) is a
 
 
 @pytest.mark.parametrize("paragraphs, problem", [
@@ -191,3 +205,27 @@ def test_summa_contra_gentiles_book_2():
     assert "SECOND BOOK" not in text
     assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
     assert text.endswith("and endureth through all ages. Amen.")
+
+
+@pytest.mark.skipif(not all((TEXTS_DIR / f"{w}.json").exists() for w in
+                            (M.CONTRA_GENTILES_3.work, *M.CONTRA_GENTILES_3.parts)),
+                    reason="frozen OCR text not present")
+def test_summa_contra_gentiles_book_3():
+    doc = M.build_document(M.CONTRA_GENTILES_3)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # 163 chapters over two volumes; the edition prints V and VI, VIII and IX, XCV and XCVI,
+    # CXXXVI and CXXXVII as one.
+    numbers = [n for x in labels for n in re.findall(r"\d+", x.split(".")[0])]
+    assert numbers == [str(n) for n in range(1, 164)] and len(labels) == 159
+    # Each passage names the scan its volume was read from; Part II opens at LXXXIV.
+    scans = {int(re.search(r"\d+", p.chapter_label)[0]): p.metadata["scan_id"]
+             for p in doc.passages}
+    assert {s for n, s in scans.items() if n < 84} == {"summacontragenti0000lond"}
+    assert {s for n, s in scans.items() if n >= 84} == {"summacontragenti0000unse_l9e4"}
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Slips of the print put right by the Leonine Latin, one in each volume.
+    assert "A cause may be known through its effect in several ways" in text
+    assert "the principle in speculative matters must always be necessary" in text
+    assert "THIRD BOOK" not in text
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+    assert text.endswith("to Him be honour and glory for ever. Amen.")

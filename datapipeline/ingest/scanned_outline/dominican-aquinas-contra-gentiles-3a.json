@@ -1,0 +1,2405 @@
+[
+ {
+  "kind": "drop",
+  "paras": [
+   "THIRD BOOK"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "1",
+  "level": 1,
+  "label": "Chapter 1. Foreword",
+  "short": "Chapter 1",
+  "paras": [
+   "CHAPTER I",
+   "FOREWORD"
+  ],
+  "show": [
+   "Chapter I",
+   "Foreword"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "2",
+  "level": 1,
+  "label": "Chapter 2. That Every Agent Acts for an End",
+  "short": "Chapter 2",
+  "paras": [
+   "CHAPTER II",
+   "THAT EVERY AGENT ACTS FOR AN END"
+  ],
+  "show": [
+   "Chapter II",
+   "That Every Agent Acts for an End"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "3",
+  "level": 1,
+  "label": "Chapter 3. That Every Agent Acts for a Good",
+  "short": "Chapter 3",
+  "paras": [
+   "CHAPTER III",
+   "THAT EVERY AGENT ACTS FOR A GOOD"
+  ],
+  "show": [
+   "Chapter III",
+   "That Every Agent Acts for a Good"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "4",
+  "level": 1,
+  "label": "Chapter 4. That Evil Is Unintentional in Things",
+  "short": "Chapter 4",
+  "paras": [
+   "CHAPTER IV",
+   "THAT EVIL IS UNINTENTIONAL IN THINGS"
+  ],
+  "show": [
+   "Chapter IV",
+   "That Evil Is Unintentional in Things"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "5-6",
+  "level": 1,
+  "label": "Chapters 5 and 6. Arguments That Would Seem to Prove That Evil Is Not Beside the Intention",
+  "short": "Chapters 5 and 6",
+  "paras": [
+   "CHAPTERS V AND VI",
+   "ARGUMENTS THAT WOULD SEEM TO PROVE THAT EVIL IS NOT BESIDE THE INTENTION"
+  ],
+  "show": [
+   "Chapters V and VI",
+   "Arguments That Would Seem to Prove That Evil Is Not Beside the Intention"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "7",
+  "level": 1,
+  "label": "Chapter 7. That Evil Is Not an Essence",
+  "short": "Chapter 7",
+  "paras": [
+   "CHAPTER VII",
+   "THAT EVIL IS NOT AN ESSENCE"
+  ],
+  "show": [
+   "Chapter VII",
+   "That Evil Is Not an Essence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "8-9",
+  "level": 1,
+  "label": "Chapters 8 and 9. Arguments Whereby Seemingly It Is Proved That Evil Is a Nature or a Thing",
+  "short": "Chapters 8 and 9",
+  "paras": [
+   "CHAPTERS VIII AND IX",
+   "ARGUMENTS WHEREBY SEEMINGLY IT IS PROVED THAT EVIL IS A NATURE OR A THING"
+  ],
+  "show": [
+   "Chapters VIII and IX",
+   "Arguments Whereby Seemingly It Is Proved That Evil Is a Nature or a Thing"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "10",
+  "level": 1,
+  "label": "Chapter 10. That the Cause of Evil Is a Good",
+  "short": "Chapter 10",
+  "paras": [
+   "CHAPTER X",
+   "THAT THE CAUSE OF EVIL IS A GOOD"
+  ],
+  "show": [
+   "Chapter X",
+   "That the Cause of Evil Is a Good"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "11",
+  "level": 1,
+  "label": "Chapter 11. That the Subject of Evil Is a Good",
+  "short": "Chapter 11",
+  "paras": [
+   "CHAPTER XI",
+   "THAT THE SUBJECT OF EVIL IS A GOOD"
+  ],
+  "show": [
+   "Chapter XI",
+   "That the Subject of Evil Is a Good"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "12",
+  "level": 1,
+  "label": "Chapter 12. That Evil Does Not Entirely Destroy Good",
+  "short": "Chapter 12",
+  "paras": [
+   "CHAPTER XII",
+   "THAT EVIL DOES NOT ENTIRELY DESTROY GOOD"
+  ],
+  "show": [
+   "Chapter XII",
+   "That Evil Does Not Entirely Destroy Good"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "13",
+  "level": 1,
+  "label": "Chapter 13. That Evil Has a Cause of Some Kind",
+  "short": "Chapter 13",
+  "paras": [
+   "CHAPTER XIII",
+   "THAT EVIL HAS A CAUSE OF SOME KIND"
+  ],
+  "show": [
+   "Chapter XIII",
+   "That Evil Has a Cause of Some Kind"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "14",
+  "level": 1,
+  "label": "Chapter 14. That Evil Is an Accidental Cause",
+  "short": "Chapter 14",
+  "paras": [
+   "CHAPTER XIV",
+   "THAT EVIL IS AN ACCIDENTAL CAUSE"
+  ],
+  "show": [
+   "Chapter XIV",
+   "That Evil Is an Accidental Cause"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "15",
+  "level": 1,
+  "label": "Chapter 15. That There Is No Sovereign Evil",
+  "short": "Chapter 15",
+  "paras": [
+   "CHAPTER XV",
+   "THAT THERE IS NO SOVEREIGN EVIL"
+  ],
+  "show": [
+   "Chapter XV",
+   "That There Is No Sovereign Evil"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "16",
+  "level": 1,
+  "label": "Chapter 16. That the End of Everything Is a Good",
+  "short": "Chapter 16",
+  "paras": [
+   "CHAPTER XVI",
+   "THAT THE END OF EVERYTHING IS A GOOD"
+  ],
+  "show": [
+   "Chapter XVI",
+   "That the End of Everything Is a Good"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "17",
+  "level": 1,
+  "label": "Chapter 17. That All Things Are Directed to One End, Which Is God",
+  "short": "Chapter 17",
+  "paras": [
+   "CHAPTER XVII",
+   "THAT ALL THINGS ARE DIRECTED TO ONE END, WHICH IS GOD"
+  ],
+  "show": [
+   "Chapter XVII",
+   "That All Things Are Directed to One End, Which Is God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "18",
+  "level": 1,
+  "label": "Chapter 18. How God Is the End of Things",
+  "short": "Chapter 18",
+  "paras": [
+   "CHAPTER XVIII",
+   "HOW GOD IS THE END OF THINGS"
+  ],
+  "show": [
+   "Chapter XVIII",
+   "How God Is the End of Things"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "19",
+  "level": 1,
+  "label": "Chapter 19. That All Things Tend to Be Like Unto God",
+  "short": "Chapter 19",
+  "paras": [
+   "CHAPTER XIX",
+   "THAT ALL THINGS TEND TO BE LIKE UNTO GOD"
+  ],
+  "show": [
+   "Chapter XIX",
+   "That All Things Tend to Be Like Unto God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "20",
+  "level": 1,
+  "label": "Chapter 20. How Things Imitate the Divine Goodness",
+  "short": "Chapter 20",
+  "paras": [
+   "CHAPTER XX",
+   "HOW THINGS IMITATE THE DIVINE GOODNESS"
+  ],
+  "show": [
+   "Chapter XX",
+   "How Things Imitate the Divine Goodness"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "21",
+  "level": 1,
+  "label": "Chapter 21. That Things Have a Natural Tendency to Be Like God Forasmuch as He Is a Cause",
+  "short": "Chapter 21",
+  "paras": [
+   "CHAPTER XXI",
+   "THAT THINGS HAVE A NATURAL TENDENCY TO BE LIKE GOD FORASMUCH AS HE IS A CAUSE"
+  ],
+  "show": [
+   "Chapter XXI",
+   "That Things Have a Natural Tendency to Be Like God Forasmuch as He Is a Cause"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "22",
+  "level": 1,
+  "label": "Chapter 22. How Things Are Directed in Various Ways to Their Respective Ends",
+  "short": "Chapter 22",
+  "paras": [
+   "CHAPTER XXII",
+   "HOW THINGS ARE DIRECTED IN VARIOUS WAYS TO THEIR RESPECTIVE ENDS"
+  ],
+  "show": [
+   "Chapter XXII",
+   "How Things Are Directed in Various Ways to Their Respective Ends"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "23",
+  "level": 1,
+  "label": "Chapter 23. That the Movement of the Heaven Is from an Intellective Principle",
+  "short": "Chapter 23",
+  "paras": [
+   "CHAPTER XXIII",
+   "THAT THE MOVEMENT OF THE HEAVEN IS FROM AN INTELLECTIVE PRINCIPLE"
+  ],
+  "show": [
+   "Chapter XXIII",
+   "That the Movement of the Heaven Is from an Intellective Principle"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "24",
+  "level": 1,
+  "label": "Chapter 24. How Even Things Devoid of Knowledge Seek the Good",
+  "short": "Chapter 24",
+  "paras": [
+   "CHAPTER XXIV",
+   "HOW EVEN THINGS DEVOID OF KNOWLEDGE SEEK THE GOOD"
+  ],
+  "show": [
+   "Chapter XXIV",
+   "How Even Things Devoid of Knowledge Seek the Good"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "25",
+  "level": 1,
+  "label": "Chapter 25. That to Know God Is the End of Every Intelligent Substance",
+  "short": "Chapter 25",
+  "paras": [
+   "CHAPTER XXV",
+   "THAT TO KNOW GOD IS THE END OF EVERY INTELLIGENT SUBSTANCE"
+  ],
+  "show": [
+   "Chapter XXV",
+   "That to Know God Is the End of Every Intelligent Substance"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "26",
+  "level": 1,
+  "label": "Chapter 26. Does Happiness Consist in an Act of the Will?",
+  "short": "Chapter 26",
+  "paras": [
+   "CHAPTER XXVI",
+   "DOES HAPPINESS CONSIST IN AN ACT OF THE WILL?"
+  ],
+  "show": [
+   "Chapter XXVI",
+   "Does Happiness Consist in an Act of the Will?"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "27",
+  "level": 1,
+  "label": "Chapter 27. That Human Happiness Does Not Consist in Carnal Pleasures",
+  "short": "Chapter 27",
+  "paras": [
+   "CHAPTER XXVII",
+   "THAT HUMAN HAPPINESS DOES NOT CONSIST IN CARNAL PLEASURES"
+  ],
+  "show": [
+   "Chapter XXVII",
+   "That Human Happiness Does Not Consist in Carnal Pleasures"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "28",
+  "level": 1,
+  "label": "Chapter 28. That Happiness Does Not Consist in Honours",
+  "short": "Chapter 28",
+  "paras": [
+   "CHAPTER XXVIII",
+   "THAT HAPPINESS DOES NOT CONSIST IN HONOURS"
+  ],
+  "show": [
+   "Chapter XXVIII",
+   "That Happiness Does Not Consist in Honours"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "29",
+  "level": 1,
+  "label": "Chapter 29. That Man’s Happiness Consists Not in Glory",
+  "short": "Chapter 29",
+  "paras": [
+   "CHAPTER XXIX",
+   "THAT MAN’S HAPPINESS CONSISTS NOT IN GLORY"
+  ],
+  "show": [
+   "Chapter XXIX",
+   "That Man’s Happiness Consists Not in Glory"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "30",
+  "level": 1,
+  "label": "Chapter 30. That Man’s Happiness Does Not Consist in Wealth",
+  "short": "Chapter 30",
+  "paras": [
+   "CHAPTER XXX",
+   "THAT MAN’S HAPPINESS DOES NOT CONSIST IN WEALTH"
+  ],
+  "show": [
+   "Chapter XXX",
+   "That Man’s Happiness Does Not Consist in Wealth"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "31",
+  "level": 1,
+  "label": "Chapter 31. That Happiness Consists Not in Worldly Power",
+  "short": "Chapter 31",
+  "paras": [
+   "CHAPTER XXXI",
+   "THAT HAPPINESS CONSISTS NOT IN WORLDLY POWER"
+  ],
+  "show": [
+   "Chapter XXXI",
+   "That Happiness Consists Not in Worldly Power"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "32",
+  "level": 1,
+  "label": "Chapter 32. That Happiness Consists Not in Goods of the Body",
+  "short": "Chapter 32",
+  "paras": [
+   "CHAPTER XXXII",
+   "THAT HAPPINESS CONSISTS NOT IN GOODS OF THE BODY"
+  ],
+  "show": [
+   "Chapter XXXII",
+   "That Happiness Consists Not in Goods of the Body"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "33",
+  "level": 1,
+  "label": "Chapter 33. That Human Happiness Is Not Seated in the Senses",
+  "short": "Chapter 33",
+  "paras": [
+   "CHAPTER XXXIII",
+   "THAT HUMAN HAPPINESS IS NOT SEATED IN THE SENSES"
+  ],
+  "show": [
+   "Chapter XXXIII",
+   "That Human Happiness Is Not Seated in the Senses"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "34",
+  "level": 1,
+  "label": "Chapter 34. That Man’s Ultimate Happiness Does Not Consist in Acts of Moral Virtue",
+  "short": "Chapter 34",
+  "paras": [
+   "CHAPTER XXXIV",
+   "THAT MAN’S ULTIMATE HAPPINESS DOES NOT CONSIST IN ACTS OF MORAL VIRTUE"
+  ],
+  "show": [
+   "Chapter XXXIV",
+   "That Man’s Ultimate Happiness Does Not Consist in Acts of Moral Virtue"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "35",
+  "level": 1,
+  "label": "Chapter 35. That Ultimate Happiness Does Not Consist in the Act of Prudence",
+  "short": "Chapter 35",
+  "paras": [
+   "CHAPTER XXXV",
+   "THAT ULTIMATE HAPPINESS DOES NOT CONSIST IN THE ACT OF PRUDENCE"
+  ],
+  "show": [
+   "Chapter XXXV",
+   "That Ultimate Happiness Does Not Consist in the Act of Prudence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "36",
+  "level": 1,
+  "label": "Chapter 36. That Happiness Does Not Consist in the Practice of Art",
+  "short": "Chapter 36",
+  "paras": [
+   "CHAPTER XXXVI",
+   "THAT HAPPINESS DOES NOT CONSIST IN THE PRACTICE OF ART"
+  ],
+  "show": [
+   "Chapter XXXVI",
+   "That Happiness Does Not Consist in the Practice of Art"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "37",
+  "level": 1,
+  "label": "Chapter 37. That Man’s Ultimate Happiness Consists in Contemplating God",
+  "short": "Chapter 37",
+  "paras": [
+   "CHAPTER XXXVII",
+   "THAT MAN’S ULTIMATE HAPPINESS CONSISTS IN CONTEMPLATING GOD"
+  ],
+  "show": [
+   "Chapter XXXVII",
+   "That Man’s Ultimate Happiness Consists in Contemplating God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "38",
+  "level": 1,
+  "label": "Chapter 38. That Human Happiness Does Not Consist in the Knowledge of God Which Is Possessed Generally by the Majority",
+  "short": "Chapter 38",
+  "paras": [
+   "CHAPTER XXXVIII",
+   "THAT HUMAN HAPPINESS DOES NOT CONSIST IN THE KNOWLEDGE OF GOD WHICH IS POSSESSED GENERALLY BY THE MAJORITY"
+  ],
+  "show": [
+   "Chapter XXXVIII",
+   "That Human Happiness Does Not Consist in the Knowledge of God Which Is Possessed Generally by the Majority"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "39",
+  "level": 1,
+  "label": "Chapter 39. That Man’s Happiness Does Not Consist in the Knowledge of God Acquired by Demonstration",
+  "short": "Chapter 39",
+  "paras": [
+   "CHAPTER XXXIX",
+   "THAT MAN’S HAPPINESS DOES NOT CONSIST IN THE KNOWLEDGE OF GOD ACQUIRED BY DEMONSTRATION"
+  ],
+  "show": [
+   "Chapter XXXIX",
+   "That Man’s Happiness Does Not Consist in the Knowledge of God Acquired by Demonstration"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "40",
+  "level": 1,
+  "label": "Chapter 40. That Man’s Happiness Does Not Consist in the Knowledge of God by Faith",
+  "short": "Chapter 40",
+  "paras": [
+   "CHAPTER XL",
+   "THAT MAN’S HAPPINESS DOES NOT CONSIST IN THE KNOWLEDGE OF GOD BY FAITH"
+  ],
+  "show": [
+   "Chapter XL",
+   "That Man’s Happiness Does Not Consist in the Knowledge of God by Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "41",
+  "level": 1,
+  "label": "Chapter 41. Is It Possible for Man, in This Life, to Understand Separate Substances by the Study and Inquiry of Speculative Sciences?",
+  "short": "Chapter 41",
+  "paras": [
+   "CHAPTER XLI",
+   "IS IT POSSIBLE FOR MAN, IN THIS LIFE, TO UNDERSTAND SEPARATE SUBSTANCES BY THE STUDY AND INQUIRY OF SPECULATIVE SCIENCES?"
+  ],
+  "show": [
+   "Chapter XLI",
+   "Is It Possible for Man, in This Life, to Understand Separate Substances by the Study and Inquiry of Speculative Sciences?"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "42",
+  "level": 1,
+  "label": "Chapter 42. That in This Life We Are Unable to Know Separate Substances in the Manner Proposed by Alexander",
+  "short": "Chapter 42",
+  "paras": [
+   "CHAPTER XLII",
+   "THAT IN THIS LIFE WE ARE UNABLE TO KNOW SEPARATE SUBSTANCES IN THE MANNER PROPOSED BY ALEXANDER1"
+  ],
+  "show": [
+   "Chapter XLII",
+   "That in This Life We Are Unable to Know Separate Substances in the Manner Proposed by Alexander"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "43",
+  "level": 1,
+  "label": "Chapter 43. That We Cannot Understand Separate Substances in This Life, in the Manner Suggested by Averroes",
+  "short": "Chapter 43",
+  "paras": [
+   "CHAPTER XLIII",
+   "THAT WE CANNOT UNDERSTAND SEPARATE SUBSTANCES IN THIS LIFE, IN THE MANNER SUGGESTED BY AVERROES1"
+  ],
+  "show": [
+   "Chapter XLIII",
+   "That We Cannot Understand Separate Substances in This Life, in the Manner Suggested by Averroes"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "44",
+  "level": 1,
+  "label": "Chapter 44. That Man’s Ultimate Happiness Does Not Consist in the Knowledge of Separate Substances as Pretended by the Aforesaid Opinions",
+  "short": "Chapter 44",
+  "paras": [
+   "CHAPTER XLIV",
+   "THAT MAN’S ULTIMATE HAPPINESS DOES NOT CONSIST IN THE KNOWLEDGE OF SEPARATE SUBSTANCES AS PRETENDED BY THE AFORESAID OPINIONS"
+  ],
+  "show": [
+   "Chapter XLIV",
+   "That Man’s Ultimate Happiness Does Not Consist in the Knowledge of Separate Substances as Pretended by the Aforesaid Opinions"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "45",
+  "level": 1,
+  "label": "Chapter 45. That It Is Impossible in This Life to Understand Separate Substances",
+  "short": "Chapter 45",
+  "paras": [
+   "CHAPTER XLV",
+   "THAT IT IS IMPOSSIBLE IN THIS LIFE TO UNDERSTAND SEPARATE SUBSTANCES"
+  ],
+  "show": [
+   "Chapter XLV",
+   "That It Is Impossible in This Life to Understand Separate Substances"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "46",
+  "level": 1,
+  "label": "Chapter 46. That in This Life the Soul Does Not Understand Itself by Itself",
+  "short": "Chapter 46",
+  "paras": [
+   "CHAPTER XLVI",
+   "THAT IN THIS LIFE THE SOUL DOES NOT UNDERSTAND ITSELF BY ITSELF"
+  ],
+  "show": [
+   "Chapter XLVI",
+   "That in This Life the Soul Does Not Understand Itself by Itself"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "47",
+  "level": 1,
+  "label": "Chapter 47. That in This Life We Are Unable to See God in His Essence",
+  "short": "Chapter 47",
+  "paras": [
+   "CHAPTER XLVII",
+   "THAT IN THIS LIFE WE ARE UNABLE TO SEE GOD IN HIS ESSENCE"
+  ],
+  "show": [
+   "Chapter XLVII",
+   "That in This Life We Are Unable to See God in His Essence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "48",
+  "level": 1,
+  "label": "Chapter 48. That Man’s Ultimate Happiness Is Not in This Life",
+  "short": "Chapter 48",
+  "paras": [
+   "CHAPTER XLVIII",
+   "THAT MAN’S ULTIMATE HAPPINESS IS NOT IN THIS LIFE"
+  ],
+  "show": [
+   "Chapter XLVIII",
+   "That Man’s Ultimate Happiness Is Not in This Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "49",
+  "level": 1,
+  "label": "Chapter 49. That Separate Substances Do Not See God in His Essence through Knowing Him by Their Own Essences",
+  "short": "Chapter 49",
+  "paras": [
+   "CHAPTER XLIX",
+   "THAT SEPARATE SUBSTANCES DO NOT SEE GOD IN HIS ESSENCE THROUGH KNOWING HIM BY THEIR OWN ESSENCES"
+  ],
+  "show": [
+   "Chapter XLIX",
+   "That Separate Substances Do Not See God in His Essence through Knowing Him by Their Own Essences"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "50",
+  "level": 1,
+  "label": "Chapter 50. That the Natural Desire of the Separate Substances Is Not Set at Rest in the Natural Knowledge They Have of God",
+  "short": "Chapter 50",
+  "paras": [
+   "CHAPTER L",
+   "THAT THE NATURAL DESIRE OF THE SEPARATE SUBSTANCES IS NOT SET AT REST IN THE NATURAL KNOWLEDGE THEY HAVE OF GOD"
+  ],
+  "show": [
+   "Chapter L",
+   "That the Natural Desire of the Separate Substances Is Not Set at Rest in the Natural Knowledge They Have of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "51",
+  "level": 1,
+  "label": "Chapter 51. How God May Be Seen in His Essence",
+  "short": "Chapter 51",
+  "paras": [
+   "CHAPTER LI",
+   "HOW GOD MAY BE SEEN IN HIS ESSENCE"
+  ],
+  "show": [
+   "Chapter LI",
+   "How God May Be Seen in His Essence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "52",
+  "level": 1,
+  "label": "Chapter 52. That No Created Substance Can by Its Natural Power Arrive at Seeing God in His Essence",
+  "short": "Chapter 52",
+  "paras": [
+   "CHAPTER LII",
+   "THAT NO CREATED SUBSTANCE CAN BY ITS NATURAL POWER ARRIVE AT SEEING GOD IN HIS ESSENCE"
+  ],
+  "show": [
+   "Chapter LII",
+   "That No Created Substance Can by Its Natural Power Arrive at Seeing God in His Essence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "53",
+  "level": 1,
+  "label": "Chapter 53. That the Created Intellect Needs a Ray of the Divine Light in Order to See God in His Essence",
+  "short": "Chapter 53",
+  "paras": [
+   "CHAPTER LIII",
+   "THAT THE CREATED INTELLECT NEEDS A RAY OF THE DIVINE LIGHT IN ORDER TO SEE GOD IN HIS ESSENCE"
+  ],
+  "show": [
+   "Chapter LIII",
+   "That the Created Intellect Needs a Ray of the Divine Light in Order to See God in His Essence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "54",
+  "level": 1,
+  "label": "Chapter 54. Arguments That Would Seem to Prove That God Cannot Be Seen in His Essence; And the Solution Thereof",
+  "short": "Chapter 54",
+  "paras": [
+   "CHAPTER LIV",
+   "ARGUMENTS THAT WOULD SEEM TO PROVE THAT GOD CANNOT BE SEEN IN HIS ESSENCE; AND THE SOLUTION THEREOF"
+  ],
+  "show": [
+   "Chapter LIV",
+   "Arguments That Would Seem to Prove That God Cannot Be Seen in His Essence; And the Solution Thereof"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "55",
+  "level": 1,
+  "label": "Chapter 55. That the Created Intellect Does Not Comprehend the Divine Substance",
+  "short": "Chapter 55",
+  "paras": [
+   "CHAPTER LV",
+   "THAT THE CREATED INTELLECT DOES NOT COMPREHEND THE DIVINE SUBSTANCE"
+  ],
+  "show": [
+   "Chapter LV",
+   "That the Created Intellect Does Not Comprehend the Divine Substance"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "56",
+  "level": 1,
+  "label": "Chapter 56. That No Created Intellect, in Seeing God, Sees All That Can Be Seen in Him",
+  "short": "Chapter 56",
+  "paras": [
+   "CHAPTER LVI",
+   "THAT NO CREATED INTELLECT, IN SEEING GOD, SEES ALL THAT CAN BE SEEN IN HIM"
+  ],
+  "show": [
+   "Chapter LVI",
+   "That No Created Intellect, in Seeing God, Sees All That Can Be Seen in Him"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "57",
+  "level": 1,
+  "label": "Chapter 57. That Every Intellect of Any Degree Can Participate in the Divine Vision",
+  "short": "Chapter 57",
+  "paras": [
+   "CHAPTER LVII",
+   "THAT EVERY INTELLECT OF ANY DEGREE CAN PARTICIPATE IN THE DIVINE VISION"
+  ],
+  "show": [
+   "Chapter LVII",
+   "That Every Intellect of Any Degree Can Participate in the Divine Vision"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "58",
+  "level": 1,
+  "label": "Chapter 58. That It Is Possible for One to See God More Perfectly than Another",
+  "short": "Chapter 58",
+  "paras": [
+   "CHAPTER LVIII",
+   "THAT IT IS POSSIBLE FOR ONE TO SEE GOD MORE PERFECTLY THAN ANOTHER"
+  ],
+  "show": [
+   "Chapter LVIII",
+   "That It Is Possible for One to See God More Perfectly than Another"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "59",
+  "level": 1,
+  "label": "Chapter 59. How Those Who See the Divine Substance See All Things",
+  "short": "Chapter 59",
+  "paras": [
+   "CHAPTER LIX",
+   "HOW THOSE WHO SEE THE DIVINE SUBSTANCE SEE ALL THINGS"
+  ],
+  "show": [
+   "Chapter LIX",
+   "How Those Who See the Divine Substance See All Things"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "60",
+  "level": 1,
+  "label": "Chapter 60. That Those Who See God See All in Him at Once",
+  "short": "Chapter 60",
+  "paras": [
+   "CHAPTER LX",
+   "THAT THOSE WHO SEE GOD SEE ALL IN HIM AT ONCE"
+  ],
+  "show": [
+   "Chapter LX",
+   "That Those Who See God See All in Him at Once"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "61",
+  "level": 1,
+  "label": "Chapter 61. That by Seeing God a Man Is Made a Partaker of Eternal Life",
+  "short": "Chapter 61",
+  "paras": [
+   "CHAPTER LXI",
+   "THAT BY SEEING GOD A MAN IS MADE A PARTAKER OF ETERNAL LIFE"
+  ],
+  "show": [
+   "Chapter LXI",
+   "That by Seeing God a Man Is Made a Partaker of Eternal Life"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "62",
+  "level": 1,
+  "label": "Chapter 62. That Those Who See God Will See Him for Ever",
+  "short": "Chapter 62",
+  "paras": [
+   "CHAPTER LXII",
+   "THAT THOSE WHO SEE GOD WILL SEE HIM FOR EVER"
+  ],
+  "show": [
+   "Chapter LXII",
+   "That Those Who See God Will See Him for Ever"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "63",
+  "level": 1,
+  "label": "Chapter 63. How in That Ultimate Happiness Man’s Every Desire Is Fulfilled",
+  "short": "Chapter 63",
+  "paras": [
+   "CHAPTER LXIII",
+   "HOW IN THAT ULTIMATE HAPPINESS MAN’S EVERY DESIRE IS FULFILLED"
+  ],
+  "show": [
+   "Chapter LXIII",
+   "How in That Ultimate Happiness Man’s Every Desire Is Fulfilled"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "64",
+  "level": 1,
+  "label": "Chapter 64. That God Governs Things by His Providence",
+  "short": "Chapter 64",
+  "paras": [
+   "CHAPTER LXIV",
+   "THAT GOD GOVERNS THINGS BY HIS PROVIDENCE"
+  ],
+  "show": [
+   "Chapter LXIV",
+   "That God Governs Things by His Providence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "65",
+  "level": 1,
+  "label": "Chapter 65. That God Preserves Things in Existence",
+  "short": "Chapter 65",
+  "paras": [
+   "CHAPTER LXV",
+   "THAT GOD PRESERVES THINGS IN EXISTENCE"
+  ],
+  "show": [
+   "Chapter LXV",
+   "That God Preserves Things in Existence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "66",
+  "level": 1,
+  "label": "Chapter 66. That Nothing Gives Existence Except in So Far as It Acts by God’s Power",
+  "short": "Chapter 66",
+  "paras": [
+   "CHAPTER LXVI",
+   "THAT NOTHING GIVES EXISTENCE EXCEPT IN SO FAR AS IT ACTS BY GOD’S POWER"
+  ],
+  "show": [
+   "Chapter LXVI",
+   "That Nothing Gives Existence Except in So Far as It Acts by God’s Power"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "67",
+  "level": 1,
+  "label": "Chapter 67. That in All Things That Operate God Is the Cause of Their Operating",
+  "short": "Chapter 67",
+  "paras": [
+   "CHAPTER LXVII",
+   "THAT IN ALL THINGS THAT OPERATE GOD IS THE CAUSE OF THEIR OPERATING"
+  ],
+  "show": [
+   "Chapter LXVII",
+   "That in All Things That Operate God Is the Cause of Their Operating"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "68",
+  "level": 1,
+  "label": "Chapter 68. That God Is Everywhere",
+  "short": "Chapter 68",
+  "paras": [
+   "CHAPTER LXVIII",
+   "THAT GOD IS EVERYWHERE"
+  ],
+  "show": [
+   "Chapter LXVIII",
+   "That God Is Everywhere"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "69",
+  "level": 1,
+  "label": "Chapter 69. Concerning the Opinion of Those Who Withdraw from Natural Things Their Proper Actions",
+  "short": "Chapter 69",
+  "paras": [
+   "CHAPTER LXIX",
+   "CONCERNING THE OPINION OF THOSE WHO WITHDRAW FROM NATURAL THINGS THEIR PROPER ACTIONS"
+  ],
+  "show": [
+   "Chapter LXIX",
+   "Concerning the Opinion of Those Who Withdraw from Natural Things Their Proper Actions"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "70",
+  "level": 1,
+  "label": "Chapter 70. How the Same Effect Is from God and from the Natural Agent",
+  "short": "Chapter 70",
+  "paras": [
+   "CHAPTER LXX",
+   "HOW THE SAME EFFECT IS FROM GOD AND FROM THE NATURAL AGENT"
+  ],
+  "show": [
+   "Chapter LXX",
+   "How the Same Effect Is from God and from the Natural Agent"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "71",
+  "level": 1,
+  "label": "Chapter 71. That Divine Providence Does Not Entirely Exclude Evil from Things",
+  "short": "Chapter 71",
+  "paras": [
+   "CHAPTER LXXI",
+   "THAT DIVINE PROVIDENCE DOES NOT ENTIRELY EXCLUDE EVIL FROM THINGS"
+  ],
+  "show": [
+   "Chapter LXXI",
+   "That Divine Providence Does Not Entirely Exclude Evil from Things"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "72",
+  "level": 1,
+  "label": "Chapter 72. That Divine Providence Does Not Exclude Contingency from Things",
+  "short": "Chapter 72",
+  "paras": [
+   "CHAPTER LXXII",
+   "THAT DIVINE PROVIDENCE DOES NOT EXCLUDE CONTINGENCY FROM THINGS"
+  ],
+  "show": [
+   "Chapter LXXII",
+   "That Divine Providence Does Not Exclude Contingency from Things"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "73",
+  "level": 1,
+  "label": "Chapter 73. That Divine Providence Does Not Exclude Free Will",
+  "short": "Chapter 73",
+  "paras": [
+   "CHAPTER LXXIII",
+   "THAT DIVINE PROVIDENCE DOES NOT EXCLUDE FREE WILL"
+  ],
+  "show": [
+   "Chapter LXXIII",
+   "That Divine Providence Does Not Exclude Free Will"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "74",
+  "level": 1,
+  "label": "Chapter 74. That Divine Providence Does Not Exclude Chance or Luck",
+  "short": "Chapter 74",
+  "paras": [
+   "CHAPTER LXXIV",
+   "THAT DIVINE PROVIDENCE DOES NOT EXCLUDE CHANCE OR LUCK"
+  ],
+  "show": [
+   "Chapter LXXIV",
+   "That Divine Providence Does Not Exclude Chance or Luck"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "75",
+  "level": 1,
+  "label": "Chapter 75. That Divine Providence Is Concerned with Singular Contingencies",
+  "short": "Chapter 75",
+  "paras": [
+   "CHAPTER LXXV",
+   "THAT DIVINE PROVIDENCE IS CONCERNED WITH SINGULAR CONTINGENCIES"
+  ],
+  "show": [
+   "Chapter LXXV",
+   "That Divine Providence Is Concerned with Singular Contingencies"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "76",
+  "level": 1,
+  "label": "Chapter 76. That God’s Providence Cares for All Individuals Immediately",
+  "short": "Chapter 76",
+  "paras": [
+   "CHAPTER LXXVI",
+   "THAT GOD’S PROVIDENCE CARES FOR ALL INDIVIDUALS IMMEDIATELY"
+  ],
+  "show": [
+   "Chapter LXXVI",
+   "That God’s Providence Cares for All Individuals Immediately"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "77",
+  "level": 1,
+  "label": "Chapter 77. That the Execution of Divine Providence Is Carried Out by Secondary Causes",
+  "short": "Chapter 77",
+  "paras": [
+   "CHAPTER LXXVII",
+   "THAT THE EXECUTION OF DIVINE PROVIDENCE IS CARRIED OUT BY SECONDARY CAUSES"
+  ],
+  "show": [
+   "Chapter LXXVII",
+   "That the Execution of Divine Providence Is Carried Out by Secondary Causes"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "78",
+  "level": 1,
+  "label": "Chapter 78. That by Means of Intellectual Creatures Other Creatures Are Ruled by God",
+  "short": "Chapter 78",
+  "paras": [
+   "CHAPTER LXXVIII",
+   "THAT BY MEANS OF INTELLECTUAL CREATURES OTHER CREATURES ARE RULED BY GOD"
+  ],
+  "show": [
+   "Chapter LXXVIII",
+   "That by Means of Intellectual Creatures Other Creatures Are Ruled by God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "79",
+  "level": 1,
+  "label": "Chapter 79. That the Lower Intellectual Substances Are Ruled by the Higher",
+  "short": "Chapter 79",
+  "paras": [
+   "CHAPTER LXXIX",
+   "THAT THE LOWER INTELLECTUAL SUBSTANCES ARE RULED BY THE HIGHER"
+  ],
+  "show": [
+   "Chapter LXXIX",
+   "That the Lower Intellectual Substances Are Ruled by the Higher"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "80",
+  "level": 1,
+  "label": "Chapter 80. Of the Order Between One Angel and Another",
+  "short": "Chapter 80",
+  "paras": [
+   "CHAPTER LXXX",
+   "OF THE ORDER BETWEEN ONE ANGEL AND ANOTHER"
+  ],
+  "show": [
+   "Chapter LXXX",
+   "Of the Order Between One Angel and Another"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "81",
+  "level": 1,
+  "label": "Chapter 81. Of the Ordering of Men Among Themselves and to Other Things",
+  "short": "Chapter 81",
+  "paras": [
+   "CHAPTER LXXXI",
+   "OF THE ORDERING OF MEN AMONG THEMSELVES AND TO OTHER THINGS"
+  ],
+  "show": [
+   "Chapter LXXXI",
+   "Of the Ordering of Men Among Themselves and to Other Things"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "82",
+  "level": 1,
+  "label": "Chapter 82. That the Inferior Bodies Are Ruled by God by Means of the Heavenly Bodies",
+  "short": "Chapter 82",
+  "paras": [
+   "CHAPTER LXXXII",
+   "THAT THE INFERIOR BODIES ARE RULED BY GOD BY MEANS OF THE HEAVENLY BODIES"
+  ],
+  "show": [
+   "Chapter LXXXII",
+   "That the Inferior Bodies Are Ruled by God by Means of the Heavenly Bodies"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "83",
+  "level": 1,
+  "label": "Chapter 83. Conclusion of the Foregoing",
+  "short": "Chapter 83",
+  "paras": [
+   "CHAPTER LXXXIII",
+   "CONCLUSION OF THE FOREGOING"
+  ],
+  "show": [
+   "Chapter LXXXIII",
+   "Conclusion of the Foregoing"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "THE SUMMA CONTRA GENTILES"
+  ]
+ },
+ {
+  "kind": "drop",
+  "paras": [
+   "THIRD BOOK"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "84",
+  "level": 1,
+  "label": "Chapter 84. That the Heavenly Bodies Do Not Impress on Our Intellect",
+  "short": "Chapter 84",
+  "paras": [
+   "CHAPTER LXXXIV",
+   "THAT THE HEAVENLY BODIES DO NOT IMPRESS ON OUR INTELLECT"
+  ],
+  "show": [
+   "Chapter LXXXIV",
+   "That the Heavenly Bodies Do Not Impress on Our Intellect"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "85",
+  "level": 1,
+  "label": "Chapter 85. That the Heavenly Bodies Are Not the Cause of Our Willing and Choosing",
+  "short": "Chapter 85",
+  "paras": [
+   "CHAPTER LXXXV",
+   "THAT THE HEAVENLY BODIES ARE NOT THE CAUSE OF OUR WILLING AND CHOOSING"
+  ],
+  "show": [
+   "Chapter LXXXV",
+   "That the Heavenly Bodies Are Not the Cause of Our Willing and Choosing"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "86",
+  "level": 1,
+  "label": "Chapter 86. That Corporeal Effects in This Lower World Do Not Result of Necessity from the Action of the Heavenly Bodies",
+  "short": "Chapter 86",
+  "paras": [
+   "CHAPTER LXXXVI",
+   "THAT CORPOREAL EFFECTS IN THIS LOWER WORLD DO NOT RESULT OF NECESSITY FROM THE ACTION OF THE HEAVENLY BODIES"
+  ],
+  "show": [
+   "Chapter LXXXVI",
+   "That Corporeal Effects in This Lower World Do Not Result of Necessity from the Action of the Heavenly Bodies"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "87",
+  "level": 1,
+  "label": "Chapter 87. That the Movement of a Heavenly Body Is Not the Cause of Our Choosing by Virtue of Its Soul Moving Us, as Some Say",
+  "short": "Chapter 87",
+  "paras": [
+   "CHAPTER LXXXVII",
+   "THAT THE MOVEMENT OF A HEAVENLY BODY IS NOT THE CAUSE OF OUR CHOOSING BY VIRTUE OF ITS SOUL MOVING US, AS SOME SAY"
+  ],
+  "show": [
+   "Chapter LXXXVII",
+   "That the Movement of a Heavenly Body Is Not the Cause of Our Choosing by Virtue of Its Soul Moving Us, as Some Say"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "88",
+  "level": 1,
+  "label": "Chapter 88. That Created Substances Cannot Be the Direct Causes of Our Acts of Choosing and Willing, but God Alone",
+  "short": "Chapter 88",
+  "paras": [
+   "CHAPTER LXXXVIII",
+   "THAT CREATED SUBSTANCES CANNOT BE THE DIRECT CAUSES OF OUR ACTS OF CHOOSING AND WILLING, BUT GOD ALONE"
+  ],
+  "show": [
+   "Chapter LXXXVIII",
+   "That Created Substances Cannot Be the Direct Causes of Our Acts of Choosing and Willing, but God Alone"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "89",
+  "level": 1,
+  "label": "Chapter 89. That the Movement of the Will, and Not Only the Power of the Will, Is Caused by God",
+  "short": "Chapter 89",
+  "paras": [
+   "CHAPTER LXXXIX",
+   "THAT THE MOVEMENT OF THE WILL, AND NOT ONLY THE POWER OF THE WILL, IS CAUSED BY GOD"
+  ],
+  "show": [
+   "Chapter LXXXIX",
+   "That the Movement of the Will, and Not Only the Power of the Will, Is Caused by God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "90",
+  "level": 1,
+  "label": "Chapter 90. That Human Choice and Will Are Subject to Divine Providence",
+  "short": "Chapter 90",
+  "paras": [
+   "CHAPTER XC",
+   "THAT HUMAN CHOICE AND WILL ARE SUBJECT TO DIVINE PROVIDENCE"
+  ],
+  "show": [
+   "Chapter XC",
+   "That Human Choice and Will Are Subject to Divine Providence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "91",
+  "level": 1,
+  "label": "Chapter 91. How Human Affairs May Be Referred to Higher Causes",
+  "short": "Chapter 91",
+  "paras": [
+   "CHAPTER XCI",
+   "HOW HUMAN AFFAIRS MAY BE REFERRED TO HIGHER CAUSES"
+  ],
+  "show": [
+   "Chapter XCI",
+   "How Human Affairs May Be Referred to Higher Causes"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "92",
+  "level": 1,
+  "label": "Chapter 92. How a Man May Be Said to Be Fortunate, and How He Is Assisted by Higher Causes",
+  "short": "Chapter 92",
+  "paras": [
+   "CHAPTER XCII",
+   "HOW A MAN MAY BE SAID TO BE FORTUNATE, AND HOW HE IS ASSISTED BY HIGHER CAUSES"
+  ],
+  "show": [
+   "Chapter XCII",
+   "How a Man May Be Said to Be Fortunate, and How He Is Assisted by Higher Causes"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "93",
+  "level": 1,
+  "label": "Chapter 93. Is There Such a Thing as Fate, and What Is It?",
+  "short": "Chapter 93",
+  "paras": [
+   "CHAPTER XCIII",
+   "IS THERE SUCH A THING AS FATE, AND WHAT IS IT?"
+  ],
+  "show": [
+   "Chapter XCIII",
+   "Is There Such a Thing as Fate, and What Is It?"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "94",
+  "level": 1,
+  "label": "Chapter 94. Of the Certainty of Divine Providence",
+  "short": "Chapter 94",
+  "paras": [
+   "CHAPTER XCIV",
+   "OF THE CERTAINTY OF DIVINE PROVIDENCE"
+  ],
+  "show": [
+   "Chapter XCIV",
+   "Of the Certainty of Divine Providence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "95-96",
+  "level": 1,
+  "label": "Chapters 95 and 96. That the Unchangeableness of Divine Providence Does Not Exclude the Usefulness of Prayer",
+  "short": "Chapters 95 and 96",
+  "paras": [
+   "CHAPTERS XCV AND XCVI",
+   "THAT THE UNCHANGEABLENESS OF DIVINE PROVIDENCE DOES NOT EXCLUDE THE USEFULNESS OF PRAYER"
+  ],
+  "show": [
+   "Chapters XCV and XCVI",
+   "That the Unchangeableness of Divine Providence Does Not Exclude the Usefulness of Prayer"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "97",
+  "level": 1,
+  "label": "Chapter 97. How There Is a Reason for Divine Providence",
+  "short": "Chapter 97",
+  "paras": [
+   "CHAPTER XCVII",
+   "HOW THERE IS A REASON FOR DIVINE PROVIDENCE"
+  ],
+  "show": [
+   "Chapter XCVII",
+   "How There Is a Reason for Divine Providence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "98",
+  "level": 1,
+  "label": "Chapter 98. How It Is Possible, and How It Is Impossible, for God to Do Something Outside the Order of His Providence",
+  "short": "Chapter 98",
+  "paras": [
+   "CHAPTER XCVIII",
+   "HOW IT IS POSSIBLE, AND HOW IT IS IMPOSSIBLE, FOR GOD TO DO SOMETHING OUTSIDE THE ORDER OF HIS PROVIDENCE"
+  ],
+  "show": [
+   "Chapter XCVIII",
+   "How It Is Possible, and How It Is Impossible, for God to Do Something Outside the Order of His Providence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "99",
+  "level": 1,
+  "label": "Chapter 99. That God Can Work Outside the Order Imposed on Things, by Producing Effects Without Their Proximate Causes",
+  "short": "Chapter 99",
+  "paras": [
+   "CHAPTER XCIX",
+   "THAT GOD CAN WORK OUTSIDE THE ORDER IMPOSED ON THINGS, BY PRODUCING EFFECTS WITHOUT THEIR PROXIMATE CAUSES"
+  ],
+  "show": [
+   "Chapter XCIX",
+   "That God Can Work Outside the Order Imposed on Things, by Producing Effects Without Their Proximate Causes"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "100",
+  "level": 1,
+  "label": "Chapter 100. That What God Does Beside the Order of Nature Is Not Contrary to Nature",
+  "short": "Chapter 100",
+  "paras": [
+   "CHAPTER C",
+   "THAT WHAT GOD DOES BESIDE THE ORDER OF NATURE IS NOT CONTRARY TO NATURE"
+  ],
+  "show": [
+   "Chapter C",
+   "That What God Does Beside the Order of Nature Is Not Contrary to Nature"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "101",
+  "level": 1,
+  "label": "Chapter 101. Of Miracles",
+  "short": "Chapter 101",
+  "paras": [
+   "CHAPTER CI",
+   "OF MIRACLES"
+  ],
+  "show": [
+   "Chapter CI",
+   "Of Miracles"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "102",
+  "level": 1,
+  "label": "Chapter 102. That God Alone Works Miracles",
+  "short": "Chapter 102",
+  "paras": [
+   "CHAPTER CII",
+   "THAT GOD ALONE WORKS MIRACLES"
+  ],
+  "show": [
+   "Chapter CII",
+   "That God Alone Works Miracles"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "103",
+  "level": 1,
+  "label": "Chapter 103. That Spiritual Substances Do Wonders Which, However, Are Not Miracles Properly Speaking",
+  "short": "Chapter 103",
+  "paras": [
+   "CHAPTER CIII",
+   "THAT SPIRITUAL SUBSTANCES DO WONDERS WHICH, HOWEVER, ARE NOT MIRACLES PROPERLY SPEAKING"
+  ],
+  "show": [
+   "Chapter CIII",
+   "That Spiritual Substances Do Wonders Which, However, Are Not Miracles Properly Speaking"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "104",
+  "level": 1,
+  "label": "Chapter 104. That the Works of Magicians Result Not Only from the Influence of Heavenly Bodies",
+  "short": "Chapter 104",
+  "paras": [
+   "CHAPTER CIV",
+   "THAT THE WORKS OF MAGICIANS RESULT NOT ONLY FROM THE INFLUENCE OF HEAVENLY BODIES"
+  ],
+  "show": [
+   "Chapter CIV",
+   "That the Works of Magicians Result Not Only from the Influence of Heavenly Bodies"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "105",
+  "level": 1,
+  "label": "Chapter 105. Whence the Works of Magicians Derive Their Efficacy",
+  "short": "Chapter 105",
+  "paras": [
+   "CHAPTER CV",
+   "WHENCE THE WORKS OF MAGICIANS DERIVE THEIR EFFICACY"
+  ],
+  "show": [
+   "Chapter CV",
+   "Whence the Works of Magicians Derive Their Efficacy"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "106",
+  "level": 1,
+  "label": "Chapter 106. That the Intellectual Substance Which Gives Efficacy to the Practices of Magic Is Not Good According to Virtue",
+  "short": "Chapter 106",
+  "paras": [
+   "CHAPTER CVI",
+   "THAT THE INTELLECTUAL SUBSTANCE WHICH GIVES EFFICACY TO THE PRACTICES OF MAGIC IS NOT GOOD ACCORDING TO VIRTUE"
+  ],
+  "show": [
+   "Chapter CVI",
+   "That the Intellectual Substance Which Gives Efficacy to the Practices of Magic Is Not Good According to Virtue"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "107",
+  "level": 1,
+  "label": "Chapter 107. That the Intellectual Substance Whose Assistance Is Employed in the Magic Arts Is Not Evil in Its Nature",
+  "short": "Chapter 107",
+  "paras": [
+   "CHAPTER CVII",
+   "THAT THE INTELLECTUAL SUBSTANCE WHOSE ASSISTANCE IS EMPLOYED IN THE MAGIC ARTS IS NOT EVIL IN ITS NATURE"
+  ],
+  "show": [
+   "Chapter CVII",
+   "That the Intellectual Substance Whose Assistance Is Employed in the Magic Arts Is Not Evil in Its Nature"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "108",
+  "level": 1,
+  "label": "Chapter 108. Arguments That Would Seem to Prove That There Can Be No Sin in the Demons",
+  "short": "Chapter 108",
+  "paras": [
+   "CHAPTER CVIII",
+   "ARGUMENTS THAT WOULD SEEM TO PROVE THAT THERE CAN BE NO SIN IN THE DEMONS"
+  ],
+  "show": [
+   "Chapter CVIII",
+   "Arguments That Would Seem to Prove That There Can Be No Sin in the Demons"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "109",
+  "level": 1,
+  "label": "Chapter 109. That Sin Is Possible in the Demons, and How",
+  "short": "Chapter 109",
+  "paras": [
+   "CHAPTER CIX",
+   "THAT SIN IS POSSIBLE IN THE DEMONS, AND HOW"
+  ],
+  "show": [
+   "Chapter CIX",
+   "That Sin Is Possible in the Demons, and How"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "110",
+  "level": 1,
+  "label": "Chapter 110. Solution of the Aforesaid Arguments",
+  "short": "Chapter 110",
+  "paras": [
+   "CHAPTER CX",
+   "SOLUTION OF THE AFORESAID ARGUMENTS"
+  ],
+  "show": [
+   "Chapter CX",
+   "Solution of the Aforesaid Arguments"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "111",
+  "level": 1,
+  "label": "Chapter 111. That Rational Creatures Are Subject to Divine Providence in a Special Manner",
+  "short": "Chapter 111",
+  "paras": [
+   "CHAPTER CXI",
+   "THAT RATIONAL CREATURES ARE SUBJECT TO DIVINE PROVIDENCE IN A SPECIAL MANNER"
+  ],
+  "show": [
+   "Chapter CXI",
+   "That Rational Creatures Are Subject to Divine Providence in a Special Manner"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "112",
+  "level": 1,
+  "label": "Chapter 112. That Rational Creatures Are Governed for Their Own Sake, and Other Creatures, as Directed to Them",
+  "short": "Chapter 112",
+  "paras": [
+   "CHAPTER CXII",
+   "THAT RATIONAL CREATURES ARE GOVERNED FOR THEIR OWN SAKE, AND OTHER CREATURES, AS DIRECTED TO THEM"
+  ],
+  "show": [
+   "Chapter CXII",
+   "That Rational Creatures Are Governed for Their Own Sake, and Other Creatures, as Directed to Them"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "113",
+  "level": 1,
+  "label": "Chapter 113. That the Rational Creature Is Directed to Its Action by God Not Only in Its Relation to the Species, but Also in Its Relation to the Individual",
+  "short": "Chapter 113",
+  "paras": [
+   "CHAPTER CXIII",
+   "THAT THE RATIONAL CREATURE IS DIRECTED TO ITS ACTION BY GOD NOT ONLY IN ITS RELATION TO THE SPECIES, BUT ALSO IN ITS RELATION TO THE INDIVIDUAL"
+  ],
+  "show": [
+   "Chapter CXIII",
+   "That the Rational Creature Is Directed to Its Action by God Not Only in Its Relation to the Species, but Also in Its Relation to the Individual"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "114",
+  "level": 1,
+  "label": "Chapter 114. That Laws Are Given by God to Man",
+  "short": "Chapter 114",
+  "paras": [
+   "CHAPTER CXIV",
+   "THAT LAWS ARE GIVEN BY GOD TO MAN"
+  ],
+  "show": [
+   "Chapter CXIV",
+   "That Laws Are Given by God to Man"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "115",
+  "level": 1,
+  "label": "Chapter 115. That the Divine Law Directs Man Chiefly to God",
+  "short": "Chapter 115",
+  "paras": [
+   "CHAPTER CXV",
+   "THAT THE DIVINE LAW DIRECTS MAN CHIEFLY TO GOD"
+  ],
+  "show": [
+   "Chapter CXV",
+   "That the Divine Law Directs Man Chiefly to God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "116",
+  "level": 1,
+  "label": "Chapter 116. That the End of God’s Law Is the Love of God",
+  "short": "Chapter 116",
+  "paras": [
+   "CHAPTER CXVI",
+   "THAT THE END OF GOD’S LAW IS THE LOVE OF GOD"
+  ],
+  "show": [
+   "Chapter CXVI",
+   "That the End of God’s Law Is the Love of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "117",
+  "level": 1,
+  "label": "Chapter 117. That We Are Directed by the Divine Law to the Love of Our Neighbour",
+  "short": "Chapter 117",
+  "paras": [
+   "CHAPTER CXVII",
+   "THAT WE ARE DIRECTED BY THE DIVINE LAW TO THE LOVE OF OUR NEIGHBOUR"
+  ],
+  "show": [
+   "Chapter CXVII",
+   "That We Are Directed by the Divine Law to the Love of Our Neighbour"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "118",
+  "level": 1,
+  "label": "Chapter 118. That the Divine Law Binds Men to the True Faith",
+  "short": "Chapter 118",
+  "paras": [
+   "CHAPTER CXVIII",
+   "THAT THE DIVINE LAW BINDS MEN TO THE TRUE FAITH"
+  ],
+  "show": [
+   "Chapter CXVIII",
+   "That the Divine Law Binds Men to the True Faith"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "119",
+  "level": 1,
+  "label": "Chapter 119. That Our Mind Is Directed to God by Certain Sensible Things",
+  "short": "Chapter 119",
+  "paras": [
+   "CHAPTER CXIX",
+   "THAT OUR MIND IS DIRECTED TO GOD BY CERTAIN SENSIBLE THINGS"
+  ],
+  "show": [
+   "Chapter CXIX",
+   "That Our Mind Is Directed to God by Certain Sensible Things"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "120",
+  "level": 1,
+  "label": "Chapter 120. That the Worship of Latria Is Due to God Alone",
+  "short": "Chapter 120",
+  "paras": [
+   "CHAPTER CXX",
+   "THAT THE WORSHIP OF LATRIA IS DUE TO GOD ALONE"
+  ],
+  "show": [
+   "Chapter CXX",
+   "That the Worship of Latria Is Due to God Alone"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "121",
+  "level": 1,
+  "label": "Chapter 121. That the Divine Law Directs Man According to Reason as Regards Things Corporeal and Sensible",
+  "short": "Chapter 121",
+  "paras": [
+   "CHAPTER CXXI",
+   "THAT THE DIVINE LAW DIRECTS MAN ACCORDING TO REASON AS REGARDS THINGS CORPOREAL AND SENSIBLE"
+  ],
+  "show": [
+   "Chapter CXXI",
+   "That the Divine Law Directs Man According to Reason as Regards Things Corporeal and Sensible"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "122",
+  "level": 1,
+  "label": "Chapter 122. How, According to the Divine Law, Simple Fornication Is a Sin: And That Matrimony Is Natural",
+  "short": "Chapter 122",
+  "paras": [
+   "CHAPTER CXXII",
+   "HOW, ACCORDING TO THE DIVINE LAW, SIMPLE FORNICATION IS A SIN: AND THAT MATRIMONY IS NATURAL"
+  ],
+  "show": [
+   "Chapter CXXII",
+   "How, According to the Divine Law, Simple Fornication Is a Sin: And That Matrimony Is Natural"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "123",
+  "level": 1,
+  "label": "Chapter 123. That Matrimony Should Be Indissoluble",
+  "short": "Chapter 123",
+  "paras": [
+   "CHAPTER CXXIII",
+   "THAT MATRIMONY SHOULD BE INDISSOLUBLE"
+  ],
+  "show": [
+   "Chapter CXXIII",
+   "That Matrimony Should Be Indissoluble"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "124",
+  "level": 1,
+  "label": "Chapter 124. That Matrimony Should Be the Union of One Man with One Woman",
+  "short": "Chapter 124",
+  "paras": [
+   "CHAPTER CXXIV",
+   "THAT MATRIMONY SHOULD BE THE UNION OF ONE MAN WITH ONE WOMAN"
+  ],
+  "show": [
+   "Chapter CXXIV",
+   "That Matrimony Should Be the Union of One Man with One Woman"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "125",
+  "level": 1,
+  "label": "Chapter 125. That Marriage Should Not Be Contracted Between Relatives",
+  "short": "Chapter 125",
+  "paras": [
+   "CHAPTER CXXV",
+   "THAT MARRIAGE SHOULD NOT BE CONTRACTED BETWEEN RELATIVES"
+  ],
+  "show": [
+   "Chapter CXXV",
+   "That Marriage Should Not Be Contracted Between Relatives"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "126",
+  "level": 1,
+  "label": "Chapter 126. That Not All Carnal Intercourse Is Sinful",
+  "short": "Chapter 126",
+  "paras": [
+   "CHAPTER CXXVI",
+   "THAT NOT ALL CARNAL INTERCOURSE IS SINFUL"
+  ],
+  "show": [
+   "Chapter CXXVI",
+   "That Not All Carnal Intercourse Is Sinful"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "127",
+  "level": 1,
+  "label": "Chapter 127. That No Food Is in Itself Sinful for One to Take",
+  "short": "Chapter 127",
+  "paras": [
+   "CHAPTER CXXVII",
+   "THAT NO FOOD IS IN ITSELF SINFUL FOR ONE TO TAKE"
+  ],
+  "show": [
+   "Chapter CXXVII",
+   "That No Food Is in Itself Sinful for One to Take"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "128",
+  "level": 1,
+  "label": "Chapter 128. How by the Divine Law Man Is Directed to His Neighbour",
+  "short": "Chapter 128",
+  "paras": [
+   "CHAPTER CXXVIII",
+   "HOW BY THE DIVINE LAW MAN IS DIRECTED TO HIS NEIGHBOUR"
+  ],
+  "show": [
+   "Chapter CXXVIII",
+   "How by the Divine Law Man Is Directed to His Neighbour"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "129",
+  "level": 1,
+  "label": "Chapter 129. That Some Human Acts Are Right by Nature, and Not Because They Are Prescribed by Law",
+  "short": "Chapter 129",
+  "paras": [
+   "CHAPTER CXXIX",
+   "THAT SOME HUMAN ACTS ARE RIGHT BY NATURE, AND NOT BECAUSE THEY ARE PRESCRIBED BY LAW"
+  ],
+  "show": [
+   "Chapter CXXIX",
+   "That Some Human Acts Are Right by Nature, and Not Because They Are Prescribed by Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "130",
+  "level": 1,
+  "label": "Chapter 130. Of the Counsels Given in the Divine Law",
+  "short": "Chapter 130",
+  "paras": [
+   "CHAPTER CXXX",
+   "OF THE COUNSELS GIVEN IN THE DIVINE LAW"
+  ],
+  "show": [
+   "Chapter CXXX",
+   "Of the Counsels Given in the Divine Law"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "131",
+  "level": 1,
+  "label": "Chapter 131. Concerning the Error of Those Who Condemn Voluntary Poverty",
+  "short": "Chapter 131",
+  "paras": [
+   "CHAPTER CXXXI",
+   "CONCERNING THE ERROR OF THOSE WHO CONDEMN VOLUNTARY POVERTY"
+  ],
+  "show": [
+   "Chapter CXXXI",
+   "Concerning the Error of Those Who Condemn Voluntary Poverty"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "132",
+  "level": 1,
+  "label": "Chapter 132. Of the Ways of Life Followed by Those Who Embrace Voluntary Poverty",
+  "short": "Chapter 132",
+  "paras": [
+   "CHAPTER CXXXII",
+   "OF THE WAYS OF LIFE FOLLOWED BY THOSE WHO EMBRACE VOLUNTARY POVERTY"
+  ],
+  "show": [
+   "Chapter CXXXII",
+   "Of the Ways of Life Followed by Those Who Embrace Voluntary Poverty"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "133",
+  "level": 1,
+  "label": "Chapter 133. How Poverty Is Good",
+  "short": "Chapter 133",
+  "paras": [
+   "CHAPTER CXXXIII",
+   "HOW POVERTY IS GOOD"
+  ],
+  "show": [
+   "Chapter CXXXIII",
+   "How Poverty Is Good"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "134",
+  "level": 1,
+  "label": "Chapter 134. Solution of the Arguments Given Above Against Poverty",
+  "short": "Chapter 134",
+  "paras": [
+   "CHAPTER CXXXIV",
+   "SOLUTION OF THE ARGUMENTS GIVEN ABOVE AGAINST POVERTY"
+  ],
+  "show": [
+   "Chapter CXXXIV",
+   "Solution of the Arguments Given Above Against Poverty"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "135",
+  "level": 1,
+  "label": "Chapter 135. Solution of the Objections Urged Against the Various Ways of Life Followed by Those Who Embrace Voluntary Poverty",
+  "short": "Chapter 135",
+  "paras": [
+   "CHAPTER CXXXV",
+   "SOLUTION OF THE OBJECTIONS URGED AGAINST THE VARIOUS WAYS OF LIFE FOLLOWED BY THOSE WHO EMBRACE VOLUNTARY POVERTY"
+  ],
+  "show": [
+   "Chapter CXXXV",
+   "Solution of the Objections Urged Against the Various Ways of Life Followed by Those Who Embrace Voluntary Poverty"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "136-137",
+  "level": 1,
+  "label": "Chapters 136 and 137. Concerning the Error of Those Who Condemn Perpetual Continence",
+  "short": "Chapters 136 and 137",
+  "paras": [
+   "CHAPTERS CXXXVI AND CXXXVII",
+   "CONCERNING THE ERROR OF THOSE WHO CONDEMN PERPETUAL CONTINENCE"
+  ],
+  "show": [
+   "Chapters CXXXVI and CXXXVII",
+   "Concerning the Error of Those Who Condemn Perpetual Continence"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "138",
+  "level": 1,
+  "label": "Chapter 138. Against Those Who Condemn Vows",
+  "short": "Chapter 138",
+  "paras": [
+   "CHAPTER CXXXVIII",
+   "AGAINST THOSE WHO CONDEMN VOWS"
+  ],
+  "show": [
+   "Chapter CXXXVIII",
+   "Against Those Who Condemn Vows"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "139",
+  "level": 1,
+  "label": "Chapter 139. That Neither Merits nor Sins Are Equal",
+  "short": "Chapter 139",
+  "paras": [
+   "CHAPTER CXXXIX",
+   "THAT NEITHER MERITS NOR SINS ARE EQUAL"
+  ],
+  "show": [
+   "Chapter CXXXIX",
+   "That Neither Merits nor Sins Are Equal"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "140",
+  "level": 1,
+  "label": "Chapter 140. That Man’s Actions Are Punished or Rewarded by God",
+  "short": "Chapter 140",
+  "paras": [
+   "CHAPTER CXL",
+   "THAT MAN’S ACTIONS ARE PUNISHED OR REWARDED BY GOD"
+  ],
+  "show": [
+   "Chapter CXL",
+   "That Man’s Actions Are Punished or Rewarded by God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "141",
+  "level": 1,
+  "label": "Chapter 141. Of the Difference and Order of Punishments",
+  "short": "Chapter 141",
+  "paras": [
+   "CHAPTER CXLI",
+   "OF THE DIFFERENCE AND ORDER OF PUNISHMENTS"
+  ],
+  "show": [
+   "Chapter CXLI",
+   "Of the Difference and Order of Punishments"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "142",
+  "level": 1,
+  "label": "Chapter 142. That Punishments and Rewards Are Not All Equal",
+  "short": "Chapter 142",
+  "paras": [
+   "CHAPTER CXLII",
+   "THAT PUNISHMENTS AND REWARDS ARE NOT ALL EQUAL"
+  ],
+  "show": [
+   "Chapter CXLII",
+   "That Punishments and Rewards Are Not All Equal"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "143",
+  "level": 1,
+  "label": "Chapter 143. Of the Punishment Due to Mortal and Venial Sin in Relation to the Last End",
+  "short": "Chapter 143",
+  "paras": [
+   "CHAPTER CXLIII",
+   "OF THE PUNISHMENT DUE TO MORTAL AND VENIAL SIN IN RELATION TO THE LAST END"
+  ],
+  "show": [
+   "Chapter CXLIII",
+   "Of the Punishment Due to Mortal and Venial Sin in Relation to the Last End"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "144",
+  "level": 1,
+  "label": "Chapter 144. That by Mortal Sin Man Forfeits His Last End for Eternity",
+  "short": "Chapter 144",
+  "paras": [
+   "CHAPTER CXLIV",
+   "THAT BY MORTAL SIN MAN FORFEITS HIS LAST END FOR ETERNITY"
+  ],
+  "show": [
+   "Chapter CXLIV",
+   "That by Mortal Sin Man Forfeits His Last End for Eternity"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "145",
+  "level": 1,
+  "label": "Chapter 145. That Sins Are Punished Also by the Sinner Being Subjected to Some Kind of Pain",
+  "short": "Chapter 145",
+  "paras": [
+   "CHAPTER CXLV",
+   "THAT SINS ARE PUNISHED ALSO BY THE SINNER BEING SUBJECTED TO SOME KIND OF PAIN"
+  ],
+  "show": [
+   "Chapter CXLV",
+   "That Sins Are Punished Also by the Sinner Being Subjected to Some Kind of Pain"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "146",
+  "level": 1,
+  "label": "Chapter 146. That It Is Lawful for Judges to Inflict Punishments",
+  "short": "Chapter 146",
+  "paras": [
+   "CHAPTER CXLVI",
+   "THAT IT IS LAWFUL FOR JUDGES TO INFLICT PUNISHMENTS"
+  ],
+  "show": [
+   "Chapter CXLVI",
+   "That It Is Lawful for Judges to Inflict Punishments"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "147",
+  "level": 1,
+  "label": "Chapter 147. That Man Needs the Divine Assistance in Order to Obtain Beatitude",
+  "short": "Chapter 147",
+  "paras": [
+   "CHAPTER CXLVII",
+   "THAT MAN NEEDS THE DIVINE ASSISTANCE IN ORDER TO OBTAIN BEATITUDE"
+  ],
+  "show": [
+   "Chapter CXLVII",
+   "That Man Needs the Divine Assistance in Order to Obtain Beatitude"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "148",
+  "level": 1,
+  "label": "Chapter 148. That the Assistance of Divine Grace Does Not Compel Man to Virtue",
+  "short": "Chapter 148",
+  "paras": [
+   "CHAPTER CXLVIII",
+   "THAT THE ASSISTANCE OF DIVINE GRACE DOES NOT COMPEL MAN TO VIRTUE"
+  ],
+  "show": [
+   "Chapter CXLVIII",
+   "That the Assistance of Divine Grace Does Not Compel Man to Virtue"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "149",
+  "level": 1,
+  "label": "Chapter 149. That Man Is Unable to Merit the Divine Assistance",
+  "short": "Chapter 149",
+  "paras": [
+   "CHAPTER CXLIX",
+   "THAT MAN IS UNABLE TO MERIT THE DIVINE ASSISTANCE"
+  ],
+  "show": [
+   "Chapter CXLIX",
+   "That Man Is Unable to Merit the Divine Assistance"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "150",
+  "level": 1,
+  "label": "Chapter 150. That This Same Assistance Is Called Grace; And What Is Meant by Sanctifying Grace",
+  "short": "Chapter 150",
+  "paras": [
+   "CHAPTER CL",
+   "THAT THIS SAME ASSISTANCE IS CALLED GRACE; AND WHAT IS MEANT BY SANCTIFYING GRACE"
+  ],
+  "show": [
+   "Chapter CL",
+   "That This Same Assistance Is Called Grace; And What Is Meant by Sanctifying Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "151",
+  "level": 1,
+  "label": "Chapter 151. That Sanctifying Grace Causes in Us the Love of God",
+  "short": "Chapter 151",
+  "paras": [
+   "CHAPTER CLI",
+   "THAT SANCTIFYING GRACE CAUSES IN US THE LOVE OF GOD"
+  ],
+  "show": [
+   "Chapter CLI",
+   "That Sanctifying Grace Causes in Us the Love of God"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "152",
+  "level": 1,
+  "label": "Chapter 152. That Grace Causes Faith in Us",
+  "short": "Chapter 152",
+  "paras": [
+   "CHAPTER CLII",
+   "THAT GRACE CAUSES FAITH IN US"
+  ],
+  "show": [
+   "Chapter CLII",
+   "That Grace Causes Faith in Us"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "153",
+  "level": 1,
+  "label": "Chapter 153. That Divine Grace Causes Hope in Us",
+  "short": "Chapter 153",
+  "paras": [
+   "CHAPTER CLIII",
+   "THAT DIVINE GRACE CAUSES HOPE IN US"
+  ],
+  "show": [
+   "Chapter CLIII",
+   "That Divine Grace Causes Hope in Us"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "154",
+  "level": 1,
+  "label": "Chapter 154. Of the Gifts of Gratuitous Grace: Wherein It Is Treated of the Divinations of Demons",
+  "short": "Chapter 154",
+  "paras": [
+   "CHAPTER CLIV",
+   "OF THE GIFTS OF GRATUITOUS GRACE: WHEREIN IT IS TREATED OF THE DIVINATIONS OF DEMONS"
+  ],
+  "show": [
+   "Chapter CLIV",
+   "Of the Gifts of Gratuitous Grace: Wherein It Is Treated of the Divinations of Demons"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "155",
+  "level": 1,
+  "label": "Chapter 155. That Man Needs the Divine Aid in Order to Persevere in Good",
+  "short": "Chapter 155",
+  "paras": [
+   "CHAPTER CLV",
+   "THAT MAN NEEDS THE DIVINE AID IN ORDER TO PERSEVERE IN GOOD"
+  ],
+  "show": [
+   "Chapter CLV",
+   "That Man Needs the Divine Aid in Order to Persevere in Good"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "156",
+  "level": 1,
+  "label": "Chapter 156. That He Who Falls Away from Grace by Sin, Can Recover Again by Means of Grace",
+  "short": "Chapter 156",
+  "paras": [
+   "CHAPTER CLVI",
+   "THAT HE WHO FALLS AWAY FROM GRACE BY SIN, CAN RECOVER AGAIN BY MEANS OF GRACE"
+  ],
+  "show": [
+   "Chapter CLVI",
+   "That He Who Falls Away from Grace by Sin, Can Recover Again by Means of Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "157",
+  "level": 1,
+  "label": "Chapter 157. That Man Cannot Be Freed from Sin Save by Grace",
+  "short": "Chapter 157",
+  "paras": [
+   "CHAPTER CLVII",
+   "THAT MAN CANNOT BE FREED FROM SIN SAVE BY GRACE"
+  ],
+  "show": [
+   "Chapter CLVII",
+   "That Man Cannot Be Freed from Sin Save by Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "158",
+  "level": 1,
+  "label": "Chapter 158. How Man Is Freed from Sin",
+  "short": "Chapter 158",
+  "paras": [
+   "CHAPTER CLVIII",
+   "HOW MAN IS FREED FROM SIN"
+  ],
+  "show": [
+   "Chapter CLVIII",
+   "How Man Is Freed from Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "159",
+  "level": 1,
+  "label": "Chapter 159. That, Although Man Cannot Be Converted to God Without God’s Grace, Yet It Is Reasonably Imputed to Him, If He Be Not Converted",
+  "short": "Chapter 159",
+  "paras": [
+   "CHAPTER CLIX",
+   "THAT, ALTHOUGH MAN CANNOT BE CONVERTED TO GOD WITHOUT GOD’S GRACE, YET IT IS REASONABLY IMPUTED TO HIM, IF HE BE NOT CONVERTED"
+  ],
+  "show": [
+   "Chapter CLIX",
+   "That, Although Man Cannot Be Converted to God Without God’s Grace, Yet It Is Reasonably Imputed to Him, If He Be Not Converted"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "160",
+  "level": 1,
+  "label": "Chapter 160. That a Man Who Is in Sin Cannot Avoid Sin Without Grace",
+  "short": "Chapter 160",
+  "paras": [
+   "CHAPTER CLX",
+   "THAT A MAN WHO IS IN SIN CANNOT AVOID SIN WITHOUT GRACE"
+  ],
+  "show": [
+   "Chapter CLX",
+   "That a Man Who Is in Sin Cannot Avoid Sin Without Grace"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "161",
+  "level": 1,
+  "label": "Chapter 161. That God Delivers Some from Sin, and Leaves Some in Sin",
+  "short": "Chapter 161",
+  "paras": [
+   "CHAPTER CLXI",
+   "THAT GOD DELIVERS SOME FROM SIN, AND LEAVES SOME IN SIN"
+  ],
+  "show": [
+   "Chapter CLXI",
+   "That God Delivers Some from Sin, and Leaves Some in Sin"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "162",
+  "level": 1,
+  "label": "Chapter 162. That God Is Not the Cause of Any Man Sinning",
+  "short": "Chapter 162",
+  "paras": [
+   "CHAPTER CLXII",
+   "THAT GOD IS NOT THE CAUSE OF ANY MAN SINNING"
+  ],
+  "show": [
+   "Chapter CLXII",
+   "That God Is Not the Cause of Any Man Sinning"
+  ]
+ },
+ {
+  "kind": "section",
+  "key": "163",
+  "level": 1,
+  "label": "Chapter 163. Of Predestination, Reprobation, and the Divine Election",
+  "short": "Chapter 163",
+  "paras": [
+   "CHAPTER CLXIII",
+   "OF PREDESTINATION, REPROBATION, AND THE DIVINE ELECTION"
+  ],
+  "show": [
+   "Chapter CLXIII",
+   "Of Predestination, Reprobation, and the Divine Election"
+  ]
+ }
+]
