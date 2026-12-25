@@ -18,30 +18,6 @@
   "synthetic_judgments": false
  },
  "measures": {
-  "C": {
-   "better": "up",
-   "formula": "25 × the judge's 0–4 grade",
-   "label": "Variety",
-   "margin": 0.5,
-   "plain": "Do the passages add different things? Th",
-   "unit": "points"
-  },
-  "H": {
-   "better": "up",
-   "formula": "25 × the judge's 0–4 grade",
-   "label": "Usefulness as a whole",
-   "margin": 0.5,
-   "plain": "The judge's grade of the whole list as a",
-   "unit": "points"
-  },
-  "P": {
-   "better": "up",
-   "formula": "100 × mean of [0, 0, 0.5, 1, 1] by grade",
-   "label": "Precision",
-   "margin": 0.5,
-   "plain": "How much of what is shown is worth readi",
-   "unit": "points"
-  },
   "Q": {
    "better": "up",
    "formula": "0.30 R + 0.25 Y + 0.20 P + 0.15 C + 0.10",
@@ -57,158 +33,6 @@
    "margin": 0.5,
    "plain": "Are the best passages near the top?",
    "unit": "points"
-  },
-  "Y": {
-   "better": "up",
-   "formula": "100 × (1 − e^(−V/4)), V = Σ [0, 0, 0.2, ",
-   "label": "Useful passages",
-   "margin": 0.5,
-   "plain": "How much valuable material is shown; eac",
-   "unit": "points"
-  },
-  "avoidable_misses": {
-   "better": "down",
-   "formula": "count of missed passages graded 3 or 4 w",
-   "label": "Strong passages passed over for weaker o",
-   "margin": 0,
-   "plain": "Strong or exceptional passages left out ",
-   "unit": "passages"
-  },
-  "base": {
-   "better": "up",
-   "formula": "0.30 R + 0.25 Y + 0.20 P (out of 75)",
-   "label": "Points from the passages alone",
-   "margin": 0.5,
-   "plain": "Ranking, useful passages and precision t",
-   "unit": "points"
-  },
-  "cautions": {
-   "better": "down",
-   "formula": "count",
-   "label": "Cards with an attribution warning",
-   "margin": 0,
-   "plain": "Cards where the judge saw a risk of misl",
-   "unit": "cards"
-  },
-  "collections": {
-   "better": null,
-   "formula": "count",
-   "label": "Collections shown",
-   "margin": 0,
-   "plain": "How many of the nine collections appear.",
-   "unit": "collections"
-  },
-  "exceptional": {
-   "better": "up",
-   "formula": "count",
-   "label": "Exceptional cards",
-   "margin": 0,
-   "plain": "Cards graded 4.",
-   "unit": "cards"
-  },
-  "exceptional_recall": {
-   "better": "up",
-   "formula": "100 × exceptional shown ÷ exceptional in",
-   "label": "Exceptional passages shown",
-   "margin": 0.5,
-   "plain": "Of the exceptional passages available, t",
-   "unit": "%"
-  },
-  "exceptional_retention": {
-   "better": "up",
-   "formula": "100 × exceptional shown ÷ min(exceptiona",
-   "label": "Exceptional places used",
-   "margin": 0.5,
-   "plain": "The same, but fair when there are more e",
-   "unit": "%"
-  },
-  "first_exceptional": {
-   "better": "down",
-   "formula": "position; no value when none is shown",
-   "label": "First exceptional card at",
-   "margin": 0,
-   "plain": "Position of the first card graded 4.",
-   "unit": "position"
-  },
-  "first_strong": {
-   "better": "down",
-   "formula": "position; no value when none is shown",
-   "label": "First strong card at",
-   "margin": 0,
-   "plain": "Position of the first card graded 3 or 4",
-   "unit": "position"
-  },
-  "length": {
-   "better": null,
-   "formula": "count",
-   "label": "Cards shown",
-   "margin": 0,
-   "plain": "How long the list is.",
-   "unit": "cards"
-  },
-  "ndcg3": {
-   "better": "up",
-   "formula": "100 × nDCG@3",
-   "label": "Ranking, top 3",
-   "margin": 0.5,
-   "plain": "The ranking score for the first three ca",
-   "unit": "points"
-  },
-  "ndcg5": {
-   "better": "up",
-   "formula": "100 × nDCG@5",
-   "label": "Ranking, top 5",
-   "margin": 0.5,
-   "plain": "The ranking score for the first five car",
-   "unit": "points"
-  },
-  "regret": {
-   "better": "down",
-   "formula": "best possible passage points − this setu",
-   "label": "Points short of the best possible",
-   "margin": 0.5,
-   "plain": "How far the passage points fall below th",
-   "unit": "points"
-  },
-  "repeats": {
-   "better": "down",
-   "formula": "count",
-   "label": "Cards that repeat",
-   "margin": 0,
-   "plain": "Cards the judge of the whole list called",
-   "unit": "cards"
-  },
-  "strong": {
-   "better": "up",
-   "formula": "count",
-   "label": "Strong cards",
-   "margin": 0,
-   "plain": "Cards graded 3.",
-   "unit": "cards"
-  },
-  "strong_precision": {
-   "better": "up",
-   "formula": "100 × cards graded 3 or 4 ÷ cards shown",
-   "label": "Share of cards that are strong",
-   "margin": 0.5,
-   "plain": "Of the cards shown, the share graded 3 o",
-   "unit": "%"
-  },
-  "supporting": {
-   "better": null,
-   "formula": "count",
-   "label": "Supporting cards",
-   "margin": 0,
-   "plain": "Cards graded 2.",
-   "unit": "cards"
-  },
-  "weak": {
-   "better": "down",
-   "formula": "count",
-   "label": "Weak or irrelevant cards",
-   "margin": 0,
-   "plain": "Cards graded 0 or 1.",
-   "unit": "cards"
   }
  },
  "models": {
@@ -294,92 +118,12 @@
     "collections_gained": 1,
     "collections_lost": [],
     "counts": {
-     "authors": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "cards": {
-      "interval": [
-       0.0,
-       2.0
-      ],
-      "mean": 0.6666666666666666,
-      "n": 3
-     },
-     "collections": {
-      "interval": [
-       0.0,
-       1.0
-      ],
-      "mean": 0.3333333333333333,
-      "n": 3
-     },
-     "corroboration": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
      "distinct": {
       "interval": [
        0.0,
        0.0
       ],
       "mean": 0,
-      "n": 3
-     },
-     "elaboration": {
-      "interval": [
-       0.0,
-       2.0
-      ],
-      "mean": 0.6666666666666666,
-      "n": 3
-     },
-     "most_from_collection": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "most_from_work": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "none": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "repetition": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "work_share": {
-      "interval": [
-       -0.7575757575757578,
-       0.0
-      ],
-      "mean": -0.2525252525252526,
       "n": 3
      },
      "works": {
@@ -415,48 +159,6 @@
      "weak": 3
     },
     "measures": {
-     "C": {
-      "better": "up",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0.0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "H": {
-      "better": "up",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0.0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "P": {
-      "better": "up",
-      "effect": -0.5069052904080383,
-      "interval": [
-       -7.007575757575765,
-       2.0833333333333286
-      ],
-      "losses": 2,
-      "mean": -2.308080808080812,
-      "median": -2.0,
-      "n": 3,
-      "ties": 0,
-      "wins": 1
-     },
      "Q": {
       "better": "up",
       "effect": 0.2970534763346141,
@@ -484,174 +186,6 @@
       "n": 3,
       "ties": 1,
       "wins": 1
-     },
-     "Y": {
-      "better": "up",
-      "effect": 1.1399123400320637,
-      "interval": [
-       0.0,
-       0.25526375805684154
-      ],
-      "losses": 0,
-      "mean": 0.15565342068068352,
-      "median": 0.211696503985209,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "avoidable_misses": {
-      "better": "down",
-      "effect": -0.5773502691896257,
-      "interval": [
-       -1.0,
-       0.0
-      ],
-      "losses": 1,
-      "mean": -0.3333333333333333,
-      "median": 0,
-      "n": 3,
-      "ties": 2,
-      "wins": 0
-     },
-     "base": {
-      "better": "up",
-      "effect": 0.2970534763346141,
-      "interval": [
-       -1.591390738137136,
-       3.3192891093788006
-      ],
-      "losses": 1,
-      "mean": 0.7324963879682116,
-      "median": 0.4695907926629701,
-      "n": 3,
-      "ties": 1,
-      "wins": 1
-     },
-     "cautions": {
-      "better": "down",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "exceptional": {
-      "better": "up",
-      "effect": 1.1547005383792515,
-      "interval": [
-       0.0,
-       1.0
-      ],
-      "losses": 0,
-      "mean": 0.6666666666666666,
-      "median": 1,
-      "n": 3,
-      "ties": 1,
-      "wins": 2
-     },
-     "exceptional_recall": {
-      "better": "up",
-      "effect": 0.7446687115861395,
-      "interval": [
-       0.0,
-       33.33333333333333
-      ],
-      "losses": 0,
-      "mean": 13.194444444444443,
-      "median": 6.25,
-      "n": 3,
-      "ties": 1,
-      "wins": 2
-     },
-     "first_exceptional": {
-      "better": "down",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "ndcg3": {
-      "better": "up",
-      "effect": 0.5773502691896257,
-      "interval": [
-       0.0,
-       28.305134612119645
-      ],
-      "losses": 0,
-      "mean": 9.435044870706548,
-      "median": 0.0,
-      "n": 3,
-      "ties": 2,
-      "wins": 1
-     },
-     "strong": {
-      "better": "up",
-      "effect": -0.5773502691896257,
-      "interval": [
-       -1.0,
-       0.0
-      ],
-      "losses": 1,
-      "mean": -0.3333333333333333,
-      "median": 0,
-      "n": 3,
-      "ties": 2,
-      "wins": 0
-     },
-     "strong_precision": {
-      "better": "up",
-      "effect": -0.1227571540350588,
-      "interval": [
-       -6.060606060606062,
-       4.166666666666671
-      ],
-      "losses": 1,
-      "mean": -0.6313131313131303,
-      "median": 0.0,
-      "n": 3,
-      "ties": 1,
-      "wins": 1
-     },
-     "supporting": {
-      "better": null,
-      "effect": -1.1547005383792515,
-      "interval": [
-       -1.0,
-       0.0
-      ],
-      "losses": 2,
-      "mean": -0.6666666666666666,
-      "median": -1,
-      "n": 3,
-      "ties": 1,
-      "wins": 0
-     },
-     "weak": {
-      "better": "down",
-      "effect": 1.0,
-      "interval": [
-       0.0,
-       2.0
-      ],
-      "losses": 0,
-      "mean": 1.0,
-      "median": 1,
-      "n": 3,
-      "ties": 1,
-      "wins": 2
      }
     },
     "questions": 3,
@@ -817,92 +351,12 @@
     "collections_gained": 1,
     "collections_lost": [],
     "counts": {
-     "authors": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "cards": {
-      "interval": [
-       0.0,
-       3.0
-      ],
-      "mean": 1,
-      "n": 3
-     },
-     "collections": {
-      "interval": [
-       0.0,
-       1.0
-      ],
-      "mean": 0.3333333333333333,
-      "n": 3
-     },
-     "corroboration": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
      "distinct": {
       "interval": [
        0.0,
        0.0
       ],
       "mean": 0,
-      "n": 3
-     },
-     "elaboration": {
-      "interval": [
-       0.0,
-       3.0
-      ],
-      "mean": 1,
-      "n": 3
-     },
-     "most_from_collection": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "most_from_work": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "none": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "repetition": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "work_share": {
-      "interval": [
-       -1.0909090909090917,
-       0.0
-      ],
-      "mean": -0.3636363636363639,
       "n": 3
      },
      "works": {
@@ -939,48 +393,6 @@
      "weak": 3
     },
     "measures": {
-     "C": {
-      "better": "up",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0.0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "H": {
-      "better": "up",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0.0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "P": {
-      "better": "up",
-      "effect": -0.4099348887213359,
-      "interval": [
-       -10.090909090909093,
-       2.0833333333333286
-      ],
-      "losses": 1,
-      "mean": -2.669191919191922,
-      "median": 0.0,
-      "n": 3,
-      "ties": 1,
-      "wins": 1
-     },
      "Q": {
       "better": "up",
       "effect": 0.20975377044488408,
@@ -1005,174 +417,6 @@
       "losses": 0,
       "mean": 3.4440087855068904,
       "median": 0.0,
-      "n": 3,
-      "ties": 2,
-      "wins": 1
-     },
-     "Y": {
-      "better": "up",
-      "effect": 0.7766930126614192,
-      "interval": [
-       0.0,
-       0.4980781557291465
-      ],
-      "losses": 0,
-      "mean": 0.2030714714611482,
-      "median": 0.1111362586542981,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "avoidable_misses": {
-      "better": "down",
-      "effect": -0.5773502691896257,
-      "interval": [
-       -1.0,
-       0.0
-      ],
-      "losses": 1,
-      "mean": -0.3333333333333333,
-      "median": 0,
-      "n": 3,
-      "ties": 2,
-      "wins": 0
-     },
-     "base": {
-      "better": "up",
-      "effect": 0.20975377044488408,
-      "interval": [
-       -2.018181818181816,
-       3.2241274458884845
-      ],
-      "losses": 1,
-      "mean": 0.5501321196789727,
-      "median": 0.4444507313302495,
-      "n": 3,
-      "ties": 1,
-      "wins": 1
-     },
-     "cautions": {
-      "better": "down",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "exceptional": {
-      "better": "up",
-      "effect": 0.5773502691896257,
-      "interval": [
-       0.0,
-       1.0
-      ],
-      "losses": 0,
-      "mean": 0.3333333333333333,
-      "median": 0,
-      "n": 3,
-      "ties": 2,
-      "wins": 1
-     },
-     "exceptional_recall": {
-      "better": "up",
-      "effect": 0.5773502691896257,
-      "interval": [
-       0.0,
-       33.33333333333333
-      ],
-      "losses": 0,
-      "mean": 11.111111111111109,
-      "median": 0.0,
-      "n": 3,
-      "ties": 2,
-      "wins": 1
-     },
-     "first_exceptional": {
-      "better": "down",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "ndcg3": {
-      "better": "up",
-      "effect": 0.5773502691896257,
-      "interval": [
-       0.0,
-       15.791035251512795
-      ],
-      "losses": 0,
-      "mean": 5.263678417170932,
-      "median": 0.0,
-      "n": 3,
-      "ties": 2,
-      "wins": 1
-     },
-     "strong": {
-      "better": "up",
-      "effect": 0.0,
-      "interval": [
-       -1.0,
-       1.0
-      ],
-      "losses": 1,
-      "mean": 0.0,
-      "median": 0,
-      "n": 3,
-      "ties": 1,
-      "wins": 1
-     },
-     "strong_precision": {
-      "better": "up",
-      "effect": -0.23103299752954254,
-      "interval": [
-       -8.727272727272734,
-       4.166666666666671
-      ],
-      "losses": 1,
-      "mean": -1.5202020202020208,
-      "median": 0.0,
-      "n": 3,
-      "ties": 1,
-      "wins": 1
-     },
-     "supporting": {
-      "better": null,
-      "effect": -0.5773502691896257,
-      "interval": [
-       -1.0,
-       0.0
-      ],
-      "losses": 1,
-      "mean": -0.3333333333333333,
-      "median": 0,
-      "n": 3,
-      "ties": 2,
-      "wins": 0
-     },
-     "weak": {
-      "better": "down",
-      "effect": 0.5773502691896258,
-      "interval": [
-       0.0,
-       3.0
-      ],
-      "losses": 0,
-      "mean": 1.0,
-      "median": 0,
       "n": 3,
       "ties": 2,
       "wins": 1
@@ -1341,92 +585,12 @@
     "collections_gained": 1,
     "collections_lost": [],
     "counts": {
-     "authors": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "cards": {
-      "interval": [
-       0.0,
-       3.0
-      ],
-      "mean": 1,
-      "n": 3
-     },
-     "collections": {
-      "interval": [
-       0.0,
-       1.0
-      ],
-      "mean": 0.3333333333333333,
-      "n": 3
-     },
-     "corroboration": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
      "distinct": {
       "interval": [
        0.0,
        0.0
       ],
       "mean": 0,
-      "n": 3
-     },
-     "elaboration": {
-      "interval": [
-       0.0,
-       3.0
-      ],
-      "mean": 1,
-      "n": 3
-     },
-     "most_from_collection": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "most_from_work": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "none": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "repetition": {
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "mean": 0,
-      "n": 3
-     },
-     "work_share": {
-      "interval": [
-       -1.0909090909090917,
-       0.0
-      ],
-      "mean": -0.3636363636363639,
       "n": 3
      },
      "works": {
@@ -1463,48 +627,6 @@
      "weak": 2
     },
     "measures": {
-     "C": {
-      "better": "up",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0.0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "H": {
-      "better": "up",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0.0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "P": {
-      "better": "up",
-      "effect": -0.6575398870387594,
-      "interval": [
-       -10.090909090909093,
-       2.0833333333333286
-      ],
-      "losses": 2,
-      "mean": -4.002525252525255,
-      "median": -4.0,
-      "n": 3,
-      "ties": 0,
-      "wins": 1
-     },
      "Q": {
       "better": "up",
       "effect": 0.16769224230060237,
@@ -1529,174 +651,6 @@
       "losses": 0,
       "mean": 4.061636855405084,
       "median": 0.0,
-      "n": 3,
-      "ties": 2,
-      "wins": 1
-     },
-     "Y": {
-      "better": "up",
-      "effect": -0.1909498885994044,
-      "interval": [
-       -0.5504614926406077,
-       0.30268717672748835
-      ],
-      "losses": 1,
-      "mean": -0.08259143863770646,
-      "median": 0.0,
-      "n": 3,
-      "ties": 2,
-      "wins": 0
-     },
-     "avoidable_misses": {
-      "better": "down",
-      "effect": 0.21821789023599236,
-      "interval": [
-       -1.0,
-       2.0
-      ],
-      "losses": 1,
-      "mean": 0.3333333333333333,
-      "median": 0,
-      "n": 3,
-      "ties": 1,
-      "wins": 1
-     },
-     "base": {
-      "better": "up",
-      "effect": 0.16769224230060237,
-      "interval": [
-       -2.018181818181816,
-       2.717857796704436
-      ],
-      "losses": 1,
-      "mean": 0.3973381464570546,
-      "median": 0.4923384608485435,
-      "n": 3,
-      "ties": 1,
-      "wins": 1
-     },
-     "cautions": {
-      "better": "down",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "exceptional": {
-      "better": "up",
-      "effect": 1.0,
-      "interval": [
-       0.0,
-       2.0
-      ],
-      "losses": 0,
-      "mean": 1.0,
-      "median": 1,
-      "n": 3,
-      "ties": 1,
-      "wins": 2
-     },
-     "exceptional_recall": {
-      "better": "up",
-      "effect": 0.9072647087265548,
-      "interval": [
-       0.0,
-       33.33333333333333
-      ],
-      "losses": 0,
-      "mean": 15.277777777777777,
-      "median": 12.5,
-      "n": 3,
-      "ties": 1,
-      "wins": 2
-     },
-     "first_exceptional": {
-      "better": "down",
-      "effect": null,
-      "interval": [
-       0.0,
-       0.0
-      ],
-      "losses": 0,
-      "mean": 0.0,
-      "median": 0,
-      "n": 3,
-      "ties": 3,
-      "wins": 0
-     },
-     "ndcg3": {
-      "better": "up",
-      "effect": 0.5773502691896257,
-      "interval": [
-       0.0,
-       28.305134612119645
-      ],
-      "losses": 0,
-      "mean": 9.435044870706548,
-      "median": 0.0,
-      "n": 3,
-      "ties": 2,
-      "wins": 1
-     },
-     "strong": {
-      "better": "up",
-      "effect": -0.8728715609439694,
-      "interval": [
-       -3.0,
-       0.0
-      ],
-      "losses": 2,
-      "mean": -1.3333333333333333,
-      "median": -1,
-      "n": 3,
-      "ties": 1,
-      "wins": 0
-     },
-     "strong_precision": {
-      "better": "up",
-      "effect": -0.5780167797441444,
-      "interval": [
-       -8.727272727272734,
-       4.166666666666671
-      ],
-      "losses": 2,
-      "mean": -4.186868686868688,
-      "median": -8.0,
-      "n": 3,
-      "ties": 0,
-      "wins": 1
-     },
-     "supporting": {
-      "better": null,
-      "effect": 0.21821789023599236,
-      "interval": [
-       -1.0,
-       2.0
-      ],
-      "losses": 1,
-      "mean": 0.3333333333333333,
-      "median": 0,
-      "n": 3,
-      "ties": 1,
-      "wins": 1
-     },
-     "weak": {
-      "better": "down",
-      "effect": 0.5773502691896258,
-      "interval": [
-       0.0,
-       3.0
-      ],
-      "losses": 0,
-      "mean": 1.0,
-      "median": 0,
       "n": 3,
       "ties": 2,
       "wins": 1
@@ -2749,7 +1703,6 @@
   ],
   "experiment": "exp007",
   "fingerprint": "20fff948e733e28f9bd1dbd8eaf03c4342d0acdc",
-  "flips": [],
   "fulfilment": [
    {
     "asks": "What the Church teaches",
@@ -3086,8 +2039,8 @@
      ],
      "left_out_reused": 0,
      "lost_to_failed_tries": 10.0,
-     "max": 0.0,
-     "mean": 0.0,
+     "max": 0.001,
+     "mean": 0.000125,
      "median": 0.0,
      "min": 0.0,
      "n": 8,
@@ -3324,13 +2277,13 @@
       {
        "case_id": "legacy-019",
        "draw": 0,
-       "seconds": 0.0
+       "seconds": 0.001
       }
      ],
      "left_out_reused": 0,
-     "lost_to_failed_tries": 5.0,
-     "max": 0.0,
-     "mean": 0.0,
+     "lost_to_failed_tries": 5.002,
+     "max": 0.001,
+     "mean": 0.00025,
      "median": 0.0,
      "min": 0.0,
      "n": 8,
@@ -3557,7 +2510,7 @@
       {
        "case_id": "legacy-007",
        "draw": 0,
-       "seconds": 0.0
+       "seconds": 0.001
       },
       {
        "case_id": "new-019",
@@ -3572,8 +2525,8 @@
      ],
      "left_out_reused": 0,
      "lost_to_failed_tries": 10.0,
-     "max": 0.0,
-     "mean": 0.0,
+     "max": 0.001,
+     "mean": 0.000125,
      "median": 0.0,
      "min": 0.0,
      "n": 8,
@@ -3920,245 +2873,12 @@
    "usd_source": "production's cost log, 2 searches of nin"
   },
   "run_id": "exp007-rehearsal",
-  "special": [
-   {
-    "case_id": "new-019",
-    "profile": "gap",
-    "question": "What does C. S. Lewis say about pain in ",
-    "result": {
-     "claude-haiku-5-5-low": {
-      "abstained": false,
-      "justified": null,
-      "misleading": [],
-      "weak_burden": 0.04
-     },
-     "gpt-5.6-luna-medium": {
-      "abstained": false,
-      "justified": null,
-      "misleading": [],
-      "weak_burden": 0.04
-     },
-     "gpt-5.6-luna-medium-saved-exp006": {
-      "abstained": false,
-      "justified": null,
-      "misleading": [],
-      "weak_burden": 0.08
-     },
-     "gpt-6-luna-medium": {
-      "abstained": false,
-      "justified": null,
-      "misleading": [],
-      "weak_burden": 0.0
-     },
-     "gpt-6-luna-none": {
-      "abstained": false,
-      "justified": null,
-      "misleading": [],
-      "weak_burden": 0.0
-     },
-     "gpt-6.1-terra-low": {
-      "abstained": false,
-      "justified": null,
-      "misleading": [],
-      "weak_burden": 0.04
-     }
-    }
-   }
-  ],
   "title": "Which model should do the final ranking?",
   "volumes": [
    1000,
    10000,
    100000
-  ],
-  "weights": {
-   "balanced": {
-    "comparisons": [
-     {
-      "asks": "GPT-6 Luna, no reasoning instead of GPT-",
-      "exploratory": false,
-      "first": "gpt-5.6-luna-medium",
-      "interval": [
-       -1.2093660191546718,
-       2.797280393165181
-      ],
-      "losses": 1,
-      "mean": 0.6475845582691875,
-      "n": 3,
-      "second": "gpt-6-luna-none",
-      "strict_interval": [
-       -1.2093660191546718,
-       2.797280393165181
-      ],
-      "ties": 1,
-      "wins": 1
-     },
-     {
-      "asks": "GPT-6 Luna, medium instead of GPT-5.6 Lu",
-      "exploratory": false,
-      "first": "gpt-5.6-luna-medium",
-      "interval": [
-       -1.5136363636363654,
-       2.682622220275988
-      ],
-      "losses": 1,
-      "mean": 0.5012377027901636,
-      "n": 3,
-      "second": "gpt-6-luna-medium",
-      "strict_interval": [
-       -1.5136363636363654,
-       2.682622220275988
-      ],
-      "ties": 1,
-      "wins": 1
-     },
-     {
-      "asks": "Claude Haiku 5.5, low instead of GPT-5.6",
-      "exploratory": false,
-      "first": "gpt-5.6-luna-medium",
-      "interval": [
-       -1.5136363636363654,
-       2.3361353430256884
-      ],
-      "losses": 1,
-      "mean": 0.39851213824494397,
-      "n": 3,
-      "second": "claude-haiku-5-5-low",
-      "strict_interval": [
-       -1.5136363636363654,
-       2.3361353430256884
-      ],
-      "ties": 1,
-      "wins": 1
-     }
-    ],
-    "questions": 3
-   },
-   "original": {
-    "comparisons": [
-     {
-      "asks": "GPT-6 Luna, no reasoning instead of GPT-",
-      "exploratory": false,
-      "first": "gpt-5.6-luna-medium",
-      "interval": [
-       -1.591390738137136,
-       3.3192891093787864
-      ],
-      "losses": 1,
-      "mean": 0.7324963879682068,
-      "n": 3,
-      "second": "gpt-6-luna-none",
-      "strict_interval": [
-       -1.591390738137136,
-       3.3192891093787864
-      ],
-      "ties": 1,
-      "wins": 1
-     },
-     {
-      "asks": "GPT-6 Luna, medium instead of GPT-5.6 Lu",
-      "exploratory": false,
-      "first": "gpt-5.6-luna-medium",
-      "interval": [
-       -2.018181818181816,
-       3.2241274458884845
-      ],
-      "losses": 1,
-      "mean": 0.5501321196789727,
-      "n": 3,
-      "second": "gpt-6-luna-medium",
-      "strict_interval": [
-       -2.018181818181816,
-       3.2241274458884845
-      ],
-      "ties": 1,
-      "wins": 1
-     },
-     {
-      "asks": "Claude Haiku 5.5, low instead of GPT-5.6",
-      "exploratory": false,
-      "first": "gpt-5.6-luna-medium",
-      "interval": [
-       -2.018181818181816,
-       2.717857796704422
-      ],
-      "losses": 1,
-      "mean": 0.39733814645704985,
-      "n": 3,
-      "second": "claude-haiku-5-5-low",
-      "strict_interval": [
-       -2.018181818181816,
-       2.717857796704422
-      ],
-      "ties": 1,
-      "wins": 1
-     }
-    ],
-    "questions": 3
-   },
-   "reader": {
-    "comparisons": [
-     {
-      "asks": "GPT-6 Luna, no reasoning instead of GPT-",
-      "exploratory": false,
-      "first": "gpt-5.6-luna-medium",
-      "interval": [
-       -1.177720088051018,
-       2.1752716769515814
-      ],
-      "losses": 1,
-      "mean": 0.44726868816611426,
-      "n": 3,
-      "second": "gpt-6-luna-none",
-      "strict_interval": [
-       -1.177720088051018,
-       2.1752716769515814
-      ],
-      "ties": 1,
-      "wins": 1
-     },
-     {
-      "asks": "GPT-6 Luna, medium instead of GPT-5.6 Lu",
-      "exploratory": false,
-      "first": "gpt-5.6-luna-medium",
-      "interval": [
-       -1.5136363636363654,
-       2.14111699466352
-      ],
-      "losses": 1,
-      "mean": 0.31888368994176614,
-      "n": 3,
-      "second": "gpt-6-luna-medium",
-      "strict_interval": [
-       -1.5136363636363654,
-       2.14111699466352
-      ],
-      "ties": 1,
-      "wins": 1
-     },
-     {
-      "asks": "Claude Haiku 5.5, low instead of GPT-5.6",
-      "exploratory": false,
-      "first": "gpt-5.6-luna-medium",
-      "interval": [
-       -1.5136363636363654,
-       1.7544128893469662
-      ],
-      "losses": 1,
-      "mean": 0.19955986740657275,
-      "n": 3,
-      "second": "claude-haiku-5-5-low",
-      "strict_interval": [
-       -1.5136363636363654,
-       1.7544128893469662
-      ],
-      "ties": 1,
-      "wins": 1
-     }
-    ],
-    "questions": 3
-   }
-  }
+  ]
  },
  "questions": [
   {
