@@ -199,7 +199,7 @@ def losses(cases: Mapping[str, tuple[Sequence[Step], Mapping[str, int]]], cutoff
 
 
 async def possible(ev: analysis._Evidence, cases: Sequence[str], arm: Arm) -> dict[str, float | None]:
-    """The most the site's rules allow: the candidates in the order of their grades."""
+    """What the site's rules give when the candidates come in the order of their grades."""
     rows = []
     for c in cases:
         f, grades = ev.frozen_for(c), ev.grades[c]
@@ -310,7 +310,8 @@ async def write(run_id: str, home: Path | None = None) -> dict[str, Any]:
             "passing": [mean(sum(s >= t for s in scores[a][c].values()) for c in rows) for t in GRID]})
     length = next((s["curves"]["length"][GRID.index(round(s["cutoff"], 2))] for s in setups if s["baseline"]), None)
     for s in setups:  # the cut-off whose lists are as long as the baseline's, so length explains nothing
-        s["as_long"] = None if length is None else min(GRID, key=lambda t: abs(s["curves"]["length"][GRID.index(t)] - length))
+        s["as_long"] = None if length is None else min(
+            GRID, key=lambda t: (round(abs(s["curves"]["length"][GRID.index(t)] - length), 9), abs(t - s["cutoff"])))
     out = {"run_id": run_id, "grid": list(GRID), "site_cutoff": settings.listwise_include_floor,
            "place_kept_from": settings.guarantee_min_score, "baseline": base, "measures": MEASURES, "losses": LOSSES,
            "questions": [{"case_id": c, "question": ev.cases[c].question} for c in rows],

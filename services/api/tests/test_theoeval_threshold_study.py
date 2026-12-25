@@ -163,3 +163,11 @@ def test_two_rankings_are_compared_by_kind_of_passage(home):
     assert "pairs in the right order" in text(d)
     with pytest.raises(ArtifactError, match="no setup"):
         asyncio.run(compare(RUN, LUNA, "nope", home))
+
+
+def test_luck_in_a_tie_changes_no_score_for_the_first_places():
+    from theoeval.threshold_study.behaviour import ndcg
+
+    grades = {"a": 4, "b": 0}
+    level = [ndcg(dict.fromkeys(order, 0.5), grades, 1) for order in (("a", "b"), ("b", "a"))]
+    assert level == [50, 50]

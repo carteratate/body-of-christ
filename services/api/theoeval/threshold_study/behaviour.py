@@ -26,6 +26,7 @@ from theoeval.threshold_study.study import repeats
 TOPS = (3, 5, 10)
 FIFTHS = 5
 Scores = Mapping[str, float]
+Measure = Callable[[Scores, Mapping[str, int]], float | None]
 
 
 def places(values: Scores) -> dict[str, float]:
@@ -42,22 +43,31 @@ def ordered(scores: Scores, grades: Mapping[str, int]) -> float | None:
 
 
 def ndcg(scores: Scores, grades: Mapping[str, int], n: int) -> float | None:
-    """How close the first ``n`` by score alone come to the best ``n`` there are, the first counting most."""
-    gain = lambda g: sum((2**x - 1) / log2(k + 2) for k, x in enumerate(g[:n]))  # noqa: E731
-    best = gain(sorted(grades.values(), reverse=True))
-    return 100 * gain([grades[i] for i in sorted(scores, key=lambda i: -scores[i])]) / best if best else None
+    """How close the first ``n`` by score alone come to the best ``n`` there are, the first counting
+    most. Passages with the same score share the places they fill, so luck in a tie changes nothing."""
+    worth = [2 ** grades[i] - 1.0 for i in sorted(scores, key=lambda i: -scores[i])]
+    level = sorted(scores.values(), reverse=True)
+    even = [mean(w for w, s in zip(worth, level, strict=True) if s == x) for x in level]
+    gain = lambda w: sum(x / log2(k + 2) for k, x in enumerate(w[:n]))  # noqa: E731
+    best = gain(sorted(worth, reverse=True))
+    return 100 * gain(even) / best if best else None
 
 
-def noise(answers: Mapping[str, Sequence[Scores]], grades: Mapping[str, Mapping[str, int]]) -> dict[str, float] | None:
-    """How much of the ordering one answer loses to chance: the average of several answers
+def noise(answers: Mapping[str, Sequence[Scores]], grades: Mapping[str, Mapping[str, int]],
+          measure: Measure = ordered) -> dict[str, float] | None:
+    """How much of ``measure`` one answer loses to chance: the average of several answers
     against one. ``endless`` carries that on to infinitely many, chance falling as 1/n."""
     cases = [c for c, a in answers.items() if len(a) > 1]
     if not cases:
         return None
     n = min(len(answers[c]) for c in cases)
-    one = mean(ordered(a, grades[c]) or 0 for c in cases for a in answers[c][:n])
-    avg = mean(ordered({i: mean(a[i] for a in answers[c][:n]) for i in grades[c]}, grades[c]) or 0 for c in cases)
+    one = mean(measure(a, grades[c]) or 0 for c in cases for a in answers[c][:n])
+    avg = mean(measure({i: mean(a[i] for a in answers[c][:n]) for i in grades[c]}, grades[c]) or 0 for c in cases)
     return {"questions": len(cases), "answers": n, "one": one, "averaged": avg, "endless": one + (avg - one) / (1 - 1 / n)}
+
+
+def head(n: int) -> Measure:
+    return lambda s, g: ndcg(s, g, n)
 
 
 def tilts(rows: Sequence[Mapping[str, Any]], by: Callable[[Mapping[str, Any]], str], a: str, b: str,
@@ -106,14 +116,17 @@ async def compare(run_id: str, a: str, b: str, home: Path | None = None) -> dict
     long = sorted(r["words"] for r in rows)
     cuts = [long[len(long) * q // FIFTHS] for q in range(1, FIFTHS)]
 
-    def gap(measure: Callable[[Scores, Mapping[str, int]], float | None]) -> dict[str, Any]:
+    def gap(measure: Measure) -> dict[str, Any]:
         v = {k: {c: measure(scores[k][c], grades[c]) or 0.0 for c in cases} for k in (a, b)}
         got = paired({c: v[a][c] - v[b][c] for c in cases}, families)
         return {a: mean(v[a].values()), b: mean(v[b].values()), "difference": got["mean"], "interval": got["ranges"][0],
                 "each": {c: v[a][c] - v[b][c] for c in cases}}
 
-    def head(n: int) -> Callable[[Scores, Mapping[str, int]], float | None]:
-        return lambda s, g: ndcg(s, g, n)
+    def early(wanted: Callable[[str, str], bool]) -> float | None:
+        got = [n < len(ev.frozen_for(c).order) / FIFTHS for c in cases for n, i in enumerate(ev.frozen_for(c).order) if wanted(c, i)]
+        return 100 * mean(got) if got else None
+
+    ten = {k: {c: set(sorted(s, key=lambda i: -s[i])[:10]) for c, s in x.items()} for k, x in scores.items()}
 
     held = await repeats(run, home, {k: ev.design.by_id[k] for k in (a, b)}, grades)
     luck = {}
@@ -122,11 +135,13 @@ async def compare(run_id: str, a: str, b: str, home: Path | None = None) -> dict
         for _, x in sorted(draws.items()):
             for c, r in x.items():
                 answers[c].append({p.chunk_id: p.reranker_score for p in r})
-        luck[k] = noise(answers, grades)
+        luck[k] = {"ordering": noise(answers, grades), "first_5": noise(answers, grades, head(5))}
     return {
         "run_id": run.path.name, "setups": [a, b], "questions": len(cases), "noise": luck,
         "ordering": gap(ordered), "first": {str(n): gap(head(n)) for n in TOPS},
         "tops": {k: {str(n): {str(g): tops(scores[k], grades, n)[g] for g in range(5)} for n in TOPS} for k in (a, b)},
+        "from_first_fifth": {"exceptional": early(lambda c, i: grades[c][i] == 4),
+                             **{k: early(lambda c, i, k=k: i in ten[k][c]) for k in (a, b)}},
         "place_in_prompt": tilts(rows, lambda r: f"fifth {r['fifth'] + 1}", a, b, families),
         "collection": tilts(rows, lambda r: r["collection"], a, b, families),
         "length": tilts(rows, lambda r: f"fifth {1 + sum(r['words'] >= x for x in cuts)}", a, b, families),
@@ -137,14 +152,18 @@ def text(d: Mapping[str, Any]) -> str:
     a, b = d["setups"]
     span = lambda x: f"{x['interval'][0]:+.1f} to {x['interval'][1]:+.1f}" if x["interval"] else "no range"  # noqa: E731
     out = [f"{a} against {b}, {d['questions']} questions of {d['run_id']}",
-           f"pairs in the right order: {d['ordering'][a]:.1f}% and {d['ordering'][b]:.1f}% ({span(d['ordering'])})"]
+           f"pairs in the right order: {d['ordering'][a]:.1f}% and {d['ordering'][b]:.1f}% ({span(d['ordering'])}); "
+           f"{a} better on {sum(x > 0 for x in d['ordering']['each'].values())}, {b} on {sum(x < 0 for x in d['ordering']['each'].values())}"]
     for n, x in d["first"].items():
         out.append(f"first {n}: {x[a]:.1f} and {x[b]:.1f} of 100 ({span(x)}); grades 4 to 0: "
                    + " and ".join("/".join(str(d["tops"][k][n][str(g)]) for g in range(4, -1, -1)) for k in (a, b)))
-    for k, x in d["noise"].items():
-        if x:
-            out.append(f"chance, {k}: one answer orders {x['one']:.1f}% right, {x['answers']} averaged {x['averaged']:.1f}%, "
-                       f"endlessly many about {x['endless']:.1f}% ({x['questions']} questions)")
+    for k, both in d["noise"].items():
+        for what, x in both.items():
+            if x:
+                out.append(f"chance, {what}, {k}: one answer {x['one']:.1f}, {x['answers']} averaged {x['averaged']:.1f}, "
+                           f"endlessly many about {x['endless']:.1f} ({x['questions']} questions)")
+    out.append("share that stood in the first fifth of the prompt: " + ", ".join(
+        f"{'exceptional passages' if k == 'exceptional' else 'first ten of ' + k} {x:.0f}%" for k, x in d["from_first_fifth"].items() if x is not None))
     for name in ("place_in_prompt", "collection", "length", "grade"):
         out.append(f"\n{name.replace('_', ' ')}: tilt of each (+ = too high), then the difference")
         out += [f"  {k:16} {x['passages']:5} passages {x[a]:+6.1f} {x[b]:+6.1f}   {x['difference']:+5.1f} ({span(x)})" for k, x in d[name].items()]

@@ -10,8 +10,8 @@ Dashboard: [thresholds, all four models](http://lenovo:3100/runs/exp007-stage-2/
 - **GPT-6 Luna's shortfall is in how it orders passages, not in the threshold.** At 0.30 it trails Terra by 3.1 points of 75. Give each
   model its own best threshold and the gap is 3.5. Give Luna the ideal threshold for every single question, which nobody could do in
   practice, and it still scores 59.8 against Terra's 61.8 at 0.30.
-- **The 890 passages Luna rejects are mostly not a loss.** With no threshold at all, Luna's lists would regain no exceptional passage and
-  5 strong ones over 28 questions. The rest would have lost their places to the site's limits anyway.
+- **The passages Luna rejects are mostly not a loss.** It scores 896 candidates under 0.30 on these 28 questions. With no threshold at all, about 735 would
+  still be kept out by the site's limits. The 161 that would come back are mostly poor: none exceptional, 5 strong, 34 supporting and 122 weak.
 - **Lowering Luna's threshold makes its lists worse.** At 0.10, −1.3 of 100 (−2.1 to −0.6). It lets in mostly weak cards.
 - **Raising it is unproven.** At 0.45 the score rises by 0.7 (0.2 to 1.2), but that is on the questions 0.45 was picked on, the estimate for
   other questions does not exclude zero, and the judge comparing lists side by side leaned to the longer 0.30 list, 10 to 6.
@@ -71,16 +71,16 @@ Readers see the score as a percentage. If Luna replaced production's model with 
 | 0.45 | 77.6 | +0.7 (0.2 to 1.2) | 16.6 | 0.6 | 4.2 | 7.2 | 4.6 | 7.3 |
 
 Side by side, 0.30 was preferred on 10 questions, 0.45 on 6, 6 were ties and 6 lists were the same. That is no clear result, but its reasons are informative:
-the lists share their first 10 to 20 cards, and the judge usually found something new in the extra ones (a Gospel text on the death penalty, Hilton on
+the lists open with the same cards (from 2 to 22 of them), and the judge usually found something new in the extra ones (a Gospel text on the death penalty, Hilton on
 confession). Our score counts such a card as a loss of precision. **The two measures disagree about cards scored 0.30 to 0.45**, so the numbers here do not justify removing them.
 
 ## Recommendation
 
 | Model | Threshold | Why |
 |---|---|---|
-| Production | keep 0.30 | +0.5 at most for a higher one, not checked on whole lists |
+| Production | keep 0.30 | a higher one might gain about 0.5 (0.1 to 1.0); not checked on whole lists |
 | GPT-6 Luna | keep 0.30 | lower is worse; the judge does not back higher |
-| Haiku | keep 0.30 | as production |
+| Haiku | keep 0.30 | the same: about 0.5 (0.1 to 0.8), not checked |
 | Terra | keep 0.30 | would gain most (+0.9) from about 0.45; worth judging only if Terra is ever adopted |
 
 For Experiment 009 the threshold stays at 0.30, and every prompt is also compared without any threshold.

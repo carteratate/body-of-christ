@@ -222,7 +222,7 @@ export function ThresholdStudy({ study: d }: { study: Study }) {
           </li>
           <li>
             <strong>Gain on questions it was not chosen on:</strong> the best threshold is picked without one question (and its close relatives), then
-            read on that question, for each in turn. The range is where the true gain lies with 95 chances in 100.
+            read on that question, for each in turn. The range shows how far the average moves when the questions are drawn again; one that includes 0 is no clear gain.
           </li>
           <li>
             <strong>Better in random halves:</strong> how often a threshold picked on half the questions beat today&apos;s on the other half.

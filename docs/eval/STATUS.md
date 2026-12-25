@@ -10,7 +10,7 @@ Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.m
   threshold. Lowering Luna's threshold makes its lists worse; raising it is unproven. Keep 0.30 for every model.
   [`experiment-008.md`](experiment-008.md), how to repeat it: [`threshold-study.md`](threshold-study.md).
 - **009, instructions for GPT-6 Luna**: Luna puts on-topic background above passages that answer the question, and about half of its
-  gap in ordering is chance. Three prompts are drafted. **None has been sent to a model, and none may be until Carter approves.** [`experiment-009.md`](experiment-009.md).
+  gap in ordering looks like chance. Three prompts are drafted. **None has been sent to a model, and none may be until Carter approves.** [`experiment-009.md`](experiment-009.md).
 - **007, which AI model does the final ranking** ($3.06): Terra scores clearly better (+2.9 of 100) and doubles the cost of a search. Luna
   without reasoning saves 8 seconds and 15% of the cost. Claude Haiku 5.5 is not worth taking further.
   [`experiment-007.md`](experiment-007.md); adding a model takes one line: [`model-comparison.md`](model-comparison.md).
