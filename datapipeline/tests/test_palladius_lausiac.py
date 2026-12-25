@@ -6,7 +6,7 @@ import pytest
 
 from ingest import palladius_lausiac as pl
 from normalize.roman import to_roman
-from ocr.fixes import TEXTS_DIR, read_text
+from ocr.fixes import read_text
 
 def _text(*paragraphs: str) -> dict:
     return {"metadata": {"text_source": "ocr", "scan_id": pl.SCAN},
@@ -47,8 +47,6 @@ def test_section_numbers_and_dashes_are_cleaned():
     assert pl._clean("[ [1] THIS Elpidius had a disciple.]") == "[THIS Elpidius had a disciple.]"
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{pl.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_work_builds():
     doc = pl.build_document()
     assert (doc.author, doc.collection, doc.year) == ("Palladius", "church-fathers", 420)
@@ -61,7 +59,5 @@ def test_the_work_builds():
     assert not any(f"[{n}]" in text for n in range(1, 40))
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{pl.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_text_passed_its_gate():
     assert read_text(pl.WORK)["gate"] == "pass"

@@ -145,6 +145,3 @@ def build_document() -> Document:
 
 def build_documents() -> list[Document]:
     return [build_document()]
-
-
-__all__ = ["BOOKS", "VOLUMES", "build_document", "build_documents", "sections"]

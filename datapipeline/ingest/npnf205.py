@@ -18,9 +18,10 @@ lines, said by the label or the document's title.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from ingest.common import direct_blocks
+from ingest.quoted_documents import Head, attr_title as _attr_title, text as _text
 
 FILE = "npnf205.xml"
 
@@ -44,33 +45,6 @@ LETTER_TITLES = {"viii.i.i": ("Letter I", "To his brother Peter, Bishop of Sebas
 NAMED = {"x.ii.ii.i": "To his brother Peter", "viii.v": "On \u201cNot Three Gods\u201d",
          # The sermon's own title, which the volume prints under the editors' one.
          "xii.iii": "On the Baptism of Christ: A Sermon for the Day of the Lights"}
-
-
-@dataclass
-class Head:
-    number: str | None
-    title: str
-    lines: list = field(default_factory=list)
-    notes: list = field(default_factory=list)
-
-
-def _texts(e):
-    if e.tag == "note":
-        return
-    if e.text:
-        yield e.text
-    for c in e:
-        yield from _texts(c)
-        if c.tail:
-            yield c.tail
-
-
-def _text(block) -> str:
-    return " ".join("".join(_texts(block)).split())
-
-
-def _attr_title(elem) -> str:
-    return " ".join((elem.get("title") or "").split()).rstrip(" .")
 
 
 def head(elem, parent_map) -> Head:

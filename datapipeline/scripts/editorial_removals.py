@@ -22,7 +22,7 @@ NPNF Augustine volumes'):
 - and it keeps 1.10b's per-document note counts in step with the build.
 
 Every entry's `judgment` is the sentence of the removed text that holds an authenticity
-word (`ingest.editorial.judgment`), unless `NOT_JUDGMENTS` records that the sentence was
+word (`ingest.editorial.judgments`), unless `NOT_JUDGMENTS` records that the sentence was
 read and is not one. Each judgment is copied into its work's
 `attribution.editorial_judgments` in works.json with the verdict `VERDICTS` gives it
 (rule G: judgments first). `--dry-run` prints the counts and the judgments found.

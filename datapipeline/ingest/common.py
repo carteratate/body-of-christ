@@ -2,17 +2,8 @@ from __future__ import annotations
 import bisect
 import re
 from copy import deepcopy
-from dataclasses import dataclass, field
 from xml.etree.ElementTree import tostring as et_tostring  # serialization only — no parsing
 import defusedxml.ElementTree as ET  # safe parsing: blocks XXE and billion-laughs attacks
-
-
-@dataclass
-class ThmlDocument:
-    title: str
-    author: str | None
-    year: int | None
-    chunks: list[tuple[str, str, int, dict | None]] = field(default_factory=list)  # (content, reference, position, metadata)
 
 
 def _strip_tags(text: str) -> str:
@@ -64,7 +55,8 @@ def _without_notes(elem, mark: str = "", texts: list[str] | None = None):
 
 def _block_text(elem, mark: str = "", texts: list[str] | None = None) -> str:
     """One <p> or <verse> block as read for a passage, without notes. A verse block's
-    <l> lines are joined with a line break; anything else is one run of text."""
+    <l> lines are joined with a line break; anything else is one run of text. The removal
+    registry names this rule by its old name, `common._p_text_without_notes`."""
     elem = _without_notes(elem, mark, texts)
     if elem.tag != "verse":
         return _strip_tags(et_tostring(elem, encoding="unicode", method="xml"))
@@ -96,11 +88,6 @@ def _unmark(text: str) -> tuple[str, list[int]]:
     return stripped, [min(max(0, at - lead), len(stripped)) for at in offsets]
 
 
-def _p_text_without_notes(p) -> str:
-    """A <p>'s text with its <note> elements removed (1.10b)."""
-    return _block_text(p)
-
-
 BLOCK_TAGS = ("p", "verse")
 
 
@@ -126,10 +113,23 @@ def direct_blocks(elem) -> list:
     return [child for child in elem if child.tag in BLOCK_TAGS]
 
 
+def paragraph_locator(pid: str, div: str) -> str:
+    """A paragraph's id without its div's id in front (`ii.iii-p5` in div `ii.iii` is `p5`)."""
+    return pid[len(div) + 1:] if div and pid.startswith(div + "-") else pid
+
+
+def block_locator(block, div: str, k: int) -> str:
+    """A block's name in its div: its id's locator, or `n<k>`, its ordinal among the div's
+    blocks. Anchors and the editors' marks both name blocks so."""
+    return paragraph_locator(block.get("id") or "", div) or f"n{k}"
+
+
 def direct_blocks_text(elem, edit=None) -> tuple[str, list[tuple[int, str]]]:
-    """`_direct_p_text`, and each removed note as (the offset in that text where it
-    stood, its text), so a passage cut from it can count the notes it lost
-    (`editor_note_count`) and keep the scripture references as footnotes.
+    """The text of elem's direct <p> and <verse> children only, without notes (a book div
+    with paragraphs of its own must not repeat its chapters' text), and each removed note
+    as (the offset in that text where it stood, its text), so a passage cut from it can
+    count the notes it lost (`editor_note_count`) and keep the scripture references as
+    footnotes.
 
     `edit(block, text, notes)`, when given, edits each block's text as read with its
     note marks and returns it with the notes it keeps; an empty text drops the block
@@ -162,42 +162,6 @@ def direct_text_with_notes(elem) -> str:
     parts = [_strip_tags(et_tostring(c, encoding="unicode", method="xml"))
              for c in elem if c.tag == "p"]
     return "\n\n".join(t for t in parts if t)
-
-
-def _direct_p_text(elem) -> str:
-    """Concatenate text from only the DIRECT <p> and <verse> children of elem, without
-    notes.
-
-    Used for chapter content so a book-level div that has both intro paragraphs
-    and chapter sub-divs does not duplicate its chapters' text.
-    """
-    parts = [t for t in (_block_text(b) for b in direct_blocks(elem)) if t]
-    return "\n\n".join(parts)
-
-
-def _parse_author(creator: str) -> tuple[str, int | None]:
-    """
-    Parse 'Augustine, Saint, Bishop of Hippo (345-430)' or
-    'Athanasius, St. (c.296-c.373)' into (cleaned_name, death_year).
-    """
-    m = re.search(r"\(c?\.?\d{3,4}\??-c?\.?(\d{3,4})\)\s*$", creator)
-    year: int | None = None
-    if m:
-        try:
-            year = int(m.group(1))
-        except ValueError:
-            pass
-        creator = creator[: m.start()].strip().rstrip(",").strip()
-    return creator, year
-
-
-def _is_summa(root) -> bool:
-    head = root.find(".//electronicEdInfo")
-    if head is None:
-        return False
-    author_id = head.findtext("authorID") or ""
-    book_id = head.findtext("bookID") or ""
-    return author_id.strip() == "aquinas" and book_id.strip() == "summa"
 
 
 _DISPLAY_TRAILING_CLOSERS = frozenset('"\'\u2019\u201d')
@@ -255,7 +219,7 @@ def _display_break_kind(text: str, position: int, separator: str) -> int:
 
 
 def _choose_display_break(text: str, start: int, lower: int,
-                          hard_upper: int, soft_upper: int, max_chars: int) -> int:
+                          hard_upper: int, soft_upper: int) -> int:
     """Choose the strongest readable break without creating a small piece."""
     boundaries = []
     for match in re.finditer(r"\s+", text[start:soft_upper + 1]):
@@ -318,9 +282,7 @@ def split_display_passage(text: str, max_chars: int,
             start + max_chars + DISPLAY_PASSAGE_MAX_OVERSHOOT,
             len(text) - min_split_piece,
         )
-        end = _choose_display_break(
-            text, start, lower, hard_upper, soft_upper, max_chars
-        )
+        end = _choose_display_break(text, start, lower, hard_upper, soft_upper)
         k = bisect.bisect_right(kept, (end, len(text))) - 1
         if k >= 0 and kept[k][0] < end < kept[k][1]:
             end = kept[k][0] if kept[k][0] > start else kept[k][1]
@@ -337,44 +299,11 @@ def split_display_passage(text: str, max_chars: int,
     return pieces
 
 
-# Compatibility for callers outside the current collection builders. Display-passage
-# construction uses `split_display_passage`; this older overlap interface remains only
-# for legacy imports while they are retired.
-_MIN_TAIL_CHARS = 40
-_MAX_FALLBACK_SCAN = 500
-
-
-def _split_at_whitespace(text: str, target: int, overlap: int) -> list[str]:
-    target = max(1, target)
-    chunks: list[str] = []
-    start = 0
-    while start < len(text):
-        end = min(start + target, len(text))
-        if end < len(text):
-            ws = text.rfind(" ", start, end + _MAX_FALLBACK_SCAN)
-            if ws > start:
-                end = ws
-        chunks.append(text[start:end].strip())
-        if end >= len(text):
-            break
-        next_start = end - overlap
-        start = next_start if next_start > start else end
-    kept = [chunk for chunk in chunks if chunk]
-    if not overlap and len(kept) > 1 and len(kept[-1]) < _MIN_TAIL_CHARS:
-        kept[-2] = f"{kept[-2]} {kept[-1]}"
-        kept.pop()
-    return kept
-
 _SKIP_TITLES: frozenset[str] = frozenset({
     "title page", "contents", "table of contents", "preface",
     "editor's preface", "introductory notice", "introductory note",
     "elucidations", "indexes",
 })
-
-_GENERIC_CHAPTER_RE = re.compile(r"^Chapter [IVXLCDM]+$", re.IGNORECASE)
-
-_CEILING = 3500
-_CF_SPLIT_TARGET = 1800
 
 
 def _build_parent_map(root) -> dict:
@@ -384,247 +313,6 @@ def _build_parent_map(root) -> dict:
         for child in parent:
             parent_map[child] = parent
     return parent_map
-
-
-def _detect_chunk_level(root) -> int:
-    """Detect deepest div level (1-4) where most divs have direct <p> children."""
-    level_total: dict[int, int] = {1: 0, 2: 0, 3: 0, 4: 0}
-    level_with_p: dict[int, int] = {1: 0, 2: 0, 3: 0, 4: 0}
-
-    for level in range(1, 5):
-        for elem in root.iter(f"div{level}"):
-            if (elem.get("title") or "").strip().lower() in _SKIP_TITLES:
-                continue
-            level_total[level] += 1
-            if any(child.tag == "p" for child in elem):
-                level_with_p[level] += 1
-
-    for level in range(4, 0, -1):
-        total = level_total[level]
-        if total > 0 and level_with_p[level] / total > 0.5:
-            return level
-    return 1
-
-
-def _detect_is_multi_author(root) -> bool:
-    """True when the file groups content by multiple authors at div1 level.
-
-    Heuristic: if >1 div1 exists AND none match generic chapter/book patterns,
-    assume they represent different authors.
-    """
-    titles = [(d.get("title") or "").strip() for d in root.iter("div1")]
-    titles = [t for t in titles if t]
-
-    if len(titles) <= 1:
-        return False
-
-    # Check if titles look like chapters/books (not author names)
-    # Examples: "Book I", "Chapter 1", "Part III", "Volume II"
-    generic_patterns = re.compile(r"^(Book|Chapter|Part|Volume|Treatise)\s", re.IGNORECASE)
-    generic_count = sum(1 for t in titles if generic_patterns.match(t))
-
-    # If most titles are NOT generic chapter/book names, assume multi-author
-    return generic_count <= len(titles) * 0.3
-
-
-def _maybe_title_case(s: str) -> str:
-    return s.title() if s.isupper() else s
-
-
-def _short_author_name(full_name: str) -> str:
-    """'Augustine, Saint, Bishop of Hippo' → 'Augustine'."""
-    return full_name.split(",")[0].strip()
-
-
-def _parent_label(elem) -> str:
-    """Short breadcrumb label for a div: shorttitle, then title[:30]."""
-    st = (elem.get("shorttitle") or "").strip()
-    if st:
-        return st
-    return (elem.get("title") or "").strip()[:30]
-
-
-def _chunk_label(elem) -> str:
-    """Short reference label for a chunk-level div.
-
-    Preference order: shorttitle → title (if non-generic) → Chapter N → title.
-    Using 'n' to fabricate 'Chapter N' only when no meaningful title exists.
-    """
-    st = (elem.get("shorttitle") or "").strip()
-    if st:
-        return st
-    title = (elem.get("title") or "").strip()
-    if title and not _GENERIC_CHAPTER_RE.match(title):
-        return title[:50]
-    n = (elem.get("n") or "").strip()
-    if n:
-        return f"Chapter {n.upper()}"
-    return title[:50]
-
-
-def _build_reference(
-    doc: "ThmlDocument",
-    is_multi_author: bool,
-    chunk_elem,
-    ancestors: list,
-) -> str:
-    """Build the full ancestry citation string for a chunk.
-
-    Single-author: 'Augustine — The Confessions, Book I, Chapter I'
-    Multi-author:  'Clement Of Rome — First Epistle to the Corinthians, Chapter I'
-    """
-    chunk_lbl = _chunk_label(chunk_elem)
-
-    if is_multi_author:
-        if not ancestors:
-            return _maybe_title_case((chunk_elem.get("title") or "Unknown").strip())
-        author_lbl = _maybe_title_case((ancestors[0].get("title") or "").strip()) or "Unknown"
-        path = []
-        for anc in ancestors[1:]:
-            lbl = (anc.get("title") or "").strip()
-            if lbl:
-                path.append(lbl)
-        if chunk_lbl:
-            path.append(chunk_lbl)
-        return f"{author_lbl} — {', '.join(path)}" if path else author_lbl
-    else:
-        short_author = _short_author_name(doc.author or "") or "Unknown"
-        work = doc.title or "Unknown"
-        # When there are 2+ ancestor levels, skip the outermost (div1 volume/container)
-        # so references read "Book I, Chapter I" rather than "Volume I, Book I, Chapter I".
-        ref_ancestors = ancestors[1:] if len(ancestors) >= 2 else ancestors
-        path = []
-        for anc in ref_ancestors:
-            lbl = _parent_label(anc)
-            if lbl:
-                path.append(lbl)
-        if chunk_lbl:
-            path.append(chunk_lbl)
-        return f"{short_author} — {work}, {', '.join(path)}" if path else f"{short_author} — {work}"
-
-
-def _build_content_header(
-    chunk_elem,
-    ancestors: list,
-    generic_titles: bool,
-) -> str:
-    """Return the [breadcrumb] header line for a chunk's content field."""
-    if generic_titles:
-        parts = [_parent_label(a) for a in ancestors if _parent_label(a)]
-        chunk_lbl = _chunk_label(chunk_elem)
-        if chunk_lbl:
-            parts.append(chunk_lbl)
-        return f"[{', '.join(parts)}]" if parts else ""
-    else:
-        parent = ancestors[-1] if ancestors else None
-        parent_lbl = _parent_label(parent) if parent is not None else ""
-        chunk_title = (chunk_elem.get("title") or "").strip()[:120]
-        return f"[{parent_lbl}] {chunk_title}" if parent_lbl else chunk_title
-
-
-def _chunk_standard(root, doc: "ThmlDocument", min_length: int = 100) -> list[tuple[str, str, int, dict | None]]:
-    """Depth-adaptive chapter-level chunking with ancestry references."""
-    parent_map = _build_parent_map(root)
-    chunk_level = _detect_chunk_level(root)
-    is_multi_author = _detect_is_multi_author(root)
-
-    chunk_elems = [
-        e for e in root.iter(f"div{chunk_level}")
-        if (e.get("title") or "").strip().lower() not in _SKIP_TITLES
-    ]
-
-    # Detect generic chapter titles (e.g., Confessions: "Chapter I", "Chapter II")
-    content_titles = [(e.get("title") or "").strip() for e in chunk_elems if (e.get("title") or "").strip()]
-    generic_titles = bool(content_titles) and all(
-        _GENERIC_CHAPTER_RE.match(t) for t in content_titles
-    )
-
-    head_elem = root.find(".//electronicEdInfo")
-    author_id = (head_elem.findtext("authorID") if head_elem is not None else "") or ""
-    book_id = (head_elem.findtext("bookID") if head_elem is not None else "") or ""
-
-    chunks: list[tuple[str, str, int, dict | None]] = []
-    position = 0
-
-    for elem in chunk_elems:
-        content_text = _extract_p_text(elem)
-        if len(content_text) < min_length:
-            continue
-
-        # Collect ancestors root→parent (div elements only)
-        ancestors: list = []
-        current = parent_map.get(elem)
-        while current is not None and current.tag.startswith("div"):
-            ancestors.insert(0, current)
-            current = parent_map.get(current)
-
-        reference = _build_reference(doc, is_multi_author, elem, ancestors)
-        header = _build_content_header(elem, ancestors, generic_titles)
-        content = f"{header}\n\n{content_text}" if header else content_text
-
-        parent = ancestors[-1] if ancestors else None
-        metadata: dict = {
-            "author_id": author_id,
-            "book_id": book_id,
-            "div_depth": chunk_level,
-            "parent_shorttitle": _parent_label(parent) if parent is not None else "",
-            "chapter_title": (elem.get("title") or "").strip(),
-        }
-
-        if len(content) <= _CEILING:
-            chunks.append((content, reference, position, metadata))
-            position += 1
-        else:
-            parts = split_display_passage(content_text, _CF_SPLIT_TARGET)
-            total = len(parts)
-            for idx, part in enumerate(parts):
-                part_content = f"{header}\n\n{part}" if header else part
-                part_ref = f"{reference} ({idx + 1}/{total})" if total > 1 else reference
-                chunks.append((part_content, part_ref, position, metadata))
-                position += 1
-
-    return chunks
-
-
-def _chunk_summa(root, min_length: int = 50) -> list[tuple[str, str, int, dict | None]]:
-    """Chunk at div4 (Article) level for the Summa, with full Part→Treatise→Question breadcrumb."""
-    head_elem = root.find(".//electronicEdInfo")
-    author_id = (head_elem.findtext("authorID") if head_elem is not None else "") or ""
-    book_id = (head_elem.findtext("bookID") if head_elem is not None else "") or ""
-
-    chunks: list[tuple[str, str, int, dict | None]] = []
-    position = 0
-    for div1 in root.iter("div1"):
-        div1_title = (div1.get("title") or "").strip()
-        for div2 in div1:
-            if not div2.tag.startswith("div2"):
-                continue
-            div2_title = (div2.get("title") or "").strip()
-            for div3 in div2:
-                if not div3.tag.startswith("div3"):
-                    continue
-                div3_title = (div3.get("title") or "").strip()
-                for div4 in div3:
-                    if not div4.tag.startswith("div4"):
-                        continue
-                    div4_title = (div4.get("title") or "").strip()
-                    content = _extract_p_text(div4)
-                    if len(content) < min_length:
-                        continue
-                    ref_parts = [p for p in [div1_title, div2_title, div3_title, div4_title] if p]
-                    reference = ", ".join(ref_parts)
-                    metadata: dict = {
-                        "author_id": author_id,
-                        "book_id": book_id,
-                        "div_depth": 4,
-                        "part": div1_title,
-                        "treatise": div2_title,
-                        "question": div3_title,
-                        "article": div4_title,
-                    }
-                    chunks.append((content, reference, position, metadata))
-                    position += 1
-    return chunks
 
 
 _SKIP_WORK_TITLES = _SKIP_TITLES | frozenset({
@@ -639,32 +327,6 @@ def _cf_skippable(title: str) -> bool:
     if t in _SKIP_WORK_TITLES:
         return True
     return t.startswith("introductory note") or t.startswith("introductory notice")
-
-
-def iter_works(root):
-    """Yield (father_label, work_label, [chunk_div_elements]) for a ThML volume.
-
-    Multi-author volume (div1 = father, div2 = work, chapters = div3): one tuple
-    per (father, work). Otherwise (single author / generic div1s): one tuple per
-    div1, with father == work and chapters = the chunk-level divs beneath it.
-    """
-    div1s = [d for d in root.iter("div1") if not _cf_skippable(d.get("title") or "")]
-    multi = _detect_is_multi_author(root)
-    chunk_level = _detect_chunk_level(root)
-    for d1 in div1s:
-        father = (d1.get("title") or "").strip()
-        div2s = [d for d in d1.iter("div2") if not _cf_skippable(d.get("title") or "")]
-        if multi and div2s and chunk_level >= 3:
-            for d2 in div2s:
-                chapters = [e for e in d2.iter(f"div{chunk_level}")
-                            if not _cf_skippable(e.get("title") or "")]
-                if chapters:
-                    yield father, (d2.get("title") or "").strip(), chapters
-        else:
-            chapters = [e for e in d1.iter(f"div{chunk_level}")
-                        if not _cf_skippable(e.get("title") or "")]
-            if chapters:
-                yield father, father, chapters
 
 
 # "Book I", "Book 3", and the ordinals Cur Deus Homo spells out ("Book First", 1.9).
@@ -727,47 +389,9 @@ def iter_chapters(work_root, parent_map, skip=None, front_matter=_cf_skippable):
         yield book, elem
 
 
-def _thml_root(xml_string: str):
-    return ET.fromstring(re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", xml_string,
-                                flags=re.DOTALL))
-
-
 def read_thml(path: str, errors: str = "replace"):
     """A ThML file's root element, without its DOCTYPE. `errors` says what a byte that is
     not UTF-8 does: "replace" reads on, "strict" stops the build."""
     with open(path, encoding="utf-8", errors=errors) as f:
-        return _thml_root(f.read())
-
-
-def parse_thml_string(xml_string: str) -> ThmlDocument:
-    """Parse a ThML XML string into a ThmlDocument."""
-    root = _thml_root(xml_string)
-
-    title = (root.findtext(".//DC.Title") or root.findtext(".//title") or "Unknown").strip()
-
-    creator = ""
-    for el in root.findall(".//DC.Creator"):
-        if el.get("scheme") == "file-as":
-            creator = (el.text or "").strip()
-            break
-
-    author: str | None = None
-    year: int | None = None
-    if creator:
-        author, year = _parse_author(creator)
-
-    # Partial doc for reference building (no chunks yet)
-    partial_doc = ThmlDocument(title=title, author=author, year=year)
-
-    if _is_summa(root):
-        chunks = _chunk_summa(root)
-    else:
-        chunks = _chunk_standard(root, partial_doc)
-
-    return ThmlDocument(title=title, author=author, year=year, chunks=chunks)
-
-
-def parse_thml(path: str) -> ThmlDocument:
-    """Parse a ThML XML file into a ThmlDocument."""
-    with open(path, encoding="utf-8", errors="replace") as f:
-        return parse_thml_string(f.read())
+        text = f.read()
+    return ET.fromstring(re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", text, flags=re.DOTALL))

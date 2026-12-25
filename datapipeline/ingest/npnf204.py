@@ -30,9 +30,9 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from xml.etree.ElementTree import Element
 
 from ingest.common import _block_text, direct_blocks
+from ingest.quoted_documents import chapter_div
 
 FILE = "npnf204.xml"
 
@@ -398,7 +398,6 @@ class Head:
     notes: list = field(default_factory=list)       # the editors' notes, dropped (rule G)
     summaries: list = field(default_factory=list)   # section summaries, dropped (rule G)
     headings: list = field(default_factory=list)    # (paragraph, level): kept, marked
-    epigraphs: list = field(default_factory=list)
     # A letter's own number and title, from its head line, though a document by another
     # writer opens its div (the Letter to Jovian opens with Jovian's letter).
     letter: tuple[str, str] | None = None
@@ -427,11 +426,9 @@ def _text(block) -> str:
     return " ".join(_block_text(block).split())
 
 
-def _section_number(text: str) -> str | None:
-    """"Section 2", "Sections 6 and 7", "Sections 1–5" from a summary line, or None."""
+def _section_number(text: str) -> str:
+    """"Section 2", "Sections 6 and 7", "Sections 1–5" from a summary line."""
     m = _SECTION.match(text)
-    if m is None:
-        return None
     numbers = re.findall(r"\d+", m.group(2) + m.group(3))
     if len(numbers) == 1:
         return f"Section {numbers[0]}"
@@ -475,20 +472,6 @@ def _summary(block, classes) -> bool:
     return (block.get("class") in classes and _SECTION.match(t) is not None
             and block.find(".//i") is not None
             and (len(t) < 300 or _italic_share(block) >= 0.6))
-
-
-def _chapter_div(elem, first_id: str) -> Element:
-    """A chapter div holding `elem`'s paragraphs from `first_id` on, inserted after it."""
-    blocks = list(elem)
-    ids = [b.get("id") for b in blocks]
-    at = ids.index(first_id)
-    # Named for the paragraph it opens at, "<div>/part-p17" ("/p17" would read as a split
-    # piece's name).
-    div = Element(elem.tag, {"id": f"{elem.get('id')}/part-{first_id.rsplit('-', 1)[1]}"})
-    for b in blocks[at:]:
-        elem.remove(b)
-        div.append(b)
-    return div
 
 
 def prepare(root, parent_map) -> None:
@@ -553,7 +536,8 @@ def _cut(w: AthWork, elem, parent_map) -> None:
     parent = elem if whole else parent_map[elem]
     chapters = [(elem, first_kind)]
     for first, kind in reversed(cuts):
-        div = _chapter_div(elem, prefix + first)
+        # "<div>/part-p17": "/p17" would read as a split piece's name.
+        div = chapter_div(elem, prefix + first, "part")
         parent_map[div] = parent
         chapters.insert(1, (div, kind))
     at = len(list(elem)) - 1 if whole else list(parent).index(elem)

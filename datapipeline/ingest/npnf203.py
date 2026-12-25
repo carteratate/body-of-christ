@@ -58,12 +58,8 @@ THEODORET = (
 # letters, printed CL to CLXXXI (divs iv.x.cli to iv.x.clxxxii), the writings against
 # Ephesus that Constantinople II condemned (rule A). Divs iv.x.cxlix and iv.x.cl are the
 # editor's notes on letters CXLVIII and CXLIX that the volume does not print (rule G).
-THEODORET_SKIP = frozenset({"iv.x.cxlix", "iv.x.cl"}
-                           | {f"iv.x.{n}" for n in (
-                               "cli clii cliii cliv clv clvi clvii clviii clix clx clxi "
-                               "clxii clxiii clxiv clxv clxvi clxvii clxviii clxix clxx "
-                               "clxxi clxxii clxxiii clxxiv clxxv clxxvi clxxvii clxxviii "
-                               "clxxix clxxx clxxxi clxxxii").split()})
+THEODORET_SKIP = frozenset({"iv.x.cxlix", "iv.x.cl",
+                            *(f"iv.x.{to_roman(n).lower()}" for n in range(151, 183))})
 
 
 # Theodoret's works as the checks read them (`checks.source_text`): the History, the

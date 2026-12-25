@@ -10,14 +10,14 @@ keys on div titles, div ids and text patterns.
 - `EDITORIAL_DIV_TITLE` / `editorial_div`: a div that is an editor's, skipped whole at
   any depth (R4's seven authorial "Contents." divs of the Refutation excepted).
 - `ChapterEdit`: what one chapter div loses: whole paragraphs (`strip_editorial_lines`
-  is the same rules over bare strings) and bracketed spans (`strip_editor_brackets`).
+  is the same rules over bare strings) and bracketed spans (`_cut_brackets`).
   The three ANF works whose chapter titles are a later editor's (Decision log "Editors'
   chapter titles in passage text") move that line into the chapter label instead.
 - `recording()`: collects what each chapter lost, so the removal registry entries can be
   generated from a build (scripts/editorial_removals.py). Builds outside it record
   nothing.
 
-Rule G also says to keep the editors' authenticity judgments: `judgment()` finds them in
+Rule G also says to keep the editors' authenticity judgments: `judgments()` finds them in
 the removed text, and the registry carries them into the work's attribution.
 """
 from __future__ import annotations
@@ -29,7 +29,7 @@ import re
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
-from ingest.common import _block_text, direct_blocks
+from ingest.common import _NOTE_MARK, _block_text, block_locator, direct_blocks
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
 BRACKETS_PATH = os.path.join(_DIR, "editorial_brackets.json")
@@ -197,12 +197,6 @@ def editor_bracket(span: str) -> bool:
     return bool(EDITOR_BRACKET.search(span)) or span_sha1(span) in reviewed_editor_brackets()
 
 
-def strip_editor_brackets(text: str, doc_key: str | None = None) -> str:
-    """`text` without the editor's bracketed spans, closing up the space each leaves.
-    `doc_key` is accepted for the spec's signature; the reviewed hashes are global."""
-    return _cut_brackets(text, editor_bracket)[0]
-
-
 def _cut_brackets(text: str, is_editor) -> tuple[str, list[str], list[tuple[int, int]]]:
     """`text` without the bracketed spans `is_editor` accepts, those spans, and the
     ranges of `text` cut. A span may hold invisible note marks
@@ -229,8 +223,17 @@ def _cut_brackets(text: str, is_editor) -> tuple[str, list[str], list[tuple[int,
     return "".join(pieces), removed, cuts
 
 
+def notes_outside(marked: str, notes: list[str], cuts: list[tuple[int, int]]) -> list[str]:
+    """`notes` of the text `marked` without those that stood in a range cut from it: a note
+    inside a removed span goes with it."""
+    if not cuts:
+        return notes
+    marks = [k for k, c in enumerate(marked) if c == _NOTE_MARK]
+    return [n for n, at in zip(notes, marks) if not any(a <= at < b for a, b in cuts)]
+
+
 def _unmarked(text: str) -> str:
-    return text.replace("⁣", "")
+    return text.replace(_NOTE_MARK, "")
 
 
 def judgments(text: str) -> list[str]:
@@ -249,12 +252,6 @@ def judgments(text: str) -> list[str]:
         if sentence not in out:
             out.append(sentence)
     return out
-
-
-def judgment(text: str) -> str | None:
-    """The first sentence of `text` that holds an authenticity word, or None."""
-    found = judgments(text)
-    return found[0] if found else None
 
 
 # --------------------------------------------------------------------------- lines
@@ -480,7 +477,7 @@ class ChapterEdit:
             chapter_title_to_label=chapter_title_to_label, book_text=book_text)
         blocks = direct_blocks(elem)
         div = elem.get("id") or ""
-        self.locators = {id(b): _locator(b, div, k) for k, b in enumerate(blocks, 1)}
+        self.locators = {id(b): block_locator(b, div, k) for k, b in enumerate(blocks, 1)}
         self.order = [self.locators[id(b)] for b in blocks]   # paragraphs, reading order
         sections = _editor_sections(elem)
         self.removed: list[Removed] = [
@@ -510,12 +507,7 @@ class ChapterEdit:
         if id(block) not in self._read:       # paragraph_segments reads it again
             self._read.add(id(block))
             self.removed += [Removed(self.locators[id(block)], "bracket", s) for s in spans]
-        if cuts:
-            # A note inside a removed span goes with it.
-            marks = [k for k, c in enumerate(marked) if c == "\u2063"]
-            notes = [n for n, at in zip(notes, marks)
-                     if not any(a <= at < b for a, b in cuts)]
-        return out, notes
+        return out, notes_outside(marked, notes, cuts)
 
 
 def _editor_sections(elem) -> set[int]:
@@ -544,14 +536,6 @@ def _editor_sections(elem) -> set[int]:
                 out.add(id(child))
             previous = child
     return out
-
-
-def _locator(block, div: str, k: int) -> str:
-    """A paragraph's name in its chapter, as `ingest.thml_doc.paragraph_segments` gives it."""
-    pid = block.get("id")
-    if pid and div and pid.startswith(div + "-"):
-        return pid[len(div) + 1:]
-    return pid or f"n{k}"
 
 
 # --------------------------------------------------------------------------- audit

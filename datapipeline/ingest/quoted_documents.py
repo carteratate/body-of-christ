@@ -75,6 +75,39 @@ def text(block) -> str:
     return " ".join("".join(_texts(block)).split())
 
 
+def attr_title(elem) -> str:
+    return " ".join((elem.get("title") or "").split()).rstrip(" .")
+
+
+def chapter_div(elem, first_id: str, prefix: str) -> Element:
+    """A chapter div holding `elem`'s paragraphs from `first_id` on, taken out of it and named
+    for the paragraph it opens at: "<div>/<prefix>-p17"."""
+    blocks = list(elem)
+    at = [b.get("id") for b in blocks].index(first_id)
+    div = Element(elem.tag, {"id": f"{elem.get('id')}/{prefix}-{first_id.rsplit('-', 1)[1]}"})
+    for b in blocks[at:]:
+        elem.remove(b)
+        div.append(b)
+    return div
+
+
+def holder(divs: dict, pid: str) -> str:
+    """The id of the div that holds the paragraph `pid` now."""
+    return next(e.get("id") for e in divs.values() if any(b.get("id") == pid for b in list(e)))
+
+
+def runs_by_holder(divs: dict, ids: list[str]) -> list[list[str]]:
+    """The paragraphs `ids`, in order, grouped into the runs one div holds."""
+    groups: list[tuple[str, list[str]]] = []
+    for pid in ids:
+        at = holder(divs, pid)
+        if groups and groups[-1][0] == at:
+            groups[-1][1].append(pid)
+        else:
+            groups.append((at, [pid]))
+    return [run for _, run in groups]
+
+
 # Words a cut title should not end on ("…not being received by Athanasius, the").
 _DANGLING = {"a", "an", "the", "and", "or", "of", "to", "in", "on", "by", "with", "for",
              "from", "at", "as", "his", "her", "their", "its", "who", "which", "that",

@@ -30,10 +30,11 @@ from __future__ import annotations
 import os
 import re
 import sys
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from headings import Heading, mark, paragraphs, prepend, with_headings  # noqa: E402
+from headings import mark, paragraphs, prepend, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
@@ -132,10 +133,8 @@ class _Para:
 class _Section:
     book: int
     chapter: int
-    volume: int
     paragraphs: list[str] = field(default_factory=list)
     heads: dict[str, int] = field(default_factory=dict)
-    lemmas: set[str] = field(default_factory=set)   # the verses set out, as paragraphs
     volumes: list[int] = field(default_factory=list)   # each paragraph's volume
     verses: list[int] = field(default_factory=list)   # the verses set out, in order
     pages: list[str] = field(default_factory=list)
@@ -272,7 +271,7 @@ def sections(work: Work, texts: list[dict] | None = None,
     (the paragraph read, its text, its role: text, heading, epigraph or dropped)."""
     paras = read_paragraphs(work, texts)
     trace = trace if trace is not None else []
-    out: list[_Section] = [_Section(0, 0, 1)]
+    out: list[_Section] = [_Section(0, 0)]
     book, chapter = 0, 1
     opened: list[tuple[int, str]] = []
     pending: list[tuple[str, int, _Para]] = []   # a book's list of chapters, before its heading
@@ -287,7 +286,7 @@ def sections(work: Work, texts: list[dict] | None = None,
             if number != book:
                 book = number
                 # Book I opens on the Gospel's first verse, which Cyril sets out unnumbered.
-                out.append(_Section(book, chapter, para.volume, verses=[1] if book == 1 else []))
+                out.append(_Section(book, chapter, verses=[1] if book == 1 else []))
             # The second volume opens Book VI again, under its title: the same section.
             out[-1].paragraphs.append(text)
             out[-1].volumes.append(para.volume)
@@ -321,13 +320,12 @@ def sections(work: Work, texts: list[dict] | None = None,
             if opens:
                 chapter = opens
                 opened.append((chapter, text))
-                section = _opened_by_verse(out, _Section(book, chapter, para.volume))
+                section = _opened_by_verse(out, _Section(book, chapter))
             elif len("\n\n".join(section.paragraphs)) > MAX_SECTION_CHARS:
-                section = _opened_by_verse(out, _Section(book, chapter, para.volume,
+                section = _opened_by_verse(out, _Section(book, chapter,
                                                          first_verse=verses[0]))
             section.verses += [v for v in verses if not section.verses or v > section.verses[-1]]
         if lemma:
-            section.lemmas.add(text)
             section.heads[text] = EPIGRAPH
         elif _CHAPTER.match(text):
             section.heads[text] = 2
@@ -383,6 +381,31 @@ def _quote_spans(text: str) -> list[tuple[int, int]]:
     return out
 
 
+def section_passages(sections: Iterable[tuple[str, str, list[str], list[str]]], title: str,
+                     slug: str, scan_id: str, clean: Callable[[str], str]) -> list[Passage]:
+    """The passages of a scanned work's sections, each (key, label, paragraphs, pages) a
+    chapter; `clean` sets one paragraph's text. The works whose checked text is a
+    transcription (Salvian, Palladius, Chrysostom on Lazarus) are built so."""
+    passages: list[Passage] = []
+    for key, label, paras, pages in sections:
+        chapter_key = make_anchor(slug, key)
+        pieces = _pieces(paras, ())
+        seen: dict[int, int] = {}
+        for n, (first, body) in enumerate(pieces, 1):
+            seen[first] = seen.get(first, 0) + 1
+            anchor = chapter_key if n == 1 else (
+                f"{chapter_key}{PIECE_MARK}p{first + 1}"
+                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+            content = "\n\n".join(clean(q) for q in body.split("\n\n"))
+            passage = Passage(
+                content=content,
+                reference=piece_reference(f"{title}, {label}", None, None, n, len(pieces)),
+                anchor=anchor, chapter_key=chapter_key, chapter_label=label,
+                position=len(passages), unit_label=None, metadata={"pages": pages})
+            passages.append(label_passage(passage, scan_id))
+    return passages
+
+
 def _pieces(paragraphs_: list[str], heads) -> list[tuple[int, str]]:
     """(first paragraph, text) of each piece: paragraphs packed up to `MAX_CHARS`, a
     longer one cut on its own; a heading goes with the paragraph under it."""
@@ -428,7 +451,7 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
         chapter_key = make_anchor(work.slug, *section.key.split("/"))
         # A heading, a verse set out (numbered or not: a short paragraph), go with the
         # paragraph under them.
-        held = set(section.heads) | section.lemmas \
+        held = set(section.heads) \
             | {q for q in section.paragraphs if len(q) < SHORT}
         # A passage is printed in one volume: a section that runs from the first into the
         # second (Book VI on John 9) is packed in two runs, one per volume.
@@ -489,6 +512,3 @@ _traced: list = [None, []]
 
 def build_documents() -> list[Document]:
     return [build_document(w) for w in WORKS]
-
-
-__all__ = ["Heading", "WORKS", "build_document", "build_documents", "sections"]

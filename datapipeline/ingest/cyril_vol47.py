@@ -37,7 +37,7 @@ from dataclasses import dataclass, field
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.cyril_scans import AUTHOR, MAX_CHARS, MAX_SECTION_CHARS, SOURCE, SHORT, _pieces, quoted  # noqa: E402
+from ingest.cyril_scans import AUTHOR, MAX_SECTION_CHARS, SOURCE, SHORT, _pieces, quoted  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.roman import to_roman  # noqa: E402
@@ -383,6 +383,3 @@ def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
 
 def build_documents() -> list[Document]:
     return [build_document(t) for t in TREATISES]
-
-
-__all__ = ["MAX_CHARS", "TREATISES", "build_document", "build_documents", "sections"]

@@ -10,10 +10,11 @@ into their numbered chapters ("1.", "2.", …), each a chapter of the reader.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from xml.etree.ElementTree import Element
 
 from ingest.common import direct_blocks
+from ingest.quoted_documents import Head, chapter_div, holder, runs_by_holder, text as _text
 from normalize.roman import to_roman
 
 FILE = "npnf206.xml"
@@ -73,32 +74,7 @@ _LINE_CLASSES = frozenset({"c2", "c15", "c20", "c26", "c30", "c32", "c37", "c44"
 _NUMBERED = re.compile(r"^(\d+)\.\s?")
 
 
-@dataclass
-class Head:
-    """What a chapter prints over its text: lines (dropped; the label says them) and
-    Fremantle's notes (dropped, rule G), and its label."""
-    number: str | None
-    title: str
-    lines: list = field(default_factory=list)
-    notes: list = field(default_factory=list)
-
-
 HEADS: dict[str, Head] = {}
-
-
-def _text(block) -> str:
-    return " ".join("".join(t for t in _texts(block)).split())
-
-
-def _texts(e):
-    if e.tag == "note":
-        return
-    if e.text:
-        yield e.text
-    for c in e:
-        yield from _texts(c)
-        if c.tail:
-            yield c.tail
 
 
 def _is_line(block) -> bool:
@@ -126,17 +102,6 @@ def letter_head(elem) -> Head:
                     if (m := re.match(r"^Letter [CLXVI]+\.\s+(.+)$", _text(b)))), None)
     title = " ".join((printed or elem.get("title") or "").split()).rstrip(" .")
     return Head(f"Letter {elem.get('n')}", title, lines, notes)
-
-
-def _chapter_div(elem, first_id: str) -> Element:
-    """A chapter div holding `elem`'s paragraphs from `first_id` on."""
-    blocks = list(elem)
-    at = [b.get("id") for b in blocks].index(first_id)
-    div = Element(elem.tag, {"id": f"{elem.get('id')}/ch-{first_id.rsplit('-', 1)[1]}"})
-    for b in blocks[at:]:
-        elem.remove(b)
-        div.append(b)
-    return div
 
 
 def prepare(root, parent_map) -> None:
@@ -181,7 +146,7 @@ def prepare(root, parent_map) -> None:
         book = BOOKS.get(div_id)
         chapters = []
         for b, n in reversed(cuts):
-            chapter = _chapter_div(elem, b.get("id"))
+            chapter = chapter_div(elem, b.get("id"), "ch")
             parent_map[chapter] = elem
             chapters.insert(0, (chapter, n))
         # What stands before chapter 1 (the title lines and Fremantle's introduction) opens
@@ -199,15 +164,7 @@ def prepare(root, parent_map) -> None:
                                            notes if own else [])
     for q, ids in runs:
         # A run that crosses a chapter's start is cut chapter by chapter.
-        groups = []
-        for pid in ids:
-            holder = next(e.get("id") for e in divs.values()
-                          if any(b.get("id") == pid for b in list(e)))
-            if groups and groups[-1][0] == holder:
-                groups[-1][1].append(pid)
-            else:
-                groups.append((holder, [pid]))
-        for k, (_, part) in enumerate(groups):
+        for k, part in enumerate(runs_by_holder(divs, ids)):
             title = q.title if k == 0 else f"{q.title}, continued"
             _cut_quote(Quote(q.div, part[0].rsplit("-", 1)[1], part[-1].rsplit("-", 1)[1],
                              q.writer, title, q.rejected), divs, parent_map)
@@ -231,9 +188,8 @@ def _cut_quote(q: Quote, divs, parent_map) -> None:
     before it, with the rest after it in a continuation div."""
     first_id, last_id = f"{q.div}-{q.first}", f"{q.div}-{q.last}"
     # The div holding the run now: the letter itself, or the treatise chapter it fell in.
-    container = next(e for e in divs.values()
-                     if any(b.get("id") == first_id for b in list(e)))
-    cid = container.get("id")
+    cid = holder(divs, first_id)
+    container = divs[cid]
     if cid not in HEADS:                    # a letter: its head before it is cut
         HEADS[cid] = letter_head(container)
     head = HEADS[cid]
