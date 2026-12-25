@@ -291,17 +291,16 @@ a document whose adapter stops emitting a tree loses its staged rows.
 ## Narrow repair commands
 
 Prefer a publish for a change to a collection's text or structure: it writes Postgres
-and Qdrant from one staging build. These tools fix one store's drift in place. They
-dry-run by default, and a dry run reads `QDRANT_WRITE_COLLECTION` if it is set, otherwise
-the alias `chunks_live`. Inspect each command's `--help` before authorizing writes.
+and Qdrant from one staging build. This tool fixes Qdrant payload drift in place. It
+changes no vector: a missing or wrong one needs a publish. It dry-runs by default, and a
+dry run reads `QDRANT_WRITE_COLLECTION` if it is set, otherwise the alias `chunks_live`.
+Read its `--help` before authorizing writes.
 
 ```bash
-python scripts/backfill_missing_vectors.py --collection bible
-python scripts/reembed_drifted_vectors.py --collection bible
 python scripts/reconcile_qdrant_payloads.py --collection bible
 ```
 
-Their `--apply` mode is a live write. It needs a publish-lock entry with step `repair`
+Its `--apply` mode is a live write. It needs a publish-lock entry with step `repair`
 for the collection (or `all`), `--release <the entry's release>`, and
 `QDRANT_WRITE_COLLECTION` naming the Qdrant collection to write, which has no default.
 The V5 `pipeline.py` stages `embed` and `bm25-index` need the same entry and setting;
@@ -309,8 +308,8 @@ The V5 `pipeline.py` stages `embed` and `bm25-index` need the same entry and set
 `--status` and sample runs need no entry. The V5 `reader` stage is retired: it cleared
 and rewrote a live collection, which D2 forbids.
 
-These repair tools use the same canonical source-adapter registry as a publish. They do not make the retired Postgres `content_embedding` column active;
-all searchable vectors live in Qdrant.
+It uses the same canonical source-adapter registry as a publish. It does not make the
+retired Postgres `content_embedding` column active; all searchable vectors live in Qdrant.
 
 ## Reader access (excerpt-only documents)
 
