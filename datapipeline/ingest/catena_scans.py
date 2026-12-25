@@ -40,8 +40,9 @@ from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest import catena  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import MAX_CHARS, roman  # noqa: E402
+from ingest.teresa_scans import MAX_CHARS  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -344,7 +345,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             trace.append((para, para.text, "dropped"))
             continue
         if m := _CHAPTER.match(text):
-            if roman(m.group(1)) != chapter + 1:
+            if from_roman(m.group(1)) != chapter + 1:
                 raise ValueError(f"{w.title}: {text!r} after chapter {chapter}")
             chapter += 1
             out.append(Section(f"chapter-{chapter}", f"Chapter {chapter}"))

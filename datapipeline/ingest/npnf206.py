@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from xml.etree.ElementTree import Element
 
 from ingest.common import direct_blocks
+from normalize.roman import to_roman
 
 FILE = "npnf206.xml"
 
@@ -325,17 +326,9 @@ def preface_head(elem) -> Head:
     return Head(None, PREFACES[elem.get("id")], lines, notes)
 
 
-def _roman(n: int) -> str:
-    out = ""
-    for value, numeral in ((10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i")):
-        while n >= value:
-            out, n = out + numeral, n - value
-    return out
-
-
 # The preface divs not read: the general introduction and every preface not in PREFACES.
 PREFACE_SKIP = frozenset({"vii.i"} | {
-    f"vii.{part}.{_roman(k)}" for part, count in (("ii", 8), ("iii", 20), ("iv", 12))
+    f"vii.{part}.{to_roman(k).lower()}" for part, count in (("ii", 8), ("iii", 20), ("iv", 12))
     for k in range(1, count + 1)} - set(PREFACES))
 
 

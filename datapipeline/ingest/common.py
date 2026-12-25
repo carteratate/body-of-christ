@@ -727,10 +727,21 @@ def iter_chapters(work_root, parent_map, skip=None, front_matter=_cf_skippable):
         yield book, elem
 
 
+def _thml_root(xml_string: str):
+    return ET.fromstring(re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", xml_string,
+                                flags=re.DOTALL))
+
+
+def read_thml(path: str, errors: str = "replace"):
+    """A ThML file's root element, without its DOCTYPE. `errors` says what a byte that is
+    not UTF-8 does: "replace" reads on, "strict" stops the build."""
+    with open(path, encoding="utf-8", errors=errors) as f:
+        return _thml_root(f.read())
+
+
 def parse_thml_string(xml_string: str) -> ThmlDocument:
     """Parse a ThML XML string into a ThmlDocument."""
-    xml_string = re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", xml_string, flags=re.DOTALL)
-    root = ET.fromstring(xml_string)
+    root = _thml_root(xml_string)
 
     title = (root.findtext(".//DC.Title") or root.findtext(".//title") or "Unknown").strip()
 

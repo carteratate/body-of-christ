@@ -45,6 +45,7 @@ from ingest.pieces import piece_reference  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.caps import smart_title_case  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -86,17 +87,6 @@ TREATISES = (
     Treatise("lewis-dark-night-of-the-soul", "completeworksofs01johnuoft",
              "dark-night-of-the-soul", "The Dark Night of the Soul", 1585, 2, (14, 25)),
 )
-
-_ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
-
-
-def roman(numeral: str) -> int:
-    total = 0
-    for k, ch in enumerate(numeral):
-        value = _ROMAN[ch]
-        total += -value if k + 1 < len(numeral) and _ROMAN[numeral[k + 1]] > value else value
-    return total
-
 
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.$")
 _STANZA = re.compile(r"^STANZA [IVX]+\.$")
@@ -200,7 +190,7 @@ def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                     raise ValueError(f"{treatise.work}: two introductions in {p['id']}")
                 intro = _Chapter("", "")
             elif m := _STANZA_HEAD.match(para):
-                n = roman(m.group(1))
+                n = from_roman(m.group(1))
                 if n == pair:
                     pair = None     # the second stanza's own commentary
                 elif n == done + 1:
@@ -209,7 +199,7 @@ def stanza_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
                     raise ValueError(f"{treatise.work}: {para!r} after stanza {done}")
                 open_stanza(f"stanza-{n}", f"Stanza {m.group(1)}")
             elif m := _STANZAS_HEAD.match(para):
-                a, b = roman(m.group(1)), roman(m.group(2))
+                a, b = from_roman(m.group(1)), from_roman(m.group(2))
                 if a != done + 1 or b != a + 1 or pair is not None:
                     raise ValueError(f"{treatise.work}: {para!r} after stanza {done}")
                 done, pair = b, b
@@ -259,7 +249,7 @@ def maxim_chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
             elif para == "PROLOGUE." and not out:
                 out.append(_Chapter("prologue", "Prologue"))
             elif m := _SECTION_NUMERAL.match(para):
-                if roman(m.group(1)) != section + 1:
+                if from_roman(m.group(1)) != section + 1:
                     raise ValueError(f"{treatise.work}: section {para!r} after {section}")
                 section += 1
                 out.append(_Chapter(f"section-{section}", f"Section {m.group(1)}"))
@@ -328,21 +318,21 @@ def chapters(treatise: Treatise, passages: list[dict]) -> list[_Chapter]:
             elif m := _SECTION.match(para):
                 name = m.group(1).title()
                 key = name.lower() if not book else f"book-{book}/{name.lower()}"
-                out.append(_Chapter(key, name if not book else f"Book {_numeral(book)}, {name}"))
+                out.append(_Chapter(key, name if not book else f"Book {to_roman(book)}, {name}"))
             elif m := _BOOK.match(para):
-                if roman(m.group(1)) != book + 1:
+                if from_roman(m.group(1)) != book + 1:
                     raise ValueError(f"{treatise.work}: {para!r} after book {book}")
                 book += 1
                 # A placeholder holding the book's title, until a chapter opens or text
                 # comes first (the Dark Night's Book I opens on its stanza, unheaded).
-                out.append(_Chapter("", f"Book {_numeral(book)}"))
+                out.append(_Chapter("", f"Book {to_roman(book)}"))
             elif m := _CHAPTER.match(para):
-                n = roman(m.group(1))
+                n = from_roman(m.group(1))
                 done = sum(1 for c in out if c.key.startswith(f"book-{book}/chapter-"))
                 if not book or n != done + 1:
                     raise ValueError(f"{treatise.work}: {para!r} in book {book} after chapter {done}")
                 out.append(_Chapter(f"book-{book}/chapter-{n}",
-                                    f"Book {_numeral(book)}, Chapter {_numeral(n)}"))
+                                    f"Book {to_roman(book)}, Chapter {to_roman(n)}"))
                 title_next = True
             elif out and not out[-1].key and _CAPITALS.match(para):
                 if not out[-1].title:   # the book's title, under its heading
@@ -387,15 +377,6 @@ def _is_verse(para: str, out: list[_Chapter]) -> bool:
     """Whether `para` is a run of the poem's lines, as the treatise's Argument prints them."""
     poem = next((" ".join(c.paragraphs) for c in out if c.key == "argument"), "")
     return bool(_words(para)) and _words(para) in _words(poem)
-
-
-def _numeral(n: int) -> str:
-    out = ""
-    for value, letters in ((40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
 
 
 def _pieces(paragraphs: list[str], heads: Iterable[str] = ()) -> list[tuple[int, str]]:

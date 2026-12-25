@@ -24,6 +24,7 @@ import re
 from ingest.common import direct_blocks
 from ingest.quoted_documents import Head, Quote, QuotedDocuments
 from ingest.quoted_documents import text as _text
+from normalize.roman import to_roman
 
 FILE = "npnf203.xml"
 
@@ -65,19 +66,10 @@ THEODORET_SKIP = frozenset({"iv.x.cxlix", "iv.x.cl"}
                                "clxxix clxxx clxxxi clxxxii").split()})
 
 
-def _roman(n: int) -> str:
-    out = ""
-    for value, letters in ((100, "c"), (90, "xc"), (50, "l"), (40, "xl"), (10, "x"),
-                           (9, "ix"), (5, "v"), (4, "iv"), (1, "i")):
-        while n >= value:
-            out, n = out + letters, n - value
-    return out
-
-
 # Theodoret's works as the checks read them (`checks.source_text`): the History, the
 # Eranistes, and the letters before the dossier but for the editor's two notes.
 THEODORET_SOURCE_DIVS = ("iv.viii", "iv.ix") + tuple(
-    d for d in (f"iv.x.{_roman(n)}" for n in range(1, 151)) if d not in THEODORET_SKIP)
+    d for d in (f"iv.x.{to_roman(n).lower()}" for n in range(1, 151)) if d not in THEODORET_SKIP)
 # Left out under rule A, written after 401 (Quasten): the preface to the Benedictions of
 # the Patriarchs (vi.iii, vi.iv; 408), the Apology against Jerome (vi.xi; 401), the preface
 # to the Recognitions (vi.xiv; 406), the two books added to Eusebius's History (vi.xvi;

@@ -32,9 +32,10 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, _numeral, _title, roman  # noqa: E402
+from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, _title  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -233,7 +234,7 @@ def sections(work: Work, data: dict,
             trace.append((para, text, "heading"))
         elif (m := _CHAPTER.match(plain)) or (part == 1 and (m := _MIRACLE_CHAPTER.match(plain))):
             inline = m.re is _MIRACLE_CHAPTER
-            if part < 0 or roman(m.group(1)) != chapter + 1 or (not inline and k + 1 >= len(paras)):
+            if part < 0 or from_roman(m.group(1)) != chapter + 1 or (not inline and k + 1 >= len(paras)):
                 raise ValueError(f"{work.title}: {plain!r} after chapter {chapter}")
             chapter += 1
             counts[part] = chapter
@@ -241,13 +242,13 @@ def sections(work: Work, data: dict,
             raw = m.group(2) if inline else _text(paras[k + 1].text)
             title = (_title(raw) if raw.isupper() else raw).rstrip(".")
             key, name, _ = work.parts[part]
-            where = (f"{name}, " if name else "") + f"Chapter {_numeral(chapter)}"
+            where = (f"{name}, " if name else "") + f"Chapter {to_roman(chapter)}"
             section = _Section(f"{key}/chapter-{chapter}", f"{where}: {title}", where)
             out.append(section)
             for p, text in held:
                 section.add(p, text, 1)
             held.clear()
-            heading = f"Chapter {_numeral(chapter)}"
+            heading = f"Chapter {to_roman(chapter)}"
             section.add(para, heading, 2)
             section.add(title_para, title, 2)
             trace += [(para, heading, "heading"), (title_para, title, "heading")]

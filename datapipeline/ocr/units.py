@@ -13,6 +13,7 @@ from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
 from typing import Protocol
 
+from normalize.roman import from_roman
 from ocr.words import is_known
 
 _ROMAN_FOR_DIGIT = str.maketrans({"I": "1", "l": "1", "O": "0", "o": "0", "§": "5", "S": "5"})
@@ -739,7 +740,7 @@ class ChadwickSections:
         for para in paragraphs:
             m = self._CHAPTER.match(para.text)
             if m:
-                chapters.append((_roman(m.group(1)), len(body)))
+                chapters.append((from_roman(m.group(1)), len(body)))
                 rest = para.text[m.end():].strip()
                 if not rest:
                     continue
@@ -782,15 +783,6 @@ class ChadwickSections:
 
     def _number_any(self) -> str:
         return r"(?:[0-9IilOoS](?:\s?[0-9IilOoS]){0,2}|no)"
-
-
-def _roman(numeral: str) -> int:
-    values = {"I": 1, "V": 5, "X": 10, "L": 50}
-    total = 0
-    for k, ch in enumerate(numeral):
-        v = values[ch]
-        total += -v if k + 1 < len(numeral) and values[numeral[k + 1]] > v else v
-    return total
 
 
 UNITS: dict[str, Units] = {SchroederCanons.name: SchroederCanons(), Bounded.name: Bounded(),

@@ -61,11 +61,6 @@ def test_a_book_not_opening_at_its_first_section_stops_the_build():
         gm.sections(_text(*paras))
 
 
-def test_roman_numerals_read_and_write():
-    assert [gm._roman(r) for r in ("IV", "IX", "XIV", "XXXV")] == [4, 9, 14, 35]
-    assert [gm._numeral(n) for n in (4, 9, 14, 35)] == ["IV", "IX", "XIV", "XXXV"]
-
-
 @pytest.mark.skipif(not (TEXTS_DIR / f"{gm.WORK}.json").exists(),
                     reason="frozen OCR text not present")
 def test_the_work_builds():

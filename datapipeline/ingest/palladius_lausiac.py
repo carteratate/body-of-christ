@@ -27,6 +27,7 @@ from ingest.cyril_scans import _pieces  # noqa: E402
 from ingest.cyril_vol47 import read_paragraphs  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -47,12 +48,6 @@ _SECTION_NUMBER = re.compile(r"\s*\[\d+\]\s*")   # Clarke's inline section numbe
 _DASH = re.compile(r"\s*-{2,}\s*|\s+-\s+")      # "----" and " - " for the printed dash
 _SMALL = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "the", "to", "with", "who",
           "is"}
-
-
-def _roman(s: str) -> int:
-    values = {"I": 1, "V": 5, "X": 10, "L": 50}
-    return sum(-values[a] if b and values[b] > values[a] else values[a]
-               for a, b in zip(s, list(s[1:]) + [None]))
 
 
 def _name(heading: str) -> str:
@@ -92,7 +87,7 @@ def sections(data: dict) -> list[tuple[str, str, list[str], list[str]]]:
             continue
         m = _CHAPTER.match(text)
         if m:
-            n = _roman(m.group(1))
+            n = from_roman(m.group(1))
             if n != sum(1 for k, *_ in out if k.startswith("chapter-")) + 1:
                 raise ValueError(f"{WORK}: Chapter {m.group(1)} out of order")
             out.append((f"chapter-{n}", f"Chapter {m.group(1)}, {_name(m.group(2))}", [], []))

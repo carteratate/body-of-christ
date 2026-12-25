@@ -39,9 +39,10 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, _numeral, _title, roman  # noqa: E402
+from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, _title  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -247,31 +248,31 @@ def sections(work: Work, data: dict,
                                  and _BOOK.match(strip_calls(paras[k + 1].text))))):
             trace.append((para, para.text, "dropped"))
         elif (m := _BOOK.match(plain)) and len(work.chapters) > 1:
-            if roman(m.group(1)) != book + 1:
+            if from_roman(m.group(1)) != book + 1:
                 raise ValueError(f"{work.title}: {plain!r} after Book {book}")
             book, chapter = book + 1, 0
-            text = f"Book {_numeral(book)}"
+            text = f"Book {to_roman(book)}"
             held.append((para, text))
             trace.append((para, text, "heading"))
         elif m := _CHAPTER.match(plain):
-            if not book or roman(m.group(1)) != chapter + 1 or k + 1 >= len(paras):
+            if not book or from_roman(m.group(1)) != chapter + 1 or k + 1 >= len(paras):
                 where = f"Book {book}, chapter {chapter}" if len(work.chapters) > 1 else f"chapter {chapter}"
                 raise ValueError(f"{work.title}: {plain!r} after {where}")
             chapter += 1
             counts[book - 1] = chapter
             raw = _text(paras[k + 1].text)
             title = (_title(raw) if raw.isupper() else raw).rstrip(".")
-            where = f"Chapter {_numeral(chapter)}"
+            where = f"Chapter {to_roman(chapter)}"
             key = f"chapter-{chapter}"
             if len(work.chapters) > 1:
-                where, key = f"Book {_numeral(book)}, {where}", f"book-{book}/{key}"
+                where, key = f"Book {to_roman(book)}, {where}", f"book-{book}/{key}"
             section = _Section(key, f"{where}: {title}", where)
             out.append(section)
             for p, text in held:
                 section.add(p, text, 1)
             held.clear()
             level = 2 if len(work.chapters) > 1 else 1
-            heading = f"Chapter {_numeral(chapter)}"
+            heading = f"Chapter {to_roman(chapter)}"
             section.add(para, heading, level)
             section.add(paras[k + 1], title, 2)
             trace += [(para, heading, "heading"), (paras[k + 1], title, "heading")]

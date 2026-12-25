@@ -22,20 +22,20 @@ from dataclasses import dataclass, field, replace
 from glob import glob
 from xml.etree.ElementTree import Element, tostring
 
-import defusedxml.ElementTree as ET
 
 from model import Document, Work
 from registry import drop_removed, removed_document_ids
 from normalize.caps import smart_title_case
 from normalize.text import fold_ligatures
 from ingest.common import (_block_text, _build_parent_map, _cf_skippable, _strip_tags,
-                           direct_blocks, iter_chapters)
+                           direct_blocks, iter_chapters, read_thml as _read_root)
 from ingest.editorial import (PLAIN_CALLERS, RULE_LINE, Editor, Removed, _cut_brackets, _norm,
                                _record, span_sha1, strip_editorial_lines)
 from ingest.editorial_keep import QuoteEdit, kept_quotes
 from ingest import anf03, bede, irenaeus, npnf110, npnf202, npnf203, npnf204, npnf205, npnf206, npnf209, npnf211, stromata_chadwick
 from ingest.thml_doc import (LABEL_MAX_CHARS, ChapterPlan, _chapter_label, _clip,
                              distinct_titles, make_doc)
+from normalize.roman import from_roman, to_roman
 
 _SRC_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", "church-fathers")
 _SINGLE_AUTHOR = {"confessions.xml": "Augustine"}
@@ -943,15 +943,6 @@ _WORK_TITLE_FIX = {"iii.iv.i.xiv": "On the Psalms: Further Fragments"}
 _BOOK_FIX = {("third-century.xml", "iii.iii.ii"): "Book II"}
 
 
-def _strip_doctype(xml: str) -> str:
-    return re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", xml, flags=re.DOTALL)
-
-
-def _read_root(path: str):
-    with open(path, encoding="utf-8", errors="replace") as f:
-        return ET.fromstring(_strip_doctype(f.read()))
-
-
 def _source_key(filename, work=None) -> str:
     return f"church-fathers/{filename}" + (f"#{work.get('id')}" if work is not None else "")
 
@@ -988,7 +979,7 @@ def resolve_ibid(filename, root) -> None:
                 continue
             for child in list(ref):
                 ref.remove(child)
-            ref.text = (f"{m.group('book')} {_roman_lower(int(m.group('chapter')))}. "
+            ref.text = (f"{m.group('book')} {to_roman(int(m.group('chapter'))).lower()}. "
                         f"{m.group('verses')}")
 
 
@@ -1238,21 +1229,12 @@ def _replacing_document(filename, work, author, title, parent_map):
                             keep=_keeper(key))
     chapters, works = _anf_chapters(filename, work, parent_map, editor)
     d = _make_doc(filename, author, title, chapters, work=work, editor=editor, works=works)
-    expected = [f"{key[1]}.{_roman_lower(n)}" for n in range(1, _REPLACING_CHAPTERS[key] + 1)]
+    expected = [f"{key[1]}.{to_roman(n).lower()}" for n in range(1, _REPLACING_CHAPTERS[key] + 1)]
     built = list(dict.fromkeys(p.chapter_key for p in d.passages)) if d else []
     if built != expected:
         raise ValueError(f"{filename}#{key[1]}: builds {len(built)} chapters, not "
                          f"{expected[0]} to {expected[-1]}")
     return d
-
-
-def _roman_lower(n: int) -> str:
-    out = ""
-    for value, numeral in ((100, "c"), (90, "xc"), (50, "l"), (40, "xl"), (10, "x"),
-                           (9, "ix"), (5, "v"), (4, "iv"), (1, "i")):
-        while n >= value:
-            out, n = out + numeral, n - value
-    return out
 
 
 # ------------------------------------------------------------------ On the Incarnation (1.8d)
@@ -2339,14 +2321,6 @@ _SERMON_TITLE_CLASSES = frozenset({"c38", "c55", "c56", "c58"})
 _SERMON_BENEDICTINE_MISPRINTS = {"vii.lxiv": 92}
 
 
-def _roman_value(numeral: str) -> int:
-    values = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
-    total = 0
-    for a, b in zip(numeral, numeral[1:] + " "):
-        total += -values[a] if values.get(b, 0) > values[a] else values[a]
-    return total
-
-
 def _augustine_sermon_head(filename, elem, parent_map=None) -> _Head:
     blocks = [b for b in direct_blocks(elem) if _text(b)]
     head = []
@@ -2361,12 +2335,12 @@ def _augustine_sermon_head(filename, elem, parent_map=None) -> _Head:
         if _SERMON_NUMBER.match(t):
             number = f"Sermon {_SERMON_NUMBER.match(t).group(1)}"
         elif _SERMON_BENEDICTINE.match(t):
-            benedictine = _roman_value(_SERMON_BENEDICTINE.match(t).group(1))
+            benedictine = from_roman(_SERMON_BENEDICTINE.match(t).group(1))
         elif b.get("class") in _SERMON_TITLE_CLASSES and not title:
             title = t.rstrip(" .")
     if number is None or benedictine is None:
         raise ValueError(f"{elem.get('id')}: no sermon number or Benedictine number")
-    expected = _roman_value(number.split()[1]) + 50
+    expected = from_roman(number.split()[1]) + 50
     if benedictine != expected and _SERMON_BENEDICTINE_MISPRINTS.get(elem.get("id")) \
             != benedictine:
         raise ValueError(f"{elem.get('id')}: {number} printed as Ben. {benedictine}, "

@@ -34,9 +34,10 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, _numeral, _title, roman  # noqa: E402
+from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, _title  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -188,21 +189,21 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
         elif (_BOOK_TITLE.match(plain) and not part) or _END.match(plain):
             trace.append((para, para.text, "dropped"))
         elif m := _PART.match(plain):
-            if roman(m.group(1)) != part + 1 or k + 1 >= len(paras):
+            if from_roman(m.group(1)) != part + 1 or k + 1 >= len(paras):
                 raise ValueError(f"{TITLE}: {plain!r} after Part {part}")
             part, chapter = part + 1, 0
             title = _caps_title(paras[k + 1].text)
-            heading = f"Part {_numeral(part)}"
+            heading = f"Part {to_roman(part)}"
             held += [(para, heading), (paras[k + 1], title)]
             trace += [(para, heading, "heading"), (paras[k + 1], title, "heading")]
             k += 1
         elif (m := _CHAPTER.match(plain)) and part and not _INNER.match(plain):
-            if roman(m.group(1)) != chapter + 1:
+            if from_roman(m.group(1)) != chapter + 1:
                 raise ValueError(f"{TITLE}: {plain!r} after Part {part}, chapter {chapter}")
             chapter += 1
             counts[part - 1] = chapter
             title = f"{m.group(1)}. {_caps_title(m.group(2))}"
-            short = f"Part {_numeral(part)}, Chapter {m.group(1)}"
+            short = f"Part {to_roman(part)}, Chapter {m.group(1)}"
             section = _Section(f"part-{part}/chapter-{chapter}",
                                f"{short}: {_caps_title(m.group(2))}", short)
             out.append(section)
@@ -219,7 +220,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             if held:
                 # Text under a Part's title before its first chapter: Part II's preliminary
                 # observations.
-                where = f"Part {_numeral(part)}"
+                where = f"Part {to_roman(part)}"
                 section = _Section(f"part-{part}/preliminary",
                                    f"{where}: Preliminary Observations",
                                    f"{where}, Preliminary Observations")

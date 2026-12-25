@@ -38,6 +38,7 @@ from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -86,27 +87,6 @@ GOSPEL_CHAPTERS = (
 )
 # A verse's chapter and numbers, where the text carries them, before its words.
 _VERSE_HEAD = re.compile(r"^(?:(?:S\. John|Chap\.|ch\.) ?)?(?:[ivxl]+[.,] ?)?(?:\d[\d, –-]*\.? ?)?")
-
-_ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
-
-
-def roman(numeral: str) -> int:
-    numeral = numeral.upper()
-    total = 0
-    for k, ch in enumerate(numeral):
-        value = _ROMAN[ch]
-        total += -value if k + 1 < len(numeral) and _ROMAN[numeral[k + 1]] > value else value
-    return total
-
-
-def numeral(n: int) -> str:
-    out = ""
-    for value, letters in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
-
 
 # A verse set at the head of a section: its numbers, with the Gospel's chapter where the
 # page prints it ("Chap. ii.2,3 And", "Chap. vi. And", "S. John ix. 2, 3 And", "ch. x. 18.
@@ -173,10 +153,10 @@ class _Section:
         if self.book == 0:
             return "Introduction"
         if not self.verses:
-            return f"Book {numeral(self.book)}: John {self.chapter}"
+            return f"Book {to_roman(self.book)}: John {self.chapter}"
         lo, hi = self.verses[0], self.verses[-1]
         span = f"{lo}" if lo == hi else f"{lo}–{hi}"
-        return f"Book {numeral(self.book)}: John {self.chapter}:{span}"
+        return f"Book {to_roman(self.book)}: John {self.chapter}:{span}"
 
 
 def read_paragraphs(work: Work, texts: list[dict] | None = None) -> list[_Para]:
@@ -281,7 +261,7 @@ def verse_of(text: str) -> tuple[int | None, list[int]] | None:
     section's head; a printed chapter with no verse opens at verse 1."""
     m = _CHAPTER_VERSE.match(text)
     if m and (m.group(2) or _PREFIXED.match(text)):
-        return roman(m.group(1)), [int(x) for x in re.findall(r"\d+", m.group(2) or "1")]
+        return from_roman(m.group(1)), [int(x) for x in re.findall(r"\d+", m.group(2) or "1")]
     m = _BARE_VERSE.match(text)
     return (None, [int(x) for x in re.findall(r"\d+", m.group(1))]) if m else None
 
@@ -303,7 +283,7 @@ def sections(work: Work, texts: list[dict] | None = None,
             continue
         m = _BOOK.match(text) or _FRAGMENTS.match(text)
         if m:
-            number = roman(m.group(1))
+            number = from_roman(m.group(1))
             if number != book:
                 book = number
                 # Book I opens on the Gospel's first verse, which Cyril sets out unnumbered.
@@ -358,7 +338,7 @@ def sections(work: Work, texts: list[dict] | None = None,
         head = section.heads.get(text)
         trace.append((para, text, "epigraph" if head == EPIGRAPH else "heading" if head else "text"))
         for page in para.pages:
-            ref = f"{numeral(para.volume)}.{page}"
+            ref = f"{to_roman(para.volume)}.{page}"
             if ref not in section.pages:
                 section.pages.append(ref)
     if pending:

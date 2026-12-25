@@ -46,6 +46,7 @@ from ingest.pieces import piece_reference  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.caps import smart_title_case  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -94,26 +95,6 @@ WORKS = (
                   ("IV", "stanbrook-letters-4", "lettersofsaintte0004card")),
          date_display="1546 to 1582"),
 )
-
-_ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500}
-
-
-def roman(numeral: str) -> int:
-    total = 0
-    for k, ch in enumerate(numeral):
-        value = _ROMAN[ch]
-        total += -value if k + 1 < len(numeral) and _ROMAN[numeral[k + 1]] > value else value
-    return total
-
-
-def _numeral(n: int) -> str:
-    out = ""
-    for value, letters in ((40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
-
 
 # A note call: one or two figures set close after a word or its punctuation ("mentioned,1",
 # "heart6", "CHAPTER V.1"). A number the text means stands after a space.
@@ -215,11 +196,11 @@ def foundations_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
             elif para == "PROLOGUE." and not out:
                 out.append(_Chapter("prologue", "Prologue"))
             elif m := _CHAPTER.match(strip_marks(para)):
-                n = roman(m.group(1))
+                n = from_roman(m.group(1))
                 done = sum(1 for c in out if c.key.startswith("chapter-"))
                 if n != done + 1:
                     raise ValueError(f"{work.work}: {para!r} after chapter {done}")
-                out.append(_Chapter(f"chapter-{n}", f"Chapter {_numeral(n)}"))
+                out.append(_Chapter(f"chapter-{n}", f"Chapter {to_roman(n)}"))
                 title_next = True
             elif _INVOCATIONS.match(para) and out:
                 word = strip_marks(para)            # "IHS." keeps its capitals
@@ -363,7 +344,7 @@ def letters_chapters(work: Work, volumes: list[tuple[str, str, list[dict]]]) -> 
                     state = "avisos"
                 elif (m := _LETTER_NUMBER.match(plain)) or plain in _UNNUMBERED:
                     if m:
-                        n = roman(m.group(1))
+                        n = from_roman(m.group(1))
                         if n != last + 1 and _MISPRINTED.get(m.group(1)) == last + 1:
                             n = last + 1
                         if n != last + 1:
@@ -462,11 +443,11 @@ def way_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
                 out.append(_Chapter("introduction", "Introduction"))
                 title_next = True
             elif m := _CHAPTER.match(strip_calls(para)):
-                n = roman(m.group(1))
+                n = from_roman(m.group(1))
                 done = sum(1 for c in out if c.key.startswith("chapter-"))
                 if n != done + 1:
                     raise ValueError(f"{work.work}: {para!r} after chapter {done}")
-                out.append(_Chapter(f"chapter-{n}", f"Chapter {_numeral(n)}"))
+                out.append(_Chapter(f"chapter-{n}", f"Chapter {to_roman(n)}"))
                 title_next = True
             elif title_next:
                 title_next = False

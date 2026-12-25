@@ -31,9 +31,10 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import MAX_CHARS, roman, strip_marks  # noqa: E402
+from ingest.teresa_scans import MAX_CHARS, strip_marks  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -43,17 +44,6 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 SOURCE = "medieval"
 AUTHOR = "Bernard of Clairvaux"
 EPIGRAPH = "epigraph"   # a `heads` value: the paragraph is marked as an epigraph
-
-
-def _numeral(n: int) -> str:
-    """A sermon's number as the book prints it (to LXXXVI)."""
-    out = ""
-    for value, letters in ((100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"),
-                           (5, "V"), (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
 
 
 @dataclass(frozen=True)
@@ -127,7 +117,7 @@ class _Section:
 
     @property
     def short(self) -> str:
-        return f"Sermon {_numeral(self.number)}"
+        return f"Sermon {to_roman(self.number)}"
 
     def add(self, para: _Para, text: str, head: int | str | None = None) -> None:
         self.paragraphs.append(text)
@@ -135,7 +125,7 @@ class _Section:
         if head is not None:
             self.heads[text] = head
         for page in para.pages:
-            ref = f"{_numeral(para.volume)}.{page}"
+            ref = f"{to_roman(para.volume)}.{page}"
             if ref not in self.pages:
                 self.pages.append(ref)
 
@@ -236,7 +226,7 @@ def sections(work: Work, texts: list[dict],
             trace.append((para, para.text, "dropped"))
         elif m := _SERMON.match(plain):
             others = False
-            n = roman(m.group(1))
+            n = from_roman(m.group(1))
             if n != len(out) + 1:
                 raise ValueError(f"{work.title}: {plain!r} after sermon {len(out)}")
             if k + 1 >= len(paras):

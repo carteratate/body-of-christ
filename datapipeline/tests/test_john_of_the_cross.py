@@ -6,6 +6,7 @@ import re
 import pytest
 
 from ingest import john_of_the_cross as J
+from normalize.roman import to_roman
 
 ASCENT = J.TREATISES[0]
 
@@ -35,10 +36,6 @@ def test_lewiss_own_section_marks_stay():
 def test_words_that_look_like_calls_stay():
     text = "He left the house of his father, and at the foot of the mount."
     assert J.strip_calls(text) == text
-
-
-def test_roman_numerals():
-    assert [J.roman(n) for n in ("I", "IV", "IX", "XIV", "XL", "XLIV")] == [1, 4, 9, 14, 40, 44]
 
 
 def _text(*paragraphs, continues=()):
@@ -424,7 +421,7 @@ def test_each_poem_is_built_in_the_verse_files_lines(index):
     built = {tuple(" ".join(J._norm(w) for w in line.split() if J._norm(w)) for line in q.split("\n"))
              for p in document.passages for q in p.content.split("\n\n") if "\n" in q}
     numerals = [s["numeral"] for s in J.load_verse(treatise.work)]
-    assert numerals == [J._numeral(n) for n in range(1, len(numerals) + 1)]
+    assert numerals == [to_roman(n) for n in range(1, len(numerals) + 1)]
     for stanza in J.load_verse(treatise.work):
         for part in stanza["parts"]:
             if len(part["lines"]) < 2:

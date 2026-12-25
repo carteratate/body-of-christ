@@ -34,9 +34,10 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, _numeral, _title, roman  # noqa: E402
+from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, _title  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -153,7 +154,7 @@ def _section_heading(number: int, title: str) -> str:
     """A section's heading as the reader shows it: the print's two lines, "SECTION I." and
     its title in italics ("General Remedies."), as one ("Section I: General Remedies")."""
     title = _text(title).rstrip(".")
-    return f"Section {_numeral(number)}: {_title(title) if title.isupper() else title}"
+    return f"Section {to_roman(number)}: {_title(title) if title.isupper() else title}"
 
 
 def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
@@ -172,13 +173,13 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
         if _BOOK_TITLE.match(plain) and not out:
             trace.append((para, para.text, "dropped"))
         elif m := _CHAPTER.match(plain):
-            if roman(m.group(1)) != chapter + 1 or k + 1 >= len(paras):
+            if from_roman(m.group(1)) != chapter + 1 or k + 1 >= len(paras):
                 raise ValueError(f"{TITLE}: {plain!r} after chapter {chapter}")
             chapter += 1
             section_no = 0
             raw = _text(paras[k + 1].text)
             title = (_title(raw) if raw.isupper() else raw).rstrip(".")
-            where = f"Chapter {_numeral(chapter)}"
+            where = f"Chapter {to_roman(chapter)}"
             section = _Section(f"chapter-{chapter}", f"{where}: {title}", where)
             out.append(section)
             section.add(para, where, 1)
@@ -186,7 +187,7 @@ def sections(data: dict, trace: list[tuple[_Para, str, str]] | None = None,
             trace += [(para, where, "heading"), (paras[k + 1], title, "heading")]
             k += 1
         elif m := _SECTION.match(plain):
-            if not out or roman(m.group(1)) != section_no + 1:
+            if not out or from_roman(m.group(1)) != section_no + 1:
                 raise ValueError(f"{TITLE}: {plain!r} after chapter {chapter}, "
                                  f"section {section_no}")
             if k + 1 >= len(paras):

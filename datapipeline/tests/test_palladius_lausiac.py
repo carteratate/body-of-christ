@@ -5,16 +5,8 @@ from __future__ import annotations
 import pytest
 
 from ingest import palladius_lausiac as pl
+from normalize.roman import to_roman
 from ocr.fixes import TEXTS_DIR, read_text
-
-_ROMANS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
-
-
-def _numeral(n: int) -> str:
-    tens, ones = divmod(n, 10)
-    return {0: "", 1: "X", 2: "XX", 3: "XXX", 4: "XL", 5: "L", 6: "LX", 7: "LXX"}[tens] + (
-        _ROMANS[ones - 1] if ones else "")
-
 
 def _text(*paragraphs: str) -> dict:
     return {"metadata": {"text_source": "ocr", "scan_id": pl.SCAN},
@@ -26,7 +18,7 @@ def _work(chapters: int = pl.CHAPTERS) -> list[str]:
     paras = ["[1] THIS book is a record.", pl._LETTER, "[1] I congratulate you.",
              pl._PROLOGUE, "[1] Forasmuch as many have left behind writings."]
     for n in range(1, chapters + 1):
-        paras += [f"CHAPTER {_numeral(n)}. -- THE MONKS OF NITRIA", f"[1] Chapter {n}."]
+        paras += [f"CHAPTER {to_roman(n)}. -- THE MONKS OF NITRIA", f"[1] Chapter {n}."]
     return paras
 
 

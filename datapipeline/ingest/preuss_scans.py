@@ -37,6 +37,7 @@ from ingest.teresa_scans import strip_marks  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -432,17 +433,6 @@ def load_outline(work: str) -> list[dict]:
 
 _LEVELS = {"PART": 1, "CHAPTER": 2, "SECTION": 3, "ARTICLE": 4}
 _NUMERAL = re.compile(r"^(PART|CHAPTER|SECTION|ARTICLE) ([IVXL]+|\d+)$")
-_ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
-
-
-def _number(numeral: str) -> int:
-    if numeral.isdigit():
-        return int(numeral)
-    values = [_ROMAN[c] for c in numeral]
-    return sum(-v if i + 1 < len(values) and v < values[i + 1] else v
-               for i, v in enumerate(values))
-
-
 def _capitals(text: str) -> bool:
     letters = [c for c in text if c.isalpha()]
     return bool(letters) and all(c.isupper() for c in letters) and len(text) < 200
@@ -489,7 +479,8 @@ def draft_outline(data: dict, front: list[tuple[str, str]] = ()) -> list[dict]:
                 level = _LEVELS[kind]
                 for deeper in [lv for lv in path if lv >= level]:
                     del path[deeper]
-                path[level] = f"{kind.lower()}-{_number(numeral)}"
+                number = numeral if numeral.isdigit() else from_roman(numeral)
+                path[level] = f"{kind.lower()}-{number}"
                 key = "/".join(path[lv] for lv in sorted(path))
                 name = f"{kind.title()} {numeral}"
                 show = [name, *(_title_case(t) for t in title)]

@@ -29,10 +29,11 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
-from ingest.teresa_scans import MAX_CHARS, _capitals, roman, strip_marks  # noqa: E402
+from ingest.teresa_scans import MAX_CHARS, _capitals, strip_marks  # noqa: E402
 from ingest.teresa_scans import _title as teresa_title  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -86,16 +87,6 @@ def _title_line(text: str) -> bool:
     """A line of a title set in capitals, not the next heading."""
     return _capitals(text) and not any(r.match(text) for r in (
         _PART, _ARTICLE, _CHAPTER, _INTRODUCTION, _INTRO))
-
-
-def _numeral(n: int) -> str:
-    out = ""
-    for value, letters in ((100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"),
-                           (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
 
 
 _SMALL = frozenset("a an and as at by for from in into of on or the to with".split())
@@ -234,12 +225,12 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
         elif _INTRO.match(text):
             open_section("introduction", "Author's General Introduction").add(para, text, 1)
         elif m := _PART.match(text):
-            part, article = roman(m.group(1)), 0
+            part, article = from_roman(m.group(1)), 0
             names["part"] = _title(nxt)
             held += [(para, text, 1), (paras[k + 1], nxt, 1)]
             k += 1
         elif m := _ARTICLE.match(text):
-            article = roman(m.group(1))
+            article = from_roman(m.group(1))
             names["article"] = _title(nxt)
             held.append((para, text, 2))
             # Its title, in one line or two (a short title, then a long one), in capitals.
@@ -249,22 +240,22 @@ def sections(work: Work, data: dict, paras: list[_Para] | None = None,
         elif _INTRODUCTION.match(text):
             # A Part's introduction, or an Article's (Part III, Article II, Purgatory).
             if article:
-                where = f"Part {_numeral(part)}, Article {_numeral(article)}"
+                where = f"Part {to_roman(part)}, Article {to_roman(article)}"
                 section = open_section(f"part-{part}/article-{article}/introduction",
                                        f"{where}: {names['article']}, Introduction",
                                        f"{where}, Introduction")
             else:
                 section = open_section(f"part-{part}/introduction",
-                                       f"Part {_numeral(part)}: {names['part']}, Introduction",
-                                       f"Part {_numeral(part)}, Introduction")
+                                       f"Part {to_roman(part)}: {names['part']}, Introduction",
+                                       f"Part {to_roman(part)}, Introduction")
             section.add(para, text, 3 if article else 2)
         elif m := _CHAPTER.match(text):
-            n = roman(m.group(1))
+            n = from_roman(m.group(1))
             where = (f"part-{part}/article-{article}" if article else f"part-{part}")
-            prefix = (f"Part {_numeral(part)}, Article {_numeral(article)}" if article
-                      else f"Part {_numeral(part)}")
+            prefix = (f"Part {to_roman(part)}, Article {to_roman(article)}" if article
+                      else f"Part {to_roman(part)}")
             section = open_section(f"{where}/chapter-{n}",
-                                   f"{prefix}, Chapter {_numeral(n)}: {_title(nxt)}")
+                                   f"{prefix}, Chapter {to_roman(n)}: {_title(nxt)}")
             # Under a Part, level 2; under an Article, level 3.
             section.add(para, text, 3 if article else 2)
             section.add(paras[k + 1], nxt, 3 if article else 2)
@@ -391,14 +382,14 @@ def letters_sections(work: Work, paras: list[_Para], dropped: list[_Para]) -> li
         para = paras[k]
         text = _plain(para.text)
         if m := _BOOK.match(text):
-            book = roman(m.group(1))
+            book = from_roman(m.group(1))
             held = [(para, text, 1), (paras[k + 1], _plain(paras[k + 1].text), 1)]
             end = _bracketed(paras, k + 2)
             dropped += paras[k + 2:end]
             k = end
             continue
         if (m := _LETTER.match(text)) and k + 1 < len(paras):
-            number = roman(m.group(1))
+            number = from_roman(m.group(1))
             k += 1
             nxt = _plain(paras[k].text)
             address = nxt if _ADDRESS.match(nxt) else ""
@@ -434,9 +425,9 @@ def letters_sections(work: Work, paras: list[_Para], dropped: list[_Para]) -> li
                 dropped += [p for p, _, _ in head] + paras[k:body_end]
                 k = body_end
                 continue
-            label = (f"Book {_numeral(book)}, "
-                     + (f"Letter {_numeral(number)}" if text.startswith(("LETTER", "CHAPTER"))
-                        else _numeral(number)))
+            label = (f"Book {to_roman(book)}, "
+                     + (f"Letter {to_roman(number)}" if text.startswith(("LETTER", "CHAPTER"))
+                        else to_roman(number)))
             title = _address_title(address or subject) if address or subject else superscription
             section = _Section(f"book-{book}/letter-{number}",
                                clip_label(f"{label}: {title}") if title else label, label)

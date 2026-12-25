@@ -36,15 +36,13 @@ import os
 import re
 from dataclasses import dataclass, field
 
-import defusedxml.ElementTree as ET
-
 from config import settings
 from identity import anchor as make_anchor
 from model import ContentsNode, Document, Passage, Work
 from normalize.text import clean_text
 from normalize.caps import roman_capitals, title_case_shouting
 from normalize.summa import expand_apparatus
-from ingest.common import _block_text
+from ingest.common import _block_text, read_thml
 from ingest.pieces import Segment, SourceMap, name_pieces, pack_units, piece_reference
 from registry import ANCHOR_SCHEME, resolve_document_id
 
@@ -107,12 +105,6 @@ _AD = re.compile(r"\bad (\d+)(?:(?:, ?| et )(\d+))?")
 _SC_NUMBER = re.compile(r"\bs\. c\. (\d+)")
 
 ROLE_LABELS = {"sed-contra": "On the contrary", "determination": "I answer that"}
-
-
-def _read_root(path: str):
-    with open(path, encoding="utf-8", errors="replace") as f:
-        xml = re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", f.read(), flags=re.DOTALL)
-    return ET.fromstring(xml)
 
 
 def _load(path: str) -> dict:
@@ -542,7 +534,7 @@ def _excluded(b: _Build, para: _Para) -> bool:
 
 def build_document(path: str | None = None, corrections: dict | None = None,
                    recovered: dict | None = None) -> Document:
-    root = _read_root(path or _SRC)
+    root = read_thml(path or _SRC)
     corrections = copy.deepcopy(_load(CORRECTIONS) if corrections is None else corrections)
     recovered = _load(RECOVERED) if recovered is None else recovered
     b = _Build(corrections, recovered, settings.MAX_PASSAGE_CHARS)

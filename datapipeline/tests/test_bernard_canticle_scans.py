@@ -70,12 +70,6 @@ def test_each_sermon_is_a_section_with_its_heads():
                        "Eberwin, the humble Provost, to his reverend Lord."]
 
 
-@pytest.mark.parametrize("n, numeral", [(4, "IV"), (9, "IX"), (44, "XLIV"), (49, "XLIX"),
-                                        (86, "LXXXVI"), (90, "XC")])
-def test_numerals_run_past_forty(n, numeral):
-    assert B._numeral(n) == numeral and B.roman(numeral) == n
-
-
 def test_a_sermon_out_of_order_is_refused():
     one = _volume(W.works[0], ["SERMON I.", "Title.", "Text."], ["SERMON III.", "Title.", "Text."])
     with pytest.raises(ValueError, match="after sermon 1"):

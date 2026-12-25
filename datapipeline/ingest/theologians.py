@@ -28,14 +28,13 @@ from typing import Callable
 
 from xml.etree.ElementTree import Element      # builds an element, parses nothing
 
-import defusedxml.ElementTree as ET
 
 import headings
 from model import Document, Work
 from normalize.caps import smart_title_case
 from identity import PIECE_MARK
 from ingest import catena, gutenberg_text
-from ingest.common import _block_text, _build_parent_map
+from ingest.common import _block_text, _build_parent_map, read_thml
 from ingest.keys import THEOLOGIANS
 from ingest.editorial import PLAIN_CALLERS, ChapterEdit, Editor, Removed
 from ingest.thml_doc import LABEL_MAX_CHARS, ChapterPlan, _clip, make_doc
@@ -182,10 +181,7 @@ class ThmlWork:
 
 
 def _read_root(path: str):
-    with open(path, encoding="utf-8") as f:
-        xml = f.read()
-    xml = re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", xml, flags=re.DOTALL)
-    return ET.fromstring(xml)
+    return read_thml(path, errors="strict")
 
 
 def _div(root, div_id: str):

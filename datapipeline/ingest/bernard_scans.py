@@ -32,9 +32,10 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, roman  # noqa: E402
+from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -43,15 +44,6 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 # Registered under `medieval` until 5.1b.4 renames it; published as `theologians`.
 SOURCE = "medieval"
 AUTHOR = "Bernard of Clairvaux"
-
-
-def _numeral(n: int) -> str:
-    out = ""
-    for value, letters in ((40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
 
 
 @dataclass(frozen=True)
@@ -241,10 +233,10 @@ def sections(work: Work, data: dict,
             section.add(para, "Prologue", 1)
             trace.append((para, "Prologue", "heading"))
         elif m := _BOOK.match(plain):
-            if roman(m.group(1)) != book + 1:
+            if from_roman(m.group(1)) != book + 1:
                 raise ValueError(f"{work.title}: {plain!r} after Book {book}")
             book, chapter = book + 1, 0
-            text = f"BOOK {_numeral(book)}"
+            text = f"BOOK {to_roman(book)}"
             held.append((para, text))
             trace.append((para, text, "heading"))
         elif plain.startswith("[") and held and chapter == 0:
@@ -256,13 +248,13 @@ def sections(work: Work, data: dict,
                     raise ValueError(f"{work.title}: Book {book}'s summary does not close")
                 trace.append((paras[k], paras[k].text, "dropped"))
         elif m := _CHAPTER.match(plain):
-            if not book or roman(m.group(1)) != chapter + 1:
+            if not book or from_roman(m.group(1)) != chapter + 1:
                 raise ValueError(f"{work.title}: {plain!r} after Book {book}, chapter {chapter}")
             if k + 1 >= len(paras):
                 raise ValueError(f"{work.title}: {plain!r} has no title")
             chapter += 1
             title = _text(paras[k + 1].text)
-            where = f"Book {_numeral(book)}, Chapter {_numeral(chapter)}"
+            where = f"Book {to_roman(book)}, Chapter {to_roman(chapter)}"
             # The label drops the title's stop, but not the one of "&c.".
             short_title = title[:-1] if title.endswith(".") and not title.endswith("&c.") else title
             section = _Section(f"book-{book}/chapter-{chapter}", f"{where}: {short_title}", where)
@@ -312,11 +304,11 @@ def grace_sections(work: Work, paras: list[_Para],
             section.add(para, "Preface", 1)
             trace.append((para, "Preface", "heading"))
         elif m := _CHAPTER.match(plain):
-            n = roman(m.group(1))
+            n = from_roman(m.group(1))
             if n != len(out) or k + 1 >= len(paras):
                 raise ValueError(f"{work.title}: {plain!r} after chapter {len(out) - 1}")
             title = _text(paras[k + 1].text)
-            where = f"Chapter {_numeral(n)}"
+            where = f"Chapter {to_roman(n)}"
             section = _Section(f"chapter-{n}", f"{where}: {title.rstrip('.')}", where)
             out.append(section)
             section.add(para, plain, 1)

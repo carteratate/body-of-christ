@@ -12,13 +12,10 @@ from __future__ import annotations
 
 import json
 import os
-import re
-
-import defusedxml.ElementTree as ET
 
 from model import Document, Work
 from normalize.caps import smart_title_case
-from ingest.common import _block_text, _build_parent_map, _cf_skippable, iter_chapters
+from ingest.common import _block_text, _build_parent_map, _cf_skippable, iter_chapters, read_thml
 from ingest.editorial import ChapterEdit, Editor, Removed
 from ingest.keys import THEOLOGIANS as COLLECTION
 from ingest.thml_doc import ChapterPlan, distinct_titles, make_doc
@@ -67,13 +64,6 @@ _LABELS = {
 }
 
 
-def _read_root(path: str):
-    with open(path, encoding="utf-8", errors="replace") as f:
-        xml = f.read()
-    xml = re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", xml, flags=re.DOTALL)
-    return ET.fromstring(xml)
-
-
 def _anselm_front_matter(title: str) -> bool:
     """Front matter inside Anselm's works: a work's "Preface" is Anselm's own and stays."""
     t = (title or "").strip().lower()
@@ -120,7 +110,7 @@ def build_documents() -> list[Document]:
     for entry in manifest:
         filename = entry["file"]
         path = os.path.join(_SRC, filename)
-        root = _read_root(path)
+        root = read_thml(path)
         parent_map = _build_parent_map(root)
         author, year = entry["author"], entry["year"]
         extra = {"source_url": entry["url"], **_TRANSLATIONS.get(filename, {})}
