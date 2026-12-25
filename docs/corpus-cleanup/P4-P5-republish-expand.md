@@ -934,7 +934,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
     3. Lock-file PR: release `collection-keys-2026-11`, entries for `papal`, `church-law`, `theologians` and `church-fathers` with steps `stage` and `apply`, and `all` with step `repair`.
     4. `python3 publish.py stage --release collection-keys-2026-11 --collection papal --collection church-law --collection theologians --collection church-fathers`, then `publish.py report`: every passage `same`, zero retirements, zero new IDs, the vectors copied from the alias target (no embedding call).
     5. `publish.py apply --release collection-keys-2026-11` (applies and switches `chunks_live`).
-    6. `python3 scripts/rewrite_collection_keys.py --apply --release collection-keys-2026-11` (first without `--apply`: it must report no live document still under an old key).
+    6. (Done in November 2026; the script is deleted, git history has it.) `python3 scripts/rewrite_collection_keys.py --apply --release collection-keys-2026-11` (first without `--apply`: it must report no live document still under an old key).
     7. Restart the API (the `/sources` cache).
     8. The acceptance checks above, read-only, and a smoke search per collection with old and new keys.
 
