@@ -4,13 +4,14 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (25 Dec 2026): Experiment 008 is done, and Experiment 009 waits for Carter to read and approve its prompts.** Production is unchanged.
+**Now (25 Dec 2026): Experiments 008 and 009 are done; what to test next is Carter's choice.** Production is unchanged.
 
 - **008, the relevance threshold** (no API money): GPT-6 Luna trails GPT-6.1 Terra because it orders passages less well, not because of the
   threshold. Lowering Luna's threshold makes its lists worse; raising it is unproven. Keep 0.30 for every model.
   [`experiment-008.md`](experiment-008.md), how to repeat it: [`threshold-study.md`](threshold-study.md).
-- **009, instructions for GPT-6 Luna**: Luna puts on-topic background above passages that answer the question, and about half of its
-  gap in ordering looks like chance. Three prompts are drafted. **None has been sent to a model, and none may be until Carter approves.** [`experiment-009.md`](experiment-009.md).
+- **009, instructions for GPT-6 Luna** ($0.90): a rewritten prompt ordered candidates slightly better but the lists readers see did not improve, so it
+  fails its rule. Averaging two Luna answers gains about 0.9 of 75 for production's price, not clear in whole-list grades. Luna's first 30
+  re-scored by Terra looks best, from saved scores only. [`experiment-009.md`](experiment-009.md).
 - **007, which AI model does the final ranking** ($3.06): Terra scores clearly better (+2.9 of 100) and doubles the cost of a search. Luna
   without reasoning saves 8 seconds and 15% of the cost. Claude Haiku 5.5 is not worth taking further.
   [`experiment-007.md`](experiment-007.md); adding a model takes one line: [`model-comparison.md`](model-comparison.md).

@@ -182,3 +182,20 @@ def test_a_matched_cutoff_lets_as_many_through_however_the_scores_shift():
     assert t == 0.22 and sum(s >= t for s in lower[0].values()) == 3
     assert matching(base, base) == 0.30
     assert averaged([{"a": 0.2}, {"a": 0.4}]) == {"a": pytest.approx(0.3)}
+
+
+def test_repeated_answers_are_read_together_and_their_average_becomes_a_run(home):
+    from theoeval.final_selection.analysis import _Evidence
+    from theoeval.threshold_study import repeated
+
+    got = asyncio.run(repeated.read(RUN, home))
+    base = got["baseline"]
+    assert got["cutoff"][base] == 0.30 and len(got["by_answer"][base]) == 2 and len(got["by_answer"][f"{base}, averaged"]) == 1
+    assert base not in got["change"] and f"{LUNA}, averaged" in repeated.text(got)
+
+    asyncio.run(repeated.build(RUN, "exp009-rehearsal", LUNA, 2, home))
+    ev = _Evidence("exp009-rehearsal", home)
+    name = f"{LUNA}-average-of-2"
+    assert ev.design.by_id[name].policy == ev.design.by_id[LUNA].policy and set(ev.side) == set(_Evidence(RUN, home).side)
+    with pytest.raises(ArtifactError, match="3 answers"):
+        asyncio.run(repeated.build(RUN, "exp009-again", LUNA, 3, home))

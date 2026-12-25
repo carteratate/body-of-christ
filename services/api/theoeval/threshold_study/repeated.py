@@ -59,8 +59,13 @@ async def read(run_id: str, home: Path | None = None, extra: Mapping[str, Sequen
     cases = [c for c in sorted(ev.side) if ev.cases[c].profile == "open" and len(ev.grades.get(c, {})) == len(ev.side[c]["pool"])]
     held = await repeats(run, home, {a.arm_id: a for a in ev.design.arms}, dict.fromkeys(cases))
     draws = {k: sorted(v) for k, v in held.items()}
-    if set(held) != {a.arm_id for a in ev.design.arms} or any(set(x) != set(cases) for v in held.values() for x in v.values()):
-        raise ArtifactError(f"{run_id}: not every setup has every answer")
+    if base not in held:
+        raise ArtifactError(f"{run_id}: the baseline {base} has no answers of its own to read")
+    # A question some answer is missing from is left out for every setup, so all are read on the same ones.
+    asked = cases
+    cases = [c for c in asked if all(c in x for v in held.values() for x in v.values())]
+    if not cases:
+        raise ArtifactError(f"{run_id}: no question has every answer")
     answers: dict[str, dict[str, list[dict[str, float]]]] = {
         k: {c: [{p.chunk_id: p.reranker_score for p in held[k][d][c]} for d in draws[k]] for c in cases} for k in held}
     arm = {k: ev.design.by_id[k] for k in held}
@@ -90,12 +95,45 @@ async def read(run_id: str, home: Path | None = None, extra: Mapping[str, Sequen
             out[k][c] = {m: mean(float(r[m] or 0) for r in rows) for m in READ}
             each[k][c] = [float(r["points"] or 0) for r in rows]
     families = {c: ev.cases[c].family_id or c for c in cases}
-    return {"run_id": run_id, "baseline": base, "questions": len(cases), "cutoff": cut,
+    return {"run_id": run_id, "baseline": base, "questions": len(cases), "left_out": sorted(set(asked) - set(cases)), "cutoff": cut,
             "setups": {k: {m: mean(x[c][m] for c in cases) for m in READ} for k, x in out.items()},
             "change": {k: {m: _change({c: x[c][m] - out[base][c][m] for c in cases}, families) for m in READ} for k, x in out.items() if k != base},
             "by_answer": {k: [mean(v[c][n] for c in cases) for n in range(len(v[cases[0]]))] for k, v in each.items()},
             "swing": {k: mean(max(v) - min(v) for v in x.values()) for k, x in each.items()},
             "each": {k: x for k, x in out.items()}}
+
+
+async def build(source: str, run_id: str, setup: str, answers: int = 2, home: Path | None = None) -> RunDir:
+    """Write ``run_id`` for the judge: ``source``'s setups as they were, and ``setup`` with its first
+    ``answers`` answers averaged into one before any rule. No model is asked."""
+    from theoeval.final_selection import build as runs
+    from theoeval.final_selection.arms import COHERE, Arm, declare
+
+    run = RunDir.open(source, home)
+    ev, manifest = analysis._Evidence(source, home), run.manifest()
+    if setup not in ev.design.by_id:
+        raise ArtifactError(f"{source} has no setup {setup}")
+    old, name = ev.design.by_id[setup], f"{setup}-average-of-{answers}"
+    held = (await repeats(run, home, {setup: old}, dict.fromkeys(ev.side))).get(setup, {})
+    if len(draws := sorted(held)[:answers]) < answers or any(set(held[d]) != set(ev.side) for d in draws):
+        raise ArtifactError(f"{source}: {setup} does not have {answers} answers to every question")
+
+    async def rankings(f: Frozen) -> tuple[dict[str, Any], dict[str, Any]]:
+        side = ev.side[f.case_id]
+        mixed = averaged([{p.chunk_id: p.reranker_score for p in held[d][f.case_id]} for d in draws])
+        rows = [(i, s, s >= NOW) for i, s in sorted(mixed.items(), key=lambda x: -x[1])]
+        return ({COHERE: runs.cohere_ranking(f), name: ranking(f, rows)}
+                | {k: ranking(f, v) for k, v in side["rankings"].items() if k != COHERE}, side["answers"])
+
+    arm = Arm(name, f"{old.letter}{answers}", f"{old.label}, {answers} answers averaged",
+              f"\"{old.label}\" asked {answers} times with the cards laid out differently, each passage's scores averaged.", name, old.policy)
+    base = ev.design.baseline
+    pairs = [(base, a.arm_id, f"{a.label} instead of {ev.design.by_id[base].label}") for a in (*ev.design.arms, arm) if a.arm_id != base]
+    return await runs.build_run(
+        run_id, manifest.suite, [ev.frozen_for(c) for c in sorted(ev.side)], home=home, rankings=rankings, uncut=True,
+        design=declare(run_id.split("-")[0], (*ev.design.arms, arm), base, pairs, []),
+        models=manifest.models, note=f"{source}, and {setup} averaged over {answers} answers",
+        scope={"candidates": ev.candidates, "averaged": {"source": source, "setup": setup, "answers": answers}})
 
 
 def _change(by_case: Mapping[str, float], families: Mapping[str, str]) -> dict[str, Any]:
@@ -105,7 +143,8 @@ def _change(by_case: Mapping[str, float], families: Mapping[str, str]) -> dict[s
 
 
 def text(d: Mapping[str, Any]) -> str:
-    out = [f"{d['run_id']}: {d['questions']} questions, each the average of its answers; changes are against {d['baseline']}"]
+    out = [f"{d['run_id']}: {d['questions']} questions, each the average of its answers; changes are against {d['baseline']}"
+           + (f"; left out, an answer is missing: {', '.join(d['left_out'])}" if d["left_out"] else "")]
     for k, x in d["setups"].items():
         out.append(f"\n{k}  (matched cut-off {d['cutoff'][k]:.2f}; points by answer {', '.join(f'{p:.1f}' for p in d['by_answer'][k])}; "
                    f"swing between answers {d['swing'][k]:.1f})")
@@ -116,4 +155,4 @@ def text(d: Mapping[str, Any]) -> str:
     return "\n".join(out)
 
 
-__all__ = ["averaged", "matching", "read", "text"]
+__all__ = ["averaged", "build", "matching", "read", "text"]
