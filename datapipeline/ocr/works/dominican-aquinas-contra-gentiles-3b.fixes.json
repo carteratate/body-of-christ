@@ -1864,5 +1864,35 @@
   "find": "WHO HATH FIRST GIVEN HIM, AND RECOMPENSE SHALL BE MADE HIM? FOR OF HIM, AND IN HIM, AND BY HIM ARE ALL THINGS: TO HIM BE HONOUR AND GLORY FOR EVER. AMEN.",
   "replace": "Who hath first given Him, and recompense shall be made Him? For of Him, and in Him, and by Him are all things: to Him be honour and glory for ever. Amen.",
   "why": "p. 218: the closing text, printed in italic capitals, set in ordinary type."
+ },
+ {
+  "passage": "0023",
+  "find": "God's p",
+  "replace": "God’s p",
+  "why": "p. 20: straight apostrophe curled like the rest of the text."
+ },
+ {
+  "passage": "0025",
+  "find": "man's w",
+  "replace": "man’s w",
+  "why": "p. 22: straight apostrophe curled like the rest of the text."
+ },
+ {
+  "passage": "0167",
+  "find": "of humility. N",
+  "replace": "of virtue. N",
+  "why": "p. 139: the print has 'eminence of humility', a slip: the Latin is 'altitudini virtutis derogaret' and the sentence before has 'eminence of virtue'."
+ },
+ {
+  "passage": "0173",
+  "find": "man's g",
+  "replace": "man’s g",
+  "why": "p. 143: straight apostrophe curled like the rest of the text."
+ },
+ {
+  "passage": "0234",
+  "find": "man's t",
+  "replace": "man’s t",
+  "why": "p. 193: straight apostrophe curled like the rest of the text."
  }
 ]
