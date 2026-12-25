@@ -11870,8 +11870,8 @@
  {
   "passage": "0210",
   "find": "the former is holy according to the flesh",
-  "replace": "the former is sinful according to the flesh",
-  "why": "p. 243: the print has 'holy', a slip: 'the former' is the 'slave of sin', and the next sentence says the just man 'is in part holy, in part sinful'."
+  "replace": "the former he is according to the flesh",
+  "why": "p. 243: the print has 'the former is holy according to the flesh', a slip that makes the slave of sin holy: the one man is both, 'the former' according to the flesh, 'the latter according to the spirit'."
  },
  {
   "passage": "0218",
@@ -12160,5 +12160,413 @@
   "find": "that those Churches, which are",
   "replace": "that \"those Churches, which are",
   "why": "p. 531: the print closes this quotation and does not open it; its opening mark is set where Swedenborg's words begin."
+ },
+ {
+  "passage": "0002",
+  "find": "ity— he ",
+  "replace": "ity — he ",
+  "why": "p. ix: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0014",
+  "find": "le,— the",
+  "replace": "le, — the",
+  "why": "p. 93: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0022",
+  "find": "er,— an ",
+  "replace": "er, — an ",
+  "why": "p. 99: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0022",
+  "find": "own— tha",
+  "replace": "own — tha",
+  "why": "p. 99: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0034",
+  "find": "es,— Str",
+  "replace": "es, — Str",
+  "why": "p. 108: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0034",
+  "find": "au,— to ",
+  "replace": "au, — to ",
+  "why": "p. 108: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0043",
+  "find": "ity— by ",
+  "replace": "ity — by ",
+  "why": "p. 116: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0046",
+  "find": "ace— a d",
+  "replace": "ace — a d",
+  "why": "p. 118: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0056",
+  "find": "ed)— Che",
+  "replace": "ed) — Che",
+  "why": "p. 126: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0066",
+  "find": "us Righius, (",
+  "replace": "us Pighius, (",
+  "why": "p. 136: the print has 'Righius', a slip: Albertus Pighius, whose view of original sin the decrees of Trent met."
+ },
+ {
+  "passage": "0071",
+  "find": "on,— a d",
+  "replace": "on, — a d",
+  "why": "p. 139: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0073",
+  "find": "on,— to ",
+  "replace": "on, — to ",
+  "why": "p. 140: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0078",
+  "find": "rs;— an ",
+  "replace": "rs; — an ",
+  "why": "p. 143: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0098",
+  "find": "ed,—sti",
+  "replace": "ed, — sti",
+  "why": "p. 158: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0103",
+  "find": "any— mus",
+  "replace": "any — mus",
+  "why": "p. 162: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0105",
+  "find": "in,— the",
+  "replace": "in, — the",
+  "why": "p. 163: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0112",
+  "find": "ed,— tha",
+  "replace": "ed, — tha",
+  "why": "p. 170: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0129",
+  "find": "on,— spe",
+  "replace": "on, — spe",
+  "why": "p. 183: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0137",
+  "find": "are— gui",
+  "replace": "are — gui",
+  "why": "p. 189: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0157",
+  "find": "gs,— tha",
+  "replace": "gs, — tha",
+  "why": "p. 205: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0166",
+  "find": "ic,— a c",
+  "replace": "ic, — a c",
+  "why": "p. 210: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0179",
+  "find": "on:— \" T",
+  "replace": "on: — \" T",
+  "why": "p. 222: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0201",
+  "find": "way— the",
+  "replace": "way — the",
+  "why": "p. 237: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0202",
+  "find": "er:— \" A",
+  "replace": "er: — \" A",
+  "why": "p. 238: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0213",
+  "find": "ty,— wha",
+  "replace": "ty, — wha",
+  "why": "p. 244: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0223",
+  "find": "law— a t",
+  "replace": "law — a t",
+  "why": "p. 252: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0223",
+  "find": "ath—new",
+  "replace": "ath — new",
+  "why": "p. 252: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0242",
+  "find": "ess— fro",
+  "replace": "ess — fro",
+  "why": "p. 268: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0252",
+  "find": "rs,— and",
+  "replace": "rs, — and",
+  "why": "p. 275: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0252",
+  "find": "on,— tha",
+  "replace": "on, — tha",
+  "why": "p. 275: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0260",
+  "find": "rk,— rec",
+  "replace": "rk, — rec",
+  "why": "p. 281: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0269",
+  "find": "on,— war",
+  "replace": "on, — war",
+  "why": "p. 288: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0271",
+  "find": "non— sel",
+  "replace": "non — sel",
+  "why": "p. 290: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0323",
+  "find": "ted— rat",
+  "replace": "ted — rat",
+  "why": "p. 330: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0328",
+  "find": "ues— an ",
+  "replace": "ues — an ",
+  "why": "p. 334: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0330",
+  "find": "ity—is ",
+  "replace": "ity — is ",
+  "why": "p. 336: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0330",
+  "find": "lic— non",
+  "replace": "lic — non",
+  "why": "p. 336: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0330",
+  "find": "ce,— rep",
+  "replace": "ce, — rep",
+  "why": "p. 336: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0332",
+  "find": "sm,— tha",
+  "replace": "sm, — tha",
+  "why": "p. 338: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0347",
+  "find": "ion—the",
+  "replace": "ion — the",
+  "why": "p. 351: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0347",
+  "find": "ity— His",
+  "replace": "ity — His",
+  "why": "p. 351: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0347",
+  "find": "ity— but",
+  "replace": "ity — but",
+  "why": "p. 351: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0353",
+  "find": "God— on ",
+  "replace": "God — on ",
+  "why": "p. 354: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0369",
+  "find": "ath —her",
+  "replace": "ath — her",
+  "why": "p. 367: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0396",
+  "find": "ion—why",
+  "replace": "ion — why",
+  "why": "p. 385: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0432",
+  "find": "ist— nam",
+  "replace": "ist — nam",
+  "why": "p. 409: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0435",
+  "find": "ue ministry of the Word, and of",
+  "replace": "ue ministry of the Word and of",
+  "why": "p. 412: no comma in the print. Checked against the page image."
+ },
+ {
+  "passage": "0438",
+  "find": "sed—dou",
+  "replace": "sed — dou",
+  "why": "p. 414: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0441",
+  "find": "rch— one",
+  "replace": "rch — one",
+  "why": "p. 417: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0454",
+  "find": "erg— an ",
+  "replace": "erg — an ",
+  "why": "p. 429: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0456",
+  "find": "ion— all",
+  "replace": "ion — all",
+  "why": "p. 430: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0462",
+  "find": "ety— to ",
+  "replace": "ety — to ",
+  "why": "p. 435: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0493",
+  "find": "uls— as ",
+  "replace": "uls — as ",
+  "why": "p. 462: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0497",
+  "find": "rch—nay",
+  "replace": "rch — nay",
+  "why": "p. 464: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0498",
+  "find": "ire— tha",
+  "replace": "ire — tha",
+  "why": "p. 464: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0499",
+  "find": "rit— the",
+  "replace": "rit — the",
+  "why": "p. 465: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0514",
+  "find": "ia,— whe",
+  "replace": "ia, — whe",
+  "why": "p. 477: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0518",
+  "find": "ual—a m",
+  "replace": "ual — a m",
+  "why": "p. 479: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0527",
+  "find": "nce— the",
+  "replace": "nce — the",
+  "why": "p. 485: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0537",
+  "find": "air— Cou",
+  "replace": "air — Cou",
+  "why": "p. 493: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0539",
+  "find": "ety— and",
+  "replace": "ety — and",
+  "why": "p. 494: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0540",
+  "find": "ice— the",
+  "replace": "ice — the",
+  "why": "p. 495: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0546",
+  "find": "nt,— Joh",
+  "replace": "nt, — Joh",
+  "why": "p. 499: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0547",
+  "find": "he Hernhutt co",
+  "replace": "he Herrnhut co",
+  "why": "p. 500: the print has 'Hernhutt', a slip: the book writes 'Herrnhut' elsewhere."
+ },
+ {
+  "passage": "0557",
+  "find": "ory— an ",
+  "replace": "ory — an ",
+  "why": "p. 508: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0587",
+  "find": "ide— til",
+  "replace": "ide — til",
+  "why": "p. 533: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0592",
+  "find": "on,— nam",
+  "replace": "on, — nam",
+  "why": "p. 538: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0618",
+  "find": "n, iii. 4, and v. 18, t",
+  "replace": "n, iii. 9, and v. 18, t",
+  "why": "p. 559: the print has 'iii. 4', a slip: 'he can no longer sin' is 1 John iii. 9."
  }
 ]

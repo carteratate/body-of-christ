@@ -251,7 +251,7 @@ def test_moehler_symbolism():
     # The German editor's preface and the appendix are others' words or notes, and left out.
     assert "fifth edition of this work was in the press" not in text and "APPENDIX" not in text
     # Slips of the print put right by the sense.
-    assert "the former is sinful according to the flesh" in text
+    assert "the former he is according to the flesh" in text
     assert "abominable therefore are the apostates" in text
     assert "Part II\n\nThe Smaller Protestant Sects" in text
     assert not re.search(r"[*†‡|^]|[^\s(]§|[A-Za-z.,;:!?”)]\d", text)
