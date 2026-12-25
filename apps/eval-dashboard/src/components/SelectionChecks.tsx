@@ -182,7 +182,7 @@ export function ScoreChecks({ r }: { r: SelectionReport }) {
               <td className="arm-meaning">Does the useful-passages score fill up too soon?</td>
               <td>
                 {pct(m.yield.share_full)} of lists score {m.yield.full_from} or more out of 100. Under &ldquo;
-                {name(r, "B-production")}&rdquo; it averages{" "}
+                {name(r, r.baseline ?? "B-production")}&rdquo; it averages{" "}
                 {y.map(([n, x]) => `${num(x.mean)} after ${n} cards (${x.questions} questions)`).join(", ") || "—"}. Only lists that long count.
               </td>
             </tr>

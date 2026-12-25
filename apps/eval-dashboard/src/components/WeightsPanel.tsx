@@ -10,7 +10,6 @@ import type { SelectionWeights, WeightView } from "@/lib/types";
 import { changes, comparable, presetOf, scaled, standings, totalOf, type Weights } from "@/lib/weights";
 
 const WAIT = 400; // ms after the last change before the ranges are worked out
-const TODAY = "B-production";
 const percent = (w: Weights) => scaled(w, 100, 0);
 
 // The overall score under weights the reader chooses. Scores and places follow every movement;
@@ -20,11 +19,14 @@ export function WeightsPanel({
   data,
   arms,
   start,
+  baseline: TODAY = "B-production",
 }: {
   runId: string;
   data: SelectionWeights;
   arms: { arm_id: string; label: string }[];
   start: string | null;
+  /** The setup every other is compared with. */
+  baseline?: string;
 }) {
   const official = data.presets.original.weights;
   const [raw, setRaw] = useState<Weights>(() => percent((data.presets[start ?? ""] ?? data.presets.original).weights));
@@ -155,7 +157,7 @@ export function WeightsPanel({
               <th>Setup</th>
               <th className="n">Score with these weights</th>
               {exploring && <th className="n">Official score (place)</th>}
-              <th className="n">Against production</th>
+              <th className="n">Against {ids.includes(TODAY) && TODAY !== "B-production" ? label(TODAY) : "production"}</th>
               <th>How sure</th>
               <th>Where the points come from</th>
             </tr>

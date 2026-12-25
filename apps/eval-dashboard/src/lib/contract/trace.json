@@ -212,6 +212,7 @@
    "synthetic"
   ],
   "mode": "offline",
+  "model_comparison": false,
   "notes": [
    "Practice data: the passages found, their",
    "Made-up grades: no judge read these pass",

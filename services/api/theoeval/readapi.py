@@ -502,13 +502,21 @@ class RunReader:
                          "as the grades of a whole set of cards) were generated to test with.")
         if billing == ["fake"]:
             notes.append("No real calls: every call to an AI or search service was simulated, and no money was spent.")
+        if (self.path / SELECTION / "models.json").is_file():
+            notes = [n for n in notes if not n.startswith("Replayed")] + [
+                "Three kinds of number: a model's answers, times and costs come from requests to its provider; the lists were "
+                "then chosen offline by production's own rules; a whole search's time and cost are estimates."]
         return {"fixture": "fixture" in sources, "replay": "replay" in sources,
                 "synthetic_judgments": "synthetic" in backends, "sources": sources, "judge_backends": backends,
                 "billing": billing, "mode": self.manifest.mode, "notes": notes,
-                "final_selection": (self.path / SELECTION / "report.json").is_file()}
+                "final_selection": (self.path / SELECTION / "report.json").is_file(),
+                "model_comparison": (self.path / SELECTION / "models.json").is_file()}
 
     def _selection(self, name: str) -> dict[str, Any]:
         path = self.path / SELECTION / f"{name}.json"
+        if name == "models" and not path.is_file():
+            raise NotFound("this run compares no models; a comparison is made with: python -m theoeval.model_comparison "
+                           "(docs/eval/model-comparison.md)")
         if name in ("follow_up", "final_study") and not path.is_file():
             what, flag = ("follow-up study", "follow-up") if name == "follow_up" else ("final study", "final")
             raise NotFound(f"this run has no saved {what}; build the run with --{flag}, then make it with: "
@@ -524,7 +532,17 @@ class RunReader:
         return {"run": self.run_summary(), "indicators": self.indicators(), "report": self._selection("report"),
                 "stability": self._selection("stability") if (self.path / SELECTION / "stability.json").is_file() else None,
                 "follow_up": (self.path / SELECTION / "follow_up.json").is_file(),
-                "final_study": (self.path / SELECTION / "final_study.json").is_file()}
+                "final_study": (self.path / SELECTION / "final_study.json").is_file(),
+                "models": (self.path / SELECTION / "models.json").is_file()}
+
+    def selection_models(self) -> dict[str, Any]:
+        """The model comparison ``model_comparison/report.py`` saved, with the titles of the cards it names."""
+        saved = self._selection("models")
+        named = {c["passage_id"] for x in saved["comparisons"] for m in (*x["best"], *x["worst"]) for k in ("gained", "lost") for c in m[k]}
+        report = self._selection("report")
+        return {"run": self.run_summary(), "indicators": self.indicators(), "models": saved, "measures": report["measures"],
+                "questions": [{k: q[k] for k in ("case_id", "question", "profile", "scores")} for q in report["questions"]],
+                "references": {i: p.reference for i, p in self.passage_records.items() if i in named}}
 
     def selection_final_study(self) -> dict[str, Any]:
         """What ``final_selection/final_study.py`` saved, with the titles of the cards it names."""
@@ -546,6 +564,7 @@ class RunReader:
         """The study's scores under other weights, worked out on request and never saved. The
         parts come from the saved analysis, so no grade, score or file changes."""
         from theoeval.final_selection import weights
+        from theoeval.final_selection.arms import design_of
 
         report = self._selection("report")
         chosen = dict(weights.PRESETS["original"]["weights"])
@@ -554,7 +573,7 @@ class RunReader:
                 chosen[k] = float(params[k])
         data = weights.rows([self._selection(q["case_id"]) for q in report["questions"] if q["profile"] == "open"])
         arms = [a["arm_id"] for a in report["arms"]]
-        return {"view": weights.view(data, arms, chosen), "rows": data, "presets": weights.PRESETS, "margin": weights.MARGIN}
+        return {"view": weights.view(data, arms, chosen, design_of(self.manifest)), "rows": data, "presets": weights.PRESETS, "margin": weights.MARGIN}
 
     def selection_case(self, case_id: str) -> dict[str, Any]:
         """One question of the study, with every candidate's text. A card's grade is the
@@ -567,7 +586,7 @@ class RunReader:
         return {"run": self.run_summary(), "indicators": self.indicators(), "question": question,
                 "cards": {i: {**self._card(rows[i], case_id), "grade": g, "judgment_ids": []}
                           for i, g in grades.items() if i in rows},
-                "guide": {k: report[k] for k in ("arms", "reference_arm", "measures", "fates", "judges")},
+                "guide": {k: report[k] for k in ("arms", "reference_arm", "measures", "fates", "judges", "baseline") if k in report},
                 "cases": [{k: q[k] for k in ("case_id", "question", "profile", "complete")} for q in report["questions"]]}
 
     def run_summary(self) -> dict[str, Any]:
@@ -1086,6 +1105,10 @@ def make_app(home: Path | None = None) -> FastAPI:
     @app.get("/api/runs/{run_id}/selection/final-study")
     def selection_final_study(run_id: str):
         return with_reader(run_id, lambda r: r.selection_final_study())
+
+    @app.get("/api/runs/{run_id}/selection/models")
+    def selection_models(run_id: str):
+        return with_reader(run_id, lambda r: r.selection_models())
 
     @app.get("/api/runs/{run_id}/selection/follow-up")
     def selection_follow_up(run_id: str):

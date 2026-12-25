@@ -8,7 +8,7 @@ from collections.abc import Mapping, Sequence
 from statistics import mean
 from typing import Any
 
-from theoeval.final_selection.arms import B, BY_ID
+from theoeval.final_selection.arms import B, BY_ID, Design
 from theoeval.final_selection.freeze import Frozen
 from theoeval.final_selection.question_facts import REQUIREMENTS, TYPE_OF, TYPES
 
@@ -40,7 +40,8 @@ def make_up(q: Mapping[str, Any], arm: str, frozen: Frozen) -> dict[str, Any]:
     }
 
 
-def composition(questions: Sequence[Mapping[str, Any]], arms: Sequence[str], frozen: Mapping[str, Frozen]) -> dict[str, Any]:
+def composition(questions: Sequence[Mapping[str, Any]], arms: Sequence[str], frozen: Mapping[str, Frozen],
+                base: str = B) -> dict[str, Any]:
     rows = [q for q in questions if q["profile"] == "open" and q["complete"]]
     per = {q["case_id"]: {a: make_up(q, a, frozen[q["case_id"]]) for a in arms} for q in rows}
 
@@ -60,20 +61,20 @@ def composition(questions: Sequence[Mapping[str, Any]], arms: Sequence[str], fro
         """Against production: how much more concentrated, and what the score and judge said."""
         out: dict[str, Any] = {}
         for m in ("Q", "C", "H", "R", "Y", "P"):
-            got = [(y[m] - x[m]) for c in cases if (x := by[c]["setups"][B]["measures"]) and (y := by[c]["setups"][a]["measures"])
+            got = [(y[m] - x[m]) for c in cases if (x := by[c]["setups"][base]["measures"]) and (y := by[c]["setups"][a]["measures"])
                    and x.get(m) is not None and y.get(m) is not None]
             out[m] = mean(got) if got else None
         for f in ("work_share", "collection_share", "repetition", "distinct"):
-            got = [per[c][a][f] - per[c][B][f] for c in cases if per[c][a][f] is not None and per[c][B][f] is not None]
+            got = [per[c][a][f] - per[c][base][f] for c in cases if per[c][a][f] is not None and per[c][base][f] is not None]
             out[f] = mean(got) if got else None
-        prefers = Counter(by[c]["preferences"].get(f"{B}>{a}", {}).get("result") for c in cases)
-        out["judge"] = {"setup": prefers[a], "production": prefers[B], "neither": prefers["tie"] + prefers["depends_on_order"]}
+        prefers = Counter(by[c]["preferences"].get(f"{base}>{a}", {}).get("result") for c in cases)
+        out["judge"] = {"setup": prefers[a], "production": prefers[base], "neither": prefers["tie"] + prefers["depends_on_order"]}
         return out
 
     return {
         "labels": LABELS, "averages": {a: average(list(per), a) for a in arms}, "per_question": per,
         "types": [{"type": k, "label": TYPES[k], "cases": kinds[k], "setups": {a: average(kinds[k], a) for a in arms},
-                   "change": {a: change(kinds[k], a) for a in arms if a != B and B in arms}} for k in TYPES if k in kinds],
+                   "change": {a: change(kinds[k], a) for a in arms if a != base and base in arms}} for k in TYPES if k in kinds],
     }
 
 
@@ -101,5 +102,6 @@ def fulfilment(questions: Sequence[Mapping[str, Any]], arms: Sequence[str], froz
     return out
 
 
-def labels(arms: Sequence[str]) -> dict[str, str]:
-    return {a: BY_ID[a].label for a in arms}
+def labels(arms: Sequence[str], design: Design | None = None) -> dict[str, str]:
+    by = design.by_id if design else BY_ID
+    return {a: by[a].label for a in arms}

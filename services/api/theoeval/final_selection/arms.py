@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from collections.abc import Collection
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass
+from typing import Any
 
 from theoeval.final_selection.prompts import HOLISTIC, PRODUCTION
 
@@ -141,3 +142,50 @@ def asked(arms: Collection[str]) -> list[tuple[str, str, str]]:
 
 def side_by_side(arms: Collection[str]) -> list[tuple[str, str]]:
     return [p for p in (*HEAD_TO_HEAD, *FOLLOW_UP_HEAD_TO_HEAD, *FINAL_HEAD_TO_HEAD) if set(p) <= set(arms)]
+
+
+@dataclass(frozen=True)
+class Design:
+    """What a run compares: its setups, the declared comparisons and the one setup the others are
+    read against. Experiment 006's runs are described by the lists above; any later run says it
+    in its own manifest (``scope["design"]``), so the analysis needs no new code for one."""
+
+    experiment: str
+    arms: tuple[Arm, ...]
+    comparisons: tuple[tuple[str, str, str], ...]
+    head_to_head: tuple[tuple[str, str], ...]
+    baseline: str
+    declared: frozenset[tuple[str, str, str]]
+    planned: int  # comparisons the strict range allows for
+
+    @property
+    def by_id(self) -> dict[str, Arm]:
+        return {a.arm_id: a for a in self.arms}
+
+    def scope(self) -> dict[str, Any]:
+        """As a manifest keeps it. The setups themselves are the manifest's ``arms``."""
+        return {"baseline": self.baseline, "comparisons": [list(c) for c in self.comparisons],
+                "head_to_head": [list(p) for p in self.head_to_head]}
+
+
+def declare(experiment: str, arms: Collection[Arm], baseline: str, comparisons: Collection[tuple[str, str, str]],
+            head_to_head: Collection[tuple[str, str]] = ()) -> Design:
+    """A design whose every comparison was declared with it."""
+    known, has = {a.arm_id for a in arms}, tuple(comparisons)
+    if unknown := {baseline, *(x for c in has for x in c[:2]), *(x for p in head_to_head for x in p)} - known:
+        raise ValueError(f"the design names setups it does not hold: {sorted(unknown)}")
+    return Design(experiment, tuple(arms), has, tuple(head_to_head), baseline, frozenset(has), max(1, len(has)))
+
+
+def design_of(manifest: Any) -> Design:
+    """The design of a built run, from its manifest."""
+    ids = [a.arm_id for a in manifest.arms]
+    saved: Mapping[str, Any] | None = manifest.scope.get("design")
+    if saved is None:
+        has = tuple(asked(ids))
+        return Design(manifest.scope.get("experiment", "exp006"), tuple(a for a in EVERY if a.arm_id in ids), has,
+                      tuple(side_by_side(ids)), B, frozenset(COMPARISONS), max(len(COMPARISONS), len(has)))
+    arms = tuple(Arm(a.arm_id, a.settings["letter"], a.label, a.settings["plain"], a.settings["ranking"],
+                     Policy(a.settings["source_cap"], a.settings["guarantee"], a.settings["quota"])) for a in manifest.arms)
+    return declare(manifest.scope["experiment"], arms, saved["baseline"], [(a, b, why) for a, b, why in saved["comparisons"]],
+                   [(a, b) for a, b in saved["head_to_head"]])

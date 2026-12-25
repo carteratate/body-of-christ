@@ -92,7 +92,7 @@ function Detail({ ctx, c }: { ctx: Ctx; c: SelectionCandidate }) {
               <tbody>
                 {Object.entries({ cohere: c.cohere, ...c.rankings }).map(([k, r]) => (
                   <tr key={k}>
-                    <td>{RANKING[k] ?? k}</td>
+                    <td>{RANKING[k] ?? v.guide.arms.find((a) => a.ranking === k)?.label ?? k}</td>
                     <td className="n">
                       {r.rank} of {v.question.pool.size}
                     </td>
@@ -522,7 +522,7 @@ export function SelectionQuestionView({
   const arms = v.guide.arms;
   const known = (id: string | null, fallback: number) => arms.find((a) => a.arm_id === id) ?? arms[fallback];
   // Production is the second setup of the study; the last one is compared with it by default.
-  const production = Math.max(0, arms.findIndex((a) => a.arm_id === "B-production"));
+  const production = Math.max(0, arms.findIndex((a) => a.arm_id === (v.guide.baseline ?? "B-production")));
   const [arm, setArm] = useState(() => known(initial.arm, production));
   const [against, setAgainst] = useState(() => known(initial.against, production === 0 ? arms.length - 1 : 0));
   const [hide, setHide] = useState(initial.hide);

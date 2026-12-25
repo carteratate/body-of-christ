@@ -167,6 +167,24 @@ ALLOW_EMPTY = {
     # no invented Summa objection is shown for the sample question
     "selection_case.question.setups.*.attached",
     "selection_case.run.metric_version",
+    # the model comparison's rehearsal: no side-by-side reading, no extra settings, every question
+    # answered, no collection lost, and too few answers for a slow-case time
+    # (tests/test_theoeval_model_comparison.py covers a question left out and the slow cases)
+    "models.indicators.billing",
+    "models.models.comparisons[].best[].collections_gained",
+    "models.models.comparisons[].best[].collections_lost",
+    "models.models.comparisons[].best[].judge",
+    "models.models.comparisons[].collections_lost",
+    "models.models.comparisons[].worst[].collections_lost",
+    "models.models.comparisons[].worst[].judge",
+    "models.models.config.spec.models[].name",
+    "models.models.config.spec.models[].params",
+    "models.models.models[].params",
+    "models.models.models[].speed.p90",
+    "models.models.models[].speed.p95",
+    "models.models.questions.left_out",
+    "models.run.judge_version",
+    "models.run.metric_version",
     # the step-1 overview's optional fields, unused by the offline arms
     "step1_overview.arms[].pipeline",
     "step1_overview.exclusions",
@@ -210,7 +228,33 @@ def _selection_samples(home: Path) -> dict[str, Any]:
         if r.status_code != 200:
             raise RuntimeError(f"{path}: {r.status_code} {r.text[:200]}")
         out[name] = r.json()
+    out["models"] = _models_sample(home / "models")
     out["selection_case"]["cards"] = dict(sorted(out["selection_case"]["cards"].items())[:2])
+    return out
+
+
+def _models_sample(home: Path) -> dict[str, Any]:
+    """The model comparison's payload, from its rehearsal."""
+    import asyncio
+
+    from theoeval.model_comparison.rehearsal import rehearse
+    from theoeval.model_comparison.spec import load
+    from theoeval.readapi import make_app
+
+    spec = load("exp007-screening", questions=["legacy-007", "legacy-019", "new-003", "new-019"], repetitions=2)
+    asyncio.run(rehearse(spec, home))
+    r = TestClient(make_app(home)).get("/api/runs/exp007-rehearsal/selection/models")
+    if r.status_code != 200:
+        raise RuntimeError(f"models: {r.status_code} {r.text[:200]}")
+    out = r.json()
+    out["models"]["config"] = {k: out["models"]["config"][k] for k in ("spec", "prompt", "catalog")}
+    for unused in ("weights", "flips", "special"):  # in the file for the written report; no page reads them
+        del out["models"][unused]
+    out["measures"] = {k: out["measures"][k] for k in ("Q", "R")}
+    for c in out["models"]["comparisons"]:
+        c["measures"] = {k: c["measures"][k] for k in ("Q", "R")}
+        c["counts"] = {k: c["counts"][k] for k in ("works", "distinct")}
+    out["references"] = dict(sorted(out["references"].items())[:2])
     return out
 
 

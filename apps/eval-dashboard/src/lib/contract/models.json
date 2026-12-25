@@ -1,0 +1,3014 @@
+{
+ "indicators": {
+  "billing": [],
+  "final_selection": true,
+  "fixture": false,
+  "judge_backends": [
+   "claude-subscription"
+  ],
+  "mode": "offline",
+  "model_comparison": true,
+  "notes": [
+   "Three kinds of number: a model's answers"
+  ],
+  "replay": true,
+  "sources": [
+   "replay"
+  ],
+  "synthetic_judgments": false
+ },
+ "measures": {
+  "Q": {
+   "better": "up",
+   "formula": "0.30 R + 0.25 Y + 0.20 P + 0.15 C + 0.10",
+   "label": "Overall score",
+   "margin": 0.5,
+   "plain": "The five quality parts, weighted and add",
+   "unit": "points"
+  },
+  "R": {
+   "better": "up",
+   "formula": "100 × nDCG@10 against the best order of ",
+   "label": "Ranking",
+   "margin": 0.5,
+   "plain": "Are the best passages near the top?",
+   "unit": "points"
+  }
+ },
+ "models": {
+  "baseline": "gpt-5.6-luna-medium",
+  "comparisons": [
+   {
+    "asks": "GPT-6 Luna, no reasoning instead of GPT-",
+    "best": [
+     {
+      "case_id": "legacy-007",
+      "change": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -2.0,
+       "Q": 3.3192891093788006,
+       "R": 12.184910566215251,
+       "Y": 0.25526375805684154,
+       "base": 3.3192891093788006
+      },
+      "collections_gained": [],
+      "collections_lost": [],
+      "gained": [
+       {
+        "ai_score": 0.95,
+        "collection": "church-law",
+        "grade": 4,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-law-1",
+        "work": "Work 0 of church-law"
+       },
+       {
+        "ai_score": 0.84,
+        "collection": "catechism",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-catechism-3",
+        "work": "Work 0 of catechism"
+       },
+       {
+        "ai_score": 0.73,
+        "collection": "church-fathers",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-fathers-2",
+        "work": "Work 0 of church-fathers"
+       }
+      ],
+      "judge": null,
+      "lengths": [
+       25,
+       25
+      ],
+      "lost": [
+       {
+        "ai_score": 0.85,
+        "collection": "church-law",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-law-2",
+        "work": "Work 0 of church-law"
+       },
+       {
+        "ai_score": 0.81,
+        "collection": "councils",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-councils-4",
+        "work": "Work 1 of councils"
+       },
+       {
+        "ai_score": 0.74,
+        "collection": "catechism",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-catechism-0",
+        "work": "Work 0 of catechism"
+       }
+      ],
+      "question": "What does the Church teach about killing"
+     }
+    ],
+    "changed": 3,
+    "collections_gained": 1,
+    "collections_lost": [],
+    "counts": {
+     "distinct": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0,
+      "n": 3
+     },
+     "works": {
+      "interval": [
+       0.0,
+       1.0
+      ],
+      "mean": 0.3333333333333333,
+      "n": 3
+     }
+    },
+    "first": "gpt-5.6-luna-medium",
+    "gained": {
+     "cards": 22,
+     "exceptional": 3,
+     "labels": {
+      "elaboration": 22
+     },
+     "mean_grade": 2.3181818181818183,
+     "strong": 7,
+     "supporting": 6,
+     "weak": 6
+    },
+    "lost": {
+     "cards": 20,
+     "exceptional": 1,
+     "labels": {
+      "elaboration": 20
+     },
+     "mean_grade": 2.35,
+     "strong": 8,
+     "supporting": 8,
+     "weak": 3
+    },
+    "measures": {
+     "Q": {
+      "better": "up",
+      "effect": 0.2970534763346141,
+      "interval": [
+       -1.591390738137136,
+       3.3192891093788006
+      ],
+      "losses": 1,
+      "mean": 0.7324963879682116,
+      "median": 0.4695907926629701,
+      "n": 3,
+      "ties": 1,
+      "wins": 1
+     },
+     "R": {
+      "better": "up",
+      "effect": 0.5329931210594105,
+      "interval": [
+       -0.6329186220732623,
+       12.184910566215251
+      ],
+      "losses": 1,
+      "mean": 3.850663981380663,
+      "median": 0.0,
+      "n": 3,
+      "ties": 1,
+      "wins": 1
+     }
+    },
+    "questions": 3,
+    "second": "gpt-6-luna-none",
+    "strict_interval": [
+     -1.591390738137136,
+     3.3192891093788006
+    ],
+    "worst": [
+     {
+      "case_id": "legacy-019",
+      "change": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -7.007575757575765,
+       "Q": -1.591390738137136,
+       "R": -0.6329186220732623,
+       "Y": 0.0,
+       "base": -1.591390738137136
+      },
+      "collections_gained": [
+       "roman-curia"
+      ],
+      "collections_lost": [],
+      "gained": [
+       {
+        "ai_score": 0.81,
+        "collection": "summa",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-019-summa-5",
+        "work": "Work 1 of summa"
+       },
+       {
+        "ai_score": 0.66,
+        "collection": "church-fathers",
+        "grade": 2,
+        "label": "elaboration",
+        "passage_id": "legacy-019-church-fathers-5",
+        "work": "Work 1 of church-fathers"
+       },
+       {
+        "ai_score": 0.66,
+        "collection": "theologians",
+        "grade": 2,
+        "label": "elaboration",
+        "passage_id": "legacy-019-theologians-5",
+        "work": "Work 1 of theologians"
+       }
+      ],
+      "judge": null,
+      "lengths": [
+       22,
+       24
+      ],
+      "lost": [
+       {
+        "ai_score": 0.65,
+        "collection": "theologians",
+        "grade": 2,
+        "label": "elaboration",
+        "passage_id": "legacy-019-theologians-7",
+        "work": "Work 1 of theologians"
+       },
+       {
+        "ai_score": 0.64,
+        "collection": "church-fathers",
+        "grade": 2,
+        "label": "elaboration",
+        "passage_id": "legacy-019-church-fathers-6",
+        "work": "Work 1 of church-fathers"
+       },
+       {
+        "ai_score": 0.63,
+        "collection": "summa",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-019-summa-7",
+        "work": "Work 1 of summa"
+       }
+      ],
+      "question": "I get distracted every single time I try"
+     }
+    ]
+   },
+   {
+    "asks": "GPT-6 Luna, medium instead of GPT-5.6 Lu",
+    "best": [
+     {
+      "case_id": "legacy-007",
+      "change": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": 0.0,
+       "Q": 3.2241274458884845,
+       "R": 10.332026356520672,
+       "Y": 0.4980781557291465,
+       "base": 3.2241274458884845
+      },
+      "collections_gained": [],
+      "collections_lost": [],
+      "gained": [
+       {
+        "ai_score": 0.86,
+        "collection": "church-law",
+        "grade": 4,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-law-1",
+        "work": "Work 0 of church-law"
+       },
+       {
+        "ai_score": 0.85,
+        "collection": "councils",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-councils-3",
+        "work": "Work 0 of councils"
+       },
+       {
+        "ai_score": 0.71,
+        "collection": "church-fathers",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-fathers-5",
+        "work": "Work 1 of church-fathers"
+       }
+      ],
+      "judge": null,
+      "lengths": [
+       25,
+       25
+      ],
+      "lost": [
+       {
+        "ai_score": 0.85,
+        "collection": "church-law",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-law-2",
+        "work": "Work 0 of church-law"
+       },
+       {
+        "ai_score": 0.71,
+        "collection": "councils",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-councils-1",
+        "work": "Work 0 of councils"
+       },
+       {
+        "ai_score": 0.69,
+        "collection": "church-fathers",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-fathers-3",
+        "work": "Work 0 of church-fathers"
+       }
+      ],
+      "question": "What does the Church teach about killing"
+     }
+    ],
+    "changed": 3,
+    "collections_gained": 1,
+    "collections_lost": [],
+    "counts": {
+     "distinct": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0,
+      "n": 3
+     },
+     "works": {
+      "interval": [
+       0.0,
+       2.0
+      ],
+      "mean": 0.6666666666666666,
+      "n": 3
+     }
+    },
+    "first": "gpt-5.6-luna-medium",
+    "gained": {
+     "cards": 24,
+     "exceptional": 6,
+     "labels": {
+      "distinct": 1,
+      "elaboration": 23
+     },
+     "mean_grade": 2.5416666666666665,
+     "strong": 7,
+     "supporting": 5,
+     "weak": 6
+    },
+    "lost": {
+     "cards": 21,
+     "exceptional": 5,
+     "labels": {
+      "elaboration": 21
+     },
+     "mean_grade": 2.6666666666666665,
+     "strong": 7,
+     "supporting": 6,
+     "weak": 3
+    },
+    "measures": {
+     "Q": {
+      "better": "up",
+      "effect": 0.20975377044488408,
+      "interval": [
+       -2.018181818181816,
+       3.2241274458884845
+      ],
+      "losses": 1,
+      "mean": 0.5501321196789727,
+      "median": 0.4444507313302495,
+      "n": 3,
+      "ties": 1,
+      "wins": 1
+     },
+     "R": {
+      "better": "up",
+      "effect": 0.5773502691896257,
+      "interval": [
+       0.0,
+       10.332026356520672
+      ],
+      "losses": 0,
+      "mean": 3.4440087855068904,
+      "median": 0.0,
+      "n": 3,
+      "ties": 2,
+      "wins": 1
+     }
+    },
+    "questions": 3,
+    "second": "gpt-6-luna-medium",
+    "strict_interval": [
+     -2.018181818181816,
+     3.2241274458884845
+    ],
+    "worst": [
+     {
+      "case_id": "legacy-019",
+      "change": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -10.090909090909093,
+       "Q": -2.018181818181816,
+       "R": 0.0,
+       "Y": 0.0,
+       "base": -2.018181818181816
+      },
+      "collections_gained": [
+       "roman-curia"
+      ],
+      "collections_lost": [],
+      "gained": [
+       {
+        "ai_score": 1.0,
+        "collection": "bible",
+        "grade": 4,
+        "label": "distinct",
+        "passage_id": "legacy-019-bible-2",
+        "work": "Work 0 of bible"
+       },
+       {
+        "ai_score": 0.83,
+        "collection": "summa",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-019-summa-5",
+        "work": "Work 1 of summa"
+       },
+       {
+        "ai_score": 0.69,
+        "collection": "papal",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-019-papal-2",
+        "work": "Work 0 of papal"
+       }
+      ],
+      "judge": null,
+      "lengths": [
+       22,
+       25
+      ],
+      "lost": [
+       {
+        "ai_score": 0.96,
+        "collection": "bible",
+        "grade": 4,
+        "label": "elaboration",
+        "passage_id": "legacy-019-bible-1",
+        "work": "Work 0 of bible"
+       },
+       {
+        "ai_score": 0.85,
+        "collection": "papal",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-019-papal-1",
+        "work": "Work 0 of papal"
+       },
+       {
+        "ai_score": 0.63,
+        "collection": "summa",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-019-summa-7",
+        "work": "Work 1 of summa"
+       }
+      ],
+      "question": "I get distracted every single time I try"
+     }
+    ]
+   },
+   {
+    "asks": "Claude Haiku 5.5, low instead of GPT-5.6",
+    "best": [
+     {
+      "case_id": "legacy-007",
+      "change": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -4.0,
+       "Q": 2.717857796704436,
+       "R": 12.184910566215251,
+       "Y": -0.5504614926406077,
+       "base": 2.717857796704436
+      },
+      "collections_gained": [],
+      "collections_lost": [],
+      "gained": [
+       {
+        "ai_score": 0.85,
+        "collection": "church-law",
+        "grade": 4,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-law-1",
+        "work": "Work 0 of church-law"
+       },
+       {
+        "ai_score": 0.76,
+        "collection": "church-fathers",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-fathers-5",
+        "work": "Work 1 of church-fathers"
+       },
+       {
+        "ai_score": 0.67,
+        "collection": "catechism",
+        "grade": 2,
+        "label": "elaboration",
+        "passage_id": "legacy-007-catechism-6",
+        "work": "Work 1 of catechism"
+       }
+      ],
+      "judge": null,
+      "lengths": [
+       25,
+       25
+      ],
+      "lost": [
+       {
+        "ai_score": 0.85,
+        "collection": "church-law",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-law-2",
+        "work": "Work 0 of church-law"
+       },
+       {
+        "ai_score": 0.74,
+        "collection": "catechism",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-catechism-0",
+        "work": "Work 0 of catechism"
+       },
+       {
+        "ai_score": 0.69,
+        "collection": "church-fathers",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-007-church-fathers-3",
+        "work": "Work 0 of church-fathers"
+       }
+      ],
+      "question": "What does the Church teach about killing"
+     }
+    ],
+    "changed": 3,
+    "collections_gained": 1,
+    "collections_lost": [],
+    "counts": {
+     "distinct": {
+      "interval": [
+       0.0,
+       0.0
+      ],
+      "mean": 0,
+      "n": 3
+     },
+     "works": {
+      "interval": [
+       0.0,
+       2.0
+      ],
+      "mean": 0.6666666666666666,
+      "n": 3
+     }
+    },
+    "first": "gpt-5.6-luna-medium",
+    "gained": {
+     "cards": 24,
+     "exceptional": 6,
+     "labels": {
+      "distinct": 1,
+      "elaboration": 23
+     },
+     "mean_grade": 2.4583333333333335,
+     "strong": 4,
+     "supporting": 9,
+     "weak": 5
+    },
+    "lost": {
+     "cards": 21,
+     "exceptional": 3,
+     "labels": {
+      "elaboration": 21
+     },
+     "mean_grade": 2.5714285714285716,
+     "strong": 8,
+     "supporting": 8,
+     "weak": 2
+    },
+    "measures": {
+     "Q": {
+      "better": "up",
+      "effect": 0.16769224230060237,
+      "interval": [
+       -2.018181818181816,
+       2.717857796704436
+      ],
+      "losses": 1,
+      "mean": 0.3973381464570546,
+      "median": 0.4923384608485435,
+      "n": 3,
+      "ties": 1,
+      "wins": 1
+     },
+     "R": {
+      "better": "up",
+      "effect": 0.5773502691896257,
+      "interval": [
+       0.0,
+       12.184910566215251
+      ],
+      "losses": 0,
+      "mean": 4.061636855405084,
+      "median": 0.0,
+      "n": 3,
+      "ties": 2,
+      "wins": 1
+     }
+    },
+    "questions": 3,
+    "second": "claude-haiku-5-5-low",
+    "strict_interval": [
+     -2.018181818181816,
+     2.717857796704436
+    ],
+    "worst": [
+     {
+      "case_id": "legacy-019",
+      "change": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -10.090909090909093,
+       "Q": -2.018181818181816,
+       "R": 0.0,
+       "Y": 0.0,
+       "base": -2.018181818181816
+      },
+      "collections_gained": [
+       "roman-curia"
+      ],
+      "collections_lost": [],
+      "gained": [
+       {
+        "ai_score": 1.0,
+        "collection": "bible",
+        "grade": 4,
+        "label": "distinct",
+        "passage_id": "legacy-019-bible-2",
+        "work": "Work 0 of bible"
+       },
+       {
+        "ai_score": 0.85,
+        "collection": "summa",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-019-summa-5",
+        "work": "Work 1 of summa"
+       },
+       {
+        "ai_score": 0.65,
+        "collection": "theologians",
+        "grade": 2,
+        "label": "elaboration",
+        "passage_id": "legacy-019-theologians-0",
+        "work": "Work 0 of theologians"
+       }
+      ],
+      "judge": null,
+      "lengths": [
+       22,
+       25
+      ],
+      "lost": [
+       {
+        "ai_score": 0.96,
+        "collection": "bible",
+        "grade": 4,
+        "label": "elaboration",
+        "passage_id": "legacy-019-bible-1",
+        "work": "Work 0 of bible"
+       },
+       {
+        "ai_score": 0.77,
+        "collection": "summa",
+        "grade": 3,
+        "label": "elaboration",
+        "passage_id": "legacy-019-summa-4",
+        "work": "Work 1 of summa"
+       },
+       {
+        "ai_score": 0.65,
+        "collection": "theologians",
+        "grade": 2,
+        "label": "elaboration",
+        "passage_id": "legacy-019-theologians-7",
+        "work": "Work 1 of theologians"
+       }
+      ],
+      "question": "I get distracted every single time I try"
+     }
+    ]
+   }
+  ],
+  "composition": {
+   "averages": {
+    "claude-haiku-5-5-low": {
+     "authors": 1,
+     "collection_share": 12.166666666666666,
+     "collections": 8.666666666666666,
+     "corroboration": 0,
+     "distinct": 1,
+     "elaboration": 23.666666666666668,
+     "exceptional": 7,
+     "most_from_collection": 3,
+     "most_from_work": 2,
+     "none": 0,
+     "repetition": 0,
+     "strong": 10.333333333333334,
+     "supporting": 5,
+     "weak": 2.3333333333333335,
+     "work_share": 8.11111111111111,
+     "works": 16.666666666666668
+    },
+    "gpt-5.6-luna-medium": {
+     "authors": 1,
+     "collection_share": 12.712121212121213,
+     "collections": 8.333333333333334,
+     "corroboration": 0,
+     "distinct": 1,
+     "elaboration": 22.666666666666668,
+     "exceptional": 6,
+     "most_from_collection": 3,
+     "most_from_work": 2,
+     "none": 0,
+     "repetition": 0,
+     "strong": 11.666666666666666,
+     "supporting": 4.666666666666667,
+     "weak": 1.3333333333333333,
+     "work_share": 8.474747474747476,
+     "works": 16
+    },
+    "gpt-5.6-luna-medium-saved-exp006": {
+     "authors": 1,
+     "collection_share": 12.166666666666666,
+     "collections": 8.666666666666666,
+     "corroboration": 0,
+     "distinct": 1,
+     "elaboration": 23.666666666666668,
+     "exceptional": 6.333333333333333,
+     "most_from_collection": 3,
+     "most_from_work": 2,
+     "none": 0,
+     "repetition": 0,
+     "strong": 11.666666666666666,
+     "supporting": 4.333333333333333,
+     "weak": 2.3333333333333335,
+     "work_share": 8.11111111111111,
+     "works": 16.666666666666668
+    },
+    "gpt-6-luna-medium": {
+     "authors": 1,
+     "collection_share": 12.166666666666666,
+     "collections": 8.666666666666666,
+     "corroboration": 0,
+     "distinct": 1,
+     "elaboration": 23.666666666666668,
+     "exceptional": 6.333333333333333,
+     "most_from_collection": 3,
+     "most_from_work": 2,
+     "none": 0,
+     "repetition": 0,
+     "strong": 11.666666666666666,
+     "supporting": 4.333333333333333,
+     "weak": 2.3333333333333335,
+     "work_share": 8.11111111111111,
+     "works": 16.666666666666668
+    },
+    "gpt-6-luna-none": {
+     "authors": 1,
+     "collection_share": 12.333333333333334,
+     "collections": 8.666666666666666,
+     "corroboration": 0,
+     "distinct": 1,
+     "elaboration": 23.333333333333332,
+     "exceptional": 6.666666666666667,
+     "most_from_collection": 3,
+     "most_from_work": 2,
+     "none": 0,
+     "repetition": 0,
+     "strong": 11.333333333333334,
+     "supporting": 4,
+     "weak": 2.3333333333333335,
+     "work_share": 8.222222222222223,
+     "works": 16.333333333333332
+    },
+    "gpt-6.1-terra-low": {
+     "authors": 1,
+     "collection_share": 12.514492753623188,
+     "collections": 8.666666666666666,
+     "corroboration": 0,
+     "distinct": 1,
+     "elaboration": 23,
+     "exceptional": 7,
+     "most_from_collection": 3,
+     "most_from_work": 2,
+     "none": 0,
+     "repetition": 0,
+     "strong": 10.333333333333334,
+     "supporting": 5,
+     "weak": 1.6666666666666667,
+     "work_share": 8.342995169082126,
+     "works": 16.333333333333332
+    }
+   },
+   "labels": [
+    "distinct",
+    "corroboration",
+    "elaboration"
+   ],
+   "types": [
+    {
+     "cases": [
+      "new-003"
+     ],
+     "change": {
+      "claude-haiku-5-5-low": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": 2.0833333333333286,
+       "Q": 0.4923384608485435,
+       "R": 0.0,
+       "Y": 0.30268717672748835,
+       "collection_share": 0.0,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": 0.0
+      },
+      "gpt-5.6-luna-medium-saved-exp006": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": 2.0833333333333286,
+       "Q": 0.4695907926629701,
+       "R": 0.0,
+       "Y": 0.211696503985209,
+       "collection_share": 0.0,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": 0.0
+      },
+      "gpt-6-luna-medium": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": 2.0833333333333286,
+       "Q": 0.4444507313302495,
+       "R": 0.0,
+       "Y": 0.1111362586542981,
+       "collection_share": 0.0,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": 0.0
+      },
+      "gpt-6-luna-none": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": 2.0833333333333286,
+       "Q": 0.4695907926629701,
+       "R": 0.0,
+       "Y": 0.211696503985209,
+       "collection_share": 0.0,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": 0.0
+      },
+      "gpt-6.1-terra-low": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": 2.0833333333333286,
+       "Q": 0.4923384608485435,
+       "R": 0.0,
+       "Y": 0.30268717672748835,
+       "collection_share": 0.0,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": 0.0
+      }
+     },
+     "label": "About one author",
+     "setups": {
+      "claude-haiku-5-5-low": {
+       "authors": 1,
+       "collection_share": 12.5,
+       "collections": 8,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 23,
+       "exceptional": 14,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 8,
+       "supporting": 1,
+       "weak": 1,
+       "work_share": 8.333333333333334,
+       "works": 16
+      },
+      "gpt-5.6-luna-medium": {
+       "authors": 1,
+       "collection_share": 12.5,
+       "collections": 8,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 23,
+       "exceptional": 12,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 9,
+       "supporting": 2,
+       "weak": 1,
+       "work_share": 8.333333333333334,
+       "works": 16
+      },
+      "gpt-5.6-luna-medium-saved-exp006": {
+       "authors": 1,
+       "collection_share": 12.5,
+       "collections": 8,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 23,
+       "exceptional": 13,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 9,
+       "supporting": 1,
+       "weak": 1,
+       "work_share": 8.333333333333334,
+       "works": 16
+      },
+      "gpt-6-luna-medium": {
+       "authors": 1,
+       "collection_share": 12.5,
+       "collections": 8,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 23,
+       "exceptional": 12,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 10,
+       "supporting": 1,
+       "weak": 1,
+       "work_share": 8.333333333333334,
+       "works": 16
+      },
+      "gpt-6-luna-none": {
+       "authors": 1,
+       "collection_share": 12.5,
+       "collections": 8,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 23,
+       "exceptional": 13,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 9,
+       "supporting": 1,
+       "weak": 1,
+       "work_share": 8.333333333333334,
+       "works": 16
+      },
+      "gpt-6.1-terra-low": {
+       "authors": 1,
+       "collection_share": 12.5,
+       "collections": 8,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 23,
+       "exceptional": 14,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 8,
+       "supporting": 1,
+       "weak": 1,
+       "work_share": 8.333333333333334,
+       "works": 16
+      }
+     },
+     "type": "author"
+    },
+    {
+     "cases": [
+      "legacy-007"
+     ],
+     "change": {
+      "claude-haiku-5-5-low": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -4.0,
+       "Q": 2.717857796704436,
+       "R": 12.184910566215251,
+       "Y": -0.5504614926406077,
+       "collection_share": 0.0,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": 0.0
+      },
+      "gpt-5.6-luna-medium-saved-exp006": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": 0.0,
+       "Q": 1.7621069720870821,
+       "R": 5.458624777182649,
+       "Y": 0.4980781557291465,
+       "collection_share": 0.0,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": 0.0
+      },
+      "gpt-6-luna-medium": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": 0.0,
+       "Q": 3.2241274458884845,
+       "R": 10.332026356520672,
+       "Y": 0.4980781557291465,
+       "collection_share": 0.0,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": 0.0
+      },
+      "gpt-6-luna-none": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -2.0,
+       "Q": 3.3192891093788006,
+       "R": 12.184910566215251,
+       "Y": 0.25526375805684154,
+       "collection_share": 0.0,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": 0.0
+      },
+      "gpt-6.1-terra-low": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -2.0,
+       "Q": 3.2554731698645867,
+       "R": 12.184910566215251,
+       "Y": 0.0,
+       "collection_share": 0.0,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": 0.0
+      }
+     },
+     "label": "Broad theological",
+     "setups": {
+      "claude-haiku-5-5-low": {
+       "authors": 1,
+       "collection_share": 12.0,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 24,
+       "exceptional": 3,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 11,
+       "supporting": 9,
+       "weak": 2,
+       "work_share": 8.0,
+       "works": 17
+      },
+      "gpt-5.6-luna-medium": {
+       "authors": 1,
+       "collection_share": 12.0,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 24,
+       "exceptional": 2,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 14,
+       "supporting": 7,
+       "weak": 2,
+       "work_share": 8.0,
+       "works": 17
+      },
+      "gpt-5.6-luna-medium-saved-exp006": {
+       "authors": 1,
+       "collection_share": 12.0,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 24,
+       "exceptional": 3,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 13,
+       "supporting": 7,
+       "weak": 2,
+       "work_share": 8.0,
+       "works": 17
+      },
+      "gpt-6-luna-medium": {
+       "authors": 1,
+       "collection_share": 12.0,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 24,
+       "exceptional": 3,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 13,
+       "supporting": 7,
+       "weak": 2,
+       "work_share": 8.0,
+       "works": 17
+      },
+      "gpt-6-luna-none": {
+       "authors": 1,
+       "collection_share": 12.0,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 24,
+       "exceptional": 3,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 13,
+       "supporting": 6,
+       "weak": 3,
+       "work_share": 8.0,
+       "works": 17
+      },
+      "gpt-6.1-terra-low": {
+       "authors": 1,
+       "collection_share": 12.0,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 24,
+       "exceptional": 3,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 12,
+       "supporting": 8,
+       "weak": 2,
+       "work_share": 8.0,
+       "works": 17
+      }
+     },
+     "type": "theological"
+    },
+    {
+     "cases": [
+      "legacy-019"
+     ],
+     "change": {
+      "claude-haiku-5-5-low": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -10.090909090909093,
+       "Q": -2.018181818181816,
+       "R": 0.0,
+       "Y": 0.0,
+       "collection_share": -1.6363636363636367,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": -1.0909090909090917
+      },
+      "gpt-5.6-luna-medium-saved-exp006": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -10.090909090909093,
+       "Q": -4.498931751203287,
+       "R": -7.854101313630579,
+       "Y": -0.4980781557291465,
+       "collection_share": -1.6363636363636367,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": -1.0909090909090917
+      },
+      "gpt-6-luna-medium": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -10.090909090909093,
+       "Q": -2.018181818181816,
+       "R": 0.0,
+       "Y": 0.0,
+       "collection_share": -1.6363636363636367,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": -1.0909090909090917
+      },
+      "gpt-6-luna-none": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -7.007575757575765,
+       "Q": -1.591390738137136,
+       "R": -0.6329186220732623,
+       "Y": 0.0,
+       "collection_share": -1.1363636363636367,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": -0.7575757575757578
+      },
+      "gpt-6.1-terra-low": {
+       "C": 0.0,
+       "H": 0.0,
+       "P": -5.830039525691703,
+       "Q": -1.4804030306925995,
+       "R": -0.6329186220732623,
+       "Y": -0.4980781557291465,
+       "collection_share": -0.5928853754940722,
+       "distinct": 0,
+       "judge": {
+        "neither": 0,
+        "production": 0,
+        "setup": 0
+       },
+       "repetition": 0,
+       "work_share": -0.3952569169960487
+      }
+     },
+     "label": "Practical or pastoral",
+     "setups": {
+      "claude-haiku-5-5-low": {
+       "authors": 1,
+       "collection_share": 12.0,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 24,
+       "exceptional": 4,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 12,
+       "supporting": 5,
+       "weak": 4,
+       "work_share": 8.0,
+       "works": 17
+      },
+      "gpt-5.6-luna-medium": {
+       "authors": 1,
+       "collection_share": 13.636363636363637,
+       "collections": 8,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 21,
+       "exceptional": 4,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 12,
+       "supporting": 5,
+       "weak": 1,
+       "work_share": 9.090909090909092,
+       "works": 15
+      },
+      "gpt-5.6-luna-medium-saved-exp006": {
+       "authors": 1,
+       "collection_share": 12.0,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 24,
+       "exceptional": 3,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 13,
+       "supporting": 5,
+       "weak": 4,
+       "work_share": 8.0,
+       "works": 17
+      },
+      "gpt-6-luna-medium": {
+       "authors": 1,
+       "collection_share": 12.0,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 24,
+       "exceptional": 4,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 12,
+       "supporting": 5,
+       "weak": 4,
+       "work_share": 8.0,
+       "works": 17
+      },
+      "gpt-6-luna-none": {
+       "authors": 1,
+       "collection_share": 12.5,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 23,
+       "exceptional": 4,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 12,
+       "supporting": 5,
+       "weak": 3,
+       "work_share": 8.333333333333334,
+       "works": 16
+      },
+      "gpt-6.1-terra-low": {
+       "authors": 1,
+       "collection_share": 13.043478260869565,
+       "collections": 9,
+       "corroboration": 0,
+       "distinct": 1,
+       "elaboration": 22,
+       "exceptional": 4,
+       "most_from_collection": 3,
+       "most_from_work": 2,
+       "none": 0,
+       "repetition": 0,
+       "strong": 11,
+       "supporting": 6,
+       "weak": 2,
+       "work_share": 8.695652173913043,
+       "works": 16
+      }
+     },
+     "type": "practical"
+    }
+   ]
+  },
+  "config": {
+   "catalog": {
+    "checked": "2026-12-24",
+    "models": {
+     "claude-haiku-5-5": {
+      "context": 1000000,
+      "max_output": 128000,
+      "prices": [
+       {
+        "cache_write": "0.125",
+        "cached": "0.01",
+        "input": "0.1",
+        "output": "0.5",
+        "up_to": 100000
+       },
+       {
+        "cache_write": "0.625",
+        "cached": "0.05",
+        "input": "0.5",
+        "output": "2.5",
+        "up_to": null
+       }
+      ],
+      "provider": "anthropic",
+      "reasoning": [
+       "none",
+       "low",
+       "medium"
+      ],
+      "source": "https://platform.claude.com/docs/en/abou",
+      "tokens_vs_luna": 1.35
+     },
+     "gpt-5.6-luna": {
+      "context": 1050000,
+      "max_output": 128000,
+      "prices": [
+       {
+        "cache_write": "0.25",
+        "cached": "0.02",
+        "input": "0.2",
+        "output": "1.2",
+        "up_to": 272000
+       },
+       {
+        "cache_write": "0.5",
+        "cached": "0.04",
+        "input": "0.4",
+        "output": "1.8",
+        "up_to": null
+       }
+      ],
+      "provider": "openai",
+      "reasoning": [
+       "none",
+       "low",
+       "medium"
+      ],
+      "source": "https://developers.openai.com/api/docs/m",
+      "tokens_vs_luna": 1.0
+     },
+     "gpt-6-luna": {
+      "context": 1050000,
+      "max_output": 128000,
+      "prices": [
+       {
+        "cache_write": "0.125",
+        "cached": "0.01",
+        "input": "0.1",
+        "output": "0.5",
+        "up_to": 272000
+       },
+       {
+        "cache_write": "0.25",
+        "cached": "0.02",
+        "input": "0.2",
+        "output": "0.75",
+        "up_to": null
+       }
+      ],
+      "provider": "openai",
+      "reasoning": [
+       "none",
+       "low",
+       "medium"
+      ],
+      "source": "https://developers.openai.com/api/docs/m",
+      "tokens_vs_luna": 1.0
+     },
+     "gpt-6.1-terra": {
+      "context": 1050000,
+      "max_output": 128000,
+      "prices": [
+       {
+        "cache_write": "1.25",
+        "cached": "0.05",
+        "input": "1.0",
+        "output": "5.0",
+        "up_to": 272000
+       },
+       {
+        "cache_write": "2.5",
+        "cached": "0.1",
+        "input": "2.0",
+        "output": "7.5",
+        "up_to": null
+       }
+      ],
+      "provider": "openai",
+      "reasoning": [
+       "none",
+       "low",
+       "medium"
+      ],
+      "source": "https://developers.openai.com/api/docs/m",
+      "tokens_vs_luna": 1.0
+     }
+    },
+    "version": "catalog-2026-12-24"
+   },
+   "prompt": {
+    "name": "production",
+    "sha256": "0892abc655b218192b6c783935b9fdcdbe9727c8"
+   },
+   "spec": {
+    "baseline": "gpt-5.6-luna-medium",
+    "candidates": "exp006",
+    "experiment": "exp007",
+    "holdout": "forbidden",
+    "judge": {
+     "effort": "high",
+     "model": "claude-opus-5-6",
+     "side_by_side": "none",
+     "via": "claude-subscription"
+    },
+    "limits": {
+     "backoff_seconds": 5.0,
+     "concurrency": 1,
+     "max_usd": "5",
+     "timeout_seconds": 180.0,
+     "tries": 3
+    },
+    "models": [
+     {
+      "label": "GPT-5.6 Luna, medium (production)",
+      "max_output_tokens": 8192,
+      "model": "gpt-5.6-luna",
+      "name": null,
+      "params": {},
+      "provider": "openai",
+      "reasoning": "medium",
+      "saved_answers": null,
+      "saved_repeat": 0
+     },
+     {
+      "label": "GPT-6 Luna, no reasoning",
+      "max_output_tokens": 16384,
+      "model": "gpt-6-luna",
+      "name": null,
+      "params": {},
+      "provider": "openai",
+      "reasoning": "none",
+      "saved_answers": null,
+      "saved_repeat": 0
+     },
+     {
+      "label": "GPT-6 Luna, medium",
+      "max_output_tokens": 16384,
+      "model": "gpt-6-luna",
+      "name": null,
+      "params": {},
+      "provider": "openai",
+      "reasoning": "medium",
+      "saved_answers": null,
+      "saved_repeat": 0
+     },
+     {
+      "label": "GPT-5.6 Luna, medium (Experiment 006's a",
+      "max_output_tokens": 8192,
+      "model": "gpt-5.6-luna",
+      "name": null,
+      "params": {},
+      "provider": "openai",
+      "reasoning": "medium",
+      "saved_answers": "exp006",
+      "saved_repeat": 0
+     }
+    ],
+    "prompt": "production",
+    "questions": [
+     "legacy-007",
+     "legacy-019",
+     "new-003"
+    ],
+    "repetitions": 2,
+    "scoring": "original",
+    "seed": 7,
+    "selection": "production",
+    "stage": "final_reranker",
+    "title": "Which model should do the final ranking?"
+   }
+  },
+  "equal_length": [
+   {
+    "interval": [
+     -0.18987558662198012,
+     3.3192891093788006
+    ],
+    "key": "gpt-6-luna-none",
+    "mean": 1.1996681051399303,
+    "n": 3
+   },
+   {
+    "interval": [
+     0.0,
+     3.2241274458884845
+    ],
+    "key": "gpt-6-luna-medium",
+    "mean": 1.2228593924062447,
+    "n": 3
+   },
+   {
+    "interval": [
+     0.0,
+     2.717857796704436
+    ],
+    "key": "claude-haiku-5-5-low",
+    "mean": 1.0700654191843266,
+    "n": 3
+   }
+  ],
+  "experiment": "exp007",
+  "fingerprint": "20fff948e733e28f9bd1dbd8eaf03c4342d0acdc",
+  "fulfilment": [
+   {
+    "asks": "What the Church teaches",
+    "best_seated": 4,
+    "case_id": "legacy-007",
+    "found": 40,
+    "generous": [],
+    "how": "a passage from the catechisms, councils,",
+    "kind": "source",
+    "profile": "open",
+    "question": "What does the Church teach about killing",
+    "scores": {
+     "claude-haiku-5-5-low": 87.10389197812904,
+     "gpt-5.6-luna-medium": 84.3860341814246,
+     "gpt-5.6-luna-medium-saved-exp006": 86.14814115351169,
+     "gpt-6-luna-medium": 87.61016162731309,
+     "gpt-6-luna-none": 87.7053232908034,
+     "gpt-6.1-terra-low": 87.64150735128919
+    },
+    "seated": 33,
+    "shown": {
+     "claude-haiku-5-5-low": 13,
+     "gpt-5.6-luna-medium": 13,
+     "gpt-5.6-luna-medium-saved-exp006": 13,
+     "gpt-6-luna-medium": 13,
+     "gpt-6-luna-none": 13,
+     "gpt-6.1-terra-low": 13
+    },
+    "stage": "shown",
+    "strong_shown": {
+     "claude-haiku-5-5-low": 7,
+     "gpt-5.6-luna-medium": 9,
+     "gpt-5.6-luna-medium-saved-exp006": 9,
+     "gpt-6-luna-medium": 9,
+     "gpt-6-luna-none": 9,
+     "gpt-6.1-terra-low": 9
+    }
+   },
+   {
+    "asks": "Irenaeus in his own words",
+    "best_seated": null,
+    "case_id": "new-003",
+    "found": 0,
+    "generous": [
+     "gpt-5.6-luna-medium",
+     "gpt-6-luna-none",
+     "gpt-6-luna-medium"
+    ],
+    "how": "a passage by Irenaeus",
+    "kind": "author",
+    "profile": "open",
+    "question": "What does Irenaeus mean when he says Chr",
+    "scores": {
+     "claude-haiku-5-5-low": 92.28370761992198,
+     "gpt-5.6-luna-medium": 91.79136915907344,
+     "gpt-5.6-luna-medium-saved-exp006": 92.26095995173641,
+     "gpt-6-luna-medium": 92.23581989040369,
+     "gpt-6-luna-none": 92.26095995173641,
+     "gpt-6.1-terra-low": 92.28370761992198
+    },
+    "seated": 0,
+    "shown": {
+     "claude-haiku-5-5-low": 0,
+     "gpt-5.6-luna-medium": 0,
+     "gpt-5.6-luna-medium-saved-exp006": 0,
+     "gpt-6-luna-medium": 0,
+     "gpt-6-luna-none": 0,
+     "gpt-6.1-terra-low": 0
+    },
+    "stage": "not_found",
+    "strong_shown": {
+     "claude-haiku-5-5-low": 0,
+     "gpt-5.6-luna-medium": 0,
+     "gpt-5.6-luna-medium-saved-exp006": 0,
+     "gpt-6-luna-medium": 0,
+     "gpt-6-luna-none": 0,
+     "gpt-6.1-terra-low": 0
+    }
+   },
+   {
+    "asks": "C. S. Lewis's The Problem of Pain",
+    "best_seated": null,
+    "case_id": "new-019",
+    "found": 0,
+    "generous": [
+     "gpt-5.6-luna-medium",
+     "gpt-6-luna-none",
+     "gpt-6-luna-medium"
+    ],
+    "how": "a passage by C. S. Lewis",
+    "kind": "work",
+    "profile": "gap",
+    "question": "What does C. S. Lewis say about pain in ",
+    "scores": {
+     "claude-haiku-5-5-low": 89.17908443790847,
+     "gpt-5.6-luna-medium": 87.99293292056406,
+     "gpt-5.6-luna-medium-saved-exp006": 86.96163182731371,
+     "gpt-6-luna-medium": 90.02295510607553,
+     "gpt-6-luna-none": 89.76492530815054,
+     "gpt-6.1-terra-low": 88.15347025539779
+    },
+    "seated": 0,
+    "shown": {
+     "claude-haiku-5-5-low": 0,
+     "gpt-5.6-luna-medium": 0,
+     "gpt-5.6-luna-medium-saved-exp006": 0,
+     "gpt-6-luna-medium": 0,
+     "gpt-6-luna-none": 0,
+     "gpt-6.1-terra-low": 0
+    },
+    "stage": "not_found",
+    "strong_shown": {
+     "claude-haiku-5-5-low": 0,
+     "gpt-5.6-luna-medium": 0,
+     "gpt-5.6-luna-medium-saved-exp006": 0,
+     "gpt-6-luna-medium": 0,
+     "gpt-6-luna-none": 0,
+     "gpt-6.1-terra-low": 0
+    }
+   }
+  ],
+  "models": [
+   {
+    "answered_as": [
+     "gpt-5.6-luna"
+    ],
+    "baseline": true,
+    "beaten_by": [
+     "gpt-6-luna-none",
+     "gpt-6-luna-medium",
+     "claude-haiku-5-5-low"
+    ],
+    "change": null,
+    "cost": {
+     "at": {
+      "1000": {
+       "search": 31.925975,
+       "step": 2.225975
+      },
+      "10000": {
+       "search": 319.25975,
+       "step": 22.259749999999997
+      },
+      "100000": {
+       "search": 3192.5975000000003,
+       "step": 222.5975
+      }
+     },
+     "per_answer_usd": 0.002225975,
+     "search_usd": 0.031925975,
+     "search_vs_baseline": 0.0,
+     "spent_usd": 0.0178078,
+     "step_vs_baseline": 0.0,
+     "unknown_bills": 0
+    },
+    "facts": {
+     "context": 1050000,
+     "max_output": 128000,
+     "prices": [
+      {
+       "cache_write": "0.25",
+       "cached": "0.02",
+       "input": "0.2",
+       "output": "1.2",
+       "up_to": 272000
+      },
+      {
+       "cache_write": "0.5",
+       "cached": "0.04",
+       "input": "0.4",
+       "output": "1.8",
+       "up_to": null
+      }
+     ],
+     "provider": "openai",
+     "reasoning": [
+      "none",
+      "low",
+      "medium"
+     ],
+     "source": "https://developers.openai.com/api/docs/m",
+     "tokens_vs_luna": 1.0
+    },
+    "key": "gpt-5.6-luna-medium",
+    "kind": "measured",
+    "max_output_tokens": 8192,
+    "model": "gpt-5.6-luna",
+    "params": {},
+    "profiles": {
+     "balanced": 85.46436579266398,
+     "original": 87.9618303904773,
+     "reader": 83.4461941241436
+    },
+    "provider": "openai",
+    "reasoning": "medium",
+    "reliability": {
+     "after_retry": 2,
+     "failed": 0,
+     "first_try": 6,
+     "kinds": {
+      "malformed_json": 1,
+      "missing_scores": 1,
+      "rate_limited": 2
+     },
+     "never_reached": 0,
+     "outside": 2,
+     "problems": [
+      {
+       "case_id": "legacy-007",
+       "draw": 0,
+       "kind": "rate_limited",
+       "problem": "Busy 429: rehearsed: too many requests",
+       "try_no": 1
+      },
+      {
+       "case_id": "legacy-019",
+       "draw": 0,
+       "kind": "malformed_json",
+       "problem": "the answer is not JSON",
+       "try_no": 1
+      },
+      {
+       "case_id": "new-003",
+       "draw": 0,
+       "kind": "rate_limited",
+       "problem": "Busy 429: rehearsed: too many requests",
+       "try_no": 1
+      }
+     ],
+     "questions": 8,
+     "too_slow": 0,
+     "tries": 12
+    },
+    "request": {
+     "body": {
+      "max_completion_tokens": 8192,
+      "messages": [
+       {
+        "content": "(4383 characters)",
+        "role": "system"
+       },
+       {
+        "content": "(14693 characters)",
+        "role": "user"
+       }
+      ],
+      "model": "gpt-5.6-luna",
+      "prompt_cache_key": "theoeval-c441dcef5b-0",
+      "reasoning_effort": "medium",
+      "response_format": {
+       "json_schema": {
+        "name": "rerank_scores",
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "results": {
+           "description": "One result per input passage, in unchang",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "position": {
+              "description": "The unchanged zero-based POSITION from t",
+              "type": "integer"
+             },
+             "score": {
+              "description": "Relevance score from 0.0 through 1.0 inc",
+              "type": "number"
+             }
+            },
+            "required": [
+             "position",
+             "score"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "results"
+         ],
+         "type": "object"
+        },
+        "strict": true
+       },
+       "type": "json_schema"
+      }
+     },
+     "case_id": "legacy-007",
+     "system": "Score Catholic theological passages for "
+    },
+    "saved_from": null,
+    "scores": {
+     "C": 75.0,
+     "H": 75.0,
+     "P": 84.58585858585859,
+     "Q": 87.96183039047729,
+     "R": 94.0760066140733,
+     "Y": 96.28742675633437,
+     "avoidable_misses": 7,
+     "base": 69.21183039047729,
+     "cautions": 0,
+     "collections": 8.333333333333334,
+     "exceptional": 6,
+     "exceptional_recall": 73.88888888888889,
+     "exceptional_retention": 73.88888888888889,
+     "first_exceptional": 1,
+     "first_strong": 1,
+     "length": 23.666666666666668,
+     "ndcg3": 90.56495512929345,
+     "ndcg5": 92.40245740852005,
+     "regret": 5.226006407679814,
+     "repeats": 0,
+     "strong": 11.666666666666666,
+     "strong_precision": 74.74242424242425,
+     "supporting": 4.666666666666667,
+     "weak": 1.3333333333333333
+    },
+    "search_seconds": 7.600499999999999,
+    "speed": {
+     "each": [
+      {
+       "case_id": "legacy-007",
+       "draw": 0,
+       "seconds": 0.0
+      },
+      {
+       "case_id": "new-019",
+       "draw": 0,
+       "seconds": 0.001
+      },
+      {
+       "case_id": "legacy-019",
+       "draw": 0,
+       "seconds": 0.001
+      }
+     ],
+     "left_out": 0,
+     "lost_to_failed_tries": 10.0,
+     "max": 0.001,
+     "mean": 0.0005,
+     "median": 0.0005,
+     "min": 0.0,
+     "n": 8,
+     "over_production_limit": 0,
+     "p90": null,
+     "p95": null
+    },
+    "title": "GPT-5.6 Luna, medium (production)",
+    "tokens": {
+     "cache_write": 0,
+     "cached": 0,
+     "output": 873,
+     "prompt": 3623.75,
+     "reasoning": 100
+    }
+   },
+   {
+    "answered_as": [
+     "gpt-6-luna"
+    ],
+    "baseline": false,
+    "beaten_by": [],
+    "change": {
+     "better": "up",
+     "effect": 0.2970534763346141,
+     "interval": [
+      -1.591390738137136,
+      3.3192891093788006
+     ],
+     "losses": 1,
+     "mean": 0.7324963879682116,
+     "median": 0.4695907926629701,
+     "n": 3,
+     "strict_interval": [
+      -1.591390738137136,
+      3.3192891093788006
+     ],
+     "ties": 1,
+     "wins": 1
+    },
+    "cost": {
+     "at": {
+      "1000": {
+       "search": 30.661025000000002,
+       "step": 0.961025
+      },
+      "10000": {
+       "search": 306.61025,
+       "step": 9.61025
+      },
+      "100000": {
+       "search": 3066.1025,
+       "step": 96.1025
+      }
+     },
+     "per_answer_usd": 0.000961025,
+     "search_usd": 0.030661025,
+     "search_vs_baseline": -3.9621342809420868,
+     "spent_usd": 0.0076882,
+     "step_vs_baseline": -56.826783768910246,
+     "unknown_bills": 0
+    },
+    "facts": {
+     "context": 1050000,
+     "max_output": 128000,
+     "prices": [
+      {
+       "cache_write": "0.125",
+       "cached": "0.01",
+       "input": "0.1",
+       "output": "0.5",
+       "up_to": 272000
+      },
+      {
+       "cache_write": "0.25",
+       "cached": "0.02",
+       "input": "0.2",
+       "output": "0.75",
+       "up_to": null
+      }
+     ],
+     "provider": "openai",
+     "reasoning": [
+      "none",
+      "low",
+      "medium"
+     ],
+     "source": "https://developers.openai.com/api/docs/m",
+     "tokens_vs_luna": 1.0
+    },
+    "key": "gpt-6-luna-none",
+    "kind": "measured",
+    "max_output_tokens": 16384,
+    "model": "gpt-6-luna",
+    "params": {},
+    "profiles": {
+     "balanced": 86.11195035093317,
+     "original": 88.6943267784455,
+     "reader": 83.89346281230972
+    },
+    "provider": "openai",
+    "reasoning": "none",
+    "reliability": {
+     "after_retry": 2,
+     "failed": 0,
+     "first_try": 6,
+     "kinds": {
+      "missing_scores": 2,
+      "rate_limited": 1
+     },
+     "never_reached": 0,
+     "outside": 1,
+     "problems": [
+      {
+       "case_id": "new-019",
+       "draw": 0,
+       "kind": "missing_scores",
+       "problem": "1 of 65 candidates have no score",
+       "try_no": 1
+      },
+      {
+       "case_id": "new-003",
+       "draw": 0,
+       "kind": "rate_limited",
+       "problem": "Busy 429: rehearsed: too many requests",
+       "try_no": 1
+      },
+      {
+       "case_id": "new-003",
+       "draw": 0,
+       "kind": "missing_scores",
+       "problem": "1 of 65 candidates have no score",
+       "try_no": 2
+      }
+     ],
+     "questions": 8,
+     "too_slow": 0,
+     "tries": 11
+    },
+    "request": {
+     "body": {
+      "max_completion_tokens": 16384,
+      "messages": [
+       {
+        "content": "(4383 characters)",
+        "role": "system"
+       },
+       {
+        "content": "(14693 characters)",
+        "role": "user"
+       }
+      ],
+      "model": "gpt-6-luna",
+      "prompt_cache_key": "theoeval-dd2993ab35-0",
+      "reasoning_effort": "none",
+      "response_format": {
+       "json_schema": {
+        "name": "rerank_scores",
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "results": {
+           "description": "One result per input passage, in unchang",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "position": {
+              "description": "The unchanged zero-based POSITION from t",
+              "type": "integer"
+             },
+             "score": {
+              "description": "Relevance score from 0.0 through 1.0 inc",
+              "type": "number"
+             }
+            },
+            "required": [
+             "position",
+             "score"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "results"
+         ],
+         "type": "object"
+        },
+        "strict": true
+       },
+       "type": "json_schema"
+      }
+     },
+     "case_id": "legacy-007",
+     "system": "Score Catholic theological passages for "
+    },
+    "saved_from": null,
+    "scores": {
+     "C": 75.0,
+     "H": 75.0,
+     "P": 82.27777777777777,
+     "Q": 88.6943267784455,
+     "R": 97.92667059545396,
+     "Y": 96.44308017701505,
+     "avoidable_misses": 6.666666666666667,
+     "base": 69.9443267784455,
+     "cautions": 0,
+     "collections": 8.666666666666666,
+     "exceptional": 6.666666666666667,
+     "exceptional_recall": 87.08333333333333,
+     "exceptional_retention": 87.08333333333333,
+     "first_exceptional": 1,
+     "first_strong": 1,
+     "length": 24.333333333333332,
+     "ndcg3": 100.0,
+     "ndcg5": 97.40322933612967,
+     "regret": 4.493510019711603,
+     "repeats": 0,
+     "strong": 11.333333333333334,
+     "strong_precision": 74.11111111111111,
+     "supporting": 4,
+     "weak": 2.3333333333333335
+    },
+    "search_seconds": 7.6,
+    "speed": {
+     "each": [
+      {
+       "case_id": "legacy-007",
+       "draw": 0,
+       "seconds": 0.0
+      },
+      {
+       "case_id": "new-019",
+       "draw": 0,
+       "seconds": 0.0
+      },
+      {
+       "case_id": "legacy-019",
+       "draw": 0,
+       "seconds": 0.0
+      }
+     ],
+     "left_out": 0,
+     "lost_to_failed_tries": 5.001,
+     "max": 0.0,
+     "mean": 0.0,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 8,
+     "over_production_limit": 0,
+     "p90": null,
+     "p95": null
+    },
+    "title": "GPT-6 Luna, no reasoning",
+    "tokens": {
+     "cache_write": 0,
+     "cached": 0,
+     "output": 799.25,
+     "prompt": 3623.75,
+     "reasoning": 100
+    }
+   },
+   {
+    "answered_as": [
+     "gpt-6-luna"
+    ],
+    "baseline": false,
+    "beaten_by": [],
+    "change": {
+     "better": "up",
+     "effect": 0.20975377044488408,
+     "interval": [
+      -2.018181818181816,
+      3.2241274458884845
+     ],
+     "losses": 1,
+     "mean": 0.5501321196789727,
+     "median": 0.4444507313302495,
+     "n": 3,
+     "strict_interval": [
+      -2.018181818181816,
+      3.2241274458884845
+     ],
+     "ties": 1,
+     "wins": 1
+    },
+    "cost": {
+     "at": {
+      "1000": {
+       "search": 30.55835,
+       "step": 0.8583500000000001
+      },
+      "10000": {
+       "search": 305.5835,
+       "step": 8.5835
+      },
+      "100000": {
+       "search": 3055.835,
+       "step": 85.83500000000001
+      }
+     },
+     "per_answer_usd": 0.00085835,
+     "search_usd": 0.03055835,
+     "search_vs_baseline": -4.2837376149044815,
+     "spent_usd": 0.0068668,
+     "step_vs_baseline": -61.43936926515347,
+     "unknown_bills": 0
+    },
+    "facts": {
+     "context": 1050000,
+     "max_output": 128000,
+     "prices": [
+      {
+       "cache_write": "0.125",
+       "cached": "0.01",
+       "input": "0.1",
+       "output": "0.5",
+       "up_to": 272000
+      },
+      {
+       "cache_write": "0.25",
+       "cached": "0.02",
+       "input": "0.2",
+       "output": "0.75",
+       "up_to": null
+      }
+     ],
+     "provider": "openai",
+     "reasoning": [
+      "none",
+      "low",
+      "medium"
+     ],
+     "source": "https://developers.openai.com/api/docs/m",
+     "tokens_vs_luna": 1.0
+    },
+    "key": "gpt-6-luna-medium",
+    "kind": "measured",
+    "max_output_tokens": 16384,
+    "model": "gpt-6-luna",
+    "params": {},
+    "profiles": {
+     "balanced": 85.96560349545415,
+     "original": 88.51196251015627,
+     "reader": 83.76507781408537
+    },
+    "provider": "openai",
+    "reasoning": "medium",
+    "reliability": {
+     "after_retry": 1,
+     "failed": 0,
+     "first_try": 7,
+     "kinds": {
+      "missing_scores": 1,
+      "rate_limited": 2
+     },
+     "never_reached": 0,
+     "outside": 2,
+     "problems": [
+      {
+       "case_id": "legacy-007",
+       "draw": 0,
+       "kind": "rate_limited",
+       "problem": "Busy 429: rehearsed: too many requests",
+       "try_no": 1
+      },
+      {
+       "case_id": "legacy-007",
+       "draw": 0,
+       "kind": "missing_scores",
+       "problem": "1 of 65 candidates have no score",
+       "try_no": 2
+      },
+      {
+       "case_id": "new-019",
+       "draw": 0,
+       "kind": "rate_limited",
+       "problem": "Busy 429: rehearsed: too many requests",
+       "try_no": 1
+      }
+     ],
+     "questions": 8,
+     "too_slow": 0,
+     "tries": 11
+    },
+    "request": {
+     "body": {
+      "max_completion_tokens": 16384,
+      "messages": [
+       {
+        "content": "(4383 characters)",
+        "role": "system"
+       },
+       {
+        "content": "(14693 characters)",
+        "role": "user"
+       }
+      ],
+      "model": "gpt-6-luna",
+      "prompt_cache_key": "theoeval-38b679f299-0",
+      "reasoning_effort": "medium",
+      "response_format": {
+       "json_schema": {
+        "name": "rerank_scores",
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "results": {
+           "description": "One result per input passage, in unchang",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "position": {
+              "description": "The unchanged zero-based POSITION from t",
+              "type": "integer"
+             },
+             "score": {
+              "description": "Relevance score from 0.0 through 1.0 inc",
+              "type": "number"
+             }
+            },
+            "required": [
+             "position",
+             "score"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "results"
+         ],
+         "type": "object"
+        },
+        "strict": true
+       },
+       "type": "json_schema"
+      }
+     },
+     "case_id": "legacy-007",
+     "system": "Score Catholic theological passages for "
+    },
+    "saved_from": null,
+    "scores": {
+     "C": 75.0,
+     "H": 75.0,
+     "P": 81.91666666666667,
+     "Q": 88.51196251015627,
+     "R": 97.52001539958019,
+     "Y": 96.49049822779551,
+     "avoidable_misses": 6.666666666666667,
+     "base": 69.76196251015627,
+     "cautions": 0,
+     "collections": 8.666666666666666,
+     "exceptional": 6.333333333333333,
+     "exceptional_recall": 85.0,
+     "exceptional_retention": 85.0,
+     "first_exceptional": 1,
+     "first_strong": 1,
+     "length": 24.666666666666668,
+     "ndcg3": 95.82863354646439,
+     "ndcg5": 96.86684800780941,
+     "regret": 4.675874288000841,
+     "repeats": 0,
+     "strong": 11.666666666666666,
+     "strong_precision": 73.22222222222223,
+     "supporting": 4.333333333333333,
+     "weak": 2.3333333333333335
+    },
+    "search_seconds": 7.6,
+    "speed": {
+     "each": [
+      {
+       "case_id": "legacy-007",
+       "draw": 0,
+       "seconds": 0.0
+      },
+      {
+       "case_id": "new-019",
+       "draw": 0,
+       "seconds": 0.0
+      },
+      {
+       "case_id": "legacy-019",
+       "draw": 0,
+       "seconds": 0.0
+      }
+     ],
+     "left_out": 0,
+     "lost_to_failed_tries": 10.0,
+     "max": 0.001,
+     "mean": 0.00025,
+     "median": 0.0,
+     "min": 0.0,
+     "n": 8,
+     "over_production_limit": 0,
+     "p90": null,
+     "p95": null
+    },
+    "title": "GPT-6 Luna, medium",
+    "tokens": {
+     "cache_write": 0,
+     "cached": 0,
+     "output": 789.75,
+     "prompt": 3623.75,
+     "reasoning": 100
+    }
+   },
+   {
+    "answered_as": [],
+    "baseline": false,
+    "beaten_by": null,
+    "change": {
+     "better": "up",
+     "effect": -0.22863345855562126,
+     "interval": [
+      -4.498931751203287,
+      1.7621069720870821
+     ],
+     "losses": 1,
+     "mean": -0.7557446621510783,
+     "median": 0.4695907926629701,
+     "n": 3,
+     "strict_interval": [
+      -4.498931751203287,
+      1.7621069720870821
+     ],
+     "ties": 1,
+     "wins": 1
+    },
+    "cost": {
+     "at": {
+      "1000": null,
+      "10000": null,
+      "100000": null
+     },
+     "per_answer_usd": null,
+     "search_usd": null,
+     "search_vs_baseline": null,
+     "spent_usd": 0.0,
+     "step_vs_baseline": null,
+     "unknown_bills": 0
+    },
+    "facts": {
+     "context": 1050000,
+     "max_output": 128000,
+     "prices": [
+      {
+       "cache_write": "0.25",
+       "cached": "0.02",
+       "input": "0.2",
+       "output": "1.2",
+       "up_to": 272000
+      },
+      {
+       "cache_write": "0.5",
+       "cached": "0.04",
+       "input": "0.4",
+       "output": "1.8",
+       "up_to": null
+      }
+     ],
+     "provider": "openai",
+     "reasoning": [
+      "none",
+      "low",
+      "medium"
+     ],
+     "source": "https://developers.openai.com/api/docs/m",
+     "tokens_vs_luna": 1.0
+    },
+    "key": "gpt-5.6-luna-medium-saved-exp006",
+    "kind": "saved",
+    "max_output_tokens": 8192,
+    "model": "gpt-5.6-luna",
+    "params": {},
+    "profiles": {
+     "balanced": 84.87847706034688,
+     "original": 87.20608572832622,
+     "reader": 82.89670172570088
+    },
+    "provider": "openai",
+    "reasoning": "medium",
+    "reliability": {
+     "after_retry": 0,
+     "failed": 0,
+     "first_try": 0,
+     "kinds": {},
+     "never_reached": 0,
+     "outside": 0,
+     "problems": [],
+     "questions": 0,
+     "too_slow": 0,
+     "tries": 0
+    },
+    "request": {
+     "body": {
+      "max_completion_tokens": 8192,
+      "messages": [
+       {
+        "content": "(4383 characters)",
+        "role": "system"
+       },
+       {
+        "content": "(14693 characters)",
+        "role": "user"
+       }
+      ],
+      "model": "gpt-5.6-luna",
+      "prompt_cache_key": "theoeval-c441dcef5b-0",
+      "reasoning_effort": "medium",
+      "response_format": {
+       "json_schema": {
+        "name": "rerank_scores",
+        "schema": {
+         "additionalProperties": false,
+         "properties": {
+          "results": {
+           "description": "One result per input passage, in unchang",
+           "items": {
+            "additionalProperties": false,
+            "properties": {
+             "position": {
+              "description": "The unchanged zero-based POSITION from t",
+              "type": "integer"
+             },
+             "score": {
+              "description": "Relevance score from 0.0 through 1.0 inc",
+              "type": "number"
+             }
+            },
+            "required": [
+             "position",
+             "score"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          }
+         },
+         "required": [
+          "results"
+         ],
+         "type": "object"
+        },
+        "strict": true
+       },
+       "type": "json_schema"
+      }
+     },
+     "case_id": "legacy-007",
+     "system": "Score Catholic theological passages for "
+    },
+    "saved_from": "exp006",
+    "scores": {
+     "C": 75.0,
+     "H": 75.0,
+     "P": 81.91666666666667,
+     "Q": 87.20608572832622,
+     "R": 93.27751443525732,
+     "Y": 96.35799225766277,
+     "avoidable_misses": 6.666666666666667,
+     "base": 68.45608572832622,
+     "cautions": 0,
+     "collections": 8.666666666666666,
+     "exceptional": 6.333333333333333,
+     "exceptional_recall": 80.41666666666667,
+     "exceptional_retention": 80.41666666666667,
+     "first_exceptional": 1,
+     "first_strong": 1,
+     "length": 24.666666666666668,
+     "ndcg3": 86.39358867575784,
+     "ndcg5": 89.12346407577031,
+     "regret": 5.981751069830892,
+     "repeats": 0,
+     "strong": 11.666666666666666,
+     "strong_precision": 73.22222222222223,
+     "supporting": 4.333333333333333,
+     "weak": 2.3333333333333335
+    },
+    "search_seconds": null,
+    "speed": {
+     "each": [],
+     "left_out": 0,
+     "lost_to_failed_tries": 0,
+     "max": null,
+     "mean": null,
+     "median": null,
+     "min": null,
+     "n": 0,
+     "over_production_limit": 0,
+     "p90": null,
+     "p95": null
+    },
+    "title": "GPT-5.6 Luna, medium (Experiment 006's a",
+    "tokens": {
+     "cache_write": null,
+     "cached": null,
+     "output": null,
+     "prompt": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "questions": {
+   "asked": [
+    "legacy-007",
+    "legacy-019",
+    "new-003"
+   ],
+   "left_out": {},
+   "scored": [
+    "legacy-007",
+    "legacy-019",
+    "new-003"
+   ],
+   "special": [
+    "new-019"
+   ]
+  },
+  "repeats": [
+   {
+    "each": [
+     {
+      "answers": 2,
+      "case_id": "legacy-007",
+      "points": [
+       65.6360341814246,
+       68.9553232908034
+      ],
+      "same_cards": 47.05882352941176,
+      "spread": 3.3192891093788006
+     },
+     {
+      "answers": 2,
+      "case_id": "legacy-019",
+      "points": [
+       68.95808783093383,
+       65.61333402849189
+      ],
+      "same_cards": 55.172413793103445,
+      "spread": 3.344753802441943
+     },
+     {
+      "answers": 2,
+      "case_id": "new-003",
+      "points": [
+       73.04136915907344,
+       72.44010321455688
+      ],
+      "same_cards": 65.51724137931035,
+      "spread": 0.6012659445165554
+     }
+    ],
+    "key": "gpt-5.6-luna-medium",
+    "questions": 4,
+    "same_cards": 58.60378634212305,
+    "spread": 2.0350390460349495
+   },
+   {
+    "each": [
+     {
+      "answers": 2,
+      "case_id": "legacy-007",
+      "points": [
+       68.9553232908034,
+       69.41602689022147
+      ],
+      "same_cards": 47.05882352941176,
+      "spread": 0.4607035994180677
+     },
+     {
+      "answers": 2,
+      "case_id": "legacy-019",
+      "points": [
+       67.3666970927967,
+       68.22686253449115
+      ],
+      "same_cards": 56.666666666666664,
+      "spread": 0.8601654416944484
+     },
+     {
+      "answers": 2,
+      "case_id": "new-003",
+      "points": [
+       73.51095995173641,
+       73.09429328506974
+      ],
+      "same_cards": 54.83870967741935,
+      "spread": 0.4166666666666714
+     }
+    ],
+    "key": "gpt-6-luna-none",
+    "questions": 4,
+    "same_cards": 49.641049968374446,
+    "spread": 0.889213758631584
+   },
+   {
+    "each": [
+     {
+      "answers": 2,
+      "case_id": "legacy-007",
+      "points": [
+       68.86016162731309,
+       68.35389197812904
+      ],
+      "same_cards": 61.29032258064516,
+      "spread": 0.5062696491840484
+     },
+     {
+      "answers": 2,
+      "case_id": "legacy-019",
+      "points": [
+       66.93990601275202,
+       66.93990601275202
+      ],
+      "same_cards": 61.29032258064516,
+      "spread": 0.0
+     },
+     {
+      "answers": 2,
+      "case_id": "new-003",
+      "points": [
+       73.48581989040369,
+       74.32617734304075
+      ],
+      "same_cards": 62.06896551724138,
+      "spread": 0.8403574526370647
+     }
+    ],
+    "key": "gpt-6-luna-medium",
+    "questions": 4,
+    "same_cards": 61.995736002966254,
+    "spread": 0.507490108788609
+   }
+  ],
+  "rest_of_search": {
+   "seconds": 7.6,
+   "seconds_source": "median of 32 whole searches run on 22 De",
+   "usd": 0.0297,
+   "usd_source": "production's cost log, 2 searches of nin"
+  },
+  "run_id": "exp007-rehearsal",
+  "title": "Which model should do the final ranking?",
+  "volumes": [
+   1000,
+   10000,
+   100000
+  ]
+ },
+ "questions": [
+  {
+   "case_id": "legacy-007",
+   "profile": "open",
+   "question": "What does the Church teach about killing",
+   "scores": {
+    "claude-haiku-5-5-low": {
+     "Q": 87.10389197812904,
+     "base": 68.35389197812904
+    },
+    "gpt-5.6-luna-medium": {
+     "Q": 84.3860341814246,
+     "base": 65.6360341814246
+    },
+    "gpt-5.6-luna-medium-saved-exp006": {
+     "Q": 86.14814115351169,
+     "base": 67.39814115351169
+    },
+    "gpt-6-luna-medium": {
+     "Q": 87.61016162731309,
+     "base": 68.86016162731309
+    },
+    "gpt-6-luna-none": {
+     "Q": 87.7053232908034,
+     "base": 68.9553232908034
+    },
+    "gpt-6.1-terra-low": {
+     "Q": 87.64150735128919,
+     "base": 68.89150735128919
+    }
+   }
+  },
+  {
+   "case_id": "legacy-019",
+   "profile": "open",
+   "question": "I get distracted every single time I try",
+   "scores": {
+    "claude-haiku-5-5-low": {
+     "Q": 85.68990601275202,
+     "base": 66.93990601275202
+    },
+    "gpt-5.6-luna-medium": {
+     "Q": 87.70808783093383,
+     "base": 68.95808783093383
+    },
+    "gpt-5.6-luna-medium-saved-exp006": {
+     "Q": 83.20915607973055,
+     "base": 64.45915607973055
+    },
+    "gpt-6-luna-medium": {
+     "Q": 85.68990601275202,
+     "base": 66.93990601275202
+    },
+    "gpt-6-luna-none": {
+     "Q": 86.1166970927967,
+     "base": 67.3666970927967
+    },
+    "gpt-6.1-terra-low": {
+     "Q": 86.22768480024124,
+     "base": 67.47768480024124
+    }
+   }
+  },
+  {
+   "case_id": "new-003",
+   "profile": "open",
+   "question": "What does Irenaeus mean when he says Chr",
+   "scores": {
+    "claude-haiku-5-5-low": {
+     "Q": 92.28370761992198,
+     "base": 73.53370761992198
+    },
+    "gpt-5.6-luna-medium": {
+     "Q": 91.79136915907344,
+     "base": 73.04136915907344
+    },
+    "gpt-5.6-luna-medium-saved-exp006": {
+     "Q": 92.26095995173641,
+     "base": 73.51095995173641
+    },
+    "gpt-6-luna-medium": {
+     "Q": 92.23581989040369,
+     "base": 73.48581989040369
+    },
+    "gpt-6-luna-none": {
+     "Q": 92.26095995173641,
+     "base": 73.51095995173641
+    },
+    "gpt-6.1-terra-low": {
+     "Q": 92.28370761992198,
+     "base": 73.53370761992198
+    }
+   }
+  }
+ ],
+ "references": {
+  "legacy-007-bible-0": "bible 0.0",
+  "legacy-007-bible-1": "bible 0.1"
+ },
+ "run": {
+  "collection_order": [
+   "bible",
+   "catechism",
+   "summa"
+  ],
+  "corpus_publication": "rehearsal",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "exported_at": "2026-01-01T00:00:00+00:00",
+  "git_sha": "0000000",
+  "judge_version": null,
+  "metric_version": null,
+  "mode": "offline",
+  "run_id": "exp007-rehearsal",
+  "suite": "development-30"
+ }
+}
