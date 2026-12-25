@@ -164,11 +164,8 @@ class _DigestMemo:
             row = self._table(shard).get(path)
             if row and row[0] == stamp:
                 return row[1]
-        h = hashlib.sha256()
         with open(path, "rb") as f:
-            for block in iter(lambda: f.read(1 << 20), b""):
-                h.update(block)
-        value = h.hexdigest()
+            value = hashlib.file_digest(f, "sha256").hexdigest()
         if time.time_ns() - max(st.st_mtime_ns, st.st_ctime_ns) > _RECENT_NS:
             with self._lock:
                 self._table(shard)[path] = [stamp, value]

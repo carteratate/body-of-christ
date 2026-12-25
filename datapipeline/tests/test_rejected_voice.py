@@ -190,7 +190,8 @@ def _row(anchor, **extra):
 def test_generator_sets_role_and_label_and_counts_changes():
     rows = [_row("x/1"), _row("x/2", voice="rejected", note="A note."), _row("x/3"),
             _row("x/4", voice="rejected", unit_label="L2")]
-    wanted = {(DOC, "x/1"): "L1", (DOC, "x/2"): "L2", (DOC, "x/4"): "L2"}
+    wanted = {(DOC, "x/1"): (rv.VOICE, "L1"), (DOC, "x/2"): (rv.VOICE, "L2"),
+              (DOC, "x/4"): (rv.VOICE, "L2")}
     out, changed = rows_script.updated_rows(rows, wanted, {DOC})
     assert changed == 2
     assert out[0] == _row("x/1", voice="rejected", unit_label="L1")
@@ -200,7 +201,7 @@ def test_generator_sets_role_and_label_and_counts_changes():
 
 def test_generator_refuses_a_missing_row_and_a_stray_role():
     with pytest.raises(ValueError, match="no registry row"):
-        rows_script.updated_rows([_row("x/1")], {(DOC, "x/2"): "L"}, {DOC})
+        rows_script.updated_rows([_row("x/1")], {(DOC, "x/2"): (rv.VOICE, "L")}, {DOC})
     with pytest.raises(ValueError, match="outside every range"):
         rows_script.updated_rows([_row("x/1", voice="rejected")], {}, {DOC})
     out, changed = rows_script.updated_rows([_row("x/1", voice="rejected")], {}, {"other"})
@@ -237,7 +238,8 @@ def test_load_ranges_defaults_the_voice_to_rejected(ranges):
 
 def test_generator_writes_each_ranges_voice():
     rows = [_row("h/1"), _row("h/2")]
-    wanted = {(DOC, "h/1"): ("condemned", "Letter of Arius"), (DOC, "h/2"): "Objection 1"}
+    wanted = {(DOC, "h/1"): ("condemned", "Letter of Arius"), 
+              (DOC, "h/2"): (rv.VOICE, "Objection 1")}
     out, changed = rows_script.updated_rows(rows, wanted, {DOC})
     assert changed == 2
     assert out[0] == _row("h/1", voice="condemned", unit_label="Letter of Arius")

@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 
 from identity import PIECE_MARK
+from headings import piece_starts
 from ingest.common import split_display_passage
 
 _WORD = re.compile(r"[^\W_]+")
@@ -92,21 +93,7 @@ class SourceMap:
         return out
 
 
-def piece_spans(text: str, pieces: list[str]) -> list[int]:
-    """Each piece's start in its unit text, found moving forward
-    (`split_display_passage` keeps every word once, in order)."""
-    starts, cursor = [], 0
-    for piece in pieces:
-        start = text.find(piece, cursor)
-        if start < 0:
-            raise ValueError("a display piece is not in its unit's text")
-        starts.append(start)
-        cursor = start + len(piece)
-    return starts
-
-
-def name_pieces(unit: str, text: str, pieces: list[str], segments: list[Segment],
-                source: SourceMap | None = None, offset: int = 0
+def name_pieces(unit: str, text: str, pieces: list[str], segments: list[Segment]
                 ) -> list[tuple[str, tuple[tuple[str, int], ...]]]:
     """(anchor, source_units) for each piece of the unit whose anchor is `unit`.
 
@@ -114,15 +101,13 @@ def name_pieces(unit: str, text: str, pieces: list[str], segments: list[Segment]
     it was read from, in order. `source_units` lists the locators of the units whose
     text starts in that piece, with their offsets in the piece; a piece that opens
     inside a unit lists that unit first, at offset 0. A unit that is not split lists
-    none: it holds them all. When `source` maps a longer text
-    that holds this unit (a Summa article holding one part), `offset` is where `text`
-    starts in it."""
+    none: it holds them all."""
     if len(pieces) == 1:
         # A whole unit holds every source unit it was read from; nothing to name.
         return [(unit, ())]
-    source = source or SourceMap(text, segments)
-    starts = [offset + at for at in piece_spans(text, pieces)]
-    ends = starts[1:] + [offset + len(text) + 1]
+    source = SourceMap(text, segments)
+    starts = piece_starts(text, pieces)
+    ends = starts[1:] + [len(text) + 1]
     openings = source.openings()
     out = []
     cuts: dict[int, int] = {}
@@ -186,23 +171,21 @@ def pack_units(units: list[tuple[str | None, str]], max_chars: int,
             if unit.strip() and span[1] - span[0] <= max_chars]
     pieces = split_display_passage(text, max_chars, keep)
     out: list[Packed] = []
-    for piece, begin in zip(pieces, piece_spans(text, pieces)):
+    for piece, begin in zip(pieces, piece_starts(text, pieces)):
         finish = begin + len(piece)
         held = [k for k, (a, b) in enumerate(spans) if a < finish and b > begin and b > a]
         out.append(Packed(piece, held[0], held[-1], spans[held[0]][0] >= begin))
     return out
 
 
-def cut_at_units(text: str, segments: list[Segment],
-                 source: SourceMap | None = None) -> list[tuple[int, str]]:
+def cut_at_units(text: str, segments: list[Segment]) -> list[tuple[int, str]]:
     """`text`, a cleaned unit text read from `segments`, cut where each segment's text
     starts: (segment index, slice), each slice keeping the whitespace after it so the
     slices join back to `text`. A cut falls before the whole token holding the segment's
     first word (an opening quote stays with its paragraph). A segment with no word in
     `text` adds nothing; its text, if any, is in the slice before it."""
-    source = source or SourceMap(text, segments)
     cuts: list[tuple[int, int]] = []
-    for s, at in source.openings():
+    for s, at in SourceMap(text, segments).openings():
         while at > 0 and not text[at - 1].isspace():
             at -= 1
         if cuts and at <= cuts[-1][1]:

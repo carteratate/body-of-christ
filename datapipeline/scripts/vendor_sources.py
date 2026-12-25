@@ -18,10 +18,8 @@ import functools
 import hashlib
 import json
 import os
-import re
 import sys
 import time
-import unicodedata
 
 import httpx
 from bs4 import BeautifulSoup
@@ -29,22 +27,15 @@ from bs4 import BeautifulSoup
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _SOURCES = os.path.join(_ROOT, "sources")
 
+sys.path.insert(0, _ROOT)
+from identity import folded_slug as _slug  # noqa: E402
+
 _UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 _DELAY = 0.7  # polite delay between requests (s)
 
-_NON_SLUG = re.compile(r"[^a-z0-9]+")
 
-
-def _slug(text: str) -> str:
-    """Lower-case ASCII words joined by hyphens; an accented letter keeps its letter
-    ("Allorché" -> "allorche")."""
-    folded = "".join(c for c in unicodedata.normalize("NFKD", text)
-                     if not unicodedata.combining(c))
-    return _NON_SLUG.sub("-", folded.strip().lower()).strip("-")
-
-
-# ── Manifests (copied from the legacy ingest scripts) ────────────────────────
+# ── Manifests ────────────────────────────────────────────────────────────────
 
 MEDIEVAL = [
     {"url": "https://ccel.org/ccel/a/anselm/basic_works.xml",
@@ -574,6 +565,31 @@ def _save(coll_dir: str, filename: str, data: bytes, force: bool) -> bool:
     return True
 
 
+def _fetch_or_skip(client: httpx.Client, url: str, coll_dir: str, fname: str,
+                   force: bool) -> bool:
+    """Download `url` to `fname` unless it is there already; False when the fetch failed,
+    so the caller leaves the file out of its manifest."""
+    if os.path.exists(os.path.join(coll_dir, fname)) and not force:
+        print(f"  skip (exists): {fname}")
+        return True
+    data = _fetch(client, url)
+    if data is None:
+        return False
+    _save(coll_dir, fname, data, force)
+    time.sleep(_DELAY)
+    return True
+
+
+def _unique_slugs(documents: list[tuple]) -> list[str]:
+    """Each listed (title, author, year, ...) row's slug; the later of two equal titles
+    takes -year."""
+    slugs: list[str] = []
+    for title, _author, year, *_ in documents:
+        base = _slug(title)
+        slugs.append(base if base not in slugs else f"{base}-{year}")
+    return slugs
+
+
 def vendor_medieval(force: bool) -> None:
     d = os.path.join(_SOURCES, "medieval")
     os.makedirs(d, exist_ok=True)
@@ -581,14 +597,8 @@ def vendor_medieval(force: bool) -> None:
     with _client() as client:
         for w in MEDIEVAL:
             fname = _slug(w["title"]) + ".xml"
-            if not (os.path.exists(os.path.join(d, fname)) and not force):
-                data = _fetch(client, w["url"])
-                if data is None:
-                    continue
-                _save(d, fname, data, force)
-                time.sleep(_DELAY)
-            else:
-                print(f"  skip (exists): {fname}")
+            if not _fetch_or_skip(client, w["url"], d, fname, force):
+                continue
             manifest.append({**w, "file": fname})
     _write_manifest(d, manifest)
 
@@ -669,25 +679,15 @@ def _papal_file_name(slug: str, url: str) -> str:
     return slug + ".html"
 
 
-def vendor_encyclicals(force: bool) -> None:
-    d = os.path.join(_SOURCES, "encyclicals")
+def _vendor_papal(collection: str, documents: list[tuple], force: bool) -> None:
+    d = os.path.join(_SOURCES, collection)
     os.makedirs(d, exist_ok=True)
     manifest = []
-    seen_slugs: set[str] = set()
     with _client() as client:
-        for title, author, year, url in ENCYCLICALS:
-            base_slug = _slug(title)
-            slug = base_slug if base_slug not in seen_slugs else f"{base_slug}-{year}"
-            seen_slugs.add(slug)
+        for (title, author, year, url), slug in zip(documents, _unique_slugs(documents)):
             fname = _papal_file_name(slug, url)
-            if not (os.path.exists(os.path.join(d, fname)) and not force):
-                data = _fetch(client, url)
-                if data is None:
-                    continue
-                _save(d, fname, data, force)
-                time.sleep(_DELAY)
-            else:
-                print(f"  skip (exists): {fname}")
+            if not _fetch_or_skip(client, url, d, fname, force):
+                continue
             manifest.append(_papal_entry(d, title, author, year, url, slug, fname))
     _write_manifest(d, manifest)
 
@@ -738,29 +738,6 @@ APOSTOLIC_EXHORTATIONS = [
 ]
 
 
-def vendor_apostolic_exhortations(force: bool) -> None:
-    d = os.path.join(_SOURCES, "apostolic-exhortations")
-    os.makedirs(d, exist_ok=True)
-    manifest = []
-    seen_slugs: set[str] = set()
-    with _client() as client:
-        for title, author, year, url in APOSTOLIC_EXHORTATIONS:
-            base_slug = _slug(title)
-            slug = base_slug if base_slug not in seen_slugs else f"{base_slug}-{year}"
-            seen_slugs.add(slug)
-            fname = _papal_file_name(slug, url)
-            if not (os.path.exists(os.path.join(d, fname)) and not force):
-                data = _fetch(client, url)
-                if data is None:
-                    continue
-                _save(d, fname, data, force)
-                time.sleep(_DELAY)
-            else:
-                print(f"  skip (exists): {fname}")
-            manifest.append(_papal_entry(d, title, author, year, url, slug, fname))
-    _write_manifest(d, manifest)
-
-
 PAPAL_DOCUMENTS = [
     # Historical Papal Bulls
     ("Unam Sanctam",               "Pope Boniface VIII",  1302, "https://www.papalencyclicals.net/bon08/b8unam.htm"),
@@ -797,8 +774,7 @@ PAPAL_DOCUMENTS = [
     # Apostolic Letters — Leo XIV
     ("In Unitate Fidei",          "Pope Leo XIV",      2025, "https://www.vatican.va/content/leo-xiv/en/apost_letters/documents/20251123-in-unitate-fidei.html"),
     # Papal coverage plan, phase 2: apostolic letters, constitutions and motu proprios,
-    # Paul VI to Leo XIV. Vultum Dei Quaerere, whose English is only a PDF that loses its
-    # small capitals' letters, follows in its own PR.
+    # Paul VI to Leo XIV.
     ("Multiformis Sapientia Dei",  "Pope Paul VI",     1970, "https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19700927_multiformis-sapientia.html"),
     ("Amoris Officio",             "Pope Paul VI",     1971, "https://www.vatican.va/content/paul-vi/en/apost_letters/documents/hf_p-vi_apl_19710715_amoris-officio.html"),
     ("Scripturarum Thesaurus",     "Pope John Paul II",1979, "https://www.vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_19790425_scripturarum-thesaurus.html"),
@@ -837,29 +813,6 @@ PAPAL_DOCUMENTS = [
     ("A Fidelity That Generates the Future","Pope Leo XIV",     2025, "https://www.vatican.va/content/leo-xiv/en/apost_letters/documents/20251208-una-fedelta.html"),
     ("Apostolic Letter on the Importance of Archaeology","Pope Leo XIV",     2025, "https://www.vatican.va/content/leo-xiv/en/apost_letters/documents/20251211-nel-centenario-piac.html"),
 ]
-
-
-def vendor_papal_documents(force: bool) -> None:
-    d = os.path.join(_SOURCES, "papal-documents")
-    os.makedirs(d, exist_ok=True)
-    manifest = []
-    seen_slugs: set[str] = set()
-    with _client() as client:
-        for title, author, year, url in PAPAL_DOCUMENTS:
-            base_slug = _slug(title)
-            slug = base_slug if base_slug not in seen_slugs else f"{base_slug}-{year}"
-            seen_slugs.add(slug)
-            fname = _papal_file_name(slug, url)
-            if not (os.path.exists(os.path.join(d, fname)) and not force):
-                data = _fetch(client, url)
-                if data is None:
-                    continue
-                _save(d, fname, data, force)
-                time.sleep(_DELAY)
-            else:
-                print(f"  skip (exists): {fname}")
-            manifest.append(_papal_entry(d, title, author, year, url, slug, fname))
-    _write_manifest(d, manifest)
 
 
 # Doctrinal documents of the Dicastery for the Doctrine of the Faith (the Congregation
@@ -988,21 +941,11 @@ def vendor_roman_curia(force: bool) -> None:
     d = os.path.join(_SOURCES, "roman-curia")
     os.makedirs(d, exist_ok=True)
     manifest = []
-    seen_slugs: set[str] = set()
     with _client() as client:
-        for title, issuer, year, genre, url in ROMAN_CURIA:
-            base_slug = _slug(title)
-            slug = base_slug if base_slug not in seen_slugs else f"{base_slug}-{year}"
-            seen_slugs.add(slug)
+        for (title, issuer, year, genre, url), slug in zip(ROMAN_CURIA, _unique_slugs(ROMAN_CURIA)):
             fname = slug + ".html"
-            if not (os.path.exists(os.path.join(d, fname)) and not force):
-                data = _fetch(client, url)
-                if data is None:
-                    continue
-                _save(d, fname, data, force)
-                time.sleep(_DELAY)
-            else:
-                print(f"  skip (exists): {fname}")
+            if not _fetch_or_skip(client, url, d, fname, force):
+                continue
             manifest.append({"title": title, "author": issuer, "year": year, "genre": genre,
                              "url": url, "slug": slug, "file": fname})
     _write_manifest(d, manifest)
@@ -1011,8 +954,7 @@ def vendor_roman_curia(force: bool) -> None:
 # The papal coverage plan's phase 3 (docs/corpus-cleanup/papal-coverage-plan.md, section 1's
 # "Legislation for Church law"): the popes' laws since 1947 with English on vatican.va,
 # published in Church law (`ingest/papal_law.py`) from `sources/papal-law/`, a directory that
-# is no collection's. Ecclesiae Sanctae (1966) is not here yet: its four sets of norms each
-# number their own parts, which the reader needs set out by hand first.
+# is no collection's.
 LEGISLATION = [
     # (title, author, year, genre, url)
     ("Provida Mater Ecclesia", "Pope Pius XII", 1947, "apostolic-constitution",
@@ -1116,14 +1058,8 @@ def vendor_papal_law(force: bool) -> None:
         for title, author, year, genre, url in LEGISLATION:
             slug = _slug(title)
             fname = slug + ".html"
-            if not (os.path.exists(os.path.join(d, fname)) and not force):
-                data = _fetch(client, url)
-                if data is None:
-                    raise SystemExit(f"{url}: not fetched; nothing written")
-                _save(d, fname, data, force)
-                time.sleep(_DELAY)
-            else:
-                print(f"  skip (exists): {fname}")
+            if not _fetch_or_skip(client, url, d, fname, force):
+                raise SystemExit(f"{url}: not fetched; nothing written")
             manifest.append({"title": title, "author": author, "year": year, "genre": genre,
                              "url": url, "slug": slug, "file": fname})
     _write_manifest(d, manifest)
@@ -1145,14 +1081,8 @@ def vendor_councils(force: bool) -> None:
     with _client() as client:
         for n, (title, year, url) in enumerate(COUNCILS, start=1):
             fname = f"ecum-{n:02d}-{_slug(title)}.html"
-            if not (os.path.exists(os.path.join(d, fname)) and not force):
-                data = _fetch(client, url)
-                if data is None:
-                    continue
-                _save(d, fname, data, force)
-                time.sleep(_DELAY)
-            else:
-                print(f"  skip (exists): {fname}")
+            if not _fetch_or_skip(client, url, d, fname, force):
+                continue
             manifest.append({"council": title, "document": title, "year": year,
                              "council_number": n, "group": "ecumenical-1-20",
                              "url": url, "file": fname})
@@ -1230,14 +1160,8 @@ def vendor_canon_law(force: bool) -> None:
         time.sleep(_DELAY)
         for url in pages:
             fname = url.rsplit("/", 1)[-1]
-            if not (os.path.exists(os.path.join(d, fname)) and not force):
-                data = _fetch(client, url)
-                if data is None:
-                    continue
-                _save(d, fname, data, force)
-                time.sleep(_DELAY)
-            else:
-                print(f"  skip (exists): {fname}")
+            if not _fetch_or_skip(client, url, d, fname, force):
+                continue
             manifest.append({"url": url, "file": fname})
         _vendor_canon_overrides(client, d, force)
     _write_manifest(d, manifest, name="pages.json")
@@ -1341,9 +1265,10 @@ def verify_manifest(coll_dir: str, name: str = "manifest.json") -> list[str]:
 VENDORS = {
     "church-fathers": vendor_church_fathers,
     "medieval": vendor_medieval,
-    "encyclicals": vendor_encyclicals,
-    "apostolic-exhortations": vendor_apostolic_exhortations,
-    "papal-documents": vendor_papal_documents,
+    "encyclicals": functools.partial(_vendor_papal, "encyclicals", ENCYCLICALS),
+    "apostolic-exhortations": functools.partial(
+        _vendor_papal, "apostolic-exhortations", APOSTOLIC_EXHORTATIONS),
+    "papal-documents": functools.partial(_vendor_papal, "papal-documents", PAPAL_DOCUMENTS),
     "roman-curia": vendor_roman_curia,
     "papal-law": vendor_papal_law,
     "councils": vendor_councils,

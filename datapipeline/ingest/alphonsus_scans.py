@@ -42,7 +42,8 @@ from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import MAX_CHARS, strip_marks  # noqa: E402
+from ingest.scan_text import MAX_CHARS, close_marks  # noqa: E402
+from ingest.teresa_scans import strip_marks  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
@@ -85,15 +86,13 @@ WAY_OF_SALVATION = Volume(
     "The Way of Salvation and of Perfection", 1767, "treatise",
     _source("The Way of Salvation and of Perfection", "II", 1886))
 
+
 def _vol(work, scan, slug, title, year, genre, vol, printed, date_display=None, parts=(),
          notes=None):
     return Volume(work, scan, slug, title, year, genre, _source(title, vol, printed),
                   date_display, parts, notes)
 
 
-# The volumes staged for proofreading (5.6c), each moved into `VOLUMES` by its own PR once
-# its text is frozen and its outline written. Titles, years and date ranges are provisional
-# until that PR checks them against the volume.
 GREAT_MEANS = _vol("grimm-alphonsus-great-means", "TheCompleteAsceticalWorksOfSt.Alphonsusvolume3",
                    "great-means", "The Great Means of Salvation and of Perfection", 1759,
                    "treatise", "III", 1886, parts=("grimm-alphonsus-great-means-intro",))
@@ -231,54 +230,6 @@ def strip_calls(text: str) -> str:
     return strip_marks(text).replace("\ue000", "§ ")
 
 
-def _close_marks(text: str, quote: str) -> str:
-    """One kind of quotation mark closed up to the words it encloses, read in order through the
-    paragraph (`bellarmine_scans._close_marks`, copied while neither has merged; TODO:
-    share one copy once both have). A mark glued to the word after it opens; one glued to
-    the word before it, or standing before a stop, closes; one inside a word is an
-    apostrophe; one the OCR set off by spaces opens after a colon or where no quotation is
-    open, and otherwise closes."""
-    out: list[str] = []
-    open_ = False
-    i = 0
-    while i < len(text):
-        ch = text[i]
-        if ch != quote:
-            out.append(ch)
-            i += 1
-            continue
-        before = text[i - 1] if i else " "
-        after = text[i + 1] if i + 1 < len(text) else " "
-        loose_before = before in " —([\n" or i == 0
-        loose_after = after in " —)\n" or i + 1 == len(text)
-        if not loose_before and not loose_after:
-            opens = None
-        elif loose_before and not loose_after:
-            opens = after not in ",.;:?!)"
-        elif not loose_before:
-            opens = False
-        else:
-            prev = "".join(out).rstrip(" ")[-1:]
-            nxt = text[i + 1:].lstrip(" ")[:1]
-            opens = ((prev == ":" and (not open_ or not nxt.islower())) or not open_
-                     or (prev in ",;" and nxt.isupper()))
-        if opens is None:
-            out.append(ch)
-        elif opens:
-            out.append(ch)
-            while i + 1 < len(text) and text[i + 1] == " ":
-                i += 1
-            open_ = True
-        else:
-            if before == " ":
-                while out and out[-1] == " ":
-                    out.pop()
-            out.append(ch)
-            open_ = False
-        i += 1
-    return "".join(out)
-
-
 def _text(para: str, calls: Callable[[str], str] | None = None) -> str:
     """A paragraph as the reader shows it: note calls off (`calls`, by default this
     adapter's rule), dashes and quotation marks closed up, and a printed row of dots kept as
@@ -289,7 +240,7 @@ def _text(para: str, calls: Callable[[str], str] | None = None) -> str:
     # Two single quotation marks the print sets for a double one ("''Listen").
     text = text.replace("''", '"')
     text = re.sub(r"[ ]*—[ ]*", "—", text)
-    return _close_marks(_close_marks(text, '"'), "'")
+    return close_marks(close_marks(text, '"'), "'")
 
 
 @dataclass

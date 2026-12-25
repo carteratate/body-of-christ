@@ -30,9 +30,6 @@ from ocr.words import unrecognized_rate
 # Percentage points the work's rate may sit above the baseline's.
 RATE_MARGIN = 0.01
 
-RESULTS = ("pending", "matches", "differences")
-
-
 def text_hash(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 

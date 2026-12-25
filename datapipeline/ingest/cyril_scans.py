@@ -30,14 +30,16 @@ from __future__ import annotations
 import os
 import re
 import sys
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from headings import Heading, mark, paragraphs, prepend, with_headings  # noqa: E402
+from headings import mark, paragraphs, prepend, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -87,27 +89,6 @@ GOSPEL_CHAPTERS = (
 # A verse's chapter and numbers, where the text carries them, before its words.
 _VERSE_HEAD = re.compile(r"^(?:(?:S\. John|Chap\.|ch\.) ?)?(?:[ivxl]+[.,] ?)?(?:\d[\d, –-]*\.? ?)?")
 
-_ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
-
-
-def roman(numeral: str) -> int:
-    numeral = numeral.upper()
-    total = 0
-    for k, ch in enumerate(numeral):
-        value = _ROMAN[ch]
-        total += -value if k + 1 < len(numeral) and _ROMAN[numeral[k + 1]] > value else value
-    return total
-
-
-def numeral(n: int) -> str:
-    out = ""
-    for value, letters in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
-
-
 # A verse set at the head of a section: its numbers, with the Gospel's chapter where the
 # page prints it ("Chap. ii.2,3 And", "Chap. vi. And", "S. John ix. 2, 3 And", "ch. x. 18.
 # No man", "xiii. 1 Now", "16, 17 And"). A number with a stop after it and no chapter is a
@@ -152,10 +133,8 @@ class _Para:
 class _Section:
     book: int
     chapter: int
-    volume: int
     paragraphs: list[str] = field(default_factory=list)
     heads: dict[str, int] = field(default_factory=dict)
-    lemmas: set[str] = field(default_factory=set)   # the verses set out, as paragraphs
     volumes: list[int] = field(default_factory=list)   # each paragraph's volume
     verses: list[int] = field(default_factory=list)   # the verses set out, in order
     pages: list[str] = field(default_factory=list)
@@ -173,10 +152,10 @@ class _Section:
         if self.book == 0:
             return "Introduction"
         if not self.verses:
-            return f"Book {numeral(self.book)}: John {self.chapter}"
+            return f"Book {to_roman(self.book)}: John {self.chapter}"
         lo, hi = self.verses[0], self.verses[-1]
         span = f"{lo}" if lo == hi else f"{lo}–{hi}"
-        return f"Book {numeral(self.book)}: John {self.chapter}:{span}"
+        return f"Book {to_roman(self.book)}: John {self.chapter}:{span}"
 
 
 def read_paragraphs(work: Work, texts: list[dict] | None = None) -> list[_Para]:
@@ -281,7 +260,7 @@ def verse_of(text: str) -> tuple[int | None, list[int]] | None:
     section's head; a printed chapter with no verse opens at verse 1."""
     m = _CHAPTER_VERSE.match(text)
     if m and (m.group(2) or _PREFIXED.match(text)):
-        return roman(m.group(1)), [int(x) for x in re.findall(r"\d+", m.group(2) or "1")]
+        return from_roman(m.group(1)), [int(x) for x in re.findall(r"\d+", m.group(2) or "1")]
     m = _BARE_VERSE.match(text)
     return (None, [int(x) for x in re.findall(r"\d+", m.group(1))]) if m else None
 
@@ -292,7 +271,7 @@ def sections(work: Work, texts: list[dict] | None = None,
     (the paragraph read, its text, its role: text, heading, epigraph or dropped)."""
     paras = read_paragraphs(work, texts)
     trace = trace if trace is not None else []
-    out: list[_Section] = [_Section(0, 0, 1)]
+    out: list[_Section] = [_Section(0, 0)]
     book, chapter = 0, 1
     opened: list[tuple[int, str]] = []
     pending: list[tuple[str, int, _Para]] = []   # a book's list of chapters, before its heading
@@ -303,11 +282,11 @@ def sections(work: Work, texts: list[dict] | None = None,
             continue
         m = _BOOK.match(text) or _FRAGMENTS.match(text)
         if m:
-            number = roman(m.group(1))
+            number = from_roman(m.group(1))
             if number != book:
                 book = number
                 # Book I opens on the Gospel's first verse, which Cyril sets out unnumbered.
-                out.append(_Section(book, chapter, para.volume, verses=[1] if book == 1 else []))
+                out.append(_Section(book, chapter, verses=[1] if book == 1 else []))
             # The second volume opens Book VI again, under its title: the same section.
             out[-1].paragraphs.append(text)
             out[-1].volumes.append(para.volume)
@@ -341,13 +320,12 @@ def sections(work: Work, texts: list[dict] | None = None,
             if opens:
                 chapter = opens
                 opened.append((chapter, text))
-                section = _opened_by_verse(out, _Section(book, chapter, para.volume))
+                section = _opened_by_verse(out, _Section(book, chapter))
             elif len("\n\n".join(section.paragraphs)) > MAX_SECTION_CHARS:
-                section = _opened_by_verse(out, _Section(book, chapter, para.volume,
+                section = _opened_by_verse(out, _Section(book, chapter,
                                                          first_verse=verses[0]))
             section.verses += [v for v in verses if not section.verses or v > section.verses[-1]]
         if lemma:
-            section.lemmas.add(text)
             section.heads[text] = EPIGRAPH
         elif _CHAPTER.match(text):
             section.heads[text] = 2
@@ -358,7 +336,7 @@ def sections(work: Work, texts: list[dict] | None = None,
         head = section.heads.get(text)
         trace.append((para, text, "epigraph" if head == EPIGRAPH else "heading" if head else "text"))
         for page in para.pages:
-            ref = f"{numeral(para.volume)}.{page}"
+            ref = f"{to_roman(para.volume)}.{page}"
             if ref not in section.pages:
                 section.pages.append(ref)
     if pending:
@@ -401,6 +379,31 @@ def _quote_spans(text: str) -> list[tuple[int, int]]:
         if m.end() - m.start() < MAX_CHARS:
             out.append((m.start(), m.end()))
     return out
+
+
+def section_passages(sections: Iterable[tuple[str, str, list[str], list[str]]], title: str,
+                     slug: str, scan_id: str, clean: Callable[[str], str]) -> list[Passage]:
+    """The passages of a scanned work's sections, each (key, label, paragraphs, pages) a
+    chapter; `clean` sets one paragraph's text. The works whose checked text is a
+    transcription (Salvian, Palladius, Chrysostom on Lazarus) are built so."""
+    passages: list[Passage] = []
+    for key, label, paras, pages in sections:
+        chapter_key = make_anchor(slug, key)
+        pieces = _pieces(paras, ())
+        seen: dict[int, int] = {}
+        for n, (first, body) in enumerate(pieces, 1):
+            seen[first] = seen.get(first, 0) + 1
+            anchor = chapter_key if n == 1 else (
+                f"{chapter_key}{PIECE_MARK}p{first + 1}"
+                + (f"-{seen[first]}" if seen[first] > 1 else ""))
+            content = "\n\n".join(clean(q) for q in body.split("\n\n"))
+            passage = Passage(
+                content=content,
+                reference=piece_reference(f"{title}, {label}", None, None, n, len(pieces)),
+                anchor=anchor, chapter_key=chapter_key, chapter_label=label,
+                position=len(passages), unit_label=None, metadata={"pages": pages})
+            passages.append(label_passage(passage, scan_id))
+    return passages
 
 
 def _pieces(paragraphs_: list[str], heads) -> list[tuple[int, str]]:
@@ -448,7 +451,7 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
         chapter_key = make_anchor(work.slug, *section.key.split("/"))
         # A heading, a verse set out (numbered or not: a short paragraph), go with the
         # paragraph under them.
-        held = set(section.heads) | section.lemmas \
+        held = set(section.heads) \
             | {q for q in section.paragraphs if len(q) < SHORT}
         # A passage is printed in one volume: a section that runs from the first into the
         # second (Book VI on John 9) is packed in two runs, one per volume.
@@ -509,6 +512,3 @@ _traced: list = [None, []]
 
 def build_documents() -> list[Document]:
     return [build_document(w) for w in WORKS]
-
-
-__all__ = ["Heading", "WORKS", "build_document", "build_documents", "sections"]

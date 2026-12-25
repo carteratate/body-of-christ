@@ -1,9 +1,4 @@
-import os, sys, re
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import os, re
 
 import pytest
 from bs4 import BeautifulSoup
@@ -359,8 +354,12 @@ SERIES = {"First Council of Lyons": (18, 9), "Council of Vienne": (21, 18)}
 EDITOR_WORDS = re.compile(r"\b(?:Comment|Summary)\.|Hefele|Mansi|Denzinger|DECREES OF THE COUNCILS")
 
 
-def _schroeder(entry=SCHROEDER_ENTRY, **kw):
-    return schroeder.build_schroeder(entry, "doc-id", "councils/ecum-09", **kw)
+def _schroeder(entry=SCHROEDER_ENTRY):
+    return schroeder.build_schroeder(entry, "doc-id", "councils/ecum-09")
+
+
+def _words(text):
+    return re.findall(r"\w+", text)
 
 
 def _canons(doc):
@@ -442,19 +441,17 @@ def test_frozen_text_marks_balance_and_sentences_start_clean(work):
 @pytest.mark.parametrize("council", CANON_COUNTS)
 def test_every_word_of_the_frozen_text_reaches_a_passage(council):
     # The coverage check for these councils: the Tanner page is no longer their source.
-    def words(text):
-        return re.findall(r"\w+", text)
     doc = _schroeder({**SCHROEDER_ENTRY, "council": council})
     replaced = {"canon-" + s.replaces.rsplit("/", 1)[1]
                 for s in deferrari.WORKS.get(council, ("", ()))[1] if s.replaces}
     frozen = [u for u in read_text(schroeder.WORKS[council])["passages"] if u["id"] not in replaced]
-    assert words(" ".join(p.content for p in _canons(doc))) == \
-        words(" ".join(u["text"] for u in frozen))
+    assert _words(" ".join(p.content for p in _canons(doc))) == \
+        _words(" ".join(u["text"] for u in frozen))
 
 
 def test_frozen_texts_passed_the_gate():
     for council, work in schroeder.WORKS.items():
-        assert council in schroeder.HELD or read_text(work)["gate"] == "pass", council
+        assert read_text(work)["gate"] == "pass", council
 
 
 def test_schroeder_document_keeps_the_gap_link_and_points_at_the_scan():
@@ -491,11 +488,6 @@ def test_a_council_in_two_series_names_both():
                                      for s, k in ((1, 18), (2, 9)) for n in range(1, k + 1)]
     second = next(p for p in doc.passages if p.anchor == "first-council-of-lyons/series-2/canon/4")
     assert second.reference == "First Council of Lyons, Second series, Canon 4"
-
-
-def test_a_held_council_emits_no_passages_and_keeps_its_document():
-    doc = _schroeder(held=frozenset({"First Lateran Council"}))
-    assert doc.id == "doc-id" and doc.passages == []
 
 
 def _built(council):
@@ -577,12 +569,10 @@ def test_giles_texts_stand_before_and_after_the_canons_under_his_headings():
 
 
 def test_every_word_of_the_giles_text_reaches_a_passage_and_cuts_rejoin_unbroken():
-    def words(text):
-        return re.findall(r"\w+", text)
     passages = _giles(_schroeder(LYONS_I))
     frozen = read_text("giles-matthew-paris-lyons-1")
-    assert words(" ".join(p.content for p in passages)) == \
-        words(" ".join(u["text"] for u in frozen["passages"]))
+    assert _words(" ".join(p.content for p in passages)) == \
+        _words(" ".join(u["text"] for u in frozen["passages"]))
     # One sentence runs over pp. 78-79; the clean-up's cut there is joined back.
     assert "through him. That the Church also wished" in passages[0].content
     assert not any(p.content.endswith(" St.") for p in passages)
@@ -692,12 +682,10 @@ def test_deferrari_frozen_text_is_decree_text_only(work):
 @pytest.mark.parametrize("council", ["Fourth Council of Constantinople", "Fifth Lateran Council",
                                      "Council of Constance", "Council of Basel-Ferrara-Florence"])
 def test_every_word_of_deferraris_frozen_text_reaches_a_passage(council):
-    def words(text):
-        return re.findall(r"\w+", text)
     doc = _schroeder({**SCHROEDER_ENTRY, "council": council})
     work, _ = deferrari.WORKS[council]
-    assert words(" ".join(p.content for p in doc.passages if p.metadata["scan_id"] == DEFERRARI_SCAN)) \
-        == words(" ".join(u["text"] for u in read_text(work)["passages"]))
+    assert _words(" ".join(p.content for p in doc.passages if p.metadata["scan_id"] == DEFERRARI_SCAN)) \
+        == _words(" ".join(u["text"] for u in read_text(work)["passages"]))
 
 
 def test_deferrari_frozen_texts_passed_the_gate():
@@ -1300,7 +1288,6 @@ def test_trent_canon_anchor_includes_session():
     by = {p.anchor: p for p in _trent().passages}
     first = by["council-of-trent/session-6/canons-on-justification/canon-1"]
     other = by["council-of-trent/session-7/canons-on-the-sacraments-in-general/canon-1"]
-    assert first.id != other.id or first.anchor != other.anchor
     assert first.unit_label == "Canon I"
     assert first.chapter_label == "Session 6: Canons on Justification"
     assert first.reference == "Council of Trent, Session 6, Canons on Justification, Canon I"

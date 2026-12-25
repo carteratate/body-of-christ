@@ -14,10 +14,9 @@ stands in a session Schroeder does not print, its own chapter, in session order
 """
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 
-from ocr.fixes import read_text
+from ocr.fixes import joined_texts, read_text
 
 SCAN_URL = "https://archive.org/details/sourcesofcatholi00denz"
 TRANSLATION = "R. J. Deferrari (1957)"
@@ -66,8 +65,6 @@ WORKS: dict[str, tuple[str, tuple[Placed, ...]]] = {
     )),
 }
 
-_PART = re.compile(r"^(.+?)(?:-\d{2})?$")
-
 
 def texts(council: str) -> tuple[dict, list[tuple[Placed, str, list[str]]]]:
     """The work's metadata and, per placed text, its whole text (its passages for
@@ -76,12 +73,7 @@ def texts(council: str) -> tuple[dict, list[tuple[Placed, str, list[str]]]]:
         return {}, []
     work, placed = WORKS[council]
     frozen = read_text(work)
-    joined: dict[str, tuple[str, list[str]]] = {}
-    for unit in frozen["passages"]:
-        name = _PART.match(unit["id"]).group(1)
-        text, pages = joined.get(name, ("", []))
-        sep = "" if not text else " " if unit.get("continues") else "\n\n"
-        joined[name] = (text + sep + unit["text"], pages + [p for p in unit["pages"] if p])
+    joined = joined_texts(frozen)
     missing = {p.unit for p in placed} ^ set(joined)
     if missing:
         raise ValueError(f"{work}: units and placed texts differ: {sorted(missing)}")

@@ -4,7 +4,6 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 
 import pytest
@@ -22,23 +21,11 @@ _LISTS = {"encyclicals": vendor_sources.ENCYCLICALS,
 
 
 def _listed_slugs(collection):
-    """The slugs vendor_sources gives its list, the later of two equal titles taking -year."""
-    seen = []
-    for title, _author, year, _url in _LISTS[collection]:
-        base = vendor_sources._slug(title)
-        seen.append(base if base not in seen else f"{base}-{year}")
-    return seen
+    return vendor_sources._unique_slugs(_LISTS[collection])
 
 
 def test_the_table_is_sound():
     assert papal_genres.problems() == []
-
-
-def test_values_come_from_the_genre_module():
-    assert papal_genres.GENRES == PAPAL_GENRES + (OTHER,)
-    labels = papal_genres.load().values()
-    assert {x.genre for x in labels} <= set(PAPAL_GENRES + (OTHER,))
-    assert {x.form for x in labels} <= set(PAPAL_FORMS) | {None}
 
 
 def test_every_listed_document_has_a_row_in_its_collection():

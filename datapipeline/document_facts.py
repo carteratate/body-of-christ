@@ -42,8 +42,7 @@ credits for document facts (2.3)"):
   3.3's omitted Latin), or 3.2's (`attributions.DOCUMENTS`). A document given both fails.
 - `attribution_note`: 3.2's (`attributions.DOCUMENTS`).
 - `superseded_by`, `superseded_note`: no rule sets them; a value already in the
-  registry is kept. 5.4's history documents carry theirs
-  (`scripts/universal_law_registry.py`).
+  registry is kept, as 5.4's history documents' are.
 """
 from __future__ import annotations
 

@@ -27,6 +27,7 @@ when it validates.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import gzip
 import json
 import os
@@ -42,6 +43,7 @@ if DATAPIPELINE not in sys.path:
 import identity  # noqa: E402
 import registry  # noqa: E402
 from ingest import editorial  # noqa: E402
+from normalize.roman import to_roman  # noqa: E402
 from publication import SOURCE_BUILDS, build  # noqa: E402
 from scripts import editorial_removals as er  # noqa: E402
 
@@ -67,14 +69,6 @@ UNPUBLISHED = {
     "1688d3b8-c03c-5fda-84bf-b2ed81eb842b": (34, "split", True),     # vii/from-p4
     "3e717629-be43-54e7-9f8e-03c331792c03": (36, "split", True),     # vii/from-p6
 }
-
-
-def pin(reg: registry.WorkRegistry) -> registry.WorkRegistry:
-    """The registry with the work's entry under Robertson's source key."""
-    works = [{**w, "source_key": NEW_KEY} if w["document_id"] == DOCUMENT_ID else w
-             for w in reg.works]
-    return registry.WorkRegistry(works, reg.passages, reg.redirects, reg.removals,
-                                 reg.kept_text, held_texts=reg.held_texts)
 
 
 def lawson_passages(snapshot_dir: str) -> list[dict]:
@@ -114,15 +108,6 @@ def section_targets(passages: list[dict]) -> dict[str, tuple[int, str, bool]]:
     return out
 
 
-def _roman(n: int) -> str:
-    out = ""
-    for value, numeral in ((50, "l"), (40, "xl"), (10, "x"), (9, "ix"), (5, "v"),
-                           (4, "iv"), (1, "i")):
-        while n >= value:
-            out, n = out + numeral, n - value
-    return out
-
-
 def redirects(reg: registry.WorkRegistry, document, passages: list[dict], today: str):
     """The rows and redirects with every passage of Lawson's text redirected into
     Robertson's sections: the live ones by their live text, the unpublished ones by
@@ -152,7 +137,7 @@ def redirects(reg: registry.WorkRegistry, document, passages: list[dict], today:
         if r["status"] == "retired":
             raise ValueError(f"{r['passage_id']}: retired, not redirected")
         n, kind, marked = targets[r["passage_id"]]
-        anchor = first[f"{WORK_DIV}.{_roman(n)}"]
+        anchor = first[f"{WORK_DIV}.{to_roman(n).lower()}"]
         what = ("the text it continued" if not marked else
                 "its text" if kind == "moved" else "the first section number it printed")
         r["status"] = "redirected"
@@ -164,21 +149,9 @@ def redirects(reg: registry.WorkRegistry, document, passages: list[dict], today:
     return rows, out
 
 
-def class_entries(removals: list[dict], document, today: str) -> list[dict]:
-    """1.10b's note count for the document, in step with the build."""
-    n = sum((p.metadata or {}).get("editor_note_count", 0) for p in document.passages)
-    out = []
-    for e in removals:
-        if e["document_id"] == DOCUMENT_ID and e["scope"] == "class" \
-                and (e.get("span") or {}).get("rule") == "common._p_text_without_notes":
-            e = {**e, "span": {**e["span"], "count": n}}
-        out.append(e)
-    return out
-
-
 def plan(reg: registry.WorkRegistry, snapshot_dir: str, today: str):
     """The updated registry, this item's removal entries and any problems."""
-    reg = pin(reg)
+    reg = er.pin(reg, DOCUMENT_ID, NEW_KEY)
     previous = registry.activate(reg)
     try:
         with editorial.recording() as log:
@@ -190,19 +163,16 @@ def plan(reg: registry.WorkRegistry, snapshot_dir: str, today: str):
         return None, [], [f"{DOCUMENT_ID} is built from {document.metadata['source_key']}"]
     passages = lawson_passages(snapshot_dir)
     rows, redirected = redirects(reg, document, passages, today)
-    base = registry.WorkRegistry(reg.works, rows, redirected, reg.removals, reg.kept_text, held_texts=reg.held_texts)
+    base = dataclasses.replace(reg, passages=rows, redirects=redirected)
     live = er.live_text(snapshot_dir)
     entries, found, problems = er.generate(base, documents, log, live, today, item=ITEM)
     staged, unreviewed = er.plan(base, entries, found, item=ITEM)
     if staged is None:
         return None, entries, [f"unreviewed judgment: {u}" for u in unreviewed]
-    staged = registry.WorkRegistry(staged.works, staged.passages, staged.redirects,
-                                   class_entries(staged.removals, document, today),
-                                   staged.kept_text, held_texts=staged.held_texts)
+    er.sync_note_counts(staged.removals, [document], today, item=ITEM)
     rec = registry.reconcile(staged, [document], item=ITEM, today=today)
     problems += rec.problems
-    updated = registry.WorkRegistry(staged.works, rec.rows, rec.redirects, staged.removals,
-                                    staged.kept_text, held_texts=staged.held_texts)
+    updated = dataclasses.replace(staged, passages=rec.rows, redirects=rec.redirects)
     problems += registry.validate(updated)
     return updated, entries, problems
 

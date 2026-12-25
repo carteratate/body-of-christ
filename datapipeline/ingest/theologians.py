@@ -23,19 +23,18 @@ from __future__ import annotations
 
 import os
 import re
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from typing import Callable
 
 from xml.etree.ElementTree import Element      # builds an element, parses nothing
 
-import defusedxml.ElementTree as ET
 
 import headings
 from model import Document, Work
 from normalize.caps import smart_title_case
 from identity import PIECE_MARK
 from ingest import catena, gutenberg_text
-from ingest.common import _block_text, _build_parent_map
+from ingest.common import _block_text, _build_parent_map, read_thml
 from ingest.keys import THEOLOGIANS
 from ingest.editorial import PLAIN_CALLERS, ChapterEdit, Editor, Removed
 from ingest.thml_doc import LABEL_MAX_CHARS, ChapterPlan, _clip, make_doc
@@ -45,7 +44,6 @@ COLLECTION = THEOLOGIANS
 SOURCE_DIR = "theologians"
 _SRC = os.path.join(os.path.dirname(os.path.dirname(__file__)), "sources", SOURCE_DIR)
 
-CCEL_CREDIT = "Sourced via CCEL.org"
 # The Devout Life's translation as the card names it (`card_notes._TRANSLATIONS`).
 ANONYMOUS_1876 = "Anonymous translation (Rivingtons, 1876)"
 # Teresa's headings of the Life's chapters are not Lewis's: he left them out, following
@@ -144,7 +142,8 @@ class ThmlWork:
     author: str
     year: int                  # when the author finished it
     translation: str | None    # as the card reads it after "Translated by", or whole;
-                               # None for a work written in English
+                               # None for a work written in English, which
+                               # joins `card_notes.WRITTEN_IN_ENGLISH`
     chapters: Callable         # root -> [(book, div, ChapterPlan)]
     genre: str                 # D5's writer value, or `other` (registry.genres)
     # Paragraph classes the work prints its own headings in (a chapter's title, Teresa's
@@ -182,10 +181,7 @@ class ThmlWork:
 
 
 def _read_root(path: str):
-    with open(path, encoding="utf-8") as f:
-        xml = f.read()
-    xml = re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", xml, flags=re.DOTALL)
-    return ET.fromstring(xml)
+    return read_thml(path, errors="strict")
 
 
 def _div(root, div_id: str):
@@ -220,9 +216,7 @@ def _castle_chapters(root):
         # The mansion's own heading ("THE FIRST MANSIONS", `<h1>`) opens its first chapter.
         lead = ((_text(mansion.find("h1")), 1),)
         first = True
-        for ch in mansion:
-            if not (isinstance(ch.tag, str) and ch.tag == "div2"):
-                continue
+        for ch in _div2s(mansion):
             if ch.get("id") in _CASTLE_EDITOR_DIVS:
                 continue
             m = _CHAPTER_TITLE.match((ch.get("title") or "").strip())
@@ -262,9 +256,7 @@ def _life_chapters(root):
     headings = _life_headings(_div(root, "v"))
     life, relations = _div(root, "viii"), _div(root, "ix")
     out = []
-    for ch in life:
-        if not (isinstance(ch.tag, str) and ch.tag == "div2"):
-            continue
+    for ch in _div2s(life):
         kind = (ch.get("type") or "").lower()
         if kind == "prologue":
             out.append((None, ch, ChapterPlan(label="Prologue")))
@@ -283,9 +275,7 @@ def _life_chapters(root):
                                           lead=((headings[n], 2),))))
     # "The Relations." (`<h2>`) opens the first of them, level 1.
     lead = ((_text(relations.find("h2")), 1),)
-    for rel in relations:
-        if not (isinstance(rel.tag, str) and rel.tag == "div2"):
-            continue
+    for rel in _div2s(relations):
         if (rel.get("type") or "").lower() != "relation" or not rel.get("n"):
             raise ValueError(f"teresa-life.xml: unexpected div {rel.get('id')!r} in the "
                              f"Relations")
@@ -927,6 +917,20 @@ def _book_heading(book) -> str:
     return " ".join(lines)
 
 
+_HEAD_TAGS = ("h1", "h2", "h3", "h4")
+
+
+def _opening_heads(div, tags=_HEAD_TAGS) -> list[str]:
+    """The heading lines over a div's text (not a closing line after it, "HERE ENDS …")."""
+    heads = []
+    for el in div:
+        if el.tag in tags and _text(el):
+            heads.append(_text(el))
+        elif isinstance(el.tag, str) and (_text(el) or len(el)):
+            break
+    return heads
+
+
 def _div2s(parent):
     return [d for d in parent if isinstance(d.tag, str) and d.tag == "div2"]
 
@@ -1063,7 +1067,6 @@ def _letters_heading(heads: list[str], title: str | None) -> str:
 # MEDITATION …") is a title and a level-2 subtitle.
 _EXERCISES = ("ix", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii", "xviii", "xix")
 _EXERCISES_TITLE = "x"                    # the work's title, over the Presupposition
-_HEAD_TAGS = ("h1", "h2", "h3", "h4")
 # The class of the paragraph a run of heading lines becomes; with the file's subtitle
 # paragraphs ("IT IS A MEDITATION ON THE SINS …"), titles printed in capitals.
 _HEAD_CLASS = "heading-run"
@@ -1249,15 +1252,8 @@ TEXT_APPARATUS = {
                     ("CONTENTS", "INTRODUCTORY"),
                     ("End of Project Gutenberg's Paradoxes of Catholicism, by Robert Hugh "
                      "Benson", None)),
-    # Benson's Lourdes: the title page and the imprimatur before his preface, and the list
-    # of illustrations after it.
     "pg18729.txt": ((None, "PREFACE."), ("LIST OF ILLUSTRATIONS.", "I.")),
-    # Gibbons: the title page, contents and dedication before the first preface, and the
-    # index after the last chapter (its footnotes are read as notes).
     "pg27435.txt": ((None, "PREFACE TO THE ELEVENTH EDITION."), ("INDEX.", None)),
-    # Rickaby's Moral Philosophy: the title page and the censors' before his preface of
-    # 1905; the contents; the repeated title before Part I; and the index. His Addenda et
-    # Corrigenda of 1918 (additions and corrections by page) stay, a chapter of their own.
     "pg8103.txt": ((None, "PREFACE (1905)."), ("CONTENTS.", "ADDENDA ET CORRIGENDA"),
                    ("MORAL PHILOSOPHY.", "PART I. ETHICS."), ("INDEX", None)),
     # Balmes's Fundamental Philosophy, a volume each: the title page, the contents and
@@ -1268,28 +1264,16 @@ TEXT_APPARATUS = {
                     ("END OF VOL. I.", None)),
     "pg49244.txt": ((None, ("BOOK FOURTH.", "ON IDEAS.", "FUNDAMENTAL PHILOSOPHY.")),
                     ("THE END.", None)),
-    # Belloc's Europe and the Faith: the title, its Latin motto, the byline and the
-    # contents before the introduction.
     "pg8442.txt": ((None, "INTRODUCTION THE CATHOLIC CONSCIENCE OF HISTORY"),
                    # The book's title repeated over Chapter I.
                    ("EUROPE AND THE FAITH", "I WHAT WAS THE ROMAN EMPIRE?")),
-    # Campion's Ten Reasons: the title page, Pollen's introduction and its notes, the Latin
-    # text and its notes, and Rickaby's translator's preface, before Campion's own preface
-    # in English; and "THE END." after the conclusion.
     "pg13133.txt": ((None, "PREFACE."), ("THE END.", None)),
-    # Belloc's Catholic Church and History: the series page, the title page, the nihil
-    # obstat and imprimatur, the printing history, and the unsigned preface, a synopsis in
-    # the third person ("The object of the author has been …"), before his editor's
-    # preface.
     "pg78085.txt": ((None, "EDITOR’S PREFACE"),
                     # The title over Chapter I, and Chapter IV's diagram of the arguments.
                     ("THE CATHOLIC CHURCH AND HISTORY", "I"),
                     ("⎧…", "We begin by defining what we mean by the words “the Church,” or "
                            "that body of pronouncement by the Church which we call “the "
                            "Faith.”")),
-    # Jarrett's Abiding Presence: the title page, the censors' and the imprimatur before
-    # his preface; the contents and Leo XIII's Divinum Illud Munus (1897), which the book
-    # prints before Jarrett's chapters and the corpus holds from vatican.va.
     "pg34855.txt": ((None, "PREFACE"), ("TABLE OF CONTENTS", "GOD'S PRESENCE")),
     "pg21859.txt": ((None, "PREFATORY NOTICE."),
                     ("THE TURKS.", ("I.", "THE MOTHER COUNTRY OF THE TURKS.")),
@@ -1309,10 +1293,6 @@ TEXT_APPARATUS = {
     # his notes after it run on into (their second paragraphs and verse quotations).
     "pg48927.txt": ((None, ("THE DREAM OF GERONTIUS", "ß1")),
                     (("or", '"I can no more; for now it comes again,"--'), None)),
-    # Balmes: the title page; the American editor's preface and notice of the author, the
-    # contents, the table of notes and the title repeated over Chapter I; and the second
-    # appendix (the Latin of the passages Chapter XLIX quotes, rule E), the index
-    # and the transcriber's notes.
     # Hopkins: Bridges's title page, dedication, sonnet to Hopkins and the transcriber's
     # notes; the Early Poems and No. 52, "Summa", written, or not shown to be written after,
     # his reception (rule A, R1 addendum); No. 67, which the edition gives in facsimile and
@@ -1338,6 +1318,10 @@ TEXT_APPARATUS = {
     "pg13672.txt": ((None, "PREFACE TO THIRD EDITION."), ("CONTENTS", "THE UNKNOWN EROS")),
     "pg57192.txt": ((None, "PREFACE"), ("CONTENTS", ("I", "PRINCIPLE IN ART")),
                     ("THE END", None)),
+    # Balmes: the title page; the American editor's preface and notice of the author, the
+    # contents, the table of notes and the title repeated over Chapter I; and the second
+    # appendix (the Latin of the passages Chapter XLIX quotes, rule E), the index
+    # and the transcriber's notes.
     "pg50436.txt": ((None, "AUTHOR'S PREFACE."),
                     ("PREFACE TO THE AMERICAN EDITION.", "CHAPTER I."),
                     (("APPENDIX.", "NOTE (a), p. 289."), None)),
@@ -1489,8 +1473,10 @@ def _cut(paras, classify, file: str, loose: bool = True) -> list[_Unit]:
     return units
 
 
-def _text_chapters(units: list[_Unit]) -> list:
-    """The units as (book, div, ChapterPlan), each a `<div1 id="u<n>">`."""
+def _text_chapters(units: list[_Unit], any_length: bool = False) -> list:
+    """The units as (book, div, ChapterPlan), each a `<div1 id="u<n>">`. `any_length` is
+    for a verse book, whose units can be all verse, which the builder's length test
+    (paragraphs only) would read as empty."""
     out = []
     for n, unit in enumerate(units, 1):
         div = Element("div1", {"id": f"u{n}", "title": unit.label})
@@ -1507,7 +1493,8 @@ def _text_chapters(units: list[_Unit]) -> list:
                 headings.repeats_label(text, label)
                 or headings.normalized(label).endswith(said))
             heads.append((p.get("id"), level, repeats))
-        out.append((unit.book, div, ChapterPlan(label=label, headings=tuple(heads))))
+        out.append((unit.book, div, ChapterPlan(label=label, headings=tuple(heads),
+                                                any_length=any_length)))
     return out
 
 
@@ -1680,13 +1667,14 @@ def _lawrence_chapters(root):
 # "T. Well, then, what is a going down?", is text). A dedication written as a letter
 # stays; one set as an inscription in capitals is left out with the title page.
 _SECTION_NUMBER = re.compile(r"^\d+\.$")
+_CHAPTER_LINE = re.compile(r"^CHAPTER ([IVXL]+)\.$")
 _DATE_LINE = re.compile(r"^(?:\[?[A-Z][a-z]+\.? \d{1,2}[.,]?\s*\d{4}\.?\]?|"
                         r"[A-Z][a-z]+,? \d{4}\.?|[A-Z]+, [A-Z][a-z]+ \d{1,2}, \d{4}\.)$")
 _SALUTATION_LINE = re.compile(r"^(?:MY DEAR [A-Z ]+|Yours [a-z ]+),$")
 _NEWMAN_ROMAN = r"[IVXL]+"
 
 
-def _numbered(text: str, unit) -> str | None:
+def _numbered(text: str) -> str | None:
     """"subheading" for a section's number alone; None otherwise."""
     return "subheading" if _SECTION_NUMBER.match(text) else None
 
@@ -1704,7 +1692,6 @@ def _caps_title(text: str) -> str:
 # Supplemental Matter and Additional Notes after the Notes (lists of letters and of
 # Newman's works, letters of approbation and extracts of others' letters, not his
 # writing; a question in `NEEDS-CARTER.md`). Newman's footnotes (rule G).
-_APOLOGIA_CHAPTER = re.compile(rf"^CHAPTER ({_NEWMAN_ROMAN})\.$")
 _APOLOGIA_NOTE = re.compile(r"^NOTE ([A-G])\. ON PAGES? [\d-]+\.$")
 
 
@@ -1721,7 +1708,7 @@ def _apologia_chapters(root):
         if text == "MY RELIGIOUS OPINIONS.":
             state["book"] = None
             return _Unit(None, "My Religious Opinions")
-        if m := _APOLOGIA_CHAPTER.match(text):
+        if m := _CHAPTER_LINE.match(text):
             state["names"] = f"Chapter {m.group(1)}"
             return _Unit(state["book"], state["names"])
         if text == "NOTES.":
@@ -1738,7 +1725,7 @@ def _apologia_chapters(root):
             return "subheading"
         if _DATE_LINE.match(text):
             return "text"
-        return _numbered(text, unit)
+        return _numbered(text)
 
     return _text_chapters(_cut(paras, classify, "pg22088.txt", loose=False))
 
@@ -1774,9 +1761,7 @@ def _development_chapters(root):
         if k in apparatus or text in _DEV_DROP:
             return "drop"
         if text in _DEV_UNITS:
-            if text == "INTRODUCTION.":
-                return _Unit(state["book"], _DEV_UNITS[text])
-            if text == "CONCLUSION.":
+            if text in ("INTRODUCTION.", "CONCLUSION."):
                 return _Unit(state["book"], _DEV_UNITS[text])
             return _Unit(None, _DEV_UNITS[text])
         if m := _DEV_PART.match(text):
@@ -1798,7 +1783,7 @@ def _development_chapters(root):
             return "subheading"
         if _SALUTATION_LINE.match(text) or _DATE_LINE.match(text):
             return "text"
-        return _numbered(text, unit)
+        return _numbered(text)
 
     return _text_chapters(_cut(paras, classify, "pg35110.txt", loose=False))
 
@@ -2047,53 +2032,36 @@ GIBBONS_SECTS = (
      'Catholic Church — Jerusalem — Jesus — 33 — New Testament.\n'))
 
 
-# Chapter XXVI's list of homicides and its table of illegitimacy, a row to a line with
-# no blank line between: their printed words, a row to a paragraph.
-GIBBONS_HOMICIDES = (
-    ('Ireland: 19 homicides to the million of inhabitants\n'
-     'France: 31\n'
-     'England: 4\n'),
-    ('Ireland: 19 homicides to the million of inhabitants\n\n'
-     'France: 31\n\n'
-     'England: 4\n'))
-GIBBONS_ILLEGITIMACY_PROTESTANT = (
-    ('Protestant.            Per cent.\n'
-     'Holland                      4.0\n'
-     'Switzerland                  5.5\n'
-     'Prussia (Protestant)        10.0\n'
-     'England and Wales            6.5\n'
-     'Sweden and Norway            9.6\n'
-     'Scotland                    10.1\n'
-     'Denmark                     11.0\n'
-     'German States               14.8\n'
-     'Wurtemburg                  16.4\n'),
-    ('Protestant. Per cent.\n\n'
-     'Holland 4.0\n\n'
-     'Switzerland 5.5\n\n'
-     'Prussia (Protestant) 10.0\n\n'
-     'England and Wales 6.5\n\n'
-     'Sweden and Norway 9.6\n\n'
-     'Scotland 10.1\n\n'
-     'Denmark 11.0\n\n'
-     'German States 14.8\n\n'
-     'Wurtemburg 16.4\n'))
-GIBBONS_ILLEGITIMACY_CATHOLIC = (
-    ('Catholic.\n'
-     'Italy                        5.1\n'
-     'Spain                        5.5\n'
-     'France                       7.2\n'
-     'Prussia (Catholic)           6.5\n'
-     'Belgium                      7.2\n'
-     'Austria                     11.1\n'
-     'Ireland                      3.0\n'),
-    ('Catholic.\n\n'
-     'Italy 5.1\n\n'
-     'Spain 5.5\n\n'
-     'France 7.2\n\n'
-     'Prussia (Catholic) 6.5\n\n'
-     'Belgium 7.2\n\n'
-     'Austria 11.1\n\n'
-     'Ireland 3.0\n'))
+def _row_paragraphs(printed: str) -> tuple[str, str]:
+    """A table printed a row to a line, and the same words a row to a paragraph."""
+    return printed, "\n\n".join(" ".join(row.split()) for row in printed.splitlines()) + "\n"
+
+
+# Chapter XXVI's list of homicides and its table of illegitimacy.
+GIBBONS_HOMICIDES = _row_paragraphs(
+    'Ireland: 19 homicides to the million of inhabitants\n'
+    'France: 31\n'
+    'England: 4\n')
+GIBBONS_ILLEGITIMACY_PROTESTANT = _row_paragraphs(
+    'Protestant.            Per cent.\n'
+    'Holland                      4.0\n'
+    'Switzerland                  5.5\n'
+    'Prussia (Protestant)        10.0\n'
+    'England and Wales            6.5\n'
+    'Sweden and Norway            9.6\n'
+    'Scotland                    10.1\n'
+    'Denmark                     11.0\n'
+    'German States               14.8\n'
+    'Wurtemburg                  16.4\n')
+GIBBONS_ILLEGITIMACY_CATHOLIC = _row_paragraphs(
+    'Catholic.\n'
+    'Italy                        5.1\n'
+    'Spain                        5.5\n'
+    'France                       7.2\n'
+    'Prussia (Catholic)           6.5\n'
+    'Belgium                      7.2\n'
+    'Austria                     11.1\n'
+    'Ireland                      3.0\n')
 # A note's reference printed without its stop ("Heb. ii 11.").
 GIBBONS_NOTE_266 = ("  266 Heb. ii 11.\n", "  266 Heb. ii. 11.\n")
 
@@ -2265,8 +2233,7 @@ def _belloc_chapters(root):
 # printed after the translation; the notes before it, Pollen's and the Latin text's, are
 # not read (`NoteStyle.begin`). A Reason's number and its subject ("FIRST REASON",
 # "HOLY WRIT") lead it, level 1.
-_CAMPION_REASON = re.compile(r"^(FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|"
-                             r"NINTH|TENTH) REASON$")
+_CAMPION_REASON = re.compile(rf"^({_ORDINAL}) REASON$")
 
 
 def _campion_chapters(root):
@@ -2336,9 +2303,9 @@ def _history_chapters(root):
 # The Abiding Presence of the Holy Ghost in the Soul (Newman Bookshop; imprimatur 21 March
 # 1918): Bede Jarrett's preface and his twenty-six short chapters, each under its own heading
 # in capitals, level 1. Left out (`TEXT_APPARATUS`): the title page, the nihil obstats and
-# imprimatur, the contents, and Leo XIII's encyclical on the Holy Spirit with its note,
-# which the book prints first and the corpus holds from vatican.va (excerpt-only there). The preface's
-# signature, place and date are text.
+# imprimatur, the contents, and Leo XIII's encyclical on the Holy Spirit (Divinum Illud
+# Munus, 1897) with its note, which the book prints first and the corpus holds from
+# vatican.va (excerpt-only there). The preface's signature, place and date are text.
 
 
 # The preface's signature and place, in capitals.
@@ -2414,7 +2381,7 @@ def _idea_chapters(root):
         if _SALUTATION_LINE.match(text) or _DATE_LINE.match(text) \
                 or text.startswith(("To The Right Honourable", "[November 1858.]")):
             return "text"
-        return _numbered(text, unit)
+        return _numbered(text)
 
     return _text_chapters(_cut(paras, classify, "pg24526.txt", loose=False))
 
@@ -2446,7 +2413,7 @@ def _grammar_chapters(root):
                                         f"{_caps_title(m.group(2))}")
         if text == "NOTE.":
             return _Unit(None, "Note")
-        return _numbered(text, unit)
+        return _numbered(text)
 
     return _text_chapters(_cut(paras, classify, "pg34022.txt", loose=False))
 
@@ -2576,9 +2543,6 @@ def _scale_chapters(root):
     return out
 
 
-_ROMAN_NUMERALS = ("i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x")
-
-
 def _inline_sections(chapter) -> list:
     """A chapter that prints more than one section heading (`<h5>`) in its own body, with
     no section divs (Book I Part I ch. XV, Part II chs. I and II, Book II Part I ch. I),
@@ -2592,8 +2556,8 @@ def _inline_sections(chapter) -> list:
     old = chapter.get("id")
     out = []
     for n, (a, b) in enumerate(zip(starts, starts[1:] + [len(kids)])):
-        sid = f"{old}.{_ROMAN_NUMERALS[n]}"
-        section = Element("div5", {"id": sid, "n": _ROMAN_NUMERALS[n]})
+        sid = f"{old}.{_ROMAN[n].lower()}"
+        section = Element("div5", {"id": sid, "n": _ROMAN[n].lower()})
         for e in kids[a:b]:
             chapter.remove(e)
             if e.get("id", "").startswith(old + "-"):
@@ -2768,9 +2732,6 @@ def _append(first, nxt) -> None:
 # Ramière's preface, the contents, his one note in the text (rule G keeps its count) and
 # the appendix (other authors' methods and acts of abandonment, which he added).
 _CAUSSADE_BOOK = re.compile(r"^Book (First|Second|Third)\.$")
-_CAUSSADE_CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.$")
-
-
 def _caussade_chapters(root):
     paras = list(root[0])
     apparatus = text_apparatus("pg52057.txt", [_text(p) for p in paras])
@@ -2784,7 +2745,7 @@ def _caussade_chapters(root):
             state["book"] = f"Book {'I' * (1 + ('First', 'Second', 'Third').index(m.group(1)))}"
             state["title"] = True             # the book's title line follows
             return _Unit(state["book"], state["book"])
-        if m := _CAUSSADE_CHAPTER.match(text):
+        if m := _CHAPTER_LINE.match(text):
             state["title"] = True
             return _Unit(state["book"], f"Chapter {m.group(1)}")
         if state["title"]:
@@ -2888,7 +2849,6 @@ def _conversion_chapters(root):
 # and the index; the transcriber's "[n]" and "[a]" pointing to the notes and to the second
 # appendix, which the edition does not print (`NoteStyle.marks`); the footnotes ("[A]"
 # to "[O]", rule G); and the Latin the notes quote, a paragraph at a time (rule E).
-_BALMES_CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.$")
 _BALMES_NOTE = re.compile(r"^NOTE (\d+), p\. \d+\.$")
 
 
@@ -2913,7 +2873,7 @@ def _balmes_chapters(root):
             return "text"                     # withheld by the editor (rule E), unmarked
         if text == "AUTHOR'S PREFACE.":
             return _Unit(None, "Author's Preface")
-        if m := _BALMES_CHAPTER.match(text):
+        if m := _CHAPTER_LINE.match(text):
             state["title"] = True
             return _Unit(None, f"Chapter {m.group(1)}")
         if text == "NOTES.":
@@ -2950,8 +2910,7 @@ def _balmes_chapters(root):
 # footnotes ("[1]", references, rule G); the paragraphs his notes quote untranslated
 # (`_BALMES_FP_FOREIGN`, rule E), with Augustine's Latin and the speakers' lines over the
 # French letters of Leibniz and Clarke (`_BALMES_FP_LATIN`).
-_BALMES_FP_BOOK = re.compile(r"^BOOK (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|"
-                             r"NINTH|TENTH)\.$")
+_BALMES_FP_BOOK = re.compile(rf"^BOOK ({_ORDINAL})\.$")
 _BALMES_FP_NOTES = re.compile(r"^NOTES? TO BOOK ([A-Z]+)\.$")
 _BALMES_FP_ON = re.compile(r"^ON (CHAPTERS?) (.+?)\.?$")
 # Volume II's rows of dots that cleaning would lose, read as ellipses (`book_fixes`): a
@@ -2982,8 +2941,6 @@ BALMES_FP_FIXES = (
 BALMES_FP_TO = ("II. The relations of our organs [to] objects are intrinsically\n",
                 "II. The relations of our organs to objects are intrinsically\n")
 _BALMES_FP_FIGURE = frozenset({"not-A … A.", "M … N."})
-_ORDINALS = {"FIRST": "I", "SECOND": "II", "THIRD": "III", "FOURTH": "IV", "FIFTH": "V",
-             "SIXTH": "VI", "SEVENTH": "VII", "EIGHTH": "VIII", "NINTH": "IX", "TENTH": "X"}
 
 
 def _balmes_fp_chapters(file: str):
@@ -3001,18 +2958,18 @@ def _balmes_fp_chapters(file: str):
             if text in _BALMES_FP_FIGURE:     # Book X, Chapter VII's figure, in capitals
                 return "text"
             if m := _BALMES_FP_BOOK.match(text):
-                state["number"] = _ORDINALS[m.group(1)]
+                state["number"] = _ROMAN[_ORDINALS.index(m.group(1))]
                 return _Unit(None, "Book")    # takes its first chapter's label
             if state["number"]:               # the Book's subject
                 state["book"] = f"Book {state['number']}. {_caps_title(text.rstrip('.'))}"
                 state["number"] = None
                 return "heading"
-            if m := _BALMES_CHAPTER.match(text):
+            if m := _CHAPTER_LINE.match(text):
                 state["title"] = True
                 return _Unit(state["book"], f"Chapter {m.group(1)}")
             if m := _BALMES_FP_NOTES.match(text):
                 word = text.split()[0].title()               # "Notes", or "Note" for one
-                state["book"] = f"{word} to Book {_ORDINALS[m.group(1)]}"
+                state["book"] = f"{word} to Book {_ROMAN[_ORDINALS.index(m.group(1))]}"
                 return _Unit(state["book"], word)            # takes its first note's label
             if m := _BALMES_FP_ON.match(text):
                 numbers = re.sub(r",? AND ", " and ", m.group(2).replace(".,", ","))
@@ -3110,10 +3067,7 @@ def _hopkins_chapters(root):
             return "subheading"                 # "PART THE SECOND", "THE GOLDEN ECHO"
         return "text"
 
-    # A poem can be all verse, which the builder's length test (paragraphs only) would read
-    # as empty.
-    return [(book, div, replace(plan, any_length=True))
-            for book, div, plan in _text_chapters(_cut(paras, classify, "pg22403.txt"))]
+    return _text_chapters(_cut(paras, classify, "pg22403.txt"), any_length=True)
 
 
 # --------------------------------------------------------------------------- Thompson
@@ -3203,9 +3157,6 @@ _THOMPSON_POEMS = {
 _THOMPSON_TEXT = frozenset({"F. T.", "FRANCIS THOMPSON.", "1895."})
 _THOMPSON_SUBTITLES = frozenset({"Angels.", "The Proem", "SISTER SONGS An Offering to Two Sisters",
                                  "Written for the Queen's Golden Jubilee Day, 1897", "To W.M."})
-_ROMAN_LINE = re.compile(r"^\d+\.$")          # Sister Songs' "2." (a Roman one is in capitals)
-
-
 # Prose the books set among the poems, which the verse reading would keep line by line,
 # the transcriber's wrap a line break: New Poems' notes (under its dedication, on Heard on
 # the Mountain's metre, on A May Burden's French original), its prose epigraphs (Wisdom
@@ -3255,15 +3206,13 @@ def _thompson_chapters(file: str):
                     state["book"] = None
                 return _Unit(state["book"], label)
             if paras[k].tag == "p" and text not in _THOMPSON_TEXT and (
-                    _caps(text) or _ROMAN_LINE.match(text) or paras[k].get("class") == "italic"
+                    _caps(text) or _SECTION_NUMBER.match(text)   # Sister Songs' "2."
+                    or paras[k].get("class") == "italic"
                     or text in _THOMPSON_SUBTITLES):
                 return "subheading"
             return "text"
 
-        # A poem can be all verse, which the builder's length test (paragraphs only) would
-        # read as empty.
-        return [(book, div, replace(plan, any_length=True))
-                for book, div, plan in _text_chapters(_cut(paras, classify, file))]
+        return _text_chapters(_cut(paras, classify, file), any_length=True)
 
     return chapters
 
@@ -3325,8 +3274,7 @@ def _unknown_eros_chapters(root):
             return "subheading"                   # "PROEM.", "A PROLOGUE."
         return "text"
 
-    return [(book, div, replace(plan, any_length=True))
-            for book, div, plan in _text_chapters(_cut(paras, classify, "pg13672.txt"))]
+    return _text_chapters(_cut(paras, classify, "pg13672.txt"), any_length=True)
 
 
 def _principle_in_art_chapters(root):
@@ -3408,10 +3356,7 @@ def _gerontius_chapters(root):
             return "subheading"                    # a speaker's name
         return "text"
 
-    # A section can be all verse, which the builder's length test (paragraphs only)
-    # would read as empty.
-    return [(book, div, replace(plan, any_length=True))
-            for book, div, plan in _text_chapters(_cut(paras, classify, "pg48927.txt"))]
+    return _text_chapters(_cut(paras, classify, "pg48927.txt"), any_length=True)
 # --------------------------------------------------------------------------- Tauler
 
 # John Tauler's sermons in Arthur Wollaston Hutton's The Inner Way (Methuen, 1901; the 1909
@@ -3479,19 +3424,8 @@ _RUUSBROEC_WORKS = (("iv", "The Adornment of the Spiritual Marriage"),
 _RUUSBROEC_HEADS = ("h1", "h2", "h3")
 
 
-def _ruusbroec_heads(div) -> list[str]:
-    """The heading lines over a div's text (not a closing line after it, "HERE ENDS …")."""
-    heads = []
-    for el in div:
-        if el.tag in _RUUSBROEC_HEADS and _text(el):
-            heads.append(_text(el))
-        elif isinstance(el.tag, str) and (_text(el) or len(el)):
-            break
-    return heads
-
-
 def _ruusbroec_plan(book, div, work_key, work_label, lead=()):
-    heads = _ruusbroec_heads(div)
+    heads = _opening_heads(div, _RUUSBROEC_HEADS)
     if len(heads) == 1:
         first = next((p for p in div if p.tag == "p" and _text(p)), None)
         if first is not None and _caps(_text(first)):
@@ -3526,7 +3460,7 @@ def _ruusbroec_chapters(root):
     out = []
     for key, name in _RUUSBROEC_WORKS:
         work = _div(root, key)
-        pending = [(h, 1) for h in _ruusbroec_heads(work)]
+        pending = [(h, 1) for h in _opening_heads(work, _RUUSBROEC_HEADS)]
         parts = _div2s(work)
         books = [d for d in parts if [c for c in d if isinstance(c.tag, str) and c.tag == "div3"]]
         if not books:                              # The Sparkling Stone, Supreme Truth
@@ -3534,7 +3468,7 @@ def _ruusbroec_chapters(root):
                 out.append(_ruusbroec_plan(None, chapter, key, name, pending if k == 0 else ()))
             continue
         for book_div in books:
-            heads = _ruusbroec_heads(book_div)
+            heads = _opening_heads(book_div, _RUUSBROEC_HEADS)
             book = _caps_title(next(h for h in heads if h.startswith("THE ")))
             chapters = [c for c in book_div if isinstance(c.tag, str) and c.tag == "div3"]
             if any(p.tag == "p" and _text(p) for p in book_div):
@@ -3564,21 +3498,8 @@ def _ruusbroec_chapters(root):
 # prefaces, the Office of Rolle (its Legenda and Miracles, the Hampole nuns' liturgy for
 # him, not his), Misyn's prologue (the translator's), Comper's notes, bibliography and
 # glossary at the end (`editorial_divs.json`) and the notes (rule G).
-_ROLLE_HEADS = ("h1", "h2", "h3", "h4")
-
-
-def _rolle_heads(div) -> list[str]:
-    heads = []
-    for el in div:
-        if el.tag in _ROLLE_HEADS and _text(el):
-            heads.append(_text(el))
-        elif isinstance(el.tag, str) and (_text(el) or len(el)):
-            break
-    return heads
-
-
 def _rolle_plan(book, div, key, name, lead=()):
-    heads = _rolle_heads(div)
+    heads = _opening_heads(div)
     title_p = next((p for p in div if p.tag == "p" and _text(p)), None)
     if title_p is None or not _caps(_text(title_p)):
         title_p = None
@@ -3595,16 +3516,16 @@ def _rolle_chapters(root):
     out = []
     # The Fire of Love: Rolle's prologue (the edition's title over Misyn's and Rolle's
     # prologues leads it), then the two books.
-    title = [(h, 1) for h in _rolle_heads(_div(root, "vii"))]
+    title = [(h, 1) for h in _opening_heads(_div(root, "vii"))]
     prologue = _div(root, "vii.ii")
     out.append((None, prologue, ChapterPlan(
         label="Prologue", lead=tuple(title) + tuple(
-            (h, 1, True) for h in _rolle_heads(prologue)),
+            (h, 1, True) for h in _opening_heads(prologue)),
         work_key="viii", work_label="The Fire of Love")))
     fire = _div(root, "viii")
-    pending = [(h, 1) for h in _rolle_heads(fire)]
+    pending = [(h, 1) for h in _opening_heads(fire)]
     for book_div in _div2s(fire):
-        heads = _rolle_heads(book_div)
+        heads = _opening_heads(book_div)
         book = _title(heads[0].rstrip(". "))
         lead = pending + [(h, 1) for h in heads]
         pending = []
@@ -3613,7 +3534,7 @@ def _rolle_chapters(root):
             out.append(_rolle_plan(book, chapter, "viii", "The Fire of Love",
                                    lead if k == 0 else ()))
     mending = _div(root, "ix")
-    lead = [(h, 1) for h in _rolle_heads(mending)]
+    lead = [(h, 1) for h in _opening_heads(mending)]
     # Comper's notes, bibliography and glossary stand in the last div after the twelve
     # chapters ("Notes", ix.xiii; `editorial_divs.json`).
     chapters = [d for d in _div2s(mending) if (d.get("title") or "").startswith("CHAPTER")]
@@ -3732,11 +3653,8 @@ def _mechthild_chapters(root):
             return _Unit(None, text.rstrip("."))
         return "text"
 
-    # An extract can be all verse, which the builder's length test (paragraphs only)
-    # would read as empty.
-    return [(book, div, replace(plan, any_length=True))
-            for book, div, plan in _text_chapters(_cut(paras, classify, "pg35811.txt",
-                                                       loose=False))]
+    return _text_chapters(_cut(paras, classify, "pg35811.txt",
+                                                       loose=False), any_length=True)
 
 
 def _centred_titles(path) -> set[str]:
@@ -4351,17 +4269,6 @@ def _devotions_chapters(root):
 _SUSO_CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?\s*(.*)$")
 
 
-def _suso_heads(div) -> list[str]:
-    """The heading lines over a div's text (none after it)."""
-    heads = []
-    for el in div:
-        if el.tag in _HEAD_TAGS and _text(el):
-            heads.append(_text(el))
-        elif el.tag != "pb" and (_text(el) or len(el)):
-            break
-    return heads
-
-
 def _suso_label(heads: list[str]) -> str:
     """"Chapter I. How Some Persons …" from the chapter's lines, or its one line."""
     m = _SUSO_CHAPTER.match(heads[0]) if heads else None
@@ -4374,7 +4281,7 @@ def _suso_label(heads: list[str]) -> str:
 
 
 def _suso_plan(book, div, lead=(), work_key=None):
-    heads = _suso_heads(div)
+    heads = _opening_heads(div)
     label = _suso_label(heads)
     # The title line repeats the label; a Scripture line set under it ("As the eagle …")
     # is an epigraph.
@@ -4421,10 +4328,10 @@ def _wisdom_chapters(root):
     preface.remove(rubric)
     out = [_suso_plan(None, _div(root, "ii.ii"), work_key="ii.ii"),
            _suso_plan(None, preface, work_key="ii.iv")]
-    title = [(_text(rubric), 2)] + [(h, 1) for h in _suso_heads(_div(root, "iii"))]
+    title = [(_text(rubric), 2)] + [(h, 1) for h in _opening_heads(_div(root, "iii"))]
     for key, book in (("iv", "Part I"), ("v", "Part II"), ("vi", "Part III")):
         part = _div(root, key)
-        lead = (title if key == "iv" else []) + [(h, 1) for h in _suso_heads(part)]
+        lead = (title if key == "iv" else []) + [(h, 1) for h in _opening_heads(part)]
         # The third part's two title lines printed as paragraphs ("ONE HUNDRED
         # MEDITATIONS AND PRAYERS," "COMPRISED IN FEW WORDS.").
         lead += [(_text(p), 2) for p in part if p.tag == "p" and _text(p)]
@@ -4437,7 +4344,7 @@ def _susolife_chapters(root):
     _suso_notes(root, "suso-susolife.xml")
     out = [_suso_plan(None, _div(root, "ii.iii"))]
     life = _div(root, "iii")
-    lead = [(h, 1) for h in _suso_heads(life)]
+    lead = [(h, 1) for h in _opening_heads(life)]
     for k, chapter in enumerate(_div2s(life)):
         # A second chapter printed inside this one's div (LIII inside LII): its heading
         # lines and what follows go to a div of their own.
@@ -4521,6 +4428,12 @@ def _genoa_chapters(root):
                 pending = []
     return out
 
+def _gutenberg(n: int, **facts) -> ThmlWork:
+    """Project Gutenberg's eBook `n` (`ingest.gutenberg_text`)."""
+    return ThmlWork(file=f"pg{n}.txt", ebook=n, title_classes=frozenset({_HEADING_CLASS}),
+                    url=f"https://www.gutenberg.org/cache/epub/{n}/pg{n}.txt", **facts)
+
+
 WORKS: tuple[ThmlWork, ...] = (
     ThmlWork(file="teresa-castle2.xml", url="https://ccel.org/ccel/t/teresa/castle2.xml",
              title="The Interior Castle", author="Teresa of Avila", year=1577,
@@ -4566,7 +4479,6 @@ WORKS: tuple[ThmlWork, ...] = (
              title="Life and Doctrine of Saint Catherine of Genoa", author="Catherine of Genoa",
              year=1551, translation=ANONYMOUS_1907, chapters=_genoa_chapters, genre="other",
              title_classes=frozenset({_GENOA_RUBRIC}), notes=GENOA_NOTE),
-    # The two Gutenberg texts (`ingest.gutenberg_text`); neither names its translator.
     ThmlWork(file="bernard-letters.xml", url="https://ccel.org/ccel/b/bernard/letters.xml",
              title="Some Letters of Saint Bernard", author="Bernard of Clairvaux", year=1153,
              translation=EALES_1904, chapters=_bernard_chapters, genre="letter",
@@ -4598,216 +4510,160 @@ WORKS: tuple[ThmlWork, ...] = (
              title="The Cell of Self-Knowledge", author="Anonymous", year=1521,
              translation=GARDNER_1910, chapters=_cell_chapters, genre="other",
              notes=CELL_NOTE, title_classes=frozenset({"Centered"})),
-    ThmlWork(file="pg72411.txt", url="https://www.gutenberg.org/cache/epub/72411/pg72411.txt",
-             title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
-             translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=72411,
-             note_style=gutenberg_text.NoteStyle(heading="FOOTNOTES")),
-    ThmlWork(file="pg13871.txt", url="https://www.gutenberg.org/cache/epub/13871/pg13871.txt",
-             title="The Practice of the Presence of God", author="Brother Lawrence",
-             year=1692, translation=ANONYMOUS_1895, chapters=_lawrence_chapters,
-             genre="other", title_classes=frozenset({_HEADING_CLASS}), ebook=13871,
-             note_style=gutenberg_text.NoteStyle(heading="NOTES:"), notes=LAWRENCE_NOTE),
+    _gutenberg(72411, title="The Glories of Mary", author="Alphonsus Liguori", year=1750,
+               translation=ANONYMOUS_1852, chapters=_glories_chapters, genre="treatise",
+               note_style=gutenberg_text.NoteStyle(heading="FOOTNOTES")),
+    _gutenberg(13871, title="The Practice of the Presence of God", author="Brother Lawrence",
+               year=1692, translation=ANONYMOUS_1895, chapters=_lawrence_chapters,
+               genre="other",
+               note_style=gutenberg_text.NoteStyle(heading="NOTES:"), notes=LAWRENCE_NOTE),
     # Newman's Catholic works (Gutenberg text), each printing its notes its own way.
-    ThmlWork(file="pg22088.txt", url="https://www.gutenberg.org/cache/epub/22088/pg22088.txt",
-             title="Apologia pro Vita Sua", author=NEWMAN, year=1864,
-             translation=None, chapters=_apologia_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=22088,
-             note_style=gutenberg_text.NoteStyle(
-                 caller=re.compile(r"\[(\d+)\]"), note=re.compile(r"^\[(\d+)\]\s*(.*)$", re.S),
-                 inline=True), notes=APOLOGIA_NOTE),
-    ThmlWork(file="pg35110.txt", url="https://www.gutenberg.org/cache/epub/35110/pg35110.txt",
-             title="An Essay on the Development of Christian Doctrine", author=NEWMAN,
-             year=1878, translation=None, chapters=_development_chapters, genre="treatise",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=35110,
-             note_style=gutenberg_text.NoteStyle(
-                 caller=re.compile(r"\[([\divxlc]+[:-]\d+)\]"),
-                 note=re.compile(r"^\[([\divxlc]+[:-]\d+)\]\s*(.*)$", re.S),
-                 heading="FOOTNOTES:", repeated=True), notes=DEVELOPMENT_NOTE),
-    ThmlWork(file="pg24526.txt", url="https://www.gutenberg.org/cache/epub/24526/pg24526.txt",
-             title="The Idea of a University", author=NEWMAN, year=1852,
-             translation=None, chapters=_idea_chapters, genre="other", notes=IDEA_NOTE,
-             title_classes=frozenset({_HEADING_CLASS}), ebook=24526,
-             note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
-                                                 heading="FOOTNOTES")),
-    ThmlWork(file="pg34022.txt", url="https://www.gutenberg.org/cache/epub/34022/pg34022.txt",
-             title="An Essay in Aid of a Grammar of Assent", author=NEWMAN, year=1870,
-             translation=None, chapters=_grammar_chapters, genre="treatise",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=34022,
-             note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
-                                                 heading="FOOTNOTES")),
-    ThmlWork(file="pg52057.txt", url="https://www.gutenberg.org/cache/epub/52057/pg52057.txt",
-             title="Abandonment, or Absolute Surrender to Divine Providence",
-             author="Jean-Pierre de Caussade", year=1751, translation=MCMAHON_1887,
-             chapters=_caussade_chapters, genre="treatise",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=52057,
-             notes=ABANDONMENT_NOTE),
-    ThmlWork(file="pg73661.txt", url="https://www.gutenberg.org/cache/epub/73661/pg73661.txt",
-             title="Maxims and Counsels of St. Francis de Sales",
-             author="Francis de Sales", year=1622, translation=MCMAHON_1884,
-             chapters=_maxims_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=73661),
-    # Chesterton wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
-    ThmlWork(file="pg63084.txt", url="https://www.gutenberg.org/cache/epub/63084/pg63084.txt",
-             title="St. Francis of Assisi", author="G. K. Chesterton", year=1923,
-             translation=None, chapters=_st_francis_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=63084),
-    ThmlWork(file="pg21859.txt", url="https://www.gutenberg.org/cache/epub/21859/pg21859.txt",
-             title="Lectures on the History of the Turks in Their Relation to Europe",
-             author=NEWMAN, year=1854, translation=None, chapters=_turks_chapters,
-             genre="other", title_classes=frozenset({_HEADING_CLASS}), ebook=21859,
-             note_style=gutenberg_text.NoteStyle(
-                 heading="FOOTNOTES:", repeated=True,
-                 stop="PERSONAL AND LITERARY CHARACTER OF CICERO.")),
+    _gutenberg(22088, title="Apologia pro Vita Sua", author=NEWMAN, year=1864,
+               translation=None, chapters=_apologia_chapters, genre="other",
+               note_style=gutenberg_text.NoteStyle(
+                   caller=re.compile(r"\[(\d+)\]"), note=re.compile(r"^\[(\d+)\]\s*(.*)$", re.S),
+                   inline=True), notes=APOLOGIA_NOTE),
+    _gutenberg(35110, title="An Essay on the Development of Christian Doctrine", author=NEWMAN,
+               year=1878, translation=None, chapters=_development_chapters, genre="treatise",
+               note_style=gutenberg_text.NoteStyle(
+                   caller=re.compile(r"\[([\divxlc]+[:-]\d+)\]"),
+                   note=re.compile(r"^\[([\divxlc]+[:-]\d+)\]\s*(.*)$", re.S),
+                   heading="FOOTNOTES:", repeated=True), notes=DEVELOPMENT_NOTE),
+    _gutenberg(24526, title="The Idea of a University", author=NEWMAN, year=1852,
+               translation=None, chapters=_idea_chapters, genre="other", notes=IDEA_NOTE,
+               note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
+                                                   heading="FOOTNOTES")),
+    _gutenberg(34022, title="An Essay in Aid of a Grammar of Assent", author=NEWMAN, year=1870,
+               translation=None, chapters=_grammar_chapters, genre="treatise",
+               note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
+                                                   heading="FOOTNOTES")),
+    _gutenberg(52057, title="Abandonment, or Absolute Surrender to Divine Providence",
+               author="Jean-Pierre de Caussade", year=1751, translation=MCMAHON_1887,
+               chapters=_caussade_chapters, genre="treatise",
+               notes=ABANDONMENT_NOTE),
+    _gutenberg(73661, title="Maxims and Counsels of St. Francis de Sales",
+               author="Francis de Sales", year=1622, translation=MCMAHON_1884,
+               chapters=_maxims_chapters, genre="other"),
+    _gutenberg(63084, title="St. Francis of Assisi", author="G. K. Chesterton", year=1923,
+               translation=None, chapters=_st_francis_chapters, genre="other"),
+    _gutenberg(21859, title="Lectures on the History of the Turks in Their Relation to Europe",
+               author=NEWMAN, year=1854, translation=None, chapters=_turks_chapters,
+               genre="other",
+               note_style=gutenberg_text.NoteStyle(
+                   heading="FOOTNOTES:", repeated=True,
+                   stop="PERSONAL AND LITERARY CHARACTER OF CICERO.")),
     # Benson was received in 1903; he preached these in 1912-1913 (his preface, Easter
     # 1913). He wrote in English: no translation.
-    ThmlWork(file="pg16309.txt", url="https://www.gutenberg.org/cache/epub/16309/pg16309.txt",
-             title="Paradoxes of Catholicism", author="Robert Hugh Benson", year=1913,
-             translation=None, chapters=_benson_chapters, genre="sermon",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=16309,
-             note_style=gutenberg_text.NoteStyle(
-                 note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True)),
+    _gutenberg(16309, title="Paradoxes of Catholicism", author="Robert Hugh Benson", year=1913,
+               translation=None, chapters=_benson_chapters, genre="sermon",
+               note_style=gutenberg_text.NoteStyle(
+                   note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True)),
     # Benson visited Lourdes in 1908, a Catholic since 1903; the book is of 1914. He wrote
     # in English: no translation.
-    ThmlWork(file="pg18729.txt", url="https://www.gutenberg.org/cache/epub/18729/pg18729.txt",
-             title="Lourdes", author="Robert Hugh Benson", year=1914, translation=None,
-             chapters=_lourdes_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=18729,
-             note_style=gutenberg_text.NoteStyle(heading="FOOTNOTES:", repeated=True)),
+    _gutenberg(18729, title="Lourdes", author="Robert Hugh Benson", year=1914, translation=None,
+               chapters=_lourdes_chapters, genre="other",
+               note_style=gutenberg_text.NoteStyle(heading="FOOTNOTES:", repeated=True)),
     # Gibbons wrote in English (first edition December 1876): no translation.
-    ThmlWork(file="pg27435.txt", url="https://www.gutenberg.org/cache/epub/27435/pg27435.txt",
-             title="The Faith of Our Fathers", author="James Gibbons", year=1876,
-             translation=None, chapters=_gibbons_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=27435,
-             note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
-                                                 heading="FOOTNOTES"),
-             columns=(GIBBONS_TABLE,), book_fixes=(GIBBONS_SECTS, GIBBONS_HOMICIDES, GIBBONS_CONVICTIONS,
-                         GIBBONS_ILLEGITIMACY_PROTESTANT, GIBBONS_ILLEGITIMACY_CATHOLIC,
-                         GIBBONS_NOTE_266)),
+    _gutenberg(27435, title="The Faith of Our Fathers", author="James Gibbons", year=1876,
+               translation=None, chapters=_gibbons_chapters, genre="other",
+               note_style=gutenberg_text.NoteStyle(caller=_NOTE_NUMBER, note=_NOTE_LINE,
+                                                   heading="FOOTNOTES"),
+               columns=(GIBBONS_TABLE,), book_fixes=(GIBBONS_SECTS, GIBBONS_HOMICIDES, GIBBONS_CONVICTIONS,
+                           GIBBONS_ILLEGITIMACY_PROTESTANT, GIBBONS_ILLEGITIMACY_CATHOLIC,
+                           GIBBONS_NOTE_266)),
     # Rickaby, a Jesuit, wrote in English (1892; the fourth edition, 1918): no translation.
-    ThmlWork(file="pg8103.txt", url="https://www.gutenberg.org/cache/epub/8103/pg8103.txt",
-             title="Moral Philosophy: Ethics, Deontology and Natural Law",
-             author="Joseph Rickaby", year=1892, translation=None,
-             chapters=_rickaby_chapters, genre="manual",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=8103,
-             note_style=gutenberg_text.NoteStyle(
-                 caller=re.compile(r"\[Footnote (\d+)\]"),
-                 note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True),
-             book_fixes=(RICKABY_NOTES_12_13, RICKABY_NOTE_16, RICKABY_DIAGRAM,
-                         RICKABY_FORMULA)),
+    _gutenberg(8103, title="Moral Philosophy: Ethics, Deontology and Natural Law",
+               author="Joseph Rickaby", year=1892, translation=None,
+               chapters=_rickaby_chapters, genre="manual",
+               note_style=gutenberg_text.NoteStyle(
+                   caller=re.compile(r"\[Footnote (\d+)\]"),
+                   note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True),
+               book_fixes=(RICKABY_NOTES_12_13, RICKABY_NOTE_16, RICKABY_DIAGRAM,
+                           RICKABY_FORMULA)),
     # Belloc, a Catholic from birth, wrote in English: no translation.
-    ThmlWork(file="pg8442.txt", url="https://www.gutenberg.org/cache/epub/8442/pg8442.txt",
-             title="Europe and the Faith", author="Hilaire Belloc", year=1920,
-             translation=None, chapters=_belloc_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=8442,
-             note_style=gutenberg_text.NoteStyle(
-                 embedded=re.compile(r"\s?\[Footnote: (.*?)\]", re.S))),
+    _gutenberg(8442, title="Europe and the Faith", author="Hilaire Belloc", year=1920,
+               translation=None, chapters=_belloc_chapters, genre="other",
+               note_style=gutenberg_text.NoteStyle(
+                   embedded=re.compile(r"\s?\[Footnote: (.*?)\]", re.S))),
     # Campion wrote the Rationes Decem in 1581, the year he was martyred.
-    ThmlWork(file="pg13133.txt", url="https://www.gutenberg.org/cache/epub/13133/pg13133.txt",
-             title="Ten Reasons", author="Edmund Campion", year=1581,
-             translation="Joseph Rickaby (1910)", chapters=_campion_chapters,
-             genre="treatise", title_classes=frozenset({_HEADING_CLASS}), ebook=13133,
-             note_style=gutenberg_text.NoteStyle(
-                 note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True,
-                 begin="TRANSLATOR'S PREFACE.")),
+    _gutenberg(13133, title="Ten Reasons", author="Edmund Campion", year=1581,
+               translation="Joseph Rickaby (1910)", chapters=_campion_chapters,
+               genre="treatise",
+               note_style=gutenberg_text.NoteStyle(
+                   note=re.compile(r"^\[Footnote (\d+): (.*?)\]$", re.S), inline=True,
+                   begin="TRANSLATOR'S PREFACE.")),
     # Belloc, a Catholic from birth, wrote in English: no translation.
-    ThmlWork(file="pg78085.txt", url="https://www.gutenberg.org/cache/epub/78085/pg78085.txt",
-             title="The Catholic Church and History", author="Hilaire Belloc", year=1926,
-             translation=None, chapters=_history_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=78085,
-             note_style=gutenberg_text.NoteStyle(
-                 heading="FOOTNOTES", end=re.compile(r"^Transcriber’s Note$"))),
-    # Bede Jarrett, O.P., wrote in English: no translation.
-    ThmlWork(file="pg34855.txt", url="https://www.gutenberg.org/cache/epub/34855/pg34855.txt",
-             title="The Abiding Presence of the Holy Ghost in the Soul", author="Bede Jarrett",
-             year=1918, translation=None, chapters=_jarrett_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=34855),
-    ThmlWork(file="pg48927.txt", url="https://www.gutenberg.org/cache/epub/48927/pg48927.txt",
-             title="The Dream of Gerontius", author="John Henry Newman", year=1865,
-             translation=None, chapters=_gerontius_chapters, genre="poem",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=48927,
-             note_style=gutenberg_text.NoteStyle(inline=True), verse=True),
-    ThmlWork(file="pg35811.txt", url="https://www.gutenberg.org/cache/epub/35811/pg35811.txt",
-             title="The Flowing Light of the Godhead (selections)",
-             author="Mechthild of Magdeburg", year=1282, translation="Frances Bevan (1896)",
-             chapters=_mechthild_chapters, genre="other", notes=MECHTHILD_NOTE,
-             title_classes=frozenset({_HEADING_CLASS}), ebook=35811,
-             note_style=gutenberg_text.NoteStyle(inline=True), verse=2),
-    ThmlWork(file="pg76305.txt", url="https://www.gutenberg.org/cache/epub/76305/pg76305.txt",
-             title="The Catholic Church and Conversion", author="G. K. Chesterton",
-             year=1926, translation=None, chapters=_conversion_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=76305),
-    ThmlWork(file="pg7403.txt", url="https://www.gutenberg.org/cache/epub/7403/pg7403.txt",
-             title="Letters of Catherine Benincasa", author="Catherine of Siena", year=1380,
-             translation=SCUDDER_1905, chapters=_catherine_letters_chapters, genre="letter",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=7403,
-             notes=CATHERINE_LETTERS_NOTE),
-    # Patmore wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
-    ThmlWork(file="pg13672.txt", url="https://www.gutenberg.org/cache/epub/13672/pg13672.txt",
-             title="The Unknown Eros", author="Coventry Patmore", year=1877, translation=None,
-             chapters=_unknown_eros_chapters, genre="poem", notes=UNKNOWN_EROS_NOTE,
-             title_classes=frozenset({_HEADING_CLASS}), ebook=13672, verse="PROEM.",
-             note_style=gutenberg_text.NoteStyle(caller=_BRACE_CALLER, note=_BRACE_NOTE,
-                                                 heading="NOTES.")),
-    ThmlWork(file="pg57192.txt", url="https://www.gutenberg.org/cache/epub/57192/pg57192.txt",
-             title="Principle in Art", author="Coventry Patmore", year=1889, translation=None,
-             chapters=_principle_in_art_chapters, genre="other",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=57192,
-             verse=True),                      # its quotations of verse are indented
-    # Thompson wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`). His notes
+    _gutenberg(78085, title="The Catholic Church and History", author="Hilaire Belloc", year=1926,
+               translation=None, chapters=_history_chapters, genre="other",
+               note_style=gutenberg_text.NoteStyle(
+                   heading="FOOTNOTES", end=re.compile(r"^Transcriber’s Note$"))),
+    _gutenberg(34855, title="The Abiding Presence of the Holy Ghost in the Soul", author="Bede Jarrett",
+               year=1918, translation=None, chapters=_jarrett_chapters, genre="other"),
+    _gutenberg(48927, title="The Dream of Gerontius", author="John Henry Newman", year=1865,
+               translation=None, chapters=_gerontius_chapters, genre="poem",
+               note_style=gutenberg_text.NoteStyle(inline=True), verse=True),
+    _gutenberg(35811, title="The Flowing Light of the Godhead (selections)",
+               author="Mechthild of Magdeburg", year=1282, translation="Frances Bevan (1896)",
+               chapters=_mechthild_chapters, genre="other", notes=MECHTHILD_NOTE,
+               note_style=gutenberg_text.NoteStyle(inline=True), verse=2),
+    _gutenberg(76305, title="The Catholic Church and Conversion", author="G. K. Chesterton",
+               year=1926, translation=None, chapters=_conversion_chapters, genre="other"),
+    _gutenberg(7403, title="Letters of Catherine Benincasa", author="Catherine of Siena", year=1380,
+               translation=SCUDDER_1905, chapters=_catherine_letters_chapters, genre="letter",
+               notes=CATHERINE_LETTERS_NOTE),
+    _gutenberg(13672, title="The Unknown Eros", author="Coventry Patmore", year=1877, translation=None,
+               chapters=_unknown_eros_chapters, genre="poem", notes=UNKNOWN_EROS_NOTE,
+               verse="PROEM.",
+               note_style=gutenberg_text.NoteStyle(caller=_BRACE_CALLER, note=_BRACE_NOTE,
+                                                   heading="NOTES.")),
+    _gutenberg(57192, title="Principle in Art", author="Coventry Patmore", year=1889, translation=None,
+               chapters=_principle_in_art_chapters, genre="other",
+               verse=True),                      # its quotations of verse are indented
+    # Thompson's notes
     # are called by their page number in braces ("{55}"), Meynell's in Selected by a letter.
-    ThmlWork(file="pg1469.txt", url="https://www.gutenberg.org/cache/epub/1469/pg1469.txt",
-             title="Poems", author="Francis Thompson", year=1893, translation=None,
-             chapters=_thompson_chapters("pg1469.txt"), genre="poem",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=1469,
-             verse="DEDICATION. TO WILFRID AND ALICE MEYNELL.",
-             note_style=gutenberg_text.NoteStyle(caller=_BRACE_CALLER, note=_BRACE_NOTE,
-                                                 heading="FOOTNOTES")),
-    ThmlWork(file="pg1731.txt", url="https://www.gutenberg.org/cache/epub/1731/pg1731.txt",
-             title="Sister Songs: An Offering to Two Sisters", author="Francis Thompson",
-             year=1895, translation=None, chapters=_thompson_chapters("pg1731.txt"),
-             genre="poem", title_classes=frozenset({_HEADING_CLASS}), ebook=1731,
-             verse="The Proem"),
-    ThmlWork(file="pg1471.txt", url="https://www.gutenberg.org/cache/epub/1471/pg1471.txt",
-             title="New Poems", author="Francis Thompson", year=1897, translation=None,
-             chapters=_thompson_chapters("pg1471.txt"), genre="poem",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=1471, verse="DEDICATION",
-             note_style=gutenberg_text.NoteStyle(caller=_BRACE_CALLER, note=_BRACE_NOTE,
-                                                 heading="FOOTNOTES")),
-    ThmlWork(file="pg41215.txt", url="https://www.gutenberg.org/cache/epub/41215/pg41215.txt",
-             title="Selected Poems of Francis Thompson", author="Francis Thompson", year=1908,
-             translation=None, chapters=_thompson_chapters("pg41215.txt"), genre="poem",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=41215, notes=THOMPSON_SELECTED_NOTE,
-             verse='DEDICATION OF "POEMS"',
-             note_style=gutenberg_text.NoteStyle(
-                 caller=re.compile(r"\[([A-Z])\]"), note=re.compile(r"^\[([A-Z])\]\s*(.*)$", re.S),
-                 inline=True)),
-    # Hopkins wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
-    ThmlWork(file="pg22403.txt", url="https://www.gutenberg.org/cache/epub/22403/pg22403.txt",
-             title="Poems of Gerard Manley Hopkins", author="Gerard Manley Hopkins",
-             year=1889, translation=None, chapters=_hopkins_chapters, genre="poem",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=22403, notes=HOPKINS_NOTE,
-             verse="(7) EARLY POEMS",
-             # Nos. 73 and 74, which the transcription lacks, from the 1918 scan (Carter,
-             # 6 Dec 2026), before Bridges's notes.
-             supplement=(tuple(HOPKINS_1918_PAGES), "EDITOR'S NOTES"),
-             note_style=gutenberg_text.NoteStyle(
-                 marks=re.compile(r"\([1-7]\) ?+(?![Ii]t )|\* \(\*[^)]*\)"))),
-    ThmlWork(file="pg50436.txt", url="https://www.gutenberg.org/cache/epub/50436/pg50436.txt",
-             title="Protestantism and Catholicity Compared in Their Effects on the "
-                   "Civilization of Europe",
-             author="Jaime Balmes", year=1844, translation=HANFORD_KERSHAW_1851,
-             chapters=_balmes_chapters, genre="treatise",
-             title_classes=frozenset({_HEADING_CLASS}), ebook=50436, notes=BALMES_NOTE,
-             note_style=gutenberg_text.NoteStyle(
-                 caller=re.compile(r"\[([A-Z])\]"), note=re.compile(r"^\[([A-Z])\]\s*(.*)$", re.S),
-                 inline=True, marks=re.compile(r"\s*\[(?:\d+|[a-z])\]"))),
+    _gutenberg(1469, title="Poems", author="Francis Thompson", year=1893, translation=None,
+               chapters=_thompson_chapters("pg1469.txt"), genre="poem",
+               verse="DEDICATION. TO WILFRID AND ALICE MEYNELL.",
+               note_style=gutenberg_text.NoteStyle(caller=_BRACE_CALLER, note=_BRACE_NOTE,
+                                                   heading="FOOTNOTES")),
+    _gutenberg(1731, title="Sister Songs: An Offering to Two Sisters", author="Francis Thompson",
+               year=1895, translation=None, chapters=_thompson_chapters("pg1731.txt"),
+               genre="poem",
+               verse="The Proem"),
+    _gutenberg(1471, title="New Poems", author="Francis Thompson", year=1897, translation=None,
+               chapters=_thompson_chapters("pg1471.txt"), genre="poem",
+               verse="DEDICATION",
+               note_style=gutenberg_text.NoteStyle(caller=_BRACE_CALLER, note=_BRACE_NOTE,
+                                                   heading="FOOTNOTES")),
+    _gutenberg(41215, title="Selected Poems of Francis Thompson", author="Francis Thompson", year=1908,
+               translation=None, chapters=_thompson_chapters("pg41215.txt"), genre="poem",
+               notes=THOMPSON_SELECTED_NOTE,
+               verse='DEDICATION OF "POEMS"',
+               note_style=gutenberg_text.NoteStyle(
+                   caller=re.compile(r"\[([A-Z])\]"), note=re.compile(r"^\[([A-Z])\]\s*(.*)$", re.S),
+                   inline=True)),
+    _gutenberg(22403, title="Poems of Gerard Manley Hopkins", author="Gerard Manley Hopkins",
+               year=1889, translation=None, chapters=_hopkins_chapters, genre="poem",
+               notes=HOPKINS_NOTE,
+               verse="(7) EARLY POEMS",
+               # Nos. 73 and 74, which the transcription lacks, from the 1918 scan (Carter,
+               # 6 Dec 2026), before Bridges's notes.
+               supplement=(tuple(HOPKINS_1918_PAGES), "EDITOR'S NOTES"),
+               note_style=gutenberg_text.NoteStyle(
+                   marks=re.compile(r"\([1-7]\) ?+(?![Ii]t )|\* \(\*[^)]*\)"))),
+    _gutenberg(50436, title="Protestantism and Catholicity Compared in Their Effects on the "
+                     "Civilization of Europe",
+               author="Jaime Balmes", year=1844, translation=HANFORD_KERSHAW_1851,
+               chapters=_balmes_chapters, genre="treatise",
+               notes=BALMES_NOTE,
+               note_style=gutenberg_text.NoteStyle(
+                   caller=re.compile(r"\[([A-Z])\]"), note=re.compile(r"^\[([A-Z])\]\s*(.*)$", re.S),
+                   inline=True, marks=re.compile(r"\s*\[(?:\d+|[a-z])\]"))),
     # Balmes's Fundamental Philosophy in Brownson's English from the Spanish (1856), a
     # volume each, as Project Gutenberg prints them.
-    *(ThmlWork(file=f"pg{n}.txt", url=f"https://www.gutenberg.org/cache/epub/{n}/pg{n}.txt",
-               title=f"Fundamental Philosophy, Volume {v}", author="Jaime Balmes", year=1846,
+    *(_gutenberg(n, title=f"Fundamental Philosophy, Volume {v}", author="Jaime Balmes", year=1846,
                translation=BROWNSON_1856, chapters=_balmes_fp_chapters(f"pg{n}.txt"),
-               genre="treatise", title_classes=frozenset({_HEADING_CLASS}), ebook=n,
+               genre="treatise",
                note_style=gutenberg_text.NoteStyle(inline=True), book_fixes=fixes)
       for n, v, fixes in ((48149, "I", (BALMES_FP_TO,)), (49244, "II", BALMES_FP_FIXES))),
     ThmlWork(file="anonymous2-cloud.xml", url="https://ccel.org/ccel/a/anonymous2/cloud.xml",
@@ -4825,7 +4681,6 @@ WORKS: tuple[ThmlWork, ...] = (
              title="Pensées", author="Blaise Pascal", year=1662,
              translation="W. F. Trotter (1910)", chapters=_pensees_chapters, genre="other",
              notes=PENSEES_NOTE),
-    # Chesterton wrote in English: no translation (`card_notes.WRITTEN_IN_ENGLISH`).
     ThmlWork(file="chesterton-everlasting.xml",
              url="https://ccel.org/ccel/c/chesterton/everlasting.xml",
              title="The Everlasting Man", author="G. K. Chesterton", year=1925,

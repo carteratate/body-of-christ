@@ -1,17 +1,14 @@
 """Louis of Granada's *The Sinner's Guide* from its scanned edition (5.6c): the adapter,
-`ingest/granada_scans.py`. The last test reads the frozen text and skips without it."""
+`ingest/granada_scans.py`. The last test reads the frozen text."""
+from functools import partial
+
 import pytest
 
 from headings import problems
 from ingest import granada_scans as G
-from ocr.fixes import TEXTS_DIR
+from tests.scan_world import frozen_text
 
-
-def _data(*paragraphs, continues=()):
-    return {"work": G.WORK, "metadata": {"scan_id": "scan"},
-            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group),
-                          **({"continues": True} if k in continues else {})}
-                         for k, group in enumerate(paragraphs, 1)]}
+_data = partial(frozen_text, work=G.WORK)
 
 
 def _book():
@@ -60,8 +57,6 @@ def test_a_section_out_of_order_is_refused():
         G.sections(data, chapters=1)
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{G.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_sinners_guide_builds_from_its_checked_text():
     doc = G.build_document()
     assert doc.author == "Louis of Granada" and doc.title == "The Sinner's Guide"

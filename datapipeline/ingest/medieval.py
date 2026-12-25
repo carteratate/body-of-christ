@@ -12,13 +12,10 @@ from __future__ import annotations
 
 import json
 import os
-import re
-
-import defusedxml.ElementTree as ET
 
 from model import Document, Work
 from normalize.caps import smart_title_case
-from ingest.common import _block_text, _build_parent_map, _cf_skippable, iter_chapters
+from ingest.common import _block_text, _build_parent_map, _cf_skippable, iter_chapters, read_thml
 from ingest.editorial import ChapterEdit, Editor, Removed
 from ingest.keys import THEOLOGIANS as COLLECTION
 from ingest.thml_doc import ChapterPlan, distinct_titles, make_doc
@@ -67,17 +64,19 @@ _LABELS = {
 }
 
 
-def _read_root(path: str):
-    with open(path, encoding="utf-8", errors="replace") as f:
-        xml = f.read()
-    xml = re.sub(r"<!DOCTYPE[^>]*(?:>|\[.*?\]>)", "", xml, flags=re.DOTALL)
-    return ET.fromstring(xml)
-
-
 def _anselm_front_matter(title: str) -> bool:
     """Front matter inside Anselm's works: a work's "Preface" is Anselm's own and stays."""
     t = (title or "").strip().lower()
     return t != "preface" and _cf_skippable(t)
+
+
+def _drop_summaries(elem, edit: ChapterEdit) -> None:
+    """Drop the editor's summaries (`SectionInfo`) among `elem`'s blocks, unless already dropped."""
+    for block in elem:
+        if block.tag == "p" and block.get("class") == "SectionInfo" \
+                and id(block) not in edit.dropped:
+            edit.dropped[id(block)] = "summary"
+            edit.removed.append(Removed(edit.locators[id(block)], "summary", _block_text(block)))
 
 
 class _MedievalEditor(Editor):
@@ -88,11 +87,7 @@ class _MedievalEditor(Editor):
     def chapter(self, elem, label: str) -> ChapterEdit:
         edit = super().chapter(elem, label)
         if (elem.get("title") or "").strip().lower() == "preface":
-            for block in elem:
-                if block.tag == "p" and block.get("class") == "SectionInfo":
-                    edit.dropped[id(block)] = "summary"
-                    edit.removed.append(Removed(edit.locators[id(block)], "summary",
-                                                _block_text(block)))
+            _drop_summaries(elem, edit)
         return edit
 
 
@@ -120,20 +115,18 @@ def build_documents() -> list[Document]:
     for entry in manifest:
         filename = entry["file"]
         path = os.path.join(_SRC, filename)
-        root = _read_root(path)
+        root = read_thml(path)
         parent_map = _build_parent_map(root)
         author, year = entry["author"], entry["year"]
         extra = {"source_url": entry["url"], **_TRANSLATIONS.get(filename, {})}
         if entry.get("fix_author"):
             # Multi-work single-author file (Anselm): each work is a div1 marked
             # type="Book"; front-matter (Title Page, Introduction, Appendix,
-            # Indexes) is unmarked and excluded. Fall back to the front-matter
-            # filter if a file marks no works.
+            # Indexes) is unmarked and excluded.
             works = [d for d in root.iter("div1")
                      if (d.get("type") or "").strip().lower() == "book"]
             if not works:
-                works = [d for d in root.iter("div1")
-                         if not _cf_skippable(d.get("title") or "")]
+                raise ValueError(f"{filename}: no div1 is marked as a work")
             for d1 in works:
                 source_title = smart_title_case((d1.get("title") or "").strip())
                 work = _WORK_TITLES.get(source_title, source_title) or entry["title"]
@@ -221,12 +214,7 @@ class _GauniloEditor(_MedievalEditor):
                 edit.removed = [x for x in edit.removed
                                 if x.block != edit.locators[id(block)]]
         if elem.tag == "div3":
-            for block in elem:
-                if block.tag == "p" and block.get("class") == "SectionInfo" \
-                        and id(block) not in edit.dropped:
-                    edit.dropped[id(block)] = "summary"
-                    edit.removed.append(Removed(edit.locators[id(block)], "summary",
-                                                _block_text(block)))
+            _drop_summaries(elem, edit)
         return edit
 
 

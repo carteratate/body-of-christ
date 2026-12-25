@@ -37,9 +37,10 @@ from dataclasses import dataclass, field
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.cyril_scans import AUTHOR, MAX_CHARS, MAX_SECTION_CHARS, SOURCE, SHORT, _pieces, numeral, quoted  # noqa: E402
+from ingest.cyril_scans import AUTHOR, MAX_SECTION_CHARS, SOURCE, SHORT, _pieces, quoted  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -177,13 +178,13 @@ def sections(treatise: Treatise, data: dict | None = None,
         for para in paras:
             if para.setting == "quote small":      # a Tome's summary: a Tome opens
                 tome += 1
-                out.append(_Section(f"tome-{tome}", f"Tome {numeral(tome)}"))
+                out.append(_Section(f"tome-{tome}", f"Tome {to_roman(tome)}"))
                 dropped.append(para)
                 continue
             section = out[-1]
             m = _SECTION.match(para.text)
             if m and len("\n\n".join(section.paragraphs)) > MAX_SECTION_CHARS:
-                section = _Section(f"tome-{tome}/s{m.group(1)}", f"Tome {numeral(tome)}")
+                section = _Section(f"tome-{tome}/s{m.group(1)}", f"Tome {to_roman(tome)}")
                 out.append(section)
             text = quoted(para.text, para.italics)
             if para.setting == "quote":
@@ -382,6 +383,3 @@ def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
 
 def build_documents() -> list[Document]:
     return [build_document(t) for t in TREATISES]
-
-
-__all__ = ["MAX_CHARS", "TREATISES", "build_document", "build_documents", "sections"]

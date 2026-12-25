@@ -65,23 +65,6 @@ _SQL = """
 """
 
 
-async def qdrant_point_ids(client, collection: str) -> set[str]:
-    from writers.qdrant import collection_filter, scan_collection
-
-    ids: set[str] = set()
-    offset = None
-    while True:
-        points, offset = await client.scroll(
-            collection_name=scan_collection(),
-            scroll_filter=collection_filter(collection),
-            limit=1000, offset=offset,
-            with_payload=False, with_vectors=False,
-        )
-        ids.update(str(point.id) for point in points)
-        if offset is None:
-            return ids
-
-
 async def embed_texts(texts: list[str]) -> list[list[float]]:
     """Embed with the LIVE collection's dimensionality, explicitly.
 
@@ -180,11 +163,13 @@ async def backfill_collection(client, conn, collection: str, apply: bool,
     """Returns (missing_count, written_count)."""
     from qdrant_client.models import PointStruct
 
-    from writers.qdrant import upsert_points, write_collection
+    from writers.qdrant import (
+        collection_point_ids, scan_collection, upsert_points, write_collection,
+    )
 
     rows = [PassageRow(**dict(r)) for r in await conn.fetch(_SQL, collection)]
     pg_ids = {row.chunk_id for row in rows}
-    q_ids = await qdrant_point_ids(client, collection)
+    q_ids = await collection_point_ids(client, scan_collection(), collection)
 
     missing = set(missing_chunk_ids(pg_ids, q_ids))
     orphaned = q_ids - pg_ids
