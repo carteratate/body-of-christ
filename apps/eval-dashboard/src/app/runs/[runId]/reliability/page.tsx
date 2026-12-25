@@ -4,27 +4,16 @@ import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
 import { Grade } from "@/components/Grade";
 import { Judging } from "@/components/Judging";
-import { toQuery } from "@/components/RunNav";
+import { type RunPageProps, toQuery } from "@/components/RunNav";
 import { Explain } from "@/components/Explain";
-import { degradationText, plainReason, questionText } from "@/lib/plain";
+import { COMPLETION, degradationText, plainReason, questionText } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import { cohortArms, num } from "@/lib/format";
 import type { ReliabilityView } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-type Props = {
-  params: Promise<{ runId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-
-// A search's outcome and a grade's status, in plain words (records.Attempt.completion, Judgment.status).
-const COMPLETION: Record<string, string> = {
-  completed: "finished",
-  degraded: "finished with a fallback",
-  failed: "failed",
-  abandoned: "given up",
-};
+// A grade's status, in plain words (Judgment.status).
 const STATUS: Record<string, string> = {
   valid: "usable",
   invalid: "unusable output",
@@ -33,7 +22,7 @@ const STATUS: Record<string, string> = {
   unjudgeable: "could not be graded",
 };
 
-export default async function ReliabilityPage({ params, searchParams }: Props) {
+export default async function ReliabilityPage({ params, searchParams }: RunPageProps) {
   const { runId } = await params;
   const query = toQuery(await searchParams);
   let v, defs;

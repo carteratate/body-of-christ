@@ -1,5 +1,5 @@
 """G28 (#686 gap audit): the dashboard's committed samples of the read API's JSON keep the
-API's shape. The dashboard's `contract.test.ts` checks its types against the same samples
+API's shape. The dashboard's `contract.check.ts` checks its types against the same samples
 with tsc, so the two together tie `types.ts` to the API.
 
 When this fails after a deliberate view change, refresh the samples and let tsc check them:

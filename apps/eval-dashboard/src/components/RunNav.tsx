@@ -52,6 +52,12 @@ export function RunNav({
   );
 }
 
+/** What Next hands each view of a run. */
+export type RunPageProps = {
+  params: Promise<{ runId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
 // Turns Next's searchParams into the query string the read API takes.
 export function toQuery(sp: Record<string, string | string[] | undefined>): string {
   const q = new URLSearchParams();

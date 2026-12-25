@@ -3,7 +3,7 @@
 The dashboard's ``src/lib/types.ts`` mirrors these payloads by hand. Two checks keep them
 together:
 
-- ``src/lib/contract.test.ts`` imports the samples written here and assigns each to its
+- ``src/lib/contract.check.ts`` imports the samples written here and assigns each to its
   TypeScript type, so ``tsc`` fails when the dashboard expects a field the API no longer
   sends, or a type it no longer has;
 - ``tests/test_theoeval_contract_samples.py`` rebuilds the samples and fails when their

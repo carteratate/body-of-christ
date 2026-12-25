@@ -21,7 +21,6 @@ export function Hist({ h }: { h: Record<string, number> }) {
         {ORDER.map((k) => (
           <span
             key={k}
-            className={k === "unjudged" ? "" : `g${k}`}
             style={{
               height: `${((h[k] ?? 0) / max) * 100}%`,
               background: k === "unjudged" ? "var(--muted)" : `var(--g${k})`,

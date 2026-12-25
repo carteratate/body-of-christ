@@ -11,7 +11,6 @@ import type {
   LatencyView,
   Overview,
   OverviewView,
-  PassageTrace,
   QualityView,
   ReliabilityView,
   RunListing,
@@ -56,8 +55,6 @@ export const api = {
   definitions: () => get<Record<string, Definition>>("/api/definitions"),
   overview: (run: string) => get<Overview>(`/api/runs/${enc(run)}/overview`),
   case: (run: string, caseId: string) => get<CaseView>(`/api/runs/${enc(run)}/cases/${enc(caseId)}`),
-  passage: (run: string, attempt: string, passage: string) =>
-    get<PassageTrace>(`/api/runs/${enc(run)}/attempts/${enc(attempt)}/passages/${enc(passage)}`),
   selection: (run: string) => get<SelectionView>(`/api/runs/${enc(run)}/selection`),
   selectionWeights: (run: string) => get<SelectionWeights>(`/api/runs/${enc(run)}/selection/weights`),
   finalStudy: (run: string) => get<FinalStudyView>(`/api/runs/${enc(run)}/selection/final-study`),

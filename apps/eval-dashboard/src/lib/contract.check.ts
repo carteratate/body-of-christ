@@ -3,7 +3,6 @@
 // their shape drifts from the API, and `tsc` (npm run typecheck) fails here when a type
 // expects a field or a type the API does not send. JSON imports widen string literals to
 // string, so the check widens the types' literal unions the same way.
-import { describe, expect, it } from "vitest";
 import type {
   CaseView,
   CostView,
@@ -65,7 +64,7 @@ type Widen<T> = T extends string
           : T;
 
 // Each assignment is the check: a missing field or a wrong type is a compile error.
-const checked = {
+export const checked = {
   runs: runs satisfies Widen<{ runs: RunListing[] }>,
   definitions: definitions satisfies Widen<Record<string, Definition>>,
   overview: overview satisfies Widen<OverviewView>,
@@ -93,11 +92,3 @@ const checked = {
   selectionCase: selectionCase satisfies Widen<SelectionCase>,
   step1: step1 satisfies Widen<Overview>,
 };
-
-describe("the read API's samples", () => {
-  it("are present for every payload the dashboard reads", () => {
-    for (const [name, sample] of Object.entries(checked)) {
-      expect(sample, name).toBeTruthy();
-    }
-  });
-});

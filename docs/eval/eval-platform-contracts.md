@@ -631,7 +631,7 @@ the ideal still holds every arm's evidence. The Overview also takes `blocked=exc
 `cost_cap` (USD per attempt) and `latency_cap` (median ms). Filters apply before the
 frontier: each arm carries `filtered_out` (reasons) and a set-aside arm neither joins the
 frontier nor dominates. `theoeval.contract_samples` writes samples of every payload the
-dashboard reads to `apps/eval-dashboard/src/lib/contract/`; `contract.test.ts` checks the
+dashboard reads to `apps/eval-dashboard/src/lib/contract/`; `contract.check.ts` checks the
 dashboard's types against them with `tsc`, and `tests/test_theoeval_contract_samples.py`
 fails when the API's shape drifts from them. The eval-dashboard CI job runs on changes
 under `services/api/theoeval/` too.
