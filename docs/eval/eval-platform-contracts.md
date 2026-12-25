@@ -168,7 +168,7 @@ cd services/api
 ## Suites, scenarios and plans (step 2A)
 
 Map issue #686, step 2A issue #689. The code is `theoeval/suites/`; `python -m
-theoeval.suites validate` checks it and `python -m theoeval.suites plan --suite smoke-10`
+theoeval.suites validate` checks it and `python -m theoeval plan --suite smoke-10`
 prints a dry-run plan. Both call nothing.
 
 - **Cases.** `cases.jsonl` holds `legacy-000` to `legacy-079`, `run_eval_suite.py`'s

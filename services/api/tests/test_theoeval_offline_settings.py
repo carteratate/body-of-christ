@@ -31,7 +31,7 @@ def test_offline_commands_run_without_a_dotenv(tmp_path):
     assert not (tmp_path / ".env").exists()
     for cmd in (["theoeval", "validate"], ["theoeval", "plan", "--suite", "smoke-10"],
                 ["theoeval", "plan", "--suite", "smoke-10", "--approval", "--cap", "5"],
-                ["theoeval.suites", "validate"], ["theoeval.suites", "plan", "--suite", "smoke-10"]):
+                ["theoeval.suites", "validate"]):
         r = _run(tmp_path, "-m", *cmd)
         assert r.returncode == 0, (cmd, r.stderr[-800:])
 
