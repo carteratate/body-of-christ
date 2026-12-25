@@ -22,12 +22,7 @@ _LISTS = {"encyclicals": vendor_sources.ENCYCLICALS,
 
 
 def _listed_slugs(collection):
-    """The slugs vendor_sources gives its list, the later of two equal titles taking -year."""
-    seen = []
-    for title, _author, year, _url in _LISTS[collection]:
-        base = vendor_sources._slug(title)
-        seen.append(base if base not in seen else f"{base}-{year}")
-    return seen
+    return vendor_sources._unique_slugs(_LISTS[collection])
 
 
 def test_the_table_is_sound():

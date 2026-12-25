@@ -21,14 +21,13 @@ import json
 import logging
 import os
 import re
-import unicodedata
 from typing import NamedTuple
 
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 import headings
 from config import settings
-from identity import anchor as make_anchor, unit_anchor
+from identity import anchor as make_anchor, folded_slug, unit_anchor
 from ingest.pieces import (ORDINAL_ATTR, Segment, element_locator, name_pieces,
                            number_elements, pack_text, piece_reference, unique_unit_anchors)
 from model import Document, Passage
@@ -36,6 +35,7 @@ from normalize.boilerplate import strip_boilerplate
 from normalize.caps import smart_title_case
 from normalize.footnotes import (drop_caller_elements, strip_bare_callers,
                                  strip_footnote_markers, strip_note_callers)
+from normalize.roman import from_roman
 from normalize.text import clean_text, repair_sentence_joins
 from registry import ANCHOR_SCHEME, drop_removed, removed_document_ids, resolve_document_id
 
@@ -1065,14 +1065,6 @@ _ARTICLE_BARE = re.compile(r"(?:Art\.?|Article|Can\.)\s*\d{1,4}\.?")
 _ROMAN_ARTICLE = re.compile(r"^([IVXL]{1,7})(?:$|\s?\.\s)")
 
 
-def _roman(text: str) -> int:
-    values = {"I": 1, "V": 5, "X": 10, "L": 50}
-    total = 0
-    for a, b in zip(text, text[1:] + " "):
-        total += -values[a] if values.get(b, 0) > values[a] else values[a]
-    return total
-
-
 def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]:
     """The document as an ordered list of tokens (see the module's docstring). `slug`
     selects the per-document ends in `_LAST_PARAGRAPH` and `_LIST_END`. With `articles`
@@ -1096,7 +1088,7 @@ def tokens(soup, slug: str | None = None, articles: bool = False) -> list[Token]
         parts = any(_ROMAN_ARTICLE.fullmatch(items[i].text) and i + 1 < len(items)
                     and _law_heading(items[i + 1].text) for i in roman)  # a part's number
         if len(at) < _ARTICLES_MIN and len(roman) >= _ARTICLES_MIN and not parts \
-                and [_roman(_ROMAN_ARTICLE.match(items[i].text).group(1)) for i in roman] \
+                and [from_roman(_ROMAN_ARTICLE.match(items[i].text).group(1)) for i in roman] \
                 == list(range(1, len(roman) + 1)):
             at = roman
         provisions = [i for i, x in enumerate(items) if _PROVISION.match(x.text)]
@@ -1321,13 +1313,13 @@ def _article_head(text: str, roman: bool = False,
         return ("no", int(m.group(1)), f"No. {m.group(1)}") if m else None
     if roman:
         m = _ROMAN_ARTICLE.match(text)
-        return ("art", _roman(m.group(1)), f"Art. {m.group(1)}") if m else None
+        return ("art", from_roman(m.group(1)), f"Art. {m.group(1)}") if m else None
     m = _ARTICLE_LINE.match(text)
     if not m:
         return None
     kind = "can" if m.group(1) == "Can." else "art"
     number = m.group(2)     # "Art. I -", Provida Mater Ecclesia
-    return kind, int(number) if number.isdigit() else _roman(number), \
+    return kind, int(number) if number.isdigit() else from_roman(number), \
         f"{kind.capitalize()}. {number}"
 
 
@@ -1592,10 +1584,7 @@ def _clean(text: str, slug: str, callers: bool = True, parens: bool = True) -> s
 
 
 def _disambiguate_title(title: str, slug: str, year: int) -> str:
-    folded = "".join(c for c in unicodedata.normalize("NFKD", title)
-                     if not unicodedata.combining(c))
-    base_slug = re.sub(r"[^a-z0-9]+", "-", folded.lower()).strip("-")
-    return title if slug == base_slug else f"{title} ({year})"
+    return title if slug == folded_slug(title) else f"{title} ({year})"
 
 
 def _anchor(slug: str, part: str) -> str:
