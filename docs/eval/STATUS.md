@@ -5,7 +5,9 @@ Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
 **Now (24 Dec 2026): Experiment 006 is closed and production stays as it is (Carter). Experiment 007, which AI model should do the
-final ranking, is built and waits for his approval of its first paid stage.** Nothing has been bought or judged for it.
+final ranking, has finished its first look at ten questions ($0.76); stage 2 waits for his approval.** GPT-6 Luna without reasoning and
+Claude Haiku 5.5 show no clear difference in quality from production's model, in less than half the time and for about half the price
+of that step.
 Plan and limits: [`experiment-007.md`](experiment-007.md). Adding a model takes one line: [`model-comparison.md`](model-comparison.md).
 
 Experiment 006 in short, on 28 questions, with the readers' own limit per collection kept: the new prompt gained nothing, a guaranteed
@@ -47,6 +49,7 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 24 Dec | `exp006-dev-30-draw1`, `-draw2` | Does a second and third AI answer change that? | No for the rules (+9.4, +9.0, +9.1 on ten questions). The better prompt switched on 6 of the 10 |
 | 24 Dec | `exp006-dev-30-c5` | Is a place for every collection worth keeping once the limits go? (exploratory) | Not as it stands: −0.8 (95% range −1.6 to −0.1, unclear on the stricter range) against no rules when lists are cut to production's length, and the judge preferred no rules on 21 questions to 2. Uncut, −0.04, counting the passages alone |
 | 24 Dec | `exp006-dev-30-quota` (uncut), `-quota-matched` | With the reader's limit kept, are the other two rules and the new prompt worth having? (exploratory) | All six setups score 76.9 to 77.7. Dropping both rules: +0.8 (0.0 to 2.1), +0.3 without one question; the judge preferred it 14 to 5. The new prompt: no gain |
+| 24 Dec | `exp007-screening` | Can another AI model do the final ranking? A first look, ten questions | No clear difference: +0.6 GPT-6 Luna (none), +0.8 Claude Haiku 5.5, at 5.1 s and 4.2 s against 11.7 s. GPT-6.1 Terra +1.7 (0.0 to 3.5) for 4.6 times the price |
 
 ## Known limits of the measures
 
