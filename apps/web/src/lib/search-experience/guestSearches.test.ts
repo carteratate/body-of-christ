@@ -126,7 +126,7 @@ describe("guest searches kept in this browser", () => {
   it("lists a search once its results are shown, and its completion updates the same entry", () => {
     saveGuestSearch(search("running", "doc-running", { complete: false }));
     expect(keptKeys()).toEqual([`${PREFIX}running`]);
-    expect(readGuestSearch()?.continuity.key).toBe("running");
+    expect(readGuestSearch()?.key).toBe("running");
     // The API already opens its documents, so the Library does too.
     expect(guestSearchDocumentIds().has("doc-running")).toBe(true);
 
@@ -225,12 +225,12 @@ describe("guest searches kept in this browser", () => {
       const runId = runtime.read().runId;
       const run = runs[runs.length - 1];
       for (const id of ids) {
-        run.onPassage({
+        run.onChunk({
           chunk_id: id, content: "text", reranker_score: 1, explanation: null,
           source: { collection: "bible", document_title: "John", author: "John", document_id: `doc-${id}` },
         } as never);
       }
-      run.onPassagesReady(ids.length);
+      run.onResultsReady(ids.length);
       runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
       return run;
     };
@@ -262,30 +262,9 @@ describe("guest searches kept in this browser", () => {
 
   it("keeps a search left for an earlier one while its explanations were still arriving", () => {
     saveGuestSearch(search("earlier", "doc-earlier", { startedAt: Date.now() - 60_000 }));
-    const runs: SearchTransportCallbacks[] = [];
-    const runtime = createSearchExperience({
-      audience: { kind: "guest", async search(_request, callbacks) { runs.push(callbacks); } },
-      guestContinuity: {
-        session: () => peekGuestSessionTag(),
-        find: findGuestSearch,
-        save: saveGuestSearch,
-        clear: () => sessionStorage.removeItem(CURRENT),
-      },
-    });
-    runtime.send({
-      type: "submit",
-      request: { query: "streaming", collections: ["bible"], translation: "WEB-C", quota: 3 },
-    });
-    const runId = runtime.read().runId;
-    for (const id of ["a", "b"]) {
-      runs[0].onPassage({
-        chunk_id: `live-${id}`, content: "text", reranker_score: 1, explanation: null,
-        source: { collection: "bible", document_title: "John", author: "John", document_id: `doc-live-${id}` },
-      } as never);
-    }
-    runs[0].onPassagesReady(2);
-    runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
-    runs[0].onExplanationDelta("live-a", "Half an explanation");
+    const { runtime, showResults } = guestRuntime();
+    const run = showResults("streaming", ["live-a", "live-b"]);
+    run.onExplanationDelta("live-a", "Half an explanation");
     // Kept from the moment its results were shown.
     expect(guestSearchSummaries().map((s) => s.query)).toEqual(["query earlier", "streaming"]);
 

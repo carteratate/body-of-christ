@@ -5,6 +5,8 @@
  * when they are absent, so a response without them renders as before.
  */
 
+import { trimmedText } from "./json";
+
 export type Certainty = "genuine" | "disputed" | "pseudonymous" | "anonymous";
 
 export interface DocumentFacts {
@@ -42,14 +44,6 @@ export interface WorkInfo {
 
 const CERTAINTIES = new Set<string>(["genuine", "disputed", "pseudonymous", "anonymous"]);
 
-function text(value: unknown): string | null {
-  return typeof value === "string" && value.trim() ? value.trim() : null;
-}
-
-function possessive(name: string): string {
-  return `${name}'s`;
-}
-
 /**
  * The author line. The registry already writes a pseudonymous work's author as
  * "Pseudo-Justin" and an anonymous one's as "Anonymous" (3.2), so only a disputed
@@ -65,12 +59,12 @@ export function formatAttribution(
   passageAuthor?: string | null,
   options: { work?: string | null; certainty?: boolean } = {},
 ): string | null {
-  const quoted = text(passageAuthor);
-  const credited = text(author);
+  const quoted = trimmedText(passageAuthor);
+  const credited = trimmedText(author);
   if (quoted) {
     if (!credited || credited === quoted) return quoted;
-    const work = text(options.work);
-    return work ? `${quoted}, quoted in ${possessive(credited)} ${work}` : `${quoted}, quoted by ${credited}`;
+    const work = trimmedText(options.work);
+    return work ? `${quoted}, quoted in ${credited}'s ${work}` : `${quoted}, quoted by ${credited}`;
   }
   const certainty = facts?.certainty;
   if (!credited) return certainty === "anonymous" ? "Anonymous" : null;
@@ -96,7 +90,7 @@ export function withoutAuthorPrefix(reference: string, documentTitle: string, au
 
 /** The date to show: the registry's display date ("c. 397–400") over the bare year. */
 export function formatDate(facts?: DocumentFacts | null, fallbackYear?: number | null): string | null {
-  const display = text(facts?.date_display);
+  const display = trimmedText(facts?.date_display);
   if (display) return display;
   const year = facts?.year ?? fallbackYear;
   return typeof year === "number" && Number.isFinite(year) && year !== 0 ? String(year) : null;
@@ -109,7 +103,7 @@ const TRANSLATION_LABELS: Record<string, string> = {
 };
 
 export function formatTranslation(code: string | null | undefined): string | null {
-  const value = text(code);
+  const value = trimmedText(code);
   if (!value) return null;
   return TRANSLATION_LABELS[value] ?? value;
 }
@@ -120,7 +114,7 @@ const FORM_LABELS: Record<string, string> = { bull: "a bull", brief: "a brief" }
 
 /** "Apostolic constitution" for `apostolic-constitution`; null for none or `other`. */
 export function genreLabel(genre: string | null | undefined): string | null {
-  const value = text(genre);
+  const value = trimmedText(genre);
   if (!value || value === "other") return null;
   const words = value.replace(/-/g, " ");
   return words.charAt(0).toUpperCase() + words.slice(1);
@@ -132,7 +126,7 @@ export function genreLabel(genre: string | null | undefined): string | null {
  * not shown here. Null without a form, so a response without one renders as before.
  */
 export function formatKind(facts?: DocumentFacts | null): string | null {
-  const form = FORM_LABELS[text(facts?.form) ?? ""];
+  const form = FORM_LABELS[trimmedText(facts?.form) ?? ""];
   if (!form) return null;
   const genre = genreLabel(facts?.genre);
   return genre ? `${genre} · issued as ${form}` : `Issued as ${form}`;
@@ -150,7 +144,7 @@ export function certaintyTag(certainty: string | null | undefined): string | nul
  * returned apart, because it links to the current text.
  */
 export function factNotes(facts?: DocumentFacts | null, passageNote?: string | null): string[] {
-  const notes = [text(facts?.attribution_note), text(facts?.notes), text(passageNote)];
+  const notes = [trimmedText(facts?.attribution_note), trimmedText(facts?.notes), trimmedText(passageNote)];
   return notes.filter((note, index): note is string => note !== null && notes.indexOf(note) === index);
 }
 
@@ -163,7 +157,7 @@ export function sourceCreditOf(
   facts: DocumentFacts | null | undefined,
   excerptCredit: string | null,
 ): string | null {
-  return text(facts?.source_credit) ?? excerptCredit;
+  return trimmedText(facts?.source_credit) ?? excerptCredit;
 }
 
 /** "papalencyclicals.net" for a link's site, for "Read it at <site>". */
