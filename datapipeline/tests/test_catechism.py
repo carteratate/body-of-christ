@@ -2,12 +2,7 @@
 
 All tests are self-contained — no filesystem or database access.
 """
-import sys, os
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import os
 
 from ingest.catechism import (
     chunk_nodes,

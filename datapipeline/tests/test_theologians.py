@@ -6,13 +6,7 @@ from CCEL ThML; Aquinas's Catena Aurea on Matthew and Mark, each quotation attri
 to the Father quoted; and from Project Gutenberg text, Caussade, Francis de Sales's
 Maxims and Chesterton's St. Francis and Conversion, and Catherine of Siena's Letters in
 Vida Scudder's selection; and Bernard's Letters from CCEL ThML."""
-import os, sys
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
+import os
 import re
 
 import pytest
