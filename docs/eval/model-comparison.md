@@ -76,7 +76,7 @@ Repeat `--questions`, `--models` and `--repeat` on every command (`plan`, `ask`,
 | `baseline` | the key of the model the others are read against (model name, dash, reasoning, or its `name`). Saved answers add `-saved-exp006`, and `-repeat-N` for a repeat |
 | `models` | one entry each: `provider`, `model`, `reasoning`; if wanted `max_output_tokens`, `params` (extra request fields, from a short allowed list), `label` |
 | `repetitions`, `seed` | answers per question; the order the models take turns in |
-| `judge.side_by_side` | `baseline` (what you get if you leave it out): the judge also compares each model's list with the baseline's, both ways round. `none` saves that judging. Saved answers are never compared this way |
+| `judge.side_by_side` | `baseline` (what you get if you leave it out): the judge also compares each model's list with the baseline's, both ways round. `none` saves that judging, and a list of model keys compares only those. Saved answers are never compared this way |
 | `limits` | `max_usd` (no command can pass it), `concurrency` (1 keeps times clean), `tries`, `timeout_seconds` |
 
 A run records the whole resolved setup with a fingerprint: every price, the instructions, each question's candidates, the judge.

@@ -1,0 +1,14 @@
+# Experiment 007, stage 2: the promising models and production's on all 30 development questions.
+# Stage 1's answers and grades are used again; only the other 20 questions are asked.
+experiment: exp007
+title: Which model should do the final ranking? Thirty questions
+questions: development-30
+baseline: gpt-5.6-luna-medium
+models:
+  - {provider: openai, model: gpt-5.6-luna, reasoning: medium, label: "GPT-5.6 Luna, medium (production)"}
+  - {provider: openai, model: gpt-6-luna, reasoning: none, max_output_tokens: 16384, label: "GPT-6 Luna, no reasoning"}
+  - {provider: anthropic, model: claude-haiku-5-5, reasoning: low, max_output_tokens: 16384, label: "Claude Haiku 5.5, low"}
+  - {provider: openai, model: gpt-6.1-terra, reasoning: low, max_output_tokens: 16384, label: "GPT-6.1 Terra, low"}
+seed: 7
+judge: {side_by_side: [gpt-6-luna-none, claude-haiku-5-5-low]}   # Terra's whole lists are graded; side by side only if its lead holds
+limits: {max_usd: 5}

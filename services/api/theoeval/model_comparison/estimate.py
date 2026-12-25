@@ -81,8 +81,7 @@ def judging_needs(plan: Plan) -> dict[str, Any]:
     s, q = plan.spec, len(plan.case_ids)
     graded, pool = judging.graded_ids(plan.home), sum(len(f.pool) for f in plan.frozen.values())
     have = sum(len(set(f.pool) & graded.get(c, set())) for c, f in plan.frozen.items())
-    fresh = [e for e in s.models if not e.saved_answers]
-    pairs = len(fresh) - (0 if s.entry(s.baseline).saved_answers else 1) if s.judge.side_by_side == "baseline" else 0
+    pairs = len(s.side_by_side)
     asks: Mapping[str, int] = {"passage": pool - have, "set": q * len(s.models), "preference": 2 * q * pairs}
     return {"passages": pool, "passages_graded": have, "requests": dict(asks),
             "tokens": sum(n * judging.TOKENS[k] for k, n in asks.items())}
