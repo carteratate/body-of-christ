@@ -2,6 +2,7 @@
 
 python -m theoeval.threshold_study study --run RUN
 python -m theoeval.threshold_study build --run RUN --as exp008-NAME SETUP@0.45 ... [--side-by-side SETUP@0.45 ...]
+python -m theoeval.threshold_study behaviour --run RUN --first SETUP --second SETUP    how two rankings differ, whatever the cut-off
 
 A built run is judged and analysed like any other: ``theoeval.final_selection judge-plan``,
 ``theoeval.judge judge``, ``theoeval.final_selection analyse``."""
@@ -28,11 +29,20 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--as", dest="name", required=True)
     b.add_argument("setups", nargs="+", metavar="SETUP@CUTOFF")
     b.add_argument("--side-by-side", nargs="*", default=[], metavar="SETUP@CUTOFF")
+    w = sub.add_parser("behaviour", help="compare two setups' rankings by kind of passage")
+    w.add_argument("--run", required=True)
+    w.add_argument("--first", required=True)
+    w.add_argument("--second", required=True)
     a = ap.parse_args(argv)
     from theoeval.threshold_study import study
     from theoeval.threshold_study.build import build
 
     try:
+        if a.cmd == "behaviour":
+            from theoeval.threshold_study.behaviour import compare, text
+
+            print(text(asyncio.run(compare(a.run, a.first, a.second, a.home))))
+            return 0
         if a.cmd == "build":
             rd = asyncio.run(build(a.run, a.name, a.setups, a.side_by_side, a.home))
             print(f"run {rd.path.name} built; no model was asked")

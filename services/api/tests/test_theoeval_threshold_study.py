@@ -139,3 +139,27 @@ def test_the_dashboard_reads_it_and_says_what_is_missing(home, study):
     (home / "runs" / RUN / "derived" / "final_selection" / "thresholds.json").rename(home / "kept.json")
     r = client.get(f"{base}/thresholds")
     assert r.status_code == 404 and "threshold_study study" in r.json()["detail"]
+
+
+def test_places_and_pairs_do_not_depend_on_the_scale():
+    from theoeval.threshold_study.behaviour import ndcg, noise, ordered, places
+
+    assert places({"a": 0.9, "b": 0.5, "c": 0.5, "d": 0.1}) == {"a": 100, "b": 50, "c": 50, "d": 0}
+    grades = {"a": 4, "b": 2, "c": 0}
+    assert ordered({"a": 0.3, "b": 0.2, "c": 0.1}, grades) == 100 and ordered({"a": 0.3, "b": 0.3, "c": 0.9}, grades) == pytest.approx(100 / 6)
+    assert ndcg({"a": 0.3, "b": 0.2, "c": 0.1}, grades, 3) == 100
+    # Two answers that each slip on another pair are right together: all of it was chance.
+    one, two = {"a": 0.9, "b": 0.5, "c": 0.6}, {"a": 0.6, "b": 0.7, "c": 0.1}
+    got = noise({"q": [one, two]}, {"q": grades})
+    assert got["averaged"] == 100 and got["one"] == pytest.approx(200 / 3) and noise({"q": [one]}, {"q": grades}) is None
+
+
+def test_two_rankings_are_compared_by_kind_of_passage(home):
+    from theoeval.threshold_study.behaviour import compare, text
+
+    d = asyncio.run(compare(RUN, LUNA, "gpt-5.6-luna-medium", home))
+    assert sum(x["passages"] for x in d["collection"].values()) == sum(x["passages"] for x in d["place_in_prompt"].values()) > 0
+    assert set(d["tops"][LUNA]["5"]) == set("01234") and sum(d["tops"][LUNA]["3"].values()) == 3 * d["questions"]
+    assert "pairs in the right order" in text(d)
+    with pytest.raises(ArtifactError, match="no setup"):
+        asyncio.run(compare(RUN, LUNA, "nope", home))

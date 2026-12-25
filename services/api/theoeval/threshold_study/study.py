@@ -21,6 +21,7 @@ from statistics import mean, median, quantiles
 from typing import Any
 
 from app.config import settings
+from app.rag.steps.types import RankedChunk
 
 from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text
 from theoeval.final_selection import analysis
@@ -212,10 +213,8 @@ def _mean(values: Sequence[float | None]) -> float | None:
     return mean(got) if got else None
 
 
-async def _again(run: RunDir, home: Path | None, arms: Mapping[str, Arm], ev: analysis._Evidence,
-                 families: Mapping[str, str]) -> dict[str, list[dict[str, Any]]]:
-    """The curve of every further answer a model comparison bought: a cut-off that suits one
-    answer should suit the next."""
+async def repeats(run: RunDir, home: Path | None, arms: Mapping[str, Arm], cases: Mapping[str, Any]) -> dict[str, dict[int, dict[str, list[RankedChunk]]]]:
+    """Every saved answer a model comparison bought: setup -> answer -> question -> its ranking."""
     if "comparison" not in run.manifest().scope:
         return {}
     from theoeval.model_comparison.answers import Store, items
@@ -224,19 +223,27 @@ async def _again(run: RunDir, home: Path | None, arms: Mapping[str, Arm], ev: an
 
     spec = Spec.model_validate(run.manifest().scope["comparison"]["spec"])
     plan = Plan(spec.model_copy(update={"repetitions": 5}), home)
-    got: dict[str, dict[int, dict[str, list[float]]]] = defaultdict(lambda: defaultdict(dict))
+    got: dict[str, dict[int, dict[str, list[RankedChunk]]]] = defaultdict(lambda: defaultdict(dict))
     for i in await items(plan, Store(spec.experiment, home)):
-        if i.answer is None or i.case_id not in families or i.entry.key not in arms:
+        if i.answer is None or i.case_id not in cases or i.entry.key not in arms:
             continue
         ranked = await ranked_by(plan, i.entry, i.case_id, i.tries)
         assert ranked is not None
-        got[i.entry.key][i.draw][i.case_id] = _points(await steps(ev.frozen_for(i.case_id), arms[i.entry.key], ranked[0]), ev, i.case_id)
+        got[i.entry.key][i.draw][i.case_id] = ranked[0]
+    return got
+
+
+async def _again(run: RunDir, home: Path | None, arms: Mapping[str, Arm], ev: analysis._Evidence,
+                 families: Mapping[str, str]) -> dict[str, list[dict[str, Any]]]:
+    """The curve of every further answer a model comparison bought: a cut-off that suits one
+    answer should suit the next."""
     out = {}
-    for arm, draws in got.items():
+    for arm, draws in (await repeats(run, home, arms, families)).items():
         if len(draws) < 2:
             continue
         cases = sorted(set.intersection(*(set(x) for x in draws.values())))
-        curves = {d: _mean_curve(x, cases) for d, x in sorted(draws.items())}
+        points = {d: {c: _points(await steps(ev.frozen_for(c), arms[arm], x[c]), ev, c) for c in cases} for d, x in sorted(draws.items())}
+        curves = {d: _mean_curve(x, cases) for d, x in points.items()}
         out[arm] = [{"answer": d + 1, "questions": len(cases), "points": c, "best": GRID[_best(c)]} for d, c in curves.items()]
     return out
 
