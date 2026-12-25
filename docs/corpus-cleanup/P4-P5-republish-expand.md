@@ -2198,7 +2198,7 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Left out: the publisher's notices, the dedication page to St. Raphael, the contents, the page-foot notes (rule G), and the three Latin epigraphs before chapter 1, which are whole paragraphs in Latin (rule E; provisional).
   - OCR work `murphy-faber-growth-in-holiness`: AI proofreaders (Opus) read every page against its image in 15 parts: 1,489 tracked fixes, no model-correction step. New in the clean-up: `split_head`, for a scan that reads a running head and its page number as two lines. Slips of the print that change the sense are put right (the print's word first): "mental prayer is unnecessary" for "necessary to perfection" (ch. 15), "a natural motive" for "no natural motive" (ch. 19), "admit nothing" for "omit nothing" (ch. 24), "is not what it is" for "was" (ch. 11).
   - Adapter `ingest/scanned_books.py`, a seventh entry (`FABER_GROWTH`) and its outline. 307 passages, 805,359 characters.
-  - Checks: CHECKSFG
+  - Checks: blind scan check of 42 passages, 9 of 9 planted errors found, no error of ours.
   - At merge: the scan file the lock names under `theologians/GrowthInHoliness1855/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
