@@ -303,8 +303,8 @@ python scripts/reconcile_qdrant_payloads.py --collection bible
 Its `--apply` mode is a live write. It needs a publish-lock entry with step `repair`
 for the collection (or `all`), `--release <the entry's release>`, and
 `QDRANT_WRITE_COLLECTION` naming the Qdrant collection to write, which has no default.
-The V5 `pipeline.py` stages `embed` and `bm25-index` need the same entry and setting;
-`enrich` without `--sample` needs the entry, and writes only annotations. Dry runs,
+The V5 `pipeline.py` stage `embed` needs the same entry and setting; `enrich` without
+`--sample` needs the entry, and writes only annotations. Dry runs,
 `--status` and sample runs need no entry. The V5 `reader` stage is retired: it cleared
 and rewrote a live collection, which D2 forbids.
 
