@@ -17,7 +17,8 @@
   "sources": [
    "replay"
   ],
-  "synthetic_judgments": false
+  "synthetic_judgments": false,
+  "threshold_study": false
  },
  "models": false,
  "report": {
@@ -3995,7 +3996,7 @@
     "output_tokens": 700,
     "refused_answers": 2,
     "seconds_median": 0.0,
-    "seconds_slowest": 0.0
+    "seconds_slowest": 0.001
    },
    "production": {
     "answers": 3,

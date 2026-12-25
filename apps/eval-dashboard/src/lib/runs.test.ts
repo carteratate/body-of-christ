@@ -30,6 +30,7 @@ describe("runs listing", () => {
           notes: [],
   final_selection: false,
   model_comparison: false,
+  threshold_study: false,
         },
       },
     ];

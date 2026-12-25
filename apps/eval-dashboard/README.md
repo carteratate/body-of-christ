@@ -30,7 +30,8 @@ connects, with no switch to stop it).
 
 ## What it shows
 
-Every run page has seven views, one tab each, and a run of the final-selection study an eighth. Every number is a button: it opens the figure's
+Every run page has seven views, one tab each, and a run of the final-selection study has more:
+Final selection, Models and Thresholds, each once its study is saved. Every number is a button: it opens the figure's
 definition, numerator, denominator, scope, version, exclusions and the records it came from.
 Double-click a number to open it straight at its records.
 

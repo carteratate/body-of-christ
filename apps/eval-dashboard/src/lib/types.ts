@@ -12,6 +12,7 @@ export type Indicators = {
   notes: string[];
   final_selection: boolean;
   model_comparison: boolean;
+  threshold_study: boolean;
 };
 
 export type RunSummary = {
@@ -1475,4 +1476,89 @@ export type ModelsView = {
   measures: Record<string, SelectionMeasure>;
   questions: { case_id: string; question: string; profile: string; scores: Record<string, Record<string, number | null>> }[];
   references: Record<string, string | null>;
+};
+
+// The threshold study (theoeval/threshold_study/study.py).
+export type LossKind = "threshold" | "ranking" | "rules" | "duplicate";
+export type ThresholdMeasure = { label: string; better: string; unit: string; plain: string };
+export type ThresholdSetup = {
+  key: string;
+  title: string;
+  baseline: boolean;
+  /** The threshold the run itself used for this setup. */
+  cutoff: number;
+  /** One value per entry of the grid, for each measure. */
+  curves: Record<string, (number | null)[]>;
+  against_own: Record<string, { mean: number; interval: number[] | null }>;
+  choice: {
+    best: number;
+    at_best: number;
+    now: number;
+    at_now: number;
+    level: number[];
+    level_within: number;
+    left_out: { mean: number; interval: number[] | null } | null;
+    halves: { gain: number; better: number; picked: number[] } | null;
+    perfect: number;
+    other_weights: Record<string, number>;
+  };
+  again: { answer: number; questions: number; points: number[]; best: number }[];
+  ability: { supporting?: number; strong?: number; exceptional?: number; different_scores: number };
+  meaning: {
+    bars: Record<string, number[]>;
+    bands: { from: number; to: number; n: number; grade: number | null; supporting: number | null; strong: number | null; exceptional: number | null }[];
+    grades: { grade: number; n: number; median: number | null; low: number | null; high: number | null }[];
+  };
+  admitted: {
+    from: number;
+    to: number;
+    cards: number;
+    a_list: number | null;
+    grades: Record<string, number>;
+    gone: number;
+    grade: number | null;
+    worth_reading: number | null;
+    strong: number | null;
+  }[];
+  lost: Record<string, { offered: number; shown: number; why: Record<LossKind, number> }>;
+  /** Candidates a question scoring at least each threshold, before the site's limits. */
+  passing: number[];
+  as_long: number | null;
+};
+export type ThresholdStudy = {
+  run_id: string;
+  grid: number[];
+  site_cutoff: number;
+  place_kept_from: number;
+  baseline: string;
+  measures: Record<string, ThresholdMeasure>;
+  losses: Record<LossKind, string>;
+  questions: { case_id: string; question: string }[];
+  left_out: string[];
+  setups: ThresholdSetup[];
+  possible: Record<string, number | null>;
+  offered: Record<string, number>;
+};
+export type ThresholdsView = { run: RunSummary; indicators: Indicators; study: ThresholdStudy };
+export type ThresholdPassage = {
+  passage_id: string;
+  grade: number;
+  collection: string;
+  work: string;
+  reference: string | null;
+  scores: Record<string, number>;
+};
+export type ThresholdQuestionSetup = {
+  cutoff: number;
+  points: number[];
+  /** Passages (by place in `passages`) not shown at the run's own threshold, and why. */
+  lost: Record<string, string>;
+  /** The list from each threshold where it changes, in rising order. */
+  steps: { from: number; shown: number[]; guaranteed: number[]; why: Record<string, string> }[];
+};
+export type ThresholdsCaseView = {
+  run: RunSummary;
+  indicators: Indicators;
+  question: { case_id: string; question: string; passages: ThresholdPassage[]; setups: Record<string, ThresholdQuestionSetup> };
+  guide: { grid: number[]; place_kept_from: number; losses: Record<LossKind, string>; titles: Record<string, string> };
 };

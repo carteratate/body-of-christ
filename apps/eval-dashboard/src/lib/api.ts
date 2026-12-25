@@ -18,6 +18,8 @@ import type {
   SelectionCase,
   SelectionView,
   SelectionWeights,
+  ThresholdsCaseView,
+  ThresholdsView,
   TraceView,
   TransitionView,
 } from "./types";
@@ -61,6 +63,9 @@ export const api = {
   finalStudy: (run: string) => get<FinalStudyView>(`/api/runs/${enc(run)}/selection/final-study`),
   followUp: (run: string) => get<FollowUpView>(`/api/runs/${enc(run)}/selection/follow-up`),
   models: (run: string) => get<ModelsView>(`/api/runs/${enc(run)}/selection/models`),
+  thresholds: (run: string) => get<ThresholdsView>(`/api/runs/${enc(run)}/selection/thresholds`),
+  thresholdsCase: (run: string, caseId: string) =>
+    get<ThresholdsCaseView>(`/api/runs/${enc(run)}/selection/thresholds/${enc(caseId)}`),
   selectionCase: (run: string, caseId: string) =>
     get<SelectionCase>(`/api/runs/${enc(run)}/selection/${enc(caseId)}`),
   view: <T extends ViewName>(run: string, name: T, query: string) =>

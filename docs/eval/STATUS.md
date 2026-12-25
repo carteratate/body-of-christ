@@ -4,12 +4,16 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (24 Dec 2026): Experiment 006 is closed. Experiment 007, which AI model should do the final ranking, has finished its three stages
-($3.06), and Carter decides what follows.** Production is unchanged. GPT-6.1 Terra scores clearly better (+2.9 of 100), though not
-compared side by side, and doubles the cost of a search. GPT-6 Luna without reasoning saves 8 seconds and 15% of the cost, with fewer collections and probably slightly
-fewer of the best passages. Claude Haiku 5.5 is not worth
-taking further.
-Plan and limits: [`experiment-007.md`](experiment-007.md). Adding a model takes one line: [`model-comparison.md`](model-comparison.md).
+**Now (25 Dec 2026): Experiment 008 is done, and Experiment 009 waits for Carter to read and approve its prompts.** Production is unchanged.
+
+- **008, the relevance threshold** (no API money): GPT-6 Luna trails GPT-6.1 Terra because it orders passages less well, not because of the
+  threshold. Lowering Luna's threshold makes its lists worse; raising it is unproven. Keep 0.30 for every model.
+  [`experiment-008.md`](experiment-008.md), how to repeat it: [`threshold-study.md`](threshold-study.md).
+- **009, instructions for GPT-6 Luna**: Luna puts on-topic background above passages that answer the question, and about half of its
+  gap in ordering looks like chance. Three prompts are drafted. **None has been sent to a model, and none may be until Carter approves.** [`experiment-009.md`](experiment-009.md).
+- **007, which AI model does the final ranking** ($3.06): Terra scores clearly better (+2.9 of 100) and doubles the cost of a search. Luna
+  without reasoning saves 8 seconds and 15% of the cost. Claude Haiku 5.5 is not worth taking further.
+  [`experiment-007.md`](experiment-007.md); adding a model takes one line: [`model-comparison.md`](model-comparison.md).
 
 Experiment 006 in short, on 28 questions, with the readers' own limit per collection kept: the new prompt gained nothing, a guaranteed
 place for every collection brought in no strong card, and dropping the limit per work gained 0.6 of 100 points. It spent $1.12.
@@ -53,6 +57,7 @@ Runs live under `~/.local/share/theoeval/runs/` on the Lenovo and open in the da
 | 24 Dec | `exp007-screening` | Can another AI model do the final ranking? A first look, ten questions | No clear difference: +0.6 GPT-6 Luna (none), +0.8 Claude Haiku 5.5, at 5.1 s and 4.2 s against 11.7 s. GPT-6.1 Terra +1.7 (0.0 to 3.5) for 4.6 times the price |
 | 24 Dec | `exp007-stage-2` | The same on 30 questions, with the judge comparing lists side by side | Terra +2.9 (1.5 to 4.3). GPT-6 Luna (none) −0.5 (−2.4 to 1.2); the judge preferred production 17 to 9. Haiku −1.8 (−3.6 to −0.1); 17 to 8 |
 | 24 Dec | `exp007-repeats-two`, `-three` | Do more answers to ten of the questions change that? | Terra's lead holds on all ten (+2.8 of 75). The fast two show no clear difference on these ten |
+| 25 Dec | `exp007-stage-2` (replayed), `exp008-luna-cutoffs` | Is Luna held back by the 0.30 threshold? | No. At 0.10 its lists score −1.3 (−2.1 to −0.6); at 0.45, +0.7 (0.2 to 1.2) on the questions it was picked on, while the judge preferred 0.30 by 10 to 6 |
 
 ## Known limits of the measures
 

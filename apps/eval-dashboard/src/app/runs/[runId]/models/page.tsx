@@ -79,7 +79,7 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
       {v.run.corpus_publication === "rehearsal" && (
         <p className="empty">Rehearsal: these passages, answers and grades are invented, so the numbers mean nothing.</p>
       )}
-      <RunNav runId={v.run.run_id} active="Models" query="" selection models />
+      <RunNav runId={v.run.run_id} active="Models" query="" selection models thresholds={v.indicators.threshold_study} />
 
       <section className="panel" data-testid="provenance">
         <h3>Where the numbers come from</h3>

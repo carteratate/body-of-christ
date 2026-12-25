@@ -11,30 +11,34 @@ const TABS = [
   ["/citations", "Citations"],
   ["/selection", "Selection"],
   ["/models", "Models"],
+  ["/thresholds", "Thresholds"],
 ] as const;
 
 export type Tab = (typeof TABS)[number][1];
 
 // The views. The scoring profile and baseline travel in the query string, so a
 // reweighting follows you from view to view, and Reset (or dropping the query) ends it.
-// The Selection and Models tabs appear only on a run that has such a study saved.
+// The Selection, Models and Thresholds tabs appear only on a run that has such a study saved.
 export function RunNav({
   runId,
   active,
   query,
   selection = false,
   models = false,
+  thresholds = false,
 }: {
   runId: string;
   active: Tab;
   query: string;
   selection?: boolean;
   models?: boolean;
+  thresholds?: boolean;
 }) {
+  const saved: Partial<Record<Tab, boolean>> = { Selection: selection, Models: models, Thresholds: thresholds };
   const base = `/runs/${encodeURIComponent(runId)}`;
   return (
     <nav className="tabs" aria-label="Views">
-      {TABS.filter(([, label]) => (label !== "Selection" || selection) && (label !== "Models" || models)).map(([path, label]) => (
+      {TABS.filter(([, label]) => saved[label] ?? true).map(([path, label]) => (
         <Link
           key={label}
           href={`${base}${path}${query ? `?${query}` : ""}`}

@@ -120,7 +120,8 @@ def _manifest(run_id: str, suite: str, frozen: Sequence[Frozen], arms: Sequence[
         arms=tuple(ArmConfig(
             arm_id=a.arm_id, label=a.label, hyde=True, dedicated_rerank=True, listwise_rerank=a.ranking != COHERE,
             settings={"experiment": experiment, "letter": a.letter, "plain": a.plain, "ranking": a.ranking,
-                      "source_cap": a.policy.source_cap, "guarantee": a.policy.guarantee, "quota": a.policy.quota},
+                      "source_cap": a.policy.source_cap, "guarantee": a.policy.guarantee, "quota": a.policy.quota,
+                      **({} if a.policy.floor is None else {"floor": a.policy.floor})},
         ) for a in arms),
         models=models, prompt_hashes={n: v["sha256"] for n, v in prompt_module.versions().items()},
         code_hashes={**code_hashes("listwise"), **code_hashes("postprocess")}, seeds={},

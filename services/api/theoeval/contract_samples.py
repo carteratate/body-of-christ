@@ -185,6 +185,10 @@ ALLOW_EMPTY = {
     "models.models.questions.left_out",
     "models.run.judge_version",
     "models.run.metric_version",
+    # the threshold study's rehearsal has too few questions to split in halves
+    "thresholds.study.setups[].choice.halves",
+    *(f"{name}.{f}" for name in ("thresholds", "thresholds_case")
+      for f in ("indicators.billing", "run.judge_version", "run.metric_version")),
     # the step-1 overview's optional fields, unused by the offline arms
     "step1_overview.arms[].pipeline",
     "step1_overview.exclusions",
@@ -228,7 +232,7 @@ def _selection_samples(home: Path) -> dict[str, Any]:
         if r.status_code != 200:
             raise RuntimeError(f"{path}: {r.status_code} {r.text[:200]}")
         out[name] = r.json()
-    out["models"] = _models_sample(home / "models")
+    out |= _models_sample(home / "models")
     out["selection_case"]["cards"] = dict(sorted(out["selection_case"]["cards"].items())[:2])
     return out
 
@@ -240,10 +244,13 @@ def _models_sample(home: Path) -> dict[str, Any]:
     from theoeval.model_comparison.rehearsal import rehearse
     from theoeval.model_comparison.spec import load
     from theoeval.readapi import make_app
+    from theoeval.threshold_study.study import write
 
     spec = load("exp007-screening", questions=["legacy-007", "legacy-019", "new-003", "new-019"], repetitions=2)
     asyncio.run(rehearse(spec, home))
-    r = TestClient(make_app(home)).get("/api/runs/exp007-rehearsal/selection/models")
+    asyncio.run(write("exp007-rehearsal", home))
+    client = TestClient(make_app(home))
+    r = client.get("/api/runs/exp007-rehearsal/selection/models")
     if r.status_code != 200:
         raise RuntimeError(f"models: {r.status_code} {r.text[:200]}")
     out = r.json()
@@ -255,7 +262,32 @@ def _models_sample(home: Path) -> dict[str, Any]:
         c["measures"] = {k: c["measures"][k] for k in ("Q", "R")}
         c["counts"] = {k: c["counts"][k] for k in ("works", "distinct")}
     out["references"] = dict(sorted(out["references"].items())[:2])
-    return out
+    return {"models": out, **_threshold_samples(client)}
+
+
+def _threshold_samples(client: TestClient) -> dict[str, Any]:
+    """The threshold study's two payloads, over the same rehearsal, with two setups and measures."""
+    base = "/api/runs/exp007-rehearsal/selection/thresholds"
+    whole = client.get(base).json()
+    study = whole["study"]
+    one = client.get(f"{base}/{study['questions'][0]['case_id']}").json()
+    study["measures"] = {k: study["measures"][k] for k in ("points", "weak")}
+    study["possible"] = {k: study["possible"][k] for k in ("points", "weak")}
+    study["setups"] = study["setups"][:2]
+    for s in study["setups"]:
+        s["curves"] = {k: s["curves"][k] for k in ("points", "weak")}
+        s["against_own"] = {k: s["against_own"][k] for k in ("0.0", "0.5")}
+        s["meaning"]["bars"] = {k: s["meaning"]["bars"][k] for k in ("0", "4")}
+    keep = [s["key"] for s in study["setups"]]
+    one["question"]["setups"] = {k: one["question"]["setups"][k] for k in keep}
+    one["guide"]["titles"] = {k: one["guide"]["titles"][k] for k in keep}
+    for p in one["question"]["passages"]:
+        p["scores"] = {k: p["scores"][k] for k in keep}
+    for s in one["question"]["setups"].values():
+        s["lost"] = dict(sorted(s["lost"].items())[:2])
+        for step in s["steps"]:
+            step["why"] = dict(sorted(step["why"].items())[:2])
+    return {"thresholds": whole, "thresholds_case": one}
 
 
 def build() -> dict[str, Any]:
