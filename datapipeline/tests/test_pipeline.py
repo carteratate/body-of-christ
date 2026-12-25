@@ -1,7 +1,7 @@
 import pytest
 from pipeline import (
     resolve_stages, validate_dependencies, estimate_enrich_cost,
-    all_execution_order, execution_plan, PipelineError,
+    execution_plan, PipelineError,
 )
 
 
@@ -31,8 +31,8 @@ def test_estimate_enrich_cost_uses_constants():
     assert est["input_tokens"] > 0 and est["output_tokens"] > 0
 
 
-def test_all_execution_order_has_global_gates_between_collections():
-    order = all_execution_order(["bible", "summa"])
+def test_a_run_of_every_stage_has_global_gates_between_collections():
+    order = execution_plan(resolve_stages(["all"]), ["bible", "summa"])
     stages = [s for s, _ in order]
     # per-collection enrich for both appears before the global annotation fit
     last_enrich = max(i for i, (s, c) in enumerate(order) if s == "enrich")
@@ -71,11 +71,6 @@ def test_execution_plan_global_only_needs_no_collection():
 def test_execution_plan_puts_bm25_index_after_the_global_fits():
     plan = execution_plan(["bm25-content-fit", "bm25-index"], ["bible"])
     assert plan == [("bm25-content-fit", None), ("bm25-index", "bible")]
-
-
-def test_all_execution_order_still_matches_the_full_plan():
-    cols = ["bible", "summa"]
-    assert all_execution_order(cols) == execution_plan(resolve_stages(["all"]), cols)
 
 
 def _lock_remote(monkeypatch):
@@ -197,10 +192,8 @@ def test_collection_all_checks_every_collection_before_any_write(monkeypatch):
     assert writes == ["medieval", "summa"]
 
 
-def test_dry_run_of_a_publishing_stage_runs_the_health_rules(monkeypatch, tmp_path):
-    import pipeline
+def test_dry_run_of_a_publishing_stage_runs_the_health_rules(monkeypatch):
     _health_stubs(monkeypatch, bad={"medieval"})
-    monkeypatch.setattr(pipeline, "CACHE_PATH", str(tmp_path / "cache.db"))
     with pytest.raises(ValueError, match="REFUSING"):
         _run(["--stage", "embed", "--collection", "medieval", "--dry-run"])
     _run(["--stage", "embed", "--collection", "summa", "--dry-run"])

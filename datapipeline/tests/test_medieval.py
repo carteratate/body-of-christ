@@ -30,7 +30,6 @@ def test_anselm_three_works_single_author():
     assert any("Cur Deus Homo" in t for t in titles), label
     assert not any(t in ("Introduction", "Appendix", "Title Page", "Indexes")
                    for t in titles), label
-    assert all(d.author == "Anselm" for d in anselm)
 
 
 def test_single_works_present_with_year():

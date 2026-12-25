@@ -184,13 +184,10 @@ def _walk(passages: list[tuple[str, str]], units: list[tuple[object, str]]) -> d
 
 def openings(build: "catechism.Build", source: dict, live: list[dict]) -> dict:
     key_to_line, line_to_para = _identity_maps(build.alignment)
-    numbered_line = {}
     old_units = []
     for line in cu.source_lines(source["page_nodes"]):
         ident = ("p", line.number) if line.number is not None else \
             line_to_para.get((line.node_id, line.index), (line.node_id, line.index))
-        if line.number is not None:
-            numbered_line[line.number] = ident
         if line.text:
             old_units.append((ident, line.text))
     # A live passage opening on a continuation line opens inside that paragraph.

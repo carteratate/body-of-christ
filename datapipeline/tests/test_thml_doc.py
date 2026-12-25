@@ -1,14 +1,4 @@
-from ingest.common import DISPLAY_PASSAGE_MAX_OVERSHOOT, split_display_passage
 from ingest.thml_doc import make_doc
-
-
-def test_cap_pieces_splits_oversized():
-    # Sentence-delimited prose (~5600 chars) so the splitter has real boundaries
-    # to break on — mirrors actual ThML passage content.
-    text = "Lorem ipsum dolor sit amet. " * 200
-    pieces = split_display_passage(text, 3500)
-    assert len(pieces) >= 2
-    assert all(len(p) <= 3500 + DISPLAY_PASSAGE_MAX_OVERSHOOT for p in pieces)
 
 
 def test_make_doc_uses_collection_in_id_and_year():

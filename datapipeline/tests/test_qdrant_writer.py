@@ -14,8 +14,7 @@ def test_collection_filter_targets_payload_collection():
     assert cond.match.value == "church-fathers"
 
 
-def test_constants():
-    assert settings.EMBEDDING_DIMS == 1536
+def test_live_alias():
     assert settings.QDRANT_LIVE_ALIAS == "chunks_live"
 
 

@@ -58,6 +58,7 @@ DATAPIPELINE = os.path.dirname(os.path.abspath(__file__))
 if DATAPIPELINE not in sys.path:
     sys.path.insert(0, DATAPIPELINE)
 
+from release.outline import read_rows  # noqa: E402
 from writers.apply import SNAPSHOT_ROOT, RemapLedger, snapshot_dir  # noqa: E402
 
 LEDGER_FILE = "user_remap_ledger.jsonl"
@@ -699,15 +700,10 @@ def _print_plan(plan: Plan, rows: bool) -> None:
             print(f"  {e['table']} {e['action']} ({e['rule']}) {json.dumps(key)} -> {json.dumps(where)}")
 
 
-def _load_jsonl(path: str) -> list[dict]:
-    with open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
-
-
 async def dry_run(conn, redirects_path: str | None = None, rows: bool = False) -> Plan:
     async with conn.transaction(readonly=True):
         if redirects_path:
-            loaded = _load_jsonl(redirects_path)
+            loaded = read_rows(redirects_path)
             redirects = [r for r in loaded if r["entity"] != "chapter"]
             chapters = [r for r in loaded if r["entity"] == "chapter"]
         else:

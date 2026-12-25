@@ -250,16 +250,8 @@ def test_incoming_files_are_locked_with_their_note(tree):
 
 def test_file_moved_unchanged_out_of_incoming_keeps_date_and_url(tree):
     sources, lock = tree
-    held = sources / "_incoming" / "encyclicals" / "new.html"
-    held.parent.mkdir(parents=True)
-    held.write_text("<p>new</p>", encoding="utf-8")
-    source_lock.write(sources, lock, COLLECTIONS, None, "2026-10-05", fetched=True)
-    entries = json.loads(lock.read_text())
-    for e in entries:
-        if e["path"] == "_incoming/encyclicals/new.html":
-            e["url"] = "https://example.org/new"
-    lock.write_text(json.dumps(entries), encoding="utf-8")
-
+    held = _stage(sources, lock, "encyclicals/new.html", "<p>new</p>",
+                  "https://example.org/new")
     held.rename(sources / "encyclicals" / "new.html")
     source_lock.write(sources, lock, COLLECTIONS, None, "2026-11-01")
     by_path = {e["path"]: e for e in json.loads(lock.read_text())}

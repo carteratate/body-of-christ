@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 
+from stages import bm25_content_fit
 from stages.enrich_io import annotation_prose
 
 DEFAULT_OUT = "bm25_annotation_model.bin"
@@ -37,12 +38,4 @@ async def load_annotation_corpus(conn) -> list[str]:
 
 
 def fit(corpus: list[str], out_path: str = DEFAULT_OUT) -> None:
-    """Persist the pinned BM25 config to `out_path` as JSON.
-
-    `corpus` has no effect on the persisted config (see module docstring) — it is only
-    sanity-checked to be non-empty, matching the calling convention future tasks expect.
-    """
-    if not corpus:
-        raise ValueError("fit() requires a non-empty corpus")
-    with open(out_path, "w") as f:
-        json.dump(_MODEL_CONFIG, f)
+    bm25_content_fit.fit(corpus, out_path)

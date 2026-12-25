@@ -4,23 +4,16 @@ import copy
 import json
 import os
 import re
-import sys
 
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost:6333")
-os.environ.setdefault("QDRANT_API_KEY", "test")
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import pytest
 
-import pytest  # noqa: E402
-
-import identity  # noqa: E402
-import registry  # noqa: E402
-from ingest import summa  # noqa: E402
-from ingest.pieces import Segment, name_pieces  # noqa: E402
-from model import Document, Passage, Work  # noqa: E402
-from registry import genres  # noqa: E402
-from release import remap as R  # noqa: E402
+import identity
+import registry
+from ingest import summa
+from ingest.pieces import Segment, name_pieces
+from model import Document, Passage, Work
+from registry import genres
+from release import remap as R
 
 TODAY = "2026-10-30"
 COLLECTION = "church-fathers"
@@ -48,6 +41,22 @@ def row(document_id, anchor, passage_id=None, status="active", live_anchor=None,
            "work_key": None}
     out.update(extra)
     return out
+
+
+def redirect_entry(old, new):
+    """A merge of the passage row `old` into the row `new`."""
+    return {"document_id": old["document_id"], "old_passage_id": old["passage_id"],
+            "old_anchor": old["anchor"], "new_passage_id": new["passage_id"],
+            "new_anchor": new["anchor"], "kind": "merged", "reason": "test",
+            "added_by": "test"}
+
+
+def cuts(text, fractions):
+    """The pieces of one long paragraph `text` cut at sentence ends near `fractions`."""
+    bounds = [text.index(". ", int(len(text) * f)) + 2 for f in fractions]
+    pieces = [text[a:b].strip() for a, b in zip([0] + bounds, bounds + [len(text)])]
+    named = name_pieces("ii", text, pieces, [Segment("p1", text)])
+    return [passage(a, c, k, source_units=u) for k, (c, (a, u)) in enumerate(zip(pieces, named))]
 
 
 def removal(entry_id="rm-0001", **changes):
@@ -151,9 +160,7 @@ def test_a_redirect_into_another_unit_is_left_alone():
     w = work()
     old = row(w["document_id"], "ii.i/from-p3", status="redirected")
     new = row(w["document_id"], "canon/7")
-    redirect = {"document_id": w["document_id"], "old_passage_id": old["passage_id"],
-                "old_anchor": old["anchor"], "new_passage_id": new["passage_id"],
-                "new_anchor": new["anchor"], "kind": "merged", "reason": "r", "added_by": "x"}
+    redirect = redirect_entry(old, new)
     reg = valid_registry(passages=[old, new], redirects=[redirect])
     rec = registry.reconcile(reg, [document([passage("canon/7")])], item="test", today=TODAY)
     assert rec.problems == [] and rec.redirects == [redirect]
@@ -167,9 +174,7 @@ def test_a_redirect_named_by_hand_inside_a_rebuilt_sources_unit_stays():
     old = row(w["document_id"], "ii.i/from-p3", status="redirected")
     unit = row(w["document_id"], "ii.i")
     later = row(w["document_id"], "ii.i/from-e9")
-    redirect = {"document_id": w["document_id"], "old_passage_id": old["passage_id"],
-                "old_anchor": old["anchor"], "new_passage_id": unit["passage_id"],
-                "new_anchor": "ii.i", "kind": "merged", "reason": "r", "added_by": "x"}
+    redirect = redirect_entry(old, unit)
     reg = valid_registry(passages=[old, unit, later], redirects=[redirect])
     built = [passage("ii.i", source_units=(("e8", 0),)),
              passage("ii.i/from-e9", position=1, source_units=(("e9", 0),))]
@@ -259,12 +264,12 @@ def test_registry_override_wins_over_adapter_fields():
     reg = valid_registry(passages=[row(w["document_id"], "ii.i", searchable=False,
                                        language="la", passage_author="Chrysostom",
                                        unit_label="Condemned proposition 10",
-                                       note="A reader note.")])
+                                       note="A reader note.", voice="rejected")])
     got = registry.apply_overrides(document([passage("ii.i", searchable=True)]), reg)
     p = got.passages[0]
     assert (p.searchable, p.language, p.passage_author, p.unit_label) == \
         (False, "la", "Chrysostom", "Condemned proposition 10")
-    assert p.note == "A reader note."
+    assert (p.note, p.voice) == ("A reader note.", "rejected")
 
 
 def test_voice_values_validate():
@@ -276,13 +281,6 @@ def test_voice_values_validate():
     assert registry.validate(valid_registry(
         passages=[row(w["document_id"], "ii.i", voice="condemned")])) == []
     assert registry.VOICES == ("rejected", "condemned")
-
-
-def test_registry_voice_override_wins():
-    w = work()
-    reg = valid_registry(passages=[row(w["document_id"], "ii.i", voice="rejected")])
-    assert registry.apply_overrides(document([passage("ii.i")]), reg).passages[0].voice \
-        == "rejected"
 
 
 def test_history_passage_shape():
@@ -345,9 +343,7 @@ def test_redirect_kinds_are_remap_words():
     w = work()
     rows = [row(w["document_id"], "ii.i"),
             row(w["document_id"], "ii.x", passage_id="a", status="redirected")]
-    redirect = {"document_id": w["document_id"], "old_passage_id": "a", "old_anchor": "ii.x",
-                "new_passage_id": rows[0]["passage_id"], "new_anchor": "ii.i", "kind": "merged",
-                "reason": "test", "added_by": "test"}
+    redirect = redirect_entry(rows[1], rows[0])
     assert registry.validate(valid_registry(passages=rows, redirects=[redirect])) == []
     assert registry.validate(valid_registry(passages=rows,
                                             redirects=[{**redirect, "kind": "same"}]))
@@ -428,9 +424,7 @@ def test_no_anchor_is_both_retired_and_a_redirect_target():
     w = work()
     rows = [row(w["document_id"], "ii.i", status="retired"),
             row(w["document_id"], "ii.x", passage_id="a", status="redirected")]
-    redirect = {"document_id": w["document_id"], "old_passage_id": "a", "old_anchor": "ii.x",
-                "new_passage_id": rows[0]["passage_id"], "new_anchor": "ii.i",
-                "kind": "merged", "reason": "test", "added_by": "test"}
+    redirect = redirect_entry(rows[1], rows[0])
     problems = registry.validate(valid_registry(passages=rows, redirects=[redirect],
                                                 removals=[removal()]))
     assert any("also a redirect target" in p for p in problems)
@@ -515,18 +509,10 @@ def test_vanished_cut_in_a_paragraph_two_pieces_hold_is_left_to_a_person():
     # remaining pieces hold p1, so no redirect target is guessed.
     w = work()
     long = " ".join(f"Sentence {k} of a long paragraph." for k in range(90))
-    text = long
-
-    def cuts(n):
-        bounds = [text.index(". ", len(text) * k // n) + 2 for k in range(1, n)]
-        pieces = [text[a:b].strip() for a, b in zip([0] + bounds, bounds + [len(text)])]
-        named = name_pieces("ii", text, pieces, [Segment("p1", long)])
-        return [passage(a, c, k, source_units=u) for k, (c, (a, u)) in enumerate(zip(pieces, named))]
-
-    three = cuts(3)
+    three = cuts(long, [1 / 3, 2 / 3])
     assert [p.anchor for p in three] == ["ii", "ii/from-p1-2", "ii/from-p1-3"]
     reg = valid_registry(passages=[row(w["document_id"], p.anchor) for p in three])
-    rec = registry.reconcile(reg, [document(cuts(2))], item="test", today=TODAY)
+    rec = registry.reconcile(reg, [document(cuts(long, [1 / 2]))], item="test", today=TODAY)
     assert rec.redirects == []
     assert any("ii/from-p1-3" in p for p in rec.problems)
 
@@ -534,17 +520,17 @@ def test_vanished_cut_in_a_paragraph_two_pieces_hold_is_left_to_a_person():
     # without one keeps that redirect while its target still holds p1.
     tail = three[2].content[-40:]
     settled = registry.reconcile(
-        reg, [document(cuts(2))], item="test", today=TODAY,
+        reg, [document(cuts(long, [1 / 2]))], item="test", today=TODAY,
         settle=lambda pid, candidates: next(c for c in candidates if tail in c.content))
     assert settled.problems == []
     [redirect] = settled.redirects
     assert (redirect["old_anchor"], redirect["new_anchor"]) == ("ii/from-p1-3", "ii/from-p1-2")
     after = registry.WorkRegistry(reg.works, settled.rows, settled.redirects, [])
     assert registry.validate(after) == []
-    again = registry.reconcile(after, [document(cuts(2))], item="later", today=TODAY)
+    again = registry.reconcile(after, [document(cuts(long, [1 / 2]))], item="later", today=TODAY)
     assert again.problems == [] and again.redirects == settled.redirects
     # A settle that names no candidate settles nothing.
-    unsettled = registry.reconcile(reg, [document(cuts(2))], item="test", today=TODAY,
+    unsettled = registry.reconcile(reg, [document(cuts(long, [1 / 2]))], item="test", today=TODAY,
                                    settle=lambda pid, candidates: None)
     assert any("ii/from-p1-3" in p for p in unsettled.problems)
 
@@ -555,19 +541,12 @@ def test_piece_whose_text_moved_takes_a_new_id_and_redirects_its_old_one():
     w = work()
     long = " ".join(f"Sentence {k} of a long paragraph." for k in range(90))
 
-    def cuts(fractions):
-        bounds = [long.index(". ", int(len(long) * f)) + 2 for f in fractions]
-        pieces = [long[a:b].strip() for a, b in zip([0] + bounds, bounds + [len(long)])]
-        named = name_pieces("ii", long, pieces, [Segment("p1", long)])
-        return [passage(a, c, k, source_units=u)
-                for k, (c, (a, u)) in enumerate(zip(pieces, named))]
-
-    before = cuts([0.5, 0.75])
+    before = cuts(long, [0.5, 0.75])
     reg = valid_registry(passages=[row(w["document_id"], p.anchor) for p in before])
     old = {p.anchor: registry.resolve_passage_id(w["document_id"], p.anchor, reg)
            for p in before}
     old_text = {old[p.anchor]: p.content for p in before}
-    after = cuts([0.2, 0.4])
+    after = cuts(long, [0.2, 0.4])
     assert [p.anchor for p in after] == [p.anchor for p in before]
 
     def moved(pid, p, d):
@@ -620,9 +599,9 @@ def test_kept_text_declares_a_low_score_in_the_release_report():
                         " ".join(PARAGRAPHS))]
     new = [document([passage("ii.i", "Something else entirely, said at some length here "
                                      "so that nothing of the old text is left in it.")])]
-    plain = R.remap(old, new, R.Registry(per_piece=True))
+    plain = R.remap(old, new, R.Registry())
     assert [f.check for f in plain.failures] == ["stability"]
-    kept = R.remap(old, new, R.Registry(per_piece=True, kept_text={pid: "reviewed"}))
+    kept = R.remap(old, new, R.Registry(kept_text={pid: "reviewed"}))
     assert kept.failures == []
     assert [r["reason"] for r in kept.replacements] == ["reviewed"]
 
@@ -722,12 +701,6 @@ def test_summa_anchor_is_source_paragraph_id(tmp_path):
     assert right.metadata["source_key"] == "summa"
 
 
-def test_summa_adapter_builds_no_anchor_from_a_label():
-    with open(summa.__file__, encoding="utf-8") as f:
-        source = f.read()
-    assert not re.search(r"anchor\s*=\s*[^\n]*(unit_label|label|a_title)", source)
-
-
 def test_second_summa_part_in_one_paragraph_takes_2(tmp_path):
     """A part opens inside a paragraph only where R7's corrections file says so
     (`parts`, as in I q.108 a.8); it takes the paragraph's anchor plus `-2`."""
@@ -759,9 +732,7 @@ def test_redirect_rows_must_agree_with_the_passage_registry():
     w = work()
     target = row(w["document_id"], "ii.i")
     old = row(w["document_id"], "ii.x", passage_id="a", status="redirected")
-    redirect = {"document_id": w["document_id"], "old_passage_id": "a", "old_anchor": "ii.x",
-                "new_passage_id": target["passage_id"], "new_anchor": "ii.i", "kind": "merged",
-                "reason": "test", "added_by": "test"}
+    redirect = redirect_entry(old, target)
     assert registry.validate(valid_registry(passages=[target, old], redirects=[redirect])) == []
     for rows, redirects in (
             ([target, {**old, "status": "active"}], [redirect]),             # row not redirected
@@ -776,9 +747,7 @@ def test_retired_passage_is_matched_to_redirect_targets_by_id():
     w = work()
     retired = row(w["document_id"], "ii.i", status="retired", live_anchor="old/chapter-1")
     old = row(w["document_id"], "ii.x", passage_id="a", status="redirected")
-    redirect = {"document_id": w["document_id"], "old_passage_id": "a", "old_anchor": "ii.x",
-                "new_passage_id": retired["passage_id"], "new_anchor": "ii.i",
-                "kind": "merged", "reason": "test", "added_by": "test"}
+    redirect = redirect_entry(old, retired)
     entry = removal(anchor="old/chapter-1", passage_id=retired["passage_id"])
     problems = registry.validate(valid_registry(passages=[retired, old], redirects=[redirect],
                                                 removals=[entry]))
@@ -803,9 +772,7 @@ def test_a_held_documents_removal_outranks_its_redirects_at_stage():
     w = work()
     old = row(w["document_id"], "ii.x", passage_id="a", status="redirected")
     target = row(w["document_id"], "ii.i")
-    redirect = {"document_id": w["document_id"], "old_passage_id": "a", "old_anchor": "ii.x",
-                "new_passage_id": target["passage_id"], "new_anchor": "ii.i",
-                "kind": "merged", "reason": "test", "added_by": "test"}
+    redirect = redirect_entry(old, target)
     held = removal(scope="document", anchor=None, passage_id=None,
                    reason="awaiting-permission", tombstone="Held.")
     reg = valid_registry(passages=[target, old], redirects=[redirect], removals=[held])

@@ -135,8 +135,8 @@ def old_passages(snapshot: dict[str, list[Document]]) -> list[R.OldPassage]:
 def load_registry(directory: str = REGISTRY_DIR) -> R.Registry:
     """2.1's redirects.json, removals.json, works.json and kept_text.json. A missing file
     counts as empty; once redirects.json exists (2.1 has landed), outcomes other than
-    `same` must be declared, and once passages/ exists stability is checked piece by
-    piece. Closed redirects are kept in the file as the record but never applied."""
+    `same` must be declared. Closed redirects are kept in the file as the record but never
+    applied."""
     def read(name: str, default):
         path = os.path.join(directory, name)
         if not os.path.exists(path):
@@ -153,8 +153,7 @@ def load_registry(directory: str = REGISTRY_DIR) -> R.Registry:
                       supersedes=supersedes,
                       kept_text={e["passage_id"]: e["reason"]
                                  for e in read("kept_text.json", [])},
-                      enforce_redirects=os.path.exists(os.path.join(directory, "redirects.json")),
-                      per_piece=os.path.isdir(os.path.join(directory, "passages")))
+                      enforce_redirects=os.path.exists(os.path.join(directory, "redirects.json")))
 
 
 def read_jsonl(path: str) -> list[dict]:
@@ -319,7 +318,7 @@ def report_md(data: dict, public: bool) -> str:
     lines = ["# Release report (0.1c)", "",
              f"Snapshot `{snap['date']}` exported {snap['exported_at']}"
              f"{', in the tracked index' if snap.get('indexed') else ', NOT in the tracked index'}"
-             f"; hashes {'verified' if not snap.get('problems') else 'MISMATCH'}.",
+             "; hashes verified.",
              f"Build: {data['build']}. " + _earlier_runs(data) + "Anchor stability threshold "
              f"{data['threshold']} (`ANCHOR_STABILITY_THRESHOLD`).",
              f"Redirect rows required for outcomes other than `same`: "

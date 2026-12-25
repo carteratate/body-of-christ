@@ -1,9 +1,8 @@
 """The stage-then-apply writer (corpus-cleanup 2.2w) against a real PostgreSQL and an
 in-memory Qdrant.
 
-Acceptance checks: docs/corpus-cleanup/P2-P3-schema-reader-policy.md, item 2.2w. This
-part covers stage, report, status and discard; the apply, switch, rollback and cleanup
-checks arrive with them.
+Acceptance checks: docs/corpus-cleanup/P2-P3-schema-reader-policy.md, item 2.2w. Covers
+stage, report, status and discard; test_apply_rollback.py covers the rest.
 """
 from __future__ import annotations
 
@@ -20,16 +19,9 @@ from publication import StageRequest, StageRefused
 from tests import pg_corpus
 from writers import reader_writer
 from tests.stage_world import (DOC_A, DOC_B, DOC_S, LIVE, World, contents_tree, passage,
-                               pid)
+                               pid, removal)
 
 STAGE = StageRequest(release="test-release", collections=("medieval",))
-
-
-@pytest.fixture(scope="module")
-def cluster():
-    cluster, stop = pg_corpus.start()
-    yield cluster
-    stop()
 
 
 @pytest.fixture()
@@ -41,11 +33,6 @@ async def world(cluster, tmp_path):
 
 def _doc(world, document_id) -> Document:
     return next(d for d in world.build if d.id == document_id)
-
-
-def _removal(**entry) -> dict:
-    return {"collection": "medieval", "church_act": None, "anchor": None,
-            "passage_id": None, **entry}
 
 
 # --------------------------------------------------------------------------- stage
@@ -96,7 +83,7 @@ async def test_only_unknown_units_get_new_ids(world):
 async def test_removed_ids_get_tombstones_from_the_registry(world):
     """A `passage` entry yields reason_code, public_reason, the rendered Church act and
     the derived rule; the live passage is no longer staged."""
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0900", scope="passage", document_id=DOC_A, anchor="a/4",
         passage_id=pid(DOC_A, "a/4"), reason="rule-b",
         tombstone="Removed: a later forgery.",
@@ -117,14 +104,14 @@ async def test_removed_ids_get_tombstones_from_the_registry(world):
 
 
 async def test_a_span_entry_yields_no_tombstone(world):
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0901", scope="span", document_id=DOC_A, anchor="a/1", reason="debris",
         tombstone=None, span={"rule": "x", "count": 1}))
     assert (await world.runner().stage(STAGE)).tombstones == 0
 
 
 async def test_a_document_entry_retires_the_document_and_each_passage(world):
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0902", scope="document", document_id=DOC_B, reason="awaiting-permission",
         tombstone="Held until permission is granted."))
     result = await world.runner().stage(STAGE)
@@ -704,7 +691,7 @@ async def _report(world, tmp_path, recorded=None):
 async def test_report_passes_and_records_the_hashes(world, tmp_path):
     from release import staged
 
-    world.registry.removals.append(_removal(
+    world.registry.removals.append(removal(
         id="rm-0903", scope="passage", document_id=DOC_A, anchor="a/4",
         passage_id=pid(DOC_A, "a/4"), reason="debris", tombstone="Removed."))
     _doc(world, DOC_A).passages.pop()
@@ -859,9 +846,7 @@ async def test_discard_asks_for_stage_and_drops_staging(world, monkeypatch, caps
 
     await world.runner().stage(STAGE)
 
-    async def connect():
-        return await world.connect()
-    monkeypatch.setattr(publish, "_connect", connect)
+    monkeypatch.setattr(publish, "_connect", world.connect)
     asked = []
 
     def guard(action, collection, release, step, lock=None, targets=None):
@@ -888,9 +873,7 @@ async def test_a_delayed_discard_never_drops_another_release(world, monkeypatch)
 
     await world.runner().stage(STAGE)
 
-    async def connect():
-        return await world.connect()
-    monkeypatch.setattr(publish, "_connect", connect)
+    monkeypatch.setattr(publish, "_connect", world.connect)
     monkeypatch.setattr(publish_lock, "assert_live_write_allowed", lambda *a, **k: None)
     read = publish._publish_row
     calls = []

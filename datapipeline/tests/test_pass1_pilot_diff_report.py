@@ -1,21 +1,9 @@
-import os
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-os.environ.setdefault("ANTHROPIC_API_KEY", "sk-ant-test")
-
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-import pytest
 from model import Document, Passage
 from scripts.pass1_pilot_diff_report import (
     _content_words, jaccard, distribution, FacetRecord, CollectionStats,
     _generate_with_instrumentation, build_report, run,
 )
+from tests.enrichment_stubs import StubGenClient, valid_facet_dict
 
 
 # --- pure helpers ---
@@ -51,19 +39,6 @@ def test_distribution_basic():
 
 # --- _generate_with_instrumentation ---
 
-def _good_facet(tag="0"):
-    return {
-        "text": f"Raw working treatment {tag} with extra detail for testing purposes today.",
-        "takeaway": (
-            f"This passage establishes David's kingship through a theological claim "
-            f"labeled {tag} that remains distinct from any other reading, grounded "
-            f"firmly in the surrounding narrative context and consistent with sound "
-            f"doctrine throughout."
-        ),
-        "question": f"q{tag}",
-    }
-
-
 def _bad_facet(tag="0"):
     # Takeaway is a verbatim copy of the working text -> fails anti_copy, one of
     # the two takeaway checks that survived the Pass 1 prompt loosening.
@@ -71,90 +46,62 @@ def _bad_facet(tag="0"):
             "question": f"q{tag}"}
 
 
-class _AlwaysGoodClient:
-    def __init__(self):
-        self.calls = 0
-
+class _BadThenGoodClient(StubGenClient):
     async def generate(self, system, context, temperature=None, retry_errors=None,
                        thinking=False, effort=None):
-        self.calls += 1
-        from enrichment.schema import GenerationOutput
-        from enrichment.client import Usage
-        return GenerationOutput.model_validate(
-            {"facets": [_good_facet("0"), _good_facet("1")]}), Usage(10, 5)
-
-    async def close(self):
-        pass
-
-
-class _BadThenGoodClient:
-    def __init__(self):
-        self.calls = 0
-
-    async def generate(self, system, context, temperature=None, retry_errors=None,
-                       thinking=False, effort=None):
-        self.calls += 1
+        self.gen_calls += 1
         from enrichment.schema import GenerationOutput
         from enrichment.client import Usage
         if retry_errors is None:
             return GenerationOutput.model_validate(
-                {"facets": [_bad_facet("0"), _good_facet("1")]}), Usage(10, 5)
+                {"facets": [_bad_facet("0"), valid_facet_dict("1")]}), Usage(10, 5)
         return GenerationOutput.model_validate(
-            {"facets": [_good_facet("0"), _good_facet("1")]}), Usage(10, 5)
+            {"facets": [valid_facet_dict("0"), valid_facet_dict("1")]}), Usage(10, 5)
 
 
-class _AlwaysBadClient:
-    def __init__(self):
-        self.calls = 0
-
+class _AlwaysBadClient(StubGenClient):
     async def generate(self, system, context, temperature=None, retry_errors=None,
                        thinking=False, effort=None):
-        self.calls += 1
+        self.gen_calls += 1
         from enrichment.schema import GenerationOutput
         from enrichment.client import Usage
         return GenerationOutput.model_validate(
-            {"facets": [_bad_facet("0"), _good_facet("1")]}), Usage(10, 5)
+            {"facets": [_bad_facet("0"), valid_facet_dict("1")]}), Usage(10, 5)
 
 
-PASSAGE_CONTENT = "some passage content for testing"
-
-
-@pytest.mark.asyncio
 async def test_instrumentation_no_retry_when_all_good():
-    client = _AlwaysGoodClient()
+    client = StubGenClient()
     final, first_failures, retried, retry_ok, count = await _generate_with_instrumentation(
-        client, "sys", "ctx", PASSAGE_CONTENT)
+        client, "sys", "ctx")
     assert final is not None
     assert first_failures == {}
     assert retried is False
     assert retry_ok is None
     assert count == 2
-    assert client.calls == 1
+    assert client.gen_calls == 1
 
 
-@pytest.mark.asyncio
 async def test_instrumentation_retries_and_succeeds():
     client = _BadThenGoodClient()
     final, first_failures, retried, retry_ok, count = await _generate_with_instrumentation(
-        client, "sys", "ctx", PASSAGE_CONTENT)
+        client, "sys", "ctx")
     assert final is not None
     assert 0 in first_failures
     assert retried is True
     assert retry_ok is True
     assert count == 2
-    assert client.calls == 2
+    assert client.gen_calls == 2
 
 
-@pytest.mark.asyncio
 async def test_instrumentation_retries_and_still_fails():
     client = _AlwaysBadClient()
     final, first_failures, retried, retry_ok, count = await _generate_with_instrumentation(
-        client, "sys", "ctx", PASSAGE_CONTENT)
+        client, "sys", "ctx")
     assert final is None
     assert 0 in first_failures
     assert retried is True
     assert retry_ok is False
-    assert client.calls == 2
+    assert client.gen_calls == 2
 
 
 # --- build_report ---
@@ -180,7 +127,6 @@ def test_build_report_handles_no_facet_records():
 
 # --- end-to-end with a stub client ---
 
-@pytest.mark.asyncio
 async def test_run_end_to_end_against_single_mocked_chunk(tmp_path, monkeypatch):
     p = Passage(content="In the beginning God created the heavens and the earth.",
                reference="Gen 1:1", anchor="genesis/1/1", chapter_key="genesis/1",
@@ -190,7 +136,7 @@ async def test_run_end_to_end_against_single_mocked_chunk(tmp_path, monkeypatch)
     monkeypatch.setattr("stages.parse.parse", lambda collection: [doc])
     monkeypatch.setattr(
         "enrichment.client.EnrichmentClient",
-        lambda api_key, model, concurrency: _AlwaysGoodClient(),
+        lambda api_key, model, concurrency: StubGenClient(),
     )
 
     csv_path = tmp_path / "chunks.csv"
