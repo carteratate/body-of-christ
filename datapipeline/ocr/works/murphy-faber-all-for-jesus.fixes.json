@@ -1,0 +1,3049 @@
+[
+ {
+  "passage": "0001",
+  "find": "a memorial of\n\nmy gratitude",
+  "replace": "a memorial of my gratitude",
+  "why": "p. v: paragraph wrongly split by the OCR; no indent in print. Checked against the page image."
+ },
+ {
+  "passage": "0001",
+  "find": "our common VI DEDICATION.\n\nfather,",
+  "replace": "our common father,",
+  "why": "p. vi: page number and running head 'vi DEDICATION.' run into the text across the page turn; removed, sentence joined. Checked against the page image."
+ },
+ {
+  "passage": "0002",
+  "find": "Saviour, and\n\nDEDICATION. VH\n\nits life-like",
+  "replace": "Saviour, and its life-like",
+  "why": "p. vii: running head 'DEDICATION. vii' run into the text across the page turn; removed, sentence joined. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "no vena",
+  "replace": "novena",
+  "why": "p. vii: OCR 'no vena' for 'novena'. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "Feed. W. Faber,\n\nFeast of St. Anthony of Padua, Cong. Orat",
+  "replace": "Fred. W. Faber,\n\nCong. Orat\n\nFeast of St. Anthony of Padua, 1853.",
+  "why": "p. vii: OCR 'Feed.' for 'Fred.'; the signature's lines and the date's were run together, and the date's second line '1853.' had been filed as a note. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "I wpuld especially",
+  "replace": "I would especially",
+  "why": "p. 1: OCR 'I wpuld especially' for 'I would especially'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "the oerfection of love",
+  "replace": "the perfection of love",
+  "why": "p. 1: OCR 'the oerfection of love' for 'the perfection of love'. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "trying to be good there, such I speak",
+  "replace": "trying to be good there, and to sanctify themselves in ordinary vocations. It is to such I speak",
+  "why": "p. 1: the page's last line, 'and to sanctify themselves in ordinary vocations. It is to', had been filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "a trifle more\n\nwarmly",
+  "replace": "a trifle more warmly",
+  "why": "p. 2: paragraph wrongly split by the OCR; no indent in print. Checked against the page image."
+ },
+ {
+  "passage": "0004",
+  "find": "St. Philip Deri's Day",
+  "replace": "St. Philip Neri's Day",
+  "why": "p. 2: OCR \"St. Philip Deri's Day\" for \"St. Philip Neri's Day\". Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "guide myself in, doing so",
+  "replace": "guide myself in doing so",
+  "why": "p. 3: a speck after 'in' read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0005",
+  "find": "my subject was\n\nmy success",
+  "replace": "my subject was my success",
+  "why": "p. 4: paragraph wrongly split by the OCR; no indent in print. Checked against the page image."
+ },
+ {
+  "passage": "0007",
+  "find": "who - have made",
+  "replace": "who have made",
+  "why": "p. 6: a speck at the line end read as a dash. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "1854. ALL FOR JESUS.",
+  "replace": "1854.\n\nALL FOR JESUS.",
+  "why": "p. 11: the book's title on p. 11 is its own line, run into the date that closes the preface on p. 6. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "OF JESTJS.",
+  "replace": "OF JESUS.",
+  "why": "p. 11: OCR 'OF JESTJS.' for 'OF JESUS.'. Checked against the page image."
+ },
+ {
+  "passage": "0008",
+  "find": "to us everything of His",
+  "replace": "to us every thing of His",
+  "why": "p. 11: 'every' and 'thing' are two words over the line end, with no hyphen in print. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "has ageiats everywhere",
+  "replace": "has agents everywhere",
+  "why": "p. 16: OCR 'has ageiats everywhere' for 'has agents everywhere'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "divine lor* is",
+  "replace": "divine love is",
+  "why": "p. 17: OCR 'divine lor* is' for 'divine love is'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "the chiet interests",
+  "replace": "the chief interests",
+  "why": "p. 17: OCR 'the chiet interests' for 'the chief interests'. Checked against the page image."
+ },
+ {
+  "passage": "0014",
+  "find": "to be Viated",
+  "replace": "to be hated",
+  "why": "p. 17: OCR 'to be Viated' for 'to be hated'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "witli its",
+  "replace": "with its",
+  "why": "p. 19: OCR 'witli its' for 'with its'. Checked against the page image."
+ },
+ {
+  "passage": "0016",
+  "find": "voluntaiy penance",
+  "replace": "voluntary penance",
+  "why": "p. 19: OCR 'voluntaiy penance' for 'voluntary penance'. Checked against the page image."
+ },
+ {
+  "passage": "0019",
+  "find": "not a threatre or",
+  "replace": "not a theatre or",
+  "why": "p. 24: misprint in the print, 'threatre' for 'theatre', corrected. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "as He lias revealed",
+  "replace": "as He has revealed",
+  "why": "p. 25: OCR 'as He lias revealed' for 'as He has revealed'. Checked against the page image."
+ },
+ {
+  "passage": "0020",
+  "find": "we are seeking-after",
+  "replace": "we are seeking after",
+  "why": "p. 25: two words over the line end, with no hyphen in print. Checked against the page image."
+ },
+ {
+  "passage": "0021",
+  "find": "They- pass",
+  "replace": "They pass",
+  "why": "p. 26: a speck after 'They' read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0024",
+  "find": "Thou earnest to",
+  "replace": "Thou camest to",
+  "why": "p. 29: OCR 'Thou earnest to' for 'Thou camest to'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "an opportunit}T of",
+  "replace": "an opportunity of",
+  "why": "p. 30: OCR 'an opportunit}T of' for 'an opportunity of'. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "real faith' in",
+  "replace": "real faith in",
+  "why": "p. 30: a speck after 'faith' read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0025",
+  "find": "faith in Mar}'.",
+  "replace": "faith in Mary.",
+  "why": "p. 31: OCR \"faith in Mar}'.\" for 'faith in Mary.'. Checked against the page image."
+ },
+ {
+  "passage": "0028",
+  "find": "some b}r becoming",
+  "replace": "some by becoming",
+  "why": "p. 35: OCR 'some b}r becoming' for 'some by becoming'. Checked against the page image."
+ },
+ {
+  "passage": "0029",
+  "find": "this iu mind",
+  "replace": "this in mind",
+  "why": "p. 37: OCR 'this iu mind' for 'this in mind'. Checked against the page image."
+ },
+ {
+  "passage": "0031",
+  "find": "angry committees, and sin, we break",
+  "replace": "angry committees, and sin; we break",
+  "why": "p. 38: broken type in the print: the semicolon of the series has lost its dot and shows as a comma (spaced as a semicolon); corrected. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "CHAPTER!i.",
+  "replace": "CHAPTER II.",
+  "why": "p. 40: OCR 'CHAPTER!i.' for 'CHAPTER II.'. Checked against the page image."
+ },
+ {
+  "passage": "0032",
+  "find": "seem but days,\n\nthe greatness",
+  "replace": "seem but days, for the greatness",
+  "why": "p. 40: 'for', under a library stamp in the scan, was lost, and the paragraph wrongly split. Checked against the page image."
+ },
+ {
+  "passage": "0035",
+  "find": "in ex. cess or",
+  "replace": "in excess or",
+  "why": "p. 43: line-end hyphen of 'ex-|cess' read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "dear to th& Sacred",
+  "replace": "dear to the Sacred",
+  "why": "p. 43: OCR 'dear to th& Sacred' for 'dear to the Sacred'. Checked against the page image."
+ },
+ {
+  "passage": "0036",
+  "find": "was rilled with",
+  "replace": "was filled with",
+  "why": "p. 44: OCR 'was rilled with' for 'was filled with'. Checked against the page image."
+ },
+ {
+  "passage": "0037",
+  "find": "gayeties of the world, that in a relaxed",
+  "replace": "gayeties of the world, than in a relaxed",
+  "why": "p. 44: misprint in the print, 'that' for 'than' after a comparative; corrected. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "(Sancta Sophia, i. 175.)",
+  "replace": "(Sancta Sophia. i. 175.)",
+  "why": "p. 46: OCR '(Sancta Sophia, i. 175.)' for '(Sancta Sophia. i. 175.)'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "in the spirit.'1'' In religious",
+  "replace": "in the spirit.\" In religious",
+  "why": "p. 46: OCR \"in the spirit.'1'' In religious\" for 'in the spirit.\" In religious'. Checked against the page image."
+ },
+ {
+  "passage": "0039",
+  "find": "quietl}' and",
+  "replace": "quietly and",
+  "why": "p. 46: OCR \"quietl}' and\" for 'quietly and'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "as with a net. t He",
+  "replace": "as with a net. He",
+  "why": "p. 48: a speck was read as a letter. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "view of eveiy thing",
+  "replace": "view of every thing",
+  "why": "p. 48: OCR 'view of eveiy thing' for 'view of every thing'. Checked against the page image."
+ },
+ {
+  "passage": "0040",
+  "find": "something-he loves",
+  "replace": "something he loves",
+  "why": "p. 48: a speck was read as a hyphen; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0042",
+  "find": "thrown- in",
+  "replace": "thrown in",
+  "why": "p. 50: a speck was read as a hyphen; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0044",
+  "find": "»Is it not",
+  "replace": "Is it not",
+  "why": "p. 52: a speck was read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0045",
+  "find": "fathom the honor of it",
+  "replace": "fathom the horror of it",
+  "why": "p. 52: OCR 'fathom the honor of it' for 'fathom the horror of it'. Checked against the page image."
+ },
+ {
+  "passage": "0046",
+  "find": "Tliey are not",
+  "replace": "They are not",
+  "why": "p. 53: OCR 'Tliey are not' for 'They are not'. Checked against the page image."
+ },
+ {
+  "passage": "0050",
+  "find": "destitute soul.f But",
+  "replace": "destitute soul.† But",
+  "why": "p. 57: the note call is a dagger in the print. Checked against the page image."
+ },
+ {
+  "passage": "0051",
+  "find": "un-catholic",
+  "replace": "uncatholic",
+  "why": "p. 58: the hyphen is only the line-end break; the book prints 'uncatholic' inside a line elsewhere. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "God sjiould be",
+  "replace": "God should be",
+  "why": "p. 62: OCR 'God sjiould be' for 'God should be'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "in heaven, arid that",
+  "replace": "in heaven, and that",
+  "why": "p. 62: OCR 'in heaven, arid that' for 'in heaven, and that'. Checked against the page image."
+ },
+ {
+  "passage": "0055",
+  "find": "alread}r!",
+  "replace": "already!",
+  "why": "p. 62: OCR 'alread}r!' for 'already!'. Checked against the page image."
+ },
+ {
+  "passage": "0056",
+  "find": "for if their is joy",
+  "replace": "for if there is joy",
+  "why": "p. 62: misprint in the print, 'their' for 'there'; corrected. Checked against the page image."
+ },
+ {
+  "passage": "0057",
+  "find": "Love brooks on delay",
+  "replace": "Love brooks no delay",
+  "why": "p. 63: misprint in the print, 'on' for 'no'; corrected. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "religion ■? Far",
+  "replace": "religion? Far",
+  "why": "p. 66: a speck was read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0060",
+  "find": "iniraculousl}T blind",
+  "replace": "miraculously blind",
+  "why": "p. 67: OCR 'iniraculousl}T blind' for 'miraculously blind'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "30U never",
+  "replace": "you never",
+  "why": "p. 67: OCR '30U never' for 'you never'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "settled ou your face",
+  "replace": "settled on your face",
+  "why": "p. 68: OCR 'settled ou your face' for 'settled on your face'. Checked against the page image."
+ },
+ {
+  "passage": "0061",
+  "find": "indeed }'our last",
+  "replace": "indeed your last",
+  "why": "p. 68: OCR \"indeed }'our last\" for 'indeed your last'. Checked against the page image."
+ },
+ {
+  "passage": "0063",
+  "find": "is the. wound",
+  "replace": "is the wound",
+  "why": "p. 70: a speck was read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "as bis Creator",
+  "replace": "as his Creator",
+  "why": "p. 71: OCR 'as bis Creator' for 'as his Creator'. Checked against the page image."
+ },
+ {
+  "passage": "0065",
+  "find": "difrerent",
+  "replace": "different",
+  "why": "p. 71: OCR 'difrerent' for 'different'. Checked against the page image."
+ },
+ {
+  "passage": "0066",
+  "find": "Lal-lemant",
+  "replace": "Lallemant",
+  "why": "p. 72: the hyphen is only the line-end break in the name. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "Romans,!",
+  "replace": "Romans,†",
+  "why": "p. 72: the note call is a dagger in the print. Checked against the page image."
+ },
+ {
+  "passage": "0067",
+  "find": "Galatians.J",
+  "replace": "Galatians.‡",
+  "why": "p. 72: the note call is a double dagger in the print. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "Presence of God,f",
+  "replace": "Presence of God,†",
+  "why": "p. 73: the note call is a dagger in the print. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "St. Leo J says",
+  "replace": "St. Leo ‡ says",
+  "why": "p. 73: the note call is a double dagger in the print. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "St. Chrysos-p isatas Uiii. 16. t ii. 66. I Serra. vi. de Nativ. torn, that",
+  "replace": "St. Chrysostom, that",
+  "why": "p. 73: the page's foot-notes were run into the text, across the word broken over pp. 73-74; removed. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "chief! y excited",
+  "replace": "chiefly excited",
+  "why": "p. 74: OCR 'chief! y excited' for 'chiefly excited'. Checked against the page image."
+ },
+ {
+  "passage": "0068",
+  "find": "by tha I appellation",
+  "replace": "by that appellation",
+  "why": "p. 74: broken type at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "St. Gertrude,!",
+  "replace": "St. Gertrude,†",
+  "why": "p. 74: the note call is a dagger in the print. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "a pledge, of his",
+  "replace": "a pledge of his",
+  "why": "p. 74: broken type at the line end was read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0069",
+  "find": "our' single misery",
+  "replace": "our single misery",
+  "why": "p. 74: a speck was read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "seen thy face,- and",
+  "replace": "seen thy face, and",
+  "why": "p. 76: a speck was read as a hyphen; the print has none. Checked against the page image."
+ },
+ {
+  "passage": "0071",
+  "find": "Tf it makes",
+  "replace": "If it makes",
+  "why": "p. 76: OCR 'Tf it makes' for 'If it makes'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "on your owu ground",
+  "replace": "on your own ground",
+  "why": "p. 78: OCR 'on your owu ground' for 'on your own ground'. Checked against the page image."
+ },
+ {
+  "passage": "0074",
+  "find": "I do not naean to",
+  "replace": "I do not mean to",
+  "why": "p. 79: OCR 'I do not naean to' for 'I do not mean to'. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "he speaks f of a state",
+  "replace": "he speaks † of a state",
+  "why": "p. 80: the note call is a dagger in the print. Checked against the page image."
+ },
+ {
+  "passage": "0075",
+  "find": "And again, $ \"This",
+  "replace": "And again, ‡ \"This",
+  "why": "p. 80: the note call is a double dagger in the print. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "sa}rs her confessor",
+  "replace": "says her confessor",
+  "why": "p. 82: OCR 'sa}rs her confessor' for 'says her confessor'. Checked against the page image."
+ },
+ {
+  "passage": "0077",
+  "find": "She saw t-he souls",
+  "replace": "She saw the souls",
+  "why": "p. 82: OCR 'She saw t-he souls' for 'She saw the souls'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "frivolitj' and",
+  "replace": "frivolity and",
+  "why": "p. 83: OCR \"frivolitj' and\" for 'frivolity and'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "necessarily, b}* the vow",
+  "replace": "necessarily, by the vow",
+  "why": "p. 83: OCR 'necessarily, b}* the vow' for 'necessarily, by the vow'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "to mourn us turtle-doves",
+  "replace": "to mourn as turtle-doves",
+  "why": "p. 83: broken 'a' read as 'u'. Checked against the page image."
+ },
+ {
+  "passage": "0078",
+  "find": "He' lamented",
+  "replace": "He lamented",
+  "why": "p. 84: a speck was read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "the veiy air",
+  "replace": "the very air",
+  "why": "p. 86: OCR 'the veiy air' for 'the very air'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "we cany away",
+  "replace": "we carry away",
+  "why": "p. 86: OCR 'we cany away' for 'we carry away'. Checked against the page image."
+ },
+ {
+  "passage": "0079",
+  "find": "disesteem oi self",
+  "replace": "disesteem of self",
+  "why": "p. 86: broken type at the line end. Checked against the page image."
+ },
+ {
+  "passage": "0080",
+  "find": "sorrowing for ths sins",
+  "replace": "sorrowing for the sins",
+  "why": "p. 86: OCR 'sorrowing for ths sins' for 'sorrowing for the sins'. Checked against the page image."
+ },
+ {
+  "passage": "0081",
+  "find": "the seraphic doctor,",
+  "replace": "the seraphic Doctor,",
+  "why": "p. 87: the print has a capital D. Checked against the page image."
+ },
+ {
+  "passage": "0082",
+  "find": "St. Augustine says,f",
+  "replace": "St. Augustine says,†",
+  "why": "p. 87: the note call is a dagger in the print. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "poured out floods, of water",
+  "replace": "poured out floods of water",
+  "why": "p. 88: a speck was read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "saying, 4 In those days",
+  "replace": "saying, ' In those days",
+  "why": "p. 89: the opening single quotation mark was read as a figure 4. Checked against the page image."
+ },
+ {
+  "passage": "0083",
+  "find": "spirit of grief.' \" f",
+  "replace": "spirit of grief.' \" †",
+  "why": "p. 89: the note call is a dagger in the print. Checked against the page image."
+ },
+ {
+  "passage": "0086",
+  "find": "all the day long I Yet",
+  "replace": "all the day long! Yet",
+  "why": "p. 91: OCR 'all the day long I Yet' for 'all the day long! Yet'. Checked against the page image."
+ },
+ {
+  "passage": "0089",
+  "find": "on Calvary. • And",
+  "replace": "on Calvary. And",
+  "why": "p. 95: a stain on the page was read as a mark. Checked against the page image."
+ },
+ {
+  "passage": "0091",
+  "find": "\" Thou has turned",
+  "replace": "\" Thou hast turned",
+  "why": "p. 96: misprint in the print, 'has' for 'hast'; corrected. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "such treas ures of bliss",
+  "replace": "such treasures of bliss",
+  "why": "p. 98: the print has lost the line-end hyphen; one word. Checked against the page image."
+ },
+ {
+  "passage": "0092",
+  "find": "alwa}rs do",
+  "replace": "always do",
+  "why": "p. 98: OCR 'alwa}rs do' for 'always do'. Checked against the page image."
+ },
+ {
+  "passage": "0094",
+  "find": "may be summoned up in one word",
+  "replace": "may be summed up in one word",
+  "why": "p. 100: misprint in the print, 'summoned up' for 'summed up'; corrected. Checked against the page image."
+ },
+ {
+  "passage": "0095",
+  "find": "robber- days",
+  "replace": "robber-days",
+  "why": "p. 101: OCR 'robber- days' for 'robber-days'. Checked against the page image."
+ },
+ {
+  "passage": "0096",
+  "find": "more than com - mon care",
+  "replace": "more than common care",
+  "why": "p. 101: the hyphen is only the line-end break. Checked against the page image."
+ },
+ {
+  "passage": "0097",
+  "find": "especiall}- guilty",
+  "replace": "especially guilty",
+  "why": "p. 103: OCR 'especiall}- guilty' for 'especially guilty'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "rail way -trips",
+  "replace": "railway-trips",
+  "why": "p. 104: OCR 'rail way -trips' for 'railway-trips'. Checked against the page image."
+ },
+ {
+  "passage": "0098",
+  "find": "Rosher-ville",
+  "replace": "Rosherville",
+  "why": "p. 104: the hyphen is only the line-end break in the place name. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "lam having",
+  "replace": "I am having",
+  "why": "p. 104: OCR 'lam having' for 'I am having'. Checked against the page image."
+ },
+ {
+  "passage": "0099",
+  "find": "Galaa-dite",
+  "replace": "Galaadite",
+  "why": "p. 105: the hyphen is only the line-end break in the name. Checked against the page image."
+ },
+ {
+  "passage": "0100",
+  "find": "siinpl}'' to give",
+  "replace": "simply to give",
+  "why": "p. 106: OCR \"siinpl}'' to give\" for 'simply to give'. Checked against the page image."
+ },
+ {
+  "passage": "0102",
+  "find": "un-praying",
+  "replace": "unpraying",
+  "why": "p. 108: the hyphen is only the line-end break. Checked against the page image."
+ },
+ {
+  "passage": "0106",
+  "find": "Andnow",
+  "replace": "And now",
+  "why": "p. 114: two words run together. Checked against the page image."
+ },
+ {
+  "passage": "0108",
+  "find": "co*nsecrated",
+  "replace": "consecrated",
+  "why": "p. 117: speck on the page read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0112",
+  "find": "• ntercessions",
+  "replace": "intercessions",
+  "why": "p. 121: OCR misread '• ntercessions' for 'intercessions'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "fellow-work - ers",
+  "replace": "fellow-workers",
+  "why": "p. 124-125: word split at the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "profligacj^",
+  "replace": "profligacy",
+  "why": "p. 125: OCR misread 'profligacj^' for 'profligacy'. Checked against the page image."
+ },
+ {
+  "passage": "0114",
+  "find": "sa3'ing",
+  "replace": "saying",
+  "why": "p. 125: OCR misread 'sa3'ing' for 'saying'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "3rou cannot",
+  "replace": "you cannot",
+  "why": "p. 126: OCR misread '3rou cannot' for 'you cannot'. Checked against the page image."
+ },
+ {
+  "passage": "0115",
+  "find": "eveiy",
+  "replace": "every",
+  "why": "p. 126: OCR misread 'eveiy' for 'every'. Checked against the page image."
+ },
+ {
+  "passage": "0116",
+  "find": "lay -brother",
+  "replace": "lay-brother",
+  "why": "p. 128: stray space in a hyphenated word. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "in which, every",
+  "replace": "in which every",
+  "why": "p. 129: spurious comma, not in print. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "everybody., and",
+  "replace": "everybody, and",
+  "why": "p. 129: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "his own.. The",
+  "replace": "his own. The",
+  "why": "p. 129: stop doubled. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "we pars on",
+  "replace": "we pass on",
+  "why": "p. 129: broken type 'pass' read as 'pars'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "portentous tor it",
+  "replace": "portentous for it",
+  "why": "p. 129: OCR misread 'portentous tor it' for 'portentous for it'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "ma}* be",
+  "replace": "may be",
+  "why": "p. 130: OCR misread 'ma}* be' for 'may be'. Checked against the page image."
+ },
+ {
+  "passage": "0117",
+  "find": "in \"them",
+  "replace": "in them",
+  "why": "p. 131: speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0119",
+  "find": "pj?oceeds",
+  "replace": "proceeds",
+  "why": "p. 133: OCR misread 'pj?oceeds' for 'proceeds'. Checked against the page image."
+ },
+ {
+  "passage": "0120",
+  "find": "Ixy a",
+  "replace": "by a",
+  "why": "p. 134: OCR misread 'Ixy a' for 'by a'. Checked against the page image."
+ },
+ {
+  "passage": "0121",
+  "find": "lukewarm ness",
+  "replace": "lukewarmness",
+  "why": "p. 135: word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "so. obvious",
+  "replace": "so obvious",
+  "why": "p. 136: speck read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0122",
+  "find": "peo« pie",
+  "replace": "people",
+  "why": "p. 136-137: word split at the page turn and misread. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "al: their straits, doubles,",
+  "replace": "all their straits, troubles,",
+  "why": "p. 138: broken type 'all' and 'troubles' misread. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "necessities^ tiU at",
+  "replace": "necessities, till at",
+  "why": "p. 138: broken comma and 'till' misread. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "bat tling",
+  "replace": "battling",
+  "why": "p. 138: word split at a line end. Checked against the page image."
+ },
+ {
+  "passage": "0123",
+  "find": "vexations.,",
+  "replace": "vexations,",
+  "why": "p. 138: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "exclaimed,-",
+  "replace": "exclaimed,*",
+  "why": "p. 140: note call misread as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "Jere-miasf",
+  "replace": "Jeremias†",
+  "why": "p. 140: line-end break joined; note call † misread as 'f'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "Saint Paul, J",
+  "replace": "Saint Paul,‡",
+  "why": "p. 140: note call ‡ misread as 'J'. Checked against the page image."
+ },
+ {
+  "passage": "0125",
+  "find": "unapproach-ably",
+  "replace": "unapproachably",
+  "why": "p. 140: line-end break joined. Checked against the page image."
+ },
+ {
+  "passage": "0126",
+  "find": "Churcri",
+  "replace": "Church",
+  "why": "p. 141: OCR misread 'Churcri' for 'Church'. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "unsatisfactori-ness",
+  "replace": "unsatisfactoriness",
+  "why": "p. 142: line-end break joined. Checked against the page image."
+ },
+ {
+  "passage": "0127",
+  "find": "rthein",
+  "replace": "them",
+  "why": "p. 143: OCR misread 'rthein' for 'them'. Checked against the page image."
+ },
+ {
+  "passage": "0129",
+  "find": "'\" Alas",
+  "replace": "\" Alas",
+  "why": "p. 144: speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "b}T making",
+  "replace": "by making",
+  "why": "p. 146: OCR misread 'b}T making' for 'by making'. Checked against the page image."
+ },
+ {
+  "passage": "0131",
+  "find": "1 have a",
+  "replace": "I have a",
+  "why": "p. 147: OCR misread '1 have a' for 'I have a'. Checked against the page image."
+ },
+ {
+  "passage": "0133",
+  "find": "lightheadedness",
+  "replace": "light-heartedness",
+  "why": "p. 148: OCR misread 'light-heartedness', broken at a line end after 'light-'; hyphen kept, as the book prints 'light-hearted' and 'hard-heartedness' inside the line. Checked against the page image."
+ },
+ {
+  "passage": "0135",
+  "find": "worth}' of",
+  "replace": "worthy of",
+  "why": "p. 150: OCR misread 'worth}' of' for 'worthy of'. Checked against the page image."
+ },
+ {
+  "passage": "0136",
+  "find": "deliciee",
+  "replace": "deliciæ",
+  "why": "p. 152: OCR misread 'deliciee' for 'deliciæ'. Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "what he will",
+  "replace": "what we will",
+  "why": "p. 154: the print has the slip 'to do with what he will' for 'what we will' (Christ gives us all that is His, to do with what we will and to offer as and when we please). Checked against the page image."
+ },
+ {
+  "passage": "0138",
+  "find": "povert}'",
+  "replace": "poverty",
+  "why": "p. 154: OCR misread 'povert}'' for 'poverty'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "jTours",
+  "replace": "yours",
+  "why": "p. 155: OCR misread 'jTours' for 'yours'. Checked against the page image."
+ },
+ {
+  "passage": "0139",
+  "find": "Hebrews,!",
+  "replace": "Hebrews,†",
+  "why": "p. 155: note call † misread as '!'. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "satisf}'",
+  "replace": "satisfy",
+  "why": "p. 157: OCR misread 'satisf}'' for 'satisfy'. Checked against the page image."
+ },
+ {
+  "passage": "0140",
+  "find": "}rears",
+  "replace": "years",
+  "why": "p. 158: OCR misread '}rears' for 'years'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "you Avill",
+  "replace": "you will",
+  "why": "p. 161: OCR misread 'you Avill' for 'you will'. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "everything she saw",
+  "replace": "every thing she saw",
+  "why": "p. 161: two words in print, run together by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "faith/'",
+  "replace": "faith.\"",
+  "why": "p. 162: stop and closing quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "disciplines St.",
+  "replace": "disciplines. St.",
+  "why": "p. 162: the print has lost the stop after 'disciplines' at the sentence's end. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "'k What",
+  "replace": "\" What",
+  "why": "p. 162: opening quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0142",
+  "find": "ever}r",
+  "replace": "every",
+  "why": "p. 162: OCR misread 'ever}r' for 'every'. Checked against the page image."
+ },
+ {
+  "passage": "0143",
+  "find": "1113^ salvation",
+  "replace": "my salvation",
+  "why": "p. 163: OCR misread '1113^ salvation' for 'my salvation'. Checked against the page image."
+ },
+ {
+  "passage": "0145",
+  "find": "adverse * things",
+  "replace": "adverse things",
+  "why": "p. 165: speck read as an asterisk; no note on the page. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "wortlry",
+  "replace": "worthy",
+  "why": "p. 167: OCR misread 'wortlry' for 'worthy'. Checked against the page image."
+ },
+ {
+  "passage": "0147",
+  "find": "the world/ For",
+  "replace": "the world.' For",
+  "why": "p. 167: stop and closing quotation mark misread as '/'. Checked against the page image."
+ },
+ {
+  "passage": "0148",
+  "find": "thus. obtained",
+  "replace": "thus obtained",
+  "why": "p. 168-169: spurious stop at the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0150",
+  "find": "refuge ©f",
+  "replace": "refuge of",
+  "why": "p. 170: OCR misread 'refuge ©f' for 'refuge of'. Checked against the page image."
+ },
+ {
+  "passage": "0151",
+  "find": "proportion-ably",
+  "replace": "proportionably",
+  "why": "p. 171: line-end break joined. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "Lad}' then",
+  "replace": "Lady then",
+  "why": "p. 174: OCR misread 'Lad}' then' for 'Lady then'. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "vir-ginali",
+  "replace": "virginali",
+  "why": "p. 174: line-end break joined. Checked against the page image."
+ },
+ {
+  "passage": "0153",
+  "find": "Marian us.*",
+  "replace": "Marianus.*",
+  "why": "p. 174: word broken at a line end, split in two by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0155",
+  "find": "nos-tra",
+  "replace": "nostra",
+  "why": "p. 176: line-end break joined. Checked against the page image."
+ },
+ {
+  "passage": "0156",
+  "find": "here.f",
+  "replace": "here.†",
+  "why": "p. 176: note call † misread as 'f'. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "augels",
+  "replace": "angels",
+  "why": "p. 177: OCR misread 'augels' for 'angels'. Checked against the page image."
+ },
+ {
+  "passage": "0157",
+  "find": "and Wonderful",
+  "replace": "and wonderful",
+  "why": "p. 178: speck on the 'w' read as a capital. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "High-Nay",
+  "replace": "High. Nay",
+  "why": "p. 180: stop at the line's end misread as a hyphen and the lines joined. Checked against the page image."
+ },
+ {
+  "passage": "0158",
+  "find": "by-answering",
+  "replace": "by answering",
+  "why": "p. 180: line end 'by' joined to the next word with a hyphen not in print. Checked against the page image."
+ },
+ {
+  "passage": "0159",
+  "find": "possession in Christ",
+  "replace": "possessions in Christ",
+  "why": "p. 181: the 's' stands under a stain; 'possessions' is printed. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "j^et they",
+  "replace": "yet they",
+  "why": "p. 182: OCR misread 'j^et they' for 'yet they'. Checked against the page image."
+ },
+ {
+  "passage": "0160",
+  "find": "Hifji",
+  "replace": "Him",
+  "why": "p. 182: word under a stain, misread as 'Hifji'. Checked against the page image."
+ },
+ {
+  "passage": "0161",
+  "find": "unsatisfacto-riness",
+  "replace": "unsatisfactoriness",
+  "why": "p. 183: line-end break joined. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "consider f ions",
+  "replace": "considerations",
+  "why": "p. 184: broken type misread and split. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "unrespecta-bility",
+  "replace": "unrespectability",
+  "why": "p. 185: line-end break joined. Checked against the page image."
+ },
+ {
+  "passage": "0162",
+  "find": "about ns,",
+  "replace": "about us,",
+  "why": "p. 185: OCR misread 'about ns,' for 'about us,'. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "}rou do",
+  "replace": "you do",
+  "why": "p. 186: OCR misread '}rou do' for 'you do'. Checked against the page image."
+ },
+ {
+  "passage": "0163",
+  "find": "rule b}^ which",
+  "replace": "rule by which",
+  "why": "p. 186: OCR misread 'rule b}^ which' for 'rule by which'. Checked against the page image."
+ },
+ {
+  "passage": "0167",
+  "find": "may not., and",
+  "replace": "may not, and",
+  "why": "p. 190: spurious stop. Checked against the page image."
+ },
+ {
+  "passage": "0174",
+  "find": "Requiem seternam",
+  "replace": "Requiem æternam",
+  "why": "p. 197: OCR misread 'Requiem seternam' for 'Requiem æternam'. Checked against the page image."
+ },
+ {
+  "passage": "0175",
+  "find": "Bel-ley",
+  "replace": "Belley",
+  "why": "p. 198: line-end break joined (the see of Belley). Checked against the page image."
+ },
+ {
+  "passage": "0176",
+  "find": "Thomas a Kempis",
+  "replace": "Thomas à Kempis",
+  "why": "p. 200: OCR misread 'Thomas a Kempis' for 'Thomas à Kempis'. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "And. how",
+  "replace": "And how",
+  "why": "p. 202: speck or stray stop after 'And' in the middle of the clause. Checked against the page image."
+ },
+ {
+  "passage": "0178",
+  "find": "Thee.\"f",
+  "replace": "Thee.\"†",
+  "why": "p. 202: note call † misread as 'f'. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "deep* and",
+  "replace": "deep and",
+  "why": "p. 202: speck at the line's end read as an asterisk; no note. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "\"more sweet",
+  "replace": "more sweet",
+  "why": "p. 202: speck read as a quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0179",
+  "find": "awe smitten",
+  "replace": "awe-smitten",
+  "why": "p. 202: hyphen printed inside the line, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "methods. f Sometimes",
+  "replace": "methods.† Sometimes",
+  "why": "p. 203: note call † misread as 'f'. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "oblation in union for blessings, she offered with, her thanks",
+  "replace": "oblation in union with the efficacious prayer of Jesus, and in the virtue of the Holy Ghost, for the emendation of her sins and the supply of her omissions. Sometimes in gratitude for blessings, she offered with her thanks",
+  "why": "p. 203-204: the last three lines of p. 203 were filed with the foot-notes ('with the efficacious prayer ... Sometimes in gratitude') and are put back; a spurious comma after 'with' (p. 204) removed. Checked against the page image."
+ },
+ {
+  "passage": "0180",
+  "find": "Only -Begotten",
+  "replace": "Only-Begotten",
+  "why": "p. 204: stray space inside the hyphened word. Checked against the page image."
+ },
+ {
+  "passage": "0181",
+  "find": "Only=Begotten",
+  "replace": "Only-Begotten",
+  "why": "p. 205: OCR misread 'Only=Begotten' for 'Only-Begotten'. Checked against the page image."
+ },
+ {
+  "passage": "0182",
+  "find": "any tiling",
+  "replace": "any thing",
+  "why": "p. 206: OCR misread 'any tiling' for 'any thing'. Checked against the page image."
+ },
+ {
+  "passage": "0183",
+  "find": "\"/or Thy",
+  "replace": "\"for Thy",
+  "why": "p. 207: OCR misread '\"/or Thy' for '\"for Thy'. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "the}7 have",
+  "replace": "they have",
+  "why": "p. 208: OCR misread 'the}7 have' for 'they have'. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "Everyone remembers",
+  "replace": "Every one remembers",
+  "why": "p. 208: two words in print. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "botli",
+  "replace": "both",
+  "why": "p. 209: OCR misread 'botli' for 'both'. Checked against the page image."
+ },
+ {
+  "passage": "0184",
+  "find": "really-compelled",
+  "replace": "really compelled",
+  "why": "p. 210: line break, no hyphen printed. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "to auger",
+  "replace": "to anger",
+  "why": "p. 211: OCR misread 'to auger' for 'to anger'. Checked against the page image."
+ },
+ {
+  "passage": "0185",
+  "find": "ark. \" Yet",
+  "replace": "ark.\" Yet",
+  "why": "p. 211: misprint: the print sets an opening quotation mark where our Lord's speech closes. Checked against the page image."
+ },
+ {
+  "passage": "0186",
+  "find": "b}r the",
+  "replace": "by the",
+  "why": "p. 212: OCR misread 'b}r the' for 'by the'. Checked against the page image."
+ },
+ {
+  "passage": "0187",
+  "find": "gaily dressed",
+  "replace": "gaily-dressed",
+  "why": "p. 212: hyphen printed, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "Gal-lese",
+  "replace": "Gallese",
+  "why": "p. 214: line-end break joined. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "Whose ana",
+  "replace": "Whose are",
+  "why": "p. 214: broken type misread. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "Ter-racina",
+  "replace": "Terracina",
+  "why": "p. 214: line-end break joined. Checked against the page image."
+ },
+ {
+  "passage": "0189",
+  "find": "made therm He",
+  "replace": "made them. He",
+  "why": "p. 215: OCR misread 'made therm He' for 'made them. He'. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "cus-torn",
+  "replace": "custom",
+  "why": "p. 215-216: word broken over the page end, misread. Checked against the page image."
+ },
+ {
+  "passage": "0190",
+  "find": "b}T his",
+  "replace": "by his",
+  "why": "p. 216: OCR misread 'b}T his' for 'by his'. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "Fatlier",
+  "replace": "Father",
+  "why": "p. 217: OCR misread 'Fatlier' for 'Father'. Checked against the page image."
+ },
+ {
+  "passage": "0191",
+  "find": "pra}rer",
+  "replace": "prayer",
+  "why": "p. 217: OCR misread 'pra}rer' for 'prayer'. Checked against the page image."
+ },
+ {
+  "passage": "0192",
+  "find": "mercjr",
+  "replace": "mercy",
+  "why": "p. 218: OCR misread 'mercjr' for 'mercy'. Checked against the page image."
+ },
+ {
+  "passage": "0193",
+  "find": "alicays",
+  "replace": "always",
+  "why": "p. 219: OCR misread 'alicays' for 'always'. Checked against the page image."
+ },
+ {
+  "passage": "0195",
+  "find": "be* cause",
+  "replace": "because",
+  "why": "p. 221: broken line-end hyphen read as an asterisk; no note. Checked against the page image."
+ },
+ {
+  "passage": "0197",
+  "find": "' That, besides",
+  "replace": "\" That, besides",
+  "why": "p. 223: the print shows a single mark where the quotation opens, a broken or wrong sort: it closes with a double one after 'power.'. Checked against the page image."
+ },
+ {
+  "passage": "0199",
+  "find": "&c, do",
+  "replace": "&c., do",
+  "why": "p. 225: stop printed, lost by the OCR. Checked against the page image."
+ },
+ {
+  "passage": "0200",
+  "find": "recollected-ness",
+  "replace": "recollectedness",
+  "why": "p. 226: line-end break; the word is not printed inside a line, so joined without a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0205",
+  "find": "glorif}- Him",
+  "replace": "glorify Him",
+  "why": "p. 231: OCR misread 'glorif}- Him' for 'glorify Him'. Checked against the page image."
+ },
+ {
+  "passage": "0206",
+  "find": "set-test",
+  "replace": "settest",
+  "why": "p. 232: line-end break joined (Thou settest). Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "b}' Jesus",
+  "replace": "by Jesus",
+  "why": "p. 232: OCR misread 'b}' Jesus' for 'by Jesus'. Checked against the page image."
+ },
+ {
+  "passage": "0207",
+  "find": "Him every where",
+  "replace": "Him everywhere",
+  "why": "p. 232: one word in print, as elsewhere in the book. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "T have",
+  "replace": "I have",
+  "why": "p. 234: OCR misread 'T have' for 'I have'. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "3\"ou may",
+  "replace": "you may",
+  "why": "p. 234: OCR misread '3\"ou may' for 'you may'. Checked against the page image."
+ },
+ {
+  "passage": "0209",
+  "find": "even said. You",
+  "replace": "even said, You",
+  "why": "p. 234: broken comma read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "we aref \"",
+  "replace": "we are† \"",
+  "why": "p. 236: note call † misread as 'f'. Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "PhilippiansJ",
+  "replace": "Philippians‡",
+  "why": "p. 236: note call ‡ misread as 'J'. Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "again,f",
+  "replace": "again,†",
+  "why": "p. 237: note call † misread as 'f'. Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "saidj",
+  "replace": "said‡",
+  "why": "p. 237: note call ‡ misread as 'j'. Checked against the page image."
+ },
+ {
+  "passage": "0211",
+  "find": "heathen, §",
+  "replace": "heathen,§",
+  "why": "p. 237: space before the note call. Checked against the page image."
+ },
+ {
+  "passage": "0212",
+  "find": "&c, which",
+  "replace": "&c., which",
+  "why": "p. 238: stop after '&c' dropped. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "everlast-mg j°y 5 to",
+  "replace": "everlasting joy; to",
+  "why": "p. 239: line-end break 'everlast-/ing' and 'joy;' misread. Checked against the page image."
+ },
+ {
+  "passage": "0213",
+  "find": "witli",
+  "replace": "with",
+  "why": "p. 239: OCR misread 'witli' for 'with'. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "because they, do",
+  "replace": "because they do",
+  "why": "p. 241: a blot after 'they' read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "hike warm ness",
+  "replace": "lukewarmness",
+  "why": "p. 242: OCR misread 'hike warm ness' for 'lukewarmness'. Checked against the page image."
+ },
+ {
+  "passage": "0215",
+  "find": "Unthank-fulness",
+  "replace": "Unthankfulness",
+  "why": "p. 242: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0217",
+  "find": "adventurous life?",
+  "replace": "adventurous life;",
+  "why": "p. 244: semicolon misread as '?'. Checked against the page image."
+ },
+ {
+  "passage": "0218",
+  "find": "lias",
+  "replace": "has",
+  "why": "p. 247: OCR misread 'lias' for 'has'. Checked against the page image."
+ },
+ {
+  "passage": "0218",
+  "find": "auother",
+  "replace": "another",
+  "why": "p. 248: OCR misread 'auother' for 'another'. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "quoted. St.",
+  "replace": "quoted, St.",
+  "why": "p. 250: the print has a stop (or a comma worn to one) in the middle of the sentence; the sense needs a comma. Checked against the page image."
+ },
+ {
+  "passage": "0221",
+  "find": "as it there was",
+  "replace": "as if there was",
+  "why": "p. 250: the print has the slip 'as it there was' for 'as if there was'. Checked against the page image."
+ },
+ {
+  "passage": "0223",
+  "find": "fruit ful",
+  "replace": "fruitful",
+  "why": "p. 254: word broken at the line end (hyphen not printed) left split. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "Lancisiusf",
+  "replace": "Lancisius†",
+  "why": "p. 255: note call † misread as 'f'. Checked against the page image."
+ },
+ {
+  "passage": "0224",
+  "find": "held you up.'\"",
+  "replace": "held you up.\"",
+  "why": "p. 256: a speck after the stop read as an extra quotation mark. Checked against the page image."
+ },
+ {
+  "passage": "0225",
+  "find": "de-tractions",
+  "replace": "detractions",
+  "why": "p. 256: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0226",
+  "find": "overruning",
+  "replace": "overrunning",
+  "why": "p. 258: the print has the slip 'overruning' for 'overrunning'. Checked against the page image."
+ },
+ {
+  "passage": "0227",
+  "find": "visitation, for",
+  "replace": "visitation; for",
+  "why": "p. 259: semicolon (its upper dot worn) read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0228",
+  "find": "Thomas a, Kempis",
+  "replace": "Thomas à Kempis",
+  "why": "p. 260: OCR misread 'Thomas a, Kempis' for 'Thomas à Kempis'. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "long without, all",
+  "replace": "long without all",
+  "why": "p. 262: a blot after 'without' read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "tho divine",
+  "replace": "the divine",
+  "why": "p. 262: OCR misread 'tho divine' for 'the divine'. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "noft",
+  "replace": "not",
+  "why": "p. 262: OCR misread 'noft' for 'not'. Checked against the page image."
+ },
+ {
+  "passage": "0231",
+  "find": "M}-stical",
+  "replace": "Mystical",
+  "why": "p. 263: OCR misread 'M}-stical' for 'Mystical'. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "3Tourself",
+  "replace": "yourself",
+  "why": "p. 264: OCR misread '3Tourself' for 'yourself'. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "glorjr",
+  "replace": "glory",
+  "why": "p. 264: OCR misread 'glorjr' for 'glory'. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "earnest",
+  "replace": "camest",
+  "why": "p. 264: OCR misread 'earnest' for 'camest'. Checked against the page image."
+ },
+ {
+  "passage": "0232",
+  "find": "love Thee\n\nmore",
+  "replace": "love Thee more!",
+  "why": "p. 264: last line of the paragraph split off and its '!' dropped. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "sincerelj7",
+  "replace": "sincerely",
+  "why": "p. 265: OCR misread 'sincerelj7' for 'sincerely'. Checked against the page image."
+ },
+ {
+  "passage": "0233",
+  "find": "thanksgiving. •",
+  "replace": "thanksgiving.",
+  "why": "p. 265: a speck read as a bullet. Checked against the page image."
+ },
+ {
+  "passage": "0234",
+  "find": "sufficient!}'",
+  "replace": "sufficiently",
+  "why": "p. 266: OCR misread 'sufficient!}'' for 'sufficiently'. Checked against the page image."
+ },
+ {
+  "passage": "0235",
+  "find": "clear dignity",
+  "replace": "dear dignity",
+  "why": "p. 267: OCR misread 'clear dignity' for 'dear dignity'. Checked against the page image."
+ },
+ {
+  "passage": "0235",
+  "find": "the y mission",
+  "replace": "the permission",
+  "why": "p. 267: 'permis-/sion' at the line end, in broken type, misread as 'y mission'. Checked against the page image."
+ },
+ {
+  "passage": "0237",
+  "find": "dixit Dei Filius.'",
+  "replace": "dixit Dei Filius.'\nI believe all the Son of God has spoken.",
+  "why": "p. 269: the second line of the displayed verse had been run into the next passage; put back under its first line. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "I believe all the Son of God has spoken. At the",
+  "replace": "At the",
+  "why": "p. 269: second line of the displayed verse, moved back to the verse at the end of the passage before. Checked against the page image."
+ },
+ {
+  "passage": "0238",
+  "find": "earth! '! Just",
+  "replace": "earth! '\" Just",
+  "why": "p. 270: closing quotation marks misread as '!'. Checked against the page image."
+ },
+ {
+  "passage": "0240",
+  "find": "Isle of Rhe",
+  "replace": "Isle of Rhé",
+  "why": "p. 272: accent dropped. Checked against the page image."
+ },
+ {
+  "passage": "0240",
+  "find": "thou has done",
+  "replace": "thou hast done",
+  "why": "p. 272: the print has the slip 'thou has' for 'thou hast'. Checked against the page image."
+ },
+ {
+  "passage": "0241",
+  "find": "com-plainings",
+  "replace": "complainings",
+  "why": "p. 274: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0243",
+  "find": "and drink deepest",
+  "replace": "and drinks deepest",
+  "why": "p. 276: the print has the slip 'drink' for 'drinks' ('the soul appropriates ... and drinks'). Checked against the page image."
+ },
+ {
+  "passage": "0244",
+  "find": "difficult}'",
+  "replace": "difficulty",
+  "why": "p. 277: OCR misread 'difficult}'' for 'difficulty'. Checked against the page image."
+ },
+ {
+  "passage": "0248",
+  "find": "to be ade to elicit",
+  "replace": "to be able to elicit",
+  "why": "p. 281: OCR misread 'to be ade to elicit' for 'to be able to elicit'. Checked against the page image."
+ },
+ {
+  "passage": "0249",
+  "find": "glory of God: 4",
+  "replace": "glory of God; 4",
+  "why": "p. 282: semicolon in worn type read as a colon. Checked against the page image."
+ },
+ {
+  "passage": "0250",
+  "find": "can not perfectly",
+  "replace": "cannot perfectly",
+  "why": "p. 284: word broken at the line end ('can-/not') left split. Checked against the page image."
+ },
+ {
+  "passage": "0250",
+  "find": "blessed ir. heaven",
+  "replace": "blessed in heaven",
+  "why": "p. 284: OCR misread 'blessed ir. heaven' for 'blessed in heaven'. Checked against the page image."
+ },
+ {
+  "passage": "0250",
+  "find": "should b«s loved",
+  "replace": "should be loved",
+  "why": "p. 284: OCR misread 'should b«s loved' for 'should be loved'. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "(aseitas,')",
+  "replace": "(aseitas,)",
+  "why": "p. 284: OCR misread '(aseitas,')' for '(aseitas,)'. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "His roost pure",
+  "replace": "His most pure",
+  "why": "p. 285: OCR misread 'His roost pure' for 'His most pure'. Checked against the page image."
+ },
+ {
+  "passage": "0251",
+  "find": "respect to them, First,",
+  "replace": "respect to them. First,",
+  "why": "p. 284: the print has the slip of a comma for the stop before 'First'. Checked against the page image."
+ },
+ {
+  "passage": "0253",
+  "find": "}rour",
+  "replace": "your",
+  "why": "p. 287: OCR misread '}rour' for 'your'. Checked against the page image."
+ },
+ {
+  "passage": "0253",
+  "find": "worthil}^",
+  "replace": "worthily",
+  "why": "p. 288: OCR misread 'worthil}^' for 'worthily'. Checked against the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "Look clown",
+  "replace": "Look down",
+  "why": "p. 289: OCR misread 'Look clown' for 'Look down'. Checked against the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "hestitate",
+  "replace": "hesitate",
+  "why": "p. 289: the print has the slip 'hestitate' for 'hesitate'. Checked against the page image."
+ },
+ {
+  "passage": "0254",
+  "find": "liv-ost and reigneth",
+  "replace": "liveth and reigneth",
+  "why": "p. 289: line-end break 'liv-/est' misread; the print has the slip 'livest' for 'liveth' ('who ... and reigneth with Thee'). Checked against the page image."
+ },
+ {
+  "passage": "0256",
+  "find": "to the Son, And to the Holy Ghost,\" rang aloud Throughout all Paradise; that with the song My spirit reeled, so passing sweet the strain. And what I saw was equal ecstasy; One universal smile it seemed of all things; Joy past compare; gladness unntterahle; Imperishable life and peace and love;\n\nExhaustless",
+  "replace": "to the Son,\nAnd to the Holy Ghost,\" rang aloud\nThroughout all Paradise; that with the song\nMy spirit reeled, so passing sweet the strain.\nAnd what I saw was equal ecstasy;\nOne universal smile it seemed of all things;\nJoy past compare; gladness unutterable;\nImperishable life and peace and love;\nExhaustless",
+  "why": "p. 291: verse run together: each printed line set on its own line, the last joined to its stanza; 'unntterahle' for 'unutterable'. Checked against the page image."
+ },
+ {
+  "passage": "0258",
+  "find": "humility, then melt",
+  "replace": "humility, than melt",
+  "why": "p. 293: the print has the slip 'then' for 'than' ('will rather harden ... than melt'). Checked against the page image."
+ },
+ {
+  "passage": "0259",
+  "find": "we,jHay",
+  "replace": "we may",
+  "why": "p. 294: 'may' misread through a blot. Checked against the page image."
+ },
+ {
+  "passage": "0260",
+  "find": "the}r come",
+  "replace": "they come",
+  "why": "p. 296: OCR misread 'the}r come' for 'they come'. Checked against the page image."
+ },
+ {
+  "passage": "0260",
+  "find": "pesti< lence",
+  "replace": "pestilence",
+  "why": "p. 296: line-end hyphen of 'pesti-/lence' misread. Checked against the page image."
+ },
+ {
+  "passage": "0260",
+  "find": "with, thanksgiving",
+  "replace": "with thanksgiving",
+  "why": "p. 296: speck after 'with' read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0261",
+  "find": "difficulties everywhere, from",
+  "replace": "difficulties every where, from",
+  "why": "p. 297: two words in the print, as 'every thing'. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "Kaphael",
+  "replace": "Raphael",
+  "why": "p. 298: OCR misread 'Kaphael' for 'Raphael'. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "}'ou",
+  "replace": "you",
+  "why": "p. 299: OCR misread '}'ou' for 'you'. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "clone for us",
+  "replace": "done for us",
+  "why": "p. 299: OCR misread 'clone for us' for 'done for us'. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "saidj \"And",
+  "replace": "said, \"And",
+  "why": "p. 300: worn comma misread as 'j'. Checked against the page image."
+ },
+ {
+  "passage": "0262",
+  "find": "they buried him; like",
+  "replace": "they buried him;\" like",
+  "why": "p. 300: the print has the slip of leaving out the closing quotation mark after the words from Tobias xiv. Checked against the page image."
+ },
+ {
+  "passage": "0263",
+  "find": "accept-ftbleness",
+  "replace": "acceptableness",
+  "why": "p. 301: line-end break 'accept-/ableness' misread. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "beuedictions",
+  "replace": "benedictions",
+  "why": "p. 304: OCR misread 'beuedictions' for 'benedictions'. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "un mindfulness",
+  "replace": "unmindfulness",
+  "why": "p. 304: OCR misread 'un mindfulness' for 'unmindfulness'. Checked against the page image."
+ },
+ {
+  "passage": "0266",
+  "find": "it hat become",
+  "replace": "it has become",
+  "why": "p. 304: the print has the slip 'hat' for 'has'. Checked against the page image."
+ },
+ {
+  "passage": "0268",
+  "find": "geolog}\\ With",
+  "replace": "geology. With",
+  "why": "p. 306: OCR misread 'geolog}\\ With' for 'geology. With'. Checked against the page image."
+ },
+ {
+  "passage": "0268",
+  "find": "upon the. life",
+  "replace": "upon the life",
+  "why": "p. 307: no stop in the print. Checked against the page image."
+ },
+ {
+  "passage": "0269",
+  "find": "lov-ingness",
+  "replace": "lovingness",
+  "why": "p. 307: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0269",
+  "find": "af-fectionateness",
+  "replace": "affectionateness",
+  "why": "p. 307: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0270",
+  "find": "by-giving",
+  "replace": "by giving",
+  "why": "p. 308: two words over a line end run together with a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0270",
+  "find": "Majestj'",
+  "replace": "Majesty",
+  "why": "p. 308: OCR misread 'Majestj'' for 'Majesty'. Checked against the page image."
+ },
+ {
+  "passage": "0271",
+  "find": "Tarry -at-Home",
+  "replace": "Tarry-at-Home",
+  "why": "p. 308: stray space in the compound. Checked against the page image."
+ },
+ {
+  "passage": "0276",
+  "find": "Nonnun-quam",
+  "replace": "Nonnunquam",
+  "why": "p. 315: line-end hyphen kept inside the word. Checked against the page image."
+ },
+ {
+  "passage": "0276",
+  "find": "iis quae manifeste",
+  "replace": "iis quæ manifeste",
+  "why": "p. 315: the print has the ligature. Checked against the page image."
+ },
+ {
+  "passage": "0277",
+  "find": "Magdelene",
+  "replace": "Magdalene",
+  "why": "p. 316: the print has the slip 'Magdelene' for 'Magdalene' (so spelled on p. 302). Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "reparetion",
+  "replace": "reparation",
+  "why": "p. 317: the print has the slip 'reparetion' for 'reparation'. Checked against the page image."
+ },
+ {
+  "passage": "0278",
+  "find": "swef-t honey",
+  "replace": "sweet honey",
+  "why": "p. 317: broken type misread. Checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "mostly hare to",
+  "replace": "mostly have to",
+  "why": "p. 318: OCR misread 'mostly hare to' for 'mostly have to'. Checked against the page image."
+ },
+ {
+  "passage": "0279",
+  "find": "Lancisius f gives",
+  "replace": "Lancisius † gives",
+  "why": "p. 318: note call misread. Checked against the page image."
+ },
+ {
+  "passage": "0280",
+  "find": "Secunda Sdcundse",
+  "replace": "Secunda Secundæ",
+  "why": "p. 319: print has 'Secundæ' (with a stray accent on the first e). Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "half- allegiance",
+  "replace": "half-allegiance",
+  "why": "p. 321: stray space in the compound. Checked against the page image."
+ },
+ {
+  "passage": "0282",
+  "find": "acknowledged.. As",
+  "replace": "acknowledged. As",
+  "why": "p. 321: blot beside the stop read as a second one. Checked against the page image."
+ },
+ {
+  "passage": "0283",
+  "find": "throws, it all",
+  "replace": "throws it all",
+  "why": "p. 322: speck after 'throws' read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0285",
+  "find": "of souls, is",
+  "replace": "of souls is",
+  "why": "p. 324: blot below the line read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0285",
+  "find": "was dryland has",
+  "replace": "was dry land has",
+  "why": "p. 326: two words run together. Checked against the page image."
+ },
+ {
+  "passage": "0286",
+  "find": "all this.. Nay",
+  "replace": "all this. Nay",
+  "why": "p. 327: speck before 'Nay' read as a second stop. Checked against the page image."
+ },
+ {
+  "passage": "0286",
+  "find": "thou shall be built",
+  "replace": "thou shalt be built",
+  "why": "p. 328: the print has the slip 'shall' for 'shalt' (Jer. xxxi. 4). Checked against the page image."
+ },
+ {
+  "passage": "0286",
+  "find": "my God — -Thou",
+  "replace": "my God — Thou",
+  "why": "p. 328: dash misread with an extra hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0286",
+  "find": "for ever.\" f",
+  "replace": "for ever.\" †",
+  "why": "p. 328: note call misread. Checked against the page image."
+ },
+ {
+  "passage": "0287",
+  "find": "with Me.\" $ And",
+  "replace": "with Me.\" ‡ And",
+  "why": "p. 328: note call misread. Checked against the page image."
+ },
+ {
+  "passage": "0289",
+  "find": "may surety say",
+  "replace": "may surely say",
+  "why": "p. 330: OCR misread 'may surety say' for 'may surely say'. Checked against the page image."
+ },
+ {
+  "passage": "0289",
+  "find": "that bis perfection",
+  "replace": "that his perfection",
+  "why": "p. 330: OCR misread 'that bis perfection' for 'that his perfection'. Checked against the page image."
+ },
+ {
+  "passage": "0289",
+  "find": "a liie all",
+  "replace": "a life all",
+  "why": "p. 330: OCR misread 'a liie all' for 'a life all'. Checked against the page image."
+ },
+ {
+  "passage": "0289",
+  "find": "Deatli cannot",
+  "replace": "Death cannot",
+  "why": "p. 330: OCR misread 'Deatli cannot' for 'Death cannot'. Checked against the page image."
+ },
+ {
+  "passage": "0291",
+  "find": "that ray life",
+  "replace": "that my life",
+  "why": "p. 332: OCR misread 'that ray life' for 'that my life'. Checked against the page image."
+ },
+ {
+  "passage": "0292",
+  "find": "« Yes, Lord",
+  "replace": "' Yes, Lord",
+  "why": "p. 333: opening single quotation mark misread. Checked against the page image."
+ },
+ {
+  "passage": "0293",
+  "find": "He maybe more",
+  "replace": "He may be more",
+  "why": "p. 334: two words run together. Checked against the page image."
+ },
+ {
+  "passage": "0295",
+  "find": "MartjTS can",
+  "replace": "Martyrs can",
+  "why": "p. 336: OCR misread 'MartjTS can' for 'Martyrs can'. Checked against the page image."
+ },
+ {
+  "passage": "0295",
+  "find": "to effect mystical books",
+  "replace": "to affect mystical books",
+  "why": "p. 337: the print has the slip 'effect' for 'affect'. Checked against the page image."
+ },
+ {
+  "passage": "0299",
+  "find": "my bipod to",
+  "replace": "my blood to",
+  "why": "p. 341: OCR misread 'my bipod to' for 'my blood to'. Checked against the page image."
+ },
+ {
+  "passage": "0300",
+  "find": "plentitude of power",
+  "replace": "plenitude of power",
+  "why": "p. 342: the print has the slip 'plentitude' for 'plenitude'. Checked against the page image."
+ },
+ {
+  "passage": "0301",
+  "find": "most hoty Passion",
+  "replace": "most holy Passion",
+  "why": "p. 344: OCR misread 'most hoty Passion' for 'most holy Passion'. Checked against the page image."
+ },
+ {
+  "passage": "0301",
+  "find": "Chanansean",
+  "replace": "Chananæan",
+  "why": "p. 344: ligature misread. Checked against the page image."
+ },
+ {
+  "passage": "0301",
+  "find": "edify iug",
+  "replace": "edifying",
+  "why": "p. 345: OCR misread 'edify iug' for 'edifying'. Checked against the page image."
+ },
+ {
+  "passage": "0302",
+  "find": "She says,* ' As often",
+  "replace": "She says,* \"As often",
+  "why": "p. 346: the print has the slip of a single opening mark; the quotation closes with a double one on p. 347. Checked against the page image."
+ },
+ {
+  "passage": "0303",
+  "find": "\"VH.0.U8. chastity.",
+  "replace": "chastity.",
+  "why": "p. 347: foot-note of p. 346 ('* Vit. c. 118.') run into the text. Checked against the page image."
+ },
+ {
+  "passage": "0303",
+  "continues": true,
+  "why": "p. 347: the sentence runs on from passage 0302 over the page turn ('her vow of / chastity'), no indent. Checked against the page image."
+ },
+ {
+  "passage": "0304",
+  "find": "signified to Him that",
+  "replace": "signified to him that",
+  "why": "p. 348: the print has the slip 'Him' for 'him' (Alphonso). Checked against the page image."
+ },
+ {
+  "passage": "0304",
+  "find": "acceptable to Him. and showed",
+  "replace": "acceptable to Him, and showed",
+  "why": "p. 348: worn comma read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0304",
+  "find": "it was si delusion",
+  "replace": "it was a delusion",
+  "why": "p. 349: broken type misread. Checked against the page image."
+ },
+ {
+  "passage": "0305",
+  "find": "for ii, long",
+  "replace": "for a long",
+  "why": "p. 349: broken type misread. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "${Ood purposes",
+  "replace": "good purposes",
+  "why": "p. 349: broken type misread. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "Thomas a Kempis",
+  "replace": "Thomas à Kempis",
+  "why": "p. 349: accent lost. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "3'ou make",
+  "replace": "you make",
+  "why": "p. 350: OCR misread '3'ou make' for 'you make'. Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "said to Her, \"",
+  "replace": "said to her, \"",
+  "why": "p. 350: the print has the slip 'Her' for 'her' (St. Mary Magdalene of Pazzi). Checked against the page image."
+ },
+ {
+  "passage": "0306",
+  "find": "interior and exterior. 4.",
+  "replace": "interior and exterior.\" 4.",
+  "why": "p. 351: the print has the slip of leaving out the closing quotation mark after the words of St. Ignatius. Checked against the page image."
+ },
+ {
+  "passage": "0307",
+  "find": "the Inaies to",
+  "replace": "the Indies to",
+  "why": "p. 352: worn type misread. Checked against the page image."
+ },
+ {
+  "passage": "0308",
+  "find": "imperturable",
+  "replace": "imperturbable",
+  "why": "p. 354: the print has the slip 'imperturable' for 'imperturbable'. Checked against the page image."
+ },
+ {
+  "passage": "0310",
+  "find": "condescension of\n\nVita, i. 92. God, and",
+  "replace": "condescension of God, and",
+  "why": "p. 356: foot-note of p. 355 ('Vita, i. 92.') run into the text, and the paragraph broken over the page turn. Checked against the page image."
+ },
+ {
+  "passage": "0311",
+  "find": "Fori hope",
+  "replace": "For I hope",
+  "why": "p. 356: two words run together. Checked against the page image."
+ },
+ {
+  "passage": "0311",
+  "find": "confi dence",
+  "replace": "confidence",
+  "why": "p. 356: line-end break without its hyphen in the print. Checked against the page image."
+ },
+ {
+  "passage": "0316",
+  "find": "active- life",
+  "replace": "active life",
+  "why": "p. 359: speck between the words read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0317",
+  "find": "around }T)U,",
+  "replace": "around you,",
+  "why": "p. 361: OCR '}T)U' for 'you'. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "fcilien surely",
+  "replace": "then surely",
+  "why": "p. 363: OCR 'fcilien' for 'then'. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "iVh! dearest",
+  "replace": "Ah! dearest",
+  "why": "p. 363: OCR 'iVh' for 'Ah'. Checked against the page image."
+ },
+ {
+  "passage": "0319",
+  "find": "aire not ours",
+  "replace": "are not ours",
+  "why": "p. 363: OCR 'aire' for 'are'. Checked against the page image."
+ },
+ {
+  "passage": "0321",
+  "find": "loved us with, an",
+  "replace": "loved us with an",
+  "why": "p. 366: speck read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "no medicant on earth",
+  "replace": "no mendicant on earth",
+  "why": "p. 367: the print has the slip 'medicant' for 'mendicant'. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "generous for Thee! tice of Praise",
+  "replace": "generous for Thee!\n\nIt would be a waste of words to show how the practice of Praise",
+  "why": "p. 367: the page's last line, which opens a new paragraph, had been filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0322",
+  "find": "head' to foot",
+  "replace": "head to foot",
+  "why": "p. 368: speck read as an apostrophe. Checked against the page image."
+ },
+ {
+  "passage": "0324",
+  "find": "speak ot these",
+  "replace": "speak of these",
+  "why": "p. 370: broken 'f' read as 't'. Checked against the page image."
+ },
+ {
+  "passage": "0324",
+  "find": "SaleS.f",
+  "replace": "Sales.†",
+  "why": "p. 370: small 's' read as a capital and the note call † read as 'f'. Checked against the page image."
+ },
+ {
+  "passage": "0324",
+  "find": "an inii-nite value",
+  "replace": "an infinite value",
+  "why": "p. 370: 'infinite' broken at the page end, 'fi' misread and the hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "We wish *to",
+  "replace": "We wish to",
+  "why": "p. 373: a stain before 'to' read as an asterisk. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "can onl}r be",
+  "replace": "can only be",
+  "why": "p. 374: OCR 'onl}r' for 'only'. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "infinite maimer",
+  "replace": "infinite manner",
+  "why": "p. 374: OCR 'maimer' for 'manner'. Checked against the page image."
+ },
+ {
+  "passage": "0326",
+  "find": "prophet, 4A hymn",
+  "replace": "prophet, 'A hymn",
+  "why": "p. 374: opening quotation mark read as '4'. Checked against the page image."
+ },
+ {
+  "passage": "0327",
+  "find": "the fathom, less abyss",
+  "replace": "the fathomless abyss",
+  "why": "p. 375: line-end hyphen of 'fathomless' read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0328",
+  "find": "and oar God",
+  "replace": "and our God",
+  "why": "p. 376: OCR 'oar' for 'our'. Checked against the page image."
+ },
+ {
+  "passage": "0333",
+  "find": "affection ateness",
+  "replace": "affectionateness",
+  "why": "p. 382: word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "Valfrc,",
+  "replace": "Valfré,",
+  "why": "p. 382: OCR 'c' for 'é'. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "Fra, Bertrando",
+  "replace": "Fra. Bertrando",
+  "why": "p. 382: smudged stop read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0334",
+  "find": "creation.'1",
+  "replace": "creation.\"",
+  "why": "p. 383: closing quotation marks read as an apostrophe and '1'. Checked against the page image."
+ },
+ {
+  "passage": "0339",
+  "find": "grateful conciousness",
+  "replace": "grateful consciousness",
+  "why": "p. 387: the print has the slip 'conciousness' for 'consciousness'. Checked against the page image."
+ },
+ {
+  "passage": "0343",
+  "find": "this sou\\ into",
+  "replace": "this soul into",
+  "why": "p. 391: broken 'l' of 'soul' read as a backslash. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "find": "unspeech-ful",
+  "replace": "unspeechful",
+  "why": "p. 394: line-end hyphen kept inside a word. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "find": "silver- winged",
+  "replace": "silver-winged",
+  "why": "p. 394: stray space in the compound. Checked against the page image."
+ },
+ {
+  "passage": "0346",
+  "find": "sinful wjrkl!",
+  "replace": "sinful world!",
+  "why": "p. 394: broken 'o' misread, OCR 'wjrkl' for 'world'. Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "examined bj the",
+  "replace": "examined by the",
+  "why": "p. 395: OCR 'bj' for 'by'. Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "Sorboune",
+  "replace": "Sorbonne",
+  "why": "p. 395: OCR 'Sorboune' for 'Sorbonne'. Checked against the page image."
+ },
+ {
+  "passage": "0347",
+  "find": "Azo-lini",
+  "replace": "Azolini",
+  "why": "p. 395: line-end hyphen kept inside a name. Checked against the page image."
+ },
+ {
+  "passage": "0348",
+  "find": "especial!}' those",
+  "replace": "especially those",
+  "why": "p. 396: OCR misread the end of 'especially'. Checked against the page image."
+ },
+ {
+  "passage": "0354",
+  "find": "the w7ill of",
+  "replace": "the will of",
+  "why": "p. 401: OCR 'w7ill' for 'will'. Checked against the page image."
+ },
+ {
+  "passage": "0356",
+  "find": "treatise b}' casting",
+  "replace": "treatise by casting",
+  "why": "p. 402: OCR 'b}'' for 'by'. Checked against the page image."
+ },
+ {
+  "passage": "0358",
+  "find": "\"Inexitu Israel",
+  "replace": "\"In exitu Israel",
+  "why": "p. 404: two words run together. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "circum-spectness",
+  "replace": "circumspectness",
+  "why": "p. 404: line-end hyphen kept inside a word. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "purga-toiy",
+  "replace": "purgatory",
+  "why": "p. 405: word broken at the page end, 'ry' misread and the hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0359",
+  "find": "upon. God's sanctity",
+  "replace": "upon God's sanctity",
+  "why": "p. 405: speck read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "two wa}rs",
+  "replace": "two ways",
+  "why": "p. 405: OCR 'wa}rs' for 'ways'. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "five jea.is because",
+  "replace": "five years because",
+  "why": "p. 406: OCR 'jea.is' for 'years'. Checked against the page image."
+ },
+ {
+  "passage": "0360",
+  "find": "thirty -five",
+  "replace": "thirty-five",
+  "why": "p. 406: stray space in the compound. Checked against the page image."
+ },
+ {
+  "passage": "0363",
+  "find": "cruel flatteiy",
+  "replace": "cruel flattery",
+  "why": "p. 408: OCR 'flatteiy' for 'flattery'. Checked against the page image."
+ },
+ {
+  "passage": "0364",
+  "find": "ourselves,what",
+  "replace": "ourselves, what",
+  "why": "p. 408: two words run together after the comma. Checked against the page image."
+ },
+ {
+  "passage": "0364",
+  "find": "in our lives: What",
+  "replace": "in our lives! What",
+  "why": "p. 409: worn exclamation mark read as a colon. Checked against the page image."
+ },
+ {
+  "passage": "0365",
+  "find": "agonies of. the",
+  "replace": "agonies of the",
+  "why": "p. 410: speck read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0365",
+  "find": "your auger",
+  "replace": "your anger",
+  "why": "p. 410: OCR 'auger' for 'anger'. Checked against the page image."
+ },
+ {
+  "passage": "0365",
+  "find": "greatest Sainton earth",
+  "replace": "greatest saint on earth",
+  "why": "p. 410: two words run together and a small 's' read as a capital. Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "over thera,",
+  "replace": "over them,",
+  "why": "p. 411: OCR 'thera' for 'them'. Checked against the page image."
+ },
+ {
+  "passage": "0366",
+  "find": "the un-safest",
+  "replace": "the unsafest",
+  "why": "p. 412: line-end hyphen kept inside a word. Checked against the page image."
+ },
+ {
+  "passage": "0367",
+  "find": "recommendation of it. Holy Souls",
+  "replace": "recommendation of it.\n\n1. It is not saying too much to call devotion to the Holy Souls",
+  "why": "p. 412: the page's last line, which opens a new paragraph, had been filed as a note; put back. Checked against the page image."
+ },
+ {
+  "passage": "0368",
+  "find": "Faitli in",
+  "replace": "Faith in",
+  "why": "p. 414: OCR 'Faitli' for 'Faith'. Checked against the page image."
+ },
+ {
+  "passage": "0370",
+  "find": "force to. the",
+  "replace": "force to the",
+  "why": "p. 416: speck read as a stop. Checked against the page image."
+ },
+ {
+  "passage": "0371",
+  "find": "taken up b}- crowds",
+  "replace": "taken up by crowds",
+  "why": "p. 418: OCR 'b}-' for 'by'. Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "liveth b}r faith",
+  "replace": "liveth by faith",
+  "why": "p. 420: OCR 'b}r' for 'by'. Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "but if lie withdraw",
+  "replace": "but if he withdraw",
+  "why": "p. 420: OCR 'lie' for 'he'. Checked against the page image."
+ },
+ {
+  "passage": "0372",
+  "find": "what is- faith",
+  "replace": "what is faith",
+  "why": "p. 420: speck between the words read as a hyphen. Checked against the page image."
+ },
+ {
+  "passage": "0373",
+  "find": "Melchisedeck.\" f",
+  "replace": "Melchisedeck.\"†",
+  "why": "p. 421: note call † read as 'f'. Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "who cau exaggerate",
+  "replace": "who can exaggerate",
+  "why": "p. 422: OCR 'cau' for 'can'. Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "commun ions",
+  "replace": "communions",
+  "why": "p. 422: word broken at a line end, its hyphen not printed. Checked against the page image."
+ },
+ {
+  "passage": "0374",
+  "find": "upon earth, To",
+  "replace": "upon earth. To",
+  "why": "p. 422: worn stop read as a comma. Checked against the page image."
+ },
+ {
+  "passage": "0375",
+  "find": "couuteract",
+  "replace": "counteract",
+  "why": "p. 423: OCR 'couuteract' for 'counteract'. Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "Augustiuianess of Beni-ganim",
+  "replace": "Augustinianess of Beniganim",
+  "why": "p. 426: 'n' read as 'u', and the line-end hyphen kept inside a name. Checked against the page image."
+ },
+ {
+  "passage": "0378",
+  "find": "For man}r reasons",
+  "replace": "For many reasons",
+  "why": "p. 426: OCR 'man}r' for 'many'. Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "name of Mere Ante'e.",
+  "replace": "name of Mère Antée.",
+  "why": "p. 427: accents misread. Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "The M&re Antge",
+  "replace": "The Mère Antée",
+  "why": "p. 427: OCR 'M&re Antge' for 'Mère Antée'. Checked against the page image."
+ },
+ {
+  "passage": "0379",
+  "find": "the Mere Antee,",
+  "replace": "the Mère Antée,",
+  "why": "p. 427: accents lost. Checked against the page image."
+ },
+ {
+  "passage": "0380",
+  "find": "little pen-mice which",
+  "replace": "little penance which",
+  "why": "p. 429: OCR 'mice' for 'ance' (italic), and the line-end hyphen kept. Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "in which 1 have",
+  "replace": "in which I have",
+  "why": "p. 430: worn 'I' read as the figure 1. Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "First Causa when",
+  "replace": "First Cause when",
+  "why": "p. 431: broken 'e' read as 'a'. Checked against the page image."
+ },
+ {
+  "passage": "0381",
+  "find": "fort}- years",
+  "replace": "forty years",
+  "why": "p. 431: OCR 'fort}-' for 'forty'. Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "Mere de Chaugy",
+  "replace": "Mère de Chaugy",
+  "why": "p. 432: accent lost. Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "some feiv hours",
+  "replace": "some few hours",
+  "why": "p. 432: OCR 'feiv' for 'few' (italic). Checked against the page image."
+ },
+ {
+  "passage": "0382",
+  "find": "de Chatel",
+  "replace": "de Châtel",
+  "why": "p. 432: accent lost. Checked against the page image."
+ },
+ {
+  "passage": "0383",
+  "find": "satisfy it thaif by",
+  "replace": "satisfy it than by",
+  "why": "p. 434: stain on the 'n' of 'than', OCR 'thaif'. Checked against the page image."
+ },
+ {
+  "passage": "0384",
+  "find": "your sinSt hoping",
+  "replace": "your sins, hoping",
+  "why": "p. 434: OCR 'sinSt' for 'sins,'. Checked against the page image."
+ },
+ {
+  "passage": "0385",
+  "find": "CONFRATERNITY\n\nOF THE MOST",
+  "replace": "CONFRATERNITY OF THE MOST",
+  "why": "p. 437: one heading over two lines split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0389",
+  "find": "unspeakable un worthiness",
+  "replace": "unspeakable unworthiness",
+  "why": "p. 439: word split in two. Checked against the page image."
+ },
+ {
+  "passage": "0393",
+  "find": "Director of the\n\nConfraternity.",
+  "replace": "Director of the Confraternity.",
+  "why": "p. 445: one line of the signature, run over, split into two paragraphs. Checked against the page image."
+ },
+ {
+  "passage": "0393",
+  "find": "THF END.",
+  "replace": "THE END.",
+  "why": "p. 445: broken 'E' read as 'F'. Checked against the page image."
+ },
+ {
+  "passage": "0054",
+  "find": "and we became also more dear",
+  "replace": "and we become also more dear",
+  "why": "p. 61: the print has 'became', a slip for 'become'; the sentence is in the present tense."
+ },
+ {
+  "passage": "0056",
+  "find": "We not already gain invaluable",
+  "replace": "We not only gain invaluable",
+  "why": "p. 62: the print has 'already', a slip for 'only' ('not only ... but for others also')."
+ },
+ {
+  "passage": "0081",
+  "find": "bringing them to the birth in Christ.",
+  "replace": "bringing them to the birth in Christ.\"",
+  "why": "p. 87: the print never closes the quotation that opens at 'when he saw souls'."
+ },
+ {
+  "passage": "0194",
+  "find": "they will not to be kept down",
+  "replace": "they will not be kept down",
+  "why": "p. 220: the print has a stray 'to'."
+ },
+ {
+  "passage": "0210",
+  "find": "but one, only only, and",
+  "replace": "but one, one only, and",
+  "why": "p. 236: the print has 'only' twice, a slip for 'one only'."
+ },
+ {
+  "passage": "0184",
+  "find": "its sole or worse defect",
+  "replace": "its sole or worst defect",
+  "why": "p. 209: the print has 'worse', a slip for 'worst'."
+ },
+ {
+  "passage": "0154",
+  "find": "from the altar, saying.",
+  "replace": "from the altar, saying,",
+  "why": "p. 175: the print has a full stop for a comma before the quoted words."
+ },
+ {
+  "passage": "0003",
+  "find": "Cong. Orat\n",
+  "replace": "Cong. Orat.\n",
+  "why": "p. vii: the print drops the stop of the abbreviation."
+ },
+ {
+  "passage": "0200",
+  "find": "till the virtue of the former be spent.",
+  "replace": "till the virtue of the former be spent.\"",
+  "why": "p. 226: the print opens the quotation again at the next paragraph and does not close it here; a closing mark is set, as the reader pairs marks within a paragraph."
+ },
+ {
+  "passage": "0224",
+  "find": "would have fallen, have held you up.\"",
+  "replace": "would have fallen, have held you up.'\"",
+  "why": "p. 256: St. Bridget's words end here with Father Lancisius's own; the print closes only one quotation."
+ },
+ {
+  "passage": "0224",
+  "find": "once to St. Bridget, \"The Bride",
+  "replace": "once to St. Bridget, 'The Bride",
+  "why": "p. 255: the print opens this inner quotation with double marks."
+ },
+ {
+  "passage": "0238",
+  "find": "At the commencement of her widowhood",
+  "replace": "\"At the commencement of her widowhood",
+  "why": "p. 269: the quotation from her life goes on after the verse and closes below; an opening mark is set, as the reader pairs marks within a paragraph."
+ },
+ {
+  "passage": "0381",
+  "find": "True, my dear mother, replied the sister, but then He swore",
+  "replace": "\"True, my dear mother,\" replied the sister, \"but then He swore",
+  "why": "p. 431: the print closes the sister's speech below but never opens it."
+ },
+ {
+  "passage": "0384",
+  "find": "do not seek what you will never find! Whereupon",
+  "replace": "do not seek what you will never find!\" Whereupon",
+  "why": "p. 435: the print never closes our Lord's words."
+ },
+ {
+  "passage": "0031",
+  "find": "ber— the",
+  "replace": "ber — the",
+  "why": "p. 37: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0045",
+  "find": "ost— los",
+  "replace": "ost — los",
+  "why": "p. 52: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0059",
+  "find": "ons— is ",
+  "replace": "ons — is ",
+  "why": "p. 65: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0061",
+  "find": "ve,— and",
+  "replace": "ve, — and",
+  "why": "p. 67: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0084",
+  "find": "ite— God",
+  "replace": "ite — God",
+  "why": "p. 89: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0194",
+  "find": "se,— how",
+  "replace": "se, — how",
+  "why": "p. 219: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0199",
+  "find": " should, it would be to their prejudice.",
+  "replace": " should, it would be to their prejudice.”",
+  "why": "p. 226: the print opens the quotation again at the next paragraph and does not close it here; a closing mark is set, as the reader pairs marks within a paragraph."
+ },
+ {
+  "passage": "0200",
+  "find": "st upon any thing that will distract it.",
+  "replace": "st upon any thing that will distract it.”",
+  "why": "p. 227: the print opens the quotation again at the next paragraph and does not close it here; a closing mark is set, as the reader pairs marks within a paragraph."
+ },
+ {
+  "passage": "0223",
+  "find": "ds,— he ",
+  "replace": "ds, — he ",
+  "why": "p. 252: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0224",
+  "find": "ves— in ",
+  "replace": "ves — in ",
+  "why": "p. 254: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0237",
+  "find": "I believe all the Son of God has spoken.",
+  "replace": "I believe all the Son of God has spoken.”",
+  "why": "p. 269: the print opens the quotation again at the next paragraph and does not close it here; a closing mark is set, as the reader pairs marks within a paragraph."
+ },
+ {
+  "passage": "0280",
+  "find": "ish— des",
+  "replace": "ish — des",
+  "why": "p. 319: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0291",
+  "find": "ormed from desire to infinite enjoyment.",
+  "replace": "ormed from desire to infinite enjoyment.”",
+  "why": "p. 333: the print opens the quotation again at the next paragraph and does not close it here; a closing mark is set, as the reader pairs marks within a paragraph."
+ },
+ {
+  "passage": "0326",
+  "find": "aceful love by which they repose in God.",
+  "replace": "aceful love by which they repose in God.”",
+  "why": "p. 374: the print opens the quotation again at the next paragraph and does not close it here; a closing mark is set, as the reader pairs marks within a paragraph."
+ },
+ {
+  "passage": "0389",
+  "find": "ain— a n",
+  "replace": "ain — a n",
+  "why": "p. 439: dash spaced as in the rest of the book (spacing only)."
+ },
+ {
+  "passage": "0077",
+  "find": "d: ' So ",
+  "replace": "d: 'So ",
+  "why": "p. 81: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0082",
+  "find": "d, ' Who",
+  "replace": "d, 'Who",
+  "why": "p. 87: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0082",
+  "find": "s, ' The",
+  "replace": "s, 'The",
+  "why": "p. 87: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0082",
+  "find": "d, ' A f",
+  "replace": "d, 'A f",
+  "why": "p. 87: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0082",
+  "find": "aw; ' an",
+  "replace": "aw;' an",
+  "why": "p. 87: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0082",
+  "find": "n, ' I s",
+  "replace": "n, 'I s",
+  "why": "p. 87: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0083",
+  "find": "s, ' My ",
+  "replace": "s, 'My ",
+  "why": "p. 88: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0083",
+  "find": "n: ' Who",
+  "replace": "n: 'Who",
+  "why": "p. 88: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0083",
+  "find": "es? ' Da",
+  "replace": "es?' Da",
+  "why": "p. 88: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0083",
+  "find": "g, ' In ",
+  "replace": "g, 'In ",
+  "why": "p. 88: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0083",
+  "find": ",* ' Tha",
+  "replace": ",* 'Tha",
+  "why": "p. 88: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0102",
+  "find": "If ' the",
+  "replace": "If 'the",
+  "why": "p. 107: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0119",
+  "find": "e, ' I w",
+  "replace": "e, 'I w",
+  "why": "p. 132: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0119",
+  "find": "me; ' bu",
+  "replace": "me;' bu",
+  "why": "p. 132: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0145",
+  "find": "r, ' Not",
+  "replace": "r, 'Not",
+  "why": "p. 165: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0147",
+  "find": "r, ' Com",
+  "replace": "r, 'Com",
+  "why": "p. 166: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0147",
+  "find": "g, ' Fat",
+  "replace": "g, 'Fat",
+  "why": "p. 166: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0237",
+  "find": "y, ' It ",
+  "replace": "y, 'It ",
+  "why": "p. 269: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0237",
+  "find": "ts! ' Sh",
+  "replace": "ts!' Sh",
+  "why": "p. 269: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0237",
+  "find": ":\n\n' Cre",
+  "replace": ":\n\n'Cre",
+  "why": "p. 269: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0238",
+  "find": "s: ' I s",
+  "replace": "s: 'I s",
+  "why": "p. 269: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0238",
+  "find": "d, ' O G",
+  "replace": "d, 'O G",
+  "why": "p. 269: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0238",
+  "find": "th! '\" J",
+  "replace": "th!'\" J",
+  "why": "p. 269: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0280",
+  "find": "d; ' non",
+  "replace": "d; 'non",
+  "why": "p. 319: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0292",
+  "find": "e. ' Yes",
+  "replace": "e. 'Yes",
+  "why": "p. 333: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0292",
+  "find": "rd! ' sa",
+  "replace": "rd!' sa",
+  "why": "p. 333: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0292",
+  "find": "e, ' I a",
+  "replace": "e, 'I a",
+  "why": "p. 333: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0292",
+  "find": "od! ' * ",
+  "replace": "od!' * ",
+  "why": "p. 333: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0292",
+  "find": "ys, ' My s",
+  "replace": "ys, 'My s",
+  "why": "p. 333: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0292",
+  "find": "rd! ' To",
+  "replace": "rd!' To",
+  "why": "p. 333: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0292",
+  "find": "ds, ' My s",
+  "replace": "ds, 'My s",
+  "why": "p. 333: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0301",
+  "find": "s, ' Thi",
+  "replace": "s, 'Thi",
+  "why": "p. 343: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0324",
+  "find": "m, ' It ",
+  "replace": "m, 'It ",
+  "why": "p. 370: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0324",
+  "find": "ls; ' th",
+  "replace": "ls;' th",
+  "why": "p. 370: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0326",
+  "find": "on! ' Is",
+  "replace": "on!' Is",
+  "why": "p. 373: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0335",
+  "find": "s. ' Now",
+  "replace": "s. 'Now",
+  "why": "p. 383: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0335",
+  "find": "es? ' No",
+  "replace": "es?' No",
+  "why": "p. 383: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0356",
+  "find": "m, ' O m",
+  "replace": "m, 'O m",
+  "why": "p. 402: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0356",
+  "find": "g, ' Whe",
+  "replace": "g, 'Whe",
+  "why": "p. 402: single quotation mark set close to its words, as printed (spacing only)."
+ },
+ {
+  "passage": "0125",
+  "find": "cried out,\" More, O Lord",
+  "replace": "cried out, \"More, O Lord",
+  "why": "p. 139: opening quotation mark set with the words it opens (spacing only)."
+ },
+ {
+  "passage": "0237",
+  "find": "the following verse two or three times:",
+  "replace": "the following verse two or three times:\"",
+  "why": "p. 269: the quotation from her life goes on after the verse; a closing mark is set before it, as the reader pairs marks within a paragraph."
+ },
+ {
+  "passage": "0237",
+  "find": "Son of God has spoken.”",
+  "replace": "Son of God has spoken.",
+  "why": "p. 269: no quotation mark is printed after the verse."
+ }
+]

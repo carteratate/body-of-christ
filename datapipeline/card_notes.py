@@ -833,6 +833,7 @@ WRITTEN_IN_ENGLISH = frozenset({
     "928c3580-57d8-5fed-8379-32a6b8163fd8",   # The Unknown Eros
     "210db2cb-b9b9-5550-be1b-4ca40934e0a8",   # Principle in Art
     "9c2ad2a0-0e2a-53d9-8065-d50cc4eb9541",   # Growth in Holiness
+    "43f97e9a-4002-51a9-ac6c-740be8eaf6a2",   # All for Jesus
 })
 
 

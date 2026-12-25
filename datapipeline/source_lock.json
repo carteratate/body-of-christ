@@ -10608,6 +10608,17 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/allforjesusoreas00fabeuoft/allforjesusoreas00fabeuoft_djvu.xml",
+  "sha256": "6e4814da0bece4b1873ccdc8d44fd28e4d16fe017d641b5819889d7469b86fde",
+  "bytes": 10838889,
+  "url": "https://archive.org/download/allforjesusoreas00fabeuoft/allforjesusoreas00fabeuoft_djvu.xml",
+  "acquired": "2026-12-24",
+  "hashed_on": "2026-12-25",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/alphonsusworks06alfouoft/alphonsusworks06alfouoft_djvu.xml",
   "sha256": "90f1e4d8aee6cc583d6efb24c416a5ab1782a80e77a81c2f758fc34016089f44",
   "bytes": 13340076,

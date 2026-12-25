@@ -2200,6 +2200,14 @@ A fresh key `papal` is proposed rather than reusing `papal-documents`. Reusing i
   - Adapter `ingest/scanned_books.py`, a seventh entry (`FABER_GROWTH`) and its outline. 307 passages, 805,360 characters.
   - Checks: blind scan check of 42 passages, 9 of 9 planted errors found, no error of ours.
   - At merge: the scan file the lock names under `theologians/GrowthInHoliness1855/` is already in the shared `sources/theologians/`.
+- **As built (*All for Jesus*, PR, Frederick William Faber, 25 Dec 2026; held for a batch; stacked on *Growth in Holiness*):**
+  - Edition: the "Fortieth American Edition" (Baltimore: John Murphy Company, undated) of the book first published in 1853, Internet Archive `allforjesusoreas00fabeuoft`, pp. v–vii, 1–6 and 11–445. Rights row `pd-us-pre-1931`; written in English, so the card names no translator and the credit is "Sourced via Internet Archive"; genre `treatise`; year 1853.
+  - What it holds: Faber's dedication, his three prefaces, all nine chapters, and his letter to the Confraternity of the Most Precious Blood.
+  - Left out: the bishop's approval, the contents, the index and the page-foot notes (rule G).
+  - OCR work `murphy-faber-all-for-jesus`: AI proofreaders (Opus) read every page against its image in 12 parts: 508 tracked fixes, no model-correction step. Seven printed lines that the clean-up had filed with the foot-notes are back in the text. Slips of the print that change the sense are put right (the print's word first): "We not already gain" for "not only gain" (ch. 2), "sole or worse defect" for "worst" (ch. 6), "effect mystical books" for "affect" (ch. 8), "harden … then melt" for "than melt" (ch. 7).
+  - Adapter `ingest/scanned_books.py`, an eighth entry (`FABER_ALL_FOR_JESUS`) and its outline. 276 passages, 707,327 characters.
+  - Checks: CHECKSFA
+  - At merge: the scan file the lock names under `theologians/allforjesusoreas00fabeuoft/` is already in the shared `sources/theologians/`.
 - **Out of scope:** Any TheoCorpus translation. Peers editions. Buying clean texts.
 
 ### 5.7. About page: "What's in TheoCorpus and why"

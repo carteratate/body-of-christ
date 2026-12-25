@@ -120,8 +120,15 @@ FABER_GROWTH = Book(
     "(Baltimore: John Murphy, 1855), Internet Archive scan, OCR checked against the page images "
     "(1.2f)")
 
+FABER_ALL_FOR_JESUS = Book(
+    "murphy-faber-all-for-jesus", "allforjesusoreas00fabeuoft", "all-for-jesus",
+    "All for Jesus", "Frederick William Faber", 1853, "treatise",
+    "All for Jesus; or, The Easy Ways of Divine Love, by Frederick William Faber, D.D., Fortieth "
+    "American Edition (Baltimore: John Murphy Company, undated), Internet Archive scan, OCR "
+    "checked against the page images (1.2f)")
+
 BOOKS: tuple[Book, ...] = (MARMION_LIFE, MARMION_MYSTERIES, CONTRA_GENTILES_1, CONTRA_GENTILES_2,
-                           CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH)
+                           CONTRA_GENTILES_3, MOEHLER_SYMBOLISM, FABER_GROWTH, FABER_ALL_FOR_JESUS)
 
 # A note call: one to three figures set close after a word or its punctuation ("Son1”.",
 # "light,2"). A figure the text means stands after a space ("chapter 3", "1. The"), or close

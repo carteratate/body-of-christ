@@ -279,3 +279,22 @@ def test_faber_growth_in_holiness():
     assert "For it has no natural motive to feed upon" in text
     assert "Google" not in text and "THE END" not in text
     assert not re.search(r"[*†‡|^§]|[A-Za-z.,;:!?”)]\d", text)
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.FABER_ALL_FOR_JESUS.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_faber_all_for_jesus():
+    doc = M.build_document(M.FABER_ALL_FOR_JESUS)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    assert labels[:4] == ["Dedication", "Preface", "Preface to the Second Edition",
+                          "Preface to the Fourth Edition"]
+    assert [x.split(".")[0] for x in labels[4:13]] == [f"Chapter {n}" for n in range(1, 10)]
+    assert labels[13:] == ["A Letter to the Members of the Confraternity of the Most Precious Blood"]
+    text = "\n\n".join(p.content for p in doc.passages)
+    # Lines the clean-up had filed with the foot-notes are back in the text.
+    assert "It would be a waste of words to show how the practice" in text
+    assert "It is not saying too much to call devotion to the" in text
+    # A slip of the print put right by the sense.
+    assert "We not only gain invaluable treasures for ourselves" in text
+    assert "ALL FOR JESUS" not in text and "THE END" not in text
+    assert not re.search(r"[*†‡|^§]|[A-Za-z.,;:!?”)]\d", text)
