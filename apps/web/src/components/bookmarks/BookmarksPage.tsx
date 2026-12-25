@@ -2,22 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppShell";
+import { LoadError } from "@/components/common/LoadError";
+import { SearchField } from "@/components/common/SearchField";
 import { SavedPassagesSkeleton } from "@/components/common/PageSkeletons";
 import { BookmarkCard } from "./BookmarkCard";
 import { getBookmarks, removeBookmark, type Bookmark } from "@/lib/api";
 import { Toast, useToast } from "@/components/common";
+import { normalizeForSearch } from "@/lib/contents-tree";
 import { getCollectionMeta } from "@/lib/collections";
 import { trackPassageUnsaved } from "@/lib/analytics";
-
-function normalizeSearchValue(value: string | null | undefined): string {
-  return (value ?? "")
-    .normalize("NFKD")
-    .replace(/\p{M}/gu, "")
-    .trim()
-    .toLowerCase();
-}
 
 function compareBookmarksNewest(first: Bookmark, second: Bookmark): number {
   const timestampDifference = Date.parse(second.created_at) - Date.parse(first.created_at);
@@ -69,7 +63,7 @@ export function BookmarksPage() {
   }, [token]);
 
   const filteredBookmarks = useMemo(() => {
-    const term = normalizeSearchValue(query);
+    const term = normalizeForSearch(query.trim());
     if (!term) return bookmarks;
     return bookmarks.filter((bookmark) => {
       const source = bookmark.chunk?.source;
@@ -82,7 +76,7 @@ export function BookmarksPage() {
         source?.author,
         source?.collection,
         collectionLabel,
-      ].some((value) => normalizeSearchValue(value).includes(term));
+      ].some((value) => normalizeForSearch(value ?? "").includes(term));
     });
   }, [bookmarks, query]);
 
@@ -119,19 +113,11 @@ export function BookmarksPage() {
       <div className="mx-auto w-full min-w-0 max-w-3xl px-4 py-5 sm:px-6 sm:py-6">
         <h1 className="mb-5 text-2xl font-semibold text-brand-primary">Saved Passages</h1>
 
-        {!loading && error && (
-          <div className="text-center py-12">
-            <p className="text-brand-muted text-sm mb-4">{error}</p>
-            <button
-              onClick={fetchBookmarks}
-              className="px-4 py-2 rounded text-sm text-brand-accent border border-brand-accent hover:bg-brand-accent hover:text-brand-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-            >
-              Retry
-            </button>
-          </div>
+        {error && (
+          <LoadError message={error} onRetry={fetchBookmarks} />
         )}
 
-        {!loading && !error && bookmarks.length === 0 && (
+        {!error && bookmarks.length === 0 && (
           <div className="text-center py-16">
             <p className="text-brand-muted text-sm mb-4 max-w-sm mx-auto">
               You haven&apos;t saved any passages yet. Start exploring and save passages that speak to you.
@@ -145,28 +131,24 @@ export function BookmarksPage() {
           </div>
         )}
 
-        {!loading && !error && bookmarks.length > 0 && (
-          <label className="mb-5 flex min-w-0 items-center gap-2 rounded-md border border-brand-muted/30 bg-brand-surface px-3 focus-within:border-brand-accent">
-            <Search size={17} className="shrink-0 text-brand-muted" aria-hidden="true" />
-            <span className="sr-only">Search saved passages</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search passages, sources, or notes"
-              className="min-w-0 flex-1 bg-transparent py-3 text-brand-primary outline-none placeholder:text-brand-muted"
-            />
-          </label>
+        {!error && bookmarks.length > 0 && (
+          <SearchField
+            className="mb-5"
+            label="Search saved passages"
+            value={query}
+            onChange={setQuery}
+            placeholder="Search passages, sources, or notes"
+          />
         )}
 
-        {!loading && !error && bookmarks.length > 0 && filteredBookmarks.length === 0 && (
+        {!error && bookmarks.length > 0 && filteredBookmarks.length === 0 && (
           <div className="py-12 text-center">
             <p className="text-sm text-brand-muted">No saved passages match that search.</p>
             <button type="button" onClick={() => setQuery("")} className="mt-3 text-sm text-brand-accent hover:underline">Clear search</button>
           </div>
         )}
 
-        {!loading && !error && bookmarks.length > 0 && (
+        {!error && bookmarks.length > 0 && (
           <div className="space-y-3">
             {filteredBookmarks.map((bookmark) => (
               <BookmarkCard

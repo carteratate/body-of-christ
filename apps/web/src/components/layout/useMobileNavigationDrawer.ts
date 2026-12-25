@@ -1,12 +1,29 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 
-export function useMobileNavigationDrawer(
-  open: boolean,
-  onClose: () => void,
-  restoreTriggerId = "mobile-nav-trigger",
-) {
+const DEFAULT_TRIGGER_ID = "mobile-nav-trigger";
+
+/** The mobile menu's state for both shells. Closing returns focus to the trigger that opened it. */
+export function useMobileNavigationDrawer() {
+  const [open, setOpen] = useState(false);
+  const [triggerId, setTriggerId] = useState(DEFAULT_TRIGGER_ID);
+  const close = useCallback(() => setOpen(false), []);
+  const openMenu = useCallback((id = DEFAULT_TRIGGER_ID) => {
+    setTriggerId(id);
+    setOpen(true);
+  }, []);
+
+  // Close on resize to desktop
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 768px)");
+    function handleChange(e: MediaQueryListEvent) {
+      if (e.matches) setOpen(false);
+    }
+    mql.addEventListener("change", handleChange);
+    return () => mql.removeEventListener("change", handleChange);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
@@ -18,7 +35,7 @@ export function useMobileNavigationDrawer(
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        close();
         return;
       }
       if (event.key !== "Tab" || !drawer) return;
@@ -39,7 +56,9 @@ export function useMobileNavigationDrawer(
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
-      (document.getElementById(restoreTriggerId) ?? document.getElementById("mobile-nav-trigger"))?.focus();
+      (document.getElementById(triggerId) ?? document.getElementById(DEFAULT_TRIGGER_ID))?.focus();
     };
-  }, [onClose, open, restoreTriggerId]);
+  }, [close, open, triggerId]);
+
+  return { open, openMenu, close };
 }

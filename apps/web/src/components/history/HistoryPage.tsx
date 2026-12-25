@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppShell";
 import { Toast, useToast } from "@/components/common";
 import { getSearchHistoryPage, type SearchSummaryV2 } from "@/lib/api";
@@ -9,6 +8,7 @@ import { HistorySearchRow } from "./HistorySearchRow";
 import { groupSearchesByLocalDate } from "./historyGroups";
 import { useSearchDeletion } from "./useSearchDeletion";
 import { useRestorePrefetch } from "./useRestorePrefetch";
+import { SearchField } from "@/components/common/SearchField";
 import { HistorySkeleton } from "@/components/common/PageSkeletons";
 
 // AppShell loads the first page before any page renders, so on a full load of
@@ -229,18 +229,14 @@ export function HistoryPage() {
           <p className="mt-1 text-sm text-brand-muted">Return to previous questions and their sources.</p>
         </div>
 
-        <label className="mb-6 flex items-center gap-2 rounded-md border border-brand-muted/30 bg-brand-surface px-3 focus-within:border-brand-accent">
-          <Search size={17} className="shrink-0 text-brand-muted" aria-hidden="true" />
-          <span className="sr-only">Search your history</span>
-          <input
-            id="history-search-input"
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search your history"
-            className="min-w-0 flex-1 bg-transparent py-3 text-brand-primary outline-none placeholder:text-brand-muted"
-          />
-        </label>
+        <SearchField
+          id="history-search-input"
+          className="mb-6"
+          label="Search your history"
+          value={query}
+          onChange={setQuery}
+          placeholder="Search your history"
+        />
 
         {pendingSearch && !appliedQuery && (
           <section className="mb-6" aria-labelledby="history-in-progress">
