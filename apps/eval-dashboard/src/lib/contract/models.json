@@ -1837,7 +1837,6 @@
     ],
     "change": null,
     "cost": {
-     "all_known": true,
      "at": {
       "1000": {
        "search": 31.925975,
@@ -1856,7 +1855,8 @@
      "search_usd": 0.031925975,
      "search_vs_baseline": 0.0,
      "spent_usd": 0.0178078,
-     "step_vs_baseline": 0.0
+     "step_vs_baseline": 0.0,
+     "unknown_bills": 0
     },
     "facts": {
      "context": 1050000,
@@ -1899,14 +1899,16 @@
     "provider": "openai",
     "reasoning": "medium",
     "reliability": {
-     "after_retry": 3,
+     "after_retry": 2,
      "failed": 0,
-     "first_try": 5,
+     "first_try": 6,
      "kinds": {
       "malformed_json": 1,
       "missing_scores": 1,
       "rate_limited": 2
      },
+     "never_reached": 0,
+     "outside": 2,
      "problems": [
       {
        "case_id": "legacy-007",
@@ -2037,13 +2039,14 @@
        "seconds": 0.0
       }
      ],
-     "left_out_reused": 0,
+     "left_out": 0,
      "lost_to_failed_tries": 10.0,
-     "max": 0.001,
-     "mean": 0.000125,
+     "max": 0.0,
+     "mean": 0.0,
      "median": 0.0,
      "min": 0.0,
      "n": 8,
+     "over_production_limit": 0,
      "p90": null,
      "p95": null
     },
@@ -2081,7 +2084,6 @@
      "wins": 1
     },
     "cost": {
-     "all_known": true,
      "at": {
       "1000": {
        "search": 30.661025000000002,
@@ -2100,7 +2102,8 @@
      "search_usd": 0.030661025,
      "search_vs_baseline": -3.9621342809420868,
      "spent_usd": 0.0076882,
-     "step_vs_baseline": -56.826783768910246
+     "step_vs_baseline": -56.826783768910246,
+     "unknown_bills": 0
     },
     "facts": {
      "context": 1050000,
@@ -2150,6 +2153,8 @@
       "missing_scores": 2,
       "rate_limited": 1
      },
+     "never_reached": 0,
+     "outside": 1,
      "problems": [
       {
        "case_id": "new-019",
@@ -2277,16 +2282,17 @@
       {
        "case_id": "legacy-019",
        "draw": 0,
-       "seconds": 0.001
+       "seconds": 0.0
       }
      ],
-     "left_out_reused": 0,
-     "lost_to_failed_tries": 5.002,
+     "left_out": 0,
+     "lost_to_failed_tries": 5.0,
      "max": 0.001,
-     "mean": 0.00025,
+     "mean": 0.000125,
      "median": 0.0,
      "min": 0.0,
      "n": 8,
+     "over_production_limit": 0,
      "p90": null,
      "p95": null
     },
@@ -2324,7 +2330,6 @@
      "wins": 1
     },
     "cost": {
-     "all_known": true,
      "at": {
       "1000": {
        "search": 30.55835,
@@ -2343,7 +2348,8 @@
      "search_usd": 0.03055835,
      "search_vs_baseline": -4.2837376149044815,
      "spent_usd": 0.0068668,
-     "step_vs_baseline": -61.43936926515347
+     "step_vs_baseline": -61.43936926515347,
+     "unknown_bills": 0
     },
     "facts": {
      "context": 1050000,
@@ -2386,13 +2392,15 @@
     "provider": "openai",
     "reasoning": "medium",
     "reliability": {
-     "after_retry": 2,
+     "after_retry": 1,
      "failed": 0,
-     "first_try": 6,
+     "first_try": 7,
      "kinds": {
       "missing_scores": 1,
       "rate_limited": 2
      },
+     "never_reached": 0,
+     "outside": 2,
      "problems": [
       {
        "case_id": "legacy-007",
@@ -2510,7 +2518,7 @@
       {
        "case_id": "legacy-007",
        "draw": 0,
-       "seconds": 0.001
+       "seconds": 0.0
       },
       {
        "case_id": "new-019",
@@ -2523,13 +2531,14 @@
        "seconds": 0.0
       }
      ],
-     "left_out_reused": 0,
-     "lost_to_failed_tries": 10.0,
+     "left_out": 0,
+     "lost_to_failed_tries": 10.001000000000001,
      "max": 0.001,
      "mean": 0.000125,
      "median": 0.0,
      "min": 0.0,
      "n": 8,
+     "over_production_limit": 0,
      "p90": null,
      "p95": null
     },
@@ -2565,7 +2574,6 @@
      "wins": 1
     },
     "cost": {
-     "all_known": true,
      "at": {
       "1000": null,
       "10000": null,
@@ -2575,7 +2583,8 @@
      "search_usd": null,
      "search_vs_baseline": null,
      "spent_usd": 0.0,
-     "step_vs_baseline": null
+     "step_vs_baseline": null,
+     "unknown_bills": 0
     },
     "facts": {
      "context": 1050000,
@@ -2622,6 +2631,8 @@
      "failed": 0,
      "first_try": 0,
      "kinds": {},
+     "never_reached": 0,
+     "outside": 0,
      "problems": [],
      "questions": 0,
      "tries": 0
@@ -2714,13 +2725,14 @@
     "search_seconds": null,
     "speed": {
      "each": [],
-     "left_out_reused": 0,
+     "left_out": 0,
      "lost_to_failed_tries": 0,
      "max": null,
      "mean": null,
      "median": null,
      "min": null,
      "n": 0,
+     "over_production_limit": 0,
      "p90": null,
      "p95": null
     },

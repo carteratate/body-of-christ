@@ -1410,7 +1410,8 @@ export type ModelRow = {
   change: (Omit<PairedDifference, "per_question"> & { strict_interval: number[] | null }) | null;
   speed: {
     n: number;
-    left_out_reused: number;
+    left_out: number;
+    over_production_limit: number;
     median: number | null;
     mean: number | null;
     min: number | null;
@@ -1425,7 +1426,7 @@ export type ModelRow = {
     per_answer_usd: number | null;
     search_usd: number | null;
     at: Record<string, { step: number; search: number } | null>;
-    all_known: boolean;
+    unknown_bills: number;
     search_vs_baseline: number | null;
     step_vs_baseline: number | null;
   };
@@ -1436,6 +1437,8 @@ export type ModelRow = {
     first_try: number;
     after_retry: number;
     failed: number;
+    outside: number;
+    never_reached: number;
     kinds: Partial<Record<string, number>>;
     problems: { case_id: string; draw: number; try_no: number; kind: string | null; problem: string | null }[];
   };

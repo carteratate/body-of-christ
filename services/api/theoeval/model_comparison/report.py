@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from decimal import Decimal
 from pathlib import Path
 from statistics import mean, median
@@ -31,6 +31,7 @@ from theoeval.model_comparison.spec import Entry, Plan, RestOfSearch, Spec
 
 NAME = "models"
 VOLUMES = (1_000, 10_000, 100_000)
+PRODUCTION_WAITS = 60.0  # seconds before a live search gives up on this step (openai_provider.py)
 ENOUGH = {"p90": 10, "p95": 20}  # answers needed before a slow-end figure says anything
 
 
@@ -40,37 +41,50 @@ def reused(a: Saved) -> bool:
     return bool(a.prompt_tokens) and a.cached_tokens > (a.prompt_tokens or 0) / 2
 
 
-def speed(answers: Sequence[Saved], tries: Sequence[Saved]) -> dict[str, Any]:
-    got = [a for a in answers if not reused(a)]
+def even(plan: Plan, cases: Collection[str], by: Mapping[tuple[str, str, int], Item]) -> set[tuple[str, int]]:
+    """The (question, repeat) pairs every model asked here answered afresh. Speed and cost are read on
+    these alone, so no model looks quicker or cheaper for having failed the long questions."""
+    keys = [e.key for e in plan.spec.models if not e.saved_answers]
+    return {(c, d) for c in cases for d in plan.draws
+            if all((i := by.get((c, k, d))) and i.answer and not reused(i.answer) for k in keys)}
+
+
+def speed(got: Sequence[Saved], left_out: int, tries: Sequence[Saved]) -> dict[str, Any]:
     s = sorted(a.seconds for a in got)
     return {
-        "n": len(s), "left_out_reused": len(answers) - len(got), "median": median(s) if s else None, "mean": mean(s) if s else None,
+        "n": len(s), "left_out": left_out, "median": median(s) if s else None, "mean": mean(s) if s else None,
         "min": s[0] if s else None, "max": s[-1] if s else None,
         "p90": _percentile(s, 0.90) if len(s) >= ENOUGH["p90"] else None, "p95": _percentile(s, 0.95) if len(s) >= ENOUGH["p95"] else None,
         "each": [{"case_id": a.case_id, "seconds": a.seconds, "draw": a.draw} for a in got],
-        "lost_to_failed_tries": sum(t.seconds + t.waited for t in tries if not t.valid) + sum(a.waited for a in answers)}
+        "over_production_limit": sum(x > PRODUCTION_WAITS for x in s),
+        "lost_to_failed_tries": sum(t.waited + (0 if t.valid else t.seconds) for t in tries)}
 
 
 def reliability(wanted: Sequence[Item]) -> dict[str, Any]:
-    asked = [i for i in wanted if i.tries]
-    first = sum(i.tries[0].valid for i in asked)
+    """How often the model's own answers could be used. Trouble on the way to it (a busy provider, a broken
+    connection) is counted apart: it did not get to answer."""
+    own = {id(i): [t for t in i.tries if not t.outside] for i in wanted}
+    asked = [i for i in wanted if own[id(i)]]
+    first = sum(own[id(i)][0].valid for i in asked)
     ok = sum(i.answer is not None for i in asked)
-    bad = [t for i in asked for t in i.tries if not t.valid]
-    return {"questions": len(asked), "tries": sum(len(i.tries) for i in asked), "first_try": first, "after_retry": ok - first,
-            "failed": len(asked) - ok, "kinds": dict(Counter(t.kind for t in bad)),
+    bad = [t for i in wanted for t in i.tries if not t.valid]
+    return {"questions": len(asked), "tries": sum(len(i.tries) for i in wanted), "first_try": first, "after_retry": ok - first,
+            "failed": len(asked) - ok,
+            "outside": sum(t.outside for t in bad), "never_reached": sum(bool(i.tries) and not own[id(i)] for i in wanted), "kinds": dict(Counter(t.kind for t in bad)),
             "problems": [{"case_id": t.case_id, "draw": t.draw, "try_no": t.try_no, "kind": t.kind, "problem": t.problem} for t in bad]}
 
 
-def cost(answers: Sequence[Saved], tries: Sequence[Saved], rest: RestOfSearch) -> dict[str, Any]:
-    fresh = [a for a in answers if not reused(a)]
-    spent = sum((Decimal(t.cost_usd) for t in tries), Decimal(0))
+def cost(fresh: Sequence[Saved], answers: Sequence[Saved], tries: Sequence[Saved], everything: Sequence[Saved], rest: RestOfSearch) -> dict[str, Any]:
+    """``fresh`` prices one answer; ``tries`` are those for the run's questions, ``answers`` the usable
+    ones among them, and ``everything`` whatever was paid for this model."""
+    spent = sum((Decimal(t.cost_usd) for t in everything), Decimal(0))
     # What one more question would cost: an ordinary answer, plus the share failed tries added.
-    wasted = sum((Decimal(t.cost_usd) for t in tries if not t.valid), Decimal(0))
+    wasted = sum((Decimal(t.cost_usd) for t in tries if not t.valid and t.cost_known), Decimal(0))
     each = float(mean(Decimal(a.cost_usd) for a in fresh) + wasted / len(answers)) if fresh else None
     search = None if each is None else each + rest.usd
     return {"spent_usd": float(spent), "per_answer_usd": each, "search_usd": search,
             "at": {str(n): None if search is None or each is None else {"step": each * n, "search": search * n} for n in VOLUMES},
-            "all_known": all(t.cost_known for t in tries)}
+            "unknown_bills": sum(not t.cost_known for t in everything)}
 
 
 def tokens(answers: Sequence[Saved]) -> dict[str, float | None]:
@@ -174,22 +188,25 @@ async def write(run_id: str, home: Path | None = None) -> dict[str, Any]:
     wanted = await items(plan, Store(s.experiment, home))
     by = {(i.case_id, i.entry.key, i.draw): i for i in wanted}
 
+    fair = even(plan, questions, by)
     models = []
     for e in s.models:
         mine = [i for i in wanted if i.entry.key == e.key]
-        answers, tries = [i.answer for i in mine if i.answer], [t for i in mine for t in i.tries]
+        here = [i for i in mine if i.case_id in questions]
+        answers, tries = [i.answer for i in here if i.answer], [t for i in here for t in i.tries]
+        same = [i.answer for i in here if i.answer and (i.case_id, i.draw) in fair]
         average = analysis._average(rows, e.key)
         change = None if e.key == base else {
             **{k: v for k, v in analysis._paired(rows, base, e.key, "Q").items() if k != "per_question"},
             "strict_interval": analysis._paired(rows, base, e.key, "Q", level=level)["interval"]}
-        fast, price = speed(answers, tries), cost(answers, tries, rest)
+        fast, price = speed(same, len(answers) - len(same), tries), cost(same, answers, tries, [t for i in mine for t in i.tries], rest)
         models.append({
             "key": e.key, "title": e.title, "provider": e.provider, "model": e.model, "reasoning": e.reasoning,
             "max_output_tokens": e.max_output_tokens, "params": e.params, "kind": "saved" if e.saved_answers else "measured",
             "saved_from": e.saved_answers, "baseline": e.key == base, "facts": config["catalog"]["models"][e.model],
             "scores": {m: average[m]["mean"] for m in analysis.MEASURES},
             "profiles": {k: next(x["score"] for x in v["setups"] if x["arm_id"] == e.key) for k, v in robust["profiles"].items()},
-            "change": change, "speed": fast, "cost": price, "tokens": tokens(answers), "reliability": reliability(mine),
+            "change": change, "speed": fast, "cost": price, "tokens": tokens(same), "reliability": reliability(mine),
             "answered_as": sorted({a.answered_as for a in answers if a.answered_as}),
             "search_seconds": None if fast["median"] is None else fast["median"] + rest.seconds,
             "request": await _request(plan, e)})

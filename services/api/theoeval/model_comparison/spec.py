@@ -32,6 +32,14 @@ HERE = Path(__file__).resolve().parent
 CATALOG, SPECS = HERE / "catalog.yaml", HERE / "specs"
 Provider = Literal["openai", "anthropic", "google"]
 SELECTIONS: dict[str, Policy] = {"production": ALL}
+# Extra request fields a spec may set. Anything else is refused: a field the adapter sets itself would
+# change what is compared, and one that changes the price (a service tier, several answers) would
+# make the spending cap wrong.
+PARAMS: dict[str, frozenset[str]] = {
+    "openai": frozenset({"verbosity", "temperature", "top_p", "seed"}),
+    "anthropic": frozenset({"temperature", "top_p", "top_k"}),
+    "google": frozenset({"safetySettings"}),
+}
 SUITES = ("development-75", "development-30")
 
 
@@ -98,7 +106,7 @@ class Entry(_Strict):
     # The most the answer may hold, its reasoning included. The model is not told, so a higher
     # limit changes nothing but how long an answer may run before it is cut off.
     max_output_tokens: int = Field(default=8192, ge=1024)
-    # Extra fields for that provider's request, sent as written (say, a service tier).
+    # Extra fields for that provider's request, sent as written; ``PARAMS`` lists the ones allowed.
     params: dict[str, Any] = Field(default_factory=dict)
     label: str | None = None
     name: str | None = Field(default=None, pattern=r"^[a-z0-9.-]+$")  # when two entries would share one
@@ -166,6 +174,11 @@ class Spec(_Strict):
                 raise ValueError(f"{e.model} takes reasoning {', '.join(f.reasoning)}; not {e.reasoning}")
             if e.max_output_tokens > f.max_output:
                 raise ValueError(f"{e.model} writes at most {f.max_output} tokens")
+            if extra := set(e.params) - PARAMS[e.provider]:
+                raise ValueError(f"params may set {', '.join(sorted(PARAMS[e.provider]))} for {e.provider}; not {', '.join(sorted(extra))}")
+        asked = [e.model_dump_json(exclude={"label", "name"}) for e in models]
+        if len(set(asked)) < len(asked):
+            raise ValueError("two entries ask the same model with the same settings; to ask it more than once, use repetitions")
         keys = [e.key for e in models]
         if dup := sorted({k for k in keys if keys.count(k) > 1}):
             raise ValueError(f"two models share the name {dup[0]}: give one a `name`")
@@ -175,6 +188,8 @@ class Spec(_Strict):
     def _whole(self) -> Spec:
         if self.baseline not in {e.key for e in self.models}:
             raise ValueError(f"baseline {self.baseline} is not one of the models: {', '.join(e.key for e in self.models)}")
+        if self.experiment == self.candidates:
+            raise ValueError(f"{self.experiment} already holds its own answers: give the comparison a number of its own")
         if self.prompt not in PROMPTS:
             raise ValueError(f"no prompt {self.prompt}; known: {', '.join(PROMPTS)}")
         if self.selection not in SELECTIONS:

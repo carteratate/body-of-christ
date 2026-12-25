@@ -58,6 +58,7 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
       </tr>
     </thead>
   );
+  const other = list.find((m) => !m.baseline)!;
   const name = (m: ModelRow) => (
     <td className="arm-meaning">
       <Link href={`/runs/${run}/models/${encodeURIComponent(m.key)}`}>{m.title}</Link>
@@ -105,7 +106,7 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
 
       <p className={c.questions.scored.length < FEW || left.length ? "empty" : "small"} data-testid="coverage">
         <strong>{c.questions.scored.length} questions</strong> are fully graded and answered by every model, and count in the scores.
-        {c.questions.special.length > 0 && ` ${c.questions.special.length} special questions are reported apart, below.`}
+        {c.questions.special.length > 0 && ` ${c.questions.special.length} special questions are listed below but never averaged.`}
         {left.length > 0 && ` Left out because a model gave no usable answer: ${left.map(([id, who]) => `“${text(id)}” (${who.map(title).join(", ")})`).join("; ")}.`}
         {c.questions.scored.length < 25 && " With this few, small differences are a first impression, not a finding."}
       </p>
@@ -334,7 +335,8 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
                 {name(m)}
                 <td className="n">
                   {m.speed.n}
-                  {m.speed.left_out_reused > 0 && <div className="small muted">{m.speed.left_out_reused} repeats left out</div>}
+                  {m.speed.left_out > 0 && <div className="small muted">{m.speed.left_out} left out</div>}
+                  {m.speed.over_production_limit > 0 && <div className="small explore-label">{m.speed.over_production_limit} took over 60 s</div>}
                 </td>
                 {[m.speed.min, m.speed.median, m.speed.mean, m.speed.p90, m.speed.p95, m.speed.max, m.search_seconds].map((s, i) => (
                   <td key={i} className="n">
@@ -348,8 +350,9 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
         </table>
       </div>
       <p className="small muted">
-        The time runs from sending the request to holding the whole answer. Waiting in our own queue is not in it. A repeat the provider still
-        remembered is left out, since a reader&apos;s first search is never that fast. The time to the first word is not known: production asks for
+        The time runs from sending the request to holding the whole answer. Waiting in our own queue is not in it. Only answers every model gave are
+        timed, so all are timed on the same questions; a repeat the provider still remembered is left out for all, since a reader&apos;s first
+        search is never that fast. A live search gives up on this step after 60 s, so a slower answer here would have been lost there. The time to the first word is not known: production asks for
         the whole answer at once, and so does this test.
       </p>
 
@@ -392,7 +395,7 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
                   );
                 })}
                 <td className="n">
-                  {m.cost.all_known ? "" : "up to "}
+                  {m.cost.unknown_bills ? "up to " : ""}
                   {cash(m.cost.spent_usd)}
                 </td>
               </tr>
@@ -401,7 +404,8 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
         </table>
       </div>
       <p className="small muted">
-        From the tokens each provider reported (a token is a word piece) and its public prices as read on {c.config.catalog.checked}. The judge&apos;s
+        From the tokens each provider reported (a token is a word piece) and its public prices as read on {c.config.catalog.checked}. &ldquo;Up to&rdquo; means some requests broke off and
+        we cannot know whether they were charged; those are left out of the cost per search. The judge&apos;s
         reading is not in any of these: it runs on a subscription, and a live search never pays for it.
       </p>
 
@@ -413,6 +417,7 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
               <th className="n">Usable at the first try</th>
               <th className="n">Usable after asking again</th>
               <th className="n">Never usable</th>
+              <th className="n">Provider trouble</th>
               <th>What went wrong</th>
             </>,
           )}
@@ -425,6 +430,7 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
                 </td>
                 <td className="n">{m.reliability.after_retry}</td>
                 <td className="n">{m.reliability.failed}</td>
+                <td className="n">{m.reliability.outside}</td>
                 <td className="small">
                   {m.reliability.problems.length ? <Link href={`/runs/${run}/models/${encodeURIComponent(m.key)}#problems`}>{m.reliability.problems.length} failed tries</Link> : "nothing"}
                 </td>
@@ -435,7 +441,7 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
       </div>
       <p className="small muted">
         A live search would not ask again: it would fall back to the order of the scoring step before this one. A failed answer never counts as a
-        success here.
+        success here. Provider trouble (busy, broken off, too slow) is counted apart, because the model did not get to answer.
       </p>
 
       {c.repeats.length > 0 && (
@@ -470,7 +476,7 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
             {[...open, ...v.questions.filter((q) => q.profile !== "open")].map((q) => (
               <tr key={q.case_id}>
                 <td className="arm-meaning">
-                  <Link href={`/runs/${run}/selection/${encodeURIComponent(q.case_id)}?against=${encodeURIComponent(c.baseline)}`}>{q.question}</Link>
+                  <Link href={`/runs/${run}/selection/${encodeURIComponent(q.case_id)}?${new URLSearchParams({ setup: other.key, against: c.baseline })}`}>{q.question}</Link>
                   {q.profile !== "open" && <div className="small muted">special question: not averaged</div>}
                 </td>
                 {list.map((m) => (

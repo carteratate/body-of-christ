@@ -67,7 +67,11 @@ async def good(provider, body):
     ({"models": [TODAY, {**LUNA, "model": "gpt-9"}]}, "not in catalog"),
     ({"models": [TODAY, {**LUNA, "reasoning": "minimal"}]}, "takes reasoning"),
     ({"models": [TODAY, {**LUNA, "provider": "google"}]}, "is a openai model"),
-    ({"models": [TODAY, LUNA, LUNA]}, "share the name"),
+    ({"models": [TODAY, LUNA, {**LUNA, "max_output_tokens": 9000}]}, "share the name"),
+    ({"models": [TODAY, LUNA, {**LUNA, "name": "again"}]}, "use repetitions"),
+    ({"models": [TODAY, {**LUNA, "params": {"service_tier": "priority"}}]}, "params may set"),
+    ({"models": [TODAY, {**LUNA, "params": {"model": "gpt-6.1-terra"}}]}, "params may set"),
+    ({"experiment": "exp006"}, "a number of its own"),
     ({"baseline": "nobody"}, "is not one of the models"),
     ({"prompt": "mine"}, "no prompt"),
     ({"holdout": "allowed"}, "forbidden"),
@@ -169,7 +173,7 @@ def test_prices_follow_the_tier_the_cache_and_the_reasoning():
 
 @pytest.mark.parametrize("status, kind, again, billed", [
     (429, "rate_limited", True, False), (401, "no_access", False, False), (404, "no_access", False, False),
-    (400, "bad_request", False, False), (529, "overloaded", True, False), (500, "provider_error", True, False), (None, "connection", True, None)])
+    (400, "bad_request", False, False), (529, "overloaded", True, False), (500, "provider_error", True, None), (408, "timeout", True, None), (409, "provider_error", True, False), (None, "connection", True, None)])
 def test_provider_errors_are_told_apart(status, kind, again, billed):
     exc = RuntimeError("x")
     exc.status_code, exc.message = status, "said"  # type: ignore[attr-defined]
@@ -260,6 +264,45 @@ def test_stopping_and_resuming_asks_only_what_is_missing(home):
     assert buy(plan, good).asked == 0
 
 
+def test_an_outage_uses_up_no_question(home):
+    async def down(p, body):
+        raise ConnectionError("no network")
+
+    plan = Plan(spec(), home)
+    got = buy(plan, down)
+    assert got.valid == 0 and "in a row" not in json.dumps(got.stopped)
+    r = report.reliability(asyncio.run(answers.items(plan)))
+    assert (r["questions"], r["failed"], r["never_reached"], r["outside"]) == (0, 0, 4, 12)
+    assert buy(plan, good).valid == 4  # the network is back: every question is still open
+
+
+def test_why_a_model_is_left_alone_is_not_overwritten(home):
+    calls = 0
+
+    async def send(p, body):
+        nonlocal calls
+        if p == "anthropic":
+            calls += 1
+            exc = RuntimeError()
+            exc.status_code, exc.message = 400, "You have reached your specified API usage limits."  # type: ignore[attr-defined]
+            raise exc
+        return await good(p, body)
+
+    got = buy(Plan(spec(HAIKU, repetitions=3), home), send)
+    assert calls == 1 and "usage limits" in got.left_alone["claude-haiku-5-5-low"]
+    poor = buy(Plan(spec(LUNA, experiment="exp008"), home), good, cap="0.0001")
+    assert poor.asked == 0 and poor.stopped and not poor.left_alone
+
+
+def test_saved_answers_to_other_instructions_are_refused(home, monkeypatch):
+    e = Spec.model_validate({**json.loads(spec().model_dump_json()), "models": [TODAY, {**TODAY, "saved_answers": "exp006"}]}).models[1]
+    f = Plan(spec(), home).frozen["legacy-012"]
+    old = NS(frozen=f.digest, model="gpt-5.6-luna", effort="medium", system_sha256="x", user_sha256="y")
+    monkeypatch.setattr(responses, "chosen", lambda *a: old)
+    with pytest.raises(ArtifactError, match="than today's"):
+        asyncio.run(answers.archived(e, "legacy-012", PRODUCTION, f, home))
+
+
 def test_changing_one_model_asks_that_model_only(home):
     buy(Plan(spec(LUNA, HAIKU), home), good)
     changed = Plan(spec(LUNA, {**HAIKU, "reasoning": "medium"}), home)
@@ -318,10 +361,34 @@ def saved(seconds, prompt=100, cached=0, cost="0.01"):
     return NS(case_id="c", draw=0, seconds=seconds, waited=0, prompt_tokens=prompt, cached_tokens=cached, cost_usd=cost, valid=True, cost_known=True)
 
 
-def test_speed_leaves_out_reused_prompts_and_says_nothing_of_a_tail_it_cannot_see():
-    s = report.speed([saved(1.0), saved(3.0), saved(0.1, cached=90)], [])
-    assert (s["n"], s["left_out_reused"], s["median"], s["p90"], s["p95"]) == (2, 1, 2.0, None, None)
-    assert report.speed([saved(float(i)) for i in range(20)], [])["p95"] is not None
+def test_speed_says_nothing_of_a_tail_it_cannot_see_and_flags_what_production_would_drop():
+    s = report.speed([saved(1.0), saved(63.0)], 1, [])
+    assert (s["n"], s["left_out"], s["median"], s["p90"], s["p95"], s["over_production_limit"]) == (2, 1, 32.0, None, None, 1)
+    assert report.speed([saved(float(i)) for i in range(20)], 0, [])["p95"] is not None
+
+
+def test_speed_and_cost_are_read_on_the_answers_every_model_gave_afresh(home):
+    plan = Plan(spec(repetitions=2), home)
+
+    async def send(p, body):
+        # The first question fails for one model; the other model's repeats come from the provider's memory.
+        if body["model"] == "gpt-6-luna" and "Jacob" in json.dumps(body):
+            return Reply("{", Tokens(10, 1), "x")
+        again = body["model"] == "gpt-5.6-luna" and body["prompt_cache_key"].endswith("-1")
+        return Reply(full(body), Tokens(1000, 200, cached=900 if again else 0), body["model"])
+
+    buy(plan, send)
+    by = {(i.case_id, i.entry.key, i.draw): i for i in asyncio.run(answers.items(plan))}
+    other = next(c for c in CASES if "Jacob" not in plan.frozen[c].question)
+    assert report.even(plan, CASES, by) == {(other, 0)}
+
+
+def test_an_unknown_bill_is_named_and_kept_out_of_the_cost_of_an_answer():
+    lost = NS(**{**vars(saved(1.0, cost="0.28")), "valid": False, "cost_known": False})
+    spoiled = NS(**{**vars(saved(1.0, cost="0.02")), "valid": False})
+    good_one = saved(1.0)
+    c = report.cost([good_one], [good_one], [good_one, spoiled, lost], [good_one, spoiled, lost], catalog().rest_of_search)
+    assert c["per_answer_usd"] == pytest.approx(0.03) and c["unknown_bills"] == 1 and c["spent_usd"] == pytest.approx(0.31)
 
 
 def test_the_frontier_names_who_beats_whom():

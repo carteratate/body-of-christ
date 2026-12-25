@@ -261,12 +261,16 @@ def failure(exc: Exception) -> Failure:
         return Failure("rate_limited", said, True, False, wait)
     if status in (401, 403, 404):
         return Failure("no_access", said, False, False)
+    if status == 409:
+        return Failure("provider_error", said, True, False, wait)
+    if status == 408:
+        return Failure("timeout", said, True, None, wait)
     if status in (503, 529):
         return Failure("overloaded", said, True, False, wait)
     if status < 500:
         long = any(w in said.lower() for w in ("context length", "context_length", "too long", "maximum number of tokens"))
         return Failure("context_window" if long else "bad_request", said, False, False)
-    return Failure("provider_error", said, True, False, wait)
+    return Failure("provider_error", said, True, None, wait)  # it may have done the work first
 
 
 def _words(exc: Exception, response: Any) -> str:

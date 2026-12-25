@@ -52,7 +52,7 @@ async def estimate(plan: Plan) -> dict[str, Any]:
                            "ceiling_usd": 0.0, "basis": f"answers {e.saved_answers} already saved"})
             continue
         mine = [i for i in wanted if i.entry.key == e.key]
-        left = [i for i in mine if i.answer is None and len(i.tries) < plan.spec.limits.tries]
+        left = [i for i in mine if i.open(plan.spec.limits.tries)]
         own = [i.answer for i in mine if i.answer and i.answer.output_tokens is not None]
         expected = Decimal(0)
         for i in left:
@@ -62,7 +62,7 @@ async def estimate(plan: Plan) -> dict[str, Any]:
             # OpenAI charges a new prompt as a cache write; the others only when asked to store it.
             expected += Tokens(prompt, output, cache_write=prompt if e.provider == "openai" else 0).cost(facts)
         models.append({
-            "key": e.key, "title": e.title, "saved": len(mine) - len(left), "to_ask": len(left), "expected_usd": float(expected),
+            "key": e.key, "title": e.title, "saved": sum(i.answer is not None for i in mine), "to_ask": len(left), "expected_usd": float(expected),
             "ceiling_usd": float(sum((worst_case(i.ask, facts) for i in left), Decimal(0))),
             "basis": f"{len(own)} of its own answers" if own else "production's answers to the same questions"})
     n = sum(m["to_ask"] for m in models)

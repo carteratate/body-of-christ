@@ -30,7 +30,7 @@ async def ranked_by(plan: Plan, e: Entry, case_id: str, tries: Sequence[Saved]) 
     """One model's ranking of one question and what its answer took, or None without an answer."""
     f, prompt = plan.frozen[case_id], plan.spec.prompt
     if e.saved_answers:
-        a = archived(e, case_id, prompt, f, plan.home)
+        a = await archived(e, case_id, prompt, f, plan.home)
         return await ranking(f, prompt, a.text), {
             "seconds": a.seconds, "input_tokens": a.input_tokens, "output_tokens": a.output_tokens, "cost_usd": a.cost_usd,
             "model": a.model, "effort": a.effort, "try_no": a.try_no, "draw": 0, "refused_tries": []}

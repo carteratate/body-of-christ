@@ -43,6 +43,9 @@ from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy
 
 FORMAT = 1
 LEDGER = "ledger.jsonl"
+# Trouble on the way to the model, which says nothing about its answers. It uses up tries for this
+# session only: once the provider or the network is back, the question can be asked again.
+OUTSIDE = frozenset({"rate_limited", "overloaded", "timeout", "connection", "provider_error"})
 GIVE_UP_AFTER = 3  # failed questions in a row before a model is left alone for this session
 
 
@@ -87,6 +90,10 @@ class Saved:
     @property
     def valid(self) -> bool:
         return self.problem is None
+
+    @property
+    def outside(self) -> bool:
+        return self.kind in OUTSIDE
 
 
 def diagnose(text: str, expected: int) -> tuple[str, str] | None:
@@ -220,6 +227,10 @@ class Item:
     def answer(self) -> Saved | None:
         return next((a for a in self.tries if a.valid), None)
 
+    def open(self, tries: int) -> bool:
+        """Whether it may still be asked: no answer yet, and the model has not spoiled ``tries`` of them."""
+        return self.answer is None and sum(not t.outside for t in self.tries) < tries
+
 
 async def items(plan: Plan, store: Store | None = None) -> list[Item]:
     """Everything the plan asks for, in order, with what is already saved."""
@@ -258,15 +269,17 @@ async def buy(plan: Plan, *, cap_usd: Decimal, authorized_by: str, send: Send, o
     with store.alone():
         policy = SpendPolicy("paid", cap_usd, authorized_by)
         policy._spent = store.spent()
-        todo = [i for i in await items(plan, store) if (only is None or i.case_id in only) and not i.answer and len(i.tries) < limits.tries]
+        todo = [i for i in await items(plan, store) if (only is None or i.case_id in only) and i.open(limits.tries)]
         out, gate, halt = Bought(), asyncio.Semaphore(limits.concurrency), asyncio.Event()
         order, in_a_row = store.asked(), Counter()
 
         async def one(i: Item) -> None:
             nonlocal order
             async with gate:
-                waited = 0.0
-                while len(i.tries) < limits.tries and not halt.is_set() and i.entry.key not in out.left_alone:
+                if halt.is_set() or i.entry.key in out.left_alone:
+                    return
+                waited, before = 0.0, len(i.tries)
+                while i.open(limits.tries) and len(i.tries) - before < limits.tries:
                     try:
                         held = policy.reserve(worst_case(i.ask, catalog().models[i.entry.model]))
                     except BudgetExhausted as exc:
@@ -288,11 +301,11 @@ async def buy(plan: Plan, *, cap_usd: Decimal, authorized_by: str, send: Send, o
                     if pause is None:
                         break
                     waited = pause
-                    if len(i.tries) < limits.tries and pause:
+                    if pause and i.open(limits.tries) and len(i.tries) - before < limits.tries:
                         await sleep(pause)
                 in_a_row[i.entry.key] += 1
                 if in_a_row[i.entry.key] >= GIVE_UP_AFTER:
-                    out.left_alone[i.entry.key] = f"{GIVE_UP_AFTER} questions in a row without an answer"
+                    out.left_alone[i.entry.key] = f"no usable answer to {GIVE_UP_AFTER} questions in a row"
 
         await asyncio.gather(*(one(i) for i in todo))
         return out
@@ -349,12 +362,15 @@ async def _one_try(plan: Plan, store: Store, policy: SpendPolicy, i: Item, held:
     return a, pause
 
 
-def archived(e: Entry, case_id: str, prompt: str, frozen: Frozen, home: Path | None) -> responses.Answer:
+async def archived(e: Entry, case_id: str, prompt: str, frozen: Frozen, home: Path | None) -> responses.Answer:
     """An earlier experiment's saved answer for this model. Refused unless it was the same model,
-    setting and candidates."""
+    setting, candidates, instructions and cards."""
     if e.saved_answers != "exp006":
         raise ArtifactError(f"saved answers can come from exp006 only, not {e.saved_answers}")
     a = responses.chosen(case_id, prompt, e.saved_repeat, home)
-    if a is None or a.frozen != frozen.digest or (a.model, a.effort) != (e.model, e.reasoning):
+    if a is None or (a.model, a.effort) != (e.model, e.reasoning):
         raise ArtifactError(f"{e.saved_answers} has no saved answer of {e.model}, reasoning {e.reasoning}, for {case_id}")
+    r = await responses.request_for(frozen, prompt)
+    if (a.frozen, a.system_sha256, a.user_sha256) != (frozen.digest, sha256(r.system), sha256(r.user)):
+        raise ArtifactError(f"{case_id}: {e.saved_answers}'s answer was given to other candidates, instructions or cards than today's")
     return a
