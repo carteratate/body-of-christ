@@ -28,14 +28,15 @@ from statistics import mean, median, stdev
 from typing import Any
 
 from theoeval.artifacts import RunDir, atomic_write_text
-from theoeval.bootstrap import paired_bootstrap
+from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 from theoeval.calibration.sources import Source
 from theoeval.final_selection import is_experiment_run, methods, prompts
 from theoeval.final_selection.arms import B, C1, C2, C3, COHERE, D, FACTORIAL, design_of
 from theoeval.final_selection.build import sidecars
 from theoeval.final_selection.freeze import Frozen, read
-from theoeval.final_selection.judging import POOL, _judging_runs, _passage_key, passage_notes, pool_version
+from theoeval.final_selection.judging import POOL, _judging_runs, passage_notes, pool_version
 from theoeval.final_selection.oracle import ORACLE, best_points, oracle
+from theoeval.hashing import passage_subject_hash
 from theoeval.metrics import gap_report, score_exact
 from theoeval.records import Case, Judgment, StageEvent
 from theoeval.scoring import ORIGINAL, score_open
@@ -43,7 +44,6 @@ from theoeval.scoring_run import displayed_grades, lost_at, set_grades
 
 VERSION = 2
 GRADES = (4, 3, 2, 1, 0)
-ITERATIONS = 5000
 STRONG = 3
 
 # name -> (label, plain meaning, formula, better direction, tie margin, unit)
@@ -214,7 +214,7 @@ async def question(ev: _Evidence, case_id: str) -> dict[str, Any]:
     attempts = {a.arm_id: a for a in ev.source.attempts if a.case_id == case_id}
     ranks = {name: {row[0]: {"rank": i, "score": row[1], "fit": row[2]} for i, row in enumerate(rows, 1)}
              for name, rows in side["rankings"].items()}
-    notes = {i: ev.notes.get((case_id, _passage_key(passages[i])), {}) for i in pool}
+    notes = {i: ev.notes.get((case_id, passage_subject_hash(passages[i])), {}) for i in pool}
     # What the most earning list of ``n`` cards could score. Uncut lists are each held to their own length.
     best_of = {n: best_points(sorted(grades.values(), reverse=True), list(grades.values()), n)
                for n in ({count} | {len(s) for s in side["shown"].values()} if ev.uncut else {count})} if whole_pool else {}
@@ -404,7 +404,7 @@ def _paired(rows: Sequence[Mapping[str, Any]], a: str, b: str, name: str, *, of:
     chosen = [q for q in rows if only is None or only(q)]
     x = {q["case_id"]: (q["setups"][a][of] or {}).get(name) for q in chosen}
     y = {q["case_id"]: (q["setups"][b][of] or {}).get(name) for q in chosen}
-    r = paired_bootstrap(x, y, families={q["case_id"]: q["family"] for q in chosen}, iterations=ITERATIONS,
+    r = paired_bootstrap(x, y, families={q["case_id"]: q["family"] for q in chosen}, iterations=BOOTSTRAP_ITERATIONS,
                          level=level, tie_margin=MEASURES[name]["margin"])
     diffs = {c: y[c] - x[c] for c in x if x[c] is not None and y[c] is not None}
     values = list(diffs.values())
@@ -436,7 +436,7 @@ def _interaction(rows: Sequence[Mapping[str, Any]], name: str) -> dict[str, Any]
     with_rules = {c: cells["new_rules"][c] - cells["today_rules"][c] for c in ids}
     without = {c: cells["new_free"][c] - cells["today_free"][c] for c in ids}
     r = paired_bootstrap(with_rules, without, families={q["case_id"]: q["family"] for q in rows},
-                         iterations=ITERATIONS, tie_margin=MEASURES[name]["margin"])
+                         iterations=BOOTSTRAP_ITERATIONS, tie_margin=MEASURES[name]["margin"])
     return {"n": len(ids), "cells": {k: mean(v.values()) if v else None for k, v in cells.items()},
             "prompt_with_rules": mean(with_rules.values()) if ids else None,
             "prompt_without_rules": mean(without.values()) if ids else None,

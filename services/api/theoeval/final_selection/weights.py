@@ -20,7 +20,7 @@ from itertools import combinations
 from statistics import mean
 from typing import Any
 
-from theoeval.bootstrap import _percentile
+from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, _percentile
 from theoeval.final_selection.arms import B, COMPARISONS, Design, asked as comparisons_of
 from theoeval.scoring import ORIGINAL
 
@@ -34,7 +34,6 @@ PRESETS: dict[str, dict[str, Any]] = {
                "weights": {"R": 0.20, "Y": 0.15, "P": 0.15, "C": 0.25, "H": 0.25}},
 }
 MARGIN = 0.5  # points within which two scores count as level, as in the official report
-ITERATIONS = 5000
 
 Rows = Sequence[Mapping[str, Any]]
 
@@ -73,7 +72,7 @@ def _draws(families: int) -> tuple[tuple[int, ...], ...]:
     """The redraws ``bootstrap.paired_bootstrap`` makes with its default seed, kept because
     every comparison of the same questions makes the same ones."""
     rng = random.Random(0)
-    return tuple(tuple(rng.randrange(families) for _ in range(families)) for _ in range(ITERATIONS))
+    return tuple(tuple(rng.randrange(families) for _ in range(families)) for _ in range(BOOTSTRAP_ITERATIONS))
 
 
 def paired(diffs: Mapping[str, float], families: Mapping[str, str], levels: Sequence[float] = (0.95,)) -> dict[str, Any]:

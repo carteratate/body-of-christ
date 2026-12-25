@@ -31,7 +31,7 @@ from theoeval.judge.pools import PoolStore, candidates_from_run
 from theoeval.judge.queue import JobBook
 from theoeval.judge.rubrics import RUBRICS
 from theoeval.judge.splitting import Budget
-from theoeval.records import Case, Judgment, Passage
+from theoeval.records import Case, Judgment
 
 POOL = f"{EXPERIMENT}-pool"
 MODEL, EFFORT = "claude-opus-5-6", "high"  # what every earlier grade was made with
@@ -240,11 +240,3 @@ def passage_notes(home: Path | None = None) -> dict[tuple[str, str], dict]:
                     "context_sufficient": j.context_sufficient, "fit": j.historical_authority_fit,
                     "reused_from": next((f.split(":", 1)[1] for f in j.flags if f.startswith("reused:")), None)}
     return out
-
-
-def _passage_key(p: Passage) -> str:
-    return passage_subject_hash(p.model_copy(update={"context_sha256": None}))
-
-
-def dump(value: object) -> str:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True)

@@ -24,7 +24,7 @@ from functools import cached_property
 from statistics import mean, median, median_low
 from typing import TYPE_CHECKING, Any
 
-from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, BOOTSTRAP_VERSION, NOT_ESTIMATED, mean_interval, paired_bootstrap
+from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, BOOTSTRAP_VERSION, NOT_ESTIMATED, fig, mean_interval, paired_bootstrap
 from theoeval.judgeview import judging as judge_state
 from theoeval.metrics import (
     METRICS_VERSION,
@@ -40,33 +40,17 @@ from theoeval.records import Attempt, ProviderSpan
 from theoeval.scoring import PROFILES, Profile
 from theoeval.scoring_run import POOL_JUDGED, displayed, score_attempts, score_run, scorable, set_grades
 from theoeval.transitions import COUNTS, TRANSITIONS_VERSION, contributions_for, macro_average, path_discovery, transitions
+from theoeval.variability import jaccard
 
 UNCERTAINTY_ITERATIONS = 2000  # one arm's mean: many figures per view, so fewer resamples
 
 if TYPE_CHECKING:
     from theoeval.readapi import RunReader
 
-MAX_CONTRIBUTING = 200
 
-
-# Every figure says how uncertain it is (G15). Means over questions carry a seeded bootstrap
-# interval resampling whole question families; anything else says that none was estimated.
-
-
-
-def fig(value: Any, key: str, *, scope: str, version: str, numerator: Any = None, denominator: Any = None,
-        exclusions: Sequence[str] = (), contributing: Iterable[str] = (), unit: str | None = None,
-        uncertainty: dict[str, Any] | None = None) -> dict[str, Any]:
-    ids = list(dict.fromkeys(contributing))
-    return {"value": value, "key": key, "numerator": numerator, "denominator": denominator, "scope": scope,
-            "version": version, "exclusions": list(exclusions), "contributing": ids[:MAX_CONTRIBUTING],
-            "n_contributing": len(ids), "unit": unit, "uncertainty": uncertainty or NOT_ESTIMATED}
-
-
-def family_interval(per_case: Mapping[str, float | None], families: Mapping[str, str], *,
-                    seed: int = 0) -> dict[str, Any]:
+def family_interval(per_case: Mapping[str, float | None], families: Mapping[str, str]) -> dict[str, Any]:
     """The uncertainty of a mean over questions: a 95% bootstrap interval, families resampled whole."""
-    iv = mean_interval(per_case, families=families, iterations=UNCERTAINTY_ITERATIONS, seed=seed)
+    iv = mean_interval(per_case, families=families, iterations=UNCERTAINTY_ITERATIONS)
     n = sum(v is not None for v in per_case.values())
     n_fam = len({families.get(c, c) for c, v in per_case.items() if v is not None})
     return {"kind": "bootstrap", "interval": list(iv) if iv else None, "level": 0.95,
@@ -98,16 +82,13 @@ def critical_path(spans: Sequence[ProviderSpan]) -> tuple[list[str], int]:
     by_end = sorted(spans, key=lambda s: (s.end_ns, s.start_ns))
     cur = by_end[-1]
     path = [cur]
-    seen = {id(cur)}
     while True:
-        # Only spans strictly before the current one in (end, start) order, never one already
+        # Only spans strictly before the current one in (end, start) order, so never one already
         # on the path: zero-length spans at one instant must not send the walk round in circles.
-        prev = [s for s in by_end if s.end_ns <= cur.start_ns and id(s) not in seen
-                and (s.end_ns, s.start_ns) < (cur.end_ns, cur.start_ns)]
+        prev = [s for s in by_end if s.end_ns <= cur.start_ns and (s.end_ns, s.start_ns) < (cur.end_ns, cur.start_ns)]
         if not prev:
             break
         cur = max(prev, key=lambda s: (s.end_ns, s.end_ns - s.start_ns))
-        seen.add(id(cur))
         path.append(cur)
     path.reverse()
     return [s.span_id for s in path], max(s.end_ns for s in spans) - min(s.start_ns for s in spans)
@@ -427,8 +408,6 @@ class Views:
     def _pareto(arms: list[dict[str, Any]]) -> tuple[set[str], dict[str, list[str]]]:
         def vec(a):
             q, t, c = a["Q"]["value"], a["latency_median"]["value"], a["cost_per_attempt"]["value"]
-            if a.get("pool_judged") is not None and a["pool_judged"] < 1:
-                return None  # a partly judged pool is not ranked as complete
             return None if q is None or t is None or c is None else (q, -t, -c)
         dominated: dict[str, list[str]] = defaultdict(list)
         pts = {a["arm_id"]: vec(a) for a in arms}
@@ -635,8 +614,8 @@ class Views:
                            "retrieval": ts[0].retrieval, "figures": figures(ts),
                            "per_collection": {c: figures(g) for c, g in sorted(by_col.items())}
                            if len(by_col) > 1 else {},
-                           "out_grades": _sum_hist(t.out_grades for t in ts),
-                           "in_grades": None if ts[0].retrieval else _sum_hist(t.in_grades for t in ts if t.in_grades)})
+                           "out_grades": _sum_by_key(t.out_grades for t in ts),
+                           "in_grades": None if ts[0].retrieval else _sum_by_key(t.in_grades for t in ts if t.in_grades)})
         lost.sort(key=lambda x: (-x["lost_grade"], x["case_id"], x["stage"]))
         return {**self._head(), "view": "trace", "arm": arm, "attempts": len(attempts), "stages": stages,
                 "lost_strong": lost, "paths": dict(discovery), "overlap": {k: dict(v) for k, v in overlap.items()},
@@ -980,7 +959,7 @@ class Views:
                 "per_attempt": [{"attempt_id": k, "arm_id": attempt_arm.get(k), "estimate": v}
                                 for k, v in sorted(per_attempt.items())],
                 "judge": {"calls": len(judge), "billing": sorted({s.billing for s in judge}),
-                          "usage": _sum_usage(s.usage for s in judge),
+                          "usage": _sum_by_key(s.usage for s in judge),
                           "note": "Grading runs on a subscription or is simulated, so it never costs production money."},
                 "explanations": {"calls": len(explain),
                                  "estimate": fig(sum(float(s.standalone_cost_usd or 0) for s in explain),
@@ -1063,13 +1042,7 @@ class Views:
             "severe": sum(max(g) - min(g) >= 2 for g in repeated)}
         # One passage can be displayed with several attached contexts, each its own judged
         # subject: compare each displayed subject with the passage's raw grade, never a pool of them.
-        shown_draws: dict[tuple[str, str, str], list[int]] = defaultdict(list)
-        for j in self.judgments:
-            if j.backend == "synthetic" and j.batch_id is not None:
-                continue  # a synthetic queue's copy, as in the calibration counts above
-            if (j.task == "passage" and j.status == "valid" and j.grade is not None and j.passage_id
-                    and j.context_variant == "displayed"):
-                shown_draws[(j.case_id, j.passage_id, j.subject_hash)].append(j.grade)
+        shown_draws = {(c, p, subject): gs for (c, p, variant, subject), gs in reps.items() if variant == "displayed" and p}
         compared = [(k, g) for k, g in sorted(shown_draws.items()) if (k[0], k[1]) in raw_grades]
         differ = []
         for (c, p, subject), grades in compared:
@@ -1117,13 +1090,12 @@ class Views:
             if a.arm_id == self.baseline or not scorable(a) or a.case_id not in base:
                 continue
             b = base[a.case_id]
-            sa, sb = set(self.shown(a)), set(self.shown(b))
 
             def first_strong(x: Attempt) -> str | None:
                 return next((p for p in self.shown(x) if (self.grade(x.case_id, p) or 0) >= 3), None)
             qa, qb = self.case_q[a.arm_id].get(a.case_id), self.case_q[self.baseline].get(a.case_id)
             out.append({"case_id": a.case_id, "arm_id": a.arm_id,
-                        "overlap": len(sa & sb) / len(sa | sb) if sa | sb else None,
+                        "overlap": jaccard(self.shown(a), self.shown(b)),
                         "same_first_strong": first_strong(a) == first_strong(b) if first_strong(b) else None,
                         "q_diff": None if qa is None or qb is None else qa - qb})
         return out
@@ -1134,17 +1106,9 @@ def _same(a: Profile, b: Profile) -> bool:
             and a.yield_values == b.yield_values and a.signal_values == b.signal_values and a.k == b.k)
 
 
-def _sum_hist(hists: Iterable[dict[str, int] | None]) -> dict[str, int]:
-    out: dict[str, int] = defaultdict(int)
-    for h in hists:
-        for k, v in (h or {}).items():
-            out[k] += v
-    return dict(out)
-
-
-def _sum_usage(usages: Iterable[dict[str, float]]) -> dict[str, float]:
-    out: dict[str, float] = defaultdict(float)
-    for u in usages:
-        for k, v in u.items():
+def _sum_by_key(rows: Iterable[Mapping[str, float]]) -> dict[str, float]:
+    out: dict[str, float] = defaultdict(int)
+    for r in rows:
+        for k, v in r.items():
             out[k] += v
     return dict(out)

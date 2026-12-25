@@ -209,7 +209,6 @@ def render_repeats(r: RepeatReport) -> str:
 
 def write_repeat_report(run: RunDir) -> RepeatReport:
     r = repeat_report(run)
-    (run.path / "derived").mkdir(exist_ok=True)
     atomic_write_text(run.path / "derived" / f"{REPORT}.json", r.to_json() + "\n")
     atomic_write_text(run.path / "derived" / f"{REPORT}.md", render_repeats(r) + "\n")
     return r

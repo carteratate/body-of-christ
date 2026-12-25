@@ -30,7 +30,8 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from theoeval.artifacts import read_jsonl, register_append_only
 from theoeval.citation_arms import BIGGER_POOL, SAME_BUDGET, CitationArm, parse
-from theoeval.records import Record
+from theoeval.bootstrap import fig
+from theoeval.records import CUTS, Record
 
 if TYPE_CHECKING:
     from theoeval.views import Views
@@ -39,7 +40,6 @@ CITATIONS_VERSION = "citations-v1"
 THRESHOLDS = (1, 3, 5, 8)
 CITATION_STAGES = ("citations", "citation_inject")
 MAX_LOST = 40
-CUT = ("dropped", "merged", "not_selected")
 # Survival is counted from the attempt's ``citations`` stage on. eval2b opens that stage once,
 # right after fusion and eligibility, for 2a, 2b and 2c (configuration 1: as the head of its
 # trace), so every later stage is one the cited passages went through; ``citation_inject``, at
@@ -133,8 +133,6 @@ def reference_arm(views: Views) -> str | None:
 
 
 def _f(value: Any, key: str, scope: str, **kw: Any) -> dict[str, Any]:
-    from theoeval.views import fig
-
     return fig(value, key, scope=scope, version=CITATIONS_VERSION, **kw)
 
 
@@ -159,15 +157,12 @@ def build(views: Views) -> dict[str, Any]:
             prod_shown[a.case_id] |= set(views.shown(a))
     prod_cases = set(prod_seen)
 
-    def grade(case_id: str, pid: str) -> int | None:
-        return views.grade(case_id, pid)
-
     rows = []
     for arm_id, cite in arms.items():
         mine = [a for a in views.latest if a.arm_id == arm_id]
         summ = [by_attempt[a.attempt_id] for a in mine if a.attempt_id in by_attempt]
         missing = [a.attempt_id for a in mine if a.attempt_id not in by_attempt and a.completion != "failed"]
-        rows.append(_arm(views, arm_id, cite, mine, summ, missing, prod_seen, prod_shown, prod_cases, grade, base))
+        rows.append(_arm(views, arm_id, cite, mine, summ, missing, prod_seen, prod_shown, prod_cases, base))
 
     # Lists are kept apart by budget: the dashboard never ranks across them.
     groups = {b: [x["arm_id"] for x in rows if x["budget"] == b] for b in (SAME_BUDGET, BIGGER_POOL)}
@@ -191,7 +186,9 @@ def build(views: Views) -> dict[str, Any]:
 
 def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[CitationSummary],
          missing: list[str], prod_seen: dict[str, set[str]], prod_shown: dict[str, set[str]],
-         prod_cases: set[str], grade, base: str | None) -> dict[str, Any]:
+         prod_cases: set[str], base: str | None) -> dict[str, Any]:
+    from theoeval.views import _ms
+
     r = views.r
     ids = [s.attempt_id for s in summ]
     outcomes: Counter[str] = Counter()
@@ -243,7 +240,7 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
         admitted_total += len(admitted)
         n_new = n_new_shown = n_g4 = 0
         for pid in admitted:
-            g = grade(case_id, pid)
+            g = views.grade(case_id, pid)
             passage = r.passage_records.get(pid)
             coll = passage.collection if passage else "unknown"
             by_coll[coll]["admitted"] += 1
@@ -283,7 +280,7 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
                 if e.decision in ("kept", "added"):
                     stage_rows[e.stage]["kept"] += 1
                     stage_rows[e.stage]["strong_kept"] += strong
-                elif e.decision in CUT:
+                elif e.decision in CUTS:
                     stage_rows[e.stage]["cut"] += 1
                     stage_rows[e.stage]["strong_cut"] += strong
                     cut = cut or e
@@ -298,8 +295,8 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
         # Questions that name their passage: did a strong cited passage come back, and was it shown?
         if s.fallback.get("exact_reference") or (case is not None and case.profile == "exact_lookup"):
             exact_q["searches"] += 1
-            exact_q["strong_cited"] += any((grade(case_id, p) or 0) >= 3 for p in admitted)
-            exact_q["strong_shown"] += any((grade(case_id, p) or 0) >= 3 and p in shown for p in admitted)
+            exact_q["strong_cited"] += any((views.grade(case_id, p) or 0) >= 3 for p in admitted)
+            exact_q["strong_shown"] += any((views.grade(case_id, p) or 0) >= 3 and p in shown for p in admitted)
         by_cat[cat]["cases"].append(case_id)
         per_attempt_new.append(n_new)
         per_attempt_new_shown.append(n_new_shown)
@@ -434,7 +431,3 @@ def _arm(views: Views, arm_id: str, cite: CitationArm, mine: list, summ: list[Ci
                      contributing=[a.attempt_id for a in mine]),
         "lost_strong": lost,
     }
-
-
-def _ms(a) -> float | None:
-    return None if a.finished_at is None else (a.finished_at - a.started_at).total_seconds() * 1000

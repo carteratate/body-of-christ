@@ -310,13 +310,6 @@ def test_a_partly_judged_pool_is_flagged_and_not_ranked(synthetic):
     assert aggs and all(s.components[POOL_JUDGED] < 1 for s in aggs)
 
 
-def test_the_overview_does_not_rank_an_arm_with_a_partly_judged_pool():
-    rows = [{"arm_id": a, "Q": {"value": q}, "latency_median": {"value": 100}, "cost_per_attempt": {"value": 0.01},
-             "pool_judged": j} for a, q, j in (("a", 60.0, 1.0), ("b", 70.0, 0.9))]
-    frontier, dominated = Views._pareto(rows)
-    assert frontier == {"a"} and not dominated
-
-
 def test_quality_marks_a_partly_judged_verdict_provisional(home, synthetic):
     from theoeval.artifacts import RunDir
     from theoeval.records import Judgment

@@ -14,8 +14,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from theoeval.artifacts import latest_attempts, read_jsonl
+from theoeval.calibration.sources import TEXTS, JsonlTextStore
 from theoeval.fixture_build import FIXTURES
-from theoeval.hashing import sha256
 from theoeval.records import (
     ArmConfig,
     Attempt,
@@ -26,21 +26,11 @@ from theoeval.records import (
     ProviderSpan,
     StageEvent,
 )
+from theoeval.scoring_run import displayed
 
 
 class FixtureError(ValueError):
     pass
-
-
-_CUTS = frozenset({"dropped", "merged", "not_selected"})
-
-
-@dataclass(frozen=True)
-class Loss:
-    """A passage that reached an attempt but was not displayed, and the stage that cut it."""
-
-    passage: Passage
-    event: StageEvent
 
 
 @dataclass(frozen=True)
@@ -70,24 +60,7 @@ class Fixture:
         return sorted((e for e in self.stage_events if e.attempt_id == attempt_id), key=lambda e: e.stage_seq)
 
     def displayed(self, attempt_id: str) -> list[Passage]:
-        shown = [e for e in self.events(attempt_id) if e.stage == "display" and e.decision == "kept"]
-        return [self.passages[e.passage_id] for e in sorted(shown, key=lambda e: e.output_rank or 0)]
-
-    def losses(self, attempt_id: str) -> list[Loss]:
-        """Every passage the attempt saw but did not display, with its first cutting event.
-
-        Only ``dropped``, ``merged`` and ``not_selected`` cut. A passage ``added`` by a later
-        stage was not lost there, and ``attached`` context shown with a card was never a
-        candidate to lose.
-        """
-        shown = {p.passage_id for p in self.displayed(attempt_id)}
-        out: dict[str, Loss] = {}
-        for e in self.events(attempt_id):
-            if e.passage_id in shown or e.passage_id in out:
-                continue
-            if e.decision in _CUTS:
-                out[e.passage_id] = Loss(self.passages[e.passage_id], e)
-        return list(out.values())
+        return [self.passages[p] for p in displayed(self.stage_events, attempt_id)]
 
     def text(self, passage_id: str) -> str:
         return self.texts[self.passages[passage_id].content_sha256]
@@ -118,13 +91,6 @@ def load_fixture(name: str, root: Path = FIXTURES) -> Fixture:
     case = Case.model_validate(spec["case"])
     manifest = Manifest.model_validate({**spec["manifest"], "arms": spec["arms"]})
     passages = {p.passage_id: p for p in _jsonl(d / "passages.jsonl", Passage)}
-    texts: dict[str, str] = {}
-    for line in (d / "texts.jsonl").read_text("utf-8").splitlines():
-        if line:
-            row = json.loads(line)
-            if sha256(row["content"]) != row["content_sha256"]:
-                raise FixtureError(f"text {row['content_sha256'][:12]} does not match its hash")
-            texts[row["content_sha256"]] = row["content"]
 
     fx = Fixture(
         name=name,
@@ -132,7 +98,7 @@ def load_fixture(name: str, root: Path = FIXTURES) -> Fixture:
         case=case,
         manifest=manifest,
         passages=passages,
-        texts=texts,
+        texts=JsonlTextStore(d / TEXTS).texts,
         attempts=_jsonl(d / "attempts.jsonl", Attempt),
         stage_events=_jsonl(d / "stage_events.jsonl", StageEvent),
         provider_spans=_jsonl(d / "provider_spans.jsonl", ProviderSpan),

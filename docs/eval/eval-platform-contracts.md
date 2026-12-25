@@ -120,8 +120,8 @@ those ports.
   A test fails if the committed files differ from what the spec builds.
 
 `theoeval.fixture.load_fixture("prayer")` validates every record and the links between
-them, and offers `displayed(attempt)`, `losses(attempt)` (the first stage that cut each
-passage), `text(passage)` and `passage_grade(passage)`. One example: in both arms the
+them, and offers `displayed(attempt)`, `text(passage)` and `passage_grade(passage)`;
+`scoring_run.lost_at` names the stage that lost each passage. One example: in both arms the
 per-collection trim cuts Augustine's commentary on the Sermon on the Mount, which is graded 4.
 
 The fixture's fusion is simpler than production's. It fuses global lists and sums votes;

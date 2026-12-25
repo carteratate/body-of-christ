@@ -294,7 +294,7 @@ class PoolGrades:
         self._sizes = sizes
 
     def grade(self, case_id: str, passage: Passage, variant: ContextVariant = "raw") -> Graded | Unknown:
-        raw = passage_subject_hash(passage.model_copy(update={"context_sha256": None}))
+        raw = passage_subject_hash(passage)
         if raw not in self.pool.subjects(case_id):
             return Unknown("not_in_pool")
         if variant == "displayed" and passage.context_sha256 is None:

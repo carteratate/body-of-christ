@@ -237,7 +237,6 @@ def loss_report(run: RunDir) -> dict[str, Any]:
 
 def write_loss_report(run: RunDir) -> dict[str, Any]:
     report = loss_report(run)
-    (run.path / "derived").mkdir(exist_ok=True)
     atomic_write_text(run.path / "derived" / "loss_report.json", json.dumps(report, indent=1) + "\n")
     return report
 

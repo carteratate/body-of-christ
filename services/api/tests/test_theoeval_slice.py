@@ -29,7 +29,7 @@ from theoeval.records import (
 )
 from theoeval.sample import SampleError, run_sample
 from theoeval.scoring import ORIGINAL, POSITION, Profile, score_open
-from theoeval.scoring_run import score_attempts
+from theoeval.scoring_run import lost_at, score_attempts
 
 
 @pytest.fixture(autouse=True)
@@ -208,8 +208,8 @@ def test_the_losses_the_api_reports_are_the_fixtures_losses(reader, fx):
     view = reader.case("fixture-prayer")
     for arm in view["arms"]:
         att = fx.attempt_for(arm["arm_id"])
-        expected = {loss.passage.passage_id: (loss.event.stage, loss.event.decision, loss.event.reason)
-                    for loss in fx.losses(att.attempt_id)}
+        expected = {pid: (event.stage, event.decision, event.reason)
+                    for pid, event in lost_at(fx.stage_events, att.attempt_id).items()}
         got = {lost["passage_id"]: (lost["cut"]["stage"], lost["cut"]["decision"], lost["cut"]["reason"])
                for lost in arm["lost"]}
         assert got == expected
@@ -352,7 +352,7 @@ def test_the_pool_leaves_out_ineligible_events_retired_passages_and_failed_attem
 
     attempts, events, _ = _base(fx, fx.manifest.run_id)
     full = case_pools(attempts, events, fx.passages)["fixture-prayer"]
-    lost = fx.losses(fx.attempt_for("a110").attempt_id)[0].passage.passage_id
+    lost = next(iter(lost_at(fx.stage_events, fx.attempt_for("a110").attempt_id)))
     retired = {**fx.passages, lost: fx.passages[lost].model_copy(update={"lifecycle": "retired"})}
     assert lost not in case_pools(attempts, events, retired)["fixture-prayer"]
     ineligible = [e.model_copy(update={"eligible": False}) if e.passage_id == lost else e for e in events]

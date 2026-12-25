@@ -11,7 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from theoeval.artifacts import ArtifactError, RunDir
-from theoeval.bootstrap import paired_bootstrap
+from theoeval.bootstrap import BOOTSTRAP_ITERATIONS, paired_bootstrap
 from theoeval.final_selection import analysis, arms, build, follow_up, freeze, guarantee, judging, score_study, weights
 from theoeval.final_selection.question_facts import REQUIREMENTS, TYPE_OF, TYPES
 from theoeval.final_selection.rehearsal import judge_with_stand_in, rehearse
@@ -119,7 +119,7 @@ def test_the_quick_range_is_the_official_one(families):
     family = {c: families.get(c, c) for c in diffs}
     got = weights.paired(diffs, family, (0.95, 0.99))
     for level, r in zip((0.95, 0.99), got["ranges"], strict=True):
-        want = paired_bootstrap(dict.fromkeys(diffs, 0.0), diffs, families=family, iterations=weights.ITERATIONS, level=level)
+        want = paired_bootstrap(dict.fromkeys(diffs, 0.0), diffs, families=family, iterations=BOOTSTRAP_ITERATIONS, level=level)
         assert r == pytest.approx(want.interval) and (got["wins"], got["ties"], got["losses"]) == (want.wins, want.ties, want.losses)
 
 

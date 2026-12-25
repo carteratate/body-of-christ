@@ -87,7 +87,7 @@ def plan_calibration(
     fillers: dict[str, int] = {}
     short: dict[str, int] = {}
 
-    def take(src: Source, case_id: str, p: Passage, stage: str) -> str:
+    def take(src: Source, case_id: str, p: Passage) -> str:
         text = src.texts.get(p.content_sha256)
         if text is not None:
             texts[p.content_sha256] = text
@@ -97,9 +97,9 @@ def plan_calibration(
                 texts[p.context_sha256] = ctx
         # Text and judge-visible facts (date, title, author...): the queue refuses a job whose
         # facts changed, so a repaired date in one run would fail its jobs mid-run.
-        raw = passage_subject_hash(p.model_copy(update={"context_sha256": None}))
+        raw = passage_subject_hash(p)
         known = passages.get(p.passage_id)
-        if known is not None and raw != passage_subject_hash(known.model_copy(update={"context_sha256": None})):
+        if known is not None and raw != passage_subject_hash(known):
             raise ValueError(f"passage {p.passage_id} has different text or attribution in two source runs (the "
                              f"second is {src.run_id}): calibrate from one corpus version")
         passages[p.passage_id] = p
@@ -113,7 +113,7 @@ def plan_calibration(
         subjects = set()
         for pair in pairs:
             src = _source(sources, pair.source_run)
-            subjects.add(take(src, q.case_id, src.passages[pair.passage_id], "display"))
+            subjects.add(take(src, q.case_id, src.passages[pair.passage_id]))
         if pairs:
             src = _source(sources, pairs[0].source_run)
             others = sorted((s for pid, s in src.sightings(q.case_id).items()
@@ -121,18 +121,18 @@ def plan_calibration(
                             key=lambda s: s.passage.passage_id)
             rng.shuffle(others)
             for s in others[: max(0, want - len(pairs))]:
-                subjects.add(take(src, q.case_id, s.passage, "fuse"))
+                subjects.add(take(src, q.case_id, s.passage))
             fillers[q.case_id] = len(subjects) - len(pairs)
             if len(subjects) < want:
                 short[q.case_id] = len(subjects)
         per_case[q.case_id] = subjects
     for s in manifest.sets:
         for p in _displayed(sources, s.set):
-            take(_source(sources, s.set.source_run), s.case_id, p, "display")
+            take(_source(sources, s.set.source_run), s.case_id, p)
     for c in manifest.comparisons:
         for ref in (c.first, c.second):
             for p in _displayed(sources, ref):
-                take(_source(sources, ref.source_run), c.case_id, p, "display")
+                take(_source(sources, ref.source_run), c.case_id, p)
 
     pool = build_pool(pool_name, cands, created_at=created_at)
     from theoeval.judge.anonymity import DictTextStore

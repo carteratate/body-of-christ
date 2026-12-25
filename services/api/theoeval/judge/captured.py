@@ -160,7 +160,7 @@ def prepare_captured_run(
     mine: dict[str, set[str]] = {}
     shown_subjects: dict[str, set[str]] = {}
     for c in cands:
-        h = passage_subject_hash(c.passage.model_copy(update={"context_sha256": None}))
+        h = passage_subject_hash(c.passage)
         mine.setdefault(c.case_id, set()).add(h)
         if c.provenance.displayed:
             shown_subjects.setdefault(c.case_id, set()).add(h)

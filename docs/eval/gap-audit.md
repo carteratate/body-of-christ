@@ -231,7 +231,7 @@ run here; CI runs them.
 | Repeat a random sample plus borderline and influential cases; targeted apart from monitoring | offline-tested | judge_repeats.py `test_monitor_sample_and_influential_cards_are_brought_to_three_draws`, `test_report_keeps_monitor_and_targeted_apart` (#733) | |
 | Model agreement stated as consistency, not human validity | implemented | `calibration/agreement.py:16-17` docstring; review guide | |
 | Displayed cards judged first; remaining stages labelled incomplete with judged fractions | offline-tested | judge_captured.py `test_displayed_cards_then_sets_then_preferences_then_the_rest`, `test_a_limit_leaves_the_intermediate_passages_unjudged`; views.py `test_a_partly_judged_pool_is_flagged_and_not_ranked` (#713, #724) | |
-| Partly judged pools never ranked as complete | offline-tested | views.py `test_the_overview_does_not_rank_an_arm_with_a_partly_judged_pool`; comparable.py `test_a_partly_graded_setup_gets_no_rank_and_is_never_on_the_frontier` (#755) | |
+| Partly judged pools never ranked as complete | offline-tested | views.py `test_quality_marks_a_partly_judged_verdict_provisional`; comparable.py `test_a_partly_graded_setup_gets_no_rank_and_is_never_on_the_frontier` (#755) | |
 | Forecast remaining jobs before extending coverage | offline-tested | judge_captured.py `test_forecast_names_the_groups`; calibration.py `test_after_judging_the_suggested_ceiling_covers_the_whole_run` | |
 
 ## Scoring specification
@@ -281,7 +281,7 @@ run here; CI runs them.
 | Synthetic fixtures from day one; fixture and replay indicators | offline-tested | slice.py `test_every_view_carries_the_fixture_indicators`; judgeview.py `test_the_judging_sample_keeps_the_plain_samples_indicators` | |
 | Click, double-click shortcut and keyboard navigation | implemented | `components/Fig.tsx:25,79-100`, `LostPassages.tsx` (#718) | No frontend test of the clicks |
 | Every number opens definition, numerator, denominator, scope, version, exclusions, observations | offline-tested | views.py `test_every_view_answers_with_indicators_and_drill_down`; plain.py `test_every_figure_the_views_build_has_a_definition` (#727) | |
-| Every number shows its uncertainty | offline-tested | trace_drill.py `test_every_figure_carries_an_uncertainty_field`, `test_q_carries_a_seeded_family_bootstrap_interval`, `test_figures_without_an_interval_say_so` (#766, G15) | Only the score and its parts get a range; counts and shares say no range is worked out, and why |
+| Every number shows its uncertainty | offline-tested | trace_drill.py `test_every_figure_carries_an_uncertainty_field`, `test_q_carries_a_seeded_family_bootstrap_interval` (#766, G15) | Only the score and its parts get a range; counts and shares say no range is worked out, and why |
 | View types checked against the API's JSON | offline-tested | contract_samples.py `test_every_sample_is_committed_and_keeps_the_apis_shape`; `src/lib/contract.check.ts` (#718) | |
 | 1 Overview: leaderboard; Pareto of median latency vs Q, cost as bubble area | offline-tested | views.py `test_the_frontier_holds_no_dominated_arm`; `components/Pareto.tsx` | |
 | 1 Overview: accessible table, configurable axes, P95 and reliability | implemented | `Pareto.tsx` x-axis selector, `latency_p95` (`latency_p95` in `views.py`), table in `runs/[runId]/page.tsx` | Only the x-axis is configurable; no test of the page |

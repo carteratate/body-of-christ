@@ -39,7 +39,7 @@ from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
 from theoeval.hashing import sha256
 from theoeval.plain import add_plain, arm_meaning
-from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, ProviderSpan, StageEvent
+from theoeval.records import CUTS, Attempt, Case, Judgment, Manifest, Passage, ProviderSpan, StageEvent
 from theoeval.scoring import ORIGINAL, PROFILES, Profile
 from theoeval.scoring_run import (
     case_pools,
@@ -52,7 +52,6 @@ from theoeval.scoring_run import (
 
 logger = logging.getLogger(__name__)
 _RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
-CUTS = ("dropped", "merged", "not_selected")
 
 DEFINITIONS: dict[str, dict[str, str]] = {
     "Q": {"name": "Composite quality", "formula": "Q = wR·R + wY·Y + wP·P + wC·C + wH·H",
@@ -669,6 +668,8 @@ class RunReader:
                    list(DISTINCT s.billing) FILTER (WHERE s.billing IS NOT NULL) AS billing
             FROM attempts a LEFT JOIN provider_spans s ON s.attempt_id = a.attempt_id GROUP BY a.arm_id
         """)}
+        from theoeval.views import _p
+
         arms = []
         for arm in self.manifest.arms:
             t = timing.get(arm.arm_id, {})
@@ -685,7 +686,7 @@ class RunReader:
                 "arm_id": arm.arm_id, "label": arm.label, "code": arm.code, "hyde": arm.hyde,
                 "dedicated_rerank": arm.dedicated_rerank, "listwise_rerank": arm.listwise_rerank,
                 "pipeline": arm.pipeline, "scores": by_profile,
-                "latency_ms": {"median": median(lat) if lat else None, "p95": _p95(lat), "n": len(lat)},
+                "latency_ms": {"median": median(lat) if lat else None, "p95": _p(lat, 0.95), "n": len(lat)},
                 "spend_usd": float(sp.get("spend_usd") or 0), "provider_calls": sp.get("calls", 0),
                 "billing": sorted(sp.get("billing") or []),
                 "reliability": {k: t.get(k, 0) for k in ("attempts", "completed", "degraded", "failed", "first_attempts")},
@@ -985,18 +986,12 @@ class RunReader:
             FROM stage_events WHERE attempt_id = ? GROUP BY stage_seq, stage, stage_id ORDER BY stage_seq, stage
         """, [attempt_id])
 
-        def hist(ids: list[str]) -> dict[str, int]:
-            h = {str(g): 0 for g in range(5)} | {"unjudged": 0}
-            for pid in dict.fromkeys(ids):
-                g = self.basis_grades[0].get((case_id, pid))
-                h["unjudged" if g is None else str(g[0])] += 1
-            return h
-
+        grades = {pid: g for (c, pid), (g, _) in self.basis_grades[0].items() if c == case_id}
         for r in rows:
             out_ids, cut_ids = r.pop("out_ids") or [], r.pop("cut_ids") or []
             r["out"] = len(set(out_ids))
-            r["out_grades"] = hist(out_ids)
-            r["cut_grades"] = hist(cut_ids)
+            r["out_grades"] = funnel.histogram(dict.fromkeys(out_ids), grades)
+            r["cut_grades"] = funnel.histogram(dict.fromkeys(cut_ids), grades)
         return rows
 
     def passage_trace(self, attempt_id: str, passage_id: str) -> dict[str, Any]:
@@ -1043,13 +1038,6 @@ class RunReader:
                           "q": s.q(profile), "components": None if s.components is None else asdict(s.components),
                           "excluded": s.excluded} for s in per_attempt],
         }
-
-
-def _p95(values: list[float]) -> float | None:
-    if not values:
-        return None
-    i = max(0, -(-95 * len(values) // 100) - 1)  # nearest rank
-    return sorted(values)[i]
 
 
 def _damaged(e: Exception) -> str:
