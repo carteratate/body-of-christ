@@ -1,0 +1,14 @@
+# Experiment 010: does GPT-6 Luna rank better with some reasoning, and is any setting as good as production?
+# Thirty questions no experiment on this step has used. Every answer is bought fresh, production's too,
+# so all four are timed in the same sitting, taking turns.
+experiment: exp010
+title: GPT-6 Luna with no, low and medium reasoning against production, on thirty fresh questions
+questions: fresh-30
+baseline: gpt-5.6-luna-medium
+models:
+  - {provider: openai, model: gpt-5.6-luna, reasoning: medium, label: "GPT-5.6 Luna, medium (production)"}
+  - {provider: openai, model: gpt-6-luna, reasoning: none, max_output_tokens: 16384, label: "GPT-6 Luna, no reasoning"}
+  - {provider: openai, model: gpt-6-luna, reasoning: low, max_output_tokens: 16384, label: "GPT-6 Luna, low"}
+  - {provider: openai, model: gpt-6-luna, reasoning: medium, max_output_tokens: 16384, label: "GPT-6 Luna, medium"}
+seed: 10
+limits: {max_usd: 2}

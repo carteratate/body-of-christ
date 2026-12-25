@@ -267,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("status", "rehearse", "prompts", "verify"):
         sub.add_parser(name)
     for name in ("freeze", "proposal", "search", "ask", "build"):
-        sub.add_parser(name).add_argument("--suite", required=True, choices=(*DEVELOPMENT_LADDER, "stability-10"))
+        sub.add_parser(name).add_argument("--suite", required=True, choices=(*DEVELOPMENT_LADDER, "stability-10", "fresh-30"))
     for name in ("search", "build", "preview", "judge-plan", "analyse", "stability", "follow-up", "final-study"):
         p = sub.choices.get(name) or sub.add_parser(name)
         p.add_argument("--run", required=True)

@@ -1,0 +1,43 @@
+{
+  "name": "fresh-30",
+  "description": "Thirty of development-75's questions that no experiment on the final ranking step had used, to stand for the 100. Drawn on 25 Dec 2026, before any was searched: a seeded draw ('exp010') that kept full-100's mix of themes (8 on what the Church teaches, 5 moral, 3 Scripture, 4 Church and history, 1 sacraments, 4 prayer and pastoral, 5 of the added special kinds) and of difficulty (2 easy, 18 medium, 10 hard), and never took both of two questions on the same matter.",
+  "subset_of": [
+    "development-75"
+  ],
+  "expect_count": 30,
+  "requires": [
+    "new_cases.jsonl"
+  ],
+  "case_ids": [
+    "legacy-015",
+    "legacy-025",
+    "legacy-028",
+    "legacy-029",
+    "legacy-032",
+    "legacy-033",
+    "legacy-035",
+    "legacy-036",
+    "legacy-037",
+    "legacy-039",
+    "legacy-041",
+    "legacy-044",
+    "legacy-046",
+    "legacy-051",
+    "legacy-054",
+    "legacy-055",
+    "legacy-064",
+    "legacy-065",
+    "legacy-066",
+    "legacy-069",
+    "legacy-070",
+    "legacy-071",
+    "legacy-072",
+    "legacy-074",
+    "legacy-076",
+    "new-004",
+    "new-006",
+    "new-010",
+    "new-016",
+    "new-018"
+  ]
+}

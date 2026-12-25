@@ -41,7 +41,7 @@ PARAMS: dict[str, frozenset[str]] = {
     "anthropic": frozenset({"temperature", "top_p", "top_k"}),
     "google": frozenset({"safetySettings"}),
 }
-SUITES = ("development-75", "development-30")
+SUITES = ("development-75", "fresh-30", "development-30")
 
 
 class SpecError(ValueError):
