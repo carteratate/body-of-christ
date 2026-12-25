@@ -9236,5 +9236,599 @@
   "find": "vii. 16:1 They",
   "replace": "vii. 16: They",
   "why": "p. 150: note call 1 after a figure, which the build cannot tell from the reference. Checked against the page image."
+ },
+ {
+  "passage": "0003",
+  "find": "or,—as ",
+  "replace": "or, — as ",
+  "why": "p. 2: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0006",
+  "find": "ed.—If,",
+  "replace": "ed. — If,",
+  "why": "p. 4: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0008",
+  "find": "nd.—But",
+  "replace": "nd. — But",
+  "why": "p. 6: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0027",
+  "find": "ve.—And",
+  "replace": "ve. — And",
+  "why": "p. 22: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0028",
+  "find": "od.—And",
+  "replace": "od. — And",
+  "why": "p. 22: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0030",
+  "find": "lt.—Aga",
+  "replace": "lt. — Aga",
+  "why": "p. 23: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0030",
+  "find": "er.—Aga",
+  "replace": "er. — Aga",
+  "why": "p. 23: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0030",
+  "find": "in.—It ",
+  "replace": "in. — It ",
+  "why": "p. 23: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0031",
+  "find": "ed.—The",
+  "replace": "ed. — The",
+  "why": "p. 24: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0032",
+  "find": "se:—to ",
+  "replace": "se: — to ",
+  "why": "p. 25: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0034",
+  "find": "od;—for",
+  "replace": "od; — for",
+  "why": "p. 27: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0034",
+  "find": "od,—but",
+  "replace": "od, — but",
+  "why": "p. 27: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0049",
+  "find": "er.—In ",
+  "replace": "er. — In ",
+  "why": "p. 39: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0055",
+  "find": "ly.—Nor",
+  "replace": "ly. — Nor",
+  "why": "p. 44: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0060",
+  "find": "ul.—If,",
+  "replace": "ul. — If,",
+  "why": "p. 48: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0068",
+  "find": "ed.—Sec",
+  "replace": "ed. — Sec",
+  "why": "p. 54: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0068",
+  "find": "es.—Thi",
+  "replace": "es. — Thi",
+  "why": "p. 54: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0068",
+  "find": "ng.—Fou",
+  "replace": "ng. — Fou",
+  "why": "p. 54: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0070",
+  "find": "ce,—tha",
+  "replace": "ce, — tha",
+  "why": "p. 56: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0079",
+  "find": "nd.—Nor",
+  "replace": "nd. — Nor",
+  "why": "p. 63: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0079",
+  "find": "on.—Nor",
+  "replace": "on. — Nor",
+  "why": "p. 63: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0079",
+  "find": "nd.—The",
+  "replace": "nd. — The",
+  "why": "p. 63: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0083",
+  "find": "ly.—Now",
+  "replace": "ly. — Now",
+  "why": "p. 65: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0083",
+  "find": "th.—Nor",
+  "replace": "th. — Nor",
+  "why": "p. 65: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0084",
+  "find": "od.—And",
+  "replace": "od. — And",
+  "why": "p. 66: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0097",
+  "find": "er,—sin",
+  "replace": "er, — sin",
+  "why": "p. 79: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0097",
+  "find": "der—men",
+  "replace": "der — men",
+  "why": "p. 79: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0097",
+  "find": "ds.—Som",
+  "replace": "ds. — Som",
+  "why": "p. 79: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0097",
+  "find": "em.—Som",
+  "replace": "em. — Som",
+  "why": "p. 79: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0097",
+  "find": "ds.—Acc",
+  "replace": "ds. — Acc",
+  "why": "p. 79: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0101",
+  "find": "re;—thi",
+  "replace": "re; — thi",
+  "why": "p. 83: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0102",
+  "find": "ce,—for",
+  "replace": "ce, — for",
+  "why": "p. 83: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0103",
+  "find": "ct:—alt",
+  "replace": "ct: — alt",
+  "why": "p. 84: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0103",
+  "find": "ct:—for",
+  "replace": "ct: — for",
+  "why": "p. 84: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0112",
+  "find": "od,—and",
+  "replace": "od, — and",
+  "why": "p. 91: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0112",
+  "find": "ct,—whi",
+  "replace": "ct, — whi",
+  "why": "p. 91: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0113",
+  "find": "ly,—whi",
+  "replace": "ly, — whi",
+  "why": "p. 91: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0113",
+  "find": "on;—and",
+  "replace": "on; — and",
+  "why": "p. 91: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0115",
+  "find": "ng.—Sec",
+  "replace": "ng. — Sec",
+  "why": "p. 93: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0115",
+  "find": "ur.—Thi",
+  "replace": "ur. — Thi",
+  "why": "p. 93: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0115",
+  "find": "ct.—Nor",
+  "replace": "ct. — Nor",
+  "why": "p. 93: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0123",
+  "find": "es:—the",
+  "replace": "es: — the",
+  "why": "p. 99: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0129",
+  "find": "le,—to ",
+  "replace": "le, — to ",
+  "why": "p. 104: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0129",
+  "find": "son—bec",
+  "replace": "son — bec",
+  "why": "p. 104: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0129",
+  "find": "te.—On ",
+  "replace": "te. — On ",
+  "why": "p. 104: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0134",
+  "find": "ion—or ",
+  "replace": "ion — or ",
+  "why": "p. 108: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0134",
+  "find": "on:—or ",
+  "replace": "on: — or ",
+  "why": "p. 108: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0135",
+  "find": "ons—whe",
+  "replace": "ons — whe",
+  "why": "p. 109: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0135",
+  "find": "ies—in ",
+  "replace": "ies — in ",
+  "why": "p. 109: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0136",
+  "find": "ss,—a t",
+  "replace": "ss, — a t",
+  "why": "p. 109: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0136",
+  "find": "God—for",
+  "replace": "God — for",
+  "why": "p. 109: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0138",
+  "find": "im,—thi",
+  "replace": "im, — thi",
+  "why": "p. 111: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0138",
+  "find": "an,—unl",
+  "replace": "an, — unl",
+  "why": "p. 111: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0144",
+  "find": "ct.—Sec",
+  "replace": "ct. — Sec",
+  "why": "p. 116: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0144",
+  "find": "me.—Thi",
+  "replace": "me. — Thi",
+  "why": "p. 116: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0147",
+  "find": "ts.—Aga",
+  "replace": "ts. — Aga",
+  "why": "p. 118: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0152",
+  "find": "id;— and",
+  "replace": "id; — and",
+  "why": "p. 121: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0152",
+  "find": "ly:— we ",
+  "replace": "ly: — we ",
+  "why": "p. 121: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0159",
+  "find": "on.—The",
+  "replace": "on. — The",
+  "why": "p. 126: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0160",
+  "find": "ry.—For",
+  "replace": "ry. — For",
+  "why": "p. 127: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0160",
+  "find": "nt.—For",
+  "replace": "nt. — For",
+  "why": "p. 127: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0164",
+  "find": "le,—for",
+  "replace": "le, — for",
+  "why": "p. 131: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0166",
+  "find": "ws;— eit",
+  "replace": "ws; — eit",
+  "why": "p. 133: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0174",
+  "find": "ce.—Mor",
+  "replace": "ce. — Mor",
+  "why": "p. 140: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0177",
+  "find": "me:—for",
+  "replace": "me: — for",
+  "why": "p. 143: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0177",
+  "find": "al;—or ",
+  "replace": "al; — or ",
+  "why": "p. 143: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0180",
+  "find": "ght—as ",
+  "replace": "ght — as ",
+  "why": "p. 145: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0181",
+  "find": "an;— in ",
+  "replace": "an; — in ",
+  "why": "p. 146: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0181",
+  "find": "ct;—and",
+  "replace": "ct; — and",
+  "why": "p. 146: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0191",
+  "find": "x. 2: T",
+  "replace": "x. 3: T",
+  "why": "p. 154: the print's 'Psalm xcix. 2': 'The Lord, He is God' is verse 3 of the numbering the book uses."
+ },
+ {
+  "passage": "0195",
+  "find": "gs.—If ",
+  "replace": "gs. — If ",
+  "why": "p. 157: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0196",
+  "find": "de.—Whe",
+  "replace": "de. — Whe",
+  "why": "p. 158: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0196",
+  "find": "gs.—Som",
+  "replace": "gs. — Som",
+  "why": "p. 158: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0196",
+  "find": "be.—All",
+  "replace": "be. — All",
+  "why": "p. 158: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0198",
+  "find": "gs.—Aga",
+  "replace": "gs. — Aga",
+  "why": "p. 159: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0203",
+  "find": "ts.—For",
+  "replace": "ts. — For",
+  "why": "p. 163: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0204",
+  "find": "nt.—Yet",
+  "replace": "nt. — Yet",
+  "why": "p. 164: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0204",
+  "find": "tc.—How",
+  "replace": "tc. — How",
+  "why": "p. 164: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0216",
+  "find": "e.1—In ",
+  "replace": "e.1 — In ",
+  "why": "p. 174: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0218",
+  "find": "es,—exc",
+  "replace": "es, — exc",
+  "why": "p. 175: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0218",
+  "find": "cy,— so ",
+  "replace": "cy, — so ",
+  "why": "p. 175: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0230",
+  "find": "ct.— If,",
+  "replace": "ct. — If,",
+  "why": "p. 186: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0230",
+  "find": "em.— Yet",
+  "replace": "em. — Yet",
+  "why": "p. 186: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0236",
+  "find": "ar.—If ",
+  "replace": "ar. — If ",
+  "why": "p. 191: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0236",
+  "find": "gs.—If,",
+  "replace": "gs. — If,",
+  "why": "p. 191: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0239",
+  "find": "is,— tha",
+  "replace": "is, — tha",
+  "why": "p. 194: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0249",
+  "find": "es.—As ",
+  "replace": "es. — As ",
+  "why": "p. 203: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0255",
+  "find": "rs.—Bot",
+  "replace": "rs. — Bot",
+  "why": "p. 207: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0255",
+  "find": "ii.—And",
+  "replace": "ii. — And",
+  "why": "p. 207: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0256",
+  "find": "re:—And",
+  "replace": "re: — And",
+  "why": "p. 208: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0256",
+  "find": "ct.—Sec",
+  "replace": "ct. — Sec",
+  "why": "p. 208: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0256",
+  "find": "ce.—Bot",
+  "replace": "ce. — Bot",
+  "why": "p. 208: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0256",
+  "find": "ii.—And",
+  "replace": "ii. — And",
+  "why": "p. 208: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0256",
+  "find": "re.— And",
+  "replace": "re. — And",
+  "why": "p. 208: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0256",
+  "find": "le.—Thi",
+  "replace": "le. — Thi",
+  "why": "p. 208: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0256",
+  "find": "nt.—The",
+  "replace": "nt. — The",
+  "why": "p. 208: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0257",
+  "find": "gs:—bod",
+  "replace": "gs: — bod",
+  "why": "p. 209: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0257",
+  "find": "re:— the",
+  "replace": "re: — the",
+  "why": "p. 209: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
+ },
+ {
+  "passage": "0257",
+  "find": "ty:—and",
+  "replace": "ty: — and",
+  "why": "p. 209: dash spaced as in the Book's other volume and in Books I and II (spacing only)."
  }
 ]

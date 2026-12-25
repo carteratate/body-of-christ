@@ -12730,6 +12730,46 @@
   "sha1": "03ecb513a3742a7b4987c41c173bec12ea3a5aeb"
  },
  {
+  "document_id": "73944058-a5dc-5b71-9fab-08b58ec75140",
+  "anchor": "symbolism/15/from-p10",
+  "collection": "medieval",
+  "title": "Symbolism",
+  "language": "la",
+  "words": 6,
+  "starts": "vivifying principle amor qui est forma",
+  "sha1": "97c85402a8760df10cc7be7d5e48ad7966c2b9ac"
+ },
+ {
+  "document_id": "73944058-a5dc-5b71-9fab-08b58ec75140",
+  "anchor": "symbolism/15/from-p12",
+  "collection": "medieval",
+  "title": "Symbolism",
+  "language": "la",
+  "words": 8,
+  "starts": "practically qui credunt non speculativè sed",
+  "sha1": "f4fbdb4656d9e9cbd91c792a31b014b1cb2cb174"
+ },
+ {
+  "document_id": "73944058-a5dc-5b71-9fab-08b58ec75140",
+  "anchor": "symbolism/62/from-p4",
+  "collection": "medieval",
+  "title": "Symbolism",
+  "language": "la",
+  "words": 8,
+  "starts": "true christian aut male aut plane",
+  "sha1": "a590b827e3b554d402fc6f46723757990b8e479f"
+ },
+ {
+  "document_id": "73944058-a5dc-5b71-9fab-08b58ec75140",
+  "anchor": "symbolism/92/from-p6",
+  "collection": "medieval",
+  "title": "Symbolism",
+  "language": "la",
+  "words": 7,
+  "starts": "title confessio sive declaratio sententiae pastorum",
+  "sha1": "13bb1174119dc331b12b8a3a8ac6e1acaa982f5d"
+ },
+ {
   "document_id": "74f7d7a5-878e-5b96-8897-70230fdd4482",
   "anchor": "spiritus-et-sponsa/4",
   "collection": "papal-documents",

@@ -12093,6 +12093,28 @@
  },
  {
   "collection": "theologians",
+  "path": "theologians/symbolismorexpos00mhrich/symbolismorexpos00mhrich_djvu.xml",
+  "sha256": "9fa719c2cc7d6b0f3d674197384a06cd0b2fa0dbcc9ea6b49cbeccea6005fc4f",
+  "bytes": 21450113,
+  "url": "https://archive.org/download/symbolismorexpos00mhrich/symbolismorexpos00mhrich_djvu.xml",
+  "acquired": "2026-12-24",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
+  "path": "theologians/symbolismorexpos00mhrich/symbolismorexpos00mhrich_page_numbers.json",
+  "sha256": "b4f641894dd8ef4aaa750ab13d42c5f422d52fb4a52717b7a696dd92346ae3cb",
+  "bytes": 99662,
+  "url": "https://archive.org/download/symbolismorexpos00mhrich/symbolismorexpos00mhrich_page_numbers.json",
+  "acquired": "2026-12-24",
+  "hashed_on": "2026-12-24",
+  "role": "vendored-unregistered",
+  "note": "a 5.6c scan, read through the OCR tool's frozen text in ocr/texts/"
+ },
+ {
+  "collection": "theologians",
   "path": "theologians/tauler-inner_way.xml",
   "sha256": "3aa73cbd61e2f70ed415d8695ba404a15f40386adc65caa040dd88fc4fcb58d4",
   "bytes": 558831,

@@ -84472,6 +84472,48 @@
   "card_translator": "Anonymous translation (Burns Oates & Washbourne, about 1910)"
  },
  {
+  "work_id": "medieval/theologians-symbolismorexpos00mhrich-symbolism",
+  "document_id": "73944058-a5dc-5b71-9fab-08b58ec75140",
+  "collection": "medieval",
+  "source_key": "theologians/symbolismorexpos00mhrich/symbolism",
+  "title": "Symbolism",
+  "author": "Johann Adam Möhler",
+  "frozen_on": "2026-12-24",
+  "status": "active",
+  "supersedes": [],
+  "rule_a": {
+   "applies": false,
+   "communion_start": null,
+   "communion_end": null,
+   "work_date": null,
+   "chronology_source": null,
+   "church_acts": [],
+   "decision": null,
+   "decision_basis": null
+  },
+  "attribution": {
+   "credited_as": null,
+   "certainty": null,
+   "clavis": null,
+   "basis": null,
+   "editorial_judgments": []
+  },
+  "works": [],
+  "genre": "treatise",
+  "form": null,
+  "issuer": null,
+  "issuer_label": null,
+  "year": 1832,
+  "date_display": null,
+  "translation": "",
+  "source_credit": "Translated by James Burton Robertson (1843)",
+  "attribution_note": null,
+  "notes": null,
+  "superseded_by": null,
+  "superseded_note": null,
+  "card_translator": "Translated by James Burton Robertson (1843)"
+ },
+ {
   "work_id": "medieval/theologians-tauler-inner-way",
   "document_id": "269594b9-b927-5d51-ae74-2d7e27f835c0",
   "collection": "medieval",
