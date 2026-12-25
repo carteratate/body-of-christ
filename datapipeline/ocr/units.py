@@ -216,6 +216,14 @@ def strip_stray_quotes(text: str) -> str:
     return re.sub(r" {2,}", " ", out)
 
 
+def _in_passages(uid: str, paragraphs: list) -> list[Unit]:
+    """A unit's paragraphs as `uid`, or as `uid`-01, `uid`-02 where it is longer than a passage."""
+    from ocr.work import PASSAGE_WORDS, group_passages
+
+    groups = group_passages(paragraphs, PASSAGE_WORDS)
+    return [Unit(uid if len(groups) == 1 else f"{uid}-{k:02d}", g) for k, g in enumerate(groups, 1)]
+
+
 def _with_text(para, text: str):
     return replace(para, text=strip_stray_quotes(strip_note_calls(text)))
 
@@ -242,8 +250,6 @@ class Bounded:
 
     def split(self, paragraphs: list, series: tuple[int, ...] | None = None,
               closes: tuple[str, ...] = (), bounds: tuple[dict, ...] = ()) -> list[Unit]:
-        from ocr.work import PASSAGE_WORDS, group_passages
-
         if series or closes or not bounds:
             raise ValueError("bounded units take bounds, and no series or closes")
         units: list[Unit] = []
@@ -261,9 +267,7 @@ class Bounded:
             if paragraphs[first].continues:
                 raise ValueError(f"{bound['id']}: opens inside a paragraph")
             text = self._kept(_cut(paragraphs[first:last + 1], bound), bound)
-            groups = group_passages(text, PASSAGE_WORDS)
-            units.extend(Unit(bound["id"] if len(groups) == 1 else f"{bound['id']}-{k:02d}", g)
-                         for k, g in enumerate(groups, 1))
+            units += _in_passages(bound["id"], text)
             after = last + 1
         return units
 
@@ -363,8 +367,6 @@ class Headed:
 
     def split(self, paragraphs: list, series: tuple[int, ...] | None = None,
               closes: tuple[str, ...] = (), bounds: tuple[dict, ...] = ()) -> list[Unit]:
-        from ocr.work import PASSAGE_WORDS, group_passages
-
         if series or not bounds:
             raise ValueError(f"{self.name} units take bounds, and no series")
         if "last" not in bounds[-1]:
@@ -406,9 +408,7 @@ class Headed:
             text = [q for q in (self._cleaned(p) for p in body) if q.text]
             if not text:
                 raise ValueError(f"{bound['id']}: no text")
-            groups = group_passages(text, PASSAGE_WORDS)
-            units.extend(Unit(bound["id"] if len(groups) == 1 else f"{bound['id']}-{k:02d}", g)
-                         for k, g in enumerate(groups, 1))
+            units += _in_passages(bound["id"], text)
         return units
 
     def _cleaned(self, para):
@@ -701,8 +701,6 @@ class ChadwickSections:
 
     def split(self, paragraphs: list, series: tuple[int, ...] | None = None,
               closes: tuple[str, ...] = (), bounds: tuple[dict, ...] = ()) -> list[Unit]:
-        from ocr.work import PASSAGE_WORDS, group_passages
-
         if series or closes or bounds:
             raise ValueError("chadwick units take no series, closes or bounds")
         start = next((k for k, p in enumerate(paragraphs) if self._CHAPTER.match(p.text)), None)
@@ -727,10 +725,7 @@ class ChadwickSections:
             end = cuts[k + 1][1] if k + 1 < len(cuts) else (len(body), 0)
             section = self._section(body, (para, off), end)
             chapter = max(c for c, at_para in chapters if at_para <= para)
-            groups = group_passages(section, PASSAGE_WORDS)
-            uid = f"ch{chapter:02d}/s{n:03d}"
-            units.extend(Unit(uid if len(groups) == 1 else f"{uid}-{j:02d}", g)
-                         for j, g in enumerate(groups, 1))
+            units += _in_passages(f"ch{chapter:02d}/s{n:03d}", section)
         return units
 
     def _body(self, paragraphs: list) -> tuple[list, list[tuple[int, int]]]:
