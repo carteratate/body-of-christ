@@ -31,7 +31,7 @@ function fakeExperience(initial: SearchExperienceSnapshot) {
   };
 }
 
-const idle = (runId = 0): SearchExperienceSnapshot => ({ status: "idle", runId, canRetry: false });
+const idle = (runId = 0): SearchExperienceSnapshot => ({ status: "idle", runId });
 
 function active(runId: number, overrides: Partial<ActiveSearchSnapshot> = {}): SearchExperienceSnapshot {
   return {
@@ -43,7 +43,6 @@ function active(runId: number, overrides: Partial<ActiveSearchSnapshot> = {}): S
     presentation: { status: "animating", filtersReady: false, resultsReady: false },
     passages: [],
     saveWarning: null,
-    canRetry: false,
     ...overrides,
   };
 }
@@ -96,7 +95,7 @@ describe("search funnel events", () => {
     const experience = fakeExperience(active(3, { transport: complete, presentation: { status: "revealed", filtersReady: true } }));
     observeSearchAnalytics(experience, { audience: "signed_in" });
     experience.emit(active(3, { transport: complete, presentation: { status: "revealed", filtersReady: true } }));
-    experience.emit({ status: "restoring", runId: 4, searchId: "s", canRetry: false });
+    experience.emit({ status: "restoring", runId: 4, searchId: "s" });
     // A guest's reloaded results arrive complete under a new run.
     experience.emit(active(5, { transport: complete, presentation: { status: "revealed", filtersReady: true } }));
     expect(capture).not.toHaveBeenCalled();

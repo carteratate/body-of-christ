@@ -30,13 +30,9 @@ def _shared(documents) -> list[tuple[str, str, set[str]]]:
 
 
 def test_no_two_pieces_of_a_unit_share_a_reference(built):
-    counts = {}
     for c in REPACKED:
         shared = _shared(built[c])
-        counts[c] = sum(Counter(p.reference for d in built[c] for p in d.passages)[ref] - 1
-                        for _, ref, _ in shared)
         assert [(ref, units) for _, ref, units in shared if len(units) == 1] == [], c
-    print("\nduplicate (document_id, reference) pairs:", counts)
 
 
 def test_papal_duplicates_are_only_known_duplicated_paragraphs(built):

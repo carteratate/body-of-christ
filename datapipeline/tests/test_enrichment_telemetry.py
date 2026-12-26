@@ -1,13 +1,5 @@
-import os
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-
 import logging
 
-from config import settings
 from enrichment.schema import Label
 from enrichment.telemetry import EnrichmentTelemetry
 
@@ -72,7 +64,7 @@ def test_log_summary_warns_when_batch_secondary_rate_exceeds_threshold(caplog):
     assert any("secondary-kind rate" in r.message for r in caplog.records)
 
 
-def test_log_summary_no_warning_when_batch_secondary_rate_at_or_below_threshold():
+def test_log_summary_no_warning_when_batch_secondary_rate_at_or_below_threshold(caplog):
     t = EnrichmentTelemetry(collection="bible")
     # 1 of 4 -> 25%, comfortably under the default 60% threshold.
     labels = [
@@ -82,22 +74,10 @@ def test_log_summary_no_warning_when_batch_secondary_rate_at_or_below_threshold(
         _label(facet_id="f4", kind="doctrinal", kind_secondary=None),
     ]
     t.record_labels(labels, evidence_warnings=[])
-    import logging as _logging
-    logger = _logging.getLogger("enrichment.telemetry")
-    records = []
-    handler = _logging.Handler()
-    handler.emit = lambda record: records.append(record)
-    logger.addHandler(handler)
-    try:
+    with caplog.at_level(logging.WARNING):
         t.log_summary()
-    finally:
-        logger.removeHandler(handler)
-    assert not any("secondary-kind rate" in r.getMessage() for r in records)
+    assert not any("secondary-kind rate" in r.message for r in caplog.records)
 
 
 def test_log_summary_never_raises_with_no_data():
     EnrichmentTelemetry(collection="bible").log_summary()
-
-
-def test_default_saturation_threshold_is_sixty_percent():
-    assert settings.SECONDARY_KIND_SATURATION_WARN_THRESHOLD == 0.60

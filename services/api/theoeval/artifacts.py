@@ -24,6 +24,7 @@ import fcntl
 import json
 import os
 import re
+import subprocess
 import tempfile
 from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
@@ -192,6 +193,24 @@ def latest_attempts(attempts: Iterable[Attempt]) -> list[Attempt]:
     return list(last.values())
 
 
+def safe_home(home: Path | None, what: str) -> Path:
+    """The evaluation home, refused when it is inside a Git checkout. ``what`` starts the
+    message, e.g. "runs stay"."""
+    root = (home or default_home()).resolve()
+    repo = _inside_git(root)
+    if repo is not None:
+        raise ArtifactError(f"{what} outside Git; {root} is inside {repo}")
+    return root
+
+
+def git_sha() -> str:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True,
+                              cwd=Path(__file__).parent).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
 @dataclass
 class RunDir:
     """One run's directory. Create it with :meth:`create`, reopen it with :meth:`open`."""
@@ -202,11 +221,7 @@ class RunDir:
     def _root(home: Path | None, run_id: str) -> Path:
         if not _RUN_ID.match(run_id):
             raise ArtifactError(f"bad run id {run_id!r}")
-        root = (home or default_home()).resolve()
-        repo = _inside_git(root)
-        if repo is not None:
-            raise ArtifactError(f"runs stay outside Git; {root} is inside {repo}")
-        return root
+        return safe_home(home, "runs stay")
 
     @classmethod
     def create(cls, manifest: Manifest, home: Path | None = None) -> RunDir:

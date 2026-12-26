@@ -6,7 +6,7 @@ import pytest
 
 from card_notes import card_translator
 from ingest import gregory_moralia as gm
-from ocr.fixes import TEXTS_DIR, read_text
+from ocr.fixes import read_text
 
 
 def _text(*paragraphs: str) -> dict:
@@ -61,13 +61,6 @@ def test_a_book_not_opening_at_its_first_section_stops_the_build():
         gm.sections(_text(*paras))
 
 
-def test_roman_numerals_read_and_write():
-    assert [gm._roman(r) for r in ("IV", "IX", "XIV", "XXXV")] == [4, 9, 14, 35]
-    assert [gm._numeral(n) for n in (4, 9, 14, 35)] == ["IV", "IX", "XIV", "XXXV"]
-
-
-@pytest.mark.skipif(not (TEXTS_DIR / f"{gm.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_work_builds():
     doc = gm.build_document()
     assert (doc.author, doc.collection, doc.title) == (
@@ -87,8 +80,6 @@ def test_the_work_builds():
     assert max(len(p.metadata["pages"]) for p in doc.passages) <= 3
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{gm.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_text_passed_its_gate():
     assert read_text(gm.WORK)["gate"] == "pass"
 

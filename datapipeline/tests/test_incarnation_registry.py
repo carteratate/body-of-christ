@@ -1,28 +1,9 @@
 """1.8d's registry: Lawson's passages redirected into Robertson's sections."""
-import pytest
-
 import registry
-from scripts.incarnation_registry import DOCUMENT_ID, ITEM, NEW_KEY, section_targets
 
-
-def _p(pid, content):
-    return {"id": pid, "content": content}
-
-
-def test_section_targets():
-    targets = section_targets([
-        _p("a", "Creation and the Fall\n\n(1) In our former book. (2) Others."),
-        _p("b", "Others take the view expressed by Plato."),       # continues §2
-        _p("c", "(3) Such are the notions."),                       # lies in §3
-        _p("d", "But is it, perhaps, so? (4) Then."),               # §3 into §4
-    ])
-    assert targets == {"a": (1, "split", True), "b": (2, "moved", False),
-                       "c": (3, "moved", True), "d": (4, "split", True)}
-
-
-def test_section_targets_refuses_markers_out_of_order():
-    with pytest.raises(ValueError):
-        section_targets([_p("a", "(2) x"), _p("b", "(1) y")])
+ITEM = "1.8d"
+DOCUMENT_ID = "cf235300-e37d-5a7a-a421-f50efff38355"
+NEW_KEY = "church-fathers/npnf204.xml#vii.ii"
 
 
 def test_registry_redirects_every_lawson_passage():

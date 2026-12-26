@@ -1,5 +1,4 @@
 import logging
-import uuid
 
 import asyncpg
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -14,6 +13,7 @@ from app.models.reading_progress import (
     ReadingProgressListResponse,
     ReadingProgressUpdate,
 )
+from app.routes.common import parse_uuid, require_pool
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -106,9 +106,7 @@ async def list_reading_progress(
     limit: int = Query(default=6, ge=1, le=10),
     user: AuthUser = Depends(get_current_user),
 ) -> ReadingProgressListResponse:
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
     try:
         rows = await _fetch_readable(
             pool.fetch,
@@ -127,13 +125,8 @@ async def get_reading_progress(
     doc_id: str,
     user: AuthUser = Depends(get_current_user),
 ) -> ReadingProgressItem:
-    try:
-        doc_uuid = uuid.UUID(doc_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid doc_id: must be a UUID")
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    doc_uuid = parse_uuid(doc_id, "doc_id")
+    pool = require_pool(get_pool())
     try:
         row = await _fetch_readable(
             pool.fetchrow,
@@ -170,13 +163,8 @@ async def put_reading_progress(
     body: ReadingProgressUpdate,
     user: AuthUser = Depends(get_current_user),
 ) -> ReadingProgressItem:
-    try:
-        doc_uuid = uuid.UUID(doc_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid doc_id: must be a UUID")
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    doc_uuid = parse_uuid(doc_id, "doc_id")
+    pool = require_pool(get_pool())
 
     try:
         access = (await document_access(pool, [doc_uuid])).get(str(doc_uuid))
@@ -236,13 +224,4 @@ async def put_reading_progress(
 
     if row is None or document is None:
         raise HTTPException(status_code=404, detail="Document not found")
-    return ReadingProgressItem(
-        document_id=str(row["document_id"]),
-        chapter_key=row["chapter_key"],
-        chapter_label=location["chapter_label"],
-        anchor=row["anchor"],
-        updated_at=row["updated_at"].isoformat(),
-        collection=document["collection"],
-        document_title=document["document_title"],
-        author=document["author"],
-    )
+    return _item({**dict(row), **dict(document), "chapter_label": location["chapter_label"]})

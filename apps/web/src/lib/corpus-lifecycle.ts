@@ -7,6 +7,7 @@
  * The wording around the tombstone's own sentence lives here, in one place.
  */
 import { siteName } from "./attribution";
+import { optionalText } from "./json";
 
 export type PassageStatus = "current" | "moved" | "removed";
 
@@ -89,10 +90,6 @@ export function passageStatus(value: unknown): PassageStatus {
   return value === "removed" || value === "moved" ? value : "current";
 }
 
-function optionalString(value: unknown): string | null {
-  return typeof value === "string" ? value : null;
-}
-
 /** A tombstone from an API body, or null when it lacks the sentence it exists for. */
 export function parseTombstone(value: unknown): Tombstone | null {
   if (typeof value !== "object" || value === null) return null;
@@ -100,15 +97,15 @@ export function parseTombstone(value: unknown): Tombstone | null {
   if (typeof raw.public_reason !== "string" || !raw.public_reason.trim()) return null;
   return {
     entity: raw.entity === "document" ? "document" : "passage",
-    rule: optionalString(raw.rule) ?? "",
-    reason_code: optionalString(raw.reason_code) ?? "",
+    rule: optionalText(raw.rule) ?? "",
+    reason_code: optionalText(raw.reason_code) ?? "",
     public_reason: raw.public_reason,
-    church_act: optionalString(raw.church_act),
-    read_elsewhere_url: optionalString(raw.read_elsewhere_url),
-    retired_at: optionalString(raw.retired_at) ?? "",
-    title: optionalString(raw.title),
-    author: optionalString(raw.author),
-    reference: optionalString(raw.reference),
+    church_act: optionalText(raw.church_act),
+    read_elsewhere_url: optionalText(raw.read_elsewhere_url),
+    retired_at: optionalText(raw.retired_at) ?? "",
+    title: optionalText(raw.title),
+    author: optionalText(raw.author),
+    reference: optionalText(raw.reference),
   };
 }
 
@@ -122,9 +119,9 @@ export function parseRedirect(value: unknown): Redirect | null {
   return {
     kind: (typeof raw.kind === "string" && REDIRECT_KINDS.has(raw.kind) ? raw.kind : "moved") as RedirectKind,
     document_id: raw.document_id,
-    anchor: optionalString(raw.anchor),
-    chunk_id: optionalString(raw.chunk_id),
-    chapter_key: optionalString(raw.chapter_key),
+    anchor: optionalText(raw.anchor),
+    chunk_id: optionalText(raw.chunk_id),
+    chapter_key: optionalText(raw.chapter_key),
   };
 }
 

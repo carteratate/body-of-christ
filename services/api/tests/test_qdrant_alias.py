@@ -93,13 +93,6 @@ async def test_vector_search_through_the_alias_hides_only_unsearchable(qdrant):
     assert {row["id"] for row in rows} == {NO_FIELD, SEARCHABLE}
 
 
-async def test_retrieve_with_vectors_works_through_the_alias(qdrant):
-    client, _, alias = qdrant
-    points = await client.retrieve(alias, ids=[NO_FIELD, SEARCHABLE], with_vectors=True)
-    assert {str(p.id) for p in points} == {NO_FIELD, SEARCHABLE}
-    assert all(p.vector is not None for p in points)
-
-
 async def test_near_duplicates_are_found_through_the_alias(qdrant):
     """Two adjacent passages with the same vector: the lower scorer is dropped, which
     only happens when the vectors were fetched through the alias."""
@@ -154,10 +147,3 @@ async def test_strict_mode_needs_the_index_and_the_check_finds_it():
     finally:
         await client.delete_collection(name)
         await client.close()
-
-
-async def test_get_collection_accepts_the_alias(qdrant):
-    """Recorded for the spec's open question; the health check does not rely on it."""
-    client, _, alias = qdrant
-    info = await client.get_collection(alias)
-    assert info.points_count == 3

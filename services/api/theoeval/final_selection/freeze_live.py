@@ -221,7 +221,11 @@ async def freeze_all(todo: Sequence[tuple[Found, str]], home: Path | None = None
     from app.db import close_pool, init_pool
     from app.rag.qdrant_client import close_qdrant, init_qdrant
     from theoeval import corpus_identity
+    from theoeval.final_selection.live_steps import check_corpus
 
+    for found, folder in todo:  # before anything is opened: a set never holds two corpora
+        if folder == "frozen":
+            check_corpus(_corpus(found.manifest), home, experiment=experiment)
     questions = {c.case_id: c.question for c in load_suite("full-100").cases}
     built: list[tuple[Frozen, str]] = []
     await init_pool()

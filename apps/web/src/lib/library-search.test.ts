@@ -155,7 +155,6 @@ const TOP: [query: string, title: string][] = [
   ["Damascene orthodox faith", "An Exact Exposition of the Orthodox Faith"],
   ["Gregory of Nyssa making of man", "On the Making of Man"],
   ["Nyssen", "Letters of Gregory of Nyssa"],
-  // Fixes from review
   ["First Vatican Concil", "First Vatican Council"],
   ["John 1:1", "John"],
   ["Ps 23:1-6", "Psalms"],
@@ -386,7 +385,7 @@ describe("library search: behaviour", () => {
     expect(titles("G K Chesterton")).toContain("The Everlasting Man");
   });
 
-  it("composes fields, translations and numbers in any order (fresh review, loop 2)", () => {
+  it("composes fields, translations and numbers in any order", () => {
     expect(titles("Vatican II constitution").sort()).toEqual(["Dei Verbum", "Gaudium et Spes", "Lumen Gentium", "Sacrosanctum Concilium"]);
     expect(titles("Council of Trent 19")[0]).toBe("Council of Trent");
     expect(titles("Benedict encyclical XVI").sort()).toEqual(titles("Benedict XVI encyclical").sort());
@@ -433,7 +432,7 @@ describe("library search: behaviour", () => {
     expect(titles("Augustine Hippo").length).toBeGreaterThan(5);
   });
 
-  it("loop 3: word order, initials, typed letters, roles", () => {
+  it("matches word order, initials, typed letters and roles", () => {
     expect(titles("Verbum Dei")[0]).toBe("Dei Verbum");
     expect(titles("Trent Council")[0]).toBe("Council of Trent");
     expect(titles("P.O.").length).toBeLessThan(25);

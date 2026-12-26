@@ -1,5 +1,5 @@
 {
- "_comment": "Patterns and allowlists for the health rules (datapipeline/health.py): 0.1b's R1 to R8, and 0.1d's R9 to R14 for the 6 Oct 2026 corpus reviews. Keys under each rule name a collection, or \"all\". A P1 PR that changes what a rule should see edits this file, not the code.",
+ "_comment": "Patterns and allowlists for the health rules (datapipeline/health.py): 0.1b's R1 to R8, and 0.1d's R9 to R14 for the 6 Oct 2026 corpus reviews. A P1 PR that changes what a rule should see edits this file, not the code.",
  "R1_short": {
   "max_chars": 20,
   "allowed_collections": [

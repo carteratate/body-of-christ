@@ -5,6 +5,7 @@ import pytest
 
 from app.rag.dedup import _cosine_sim, apply_dedup
 from app.rag.steps.types import RankedChunk
+from tests.helpers import ranked_chunk
 
 
 def _chunk(
@@ -16,19 +17,19 @@ def _chunk(
     collection: str = "catechism",
     chapter_key: str | None = None,
 ) -> RankedChunk:
-    return RankedChunk(
-        chunk_id=chunk_id,
-        content="content",
-        reference="Ref 1:1",
-        collection=collection,
-        document_id=doc_id,
-        document_title=doc_title,
-        author=None,
-        reranker_score=score,
-        include=True,
-        position=position,
+    return ranked_chunk(
+        chunk_id=chunk_id, collection=collection, document_id=doc_id,
+        document_title=doc_title, reranker_score=score, position=position,
         chapter_key=chapter_key,
     )
+
+
+async def _dedup(chunks: list[RankedChunk], **kwargs) -> list[RankedChunk]:
+    """apply_dedup with a Qdrant that returns no vectors, so no pair is a near-duplicate."""
+    client = AsyncMock()
+    client.retrieve = AsyncMock(return_value=[])
+    with patch("app.rag.dedup.get_qdrant_client", return_value=client):
+        return await apply_dedup(chunks, **kwargs)
 
 
 # ---------------------------------------------------------------------------
@@ -56,7 +57,6 @@ def test_cosine_sim_opposite_vectors_returns_minus_one():
 # apply_dedup — cosine dedup
 # ---------------------------------------------------------------------------
 
-@pytest.mark.asyncio
 async def test_neighbor_fetch_reads_configured_collection(monkeypatch):
     """The near-duplicate check reads vectors from the collection search reads, so it
     follows the alias `chunks_live` (corpus cleanup 2.2b)."""
@@ -74,7 +74,6 @@ async def test_neighbor_fetch_reads_configured_collection(monkeypatch):
     assert mock_client.retrieve.call_args.kwargs["collection_name"] == "chunks_live"
 
 
-@pytest.mark.asyncio
 async def test_dedup_drops_lower_scorer_when_close_and_cosine_high():
     """Position ≤2 apart AND cosine > 0.9 → lower scorer dropped."""
     a = _chunk("aaaa-0000-0000-0000-000000000001", "doc1", "CCC", 0.9, position=1)
@@ -95,7 +94,6 @@ async def test_dedup_drops_lower_scorer_when_close_and_cosine_high():
     assert "bbbb-0000-0000-0000-000000000002" not in ids
 
 
-@pytest.mark.asyncio
 async def test_dedup_keeps_both_when_cosine_below_threshold():
     """Same document, close positions, but cosine < 0.9 → keep both."""
     a = _chunk("aaaa-0000-0000-0000-000000000003", "doc1", "CCC", 0.9, position=1)
@@ -117,7 +115,6 @@ async def test_dedup_keeps_both_when_cosine_below_threshold():
     assert "bbbb-0000-0000-0000-000000000004" in ids
 
 
-@pytest.mark.asyncio
 async def test_dedup_keeps_both_when_positions_far_apart():
     """Positions > 2 apart → skip cosine check entirely, keep both."""
     a = _chunk("aaaa-0000-0000-0000-000000000005", "doc1", "CCC", 0.9, position=1)
@@ -136,17 +133,12 @@ async def test_dedup_keeps_both_when_positions_far_apart():
     mock_client.retrieve.assert_not_called()
 
 
-@pytest.mark.asyncio
 async def test_dedup_keeps_both_when_position_is_none():
     """When position is missing, cannot check proximity — keep both chunks."""
     a = _chunk("aaaa-0000-0000-0000-000000000007", "doc1", "CCC", 0.9, position=None)
     b = _chunk("bbbb-0000-0000-0000-000000000008", "doc1", "CCC", 0.7, position=None)
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup([a, b])
+    result = await _dedup([a, b])
 
     assert len(result) == 2
 
@@ -155,7 +147,6 @@ async def test_dedup_keeps_both_when_position_is_none():
 # apply_dedup — per-source cap (title grain)
 # ---------------------------------------------------------------------------
 
-@pytest.mark.asyncio
 async def test_per_source_cap_drops_third_chunk():
     """Max 2 results per document_title — third is dropped regardless of score."""
     # Three chunks with same title but different document_ids (different translations)
@@ -163,11 +154,7 @@ async def test_per_source_cap_drops_third_chunk():
     b = _chunk("bbbb-0000-0000-0000-000000000010", "doc_b", "Summa Theologica", 0.8, position=50)
     c = _chunk("cccc-0000-0000-0000-000000000011", "doc_c", "Summa Theologica", 0.7, position=100)
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup([a, b, c])
+    result = await _dedup([a, b, c])
 
     assert len(result) == 2
     ids = [r.chunk_id for r in result]
@@ -176,7 +163,6 @@ async def test_per_source_cap_drops_third_chunk():
     assert "cccc-0000-0000-0000-000000000011" not in ids
 
 
-@pytest.mark.asyncio
 async def test_focused_source_cap_does_not_bind_across_chapters():
     """The focused source cap is per chapter for a chapter-keyed collection.
 
@@ -192,13 +178,11 @@ async def test_focused_source_cap_does_not_bind_across_chapters():
         for index in range(5)
     ]
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(distinct_articles, per_source_cap=4)
+    result = await _dedup(distinct_articles, per_source_cap=4)
 
     assert len(result) == 5, "distinct articles are distinct sources"
 
 
-@pytest.mark.asyncio
 async def test_focused_source_cap_still_binds_inside_one_chapter():
     """One article cannot flood the result set — the source cap binds per chapter."""
     one_article = [
@@ -210,15 +194,13 @@ async def test_focused_source_cap_still_binds_inside_one_chapter():
         for index in range(5)
     ]
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(one_article, per_source_cap=4)
+    result = await _dedup(one_article, per_source_cap=4)
 
     assert [chunk.chunk_id for chunk in result] == [
         "chunk-0", "chunk-1", "chunk-2", "chunk-3",
     ]
 
 
-@pytest.mark.asyncio
 async def test_per_source_cap_allows_two_different_titles():
     """Different document titles are each allowed up to 2 results."""
     a = _chunk("aaaa-0000-0000-0000-000000000012", "doc1", "Summa", 0.9, position=1)
@@ -226,16 +208,11 @@ async def test_per_source_cap_allows_two_different_titles():
     c = _chunk("cccc-0000-0000-0000-000000000014", "doc2", "Catechism", 0.7, position=1)
     d = _chunk("dddd-0000-0000-0000-000000000015", "doc2", "Catechism", 0.6, position=50)
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup([a, b, c, d])
+    result = await _dedup([a, b, c, d])
 
     assert len(result) == 4
 
 
-@pytest.mark.asyncio
 async def test_dedup_graceful_on_qdrant_failure():
     """If Qdrant retrieve fails, dedup is skipped but the per-source cap still applies."""
     a = _chunk("aaaa-0000-0000-0000-000000000016", "doc1", "CCC", 0.9, position=1)
@@ -259,7 +236,6 @@ async def test_dedup_graceful_on_qdrant_failure():
 # _POSITION_PROXIMITY so the cosine path never runs and these assert the cap alone.
 # ---------------------------------------------------------------------------
 
-@pytest.mark.asyncio
 async def test_summa_distinct_articles_are_not_capped_together():
     """Distinct Summa articles are distinct sources, so >2 may be returned.
 
@@ -273,16 +249,11 @@ async def test_summa_distinct_articles_are_not_capped_together():
         for i in range(4)
     ]
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup(chunks)
+    result = await _dedup(chunks)
 
     assert len(result) == 4
 
 
-@pytest.mark.asyncio
 async def test_summa_same_article_still_capped():
     """Within ONE article the cap still applies — that is the diversity it protects."""
     chunks = [
@@ -292,17 +263,12 @@ async def test_summa_same_article_still_capped():
         for i in range(4)
     ]
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup(chunks)
+    result = await _dedup(chunks)
 
     assert len(result) == 2
     assert [r.reranker_score for r in result] == [0.9, 0.89]
 
 
-@pytest.mark.asyncio
 async def test_chapter_keyed_collection_falls_back_to_title_without_chapter_key():
     """A null chapter_key must not collapse every chunk into one bucket.
 
@@ -317,16 +283,11 @@ async def test_chapter_keyed_collection_falls_back_to_title_without_chapter_key(
         for i in range(4)
     ]
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup(chunks)
+    result = await _dedup(chunks)
 
     assert len(result) == 2
 
 
-@pytest.mark.asyncio
 async def test_multi_document_collection_still_caps_on_title():
     """Multi-document collections are unchanged: chapter_key must NOT loosen them.
 
@@ -339,11 +300,7 @@ async def test_multi_document_collection_still_caps_on_title():
         for i in range(4)
     ]
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup(chunks)
+    result = await _dedup(chunks)
 
     assert len(result) == 2
 
@@ -370,7 +327,6 @@ def test_source_key_cannot_collide_across_kinds():
     )
 
 
-@pytest.mark.asyncio
 async def test_mixed_chapter_key_does_not_loosen_the_cap():
     """A PARTIAL chapter_key backfill must not admit more than a complete one.
 
@@ -393,16 +349,11 @@ async def test_mixed_chapter_key_does_not_loosen_the_cap():
                0.6, position=400, collection="summa", chapter_key=None),
     ]
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup(chunks)
+    result = await _dedup(chunks)
 
     assert len(result) == 2
 
 
-@pytest.mark.asyncio
 async def test_degraded_never_returns_more_than_healthy():
     """The ordering invariant the mixed-state bug inverted."""
     healthy = [
@@ -418,17 +369,12 @@ async def test_degraded_never_returns_more_than_healthy():
         for i in range(4)
     ]
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        n_healthy = len(await apply_dedup(healthy))
-        n_degraded = len(await apply_dedup(degraded))
+    n_healthy = len(await _dedup(healthy))
+    n_degraded = len(await _dedup(degraded))
 
     assert n_degraded <= n_healthy
 
 
-@pytest.mark.asyncio
 async def test_two_documents_sharing_a_chapter_key_are_distinct_sources():
     """Chapter keys are only unique within a document.
 
@@ -446,17 +392,12 @@ async def test_two_documents_sharing_a_chapter_key_are_distinct_sources():
                0.7, position=300, collection="church-law", chapter_key="canon-law/ch3"),
     ]
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup(chunks)
+    result = await _dedup(chunks)
 
     assert len(result) == 3
     assert "1111-0000-0000-0000-000000000003" in [r.chunk_id for r in result]
 
 
-@pytest.mark.asyncio
 async def test_translations_of_one_work_still_share_a_bucket():
     """Two translations of one work must NOT each claim a full cap allowance.
 
@@ -470,16 +411,11 @@ async def test_translations_of_one_work_still_share_a_bucket():
         for i in range(4)
     ]
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup(chunks)
+    result = await _dedup(chunks)
 
     assert len(result) == 2
 
 
-@pytest.mark.asyncio
 async def test_shared_title_across_collections_does_not_invert_degradation():
     """Two collections sharing a title must not let a degraded run beat a healthy one.
 
@@ -497,17 +433,12 @@ async def test_shared_title_across_collections_does_not_invert_degradation():
                    position=300, collection="church-law", chapter_key=canon_chapter_key),
         ]
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        healthy = len(await apply_dedup(build("b")))
-        degraded = len(await apply_dedup(build(None)))
+    healthy = len(await _dedup(build("b")))
+    degraded = len(await _dedup(build(None)))
 
     assert degraded <= healthy
 
 
-@pytest.mark.asyncio
 async def test_translations_share_a_bucket_under_the_chapter_grain():
     """Translations must share an allowance on the chapter branch too, not just title.
 
@@ -521,11 +452,7 @@ async def test_translations_share_a_bucket_under_the_chapter_grain():
         for i in range(4)
     ]
 
-    mock_client = AsyncMock()
-    mock_client.retrieve = AsyncMock(return_value=[])
-
-    with patch("app.rag.dedup.get_qdrant_client", return_value=mock_client):
-        result = await apply_dedup(chunks)
+    result = await _dedup(chunks)
 
     assert len(result) == 2
 
@@ -544,7 +471,6 @@ def _psalm(index: int, score: float, chapter: int | None = None) -> RankedChunk:
     )
 
 
-@pytest.mark.asyncio
 async def test_focused_bible_search_returns_more_than_four_distinct_psalms():
     """Issue #105: a focused Bible search returned 4 passages against a quota of 10.
 
@@ -553,35 +479,29 @@ async def test_focused_bible_search_returns_more_than_four_distinct_psalms():
     """
     chunks = [_psalm(i, 0.99 - i * 0.01) for i in range(8)]
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(chunks, per_source_cap=4)
+    result = await _dedup(chunks, per_source_cap=4)
 
     assert len(result) == 8, "each psalm is its own source"
 
 
-@pytest.mark.asyncio
 async def test_standard_bible_search_returns_more_than_two_distinct_psalms():
     """The same defect at the standard cap of two."""
     chunks = [_psalm(i, 0.99 - i * 0.01) for i in range(5)]
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(chunks)
+    result = await _dedup(chunks)
 
     assert len(result) == 5
 
 
-@pytest.mark.asyncio
 async def test_one_psalm_cannot_flood_a_focused_bible_search():
     """Diversity still holds inside a single psalm."""
     chunks = [_psalm(i, 0.99 - i * 0.01, chapter=23) for i in range(6)]
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(chunks, per_source_cap=4)
+    result = await _dedup(chunks, per_source_cap=4)
 
     assert len(result) == 4
 
 
-@pytest.mark.asyncio
 async def test_bible_without_chapter_key_falls_back_to_the_book_grain():
     """If fetch_positions could not backfill chapter_key, the grain is demoted.
 
@@ -594,8 +514,7 @@ async def test_bible_without_chapter_key_falls_back_to_the_book_grain():
         for i in range(5)
     ]
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(chunks, per_source_cap=4)
+    result = await _dedup(chunks, per_source_cap=4)
 
     assert len(result) == 4
 
@@ -613,7 +532,6 @@ def _confessions(index: int, score: float, chapter_key: str | None = "") -> Rank
     )
 
 
-@pytest.mark.asyncio
 async def test_focused_fathers_search_returns_more_than_four_chapters_of_one_work():
     """A focused search about one work returned 4 against a quota of 10.
 
@@ -622,47 +540,39 @@ async def test_focused_fathers_search_returns_more_than_four_chapters_of_one_wor
     """
     chunks = [_confessions(i, 0.99 - i * 0.01) for i in range(10)]
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(chunks, per_source_cap=4, focused=True)
+    result = await _dedup(chunks, per_source_cap=4, focused=True)
 
     assert len(result) == 10, "each chapter is its own source in focused search"
 
 
-@pytest.mark.asyncio
 async def test_standard_fathers_search_keeps_the_per_work_cap():
     """Standard search mixes collections, so one Father must not take every slot."""
     chunks = [_confessions(i, 0.99 - i * 0.01) for i in range(6)]
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(chunks)
+    result = await _dedup(chunks)
 
     assert len(result) == 2
 
 
-@pytest.mark.asyncio
 async def test_one_fathers_chapter_cannot_flood_a_focused_search():
     """Diversity still holds inside a single chapter."""
     chunks = [_confessions(i, 0.99 - i * 0.01, chapter_key="book-8-chapter-12") for i in range(6)]
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(chunks, per_source_cap=4, focused=True)
+    result = await _dedup(chunks, per_source_cap=4, focused=True)
 
     assert len(result) == 4
 
 
-@pytest.mark.asyncio
 async def test_focused_fathers_without_chapter_key_falls_back_to_the_work_grain():
     """One candidate missing chapter_key demotes the whole collection, as for #105."""
     chunks = [_confessions(i, 0.99 - i * 0.01) for i in range(9)]
     chunks.append(_confessions(9, 0.5, chapter_key=None))
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(chunks, per_source_cap=4, focused=True)
+    result = await _dedup(chunks, per_source_cap=4, focused=True)
 
     assert len(result) == 4
 
 
-@pytest.mark.asyncio
 async def test_focused_flag_does_not_widen_other_title_keyed_collections():
     """Only the configured focused set changes grain; encyclicals stay per title."""
     chunks = [
@@ -671,8 +581,7 @@ async def test_focused_flag_does_not_widen_other_title_keyed_collections():
         for i in range(6)
     ]
 
-    with patch("app.rag.dedup.get_qdrant_client", return_value=AsyncMock()):
-        result = await apply_dedup(chunks, per_source_cap=4, focused=True)
+    result = await _dedup(chunks, per_source_cap=4, focused=True)
 
     assert len(result) == 4
 
@@ -720,13 +629,11 @@ async def _kept(cosine: float, collection: str, prefixed=(True, True)) -> int:
     return len(result)
 
 
-@pytest.mark.asyncio
 async def test_todays_fingerprints_keep_the_0_9_line():
     """Today's points carry no `embed_sha256`: a Summa pair at 0.94 is a duplicate."""
     assert await _kept(0.94, "summa", (False, False)) == 1
 
 
-@pytest.mark.asyncio
 async def test_a_publishs_fingerprints_use_their_collections_line():
     """A publish's points prefix author, title and chapter, so neighbours sit closer; the
     Summa's line is 0.95 there (4.2 pre-cutover run, 20 Nov 2026)."""
@@ -734,11 +641,9 @@ async def test_a_publishs_fingerprints_use_their_collections_line():
     assert await _kept(0.96, "summa") == 1
 
 
-@pytest.mark.asyncio
 async def test_a_collection_without_its_own_line_keeps_0_9():
     assert await _kept(0.91, "bible") == 1
 
 
-@pytest.mark.asyncio
 async def test_a_pair_with_one_unmarked_point_keeps_0_9():
     assert await _kept(0.94, "summa", (True, False)) == 1

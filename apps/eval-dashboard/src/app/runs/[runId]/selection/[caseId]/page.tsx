@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
-import { Indicators } from "@/components/Indicators";
+import { Indicators, RehearsalNotice } from "@/components/Indicators";
 import { SelectionQuestionView } from "@/components/SelectionQuestion";
 import type { SelectionCase } from "@/lib/types";
 
@@ -34,9 +34,7 @@ export default async function SelectionCasePage({
       </p>
       <h1>{v.question.question}</h1>
       <Indicators ind={v.indicators} />
-      {v.run.corpus_publication === "rehearsal" && (
-        <p className="empty">Rehearsal: these passages and grades are invented, so the numbers mean nothing.</p>
-      )}
+      <RehearsalNotice run={v.run} />
       <p className="intro">
         <strong>Did the best passages reach the reader?</strong> The search had already gathered{" "}
         {v.question.pool.size} candidate passages for this question. Below: how good they were, which ones each setup

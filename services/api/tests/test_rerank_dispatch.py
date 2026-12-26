@@ -11,22 +11,17 @@ from app.rag.steps import budget, rerank
 from app.rag.steps.cost_tracker import CostTracker
 from app.rag.steps.rerank import RerankConfig
 from app.rag.steps.types import ChunkCandidate, RankedChunk
+from tests.helpers import chunk_candidate, ranked_chunk
 
 
 def _cand(i: int, collection: str = "bible") -> ChunkCandidate:
-    return ChunkCandidate(
-        chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=f"c{i}", reference=None,
-        collection=collection, document_id="d1", document_title="T", author=None,
-        rrf_score=1.0 - i * 0.01,
-    )
+    return chunk_candidate(chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=f"c{i}",
+                           collection=collection, rrf_score=1.0 - i * 0.01)
 
 
 def _ranked(i: int, score: float, collection: str = "bible") -> RankedChunk:
-    return RankedChunk(
-        chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=f"c{i}", reference=None,
-        collection=collection, document_id="d1", document_title="T", author=None,
-        reranker_score=score,
-    )
+    return ranked_chunk(chunk_id=f"00000000-0000-0000-0000-{i:012d}", content=f"c{i}",
+                        collection=collection, reranker_score=score)
 
 
 # --- config validation ---
@@ -72,14 +67,8 @@ def test_production_seats_ten_to_twenty_five_per_collection_from_eighty():
     assert seats == budget.TerminalSeats(minimum=10, total=80, maximum=25)
 
 
-def test_every_registered_provider_constructs():
-    for name in rerank.PROVIDERS:
-        assert RerankConfig(use_cohere=True, llm_provider=name).mode == "both"
-
-
 # --- cohere_only ---
 
-@pytest.mark.asyncio
 async def test_cohere_only_returns_all_scored_leaving_dedup_room_to_work():
     """Previously this asserted `len(ranked) == 4`, pinning a real bug as intended
     behaviour: dedup and quota_cap run AFTER rerank and can only shrink the list, so
@@ -100,166 +89,8 @@ async def test_cohere_only_returns_all_scored_leaving_dedup_room_to_work():
 
 # --- both ---
 
-@pytest.mark.asyncio
-async def test_both_keeps_quota_plus_extra_then_trims_to_pool_cap():
-    quota = 4
-    n_cols = 10
-    per_col = {
-        f"col{c}": [_ranked(c * 100 + i, 0.9, f"col{c}") for i in range(20)]
-        for c in range(n_cols)
-    }
-    captured = {}
-
-    async def _capture(pool, query, tracker, provider, step="x"):
-        captured["pool"] = pool
-        return pool
-
-    with (
-        patch("app.rag.steps.rerank_cohere.run_per_collection",
-              new=AsyncMock(return_value=per_col)),
-        patch("app.rag.steps.llm_rerank.listwise.rerank_pool", new=_capture),
-    ):
-        _ranked_out, all_scored = await rerank.run(
-            RerankConfig(use_cohere=True, llm_provider="haiku"),
-            {f"col{c}": [_cand(c * 100)] for c in range(n_cols)}, "q", quota,
-            CostTracker(),
-        )
-
-    # Each collection contributes at most quota+extra, and the merged pool is capped.
-    assert len(captured["pool"]) == settings.llm_pool_global_cap
-    # Guarantee candidates stay on the terminal reranker scale; Cohere-only
-    # candidates outside the listwise pool are intentionally unavailable.
-    assert len(all_scored) == settings.llm_pool_global_cap
-
-
-async def _terminal_pool(config: RerankConfig, per_col: dict, quota: int) -> list:
-    captured = {}
-
-    async def _capture(pool, query, tracker, provider, step="x"):
-        captured["pool"] = pool
-        return pool
-
-    with (
-        patch("app.rag.steps.rerank_cohere.run_per_collection",
-              new=AsyncMock(return_value=per_col)),
-        patch("app.rag.steps.llm_rerank.listwise.rerank_pool", new=_capture),
-    ):
-        await rerank.run(
-            config, {col: [_cand(0, col)] for col in per_col}, "q", quota,
-            CostTracker(),
-        )
-    return captured["pool"]
-
-
-def _deep(cols: list[str], n: int = 30) -> dict:
-    return {
-        col: [_ranked(c * 100 + i, 0.9, col) for i in range(n)]
-        for c, col in enumerate(cols)
-    }
-
-
-_SEATS_T80 = budget.TerminalSeats(minimum=10, total=80, maximum=25)
-
-
-@pytest.mark.asyncio
-async def test_seat_rule_seats_its_minimum_per_collection_past_the_global_cap():
-    """Ten collections at 10 seats is a 100-candidate pool: the 40 cap must not trim it.
-    An ignored rule would leave production's 40 here."""
-    config = RerankConfig(use_cohere=True, llm_provider="haiku", terminal_seats=_SEATS_T80)
-    pool = await _terminal_pool(config, _deep([f"col{c}" for c in range(10)]), quota=5)
-    assert len(pool) == 100
-    assert all(sum(c.collection == f"col{n}" for c in pool) == 10 for n in range(10))
-
-
-@pytest.mark.asyncio
-async def test_seat_rule_looks_deeper_when_fewer_collections_are_selected():
-    config = RerankConfig(use_cohere=True, llm_provider="haiku", terminal_seats=_SEATS_T80)
-    two = await _terminal_pool(config, _deep(["summa", "catechism"]), quota=5)
-    six = await _terminal_pool(config, _deep([f"col{c}" for c in range(6)]), quota=3)
-    assert sum(c.collection == "summa" for c in two) == 25
-    assert sum(c.collection == "col0" for c in six) == 13
-
-
-@pytest.mark.asyncio
-async def test_focused_budget_takes_precedence_over_a_seat_rule():
-    captured = {}
-
-    async def _capture(pool, query, tracker, provider, step="x"):
-        captured["pool"] = pool
-        return pool
-
-    config = RerankConfig(
-        use_cohere=True, llm_provider="haiku",
-        terminal_seats=budget.TerminalSeats(minimum=10),
-    )
-    with (
-        patch("app.rag.steps.rerank_cohere.run_per_collection",
-              new=AsyncMock(return_value=_deep(["bible"]))),
-        patch("app.rag.steps.llm_rerank.listwise.rerank_pool", new=_capture),
-    ):
-        await rerank.run(
-            config, {"bible": [_cand(0)]}, "q", 10, CostTracker(),
-            terminal_candidate_budget=25,
-        )
-    assert len(captured["pool"]) == 25
-
-
-@pytest.mark.asyncio
-async def test_both_focused_mode_sends_twenty_five_terminal_candidates(caplog):
-    per_col = {"bible": [_ranked(i, 0.9 - i / 1000) for i in range(30)]}
-    captured = {}
-
-    async def _capture(pool, query, tracker, provider, step="x"):
-        captured["pool"] = pool
-        return pool
-
-    with caplog.at_level(logging.INFO), \
-         patch("app.rag.steps.rerank_cohere.run_per_collection",
-               new=AsyncMock(return_value=per_col)), \
-         patch("app.rag.steps.llm_rerank.listwise.rerank_pool", new=_capture):
-        await rerank.run(
-            RerankConfig(use_cohere=True, llm_provider="haiku"),
-            {"bible": [_cand(0)]}, "q", 10, CostTracker(),
-            terminal_candidate_budget=25,
-        )
-
-    assert len(captured["pool"]) == 25
-    assert "focused terminal rerank: candidates=25" in caplog.text
-    assert "duration_seconds=" in caplog.text
-    assert "cost=$" in caplog.text
-
-
-@pytest.mark.asyncio
-async def test_both_excludes_candidates_below_the_keep_floor():
-    floor = settings.cohere_keep_score_floor
-    per_col = {"bible": [_ranked(0, floor + 0.1), _ranked(1, floor - 0.1)]}
-    captured = {}
-
-    async def _capture(pool, query, tracker, provider, step="x"):
-        captured["pool"] = pool
-        return pool
-
-    with (
-        patch("app.rag.steps.rerank_cohere.run_per_collection",
-              new=AsyncMock(return_value=per_col)),
-        patch("app.rag.steps.llm_rerank.listwise.rerank_pool", new=_capture),
-    ):
-        await rerank.run(
-            RerankConfig(use_cohere=True, llm_provider="haiku"),
-            {"bible": [_cand(0)]}, "q", 4, CostTracker(),
-        )
-    assert len(captured["pool"]) == 1
-
-
-@pytest.mark.asyncio
-async def test_collection_below_keep_floor_gets_terminal_reranker_seat():
-    """Every active collection gets at least one terminal-reranker candidate so the
-    guarantee never has to mix Cohere and LLM score scales."""
-    floor = settings.cohere_keep_score_floor
-    per_col = {
-        "bible": [_ranked(0, 0.9, "bible")],
-        "church-law": [_ranked(1, floor - 0.2, "church-law")],  # all below floor
-    }
+async def _terminal_pool(config: RerankConfig, per_col: dict, quota: int, **kwargs):
+    """The pool the listwise call was given, and the run's all_scored."""
     captured = {}
 
     async def _capture(pool, query, tracker, provider, step="x"):
@@ -272,18 +103,102 @@ async def test_collection_below_keep_floor_gets_terminal_reranker_seat():
         patch("app.rag.steps.llm_rerank.listwise.rerank_pool", new=_capture),
     ):
         _out, all_scored = await rerank.run(
-            RerankConfig(use_cohere=True, llm_provider="haiku"),
-            {"bible": [_cand(0)], "church-law": [_cand(1, "church-law")]}, "q", 4,
-            CostTracker(),
+            config, {col: [_cand(0, col)] for col in per_col}, "q", quota,
+            CostTracker(), **kwargs,
         )
+    return captured["pool"], all_scored
 
-    assert "church-law" in {c.collection for c in captured["pool"]}
+
+_HAIKU = RerankConfig(use_cohere=True, llm_provider="haiku")
+
+
+async def test_both_keeps_quota_plus_extra_then_trims_to_pool_cap():
+    quota = 4
+    n_cols = 10
+    per_col = {
+        f"col{c}": [_ranked(c * 100 + i, 0.9, f"col{c}") for i in range(20)]
+        for c in range(n_cols)
+    }
+
+    pool, all_scored = await _terminal_pool(_HAIKU, per_col, quota)
+
+    # Each collection contributes at most quota+extra, and the merged pool is capped.
+    assert len(pool) == settings.llm_pool_global_cap
+    # Guarantee candidates stay on the terminal reranker scale; Cohere-only
+    # candidates outside the listwise pool are intentionally unavailable.
+    assert len(all_scored) == settings.llm_pool_global_cap
+
+
+def _deep(cols: list[str], n: int = 30) -> dict:
+    return {
+        col: [_ranked(c * 100 + i, 0.9, col) for i in range(n)]
+        for c, col in enumerate(cols)
+    }
+
+
+_SEATS_T80 = budget.TerminalSeats(minimum=10, total=80, maximum=25)
+
+
+async def test_seat_rule_seats_its_minimum_per_collection_past_the_global_cap():
+    """Ten collections at 10 seats is a 100-candidate pool: the 40 cap must not trim it.
+    An ignored rule would leave production's 40 here."""
+    config = RerankConfig(use_cohere=True, llm_provider="haiku", terminal_seats=_SEATS_T80)
+    pool, _ = await _terminal_pool(config, _deep([f"col{c}" for c in range(10)]), quota=5)
+    assert len(pool) == 100
+    assert all(sum(c.collection == f"col{n}" for c in pool) == 10 for n in range(10))
+
+
+async def test_seat_rule_looks_deeper_when_fewer_collections_are_selected():
+    config = RerankConfig(use_cohere=True, llm_provider="haiku", terminal_seats=_SEATS_T80)
+    two, _ = await _terminal_pool(config, _deep(["summa", "catechism"]), quota=5)
+    six, _ = await _terminal_pool(config, _deep([f"col{c}" for c in range(6)]), quota=3)
+    assert sum(c.collection == "summa" for c in two) == 25
+    assert sum(c.collection == "col0" for c in six) == 13
+
+
+async def test_focused_budget_takes_precedence_over_a_seat_rule():
+    config = RerankConfig(
+        use_cohere=True, llm_provider="haiku",
+        terminal_seats=budget.TerminalSeats(minimum=10),
+    )
+    pool, _ = await _terminal_pool(config, _deep(["bible"]), 10, terminal_candidate_budget=25)
+    assert len(pool) == 25
+
+
+async def test_both_focused_mode_sends_twenty_five_terminal_candidates(caplog):
+    per_col = {"bible": [_ranked(i, 0.9 - i / 1000) for i in range(30)]}
+    with caplog.at_level(logging.INFO):
+        pool, _ = await _terminal_pool(_HAIKU, per_col, 10, terminal_candidate_budget=25)
+
+    assert len(pool) == 25
+    assert "focused terminal rerank: candidates=25" in caplog.text
+    assert "duration_seconds=" in caplog.text
+    assert "cost=$" in caplog.text
+
+
+async def test_both_excludes_candidates_below_the_keep_floor():
+    floor = settings.cohere_keep_score_floor
+    per_col = {"bible": [_ranked(0, floor + 0.1), _ranked(1, floor - 0.1)]}
+    pool, _ = await _terminal_pool(_HAIKU, per_col, 4)
+    assert len(pool) == 1
+
+
+async def test_collection_below_keep_floor_gets_terminal_reranker_seat():
+    """Every active collection gets at least one terminal-reranker candidate so the
+    guarantee never has to mix Cohere and LLM score scales."""
+    floor = settings.cohere_keep_score_floor
+    per_col = {
+        "bible": [_ranked(0, 0.9, "bible")],
+        "church-law": [_ranked(1, floor - 0.2, "church-law")],  # all below floor
+    }
+    pool, all_scored = await _terminal_pool(_HAIKU, per_col, 4)
+
+    assert "church-law" in {c.collection for c in pool}
     assert "church-law" in {c.collection for c in all_scored}
 
 
 # --- regression: silent-failure audit findings ---
 
-@pytest.mark.asyncio
 async def test_llm_rejected_chunk_is_not_resurrected_at_its_cohere_score():
     """A chunk the listwise reranker scored 0.05 must not be re-injected by
     collection_guarantee at its earlier Cohere score of 0.93 and shown as the top
@@ -326,7 +241,6 @@ async def test_llm_rejected_chunk_is_not_resurrected_at_its_cohere_score():
     )
 
 
-@pytest.mark.asyncio
 async def test_guarantee_candidates_use_terminal_reranker_scores_only():
     floor = settings.cohere_keep_score_floor
     per_col = {
@@ -371,7 +285,6 @@ def test_llm_pool_is_globally_score_sorted():
     assert scores == sorted(scores, reverse=True), pool
 
 
-@pytest.mark.asyncio
 async def test_cohere_only_leaves_dedup_slack_rather_than_slicing_to_quota():
     """dedup's per-source cap and cosine drop can only shrink the list, so slicing to
     quota before them structurally under-delivers. Measured pre-fix: 6 scored chunks

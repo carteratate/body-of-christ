@@ -4,7 +4,6 @@ from __future__ import annotations
 import pytest
 
 from ingest import cyril_scans as cs
-from ocr.fixes import TEXTS_DIR
 
 
 def _texts(*volumes: list[tuple[list[str], str]]) -> list[dict]:
@@ -68,8 +67,6 @@ def test_a_verse_set_out_stays_with_the_commentary_under_it(monkeypatch):
     assert pieces[0][1].startswith("5 And the light.\n\nWord.")
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / "lof-cyril-john-2.json").exists(),
-                    reason="frozen OCR texts not present")
 def test_the_commentary_builds_from_both_volumes():
     doc = cs.build_document(cs.COMMENTARY_ON_JOHN)
     assert doc.author == "Cyril of Alexandria" and doc.collection == "church-fathers"
@@ -86,8 +83,6 @@ def test_the_commentary_builds_from_both_volumes():
     assert all(len(p.content) <= cs.MAX_CHARS + 600 for p in doc.passages)
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / "lof-cyril-john-2.json").exists(),
-                    reason="frozen OCR texts not present")
 def test_the_check_page_sees_a_passage_as_the_build_sets_it():
     from ocr.fixes import read_text
     data = read_text("lof-cyril-john-1")

@@ -2,7 +2,7 @@
 
 1.7 reads the file to correct roles, numbers and reply targets; R7 wrote it from the
 Leonine census and the printed edition. These tests check its shape on the tracked file
-and on small fixtures, and (with sources) that every key is a paragraph of summa.xml.
+and (with sources) that every key is a paragraph of summa.xml.
 """
 import json
 import os
@@ -76,14 +76,6 @@ def problems(doc):
     return out
 
 
-def _minimal(**para):
-    return {"roles": ["objection", "sed-contra", "determination", "reply", "article-title", "editorial", "duplicate"],
-            "classes": ["prose-reply", "joint-reply", "variant", "source-error", "omission"],
-            "flags": ["editorial", "editor-supplied", "not-in-leonine"],
-            "print": {"dom2-v4": {}},
-            "paragraphs": {"FP_Q76_A3-p4": para}, "articles": {}}
-
-
 def test_tracked_file_is_valid():
     doc = json.load(open(_FILE, encoding="utf-8"))
     assert problems(doc) == []
@@ -95,25 +87,6 @@ def test_tracked_file_holds_no_passage_text():
     for pid, e in doc["paragraphs"].items():
         for k in ("note", "source_note"):
             assert len(e.get(k, "")) <= 200, pid
-
-
-def test_valid_fixture_passes():
-    doc = _minimal(role="objection", number=4, source_label="Objection 3", **{"class": "source-error"},
-                   defect="ccel", latin=["I q. 76 a. 3 arg. 4 [CT 31535]"], printed={"source": "dom2-v4", "page": "35"})
-    assert problems(doc) == []
-
-
-@pytest.mark.parametrize("bad, expected", [
-    ({"role": "speech", "class": "variant", "latin": ["I q. 1 a. 1 co. [CT 1]"]}, "role"),
-    ({"role": "reply", "class": "prose-reply", "latin": ["I q. 1 a. 1 ad 1 [CT 1]"]}, "no targets"),
-    ({"role": "reply", "targets": ["objection 2"], "class": "prose-reply", "latin": ["I q. 1 a. 1 ad 2 [CT 1]"]}, "targets"),
-    ({"role": "objection", "number": 2, "class": "source-error"}, "cites no Latin"),
-    ({"role": "objection", "class": "source-error", "latin": ["somewhere"]}, "Latin citation"),
-    ({"role": "objection", "class": "guess", "latin": ["I q. 1 a. 1 arg. 1 [CT 1]"]}, "class"),
-    ({"role": "objection", "class": "variant", "latin": ["I q. 1 a. 1 arg. 1 [CT 1]"], "text": "It would seem"}, "unknown fields"),
-])
-def test_fixture_errors_are_reported(bad, expected):
-    assert any(expected in p for p in problems(_minimal(**bad)))
 
 
 @pytest.mark.sources

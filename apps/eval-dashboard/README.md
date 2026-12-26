@@ -113,7 +113,7 @@ judged pool still holds every arm's evidence, so a score does not move with the 
 Both live in the URL; Clear drops them.
 
 **Types against the API**: `src/lib/contract/*.json` are samples of the read API's JSON, and
-`src/lib/contract.test.ts` checks `types.ts` against them with `tsc`. A Python test fails
+`src/lib/contract.check.ts` checks `types.ts` against them with `tsc`. A Python test fails
 when a view's shape drifts from the samples. After changing a view, refresh them:
 `cd services/api && .venv/bin/python -m theoeval.contract_samples --write`, then
 `npm run typecheck` here.

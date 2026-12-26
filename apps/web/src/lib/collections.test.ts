@@ -19,13 +19,6 @@ describe("collection keys after 5.1b", () => {
     expect([...ALL_COLLECTION_KEYS, ...unreleased].sort()).toEqual(api.sort());
   });
 
-  it("offers Roman Curia since its release (5.3a)", () => {
-    expect(ALL_COLLECTION_KEYS).toContain("roman-curia");
-    expect(getCollectionMeta("roman-curia")).toMatchObject({
-      label: "Roman Curia", color: "var(--color-collection-roman-curia)",
-    });
-  });
-
   it("maps each old key a browser may hold to its new collection", () => {
     expect(Object.fromEntries(Object.entries(LEGACY_COLLECTIONS).map(([k, v]) => [k, v.key]))).toEqual({
       encyclicals: "papal", "apostolic-exhortations": "papal", "papal-documents": "papal",

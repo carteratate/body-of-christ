@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import Any, ClassVar, Protocol
+from typing import Any
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -75,15 +75,6 @@ class Keys(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
     gemini_api_key: str = ""
-
-
-class Adapter(Protocol):
-    name: ClassVar[str]
-
-    def body(self, ask: Ask) -> dict[str, Any]: ...
-    async def send(self, body: dict[str, Any]) -> Reply: ...
-    async def available(self, model: str) -> str: ...
-    async def close(self) -> None: ...
 
 
 class OpenAI:

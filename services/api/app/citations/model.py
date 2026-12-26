@@ -63,6 +63,11 @@ class PassageRow:
     # means "unknown", not "none"): a search that excludes genres or issuers cannot clear it.
     scope_fields_known: bool = True
 
+    @property
+    def eligible(self) -> bool:
+        """Whether search and the reader may show the passage at all."""
+        return self.searchable and not self.retired and not self.document_retired
+
 
 @dataclass(frozen=True)
 class Resolution:

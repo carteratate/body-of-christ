@@ -13,10 +13,10 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from theoeval.final_selection import analysis, judging, responses
+from theoeval.final_selection import analysis, responses
 from theoeval.final_selection.freeze import write
 from theoeval.final_selection.prompts import PRODUCTION
-from theoeval.final_selection.rehearsal import StandInModel, frozen_question, judge_with_stand_in
+from theoeval.final_selection.rehearsal import StandInModel, frozen_question, judge_and_score
 from theoeval.hashing import sha256
 from theoeval.model_comparison import answers, build, report
 from theoeval.model_comparison.providers import Reply, Tokens
@@ -60,9 +60,6 @@ class StandIn:
 
 async def rehearse(spec: Spec, home: Path, *, judge: bool = True) -> dict[str, Any]:
     """Every step for ``spec`` under ``home``. Returns the model report."""
-    from theoeval.cli_ops import score_against_pool
-    from theoeval.export import export_run
-
     ids = case_ids(spec)
     frozen = {c: frozen_question(c) for c in ids}
     for f in frozen.values():
@@ -77,12 +74,6 @@ async def rehearse(spec: Spec, home: Path, *, judge: bool = True) -> dict[str, A
     await answers.buy(plan, cap_usd=spec.limits.max_usd, authorized_by="rehearsal", send=StandIn(), sleep=no_wait)
     run_id = f"{spec.experiment}-rehearsal"
     rd = await build.build(plan, run_id)
-    judging.reuse(run_id, home)
-    prepared = judging.plan(run_id, home)
-    if judge:
-        judge_with_stand_in(prepared.run, home)
-        score_against_pool(run_id, home, pool=judging.POOL, version=judging.pool_version(run_id, home))
-    else:
-        export_run(rd)
+    judge_and_score(rd, home, judge=judge)
     await analysis.write(run_id, home)
     return await report.write(run_id, home)

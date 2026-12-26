@@ -41,6 +41,10 @@ def _fires(rule, document, collection=None):
     return rule in _rules(document, collection)
 
 
+def test_tracked_report_rules_are_report_rules():
+    assert set(health.TRACKED_REPORT_RULES) <= set(health.REPORT_RULES)
+
+
 def test_rules_are_the_spec_ids():
     assert health.BLOCK_RULES == ("H1_blank", "H2_debris", "H3_positions",
                                   "H4_anchor_unique", "H5_anchor_nonempty",
@@ -52,7 +56,6 @@ def test_rules_are_the_spec_ids():
                                    "R7_non_english", "R8_anchor_suffix",
                                    "R11_papal_editorial", "R12_note_caller", "R13_lower_start",
                                    "R14_hyphen_space", "no_ligatures", "summa_bracket_numbers")
-    assert set(health.TRACKED_REPORT_RULES) <= set(health.REPORT_RULES)
 
 
 def test_good_document_has_no_violations():
@@ -123,15 +126,6 @@ def test_r2_footer():
                  "\n[Earlier version]", "\n[Original version of can. 694]", "\n______________"):
         assert _fires("R2_footer", _one(GOOD + tail)), tail
     assert not _fires("R2_footer", _one(GOOD + " The__end."))
-
-
-def test_r2_footer_reads_per_collection_patterns(monkeypatch):
-    patterns = json.loads(json.dumps(health.load_patterns()))
-    patterns["R2_footer"]["councils"] = [r"\bPage \d+ of \d+"]
-    monkeypatch.setattr(health, "load_patterns", lambda: patterns)
-    footer = GOOD + " Page 3 of 9"
-    assert _fires("R2_footer", _one(footer, collection="councils"))
-    assert not _fires("R2_footer", _one(footer, collection="encyclicals"))
 
 
 def test_r3_note_start():

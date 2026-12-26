@@ -11,40 +11,16 @@ import pytest
 
 from theoeval.artifacts import read_jsonl
 from theoeval.cli_ops import FROZEN_CHOICE, score_against_pool
-from theoeval.judge.jobs import JobItem, JudgeJob
 from theoeval.readapi import RunReader
 from theoeval.records import Judgment, Score
 from theoeval.scoring import PROFILES
 from theoeval.views import Views
 
-from tests.test_theoeval_scoring import _pooled_sample
+from tests.test_theoeval_scoring import _pooled_sample, _split
 
 
 def _views(rd) -> Views:
     return Views(RunReader(rd.path))
-
-
-def _split(tmp_path):
-    """A capture run that holds only its set judgments, and a judging run that holds the passage
-    judgments and a job naming the pool: frozen scores differ from the capture's own grades."""
-    rd = _pooled_sample(tmp_path, "capture", "split-pool")
-    judgments = list(rd.iter(Judgment))
-    passage = [j for j in judgments if j.task == "passage"]
-    (rd.path / "judgments.jsonl").write_text(
-        "".join(j.model_dump_json() + "\n" for j in judgments if j.task != "passage"), "utf-8")
-    judge = _pooled_sample(tmp_path, "judging", "unused-pool")
-    (judge.path / "judgments.jsonl").write_text("".join(j.model_dump_json() + "\n" for j in passage), "utf-8")
-    first = passage[0]
-    judge.append(JudgeJob(
-        job_id="judging:p0", run_id="judging", case_id=first.case_id, task="passage", rubric_version="synthetic-0",
-        model="m", context_variant="raw",
-        items=(JobItem(anon_id="A", passage_id=first.passage_id or "p", content_sha256="0" * 64,
-                       subject_hash=first.subject_hash, request_hash="r" * 64),),
-        pool_name="split-pool", pool_version=1, est_tokens=1))
-    from theoeval.export import export_run
-
-    export_run(rd)
-    return rd, judge, passage
 
 
 def test_before_a_frozen_rescore_the_views_say_they_use_the_runs_own_grades(tmp_path):
@@ -129,6 +105,7 @@ def test_a_pool_entry_only_another_run_found_still_counts_in_the_diagnostics(tmp
     case = next(iter(reader.pools))
     known = reader.pools[case]
     fake = type("F", (), {
+        "counted": (),
         "key": staticmethod(lambda p: "sub:" + p.passage_id),
         "inputs": lambda self, passages, events: (
             {case: ["sub:" + p for p in known] + ["sub:elsewhere"]},

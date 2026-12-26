@@ -3,18 +3,16 @@
 The staging writer itself runs against a local PostgreSQL in test_stage_apply.py.
 """
 import asyncio
+from types import SimpleNamespace
+
+import pytest
+from qdrant_client.models import Distance, VectorParams
 
 from model import Document
-from writers import reader_writer
+from tests.enrichment_stubs import recording_openai
+from writers import qdrant as qdrant_writer
+from writers import reader_writer, search_writer
 
-
-# ---------------------------------------------------------------------------
-# The writer must produce what the deployed collection holds.
-#
-# Its absence is how the corpus and the code drifted apart: the writer was retargeted
-# at the V5 schema (3072-dim named vectors) while the deployed collection stayed at
-# 1536 unnamed, and nothing compared them until an ingest was attempted.
-# ---------------------------------------------------------------------------
 
 def test_the_writer_emits_an_unnamed_vector():
     """`services/api` queries without `using=`, so a named vector is unreachable."""
@@ -31,87 +29,49 @@ def test_the_writer_emits_an_unnamed_vector():
     assert isinstance(point.vector, list)
 
 
-def test_the_writer_dimension_matches_what_the_api_queries():
-    """The API sends 1536-dim query vectors. A corpus embedded at any other width cannot
-    be searched at all."""
-    from config import settings
-
-    assert settings.EMBEDDING_DIMS == 1536
-
-
 def test_the_embedding_call_pins_the_dimension():
     """text-embedding-3-large is natively 3072; omitting `dimensions=` silently yields
-    vectors the live collection cannot store."""
-    import inspect
-
-    from writers import search_writer
-
-    source = inspect.getsource(search_writer._embed)
-    assert "dimensions=settings.EMBEDDING_DIMS" in source
+    vectors the live collection cannot store. The API sends 1536-dim query vectors, so a
+    corpus embedded at any other width cannot be searched at all."""
+    client, asked = recording_openai()
+    asyncio.run(search_writer._embed(client, ["a"]))
+    assert asked == [{"input": ["a"], "model": "text-embedding-3-large", "dimensions": 1536}]
 
 
-def test_a_collection_the_writer_cannot_fill_is_refused():
-    """Reshaping a live collection deletes every vector in it. An ingest run must not
-    decide that as a side effect."""
-    import pytest
+class _VectorsClient:
+    """A Qdrant client whose one collection has these vectors."""
 
-    from writers import qdrant as qdrant_writer
+    def __init__(self, vectors):
+        self.vectors = vectors
 
-    class V5Collection:
-        class config:
-            class params:
-                from qdrant_client.models import VectorParams, Distance
-                vectors = {"dense": VectorParams(size=3072, distance=Distance.COSINE)}
+    async def collection_exists(self, name):
+        return True
 
-    class FakeClient:
-        async def collection_exists(self, name): return True
-        async def get_collection(self, name): return V5Collection()
+    async def get_collection(self, name):
+        params = SimpleNamespace(vectors=self.vectors)
+        return SimpleNamespace(config=SimpleNamespace(params=params))
 
+
+def _vectors(size):
+    return VectorParams(size=size, distance=Distance.COSINE)
+
+
+@pytest.mark.parametrize("vectors", [{"dense": _vectors(3072)}, {"dense": _vectors(1536)},
+                                     _vectors(3072)],
+                         ids=["named-3072", "named-1536", "unnamed-3072"])
+def test_a_collection_the_writer_cannot_fill_is_refused(vectors):
+    """Reshaping a live collection deletes every vector in it, so an ingest run refuses it.
+    The two axes fail independently: an unnamed collection at the wrong width is just as
+    unwritable as a named one."""
     with pytest.raises(SystemExit) as raised:
-        asyncio.run(qdrant_writer.check_vectors(FakeClient(), "chunks-r1"))
-
+        asyncio.run(qdrant_writer.check_vectors(_VectorsClient(vectors), "chunks-r1"))
     assert "REFUSING" in str(raised.value)
-
-
-def test_a_dimension_mismatch_alone_is_refused():
-    """The two axes fail independently: an unnamed collection at the wrong width is just
-    as unwritable as a named one, and is the likelier drift — a config change moves the
-    dimension without touching the vector's shape."""
-    import pytest
-    from qdrant_client.models import Distance, VectorParams
-
-    from writers import qdrant as qdrant_writer
-
-    class WrongWidth:
-        class config:
-            class params:
-                vectors = VectorParams(size=3072, distance=Distance.COSINE)
-
-    class FakeClient:
-        async def collection_exists(self, name): return True
-        async def get_collection(self, name): return WrongWidth()
-
-    with pytest.raises(SystemExit) as raised:
-        asyncio.run(qdrant_writer.check_vectors(FakeClient(), "chunks-r1"))
-
-    assert "3072" in str(raised.value)
+    if not isinstance(vectors, dict):
+        assert "3072" in str(raised.value)
 
 
 def test_a_matching_collection_is_accepted():
-    from qdrant_client.models import Distance, VectorParams
-
-    from writers import qdrant as qdrant_writer
-
-    class LiveCollection:
-        class config:
-            class params:
-                vectors = VectorParams(size=1536, distance=Distance.COSINE)
-
-    class FakeClient:
-        async def collection_exists(self, name): return True
-        async def get_collection(self, name): return LiveCollection()
-
-    asyncio.run(qdrant_writer.check_vectors(FakeClient(), "chunks-r1"))
+    asyncio.run(qdrant_writer.check_vectors(_VectorsClient(_vectors(1536)), "chunks-r1"))
 
 
 def _document_access(doc):

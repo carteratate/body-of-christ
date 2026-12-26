@@ -14,7 +14,6 @@ Idempotent. Then, as for any adapter change:
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import sys
 from datetime import date
@@ -26,17 +25,7 @@ if DATAPIPELINE not in sys.path:
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
 from ingest import roman_curia  # noqa: E402
-
-
-def register(reg: registry.WorkRegistry, documents, today: str) -> int:
-    """Register each document's work unless it is; the number registered."""
-    added = 0
-    for document in documents:
-        if (document.collection, document.metadata["source_key"]) in reg.document_by_key:
-            continue
-        registry.register_new_work(reg, document, today)
-        added += 1
-    return added
+from scripts.scanned_books_registry import register, save  # noqa: E402
 
 
 def mark_built(rows: list[dict], documents) -> int:
@@ -67,21 +56,12 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     documents = roman_curia.build_documents()
     reg = registry.load_registry()
-    added = register(reg, documents, args.today)
-    if added:
-        problems = registry.validate(reg)
-        if problems:
-            print("\n".join(problems))
-            return 1
-        registry.write_registry(reg)
-        print(f"registered {added} Roman Curia documents")
     rows = rights_inventory.load()
+    added = sum(register(reg, d, args.today) for d in documents)
     changed = mark_built(rows, documents)
     if changed:
-        rights_inventory.INVENTORY_PATH.write_text(
-            json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"marked {changed} rights-inventory rows built")
-    return 0
+    return save(reg if added else None, rows if changed else None)
 
 
 if __name__ == "__main__":

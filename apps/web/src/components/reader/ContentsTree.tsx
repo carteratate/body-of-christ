@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronRight } from "lucide-react";
 import type { ContentsNode } from "@/lib/api";
 import { LIFT } from "@/lib/lift";
 import {
-  ancestorKeys,
   indexContents,
   matchingKeys,
   opensOwnContent,
@@ -24,14 +23,8 @@ function rowElement(tree: HTMLElement | null, key: string): HTMLElement | undefi
 
 interface Props {
   nodes: ContentsNode[];
-  /** Node to mark as the reader's place; its ancestors start expanded. */
-  currentKey?: string | null;
-  /** Nodes whose ancestors and selves start expanded. */
-  initiallyExpanded?: string[];
   /** Controlled filter text; empty shows the tree as expanded. */
   filter?: string;
-  /** Scroll the current node into view within the nearest scroll container on mount. */
-  scrollCurrentIntoView?: boolean;
   onOpen: (node: ContentsNode) => void;
 }
 
@@ -47,37 +40,13 @@ interface Props {
  */
 export function ContentsTree({
   nodes,
-  currentKey = null,
-  initiallyExpanded = [],
   filter = "",
-  scrollCurrentIntoView = false,
   onOpen,
 }: Props) {
   const index = useMemo(() => indexContents(nodes), [nodes]);
-  const [expanded, setExpanded] = useState<Set<string>>(() => {
-    const open = new Set<string>();
-    for (const key of initiallyExpanded) {
-      if (!index.has(key)) continue;
-      open.add(key);
-      for (const ancestor of ancestorKeys(index, key)) open.add(ancestor);
-    }
-    if (currentKey && index.has(currentKey)) {
-      for (const ancestor of ancestorKeys(index, currentKey)) open.add(ancestor);
-    }
-    return open;
-  });
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
   const [focusKey, setFocusKey] = useState<string | null>(null);
   const treeRef = useRef<HTMLDivElement | null>(null);
-
-  // Expand to the reader's place when it moves (the in-reader panel follows scrolling).
-  const [shownCurrent, setShownCurrent] = useState(currentKey);
-  if (currentKey !== shownCurrent) {
-    setShownCurrent(currentKey);
-    if (currentKey && index.has(currentKey)) {
-      const missing = ancestorKeys(index, currentKey).filter((key) => !expanded.has(key));
-      if (missing.length) setExpanded(new Set([...expanded, ...missing]));
-    }
-  }
 
   const matches = useMemo(() => (filter.trim() ? matchingKeys(index, filter) : null), [filter, index]);
   const filterPaths = useMemo(() => (matches ? pathKeys(index, matches) : null), [index, matches]);
@@ -98,13 +67,7 @@ export function ContentsTree({
 
   const activeKey = rows.some((row) => row.node.key === focusKey)
     ? focusKey
-    : rows.find((row) => row.node.key === currentKey)?.node.key ?? rows[0]?.node.key ?? null;
-
-  useEffect(() => {
-    if (!scrollCurrentIntoView || !currentKey) return;
-    rowElement(treeRef.current, currentKey)?.scrollIntoView({ block: "nearest" });
-    // Only on mount and when the reader's place moves, never on expansion changes.
-  }, [currentKey, scrollCurrentIntoView]);
+    : rows[0]?.node.key ?? null;
 
   function toggle(key: string, open?: boolean) {
     if (matches) {
@@ -168,25 +131,23 @@ export function ContentsTree({
         {rows.map((row) => {
           const { node } = row;
           const hasChildren = node.children.length > 0;
-          const current = node.key === currentKey;
           return (
             <div
               key={node.key}
               data-node-key={node.key}
+              // No row is ever selected, and "not selected" on every row is noise.
+              // eslint-disable-next-line jsx-a11y/role-has-required-aria-props
               role="treeitem"
               aria-level={row.level}
               aria-setsize={row.setSize}
               aria-posinset={row.posInSet}
               aria-expanded={hasChildren ? row.expanded : undefined}
-              aria-current={current ? "location" : undefined}
-              // Only the reader's place: on every other row "not selected" is noise.
-              aria-selected={current ? true : undefined}
               tabIndex={node.key === activeKey ? 0 : -1}
               onClick={() => choose(row)}
               onFocus={() => setFocusKey(node.key)}
               // Hover and keyboard focus raise the row as Search History's rows do (LIFT).
               // The indent is a margin so the raised card starts at the row's own level.
-              className={`group flex min-h-11 min-w-0 cursor-pointer items-start gap-1 rounded-md py-2 pr-2 text-left ${LIFT} ${current ? "text-brand-accent" : "text-brand-primary"}`}
+              className={`group flex min-h-11 min-w-0 cursor-pointer items-start gap-1 rounded-md py-2 pr-2 text-left text-brand-primary ${LIFT}`}
               style={{ marginLeft: `${(row.level - 1) * 1.25}rem` }}
             >
               <span

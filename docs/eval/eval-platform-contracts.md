@@ -120,8 +120,8 @@ those ports.
   A test fails if the committed files differ from what the spec builds.
 
 `theoeval.fixture.load_fixture("prayer")` validates every record and the links between
-them, and offers `displayed(attempt)`, `losses(attempt)` (the first stage that cut each
-passage), `text(passage)` and `passage_grade(passage)`. One example: in both arms the
+them, and offers `displayed(attempt)`, `text(passage)` and `passage_grade(passage)`;
+`scoring_run.lost_at` names the stage that lost each passage. One example: in both arms the
 per-collection trim cuts Augustine's commentary on the Sermon on the Mount, which is graded 4.
 
 The fixture's fusion is simpler than production's. It fuses global lists and sums votes;
@@ -168,7 +168,7 @@ cd services/api
 ## Suites, scenarios and plans (step 2A)
 
 Map issue #686, step 2A issue #689. The code is `theoeval/suites/`; `python -m
-theoeval.suites validate` checks it and `python -m theoeval.suites plan --suite smoke-10`
+theoeval.suites validate` checks it and `python -m theoeval plan --suite smoke-10`
 prints a dry-run plan. Both call nothing.
 
 - **Cases.** `cases.jsonl` holds `legacy-000` to `legacy-079`, `run_eval_suite.py`'s
@@ -631,7 +631,7 @@ the ideal still holds every arm's evidence. The Overview also takes `blocked=exc
 `cost_cap` (USD per attempt) and `latency_cap` (median ms). Filters apply before the
 frontier: each arm carries `filtered_out` (reasons) and a set-aside arm neither joins the
 frontier nor dominates. `theoeval.contract_samples` writes samples of every payload the
-dashboard reads to `apps/eval-dashboard/src/lib/contract/`; `contract.test.ts` checks the
+dashboard reads to `apps/eval-dashboard/src/lib/contract/`; `contract.check.ts` checks the
 dashboard's types against them with `tsc`, and `tests/test_theoeval_contract_samples.py`
 fails when the API's shape drifts from them. The eval-dashboard CI job runs on changes
 under `services/api/theoeval/` too.

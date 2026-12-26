@@ -50,12 +50,6 @@ SERIES_LABELS = {1: "Canons, first series", 2: "Canons, second series"}
 # `canon/1` is Tanner's credit line, which retires, and a retired anchor never names
 # another text (Carter, 9 Nov 2026).
 CANON_PATHS = {"Fourth Council of Constantinople": "canons"}
-# D9's fallback: a council that has not passed the OCR gate when the P4 build is cut goes
-# here and its adapter emits no passages. Its document ID stays frozen, and 4.1b's removal
-# entries explain its Tanner passages.
-HELD: frozenset[str] = frozenset()
-
-
 _UNIT_ID = re.compile(r"^(?:series-(\d+)-)?canon-(\d+)$")
 # A text of a council rebuilt by session: `session-N/<name>` (Lateran V's bulls,
 # Constance's `session-43/decree/N`), with `-NN` on each part of a text cut for correction
@@ -194,23 +188,20 @@ def _passages(council: str, year: int, texts: list[_Text]) -> list[Passage]:
     return out
 
 
-def build_schroeder(entry: dict, document_id: str, source_key: str,
-                    held: frozenset[str] = HELD) -> Document:
+def build_schroeder(entry: dict, document_id: str, source_key: str) -> Document:
     council = entry["council"]
     work = WORKS[council]
-    passages: list[Passage] = []
     translation = TRANSLATION
-    if council not in held:
-        # Texts Schroeder does not print come from Giles's Matthew Paris (councils_giles).
-        before, after = giles.passages(council, entry["year"])
-        texts = _with_deferrari(council, _schroeder_texts(council, read_text(work)))
-        passages = before + _passages(council, entry["year"], texts) + after
-        for k, passage in enumerate(passages):
-            passage.position = k
-        if before or after:
-            translation = f"{TRANSLATION}; {giles.TRANSLATION}"
-        if council in deferrari.WORKS:
-            translation = f"{TRANSLATION}; {deferrari.TRANSLATION}"
+    # Texts Schroeder does not print come from Giles's Matthew Paris (councils_giles).
+    before, after = giles.passages(council, entry["year"])
+    texts = _with_deferrari(council, _schroeder_texts(council, read_text(work)))
+    passages = before + _passages(council, entry["year"], texts) + after
+    for k, passage in enumerate(passages):
+        passage.position = k
+    if before or after:
+        translation = f"{TRANSLATION}; {giles.TRANSLATION}"
+    if council in deferrari.WORKS:
+        translation = f"{TRANSLATION}; {deferrari.TRANSLATION}"
     return Document(id=document_id, collection="councils", title=council, author=None,
                     year=entry["year"], translation=translation,
                     metadata={"url": SCAN_URL, "held_text_url": entry["url"],

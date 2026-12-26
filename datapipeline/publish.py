@@ -60,7 +60,7 @@ DATAPIPELINE = os.path.dirname(os.path.abspath(__file__))
 if DATAPIPELINE not in sys.path:
     sys.path.insert(0, DATAPIPELINE)
 
-from publication import SOURCE_ADAPTERS  # noqa: E402
+from publication import SOURCE_ADAPTERS, connect as _connect  # noqa: E402
 
 RELEASE = re.compile(r"^[a-z0-9][a-z0-9-]{2,62}$")   # corpus_publishes.id's CHECK
 
@@ -131,23 +131,12 @@ def _decision(value: str) -> str:
     return value.strip()
 
 
-# The ten keys a release staged with `all` before 5.1b.3 merged records.
-_OLD_ALL = frozenset({"apostolic-exhortations", "bible", "canon-law", "catechism",
-                      "church-fathers", "councils", "encyclicals", "medieval",
-                      "papal-documents", "summa"})
-
-
 def guard_publish(step: str, collections: Sequence[str], release: str, lock_path=None) -> None:
     """Ask the publish lock for `step` on each collection (one "all" entry for all)."""
     from publication import publish_lock_guard
 
     guard = publish_lock_guard(step, lock_path)
-    # Every collection, in either vocabulary: a release staged with `all` before 5.1b.3
-    # merged lists the ten old keys, fixed here because the sources have grown since
-    # (5.4's `church-law`).
-    from publication import SOURCE_BUILDS
-
-    every = set(collections) in (set(SOURCE_ADAPTERS), set(SOURCE_BUILDS), _OLD_ALL)
+    every = set(collections) == set(SOURCE_ADAPTERS)
     for c in ["all"] if every else collections:
         guard(c, release)
 
@@ -155,15 +144,6 @@ def guard_publish(step: str, collections: Sequence[str], release: str, lock_path
 def _print_remap(title: str, counts: dict[str, int]) -> None:
     """4.1a's public ledger counts (per table and rule; no IDs) for the publish log."""
     print(f"{title}: " + (", ".join(f"{k} {n}" for k, n in counts.items()) or "none"))
-
-
-async def _connect():
-    import asyncpg
-
-    from config import settings
-
-    # statement_cache_size=0: the Supabase pooler does not keep prepared statements.
-    return await asyncpg.connect(settings.DATABASE_URL, statement_cache_size=0)
 
 
 async def _publish_row(conn, release: str):

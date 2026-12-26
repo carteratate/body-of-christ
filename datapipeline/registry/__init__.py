@@ -81,6 +81,11 @@ _ISSUER = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # Fields a passage-registry row may set over the adapter's value (3.3, 3.4).
 OVERRIDES = ("searchable", "language", "passage_author", "voice", "unit_label", "note")
 
+# The rule of the `class` entries that count each document's notes (1.10b), and their detail.
+NOTE_RULE = "common._p_text_without_notes"
+NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
+               "only their count is kept, as editor_note_count.")
+
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # A rule-B removal with no Church act rests on the majority of standard scholarship, which
 # its detail states (Carter, 11 Nov 2026).
@@ -143,7 +148,7 @@ def current() -> WorkRegistry:
 
 def activate(registry: WorkRegistry | None) -> WorkRegistry | None:
     """Make `registry` the one adapters and writers resolve against (None reloads the
-    tracked files on next use). Returns the previous one, for tests and the freeze."""
+    tracked files on next use). Returns the previous one, for tests."""
     global _current
     previous, _current = _current, registry
     return previous
@@ -196,6 +201,14 @@ def work_entry(*, collection: str, source_key: str, document_id: str, title: str
             "attribution": {"credited_as": None, "certainty": None, "clavis": None,
                             "basis": None, "editorial_judgments": []},
             "works": []}
+
+
+def removal_entry(*, collection: str, added_by: str, added_on: str, **fields) -> dict:
+    """A removals.json entry: `fields` over the empty template."""
+    return {"id": None, "scope": None, "collection": collection, "document_id": None,
+            "anchor": None, "passage_id": None, "reason": None, "detail": None,
+            "tombstone": None, "church_act": None, "span": None, "judgment": None,
+            "added_by": added_by, "added_on": added_on, **fields}
 
 
 def register_new_work(registry: WorkRegistry, document: Document, frozen_on: str,

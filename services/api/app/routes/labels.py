@@ -7,6 +7,7 @@ from app.db import get_pool
 from app.deps.auth import get_current_user
 from app.models.auth import AuthUser
 from app.models.labels import RetrievalLabelCreate, RetrievalLabelResponse
+from app.routes.common import parse_uuid, require_pool
 
 logger = logging.getLogger(__name__)
 
@@ -19,19 +20,11 @@ async def submit_label(
     user: AuthUser = Depends(get_current_user),
 ) -> RetrievalLabelResponse:
     """Record a thumbs-up/down relevance label for a chunk in a search result."""
-    try:
-        chunk_uuid = uuid.UUID(body.chunk_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid chunk_id: must be a UUID")
+    chunk_uuid = parse_uuid(body.chunk_id, "chunk_id")
 
-    try:
-        search_uuid = uuid.UUID(body.search_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid search_id: must be a UUID")
+    search_uuid = parse_uuid(body.search_id, "search_id")
 
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     try:
         async with pool.acquire() as conn:

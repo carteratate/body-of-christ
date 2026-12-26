@@ -28,10 +28,9 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
-from theoeval.records import StageEvent
+from theoeval.records import CUTS, StageEvent
 
 KEEPS = frozenset({"kept", "added"})
-CUTS = frozenset({"dropped", "merged", "not_selected"})
 LIMITS = ("source_cap", "collection_guarantee", "min_floor", "quota_cap", "display_budget")
 # Stages that move no candidate: context shown with a card, and calls with no passages.
 _IGNORED = frozenset({"attach_context", "fetch_context", "explain", "judge", "hyde", "hyde_genre", "embed"})

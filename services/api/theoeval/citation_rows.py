@@ -8,7 +8,6 @@
   A tombstone (``superseded_by``) counts as retired. Genre and issuer come from documents
   that carry them (the batch snapshots); a document known only from the full snapshot has
   ``scope_fields_known=False``.
-- ``from_passages``: a run's or fixture's ``Passage`` records.
 
 Nothing here reads the database; a read-only live loader can sit beside these later.
 """
@@ -20,7 +19,6 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 from app.citations import PassageRow
-from theoeval.records import Passage
 
 
 def _jsonl(path: Path) -> Iterator[dict]:
@@ -71,11 +69,3 @@ def from_snapshot_dirs(dirs: Iterable[Path]) -> list[PassageRow]:
     for d in dirs:
         by_doc.update(_snapshot(Path(d)))
     return [r for doc in sorted(by_doc) for r in by_doc[doc]]
-
-
-def from_passages(passages: Iterable[Passage]) -> list[PassageRow]:
-    return [PassageRow(passage_id=p.passage_id, document_id=p.document_id, collection=p.collection,
-                       title=p.document_title, author=p.author, reference=p.reference or "", position=i,
-                       searchable=True, retired=p.lifecycle in ("retired", "removed", "moved"),
-                       genre=p.genre, issuer=p.issuer, scope_fields_known=False)
-            for i, p in enumerate(passages)]

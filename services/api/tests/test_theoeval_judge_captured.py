@@ -4,11 +4,12 @@ trip and the subscription session's refusals. Offline: a fake judge and a fake C
 from __future__ import annotations
 
 import json
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
-from tests.test_theoeval_calibration import MODEL, FakeJudge, _no_fsync, _report, make_source, offline  # noqa: F401
+from tests.test_theoeval_calibration import MODEL, FakeJudge, _report, make_source, offline  # noqa: F401
 from theoeval.artifacts import RunDir
 from theoeval.calibration.sources import TEXTS, JsonlTextStore
 from theoeval.judge.backend import CallResult, CliResult
@@ -149,7 +150,7 @@ def test_forecast_names_the_groups(source, cases, capsys):
     json.loads((RunDir.open("cap-cli").path / "judging_plan.json").read_text())
 
 
-# --- Review round 1 regressions ---------------------------------------------------------------
+# --- A shared pool, retries and preferences ---------------------------------------------------
 
 
 def test_a_shared_pool_plans_only_this_runs_sightings(source, cases):
@@ -197,7 +198,7 @@ def test_every_source_passage_is_held_for_the_set_jobs(source, cases):
     assert named <= held and {p.passage_id for p in source.passages.values()} <= held
 
 
-# --- Fresh review (loop 2) regressions -----------------------------------------------------------
+# --- Paid sources and what other runs hold -------------------------------------------------------
 
 
 def test_a_paid_live_source_makes_a_subscription_judging_run(cases):
@@ -222,7 +223,7 @@ def test_a_subject_another_judging_run_holds_is_not_planned_again(source, cases)
     assert any(j.task == "set" for j in second.jobs)
 
 
-# --- Final fresh review (loop 3) regressions --------------------------------------------------
+# --- Released holds, sets only, more repetitions ----------------------------------------------
 
 
 def test_a_released_hold_never_replans_what_this_run_holds(source, cases):
@@ -267,8 +268,6 @@ def test_more_repetitions_later_add_passage_draws(source, cases):
 
 
 def test_the_reuse_a_run_was_planned_with_is_recorded_for_its_measurement(source, cases):
-    import json
-
     from theoeval.judge.captured import REUSE
     from theoeval.judge.measure import measure
 
@@ -330,8 +329,6 @@ def _refuses_past_a_billing_stop(main, argv, holder, capsys):
 
 
 def test_the_judge_cli_keeps_a_billing_stop(source, cases, subscription, capsys):
-    from datetime import date
-
     from theoeval.judge.__main__ import main
 
     _prepare(cases, scope="displayed")
@@ -340,8 +337,6 @@ def test_the_judge_cli_keeps_a_billing_stop(source, cases, subscription, capsys)
 
 
 def test_the_pilot_cli_keeps_a_billing_stop(subscription, capsys):
-    from datetime import date
-
     from theoeval.judge.__main__ import main
 
     _refuses_past_a_billing_stop(main, ["pilot", "--run", "pilot-guard", "--extra-usage-off-confirmed",
@@ -349,8 +344,6 @@ def test_the_pilot_cli_keeps_a_billing_stop(subscription, capsys):
 
 
 def test_the_calibration_cli_keeps_a_billing_stop(source, subscription, capsys):
-    from datetime import date
-
     from theoeval.calibration.__main__ import main
 
     assert main(["select", "--name", "guard", "--sources", "cap-src", "--seed", "1"]) == 0
@@ -359,13 +352,7 @@ def test_the_calibration_cli_keeps_a_billing_stop(source, subscription, capsys):
                                         date.today().isoformat()], subscription, capsys)
 
 
-def cli_calls(holder) -> int:
-    return holder["cli"].judge_calls
-
-
 def test_a_session_on_another_account_is_refused(source, cases, subscription, monkeypatch, tmp_path):
-    from datetime import date
-
     from tests.test_theoeval_judge import FakeCli
 
     prep = _prepare(cases, scope="displayed")
@@ -374,7 +361,7 @@ def test_a_session_on_another_account_is_refused(source, cases, subscription, mo
     subscription["cli"] = FakeCli()
     judge_session(prep.run, cases=run_cases, texts=texts, extra_usage_off_confirmed=date.today(),
                   limits=Limits(max_jobs=1), out=lambda _: None)
-    assert (prep.run.path / "judge_preflight.json").exists() and cli_calls(subscription) == 1
+    assert (prep.run.path / "judge_preflight.json").exists() and subscription["cli"].judge_calls == 1
     monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "operator" / ".claude-b"))
     subscription["cli"] = cli = FakeCli()
     lines: list[str] = []

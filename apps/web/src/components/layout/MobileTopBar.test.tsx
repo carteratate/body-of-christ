@@ -7,11 +7,7 @@ import { MobileTopBar } from "./MobileTopBar";
 const state = vi.hoisted(() => ({ pathname: "/sources" }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => state.pathname }));
-vi.mock("next/link", () => ({
-  default: ({ children, href, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-    <a href={String(href)} {...props}>{children}</a>
-  ),
-}));
+vi.mock("next/link", () => import("@/test/next-link-mock"));
 vi.mock("./AppShell", () => ({ useAppContext: () => ({ token: "token" }) }));
 vi.mock("@/lib/analytics", () => ({ trackNavigationSelected: vi.fn() }));
 

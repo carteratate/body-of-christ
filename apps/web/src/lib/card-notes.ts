@@ -11,6 +11,8 @@
  * 2.4b fallback). A card with empty lists renders nothing under the text (a psalm).
  */
 
+import { isRecord, trimmedText } from "./json";
+
 export type CautionKind = "incomplete" | "wording" | "authorship" | "authority";
 
 export interface CardLink {
@@ -49,14 +51,6 @@ export const CAUTION_LABELS: Record<CautionKind, string> = {
   authority: "Authority",
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function text(value: unknown): string | null {
-  return typeof value === "string" && value.trim() ? value.trim() : null;
-}
-
 function cautionKind(value: unknown): CautionKind | null {
   return typeof value === "string" && (CAUTION_KINDS as readonly string[]).includes(value)
     ? (value as CautionKind) : null;
@@ -64,9 +58,9 @@ function cautionKind(value: unknown): CautionKind | null {
 
 function parseLink(value: unknown): CardLink | null {
   if (!isRecord(value)) return null;
-  const label = text(value.label);
-  const href = text(value.href);
-  const documentId = text(value.document_id);
+  const label = trimmedText(value.label);
+  const href = trimmedText(value.href);
+  const documentId = trimmedText(value.document_id);
   if (!label) return null;
   if (href && /^https?:\/\//.test(href)) return { label, href, document_id: null };
   if (documentId) return { label, href: null, document_id: documentId };
@@ -84,14 +78,14 @@ export function parsePassageCard(value: unknown): PassageCard | null {
   for (const entry of Array.isArray(value.cautions) ? value.cautions : []) {
     if (!isRecord(entry)) continue;
     const kind = cautionKind(entry.kind);
-    const body = text(entry.text);
+    const body = trimmedText(entry.text);
     if (!kind || !body) continue;
     cautions.push({ kind, text: body, link: parseLink(entry.link) });
   }
   const record = (Array.isArray(value.record) ? value.record : [])
-    .map(text)
+    .map(trimmedText)
     .filter((item): item is string => item !== null);
-  return { cautions, record, notice: text(value.notice) };
+  return { cautions, record, notice: trimmedText(value.notice) };
 }
 
 /** The document-wide notes an overview or Library row shows, or null for a document
@@ -101,7 +95,7 @@ export function parseOverviewNotes(value: unknown): OverviewNote[] | null {
   const notes: OverviewNote[] = [];
   for (const entry of value) {
     if (!isRecord(entry)) continue;
-    const body = text(entry.text);
+    const body = trimmedText(entry.text);
     if (body) notes.push({ kind: cautionKind(entry.kind), text: body });
   }
   return notes;

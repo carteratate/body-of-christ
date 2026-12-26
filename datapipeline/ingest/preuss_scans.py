@@ -17,8 +17,7 @@ the text and the outline together and refuses a heading out of place. Pohle divi
 volume into Parts, Chapters, Sections and Articles; a heading with text under it before the
 next heading is a section, the reader's unit, and one whose first line under it is another
 heading is a group. Koch divides his first volume into an Introduction and a treatise on
-morality, whose chapters are numbered apart. `draft_outline` writes a first outline from
-the frozen text by those rules; the committed outline is checked by hand.
+morality, whose chapters are numbered apart. The committed outlines are checked by hand.
 """
 from __future__ import annotations
 
@@ -428,96 +427,8 @@ def load_outline(work: str) -> list[dict]:
         return json.load(f)
 
 
-# --- A first outline from the frozen text -----------------------------------------------
-
-_LEVELS = {"PART": 1, "CHAPTER": 2, "SECTION": 3, "ARTICLE": 4}
-_NUMERAL = re.compile(r"^(PART|CHAPTER|SECTION|ARTICLE) ([IVXL]+|\d+)$")
-_ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
-
-
-def _number(numeral: str) -> int:
-    if numeral.isdigit():
-        return int(numeral)
-    values = [_ROMAN[c] for c in numeral]
-    return sum(-v if i + 1 < len(values) and v < values[i + 1] else v
-               for i, v in enumerate(values))
-
-
-def _capitals(text: str) -> bool:
-    letters = [c for c in text if c.isalpha()]
-    return bool(letters) and all(c.isupper() for c in letters) and len(text) < 200
-
-
-def _title_case(text: str) -> str:
-    """A heading set in capitals, as a label reads it ("THE IDEA OF GOD NOT INBORN" →
-    "The Idea of God Not Inborn")."""
-    small = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on",
-             "or", "the", "to", "with", "its", "his", "her", "their"}
-    words = text.lower().split(" ")
-    out = []
-    for i, w in enumerate(words):
-        if i and w in small:
-            out.append(w)
-        else:
-            out.append(re.sub(r"[a-z]", lambda m: m.group().upper(), w, count=1))
-    return " ".join(out)
-
-
-def draft_outline(data: dict, front: list[tuple[str, str]] = ()) -> list[dict]:
-    """A first outline of a volume. A numeral line ("ARTICLE
-    2") and the paragraphs in capitals after it are one heading; `front` names the
-    volume's other headings in capitals, each as (its paragraph, its section key), which
-    open a section of their own (the General Introduction, Prefatory Remarks). A heading
-    with text under it is a section, one followed by another heading a group. Other
-    paragraphs in capitals stay text: check them."""
-    paras = [p.text for p in kept_paragraphs(data)]
-    front_keys = dict(front)
-    entries: list[dict] = []
-    path: dict[int, str] = {}
-    k = 0
-    while k < len(paras):
-        text = paras[k]
-        m = _NUMERAL.match(text)
-        if m or text in front_keys:
-            title = []
-            j = k + 1
-            while m and j < len(paras) and _capitals(paras[j]) and not _NUMERAL.match(paras[j]):
-                title.append(paras[j])
-                j += 1
-            if m:
-                kind, numeral = m.groups()
-                level = _LEVELS[kind]
-                for deeper in [lv for lv in path if lv >= level]:
-                    del path[deeper]
-                path[level] = f"{kind.lower()}-{_number(numeral)}"
-                key = "/".join(path[lv] for lv in sorted(path))
-                name = f"{kind.title()} {numeral}"
-                show = [name, *(_title_case(t) for t in title)]
-                printed = [text, *title]
-            else:
-                level, key = 1, front_keys[text]
-                path.clear()
-                name = _title_case(text)
-                show, printed = [name], [text]
-            nxt = paras[j] if j < len(paras) else ""
-            heading_next = bool(_NUMERAL.match(nxt))
-            parent = max((e for e in entries if key.startswith(e["key"] + "/")),
-                         key=lambda e: len(e["key"]), default=None)
-            short = f"{parent['short']}, {name}" if parent else name
-            label = f"{short}: {show[1]}" if len(show) > 1 else short
-            entries.append({"kind": "group" if heading_next else "section", "level": min(level, 3),
-                            "key": key, "label": label, "short": short,
-                            "paras": printed, "show": show})
-            k = j
-            continue
-        k += 1
-    for e in entries:
-        if e["kind"] == "group":
-            del e["label"], e["short"]
-    return entries
-
-
 # --- The build ---------------------------------------------------------------------------
+
 
 def bibliography(volume: Volume) -> dict:
     """The edition transcribed, as `metadata.bibliography` keeps it: the title readers see

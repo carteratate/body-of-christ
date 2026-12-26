@@ -61,7 +61,7 @@ function gap(surface: Surface, previous: PassageBlock | undefined, block: Passag
 
 /** `content[start, end)` with verse markers and the footnote markers given, each at its
  *  offset (one before `start` is drawn at the start). */
-function textWithNotes(content: string, start: number, end: number, notes: Footnote[]): ReactNode {
+export function textWithNotes(content: string, start: number, end: number, notes: Footnote[]): ReactNode {
   if (notes.length === 0) return renderVerseMarkers(content.slice(start, end));
   const local = notes.map((note) => ({ ...note, at: Math.max(0, Math.min(note.at, end) - start) }));
   return footnoteSegments(content.slice(start, end), local).map((segment, i) =>

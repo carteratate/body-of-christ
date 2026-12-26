@@ -8,7 +8,6 @@ medieval collection from `World.build` and stage it.
 from __future__ import annotations
 
 import hashlib
-import json
 from dataclasses import dataclass, field
 
 from qdrant_client import AsyncQdrantClient
@@ -167,5 +166,15 @@ def contents_tree() -> list[ContentsNode]:
                                           anchor="a/3")])]
 
 
-def dumps(value) -> str:
-    return json.dumps(value, sort_keys=True)
+def removal(**entry) -> dict:
+    """A removal-registry entry for a medieval document."""
+    return {"collection": "medieval", "church_act": None, "anchor": None,
+            "passage_id": None, **entry}
+
+
+async def sql(world, statement, *args):
+    conn = await world.connect()
+    try:
+        return await conn.execute(statement, *args)
+    finally:
+        await conn.close()

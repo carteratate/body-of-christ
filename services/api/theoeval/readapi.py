@@ -35,11 +35,12 @@ from pydantic import BaseModel
 
 from theoeval import corpus_counts, funnel
 from theoeval.artifacts import default_home
+from theoeval.calibration.sources import TEXTS
 from theoeval.export import TABLES, columns, connect, sql_path
 from theoeval.fixture_build import FIXTURES
 from theoeval.hashing import sha256
 from theoeval.plain import add_plain, arm_meaning
-from theoeval.records import Attempt, Case, Judgment, Manifest, Passage, ProviderSpan, StageEvent
+from theoeval.records import CUTS, Attempt, Case, Judgment, Manifest, Passage, ProviderSpan, StageEvent
 from theoeval.scoring import ORIGINAL, PROFILES, Profile
 from theoeval.scoring_run import (
     case_pools,
@@ -52,7 +53,6 @@ from theoeval.scoring_run import (
 
 logger = logging.getLogger(__name__)
 _RUN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]*$")
-CUTS = ("dropped", "merged", "not_selected")
 
 DEFINITIONS: dict[str, dict[str, str]] = {
     "Q": {"name": "Composite quality", "formula": "Q = wR·R + wY·Y + wP·P + wC·C + wH·H",
@@ -227,7 +227,6 @@ class NotFound(LookupError):
 
 
 SELECTION = Path("derived") / "final_selection"  # final_selection/analysis.py writes it
-TEXTS_FILE = "texts.jsonl"
 
 
 def _read_texts(path: Path, out: dict[str, str], bad: set[str]) -> None:
@@ -256,7 +255,7 @@ def _read_texts(path: Path, out: dict[str, str], bad: set[str]) -> None:
 def _fixture_texts() -> tuple[dict[str, str], set[str]]:
     out: dict[str, str] = {}
     bad: set[str] = set()
-    for path in sorted(FIXTURES.glob(f"*/{TEXTS_FILE}")):
+    for path in sorted(FIXTURES.glob(f"*/{TEXTS}")):
         _read_texts(path, out, bad)
     return out, bad
 
@@ -409,7 +408,7 @@ class RunReader:
                 return own
             # The passage grades the saved list counts, and every set grade (scoring reads set grades
             # from all the basis judgments, the run's own included), not the run's other own grades.
-            counted = set(getattr(frozen, "counted", ()))
+            counted = set(frozen.counted)
             for old in [k for k in list(_GRADERS_CACHE) if k[0] == key[0]]:
                 _GRADERS_CACHE.pop(old, None)
             got = _GRADERS_CACHE[key] = sorted({str(j.backend) for j in basis if j.judgment_id in counted or j.task == "set"})
@@ -508,10 +507,6 @@ class RunReader:
                 out.append({"attempt_id": None, "arm_id": None, "case_id": case_id,
                             "reason": f"left out for every setup, because these have no score for it: {', '.join(lacking)}"})
         return out
-
-    @cached_property
-    def grades(self) -> dict[tuple[str, str], tuple[int, list[str]]]:
-        return passage_grades(self.judgments)
 
     # -- indicators ------------------------------------------------------------------
 
@@ -669,6 +664,8 @@ class RunReader:
                    list(DISTINCT s.billing) FILTER (WHERE s.billing IS NOT NULL) AS billing
             FROM attempts a LEFT JOIN provider_spans s ON s.attempt_id = a.attempt_id GROUP BY a.arm_id
         """)}
+        from theoeval.views import _p
+
         arms = []
         for arm in self.manifest.arms:
             t = timing.get(arm.arm_id, {})
@@ -685,7 +682,7 @@ class RunReader:
                 "arm_id": arm.arm_id, "label": arm.label, "code": arm.code, "hyde": arm.hyde,
                 "dedicated_rerank": arm.dedicated_rerank, "listwise_rerank": arm.listwise_rerank,
                 "pipeline": arm.pipeline, "scores": by_profile,
-                "latency_ms": {"median": median(lat) if lat else None, "p95": _p95(lat), "n": len(lat)},
+                "latency_ms": {"median": median(lat) if lat else None, "p95": _p(lat, 0.95), "n": len(lat)},
                 "spend_usd": float(sp.get("spend_usd") or 0), "provider_calls": sp.get("calls", 0),
                 "billing": sorted(sp.get("billing") or []),
                 "reliability": {k: t.get(k, 0) for k in ("attempts", "completed", "degraded", "failed", "first_attempts")},
@@ -734,7 +731,7 @@ class RunReader:
         """The run's own texts.jsonl first, then the committed fixtures'."""
         out: dict[str, str] = {}
         bad: set[str] = set()
-        _read_texts(self.path / TEXTS_FILE, out, bad)
+        _read_texts(self.path / TEXTS, out, bad)
         fx, fx_bad = _fixture_texts()
         for h, t in fx.items():
             out.setdefault(h, t)
@@ -796,7 +793,7 @@ class RunReader:
             out.append({"relation": e.relation, "stage": e.stage, **self._card(p, case_id)})
         return out
 
-    def case(self, case_id: str, profile: Profile | None = None) -> dict[str, Any]:
+    def case(self, case_id: str) -> dict[str, Any]:
         attempts = [a for a in self.attempts if a.case_id == case_id]
         if not attempts:
             raise NotFound(f"no case {case_id} in run {self.manifest.run_id}")
@@ -985,18 +982,12 @@ class RunReader:
             FROM stage_events WHERE attempt_id = ? GROUP BY stage_seq, stage, stage_id ORDER BY stage_seq, stage
         """, [attempt_id])
 
-        def hist(ids: list[str]) -> dict[str, int]:
-            h = {str(g): 0 for g in range(5)} | {"unjudged": 0}
-            for pid in dict.fromkeys(ids):
-                g = self.basis_grades[0].get((case_id, pid))
-                h["unjudged" if g is None else str(g[0])] += 1
-            return h
-
+        grades = {pid: g for (c, pid), (g, _) in self.basis_grades[0].items() if c == case_id}
         for r in rows:
             out_ids, cut_ids = r.pop("out_ids") or [], r.pop("cut_ids") or []
             r["out"] = len(set(out_ids))
-            r["out_grades"] = hist(out_ids)
-            r["cut_grades"] = hist(cut_ids)
+            r["out_grades"] = funnel.histogram(dict.fromkeys(out_ids), grades)
+            r["cut_grades"] = funnel.histogram(dict.fromkeys(cut_ids), grades)
         return rows
 
     def passage_trace(self, attempt_id: str, passage_id: str) -> dict[str, Any]:
@@ -1043,13 +1034,6 @@ class RunReader:
                           "q": s.q(profile), "components": None if s.components is None else asdict(s.components),
                           "excluded": s.excluded} for s in per_attempt],
         }
-
-
-def _p95(values: list[float]) -> float | None:
-    if not values:
-        return None
-    i = max(0, -(-95 * len(values) // 100) - 1)  # nearest rank
-    return sorted(values)[i]
 
 
 def _damaged(e: Exception) -> str:

@@ -9,7 +9,7 @@ import { CardText } from "@/components/CardText";
 import { Grade, Hist } from "@/components/Grade";
 import { LostPassages } from "@/components/LostPassages";
 import { ScoreExplorer } from "@/components/ScoreExplorer";
-import { num } from "@/lib/format";
+import { COMPONENT_KEYS, num } from "@/lib/format";
 import { COMPLETION, plainExclusion, stageName } from "@/lib/plain";
 import type { CaseView } from "@/lib/types";
 
@@ -24,7 +24,7 @@ export default async function Inspector({
 }) {
   const { runId, caseId } = await params;
   const sp = await searchParams;
-  const reweighted = ["R", "Y", "P", "C", "H", "signal", "yield_scale", "base"].some((k) => typeof sp[k] === "string");
+  const reweighted = [...COMPONENT_KEYS, "signal", "yield_scale", "base"].some((k) => typeof sp[k] === "string");
   let v: CaseView, defs;
   try {
     [v, defs] = await Promise.all([api.case(runId, caseId), api.definitions()]);
@@ -72,7 +72,7 @@ export default async function Inspector({
           .filter((a, i) => v.arms.findIndex((b) => b.arm_id === a.arm_id) === i)
           .map((a) => ({
             arm_id: a.arm_id,
-            label: a.meaning ?? a.label,
+            label: a.meaning,
             original: a.scores["original-v1"]?.value ?? null,
             position: a.scores["position-v1"]?.value ?? null,
           }))}
@@ -85,7 +85,7 @@ export default async function Inspector({
             <section className="panel" key={a.attempt_id} data-testid={`arm-${a.arm_id}`}>
               <h2 style={{ marginTop: 0 }}>{a.arm_id}</h2>
               <div className="small muted">
-                {a.meaning ?? a.label} · {COMPLETION[a.completion] ?? a.completion}
+                {a.meaning} · {COMPLETION[a.completion] ?? a.completion}
                 {a.repetition ? ` · repeat ${a.repetition}` : ""}
               </div>
               {a.excluded && (
@@ -100,7 +100,7 @@ export default async function Inspector({
                       <th className="n">
                         <Def k="Q" defs={defs} label={defs.Q?.label} />
                       </th>
-                      {(["R", "Y", "P", "C", "H", "ndcg3", "ndcg5"] as const).map((k) => (
+                      {([...COMPONENT_KEYS, "ndcg3", "ndcg5"] as const).map((k) => (
                         <th className="n" key={k}>
                           <Def k={k} defs={defs} label={defs[k]?.label ?? k} />
                         </th>
@@ -112,7 +112,7 @@ export default async function Inspector({
                       <td className="n">
                         <strong>{num(s?.value, 2)}</strong>
                       </td>
-                      {(["R", "Y", "P", "C", "H", "ndcg3", "ndcg5"] as const).map((k) => (
+                      {([...COMPONENT_KEYS, "ndcg3", "ndcg5"] as const).map((k) => (
                         <td className="n" key={k}>
                           {num(s?.components[k])}
                         </td>

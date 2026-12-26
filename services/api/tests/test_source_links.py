@@ -13,6 +13,7 @@ from app import catechism_pages, reader_access, source_links
 from app.reader_access import DocumentAccess, access_fields
 from app.routes.documents import get_document_reader
 from tests.fake_pool import FakePool
+from tests.helpers import no_explanation, route_client
 
 DOC = "11111111-1111-1111-1111-111111111111"
 CHUNK = "00000000-0000-0000-0000-0000000000c1"
@@ -141,7 +142,6 @@ def test_no_miss_list_means_no_misses(tmp_path):
 
 # ── Every surface that carries source_url ───────────────────────────────────
 
-@pytest.mark.asyncio
 async def test_search_chunk_events_link_to_the_passage():
     from app.rag.pipeline import run_search_pipeline
     from app.rag.search_plan import resolve_search_plan
@@ -153,10 +153,6 @@ async def test_search_chunk_events_link_to_the_passage():
     result = MagicMock(chunks=[chunk], outcome="success", total_cost=0.0, context={},
                        collection_outcomes={"councils": "results"}, delivery_outcome=None)
 
-    async def no_explanation(*args, **kwargs):
-        return
-        yield
-
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
          patch("app.rag.pipeline.get_pool", return_value=MagicMock()), \
          patch("app.rag.pipeline.document_access", AsyncMock(return_value=_excerpt())), \
@@ -167,19 +163,6 @@ async def test_search_chunk_events_link_to_the_passage():
 
     [event] = [e for e in events if e["type"] == "chunk"]
     assert event["source"]["source_url"] == GS22_URL
-
-
-def _client(router):
-    from fastapi import FastAPI
-    from fastapi.testclient import TestClient
-
-    from app.deps.auth import get_current_user
-    from app.models.auth import AuthUser
-
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id="u", email=None)
-    return TestClient(app)
 
 
 _ROW = {
@@ -199,7 +182,7 @@ def test_history_restore_links_to_the_passage():
     pool.fetch.return_value = [{"rank": 1, "reranker_score": 0.4, "explanation": None, **_ROW}]
     with patch("app.routes.search.get_pool", return_value=pool), \
          patch("app.routes.search.document_access", AsyncMock(return_value=_excerpt())):
-        body = _client(router).get(f"/v1/searches/{search_id}/results").json()
+        body = route_client(router).get(f"/v1/searches/{search_id}/results").json()
     assert body["results"][0]["source"]["source_url"] == GS22_URL
 
 
@@ -214,7 +197,7 @@ def test_bookmarks_link_to_the_passage():
         "created_at": datetime(2026, 11, 9, tzinfo=timezone.utc), **_ROW}]
     with patch("app.routes.bookmarks.get_pool", return_value=pool), \
          patch("app.routes.bookmarks.document_access", AsyncMock(return_value=_excerpt())):
-        body = _client(router).get("/v1/bookmarks").json()
+        body = route_client(router).get("/v1/bookmarks").json()
     assert body["bookmarks"][0]["chunk"]["source"]["source_url"] == GS22_URL
 
 

@@ -3,7 +3,7 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Explain } from "@/components/Explain";
 import { Grade } from "@/components/Grade";
-import { Indicators } from "@/components/Indicators";
+import { Indicators, RehearsalNotice } from "@/components/Indicators";
 import { num } from "@/lib/format";
 import { PROBLEM, usdSmall } from "@/lib/models";
 import { range, signed } from "@/lib/selection";
@@ -106,9 +106,7 @@ export default async function ModelPage({ params }: { params: Promise<{ runId: s
       </p>
       <h1>{m.title}</h1>
       <Indicators ind={v.indicators} />
-      {v.run.corpus_publication === "rehearsal" && (
-        <p className="empty">Rehearsal: these passages, answers and grades are invented, so the numbers mean nothing.</p>
-      )}
+      <RehearsalNotice run={v.run} answers />
       <p className="intro">
         {m.baseline
           ? "This is the model the others are compared with."

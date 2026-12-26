@@ -46,6 +46,11 @@ def _build_from(module_name: str, builder_name: str, single: bool = False) -> li
     return [built] if single else built
 
 
+def _build_each(*module_names: str) -> list[Document]:
+    """`build_documents` of each adapter, in order."""
+    return [d for name in module_names for d in _build_from(name, "build_documents")]
+
+
 # The builds by source (`datapipeline/sources/<key>/`): each adapter as it is, its
 # documents filed under the key its frozen IDs are registered by. The coverage, health
 # and release checks (0.1a to 0.1c) judge sources, and their known defects are keyed by
@@ -64,19 +69,19 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
     # The Fathers from CCEL, then 5.6c's scanned works (Cyril on S. John, Cyril vol. 47) and
     # 5.6a's (John Damascene in Allies's translation), then Boethius's Theological
     # Tractates (Stewart and Rand, Project Gutenberg's text).
-    "church-fathers": lambda: (_build_from("church_fathers", "build_all")
-                               + _build_from("cyril_scans", "build_documents")
-                               + _build_from("cyril_vol47", "build_documents")
-                               + _build_from("chrysostom_lazarus", "build_documents")
-                               + _build_from("damascene_allies", "build_documents")
-                               + _build_from("boethius_tractates", "build_documents")
-                               + _build_from("salvian_government", "build_documents")
-                               + _build_from("palladius_lausiac", "build_documents")
-                               + _build_from("gregory_moralia", "build_documents")),
+    "church-fathers": lambda: _build_from("church_fathers", "build_all") + _build_each(
+        "cyril_scans",
+        "cyril_vol47",
+        "chrysostom_lazarus",
+        "damascene_allies",
+        "boethius_tractates",
+        "salvian_government",
+        "palladius_lausiac",
+        "gregory_moralia",
+    ),
     # Universal law outside the Code: Universi Dominici Gregis and its history (5.4), then
     # the popes' laws since 1947 (papal coverage plan, phase 3).
-    "church-law": lambda: (_build_from("universal_law", "build_documents")
-                           + _build_from("papal_law", "build_documents")),
+    "church-law": lambda: _build_each("universal_law", "papal_law"),
     "councils": lambda: _build_from("councils", "build_documents"),
     "encyclicals": lambda: _build_from("encyclicals", "build_documents"),
     # The medieval works, then 5.6b's theologians and spiritual writers, then 5.6c's
@@ -85,22 +90,24 @@ SOURCE_BUILDS: dict[str, SourceAdapter] = {
     # Pohle-Preuss volumes and the books of `scanned_books` (Marmion), under the source key
     # in `ingest.keys`; published as
     # `theologians` below.
-    THEOLOGIANS: lambda: (_build_from("medieval", "build_documents")
-                          + _build_from("theologians", "build_documents")
-                          + _build_from("john_of_the_cross", "build_documents")
-                          + _build_from("teresa_scans", "build_documents")
-                          + _build_from("de_sales_scans", "build_documents")
-                          + _build_from("bernard_scans", "build_documents")
-                          + _build_from("bonaventure_scans", "build_documents")
-                          + _build_from("bellarmine_scans", "build_documents")
-                          + _build_from("bernard_canticle_scans", "build_documents")
-                          + _build_from("alphonsus_scans", "build_documents")
-                          + _build_from("granada_scans", "build_documents")
-                          + _build_from("liguori_scans", "build_documents")
-                          + _build_from("montfort_scans", "build_documents")
-                          + _build_from("catena_scans", "build_documents")
-                          + _build_from("preuss_scans", "build_documents")
-                          + _build_from("scanned_books", "build_documents")),
+    THEOLOGIANS: lambda: _build_each(
+        "medieval",
+        "theologians",
+        "john_of_the_cross",
+        "teresa_scans",
+        "de_sales_scans",
+        "bernard_scans",
+        "bonaventure_scans",
+        "bellarmine_scans",
+        "bernard_canticle_scans",
+        "alphonsus_scans",
+        "granada_scans",
+        "liguori_scans",
+        "montfort_scans",
+        "catena_scans",
+        "preuss_scans",
+        "scanned_books",
+    ),
     "papal-documents": lambda: _build_from("papal_documents", "build_documents"),
     # The Dicastery for the Doctrine of the Faith's documents (5.3a).
     "roman-curia": lambda: _build_from("roman_curia", "build_documents"),
@@ -465,12 +472,11 @@ class StageRunner:
                 # Under the publish lock, so an overlapping stage of this release cannot
                 # change what it already staged between this read and the write. A
                 # release's earlier stages count: restaging one of its collections keeps
-                # what the others staged (5.1b.3's Boethius).
+                # a document the release moves into it from another.
                 await lock_publishes(conn)
                 earlier = list(await conn.fetchval(
                     """SELECT collections FROM corpus_publishes
                        WHERE id = $1 AND discarded_at IS NULL""", request.release) or [])
-                documents = await place_boethius(conn, documents, collections, earlier)
                 # Live rows still filed under an old key of a staged collection are
                 # part of it (5.1b.3): compared by ID, never retired for the rename.
                 live_scope = collection_keys.live_keys(collections)
@@ -547,39 +553,11 @@ class StageRunner:
             copied=copied, vectors=dict(vectors.counts))
 
 
-async def place_boethius(conn: asyncpg.Connection, documents: list[Document],
-                         collections: list[str], earlier: list[str] = ()) -> list[Document]:
-    """Where Boethius is staged while 5.1b.3's move is pending. He moves from the
-    medieval collection to the Fathers only in a stage of both. A stage of
-    `church-fathers` alone leaves him where live has him (dropped from its build; his
-    points are copied as stored), so an ordinary Fathers publish needs neither the new
-    keys nor migration 0046. A stage of `theologians` alone while he is live there would
-    retire him, so it refuses. Once he is live in `church-fathers`, nothing changes.
-    `earlier` are the release's earlier stages, which count, so restaging the Fathers
-    keeps the move; restaging `theologians` alone would compare his live row with a
-    build that lacks him, so it refuses with the same instruction."""
-    staged = set(collections) | set(earlier)
-    live = await conn.fetchval(
-        "SELECT collection FROM public.documents WHERE id = $1::uuid AND retired_at IS NULL",
-        BOETHIUS_DOCUMENT_ID)
-    if live is None or collection_keys.canonical(live) == "church-fathers":
-        return documents
-    if "church-fathers" in staged and "theologians" not in staged:
-        return [d for d in documents if d.id != BOETHIUS_DOCUMENT_ID]
-    if "theologians" in collections and "church-fathers" not in collections:
-        raise StageRefused(
-            f"REFUSING: Boethius is live in {live!r} and moves to the Fathers (5.1b.3): "
-            "stage theologians with church-fathers")
-    return documents
-
-
 async def refuse_moves_out_of_scope(conn: asyncpg.Connection, documents: list[Document],
                                     live_scope: list[str]) -> None:
     """Refuse a build that holds a document live files under a collection this stage
     does not cover. Its live rows would not be compared, so it would look new here and
-    unexplained to the next publish of its live collection. 5.1b.3 moves Boethius from
-    the medieval collection to the Fathers: until that publish is applied, stage
-    `church-fathers` with `theologians`."""
+    unexplained to the next publish of its live collection."""
     elsewhere = await conn.fetch(
         """SELECT id::text AS id, collection, title FROM public.documents
            WHERE id = ANY($1::uuid[]) AND retired_at IS NULL
@@ -635,14 +613,17 @@ def publish_lock_guard(step: str, lock_path=None) -> Callable[[str, str], None]:
     return guard
 
 
+async def connect():
+    """A connection to the production database."""
+    from config import settings
+
+    # statement_cache_size=0: the Supabase pooler does not keep prepared statements.
+    return await asyncpg.connect(settings.DATABASE_URL, statement_cache_size=0)
+
+
 def production_stage_runner(lock_path=None) -> StageRunner:
     from cache import Cache
-    from config import settings
     from writers.qdrant import get_client
-
-    async def connect():
-        # statement_cache_size=0: the Supabase pooler does not keep prepared statements.
-        return await asyncpg.connect(settings.DATABASE_URL, statement_cache_size=0)
 
     def cache():
         c = Cache(CACHE_PATH)

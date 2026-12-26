@@ -193,18 +193,13 @@ describe("SourcesPage excerpt-only overview notes (4.4)", () => {
 });
 
 describe("SourcesPage Bible book order (C-24)", () => {
-  // Every title /v1/sources returns today (read 10 Nov 2026), and the titles the
-  // rebuilt Bible gives the books (1.4a, `datapipeline/ingest/bible.py`), which
-  // rename "Song of Solomon" to "Song of Songs" at the Phase 4 publish.
-  const LIVE = "1 Chronicles|1 Corinthians|1 John|1 Kings|1 Maccabees|1 Peter|1 Samuel|1 Thessalonians|1 Timothy|2 Chronicles|2 Corinthians|2 John|2 Kings|2 Maccabees|2 Peter|2 Samuel|2 Thessalonians|2 Timothy|3 John|Acts|Amos|Baruch|Colossians|Daniel|Deuteronomy|Ecclesiastes|Ephesians|Esther|Exodus|Ezekiel|Ezra|Galatians|Genesis|Habakkuk|Haggai|Hebrews|Hosea|Isaiah|James|Jeremiah|Job|Joel|John|Jonah|Joshua|Jude|Judges|Judith|Lamentations|Leviticus|Luke|Malachi|Mark|Matthew|Micah|Nahum|Nehemiah|Numbers|Obadiah|Philemon|Philippians|Proverbs|Psalms|Revelation|Romans|Ruth|Sirach|Song of Solomon|Titus|Tobit|Wisdom|Zechariah|Zephaniah".split("|");
-  const REBUILT = [...LIVE.filter((t) => t !== "Song of Solomon"), "Song of Songs"];
+  // Every title /v1/sources returns.
+  const TITLES = "1 Chronicles|1 Corinthians|1 John|1 Kings|1 Maccabees|1 Peter|1 Samuel|1 Thessalonians|1 Timothy|2 Chronicles|2 Corinthians|2 John|2 Kings|2 Maccabees|2 Peter|2 Samuel|2 Thessalonians|2 Timothy|3 John|Acts|Amos|Baruch|Colossians|Daniel|Deuteronomy|Ecclesiastes|Ephesians|Esther|Exodus|Ezekiel|Ezra|Galatians|Genesis|Habakkuk|Haggai|Hebrews|Hosea|Isaiah|James|Jeremiah|Job|Joel|John|Jonah|Joshua|Jude|Judges|Judith|Lamentations|Leviticus|Luke|Malachi|Mark|Matthew|Micah|Nahum|Nehemiah|Numbers|Obadiah|Philemon|Philippians|Proverbs|Psalms|Revelation|Romans|Ruth|Sirach|Song of Songs|Titus|Tobit|Wisdom|Zechariah|Zephaniah".split("|");
 
-  it("ranks every Bible title, under both names of the Song of Songs", async () => {
+  it("ranks every Bible title", async () => {
     const { bookRank } = await import("./SourcesPage");
-    for (const title of [...LIVE, ...REBUILT]) expect(bookRank(title), title).toBeLessThan(73);
-    expect(new Set(LIVE.map(bookRank)).size).toBe(73);
-    expect(new Set(REBUILT.map(bookRank)).size).toBe(73);
-    expect(bookRank("Song of Songs")).toBe(bookRank("Song of Solomon"));
+    for (const title of TITLES) expect(bookRank(title), title).toBeLessThan(73);
+    expect(new Set(TITLES.map(bookRank)).size).toBe(73);
     expect(bookRank("Song of Songs")).toBe(bookRank("Ecclesiastes") + 1);
     expect(bookRank("Unknown Book")).toBe(73);
   });
@@ -472,8 +467,6 @@ describe("SourcesPage for a guest (pre-outreach sprint, workstream 2)", () => {
     await screen.findByRole("button", { name: /Rerum Novarum/ });
     expect(screen.queryByText("Continue Reading")).toBeNull();
     expect(state.listReadingProgress).not.toHaveBeenCalled();
-    // No account banner: public-domain documents open without one.
-    expect(screen.queryByRole("button", { name: "create a free account" })).toBeNull();
   });
 
   it("opens public-domain full-text documents for a guest; others still ask to sign up", async () => {

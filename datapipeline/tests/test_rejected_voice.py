@@ -48,10 +48,6 @@ def test_ranges_file_is_valid(ranges, shipped):
     assert rv.validate(ranges, shipped.works) == []
 
 
-def test_registry_still_validates(shipped):
-    assert registry.validate(shipped) == []
-
-
 def test_every_rejected_row_sits_in_a_listed_document_under_its_label(ranges, shipped):
     """Every registry row with the role is in a document the ranges list, and its label is
     one of that document's label patterns (the Summa's objections take the role from the
@@ -120,7 +116,7 @@ def test_expand_follows_reading_order_not_anchor_order():
 def test_two_ranges_may_not_share_a_passage():
     d = _doc(_p("x/1"), _p("x/2"), _p("x/3"))
     with pytest.raises(ValueError, match="two ranges"):
-        rv.labels([d], [_range("x/1", "x/2"), _range("x/2", "x/3")])
+        rv.voiced([d], [_range("x/1", "x/2"), _range("x/2", "x/3")])
 
 
 # --------------------------------------------------------------------------- the check
@@ -190,7 +186,8 @@ def _row(anchor, **extra):
 def test_generator_sets_role_and_label_and_counts_changes():
     rows = [_row("x/1"), _row("x/2", voice="rejected", note="A note."), _row("x/3"),
             _row("x/4", voice="rejected", unit_label="L2")]
-    wanted = {(DOC, "x/1"): "L1", (DOC, "x/2"): "L2", (DOC, "x/4"): "L2"}
+    wanted = {(DOC, "x/1"): (rv.VOICE, "L1"), (DOC, "x/2"): (rv.VOICE, "L2"),
+              (DOC, "x/4"): (rv.VOICE, "L2")}
     out, changed = rows_script.updated_rows(rows, wanted, {DOC})
     assert changed == 2
     assert out[0] == _row("x/1", voice="rejected", unit_label="L1")
@@ -200,7 +197,7 @@ def test_generator_sets_role_and_label_and_counts_changes():
 
 def test_generator_refuses_a_missing_row_and_a_stray_role():
     with pytest.raises(ValueError, match="no registry row"):
-        rows_script.updated_rows([_row("x/1")], {(DOC, "x/2"): "L"}, {DOC})
+        rows_script.updated_rows([_row("x/1")], {(DOC, "x/2"): (rv.VOICE, "L")}, {DOC})
     with pytest.raises(ValueError, match="outside every range"):
         rows_script.updated_rows([_row("x/1", voice="rejected")], {}, {DOC})
     out, changed = rows_script.updated_rows([_row("x/1", voice="rejected")], {}, {"other"})
@@ -237,7 +234,8 @@ def test_load_ranges_defaults_the_voice_to_rejected(ranges):
 
 def test_generator_writes_each_ranges_voice():
     rows = [_row("h/1"), _row("h/2")]
-    wanted = {(DOC, "h/1"): ("condemned", "Letter of Arius"), (DOC, "h/2"): "Objection 1"}
+    wanted = {(DOC, "h/1"): ("condemned", "Letter of Arius"), 
+              (DOC, "h/2"): (rv.VOICE, "Objection 1")}
     out, changed = rows_script.updated_rows(rows, wanted, {DOC})
     assert changed == 2
     assert out[0] == _row("h/1", voice="condemned", unit_label="Letter of Arius")

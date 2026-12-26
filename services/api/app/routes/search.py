@@ -33,6 +33,7 @@ from app.rag.pipeline import run_search_pipeline
 from app.rag.search_plan import SearchPlan, SearchPlanError, http_detail, resolve_search_plan
 from app.rag.steps import document_facts, fetch_context, stitch
 from app.rag.steps.types import RankedChunk
+from app.routes.common import parse_uuid, require_pool, seconds_until_utc_midnight
 
 logger = logging.getLogger(__name__)
 
@@ -67,9 +68,7 @@ async def check_search_rate_limit(
     before the counter is incremented. Search is the counters' only user since the
     legacy V1 chat API was removed.
     """
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     try:
         row = await pool.fetchrow(
@@ -102,15 +101,10 @@ async def check_search_rate_limit(
             headers={"Retry-After": "60"},
         )
     if row["quota_count"] > settings.daily_search_quota:
-        now = datetime.datetime.now(datetime.timezone.utc)
-        midnight = (now + datetime.timedelta(days=1)).replace(
-            hour=0, minute=0, second=0, microsecond=0
-        )
-        retry_after = str(max(1, int((midnight - now).total_seconds())))
         raise HTTPException(
             status_code=429,
             detail="Daily search limit reached. Try again tomorrow.",
-            headers={"Retry-After": retry_after},
+            headers={"Retry-After": str(seconds_until_utc_midnight())},
         )
 
 
@@ -162,6 +156,17 @@ def _decode_history_cursor(cursor: str) -> tuple[datetime.datetime, uuid.UUID]:
         raise HTTPException(status_code=422, detail="Invalid history cursor") from exc
 
 
+def _filters_dict(raw) -> dict | None:
+    """A stored `filters` value as a dict. The pool decodes jsonb, so a string is a
+    double-encoded row."""
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            return None
+    return raw if isinstance(raw, dict) else None
+
+
 @router.get("/searches", response_model=SearchHistoryResponse)
 async def list_searches(
     limit: int = Query(default=50, ge=1, le=50),
@@ -170,9 +175,7 @@ async def list_searches(
     user: AuthUser = Depends(get_current_user),
 ) -> SearchHistoryResponse:
     """Return one cursor-paginated page of the user's search history."""
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     cursor_values = _decode_history_cursor(cursor) if cursor else None
     cursor_created_at = cursor_values[0] if cursor_values else None
@@ -199,16 +202,6 @@ async def list_searches(
         logger.error("list_searches query failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
 
-    def _parse_filters(raw) -> dict | None:
-        if raw is None:
-            return None
-        if isinstance(raw, dict):
-            return raw
-        try:
-            return json.loads(raw)
-        except Exception:
-            return None
-
     has_more = len(rows) > limit
     page_rows = rows[:limit]
     next_cursor = None
@@ -221,7 +214,7 @@ async def list_searches(
             SearchSummary(
                 id=str(row["id"]),
                 query=row["query"],
-                filters=_parse_filters(row["filters"]),
+                filters=_filters_dict(row["filters"]),
                 result_count=row["result_count"],
                 created_at=row["created_at"].isoformat(),
             )
@@ -330,27 +323,47 @@ _RESTORE_PASSAGE_SQL = f"""
 """
 
 
-def saved_source(row, content: str | None, access, facts) -> ChunkSource:
-    """A stored passage row (`_RESTORE_COLUMNS`) as the `source` a result card reads:
-    reader access, source link and credit (#265, 2.4e), then the facts and passage
-    fields (2.4a), whose author, from the document or its work, replaces the row's.
-    Shared by history restore and the curated examples (`routes/examples.py`)."""
+async def passage_extras(pool, rows):
+    """What stored passage rows show beyond their text: footnotes, headings (issue #445)
+    and facts (2.4a), the first two by chunk id. Each lookup is best-effort and bounded,
+    and the three run together."""
+    notes, marks, (facts, _) = await asyncio.gather(
+        fetch_footnotes(pool, [
+            (str(row["chunk_id"]), row["content"]) for row in rows
+            if has_footnotes(row["collection"], row["document_title"])
+        ]),
+        fetch_headings(pool, [(str(row["chunk_id"]), row["content"]) for row in rows]),
+        document_facts.fetch_best_effort(pool, [str(row["chunk_id"]) for row in rows]),
+    )
+    return notes, marks, facts
+
+
+def source_fields(row, content: str | None, access, facts) -> dict:
+    """A stored passage row as the `source` fields every card shares
+    (`models.search.PassageSource`): reader access, source link and credit (#265, 2.4e),
+    then the facts and passage fields (2.4a), whose author, from the document or its work,
+    replaces the row's."""
     passage = facts.get(str(row["chunk_id"]))
     card_access = access_fields(access, row["document_id"], row["unit_label"],
                                 chunk_id=row["chunk_id"], content=content)
-    return ChunkSource(**{
+    return {
         "collection": row["collection"],
         "document_title": row["document_title"],
         "author": row["author"],
         "reference": row["reference"],
         "document_id": str(row["document_id"]),
-        "position": row["position"],
         "anchor": row["anchor"],
         "chapter_key": row["chapter_key"],
         "unit_label": row["unit_label"],
         **card_access,
         **(passage.source_fields(card_access["source_credit"]) if passage else {}),
-    })
+    }
+
+
+def saved_source(row, content: str | None, access, facts) -> ChunkSource:
+    """A stored passage row (`_RESTORE_COLUMNS`) as the `source` a result card reads.
+    Shared by history restore and the curated examples (`routes/examples.py`)."""
+    return ChunkSource(position=row["position"], **source_fields(row, content, access, facts))
 
 
 @router.get("/searches/{search_id}/results", response_model=SearchResultsResponse)
@@ -360,14 +373,9 @@ async def get_search_results(
 ) -> SearchResultsResponse:
     """Return stored chunk results for a completed search."""
     # Validate that search_id is a well-formed UUID
-    try:
-        search_uuid = uuid.UUID(search_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid search_id: must be a UUID")
+    search_uuid = parse_uuid(search_id, "search_id")
 
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     try:
         async with asyncio.timeout(8):
@@ -388,16 +396,7 @@ async def get_search_results(
                     pool, found, schema, _RESTORE_PASSAGE_SQL)
 
             rows, (resolutions, targets) = await corpus_schema.run_with_fallback(saved, pool)
-            # What each saved result shows: its own row, or the passage it moved to.
-            # Removed results show no text, so they take no context, notes or facts.
-            shown = {}
-            for row in rows:
-                resolution = resolutions.get(str(row["chunk_id"]), corpus_lifecycle.CURRENT)
-                if resolution.status == "removed":
-                    continue
-                target = (targets.get(resolution.redirect.chunk_id)
-                          if resolution.status == "moved" else None)
-                shown[str(row["chunk_id"])] = target or row
+            shown = corpus_lifecycle.shown_rows(rows, resolutions, targets)
             # Inside the timeout on purpose: these are more round trips on the same
             # pool, and the block exists so a saturated pool cannot leave History
             # loading indefinitely. Outside it, a stall here would hang the request
@@ -415,29 +414,11 @@ async def get_search_results(
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
 
     # Outside the restore deadline: optional notes must never turn a restore into a
-    # 504. `fetch_footnotes` bounds itself and falls back to none, as do the headings
-    # (issue #445) and the facts (2.4a); the three run together, so the wait after the
-    # deadline is the slowest one's, never their sum.
-    notes, marks, (facts, _) = await asyncio.gather(
-        fetch_footnotes(pool, [
-            (str(row["chunk_id"]), row["content"]) for row in shown.values()
-            if has_footnotes(row["collection"], row["document_title"])
-        ]),
-        fetch_headings(pool, [
-            (str(row["chunk_id"]), row["content"]) for row in shown.values()
-        ]),
-        document_facts.fetch_best_effort(pool, [
-            str(row["chunk_id"]) for row in shown.values()
-        ]),
-    )
+    # 504. Each lookup bounds itself, so the wait is the slowest one's.
+    notes, marks, facts = await passage_extras(pool, list(shown.values()))
+    saved_filters = _filters_dict(search_row.get("filters"))
+    filters = saved_filters or {}
 
-    saved_filters = (
-        search_row.get("filters")
-        if isinstance(search_row.get("filters"), dict)
-        else json.loads(search_row.get("filters"))
-        if search_row.get("filters")
-        else None
-    )
     def source(row, content: str | None) -> ChunkSource:
         return saved_source(row, content, access, facts)
 
@@ -478,30 +459,20 @@ async def get_search_results(
         )
 
     delivery_outcome = (
-        saved_filters.get("delivery_outcome")
-        if isinstance(saved_filters, dict)
-        and saved_filters.get("quota") == 10
-        and saved_filters.get("delivery_outcome") in {"complete", "underfilled", "minimum_floor"}
+        filters.get("delivery_outcome")
+        if filters.get("quota") == 10
+        and filters.get("delivery_outcome") in {"complete", "underfilled", "minimum_floor"}
         else None
     )
     try:
-        outcome = PersistedSearchOutcome(saved_filters.get("outcome"))
-    except (TypeError, ValueError, AttributeError):
+        outcome = PersistedSearchOutcome(filters.get("outcome"))
+    except (TypeError, ValueError):
         outcome = None
     saved_collections = {
-        collection
-        for collection in (
-            saved_filters.get("collections", [])
-            if isinstance(saved_filters, dict)
-            else []
-        )
+        collection for collection in filters.get("collections", [])
         if isinstance(collection, str) and collection in VALID_COLLECTIONS
     }
-    raw_collection_outcomes = (
-        saved_filters.get("collection_outcomes")
-        if isinstance(saved_filters, dict)
-        else None
-    )
+    raw_collection_outcomes = filters.get("collection_outcomes")
     collection_outcomes = None
     if outcome is not None and isinstance(raw_collection_outcomes, dict):
         collection_outcomes = {}
@@ -532,14 +503,9 @@ async def delete_search(
     user: AuthUser = Depends(get_current_user),
 ) -> Response:
     """Delete a search (and its retrievals, via cascade) owned by the user."""
-    try:
-        search_uuid = uuid.UUID(search_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid search_id: must be a UUID")
+    search_uuid = parse_uuid(search_id, "search_id")
 
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     try:
         result = await pool.execute(

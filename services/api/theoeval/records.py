@@ -70,6 +70,7 @@ Access = Literal["full", "excerpt"]
 Lifecycle = Literal["live", "retired", "moved", "removed", "held"]
 RetrievalPathName = Literal["fts", "query", "hyde"]
 Decision = Literal["kept", "added", "dropped", "merged", "not_selected", "attached"]
+CUTS = ("dropped", "merged", "not_selected")  # the decisions that remove a passage; readapi.py formats it into SQL
 Billing = Literal["fake", "subscription", "paid"]
 JudgeTask = Literal["passage", "set", "preference"]
 JudgeBackend = Literal["synthetic", "claude-subscription"]
@@ -117,8 +118,7 @@ class Assertion(BaseModel):
 class Case(Record):
     """One benchmark question, how it is searched, and how its results are scored.
 
-    ``profile`` picks the scoring (open question, exact lookup, known gap); ``focused`` is
-    the retrieval shape, which follows from quota 10 exactly as ``resolve_search_plan`` does.
+    ``profile`` picks the scoring (open question, exact lookup, known gap).
 
     ``collections``, ``quota`` and ``scopes`` left as None mean "the production default a
     fresh visitor gets", resolved per run into the Manifest, never frozen here.
@@ -154,11 +154,6 @@ class Case(Record):
         if self.quota == 10 and (self.collections is None or len(self.collections) != 1):
             raise ValueError("quota 10 is focused search: exactly one collection (CLAUDE.md section 18)")
         return self
-
-    @property
-    def focused(self) -> bool:
-        """Retrieval shape, derived as the API derives it; separate from the scoring profile."""
-        return self.quota == 10
 
 
 # --- Arm and Manifest -----------------------------------------------------------------
@@ -538,8 +533,3 @@ class Score(Record):
         if self.interval is not None and self.baseline_arm_id is None:
             raise ValueError("an interval is paired; name baseline_arm_id")
         return self
-
-
-RECORD_TYPES: dict[str, type[Record]] = {
-    t.KIND: t for t in (Case, Manifest, Attempt, Passage, StageEvent, ProviderSpan, Judgment, Score)
-}

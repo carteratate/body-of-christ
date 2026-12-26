@@ -84,12 +84,7 @@ export function useAuthenticatedSearchRoute({
       // Only a route that moved off a restored search (browser Back to a bare
       // /search entry) leaves it. Arriving at bare /search keeps whatever the
       // held runtime shows, restored or live, and the write below names it.
-      if (previousRestoreId
-        && (snapshot.status === "restoring"
-          || snapshot.status === "restored-passages"
-          || (snapshot.status === "failure" && snapshot.failure.kind === "restore"))) {
-        experience.send({ type: "leave-restore" });
-      }
+      if (previousRestoreId) experience.send({ type: "leave-restore" });
     }
     // The URL names what the page holds: the saved search once a live one
     // completes, nothing while a new one runs (so a stale `?restore=` cannot

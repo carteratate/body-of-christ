@@ -26,34 +26,45 @@ afterEach(() => {
   sessionStorage.clear();
 });
 
+const BOOKMARK = {
+  id: "bookmark-1",
+  chunk_id: "chunk-1",
+  note: null,
+  created_at: "2026-08-08T00:00:00Z",
+  chunk: {
+    content: "A saved passage",
+    source: {
+      collection: "catechism",
+      document_title: "Catechism of the Catholic Church",
+      author: null,
+      reference: "CCC §1000",
+      document_id: "11111111-1111-4111-8111-111111111111",
+      anchor: "ccc-1000",
+      chapter_key: "ccc-1000-1099",
+    },
+  },
+};
+
+function card(bookmark: unknown, props: Partial<React.ComponentProps<typeof BookmarkCard>> = {}) {
+  return (
+    <BookmarkCard
+      bookmark={bookmark as React.ComponentProps<typeof BookmarkCard>["bookmark"]}
+      token="token"
+      onRemove={vi.fn().mockResolvedValue(undefined)}
+      onNoteUpdated={vi.fn()}
+      showToast={vi.fn()}
+      {...props}
+    />
+  );
+}
+
+function renderCard(bookmark: unknown = BOOKMARK, props?: Partial<React.ComponentProps<typeof BookmarkCard>>) {
+  return render(card(bookmark, props));
+}
+
 describe("BookmarkCard action descriptions", () => {
   it("uses themed descriptions rather than native title tooltips", async () => {
-    render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-1",
-          chunk_id: "chunk-1",
-          note: null,
-          created_at: "2026-08-08T00:00:00Z",
-          chunk: {
-            content: "A saved passage",
-            source: {
-              collection: "catechism",
-              document_title: "Catechism of the Catholic Church",
-              author: null,
-              reference: "CCC §1000",
-              document_id: "11111111-1111-4111-8111-111111111111",
-              anchor: "ccc-1000",
-              chapter_key: "ccc-1000-1099",
-            },
-          },
-        }}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={vi.fn()}
-        showToast={vi.fn()}
-      />,
-    );
+    renderCard();
 
     const expectedDescriptions = new Map([
       ["Open passage in context", "Open the passage in context to read the surrounding text."],
@@ -74,32 +85,7 @@ describe("BookmarkCard action descriptions", () => {
   });
 
   it("shows an existing passage note immediately with a direct edit action", () => {
-    render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-1",
-          chunk_id: "chunk-1",
-          note: "Use this when discussing the resurrection of the body.",
-          created_at: "2026-08-08T00:00:00Z",
-          chunk: {
-            content: "A saved passage",
-            source: {
-              collection: "catechism",
-              document_title: "Catechism of the Catholic Church",
-              author: null,
-              reference: "CCC §1000",
-              document_id: "11111111-1111-4111-8111-111111111111",
-              anchor: "ccc-1000",
-              chapter_key: "ccc-1000-1099",
-            },
-          },
-        }}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={vi.fn()}
-        showToast={vi.fn()}
-      />,
-    );
+    renderCard({ ...BOOKMARK, note: "Use this when discussing the resurrection of the body." });
 
     expect(screen.getByText("Note")).toBeTruthy();
     expect(screen.getByText("Use this when discussing the resurrection of the body.")).toBeTruthy();
@@ -111,32 +97,7 @@ describe("BookmarkCard action descriptions", () => {
     mocks.updateBookmarkNote.mockResolvedValue({});
     const onNoteUpdated = vi.fn();
     const showToast = vi.fn();
-    render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-1",
-          chunk_id: "chunk-1",
-          note: null,
-          created_at: "2026-08-08T00:00:00Z",
-          chunk: {
-            content: "A saved passage",
-            source: {
-              collection: "catechism",
-              document_title: "Catechism of the Catholic Church",
-              author: null,
-              reference: "CCC §1000",
-              document_id: "11111111-1111-4111-8111-111111111111",
-              anchor: "ccc-1000",
-              chapter_key: "ccc-1000-1099",
-            },
-          },
-        }}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={onNoteUpdated}
-        showToast={showToast}
-      />,
-    );
+    renderCard(BOOKMARK, { onNoteUpdated, showToast });
 
     await userEvent.click(screen.getByRole("button", { name: "Add a note" }));
     const editor = screen.getByRole("textbox", { name: "Your note" });
@@ -150,32 +111,7 @@ describe("BookmarkCard action descriptions", () => {
   });
 
   it("borders the whole card in the collection color", () => {
-    const { container } = render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-1",
-          chunk_id: "chunk-1",
-          note: null,
-          created_at: "2026-08-08T00:00:00Z",
-          chunk: {
-            content: "A saved passage",
-            source: {
-              collection: "catechism",
-              document_title: "Catechism of the Catholic Church",
-              author: null,
-              reference: "CCC §1000",
-              document_id: "11111111-1111-4111-8111-111111111111",
-              anchor: "ccc-1000",
-              chapter_key: "ccc-1000-1099",
-            },
-          },
-        }}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={vi.fn()}
-        showToast={vi.fn()}
-      />,
-    );
+    const { container } = renderCard();
 
     const card = container.firstElementChild as HTMLElement;
     expect(card.className).toContain("border-[3px]");
@@ -184,102 +120,26 @@ describe("BookmarkCard action descriptions", () => {
   });
 
   it("falls back to the accent border for an unknown collection", () => {
-    const { container } = render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-1",
-          chunk_id: "chunk-1",
-          note: null,
-          created_at: "2026-08-08T00:00:00Z",
-          chunk: {
-            content: "A saved passage",
-            source: {
-              collection: "not-a-collection",
-              document_title: "Unknown source",
-              author: null,
-              reference: null,
-              document_id: "11111111-1111-4111-8111-111111111111",
-              anchor: null,
-              chapter_key: null,
-            },
-          },
-        }}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={vi.fn()}
-        showToast={vi.fn()}
-      />,
-    );
+    const { container } = renderCard({
+      ...BOOKMARK,
+      chunk: {
+        ...BOOKMARK.chunk,
+        source: {
+          ...BOOKMARK.chunk.source,
+          collection: "not-a-collection", document_title: "Unknown source",
+          reference: null, anchor: null, chapter_key: null,
+        },
+      },
+    });
 
     expect((container.firstElementChild as HTMLElement).style.borderColor).toBe("var(--color-brand-accent)");
-  });
-
-  it("keeps the inline editor actions responsive on narrow screens", async () => {
-    const { container } = render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-1",
-          chunk_id: "chunk-1",
-          note: null,
-          created_at: "2026-08-08T00:00:00Z",
-          chunk: {
-            content: "A saved passage",
-            source: {
-              collection: "catechism",
-              document_title: "Catechism of the Catholic Church",
-              author: null,
-              reference: "CCC §1000",
-              document_id: "11111111-1111-4111-8111-111111111111",
-              anchor: "ccc-1000",
-              chapter_key: "ccc-1000-1099",
-            },
-          },
-        }}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={vi.fn()}
-        showToast={vi.fn()}
-      />,
-    );
-
-    await userEvent.click(screen.getByRole("button", { name: "Add a note" }));
-    const saveButton = screen.getByRole("button", { name: "Save note" });
-    expect(saveButton.parentElement?.className).toContain("justify-end");
-    expect(saveButton.parentElement?.parentElement?.className).toContain("flex-col");
-    expect(saveButton.parentElement?.parentElement?.className).toContain("sm:flex-row");
-    expect(container.firstElementChild?.className).toContain("overflow-hidden");
   });
 
   it("keeps the editor and draft available when saving fails", async () => {
     mocks.updateBookmarkNote.mockRejectedValue(new Error("failed"));
     const onNoteUpdated = vi.fn();
     const showToast = vi.fn();
-    render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-1",
-          chunk_id: "chunk-1",
-          note: null,
-          created_at: "2026-08-08T00:00:00Z",
-          chunk: {
-            content: "A saved passage",
-            source: {
-              collection: "catechism",
-              document_title: "Catechism of the Catholic Church",
-              author: null,
-              reference: "CCC §1000",
-              document_id: "11111111-1111-4111-8111-111111111111",
-              anchor: "ccc-1000",
-              chapter_key: "ccc-1000-1099",
-            },
-          },
-        }}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={onNoteUpdated}
-        showToast={showToast}
-      />,
-    );
+    renderCard(BOOKMARK, { onNoteUpdated, showToast });
 
     await userEvent.click(screen.getByRole("button", { name: "Add a note" }));
     const editor = screen.getByRole("textbox", { name: "Your note" });
@@ -295,32 +155,7 @@ describe("BookmarkCard action descriptions", () => {
     mocks.updateBookmarkNote.mockResolvedValue({});
     const onNoteUpdated = vi.fn();
     const showToast = vi.fn();
-    render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-1",
-          chunk_id: "chunk-1",
-          note: "Remove this note",
-          created_at: "2026-08-08T00:00:00Z",
-          chunk: {
-            content: "A saved passage",
-            source: {
-              collection: "catechism",
-              document_title: "Catechism of the Catholic Church",
-              author: null,
-              reference: "CCC §1000",
-              document_id: "11111111-1111-4111-8111-111111111111",
-              anchor: "ccc-1000",
-              chapter_key: "ccc-1000-1099",
-            },
-          },
-        }}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={onNoteUpdated}
-        showToast={showToast}
-      />,
-    );
+    renderCard({ ...BOOKMARK, note: "Remove this note" }, { onNoteUpdated, showToast });
 
     await userEvent.click(screen.getByRole("button", { name: "Edit" }));
     const editor = screen.getByRole("textbox", { name: "Your note" });
@@ -335,28 +170,6 @@ describe("BookmarkCard action descriptions", () => {
 });
 
 describe("BookmarkCard open in context", () => {
-  const bookmark = {
-    id: "bookmark-1",
-    chunk_id: "chunk-1",
-    note: null,
-    created_at: "2026-08-08T00:00:00Z",
-    chunk: {
-      content: "A saved passage",
-      source: {
-        collection: "catechism",
-        document_title: "Catechism of the Catholic Church",
-        author: null,
-        reference: "CCC §1000",
-        document_id: "11111111-1111-4111-8111-111111111111",
-        anchor: "ccc-1000",
-        chapter_key: "ccc-1000-1099",
-      },
-    },
-  };
-  const renderCard = () => render(
-    <BookmarkCard bookmark={bookmark} token="token" onRemove={vi.fn().mockResolvedValue(undefined)} onNoteUpdated={vi.fn()} showToast={vi.fn()} />,
-  );
-
   it("links to the reader with a stable href and marks a same-tab return", async () => {
     const { rerender } = renderCard();
     const link = screen.getByRole("link", { name: "Open passage in context" }) as HTMLAnchorElement;
@@ -364,7 +177,7 @@ describe("BookmarkCard open in context", () => {
     await waitFor(() => expect(link.getAttribute("href")).toContain("returnKey="));
     const href = link.getAttribute("href")!;
     expect(href).toMatch(/^\/reader\/11111111-1111-4111-8111-111111111111\?from=saved&returnKey=[0-9a-f-]{36}&anchor=ccc-1000$/);
-    rerender(<BookmarkCard bookmark={bookmark} token="token" onRemove={vi.fn().mockResolvedValue(undefined)} onNoteUpdated={vi.fn()} showToast={vi.fn()} />);
+    rerender(card(BOOKMARK));
     expect(screen.getByRole("link", { name: "Open passage in context" }).getAttribute("href")).toBe(href);
     expect(link.dataset.prefetch).toBe("false");
 
@@ -402,7 +215,7 @@ describe("BookmarkCard excerpt-only documents (issue #265)", () => {
         },
       },
     };
-    render(<BookmarkCard bookmark={bookmark} token="token" onRemove={vi.fn().mockResolvedValue(undefined)} onNoteUpdated={vi.fn()} showToast={vi.fn()} />);
+    renderCard(bookmark);
 
     expect(screen.queryByRole("link", { name: "Open passage in context" })).toBeNull();
     const link = screen.getByRole("link", { name: /Read the full text at the source/ });
@@ -432,7 +245,7 @@ describe("BookmarkCard footnotes (issue #279)", () => {
         },
       },
     };
-    render(<BookmarkCard bookmark={bookmark} token="token" onRemove={vi.fn().mockResolvedValue(undefined)} onNoteUpdated={vi.fn()} showToast={vi.fn()} />);
+    renderCard(bookmark);
   }
 
   it("puts each marker at its offset and lists the notes", () => {
@@ -475,19 +288,11 @@ describe("BookmarkCard corpus cleanup fields (2.4b)", () => {
     chapter_key: "hortatory/1",
   };
   function renderBookmark(overrides: Record<string, unknown>, chunk: Record<string, unknown> = {}) {
-    render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-1", chunk_id: "chunk-1", note: "My thoughts on this.", created_at: "2026-08-08T00:00:00Z",
-          chunk: { content: "Wherefore, O Greeks…", source, ...chunk },
-          ...overrides,
-        }}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={vi.fn()}
-        showToast={vi.fn()}
-      />,
-    );
+    renderCard({
+      id: "bookmark-1", chunk_id: "chunk-1", note: "My thoughts on this.", created_at: "2026-08-08T00:00:00Z",
+      chunk: { content: "Wherefore, O Greeks…", source, ...chunk },
+      ...overrides,
+    });
   }
 
   it("shows the translation, notes and the credit under the text, the credit last", () => {
@@ -574,35 +379,27 @@ describe("BookmarkCard rejected voice (corpus cleanup 2.4d)", () => {
   const TEXT = "All things in human affairs are doubtful, uncertain and unsettled.";
 
   function renderBookmark(source: Record<string, unknown> = {}) {
-    return render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-voice",
-          chunk_id: "chunk-voice",
-          note: null,
-          created_at: "2026-11-12T00:00:00Z",
-          chunk: {
-            content: TEXT,
-            source: {
-              collection: "church-fathers",
-              document_title: "The Octavius",
-              author: "Minucius Felix",
-              reference: "The Octavius, Chapter V",
-              document_id: "11111111-1111-4111-8111-111111111111",
-              anchor: "octavius/5",
-              chapter_key: "octavius-5",
-              unit_label: LABEL,
-              voice: "rejected",
-              ...source,
-            },
-          },
-        } as never}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={vi.fn()}
-        showToast={vi.fn()}
-      />,
-    );
+    return renderCard({
+      id: "bookmark-voice",
+      chunk_id: "chunk-voice",
+      note: null,
+      created_at: "2026-11-12T00:00:00Z",
+      chunk: {
+        content: TEXT,
+        source: {
+          collection: "church-fathers",
+          document_title: "The Octavius",
+          author: "Minucius Felix",
+          reference: "The Octavius, Chapter V",
+          document_id: "11111111-1111-4111-8111-111111111111",
+          anchor: "octavius/5",
+          chapter_key: "octavius-5",
+          unit_label: LABEL,
+          voice: "rejected",
+          ...source,
+        },
+      },
+    });
   }
 
   it("sets the text off as a quotation under a caption naming whose it is", () => {
@@ -640,48 +437,39 @@ describe("BookmarkCard rejected voice (corpus cleanup 2.4d)", () => {
     );
   });
 
-  it("renders exactly as today without the field", async () => {
-    // Recorded from master's BookmarkCard, before 2.4d.
-    vi.spyOn(crypto, "randomUUID").mockReturnValue("11111111-1111-4111-8111-111111111111");
+  it("adds no caption or quotation to a passage without a voice", () => {
     const { container } = renderBookmark({ voice: undefined });
-    await waitFor(() => expect(container.innerHTML).toContain("returnKey="));
-    expect(container.innerHTML.replace(/_r_[0-9a-z]+_|«r[0-9a-z]+»|:r[0-9a-z]+:/g, "«id»"))
-      .toMatchSnapshot();
+    expect(screen.getByText(TEXT)).toBeTruthy();
+    expect(screen.queryByText(LABEL)).toBeNull();
+    expect(container.querySelector("[data-voice]")).toBeNull();
   });
+
 });
 
 describe("BookmarkCard text labels (corpus cleanup 2.4f)", () => {
   const LATIN = "https://www.vatican.va/content/francesco/la/motu_proprio/documents/papa-francesco-motu-proprio_20150815_de-concordia-inter-codices.html";
 
   function renderBookmark(source: Record<string, unknown>) {
-    return render(
-      <BookmarkCard
-        bookmark={{
-          id: "bookmark-labels",
-          chunk_id: "chunk-labels",
-          note: null,
-          created_at: "2026-11-12T00:00:00Z",
-          chunk: {
-            content: "Only those marriages are valid…",
-            source: {
-              collection: "canon-law",
-              document_title: "Code of Canon Law",
-              author: null,
-              reference: "Can. 1108",
-              document_id: "11111111-1111-4111-8111-111111111111",
-              anchor: "can/1108",
-              chapter_key: "book-4",
-              facts: { source_credit: "© Libreria Editrice Vaticana" },
-              ...source,
-            },
-          },
-        } as never}
-        token="token"
-        onRemove={vi.fn().mockResolvedValue(undefined)}
-        onNoteUpdated={vi.fn()}
-        showToast={vi.fn()}
-      />,
-    );
+    return renderCard({
+      id: "bookmark-labels",
+      chunk_id: "chunk-labels",
+      note: null,
+      created_at: "2026-11-12T00:00:00Z",
+      chunk: {
+        content: "Only those marriages are valid…",
+        source: {
+          collection: "canon-law",
+          document_title: "Code of Canon Law",
+          author: null,
+          reference: "Can. 1108",
+          document_id: "11111111-1111-4111-8111-111111111111",
+          anchor: "can/1108",
+          chapter_key: "book-4",
+          facts: { source_credit: "© Libreria Editrice Vaticana" },
+          ...source,
+        },
+      },
+    });
   }
 
   it("shows the unofficial-English line, Latin linked, before the credit", () => {

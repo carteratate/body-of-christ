@@ -1,14 +1,8 @@
 "use client";
 
 import { GOLD_LIFT } from "@/lib/lift";
-import { useLayoutEffect, useRef, useSyncExternalStore, type KeyboardEvent } from "react";
-
-const subscribeNever = () => () => {};
-
-/** False in the server render and during hydration, true once the browser has the bar. */
-function useHydrated() {
-  return useSyncExternalStore(subscribeNever, () => true, () => false);
-}
+import { useHydrated } from "@/lib/useHydrated";
+import { useLayoutEffect, useRef, type KeyboardEvent } from "react";
 
 /** Size the box to its text, or to its hint when empty. */
 function fitToContent(el: HTMLTextAreaElement) {

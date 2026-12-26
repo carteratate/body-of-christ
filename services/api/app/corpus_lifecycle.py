@@ -25,6 +25,7 @@ from fastapi import HTTPException
 
 from app.corpus_schema import CorpusSchema
 from app.models.corpus import Redirect, Tombstone
+from app.reader_access import http_url
 
 logger = logging.getLogger(__name__)
 
@@ -39,10 +40,6 @@ _ELSEWHERE_PASSAGE_REASONS = frozenset({"awaiting-permission"})
 _ELSEWHERE_COUNCIL_PASSAGE_REASONS = frozenset({"translation-in-preparation"})
 _ELSEWHERE_CANON_PASSAGE_REASONS = frozenset({"translation-in-preparation"})
 _RETIRED_SUFFIX = "#retired-"
-
-
-def _http_url(value) -> str | None:
-    return value if isinstance(value, str) and value.startswith(("https://", "http://")) else None
 
 
 def read_elsewhere_url(reason_code: str, collection: str | None, document_scope: bool,
@@ -65,7 +62,7 @@ def read_elsewhere_url(reason_code: str, collection: str | None, document_scope:
         latin = (metadata or {}).get("official_latin_urls")
         if not anchor or not isinstance(latin, dict):
             return None
-        return _http_url(latin.get(anchor.split(_RETIRED_SUFFIX, 1)[0]))
+        return http_url(latin.get(anchor.split(_RETIRED_SUFFIX, 1)[0]))
     if document_scope:
         allowed = reason_code in _ELSEWHERE_DOCUMENT_REASONS
     else:
@@ -74,7 +71,7 @@ def read_elsewhere_url(reason_code: str, collection: str | None, document_scope:
     if not allowed:
         return None
     metadata = metadata or {}
-    return _http_url(metadata.get("held_text_url")) or _http_url(metadata.get("url"))
+    return http_url(metadata.get("held_text_url")) or http_url(metadata.get("url"))
 
 
 def tombstone(row) -> Tombstone:
@@ -460,3 +457,18 @@ class CorpusLifecycleError(HTTPException):
             self.body = {"detail": "moved",
                          "redirect": resolution.redirect.model_dump(mode="json")}
         self.resolution = resolution
+
+
+def shown_rows(rows, resolutions, targets) -> dict:
+    """What each saved row shows, by its own chunk id, from `resolve_saved`'s answers: the
+    row itself, or the passage it moved to. A removed passage shows no text, so it has no
+    entry and takes no context, notes or facts."""
+    shown = {}
+    for row in rows:
+        resolution = resolutions.get(str(row["chunk_id"]), CURRENT)
+        if resolution.status == "removed":
+            continue
+        target = (targets.get(resolution.redirect.chunk_id)
+                  if resolution.status == "moved" else None)
+        shown[str(row["chunk_id"])] = target or row
+    return shown

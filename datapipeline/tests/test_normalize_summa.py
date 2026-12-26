@@ -1,10 +1,11 @@
-from normalize.summa import expand_apparatus, PART_NAMES
+from normalize.summa import expand_apparatus
 
 
 def test_expands_question_article_brackets():
     assert expand_apparatus("as we shall explain further on (TP, Q[7], AA[3],4).") \
         == "as we shall explain further on (Third Part, Q. 7, Aa. 3, 4)."
     assert expand_apparatus("as stated above (A[1]).") == "as stated above (A. 1)."
+    assert expand_apparatus("(FS, Q[1])") == "(First Part of the Second Part, Q. 1)"
 
 
 def test_expands_question_ranges():
@@ -17,7 +18,3 @@ def test_drops_editorial_bracket_star():
 
 def test_fixes_period_after_label():
     assert expand_apparatus("Question. 102 - OF THE CAUSES") == "Question 102 - OF THE CAUSES"
-
-
-def test_part_names_present():
-    assert PART_NAMES["FS"] == "First Part of the Second Part"

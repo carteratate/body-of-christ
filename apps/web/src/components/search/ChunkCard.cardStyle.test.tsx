@@ -9,18 +9,9 @@ import type { ChunkResult } from "@/lib/api";
 import { RESULT_CARD_STYLE_KEY, resetResultCardStyleForTests, setResultCardStyle } from "@/lib/result-card-style";
 
 vi.mock("next/link", () => import("@/test/next-link-mock"));
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
-  useSearchParams: () => new URLSearchParams(),
-}));
-vi.mock("@/components/layout/AppShell", () => ({
-  useAppContext: () => ({ bookmarkIds: {}, setBookmarkForChunk: vi.fn() }),
-}));
-vi.mock("@/lib/analytics", () => ({
-  trackDocumentOpened: vi.fn(), trackPassageCopied: vi.fn(), trackPassageExpanded: vi.fn(),
-  trackPassageSaved: vi.fn(), trackPassageUnsaved: vi.fn(), trackExplanationOpened: vi.fn(),
-  trackExternalSourceOpened: vi.fn(),
-}));
+vi.mock("next/navigation", () => import("@/test/chunk-card-mocks").then((m) => m.navigation));
+vi.mock("@/components/layout/AppShell", () => import("@/test/chunk-card-mocks").then((m) => m.appShell));
+vi.mock("@/lib/analytics", () => import("@/test/chunk-card-mocks").then((m) => m.analytics));
 
 const RESULT = {
   chunk_id: "00000000-0000-0000-0000-000000000001",

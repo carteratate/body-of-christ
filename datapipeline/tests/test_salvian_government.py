@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from ingest import salvian_government as sg
-from ocr.fixes import TEXTS_DIR, read_text
+from ocr.fixes import read_text
 
 
 def _text(*paragraphs: str) -> dict:
@@ -54,8 +54,6 @@ def test_a_text_not_opening_at_the_preface_stops_the_build():
         sg.sections(_text(*_work()[1:]))
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{sg.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_work_builds():
     doc = sg.build_document()
     assert (doc.author, doc.collection, doc.year) == (
@@ -69,8 +67,6 @@ def test_the_work_builds():
     assert doc.notes == sg.NOTE
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{sg.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_text_passed_its_gate():
     assert read_text(sg.WORK)["gate"] == "pass"
 

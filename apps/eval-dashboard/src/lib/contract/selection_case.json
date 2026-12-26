@@ -579,15 +579,6 @@
      3,
      3
     ],
-    "demoted": [
-     "legacy-007-catechism-6",
-     "legacy-007-church-law-4"
-    ],
-    "promoted": [
-     "legacy-007-councils-7",
-     "legacy-007-papal-2",
-     "legacy-007-church-fathers-2"
-    ],
     "removed": [
      "legacy-007-bible-0",
      "legacy-007-church-law-0",
@@ -610,8 +601,6 @@
      3,
      2
     ],
-    "demoted": [],
-    "promoted": [],
     "removed": [
      "legacy-007-catechism-6",
      "legacy-007-theologians-4"
@@ -626,8 +615,6 @@
    "B-production>C2-no-guarantee": {
     "added": [],
     "added_grades": [],
-    "demoted": [],
-    "promoted": [],
     "removed": [
      "legacy-007-roman-curia-2"
     ],
@@ -646,12 +633,6 @@
      3,
      3
     ],
-    "demoted": [
-     "legacy-007-papal-3",
-     "legacy-007-summa-6",
-     "legacy-007-catechism-6"
-    ],
-    "promoted": [],
     "removed": [
      "legacy-007-theologians-4",
      "legacy-007-bible-3"
@@ -674,12 +655,6 @@
      3,
      3
     ],
-    "demoted": [
-     "legacy-007-church-fathers-5",
-     "legacy-007-summa-4",
-     "legacy-007-papal-3"
-    ],
-    "promoted": [],
     "removed": [
      "legacy-007-church-law-3",
      "legacy-007-theologians-4",
@@ -703,16 +678,6 @@
      3,
      3,
      3
-    ],
-    "demoted": [
-     "legacy-007-papal-4",
-     "legacy-007-councils-7",
-     "legacy-007-catechism-0"
-    ],
-    "promoted": [
-     "legacy-007-theologians-2",
-     "legacy-007-catechism-1",
-     "legacy-007-church-law-4"
     ],
     "removed": [
      "legacy-007-church-law-1",
@@ -738,16 +703,6 @@
      3,
      3
     ],
-    "demoted": [
-     "legacy-007-papal-4",
-     "legacy-007-councils-7",
-     "legacy-007-summa-3"
-    ],
-    "promoted": [
-     "legacy-007-theologians-2",
-     "legacy-007-catechism-1",
-     "legacy-007-church-law-4"
-    ],
     "removed": [
      "legacy-007-church-law-1",
      "legacy-007-church-fathers-2",
@@ -771,16 +726,6 @@
      3,
      3,
      2
-    ],
-    "demoted": [
-     "legacy-007-papal-4",
-     "legacy-007-councils-7",
-     "legacy-007-catechism-0"
-    ],
-    "promoted": [
-     "legacy-007-theologians-2",
-     "legacy-007-catechism-1",
-     "legacy-007-church-law-4"
     ],
     "removed": [
      "legacy-007-church-law-1",
@@ -806,12 +751,6 @@
      3,
      2
     ],
-    "demoted": [
-     "legacy-007-summa-4",
-     "legacy-007-theologians-0",
-     "legacy-007-papal-3"
-    ],
-    "promoted": [],
     "removed": [
      "legacy-007-bible-2",
      "legacy-007-theologians-4",

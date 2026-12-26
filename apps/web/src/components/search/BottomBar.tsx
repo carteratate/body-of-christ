@@ -1,6 +1,6 @@
 "use client";
 
-import type { ScopeExclusions, SearchDraftEvent } from "@/lib/search-draft";
+import type { ScopeEvent, ScopeExclusions } from "@/lib/search-draft";
 import { CollectionToggles } from "./CollectionToggles";
 import { QuotaControl } from "./QuotaControl";
 import { SearchBar } from "./SearchBar";
@@ -11,7 +11,7 @@ interface BottomBarProps {
   activeCollections: readonly string[];
   onToggleCollection: (c: string) => void;
   excluded?: Readonly<Record<string, ScopeExclusions>>;
-  onScopeEvent?: (event: Extract<SearchDraftEvent, { readonly collection: string }>) => void;
+  onScopeEvent?: (event: ScopeEvent) => void;
   quota: number;
   onQuotaChange: (q: number) => void;
   preferenceSaveStatus?: "pending" | "saving" | "saved" | "failed" | null;
@@ -24,7 +24,6 @@ interface BottomBarProps {
   submittedCollections: string[];
   visibleCollections: string[];
   onToggleVisible: (c: string) => void;
-  searchDisabled?: boolean;
 }
 
 // The rule along the bar's top edge (its border-t border-brand-surface). The phone
@@ -47,7 +46,6 @@ export function BottomBar({
   submittedCollections,
   visibleCollections,
   onToggleVisible,
-  searchDisabled = false,
 }: BottomBarProps) {
   if (isSearchActive) {
     return (
@@ -99,7 +97,7 @@ export function BottomBar({
         onChange={onSearchChange}
         onSubmit={onSearch}
         loading={loading}
-        disabled={activeCollections.length === 0 || searchDisabled}
+        disabled={activeCollections.length === 0}
       />
     </div>
   );

@@ -24,20 +24,16 @@ import json
 import types
 from unittest.mock import AsyncMock, patch
 
-import asyncpg
 import pytest
 
 from app import corpus_schema
-from app.db import _init_connection
 from app.rag import pipeline
 from app.rag.compare import judge
 from app.rag.compare.overlap import OverlapReport
 from app.rag.steps.llm_rerank.base import ScoreResult
 from app.rag.steps.passage_role import REJECTED_INSTRUCTION
-from tests.pg_cluster import local_cluster
-from tests.test_corpus_facts_migration import (
-    EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
-)
+from tests.pg_cluster import pool_on
+from tests.test_corpus_facts_migration import corpus_cluster
 
 pytestmark = pytest.mark.real_corpus_schema
 
@@ -76,11 +72,8 @@ QUERY = "does the just man sin in every good work"
 
 @pytest.fixture(scope="module")
 def cluster():
-    with local_cluster("tc-rejected-voice-") as running:
-        running.sql(PRODUCTION_SCHEMA)
-        running.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name,
-                        "0046_collection_keys.sql", "0048_drop_legacy_collection_keys.sql")
-        running.sql(SEED)
+    with corpus_cluster("tc-rejected-voice-", SEED, migrations=(
+            "0046_collection_keys.sql", "0048_drop_legacy_collection_keys.sql")) as running:
         yield running
 
 
@@ -140,10 +133,6 @@ class _Explain:
 async def _search(cluster, *, pipeline_name, cohere_scores=True, listwise_scores=True,
                   degraded=False):
     """Run one search; yield what each model and the client received."""
-    pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=3, statement_cache_size=0, init=_init_connection,
-    )
     seen = types.SimpleNamespace(cohere=_Cohere(), explain=_Explain(), listwise=[],
                                  events=[], results=[])
 
@@ -162,7 +151,7 @@ async def _search(cluster, *, pipeline_name, cohere_scores=True, listwise_scores
         seen.results.append(result)
         return result
 
-    try:
+    async with pool_on(cluster) as pool:
         with (
             patch("app.rag.pipeline._PRODUCTION_PIPELINE", pipeline_name),
             patch("app.rag.pipeline.run_pipeline", run_and_keep),
@@ -188,8 +177,6 @@ async def _search(cluster, *, pipeline_name, cohere_scores=True, listwise_scores
             ):
                 seen.events.append(event)
         yield seen
-    finally:
-        await pool.close()
 
 
 def _assert_reaches_rerankers(seen, ids, *, listwise: bool, cohere_scored: bool):
@@ -220,8 +207,7 @@ def _assert_reaches_outputs(seen, ids):
         assert f"{NOTES[cid]}\nPassage (" in messages[1]["content"]
     # The judge reads the runner's result, as the eval suite does.
     [result] = seen.results
-    report = OverlapReport(shared=[], partial={}, unique={}, rank_divergence={},
-                           score_delta={})
+    report = OverlapReport(shared=[], unique={})
     prompt = judge._build_prompt(QUERY, [result], report)
     for cid in ids:
         assert NOTES[cid] in prompt

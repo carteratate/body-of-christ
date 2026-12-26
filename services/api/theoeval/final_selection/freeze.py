@@ -23,7 +23,7 @@ from typing import Any
 
 from app.rag.steps.types import RankedChunk
 
-from theoeval.artifacts import ArtifactError, _inside_git, atomic_write_text, default_home
+from theoeval.artifacts import ArtifactError, atomic_write_text, safe_home
 from theoeval.final_selection import EXPERIMENT
 from theoeval.hashing import sha256
 
@@ -31,10 +31,7 @@ FORMAT = 1
 
 
 def experiment_dir(home: Path | None = None, *parts: str, experiment: str | None = None) -> Path:
-    root = (home or default_home()).resolve()
-    if (repo := _inside_git(root)) is not None:
-        raise ArtifactError(f"experiment inputs stay outside Git; {root} is inside {repo}")
-    return root.joinpath("experiments", experiment or EXPERIMENT, *parts)
+    return safe_home(home, "experiment inputs stay").joinpath("experiments", experiment or EXPERIMENT, *parts)
 
 
 def canonical(value: Any) -> str:

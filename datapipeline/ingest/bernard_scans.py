@@ -25,16 +25,17 @@ from __future__ import annotations
 import os
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import _MARKS, MAX_CHARS, _mark, roman  # noqa: E402
+from ingest import scan_text  # noqa: E402
+from ingest.scan_text import Para, Section, pack, read_paragraphs  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -43,15 +44,6 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 # Registered under `medieval` until 5.1b.4 renames it; published as `theologians`.
 SOURCE = "medieval"
 AUTHOR = "Bernard of Clairvaux"
-
-
-def _numeral(n: int) -> str:
-    out = ""
-    for value, letters in ((40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
 
 
 @dataclass(frozen=True)
@@ -86,78 +78,17 @@ WORKS = (ON_CONSIDERATION, GRACE_AND_FREE_WILL)
 _PROLOGUE = re.compile(r"^PROLOGUE\.?$")
 _BOOK = re.compile(r"^BOOK ([IVX]+)\.?$")
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
-# A note call: figures set close after a word or its punctuation ("Saints,1", "knowledge '.3",
-# "immeasurable4"), or set off by spaces as the OCR often leaves them ("cut you down? 2 'The
-# children", "the abyss 3 of His judgements", "a den of robbers 1; do", "Jesus Christ.' 6").
-# The text writes its numbers in words, and a section's number opens its paragraph ("1.
-# Well"), so a figure of one or two digits standing alone after a word is a call.
-_CALL = re.compile(r"(?<=[A-Za-z.,;:!?'’\")\]])\d{1,2}(?=[\s.,;:!?'’\")\]]|$)")
-_LONE_CALL = re.compile(r"(?<=\S) \d{1,2}(?=[\s.,;:!?]|$)")
 
 
 def strip_calls(text: str) -> str:
-    """The note calls off. Only the marks themselves (*, †, ‡, …) are taken as Teresa's
-    adapter takes them: Lewis quotes in single marks, so her rules for a mark read as an
-    apostrophe or a letter would eat his closing quotation marks."""
-    text = _LONE_CALL.sub("", _CALL.sub("", text))
-    return re.sub(r"[ ]{2,}", " ", _MARKS.sub(_mark, text)).strip()
+    """The note calls off, figures standing alone ("cut you down? 2 'The children") too: the
+    text writes its numbers in words, and a section's number opens its paragraph ("1. Well").
+    Only the marks themselves (*, †, ‡, …) are taken as Teresa's adapter takes them: Lewis
+    quotes in single marks, so her rules for a mark read as an apostrophe or a letter would
+    eat his closing quotation marks."""
+    return scan_text.strip_calls(text, lone=True)
 
 
-@dataclass
-class _Para:
-    text: str
-    pages: list[str]
-    source: str                                    # the checked passage it opens in
-    also: list[str] = field(default_factory=list)  # the passages it runs on into
-
-    def from_passage(self, passage_id: str) -> bool:
-        return passage_id == self.source or passage_id in self.also
-
-
-@dataclass
-class _Section:
-    key: str
-    label: str
-    short: str
-    paragraphs: list[str] = field(default_factory=list)
-    heads: dict[str, int] = field(default_factory=dict)
-    pages: list[str] = field(default_factory=list)
-
-    def add(self, para: _Para, text: str, level: int | None = None) -> None:
-        self.paragraphs.append(text)
-        if level:
-            self.heads[text] = level
-        for page in para.pages:
-            if page not in self.pages:
-                self.pages.append(page)
-
-
-def _join(paragraph: str, rest: str) -> str:
-    """A paragraph and its continuation in the next passage; a word the printer broke
-    across them ("con-" / "descension") is joined whole."""
-    if re.search(r"[a-z]-$", paragraph) and rest[:1].islower():
-        return paragraph[:-1] + rest
-    return f"{paragraph} {rest}"
-
-
-def read_paragraphs(data: dict) -> list[_Para]:
-    """The work's paragraphs in order; a passage that opens inside the paragraph before it
-    (`continues`) is joined to it. A passage left empty has none."""
-    out: list[_Para] = []
-    for p in data["passages"]:
-        for k, q in enumerate(t.strip() for t in p["text"].split("\n\n")):
-            if not q:
-                continue
-            if k == 0 and p.get("continues") and out:
-                out[-1].text = _join(out[-1].text, q)
-                out[-1].also.append(p["id"])
-                out[-1].pages += [pg for pg in p["pages"] if pg not in out[-1].pages]
-                continue
-            out.append(_Para(q, list(p["pages"]), p["id"]))
-    return out
-
-
-# Single quotation marks the OCR spaced, closed up only where the way a mark faces is plain:
 def _close_quotes(text: str) -> str:
     """Lewis's single quotation marks closed up to what they enclose, read in order through
     the paragraph. A mark inside a word ("Peter's") is an apostrophe. A mark with a space, a
@@ -221,30 +152,30 @@ def _text(para_text: str) -> str:
 
 
 def sections(work: Work, data: dict,
-             trace: list[tuple[_Para, str, str]] | None = None) -> list[_Section]:
+             trace: list[tuple[Para, str, str]] | None = None) -> list[Section]:
     """The Prologue and the chapters, in order. `trace`, where given, gets each paragraph as
     the build sets it: (the paragraph read, its text, its role: text, heading or dropped)."""
     paras = read_paragraphs(data)
     trace = trace if trace is not None else []
     if work.kind == "grace":
         return grace_sections(work, paras, trace)
-    out: list[_Section] = []
-    held: list[tuple[_Para, str]] = []   # a Book's heading, waiting for its first chapter
+    out: list[Section] = []
+    held: list[tuple[Para, str]] = []   # a Book's heading, waiting for its first chapter
     book = chapter = 0
     k = 0
     while k < len(paras):
         para = paras[k]
         plain = strip_calls(para.text)
         if _PROLOGUE.match(plain) and not out:
-            section = _Section("prologue", "Prologue", "Prologue")
+            section = Section("prologue", "Prologue", "Prologue")
             out.append(section)
             section.add(para, "Prologue", 1)
             trace.append((para, "Prologue", "heading"))
         elif m := _BOOK.match(plain):
-            if roman(m.group(1)) != book + 1:
+            if from_roman(m.group(1)) != book + 1:
                 raise ValueError(f"{work.title}: {plain!r} after Book {book}")
             book, chapter = book + 1, 0
-            text = f"BOOK {_numeral(book)}"
+            text = f"BOOK {to_roman(book)}"
             held.append((para, text))
             trace.append((para, text, "heading"))
         elif plain.startswith("[") and held and chapter == 0:
@@ -256,16 +187,16 @@ def sections(work: Work, data: dict,
                     raise ValueError(f"{work.title}: Book {book}'s summary does not close")
                 trace.append((paras[k], paras[k].text, "dropped"))
         elif m := _CHAPTER.match(plain):
-            if not book or roman(m.group(1)) != chapter + 1:
+            if not book or from_roman(m.group(1)) != chapter + 1:
                 raise ValueError(f"{work.title}: {plain!r} after Book {book}, chapter {chapter}")
             if k + 1 >= len(paras):
                 raise ValueError(f"{work.title}: {plain!r} has no title")
             chapter += 1
             title = _text(paras[k + 1].text)
-            where = f"Book {_numeral(book)}, Chapter {_numeral(chapter)}"
+            where = f"Book {to_roman(book)}, Chapter {to_roman(chapter)}"
             # The label drops the title's stop, but not the one of "&c.".
             short_title = title[:-1] if title.endswith(".") and not title.endswith("&c.") else title
-            section = _Section(f"book-{book}/chapter-{chapter}", f"{where}: {short_title}", where)
+            section = Section(f"book-{book}/chapter-{chapter}", f"{where}: {short_title}", where)
             out.append(section)
             for p, text in held:
                 section.add(p, text, 1)
@@ -293,13 +224,13 @@ _GRACE_TITLE = re.compile(r"^THE TREATISE OF ST\. BERNARD CONCERNING GRACE AND F
 _PREFACE = re.compile(r"^PREFACE\.?$")
 
 
-def grace_sections(work: Work, paras: list[_Para],
-                   trace: list[tuple[_Para, str, str]]) -> list[_Section]:
+def grace_sections(work: Work, paras: list[Para],
+                   trace: list[tuple[Para, str, str]]) -> list[Section]:
     """*Concerning Grace and Free Will*: Bernard's Preface (his letter to William of St.
     Thierry, its greeting and text kept), then fourteen chapters, each "CHAPTER I" and its
     title (level-1 and level-2 headings, as the Canticle sermons' are) over the text. The
     book's title over the Preface is left out."""
-    out: list[_Section] = []
+    out: list[Section] = []
     k = 0
     while k < len(paras):
         para = paras[k]
@@ -307,17 +238,17 @@ def grace_sections(work: Work, paras: list[_Para],
         if _GRACE_TITLE.match(plain) and not out:
             trace.append((para, para.text, "dropped"))
         elif _PREFACE.match(plain) and not out:
-            section = _Section("preface", "Preface", "Preface")
+            section = Section("preface", "Preface", "Preface")
             out.append(section)
             section.add(para, "Preface", 1)
             trace.append((para, "Preface", "heading"))
         elif m := _CHAPTER.match(plain):
-            n = roman(m.group(1))
+            n = from_roman(m.group(1))
             if n != len(out) or k + 1 >= len(paras):
                 raise ValueError(f"{work.title}: {plain!r} after chapter {len(out) - 1}")
             title = _text(paras[k + 1].text)
-            where = f"Chapter {_numeral(n)}"
-            section = _Section(f"chapter-{n}", f"{where}: {title.rstrip('.')}", where)
+            where = f"Chapter {to_roman(n)}"
+            section = Section(f"chapter-{n}", f"{where}: {title.rstrip('.')}", where)
             out.append(section)
             section.add(para, plain, 1)
             section.add(paras[k + 1], title, 2)
@@ -337,31 +268,6 @@ def grace_sections(work: Work, paras: list[_Para],
     return out
 
 
-def _pieces(paragraphs: list[str], heads: frozenset[str]) -> list[tuple[int, str]]:
-    """Paragraphs packed up to `MAX_CHARS`, a longer one cut on its own; headings never stand
-    alone: those ending a piece go on with the text under them."""
-    out: list[tuple[int, str]] = []
-    current: list[str] = []
-    first = 0
-    for i, para in enumerate(paragraphs):
-        if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            held = []
-            while current and current[-1] in heads:
-                held.insert(0, current.pop())
-            if current:
-                out.append((first, "\n\n".join(current)))
-            current, first = held, i - len(held)
-        if not current:
-            first = i
-        current.append(para)
-    if current:
-        out.append((first, "\n\n".join(current)))
-    pieces: list[tuple[int, str]] = []
-    for first, text in out:
-        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
-    return pieces
-
-
 def source_key(work: Work) -> str:
     return f"theologians/{work.scan}/{work.slug}"
 
@@ -373,7 +279,7 @@ def build_document(work: Work, data: dict | None = None) -> Document:
     for section in sections(work, data):
         chapter_key = make_anchor(work.slug, *section.key.split("/"))
         heads = {clean_text(t).strip(): v for t, v in section.heads.items()}
-        pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        pieces = pack(section.paragraphs, frozenset(section.heads))
         label = clip_label(section.label)
         seen: dict[int, int] = {}
         for k, (first, body) in enumerate(pieces, 1):
@@ -407,7 +313,7 @@ def build_document(work: Work, data: dict | None = None) -> Document:
 def reader_view(data: dict, passage_id: str) -> list[tuple[str, str]]:
     """A checked passage as the build sets it, for the check page (1.2f)."""
     work = next(w for w in WORKS if w.work == data["work"])
-    trace: list[tuple[_Para, str, str]] = []
+    trace: list[tuple[Para, str, str]] = []
     sections(work, data, trace)
     return [(clean_text(text), role) for para, text, role in trace
             if para.from_passage(passage_id)]

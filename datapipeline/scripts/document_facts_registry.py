@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
-import json
 import os
 import sys
 import tempfile
@@ -120,10 +119,6 @@ def generate_passages(reg: registry.WorkRegistry, documents: list) -> list[dict]
     return out
 
 
-def dump(works: list[dict]) -> str:
-    return json.dumps(works, ensure_ascii=False, indent=1) + "\n"
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--check", action="store_true",
@@ -145,8 +140,7 @@ def main(argv: list[str] | None = None) -> int:
     if nameless:
         raise ValueError(f"no card translator for {', '.join(nameless)}: add a rule to "
                          "card_notes.card_translator")
-    updated = registry.WorkRegistry(works, passages, reg.redirects, reg.removals,
-                                    reg.kept_text, held_texts=reg.held_texts)
+    updated = dataclasses.replace(reg, works=works, passages=passages)
     if args.check:
         with tempfile.TemporaryDirectory() as tmp:
             registry.write_registry(updated, tmp)

@@ -18,7 +18,7 @@ def _card(**overrides):
 
 
 def _notes(*entries):
-    return json.dumps(list(entries))
+    return list(entries)
 
 
 def test_a_document_from_before_4_4_gets_no_card_and_its_payload_is_unchanged():
@@ -155,7 +155,6 @@ def test_overview_notes_are_the_documents_own_entries_whatever_their_place():
     assert [(n.kind, n.text) for n in notes] == [
         ("authorship", "Not by Justin Martyr."), (None, "Preserved in Eusebius."),
         ("incomplete", "Six canons are not shown.")]
-    assert card_notes.overview_notes(json.dumps(metadata)) == notes
     assert card_notes.overview_notes({"card_notes": metadata["card_notes"]}) is None
     assert card_notes.overview_notes(None) is None
     assert card_notes.overview_notes({"card_version": 1}) == []

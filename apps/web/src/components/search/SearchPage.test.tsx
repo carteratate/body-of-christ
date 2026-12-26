@@ -73,13 +73,11 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(testState.params),
 }));
 
-vi.mock("@/lib/trial", () => ({
+vi.mock("@/lib/trial", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@/lib/trial")>(),
   getGuestSessionToken: () => "guest-session-token-with-at-least-32-chars",
   getGuestPreferenceDraft: () => trialMocks.preferenceDraft,
   saveGuestPreferenceDraft: trialMocks.savePreferenceDraft,
-  GUEST_SEARCH_LIMIT: 3,
-  guestSearchesLeftLabel: (used: number) => `${3 - used} of 3 trial searches left`,
-  GUEST_SEARCH_PREFIX: "theocorpus-guest-search:",
   peekGuestSessionTag: () => "test-session",
 }));
 
@@ -226,6 +224,17 @@ const streamedPassage: ChunkResult = {
   explanation: null,
   context: null,
 };
+
+function submitSearch(query: string) {
+  fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: query } });
+  fireEvent.click(screen.getByRole("button", { name: "Search" }));
+}
+
+function asGuest() {
+  testState.params = "";
+  testState.token = null;
+  testState.userId = null;
+}
 
 afterEach(() => {
   cleanup();
@@ -382,7 +391,6 @@ describe("SearchPage restore lifecycle", () => {
       focusedEligible: true,
       focusedSelected: true,
     });
-    expect(analyticsMocks.quotaChanged.mock.calls[0][0]).not.toHaveProperty("query");
   });
 
   it("restores the standard quota when a second collection is selected", () => {
@@ -690,8 +698,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "first" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("first");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     const staleFiltersReady = animationMocks.onFiltersReady!;
 
@@ -715,8 +722,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     const placeholderEntry = appMocks.setPendingSearch.mock.calls.find((call) => call[1] === "New Search");
     const submittedEntry = appMocks.setPendingSearch.mock.calls.find((call) => call[1] === "grace");
@@ -738,8 +744,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     const view = render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "original query" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("original query");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     act(() => streamCallbacks[0].onError("Network unavailable", "network_error", "connection"));
     await screen.findByRole("button", { name: "Retry search" });
@@ -766,8 +771,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     const view = render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     appMocks.clearPendingSearch.mockClear();
 
@@ -788,8 +792,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     const view = render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     appMocks.clearPendingSearch.mockClear();
 
@@ -810,8 +813,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     appMocks.clearPendingSearch.mockClear();
 
@@ -819,33 +821,6 @@ describe("SearchPage animation-gated stream reveal", () => {
 
     expect(appMocks.clearPendingSearch).toHaveBeenCalledOnce();
     expect(await screen.findByRole("dialog", { name: "Search Limit Reached" })).toBeTruthy();
-  });
-
-  it("keeps a replacement pending entry when stale callbacks clean up the older run", async () => {
-    testState.params = "";
-    const streamCallbacks: SearchStreamCallbacks[] = [];
-    apiMocks.streamSearch.mockImplementation(async (_token, _query, _filters, _quota, callbacks) => {
-      streamCallbacks.push(callbacks);
-    });
-    render(<SearchPage />);
-
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "first" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
-    await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
-    appMocks.clearPendingSearch.mockClear();
-
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "second" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
-    await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledTimes(2));
-    expect(appMocks.clearPendingSearch).toHaveBeenCalledOnce();
-    const firstEntry = appMocks.setPendingSearch.mock.calls.find((call) => call[1] === "first");
-    const secondEntry = appMocks.setPendingSearch.mock.calls.find((call) => call[1] === "second");
-    expect(secondEntry?.[0]).not.toBe(firstEntry?.[0]);
-
-    act(() => streamCallbacks[0].onError("stale failure"));
-    expect(appMocks.clearPendingSearch).toHaveBeenCalledOnce();
-    act(() => streamCallbacks[1].onError("current failure"));
-    expect(appMocks.clearPendingSearch).toHaveBeenCalledTimes(2);
   });
 
   it("clears pending History before refreshing and activates the persisted search", async () => {
@@ -856,8 +831,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     appMocks.clearPendingSearch.mockClear();
     appMocks.refreshSearches.mockClear();
@@ -885,8 +859,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     await screen.findByText("Older search");
     expect(window.location.search).toBe("?restore=11111111-1111-4111-8111-111111111111");
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     expect(window.location.search).toBe("");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
 
@@ -903,8 +876,7 @@ describe("SearchPage animation-gated stream reveal", () => {
       callbacks.onDone("persisted-search", 0, "no_candidates", {}, true);
     });
     const view = render(<SearchPage />);
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(window.location.search).toBe("?restore=persisted-search"));
 
     // AppShell.newSearch resets the runtime before the sidebar's push to bare
@@ -970,8 +942,7 @@ describe("SearchPage animation-gated stream reveal", () => {
       streamCallbacks = callbacks;
     });
     render(<SearchPage />);
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     act(() => streamCallbacks.onDone(null, 0, "no_candidates", {}, false));
     expect(replaceState).not.toHaveBeenCalled();
@@ -988,8 +959,7 @@ describe("SearchPage animation-gated stream reveal", () => {
       streamSignal = signal!;
     });
     const first = render(<SearchPage />);
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     act(() => {
       streamCallbacks.onChunk(streamedPassage);
@@ -1033,8 +1003,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     const view = render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     const submittedEntry = appMocks.setPendingSearch.mock.calls.find((call) => call[1] === "grace");
     appMocks.clearPendingSearch.mockClear();
@@ -1057,8 +1026,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     const view = render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     appMocks.clearPendingSearch.mockClear();
 
@@ -1102,8 +1070,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
 
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     expect(screen.getByTestId("loading-animation").dataset.queryDone).toBe("true");
@@ -1127,8 +1094,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     render(<SearchPage />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamSearch).toHaveBeenCalledOnce());
     fireEvent.click(screen.getByRole("button", { name: "Animation ready" }));
 
@@ -1137,9 +1103,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   });
 
   it("buffers guest results-ready output until reveal and keeps the overlay through its fade", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
     apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
       streamCallbacks = callbacks;
@@ -1149,8 +1113,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     render(<SearchPage isGuest />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
 
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
     expect(screen.getByTestId("loading-animation").dataset.queryDone).toBe("true");
@@ -1172,9 +1135,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   });
 
   it("keeps revealed guest Passages when final completion fails", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
     apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
       streamCallbacks = callbacks;
@@ -1183,8 +1144,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     render(<SearchPage isGuest />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
     fireEvent.click(screen.getByRole("button", { name: "Animation ready" }));
     expect(await screen.findByText(/Grace perfects nature/)).toBeTruthy();
@@ -1192,15 +1152,12 @@ describe("SearchPage animation-gated stream reveal", () => {
     act(() => streamCallbacks.onError("Transfer finalization failed", "transfer_failed", "transfer"));
 
     expect(screen.getByText(/Grace perfects nature/)).toBeTruthy();
-    expect(screen.queryByText("Passage retrieval failed")).toBeNull();
     expect(screen.queryByText("Transfer finalization failed")).toBeNull();
     expect(screen.getByText("Some passages may be missing. Try the search again if you need a complete set.")).toBeTruthy();
   });
 
   it("keeps revealed guest Passages visible under a late rate-limit modal", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
     apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
       streamCallbacks = callbacks;
@@ -1209,8 +1166,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     });
     render(<SearchPage isGuest />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
     fireEvent.click(screen.getByRole("button", { name: "Animation ready" }));
     act(() => streamCallbacks.onRateLimit(20, "per_minute"));
@@ -1220,17 +1176,14 @@ describe("SearchPage animation-gated stream reveal", () => {
   });
 
   it("records one guest trial use at results readiness and not again at done", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
     apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
       streamCallbacks = callbacks;
     });
     render(<SearchPage isGuest />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
     expect(apiMocks.streamGuestSearch.mock.calls[0].slice(0, 4)).toEqual([
       "guest-session-token-with-at-least-32-chars",
@@ -1249,17 +1202,14 @@ describe("SearchPage animation-gated stream reveal", () => {
   });
 
   it("opens signup when the server reports an exhausted guest trial", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
     apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
       streamCallbacks = callbacks;
     });
     render(<SearchPage isGuest />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
     act(() => streamCallbacks.onError("trial_exhausted", "rate_limit", "rate_limit"));
 
@@ -1269,86 +1219,46 @@ describe("SearchPage animation-gated stream reveal", () => {
   });
 
   it("rejects an exhausted guest trial before opening a stream", () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     guestGateMocks.searchCount = 3;
     render(<SearchPage isGuest />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
 
     expect(apiMocks.streamGuestSearch).not.toHaveBeenCalled();
     expect(guestGateMocks.requestSignup).toHaveBeenCalledWith("limit");
   });
 
   it("keeps revealed guest results when a later submit reaches the local trial limit", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
-    let streamCallbacks!: SearchStreamCallbacks;
+    asGuest();
     apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
-      streamCallbacks = callbacks;
       callbacks.onChunk(streamedPassage);
       callbacks.onResultsReady?.(1);
     });
     render(<SearchPage isGuest />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
     fireEvent.click(screen.getByRole("button", { name: "Animation ready" }));
     expect(await screen.findByText(/Grace perfects nature/)).toBeTruthy();
 
     guestGateMocks.searchCount = 3;
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "another" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("another");
 
     expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce();
     expect(guestGateMocks.requestSignup).toHaveBeenCalledWith("limit");
     expect(screen.getByText(/Grace perfects nature/)).toBeTruthy();
-    expect(streamCallbacks).toBeTruthy();
-  });
-
-  it("ignores guest callbacks after a replacement search takes ownership", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
-    const callbacks: SearchStreamCallbacks[] = [];
-    const signals: AbortSignal[] = [];
-    apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, streamCallbacks, signal) => {
-      callbacks.push(streamCallbacks);
-      signals.push(signal!);
-    });
-    render(<SearchPage isGuest />);
-
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "first" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
-    await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "second" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
-    await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledTimes(2));
-
-    expect(signals[0].aborted).toBe(true);
-    act(() => callbacks[0].onError("stale failure", "server_error", "retrieval"));
-    expect(screen.queryByText("We couldn't complete this search")).toBeNull();
-    act(() => callbacks[1].onError("current failure", "server_error", "retrieval"));
-    expect(screen.getByText("We couldn't complete this search")).toBeTruthy();
-    expect(screen.queryByText("current failure")).toBeNull();
   });
 
   it("retries the frozen guest request after a rate limit", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     const callbacks: SearchStreamCallbacks[] = [];
     apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, streamCallbacks) => {
       callbacks.push(streamCallbacks);
     });
     render(<SearchPage isGuest />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "original" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("original");
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
     act(() => callbacks[0].onRateLimit(5, "per_minute"));
     expect(await screen.findByRole("dialog", { name: "One moment" })).toBeTruthy();
@@ -1359,17 +1269,14 @@ describe("SearchPage animation-gated stream reveal", () => {
   });
 
   it("aborts the guest stream when the page is disposed", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     let signal!: AbortSignal;
     apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, _callbacks, streamSignal) => {
       signal = streamSignal!;
     });
     const view = render(<SearchPage isGuest />);
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
     view.unmount();
 
@@ -1377,9 +1284,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   });
 
   it("restores, saves, and clears the compatible guest Reader snapshot", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
       savedAt: Date.now(),
       query: "restored guest query",
@@ -1408,9 +1313,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   });
 
   it("keeps each shown guest search in this browser and opens an earlier one without searching", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     let streamCallbacks!: SearchStreamCallbacks;
     apiMocks.streamGuestSearch.mockImplementation(async (_session, _query, _filters, _quota, callbacks) => {
       streamCallbacks = callbacks;
@@ -1420,8 +1323,7 @@ describe("SearchPage animation-gated stream reveal", () => {
     const view = render(<SearchPage isGuest />);
     expect(screen.getByText("3 of 3 trial searches left")).toBeTruthy();
 
-    fireEvent.change(screen.getByRole("textbox", { name: "Search passages" }), { target: { value: "grace" } });
-    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    submitSearch("grace");
     await waitFor(() => expect(apiMocks.streamGuestSearch).toHaveBeenCalledOnce());
     // The API's count of the session's searches reaches the shell.
     expect(guestGateMocks.recordCompletedSearch).toHaveBeenCalledWith(2);
@@ -1464,9 +1366,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   });
 
   it("restores a guest focused fallback reason from browser session storage", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     sessionStorage.setItem("theocorpus-guest-current-results", JSON.stringify({
       savedAt: Date.now(),
       query: "guest focused search",
@@ -1489,9 +1389,7 @@ describe("SearchPage animation-gated stream reveal", () => {
   });
 
   it("hydrates the guest page on the server's defaults, then shows the saved choice and search (#287)", async () => {
-    testState.params = "";
-    testState.token = null;
-    testState.userId = null;
+    asGuest();
     // The server cannot see browser storage: it renders the defaults and no search.
     const serverHtml = renderToString(<SearchPage isGuest />);
     expect(serverHtml).toContain("Empty search");

@@ -5,7 +5,7 @@ import { Explain } from "@/components/Explain";
 import { Grade } from "@/components/Grade";
 import { Indicators } from "@/components/Indicators";
 import { LABEL, MakeUp, Profiles } from "@/components/StudyTables";
-import { num } from "@/lib/format";
+import { COMPONENT_KEYS, num } from "@/lib/format";
 import { PART } from "@/lib/plain";
 import { range, signed } from "@/lib/selection";
 import type { FollowUp, FollowUpView, Swap, SwapCard, SwapTally } from "@/lib/types";
@@ -100,9 +100,9 @@ function Effects({ f }: { f: FollowUp }) {
           <tr>
             <th>Putting back a place for every collection</th>
             <th className="n">Questions</th>
-            {["Q", "R", "Y", "P", "C", "H"].map((m) => (
+            {(["Q", ...COMPONENT_KEYS] as const).map((m) => (
               <th key={m} className="n">
-                {m === "Q" ? "Overall score" : PART[m as "R"].name}
+                {m === "Q" ? "Overall score" : PART[m].name}
               </th>
             ))}
             <th className="n">Better / same / worse</th>
@@ -115,7 +115,7 @@ function Effects({ f }: { f: FollowUp }) {
               <tr key={k}>
                 <td className="arm-meaning">{name}</td>
                 <td className="n">{e.Q.n}</td>
-                {["Q", "R", "Y", "P", "C", "H"].map((m) => (
+                {(["Q", ...COMPONENT_KEYS] as const).map((m) => (
                   <td key={m} className="n">
                     {signed(e[m].mean)}
                     <div className="small muted">{e[m].interval ? range(e[m].interval) : ""}</div>

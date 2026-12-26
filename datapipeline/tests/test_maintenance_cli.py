@@ -2,54 +2,19 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
+
 
 SCRIPTS = Path(__file__).parents[1] / "scripts"
 
 
-def test_backfill_cli_reports_an_unknown_collection_without_crashing():
+MAINTENANCE = ("reconcile_qdrant_payloads.py",)
+
+
+@pytest.mark.parametrize("script", MAINTENANCE)
+def test_cli_reports_an_unknown_collection_without_crashing(script):
     completed = subprocess.run(
-        [
-            sys.executable,
-            str(SCRIPTS / "backfill_missing_vectors.py"),
-            "--collection",
-            "not-a-collection",
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-
-    assert completed.returncode == 2
-    assert "unknown collection" in completed.stderr
-    assert "ImportError" not in completed.stderr
-
-
-def test_reembed_cli_reports_an_unknown_collection_without_crashing():
-    completed = subprocess.run(
-        [
-            sys.executable,
-            str(SCRIPTS / "reembed_drifted_vectors.py"),
-            "--collection",
-            "not-a-collection",
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-
-    assert completed.returncode == 2
-    assert "unknown collection" in completed.stderr
-    assert "ImportError" not in completed.stderr
-
-
-def test_reconcile_cli_reports_an_unknown_collection_without_crashing():
-    completed = subprocess.run(
-        [
-            sys.executable,
-            str(SCRIPTS / "reconcile_qdrant_payloads.py"),
-            "--collection",
-            "not-a-collection",
-        ],
+        [sys.executable, str(SCRIPTS / script), "--collection", "not-a-collection"],
         capture_output=True,
         text=True,
         check=False,
@@ -73,7 +38,11 @@ def _remote_env():
     return env
 
 
-def _refused(script, *extra):
+@pytest.mark.parametrize("script, extra", [
+    *((script, []) for script in MAINTENANCE),
+    ("reconcile_qdrant_payloads.py", ["--release", "test-release-never-approved"]),
+])
+def test_apply_is_refused_while_locked(script, extra):
     completed = subprocess.run(
         [sys.executable, str(SCRIPTS / script), "--collection", "medieval", "--apply", *extra],
         capture_output=True, text=True, check=False, env=_remote_env(), timeout=60,
@@ -82,20 +51,8 @@ def _refused(script, *extra):
     assert "locked" in completed.stderr
 
 
-def test_backfill_apply_is_refused_while_locked():
-    _refused("backfill_missing_vectors.py")
-    _refused("backfill_missing_vectors.py", "--release", "test-release-never-approved")
-
-
-def test_reembed_apply_is_refused_while_locked():
-    _refused("reembed_drifted_vectors.py")
-
-
-def test_reconcile_apply_is_refused_while_locked():
-    _refused("reconcile_qdrant_payloads.py")
-
-
-def _unnamed_write(script):
+@pytest.mark.parametrize("script", MAINTENANCE)
+def test_apply_needs_the_write_collection(script):
     """Loopback targets pass the lock, so only the missing collection name stops it. The
     ports are closed, so a run that went on would fail differently."""
     env = _remote_env()
@@ -108,15 +65,3 @@ def _unnamed_write(script):
     assert completed.returncode != 0
     assert "QDRANT_WRITE_COLLECTION" in completed.stderr
     assert "Traceback" not in completed.stderr
-
-
-def test_backfill_apply_needs_the_write_collection():
-    _unnamed_write("backfill_missing_vectors.py")
-
-
-def test_reembed_apply_needs_the_write_collection():
-    _unnamed_write("reembed_drifted_vectors.py")
-
-
-def test_reconcile_apply_needs_the_write_collection():
-    _unnamed_write("reconcile_qdrant_payloads.py")

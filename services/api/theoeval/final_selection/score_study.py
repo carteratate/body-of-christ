@@ -12,7 +12,7 @@ from typing import Any
 
 from theoeval.final_selection.methods import PARTS, _correlation, _within
 from theoeval.final_selection.weights import PRESETS, agreement, score
-from theoeval.scoring import ORIGINAL, _gain, w
+from theoeval.scoring import ORIGINAL, score_open, _gain, w
 
 GRADE_NAME = {4: "exceptional", 3: "strong", 2: "supporting"}
 LENGTHS = (5, 10, 15, 20)
@@ -20,8 +20,7 @@ FULLNESS = (50, 80, 90, 95, 99)
 
 
 def _yield_of(grades: Sequence[int]) -> float:
-    v = sum(ORIGINAL.yield_values[g] for g in grades)
-    return 100 * (1 - math.exp(-v / ORIGINAL.yield_scale))
+    return score_open([(str(i), g) for i, g in enumerate(grades)], grades, ORIGINAL).Y
 
 
 def _precision(grades: Sequence[int]) -> float:

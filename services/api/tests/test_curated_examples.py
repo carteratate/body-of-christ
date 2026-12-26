@@ -1,6 +1,7 @@
 """Curated example searches (pre-outreach WS5): the definition, GET /v1/examples/{slug},
 and the guest reader exception for the documents an example names."""
 
+import contextlib
 import hashlib
 import json
 import uuid
@@ -8,12 +9,12 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi import HTTPException
-from starlette.requests import Request
 
 from app import corpus_schema, curated_examples
-from app.routes import examples as route
+from app.routes import examples as route, search
 from app.routes.documents import require_document_access
 from tests.fake_pool import FakePool
+from tests.helpers import guest_request
 
 LIFECYCLE = corpus_schema.CorpusSchema(retired=True, searchable=True, facts=True,
                                        works=True, tombstones=True, redirects=True)
@@ -54,8 +55,9 @@ def _row(chunk_id, *, document_id=None, reference=None, current=True, searchable
     }
 
 
-async def _get(rows, example=None):
-    """GET the example with the given passage rows; returns (status or response, pool)."""
+@contextlib.contextmanager
+def _route_reading(rows, example=None):
+    """The route with an empty cache over the given passage rows; yields the pool."""
     route._cache.clear()
     pool = MagicMock(fetch=AsyncMock(return_value=rows))
     with (
@@ -64,10 +66,16 @@ async def _get(rows, example=None):
         patch.object(corpus_schema, "current", AsyncMock(return_value=LIFECYCLE)),
         patch.object(route, "_restore_context", AsyncMock(return_value={})),
         patch.object(route, "document_access", AsyncMock(return_value={})),
-        patch.object(route, "fetch_footnotes", AsyncMock(return_value={})),
-        patch.object(route, "fetch_headings", AsyncMock(return_value={})),
-        patch.object(route.document_facts, "fetch_best_effort", AsyncMock(return_value=({}, None))),
+        patch.object(search, "fetch_footnotes", AsyncMock(return_value={})),
+        patch.object(search, "fetch_headings", AsyncMock(return_value={})),
+        patch.object(search.document_facts, "fetch_best_effort", AsyncMock(return_value=({}, None))),
     ):
+        yield pool
+
+
+async def _get(rows, example=None):
+    """GET the example with the given passage rows; returns (status or response, pool)."""
+    with _route_reading(rows, example) as pool:
         try:
             return await route.get_example("test-example"), pool
         except HTTPException as exc:
@@ -159,22 +167,16 @@ async def test_a_changed_or_withdrawn_passage_is_dropped(change):
         rows.pop(1)
     else:
         rows[1] = _row(IDS[1], **change)
-    response, _ = await _get(rows)
+    response, pool = await _get(rows)
     assert [r.chunk_id for r in response.results] == [IDS[0], IDS[2]]
+    # Only the approved text shows: a passage that moved is not followed to its new place.
+    assert pool.fetch.await_count == 1
 
 
 async def test_fewer_than_two_passages_left_is_404():
     status, _ = await _get([_row(IDS[0]), _row(IDS[1], current=False),
                             _row(IDS[2], searchable=False)])
     assert status == 404
-
-
-async def test_a_retired_passage_is_dropped_not_followed():
-    # Only the approved text shows: a passage that moved is not followed to its new place.
-    rows = [_row(IDS[0]), _row(IDS[1], current=False), _row(IDS[2])]
-    response, pool = await _get(rows)
-    assert [r.chunk_id for r in response.results] == [IDS[0], IDS[2]]
-    assert pool.fetch.await_count == 1
 
 
 async def test_without_visibility_checks_the_example_is_unavailable_and_not_cached():
@@ -192,29 +194,13 @@ async def test_without_visibility_checks_the_example_is_unavailable_and_not_cach
 
 
 async def test_the_response_is_cached():
-    route._cache.clear()
-    pool = MagicMock(fetch=AsyncMock(return_value=[_row(i) for i in IDS]))
-    with (
-        patch.object(curated_examples, "get", return_value=_example()),
-        patch.object(route, "get_pool", return_value=pool),
-        patch.object(corpus_schema, "current", AsyncMock(return_value=LIFECYCLE)),
-        patch.object(route, "_restore_context", AsyncMock(return_value={})),
-        patch.object(route, "document_access", AsyncMock(return_value={})),
-        patch.object(route, "fetch_footnotes", AsyncMock(return_value={})),
-        patch.object(route, "fetch_headings", AsyncMock(return_value={})),
-        patch.object(route.document_facts, "fetch_best_effort", AsyncMock(return_value=({}, None))),
-    ):
+    with _route_reading([_row(i) for i in IDS]) as pool:
         await route.get_example("test-example")
         await route.get_example("test-example")
     assert pool.fetch.await_count == 1
 
 
 # --- the guest reader exception -----------------------------------------------------------
-
-def _request(guest_token: str | None = None) -> Request:
-    headers = [] if guest_token is None else [(b"x-theocorpus-guest-token", guest_token.encode())]
-    return Request({"type": "http", "headers": headers})
-
 
 async def _access(doc_id, *, reader_access="full", guest_token=None, in_session=False):
     pool = FakePool()
@@ -225,7 +211,7 @@ async def _access(doc_id, *, reader_access="full", guest_token=None, in_session=
         patch("app.routes.documents.get_pool", return_value=pool),
     ):
         try:
-            await require_document_access(doc_id, _request(guest_token), None)
+            await require_document_access(doc_id, guest_request(guest_token), None)
             return None
         except HTTPException as exc:
             return exc.status_code

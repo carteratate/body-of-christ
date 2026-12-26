@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 import dataclasses
-from unittest.mock import AsyncMock, patch
-
-import pytest
+from unittest.mock import AsyncMock
 
 from app.rag.compare import shared_runner
 from app.rag.pipelines.registry import PIPELINES
 from app.rag.steps.types import RetrievalPath
+from tests.helpers import capture_steps, retrieval_row
 
 
 def _variant(base: str, name: str, **retrieval) -> object:
@@ -19,44 +18,21 @@ def _variant(base: str, name: str, **retrieval) -> object:
     )
 
 
-def _row(i: int) -> dict:
-    return {
-        "id": f"00000000-0000-0000-0000-{i:012d}",
-        "content": f"chunk {i}",
-        "reference": f"Ref {i}",
-        "collection": "bible",
-        "document_id": "00000000-0000-0000-0000-000000000099",
-        "document_title": "Doc",
-        "author": None,
-        "anchor": None,
-        "position": i,
-        "annotation": None,
-    }
-
-
-@pytest.mark.asyncio
 async def test_capture_runs_shared_remote_steps_once_and_derives_pipeline_depths():
     configs = [
         _variant("hyde_cohere_haiku", "shallow", retrieval_k_override=12),
         PIPELINES["hyde_cohere_haiku"],
         PIPELINES["hyde_cohere_luna"],
     ]
-    ranked = [_row(i) for i in range(50)]
-    with (
-        patch("app.rag.compare.shared_runner.embed.run", new=AsyncMock(return_value=[0.1])),
-        patch("app.rag.compare.shared_runner.hyde_s25.run",
-              new=AsyncMock(return_value={"bible": [[0.2]]})),
-        patch("app.rag.compare.shared_runner.retrieve_vector.run",
-              new=AsyncMock(return_value={"bible": [RetrievalPath("hyde", ranked)]})) as vector,
-        patch("app.rag.compare.shared_runner.retrieve_fts.run",
-              new=AsyncMock(return_value={"bible": ranked})) as fts,
-        patch("app.rag.compare.shared_runner.fetch_positions.run",
-              new=AsyncMock(side_effect=lambda candidates: candidates)),
-    ):
+    ranked = [retrieval_row(i) for i in range(50)]
+    with capture_steps(
+        vector=AsyncMock(return_value={"bible": [RetrievalPath("hyde", ranked)]}),
+        fts=AsyncMock(return_value={"bible": ranked}),
+    ) as steps:
         artifacts = await shared_runner.capture("q", ["bible"], 4, configs)
 
-    assert vector.await_count == 1
-    assert fts.await_count == 1
+    assert steps.vector.await_count == 1
+    assert steps.fts.await_count == 1
     assert len(artifacts.candidate_pools["shallow"]["bible"]) == 12
     assert len(artifacts.candidate_pools["hyde_cohere_haiku"]["bible"]) == 50
     assert (
@@ -81,7 +57,6 @@ def test_shared_artifact_round_trip_preserves_candidates():
     assert restored == artifact
 
 
-@pytest.mark.asyncio
 async def test_capture_does_not_share_one_pool_across_differing_rrf_k():
     """Pools are cached by retrieval shape; `rrf_k` has to be part of that shape.
 
@@ -96,18 +71,11 @@ async def test_capture_does_not_share_one_pool_across_differing_rrf_k():
     ]
     # Rank the same chunks differently per path so k actually reorders the merge:
     # one path's top hit competes with deep agreement from the other two.
-    vector_ranked = [_row(i) for i in range(50)]
-    fts_ranked = [_row(i) for i in reversed(range(50))]
-    with (
-        patch("app.rag.compare.shared_runner.embed.run", new=AsyncMock(return_value=[0.1])),
-        patch("app.rag.compare.shared_runner.hyde_s25.run",
-              new=AsyncMock(return_value={"bible": [[0.2]]})),
-        patch("app.rag.compare.shared_runner.retrieve_vector.run",
-              new=AsyncMock(return_value={"bible": [RetrievalPath("hyde", vector_ranked)]})),
-        patch("app.rag.compare.shared_runner.retrieve_fts.run",
-              new=AsyncMock(return_value={"bible": fts_ranked})),
-        patch("app.rag.compare.shared_runner.fetch_positions.run",
-              new=AsyncMock(side_effect=lambda candidates: candidates)),
+    vector_ranked = [retrieval_row(i) for i in range(50)]
+    fts_ranked = [retrieval_row(i) for i in reversed(range(50))]
+    with capture_steps(
+        vector=AsyncMock(return_value={"bible": [RetrievalPath("hyde", vector_ranked)]}),
+        fts=AsyncMock(return_value={"bible": fts_ranked}),
     ):
         artifacts = await shared_runner.capture("q", ["bible"], 4, configs)
 

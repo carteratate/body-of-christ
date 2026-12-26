@@ -16,8 +16,9 @@ from pathlib import Path
 from theoeval.artifacts import ArtifactError, RunDir, latest_attempts
 from theoeval.fixture import Fixture, load_fixture
 from theoeval.judge.anonymity import DictTextStore
+from theoeval.judge.captured import pool_version_for
 from theoeval.judge.jobs import JudgeJob, plan_passage_jobs, plan_preference_job, plan_set_job
-from theoeval.judge.pools import Pool, PoolStore, build_pool, candidates_from_run, extend_pool
+from theoeval.judge.pools import Pool, PoolStore, candidates_from_run
 from theoeval.judge.rubrics import RUBRICS
 from theoeval.judge.splitting import Budget
 from theoeval.judge.queue import add_jobs
@@ -55,25 +56,9 @@ def prepare_fixture_run(
         fx.manifest.run_id, {a.attempt_id: a.case_id for a in attempts}, {a.attempt_id: a.arm_id for a in attempts},
         fx.stage_events, fx.passages,
     )
-    store = PoolStore(home)
     # A synthetic sample passes its own name, so it never adds versions to the real pilot's pool.
     pool_name = pool_name or f"{name}-pool"
-    # A resumed run keeps judging the pool version it started on: re-planning against a
-    # newer version would reshuffle its batches and judge passages it already judged.
-    planned = {j.pool_version for j in run.iter(JudgeJob) if j.pool_name == pool_name and j.pool_version}
-    if len(planned) > 1:
-        raise ArtifactError(f"run {run_id} has jobs for several versions of {pool_name}")
-    if planned:
-        pool = store.read(pool_name, planned.pop())
-    else:
-        latest = store.latest(pool_name)
-        if latest is None:
-            pool = build_pool(pool_name, cands, created_at=at)
-            store.write(pool)
-        else:
-            pool = extend_pool(latest, cands, created_at=at)
-            if pool is not latest:
-                store.write(pool)
+    pool = pool_version_for(run, PoolStore(home), pool_name, cands, at)
 
     texts = DictTextStore(fx.texts)
     jobs = plan_passage_jobs(

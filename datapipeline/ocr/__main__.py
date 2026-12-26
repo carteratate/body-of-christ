@@ -75,9 +75,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if n else 0
     elif args.command == "correct":
         from ocr.correct import AnthropicCorrector, run_correction
-        res = run_correction(workdir, AnthropicCorrector(workdir.config.model),
-                             workdir.config.ceiling_usd, redo=args.redo)
-        r = res.run
+        r = run_correction(workdir, AnthropicCorrector(workdir.config.model),
+                           workdir.config.ceiling_usd, redo=args.redo)
         print(f"run {r['run']}: {r['calls']} calls, ${r['cost_usd']:.4f}; "
               f"work total ${workdir.spent_usd():.4f} of ${workdir.config.ceiling_usd:.2f}"
               + (f"; stopped: {r['stopped']}" if r["stopped"] else ""))

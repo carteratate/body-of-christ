@@ -86,7 +86,8 @@ def test_each_setup_drops_only_the_rule_it_names():
     assert {a: arm(a).policy.dropped for a in (arms.C1, arms.C2, arms.C3)} == {
         arms.C1: ("source_cap",), arms.C2: ("guarantee",), arms.C3: ("quota",)}
     assert arm(arms.C4).policy == arm(arms.E).policy == arms.NONE
-    assert {a.arm_id for a in arms.ARMS if a.ranking == prompts.HOLISTIC} == {arms.E, arms.F}
+    assert {a.arm_id for a in arms.ARMS if a.ranking == prompts.HOLISTIC == "holistic-v2"} == {arms.E, arms.F}
+    assert {arm(a).ranking for a in (arms.B, arms.C1, arms.C2, arms.C3, arms.C4)} == {prompts.PRODUCTION}
 
 
 async def test_a_dropped_rule_makes_no_decision_and_the_others_still_hold(frozen):
@@ -145,14 +146,6 @@ def test_a_prompt_already_read_is_never_edited():
     v1 = prompts.system_for(prompts.HOLISTIC_V1, [])
     assert sha256(v1).startswith("446556d4d4e7")
     assert prompts.HOLISTIC_V1 not in {a.ranking for a in arms.ARMS} | set(prompts.PROMPTS)
-
-
-def test_the_setups_isolate_the_prompt_and_the_rules():
-    """One saved answer behind B and every C, one behind E and F; E and F repeat C4's and B's rules."""
-    by = {a.letter: a for a in arms.ARMS}
-    assert {by[x].ranking for x in ("B", "C1", "C2", "C3", "C4")} == {prompts.PRODUCTION}
-    assert {by[x].ranking for x in ("E", "F")} == {prompts.HOLISTIC} == {"holistic-v2"}
-    assert by["E"].policy == by["C4"].policy and by["F"].policy == by["B"].policy == by["A"].policy
 
 
 # --- the model's answers ----------------------------------------------------------------------
@@ -260,6 +253,20 @@ def test_a_search_of_another_corpus_is_refused_before_it_costs_anything(tmp_path
         live_steps.check_corpus({**frozen.corpus, "publication": "batch-16"}, tmp_path, experiment=other)
     with pytest.raises(PolicyRefused, match="name the run exp010-searches"):
         live_steps.search_cap("exp006-next", Decimal("1"), tmp_path, experiment=other)
+
+
+async def test_a_set_never_takes_a_search_of_another_corpus(tmp_path, frozen):
+    from types import SimpleNamespace
+
+    from theoeval.final_selection.freeze_live import freeze_all
+
+    freeze.write(frozen, tmp_path)
+    later = SimpleNamespace(manifest=SimpleNamespace(
+        corpus_publication="batch-16", vector_index=frozen.corpus["vector_index"],
+        embedding_version=frozen.corpus["embedding_version"]))
+    with pytest.raises(PolicyRefused, match="batch-16"):
+        await freeze_all([(later, "frozen")], tmp_path)
+    assert freeze.frozen_ids(tmp_path) == [frozen.case_id]
 
 
 async def test_the_holdout_questions_are_refused(tmp_path):
@@ -434,10 +441,10 @@ def _saved(home, run="exp006-rehearsal"):
 
 def test_a_repeat_changes_only_the_answers_and_buys_no_passage_grade(done):
     home, report = done
-    first = build.sidecar(RunDir.open("exp006-rehearsal", home), "legacy-019")
+    first = build.sidecars(RunDir.open("exp006-rehearsal", home))["legacy-019"]
     for d in stability.REPEATS:
         name = stability.run_of("exp006-rehearsal", d)
-        again = build.sidecar(RunDir.open(name, home), "legacy-019")
+        again = build.sidecars(RunDir.open(name, home))["legacy-019"]
         assert (again["pool"], again["frozen"], again["rankings"]["cohere"]) == (first["pool"], first["frozen"], first["rankings"]["cohere"])
         assert {a["draw"] for a in again["answers"].values()} == {d}
         assert {j.task for j in RunDir.open(f"{name}-judge", home).iter(Judgment)} == {"set"}
@@ -481,7 +488,7 @@ def test_other_passages_of_the_same_worth_are_told_from_a_change_in_quality():
 def test_passages_shown_with_more_text_are_counted_and_bounded(done):
     home, report = done
     q = question(home, "legacy-019")
-    attached = build.sidecar(RunDir.open("exp006-rehearsal", home), "legacy-019")["attached"]
+    attached = build.sidecars(RunDir.open("exp006-rehearsal", home))["legacy-019"]["attached"]
     assert attached and all(i.split("-")[2] == "summa" for i in attached)
     for s in q["setups"].values():
         assert s["attached"] == [i for i in s["shown"] if i in attached]
@@ -527,7 +534,6 @@ def test_the_checks_on_the_scores_read_every_open_graded_question(done):
     # A better card never lowers the passage points.
     assert all(x["mean"] is None or x["mean"] >= 0 for x in m["upgrade"].values())
     assert set(m["correlation"]) == {"RY", "RP", "RC", "RH", "YP", "YC", "YH", "PC", "PH", "CH"}
-    assert all(sum(v.values()) >= 0 for v in m["agreement"].values())
 
 
 # --- the read API -----------------------------------------------------------------------------

@@ -1,3 +1,5 @@
+import { isUuid } from "./uuid";
+
 /** Where the reader was opened from; `example` is the first-visit example (WS5). */
 export type ReaderOrigin = "search" | "saved" | "library" | "history" | "example";
 
@@ -18,7 +20,6 @@ export function parseReaderOrigin(param: string | null): ReaderOrigin {
 
 const STORAGE_PREFIX = "theocorpus-reader-return:";
 const MAX_AGE_MS = 2 * 60 * 60 * 1000;
-const KEY_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 interface ReturnMarker {
   origin: ReaderOrigin;
@@ -51,6 +52,11 @@ export function markReaderReturn(key: string | null, origin: ReaderOrigin): void
   } catch {
     // Storage unavailable: the reader falls back to its in-app destination.
   }
+}
+
+/** The guest search page, in the development preview when `preview`. */
+export function guestSearchHref(preview: boolean): string {
+  return preview ? "/search/guest?preview=1" : "/search/guest";
 }
 
 /** The reader URL for an entry point; params in a fixed order so hrefs are stable. */
@@ -108,7 +114,7 @@ export function movedReaderHref(redirect: { document_id: string; anchor?: string
 }
 
 export function isReaderReturnKey(value: string | null): value is string {
-  return value !== null && KEY_RE.test(value);
+  return value !== null && isUuid(value);
 }
 
 function validMarker(raw: string | null, origin: ReaderOrigin): boolean {

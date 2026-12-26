@@ -28,8 +28,7 @@ from dataclasses import asdict, dataclass, field
 
 from theoeval.artifacts import RunDir, atomic_write_text
 from theoeval.calibration.plan import load_plan
-from theoeval.judge.jobs import TERMINAL
-from theoeval.judge.queue import JobBook, Limits
+from theoeval.judge.queue import JobBook
 from theoeval.records import Judgment
 
 GRADES = 5  # 0-4
@@ -284,11 +283,8 @@ def agreement(judgments: Iterable[Judgment], conditions: dict[str, str], complet
 def run_agreement(run: RunDir) -> AgreementReport:
     plan = load_plan(run)
     book = JobBook.load(run)
-    cap = Limits().max_tries
-    unfinished = {plan["conditions"][jid] for jid in book.jobs if jid in plan["conditions"]
-                  and book.state(jid) not in TERMINAL and book.tries(jid) < cap}
-    exhausted = Counter(plan["conditions"][jid] for jid in book.jobs if jid in plan["conditions"]
-                        and book.state(jid) not in TERMINAL and book.tries(jid) >= cap)
+    unfinished = {plan["conditions"][jid] for jid in book.jobs if jid in plan["conditions"] and book.sendable(jid)}
+    exhausted = Counter(plan["conditions"][jid] for jid in book.jobs if jid in plan["conditions"] and book.exhausted(jid))
     return agreement(run.iter(Judgment), plan["conditions"], book.complete_batches(), set(plan["pair_subjects"]),
                      set_origin=plan.get("set_origin", {}), run_id=run.manifest().run_id, unfinished=unfinished,
                      exhausted=exhausted)

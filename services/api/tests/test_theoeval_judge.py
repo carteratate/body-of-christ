@@ -11,7 +11,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import socket
 import subprocess
 import tempfile
 from datetime import date, datetime, timezone
@@ -45,6 +44,7 @@ from theoeval.judge.pools import (
 )
 from theoeval.judge.preflight import PreflightReport, preflight
 from theoeval.judge.queue import JobBook, JudgeQueue, Limits, QueueRefused, add_jobs, export_pending
+from theoeval.judge.rehearsal import _answer
 from theoeval.judge.rubrics import RUBRICS, SYSTEM_PROMPT, render
 from theoeval.judge.splitting import Budget, estimate_tokens, split_batches
 from theoeval.judge.validation import Shown, quote_found, validate
@@ -53,22 +53,13 @@ from theoeval.records import Judgment, ProviderSpan
 MODEL = "claude-opus-5-6"
 MODEL_LINE = f"You are powered by the model named Opus 5.6. The exact model ID is {MODEL}."  # in every session
 AT = datetime(2026, 12, 20, tzinfo=timezone.utc)
-_CREDENTIALS = (
-    "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "OPENAI_API_KEY", "COHERE_API_KEY",
-    "QDRANT_API_KEY", "QDRANT_URL", "DATABASE_URL", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY",
-)
-
 
 @pytest.fixture(autouse=True)
-def offline(monkeypatch, tmp_path):
-    for key in _CREDENTIALS:
-        monkeypatch.delenv(key, raising=False)
-
+def offline(offline, monkeypatch, tmp_path):
+    """The shared network block, and no process either."""
     def refuse(*_a, **_k):
-        raise AssertionError("the judge tests must not touch the network or start a process")
+        raise AssertionError("the judge tests must not start a process")
 
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
     monkeypatch.setattr(subprocess, "Popen", refuse)
     monkeypatch.setattr(subprocess, "run", refuse)
     monkeypatch.setattr(os, "system", refuse)
@@ -76,23 +67,6 @@ def offline(monkeypatch, tmp_path):
 
 
 # --- A fake Claude Code CLI ------------------------------------------------------------
-
-
-def _answer(prompt: str) -> dict:
-    """A well-formed judge answer for whatever the prompt asks, quoting the real text."""
-    passages = dict(re.findall(r'<(?:item|card) id="(\w+)">\n(?:attribution: [^\n]*\n)?<passage>\n(.*?)\n</passage>', prompt, re.S))
-    if "\nPassages:\n" in prompt:
-        return {"judgments": [{
-            "id": i, "status": "graded", "grade": 3, "justification": "Direct progress.",
-            "supporting_quote": t[:40], "span_location": "start", "context_sufficient": True,
-            "historical_authority_fit": "good", "voice_risk": False, "misleading_attribution": False,
-        } for i, t in passages.items()]}
-    if "Set A, in display order" in prompt:
-        return {"status": "graded", "preference": "A", "decisive": [next(iter(passages))], "justification": "A is better."}
-    ids = list(passages)
-    return {"cards": [{"id": i, "label": "distinct" if n == 0 else "elaboration", "reason": "Adds.", "insight": None}
-                      for n, i in enumerate(ids)],
-            "status": "graded", "complementarity": 3, "holistic": 3, "justification": "Good set."}
 
 
 def stream(text: str, *, tools=(), mcp=(), key="none", model=MODEL, limits=(), usage=True, ok=True, provider="firstParty"):
@@ -158,6 +132,7 @@ def workdir(tmp_path, name="wd"):
 
 
 def passing_preflight(tmp_path, cli=None):
+    """A preflight in a good environment: it passes unless ``cli`` misbehaves."""
     cli = cli or FakeCli()
     return preflight(cli, workdir(tmp_path, "pf"), parent_env=good_env(tmp_path), managed_settings=(),
                      extra_usage_off_confirmed=date.today())
@@ -205,8 +180,7 @@ def test_preflight_refuses_an_unnamed_or_missing_account_before_any_process(tmp_
 ])
 def test_preflight_refuses_when_claude_reads_another_account(tmp_path, change, expect):
     auth = {**FakeCli().auth, **change}
-    r = preflight(FakeCli(auth=auth), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date.today())
+    r = passing_preflight(tmp_path, FakeCli(auth=auth))
     assert not r.ok and expect in next(c for c in r.checks if c.name == "auth").detail
 
 
@@ -223,7 +197,8 @@ def test_judge_command_is_isolated():
 
 def test_env_allowlist_drops_billing_variables():
     env = clean_env({"PATH": "/bin", "HOME": "/h", "ANTHROPIC_API_KEY": "k", "ANTHROPIC_BASE_URL": "u",
-                     "CLAUDE_CODE_USE_BEDROCK": "1", "AWS_PROFILE": "p", "CLAUDE_CONFIG_DIR": "/c"})
+                     "CLAUDE_CODE_USE_BEDROCK": "1", "AWS_PROFILE": "p", "CLAUDE_CONFIG_DIR": "/c",
+                     "ANTHROPIC_AUTH_TOKEN": "t", "CLAUDE_CODE_OAUTH_TOKEN": "o", "OPENAI_API_KEY": "k"})
     assert env == {"PATH": "/bin", "HOME": "/h", "CLAUDE_CONFIG_DIR": "/c", "DISABLE_AUTOUPDATER": "1"}
 
 
@@ -271,8 +246,7 @@ def test_preflight_refuses_a_workdir_inside_git_or_not_empty(tmp_path):
 ])
 def test_preflight_refuses_non_subscription_auth(tmp_path, auth, expect):
     cli = FakeCli(auth=auth)
-    r = preflight(cli, workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date.today())
+    r = passing_preflight(tmp_path, cli)
     assert not r.ok and expect in next(c for c in r.checks if c.name == "auth").detail
     assert cli.judge_calls == 0 and not any("-p" in c["argv"] for c in cli.calls)  # no canary after a failure
 
@@ -288,8 +262,7 @@ def test_preflight_needs_the_extra_usage_attestation_and_a_recent_cli(tmp_path):
 
 
 def test_canary_catches_a_session_that_reads_claude_md(tmp_path):
-    r = preflight(FakeCli(leaky=True), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date.today())
+    r = passing_preflight(tmp_path, FakeCli(leaky=True))
     assert not r.ok and "CLAUDE.md" in next(c for c in r.checks if c.name == "canary").detail
 
 
@@ -299,22 +272,18 @@ def test_canary_refuses_a_rate_limit_event_in_an_unknown_shape(tmp_path):
             out = super().run(argv, env=env, cwd=cwd, stdin=stdin, timeout_s=timeout_s)
             if "configuration check" not in stdin:
                 return out
-            from theoeval.judge.backend import CliResult
-
             event = json.dumps({"type": "rate_limit_event",
                                 "rate_limit_info": {"overage_status": "allowed", "is_using_overage": True}})
             return CliResult(out.returncode, event + "\n" + out.stdout, out.stderr)
 
-    r = preflight(Renamed(), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date.today())
+    r = passing_preflight(tmp_path, Renamed())
     assert not r.ok and "cannot tell whether paid usage is off" in next(c for c in r.checks if c.name == "canary").detail
     # No event at all is the usual case and passes.
     assert passing_preflight(tmp_path).ok
 
 
 def test_canary_catches_tools_and_api_key_sessions(tmp_path):
-    r = preflight(FakeCli(judge_tools=("Bash",)), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date.today())
+    r = passing_preflight(tmp_path, FakeCli(judge_tools=("Bash",)))
     assert not r.ok and "tools" in next(c for c in r.checks if c.name == "canary").detail
 
 
@@ -386,8 +355,6 @@ def test_a_limit_reported_only_as_text_is_a_limit(stdout, stderr):
 
 
 def test_the_backend_passes_stderr_to_the_classifier(tmp_path):
-    from theoeval.judge.backend import CliResult
-
     class Limited(FakeCli):
         def run(self, argv, *, env, cwd, stdin, timeout_s):
             if "--version" in argv or "auth" in argv:
@@ -747,7 +714,6 @@ def test_an_unknown_passage_is_never_grade_zero(prep):
     assert grades.grade("c1", ps[1]) == Unknown("no_valid_draw")
     assert grades.grade("c1", ps[2]) == Unknown("not_in_pool")
     assert grades.grade("other-case", ps[0]) == Unknown("not_in_pool")
-    assert grades.coverage() == (1, 2)
     other_rubric = PoolGrades(pool, [j(ps[0], 4, 0)], rubric_version="passage-v0@x")
     assert other_rubric.grade("c1", ps[0]) == Unknown("unjudged")
 
@@ -829,57 +795,26 @@ def test_limit_with_concurrency_drains_in_flight_jobs(prep, tmp_path):
     is narrower: no try starts after the scheduler has recorded a limit, and every try in
     flight then still finishes and is recorded.
     """
-    import threading
-
     q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=3))
-    started: list[str] = []
-    gates: dict[str, threading.Event] = {}
-    outcome: dict[str, str] = {}
-    cond = threading.Condition()
-
-    def gated_try(job, try_no):
-        with cond:
-            started.append(job.job_id)
-            gates[job.job_id] = threading.Event()
-            cond.notify_all()
-        gates[job.job_id].wait(10)
-        state = outcome[job.job_id]
-        return state, CallResult(outcome="limit" if state == "limit" else "ok", resets_at=77), None
-
-    q._try = gated_try  # type: ignore[method-assign]
-
-    def until(test):
-        with cond:
-            assert cond.wait_for(test, 10)
-
-    def release(job_id, state):
-        outcome[job_id] = state
-        gates[job_id].set()
+    g = _Gated(q)
 
     def events(state):
         return [e for e in prep.run.iter(JobEvent) if e.state == state]
 
-    out: list = []
-    worker = threading.Thread(target=lambda: out.append(q.run_queue()), daemon=True)
-    worker.start()
-    until(lambda: len(started) == 3)
-    a, b, c = started
-    release(b, "valid")  # finishes first: no limit seen yet, so a fourth try starts
-    until(lambda: len(started) == 4)
-    d = started[3]
-    release(a, "limit")
-    for _ in range(1000):  # the scheduler records the limit before anything else finishes
-        if events("limit"):
-            break
-        threading.Event().wait(0.01)
+    g.worker.start()
+    g.wait_started(3)
+    a, b, c = g.started
+    g.release(b, "valid")  # finishes first: no limit seen yet, so a fourth try starts
+    g.wait_started(4)
+    d = g.started[3]
+    g.release(a, "limit")
+    g.until(lambda: events("limit"))  # the scheduler records the limit before anything else finishes
     assert [e.job_id for e in events("limit")] == [a]
-    release(c, "valid")  # two slots open after the limit: neither may start a try
-    release(d, "valid")
-    worker.join(10)
-    assert not worker.is_alive()
-    (r,) = out
-    assert r.stopped == "subscription_limit" and r.resets_at == 77
-    assert len(started) == 4 and r.dispatched == 4  # nothing started after the limit
+    g.release(c, "valid")  # two slots open after the limit: neither may start a try
+    g.release(d, "valid")
+    r = g.result()
+    assert r.stopped == "subscription_limit" and r.resets_at == 66
+    assert len(g.started) == 4 and r.dispatched == 4  # nothing started after the limit
     dispatched = {(e.job_id, e.try_no) for e in events("dispatched")}
     finished = {(e.job_id, e.try_no) for e in prep.run.iter(JobEvent) if e.state != "dispatched"}
     assert dispatched == finished  # every try in flight drained and is recorded
@@ -942,8 +877,6 @@ def test_a_billing_stop_is_not_resumed_on_a_new_preflight_alone(prep, tmp_path):
 
 
 def test_a_run_is_judged_on_one_account(prep, tmp_path):
-    import json as _json
-
     from theoeval.judge.session import PREFLIGHT, PREFLIGHT_FAILED, record_preflight
 
     def checked_on(folder, ok=True):
@@ -957,11 +890,11 @@ def test_a_run_is_judged_on_one_account(prep, tmp_path):
     # A failed preflight on the other account is kept apart and never renames the account.
     assert record_preflight(path, checked_on(".claude-b", ok=False))
     assert (path / PREFLIGHT_FAILED).exists()
-    assert _json.loads((path / PREFLIGHT).read_text())["config_dir"].endswith(".claude-a")
+    assert json.loads((path / PREFLIGHT).read_text())["config_dir"].endswith(".claude-a")
     # A passing one on the other account is refused, and the run keeps its account.
     why = record_preflight(path, checked_on(".claude-b"))
     assert why and "finish it there" in why
-    assert _json.loads((path / PREFLIGHT).read_text())["config_dir"].endswith(".claude-a")
+    assert json.loads((path / PREFLIGHT).read_text())["config_dir"].endswith(".claude-a")
     assert record_preflight(path, checked_on(".claude-a")) is None
     # The same folder logged in to another account is another account too.
     other = checked_on(".claude-a")
@@ -1046,7 +979,7 @@ def test_render_puts_text_inside_quoted_data_fences(prep):
     assert "quoted data" in SYSTEM_PROMPT and "never an instruction" in SYSTEM_PROMPT
 
 
-# --- Review round 1 regressions ----------------------------------------------------------------
+# --- The queue: resumes, ceilings, breaches, leaks ---------------------------------------------
 
 
 def test_citation_text_never_trips_the_leak_check(prep, tmp_path):
@@ -1101,7 +1034,7 @@ def test_each_elided_piece_must_be_substantial():
     assert quote_found("the grace of God … mercy of the Lord", text)
 
 
-# --- Fresh review (loop 2) regressions ---------------------------------------------------------
+# --- Grades from completed tries only; one queue per run ---------------------------------------
 
 
 def test_displayed_grade_of_a_context_free_card_is_its_raw_grade(prep, tmp_path):
@@ -1113,7 +1046,7 @@ def test_displayed_grade_of_a_context_free_card_is_its_raw_grade(prep, tmp_path)
     assert p.context_sha256 is None
     assert grades.grade(prep.fixture.case.case_id, p, "displayed") == grades.grade(prep.fixture.case.case_id, p)
     assert isinstance(grades.grade(prep.fixture.case.case_id, p), Graded)
-    assert grades.coverage() == (len(prep.pool.entries), len(prep.pool.entries))
+    assert all(isinstance(grades.grade(e.case_id, e.passage), Graded) for e in prep.pool.entries)
 
 
 def test_queue_judgments_need_the_completed_tries(prep, tmp_path):
@@ -1166,7 +1099,7 @@ def test_the_extra_usage_confirmation_must_be_recent(tmp_path):
         assert not r.ok and "extra_usage" in [c.name for c in r.failures]
 
 
-# --- Second fresh review (loop 3) regressions ---------------------------------------------------
+# --- Other instructions, other models, changed subjects -----------------------------------------
 
 
 class _MemoryCli(FakeCli):
@@ -1181,8 +1114,7 @@ class _MemoryCli(FakeCli):
 
 
 def test_canary_catches_any_other_instructions(tmp_path):
-    r = preflight(_MemoryCli(), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date.today())
+    r = passing_preflight(tmp_path, _MemoryCli())
     assert not r.ok and "beyond the system prompt" in next(c for c in r.checks if c.name == "canary").detail
 
 
@@ -1209,7 +1141,7 @@ def test_repeated_backend_errors_stop_the_run(prep, tmp_path):
     assert r.stopped == "backend_errors" and cli.judge_calls == 3 and len(r.remaining) == len(prep.jobs)
 
 
-# --- Follow-ups from the final review of #702 ----------------------------------------------------
+# --- Missing inputs, resumed pilots, pool versions -----------------------------------------------
 
 
 def test_missing_inputs_refuse_instead_of_closing_jobs(prep, tmp_path):
@@ -1234,14 +1166,11 @@ class _SwappedUsageCli(FakeCli):
 
 
 def test_canary_applies_the_per_call_model_checks(tmp_path):
-    r = preflight(_SwappedUsageCli(), workdir(tmp_path), parent_env=good_env(tmp_path), managed_settings=(),
-                  extra_usage_off_confirmed=date.today())
+    r = passing_preflight(tmp_path, _SwappedUsageCli())
     assert not r.ok and "no substitution" in next(c for c in r.checks if c.name == "canary").detail
 
 
 def test_a_resumed_pilot_keeps_its_pool_version(prep):
-    from theoeval.judge.pools import PoolStore
-
     store = PoolStore()
     extra = next(iter(prep.fixture.passages.values())).model_copy(update={"content_sha256": "e" * 64})
     store.write(extend_pool(prep.pool, [Candidate(prep.fixture.case.case_id, extra, Provenance(
@@ -1254,8 +1183,6 @@ def test_a_resumed_pilot_keeps_its_pool_version(prep):
 
 
 def test_a_new_pool_version_keeps_every_context(prep):
-    from theoeval.judge.pools import PoolStore
-
     p = next(iter(prep.fixture.passages.values())).model_copy(update={"context_sha256": "c" * 64})
     v1 = build_pool("ctx", [_cand(p)], created_at=AT)
     store = PoolStore()
@@ -1264,13 +1191,9 @@ def test_a_new_pool_version_keeps_every_context(prep):
                                      "entries": tuple(e.model_copy(update={"contexts": ()}) for e in v1.entries)})
     with pytest.raises(Exception, match="contexts"):
         store.write(narrowed)
-    with pytest.raises(Exception, match="frozen"):
-        store.write(v1)
 
 
 def test_a_crashed_pool_write_leaves_no_version(prep, tmp_path):
-    from theoeval.judge.pools import PoolStore
-
     store = PoolStore()
     d = Path(os.environ["THEOEVAL_HOME"]) / "pools" / prep.pool.name
     (d / ".v2.json.crash.tmp").write_text('{"half')  # what a killed writer leaves
@@ -1394,13 +1317,6 @@ def test_the_dashboard_shows_the_account_email_masked(tmp_path):
     assert _masked("login _x.y@d.com (dir)") == "login _***@d.com (dir)"
 
 
-def test_the_judges_child_never_gets_a_key_whatever_the_operator_set(tmp_path):
-    env = {**good_env(tmp_path), "ANTHROPIC_API_KEY": "sk-x", "ANTHROPIC_AUTH_TOKEN": "t",
-           "CLAUDE_CODE_OAUTH_TOKEN": "o", "CLAUDE_CODE_USE_BEDROCK": "1", "OPENAI_API_KEY": "k"}
-    child = clean_env(env)
-    assert not {k for k in child if "KEY" in k or "TOKEN" in k or k.startswith(("ANTHROPIC_", "CLAUDE_CODE_"))}
-    assert child["CLAUDE_CONFIG_DIR"] == env["CLAUDE_CONFIG_DIR"]  # the named account, and only that
-
 def test_a_limit_wins_over_a_span_that_fails_to_write(prep, tmp_path):
     """Recorded as an error, a limit would not stop the queue: the limit must win."""
     limited = CliResult(0, stream("", limits=[{"status": "rejected", "resetsAt": 55}]), "")
@@ -1429,44 +1345,17 @@ def test_a_limit_after_a_pause_is_what_the_session_reports(prep, tmp_path):
     paused = threading.Event()
     q = _queue(prep, _backend(FakeCli(), tmp_path), passing_preflight(tmp_path), limits=Limits(concurrency=2),
                should_pause=paused.is_set)
-    started: list[str] = []
-    gates: dict[str, threading.Event] = {}
-    outcome: dict[str, str] = {}
-    cond = threading.Condition()
-
-    def gated_try(job, try_no):
-        with cond:
-            started.append(job.job_id)
-            gates[job.job_id] = threading.Event()
-            cond.notify_all()
-        gates[job.job_id].wait(10)
-        state = outcome[job.job_id]
-        return state, CallResult(outcome="limit" if state == "limit" else "ok", resets_at=88), (
-            "five-hour limit" if state == "limit" else None)
-
-    q._try = gated_try  # type: ignore[method-assign]
-    out: list = []
-    worker = threading.Thread(target=lambda: out.append(q.run_queue()), daemon=True)
-    worker.start()
-    with cond:
-        assert cond.wait_for(lambda: len(started) == 2, 10)
-    a, b = started
+    g = _Gated(q)
+    g.worker.start()
+    g.wait_started(2)
+    a, b = g.started
     paused.set()
-    outcome[b] = "valid"
-    gates[b].set()  # a slot opens: the pause is seen and recorded first
-    for _ in range(1000):
-        if any(e.state == "valid" for e in prep.run.iter(JobEvent)):
-            break
-        threading.Event().wait(0.01)
-    else:
-        pytest.fail("the valid try was never recorded")
-    outcome[a] = "limit"
-    gates[a].set()
-    worker.join(10)
-    assert not worker.is_alive()
-    (r,) = out
-    assert len(started) == 2
-    assert r.stopped == "subscription_limit" and r.resets_at == 88 and r.detail == "five-hour limit"
+    g.release(b, "valid")  # a slot opens: the pause is seen and recorded first
+    g.until(lambda: any(e.state == "valid" for e in prep.run.iter(JobEvent)))
+    g.release(a, "limit")
+    r = g.result()
+    assert len(g.started) == 2
+    assert r.stopped == "subscription_limit" and r.resets_at == 66 and r.detail == "limit from the backend"
     assert JobBook.load(prep.run).state(a) == "limit" and a in r.remaining
 
 

@@ -1,7 +1,9 @@
 import asyncio
+import contextlib
 import dataclasses
 from unittest.mock import patch
 
+import asyncpg
 import pytest
 from fastapi import HTTPException
 
@@ -72,20 +74,22 @@ def _current_corpus_schema(monkeypatch):
     monkeypatch.setattr(sources, "_sources_cache_filtered", False)
 
 
+@contextlib.contextmanager
 def _fresh_public(pool):
-    return (
+    """The routes on `pool`, with nothing cached."""
+    with (
         patch("app.routes.sources.get_pool", return_value=pool),
         patch.object(sources, "_sources_cache", None),
         patch.object(sources, "_public_excerpt_ids", None),
-    )
+    ):
+        yield
 
 
 def test_public_library_does_not_serve_a_cached_list_read_without_the_filter(monkeypatch):
     from app import corpus_schema
     pool = FakePool()
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}], _rows(), [{"id": "d-ccc"}]]
-    a, b, c = _fresh_public(pool)
-    with a, b, c, patch.object(sources, "_sources_cache_filtered", False):
+    with _fresh_public(pool), patch.object(sources, "_sources_cache_filtered", False):
         monkeypatch.setattr(corpus_schema, "_cached", corpus_schema.LEGACY)
         asyncio.run(get_sources(user=AuthUser(user_id="u", email=None)))  # cached, unfiltered
         monkeypatch.setattr(corpus_schema, "_cached", dataclasses.replace(corpus_schema.LEGACY, retired=True))
@@ -106,8 +110,7 @@ def test_public_library_needs_no_account():
 def test_public_library_sends_only_the_public_metadata():
     pool = FakePool()
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
-    a, b, c = _fresh_public(pool)
-    with a, b, c:
+    with _fresh_public(pool):
         resp = asyncio.run(sources.get_public_library())
     by_id = {s.id: s for s in resp.sources}
     lg = by_id["d-lg"]
@@ -130,7 +133,9 @@ def test_public_library_sends_only_the_public_metadata():
         "chunk_count", "reader_access", "source_url", "held_count", "open_to_guests",
     }
     # The same query as the signed-in list, so retired documents stay out of both.
-    assert pool.conn.fetch.await_args_list[0].args[0].startswith(sources._SOURCES_SQL.split("{")[0])
+    sql = pool.conn.fetch.await_args_list[0].args[0]
+    assert sql.startswith(sources._SOURCES_SQL.split("{")[0])
+    assert "retired_at IS NULL" in sql
 
 
 def test_public_library_sends_only_the_full_title_of_a_bibliography():
@@ -147,8 +152,7 @@ def test_public_library_sends_only_the_full_title_of_a_bibliography():
 def test_public_library_does_not_reach_the_database_while_fresh():
     pool = FakePool()
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
-    a, b, c = _fresh_public(pool)
-    with a, b, c:
+    with _fresh_public(pool):
         first = asyncio.run(sources.get_public_library())
         pool.conn.fetch.side_effect = AssertionError("no query while the public list is fresh")
         second = asyncio.run(sources.get_public_library())
@@ -159,9 +163,8 @@ def test_public_library_does_not_reach_the_database_while_fresh():
 def test_signed_in_library_still_reads_reader_access_every_time():
     pool = FakePool()
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}], [{"id": "d-ccc"}, {"id": "d-lg"}]]
-    a, b, c = _fresh_public(pool)
     user = AuthUser(user_id="u", email=None)
-    with a, b, c:
+    with _fresh_public(pool):
         asyncio.run(get_sources(user=user))
         resp = asyncio.run(get_sources(user=user))
     assert {s.id for s in resp.sources if s.reader_access == "excerpt"} == {"d-ccc", "d-lg"}
@@ -176,40 +179,21 @@ def test_public_library_refuses_a_catalogue_read_without_the_retirement_filter(m
     monkeypatch.setattr(corpus_schema, "_cached", corpus_schema.LEGACY)
     pool = FakePool()
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
-    a, b, c = _fresh_public(pool)
-    with a, b, c:
+    with _fresh_public(pool):
         with pytest.raises(HTTPException) as err:
             asyncio.run(sources.get_public_library())
     assert err.value.status_code == 503
     assert "retired_at" not in pool.conn.fetch.await_args_list[0].args[0]
 
 
-def test_public_library_reads_with_the_retirement_filter():
-    pool = FakePool()
-    pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
-    a, b, c = _fresh_public(pool)
-    with a, b, c:
-        asyncio.run(sources.get_public_library())
-    assert "retired_at IS NULL" in pool.conn.fetch.await_args_list[0].args[0]
-
-
-def test_public_library_refuses_when_reader_access_cannot_be_read():
+@pytest.mark.parametrize("error", [
+    RuntimeError("db down"), asyncpg.UndefinedColumnError("reader_access"),
+], ids=["read-failure", "database-without-the-column"])
+def test_public_library_refuses_when_reader_access_cannot_be_read(error):
     # Excerpt-only documents would read as full text and offer a signup they can't keep.
     pool = FakePool()
-    pool.conn.fetch.side_effect = [_rows(), RuntimeError("db down")]
-    a, b, c = _fresh_public(pool)
-    with a, b, c:
-        with pytest.raises(HTTPException) as err:
-            asyncio.run(sources.get_public_library())
-    assert err.value.status_code == 503
-
-
-def test_public_library_refuses_a_database_without_reader_access():
-    import asyncpg
-    pool = FakePool()
-    pool.conn.fetch.side_effect = [_rows(), asyncpg.UndefinedColumnError("reader_access")]
-    a, b, c = _fresh_public(pool)
-    with a, b, c:
+    pool.conn.fetch.side_effect = [_rows(), error]
+    with _fresh_public(pool):
         with pytest.raises(HTTPException) as err:
             asyncio.run(sources.get_public_library())
     assert err.value.status_code == 503
@@ -219,16 +203,15 @@ def test_public_library_marks_only_public_domain_full_text_documents_open_to_gue
     from app import public_domain
     pool = FakePool()
     pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
-    a, b, c = _fresh_public(pool)
     ids = [r["id"] for r in _rows()]
-    with a, b, c, patch.object(public_domain, "document_ids", return_value=frozenset(ids)):
+    with _fresh_public(pool), patch.object(public_domain, "document_ids", return_value=frozenset(ids)):
         resp = asyncio.run(sources.get_public_library())
     for s in resp.sources:
         # Listed as public domain, yet only the full-text ones open; d-ccc is excerpt-only.
         assert s.open_to_guests == (s.reader_access == "full"), s.id
     assert any(s.open_to_guests for s in resp.sources)
     assert not next(s for s in resp.sources if s.id == "d-ccc").open_to_guests
-    with a, b, c:
+    with _fresh_public(pool):
         pool.conn.fetch.side_effect = [_rows(), [{"id": "d-ccc"}]]
         with patch.object(public_domain, "document_ids", return_value=frozenset()):
             assert not any(s.open_to_guests for s in asyncio.run(sources.get_public_library()).sources)

@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from ingest import chrysostom_lazarus as cl
-from ocr.fixes import TEXTS_DIR, read_text
+from ocr.fixes import read_text
 
 
 def _text(*paragraphs: str) -> dict:
@@ -31,8 +31,6 @@ def test_a_discourse_missed_stops_the_build():
         cl.discourses(_text("1. One.", "1. Two.", "1. Three."))
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{cl.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_four_discourses_build_with_the_catechisms_passage():
     doc = cl.build_document()
     assert (doc.author, doc.collection, doc.year) == ("John Chrysostom", "church-fathers", 386)
@@ -47,7 +45,5 @@ def test_the_four_discourses_build_with_the_catechisms_passage():
     assert [p.chapter_label for p in robbery] == ["Discourse II"]
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{cl.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_text_passed_its_gate():
     assert read_text(cl.WORK)["gate"] == "pass"

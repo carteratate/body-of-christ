@@ -16,7 +16,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from theoeval.artifacts import ArtifactError, _inside_git, atomic_write_text, default_home
+from theoeval.artifacts import atomic_write_text, safe_home
 from theoeval.suites.fingerprints import _canonical, stage_fingerprint
 
 
@@ -37,11 +37,7 @@ class CacheError(RuntimeError):
 
 class StageCache:
     def __init__(self, home: Path | None = None) -> None:
-        root = (home or default_home()).resolve()
-        repo = _inside_git(root)
-        if repo is not None:
-            raise ArtifactError(f"the cache stays outside Git; {root} is inside {repo}")
-        self.root = root / "cache"
+        self.root = safe_home(home, "the cache stays") / "cache"
 
     def _path(self, stage: str, key: str) -> Path:
         if len(key) != 64 or not all(ch in "0123456789abcdef" for ch in key):

@@ -84,19 +84,20 @@ async def check_vectors(client: AsyncQdrantClient, name: str) -> None:
             "every vector in it; do that deliberately, not as a side effect of a write.")
 
 
-async def collection_point_ids(client: AsyncQdrantClient, name: str,
-                               collection: str) -> set[str]:
-    """Every point ID in collection `name` whose payload `collection` is `collection`."""
-    point_ids: set[str] = set()
+async def collection_payloads(client: AsyncQdrantClient, name: str, collection: str,
+                              fields: list[str]) -> dict[str, dict]:
+    """The payload `fields` of every point in collection `name` whose payload
+    `collection` is `collection`, by point ID."""
+    payloads: dict[str, dict] = {}
     offset = None
     while True:
         points, offset = await client.scroll(
             collection_name=name, scroll_filter=collection_filter(collection),
-            limit=1000, offset=offset, with_payload=False, with_vectors=False,
+            limit=1000, offset=offset, with_payload=fields, with_vectors=False,
         )
-        point_ids.update(str(point.id) for point in points)
+        payloads.update({str(point.id): point.payload or {} for point in points})
         if offset is None:
-            return point_ids
+            return payloads
 
 
 async def count_points(client: AsyncQdrantClient, name: str,

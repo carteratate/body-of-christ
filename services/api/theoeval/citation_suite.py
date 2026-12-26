@@ -54,8 +54,6 @@ class Suite:
     version: str                    # citation-resolver-v<n>:<hash of the file>
     rows: tuple[PassageRow, ...]
     cases: tuple[Case, ...]
-    select: tuple[dict, ...]        # how ``freeze`` takes the rows: work key and a reference pattern
-    snapshots: tuple[str, ...]      # the snapshot folders the rows were taken from, in order
     synthetic: tuple[PassageRow, ...] = ()  # the rows that stand in for what snapshots do not keep
 
 
@@ -95,8 +93,7 @@ def load(path: Path | None = None) -> Suite:
     version = f"citation-resolver-v{data['version']}:{hashlib.sha256(raw).hexdigest()[:16]}"
     synthetic = tuple(_row(r) for r in data["corpus"].get("synthetic_rows", []))
     rows = (*(_row(r) for r in data["corpus"]["rows"]), *synthetic)
-    return Suite(version, rows, cases, tuple(data["corpus"]["select"]),
-                 tuple(data["corpus"].get("snapshots", ())), synthetic)
+    return Suite(version, rows, cases, synthetic)
 
 
 def check(suite: Suite) -> list[str]:

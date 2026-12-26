@@ -209,17 +209,17 @@ def _classify(texts: list[str]) -> list[_Block]:
     return out
 
 
-def current_blocks(path: str | None = None) -> list[_Block]:
+def current_blocks() -> list[_Block]:
     """The consolidated text: after the page's "Current Version" lines, up to its note on
     what was amended. The signature, which closes the promulgation, is kept."""
-    texts = _paragraph_texts(path or os.path.join(SRC, CURRENT.file),
+    texts = _paragraph_texts(os.path.join(SRC, CURRENT.file),
                              "The Shepherd of the Lord's whole flock", "NOTE:")
     return _classify(texts)
 
 
-def amendment_note(path: str | None = None) -> list[str]:
+def amendment_note() -> list[str]:
     """The numbers the consolidated page's closing note says Normas nonnullas modified."""
-    with open(path or os.path.join(SRC, CURRENT.file), "rb") as f:
+    with open(os.path.join(SRC, CURRENT.file), "rb") as f:
         text = " ".join(BeautifulSoup(f.read(), "lxml").get_text("").split())
     m = re.search(r"were modified: ([\d,; ]+)\.", text)
     return [n.strip() for n in m[1].split(";")]
@@ -237,14 +237,14 @@ _COMPOUNDS = ("pre-scrutiny", "above-mentioned")
 _HELD_JOIN = re.compile("(\\w+)­\\s*(\\w+)")
 
 
-def original_blocks(path: str | None = None) -> list[_Block]:
+def original_blocks() -> list[_Block]:
     """The 1996 original from vatican.va's PDF (`papal_pdf.read_lines`): from the
     preamble's first words to the first of the notes printed after the text. A paragraph
     is told by the gap above it, a page break by the line before it ending short; the
     text is not justified, so line length alone tells nothing."""
     from ingest import papal_pdf
 
-    lines = papal_pdf.read_lines(path or os.path.join(SRC, ORIGINAL.file))
+    lines = papal_pdf.read_lines(os.path.join(SRC, ORIGINAL.file))
     first = next(i for i, ln in enumerate(lines)
                  if ln.text.strip().startswith("The Shepherd of the Lord's whole flock"))
     texts: list[str] = []
@@ -303,9 +303,9 @@ def _held_joined(text: str) -> str:
     return _HELD_JOIN.sub(join, text)
 
 
-def normas_paragraphs(path: str | None = None) -> list[str]:
+def normas_paragraphs() -> list[str]:
     """Normas nonnullas' paragraphs: from its first words to its copyright line."""
-    return _paragraph_texts(path or os.path.join(SRC, NORMAS.file),
+    return _paragraph_texts(os.path.join(SRC, NORMAS.file),
                             "With the Apostolic Letter", "© Copyright")
 
 

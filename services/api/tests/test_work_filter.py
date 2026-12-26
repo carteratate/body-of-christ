@@ -8,32 +8,21 @@ Church and the Roman Catechism share a genre. Only collections in
 from __future__ import annotations
 
 import json
-import uuid
 from pathlib import Path
-from unittest.mock import patch
 
-import asyncpg
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
-from qdrant_client import AsyncQdrantClient
 from qdrant_client.models import (
-    Distance, FieldCondition, MatchAny, PointStruct, VectorParams,
+    FieldCondition, MatchAny,
 )
 
-from app.config import settings
-from app.db import _init_connection
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
-from app.rag import constants, qdrant_client
+from app.rag import constants
 from app.rag.collection_scope import CollectionScope
 from app.rag.pipeline import _saved_search_filters
 from app.rag.search_plan import SearchPlanError, resolve_search_plan
-from app.rag.steps import retrieve_fts, retrieve_vector
-from tests.pg_cluster import local_cluster
-from tests.test_corpus_facts_migration import (
-    EARLIER, PRODUCTION_SCHEMA, SCHEMA_MIGRATION, VALIDATE_MIGRATION,
+from tests.helpers import (
+    keyword_document_ids, memory_qdrant, route_client, vector_document_ids,
 )
+from tests.test_corpus_facts_migration import corpus_cluster
 
 WORKS = Path(__file__).resolve().parents[3] / "datapipeline" / "registry" / "works.json"
 
@@ -100,13 +89,6 @@ def test_a_saved_search_keeps_the_work_selection():
 
 # --- Routes ------------------------------------------------------------------------
 
-def _client(router) -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id="u", email=None)
-    return TestClient(app)
-
-
 @pytest.mark.parametrize("route, path, extra", [
     ("app.routes.search", "/v1/search", {}),
     ("app.routes.guest_search", "/v1/search/guest", {"session_token": "x" * 40}),
@@ -117,7 +99,7 @@ def test_an_unknown_work_is_a_422_with_its_code(route, path, extra):
     router = importlib.import_module(route).router
     body = {"query": "grace", "quota": 4, **extra, "filters": {
         "collections": ["catechism"], "scopes": {"catechism": {"documents": ["nope"]}}}}
-    response = _client(router).post(path, json=body)
+    response = route_client(router).post(path, json=body)
     assert response.status_code == 422
     assert response.json()["detail"]["code"] == "invalid_document"
 
@@ -153,63 +135,29 @@ SEED = f"""
 
 @pytest.fixture(scope="module")
 def cluster():
-    with local_cluster("tc-work-filter-") as running:
-        running.sql(PRODUCTION_SCHEMA)
-        running.migrate(*EARLIER, SCHEMA_MIGRATION.name, VALIDATE_MIGRATION.name)
-        running.sql(SEED)
+    with corpus_cluster("tc-work-filter-", SEED) as running:
         yield running
 
 
 @pytest.mark.real_corpus_schema
 @pytest.mark.parametrize("mode", ["and", "min_match"])
 async def test_keyword_search_reads_only_the_ticked_works(cluster, mode):
-    pool = await asyncpg.create_pool(
-        host=str(cluster.socket), user="postgres", database="postgres",
-        min_size=1, max_size=2, statement_cache_size=0, init=_init_connection,
-    )
-
     async def found(scope):
-        with patch("app.rag.steps.retrieve_fts.get_pool", return_value=pool), \
-             patch("app.corpus_schema.get_pool", return_value=pool):
-            rows = await retrieve_fts.run(
-                "grace sacraments", ["catechism"], 4, k=10, mode=mode,
-                scopes={"catechism": scope} if scope else None)
-        return {row["document_id"] for row in rows.get("catechism", [])}
+        return await keyword_document_ids(cluster, scope, "catechism", mode, "grace sacraments")
 
-    try:
-        assert await found(None) == {CCC, COMPENDIUM, ROMAN}
-        assert await found(CollectionScope(
-            "catechism", excluded_documents=frozenset({ROMAN}))) == {CCC, COMPENDIUM}
-        assert await found(CollectionScope(
-            "catechism", excluded_documents=frozenset({CCC, COMPENDIUM}))) == {ROMAN}
-    finally:
-        await pool.close()
+    assert await found(None) == {CCC, COMPENDIUM, ROMAN}
+    assert await found(CollectionScope(
+        "catechism", excluded_documents=frozenset({ROMAN}))) == {CCC, COMPENDIUM}
+    assert await found(CollectionScope(
+        "catechism", excluded_documents=frozenset({CCC, COMPENDIUM}))) == {ROMAN}
 
 
 # Local mode searches exactly and says so when handed search params.
 @pytest.mark.filterwarnings("ignore:Local mode performs exact")
 async def test_vector_search_reads_only_the_ticked_works(monkeypatch):
-    client = AsyncQdrantClient(location=":memory:")
-    await client.create_collection("chunks", vectors_config=VectorParams(
-        size=4, distance=Distance.COSINE))
-    await client.upsert("chunks", points=[
-        PointStruct(id=str(uuid.UUID(int=n)), vector=[1.0, 0.0, 0.0, 0.0], payload={
-            "collection": "catechism", "document_id": doc, "document_title": doc,
-            "content": f"passage {n}"})
-        for n, doc in enumerate((CCC, COMPENDIUM, ROMAN), start=1)
-    ], wait=True)
-    monkeypatch.setattr(settings, "qdrant_read_collection", "chunks")
-    monkeypatch.setattr(qdrant_client, "_searchable_indexed", False)
-    monkeypatch.setattr(qdrant_client, "_searchable_checked_at", float("inf"))
-
-    async def found(scope):
-        rows = await retrieve_vector._search_vector(scope, [1.0, 0.0, 0.0, 0.0], 10, "query")
-        return {row["document_id"] for row in rows}
-
-    try:
-        with patch.object(retrieve_vector, "get_qdrant_client", return_value=client):
-            assert await found(CollectionScope("catechism")) == {CCC, COMPENDIUM, ROMAN}
-            assert await found(CollectionScope(
-                "catechism", excluded_documents=frozenset({ROMAN}))) == {CCC, COMPENDIUM}
-    finally:
-        await client.close()
+    payloads = [{"collection": "catechism", "document_id": doc, "document_title": doc}
+                for doc in (CCC, COMPENDIUM, ROMAN)]
+    async with memory_qdrant(monkeypatch, payloads):
+        assert await vector_document_ids(CollectionScope("catechism")) == {CCC, COMPENDIUM, ROMAN}
+        assert await vector_document_ids(CollectionScope(
+            "catechism", excluded_documents=frozenset({ROMAN}))) == {CCC, COMPENDIUM}

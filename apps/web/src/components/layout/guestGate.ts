@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import type { SignupReason } from "@/lib/analytics";
 import type { GuestSearchSummary } from "@/lib/search-experience/useSearchPageExperience";
 
 /**
@@ -9,7 +10,7 @@ import type { GuestSearchSummary } from "@/lib/search-experience/useSearchPageEx
  * `requestSignup()` to open the signup modal instead of navigating.
  */
 export interface GuestGate {
-  requestSignup: (reason?: "limit" | "library" | "saved" | "history" | "notes" | "feature") => void;
+  requestSignup: (reason?: SignupReason) => void;
   searchCount: number;
   /** A search's results are ready; `trialSearchesUsed` is the API's count, if sent. */
   recordCompletedSearch: (trialSearchesUsed?: number) => void;

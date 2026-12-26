@@ -56,7 +56,7 @@ Between settings, whole-list score: low over none +0.7 (−0.8 to +2.1); medium 
 No side-by-side split is beyond luck (chances about 7, 3 and 2 in 10).
 
 **With earlier questions.** None over 58 questions (Experiment 007's 28 added): −0.1 (−1.1 to +0.9); side by side 21 to 32, about 1 chance in 6.
-Medium over 40 (stage 1's ten added): +1.7 (+0.8 to +2.6). Low had no earlier test of this step.
+Medium over 40 (stage 1's ten added; worked out afterwards, not in the plan): +1.7 (+0.8 to +2.6). Low had no earlier test of this step.
 
 **By the rule.** None and low may replace production: not worse, no more than a point below, faster. Medium may not, because it is slower, though it is
 clearly better. Low does not clearly beat none, so the rule does not show its extra 1.7 seconds to be worth it.

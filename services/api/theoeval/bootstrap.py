@@ -16,9 +16,10 @@ from __future__ import annotations
 import math
 import random
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from statistics import mean
+from typing import Any
 
 BOOTSTRAP_VERSION = "paired-bootstrap-v1"
 # Draws per interval wherever a stored or shown interval is computed, so the two agree.
@@ -28,6 +29,19 @@ BOOTSTRAP_ITERATIONS = 5000
 NOT_ESTIMATED = {"kind": "none", "interval": None, "level": None,
                  "note": "No range is worked out for this figure: it is a count, a share of counts or a summary "
                          "of what was recorded, not an average over questions."}
+
+MAX_CONTRIBUTING = 200
+
+
+# Every figure says how uncertain it is (G15). Means over questions carry a seeded bootstrap
+# interval resampling whole question families; anything else says that none was estimated.
+def fig(value: Any, key: str, *, scope: str, version: str, numerator: Any = None, denominator: Any = None,
+        exclusions: Sequence[str] = (), contributing: Iterable[str] = (), unit: str | None = None,
+        uncertainty: dict[str, Any] | None = None) -> dict[str, Any]:
+    ids = list(dict.fromkeys(contributing))
+    return {"value": value, "key": key, "numerator": numerator, "denominator": denominator, "scope": scope,
+            "version": version, "exclusions": list(exclusions), "contributing": ids[:MAX_CONTRIBUTING],
+            "n_contributing": len(ids), "unit": unit, "uncertainty": uncertainty or NOT_ESTIMATED}
 
 
 @dataclass(frozen=True)

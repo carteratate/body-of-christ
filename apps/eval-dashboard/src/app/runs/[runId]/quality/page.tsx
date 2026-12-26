@@ -1,22 +1,19 @@
 import Link from "next/link";
 import { api } from "@/lib/api";
+import { ArmTable } from "@/components/ArmTable";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
-import { toQuery } from "@/components/RunNav";
+import { type RunPageProps, toQuery } from "@/components/RunNav";
 import { Explain } from "@/components/Explain";
 import { BLOCK_KIND, plainReason, questionText } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
-import { num } from "@/lib/format";
+import { COMPONENT_KEYS, num } from "@/lib/format";
 import type { QualityView } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-type Props = {
-  params: Promise<{ runId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-
-const COMPONENTS = ["R", "Y", "P", "C", "H", "ndcg3", "ndcg5"] as const;
+type Arm = QualityView["arms_data"][number];
+const COMPONENTS = [...COMPONENT_KEYS, "ndcg3", "ndcg5"] as const;
 // The judge's paired verdict, in plain words (theoeval/bootstrap.py verdicts).
 const VERDICT: Record<string, string> = {
   "candidate better": "better",
@@ -75,7 +72,7 @@ function RankCurves({ arms }: { arms: QualityView["arms_data"] }) {
   );
 }
 
-export default async function QualityPage({ params, searchParams }: Props) {
+export default async function QualityPage({ params, searchParams }: RunPageProps) {
   const { runId } = await params;
   const query = toQuery(await searchParams);
   let v, defs;
@@ -105,38 +102,26 @@ export default async function QualityPage({ params, searchParams }: Props) {
               ))}
             </ul>
           </Explain>
-          <div className="scroll">
-            <table data-testid="components">
-              <thead>
-                <tr>
-                  <th>Setup</th>
-                  <th className="n">{defs.Q?.label ?? "Overall score"}</th>
-                  {COMPONENTS.map((k) => (
-                    <th className="n" key={k}>
-                      {defs[k]?.label ?? k}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {v.arms_data.map((a) => (
-                  <tr key={a.arm_id}>
-                    <td>{a.arm_id}</td>
-                    <td className="n">
-                      <strong>
-                        <Fig f={a.Q} defs={defs} />
-                      </strong>
-                    </td>
-                    {COMPONENTS.map((k) => (
-                      <td className="n" key={k}>
-                        <Fig f={a.components[k]} defs={defs} digits={1} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ArmTable
+            testid="components"
+            arms={v.arms_data}
+            columns={[
+              {
+                key: "Q",
+                label: defs.Q?.label ?? "Overall score",
+                cell: (a: Arm) => (
+                  <strong>
+                    <Fig f={a.Q} defs={defs} />
+                  </strong>
+                ),
+              },
+              ...COMPONENTS.map((k) => ({
+                key: k,
+                label: defs[k]?.label ?? k,
+                cell: (a: Arm) => <Fig f={a.components[k]} defs={defs} digits={1} />,
+              })),
+            ]}
+          />
 
           <h2>Compared with setup {v.baseline}</h2>
           <p className="small muted">
@@ -222,74 +207,38 @@ export default async function QualityPage({ params, searchParams }: Props) {
           <p className="small muted">
             Simpler measures of the same cards, to see why a score is high or low. Tap a number for what it means.
           </p>
-          <div className="scroll">
-            <table data-testid="diagnostics" className="wrap-head">
-              <thead>
-                <tr>
-                  <th>Setup</th>
-                  {DIAG.map((k) => (
-                    <th className="n" key={k}>
-                      {defs[k]?.label ?? k}
-                    </th>
-                  ))}
-                  {["1", "3", "5", "10"].map((k) => (
-                    <th className="n" key={k}>
-                      {defs[`hit@${k}`]?.label ?? `hit@${k}`}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {v.arms_data.map((a) => (
-                  <tr key={a.arm_id}>
-                    <td>{a.arm_id}</td>
-                    {DIAG.map((k) => (
-                      <td className="n" key={k}>
-                        <Fig f={a.diagnostics[k]} defs={defs} />
-                      </td>
-                    ))}
-                    {["1", "3", "5", "10"].map((k) => (
-                      <td className="n" key={k}>
-                        <Fig f={a.hit[k]} defs={defs} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ArmTable
+            testid="diagnostics"
+            className="wrap-head"
+            arms={v.arms_data}
+            columns={[
+              ...DIAG.map((k) => ({
+                key: k,
+                label: defs[k]?.label ?? k,
+                cell: (a: Arm) => <Fig f={a.diagnostics[k]} defs={defs} />,
+              })),
+              ...["1", "3", "5", "10"].map((k) => ({
+                key: `hit@${k}`,
+                label: defs[`hit@${k}`]?.label ?? `hit@${k}`,
+                cell: (a: Arm) => <Fig f={a.hit[k]} defs={defs} />,
+              })),
+            ]}
+          />
 
           <h2>Cards shown, by grade</h2>
           <p className="small muted">
             How many of the cards each setup showed got each grade (4 exceptional, 3 strong, 2 supporting, 1 tangential,
             0 irrelevant). A repeated card counts as 0.
           </p>
-          <div className="scroll">
-            <table data-testid="histogram">
-              <thead>
-                <tr>
-                  <th>Setup</th>
-                  {["4", "3", "2", "1", "0"].map((g) => (
-                    <th className="n" key={g}>
-                      grade {g}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {v.arms_data.map((a) => (
-                  <tr key={a.arm_id}>
-                    <td>{a.arm_id}</td>
-                    {["4", "3", "2", "1", "0"].map((g) => (
-                      <td className="n" key={g}>
-                        <Fig f={a.grade_histogram[g]} defs={defs} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ArmTable
+            testid="histogram"
+            arms={v.arms_data}
+            columns={["4", "3", "2", "1", "0"].map((g) => ({
+              key: g,
+              label: `grade ${g}`,
+              cell: (a: Arm) => <Fig f={a.grade_histogram[g]} defs={defs} />,
+            }))}
+          />
           <h3>Average grade at each position</h3>
           <p className="small muted">
             Card 1 on the left. A line that starts high and falls puts its best cards first, which is what a reader
@@ -298,61 +247,25 @@ export default async function QualityPage({ params, searchParams }: Props) {
           <RankCurves arms={v.arms_data} />
 
           <h2>By kind of question, and by collection</h2>
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Setup</th>
-                  {allCats.map((c) => (
-                    <th className="n" key={c}>
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {v.arms_data.map((a) => (
-                  <tr key={a.arm_id}>
-                    <td>{a.arm_id}</td>
-                    {allCats.map((c) => (
-                      <td className="n" key={c}>
-                        {a.categories[c] ? `${num(a.categories[c].mean_q, 1)} (${a.categories[c].n})` : "—"}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ArmTable
+            arms={v.arms_data}
+            columns={allCats.map((c) => ({
+              key: c,
+              label: c,
+              cell: (a: Arm) => (a.categories[c] ? `${num(a.categories[c].mean_q, 1)} (${a.categories[c].n})` : "—"),
+            }))}
+          />
           <p className="small muted">
             Average overall score for each kind of question; the number of questions in brackets.
           </p>
-          <div className="scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Setup</th>
-                  {allCols.map((c) => (
-                    <th className="n" key={c}>
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {v.arms_data.map((a) => (
-                  <tr key={a.arm_id}>
-                    <td>{a.arm_id}</td>
-                    {allCols.map((c) => (
-                      <td className="n" key={c}>
-                        {a.collections[c] ? `${a.collections[c].cards} (${a.collections[c].strong} strong)` : "—"}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ArmTable
+            arms={v.arms_data}
+            columns={allCols.map((c) => ({
+              key: c,
+              label: c,
+              cell: (a: Arm) => (a.collections[c] ? `${a.collections[c].cards} (${a.collections[c].strong} strong)` : "—"),
+            }))}
+          />
           <p className="small muted">Cards shown from each collection, and how many were strong (graded 3 or 4).</p>
 
           <h2>Questions where a setup does worse than {v.baseline}</h2>

@@ -5,9 +5,6 @@
     "full-100"
   ],
   "expect_count": 25,
-  "requires": [
-    "new_cases.jsonl"
-  ],
   "case_ids": [
     "legacy-001",
     "legacy-009",
