@@ -64,6 +64,8 @@ def test_a_note_between_two_words_does_not_join_them():
     assert _clean_usfm_text(raw) == "after these things in the days"
     two = r"in his song\f + \ft a\f*, which witnesses\f + \ft b\f* against"
     assert _clean_usfm_text(two) == "in his song, which witnesses against"
+    comma = r"the solemn trumpets,\f + \ft signals. \f*and cried"
+    assert _clean_usfm_text(comma) == "the solemn trumpets, and cried"
 
 
 def test_clean_cross_reference_stripped():

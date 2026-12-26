@@ -188,9 +188,10 @@ _WS_RE = re.compile(r"\s+")
 
 def _note_gap(note: re.Match) -> str:
     """What a removed note leaves: nothing, or a space where it was all that stood between
-    two words (Esther 1:1, 8:13)."""
+    two words (Esther 1:1, 8:13) or a word's punctuation and the next word (1 Macc 4:40)."""
     before, after = note.string[:note.start()][-1:], note.string[note.end():][:1]
-    return " " if before.isalpha() and after.isalpha() else ""
+    ends_a_word = before.isalpha() or before in tuple(",;:.!?")
+    return " " if ends_a_word and after.isalpha() else ""
 
 
 def _clean_usfm_text(raw: str) -> str:
