@@ -323,7 +323,7 @@
    "cost_breakdown": {
     "embed": 1.04e-06,
     "rerank_cohere": 0.005,
-    "rerank_listwise_luna": 3.2e-05
+    "rerank_listwise_luna": 1.5e-05
    },
    "cost_eligible": true,
    "degradation_events": [
@@ -393,7 +393,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00503304,
+   "total_cost": 0.00501604,
    "used_minimum_floor": false
   }
  },
@@ -553,7 +553,7 @@
    "cost_breakdown": {
     "embed": 1.04e-06,
     "rerank_cohere": 0.0025,
-    "rerank_listwise_luna": 0.00016
+    "rerank_listwise_luna": 7.5e-05
    },
    "cost_eligible": true,
    "degradation_events": [],
@@ -580,7 +580,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00266104,
+   "total_cost": 0.00257604,
    "used_minimum_floor": false
   }
  },
@@ -714,7 +714,7 @@
    "cost_breakdown": {
     "embed": 1.04e-06,
     "rerank_cohere": 0.0025,
-    "rerank_listwise_luna": 9.6e-05
+    "rerank_listwise_luna": 4.5e-05
    },
    "cost_eligible": true,
    "degradation_events": [],
@@ -741,7 +741,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00259704,
+   "total_cost": 0.00254604,
    "used_minimum_floor": false
   }
  },
@@ -1077,7 +1077,7 @@
    "cost_breakdown": {
     "embed": 1.04e-06,
     "rerank_cohere": 0.0075,
-    "rerank_listwise_luna": 0.000384
+    "rerank_listwise_luna": 0.00018
    },
    "cost_eligible": true,
    "degradation_events": [],
@@ -1104,7 +1104,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00788504,
+   "total_cost": 0.007681039999999999,
    "used_minimum_floor": false
   }
  },
@@ -2065,7 +2065,7 @@
    "cost_breakdown": {
     "embed": 1.04e-06,
     "rerank_cohere": 0.0075,
-    "rerank_listwise_luna": 0.000384
+    "rerank_listwise_luna": 0.00018
    },
    "cost_eligible": true,
    "degradation_events": [],
@@ -2092,7 +2092,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00788504,
+   "total_cost": 0.007681039999999999,
    "used_minimum_floor": false
   }
  },
@@ -3128,7 +3128,7 @@
    "cost_breakdown": {
     "embed": 1.04e-06,
     "rerank_cohere": 0.0025,
-    "rerank_listwise_luna": 0.000704
+    "rerank_listwise_luna": 0.00033
    },
    "cost_eligible": true,
    "degradation_events": [],
@@ -3155,7 +3155,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00320504,
+   "total_cost": 0.00283104,
    "used_minimum_floor": false
   }
  },
@@ -3481,7 +3481,7 @@
    "cost_breakdown": {
     "embed": 1.04e-06,
     "rerank_cohere": 0.0075,
-    "rerank_listwise_luna": 0.000384
+    "rerank_listwise_luna": 0.00018
    },
    "cost_eligible": true,
    "degradation_events": [
@@ -3543,7 +3543,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00788504,
+   "total_cost": 0.007681039999999999,
    "used_minimum_floor": false
   }
  },
@@ -3779,7 +3779,7 @@
    "cost_breakdown": {
     "embed": 1.04e-06,
     "rerank_cohere": 0.0075,
-    "rerank_listwise_luna": 0.000384
+    "rerank_listwise_luna": 0.00018
    },
    "cost_eligible": true,
    "degradation_events": [],
@@ -3807,7 +3807,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00788504,
+   "total_cost": 0.007681039999999999,
    "used_minimum_floor": true
   }
  },
@@ -4107,7 +4107,7 @@
    "cost_breakdown": {
     "embed": 1.04e-06,
     "rerank_cohere": 0.0075,
-    "rerank_listwise_luna": 0.000384
+    "rerank_listwise_luna": 0.00018
    },
    "cost_eligible": true,
    "degradation_events": [],
@@ -4134,7 +4134,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00788504,
+   "total_cost": 0.007681039999999999,
    "used_minimum_floor": false
   }
  }

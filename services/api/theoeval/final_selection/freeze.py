@@ -103,21 +103,21 @@ class Frozen:
             raise ArtifactError(f"{self.case_id}: no reader access for {len(missing)} documents")
 
 
-def path_for(case_id: str, home: Path | None = None, folder: str = "frozen") -> Path:
-    return experiment_dir(home, folder) / f"{case_id}.json"
+def path_for(case_id: str, home: Path | None = None, folder: str = "frozen", *, experiment: str | None = None) -> Path:
+    return experiment_dir(home, folder, experiment=experiment) / f"{case_id}.json"
 
 
-def write(frozen: Frozen, home: Path | None = None, folder: str = "frozen") -> Path:
+def write(frozen: Frozen, home: Path | None = None, folder: str = "frozen", *, experiment: str | None = None) -> Path:
     """Save once. The same content again is fine; different content is refused."""
     frozen.check()
-    path = path_for(frozen.case_id, home, folder)
+    path = path_for(frozen.case_id, home, folder, experiment=experiment)
     if path.exists():
-        if read(frozen.case_id, home, folder).digest != frozen.digest:
+        if read(frozen.case_id, home, folder, experiment=experiment).digest != frozen.digest:
             raise ArtifactError(f"{frozen.case_id} is already frozen with other content; frozen inputs never change")
         return path
     # Through JSON first: a tuple saved is a list read, and the digest must survive that.
     atomic_write_text(path, canonical({"digest": frozen.digest, "frozen": frozen.body()}) + "\n")
-    read(frozen.case_id, home, folder)
+    read(frozen.case_id, home, folder, experiment=experiment)
     return path
 
 

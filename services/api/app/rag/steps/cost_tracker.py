@@ -29,10 +29,10 @@ _OPENAI_PRICING: dict[str, tuple[float, float]] = {
     # under-reported every explanation ~5.3x. Kept for the EXPLAIN_OPENAI_MODEL
     # rollback path.
     "gpt-5.4-mini": (0.75, 4.50),
-    # Production HyDE / genre pick / listwise reranker. Reasoning tokens bill as
-    # output (the reranker runs at "medium", so roughly 60% of its output is reasoning).
+    # Production HyDE / genre pick, and the listwise reranker before gpt-6-luna.
+    # Reasoning tokens bill as output.
     "gpt-5.6-luna": (0.20, 1.20),
-    # Explanations, and the gpt-6 evaluation arms. Short-context rates; >272K input
+    # Listwise reranker, explanations, and the gpt-6 evaluation arms. Short-context rates; >272K input
     # tokens bills 2x input / 1.5x output, which no pipeline call approaches.
     "gpt-6-luna": (0.10, 0.50),
 }

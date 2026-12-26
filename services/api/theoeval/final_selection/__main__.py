@@ -3,7 +3,6 @@
     python -m theoeval.final_selection status                    what exists and what is missing
     python -m theoeval.final_selection rehearse                  every step on invented data, in a throwaway folder
     python -m theoeval.final_selection prompts                   both ranking prompts and their difference
-    python -m theoeval.final_selection proposal --suite S        what a stage needs bought and judged
 
     python -m theoeval.final_selection freeze --suite S [--from RUN]   save finished searches' candidates (reads live, free)
     python -m theoeval.final_selection verify                    replay finished searches against what they showed (reads live once, free)
@@ -68,7 +67,7 @@ def _events(run_id: str, home: Path | None) -> dict[str, list[Any]]:
 def _paid(args: argparse.Namespace) -> Decimal | None:
     if not args.paid or not args.cap or not (args.authorized_by or "").strip():
         print("refused: this buys from a provider. It needs --paid, --cap USD and --authorized-by NAME, and Carter "
-              "approves every one. `proposal` says what it would cost.", file=sys.stderr)
+              "approves every one.", file=sys.stderr)
         return None
     from theoeval.cli_ops import _cap
 
@@ -91,7 +90,7 @@ def cmd_status(home: Path | None) -> int:
     return 0
 
 
-def cmd_freeze(suite: str, runs: list[str] | None, home: Path | None) -> int:
+def cmd_freeze(suite: str, runs: list[str] | None, home: Path | None, experiment: str | None = None) -> int:
     from theoeval.final_selection import freeze_live as live
     from theoeval.final_selection.judging import graded_ids
     from theoeval.suites.partitions import refuse_holdout
@@ -100,11 +99,11 @@ def cmd_freeze(suite: str, runs: list[str] | None, home: Path | None) -> int:
     ids = load_suite(suite).case_ids
     refuse_holdout(ids)
     found = [f for f in live.find(runs or live.SOURCES, home) if f.attempt.case_id in ids]
-    picked = live.choose(found, graded_ids(home), home)
+    picked = live.choose(found, graded_ids(home), home, experiment=experiment)
     if not picked:
         print("nothing new to freeze")
         return 0
-    saved = asyncio.run(live.freeze_all([(f, "frozen") for f in picked], home))
+    saved = asyncio.run(live.freeze_all([(f, "frozen") for f in picked], home, experiment=experiment))
     print(f"{len(saved)} questions frozen: " + ", ".join(f.attempt.case_id for f in picked))
     return 0
 
@@ -261,8 +260,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("status", "rehearse", "prompts", "verify"):
         sub.add_parser(name)
-    for name in ("freeze", "proposal", "search", "ask", "build"):
-        sub.add_parser(name).add_argument("--suite", required=True, choices=(*DEVELOPMENT_LADDER, "stability-10"))
+    for name in ("freeze", "search", "ask", "build"):
+        sub.add_parser(name).add_argument("--suite", required=True, choices=(*DEVELOPMENT_LADDER, "stability-10", "fresh-30"))
     for name in ("search", "build", "preview", "judge-plan", "analyse", "stability", "follow-up", "final-study"):
         p = sub.choices.get(name) or sub.add_parser(name)
         p.add_argument("--run", required=True)
@@ -275,6 +274,8 @@ def main(argv: list[str] | None = None) -> int:
                        ("final-matched", "every setup of the experiment, cut to production's length")):
         more.add_argument(f"--{flag}", dest="setups", action="store_const", const=flag, help=what)
     sub.choices["freeze"].add_argument("--from", dest="runs", nargs="+")
+    for name in ("freeze", "search"):
+        sub.choices[name].add_argument("--set", dest="experiment", help="a set of searches of its own, for another corpus than Experiment 006's")
     for name in ("search", "ask"):
         p = sub.choices[name]
         p.add_argument("--paid", action="store_true")
@@ -306,15 +307,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"=== {name} ({v['words']} words, {v['sha256'][:12]})\n{v['text']}\n")
         print("=== difference\n" + "\n".join(prompts.diff()))
         return 0
-    if a.cmd == "proposal":
-        from theoeval.final_selection.proposal import render, render_repeats, repeats, stage
-
-        print(render(asyncio.run(stage(a.suite, home))))
-        if a.suite in ("development-30", "development-75"):
-            print(render_repeats(asyncio.run(repeats(home))))
-        return 0
     if a.cmd == "freeze":
-        return cmd_freeze(a.suite, a.runs, home)
+        return cmd_freeze(a.suite, a.runs, home, a.experiment)
     if a.cmd == "verify":
         return cmd_verify(home)
     if a.cmd == "preview":
@@ -338,11 +332,13 @@ def main(argv: list[str] | None = None) -> int:
     if (cap := _paid(a)) is None:
         return REFUSED
     if a.cmd == "search":
-        if not live_steps.unfrozen(a.suite, home):
+        if not live_steps.unfrozen(a.suite, home, experiment=a.experiment):
             print(f"nothing to buy: every question of {a.suite} is already searched and saved")
             return 0
-        rd = live_steps.search(a.suite, a.run, cap_usd=cap, authorized_by=a.authorized_by.strip(), home=home)
-        print(f"run {rd.path.name}: searched. Next: freeze --suite {a.suite} --from {a.run}")
+        rd = live_steps.search(a.suite, a.run, cap_usd=cap, authorized_by=a.authorized_by.strip(), home=home,
+                               experiment=a.experiment)
+        into = f" --set {a.experiment}" if a.experiment else ""
+        print(f"run {rd.path.name}: searched. Next: freeze --suite {a.suite} --from {a.run}{into}")
         return 0
     ids = [c for c in load_suite(a.suite).case_ids if a.cases is None or c in a.cases]
     done = asyncio.run(live_steps.ask(ids, PROMPTS, draws=a.draws, cap_usd=cap, authorized_by=a.authorized_by.strip(), home=home))

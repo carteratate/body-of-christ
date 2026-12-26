@@ -91,15 +91,18 @@ class Request:
     effort: str
 
 
+# The model Experiment 006 asked, production's at the time. Pinned: its saved answers are
+# found by model and reasoning, whatever production runs now.
+MODEL, REASONING = "gpt-5.6-luna", "medium"
+
+
 class _Provider:
-    """Production's Luna provider, with its one call handed to ``answer``."""
+    """Production's Luna provider as Experiment 006 ran it, with its one call handed to ``answer``."""
 
     name = "luna"
 
     def __init__(self, answer: Any) -> None:
-        from app.rag.steps.llm_rerank.openai_provider import PROVIDER
-
-        self.model_id, self.reasoning_effort = PROVIDER.model_id, PROVIDER.reasoning_effort
+        self.model_id, self.reasoning_effort = MODEL, REASONING
         self.answer = answer
 
     def is_ready(self) -> bool:
@@ -237,27 +240,23 @@ def worst_case(r: Request) -> Decimal:
     return _price(r.model, sent + 1_000, r.max_tokens)
 
 
-def expected_tokens(r: Request) -> int:
-    """A plain estimate of what is sent: about 4.2 bytes a token on these passages."""
-    return round((len(r.system.encode()) + len(r.user.encode())) / 4.2)
-
-
-def spent(home: Path | None = None) -> Decimal:
+def spent(home: Path | None = None, *, experiment: str | None = None) -> Decimal:
     """Every settled request, and the worst case of any that never settled (a crash
     mid-request: the provider may have billed it)."""
-    path = experiment_dir(home) / LEDGER
+    path = experiment_dir(home, experiment=experiment) / LEDGER
     rows = [json.loads(x) for x in path.read_text("utf-8").splitlines() if x.strip()] if path.exists() else []
     settled = {r["id"]: Decimal(r["usd"]) for r in rows if r["state"] == "settled"}
     held = {r["id"]: Decimal(r["usd"]) for r in rows if r["state"] == "reserved"}
     return sum((settled.get(i, h) for i, h in held.items()), Decimal(0))
 
 
-def search_spent(home: Path | None = None, but: str | None = None) -> Decimal:
+def search_spent(home: Path | None = None, but: str | None = None, *, experiment: str | None = None) -> Decimal:
     """What the experiment's own paid searches cost, plus what an unfinished one still
-    reserves. ``but`` leaves one run out. Its runs are the paid ones named ``exp006...``."""
+    reserves. ``but`` leaves one run out. Its runs are the paid ones named ``exp006...``,
+    or after ``experiment``."""
     total = Decimal(0)
     root = (home or default_home()) / "runs"
-    for path in sorted(root.glob(f"{EXPERIMENT}*")) if root.exists() else []:
+    for path in sorted(root.glob(f"{experiment or EXPERIMENT}*")) if root.exists() else []:
         manifest = path / "manifest.json"
         if path.name == but or not manifest.exists() or json.loads(manifest.read_text("utf-8"))["mode"] != "paid":
             continue

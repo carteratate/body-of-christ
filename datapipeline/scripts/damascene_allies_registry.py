@@ -7,8 +7,8 @@ For each document `ingest.damascene_allies.BOOKS` builds, adds the works.json en
 freezes its document ID under its source key (`church-fathers/<scan>/<slug>`) and marks
 its rights-inventory row built, as `scripts/scanned_books_registry.py` does for 5.6c's scans.
 It also writes the documents' testimony works (D6): each document's `works` in works.json
-and each passage row's `work_key`, as `scripts/fathers_registry.py` does; until the
-passage rows exist, `works` stays empty so the registry validates. Idempotent. So:
+and each passage row's `work_key`; until the passage rows exist, `works` stays empty so
+the registry validates. Idempotent. So:
 
     python3 scripts/damascene_allies_registry.py
     python3 scripts/reconcile_registry.py --item 5.6a --collection church-fathers
@@ -30,13 +30,33 @@ if DATAPIPELINE not in sys.path:
 import registry  # noqa: E402
 import rights_inventory  # noqa: E402
 from ingest import damascene_allies  # noqa: E402
-from scripts.fathers_registry import sync_works  # noqa: E402
 from scripts.scanned_books_registry import (  # noqa: E402
     mark_built,
     register,
     save,
     scan_path,
 )
+
+
+def sync_works(reg: registry.WorkRegistry, rows: list[dict], documents: list) -> tuple:
+    """works.json with each built document's `works`, and the passage rows with each built
+    passage's `work_key` (D6, D11); a retired row keeps its own."""
+    built = {d.id: d for d in documents}
+    works = []
+    for w in reg.works:
+        d = built.get(w["document_id"])
+        if d is not None:
+            w = {**w, "works": [dataclasses.asdict(x) for x in d.works]}
+        works.append(w)
+    keys = {(d.id, p.anchor): p.work_key for d in documents for p in d.passages}
+    out = []
+    for r in rows:
+        if r["document_id"] in built:
+            # A retired passage keeps the work it belonged to (3.1 retires whole works).
+            kept = r["work_key"] if r["status"] == "retired" else None
+            r = {**r, "work_key": keys.get((r["document_id"], r["anchor"]), kept)}
+        out.append(r)
+    return works, out
 
 
 def main(argv: list[str] | None = None) -> int:

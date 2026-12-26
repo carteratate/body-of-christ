@@ -160,7 +160,7 @@ def test_openai_is_sent_exactly_what_production_sends(home, monkeypatch):
     """Field for field, but for the cache key (which changes no answer)."""
     from app.rag.steps.llm_rerank import openai_provider
 
-    plan, sent = Plan(spec(), home), {}
+    plan, sent = Plan(spec({**LUNA, "reasoning": "medium"}), home), {}
 
     async def create(**kw):
         sent.update(kw)
@@ -171,7 +171,7 @@ def test_openai_is_sent_exactly_what_production_sends(home, monkeypatch):
     f = plan.frozen["legacy-012"]
     r = asyncio.run(responses.request_for(f, PRODUCTION))
     asyncio.run(openai_provider.PROVIDER.score(r.system, r.user, r.max_tokens, r.schema))
-    mine = OpenAI.body(asyncio.run(answers.ask_for(f, PRODUCTION, plan.spec.entry("gpt-5.6-luna-medium"))))
+    mine = OpenAI.body(asyncio.run(answers.ask_for(f, PRODUCTION, plan.spec.entry("gpt-6-luna-medium"))))
     del mine["prompt_cache_key"]
     sent.pop("prompt_cache_key", None)
     assert mine == sent
