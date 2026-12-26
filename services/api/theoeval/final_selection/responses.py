@@ -237,11 +237,6 @@ def worst_case(r: Request) -> Decimal:
     return _price(r.model, sent + 1_000, r.max_tokens)
 
 
-def expected_tokens(r: Request) -> int:
-    """A plain estimate of what is sent: about 4.2 bytes a token on these passages."""
-    return round((len(r.system.encode()) + len(r.user.encode())) / 4.2)
-
-
 def spent(home: Path | None = None) -> Decimal:
     """Every settled request, and the worst case of any that never settled (a crash
     mid-request: the provider may have billed it)."""

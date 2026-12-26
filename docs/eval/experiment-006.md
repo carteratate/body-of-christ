@@ -252,7 +252,7 @@ answer and two more. Candidates, order, cards, model and settings are identical.
 
 No prompt, rule or measure changes between stages. A change is a new experiment with its own name.
 
-**Budget** (`python -m theoeval.final_selection proposal --suite S`). Stage columns are totals up to and
+**Budget** (from the `proposal` command, removed after the experiment closed). Stage columns are totals up to and
 including that stage; the repeats come on top, during stage 2.
 
 | | Stage 1 | Stage 2 | Stage 3 | Repeats | Everything |
@@ -330,7 +330,6 @@ From `services/api`, with `.venv/bin/python -m theoeval.final_selection`:
 ... status                                  # what exists, what is missing
 ... rehearse                                # the whole experiment on invented data, free
 ... prompts                                 # both prompts and their difference
-... proposal --suite smoke-5                # what a stage needs
 
 # A stage, here stage 2. The two --paid commands need Carter's approval of that stage. Stage 1
 # has nothing to search, so it starts at `ask`. Each stage has run names of its own.

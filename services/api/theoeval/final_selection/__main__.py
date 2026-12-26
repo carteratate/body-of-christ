@@ -3,7 +3,6 @@
     python -m theoeval.final_selection status                    what exists and what is missing
     python -m theoeval.final_selection rehearse                  every step on invented data, in a throwaway folder
     python -m theoeval.final_selection prompts                   both ranking prompts and their difference
-    python -m theoeval.final_selection proposal --suite S        what a stage needs bought and judged
 
     python -m theoeval.final_selection freeze --suite S [--from RUN]   save finished searches' candidates (reads live, free)
     python -m theoeval.final_selection verify                    replay finished searches against what they showed (reads live once, free)
@@ -68,7 +67,7 @@ def _events(run_id: str, home: Path | None) -> dict[str, list[Any]]:
 def _paid(args: argparse.Namespace) -> Decimal | None:
     if not args.paid or not args.cap or not (args.authorized_by or "").strip():
         print("refused: this buys from a provider. It needs --paid, --cap USD and --authorized-by NAME, and Carter "
-              "approves every one. `proposal` says what it would cost.", file=sys.stderr)
+              "approves every one.", file=sys.stderr)
         return None
     from theoeval.cli_ops import _cap
 
@@ -261,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("status", "rehearse", "prompts", "verify"):
         sub.add_parser(name)
-    for name in ("freeze", "proposal", "search", "ask", "build"):
+    for name in ("freeze", "search", "ask", "build"):
         sub.add_parser(name).add_argument("--suite", required=True, choices=(*DEVELOPMENT_LADDER, "stability-10"))
     for name in ("search", "build", "preview", "judge-plan", "analyse", "stability", "follow-up", "final-study"):
         p = sub.choices.get(name) or sub.add_parser(name)
@@ -305,13 +304,6 @@ def main(argv: list[str] | None = None) -> int:
         for name, v in prompts.versions().items():
             print(f"=== {name} ({v['words']} words, {v['sha256'][:12]})\n{v['text']}\n")
         print("=== difference\n" + "\n".join(prompts.diff()))
-        return 0
-    if a.cmd == "proposal":
-        from theoeval.final_selection.proposal import render, render_repeats, repeats, stage
-
-        print(render(asyncio.run(stage(a.suite, home))))
-        if a.suite in ("development-30", "development-75"):
-            print(render_repeats(asyncio.run(repeats(home))))
         return 0
     if a.cmd == "freeze":
         return cmd_freeze(a.suite, a.runs, home)
