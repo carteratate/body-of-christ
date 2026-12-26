@@ -43,6 +43,11 @@ def _quantization(call: dict):
     return call["search_params"].quantization
 
 
+def test_defaults_are_oversampling_four_with_rescore():
+    assert Settings.model_fields["qdrant_oversampling"].default == 4.0
+    assert Settings.model_fields["qdrant_rescore"].default is True
+
+
 def test_oversampling_below_one_is_refused():
     for bad in (0.5, float("nan"), float("inf")):
         with pytest.raises(ValueError, match="qdrant_oversampling"):
