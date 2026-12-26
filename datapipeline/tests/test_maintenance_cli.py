@@ -8,8 +8,7 @@ import pytest
 SCRIPTS = Path(__file__).parents[1] / "scripts"
 
 
-MAINTENANCE = ("backfill_missing_vectors.py", "reembed_drifted_vectors.py",
-               "reconcile_qdrant_payloads.py")
+MAINTENANCE = ("reconcile_qdrant_payloads.py",)
 
 
 @pytest.mark.parametrize("script", MAINTENANCE)
@@ -41,7 +40,7 @@ def _remote_env():
 
 @pytest.mark.parametrize("script, extra", [
     *((script, []) for script in MAINTENANCE),
-    ("backfill_missing_vectors.py", ["--release", "test-release-never-approved"]),
+    ("reconcile_qdrant_payloads.py", ["--release", "test-release-never-approved"]),
 ])
 def test_apply_is_refused_while_locked(script, extra):
     completed = subprocess.run(

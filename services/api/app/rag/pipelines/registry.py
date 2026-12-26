@@ -29,9 +29,7 @@ class RetrievalConfig:
     """Which retrieval paths contribute candidate lists to RRF.
 
     `fts` exists to answer one question — how much does the lexical path contribute?
-    — which is what should decide whether the Qdrant sparse-BM25 migration (a named-
-    vector schema change plus a full corpus re-embed) is worth doing. It is an
-    ablation control, not a production option.
+    It is an ablation control, not a production option.
     """
 
     hyde: bool = True
