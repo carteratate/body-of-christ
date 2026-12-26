@@ -32,13 +32,12 @@ def test_production_pipeline_pins_no_overrides():
     provider = config.rerank.provider()
     assert provider is openai_provider.PROVIDER
     assert provider.model_id == settings.rerank_luna_model
-    assert provider.reasoning_effort == "medium"
+    assert (provider.model_id, provider.reasoning_effort) == ("gpt-6-luna", "medium")
 
 
 def test_genre_pick_model_is_a_separate_setting_defaulting_to_5_6():
     assert settings.hyde_genre_luna_model == "gpt-5.6-luna"
     assert settings.hyde_luna_model == "gpt-5.6-luna"
-    assert settings.rerank_luna_model == "gpt-5.6-luna"
 
 
 # --- rerank config validation and provider overrides -------------------------
@@ -138,12 +137,10 @@ def test_hyde_overrides_only_include_what_a_pipeline_pins():
     }
 
 
-def test_hybrid_arm_pins_todays_production_genre_pick_and_reranker():
+def test_hybrid_arm_keeps_its_pinned_genre_pick_and_reranker():
     arm = PIPELINES["hyde6_cohere_luna"]
-    production = PIPELINES["hyde_cohere_luna"].rerank.provider()
     provider = arm.rerank.provider()
-    assert (provider.model_id, provider.reasoning_effort) == (
-        production.model_id, production.reasoning_effort)
+    assert (provider.model_id, provider.reasoning_effort) == ("gpt-5.6-luna", "medium")
     assert arm.retrieval.hyde_genre_luna_model == settings.hyde_genre_luna_model
     assert arm.rerank.use_cohere is True
 

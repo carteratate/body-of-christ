@@ -97,8 +97,8 @@ class Settings(BaseSettings):
     # 10-collection search makes ~14 calls of ~2.5 s, so 8 capped the whole API at
     # ~13 such searches a minute and ran each one's calls in two rounds. 48 lets
     # every call of a search start at once and puts the ceiling (~80/min) above
-    # OpenAI Tier 2's gpt-5.6-luna token budget, which HyDE shares with the
-    # listwise rerank (~35-45k tokens reserved a full search together, counting the
+    # OpenAI Tier 2's gpt-5.6-luna token budget, which HyDE shared with the
+    # listwise rerank until that moved to gpt-6-luna (then ~35-45k tokens reserved a full search together, counting the
     # max_completion_tokens OpenAI charges against TPM, so ~50/min); the
     # provider limit binds instead (reaching it takes ~10 users searching at once,
     # given the 5/min per-user limit). Lower it for an account below Tier 2. The
@@ -176,7 +176,10 @@ class Settings(BaseSettings):
     llm_pool_floor_per_col: int = Field(default=2, validation_alias="LLM_POOL_FLOOR_PER_COL")
     llm_rerank_max_tokens: int = Field(default=8192, validation_alias="LLM_RERANK_MAX_TOKENS")
     listwise_include_floor: float = Field(default=0.30, validation_alias="LISTWISE_INCLUDE_FLOOR")
-    rerank_luna_model: str = Field(default="gpt-5.6-luna", validation_alias="RERANK_LUNA_MODEL")
+    # Changed from gpt-5.6-luna, also at medium reasoning (docs/eval/experiment-010.md):
+    # better lists at about half the ranking cost, for about 4 s more wait. Runs at
+    # `openai_provider.REASONING_EFFORT`.
+    rerank_luna_model: str = Field(default="gpt-6-luna", validation_alias="RERANK_LUNA_MODEL")
 
     # Hard deadline for one judge call. The judge streams, so this bounds a stuck
     # request rather than normal generation; a batch suite must not stall on one

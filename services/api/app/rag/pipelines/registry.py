@@ -151,7 +151,8 @@ PIPELINES: dict[str, PipelineConfig] = {
     "hyde_cohere_luna_hydesample": _p(
         "hyde_cohere_luna_hydesample", cohere=True, llm="luna", hyde_sample=1,
     ),
-    # HyDE passages on 6; genre pick and reranker held at today's production values.
+    # HyDE passages on 6; genre pick and reranker held at what production ran until
+    # its reranker moved to gpt-6-luna.
     "hyde6_cohere_luna": _p(
         "hyde6_cohere_luna", cohere=True, llm="luna", hyde_model="gpt-6-luna",
         genre_model="gpt-5.6-luna", llm_model="gpt-5.6-luna", effort="medium",

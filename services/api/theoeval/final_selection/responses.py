@@ -91,15 +91,18 @@ class Request:
     effort: str
 
 
+# The model Experiment 006 asked, production's at the time. Pinned: its saved answers are
+# found by model and reasoning, whatever production runs now.
+MODEL, REASONING = "gpt-5.6-luna", "medium"
+
+
 class _Provider:
-    """Production's Luna provider, with its one call handed to ``answer``."""
+    """Production's Luna provider as Experiment 006 ran it, with its one call handed to ``answer``."""
 
     name = "luna"
 
     def __init__(self, answer: Any) -> None:
-        from app.rag.steps.llm_rerank.openai_provider import PROVIDER
-
-        self.model_id, self.reasoning_effort = PROVIDER.model_id, PROVIDER.reasoning_effort
+        self.model_id, self.reasoning_effort = MODEL, REASONING
         self.answer = answer
 
     def is_ready(self) -> bool:

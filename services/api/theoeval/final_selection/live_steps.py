@@ -20,7 +20,7 @@ from typing import Any
 from theoeval.artifacts import ArtifactError, RunDir
 from theoeval.final_selection import EXPERIMENT
 from theoeval.final_selection.freeze import frozen_ids, read
-from theoeval.final_selection.responses import Request, Want, buy, search_spent, spending, spent
+from theoeval.final_selection.responses import MODEL, REASONING, Request, Want, buy, search_spent, spending, spent
 from theoeval.policy import PolicyRefused
 from theoeval.suites.partitions import refuse_holdout
 from theoeval.suites.suite import load_suite
@@ -97,8 +97,10 @@ async def ask(case_ids: Sequence[str], prompts: Sequence[str], *, draws: Sequenc
     assert openai_provider._client is not None
     openai_provider._client = openai_provider._client.with_options(max_retries=0, timeout=180.0)
 
+    luna = openai_provider.PROVIDER.with_overrides(MODEL, REASONING)
+
     async def send(r: Request) -> Any:
-        return await openai_provider.PROVIDER.score(r.system, r.user, r.max_tokens, r.schema)
+        return await luna.score(r.system, r.user, r.max_tokens, r.schema)
 
     try:
         wants = [Want(c, p, d) for d in draws for c in case_ids for p in prompts]
