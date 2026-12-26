@@ -436,7 +436,8 @@ def read_ledger(path: str, release: str, sha256: str) -> list[dict]:
     if hashlib.sha256(data).hexdigest() != sha256:
         raise RemapFault(f"{path} differs from the sha256 the apply recorded")
     try:
-        header, *lines = data.decode().splitlines(keepends=True)
+        # Not splitlines(): it also breaks on characters a user's note may hold (U+2028).
+        header, *lines = data.decode().removesuffix("\n").split("\n")
         header = json.loads(header)
         entries = [json.loads(line) for line in lines]
     except (ValueError, UnicodeDecodeError) as error:
