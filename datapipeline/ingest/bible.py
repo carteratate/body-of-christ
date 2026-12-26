@@ -9,8 +9,8 @@ text lands in exactly one passage.
   - The deuterocanonical books have no pericopes (1.4c): the USFM's paragraphs (\\p), or
     stanzas (\\b) in Wisdom and Sirach, are grouped into passages of about 600 to 1,800
     characters (`group_paragraphs`). They carry no title and are cited by verse range.
-  - A Psalm title (\\d) opens the verse it precedes; Sirach's prologue is its own
-    passage, `sirach/prologue`.
+  - A Psalm title (\\d), or the line above Sirach 51, opens the verse it precedes;
+    Sirach's prologue is its own passage, `sirach/prologue`.
 
 Numbering (1.4b): WEB-C follows the KJV's verse numbers. `bible_versification.csv` moves
 the verses where the Nova Vulgata, which the Catechism and the Lectionary cite, numbers
@@ -153,7 +153,8 @@ class BookVerses:
     testament: str          # "OT" | "NT"
     verses: list[Verse] = field(default_factory=list)
     usfm_path: str = ""     # absolute path to source .usfm file
-    # A Psalm title (\\d) by the verse it precedes: Psalm 119's letter headings too.
+    # A Psalm title (\\d) by the verse it precedes: Psalm 119's letter headings and
+    # Sirach 51's title too.
     titles: dict[tuple[int, int], str] = field(default_factory=dict)
     prologue: str = ""      # Sirach's prologue (\\ip after \\is1 ... Prologue)
     # Renumbering (1.4b): each moved verse's WEB-C (chapter, verse) by its new one, and
@@ -232,20 +233,23 @@ def parse_usfm_file(path: str) -> dict[tuple[int, int], str]:
 
 
 def parse_usfm_titles(path: str) -> dict[tuple[int, int], str]:
-    """Each \\d line's cleaned text, keyed by the (chapter, verse) of the next verse."""
+    """Each \\d line's cleaned text, and a \\p line's that stands between a chapter's number
+    and its first verse (Sirach 51 only), keyed by the (chapter, verse) of the next verse."""
     titles: dict[tuple[int, int], str] = {}
-    chapter, pending = 0, []
+    chapter, opening, pending = 0, False, []
     with open(path, encoding="utf-8", errors="replace") as fh:
         for line in fh:
             if m := re.match(r"^\\c\s+(\d+)", line):
-                chapter = int(m.group(1))
-            elif re.match(r"^\\d\b", line):
+                chapter, opening = int(m.group(1)), True
+            elif re.match(r"^\\d\b", line) or (opening and re.match(r"^\\p\s+\S", line)):
                 pending.append(_clean_usfm_text(line[2:]))
-            elif (m := re.match(r"^\\v\s+(\d+)", line)) and pending:
-                titles[(chapter, int(m.group(1)))] = " ".join(t for t in pending if t)
-                pending = []
+            elif m := re.match(r"^\\v\s+(\d+)", line):
+                opening = False
+                if pending:
+                    titles[(chapter, int(m.group(1)))] = " ".join(t for t in pending if t)
+                    pending = []
     if pending:
-        raise ValueError(f"{path}: a \\d title with no verse after it")
+        raise ValueError(f"{path}: a title with no verse after it")
     return titles
 
 
@@ -789,7 +793,7 @@ def _pieces(book: str, chapter: int, verses: list[tuple[int, int, str]], content
 
 def _with_titles(book: BookVerses) -> list[Verse]:
     """The book's verses, a Psalm title opening the verse it precedes (C-11, Carter
-    9 Oct 2026): no marker or number of its own."""
+    9 Oct 2026; Sirach 51's, 25 Dec 2026): no marker or number of its own."""
     return [Verse(v.book, v.chapter, v.verse,
                   f"{book.titles[(v.chapter, v.verse)]} {v.text}".strip()
                   if (v.chapter, v.verse) in book.titles else v.text)
