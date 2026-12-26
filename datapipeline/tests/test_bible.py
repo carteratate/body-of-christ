@@ -569,6 +569,11 @@ def test_parse_usfm_titles_and_prologue(tmp_path):
     assert parse_usfm_titles(str(psa)) == {
         (3, 1): "A Psalm by David, when he fled from Absalom his son.",
         (119, 1): "ALEPH", (119, 3): "BETH"}
+    prayer = tmp_path / "prayer.usfm"       # Sirach 51's title is a plain paragraph
+    prayer.write_text("\\c 50\n\\p\n\\v 1 One\n\\p goes on.\n"
+                      "\\c 51\n\\p A Prayer.\n\\q1\n\\v 1 I will give\n\\p thanks.\n",
+                      encoding="utf-8")
+    assert parse_usfm_titles(str(prayer)) == {(51, 1): "A Prayer."}
     assert parse_usfm_prologue(str(psa)) == ""
     assert parse_usfm_prologue(str(sir)).startswith("WHEREAS")
 
@@ -907,11 +912,6 @@ def test_vendored_every_verse_once_and_daniel_chapters(vendored_docs):
                                                 13, 64, 42]
 
 
-# WEB-C prints this line above Sirach 51 as a paragraph with no verse number; no passage
-# holds it.
-_UNPLACED = {"SIR": "A Prayer of Jesus the son of Sirach."}
-
-
 @pytest.mark.skipif(not _vendored, reason="WEB-C USFM not vendored")
 def test_vendored_passages_hold_every_word_of_the_source(vendored_docs):
     """Word for word and in order, against the coverage check's own reader of the files
@@ -929,9 +929,6 @@ def test_vendored_passages_hold_every_word_of_the_source(vendored_docs):
     for path in paths:
         code = usfm_book_code(path)
         body = " ".join(u.text for u in usfm_units(path) if u.region == "body")
-        if code in _UNPLACED:
-            assert body.count(_UNPLACED[code]) == 1
-            body = body.replace(_UNPLACED[code], "")
         built = " ".join(p.content for p in vendored_docs[_USFM_CODE_TO_BOOK[code]].passages
                          if not p.anchor.endswith("/prologue"))
         # No quotation mark stands apart from its sentence (WEB-C itself prints "’ ”").
