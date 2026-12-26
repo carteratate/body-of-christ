@@ -149,3 +149,27 @@ def test_marmion_christ_in_his_mysteries():
     assert "your eternal bond of love" in text and "the reality of His human nature" in text
     # Every figure left is one the text means.
     assert re.findall(r"\d+", text) == ["25", "1919", "1913", "91", "90", "90"]
+
+
+@pytest.mark.skipif(not (TEXTS_DIR / f"{M.CONTRA_GENTILES_1.work}.json").exists(),
+                    reason="frozen OCR text not present")
+def test_summa_contra_gentiles_book_1():
+    doc = M.build_document(M.CONTRA_GENTILES_1)
+    labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
+    # 102 chapters; the edition prints chapters LI and LII as one.
+    numbers = [n for x in labels for n in re.findall(r"\d+", x.split(".")[0])]
+    assert numbers == [str(n) for n in range(1, 103)] and len(labels) == 101
+    assert labels[12] == "Chapter 13. Arguments in Proof of God's Existence"
+    assert labels[50] == ("Chapters 51 and 52. Reasons for Inquiring How There Is a Multitude of "
+                          "Things Understood in the Divine Intellect")
+    text = "\n\n".join(p.content for p in doc.passages)
+    heads = [p.content[h["at"]:h["end"]] for p in doc.passages
+             for h in p.metadata.get("headings", [])]
+    assert len(heads) == 202
+    # Slips of the print put right by the Leonine Latin.
+    assert "all that it knows, not successively but simultaneously" in text
+    assert "it is past or future" in text and "rejoices in Himself and in other things" in text
+    # The translator's preface and the volume's title are left out, and no note call is left.
+    assert "embarked" not in text and "FIRST BOOK" not in text
+    assert not re.search(r"[A-Za-z.,;:!?”)]\d|\d[A-Za-z]", text)
+    assert text.endswith("be honour and glory for ever and ever. Amen.")
