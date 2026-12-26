@@ -2,8 +2,8 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import { ISSUER_HEADINGS, SCOPED_COLLECTIONS, scopeOptions } from "@/lib/collection-scopes";
-import { COLLECTIONS, hexToRgb } from "@/lib/collections";
-import type { ScopeExclusions, SearchDraftEvent } from "@/lib/search-draft";
+import { COLLECTIONS, collectionPillStyle, hexToRgb } from "@/lib/collections";
+import type { ScopeEvent, ScopeExclusions } from "@/lib/search-draft";
 import { GenreFilter } from "./GenreFilter";
 import styles from "./CollectionToggles.module.css";
 
@@ -15,8 +15,6 @@ function filterNoun(collection: string): string {
   if (!facets.includes("issuers")) return "kind";
   return `kind and ${(ISSUER_HEADINGS[collection]?.heading ?? "Pope").toLowerCase()}`;
 }
-
-type ScopeEvent = Extract<SearchDraftEvent, { readonly collection: string }>;
 
 interface CollectionTogglesProps {
   activeCollections: readonly string[];
@@ -55,17 +53,7 @@ export function CollectionToggles({
       {COLLECTIONS.map((col) => {
         const isActive = activeCollections.includes(col.key);
         const rgb = hexToRgb(col.hex);
-
-        const activeStyle = {
-          background: `rgba(${rgb},0.40)`,
-          border: `1px solid rgba(${rgb},0.7)`,
-          color: col.hex,
-        };
-        const inactiveStyle = {
-          background: `rgba(${rgb},0.08)`,
-          border: `1px solid rgba(${rgb},0.15)`,
-          color: `rgba(${rgb},0.65)`,
-        };
+        const pillStyle = collectionPillStyle(col, isActive);
 
         if (onScopeEvent && scopeOptions(col.key)) {
           // The pill keeps its width: selecting slides the name left and shows the caret.
@@ -76,7 +64,7 @@ export function CollectionToggles({
               className={styles.scoped}
               data-active={isActive}
               style={{
-                ...(isActive ? activeStyle : inactiveStyle),
+                ...pillStyle,
                 "--rgb": rgb,
                 "--c": col.color,
               } as CSSProperties}
@@ -131,7 +119,7 @@ export function CollectionToggles({
             onClick={() => onToggle(col.key)}
             aria-pressed={isActive}
             className="rounded-full px-3 py-1 text-xs font-medium transition-colors"
-            style={isActive ? activeStyle : inactiveStyle}
+            style={pillStyle}
           >
             {col.label}
           </button>

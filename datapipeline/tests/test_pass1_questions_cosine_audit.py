@@ -1,20 +1,9 @@
-import os
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-os.environ.setdefault("ANTHROPIC_API_KEY", "sk-ant-test")
-
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 import pytest
 from model import Document, Passage
 from scripts.pass1_questions_cosine_audit import (
     cosine_similarity, percentile, QuestionTakeawayPair, build_report, embed_all, run,
 )
+from tests.enrichment_stubs import StubGenClient
 
 
 # --- pure helpers ---
@@ -40,7 +29,6 @@ def test_percentile_empty_is_nan():
     assert math.isnan(percentile([], 0.5))
 
 
-@pytest.mark.asyncio
 async def test_embed_all_batches_requests():
     calls = []
 
@@ -78,30 +66,6 @@ def test_build_report_handles_no_pairs():
 
 # --- end-to-end with a stub client ---
 
-class _StubGenClient:
-    def __init__(self):
-        self.calls = 0
-
-    async def generate(self, system, context, temperature=None, retry_errors=None,
-                       thinking=False, effort=None):
-        self.calls += 1
-        from enrichment.schema import GenerationOutput
-        from enrichment.client import Usage
-        return GenerationOutput.model_validate(
-            {"facets": [
-                {"text": "raw working text for facet zero, more detail here for testing.",
-                 "takeaway": ("This passage establishes David's kingship through a theological "
-                             "claim labeled zero that remains distinct from any other reading, "
-                             "grounded firmly in the surrounding narrative context and "
-                             "consistent with sound doctrine throughout."),
-                 "question": "What does this teach about David's kingship?"},
-            ]}
-        ), Usage(10, 5)
-
-    async def close(self):
-        pass
-
-
 class _StubEmbedClient:
     def __init__(self):
         self.calls = 0
@@ -114,7 +78,6 @@ class _StubEmbedClient:
         pass
 
 
-@pytest.mark.asyncio
 async def test_run_end_to_end_against_single_mocked_chunk(tmp_path, monkeypatch):
     p = Passage(content="In the beginning God created the heavens and the earth.",
                reference="Gen 1:1", anchor="genesis/1/1", chapter_key="genesis/1",
@@ -124,7 +87,7 @@ async def test_run_end_to_end_against_single_mocked_chunk(tmp_path, monkeypatch)
     monkeypatch.setattr("stages.parse.parse", lambda collection: [doc])
     monkeypatch.setattr(
         "enrichment.client.EnrichmentClient",
-        lambda api_key, model, concurrency: _StubGenClient(),
+        lambda api_key, model, concurrency: StubGenClient(facets=1),
     )
     monkeypatch.setattr(
         "embeddings.EmbeddingClient",

@@ -224,7 +224,6 @@ entries.
 (`JobBook.complete_batches()`). The displayed variant of a passage with no attached context
 is its raw grade. It returns the median of the valid draws, keeping every draw. Otherwise
 it returns `Unknown(not_in_pool | unjudged | no_valid_draw | unjudgeable)`, never 0.
-`coverage()` gives the judged fraction.
 
 ## Raw and displayed-context grades
 

@@ -14,7 +14,6 @@ they are. Then, as for any adapter change:
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import sys
 from datetime import date
@@ -23,31 +22,8 @@ DATAPIPELINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if DATAPIPELINE not in sys.path:
     sys.path.insert(0, DATAPIPELINE)
 
-import registry  # noqa: E402
-import rights_inventory  # noqa: E402
 from ingest import catechism_compendium  # noqa: E402
-
-
-def register(reg: registry.WorkRegistry, document, today: str) -> bool:
-    """Register the document's work unless it is; True when the registry changed."""
-    if (document.collection, document.metadata["source_key"]) in reg.document_by_key:
-        return False
-    registry.register_new_work(reg, document, today)
-    return True
-
-
-def mark_built(rows: list[dict], document) -> bool:
-    """Fill the document ID into its rights row (found by source path and title) and clear
-    `planned_for`; True when the row changed. Raises when the row names another
-    document."""
-    path = f"catechism/{catechism_compendium.SOURCE_FILE}"
-    row = next(r for r in rows if r["source_path"] == path and r["work"] == document.title)
-    if row["document_id"] not in (None, document.id):
-        raise ValueError(f"{path}: its row names document {row['document_id']}")
-    if row["document_id"] == document.id and row["planned_for"] is None:
-        return False
-    row["document_id"], row["planned_for"] = document.id, None
-    return True
+from scripts.scanned_books_registry import run  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -55,20 +31,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--today", default=date.today().isoformat())
     args = ap.parse_args(argv)
     document = catechism_compendium.build_document()
-    reg = registry.load_registry()
-    if register(reg, document, args.today):
-        problems = registry.validate(reg)
-        if problems:
-            print("\n".join(problems))
-            return 1
-        registry.write_registry(reg)
-        print(f"registered {document.title} as {document.id}")
-    rows = rights_inventory.load()
-    if mark_built(rows, document):
-        rights_inventory.INVENTORY_PATH.write_text(
-            json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print("marked its rights-inventory row built")
-    return 0
+    return run([(document, f"catechism/{catechism_compendium.SOURCE_FILE}", True)], args.today)
 
 
 if __name__ == "__main__":

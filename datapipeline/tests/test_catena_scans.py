@@ -1,18 +1,14 @@
 """Aquinas's Catena Aurea on St. Luke and St. John from their scanned Oxford volumes (5.6c):
-the adapter, `ingest/catena_scans.py`. The last tests read the frozen texts and skip without
-them."""
+the adapter, `ingest/catena_scans.py`. The last tests read the frozen texts."""
+from functools import partial
+
 import pytest
 
 from headings import problems
 from ingest import catena_scans as C
-from ocr.fixes import TEXTS_DIR
+from tests.scan_world import frozen_text
 
-
-def _data(*paragraphs, continues=(), work=C.WORK):
-    return {"work": work, "metadata": {"scan_id": "scan"},
-            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group),
-                          **({"continues": True} if k in continues else {})}
-                         for k, group in enumerate(paragraphs, 1)]}
+_data = partial(frozen_text, work=C.LUKE.work)
 
 
 def _book():
@@ -86,8 +82,6 @@ def test_john_sets_a_verse_printed_again_as_a_heading():
     assert [t for _, t in one.groups[1].paras][-1].startswith("And he said he was not Elias")
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{C.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_luke_builds_from_its_checked_text():
     doc = C.build_document()
     assert doc.author == "Thomas Aquinas (compiler)"
@@ -95,19 +89,17 @@ def test_luke_builds_from_its_checked_text():
     labels = list(dict.fromkeys(p.chapter_label for p in doc.passages))
     assert labels == ["Preface"] + [f"Chapter {n}" for n in range(1, 25)]
     authors = {p.passage_author for p in doc.passages}
-    assert not authors & C.EXCLUDED
+    assert not authors & C.LUKE.excluded
     assert C.PSEUDO_CHRYSOSTOM in authors and "Isidore of Pelusium" in authors
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
-        assert p.reference.startswith(f"{C.TITLE}, {p.chapter_label}")
+        assert p.reference.startswith(f"{C.LUKE.title}, {p.chapter_label}")
     # The p. 514 paragraph the margin gives to Gregory.
     assert any(p.passage_author == "Gregory the Great"
                and p.content.startswith("Because then the proud refuse to come")
                for p in doc.passages)
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{C.JOHN.work}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_john_builds_from_its_checked_text():
     doc = C.build_document(w=C.JOHN)
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
@@ -125,9 +117,7 @@ def test_john_builds_from_its_checked_text():
                for p in doc.passages)
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{C.WORK}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_luke_frozen_text_passed_its_gate():
     # Carter's check of the 20-passage sample, all matching (14 Dec 2026).
     from ocr.fixes import read_text
-    assert read_text(C.WORK)["gate"] == "pass"
+    assert read_text(C.LUKE.work)["gate"] == "pass"

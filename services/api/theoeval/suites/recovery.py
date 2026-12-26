@@ -16,7 +16,7 @@ kill, :func:`recover` sorts every plan item into one of:
 - **to_run**: never attempted, or its last attempt failed or was abandoned and the retry
   cap allows another. A retry is a new attempt with the old one as parent, never an
   overwrite, so retries stay visible;
-- **exhausted**: failed ``max_failures`` times; left for a person to look at.
+- **exhausted**: failed ``MAX_FAILURES`` times; left for a person to look at.
 
 Only missing work runs again. An attempt for an item the plan does not hold, or a run
 recorded under another plan, is refused rather than mixed in (:class:`PlanMismatch`).
@@ -88,9 +88,6 @@ def interrupted(attempt: Attempt, now: datetime) -> Attempt:
 def recover(
     plan: ExecutionPlan,
     attempts: Iterable[Attempt],
-    *,
-    max_failures: int = MAX_FAILURES,
-    max_attempts: int = MAX_ATTEMPTS,
 ) -> Recovery:
     by_item: dict[tuple[str, str, int], list[Attempt]] = {}
     items = {(i.case_id, i.arm_id, i.repetition): i for i in plan.items}
@@ -116,7 +113,7 @@ def recover(
         if last.completion == "running":
             out.orphaned.append(last)
         failures = sum(1 for a in history if a.completion == "failed")
-        if failures >= max_failures or len(history) >= max_attempts:
+        if failures >= MAX_FAILURES or len(history) >= MAX_ATTEMPTS:
             out.exhausted.append(item)
             continue
         out.to_run.append(Retry(item, plan.attempt_id(item, len(history) + 1), last.attempt_id))

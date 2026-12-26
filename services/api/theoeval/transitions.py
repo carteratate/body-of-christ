@@ -24,9 +24,10 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from statistics import mean
 
+from theoeval.funnel import histogram
 from theoeval.records import Judgment, StageEvent
 
 TRANSITIONS_VERSION = "transitions-v2"  # v2: averaged per question first; approximations named
@@ -39,19 +40,10 @@ UNMODELLED = {
     "dedup": "approximate: the best possible ignores which passages are near-duplicates",
 }
 UNJUDGED = "approximate: some passages coming in were not graded"
-CUT = frozenset({"dropped", "merged", "not_selected"})
 
 
 def gain(g: int | None) -> float:
     return 0.0 if g is None else 2.0**g - 1.0
-
-
-def _hist(ids: Iterable[str], grades: Mapping[str, int]) -> dict[str, int]:
-    h = {str(g): 0 for g in range(5)} | {"unjudged": 0}
-    for p in ids:
-        g = grades.get(p)
-        h["unjudged" if g is None else str(g)] += 1
-    return h
 
 
 def _frac(num: int, den: int) -> float | None:
@@ -101,9 +93,6 @@ class Transition:
     collection: str | None = None  # the one collection a per-collection instance covers
     redundant_out: int | None = None  # kept passages repeating another kept one (not for retrieval)
     approximations: tuple[str, ...] = ()  # why the figures are approximate, in words
-
-    def as_dict(self) -> dict:
-        return asdict(self)
 
 
 def _best(ids: Sequence[str], k: int, grades: Mapping[str, int]) -> float:
@@ -157,7 +146,7 @@ def transitions(
         if retrieval:
             out.append(Transition(
                 attempt_id=attempt_id, stage=stage, stage_id=sid, stage_seq=seq, retrieval=True, n_in=None,
-                n_out=len(kept_ids), in_grades=None, out_grades=_hist(kept_ids, grades), unjudged_in=None,
+                n_out=len(kept_ids), in_grades=None, out_grades=histogram(kept_ids, grades), unjudged_in=None,
                 unjudged_out=sum(1 for p in kept_ids if p not in grades), grade4_in=None, grade4_out=g4_out,
                 strong_in=None, strong_out=strong_out, grade4_survival=None, strong_survival=None, low_removed=None,
                 k=None, retained_gain=None, legal_best_gain=None, topk_incoming_gain=None,
@@ -205,7 +194,7 @@ def transitions(
                                    contribution=contributions.get(sub) if sub else None, group=group(e)))
         out.append(Transition(
             attempt_id=attempt_id, stage=stage, stage_id=sid, stage_seq=seq, retrieval=False, n_in=len(in_ids),
-            n_out=len(kept_ids), in_grades=_hist(in_ids, grades), out_grades=_hist(kept_ids, grades),
+            n_out=len(kept_ids), in_grades=histogram(in_ids, grades), out_grades=histogram(kept_ids, grades),
             unjudged_in=sum(1 for p in in_ids if p not in grades), unjudged_out=sum(1 for p in kept_ids if p not in grades),
             grade4_in=g4_in, grade4_out=g4_out, strong_in=strong_in, strong_out=strong_out,
             grade4_survival=_frac(sum(1 for p in kept_in if grades.get(p) == 4), g4_in),

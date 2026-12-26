@@ -3,17 +3,16 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Explain } from "@/components/Explain";
 import { Grade } from "@/components/Grade";
-import { Indicators } from "@/components/Indicators";
+import { Indicators, RehearsalNotice } from "@/components/Indicators";
 import { Rulebook } from "@/components/Rulebook";
 import { LABEL, MakeUp, Profiles } from "@/components/StudyTables";
-import { num } from "@/lib/format";
+import { COMPONENT_KEYS, num } from "@/lib/format";
 import { PART } from "@/lib/plain";
 import { FEW, VERDICT_TEXT, range, signed, verdict } from "@/lib/selection";
 import type { CardTally, FinalStudy, FinalStudyView, MovedCard, StudyComparison, StudyMove } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const PARTS = ["R", "Y", "P", "C", "H"] as const;
 const COUNTS: [string, string][] = [
   ["distinct", "Say something new"],
   ["corroboration", "Independent support"],
@@ -57,7 +56,7 @@ function Changes({ f, label }: { f: FinalStudy; label: (a: string) => string }) 
             <th className="n">Overall score, equal length</th>
             <th>How sure (uncut)</th>
             <th className="n">Better / same / worse</th>
-            {PARTS.map((p) => (
+            {COMPONENT_KEYS.map((p) => (
               <th key={p} className="n">
                 {PART[p].name}
               </th>
@@ -94,7 +93,7 @@ function Changes({ f, label }: { f: FinalStudy; label: (a: string) => string }) 
                 <td className="n">
                   {q.wins} / {q.ties} / {q.losses}
                 </td>
-                {PARTS.map((p) => (
+                {COMPONENT_KEYS.map((p) => (
                   <td key={p} className="n">
                     {signed(c.measures[p].mean)}
                     <div className="small muted">{range(c.measures[p].interval)}</div>
@@ -188,7 +187,7 @@ function Moves({ title, moves, names, href }: { title: string; moves: StudyMove[
             {signed(m.change.Q)}: {m.question}
           </summary>
           <p className="small">
-            {PARTS.map((p) => `${PART[p].name} ${signed(m.change[p])}`).join(", ")}. Cards {m.lengths[0]} → {m.lengths[1]}.
+            {COMPONENT_KEYS.map((p) => `${PART[p].name} ${signed(m.change[p])}`).join(", ")}. Cards {m.lengths[0]} → {m.lengths[1]}.
             {m.collections_lost.length > 0 && ` Collections that disappear: ${m.collections_lost.join(", ")}.`}{" "}
             <Link href={href(m.case_id)}>Open the two lists</Link> · <Link href={`${href(m.case_id)}&hide=1`}>open with grades hidden</Link>
           </p>
@@ -253,9 +252,7 @@ export default async function FinalStudyPage({ params }: { params: Promise<{ run
         chosen, so read the results as strong hints, not proof.
       </p>
       <Indicators ind={v.indicators} />
-      {v.run.corpus_publication === "rehearsal" && (
-        <p className="empty">Rehearsal: these passages and grades are invented, so the numbers mean nothing.</p>
-      )}
+      <RehearsalNotice run={v.run} />
 
       <h2>The setups</h2>
       <Rulebook arms={f.arms} />

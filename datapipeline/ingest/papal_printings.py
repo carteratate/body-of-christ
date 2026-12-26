@@ -45,6 +45,7 @@ from dataclasses import dataclass, field, replace
 from bs4 import BeautifulSoup
 
 from config import settings
+from identity import unit_anchor
 from ingest import papal_common
 from ingest.papal_common import Token
 from ingest.pieces import Segment
@@ -192,7 +193,7 @@ def with_additions(doc: Document, collection: str, slug: str) -> Document:
     passages = list(doc.passages)
     for a in adds:
         after = papal_common._anchor(slug, str(a.after))
-        at = [k for k, x in enumerate(passages) if papal_common.unit_anchor(x.anchor) == after]
+        at = [k for k, x in enumerate(passages) if unit_anchor(x.anchor) == after]
         if not at:
             raise ValueError(f"{a.key}: no paragraph {a.after} for {a.part!r} to follow")
         # Its own chapter, so only after a chapter's last passage: the reader groups a

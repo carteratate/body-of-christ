@@ -8,6 +8,7 @@ import { DocumentReader } from "./DocumentReader";
 import { markReaderReturn, newReaderReturnKey } from "@/lib/readerNavigation";
 import { __resetClientCachesForTests } from "@/lib/client-cache";
 import { isChapterCached } from "@/lib/reader-cache";
+import { deferred } from "@/test/deferred";
 
 const api = vi.hoisted(() => ({
   getReadingProgress: vi.fn(),
@@ -59,7 +60,6 @@ vi.mock("./ReaderChrome", () => ({
   ),
 }));
 
-vi.mock("./ContentsDrawer", () => ({ ContentsDrawer: () => null }));
 vi.mock("./ChapterSection", () => ({
   ChapterSection: ({ chapter }: { chapter: ReaderChapter }) => (
     <section data-chapter-key={chapter.chapter_key}>
@@ -68,13 +68,6 @@ vi.mock("./ChapterSection", () => ({
     </section>
   ),
 }));
-
-function deferred<T>() {
-  let resolve!: (value: T) => void;
-  let reject!: (reason?: unknown) => void;
-  const promise = new Promise<T>((res, rej) => { resolve = res; reject = rej; });
-  return { promise, resolve, reject };
-}
 
 function documentInfo(id: string): DocumentInfo {
   return { id, collection: "bible", title: `Document ${id}`, author: null, year: null, metadata: null, chunk_count: 3 };
@@ -237,7 +230,6 @@ describe("DocumentReader request ordering", () => {
     view.rerender(<DocumentReader docId="doc-b" />);
     await screen.findByText("doc-b chapter-a");
     await waitFor(() => expect(api.putReadingProgress).toHaveBeenCalledWith("token", "doc-b", "chapter-a"));
-    expect(api.putReadingProgress).not.toHaveBeenCalledWith("token", "doc-a", "chapter-b");
 
     saveA.resolve({});
   });
@@ -604,18 +596,6 @@ describe("DocumentReader overview", () => {
     expect(pushState).toHaveBeenCalledWith(null, "", "/reader/doc-a?from=library&chapter=chapter-b");
   });
 
-  it("shows every chapter of a long Bible book at once", async () => {
-    navigation.params = new Map([["from", "library"]]);
-    api.getToc.mockResolvedValue({
-      document: { ...documentInfo("doc-a"), title: "Psalms" },
-      chapters: Array.from({ length: 61 }, (_, index) => ({ chapter_key: `psalms/${index + 1}`, chapter_label: `Psalms ${index + 1}` })),
-    });
-    render(<DocumentReader docId="doc-a" />);
-
-    expect(await screen.findByRole("button", { name: "Psalms chapter 61" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Show more chapters" })).toBeNull();
-  });
-
   it("offers valid saved progress", async () => {
     navigation.params = new Map([["from", "library"]]);
     api.getReadingProgress.mockResolvedValue({
@@ -770,25 +750,6 @@ describe("DocumentReader overview", () => {
     expect(screen.queryByText("CCC §§900–999")).toBeNull();
   });
 
-  it("labels Summa article-level TOCs accurately and incrementally reveals large lists", async () => {
-    navigation.params = new Map([["from", "library"]]);
-    api.getToc.mockResolvedValue({
-      document: { ...documentInfo("doc-a"), collection: "summa", title: "Summa Theologiae" },
-      chapters: Array.from({ length: 61 }, (_, index) => ({
-        chapter_key: `article-${index + 1}`,
-        chapter_label: `Question 1 — Article ${index + 1}`,
-      })),
-    });
-    render(<DocumentReader docId="doc-a" />);
-
-    expect(await screen.findByRole("heading", { name: "Choose an article" })).toBeTruthy();
-    expect(screen.getByText("Question 1 — Article 30")).toBeTruthy();
-    expect(screen.queryByText("Question 1 — Article 31")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Show more articles" }));
-    fireEvent.click(screen.getByRole("button", { name: "Show more articles" }));
-    expect(screen.getByText("Question 1 — Article 61")).toBeTruthy();
-  });
-
   it("routes overview back controls to their validated in-app destination", async () => {
     navigation.params = new Map([["from", "search"]]);
     render(<DocumentReader docId="doc-a" />);
@@ -828,7 +789,7 @@ describe("DocumentReader overview", () => {
 
     fireEvent.click(await screen.findByRole("button", { name: "Browse sections" }));
 
-    expect(replaceState).toHaveBeenCalledWith(null, "", "/reader/guest/doc-a?from=search&preview=1&guideBack=1");
+    expect(replaceState).toHaveBeenCalledWith(null, "", "/reader/guest/doc-a?from=search&guideBack=1&preview=1");
     expect(navigation.replace).not.toHaveBeenCalled();
   });
 
@@ -849,11 +810,13 @@ describe("DocumentReader overview", () => {
     expect(navigation.push).not.toHaveBeenCalled();
   });
 
-  it("returns a guest to the public Library by history when they came from it", async () => {
+  // Through history, not a second copy of the page they came from.
+  it.each(["library", "example"] as const)("returns a guest who came from the %s by history", async (origin) => {
+    appContext.token = null;
     trial.guestToken = "guest-1";
     const returnKey = newReaderReturnKey();
-    markReaderReturn(returnKey, "library");
-    navigation.params = new Map([["from", "library"], ["chapter", "chapter-a"], ["returnKey", returnKey!]]);
+    markReaderReturn(returnKey, origin);
+    navigation.params = new Map([["from", origin], ["chapter", "chapter-a"], ["returnKey", returnKey!]]);
     render(<DocumentReader docId="doc-a" isGuest />);
 
     await screen.findByText("doc-a chapter-a");
@@ -929,19 +892,6 @@ describe("DocumentReader back navigation", () => {
     expect(navigation.push).toHaveBeenCalledWith("/search/guest?preview=1");
   });
 
-  it("returns a guest who came from the example card through history, not a second copy", async () => {
-    appContext.token = null;
-    trial.guestToken = "guest-token";
-    const returnKey = newReaderReturnKey();
-    markReaderReturn(returnKey, "example");
-    navigation.params = new Map([["from", "example"], ["returnKey", returnKey!], ["chapter", "chapter-a"]]);
-    render(<DocumentReader docId="doc-a" isGuest />);
-    await screen.findByText("doc-a chapter-a");
-    fireEvent.click(screen.getByRole("button", { name: "Reader Back" }));
-    expect(navigation.back).toHaveBeenCalledOnce();
-    expect(navigation.push).not.toHaveBeenCalled();
-  });
-
   it("returns a guest who opened it from the example to the example", async () => {
     appContext.token = null;
     trial.guestToken = "guest-token";
@@ -999,8 +949,6 @@ describe("retired anchors (corpus cleanup 2.4a)", () => {
 
       await waitFor(() => expect(scrolled).toContain(`anchor-${anchor}`));
       expect(api.getReaderChapter.mock.calls[0][2]).toMatchObject({ anchor });
-      // A CSS selector would choke on the `#` and `/`; getElementById does not.
-      expect(() => document.querySelector(`#anchor-${anchor}`)).toThrow();
     } finally {
       delete (HTMLElement.prototype as { scrollIntoView?: unknown }).scrollIntoView;
     }

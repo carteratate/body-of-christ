@@ -11,7 +11,7 @@
 #   image  the api-image job, which builds services/api/Dockerfile: services/api/
 #   evaldash  the eval-dashboard job: apps/eval-dashboard/ (the local theoeval dashboard), and
 #          services/api/theoeval/, which shapes the JSON the dashboard's types are checked against
-#          (src/lib/contract.test.ts reads the samples theoeval.contract_samples writes)
+#          (src/lib/contract.check.ts reads the samples theoeval.contract_samples writes)
 #
 # Documentation is docs/ and any *.md, except docs/adr/, which datapipeline tests read
 # (tests/test_papal_held.py checks ADR 0001's table), and docs/eval/trials.md, whose

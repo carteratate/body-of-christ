@@ -33,6 +33,7 @@ from identity import anchor as make_anchor, slugify
 from ingest.pieces import Segment, name_pieces, pack_units, piece_reference
 from model import Document, Passage
 from normalize.caps import smart_title_case
+from normalize.roman import from_roman
 from normalize.text import clean_text
 from registry import ANCHOR_SCHEME
 
@@ -230,17 +231,6 @@ def _roman(token: str) -> str:
     return token.replace("l", "I").replace("1", "I")
 
 
-_ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50}
-
-
-def _value(roman: str) -> int:
-    total = 0
-    for k, ch in enumerate(roman):
-        v = _ROMAN_VALUES[ch]
-        total += -v if k + 1 < len(roman) and _ROMAN_VALUES[roman[k + 1]] > v else v
-    return total
-
-
 def _heading_key(text: str) -> str:
     return text.strip().strip("[]").rstrip(".").strip()
 
@@ -312,7 +302,7 @@ def _units(blocks: list[Block]) -> list[_Unit]:
                     raise ValueError(f"Trent: {document[0]}: text before canon 1: {text[:60]!r}")
                 if m is not None:
                     number = _roman(m.group(1))
-                    if _value(number) != expected:
+                    if from_roman(number) != expected:
                         raise ValueError(f"Trent: {document[0]} canon {number}, expected {expected}")
                     body = m.group(2)
                     if body.startswith(("lf ", "if ")):
@@ -363,7 +353,7 @@ def _units(blocks: list[Block]) -> list[_Unit]:
             if document is None or canons:
                 raise ValueError(f"Trent: a chapter outside a decree: {text[:60]!r}")
             number = m.group(1)
-            if _value(number) != expected:
+            if from_roman(number) != expected:
                 raise ValueError(f"Trent: {document[0]} chapter {number}, expected {expected}")
             title_lines = block.lines[1:]
             if not title_lines:

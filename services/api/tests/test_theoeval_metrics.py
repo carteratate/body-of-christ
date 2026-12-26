@@ -243,29 +243,25 @@ def test_a_correctly_labelled_objection_is_not_a_voice_block():
 def test_includes_each_work_reports_missing_works_without_penalizing_others():
     """PR #700 amendment 4: each named work should be represented; other sources are fine."""
     from theoeval.metrics import missing_works
-    from theoeval.records import Assertion, Case
 
     case = Case(case_id="c", question="q", intent="i", split="development", family_id="c",
                 assertions=(Assertion(kind="includes_each_work", value="Rerum Novarum"),
                             Assertion(kind="includes_each_work", value="Centesimus Annus")))
 
-    def card(title):
-        return _P(title)
-
-    assert missing_works(case, [card("Rerum Novarum"), card("Centesimus Annus"), card("Laborem Exercens")]) == []
-    assert missing_works(case, [card("Rerum Novarum"), card("Quadragesimo Anno")]) == ["Centesimus Annus"]
+    assert missing_works(case, [_P("Rerum Novarum"), _P("Centesimus Annus"), _P("Laborem Exercens")]) == []
+    assert missing_works(case, [_P("Rerum Novarum"), _P("Quadragesimo Anno")]) == ["Centesimus Annus"]
     assert missing_works(case, []) == ["Rerum Novarum", "Centesimus Annus"]
     one = Case(case_id="w", question="q", intent="i", split="development", family_id="w",
                assertions=(Assertion(kind="includes_each_work", value="On the Incarnation of the Word"),))
-    assert missing_works(one, [card("On the Incarnation of the Lord, Against Nestorius")]) == [
+    assert missing_works(one, [_P("On the Incarnation of the Lord, Against Nestorius")]) == [
         "On the Incarnation of the Word"]
     # G22 review: a Bible book is met by its own document only, never by a title naming it.
     john = Case(case_id="j", question="q", intent="i", split="development", family_id="j",
                 assertions=(Assertion(kind="includes_each_work", value="John"),))
     for other in ("1 John", "Homilies on the Gospel of Saint John", "Against John of Jerusalem"):
-        assert missing_works(john, [card(other)]) == ["John"]
-    assert missing_works(john, [card("John")]) == []
-    assert missing_works(case, [card("Rerum Novarum (On Capital and Labor)"), card("Centesimus Annus")]) == []
+        assert missing_works(john, [_P(other)]) == ["John"]
+    assert missing_works(john, [_P("John")]) == []
+    assert missing_works(case, [_P("Rerum Novarum (On Capital and Labor)"), _P("Centesimus Annus")]) == []
 
 
 class _P:

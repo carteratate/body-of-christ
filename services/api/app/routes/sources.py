@@ -146,7 +146,7 @@ def _public_metadata(metadata: Optional[dict]) -> Optional[dict]:
 @router.get("/library", response_model=PublicLibraryResponse)
 async def get_public_library() -> PublicLibraryResponse:
     """The Library's catalogue for visitors without an account (see above)."""
-    library = await _library(excerpt_ttl=_PUBLIC_EXCERPT_TTL, public=True)
+    library = await _library(public=True)
     return PublicLibraryResponse(sources=[
         PublicLibraryDocument(
             id=s.id, collection=s.collection, title=s.title, author=s.author, year=s.year,
@@ -159,15 +159,17 @@ async def get_public_library() -> PublicLibraryResponse:
     ])
 
 
-def _recent_excerpt_ids(ttl: float) -> "set[str] | None":
-    if ttl and _public_excerpt_ids is not None and (time.monotonic() - _public_excerpt_ts) < ttl:
+def _recent_excerpt_ids(public: bool) -> "set[str] | None":
+    """A recent read of the excerpt-only documents, for the public list only."""
+    if (public and _public_excerpt_ids is not None
+            and (time.monotonic() - _public_excerpt_ts) < _PUBLIC_EXCERPT_TTL):
         return _public_excerpt_ids
     return None
 
 
-async def _excerpt_ids(conn, ttl: float, public: bool = False) -> set[str]:
+async def _excerpt_ids(conn, public: bool) -> set[str]:
     global _public_excerpt_ids, _public_excerpt_ts
-    recent = _recent_excerpt_ids(ttl)
+    recent = _recent_excerpt_ids(public)
     if recent is not None:
         return recent
     try:
@@ -176,20 +178,20 @@ async def _excerpt_ids(conn, ttl: float, public: bool = False) -> set[str]:
         if public:  # the public list never guesses reader access
             raise HTTPException(status_code=503, detail="Service temporarily unavailable")
         ids = set()  # 0041 not applied: every document reads as full
-    if ttl:
+    if public:
         _public_excerpt_ids, _public_excerpt_ts = ids, time.monotonic()
     return ids
 
 
-async def _library(excerpt_ttl: float = 0.0, public: bool = False) -> SourcesResponse:
-    """Every visible document, with reader access applied. `excerpt_ttl` > 0 reuses a
-    recent read of the excerpt-only documents; 0 reads it now. `public` refuses (503)
-    rather than guess: no list read without the retirement filter, and no reader access
-    assumed when its read fails."""
+async def _library(public: bool = False) -> SourcesResponse:
+    """Every visible document, with reader access applied, read now for an account.
+    `public` reuses a recent read of it, and refuses (503) rather than guess: no list
+    read without the retirement filter, and no reader access assumed when its read
+    fails."""
     corpus = _cached_corpus()
     if public and not _sources_cache_filtered:
         corpus = None
-    recent = _recent_excerpt_ids(excerpt_ttl)
+    recent = _recent_excerpt_ids(public)
     if corpus is not None and recent is not None:
         return _with_access(corpus, recent)
     pool = get_pool()
@@ -201,7 +203,7 @@ async def _library(excerpt_ttl: float = 0.0, public: bool = False) -> SourcesRes
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             if corpus is None:
                 corpus = await _load_corpus(conn, require_retired=public)
-            excerpt_ids = await _excerpt_ids(conn, excerpt_ttl, public)
+            excerpt_ids = await _excerpt_ids(conn, public)
     except HTTPException:
         raise
     except Exception as exc:
@@ -237,7 +239,10 @@ def _cached_corpus() -> SourcesResponse | None:
 async def _load_corpus(conn, require_retired: bool = False) -> SourcesResponse:
     global _sources_cache, _sources_cache_ts, _sources_cache_filtered
 
+    used: list[corpus_schema.CorpusSchema] = []
+
     async def load(schema: corpus_schema.CorpusSchema):
+        used.append(schema)
         try:
             return await conn.fetch(_visible(_SOURCES_SQL, schema))
         except asyncpg.UndefinedColumnError as exc:
@@ -245,13 +250,7 @@ async def _load_corpus(conn, require_retired: bool = False) -> SourcesResponse:
                 raise
             return await conn.fetch(_visible(_PRE_OUTLINE_SOURCES_SQL, schema))
 
-    used: list[corpus_schema.CorpusSchema] = []
-
-    async def load_noting(schema: corpus_schema.CorpusSchema):
-        used.append(schema)
-        return await load(schema)
-
-    rows = await corpus_schema.run_with_fallback(load_noting, conn)
+    rows = await corpus_schema.run_with_fallback(load, conn)
     # Read without the retirement filter (a failed schema probe, or a database before
     # 0042): never sent to the public Library, which reads again instead of the cache.
     filtered = used[-1].retired

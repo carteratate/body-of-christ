@@ -5,7 +5,6 @@ convention (steps/embed.py and steps/explain.py each hold their own).
 """
 from __future__ import annotations
 
-import logging
 from typing import Any
 
 import openai
@@ -13,12 +12,10 @@ import openai
 from app.config import settings
 from app.rag.steps.llm_rerank.base import ScoreResult
 
-logger = logging.getLogger(__name__)
-
-# Pinned rather than inherited, and chosen together with `rerank_luna_model`:
-# GPT-6 Luna without reasoning is what Experiment 007 measured
-# (docs/eval/experiment-007.md). GPT-5.6 Luna ran here at "medium" before it.
-REASONING_EFFORT = "none"
+# Pinned rather than inherited, so a model swap cannot silently change effort. Medium is
+# what Experiment 010 chose for GPT-6 Luna (docs/eval/experiment-010.md), and what
+# GPT-5.6 Luna ran at before it.
+REASONING_EFFORT = "medium"
 
 _client: openai.AsyncOpenAI | None = None
 

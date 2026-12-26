@@ -72,8 +72,7 @@ def text_labels(row) -> dict:
         labels["text_source"] = TEXT_SOURCE_OCR
     if row["text_status"] == TEXT_STATUS_UNOFFICIAL_ENGLISH:
         labels["text_status"] = TEXT_STATUS_UNOFFICIAL_ENGLISH
-    url = row["official_latin_url"]
-    if isinstance(url, str) and url.startswith(("https://", "http://")):
+    if url := reader_access.http_url(row["official_latin_url"]):
         labels["official_latin_url"] = url
     return labels
 

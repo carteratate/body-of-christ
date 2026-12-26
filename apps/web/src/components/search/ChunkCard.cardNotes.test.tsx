@@ -11,18 +11,9 @@ import { ChunkCard } from "./ChunkCard";
 import type { ChunkResult } from "@/lib/api";
 
 vi.mock("next/link", () => import("@/test/next-link-mock"));
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
-  useSearchParams: () => new URLSearchParams(),
-}));
-vi.mock("@/components/layout/AppShell", () => ({
-  useAppContext: () => ({ bookmarkIds: {}, setBookmarkForChunk: vi.fn() }),
-}));
-vi.mock("@/lib/analytics", () => ({
-  trackDocumentOpened: vi.fn(), trackPassageCopied: vi.fn(), trackPassageExpanded: vi.fn(),
-  trackPassageSaved: vi.fn(), trackPassageUnsaved: vi.fn(), trackExplanationOpened: vi.fn(),
-  trackExternalSourceOpened: vi.fn(),
-}));
+vi.mock("next/navigation", () => import("@/test/chunk-card-mocks").then((m) => m.navigation));
+vi.mock("@/components/layout/AppShell", () => import("@/test/chunk-card-mocks").then((m) => m.appShell));
+vi.mock("@/lib/analytics", () => import("@/test/chunk-card-mocks").then((m) => m.analytics));
 
 afterEach(() => {
   cleanup();

@@ -14,6 +14,7 @@
 
 import { getSearchResults, userScope, type SearchResultsResponse } from "@/lib/api";
 import { createRequestCache } from "@/lib/client-cache";
+import { withRestoreTimeout } from "@/lib/restore-timeout";
 
 const RESULTS_TTL_MS = 60_000;
 const RESULTS_CACHE_SIZE = 10;
@@ -40,32 +41,12 @@ export async function loadSavedSearchResults(
   token: string,
   searchId: string,
   signal?: AbortSignal,
-  timeoutMs = RESTORE_TIMEOUT_MS,
 ): Promise<SearchResultsResponse> {
-  const waiter = new AbortController();
-  let timedOut = false;
-  const forwardAbort = () => waiter.abort(signal?.reason);
-  if (signal?.aborted) forwardAbort();
-  else signal?.addEventListener("abort", forwardAbort, { once: true });
-  const timeout = setTimeout(() => {
-    timedOut = true;
-    waiter.abort();
-  }, timeoutMs);
-  try {
-    const results = await load(token, searchId, waiter.signal);
+  return withRestoreTimeout(signal, RESTORE_TIMEOUT_MS, async (waiter) => {
+    const results = await load(token, searchId, waiter);
     resultsCache.evict(cacheKey(token, searchId));
     return results;
-  } catch (error) {
-    if (timedOut) {
-      const timeoutError = new Error("This saved search took too long to load. Please try again.");
-      timeoutError.name = "TimeoutError";
-      throw timeoutError;
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeout);
-    signal?.removeEventListener("abort", forwardAbort);
-  }
+  });
 }
 
 export function prefetchSavedSearchResults(token: string, searchId: string, signal: AbortSignal): void {

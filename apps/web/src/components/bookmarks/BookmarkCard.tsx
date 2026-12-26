@@ -6,20 +6,21 @@ import { updateBookmarkNote, type Bookmark } from "@/lib/api";
 import { passageTextLabels } from "@/lib/search-stream";
 import { trackDocumentOpened } from "@/lib/analytics";
 import { getCollectionMeta } from "@/lib/collections";
-import { stripVerseMarkers } from "@/lib/verse-markers";
-import { contentWithMarkers, footnotesCopyText, parseFootnotes } from "@/lib/footnotes";
+import { parseFootnotes } from "@/lib/footnotes";
+import { passageCopyText } from "@/lib/passage-copy";
 import { parseHeadings } from "@/lib/passage-headings";
 import { readerHref } from "@/lib/readerNavigation";
 import { excerptSourceCredit, excerptSourceUrl, isExcerptOnly } from "@/lib/reader-access";
 import { useReaderReturnKey } from "@/lib/useReaderReturnKey";
 import { IntentLink, ThemedTooltip } from "@/components/common";
+import { CertaintyTag } from "@/components/common/CertaintyTag";
 import { MovedNote, PassageFacts, RemovalNotice } from "@/components/common/PassageFacts";
-import { copiedCredit, parsePassageCard } from "@/lib/card-notes";
+import { parsePassageCard } from "@/lib/card-notes";
 import { certaintyTag, formatAttribution, formatDate, sourceCreditOf, withoutAuthorPrefix } from "@/lib/attribution";
 import { parseTombstone } from "@/lib/corpus-lifecycle";
 import { PassageNotes, PassageText } from "@/components/common/PassageText";
 import { RejectedVoice } from "@/components/common/RejectedVoice";
-import { voiceCaption, voiceCopyLabel } from "@/lib/passageRole";
+import { voiceCaption } from "@/lib/passageRole";
 
 const NOTE_MAX = 3000;
 
@@ -40,7 +41,6 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
   // warmed; the marker is written only for a same-tab navigation.
   const { returnKey, markReturn } = useReaderReturnKey("saved");
 
-  // ── Null chunk fallback ───────────────────────────────────────────────────
   if (bookmark.chunk === null) {
     return (
       <div className="rounded-lg bg-brand-surface border-[3px] border-brand-surface p-4 flex items-center justify-between gap-3">
@@ -88,7 +88,6 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
   // A removed passage shows why, and no text; the user's note stays (2.4a, 2.4b).
   const tombstone = bookmark.status === "removed" ? parseTombstone(bookmark.tombstone) : null;
 
-  // ── Remove bookmark ───────────────────────────────────────────────────────
   async function handleRemove() {
     if (!token || removing) return;
     setRemoving(true);
@@ -96,19 +95,17 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
     setRemoving(false);
   }
 
-  // ── Copy action ───────────────────────────────────────────────────────────
   function handleCopy() {
-    // With a 4.4 card, only the required notice travels with the text.
-    const copyCredit = copiedCredit(card, sourceCredit);
-    const credited = copyCredit ? `\n\n${copyCredit}` : "";
-    // Text, then its notes, then the credit, which stays last.
-    const notes = footnotes.length ? `\n\n${footnotesCopyText(footnotes)}` : "";
-    const body = footnotes.length ? contentWithMarkers(content, footnotes) : stripVerseMarkers(content);
-    const attributed = copiedAttribution ? `${displayReference} (${copiedAttribution})` : displayReference;
-    const bracket = voiceCopyLabel(voice, source.author);
-    const cited = bracket ? `${attributed} [${bracket}]` : attributed;
-    // The collection's name, as on the card; a bookmark can carry an old key (5.1b.2).
-    const text = `${body} — ${cited} (${collectionMeta?.label ?? collection})${notes}${credited}`;
+    const text = passageCopyText({
+      content,
+      footnotes,
+      citation: copiedAttribution ? `${displayReference} (${copiedAttribution})` : displayReference,
+      voice,
+      author: source.author,
+      collectionLabel: collectionMeta?.label ?? collection,
+      card,
+      sourceCredit,
+    });
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text)
         .then(() => showToast("Copied"))
@@ -129,7 +126,6 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
     chapter: source.chapter_key,
   });
 
-  // ── Note actions ──────────────────────────────────────────────────────────
   function startAddNote() {
     setDraftNote("");
     setEditing(true);
@@ -222,7 +218,7 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
       {!tombstone && attributionLine && (
         <p className="-mt-1 mb-3 text-xs text-brand-muted">
           {attributionLine}
-          {certainty && <span className="ml-1.5 rounded border border-brand-muted/40 px-1 text-[10px]">{certainty}</span>}
+          {certainty && <CertaintyTag tag={certainty} />}
         </p>
       )}
       {/* Passage content, or why it is gone */}
@@ -252,15 +248,12 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
         </>
       )}
 
-      {/* ── Note section ──────────────────────────────────────────────────── */}
       <div
         className={`mt-3 ${editing || bookmark.note
           ? "-mx-4 -mb-4 border-t border-brand-muted/20 bg-brand-bg/20 px-4 py-3"
           : "pt-1"
         }`}
       >
-
-        {/* Inline editor (add or edit) */}
         {editing && (
           <div className="flex flex-col gap-2">
             <label htmlFor={`bookmark-note-${bookmark.id}`} className="text-xs font-medium text-brand-accent">
@@ -307,7 +300,6 @@ export function BookmarkCard({ bookmark, token, onRemove, onNoteUpdated, showToa
           </div>
         )}
 
-        {/* No note + not editing: "Add note" button */}
         {!editing && !bookmark.note && (
           <button
             onClick={startAddNote}

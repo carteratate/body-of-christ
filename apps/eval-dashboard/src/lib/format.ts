@@ -7,8 +7,18 @@ export function ms(v: number | null | undefined): string {
   return v >= 1000 ? `${(v / 1000).toFixed(2)} s` : `${Math.round(v)} ms`;
 }
 
+// Amounts under a cent get a fifth decimal.
 export function usd(v: number): string {
-  return `$${v.toFixed(4)}`;
+  const m = Math.abs(v);
+  return `${v < 0 ? "−" : ""}$${m.toFixed(m !== 0 && m < 0.01 ? 5 : 4)}`;
+}
+
+export function percent(share: number | null | undefined): string {
+  return share === null || share === undefined ? "—" : `${num(share * 100, 0)}%`;
+}
+
+export function plural(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`;
 }
 
 export const COMPONENT_KEYS = ["R", "Y", "P", "C", "H"] as const;

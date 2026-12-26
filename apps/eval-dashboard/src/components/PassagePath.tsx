@@ -1,4 +1,4 @@
-import { DECISION, reasonText, stageName } from "@/lib/plain";
+import { CUT_DECISIONS, DECISION, reasonText, stageName } from "@/lib/plain";
 import type { TraceEvent } from "@/lib/types";
 
 // One passage's whole path: what each step of the search did with it.
@@ -18,7 +18,7 @@ export function PassagePath({ events }: { events: TraceEvent[] }) {
       </thead>
       <tbody>
         {events.map((e, i) => (
-          <tr key={i} className={["dropped", "merged", "not_selected"].includes(e.decision) ? "removed" : ""}>
+          <tr key={i} className={CUT_DECISIONS.includes(e.decision) ? "removed" : ""}>
             <td>{e.stage_seq}</td>
             <td>
               {stageName(e.stage)}

@@ -99,6 +99,21 @@ async def collection_point_ids(client: AsyncQdrantClient, name: str,
             return point_ids
 
 
+async def collection_payloads(client: AsyncQdrantClient, name: str, collection: str,
+                              fields: list[str]) -> dict[str, dict]:
+    """The payload `fields` of every point of `collection_point_ids`, by point ID."""
+    payloads: dict[str, dict] = {}
+    offset = None
+    while True:
+        points, offset = await client.scroll(
+            collection_name=name, scroll_filter=collection_filter(collection),
+            limit=1000, offset=offset, with_payload=fields, with_vectors=False,
+        )
+        payloads.update({str(point.id): point.payload or {} for point in points})
+        if offset is None:
+            return payloads
+
+
 async def count_points(client: AsyncQdrantClient, name: str,
                        collection: str | None = None) -> int:
     result = await client.count(

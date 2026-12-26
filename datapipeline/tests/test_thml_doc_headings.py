@@ -1,11 +1,5 @@
 """`ChapterPlan.headings` in `ingest.thml_doc.make_doc` (5.6b, #445): a paragraph the work
 prints as its own heading stays in the text, is marked, and stays with what follows it."""
-import os, sys
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost")
-os.environ.setdefault("QDRANT_API_KEY", "x")
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import defusedxml.ElementTree as ET
 import pytest

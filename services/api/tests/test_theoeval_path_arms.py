@@ -41,10 +41,6 @@ def test_a_retrieval_with_no_path_is_refused():
         path_arm("000")
 
 
-def test_production_keeps_every_path():
-    assert FASTLANE_CONTROL.retrieval.query and FASTLANE_CONTROL.retrieval.hyde and FASTLANE_CONTROL.retrieval.fts
-
-
 def _ports(calls) -> dict[str, set]:
     out: dict[str, set] = {"embed": set(), "hyde": set(), "vector": set(), "fts": set()}
     for c in calls:

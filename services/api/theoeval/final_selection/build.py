@@ -11,7 +11,6 @@ model answers cost.
 from __future__ import annotations
 
 import json
-import subprocess
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -22,7 +21,7 @@ from app.config import settings
 from app.rag.pipelines import runner
 from app.rag.steps.types import RankedChunk
 
-from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text
+from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text, git_sha
 from theoeval.calibration.sources import TEXTS, write_texts
 from theoeval.final_selection import EXPERIMENT
 from theoeval.final_selection import prompts as prompt_module
@@ -32,7 +31,6 @@ from theoeval.final_selection.responses import Answer, chosen, ranking, saved
 from theoeval.final_selection.select import Selection, _FrozenVectors, select
 from theoeval.hashing import passage_subject_hash, set_hash, sha256
 from theoeval.records import ArmConfig, Attempt, Case, Manifest, ModelSnapshot, Passage, StageEvent
-from theoeval.scoring import PROFILES  # noqa: F401  (imported so a run's profiles exist)
 from theoeval.suites.fingerprints import code_hashes
 from theoeval.suites.partitions import families, refuse_holdout
 from theoeval.suites.suite import load_cases, load_suite
@@ -92,14 +90,6 @@ def _passages(frozen: Frozen, picked: Mapping[str, Selection]) -> tuple[dict[str
     return facts_of(chunks.values(), access, frozen.corpus["publication"]), {sha256(c.content): c.content for c in chunks.values()}
 
 
-def _git() -> str:
-    try:
-        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True,
-                              cwd=Path(__file__).parent).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return "unknown"
-
-
 def _manifest(run_id: str, suite: str, frozen: Sequence[Frozen], arms: Sequence[Arm], at: datetime,
               models: dict[str, ModelSnapshot], note: str | None, uncut: bool,
               design: Design | None, scope: Mapping[str, Any]) -> Manifest:
@@ -110,7 +100,7 @@ def _manifest(run_id: str, suite: str, frozen: Sequence[Frozen], arms: Sequence[
     s = load_suite(suite)
     experiment, base = (design.experiment, design.baseline) if design else (EXPERIMENT, B)
     return Manifest(
-        run_id=run_id, created_at=at, mode="offline", git_sha=_git(), suite=suite, dataset_hash=s.dataset_hash,
+        run_id=run_id, created_at=at, mode="offline", git_sha=git_sha(), suite=suite, dataset_hash=s.dataset_hash,
         subset_hash=s.subset_hash, corpus_publication=corpus["publication"], vector_index=corpus["vector_index"],
         embedding_version=corpus["embedding_version"], collection_order=frozen[0].collections,
         scope={"scenario": "fresh-visitor", "experiment": experiment, "matched_count": None if uncut else base, "note": note,
@@ -223,10 +213,6 @@ def _attached(f: Frozen) -> dict[str, str]:
     """Candidate -> how it is shown with more than its own text: ``answered_by`` (an
     objection, with the article's answer) or ``answers`` (a reply, with its objection)."""
     return {i: c.relation for i, c in runner._apply_stitching(f.pool_chunks(), f.articles()).items()}
-
-
-def sidecar(rd: RunDir, case_id: str) -> dict[str, Any]:
-    return json.loads((rd.path / SIDECAR / f"{case_id}.json").read_text("utf-8"))
 
 
 def sidecars(rd: RunDir) -> dict[str, dict[str, Any]]:

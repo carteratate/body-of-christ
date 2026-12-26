@@ -1,10 +1,9 @@
 import { Explain } from "@/components/Explain";
-import { num } from "@/lib/format";
+import { COMPONENT_KEYS, num } from "@/lib/format";
 import { signed } from "@/lib/selection";
 import type { SelectionReport, SelectionStability } from "@/lib/types";
 
 const NTH = ["First", "Second", "Third"];
-const PARTS = ["R", "Y", "P", "C", "H"];
 const firstMoved = (m: { mean: number | null; questions: number; sometimes: number }) =>
   `${num(m.mean)} (${m.questions} q.)${m.sometimes ? `; came and went in ${m.sometimes}` : ""}`;
 const pct = (v: number | null | undefined) => (v === null || v === undefined ? "—" : `${Math.round(v)}%`);
@@ -70,7 +69,7 @@ export function Stability({ r, s }: { r: SelectionReport; s: SelectionStability 
             {row("First exceptional card moves by", "places, in the questions (q.) that always have one", (x) =>
               firstMoved(x.moves.first_exceptional),
             )}
-            {["Q", "base", ...PARTS].map((m) =>
+            {["Q", "base", ...COMPONENT_KEYS].map((m) =>
               row(`${r.measures[m].label}: typical wobble`, "points above or below the question's own average", (x) =>
                 num(x.spread[m]),
               ),
@@ -233,7 +232,7 @@ export function ScoreChecks({ r }: { r: SelectionReport }) {
             <thead>
               <tr>
                 <th />
-                {PARTS.slice(1).map((p) => (
+                {COMPONENT_KEYS.slice(1).map((p) => (
                   <th key={p} className="n">
                     {r.measures[p].label}
                   </th>
@@ -241,10 +240,10 @@ export function ScoreChecks({ r }: { r: SelectionReport }) {
               </tr>
             </thead>
             <tbody>
-              {PARTS.slice(0, -1).map((a, i) => (
+              {COMPONENT_KEYS.slice(0, -1).map((a, i) => (
                 <tr key={a}>
                   <td>{r.measures[a].label}</td>
-                  {PARTS.slice(1).map((b, k) => (
+                  {COMPONENT_KEYS.slice(1).map((b, k) => (
                     <td key={b} className="n">
                       {k >= i ? num(m.correlation[a + b]?.across_setups, 2) : ""}
                     </td>

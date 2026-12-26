@@ -376,7 +376,7 @@ async def test_listwise_only_failure_keeps_rrf_order_as_results():
     assert chunks and {c["score_source"] for c in chunks} == {"rrf"}
 
 
-# --- review round 1 ---------------------------------------------------------------------
+# --- 4. input ranks, failing hooks, merges and omissions --------------------------------
 
 
 async def test_fusion_input_ranks_count_each_passage_once():

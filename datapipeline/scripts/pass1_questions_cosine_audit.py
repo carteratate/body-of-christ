@@ -21,22 +21,17 @@ Does NOT run against anything until you supply real chunk IDs via
 """
 from __future__ import annotations
 
-import argparse
-import asyncio
 import math
 import os
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from config import settings
-from scripts.enrichment_sample_run import group_by_collection, read_chunk_list
-from scripts.pass1_pilot_diff_report import _generate_with_instrumentation
-
-SAMPLE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "samples")
+from scripts.enrichment_sample_run import main, read_grouped_chunks, write_report
+from scripts.pass1_pilot_diff_report import pass1_generations
 
 
 def cosine_similarity(a: list[float], b: list[float]) -> float:
@@ -104,16 +99,10 @@ def build_report(pairs: list[QuestionTakeawayPair]) -> str:
 
 
 async def run(chunks_csv: str, out_path: str | None) -> str:
-    from stages.parse import parse
     from enrichment.client import EnrichmentClient
-    from enrichment.render import build_context, enrichment_content
-    from enrichment.prompts.generation import generation_system
     from embeddings import EmbeddingClient
 
-    rows = read_chunk_list(chunks_csv)
-    if not rows:
-        raise SystemExit(f"No chunk rows found in {chunks_csv}. Expected columns: collection,anchor")
-    grouped = group_by_collection(rows)
+    grouped = read_grouped_chunks(chunks_csv)
 
     api_key = settings.require_anthropic()
     gen_client = EnrichmentClient(api_key, settings.ANTHROPIC_ENRICH_MODEL, settings.OPUS_CONCURRENCY)
@@ -122,28 +111,13 @@ async def run(chunks_csv: str, out_path: str | None) -> str:
     pairs: list[QuestionTakeawayPair] = []
 
     try:
-        for collection, anchors in grouped.items():
-            docs = parse(collection)
-            by_anchor = {p.anchor: (d, p) for d in docs for p in d.passages}
-            gen_system = generation_system(collection)
-
-            for anchor in anchors:
-                found = by_anchor.get(anchor)
-                if found is None:
-                    continue
-                doc, passage = found
-                context = build_context(doc, passage)
-                passage_content = enrichment_content(passage)
-
-                final, _first_failures, _retried, _retry_ok, _count = \
-                    await _generate_with_instrumentation(gen_client, gen_system, context, passage_content)
-                if final is None:
-                    continue  # hard-failed generation; excluded from the audit
-
-                for f in final.facets:
-                    pairs.append(QuestionTakeawayPair(
-                        collection=collection, anchor=anchor,
-                        question=f.question, takeaway=f.takeaway))
+        async for collection, anchor, (final, *_) in pass1_generations(gen_client, grouped):
+            if final is None:
+                continue  # hard-failed generation; excluded from the audit
+            for f in final.facets:
+                pairs.append(QuestionTakeawayPair(
+                    collection=collection, anchor=anchor,
+                    question=f.question, takeaway=f.takeaway))
 
         if pairs:
             questions = [p.question for p in pairs]
@@ -158,22 +132,8 @@ async def run(chunks_csv: str, out_path: str | None) -> str:
 
     report = build_report(pairs)
 
-    if out_path is None:
-        os.makedirs(SAMPLE_DIR, exist_ok=True)
-        ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M")
-        out_path = os.path.join(SAMPLE_DIR, f"pass1_questions_cosine_audit-{ts}.txt")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(report)
-        f.write("\n")
-    return out_path
+    return write_report("pass1_questions_cosine_audit", report, out_path)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--chunks-csv", required=True,
-                    help="CSV with columns: collection,anchor (optional header row)")
-    ap.add_argument("--out", default=None,
-                    help="Output report path (default: samples/pass1_questions_cosine_audit-<ts>.txt)")
-    args = ap.parse_args()
-    written_to = asyncio.run(run(args.chunks_csv, args.out))
-    print(f"Report written to {written_to}")
+    main(__doc__, run, "pass1_questions_cosine_audit", "report")

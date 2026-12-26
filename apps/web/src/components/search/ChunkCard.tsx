@@ -21,11 +21,12 @@ import {
 } from "@/lib/analytics";
 import { AttachedPassage } from "./AttachedPassage";
 import { RelevanceExplanation } from "./RelevanceExplanation";
-import { canonicalCollectionKey, getCollectionMeta } from "@/lib/collections";
-import { displayRole, opensWithRole, voiceCaption, voiceCopyLabel } from "@/lib/passageRole";
+import { canonicalCollectionKey, getCollectionMeta, hexToRgb } from "@/lib/collections";
+import { displayRole, opensWithRole, voiceCaption } from "@/lib/passageRole";
 import { RejectedVoice, RoleCaption } from "@/components/common/RejectedVoice";
-import { stripVerseMarkers } from "@/lib/verse-markers";
-import { contentWithMarkers, footnotesCopyText, parseFootnotes } from "@/lib/footnotes";
+import { isUuid } from "@/lib/uuid";
+import { parseFootnotes } from "@/lib/footnotes";
+import { passageCopyText } from "@/lib/passage-copy";
 import { parseHeadings } from "@/lib/passage-headings";
 import { PassageNotes, PassageText } from "@/components/common/PassageText";
 import { useAppContext } from "@/components/layout/AppShell";
@@ -36,18 +37,11 @@ import { SourceLink } from "@/components/common/SourceLink";
 import { useReaderReturnKey } from "@/lib/useReaderReturnKey";
 import { useGuestGate } from "@/components/layout/guestGate";
 import { certaintyTag, formatAttribution, formatDate, sourceCreditOf, withoutAuthorPrefix } from "@/lib/attribution";
+import { CertaintyTag } from "@/components/common/CertaintyTag";
 import { MovedNote, PassageFacts, RemovalNotice } from "@/components/common/PassageFacts";
-import { copiedCredit, parsePassageCard } from "@/lib/card-notes";
+import { parsePassageCard } from "@/lib/card-notes";
 import { parseTombstone, removalStatusLabel, type Tombstone } from "@/lib/corpus-lifecycle";
 import { useResultCardStyle, type ResultCardStyle } from "@/lib/result-card-style";
-
-function hexToRgb(color: string): string {
-  if (!color.startsWith("#") || color.length < 7) return "196,151,42";
-  const r = parseInt(color.slice(1, 3), 16);
-  const g = parseInt(color.slice(3, 5), 16);
-  const b = parseInt(color.slice(5, 7), 16);
-  return `${r},${g},${b}`;
-}
 
 /** The desktop citation. A Fathers reference that does not already name its
  *  document gets the title in front; one that does is not doubled (Opus-2 B-011).
@@ -94,16 +88,6 @@ export function mobileCitation(
   return citation;
 }
 
-/** "disputed", "pseudonymous" or "anonymous" beside the author: a sibling of the
- *  truncating author text, so the ellipsis never cuts the tag away. */
-function CertaintyTag({ tag }: { tag: string }) {
-  return (
-    <span className="ml-1.5 shrink-0 whitespace-nowrap rounded border border-brand-muted/40 px-1 text-[10px] leading-tight text-brand-muted">
-      {tag}
-    </span>
-  );
-}
-
 interface ChunkCardProps {
   result: ChunkResult;
   index: number;
@@ -120,8 +104,6 @@ interface ChunkCardProps {
    *  so. */
   example?: boolean;
 }
-
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function ChunkCard(props: ChunkCardProps) {
   // A saved result whose passage was removed shows why, and no text (2.4a, 2.4b).
@@ -239,7 +221,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   // an objection reads as a flat assertion wherever it travels without its attachment —
   // opened, copied, or announced. Not in the collapsed header, which shows no text to
   // misread (Carter, 12 Nov 2026): the opened card names it above the text.
-  const role = displayRole(collection, source.unit_label, reference);
+  const role = displayRole(collection, source.unit_label);
   // A position the document rejects (2.4d): marked in the opened card, above the text,
   // and in brackets in the copied citation. The collapsed header stays as it was.
   const voice = voiceCaption(source);
@@ -328,21 +310,11 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
     // Not when the reference already starts with them (a papal one can: "Pope Leo X — ").
     const citation = includeAuthorInCopy && !primaryReference.startsWith(attribution ?? "")
       ? `${primaryReference} (${attribution})` : primaryReference;
-    // The role goes in the citation, not the body: the body is the passage as written,
-    // and the clipboard is the one place this text leaves the app entirely.
-    // A condemned writer's document carries the caption's words too (Carter, 10 Dec 2026).
-    const bracket = voiceCopyLabel(voice, author);
-    const cited = bracket ? `${citation} [${bracket}]` : role ? `${citation}, ${role}` : citation;
-    // The rights holder's credit travels with the text (the USCCB requires it after
-    // any Catechism excerpt). With a 4.4 card, only the required notice does.
-    const copyCredit = copiedCredit(card, sourceCredit);
-    const credited = copyCredit ? `\n\n${copyCredit}` : "";
-    // Text, then its notes, then the credit, which stays last.
-    const notes = footnotes.length ? `\n\n${footnotesCopyText(footnotes)}` : "";
-    const body = footnotes.length ? contentWithMarkers(content, footnotes) : stripVerseMarkers(content);
-    // The collection as readers know it, not its key (5.1b.2: `theologians` is
-    // "Theology & Spirituality").
-    const text = `${body} — ${cited} (${collectionMeta?.label ?? collection})${notes}${credited}`;
+    const text = passageCopyText({
+      content, footnotes, citation, role, voice, author,
+      collectionLabel: collectionMeta?.label ?? collection,
+      card, sourceCredit,
+    });
     navigator.clipboard.writeText(text)
       .then(() => {
         trackPassageCopied({ collection, isGuest, example });
@@ -364,7 +336,7 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
   const sourceCredit = sourceCreditOf(facts, excerptSourceCredit(source));
   // The notes under the opened text (4.4), when the API built them.
   const card = parsePassageCard(source.card);
-  const canOpenContext = UUID_RE.test(document_id) && !excerptOnly;
+  const canOpenContext = isUuid(document_id) && !excerptOnly;
   const contextHref = readerHref({
     docId: document_id,
     origin: example ? "example" : "search",
@@ -459,45 +431,30 @@ function CurrentChunkCard({ result, index, searchId, token, isGuest = false, onE
           </div>
           {result.reranker_score !== null && (
             <span
-              className="absolute right-0 top-1/2 -translate-y-1/2 sm:hidden"
+              className="absolute right-0 top-1/2 -translate-y-1/2 sm:right-[18px]"
               style={{ fontSize: "11px", color: "var(--color-brand-primary)", background: `rgba(${rgb},0.12)`, border: `2px solid rgba(${rgb},0.8)`, borderRadius: "4px", padding: "1px 6px" }}
             >
               {Math.round(result.reranker_score * 100)}%
             </span>
           )}
           {isExpanded
-            ? <ChevronUp size={15} className="absolute right-0 top-[-3px] text-brand-muted sm:hidden" />
-            : <ChevronDown size={15} className="absolute right-0 top-[-3px] text-brand-muted sm:hidden" />}
+            ? <ChevronUp size={15} className="absolute right-0 top-[-3px] text-brand-muted sm:top-[-5px]" />
+            : <ChevronDown size={15} className="absolute right-0 top-[-3px] text-brand-muted sm:top-[-5px]" />}
 
           <div className="hidden min-w-0 flex-1 items-center sm:flex">
             <div className="flex min-w-0 flex-1 items-center gap-2 pr-[70px]">
               <span className="inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-xs font-medium" style={{ borderColor: color, color }}>{badgeLabel}</span>
               <div className="grid min-w-0 flex-1 grid-rows-[1rem_1rem] content-center overflow-hidden">
-                {certainty ? (
-                  <div className="flex min-w-0 items-baseline">
-                    <p className="truncate text-xs leading-tight text-brand-muted">{showAuthor ? displayAuthor : "\u00a0"}</p>
-                    <CertaintyTag tag={certainty} />
-                  </div>
-                ) : (
+                <div className="flex min-w-0 items-baseline">
                   <p className="truncate text-xs leading-tight text-brand-muted">{showAuthor ? displayAuthor : "\u00a0"}</p>
-                )}
+                  {certainty && <CertaintyTag tag={certainty} />}
+                </div>
                 <div className="flex min-w-0 items-baseline">
                   <span className="truncate text-sm font-semibold leading-tight text-brand-primary">{primaryReference}</span>
                 </div>
               </div>
             </div>
           </div>
-          {result.reranker_score !== null && (
-            <span
-              className="absolute right-[18px] top-1/2 hidden -translate-y-1/2 sm:block"
-              style={{ fontSize: "11px", color: "var(--color-brand-primary)", background: `rgba(${rgb},0.12)`, border: `2px solid rgba(${rgb},0.8)`, borderRadius: "4px", padding: "1px 6px" }}
-            >
-              {Math.round(result.reranker_score * 100)}%
-            </span>
-          )}
-          {isExpanded
-            ? <ChevronUp size={15} className="absolute right-0 top-[-5px] hidden text-brand-muted sm:block" />
-            : <ChevronDown size={15} className="absolute right-0 top-[-5px] hidden text-brand-muted sm:block" />}
         </button>
       </div>
 

@@ -170,7 +170,6 @@ def head(elem, parent_map) -> Head:
 
 _DOCUMENTS = QuotedDocuments(head)
 HEADS = _DOCUMENTS.heads
-ORIGINS = _DOCUMENTS.origins
 PARTS = _DOCUMENTS.parts
 CONTINUES = _DOCUMENTS.continues
 

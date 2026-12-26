@@ -11,9 +11,8 @@ export function SourceCredit({ text }: { text: string }) {
 
 /** Takes the place of "Open in Context" for an excerpt-only document (issue #265):
  *  the passage is shown here, the full text is read at its official source. */
-export function SourceLink({ href, className = "", surface }: {
+export function SourceLink({ href, surface }: {
   href: string;
-  className?: string;
   surface: "result_card" | "reader_notice";
 }) {
   const isGuest = useGuestGate() !== null;
@@ -23,7 +22,7 @@ export function SourceLink({ href, className = "", surface }: {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackExternalSourceOpened({ surface, isGuest })}
-      className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-brand-accent border border-brand-accent hover:bg-brand-accent hover:text-brand-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent ${className}`}
+      className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-brand-accent border border-brand-accent hover:bg-brand-accent hover:text-brand-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
     >
       Read the full text at the source
       <ExternalLink size={12} aria-hidden="true" />

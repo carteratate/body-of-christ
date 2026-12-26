@@ -23,7 +23,6 @@ export interface SearchAnalyticsOptions {
 export interface SearchAnalyticsObserver {
   /** A guest search may have been refused for the used-up trial; see the method. */
   readonly trialExhausted: () => void;
-  readonly stop: () => void;
 }
 
 interface CurrentRun {
@@ -134,7 +133,7 @@ export function observeSearchAnalytics(
     }
   };
 
-  const stop = experience.subscribe(() => {
+  experience.subscribe(() => {
     try {
       observe(experience.read());
     } catch {
@@ -157,6 +156,5 @@ export function observeSearchAnalytics(
         // Analytics must never break a search.
       }
     },
-    stop,
   };
 }

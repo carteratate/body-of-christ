@@ -42,8 +42,7 @@ credits for document facts (2.3)"):
   3.3's omitted Latin), or 3.2's (`attributions.DOCUMENTS`). A document given both fails.
 - `attribution_note`: 3.2's (`attributions.DOCUMENTS`).
 - `superseded_by`, `superseded_note`: no rule sets them; a value already in the
-  registry is kept. 5.4's history documents carry theirs
-  (`scripts/universal_law_registry.py`).
+  registry is kept, as 5.4's history documents' are.
 """
 from __future__ import annotations
 
@@ -832,22 +831,18 @@ def credit_names_translation(credit: str | None) -> bool:
     return bool(credit) and not _SOURCE_ONLY.match(credit)
 
 
-def issuer_slug(label: str) -> str:
-    return identity.slugify(label)
-
-
 def _issuer(document: Document) -> tuple[str | None, str | None]:
     meta = document.metadata or {}
     if document.collection in PAPAL_COLLECTIONS:
         pope = meta.get("pope")
-        return (issuer_slug(pope), pope) if pope else (None, None)
+        return (identity.slugify(pope), pope) if pope else (None, None)
     if document.collection == "councils":
         if meta.get("pope"):            # a pope's act closing a council (In Spiritu Sancto)
-            return issuer_slug(meta["pope"]), meta["pope"]
+            return identity.slugify(meta["pope"]), meta["pope"]
         label = meta.get("council") or document.title
-        return issuer_slug(label), label
+        return identity.slugify(label), label
     if document.collection == "church-law" and meta.get("pope"):
-        return issuer_slug(meta["pope"]), meta["pope"]      # a pope's law (5.4)
+        return identity.slugify(meta["pope"]), meta["pope"]      # a pope's law (5.4)
     if document.collection in ("catechism", "canon-law", "church-law"):
         return HOLY_SEE
     if document.collection == "roman-curia":

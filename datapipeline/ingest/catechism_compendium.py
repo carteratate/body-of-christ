@@ -131,23 +131,23 @@ class _Chapters:
             self.pending = None
             return
         if m := _PART.match(text):
-            self._open(_Heading("part", "", _NUMBERS[m[1].lower()]), "part")
+            self._open(_Heading("part", "", _NUMBERS[m[1].lower()]))
             self.pending = self.path[-1]
         elif m := _SECTION.match(text):
-            self._open(_Heading("section", m[2].strip(), _NUMBERS[m[1].lower()]), "section")
+            self._open(_Heading("section", m[2].strip(), _NUMBERS[m[1].lower()]))
         elif m := _CHAPTER.match(text):
-            self._open(_Heading("chapter", "", _NUMBERS[m[1].lower()]), "chapter")
+            self._open(_Heading("chapter", "", _NUMBERS[m[1].lower()]))
             self.pending = self.path[-1]
         else:
             # A sized heading under an unsized one is a level below it ("Who celebrates?"
             # under "Celebrating the Liturgy of the Church"); any other opens a new head.
             head = next((h for h in self.path if h.level == "head"), None)
             level = "subhead" if sized and head is not None and not head.sized else "head"
-            self._open(_Heading(level, text, sized=sized), level)
+            self._open(_Heading(level, text, sized=sized))
 
-    def _open(self, heading: _Heading, level: str) -> None:
+    def _open(self, heading: _Heading) -> None:
         order = ("part", "section", "chapter", "head", "subhead")
-        keep = order[:order.index(level)]
+        keep = order[:order.index(heading.level)]
         self.path = [h for h in self.path if h.level in keep] + [heading]
 
     def current(self) -> tuple[str, str]:
@@ -257,7 +257,7 @@ def build(source_path: str | None = None, questions: int = QUESTIONS) -> Build:
             reference=f"Compendium of the Catechism, Q. {e.number}",
             anchor=make_anchor("q", e.number),
             chapter_key=key, chapter_label=label, position=position,
-            unit_label=f"Q. {e.number}", note=SUPERSEDED.get(int(e.number)),
+            unit_label=f"Q. {e.number}", note=SUPERSEDED.get(e.number),
             metadata={"ccc_references": e.references,
                       headings.KEY: [headings.mark(at, end, level=3)]}))
     document = Document(

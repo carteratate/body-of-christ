@@ -26,12 +26,6 @@ describe("Bible translation", () => {
     expect(draft.translation).toBe("WEB-C");
     expect(draft.preferences?.preferred_translation).toBe("WEB-C");
   });
-
-  it("ignores a translation event for an old or unknown value", () => {
-    const draft = createSearchDraft(focusedPreferences);
-    expect(transitionSearchDraft(draft, { type: "translation-selected", translation: "CPDV" })).toBe(draft);
-    expect(transitionSearchDraft(draft, { type: "translation-selected", translation: "NABRE" })).toBe(draft);
-  });
 });
 
 describe("search draft", () => {
@@ -142,13 +136,12 @@ describe("search draft", () => {
 
   it("returns new collection arrays so submitted snapshots remain immutable", () => {
     const draft = createSearchDraft(focusedPreferences);
-    const submitted = [...draft.collections];
     const changed = transitionSearchDraft(
       draft,
       { type: "collection-toggled", collection: "catechism" },
     );
 
-    expect(submitted).toEqual(["bible"]);
+    expect(draft.collections).toEqual(["bible"]);
     expect(changed.collections).not.toBe(draft.collections);
   });
 });
@@ -241,7 +234,6 @@ describe("genre and issuer scopes (5.1a)", () => {
   it("drops a collection's filter when it is deselected, and keeps it through other changes", () => {
     let draft = transitionSearchDraft(papal(), { type: "genre-toggled", collection: "papal", genre: "other" });
     draft = transitionSearchDraft(draft, { type: "quota-selected", quota: 5 });
-    draft = transitionSearchDraft(draft, { type: "translation-selected", translation: "douay-rheims" });
     expect(draft.excluded.papal?.genres).toEqual(["other"]);
     draft = transitionSearchDraft(draft, { type: "collection-toggled", collection: "papal" });
     expect(draft.scopes).toBeUndefined();

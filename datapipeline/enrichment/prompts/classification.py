@@ -227,9 +227,5 @@ COLLECTION_NOTES: dict[str, str] = {
 }
 
 
-def compose_classification_system(collection_note: str) -> str:
-    return _CLASSIFICATION_TEMPLATE.format(collection_note=collection_note)
-
-
 def classification_system(collection: str) -> str:
-    return compose_classification_system(COLLECTION_NOTES[collection])
+    return _CLASSIFICATION_TEMPLATE.format(collection_note=COLLECTION_NOTES[collection])

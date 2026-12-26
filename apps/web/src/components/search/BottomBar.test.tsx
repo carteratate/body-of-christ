@@ -25,8 +25,6 @@ function renderBar(activeCollections: string[], preferenceSaveStatus: "saved" | 
   );
 }
 
-const RULE = ["border-t", "border-brand-surface"];
-
 describe("BottomBar layout", () => {
   afterEach(cleanup);
 
@@ -44,9 +42,6 @@ describe("BottomBar layout", () => {
       .filter((element) => element.classList.contains("-mx-4"));
 
     expect(rules).toHaveLength(2);
-    for (const element of [bar, ...rules]) {
-      for (const token of RULE) expect(element.classList).toContain(token);
-    }
     // Laptops keep today's single row: the rules exist only below the md breakpoint.
     for (const rule of rules) expect(rule.classList).toContain("md:hidden");
 

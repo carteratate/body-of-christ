@@ -20,6 +20,8 @@ from __future__ import annotations
 import re
 from typing import NamedTuple
 
+from ingest.common import _NOTE_MARK
+
 
 class KeptQuote(NamedTuple):
     file: str
@@ -166,9 +168,6 @@ def _find(text: str, words: str, quote: KeptQuote, block_id: str):
     return m
 
 
-_MARK = "⁣"     # ingest.common._NOTE_MARK
-
-
 class QuoteEdit:
     """The edit `ingest.thml_doc.make_doc` applies to a kept quotation's chapter: each
     paragraph cut to the span `quoted_text` gives, with the notes that stood inside it."""
@@ -179,13 +178,13 @@ class QuoteEdit:
         self.quote = quote
 
     def edit(self, block, marked: str, notes: list[str]) -> tuple[str, list[str]]:
-        plain = marked.replace(_MARK, "")
+        plain = marked.replace(_NOTE_MARK, "")
         span = quoted_text(plain, self.quote, block.get("id"))
         if span is None:
             return "", []
         # Map the span on the plain text back onto the marked text.
-        index = [k for k, c in enumerate(marked) if c != _MARK] + [len(marked)]
+        index = [k for k, c in enumerate(marked) if c != _NOTE_MARK] + [len(marked)]
         a, b = index[span[0]], index[span[1]] if span[1] < len(plain) else len(marked)
-        marks = [k for k, c in enumerate(marked) if c == _MARK]
+        marks = [k for k, c in enumerate(marked) if c == _NOTE_MARK]
         kept = [n for n, at in zip(notes, marks) if a <= at < b]
         return marked[a:b].strip(), kept

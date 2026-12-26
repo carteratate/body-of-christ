@@ -786,22 +786,6 @@
             {
                 "code": "reportArgumentType",
                 "range": {
-                    "startColumn": 34,
-                    "endColumn": 62,
-                    "lineCount": 1
-                }
-            },
-            {
-                "code": "reportOptionalMemberAccess",
-                "range": {
-                    "startColumn": 54,
-                    "endColumn": 62,
-                    "lineCount": 1
-                }
-            },
-            {
-                "code": "reportArgumentType",
-                "range": {
                     "startColumn": 22,
                     "endColumn": 92,
                     "lineCount": 1
@@ -1112,38 +1096,12 @@
                 }
             }
         ],
-        "./app/routes/product_feedback.py": [
-            {
-                "code": "reportOptionalMemberAccess",
-                "range": {
-                    "startColumn": 142,
-                    "endColumn": 146,
-                    "lineCount": 1
-                }
-            }
-        ],
         "./app/routes/search.py": [
             {
                 "code": "reportArgumentType",
                 "range": {
                     "startColumn": 21,
                     "endColumn": 34,
-                    "lineCount": 1
-                }
-            },
-            {
-                "code": "reportArgumentType",
-                "range": {
-                    "startColumn": 38,
-                    "endColumn": 66,
-                    "lineCount": 1
-                }
-            },
-            {
-                "code": "reportOptionalMemberAccess",
-                "range": {
-                    "startColumn": 58,
-                    "endColumn": 66,
                     "lineCount": 1
                 }
             },
@@ -1160,14 +1118,6 @@
                 "range": {
                     "startColumn": 21,
                     "endColumn": 91,
-                    "lineCount": 1
-                }
-            },
-            {
-                "code": "reportOptionalMemberAccess",
-                "range": {
-                    "startColumn": 55,
-                    "endColumn": 58,
                     "lineCount": 1
                 }
             }

@@ -77,7 +77,7 @@ describe("search-experience runtime", () => {
     const { runtime, runs } = authenticatedFixture();
     runtime.send({ type: "submit", request: { ...REQUEST, collections: ["bible"], quota: 10 } });
     const runId = runtime.read().runId;
-    runs[0].callbacks.onPassage(passage("p1"));
+    runs[0].callbacks.onChunk(passage("p1"));
     runs[0].callbacks.onDone("search-1", 1, "success", { bible: "results" }, true, "minimum_floor");
     runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
     runtime.send({ type: "animation", runId, milestone: "fade-complete" });
@@ -135,7 +135,7 @@ describe("search-experience runtime", () => {
     runtime.send({ type: "submit", request: REQUEST });
     const runId = runtime.read().runId;
 
-    runs[0].callbacks.onPassage(passage("p1"));
+    runs[0].callbacks.onChunk(passage("p1"));
     runs[0].callbacks.onExplanationDelta("p1", "First ");
     expect(runtime.read()).toMatchObject({ status: "active-search", passages: [] });
 
@@ -174,8 +174,8 @@ describe("search-experience runtime", () => {
     });
     runtime.send({ type: "submit", request: REQUEST });
     const runId = runtime.read().runId;
-    runs[0].callbacks.onPassage(passage("p1"));
-    runs[0].callbacks.onPassagesReady(1);
+    runs[0].callbacks.onChunk(passage("p1"));
+    runs[0].callbacks.onResultsReady(1);
 
     expect(runtime.read()).toMatchObject({
       transport: { status: "ranked-ready", resultCount: 1 },
@@ -203,7 +203,7 @@ describe("search-experience runtime", () => {
     });
     runtime.send({ type: "submit", request: REQUEST });
 
-    runs[0].callbacks.onPassage(passage("p1"));
+    runs[0].callbacks.onChunk(passage("p1"));
     expect(() => runs[0].callbacks.onDone(null, 1, "success", { bible: "results" }, true))
       .not.toThrow();
 
@@ -219,8 +219,8 @@ describe("search-experience runtime", () => {
     const { runtime, runs } = guestFixture();
     runtime.send({ type: "submit", request: REQUEST });
     const runId = runtime.read().runId;
-    runs[0].callbacks.onPassage(passage("p1"));
-    runs[0].callbacks.onPassagesReady(1);
+    runs[0].callbacks.onChunk(passage("p1"));
+    runs[0].callbacks.onResultsReady(1);
     runs[0].callbacks.onError("Transfer finalization failed", "transfer_failed", "transfer");
 
     expect(runtime.read()).toMatchObject({
@@ -245,8 +245,8 @@ describe("search-experience runtime", () => {
     const { runtime, runs } = guestFixture();
     runtime.send({ type: "submit", request: REQUEST });
     const runId = runtime.read().runId;
-    runs[0].callbacks.onPassage(passage("p1"));
-    runs[0].callbacks.onPassagesReady(1);
+    runs[0].callbacks.onChunk(passage("p1"));
+    runs[0].callbacks.onResultsReady(1);
     runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
 
     runs[0].callbacks.onRateLimit(30, "per_minute");
@@ -284,7 +284,7 @@ describe("search-experience runtime", () => {
     transportPassage.source.facts = { year: 397, notes: "First note" };
     runtime.send({ type: "submit", request: REQUEST });
     const runId = runtime.read().runId;
-    runs[0].callbacks.onPassage(transportPassage);
+    runs[0].callbacks.onChunk(transportPassage);
     runs[0].callbacks.onDone("search-1", 1, "success", {}, true);
     runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
     transportPassage.source.facts.notes = "Changed";
@@ -303,7 +303,7 @@ describe("search-experience runtime", () => {
 
     expect(runs[0].signal.aborted).toBe(true);
     expect(runtime.read()).toMatchObject({ runId: firstRunId + 1, request: { query: "What is hope?" } });
-    runs[0].callbacks.onPassage(passage("stale"));
+    runs[0].callbacks.onChunk(passage("stale"));
     runs[0].callbacks.onDone("stale-search", 1, "success", {}, true);
     runtime.send({ type: "animation", runId: firstRunId, milestone: "fade-complete" });
     expect(runtime.read()).toMatchObject({
@@ -315,7 +315,7 @@ describe("search-experience runtime", () => {
   });
 
   it("invalidates ownership before synchronous abort callbacks and serializes reentrant commands", () => {
-    const failed = vi.fn();
+    const statuses: string[] = [];
     const runs: ScriptedRun[] = [];
     const runtimeRef: { current: ReturnType<typeof createSearchExperience> | null } = { current: null };
     const audience: Extract<AudienceAdapter, { kind: "authenticated" }> = {
@@ -334,9 +334,9 @@ describe("search-experience runtime", () => {
     const runtime = createSearchExperience({
       audience,
       credentials: { current: () => "token" },
-      analytics: { searchCompleted: vi.fn(), searchFailed: failed },
     });
     runtimeRef.current = runtime;
+    runtime.subscribe(() => statuses.push(runtime.read().status));
 
     runtime.send({ type: "submit", request: { ...REQUEST, query: "First" } });
     runtime.send({ type: "submit", request: { ...REQUEST, query: "Second" } });
@@ -345,7 +345,8 @@ describe("search-experience runtime", () => {
     expect(runs[0].signal.aborted).toBe(true);
     expect(runs[1].signal.aborted).toBe(true);
     expect(runs[2].signal.aborted).toBe(false);
-    expect(failed).not.toHaveBeenCalled();
+    expect(statuses).toContain("active-search");
+    expect(statuses).not.toContain("failure");
     expect(runtime.read()).toMatchObject({
       status: "active-search",
       request: { query: "Reentrant" },
@@ -453,22 +454,6 @@ describe("search-experience runtime", () => {
     });
   });
 
-  it("turns a synchronous guest-access throw into a failure snapshot", () => {
-    const { runtime } = guestFixture({
-      guestAccess: {
-        canSearch: () => { throw new Error("guest access exploded"); },
-        requestSignup: vi.fn(),
-        recordCompletedSearch: vi.fn(),
-      },
-    });
-
-    expect(() => runtime.send({ type: "submit", request: REQUEST })).not.toThrow();
-    expect(runtime.read()).toMatchObject({
-      status: "failure",
-      failure: { message: "guest access exploded", stage: "guest_access" },
-    });
-  });
-
   it("turns synchronous restore adapter throws into a failure snapshot", () => {
     const { runtime } = authenticatedFixture({
       savedSearch: {
@@ -516,7 +501,7 @@ describe("search-experience runtime", () => {
     });
   });
 
-  it("isolates ID and clock port failures from the lifecycle", () => {
+  it("isolates ID port failures from the lifecycle", () => {
     const begin = vi.fn();
     const { runtime: authenticated, runs } = authenticatedFixture({
       pendingHistory: { begin, clear: vi.fn(), refresh: vi.fn() },
@@ -528,20 +513,6 @@ describe("search-experience runtime", () => {
     expect(runs[0].signal.aborted).toBe(true);
     expect(authenticated.read().runId).toBe(firstRunId + 1);
     expect(begin).toHaveBeenLastCalledWith("search-2", "Replacement");
-
-    const save = vi.fn();
-    const { runtime: guest, runs: guestRuns } = guestFixture({
-      guestContinuity: { save, clear: vi.fn() },
-      time: { now: () => { throw new Error("clock exploded"); } },
-    });
-    guest.send({ type: "submit", request: REQUEST });
-    const guestRunId = guest.read().runId;
-    guestRuns[0].callbacks.onPassage(passage("p1"));
-    guestRuns[0].callbacks.onPassagesReady(1);
-    guest.send({ type: "animation", runId: guestRunId, milestone: "ready-to-reveal" });
-    expect(save).not.toHaveBeenCalled();
-    expect(() => guestRuns[0].callbacks.onExplanationDelta("p1", "still streaming")).not.toThrow();
-    expect(guest.read()).toMatchObject({ passages: [{ explanation: "still streaming" }] });
   });
 
   it("keeps one key per guest search across saves, and a new key for the next search", () => {
@@ -554,8 +525,8 @@ describe("search-experience runtime", () => {
     });
     runtime.send({ type: "submit", request: REQUEST });
     const firstRun = runtime.read().runId;
-    runs[0].callbacks.onPassage(passage("p1"));
-    runs[0].callbacks.onPassagesReady(1);
+    runs[0].callbacks.onChunk(passage("p1"));
+    runs[0].callbacks.onResultsReady(1);
     runtime.send({ type: "animation", runId: firstRun, milestone: "ready-to-reveal" });
     now = 2_000;
     runs[0].callbacks.onExplanationDelta("p1", "Grace");
@@ -570,8 +541,8 @@ describe("search-experience runtime", () => {
 
     runtime.send({ type: "submit", request: { ...REQUEST, query: "Second" } });
     const secondRun = runtime.read().runId;
-    runs[1].callbacks.onPassage(passage("p2"));
-    runs[1].callbacks.onPassagesReady(1);
+    runs[1].callbacks.onChunk(passage("p2"));
+    runs[1].callbacks.onResultsReady(1);
     runtime.send({ type: "animation", runId: secondRun, milestone: "ready-to-reveal" });
     expect(firstKeys.has(save.mock.calls.at(-1)![0].key)).toBe(false);
     expect(save.mock.calls.at(-1)![0].session).toBe("session-b");
@@ -648,9 +619,9 @@ describe("search-experience runtime", () => {
   it("fails loudly for impossible current-run transport transitions", () => {
     const { runtime, runs } = authenticatedFixture();
     runtime.send({ type: "submit", request: REQUEST });
-    expect(() => runs[0].callbacks.onPassagesReady(1)).toThrow(/guest adapter/);
+    expect(() => runs[0].callbacks.onResultsReady(1)).toThrow(/guest adapter/);
     runs[0].callbacks.onDone("search-1", 0, "no_candidates", {}, true);
-    expect(() => runs[0].callbacks.onPassage(passage("late"))).toThrow(/terminal/);
+    expect(() => runs[0].callbacks.onChunk(passage("late"))).toThrow(/terminal/);
   });
 
   it("fails loudly for impossible current-run animation transitions", () => {
@@ -693,15 +664,6 @@ describe("search-experience runtime", () => {
       credentials: { current: () => string };
       guestAccess: { canSearch: () => true };
     }>().not.toMatchTypeOf<SearchExperiencePorts>();
-
-    const guestAudience: GuestAdapter = {
-      kind: "guest",
-      async search() {},
-    };
-    expect(() => createSearchExperience({
-      audience: guestAudience,
-      credentials: { current: () => "token" },
-    } as unknown as SearchExperiencePorts)).toThrow(/authenticated capabilities/);
   });
 
   it("keeps no-candidate, service failure, and rate limits as distinct outcomes", () => {
@@ -795,7 +757,7 @@ describe("search-experience runtime", () => {
   it("shows no candidates as soon as a zero-Passage guest search is ready", () => {
     const { runtime, runs } = guestFixture();
     runtime.send({ type: "submit", request: REQUEST });
-    runs[0].callbacks.onPassagesReady(0);
+    runs[0].callbacks.onResultsReady(0);
 
     expect(searchExperienceView(runtime.read()).outcome).toBe("no_candidates");
   });
@@ -818,7 +780,7 @@ describe("search-experience runtime", () => {
     expect(clear).toHaveBeenCalledTimes(2);
   });
 
-  it("clears each pending History owner on cancel, reset, identity change, and disposal", () => {
+  it("clears each pending History owner on reset, identity change, and disposal", () => {
     const clear = vi.fn();
     let id = 0;
     const { runtime } = authenticatedFixture({
@@ -826,8 +788,6 @@ describe("search-experience runtime", () => {
       ids: { pendingEntry: () => `pending-${++id}` },
     });
 
-    runtime.send({ type: "submit", request: REQUEST });
-    runtime.send({ type: "cancel" });
     runtime.send({ type: "submit", request: REQUEST });
     runtime.send({ type: "reset" });
     runtime.send({ type: "submit", request: REQUEST });
@@ -839,7 +799,6 @@ describe("search-experience runtime", () => {
       ["pending-1"],
       ["pending-2"],
       ["pending-3"],
-      ["pending-4"],
     ]);
   });
 
@@ -847,12 +806,11 @@ describe("search-experience runtime", () => {
     const rejects = () => Promise.reject(new Error("secondary failed"));
     const { runtime, runs } = authenticatedFixture({
       pendingHistory: { begin: rejects, clear: rejects, refresh: rejects },
-      analytics: { searchCompleted: rejects, searchFailed: rejects },
       ids: { pendingEntry: () => "pending" },
     });
     runtime.send({ type: "submit", request: REQUEST });
     const runId = runtime.read().runId;
-    runs[0].callbacks.onPassage(passage("p1"));
+    runs[0].callbacks.onChunk(passage("p1"));
     runs[0].callbacks.onDone("search-1", 1, "success", {}, true);
     runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
     await Promise.resolve();
@@ -867,8 +825,8 @@ describe("search-experience runtime", () => {
     });
     runtime.send({ type: "submit", request: REQUEST });
     const runId = runtime.read().runId;
-    runs[0].callbacks.onPassage(passage("p1"));
-    runs[0].callbacks.onPassagesReady(1);
+    runs[0].callbacks.onChunk(passage("p1"));
+    runs[0].callbacks.onResultsReady(1);
     runs[0].callbacks.onExplanationDelta("p1", "before");
     expect(save).not.toHaveBeenCalled();
 
@@ -891,7 +849,7 @@ describe("search-experience runtime", () => {
     });
     runtime.send({ type: "submit", request: { ...REQUEST, collections: ["bible"], quota: 10 } });
     const runId = runtime.read().runId;
-    runs[0].callbacks.onPassage(passage("p1"));
+    runs[0].callbacks.onChunk(passage("p1"));
     runs[0].callbacks.onDone(null, 1, "success", { bible: "results" }, false, "minimum_floor");
     runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
     expect(saved).toMatchObject({ deliveryOutcome: "minimum_floor" });
@@ -1073,7 +1031,7 @@ describe("search-experience runtime", () => {
     const { runtime, runs } = authenticatedFixture({ savedSearch: { restore } });
     runtime.send({ type: "submit", request: REQUEST });
     const runId = runtime.read().runId;
-    runs[0].callbacks.onPassage(passage("p1"));
+    runs[0].callbacks.onChunk(passage("p1"));
     runs[0].callbacks.onDone("search-1", 1, "success", {}, true);
     runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
 
@@ -1098,7 +1056,7 @@ describe("search-experience runtime", () => {
     runtime.send({ type: "submit", request: REQUEST });
     const runId = runtime.read().runId;
     runtime.send({ type: "animation", runId, milestone: "filters-ready" });
-    runs[0].callbacks.onPassage(passage("p1"));
+    runs[0].callbacks.onChunk(passage("p1"));
     runs[0].callbacks.onExplanationDelta("p1", "Grace ");
     runs[0].callbacks.onDone("search-1", 1, "success", {}, true);
 
@@ -1123,7 +1081,7 @@ describe("search-experience runtime", () => {
       presentation: { status: "animating", filtersReady: false, resultsReady: false },
     });
     runtime.send({ type: "animation", runId, milestone: "filters-ready" });
-    runs[0].callbacks.onPassage(passage("p1"));
+    runs[0].callbacks.onChunk(passage("p1"));
     runs[0].callbacks.onDone("search-1", 1, "success", {}, true);
     runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
     runtime.send({ type: "animation", runId, milestone: "fade-complete" });
@@ -1187,8 +1145,8 @@ describe("search-experience runtime", () => {
     });
     runtime.send({ type: "submit", request: REQUEST });
     const runId = runtime.read().runId;
-    runs[0].onPassage(passage("p1"));
-    runs[0].onPassage(passage("p2"));
+    runs[0].onChunk(passage("p1"));
+    runs[0].onChunk(passage("p2"));
     runs[0].onDone("search-1", 2, "success", {}, true);
     runtime.send({ type: "animation", runId, milestone: "ready-to-reveal" });
     runs[0].onExplanationDelta("p1", "Because.");

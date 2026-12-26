@@ -19,8 +19,9 @@ from config import settings
 from model import Document, Passage, Work
 from normalize.text import clean_text, fold_ligatures
 from normalize.caps import roman_capitals, smart_title_case
-from ingest.common import _block_text, _book_label, direct_blocks_text, direct_text_with_notes
-from ingest.pieces import Segment, name_pieces, pack_units, piece_reference, piece_spans
+from ingest.common import (_block_text, _book_label, block_locator, direct_blocks_text,
+                           direct_text_with_notes, paragraph_locator)
+from ingest.pieces import Segment, name_pieces, pack_units, piece_reference
 from ingest.scripture_notes import scripture_reference
 from registry import ANCHOR_SCHEME, resolve_document_id
 
@@ -81,7 +82,7 @@ def _chapter_label(elem) -> str:
 
 
 def paragraph_segments(elem, edit=None) -> list[Segment]:
-    """The div's direct paragraphs and verse blocks, as `_direct_p_text` reads them, each
+    """The div's direct paragraphs and verse blocks, as `direct_blocks_text` reads them, each
     named by its `id` without the div's own id in front (`ii.iii-p5` in div `ii.iii` is
     `p5`, a verse block `ii.iii-p5.1` is `p5.1`), or, with no id, `n<k>`: its ordinal
     among the div's `<p>` and `<verse>` children. `edit` is `direct_blocks_text`'s."""
@@ -96,10 +97,7 @@ def paragraph_segments(elem, edit=None) -> list[Segment]:
             text = edit(child, text, [])[0]
         if not text:
             continue
-        pid = child.get("id")
-        if pid and div and pid.startswith(div + "-"):
-            pid = pid[len(div) + 1:]
-        out.append(Segment(pid or f"n{k}", text))
+        out.append(Segment(block_locator(child, div, k), text))
     return out
 
 
@@ -107,7 +105,7 @@ def notes_per_piece(raw: str, parts: list[str], notes: list[tuple[int, str]]
                     ) -> list[list[tuple[int, str]]]:
     """The removed notes that stood in each piece cut from `raw`, as (offset in the
     piece, note text) (1.10b)."""
-    starts = piece_spans(raw, parts)
+    starts = headings.piece_starts(raw, parts)
     out: list[list[tuple[int, str]]] = [[] for _ in parts]
     k = 0
     for at, text in sorted(notes, key=lambda n: n[0]):
@@ -134,11 +132,6 @@ def footnotes(part: str, content: str, notes: list[tuple[int, str]],
 
 def _label(text: str) -> str:
     return fold_ligatures(text.strip().rstrip(" ."))
-
-
-def _locator(pid: str, div: str) -> str:
-    """A paragraph's id as `paragraph_segments` names it: without its div's id in front."""
-    return pid[len(div) + 1:] if div and pid.startswith(div + "-") else pid
 
 
 def _heading_marks(raw: str, segments: list[Segment], headings_wanted: list,
@@ -239,7 +232,7 @@ def make_doc(*, collection: str, filename: str, author: str, title: str,
         if plan.meta:
             meta.update(plan.meta)
         segments = paragraph_segments(elem, edit)
-        wanted = [(_locator(pid, ch_key), level, repeats)
+        wanted = [(paragraph_locator(pid, ch_key), level, repeats)
                   for pid, level, repeats in plan.headings]
         if plan.lead:
             prefix = "\n\n".join(lead[0] for lead in plan.lead)

@@ -10,14 +10,13 @@ uncut one, sends nothing and changes no grade, score or earlier run."""
 
 from __future__ import annotations
 
-import json
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from statistics import mean
 from typing import Any
 
-from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text
+from theoeval.artifacts import ArtifactError
 from theoeval.final_selection import analysis, lists, weights
 from theoeval.final_selection.arms import (B, BY_ID, C1, C6, COHERE, COMPARISONS, EVERY, F, FINAL_FACTORIALS, G, SHIPPABLE, asked)
 from theoeval.final_selection.build import lists as build_lists
@@ -199,6 +198,5 @@ async def write(run_id: str, home: Path | None = None, *, matched: str | None = 
         out["matched"] = {
             "averages": {a: {m: analysis._average(same, a)[m]["mean"] for m in analysis.MEASURES} for a in cut.arms},
             "comparisons": [compare(same, a, b, why, level) for a, b, why in asks]}
-    atomic_write_text(RunDir.open(run_id, home).path / "derived" / analysis.FOLDER / f"{NAME}.json",
-                      json.dumps(out, ensure_ascii=False, sort_keys=True) + "\n")
+    analysis.save(run_id, home, NAME, out)
     return out

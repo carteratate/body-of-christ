@@ -1,4 +1,3 @@
-import datetime
 import json
 import logging
 import re
@@ -17,6 +16,7 @@ from app.models.evaluate import (
     ExplainRequest,
 )
 import app.rag.steps.rerank_haiku as _rerank_mod
+from app.routes.common import require_pool, seconds_until_utc_midnight
 
 logger = logging.getLogger(__name__)
 
@@ -196,10 +196,19 @@ def _extract_scores(text: str) -> list[dict]:
     return json.loads(match.group(0))
 
 
+def _explanation_event(line: str) -> str | None:
+    """The SSE event for one JSONL line, or None for a blank, unreadable or incomplete one."""
+    try:
+        data = json.loads(line.strip())
+    except json.JSONDecodeError:
+        return None
+    if "collection" in data and "explanation" in data:
+        return f"event: explanation\ndata: {json.dumps(data)}\n\n"
+    return None
+
+
 async def _check_evaluate_rate_limit(user_id: str) -> int:
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     try:
         row = await pool.fetchrow(
@@ -223,15 +232,10 @@ async def _check_evaluate_rate_limit(user_id: str) -> int:
 
     count = row["evaluate_count"]
     if count > _DAILY_EVALUATE_LIMIT:
-        now = datetime.datetime.now(datetime.timezone.utc)
-        midnight = (now + datetime.timedelta(days=1)).replace(
-            hour=0, minute=0, second=0, microsecond=0
-        )
-        retry_after = str(max(1, int((midnight - now).total_seconds())))
         raise HTTPException(
             status_code=429,
             detail="Daily evaluation limit reached",
-            headers={"Retry-After": retry_after},
+            headers={"Retry-After": str(seconds_until_utc_midnight())},
         )
     return count
 
@@ -268,8 +272,6 @@ async def evaluate_collections(
         )
         raw_text = response.content[0].text
         scored = _extract_scores(raw_text)
-    except HTTPException:
-        raise
     except Exception as exc:
         logger.error("evaluate LLM call failed: %s", exc)
         raise HTTPException(status_code=500, detail="Evaluation failed. Please try again.") from exc
@@ -325,23 +327,11 @@ async def explain_collections(
                     buffer += text
                     while "\n" in buffer:
                         line, buffer = buffer.split("\n", 1)
-                        line = line.strip()
-                        if not line:
-                            continue
-                        try:
-                            data = json.loads(line)
-                            if "collection" in data and "explanation" in data:
-                                yield f"event: explanation\ndata: {json.dumps(data)}\n\n"
-                        except json.JSONDecodeError:
-                            pass
-                # flush remaining buffer
-                if buffer.strip():
-                    try:
-                        data = json.loads(buffer.strip())
-                        if "collection" in data and "explanation" in data:
-                            yield f"event: explanation\ndata: {json.dumps(data)}\n\n"
-                    except json.JSONDecodeError:
-                        pass
+                        if event := _explanation_event(line):
+                            yield event
+                # the last line may end without a newline
+                if event := _explanation_event(buffer):
+                    yield event
             yield "event: done\ndata: {}\n\n"
         except Exception as exc:
             logger.error("explain stream failed: %s", exc)

@@ -28,8 +28,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
 from ingest.catechism import _title  # noqa: E402
-from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
+from ingest.scan_text import pack  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
@@ -44,7 +44,6 @@ TITLE = "Catechism of the Council of Trent"
 YEAR = 1566
 NOTE = ("Catechism of the Council of Trent, a historical catechism; for current teaching see "
         "the Catechism of the Catholic Church")
-MAX_CHARS = 3500
 
 
 @dataclass(frozen=True)
@@ -234,27 +233,6 @@ def label(headings: list[str]) -> str | None:
     return re.sub(r"(?<=“)[a-z]", lambda m: m.group().upper(), _title(text))
 
 
-def _pieces(paragraphs: list[str]) -> list[tuple[int, str]]:
-    """(first paragraph, text) of each piece: paragraphs packed up to `MAX_CHARS`, and a
-    longer paragraph cut on its own."""
-    out: list[tuple[int, str]] = []
-    current: list[str] = []
-    first = 0
-    for i, para in enumerate(paragraphs):
-        if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            out.append((first, "\n\n".join(current)))
-            current = []
-        if not current:
-            first = i
-        current.append(para)
-    if current:
-        out.append((first, "\n\n".join(current)))
-    pieces: list[tuple[int, str]] = []
-    for first, text in out:
-        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
-    return pieces
-
-
 # The translators' sub-headings the OCR units left inside a section's text, rather than
 # over it (issue #445), found against their contents in the vendored Fordham transcription: marked where they stand, at level 3 under the section's own
 # heading (its unit label). "Meaning of the Word “Amen”" (p. 588) stands over FIRST
@@ -295,7 +273,7 @@ def build_document(text: dict | None = None) -> Document:
         for n, section in enumerate(sections[starts[c]:end], 1):
             unit_label = label(section.headings)
             base = make_anchor(*chapter.key.split("/"), n)
-            pieces = _pieces(section.paragraphs)
+            pieces = pack(section.paragraphs)
             seen: dict[int, int] = {}
             for k, (first, body) in enumerate(pieces, 1):
                 seen[first] = seen.get(first, 0) + 1

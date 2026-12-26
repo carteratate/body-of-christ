@@ -8,10 +8,8 @@ import {
   ISSUER_HEADINGS, SCOPED_COLLECTIONS, scopeOptions, visibleScopeValues, type ScopeFacet, type ScopeValue,
 } from "@/lib/collection-scopes";
 import { hexToRgb, type CollectionMeta } from "@/lib/collections";
-import type { ScopeExclusions, SearchDraftEvent } from "@/lib/search-draft";
+import type { ScopeEvent, ScopeExclusions } from "@/lib/search-draft";
 import styles from "./GenreFilter.module.css";
-
-type ScopeEvent = Extract<SearchDraftEvent, { readonly collection: string }>;
 
 interface GenreFilterProps {
   collection: CollectionMeta;

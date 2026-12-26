@@ -6,7 +6,7 @@ import { trackErrorOccurred } from "@/lib/analytics";
 
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
-    trackErrorOccurred({ page: "route", errorType: "render_error" });
+    trackErrorOccurred({ page: "route" });
   }, []);
 
   return <PageErrorState reset={reset} />;

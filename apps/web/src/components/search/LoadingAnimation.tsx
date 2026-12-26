@@ -1,14 +1,9 @@
 "use client";
 import { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
+import { getCollectionMeta, hexToRgb } from "@/lib/collections";
 
 // ── Helpers ───────────────────────────────────────────────────────────────
 
-function hexToRgb(hex: string) {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `${r},${g},${b}`;
-}
 function eucl(ax: number, ay: number, bx: number, by: number) {
   return Math.sqrt((bx - ax) ** 2 + (by - ay) ** 2);
 }
@@ -20,19 +15,24 @@ function rim(fx: number, fy: number, tx: number, ty: number, r: number) {
 
 // ── Palette ───────────────────────────────────────────────────────────────
 
-const PALETTE: Record<string, { hex: string; label: string; short: string }> = {
-  "bible":          { hex: "#d4885a", label: "Bible",          short: "BI" },
-  "catechism":      { hex: "#5b9bd4", label: "Catechism",      short: "CA" },
-  "church-fathers": { hex: "#b070d4", label: "Ch. Fathers",    short: "CF" },
-  "papal":          { hex: "#e8c040", label: "Papal Docs",     short: "PD" },
-  "summa":          { hex: "#55cc88", label: "Summa",          short: "ST" },
-  "church-law":     { hex: "#e84040", label: "Church Law",     short: "CL" },
-  "theologians":    { hex: "#90a0a8", label: "Theol. & Spir.", short: "TS" },
-  "councils":       { hex: "#60d4c8", label: "Councils",       short: "CO" },
-  "roman-curia":    { hex: "#d4608c", label: "Roman Curia",    short: "RC" },
+/** Each collection's initials; the first four keys are the default sources. */
+const INITIALS: Record<string, string> = {
+  "bible": "BI",
+  "catechism": "CA",
+  "church-fathers": "CF",
+  "papal": "PD",
+  "summa": "ST",
+  "church-law": "CL",
+  "theologians": "TS",
+  "councils": "CO",
+  "roman-curia": "RC",
 };
 
 const ACCENT = "#C4972A";
+
+function sourceHex(key: string): string {
+  return getCollectionMeta(key)?.hex ?? ACCENT;
+}
 const N_CHUNKS: number = 15;
 
 type Theme = "dark" | "light";
@@ -43,7 +43,7 @@ function readTheme(): Theme {
 }
 
 function activeOrDefault(active: string[]): string[] {
-  return active.length > 0 ? active : Object.keys(PALETTE).slice(0, 4);
+  return active.length > 0 ? active : Object.keys(INITIALS).slice(0, 4);
 }
 
 // Pick `count` distinct indices from [0, max) uniformly (partial Fisher–Yates).
@@ -102,7 +102,7 @@ interface Props {
 }
 
 export function LoadingAnimation({ collections, quota, isQueryDone, retrievalStarted, onFiltersReady, onReadyToShow, onFadeComplete, reservedTopRight }: Props) {
-  const active = collections.filter(k => k in PALETTE);
+  const active = collections.filter(k => k in INITIALS);
   const [theme, setTheme] = useState<Theme>(readTheme);
 
   useEffect(() => {
@@ -174,6 +174,8 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
   // ── Animation state ─────────────────────────────────────────────────────
 
   const [phase, setPhase]     = useState(0);
+  const searchLineDone = phase >= 1;
+  const sourcesReady   = phase >= 2;
   // One winner per requested passage (quota), including ten in focused mode.
   const [winners] = useState(() => {
     const w: Record<string, number[]> = {};
@@ -181,9 +183,7 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
     return w;
   });
 
-  const [searchLineDone, setSearchLineDone] = useState(false);
   const [searchGone, setSearchGone]         = useState(false);
-  const [sourcesReady, setSourcesReady]     = useState(false);
   const [openingPulse, setOpeningPulse]     = useState(false);
 
   const [glowColor, setGlowColor]   = useState(false);
@@ -215,12 +215,17 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
     };
   }, []);
 
+  function clearStretch() {
+    if (stretchIntervalRef.current) clearInterval(stretchIntervalRef.current);
+    stretchIntervalRef.current = null;
+  }
+
   function at(fn: () => void, ms: number) { timers.current.push(setTimeout(fn, ms)); }
 
   // ── Sequence 2 (post-gate-1 → sequential flash → border) ─────────────────
 
   const startSequence2 = useCallback(() => {
-    const act = active.length > 0 ? active : Object.keys(PALETTE).slice(0, 4);
+    const act = activeOrDefault(active);
     // 250ms fade-in + 250ms hold at full color = 500ms dwell, + 250ms fade-out
     // (see bocTrans below) = 750ms total, with zero rest — the next pulse's
     // onset fires the instant the previous fade finishes.
@@ -234,7 +239,7 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
     // its BoC flash for that source has ended.
     act.forEach((key, i) => {
       const t = 1550 + i * perSource;
-      at(() => setQPulse(PALETTE[key]?.hex ?? ACCENT), t);
+      at(() => setQPulse(sourceHex(key)), t);
       at(() => { setQPulse(null); setDismissedLines(prev => [...prev, key]); }, t + 500);
     });
 
@@ -292,12 +297,12 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
   useEffect(() => {
     // Sequence 1: gold line → BoC → sources (GATE 1 STRETCH on sources) → chunks → winners → sources
     // Major lines travel at 1.25s. BoC gold pulse: 0.75s fade-in + 1s hold. Source glow: 1000ms.
-    at(() => { setPhase(1); setSearchLineDone(true); }, 100);       // gold line starts (1.25s CSS), arrives t=1350
+    at(() => setPhase(1), 100);                                      // gold line starts (1.25s CSS), arrives t=1350
     at(() => setOpeningPulse(true), 1150);                           // 200ms before gold arrives
     at(() => setSearchGone(true), 1450);                             // line fades 100ms after arrival
     at(() => setOpeningPulse(false), 2900);                          // gold pulse off (0.75s fade-in + 1s hold)
     at(onFiltersReady, 3200);                                       // BottomBar switches at the existing presentation milestone
-    at(() => { setPhase(2); setSourcesReady(true); }, 3300);        // BoC→source starts 400ms after pulse-off, arrives t=4550
+    at(() => setPhase(2), 3300);                                     // BoC→source starts 400ms after pulse-off, arrives t=4550
     at(() => setGlowColor(true), 4350);                              // 200ms before sources arrive
     at(() => setGlowColor(false), 5350);                             // source glow 1000ms
     // Enter Gate 1 stretch — source nodes pulse until HyDE + embed done
@@ -320,10 +325,7 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
   useEffect(() => {
     if (retrievalStarted && stretchPhaseRef.current === "gate1") {
       stretchPhaseRef.current = null;
-      if (stretchIntervalRef.current) {
-        clearInterval(stretchIntervalRef.current);
-        stretchIntervalRef.current = null;
-      }
+      clearStretch();
       setGlowColor(false);
       startPostGate1();
     }
@@ -334,10 +336,7 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
   useEffect(() => {
     if (isQueryDone && stretchPhaseRef.current === "gate2") {
       stretchPhaseRef.current = null;
-      if (stretchIntervalRef.current) {
-        clearInterval(stretchIntervalRef.current);
-        stretchIntervalRef.current = null;
-      }
+      clearStretch();
       setBorderFlash(true); // ensure border is on for final flash
       at(() => {
         setFading(true);
@@ -349,7 +348,7 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
 
   // ── Derived positions ────────────────────────────────────────────────────
 
-  const act      = active.length > 0 ? active : Object.keys(PALETTE).slice(0, 4);
+  const act      = activeOrDefault(active);
   const sources  = getSourcePos(act, BOC_X, BOC_Y, SOURCE_RING);
   const srcMap   = Object.fromEntries(sources.map(s => [s.key, s]));
   const allChunks = sources.flatMap(s => getChunkPos(s.x, s.y, s.key, BOC_X, BOC_Y, CHUNK_RING));
@@ -436,7 +435,7 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
 
         {/* ── Winner chunk→source colored lines (phase 5) ──────────────── */}
         {sources.flatMap(s => {
-          const pal       = PALETTE[s.key];
+          const hex       = sourceHex(s.key);
           const wis       = winners[s.key] ?? [0];
           const srcChunks = allChunks.filter(c => c.key === s.key);
           return wis.map(wi => {
@@ -448,7 +447,7 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
             return (
               <line key={`cs-${s.key}-${wi}`}
                 x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                stroke={pal.hex} strokeWidth={2} strokeLinecap="round"
+                stroke={hex} strokeWidth={2} strokeLinecap="round"
                 strokeDasharray={len}
                 opacity={phase >= 5 && !sourcesGone ? 1 : 0}
                 style={{
@@ -462,14 +461,14 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
 
         {/* ── Source→BoC colored lines (phase 7) ───────────────────────── */}
         {sources.map(s => {
-          const pal = PALETTE[s.key];
+          const hex = sourceHex(s.key);
           const a   = rim(s.x, s.y, BOC_X, BOC_Y, SRC_R);
           const b   = rim(BOC_X, BOC_Y, s.x, s.y, BOC_R);
           const len = eucl(a.x, a.y, b.x, b.y);
           return (
             <line key={`sq-${s.key}`}
               x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-              stroke={pal.hex} strokeWidth={2} strokeLinecap="round"
+              stroke={hex} strokeWidth={2} strokeLinecap="round"
               strokeDasharray={len}
               opacity={phase >= 7 && !sourcesGone && !dismissedLines.includes(s.key) ? 1 : 0}
               style={{
@@ -496,8 +495,8 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
 
         {/* ── Chunk circles ────────────────────────────────────────────── */}
         {allChunks.map(c => {
-          const pal      = PALETTE[c.key];
-          const rgb      = hexToRgb(pal.hex);
+          const hex      = sourceHex(c.key);
+          const rgb      = hexToRgb(hex);
           const isWinner = (winners[c.key] ?? []).includes(c.idx);
           const gone     = (phase >= 5 && !isWinner) || sourcesGone;
           const flash    = chunkFlash && isWinner;
@@ -507,11 +506,11 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
               data-winner={isWinner}
               cx={c.x} cy={c.y} r={CHK_R}
               fill={`rgba(${rgb},${flash ? 0.85 : 0.25})`}
-              stroke={pal.hex} strokeWidth={flash ? 2.5 : 1}
+              stroke={hex} strokeWidth={flash ? 2.5 : 1}
               opacity={gone ? 0 : sourcesReady ? 1 : 0}
               style={{
                 transition: "opacity 0.45s ease, fill 0.3s ease-in-out, stroke-width 0.3s ease-in-out",
-                filter: flash ? `drop-shadow(0 0 5px ${pal.hex})` : undefined,
+                filter: flash ? `drop-shadow(0 0 5px ${hex})` : undefined,
               }}
             />
           );
@@ -519,12 +518,12 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
 
         {/* ── Source circles ───────────────────────────────────────────── */}
         {sources.map(s => {
-          const pal    = PALETTE[s.key];
-          const rgb    = hexToRgb(pal.hex);
+          const hex    = sourceHex(s.key);
+          const rgb    = hexToRgb(hex);
           const sw     = glowColor ? 3.5 : 1.5;
           const filter = glowColor
-            ? `drop-shadow(0 0 14px ${pal.hex})`
-            : `drop-shadow(0 0 4px ${pal.hex}50)`;
+            ? `drop-shadow(0 0 14px ${hex})`
+            : `drop-shadow(0 0 4px ${hex}50)`;
           return (
             <g key={`src-${s.key}`}
               opacity={sourcesReady && !sourcesGone ? 1 : 0}
@@ -534,14 +533,14 @@ export function LoadingAnimation({ collections, quota, isQueryDone, retrievalSta
               }}
             >
               <circle cx={s.x} cy={s.y} r={SRC_R}
-                fill={`rgba(${rgb},0.2)`} stroke={pal.hex} strokeWidth={sw}
+                fill={`rgba(${rgb},0.2)`} stroke={hex} strokeWidth={sw}
                 style={{ transition: `stroke-width ${glowColor ? "0.8s ease-out" : "0.8s ease-in-out"}` }}
               />
               <text x={s.x} y={s.y} textAnchor="middle" dominantBaseline="central"
-                fontSize={fontSize} fontWeight={700} fill={pal.hex}
+                fontSize={fontSize} fontWeight={700} fill={hex}
                 style={{ userSelect: "none" }}
               >
-                {pal.short}
+                {INITIALS[s.key]}
               </text>
             </g>
           );

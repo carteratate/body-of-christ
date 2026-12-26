@@ -29,11 +29,12 @@ from dataclasses import dataclass, field
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import mark, paragraphs, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
-from ingest.teresa_scans import MAX_CHARS, roman, strip_marks  # noqa: E402
+from ingest.scan_text import join, pack  # noqa: E402
+from ingest.teresa_scans import strip_marks  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -43,17 +44,6 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 SOURCE = "medieval"
 AUTHOR = "Bernard of Clairvaux"
 EPIGRAPH = "epigraph"   # a `heads` value: the paragraph is marked as an epigraph
-
-
-def _numeral(n: int) -> str:
-    """A sermon's number as the book prints it (to LXXXVI)."""
-    out = ""
-    for value, letters in ((100, "C"), (90, "XC"), (50, "L"), (40, "XL"), (10, "X"), (9, "IX"),
-                           (5, "V"), (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
 
 
 @dataclass(frozen=True)
@@ -98,6 +88,7 @@ def _is_verse(text: str) -> bool:
     return (len(text) < 1000 and bool(_VERSE_EDGES.match(text))
             and not _CLOSED_THEN_TEXT.search(text))
 
+
 # Words printed with a hyphen that the page broke at it ("pre-" / "eminence", vol. I p. 188;
 # "co-" / "operating", vol. II p. 124; "first-" / "born", vol. II p. 50; "to-" / "morrow",
 # vol. II p. 316).
@@ -127,7 +118,7 @@ class _Section:
 
     @property
     def short(self) -> str:
-        return f"Sermon {_numeral(self.number)}"
+        return f"Sermon {to_roman(self.number)}"
 
     def add(self, para: _Para, text: str, head: int | str | None = None) -> None:
         self.paragraphs.append(text)
@@ -135,19 +126,9 @@ class _Section:
         if head is not None:
             self.heads[text] = head
         for page in para.pages:
-            ref = f"{_numeral(para.volume)}.{page}"
+            ref = f"{to_roman(para.volume)}.{page}"
             if ref not in self.pages:
                 self.pages.append(ref)
-
-
-def _join(paragraph: str, rest: str) -> str:
-    """A paragraph and its continuation in the next passage; a word the printer broke
-    across them ("pro-" / "ceed") is joined whole."""
-    m = re.search(r"(\w+)-$", paragraph)
-    if m and rest[:1].islower():
-        word = m.group(1) + "-" + re.match(r"\w*", rest).group()
-        return paragraph + rest if word.lower() in _HYPHENATED else paragraph[:-1] + rest
-    return f"{paragraph} {rest}"
 
 
 def read_paragraphs(texts: list[dict]) -> list[_Para]:
@@ -161,7 +142,7 @@ def read_paragraphs(texts: list[dict]) -> list[_Para]:
                 if not q:
                     continue
                 if k == 0 and p.get("continues") and out and out[-1].volume == volume:
-                    out[-1].text = _join(out[-1].text, q)
+                    out[-1].text = join(out[-1].text, q, _HYPHENATED)
                     out[-1].also.append(p["id"])
                     out[-1].pages += [pg for pg in p["pages"] if pg not in out[-1].pages]
                     continue
@@ -236,7 +217,7 @@ def sections(work: Work, texts: list[dict],
             trace.append((para, para.text, "dropped"))
         elif m := _SERMON.match(plain):
             others = False
-            n = roman(m.group(1))
+            n = from_roman(m.group(1))
             if n != len(out) + 1:
                 raise ValueError(f"{work.title}: {plain!r} after sermon {len(out)}")
             if k + 1 >= len(paras):
@@ -268,31 +249,6 @@ def sections(work: Work, texts: list[dict],
     return out
 
 
-def _pieces(paragraphs: list[str], heads: frozenset[str]) -> list[tuple[int, str]]:
-    """Paragraphs packed up to `MAX_CHARS`, a longer one cut on its own; headings and the
-    verse never stand alone: those ending a piece go on with the text under them."""
-    out: list[tuple[int, str]] = []
-    current: list[str] = []
-    first = 0
-    for i, para in enumerate(paragraphs):
-        if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            held = []
-            while current and current[-1] in heads:
-                held.insert(0, current.pop())
-            if current:
-                out.append((first, "\n\n".join(current)))
-            current, first = held, i - len(held)
-        if not current:
-            first = i
-        current.append(para)
-    if current:
-        out.append((first, "\n\n".join(current)))
-    pieces: list[tuple[int, str]] = []
-    for first, text in out:
-        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
-    return pieces
-
-
 def source_key(work: Work) -> str:
     return f"theologians/{work.scans[0]}/{work.slug}"
 
@@ -305,7 +261,7 @@ def build_document(work: Work, texts: list[dict] | None = None) -> Document:
         chapter_key = make_anchor(work.slug, f"sermon-{section.number}")
         label = clip_label(f"{section.short}. {section.title}")
         heads = {clean_text(t).strip(): v for t, v in section.heads.items()}
-        pieces = _pieces(section.paragraphs, frozenset(section.heads))
+        pieces = pack(section.paragraphs, frozenset(section.heads))
         seen: dict[int, int] = {}
         for k, (first, body) in enumerate(pieces, 1):
             seen[first] = seen.get(first, 0) + 1

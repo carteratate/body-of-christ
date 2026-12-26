@@ -74,6 +74,37 @@ def read_chunk_list(path: str) -> list[tuple[str, str]]:
     return rows
 
 
+def read_grouped_chunks(path: str) -> dict[str, list[str]]:
+    """The anchors of `read_chunk_list`, by collection; exits when there are none."""
+    rows = read_chunk_list(path)
+    if not rows:
+        raise SystemExit(f"No chunk rows found in {path}. Expected columns: collection,anchor")
+    return group_by_collection(rows)
+
+
+def write_report(name: str, text: str, out_path: str | None) -> str:
+    """Write a script's report to `out_path`, or a dated file in `samples/`; its path."""
+    if out_path is None:
+        os.makedirs(SAMPLE_DIR, exist_ok=True)
+        ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M")
+        out_path = os.path.join(SAMPLE_DIR, f"{name}-{ts}.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(text + "\n")
+    return out_path
+
+
+def main(doc: str | None, run, name: str, kind: str) -> None:
+    """The command line of a sample script: `run(chunks_csv, out_path)` returns the path of
+    the `kind` ("report") it wrote."""
+    ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--chunks-csv", required=True,
+                    help="CSV with columns: collection,anchor (optional header row)")
+    ap.add_argument("--out", default=None,
+                    help=f"Output {kind} path (default: samples/{name}-<ts>.txt)")
+    args = ap.parse_args()
+    print(f"{kind.capitalize()} written to {asyncio.run(run(args.chunks_csv, args.out))}")
+
+
 def group_by_collection(rows: list[tuple[str, str]]) -> dict[str, list[str]]:
     grouped: dict[str, list[str]] = defaultdict(list)
     for collection, anchor in rows:
@@ -156,10 +187,7 @@ async def run(chunks_csv: str, out_path: str | None) -> str:
     from stages.enrich import EnrichDeps, enrich_one
     import stages.enrich as enrich_mod
 
-    rows = read_chunk_list(chunks_csv)
-    if not rows:
-        raise SystemExit(f"No chunk rows found in {chunks_csv}. Expected columns: collection,anchor")
-    grouped = group_by_collection(rows)
+    grouped = read_grouped_chunks(chunks_csv)
 
     api_key = settings.require_anthropic()
     gen_client = EnrichmentClient(api_key, settings.ANTHROPIC_ENRICH_MODEL, settings.OPUS_CONCURRENCY)
@@ -210,24 +238,9 @@ async def run(chunks_csv: str, out_path: str | None) -> str:
 
     summary = build_summary_table(results, failures, warning_counts)
 
-    if out_path is None:
-        os.makedirs(SAMPLE_DIR, exist_ok=True)
-        ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M")
-        out_path = os.path.join(SAMPLE_DIR, f"enrichment_sample_run-{ts}.txt")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(report_sections))
-        f.write("\n")
-        f.write(summary)
-        f.write("\n")
-    return out_path
+    return write_report("enrichment_sample_run", "\n".join(report_sections) + "\n" + summary,
+                        out_path)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--chunks-csv", required=True,
-                    help="CSV with columns: collection,anchor (optional header row)")
-    ap.add_argument("--out", default=None,
-                    help="Output review file path (default: samples/enrichment_sample_run-<ts>.txt)")
-    args = ap.parse_args()
-    written_to = asyncio.run(run(args.chunks_csv, args.out))
-    print(f"Review written to {written_to}")
+    main(__doc__, run, "enrichment_sample_run", "review")

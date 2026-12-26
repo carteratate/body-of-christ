@@ -31,7 +31,7 @@ import json
 import sys
 import tempfile
 from collections import defaultdict
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -70,14 +70,9 @@ def _paid(args: argparse.Namespace) -> Decimal | None:
         print("refused: this buys from a provider. It needs --paid, --cap USD and --authorized-by NAME, and Carter "
               "approves every one. `proposal` says what it would cost.", file=sys.stderr)
         return None
-    try:
-        cap = Decimal(args.cap)
-    except InvalidOperation:
-        cap = Decimal(0)
-    if not cap.is_finite() or cap <= 0:
-        print("refused: --cap takes a positive amount of dollars", file=sys.stderr)
-        return None
-    return cap
+    from theoeval.cli_ops import _cap
+
+    return _cap(args.cap)
 
 
 def cmd_status(home: Path | None) -> int:

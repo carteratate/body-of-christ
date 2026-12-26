@@ -3,7 +3,7 @@
 The dashboard's ``src/lib/types.ts`` mirrors these payloads by hand. Two checks keep them
 together:
 
-- ``src/lib/contract.test.ts`` imports the samples written here and assigns each to its
+- ``src/lib/contract.check.ts`` imports the samples written here and assigns each to its
   TypeScript type, so ``tsc`` fails when the dashboard expects a field the API no longer
   sends, or a type it no longer has;
 - ``tests/test_theoeval_contract_samples.py`` rebuilds the samples and fails when their
@@ -126,7 +126,6 @@ ALLOW_EMPTY = {
     "selection.indicators.billing",
     "selection.report.cohere_only.outside_pool",
     "selection.report.coverage.left_out",
-    "selection.report.coverage.no_whole_list_grade.*",
     "selection.report.preferences[].share_second",
     "selection.report.rules.guarantee.reordered",
     "selection.report.rules.guarantee.swapped_in",
@@ -217,6 +216,13 @@ def _trim(v: Any, key: str | None = None) -> Any:
     return v
 
 
+def _get(client: TestClient, path: str, **params: Any) -> Any:
+    r = client.get(path, params=params)
+    if r.status_code != 200:
+        raise RuntimeError(f"{path}: {r.status_code} {r.text[:200]}")
+    return r.json()
+
+
 def _selection_samples(home: Path) -> dict[str, Any]:
     """The final-selection study's two payloads, from its rehearsal on invented passages."""
     import asyncio
@@ -228,10 +234,7 @@ def _selection_samples(home: Path) -> dict[str, Any]:
     client = TestClient(make_app(home))
     out = {}
     for name, path in (("selection", "selection"), ("selection_case", "selection/legacy-007")):
-        r = client.get(f"/api/runs/exp006-contract/{path}")
-        if r.status_code != 200:
-            raise RuntimeError(f"{path}: {r.status_code} {r.text[:200]}")
-        out[name] = r.json()
+        out[name] = _get(client, f"/api/runs/exp006-contract/{path}")
     out |= _models_sample(home / "models")
     out["selection_case"]["cards"] = dict(sorted(out["selection_case"]["cards"].items())[:2])
     return out
@@ -250,10 +253,7 @@ def _models_sample(home: Path) -> dict[str, Any]:
     asyncio.run(rehearse(spec, home))
     asyncio.run(write("exp007-rehearsal", home))
     client = TestClient(make_app(home))
-    r = client.get("/api/runs/exp007-rehearsal/selection/models")
-    if r.status_code != 200:
-        raise RuntimeError(f"models: {r.status_code} {r.text[:200]}")
-    out = r.json()
+    out = _get(client, "/api/runs/exp007-rehearsal/selection/models")
     out["models"]["config"] = {k: out["models"]["config"][k] for k in ("spec", "prompt", "catalog")}
     for unused in ("weights", "flips", "special"):  # in the file for the written report; no page reads them
         del out["models"][unused]

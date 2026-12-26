@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
-import { Indicators } from "@/components/Indicators";
+import { Indicators, RehearsalNotice } from "@/components/Indicators";
 import { RunNav } from "@/components/RunNav";
 import { ThresholdStudy } from "@/components/ThresholdStudy";
 import { VIEW_INTRO } from "@/lib/plain";
@@ -28,9 +28,7 @@ export default async function ThresholdsPage({ params }: { params: Promise<{ run
         <strong>{question}</strong> {read}
       </p>
       <Indicators ind={v.indicators} />
-      {v.run.corpus_publication === "rehearsal" && (
-        <p className="empty">Rehearsal: these passages, answers and grades are invented, so the numbers mean nothing.</p>
-      )}
+      <RehearsalNotice run={v.run} answers />
       <RunNav runId={v.run.run_id} active="Thresholds" query="" selection={v.indicators.final_selection} models={v.indicators.model_comparison} thresholds />
       <ThresholdStudy study={v.study} />
     </>

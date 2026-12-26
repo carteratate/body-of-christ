@@ -15,6 +15,7 @@ from app.rag.pipelines.runner import PipelineExecutionError
 from app.rag.search_plan import resolve_search_plan
 from app.rag.steps.cost_tracker import PRICING_EFFECTIVE_DATE, CostTracker
 from app.rag.steps.types import RankedChunk
+from tests.helpers import ranked_chunk
 
 _MIGRATION = Path(__file__).parents[3] / "supabase/migrations/0036_search_costs.sql"
 _COLUMNS = (
@@ -72,6 +73,13 @@ class _Pool:
                 if "INSERT INTO search_costs" in sql]
 
 
+@pytest.fixture
+def pool(monkeypatch):
+    pool = _Pool()
+    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
+    return pool
+
+
 def _record(**overrides):
     kwargs = dict(
         search_id=None, user_id=None, plan=resolve_search_plan(["bible"], 4),
@@ -87,10 +95,7 @@ async def _drain() -> None:
     await asyncio.gather(*list(pipeline._COST_WRITES))
 
 
-@pytest.mark.asyncio
-async def test_records_runner_and_explanation_cost_with_models(monkeypatch):
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
+async def test_records_runner_and_explanation_cost_with_models(pool):
     explanation = CostTracker()
     explanation.record("explain", "gpt-6-luna", input_tokens=1000, output_tokens=100)
     search_id = str(uuid.uuid4())
@@ -116,16 +121,13 @@ async def test_records_runner_and_explanation_cost_with_models(monkeypatch):
     assert row["pricing_effective_date"] == datetime.date.fromisoformat(PRICING_EFFECTIVE_DATE)
     models = row["models"]
     assert models["rerank"] == "gpt-6-luna"
-    assert models["rerank_reasoning_effort"] == "none"
+    assert models["rerank_reasoning_effort"] == "medium"
     assert models["explain"] == "gpt-6-luna"
     assert models["explain_reasoning_effort"] == "none"
     assert models["hyde_genre"] == "gpt-5.6-luna"
 
 
-@pytest.mark.asyncio
-async def test_guest_and_unpersisted_searches_record_without_a_search_id(monkeypatch):
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
+async def test_guest_and_unpersisted_searches_record_without_a_search_id(pool):
     _record(plan=resolve_search_plan(["bible"], 10), outcome="no_candidates", delivered=0)
     await _drain()
 
@@ -136,7 +138,6 @@ async def test_guest_and_unpersisted_searches_record_without_a_search_id(monkeyp
     assert row["explanation_cost"] == 0.0
 
 
-@pytest.mark.asyncio
 async def test_write_failure_is_logged_not_raised(monkeypatch, caplog):
     # e.g. migration 0036 not applied yet when the API deploys.
     pool = _Pool(fail=RuntimeError('relation "search_costs" does not exist'))
@@ -147,12 +148,9 @@ async def test_write_failure_is_logged_not_raised(monkeypatch, caplog):
     assert "search cost persist failed" in caplog.text
 
 
-@pytest.mark.asyncio
-async def test_a_malformed_breakdown_cannot_escape_the_finally(monkeypatch, caplog):
+async def test_a_malformed_breakdown_cannot_escape_the_finally(pool, caplog):
     """The recorder runs from the SSE generator's `finally`; raising there would
     replace whatever the generator was doing with an exception."""
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
     with caplog.at_level("WARNING"):
         _record(runner_breakdown={"hyde": "not a number"})
     assert "search cost record skipped" in caplog.text
@@ -198,12 +196,8 @@ def test_migration_matches_the_insert_and_is_closed_to_the_data_api():
 # --- through the SSE generator ------------------------------------------------
 
 def _chunk(i: int) -> RankedChunk:
-    return RankedChunk(
-        chunk_id=f"00000000-0000-0000-0000-{i:012d}", content="content",
-        reference="Gen 1:1", collection="bible",
-        document_id="00000000-0000-0000-0000-000000000099",
-        document_title="Genesis", author=None, reranker_score=0.9,
-    )
+    return ranked_chunk(chunk_id=f"00000000-0000-0000-0000-{i:012d}", reference="Gen 1:1",
+                        document_title="Genesis")
 
 
 def _result(n: int):
@@ -226,15 +220,25 @@ async def _one_delta(*_a, cost_tracker=None, **_kw):
     yield "because"
 
 
-@pytest.mark.asyncio
-async def test_client_leaving_mid_explanations_still_records_cost(monkeypatch):
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
+def _search(user_id=None):
+    return pipeline.run_search_pipeline(
+        query="q", collections=["bible"], translation="CPDV", quota=4, user_id=user_id,
+    )
+
+
+async def _events(run: AsyncMock, user_id=None) -> list[dict]:
+    """Every event of a search whose compute is `run`, once its cost is written."""
+    with patch("app.rag.pipeline.run_pipeline", run), \
+         patch("app.rag.pipeline.stream_explanation", _one_delta):
+        events = [event async for event in _search(user_id)]
+    await _drain()
+    return events
+
+
+async def test_client_leaving_mid_explanations_still_records_cost(pool):
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=_result(3))), \
          patch("app.rag.pipeline.stream_explanation", _one_delta):
-        gen = pipeline.run_search_pipeline(
-            query="q", collections=["bible"], translation="CPDV", quota=4, user_id=None,
-        )
+        gen = _search()
         async for event in gen:
             if event["type"] == "explanation_delta":
                 break                      # client disconnects after one delta
@@ -249,16 +253,8 @@ async def test_client_leaving_mid_explanations_still_records_cost(monkeypatch):
     assert row["explanation_cost"] == pytest.approx((1000 * 0.10 + 100 * 0.50) / 1e6)
 
 
-@pytest.mark.asyncio
-async def test_completed_search_records_once(monkeypatch):
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
-    with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=_result(2))), \
-         patch("app.rag.pipeline.stream_explanation", _one_delta):
-        events = [e async for e in pipeline.run_search_pipeline(
-            query="q", collections=["bible"], translation="CPDV", quota=4, user_id=None,
-        )]
-    await _drain()
+async def test_completed_search_records_once(pool):
+    events = await _events(AsyncMock(return_value=_result(2)))
 
     assert events[-1]["type"] == "explanation_delta"
     (row,) = pool.rows()
@@ -266,16 +262,9 @@ async def test_completed_search_records_once(monkeypatch):
     assert row["explanation_cost"] == pytest.approx(2 * (1000 * 0.10 + 100 * 0.50) / 1e6)
 
 
-@pytest.mark.asyncio
-async def test_failed_runner_stage_records_what_it_had_spent(monkeypatch):
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
+async def test_failed_runner_stage_records_what_it_had_spent(pool):
     failure = PipelineExecutionError("rerank", {"hyde": 0.001, "rerank_cohere": 0.005}, True)
-    with patch("app.rag.pipeline.run_pipeline", AsyncMock(side_effect=failure)):
-        events = [e async for e in pipeline.run_search_pipeline(
-            query="q", collections=["bible"], translation="CPDV", quota=4, user_id=None,
-        )]
-    await _drain()
+    events = await _events(AsyncMock(side_effect=failure))
 
     assert events[-1]["type"] == "error"
     (row,) = pool.rows()
@@ -285,7 +274,6 @@ async def test_failed_runner_stage_records_what_it_had_spent(monkeypatch):
     assert row["delivered"] == 0
 
 
-@pytest.mark.asyncio
 async def test_runner_stage_failure_carries_the_cost_so_far():
     from app.rag.pipelines import runner
 
@@ -325,16 +313,11 @@ async def _consume(gen):
         pass
 
 
-@pytest.mark.asyncio
-async def test_client_leaving_during_ranking_records_what_was_spent(monkeypatch):
+async def test_client_leaving_during_ranking_records_what_was_spent(pool):
     """Production disconnects arrive as CancelledError on the consuming task."""
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
     runner = _SlowRunner()
     with patch("app.rag.pipeline.run_pipeline", runner):
-        task = asyncio.create_task(_consume(pipeline.run_search_pipeline(
-            query="q", collections=["bible"], translation="CPDV", quota=4, user_id=None,
-        )))
+        task = asyncio.create_task(_consume(_search()))
         await runner.started.wait()
         task.cancel()
         with pytest.raises(asyncio.CancelledError):
@@ -348,10 +331,7 @@ async def test_client_leaving_during_ranking_records_what_was_spent(monkeypatch)
     assert row["runner_cost"] == pytest.approx(10_000 * 0.20 / 1e6 + 2 * 0.0025)
 
 
-@pytest.mark.asyncio
-async def test_cancelled_mid_explanations_records_partial_explanation_cost(monkeypatch):
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
+async def test_cancelled_mid_explanations_records_partial_explanation_cost(pool):
     first_delta = asyncio.Event()
 
     async def slow_explanation(*_a, cost_tracker=None, **_kw):
@@ -363,9 +343,7 @@ async def test_cancelled_mid_explanations_records_partial_explanation_cost(monke
 
     with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=_result(3))), \
          patch("app.rag.pipeline.stream_explanation", slow_explanation):
-        task = asyncio.create_task(_consume(pipeline.run_search_pipeline(
-            query="q", collections=["bible"], translation="CPDV", quota=4, user_id=None,
-        )))
+        task = asyncio.create_task(_consume(_search()))
         await first_delta.wait()
         task.cancel()
         with pytest.raises(asyncio.CancelledError):
@@ -378,39 +356,21 @@ async def test_cancelled_mid_explanations_records_partial_explanation_cost(monke
     assert row["explanation_cost"] == pytest.approx((1000 * 0.10 + 100 * 0.50) / 1e6)
 
 
-@pytest.mark.asyncio
-@pytest.mark.parametrize("outcome,expected", [
-    ("no_candidates", "no_candidates"),
-    ("ranking_failed", "ranking_failed"),
-])
-async def test_early_exits_record_once(monkeypatch, outcome, expected):
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
+@pytest.mark.parametrize("outcome", ["no_candidates", "ranking_failed"])
+async def test_early_exits_record_once(pool, outcome):
     result = _result(0)
     result.outcome = outcome
-    with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)):
-        events = [e async for e in pipeline.run_search_pipeline(
-            query="q", collections=["bible"], translation="CPDV", quota=4, user_id=None,
-        )]
-    await _drain()
+    events = await _events(AsyncMock(return_value=result))
 
     assert events[-1]["type"] in {"done", "error"}
     (row,) = pool.rows()
-    assert (row["outcome"], row["completed"], row["delivered"]) == (expected, True, 0)
+    assert (row["outcome"], row["completed"], row["delivered"]) == (outcome, True, 0)
     assert row["explanation_cost"] == 0.0
 
 
-@pytest.mark.asyncio
-async def test_authenticated_persisted_search_links_its_search_id(monkeypatch):
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
-    with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=_result(2))), \
-         patch("app.rag.pipeline.stream_explanation", _one_delta):
-        events = [e async for e in pipeline.run_search_pipeline(
-            query="q", collections=["bible"], translation="CPDV", quota=4,
-            user_id="00000000-0000-0000-0000-0000000000aa",
-        )]
-    await _drain()
+async def test_authenticated_persisted_search_links_its_search_id(pool):
+    events = await _events(AsyncMock(return_value=_result(2)),
+                           user_id="00000000-0000-0000-0000-0000000000aa")
 
     done = next(e for e in events if e["type"] == "done")
     assert done["persisted"] is True
@@ -419,17 +379,10 @@ async def test_authenticated_persisted_search_links_its_search_id(monkeypatch):
     assert row["search_id"] == uuid.UUID(done["search_id"])
 
 
-@pytest.mark.asyncio
-async def test_unhandled_error_after_ranking_is_recorded_as_pipeline_failed(monkeypatch):
-    pool = _Pool()
-    monkeypatch.setattr(pipeline, "get_pool", lambda: pool)
+async def test_unhandled_error_after_ranking_is_recorded_as_pipeline_failed(pool):
     result = _result(1)
     result.context = None  # `.get` on None raises while building chunk events
-    with patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)):
-        events = [e async for e in pipeline.run_search_pipeline(
-            query="q", collections=["bible"], translation="CPDV", quota=4, user_id=None,
-        )]
-    await _drain()
+    events = await _events(AsyncMock(return_value=result))
 
     assert events[-1]["code"] == "pipeline_failed"
     (row,) = pool.rows()

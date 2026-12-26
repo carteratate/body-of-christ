@@ -1,5 +1,5 @@
 """G28 (#686 gap audit): the dashboard's committed samples of the read API's JSON keep the
-API's shape. The dashboard's `contract.test.ts` checks its types against the same samples
+API's shape. The dashboard's `contract.check.ts` checks its types against the same samples
 with tsc, so the two together tie `types.ts` to the API.
 
 When this fails after a deliberate view change, refresh the samples and let tsc check them:
@@ -11,20 +11,13 @@ When this fails after a deliberate view change, refresh the samples and let tsc 
 from __future__ import annotations
 
 import json
-import socket
 
 import pytest
 
 from theoeval.contract_samples import OUT, build, differences, shape
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("no network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")

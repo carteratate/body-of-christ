@@ -94,10 +94,10 @@ def sections(frozen: dict | None = None) -> dict[int, str]:
     return out
 
 
-def english(frozen: dict | None = None) -> dict[str, str]:
+def english() -> dict[str, str]:
     """Each ANF anchor's English text, by `PIECES`. Raises when an opening is not found
     in its section, or the pieces leave out or repeat any of the text."""
-    by_section = sections(frozen)
+    by_section = sections()
     numbers = sorted(by_section)
     if numbers != list(range(1, SECTIONS + 1)):
         raise ValueError(f"{WORK}: sections are not 1 to {SECTIONS}")
@@ -137,14 +137,14 @@ def _find(body: str, opening: str) -> int | None:
     return None
 
 
-def restore(document: Document, frozen: dict | None = None) -> Document:
+def restore(document: Document) -> Document:
     """The Stromata with Book III's passages in Chadwick's English, keeping their
     anchors (and so their IDs), chapter and order. Each built passage of `BOOK` must be
     one `PIECES` names."""
     if document.id != STROMATA:
         return document
-    texts = english(frozen)
-    meta = (frozen or read_text(WORK))["metadata"]
+    texts = english()
+    meta = read_text(WORK)["metadata"]
     book = [p for p in document.passages if p.anchor.split("/")[0] == BOOK]
     if [p.anchor for p in book] != list(texts):
         raise ValueError(f"{document.title}: Book III's passages are not {WORK}'s pieces: "

@@ -1,20 +1,15 @@
 """Francis de Sales's works from scanned editions (5.6c): the adapter,
-`ingest/de_sales_scans.py`. The last test reads the frozen text and skips without it."""
+`ingest/de_sales_scans.py`. The last test reads the frozen text."""
+from functools import partial
+
 import pytest
 
 from headings import problems
 from ingest import de_sales_scans as D
-from ocr.fixes import TEXTS_DIR
+from tests.scan_world import frozen_text
 
 CC = D.CATHOLIC_CONTROVERSY
-
-
-def _data(*paragraphs, continues=()):
-    """A frozen text of one passage per paragraph group."""
-    return {"work": CC.work, "metadata": {"scan_id": "scan"},
-            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group),
-                          **({"continues": True} if k in continues else {})}
-                         for k, group in enumerate(paragraphs, 1)]}
+_data = partial(frozen_text, work=CC.work)
 
 
 @pytest.mark.parametrize("ocr, clean", [
@@ -84,8 +79,6 @@ def test_the_check_page_shows_what_the_build_leaves_out():
     assert D.reader_view(data, "0001")[0] == ("AUTHOR'S GENERAL INTRODUCTION.", "heading")
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{CC.work}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_catholic_controversy_builds_from_its_checked_text():
     doc = D.build_document(CC)
     assert doc.author == "Francis de Sales" and doc.date_display == "1595 to 1596"
@@ -145,8 +138,6 @@ def test_a_letter_is_a_section_without_the_translators_apparatus():
     assert "Same Subject." in left and "MY ONLY FATHER — Her own words." in left
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{D.LETTERS.work}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_letters_build_from_their_checked_text():
     doc = D.build_document(D.LETTERS)
     assert doc.date_display == "1602 to 1622" and len({p.chapter_key for p in doc.passages}) == 178

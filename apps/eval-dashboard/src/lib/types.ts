@@ -951,7 +951,6 @@ export type SelectionReport = SelectionGuide & {
     passages: number;
     graded: number;
     left_out: { case_id: string; why: string }[];
-    no_whole_list_grade: Record<string, string[]>;
   };
   averages: Record<string, Record<string, { mean: number | null; n: number }>>;
   natural: Record<string, Record<string, { mean: number | null; n: number }>>;
@@ -964,7 +963,6 @@ export type SelectionReport = SelectionGuide & {
     exploratory?: boolean;
     measures: Record<string, PairedDifference>;
     strict_interval: number[] | null;
-    same_length: number;
     at_natural_length: Record<string, PairedDifference>;
     top10: Record<string, PairedDifference>;
   }[];

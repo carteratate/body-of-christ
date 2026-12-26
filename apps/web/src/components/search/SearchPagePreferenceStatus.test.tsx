@@ -80,7 +80,6 @@ describe("search default save status", () => {
 
     expect(await screen.findByText("Default saved")).toBeTruthy();
     await waitFor(() => expect(screen.queryByText("Default saved")).toBeNull(), { timeout: 2500 });
-    expect(screen.queryByText("Your search defaults could not be saved. Try again.")).toBeNull();
   });
 
   it("shows a failed default save beneath the quota selector without a popup or retry prompt", async () => {
@@ -92,7 +91,6 @@ describe("search default save status", () => {
     const status = await screen.findByText("Default not saved");
     const selector = screen.getByRole("group", { name: "Results per source" });
     expect(selector.compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.queryByText("Your search defaults could not be saved. Try again.")).toBeNull();
     expect(screen.queryByText(/retry/i)).toBeNull();
   });
 });

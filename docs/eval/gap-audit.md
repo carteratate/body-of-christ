@@ -137,7 +137,7 @@ run here; CI runs them.
 | Related paraphrases kept in one family | offline-tested | suites.py `test_related_paraphrases_share_a_family`; bootstrap.py `test_families_are_resampled_whole_so_paraphrases_do_not_count_twice` | |
 | Prayer example as a separate diagnostic outside the 100 | offline-tested | `diag-prayer`; suites.py `test_diagnostics_stay_outside_the_benchmark` | |
 | Late relevance: Augustine (Sermon on the Mount) and Philippians 4:6–7 | offline-tested | prayer fixture; slice.py `test_augustines_sermon_on_the_mount_is_lost_at_the_collection_trim_in_both_arms`; judge.py `test_passage_text_is_never_truncated` | |
-| Standard search resolves a fresh visitor's defaults (nine collections), checked against web and API | offline-tested | `suites/fresh_visitor.json` (9 collections); suites.py `test_the_fresh_visitor_search_matches_the_api`, `test_the_recorded_defaults_name_the_web_test_that_checks_them` | |
+| Standard search resolves a fresh visitor's defaults (nine collections), checked against web and API | offline-tested | `suites/fresh_visitor.json` (9 collections); suites.py `test_the_fresh_visitor_search_matches_the_api`; `apps/web/src/lib/fresh-visitor-defaults.test.ts` | |
 | New collections reported when they appear | offline-tested | suites.py `test_a_new_collection_or_quota_change_is_reported` | |
 | Focus, work, issuer and genre filters, quotas 3/4/5 tested separately | offline-tested | `suites/scenarios.json`; suites.py `test_scenarios_cover_focus_filters_and_quotas`, `test_every_scenario_resolves_to_a_search_the_api_accepts` | |
 | Scenarios never silently mixed | offline-tested | suites.py `test_per_case_scenarios_plan_only_their_cases`, `test_a_case_that_fixes_its_quota_is_not_run_at_another` | |
@@ -174,7 +174,7 @@ run here; CI runs them.
 | Capability | Status | Evidence | What's missing |
 |---|---|---|---|
 | Question-isolated jobs from the CLI | offline-tested | judge.py `test_questions_never_mix` | |
-| 1. Preflight subscription identity and model without logging secrets | offline-tested | judge.py `test_preflight_passes_and_logs_no_secret`, `test_preflight_refuses_non_subscription_auth`, `test_preflight_refuses_when_claude_reads_another_account`, `test_the_judges_child_never_gets_a_key_whatever_the_operator_set` (#758) | Real run is Trial 1 (Carter item 1). The preflight names the account and refuses another (#758) |
+| 1. Preflight subscription identity and model without logging secrets | offline-tested | judge.py `test_preflight_passes_and_logs_no_secret`, `test_preflight_refuses_non_subscription_auth`, `test_preflight_refuses_when_claude_reads_another_account`, `test_env_allowlist_drops_billing_variables` (#758) | Real run is Trial 1 (Carter item 1). The preflight names the account and refuses another (#758) |
 | 1. Opus 5.5 by default (Opus 5.6 since 21 Dec, Carter) | implemented | `judge/backend.py:46` `DEFAULT_MODEL = "claude-opus-5-6"` | Availability unconfirmed until Trial 1 |
 | 1. Clean process outside the repo, allowlisted env, no billing variables or project settings | offline-tested | judge.py `test_env_allowlist_drops_billing_variables`, `test_preflight_refuses_a_workdir_inside_git_or_not_empty`, `test_preflight_refuses_billing_settings_before_any_process` | |
 | 1. Check for paid extra usage and linked billing | offline-tested | judge.py `test_preflight_needs_the_extra_usage_attestation_and_a_recent_cli`, `test_the_extra_usage_confirmation_must_be_recent` | An operator attestation, not detected: Carter confirms extra usage is off on claude.ai |
@@ -231,7 +231,7 @@ run here; CI runs them.
 | Repeat a random sample plus borderline and influential cases; targeted apart from monitoring | offline-tested | judge_repeats.py `test_monitor_sample_and_influential_cards_are_brought_to_three_draws`, `test_report_keeps_monitor_and_targeted_apart` (#733) | |
 | Model agreement stated as consistency, not human validity | implemented | `calibration/agreement.py:16-17` docstring; review guide | |
 | Displayed cards judged first; remaining stages labelled incomplete with judged fractions | offline-tested | judge_captured.py `test_displayed_cards_then_sets_then_preferences_then_the_rest`, `test_a_limit_leaves_the_intermediate_passages_unjudged`; views.py `test_a_partly_judged_pool_is_flagged_and_not_ranked` (#713, #724) | |
-| Partly judged pools never ranked as complete | offline-tested | views.py `test_the_overview_does_not_rank_an_arm_with_a_partly_judged_pool`; comparable.py `test_a_partly_graded_setup_gets_no_rank_and_is_never_on_the_frontier` (#755) | |
+| Partly judged pools never ranked as complete | offline-tested | views.py `test_quality_marks_a_partly_judged_verdict_provisional`; comparable.py `test_a_partly_graded_setup_gets_no_rank_and_is_never_on_the_frontier` (#755) | |
 | Forecast remaining jobs before extending coverage | offline-tested | judge_captured.py `test_forecast_names_the_groups`; calibration.py `test_after_judging_the_suggested_ceiling_covers_the_whole_run` | |
 
 ## Scoring specification
@@ -281,8 +281,8 @@ run here; CI runs them.
 | Synthetic fixtures from day one; fixture and replay indicators | offline-tested | slice.py `test_every_view_carries_the_fixture_indicators`; judgeview.py `test_the_judging_sample_keeps_the_plain_samples_indicators` | |
 | Click, double-click shortcut and keyboard navigation | implemented | `components/Fig.tsx:25,79-100`, `LostPassages.tsx` (#718) | No frontend test of the clicks |
 | Every number opens definition, numerator, denominator, scope, version, exclusions, observations | offline-tested | views.py `test_every_view_answers_with_indicators_and_drill_down`; plain.py `test_every_figure_the_views_build_has_a_definition` (#727) | |
-| Every number shows its uncertainty | offline-tested | trace_drill.py `test_every_figure_carries_an_uncertainty_field`, `test_q_carries_a_seeded_family_bootstrap_interval`, `test_figures_without_an_interval_say_so` (#766, G15) | Only the score and its parts get a range; counts and shares say no range is worked out, and why |
-| View types checked against the API's JSON | offline-tested | contract_samples.py `test_every_sample_is_committed_and_keeps_the_apis_shape`; `src/lib/contract.test.ts` (#718) | |
+| Every number shows its uncertainty | offline-tested | trace_drill.py `test_every_figure_carries_an_uncertainty_field`, `test_q_carries_a_seeded_family_bootstrap_interval` (#766, G15) | Only the score and its parts get a range; counts and shares say no range is worked out, and why |
+| View types checked against the API's JSON | offline-tested | contract_samples.py `test_every_sample_is_committed_and_keeps_the_apis_shape`; `src/lib/contract.check.ts` (#718) | |
 | 1 Overview: leaderboard; Pareto of median latency vs Q, cost as bubble area | offline-tested | views.py `test_the_frontier_holds_no_dominated_arm`; `components/Pareto.tsx` | |
 | 1 Overview: accessible table, configurable axes, P95 and reliability | implemented | `Pareto.tsx` x-axis selector, `latency_p95` (`latency_p95` in `views.py`), table in `runs/[runId]/page.tsx` | Only the x-axis is configurable; no test of the page |
 | 1 Overview: filter by correctness, budget and cohort before the frontier | offline-tested | overview_filters.py `test_a_cost_cap_sets_arms_aside_before_the_frontier`, `test_blocked_arms_and_a_latency_cap`, `test_a_cohort_repairs_questions_over_its_own_arms` | |
@@ -331,7 +331,7 @@ run here; CI runs them.
 | 1 Fresh production baseline, smoke then full-100, within budget | outstanding | live runner (#712, #730) | Run Trial 3 ($10 cap) |
 | 1 Identical production repeated independently (three draws); independent HyDE control | outstanding | `--repetitions` and fresh draws exist (suites.py `test_arms_are_interleaved_and_repetitions_are_fresh_draws`); `hyde_cohere_luna_seats10t80_hydesample` in the registry | Not run |
 | 2 Eight architecture arms, 000–111, one bit each for HyDE, Cohere, listwise | offline-tested | tracing.py `test_fastlane_arms_toggle_one_stage_per_bit`; fastlane.py `test_every_arm_completes_healthy_and_displays_something` | Not run for real |
-| 2 Production pinned as a control; 111 proven to match | offline-tested | fastlane.py `test_111_decides_what_the_control_decides`, `test_111_and_the_control_agree_on_every_traced_decision` | |
+| 2 Production pinned as a control; 111 proven to match | offline-tested | fastlane.py `test_111_decides_what_the_control_decides` | |
 | 2 Production fusion order for bypasses; deterministic seats for LLM-only | offline-tested | tracing.py `test_fusion_only_returns_rrf_order_unscored`, `test_listwise_only_seats_each_collection_in_rrf_order` | |
 | 2 Access, voice, dedup and display rules kept across arms | offline-tested | fastlane_rules.py `test_every_arm_keeps_the_readers_rules`, `test_every_arm_keeps_the_focused_rules` (#715) | |
 | 2 Raw candidates kept upstream of every cut; no larger budget replayed from a smaller capture | offline-tested | capture keys carry the retrieval shape: suites.py `test_arms_with_one_retrieval_shape_share_a_capture`, `test_a_changed_retrieval_default_changes_every_capture_key` | |

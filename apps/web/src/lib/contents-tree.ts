@@ -44,19 +44,6 @@ export function ancestorKeys(index: ContentsIndex, key: string): string[] {
   return keys;
 }
 
-/** The deepest node that opens `chapterKey`, if any: the reader's place in the tree. */
-export function nodeForChapter(nodes: ContentsNode[], chapterKey: string): ContentsNode | null {
-  let found: ContentsNode | null = null;
-  const visit = (siblings: ContentsNode[]) => {
-    for (const node of siblings) {
-      if (node.chapter_key === chapterKey && !node.anchor) found = node;
-      visit(node.children);
-    }
-  };
-  visit(nodes);
-  return found;
-}
-
 /**
  * Whether opening this node shows something its first child does not. A node that only
  * groups its children (a Summa Part opens its first article, and the Catechism's Part One

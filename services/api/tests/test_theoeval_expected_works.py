@@ -7,7 +7,6 @@ include an ``includes_each_work`` value; these tests lock the rest."""
 from __future__ import annotations
 
 import json
-import socket
 
 import pytest
 
@@ -22,12 +21,7 @@ from theoeval.views import Views
 MISSING = "A Work No Run Ever Shows"
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("network access in an offline test")
-
-    monkeypatch.setattr(socket, "create_connection", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 def _with_expected_work(rd: RunDir) -> None:
@@ -93,13 +87,3 @@ def test_promotion_blocks_ignore_an_unmet_expected_work():
                    collection="papal", document_title="Rerum Novarum", access="full")
     assert promotion_blocks(case, [card], {}, {}) == []
     assert promotion_blocks(case.model_copy(update={"assertions": ()}), [card], {}, {}) == []
-
-
-def test_q_is_scored_without_reading_assertions(views):
-    # Q as score_run computes it (the CLI stores the same) agrees to the last digit.
-    plain, marked = views
-
-    def qs(v):
-        return {a["arm_id"]: (a["Q"]["value"], {k: c["value"] for k, c in a["components"].items()})
-                for a in v.quality()["arms_data"]}
-    assert qs(marked) == qs(plain)

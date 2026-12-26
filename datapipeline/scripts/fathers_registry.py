@@ -44,12 +44,11 @@ from identity import PIECE_MARK, unit_anchor  # noqa: E402
 from ingest import church_fathers as cf  # noqa: E402
 from ingest.common import _block_text, iter_chapters  # noqa: E402
 from publication import SOURCE_BUILDS, build  # noqa: E402
-from scripts.editorial_removals import live_text  # noqa: E402
+from scripts.editorial_removals import _excerpt, live_text  # noqa: E402
 from scripts.reconcile_registry import kept_entries, low_scores, lost_text, settle_by_text  # noqa: E402
 
 ITEM = "1.8c"
 COLLECTION = "church-fathers"
-EXCERPT = 120
 
 RECENSION_DETAIL = (
     "The longer recension of the letter, printed beside the shorter. Removed under rule B "
@@ -65,15 +64,7 @@ COMMENTARY_DETAIL = ("Commentary by Theodore Balsamon and John Zonaras, 12th-cen
 COMMENTARY_TOMBSTONE = ("This passage was a later commentary by other writers, not "
                         "Peter's text.")
 HEADING_DETAIL = "The editor's heading over the canons"
-# 1.10b's per-document count of the notes taken out of the passages.
-NOTE_RULE = "common._p_text_without_notes"
-NOTE_DETAIL = ("Translator and editor footnotes (ThML <note>) printed inline in the passages; "
-               "only their count is kept, as editor_note_count.")
 _CUT = re.compile(r"-\d+$")          # a cut inside a paragraph: `p2-2` opens inside `p2`
-
-
-def _excerpt(text: str) -> str:
-    return text if len(text) <= EXCERPT else text[:EXCERPT - 1].rstrip() + "…"
 
 
 def _norm(text: str) -> str:
@@ -103,12 +94,8 @@ def generate(reg: registry.WorkRegistry, documents: list, live: dict[str, str], 
     entries, redirects, retired, problems = [], [], set(), []
 
     def entry(**kw) -> dict:
-        e = {"id": None, "scope": None, "collection": COLLECTION, "document_id": None,
-             "anchor": None, "passage_id": None, "reason": None, "detail": None,
-             "tombstone": None, "church_act": None, "span": None, "judgment": None,
-             "added_by": ITEM, "added_on": today}
-        e.update(kw)
-        return e
+        return registry.removal_entry(collection=COLLECTION, added_by=ITEM, added_on=today,
+                                      **kw)
 
     # Ignatius: the shorter recension stays, the longer goes.
     for filename, work_id in sorted(cf._RECENSIONS):
@@ -229,7 +216,7 @@ def sync_note_counts(removals: list[dict], documents: list, today: str) -> list[
               for d in documents}
     out, seen = [], set()
     for e in removals:
-        if e["scope"] == "class" and (e.get("span") or {}).get("rule") == NOTE_RULE \
+        if e["scope"] == "class" and (e.get("span") or {}).get("rule") == registry.NOTE_RULE \
                 and e["collection"] == COLLECTION and not e.get("closed_by"):
             seen.add(e["document_id"])
             n = counts.get(e["document_id"], 0)
@@ -237,11 +224,11 @@ def sync_note_counts(removals: list[dict], documents: list, today: str) -> list[
                 else {**e, "closed_by": ITEM, "closed_on": today}
         out.append(e)
     for doc_id in sorted(d for d, n in counts.items() if n and d not in seen):
-        out.append({"id": None, "scope": "class", "collection": COLLECTION,
-                    "document_id": doc_id, "anchor": None, "passage_id": None,
-                    "reason": "rule-g-editorial", "detail": NOTE_DETAIL, "tombstone": None,
-                    "church_act": None, "span": {"rule": NOTE_RULE, "count": counts[doc_id]},
-                    "judgment": None, "added_by": ITEM, "added_on": today})
+        out.append(registry.removal_entry(
+            scope="class", collection=COLLECTION, document_id=doc_id,
+            reason="rule-g-editorial", detail=registry.NOTE_DETAIL,
+            span={"rule": registry.NOTE_RULE, "count": counts[doc_id]},
+            added_by=ITEM, added_on=today))
     return out
 
 
@@ -273,7 +260,7 @@ def plan(reg: registry.WorkRegistry, documents: list, live: dict[str, str], toda
         if e.get("closed_by") == ITEM:
             e = {k: v for k, v in e.items() if k not in ("closed_by", "closed_on")}
         removals.append(e)
-    base = registry.WorkRegistry(reg.works, rows, redirects, removals, reg.kept_text, held_texts=reg.held_texts)
+    base = dataclasses.replace(reg, passages=rows, redirects=redirects, removals=removals)
     entries, split, retired, problems = generate(base, documents, live, today)
     notes = sync_note_counts(base.removals, documents, today)
     entries += [e for e in notes if e["id"] is None]
@@ -303,11 +290,11 @@ def plan(reg: registry.WorkRegistry, documents: list, live: dict[str, str], toda
             r["status"] = "redirected"
     mine = {id(e) for e in entries}
     removals = [e for e in notes if id(e) not in mine]
-    staged = registry.WorkRegistry(reg.works, rows, redirects + split,
-                                   sorted(removals + entries,
-                                          key=lambda e: (e["collection"], e["document_id"],
-                                                         e.get("anchor") or "")),
-                                   reg.kept_text, held_texts=reg.held_texts)
+    staged = dataclasses.replace(
+        reg, passages=rows, redirects=redirects + split,
+        removals=sorted(removals + entries,
+                        key=lambda e: (e["collection"], e["document_id"],
+                                       e.get("anchor") or "")))
     rec = registry.reconcile(staged, documents, item=ITEM, today=today,
                              settle=settle_by_text(live), moved=lost_text(live))
     problems += rec.problems
@@ -318,9 +305,9 @@ def plan(reg: registry.WorkRegistry, documents: list, live: dict[str, str], toda
                                                      for e in reg.kept_text})
     problems += unexplained
     works, passages = sync_works(reg, rec.rows, documents)
-    updated = registry.WorkRegistry(works, passages, rec.redirects, staged.removals,
-                                    sorted(kept + found,
-                                           key=lambda e: (e["document_id"], e["anchor"])), held_texts=reg.held_texts)
+    updated = dataclasses.replace(
+        staged, works=works, passages=passages, redirects=rec.redirects,
+        kept_text=sorted(kept + found, key=lambda e: (e["document_id"], e["anchor"])))
     problems += registry.validate(updated)
     return updated, entries, split, problems
 

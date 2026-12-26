@@ -1,4 +1,3 @@
-import hashlib
 import logging
 import uuid
 
@@ -9,6 +8,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from app import card_notes, corpus_lifecycle, corpus_schema, curated_examples, headings, held_texts, public_domain
 from app.auth.verify import verify_supabase_jwt
 from app.db import POOL_ACQUIRE_TIMEOUT_SECONDS, get_pool
+from app.guest_identity import hash_session_token
 from app.models.auth import AuthUser
 from app.corpus_lifecycle import CorpusLifecycleError
 from app.corpus_schema import CorpusSchema
@@ -19,6 +19,7 @@ from app.rag.steps import document_facts
 from app.models.documents import (
     ContentsNode, DocumentResponse, ReaderPassage, ReaderChapter, TocEntry, TocResponse,
 )
+from app.routes.common import parse_uuid, require_pool
 
 logger = logging.getLogger(__name__)
 
@@ -70,8 +71,6 @@ def _document_sql(*, access: bool, outline: bool,
     FROM documents d WHERE d.id = $1
 """
 
-
-_DOCUMENT_SQL = _document_sql(access=True, outline=True)
 
 _OUTLINE_TOC_SQL = """
     SELECT chapter_key, chapter_label FROM document_chapters
@@ -145,9 +144,9 @@ async def require_document_access(
     guest_token = request.headers.get("x-theocorpus-guest-token")
     if not guest_token or not 32 <= len(guest_token) <= 128:
         raise HTTPException(status_code=401, detail="Missing authorization")
-    doc_uuid = _parse_doc_id(doc_id)
-    pool = _require_pool()
-    token_hash = hashlib.sha256(guest_token.encode()).hexdigest()
+    doc_uuid = parse_uuid(doc_id, "doc_id")
+    pool = require_pool(get_pool())
+    token_hash = hash_session_token(guest_token)
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def check(schema: CorpusSchema) -> bool:
@@ -174,7 +173,7 @@ async def _open_reader_document(doc_id: str) -> bool:
     if (str(doc_uuid) not in curated_examples.document_ids()
             and not public_domain.is_public_domain(str(doc_uuid))):
         return False
-    pool = _require_pool()
+    pool = require_pool(get_pool())
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             try:
@@ -218,20 +217,6 @@ def _guest_access_sql(schema: CorpusSchema) -> str:
                        WHERE gt.session_token_hash=$1 AND c.document_id=$2
                          {_GUEST_LIVE}
                    ){redirected}"""
-
-
-def _parse_doc_id(doc_id: str) -> uuid.UUID:
-    try:
-        return uuid.UUID(doc_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid doc_id: must be a UUID")
-
-
-def _require_pool() -> asyncpg.Pool:
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
-    return pool
 
 
 async def _fetch_document(conn: asyncpg.Connection, doc_uuid: uuid.UUID,
@@ -401,9 +386,9 @@ async def get_document(
     request: Request = None,  # type: ignore[assignment]
 ) -> DocumentResponse:
     """Return metadata for a single document."""
-    doc_uuid = _parse_doc_id(doc_id)
+    doc_uuid = parse_uuid(doc_id, "doc_id")
     example_documents = getattr(request.state, "example_documents", None) if request else None
-    pool = _require_pool()
+    pool = require_pool(get_pool())
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):
@@ -487,9 +472,9 @@ async def get_document_toc(
     """Ordered chapter list for the reader's pickers + Contents drawer, the document's
     contents tree when it has a current one, and its held texts (4.3) when their list
     is current."""
-    doc_uuid = _parse_doc_id(doc_id)
+    doc_uuid = parse_uuid(doc_id, "doc_id")
     example_documents = getattr(request.state, "example_documents", None) if request else None
-    pool = _require_pool()
+    pool = require_pool(get_pool())
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):
@@ -587,9 +572,9 @@ async def get_document_reader(
     may be in another document, with `redirected_from` naming the request. An anchor of
     a removed passage, including one carrying 2.2w's `#retired-<release>` suffix, is
     410 with the passage's tombstone."""
-    doc_uuid = _parse_doc_id(doc_id)
+    doc_uuid = parse_uuid(doc_id, "doc_id")
     example_documents = getattr(request.state, "example_documents", None) if request else None
-    pool = _require_pool()
+    pool = require_pool(get_pool())
     try:
         async with pool.acquire(timeout=POOL_ACQUIRE_TIMEOUT_SECONDS) as conn:
             async def load(schema: CorpusSchema):

@@ -561,7 +561,7 @@ export function SelectionQuestionView({
 
   return (
     <>
-      <div className="controls selcontrols">
+      <div className="controls">
         <label>
           Setup
           <select value={arm.arm_id} onChange={pick(setArm, "arm")} data-testid="pick-setup">

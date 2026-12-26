@@ -226,14 +226,12 @@ def _caps_line(text: str) -> bool:
     return bool(letters) and all(c.isupper() for c in letters)
 
 
-def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | str | None
+def split_notes(paras: list[tuple[str, bool]], style: NoteStyle | None
                 ) -> tuple[list[tuple[str, bool]], list[tuple[str, str, int]]]:
     """The book's own paragraphs, and its notes as (label, text, place), place being the
     number of the book's paragraphs before the note (for an embedded note, the paragraphs
     up to and including the one that held it). Without a style, all paragraphs
     and no notes."""
-    if isinstance(style, str):
-        style = NoteStyle(heading=style)
     if style is None:
         return paras, []
     body: list[tuple[str, bool]] = []
@@ -340,14 +338,12 @@ def supplemented(paras: list[tuple[str, bool]],
     return paras[:k] + added + paras[k:]
 
 
-def read_root(path: str, style: NoteStyle | str | None, verse: bool | int | str = False,
+def read_root(path: str, style: NoteStyle | None, verse: bool | int | str = False,
               columns: tuple[tuple[str, tuple[int, ...]], ...] = (),
               fixes: tuple[tuple[str, str], ...] = (),
               supplement: tuple[tuple[str, ...], str] | None = None) -> Element:
     with open(path, encoding="utf-8", newline="") as f:
         raw = f.read().replace("\r\n", "\n")
-    if isinstance(style, str):
-        style = NoteStyle(heading=style)
     paras, notes = split_notes(
         supplemented(paragraphs(book_text(raw, columns, fixes), verse), supplement), style)
     called = match_notes([text for text, _ in paras], notes, style) if style else {}

@@ -256,15 +256,6 @@ class BiblePlace:
                else (f"-{self.verse_end}" if self.verse_end != self.verse else ""))
         return f"{self.chapter}:{self.verse}{end}"
 
-    def covers(self, c: int, v: int | None) -> bool:
-        if not (self.chapter <= c <= self.chapter_end):
-            return False
-        if v is None or self.verse is None:
-            return True
-        start = (self.chapter, self.verse)
-        end = (self.chapter_end, self.verse_end if self.verse_end is not None else 10**6)
-        return start <= (c, v) <= end
-
     def overlaps(self, other: BiblePlace) -> bool:
         def span(p: BiblePlace) -> tuple[tuple[int, int], tuple[int, int]]:
             return ((p.chapter, p.verse or 0),

@@ -12,7 +12,7 @@ Pools span runs, so they live beside runs, not inside one:
     $THEOEVAL_HOME/pools/<name>/v<version>.json    written once, atomically
 
 :class:`PoolGrades` reads grades for a pool. A passage the pool does not hold, or one with
-no valid judgment yet, is :data:`UNKNOWN`, never grade 0: recall is "against known judged
+no valid judgment yet, is :class:`Unknown`, never grade 0: recall is "against known judged
 evidence", and scoring must treat unknown as missing.
 """
 
@@ -22,7 +22,7 @@ import json
 import os
 import statistics
 import tempfile
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -30,7 +30,7 @@ from typing import ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from theoeval.artifacts import ArtifactError, check_version, default_home
+from theoeval.artifacts import ArtifactError, check_version, safe_home
 from theoeval.calibration.sources import EARLY_STAGES
 from theoeval.hashing import passage_subject_hash, sha256
 from theoeval.records import ContextVariant, Judgment, Passage, Record, StageEvent
@@ -182,11 +182,7 @@ class PoolStore:
     def _dir(self, name: str) -> Path:
         if not name or set(name) - _NAME_OK:
             raise ArtifactError(f"bad pool name {name!r}")
-        root = (self.home or default_home()).resolve()
-        for parent in (root, *root.parents):
-            if (parent / ".git").exists():
-                raise ArtifactError(f"pools stay outside Git; {root} is inside {parent}")
-        return root / "pools" / name
+        return safe_home(self.home, "pools stay") / "pools" / name
 
     def write(self, pool: Pool) -> Path:
         path = self._dir(pool.name) / f"v{pool.version}.json"
@@ -253,9 +249,6 @@ class Graded:
     batched: bool  # any draw came from a batch of more than one passage
 
 
-UNKNOWN = Unknown("unjudged")
-
-
 class PoolGrades:
     """Passage grades for one pool version, from the judgments of any number of runs.
 
@@ -294,7 +287,7 @@ class PoolGrades:
         self._sizes = sizes
 
     def grade(self, case_id: str, passage: Passage, variant: ContextVariant = "raw") -> Graded | Unknown:
-        raw = passage_subject_hash(passage.model_copy(update={"context_sha256": None}))
+        raw = passage_subject_hash(passage)
         if raw not in self.pool.subjects(case_id):
             return Unknown("not_in_pool")
         if variant == "displayed" and passage.context_sha256 is None:
@@ -312,10 +305,3 @@ class PoolGrades:
         if seen:
             return Unknown("no_valid_draw")
         return Unknown("unjudged")
-
-    def coverage(self, case_ids: Sequence[str] | None = None) -> tuple[int, int]:
-        """(entries with a valid raw grade, entries) for the given cases: the judged fraction
-        a partially judged pool reports instead of ranking as complete."""
-        entries = [e for e in self.pool.entries if case_ids is None or e.case_id in case_ids]
-        judged = sum(1 for e in entries if isinstance(self.grade(e.case_id, e.passage), Graded))
-        return judged, len(entries)

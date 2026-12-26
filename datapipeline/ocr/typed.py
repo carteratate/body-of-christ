@@ -197,11 +197,8 @@ def _in_marker(node) -> bool:
                for a in node.parents)
 
 
-def read_typed(source: TypedSource, sources: Path = SOURCES, config=None
-               ) -> list[TypedParagraph]:
+def read_typed(source: TypedSource, sources: Path, config) -> list[TypedParagraph]:
     if source.reader == LECTIONARY:
-        if config is None:
-            raise ValueError("the lectionary reader finds its pages in the work's scan")
         return read_lectionary_typed(source, sources, config)
     if source.reader != PEARSE:
         raise ValueError(f"no reader {source.reader!r}")
@@ -238,7 +235,7 @@ def _in_pages(page: str | None, pages: tuple[str, str]) -> bool:
     return page is not None and page.isdigit() and int(pages[0]) <= int(page) <= int(pages[1])
 
 
-def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | None = None) -> int:
+def build_typed(workdir: WorkDir, sources: Path = SOURCES) -> int:
     """Write the work's passages from its transcription, with the scan's OCR of the same
     pages as `raw_ocr`. Returns the number of passages."""
     import tempfile
@@ -258,7 +255,7 @@ def build_typed(workdir: WorkDir, sources: Path = SOURCES, passage_words: int | 
         clean_work(ocr, sources)
         ocr_passages = ocr.passages()
         cleanup = ocr.cleanup()
-    groups = group_passages(paras, passage_words or PASSAGE_WORDS)
+    groups = group_passages(paras, PASSAGE_WORDS)
     texts = ["\n\n".join(para.text for para in group) for group in groups]
     raws = align_ocr(texts, "\n\n".join(o.cleaned for o in ocr_passages))
     passages = []
@@ -605,17 +602,13 @@ def unsettled(workdir: WorkDir, works_dir: Path | None = None) -> list[Disagreem
     return sorted(out, key=lambda d: (d.passage, d.at))
 
 
-def compare_ready(workdir: WorkDir) -> None:
-    if not workdir.passages():
-        raise RuntimeError(f"{workdir.config.work}: no passages; run `python3 -m ocr typed` first")
-
-
 def write_compare(workdir: WorkDir, works_dir: Path | None = None) -> tuple[Path, int]:
     """`compare.json` and `compare.md` in the work directory: each unsettled disagreement
     with its passage, page, scan image and the text around it."""
     from dataclasses import asdict
 
-    compare_ready(workdir)
+    if not workdir.passages():
+        raise RuntimeError(f"{workdir.config.work}: no passages; run `python3 -m ocr typed` first")
     open_ = unsettled(workdir, works_dir)
     leaves = {p.id: p.leaves for p in workdir.passages()}
     workdir._write("compare.json", [asdict(d) for d in open_])

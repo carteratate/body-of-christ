@@ -110,6 +110,7 @@ def _source_key(entry: dict) -> str:
 # kept as the page prints them (Decision log "LEV texts from vatican.va"): only footnote
 # callers and the section numbers, which become labels, are taken out.
 
+
 _V2_NOTES = re.compile(r"^(?:END|FOOT)?NOTES?$", re.IGNORECASE)
 _V2_NUM = re.compile(r"^(\d{1,3})\s*\.(?=\s|$)\s*(.*)", re.DOTALL)        # "12.", "9 . Hence"
 _V2_ROMAN = re.compile(r"^([IVXLC]+)\.?$")                                 # "II."
@@ -566,6 +567,11 @@ def build_vatican2(entry: dict, soup: BeautifulSoup) -> Document:
                     passages=b.passages)
 
 
+def _council_id(entry: dict) -> str:
+    return resolve_document_id("councils", _source_key(entry),
+                               ("councils", entry["council"], entry["council"]))
+
+
 def build_documents() -> list[Document]:
     with open(os.path.join(_SRC, "manifest.json"), encoding="utf-8") as f:
         manifest = json.load(f)
@@ -575,24 +581,15 @@ def build_documents() -> list[Document]:
         if entry["council"] in PERCIVAL_COUNCILS:
             # Percival (1.2c); the Tanner page stays vendored, unread (Carter, 4 Nov 2026).
             percival = percival or read_divs(os.path.join(_SRC, PERCIVAL_FILE))
-            docs.append(build_percival(
-                entry, resolve_document_id("councils", _source_key(entry),
-                                           ("councils", entry["council"], entry["council"])),
-                _source_key(entry), percival))
+            docs.append(build_percival(entry, _council_id(entry), _source_key(entry), percival))
             continue
         if entry["council"] in SCHROEDER_WORKS:
             # The Tanner page stays vendored; no builder reads it (Carter, 4 Nov 2026).
-            docs.append(build_schroeder(
-                entry, resolve_document_id("councils", _source_key(entry),
-                                           ("councils", entry["council"], entry["council"])),
-                _source_key(entry)))
+            docs.append(build_schroeder(entry, _council_id(entry), _source_key(entry)))
             continue
         if entry["council"] == "First Vatican Council":
             # Manning's English in Schaff (1.2d); the Tanner page stays vendored, unread.
-            docs.append(build_schaff(
-                entry, resolve_document_id("councils", _source_key(entry),
-                                           ("councils", entry["council"], entry["council"])),
-                _source_key(entry), os.path.join(_SRC, SCHAFF_FILE)))
+            docs.append(build_schaff(entry, _council_id(entry), _source_key(entry), os.path.join(_SRC, SCHAFF_FILE)))
             continue
         if entry.get("parts"):
             docs.append(build_parts(entry))
@@ -601,10 +598,7 @@ def build_documents() -> list[Document]:
             soup = BeautifulSoup(f.read(), "lxml")
         if entry["council"] == "Council of Trent":
             # Waterworth's text, parsed whole by session (1.2b).
-            docs.append(build_trent(
-                entry, soup, resolve_document_id("councils", _source_key(entry),
-                                                 ("councils", entry["council"], entry["council"])),
-                _source_key(entry)))
+            docs.append(build_trent(entry, soup, _council_id(entry), _source_key(entry)))
         elif entry["group"] == "vatican-ii" and entry.get("author"):
             docs.append(build_papal_page(entry, soup))
         elif entry["group"] == "vatican-ii":

@@ -13,7 +13,6 @@ interface SearchDeletionOptions {
   restoreLocally: (search: SearchSummaryV2, index: number) => void;
   onSuccess?: (id: string) => void;
   showToast: (message: string, type?: "success" | "error") => void;
-  origin?: "sidebar" | "history_page";
   focusAfterRemove?: (index: number) => void;
   focusAfterRestore?: (id: string) => void;
 }
@@ -24,7 +23,6 @@ export function useSearchDeletion({
   restoreLocally,
   onSuccess,
   showToast,
-  origin = "history_page",
   focusAfterRemove,
   focusAfterRestore,
 }: SearchDeletionOptions) {
@@ -44,7 +42,7 @@ export function useSearchDeletion({
     focusAfterRemove?.(index);
     try {
       await deleteSearch(token, id);
-      trackSearchDeleted({ surface: origin });
+      trackSearchDeleted({ surface: "history_page" });
       onSuccess?.(id);
       if (id === activeSearchId) {
         router.push("/search");

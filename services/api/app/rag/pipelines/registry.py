@@ -154,7 +154,7 @@ PIPELINES: dict[str, PipelineConfig] = {
         "hyde_cohere_luna_hydesample", cohere=True, llm="luna", hyde_sample=1,
     ),
     # HyDE passages on 6; genre pick and reranker held at what production ran until
-    # its reranker moved to gpt-6-luna without reasoning.
+    # its reranker moved to gpt-6-luna.
     "hyde6_cohere_luna": _p(
         "hyde6_cohere_luna", cohere=True, llm="luna", hyde_model="gpt-6-luna",
         genre_model="gpt-5.6-luna", llm_model="gpt-5.6-luna", effort="medium",
@@ -171,15 +171,11 @@ PIPELINES: dict[str, PipelineConfig] = {
     # Issue #235: production's quota+3 keep and 40-seat cap leave about 4-6 Cohere
     # candidates per collection for the listwise ranker on a 6-10 collection search.
     # seats10t80 is the chosen candidate: 80 seats split across the collections,
-    # 10 to 25 each (1-3 collections: 25, 6: 13, 8-10: 10). seats10 is the fixed
-    # comparison. In the depth study seats10t80 seated 89% of the deep run's final
-    # picks and seats10 87%, against production's 65%. The study seated at most 16
+    # 10 to 25 each (1-3 collections: 25, 6: 13, 8-10: 10). In the depth study it
+    # seated 89% of the deep run's final picks and a fixed 10 per collection 87%,
+    # against production's 65%. The study seated at most 16
     # per collection, so the 17-25 seats given to 1-3 collection searches are
     # unmeasured (and cheap: such pools stayed near 25 under the 0.30 keep floor).
-    "hyde_cohere_luna_seats10": _p(
-        "hyde_cohere_luna_seats10", cohere=True, llm="luna",
-        seats=TerminalSeats(minimum=10),
-    ),
     "hyde_cohere_luna_seats10t80": _p(
         "hyde_cohere_luna_seats10t80", cohere=True, llm="luna",
         seats=TerminalSeats(minimum=10, total=80, maximum=25),
@@ -232,17 +228,10 @@ FASTLANE_CONTROL = PIPELINES["hyde_cohere_luna_seats10t80_ftsminmatch"]
 def _fastlane(bits: str) -> PipelineConfig:
     hyde, cohere, listwise = (b == "1" for b in bits)
     retrieval = RetrievalConfig(hyde=hyde, fts=True, fts_mode="min_match")
-    rerank: RerankConfig
-    if cohere:
-        rerank = RerankConfig(
-            use_cohere=True, llm_provider="luna" if listwise else None,
-            terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
-        )
-    else:
-        rerank = FastlaneRerankConfig(
-            use_cohere=False, llm_provider="luna" if listwise else None,
-            terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
-        )
+    rerank = (RerankConfig if cohere else FastlaneRerankConfig)(
+        use_cohere=cohere, llm_provider="luna" if listwise else None,
+        terminal_seats=FASTLANE_LLM_SEATS if listwise else None,
+    )
     return PipelineConfig(name=f"fastlane_{bits}", retrieval=retrieval, rerank=rerank)
 
 
@@ -308,16 +297,8 @@ _CITE_MODES = {"alone": "alone", "rrf": "rrf", "cohere": "cohere_pool", "seats":
 _CITE_PLACEMENTS = {"expand": "expand", "sub": "substitute"}
 
 
-def _alone_rerank(downstream: str) -> RerankConfig:
-    """Configuration 1's four downstream choices, as the Fastlane arms build them."""
-    if downstream == "both":
-        return FASTLANE_CONTROL.rerank
-    if downstream == "cohere":
-        return RerankConfig(use_cohere=True, llm_provider=None)
-    return FastlaneRerankConfig(
-        use_cohere=False, llm_provider="luna" if downstream == "llm" else None,
-        terminal_seats=FASTLANE_LLM_SEATS if downstream == "llm" else None,
-    )
+# Configuration 1's four downstream choices, as the Fastlane arms that rerank that way.
+_ALONE_ARMS = {"none": "000", "llm": "001", "cohere": "010", "both": "111"}
 
 
 def citation_arm_name(citation: CitationConfig) -> str:
@@ -332,7 +313,8 @@ def citation_arm_name(citation: CitationConfig) -> str:
 
 
 def citation_pipeline(citation: CitationConfig) -> PipelineConfig:
-    rerank = _alone_rerank(citation.downstream) if citation.downstream is not None else FASTLANE_CONTROL.rerank
+    rerank = (FASTLANE_ARMS[_ALONE_ARMS[citation.downstream]] if citation.downstream is not None
+              else FASTLANE_CONTROL).rerank
     return dataclasses.replace(FASTLANE_CONTROL, name=citation_arm_name(citation), rerank=rerank,
                                citation=citation)
 

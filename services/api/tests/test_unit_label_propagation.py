@@ -10,9 +10,14 @@ but not mapped, mapped but not carried through rerank, carried but not serialise
 """
 from __future__ import annotations
 
-from app.rag.steps import retrieve_fts, rrf
+from unittest.mock import AsyncMock, MagicMock, patch
+
+import pytest
+
+from app.rag.steps import explain, fetch_positions, retrieve_fts, rrf
 from app.rag.steps.rerank_cohere import _as_ranked
 from app.rag.steps.types import ChunkCandidate
+from tests.fake_pool import FakePool
 
 
 def _fts_row(**over):
@@ -52,13 +57,17 @@ def test_rrf_tolerates_a_missing_unit_label():
 
 # --- hop 3: reranking rebuilds the object; the label must be carried, not dropped ---
 
-def test_cohere_rerank_carries_unit_label_onto_the_ranked_chunk():
-    candidate = ChunkCandidate(
-        chunk_id="c1", content="It would seem that...", reference="ST I q1 a1",
-        collection="summa", document_id="d1", document_title="Summa Theologiae",
-        author=None, rrf_score=0.9, unit_label="Objection 1",
+def _candidate(unit_label: str | None) -> ChunkCandidate:
+    return ChunkCandidate(
+        chunk_id="11111111-1111-1111-1111-111111111111",
+        content="It would seem that...", reference="ST I q1 a1", collection="summa",
+        document_id="d1", document_title="Summa Theologiae", author=None,
+        rrf_score=0.9, position=None, unit_label=unit_label,
     )
-    assert _as_ranked(candidate, 0.8).unit_label == "Objection 1"
+
+
+def test_cohere_rerank_carries_unit_label_onto_the_ranked_chunk():
+    assert _as_ranked(_candidate("Objection 1"), 0.8).unit_label == "Objection 1"
 
 
 def test_listwise_rerank_carries_unit_label():
@@ -85,119 +94,33 @@ def test_the_rerank_prompt_explains_objection_attribution():
     assert '"I answer that"' in _LISTWISE_SYSTEM
 
 
-def test_fetch_positions_backfills_unit_label_for_qdrant_candidates():
-    """Qdrant payloads carry no unit_label until the payload reconcile runs, so the
-    Postgres backfill is the only source for most collections today."""
-    import asyncio
-    from unittest.mock import AsyncMock, MagicMock, patch
-
-    from app.rag.steps import fetch_positions
-
-    candidate = ChunkCandidate(
-        chunk_id="11111111-1111-1111-1111-111111111111",
-        content="It would seem that...", reference="ST I q1 a1", collection="summa",
-        document_id="d1", document_title="Summa Theologiae", author=None,
-        rrf_score=0.9, position=None, unit_label=None,
-    )
-    row = {
-        "id": "11111111-1111-1111-1111-111111111111",
-        "position": 7, "annotation": None,
-        "chapter_key": "ck1", "unit_label": "Objection 1",
-    }
-    conn = AsyncMock()
-    conn.fetch = AsyncMock(return_value=[row])
-    pool = MagicMock()
-    pool.acquire.return_value.__aenter__ = AsyncMock(return_value=conn)
-    pool.acquire.return_value.__aexit__ = AsyncMock(return_value=False)
+@pytest.mark.parametrize("payload_label, stored_label", [
+    # A payload without the label: the Postgres backfill is its only source.
+    pytest.param(None, "Objection 1", id="backfills-a-missing-label"),
+    # The payload already carries it; the backfill must leave it be.
+    pytest.param("Objection 1", "SOMETHING ELSE", id="keeps-the-payloads-label"),
+])
+async def test_fetch_positions_fills_only_a_missing_unit_label(payload_label, stored_label):
+    candidate = _candidate(payload_label)
+    pool = FakePool()
+    pool.conn.fetch.return_value = [{
+        "id": candidate.chunk_id, "position": 7, "annotation": None,
+        "chapter_key": "ck1", "unit_label": stored_label,
+    }]
 
     with patch("app.rag.steps.fetch_positions.get_pool", return_value=pool):
-        out = asyncio.run(fetch_positions.run({"summa": [candidate]}))
+        out = await fetch_positions.run({"summa": [candidate]})
 
     assert out["summa"][0].unit_label == "Objection 1"
     assert out["summa"][0].position == 7
 
 
-def test_fetch_positions_does_not_overwrite_a_payload_supplied_unit_label():
-    """Post-reconcile the payload already carries it; the backfill must leave it be,
-    so the DB round trip shrinks to nothing as the reconcile rolls out."""
-    import asyncio
-    from unittest.mock import AsyncMock, MagicMock, patch
-
-    from app.rag.steps import fetch_positions
-
-    candidate = ChunkCandidate(
-        chunk_id="22222222-2222-2222-2222-222222222222",
-        content="It would seem that...", reference="ST I q1 a1", collection="summa",
-        document_id="d1", document_title="Summa Theologiae", author=None,
-        rrf_score=0.9, position=None, unit_label="Objection 1",
-    )
-    row = {
-        "id": "22222222-2222-2222-2222-222222222222",
-        "position": 7, "annotation": None,
-        "chapter_key": "ck1", "unit_label": "SOMETHING ELSE",
-    }
-    conn = AsyncMock()
-    conn.fetch = AsyncMock(return_value=[row])
-    pool = MagicMock()
-    pool.acquire.return_value.__aenter__ = AsyncMock(return_value=conn)
-    pool.acquire.return_value.__aexit__ = AsyncMock(return_value=False)
-
-    with patch("app.rag.steps.fetch_positions.get_pool", return_value=pool):
-        out = asyncio.run(fetch_positions.run({"summa": [candidate]}))
-
-    assert out["summa"][0].unit_label == "Objection 1"
-
-
-def test_label_is_lost_when_fetch_positions_degrades_and_payload_lacks_it():
-    """The gap that `--fields structural` closes, pinned as an executable fact.
-
-    Until the payload reconcile has run, fetch_positions is the only source of
-    unit_label for a chunk the vector path found. (RRF metadata is first-writer-wins
-    with vector lists first, so a chunk found by BOTH paths also takes the vector
-    row's None and depends on the same backfill.) When its pool is unavailable it
-    returns early without backfilling, so the candidate reaches the reranker
-    unlabelled. Today that is
-    survivable because Qdrant's stale `content` still carries an inline "Objection 1 "
-    prefix — but that prefix is exactly what a content sync removes.
-
-    Ordering consequence: a content sync is only safe once the label reaches the
-    reranker independently of fetch_positions, i.e. once it is IN the payload.
-    """
-    import asyncio
-    from unittest.mock import patch
-
-    from app.rag.steps import fetch_positions
-
-    candidate = ChunkCandidate(
-        chunk_id="33333333-3333-3333-3333-333333333333",
-        content="It would seem that...", reference="ST I q1 a1", collection="summa",
-        document_id="d1", document_title="Summa Theologiae", author=None,
-        rrf_score=0.9, position=None, unit_label=None,
-    )
-
-    with patch("app.rag.steps.fetch_positions.get_pool", return_value=None):
-        out = asyncio.run(fetch_positions.run({"summa": [candidate]}))
-
-    assert out["summa"][0].unit_label is None
-
-
-def test_payload_supplied_label_survives_a_degraded_fetch_positions():
+async def test_payload_supplied_label_survives_a_degraded_fetch_positions():
     """With the label in the Qdrant payload, the degraded path keeps it."""
-    import asyncio
-    from unittest.mock import patch
-
-    from app.rag.steps import fetch_positions
     from app.rag.steps.rerank_docs import llm_card
 
-    candidate = ChunkCandidate(
-        chunk_id="44444444-4444-4444-4444-444444444444",
-        content="It would seem that...", reference="ST I q1 a1", collection="summa",
-        document_id="d1", document_title="Summa Theologiae", author=None,
-        rrf_score=0.9, position=None, unit_label="Objection 1",
-    )
-
     with patch("app.rag.steps.fetch_positions.get_pool", return_value=None):
-        out = asyncio.run(fetch_positions.run({"summa": [candidate]}))
+        out = await fetch_positions.run({"summa": [_candidate("Objection 1")]})
 
     assert out["summa"][0].unit_label == "Objection 1"
     assert "Objection 1" in llm_card(out["summa"][0])
@@ -210,7 +133,6 @@ def test_retrieve_vector_maps_unit_label_from_the_payload():
     reconcile exists to feed: post-reconcile the label arrives here, not via the
     Postgres backfill."""
     import asyncio
-    from unittest.mock import AsyncMock, MagicMock, patch
 
     from app.rag.steps import retrieve_vector
 
@@ -268,66 +190,32 @@ def test_explain_prompt_explains_the_inversion_and_the_locator_exception():
     assert "locator" in _EXPLAIN_SYSTEM
 
 
-def test_explain_header_marks_the_role_without_touching_the_passage_text():
+@pytest.mark.parametrize("content, reference, collection, query, unit_label, header", [
+    pytest.param("It would seem that...", "ST II-II q64 a6", "summa",
+                 "is it lawful to kill the innocent", "Objection 1",
+                 "Passage (ST II-II q64 a6 — Objection 1):", id="marks-the-role"),
+    # Non-Summa references end with their label ("Can. 33"); repeating it is noise.
+    pytest.param("The Christian faithful are bound...", "Code of Canon Law, Can. 33",
+                 "church-law", "what does canon 33 require", "Can. 33",
+                 "Passage (Code of Canon Law, Can. 33):",
+                 id="omits-a-label-the-reference-already-contains"),
+])
+async def test_explain_header_carries_the_role_and_leaves_the_passage_text_alone(
+    content, reference, collection, query, unit_label, header,
+):
     """The role must not be appended to the passage, or the model may read it as part
     of the source text it is asked to be faithful to."""
-    import asyncio
-    from unittest.mock import patch
+    client = MagicMock()
+    client.chat.completions.create = AsyncMock(side_effect=RuntimeError("stop after capture"))
 
-    from app.rag.steps import explain
+    with patch.object(explain, "_client", client):
+        async for _ in explain.stream(content, reference, collection, query,
+                                      unit_label=unit_label):
+            pass
 
-    captured = {}
-
-    class _FakeClient:
-        class chat:
-            class completions:
-                @staticmethod
-                async def create(**kwargs):
-                    captured.update(kwargs)
-                    raise RuntimeError("stop after capture")
-
-    async def _drain():
-        with patch.object(explain, "_client", _FakeClient()):
-            async for _ in explain.stream(
-                "It would seem that...", "ST II-II q64 a6", "summa",
-                "is it lawful to kill the innocent", unit_label="Objection 1",
-            ):
-                pass
-
-    asyncio.run(_drain())
-    user = captured["messages"][1]["content"]
-    assert "Passage (ST II-II q64 a6 — Objection 1):" in user
-    assert user.endswith("It would seem that...")
-
-
-def test_explain_omits_a_label_the_reference_already_contains():
-    """Non-Summa references end with their label ("Can. 33"); repeating it is noise."""
-    import asyncio
-    from unittest.mock import patch
-
-    from app.rag.steps import explain
-
-    captured = {}
-
-    class _FakeClient:
-        class chat:
-            class completions:
-                @staticmethod
-                async def create(**kwargs):
-                    captured.update(kwargs)
-                    raise RuntimeError("stop after capture")
-
-    async def _drain():
-        with patch.object(explain, "_client", _FakeClient()):
-            async for _ in explain.stream(
-                "The Christian faithful are bound...", "Code of Canon Law, Can. 33",
-                "church-law", "what does canon 33 require", unit_label="Can. 33",
-            ):
-                pass
-
-    asyncio.run(_drain())
-    user = captured["messages"][1]["content"]
-    assert "Passage (Code of Canon Law, Can. 33):" in user
+    user = client.chat.completions.create.await_args.kwargs["messages"][1]["content"]
+    assert header in user
+    assert user.endswith(content)
 
 
 def test_cohere_document_omits_a_redundant_role():

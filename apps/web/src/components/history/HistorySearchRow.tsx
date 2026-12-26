@@ -15,10 +15,7 @@ interface HistorySearchRowProps {
   active?: boolean;
   revealed: boolean;
   deleting?: boolean;
-  compact?: boolean;
   showDate?: boolean;
-  origin?: "sidebar" | "history_page";
-  onNavigate?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
   /** The pointer rests on, or keyboard focus reaches, the row's link. */
   onIntent?: () => void;
   onIntentEnd?: () => void;
@@ -32,10 +29,7 @@ export function HistorySearchRow({
   active = false,
   revealed,
   deleting = false,
-  compact = false,
   showDate = false,
-  origin = "history_page",
-  onNavigate,
   onIntent,
   onIntentEnd,
   onReveal,
@@ -124,8 +118,7 @@ export function HistorySearchRow({
       onClose();
       return;
     }
-    trackHistoryRestored({ surface: origin });
-    onNavigate?.(event);
+    trackHistoryRestored({ surface: "history_page" });
   }
 
   return (
@@ -180,24 +173,22 @@ export function HistorySearchRow({
           }}
           aria-label={search.query}
           aria-current={active ? "true" : undefined}
-          className={`block min-w-0 flex-1 focus-visible:outline-hidden ${compact ? "px-2 py-1.5" : "px-3 py-3"}`}
+          className="block min-w-0 flex-1 px-3 py-3 focus-visible:outline-hidden"
           title={search.query}
         >
-          <span className={`block truncate ${compact ? "text-xs" : "text-sm text-brand-primary"}`}>
+          <span className="block truncate text-sm text-brand-primary">
             {search.query}
           </span>
-          {!compact && (
-            <span className="mt-1 flex items-center gap-1.5 text-xs text-brand-muted">
-              {active && (
-                <>
-                  <span className="size-1.5 shrink-0 rounded-full bg-brand-accent" aria-hidden="true" />
-                  <span className="text-brand-primary/80" title="Open on the search page">Current</span>
-                  <span aria-hidden="true">·</span>
-                </>
-              )}
-              <span>{resultLabel} · {showDate ? `${dateLabel} · ` : ""}{timeLabel}</span>
-            </span>
-          )}
+          <span className="mt-1 flex items-center gap-1.5 text-xs text-brand-muted">
+            {active && (
+              <>
+                <span className="size-1.5 shrink-0 rounded-full bg-brand-accent" aria-hidden="true" />
+                <span className="text-brand-primary/80" title="Open on the search page">Current</span>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
+            <span>{resultLabel} · {showDate ? `${dateLabel} · ` : ""}{timeLabel}</span>
+          </span>
         </Link>
         <button
           ref={revealButtonRef}
@@ -215,7 +206,7 @@ export function HistorySearchRow({
             revealed ? "pointer-events-none opacity-0" : "opacity-100"
           }`}
         >
-          <X size={compact ? 12 : 16} />
+          <X size={16} />
         </button>
       </div>
 

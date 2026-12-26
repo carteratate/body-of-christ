@@ -6,7 +6,7 @@ entry is deleted; and an entry that lists units must not gain one."""
 import pytest
 
 from checks import report
-from tests.source_checks.conftest import needs_sources
+from tests.source_checks.conftest import known_defect_params, needs_sources
 
 pytestmark = [pytest.mark.sources, needs_sources]
 
@@ -33,9 +33,6 @@ def test_every_review_check_id_has_a_collection():
     assert [k for k in KNOWN_REVIEW if report.check_scope(k) not in report.COLLECTIONS] == []
 
 
-@pytest.mark.parametrize("check_id", [
-    pytest.param(k, marks=pytest.mark.xfail(strict=True, reason=f"fixed by {KNOWN[k]['fixed_by']}"))
-    for k in KNOWN_REVIEW
-])
+@pytest.mark.parametrize("check_id", known_defect_params(KNOWN_REVIEW, KNOWN))
 def test_known_review_defect(failing, check_id):
     assert check_id not in failing, failing.get(check_id)

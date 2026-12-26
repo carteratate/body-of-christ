@@ -49,7 +49,7 @@ const QUOTA = oneOf([3, 4, 5, 10]);
 const RANK = count(100);
 const DURATION_MS = count(10 * 60 * 1000);
 const SEARCH_NUMBER = count(1000);
-const SIGNUP_REASON = oneOf(["limit", "library", "saved", "history", "notes", "feature"]);
+const SIGNUP_REASON = oneOf(["limit", "library", "saved", "history", "feature"]);
 // The curated examples' slugs (services/api/app/curated_examples.json; a test keeps
 // them equal). A slug names a fixed question, never anything a visitor typed.
 export const EXAMPLE_SLUGS = ["why-pray"] as const;
@@ -84,7 +84,7 @@ export const EVENTS = {
   passage_saved: { audience: AUDIENCE, collection, rank: RANK },
   passage_unsaved: { audience: AUDIENCE, collection },
   document_opened: {
-    audience: AUDIENCE, collection, surface: oneOf(["chunk_card", "saved", "reader_nav", "library"]),
+    audience: AUDIENCE, collection, surface: oneOf(["chunk_card", "saved"]),
     example: flag,
   },
 
@@ -122,8 +122,8 @@ export const EVENTS = {
   },
   rate_limit_hit: { limit_type: oneOf(["per_minute", "daily"]) },
   error_occurred: {
-    page: oneOf(["search", "route", "unknown"]),
-    error_type: oneOf(["auth_error", "network_error", "server_error", "render_error"]),
+    page: oneOf(["route", "unknown"]),
+    error_type: oneOf(["render_error"]),
   },
 } as const satisfies Record<string, Record<string, Spec>>;
 
@@ -205,10 +205,7 @@ function allowedEvent(event: string) {
 
 /** One outgoing property bag, reduced to what the allowlist names. */
 export function allowlistProperties(event: string, properties: Record<string, unknown>): Record<string, unknown> {
-  const declared = Object.hasOwn(EVENTS, event)
-    ? sanitizeEventProperties(event, properties) ?? {}
-    : {};
-  const kept: Record<string, unknown> = { ...declared };
+  const kept = sanitizeEventProperties(event, properties) ?? {};
   for (const [key, value] of Object.entries(properties)) {
     if (SDK_PROPERTIES.has(key)) {
       if (["string", "number", "boolean"].includes(typeof value)) kept[key] = value;
@@ -449,7 +446,7 @@ export function audienceOf(isGuest: boolean): AnalyticsAudience {
 
 export function trackDocumentOpened(params: {
   collection: string;
-  source: "chunk_card" | "reader_nav" | "saved" | "library";
+  source: "chunk_card" | "saved";
   isGuest?: boolean;
   example?: boolean;
 }) {
@@ -482,10 +479,6 @@ export function trackPassageCopied(params: { collection: string; isGuest: boolea
 }
 
 export type ExampleSlug = (typeof EXAMPLE_SLUGS)[number];
-
-export function isExampleSlug(slug: string): slug is ExampleSlug {
-  return (EXAMPLE_SLUGS as readonly string[]).includes(slug);
-}
 
 export function trackExampleViewed(params: { slug: ExampleSlug; available: boolean; passageCount: number }) {
   capture("example_viewed", { slug: params.slug, available: params.available, passage_count: params.passageCount });
@@ -537,11 +530,8 @@ export function trackRateLimitHit(params: { limitType: "per_minute" | "daily" })
   capture("rate_limit_hit", { limit_type: params.limitType });
 }
 
-export function trackErrorOccurred(params: {
-  page: "search" | "route" | "unknown";
-  errorType: "auth_error" | "network_error" | "server_error" | "render_error";
-}) {
-  capture("error_occurred", { page: params.page, error_type: params.errorType });
+export function trackErrorOccurred(params: { page: "route" | "unknown" }) {
+  capture("error_occurred", { page: params.page, error_type: "render_error" });
 }
 
 /** The chip's position in the suggestion list; the question itself is never sent. */
@@ -563,14 +553,11 @@ export function trackSearchDeleted(params: { surface: "sidebar" | "history_page"
   capture("search_deleted", params);
 }
 
-export function trackFeedbackSubmitted(params: {
-  category: "bug" | "content" | "feature" | "general";
-  origin: "navigation" | "search_result" | "search_error" | "reader";
-}) {
+export function trackFeedbackSubmitted(params: Required<EventProperties<"feedback_submitted">>) {
   capture("feedback_submitted", params);
 }
 
-type SignupReason = "limit" | "library" | "saved" | "history" | "notes" | "feature";
+export type SignupReason = NonNullable<EventProperties<"signup_prompt_shown">["reason"]>;
 
 export function trackSignupPromptShown(reason: SignupReason) {
   capture("signup_prompt_shown", { reason });

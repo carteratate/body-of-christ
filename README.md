@@ -116,7 +116,7 @@ Production runs the `hyde_cohere_luna_seats10t80_ftsminmatch` configuration (`_P
    parallel, then merge with Reciprocal Rank Fusion (RRF; `k` defaults to 20, set by
    `RRF_K` and overridable per pipeline).
 5. **Rerank** — Cohere reranks per collection, then **one global listwise LLM call**
-   (OpenAI `gpt-6-luna`, reasoning `none`) scores the surviving pool.
+   (OpenAI `gpt-6-luna`, reasoning `medium`) scores the surviving pool.
 6. **Dedup → collection guarantee → quota cap**, with a last-resort `min_floor` if
    scoring excluded everything.
 7. **Stream chunks** — emit ranked passages as `chunk` SSE events immediately.

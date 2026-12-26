@@ -4,7 +4,11 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (25 Dec 2026): Experiments 008 and 009 are done; what to test next is Carter's choice.** Production is unchanged.
+**Now (25 Dec 2026): Experiment 010 is done, and Carter moved production's final ranking to GPT-6 Luna with medium reasoning.** What to test
+next is his choice. Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
+
+- **010, GPT-6 Luna's reasoning settings** ($1.62, 30 new questions): medium is clearly better than GPT-5.6 Luna (+2.1 of 100) at about half the
+  ranking cost, but takes about 4 seconds longer. Low and none are faster and about level. [`experiment-010.md`](experiment-010.md).
 
 - **008, the relevance threshold** (no API money): GPT-6 Luna trails GPT-6.1 Terra because it orders passages less well, not because of the
   threshold. Lowering Luna's threshold makes its lists worse; raising it is unproven. Keep 0.30 for every model.

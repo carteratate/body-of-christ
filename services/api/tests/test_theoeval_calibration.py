@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import socket
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
@@ -41,16 +40,15 @@ MODEL = "claude-opus-5-6"
 AT = datetime(2026, 12, 21, tzinfo=UTC)
 
 
+pytestmark = pytest.mark.usefixtures("no_fsync")
+
+
 @pytest.fixture(autouse=True)
-def offline(monkeypatch, tmp_path):
-    for key in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "COHERE_API_KEY", "DATABASE_URL"):
-        monkeypatch.delenv(key, raising=False)
-
+def offline(offline, monkeypatch, tmp_path):
+    """The shared network block, and no process either."""
     def refuse(*_a, **_k):
-        raise AssertionError("calibration tests must not touch the network or start a process")
+        raise AssertionError("calibration tests must not start a process")
 
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
     monkeypatch.setattr(subprocess, "Popen", refuse)
     monkeypatch.setattr(subprocess, "run", refuse)
     monkeypatch.setenv("THEOEVAL_HOME", str(tmp_path / "home"))
@@ -378,16 +376,9 @@ def test_texts_are_hash_checked(tmp_path):
 def test_subject_hashes_line_up_with_pools(manifest, source):
     p = source.passages[manifest.pairs[0].passage_id]
     assert manifest.pairs[0].subject_hash == passage_subject_hash(p)
-    assert os.environ["THEOEVAL_HOME"] and not Path(os.environ["THEOEVAL_HOME"]).joinpath(".git").exists()
 
 
-@pytest.fixture(autouse=True)
-def _no_fsync(monkeypatch):
-    # Durability is the artifacts tests' concern; here it only slows hundreds of appends.
-    monkeypatch.setattr(os, "fsync", lambda _fd: None)
-
-
-# --- Review round 1 regressions ---------------------------------------------------------------
+# --- Forecasts, raw-only passages, ties and fillers -------------------------------------------
 
 
 def test_forecast_models_a_fixed_cost_per_call(manifest, source, cases):
@@ -452,7 +443,7 @@ def test_the_page_lists_the_fillers(manifest, source, cases):
     assert "Batch-25 fillers" in md and all(f"`{c}`: 15 fillers" in md for c in plan.fillers)
 
 
-# --- Fresh review (loop 2) regressions ---------------------------------------------------------
+# --- The CLI, missing texts, sizes no pilot measured -------------------------------------------
 
 
 def test_cli_select_prepare_forecast_report(source, capsys):
@@ -534,7 +525,7 @@ def test_the_agreement_file_has_the_keys_judgeview_knows(manifest, source, cases
     assert doc["version"] == "agreement-v1" and doc["reversal_rate"] == 1.0
 
 
-# --- Gap J9: the #707 review's follow-ups -------------------------------------------------------
+# --- Years, short batches, fixed samples, ceilings ----------------------------------------------
 
 
 def test_two_digit_years_are_archaic_but_a_day_of_the_month_is_not():

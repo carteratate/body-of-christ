@@ -1104,7 +1104,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00768104,
+   "total_cost": 0.007681039999999999,
    "used_minimum_floor": false
   }
  },
@@ -2092,7 +2092,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00768104,
+   "total_cost": 0.007681039999999999,
    "used_minimum_floor": false
   }
  },
@@ -3543,7 +3543,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00768104,
+   "total_cost": 0.007681039999999999,
    "used_minimum_floor": false
   }
  },
@@ -3807,7 +3807,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00768104,
+   "total_cost": 0.007681039999999999,
    "used_minimum_floor": true
   }
  },
@@ -4134,7 +4134,7 @@
     "stitch"
    ],
    "throttle_wait_s": 0.0,
-   "total_cost": 0.00768104,
+   "total_cost": 0.007681039999999999,
    "used_minimum_floor": false
   }
  }

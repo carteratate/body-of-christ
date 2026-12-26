@@ -3,6 +3,7 @@
 // (services/api/theoeval/plain.py); this file holds the dashboard's own prose: what each view
 // is for, the setup switches, the grades and the scoring controls.
 import type { Tab } from "@/components/RunNav";
+import { type ComponentKey, DEFAULT_WEIGHTS } from "./format";
 
 // The tab names as shown. The route names stay as they are.
 export const TAB_LABEL: Record<Tab, string> = {
@@ -148,7 +149,7 @@ export const GRADE_HELP =
 
 // The five parts of the overall score, by their letter in the URL (?R=0.3 ...). Same wording
 // as services/api/theoeval/plain.py; a test keeps the names equal.
-export const PART: Record<"R" | "Y" | "P" | "C" | "H", { name: string; help: string }> = {
+export const PART: Record<ComponentKey, { name: string; help: string }> = {
   R: { name: "Ranking", help: "are the best passages near the top?" },
   Y: { name: "Useful passages", help: "how much strong material it shows; each adds less than the one before." },
   P: { name: "Precision", help: "how much of what it shows is worth reading; weak or repeated cards pull it down." },
@@ -163,7 +164,7 @@ export const PART: Record<"R" | "Y" | "P" | "C" | "H", { name: string; help: str
 };
 
 // How each part is worked out, and what giving it more weight favours.
-export const PART_MATH: Record<"R" | "Y" | "P" | "C" | "H", { formula: string; rewards: string }> = {
+export const PART_MATH: Record<ComponentKey, { formula: string; rewards: string }> = {
   R: {
     formula: "100 × nDCG@10: grades of the first ten cards, earlier places counting more, against the best possible order.",
     rewards: "putting exceptional passages first. Cards after the tenth earn nothing here.",
@@ -186,8 +187,8 @@ export const PART_MATH: Record<"R" | "Y" | "P" | "C" | "H", { formula: string; r
   },
 };
 
-export const PRESETS: Record<string, { label: string; weights: Record<"R" | "Y" | "P" | "C" | "H", number> }> = {
-  original: { label: "Original", weights: { R: 0.3, Y: 0.25, P: 0.2, C: 0.15, H: 0.1 } },
+export const PRESETS: Record<string, { label: string; weights: Record<ComponentKey, number> }> = {
+  original: { label: "Original", weights: DEFAULT_WEIGHTS },
   balanced: { label: "Balanced", weights: { R: 0.25, Y: 0.2, P: 0.15, C: 0.2, H: 0.2 } },
   reader: { label: "Reader-focused", weights: { R: 0.2, Y: 0.15, P: 0.15, C: 0.25, H: 0.25 } },
 };
@@ -302,6 +303,9 @@ export const DECISION: Record<string, string> = {
   not_selected: "not chosen",
   attached: "shown with another card",
 };
+
+// The decisions that take a passage out of the list.
+export const CUT_DECISIONS = ["dropped", "merged", "not_selected"];
 
 // How a search ended (Attempt.completion).
 export const COMPLETION: Record<string, string> = {

@@ -25,8 +25,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from theoeval.artifacts import RunDir
-from theoeval.export import export_run
+from theoeval.artifacts import RunDir, git_sha
 from theoeval.fakes import FakeJudge
 from theoeval.fixture import Fixture
 from theoeval.fixture_build import RUBRIC_VERSION, trace
@@ -44,9 +43,8 @@ from theoeval.records import (
     ProviderSpan,
     StageEvent,
 )
-from theoeval.sample import FakeProviders, _git_sha
-from theoeval.scoring import PROFILES
-from theoeval.scoring_run import score_run
+from theoeval.sample import FakeProviders, score_and_export
+from theoeval.scoring_run import displayed
 
 COLLECTIONS = ("bible", "summa", "church-fathers", "theologians")
 AUTHORS = {"bible": ("Matthew", "Paul", "John"), "summa": ("Thomas Aquinas",),
@@ -251,7 +249,7 @@ def run_synthetic(home: Path | None = None, run_id: str | None = None, n_cases: 
     now = datetime.now(UTC)
     run_id = run_id or f"synthetic-{now.strftime('%Y%m%dT%H%M%S%fZ')}"
     manifest = Manifest(
-        run_id=run_id, created_at=now, mode="offline", git_sha=_git_sha(),
+        run_id=run_id, created_at=now, mode="offline", git_sha=git_sha(),
         suite=suite or f"synthetic-{n_cases}-seed{seed}",
         dataset_hash="synthetic", subset_hash="synthetic", corpus_publication="synthetic", vector_index="synthetic",
         embedding_version="synthetic", collection_order=COLLECTIONS, arms=arm_list or arms(),
@@ -291,8 +289,7 @@ def run_synthetic(home: Path | None = None, run_id: str | None = None, n_cases: 
                 justification="Synthetic grade; no model produced it.",
             ))
         for a in records["attempts.jsonl"]:
-            shown = [e.passage_id for e in sorted((e for e in events if e.attempt_id == a.attempt_id
-                                                   and e.stage == "display"), key=lambda e: e.output_rank or 0)]
+            shown = displayed(events, a.attempt_id)
             j = _set_judgment(c.case.case_id, a.displayed_set_hash or "", shown, grades, c.passages, rng)
             if j.judgment_id not in {x.judgment_id for x in judgments}:
                 judgments.append(j)
@@ -309,8 +306,8 @@ def run_synthetic(home: Path | None = None, run_id: str | None = None, n_cases: 
         # call (added after the judge above), so no score, time or cost moves; the grade counts by
         # outcome include them, and the judge cost leaves them out.
         displayed_judgments: list[Judgment] = []
-        displayed = sorted({e.passage_id for e in events if e.stage == "display"})
-        for p in (p for p in displayed if int(sha256(p)[:8], 16) % 3 == 0):
+        cards = sorted({e.passage_id for e in events if e.stage == "display"})
+        for p in (p for p in cards if int(sha256(p)[:8], 16) % 3 == 0):
             subject = passage_subject_hash(c.passages[p], sha256(f"synthetic context of {p}"))
             shift = 0 if int(sha256(p)[8:16], 16) % 2 else (-1 if grades[p] >= 2 else 1)
             displayed_judgments.append(Judgment(
@@ -373,9 +370,5 @@ def run_synthetic(home: Path | None = None, run_id: str | None = None, n_cases: 
         all_passages.update(c.passages)
         all_cases[c.case.case_id] = c.case
 
-    for profile in PROFILES.values():
-        rd.write_derived(f"scores-{profile.name}",
-                         score_run(manifest, all_attempts, all_events, all_judgments, profile, all_passages,
-                                   all_cases))
-    export_run(rd)
+    score_and_export(rd, manifest, all_attempts, all_events, all_judgments, all_passages, all_cases)
     return rd

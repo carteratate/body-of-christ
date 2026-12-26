@@ -1,23 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { callbacks } from "@/test/stream-callbacks";
 import {
+  type SearchStreamCallbacks,
   consumeSearchStream,
   passageTextLabels,
   SearchStreamProtocolError,
-  type SearchStreamCallbacks,
 } from "./search-stream";
-
-function callbacks() {
-  return {
-    onChunk: vi.fn(),
-    onExplanationDelta: vi.fn(),
-    onDone: vi.fn(),
-    onError: vi.fn(),
-    onRateLimit: vi.fn(),
-    onStatus: vi.fn(),
-    onResultsReady: vi.fn(),
-  } satisfies SearchStreamCallbacks;
-}
 
 function streamFromText(text: string): ReadableStream<Uint8Array> {
   const bytes = new TextEncoder().encode(text);
@@ -480,52 +469,38 @@ describe("passage footnotes (issue #279)", () => {
 });
 
 describe("consumeSearchStream corpus cleanup fields (2.4a, 2.4b)", () => {
-  function streamOf(event: Record<string, unknown>) {
-    return new Response([
-      "data: " + JSON.stringify(event),
-      "data: " + JSON.stringify({ type: "done", search_id: "s", result_count: 1 }),
-      "",
-    ].join("\n")).body!;
+  const source = { ...(passage().source as object), author: "Pseudo-Justin", reference: null };
+
+  async function decode(event: Record<string, unknown>) {
+    const cb = callbacks();
+    await consumeSearchStream(streamFromText([
+      data(event),
+      data({ type: "done", search_id: "s", result_count: 1 }),
+    ].join("")), cb);
+    expect(cb.onError).not.toHaveBeenCalled();
+    return cb.onChunk.mock.calls[0][0];
   }
-  const base = {
-    type: "chunk",
-    chunk_id: "p",
-    content: "Text",
-    source: { collection: "church-fathers", document_title: "T", author: "Pseudo-Justin", reference: null, document_id: "d" },
-    reranker_score: 0.5,
-    explanation: null,
-  };
 
   it("carries facts and the passage fields", async () => {
-    const onChunk = vi.fn();
-    await consumeSearchStream(streamOf({
-      ...base,
-      source: {
-        ...base.source,
-        facts: { certainty: "pseudonymous", year: 200, source_credit: "Sourced via CCEL.org", unknown: 1 },
-        language: "la", passage_note: "Note.", passage_author: "Chrysostom",
-      },
-    }), { onChunk, onExplanationDelta: vi.fn(), onDone: vi.fn(), onError: vi.fn(), onRateLimit: vi.fn() });
-    expect(onChunk.mock.calls[0][0].source).toMatchObject({
+    const decoded = await decode(passage({ source: {
+      ...source,
+      facts: { certainty: "pseudonymous", year: 200, source_credit: "Sourced via CCEL.org", unknown: 1 },
+      language: "la", passage_note: "Note.", passage_author: "Chrysostom",
+    } }));
+    expect(decoded.source).toMatchObject({
       facts: { certainty: "pseudonymous", year: 200, source_credit: "Sourced via CCEL.org" },
       language: "la", passage_note: "Note.", passage_author: "Chrysostom",
     });
-    expect(onChunk.mock.calls[0][0].source.facts).not.toHaveProperty("unknown");
+    expect(decoded.source.facts).not.toHaveProperty("unknown");
   });
 
   it("drops malformed facts instead of the passage", async () => {
-    const onChunk = vi.fn();
-    const onError = vi.fn();
-    await consumeSearchStream(streamOf({ ...base, source: { ...base.source, facts: "bad", language: 3 } }),
-      { onChunk, onExplanationDelta: vi.fn(), onDone: vi.fn(), onError, onRateLimit: vi.fn() });
-    expect(onError).not.toHaveBeenCalled();
-    expect(onChunk.mock.calls[0][0].source).toMatchObject({ facts: null, language: null });
+    const decoded = await decode(passage({ source: { ...source, facts: "bad", language: 3 } }));
+    expect(decoded.source).toMatchObject({ facts: null, language: null });
   });
 
   it("leaves a passage without lifecycle fields without status keys", async () => {
-    const onChunk = vi.fn();
-    await consumeSearchStream(streamOf(base), { onChunk, onExplanationDelta: vi.fn(), onDone: vi.fn(), onError: vi.fn(), onRateLimit: vi.fn() });
-    expect(onChunk.mock.calls[0][0]).not.toHaveProperty("status");
+    expect(await decode(passage({ source }))).not.toHaveProperty("status");
   });
 });
 

@@ -2,11 +2,11 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Explain } from "@/components/Explain";
-import { Indicators } from "@/components/Indicators";
+import { Indicators, RehearsalNotice } from "@/components/Indicators";
 import { ModelTradeoff } from "@/components/ModelTradeoff";
 import { RunNav } from "@/components/RunNav";
 import { WeightsPanel } from "@/components/WeightsPanel";
-import { num } from "@/lib/format";
+import { COMPONENT_KEYS, num } from "@/lib/format";
 import { AXES, ranked, tradeoff, usdSmall } from "@/lib/models";
 import { VIEW_INTRO } from "@/lib/plain";
 import { FEW, VERDICT_TEXT, range, signed, verdict } from "@/lib/selection";
@@ -14,7 +14,6 @@ import type { ModelRow, ModelsView, SelectionWeights } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const PARTS = ["R", "Y", "P", "C", "H"];
 const LISTS = [
   "base", "ndcg3", "ndcg5", "exceptional", "strong", "supporting", "weak", "exceptional_retention", "first_exceptional", "repeats", "cautions", "length",
 ];
@@ -76,9 +75,7 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
         <strong>{intro.question}</strong> {intro.read}
       </p>
       <Indicators ind={v.indicators} />
-      {v.run.corpus_publication === "rehearsal" && (
-        <p className="empty">Rehearsal: these passages, answers and grades are invented, so the numbers mean nothing.</p>
-      )}
+      <RehearsalNotice run={v.run} answers />
       <RunNav runId={v.run.run_id} active="Models" query="" selection models thresholds={v.indicators.threshold_study} />
 
       <section className="panel" data-testid="provenance">
@@ -198,7 +195,7 @@ export default async function ModelsPage({ params }: { params: Promise<{ runId: 
             </tr>
           </thead>
           <tbody>
-            {[...PARTS, ...LISTS].map((k) => (
+            {[...COMPONENT_KEYS, ...LISTS].map((k) => (
               <tr key={k}>
                 <td className="arm-meaning">
                   {v.measures[k].label}

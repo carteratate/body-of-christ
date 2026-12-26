@@ -89,7 +89,7 @@ describe("a guest's last search keeps its selection (5.1a)", () => {
       deliveryOutcome: null,
       visibleCollections: ["papal"],
     });
-    expect(readGuestSearch()?.continuity.request.scopes).toEqual(SCOPES);
+    expect(readGuestSearch()?.request.scopes).toEqual(SCOPES);
   });
 
   it("restores a search saved before scopes existed with none", () => {
@@ -103,7 +103,7 @@ describe("a guest's last search keeps its selection (5.1a)", () => {
       deliveryOutcome: null,
       visibleCollections: ["bible"],
     });
-    expect(readGuestSearch()?.continuity.request).not.toHaveProperty("scopes");
+    expect(readGuestSearch()?.request).not.toHaveProperty("scopes");
   });
 });
 
@@ -125,7 +125,7 @@ describe("a search saved with an old translation label (CPDV) reopens as WEB-C",
       collections: ["bible"], translation: "CPDV", quota: 3, visibleCollections: ["bible"],
       outcome: "success", collectionOutcomes: { bible: "results" },
     }));
-    expect(readGuestSearch()?.continuity.request).toMatchObject({
+    expect(readGuestSearch()?.request).toMatchObject({
       query: "grace", collections: ["bible"], translation: "WEB-C", quota: 3,
     });
   });
@@ -204,12 +204,12 @@ describe("old outcomes and passages read in today's keys (5.1b.2)", () => {
       collectionOutcomes: { encyclicals: "results", "canon-law": "results" },
     }));
     const restored = readGuestSearch();
-    expect(restored?.continuity.request).toMatchObject({
+    expect(restored?.request).toMatchObject({
       collections: ["papal", "church-law"], scopes: { papal: { genres: ["encyclical"] } },
     });
     expect(restored?.visibleCollections).toEqual(["papal", "church-law"]);
-    expect(restored?.continuity.passages[0].source.collection).toBe("church-law");
-    expect(restored?.continuity.collectionOutcomes).toEqual({ papal: "results", "church-law": "results" });
+    expect(restored?.passages[0].source.collection).toBe("church-law");
+    expect(restored?.collectionOutcomes).toEqual({ papal: "results", "church-law": "results" });
   });
 
   it("falls back to its passages' collections when no stored key is known", () => {
@@ -218,6 +218,6 @@ describe("old outcomes and passages read in today's keys (5.1b.2)", () => {
       collections: ["saints"], translation: "CPDV", quota: 4, visibleCollections: [], outcome: "success",
       collectionOutcomes: {},
     }));
-    expect(readGuestSearch()?.continuity.request.collections).toEqual(["theologians"]);
+    expect(readGuestSearch()?.request.collections).toEqual(["theologians"]);
   });
 });

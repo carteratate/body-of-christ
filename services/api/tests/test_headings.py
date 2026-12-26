@@ -63,7 +63,6 @@ def _marks_pool(stored, error=None):
     return pool
 
 
-@pytest.mark.asyncio
 async def test_fetch_headings_falls_back_to_none():
     pool = _marks_pool({_id(1): MARKS, _id(2): "bad"})
     assert await fetch_headings(pool, [(_id(1), MARKED), (_id(2), MARKED), (_id(3), "x")]) == {
@@ -74,7 +73,6 @@ async def test_fetch_headings_falls_back_to_none():
     assert await fetch_headings(pool, []) == {}
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("user_id", ["00000000-0000-0000-0000-000000000001", None],
                          ids=["authenticated", "guest"])
 async def test_a_chunk_event_carries_headings_only_when_its_passage_has_some(user_id):

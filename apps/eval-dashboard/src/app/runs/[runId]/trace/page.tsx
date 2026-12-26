@@ -4,17 +4,12 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
 import { Grade, Hist } from "@/components/Grade";
-import { toQuery } from "@/components/RunNav";
+import { type RunPageProps, toQuery } from "@/components/RunNav";
 import { Explain } from "@/components/Explain";
 import { pathName, questionText, STAGE, stageName } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 
 export const dynamic = "force-dynamic";
-
-type Props = {
-  params: Promise<{ runId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
 
 const FIGS = [
   ["n_in", "Passages in"],
@@ -27,7 +22,7 @@ const FIGS = [
   ["cap_cost", "Cost of the limit"],
 ] as const;
 
-export default async function TracePage({ params, searchParams }: Props) {
+export default async function TracePage({ params, searchParams }: RunPageProps) {
   const { runId } = await params;
   const sp = await searchParams;
   const query = toQuery(sp);

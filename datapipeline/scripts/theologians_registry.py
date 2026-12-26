@@ -17,7 +17,6 @@ as for any adapter change:
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import sys
 from datetime import date
@@ -26,57 +25,16 @@ DATAPIPELINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if DATAPIPELINE not in sys.path:
     sys.path.insert(0, DATAPIPELINE)
 
-import registry  # noqa: E402
-import rights_inventory  # noqa: E402
 from ingest import theologians  # noqa: E402
-
-
-def register(reg: registry.WorkRegistry, document, today: str) -> bool:
-    """Register the document's work unless it is; True when the registry changed."""
-    if (document.collection, document.metadata["source_key"]) in reg.document_by_key:
-        return False
-    registry.register_new_work(reg, document, today)
-    return True
-
-
-def mark_built(rows: list[dict], document) -> bool:
-    """Fill the document ID and collection into its rights row and clear `planned_for`;
-    True when the row changed. Raises when the row names another document."""
-    path = document.metadata["source_key"]
-    row = next(r for r in rows if r["source_path"] == path and r["work"] == document.title)
-    if row["document_id"] not in (None, document.id):
-        raise ValueError(f"{path}: its row names document {row['document_id']}")
-    built = {"document_id": document.id, "planned_for": None,
-             "collection": document.collection}
-    if all(row[k] == v for k, v in built.items()):
-        return False
-    row.update(built)
-    return True
+from scripts.scanned_books_registry import run  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--today", default=date.today().isoformat())
     args = ap.parse_args(argv)
-    documents = theologians.build_documents()
-    reg = registry.load_registry()
-    added = [d for d in documents if register(reg, d, args.today)]
-    if added:
-        problems = registry.validate(reg)
-        if problems:
-            print("\n".join(problems))
-            return 1
-        registry.write_registry(reg)
-        for d in added:
-            print(f"registered {d.title} as {d.id}")
-    rows = rights_inventory.load()
-    marked = [d for d in documents if mark_built(rows, d)]
-    if marked:
-        rows.sort(key=lambda r: tuple(x or "" for x in rights_inventory.key(r)))
-        rights_inventory.INVENTORY_PATH.write_text(
-            json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(f"marked {len(marked)} rights-inventory rows built")
-    return 0
+    return run([(d, d.metadata["source_key"], True) for d in theologians.build_documents()],
+               args.today)
 
 
 if __name__ == "__main__":

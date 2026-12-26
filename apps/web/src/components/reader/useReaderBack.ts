@@ -3,7 +3,7 @@
 import { useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePendingNavigation } from "@/components/common/NavPending";
-import { consumeReaderReturnKey, hasReaderReturnMarker, type ReaderOrigin } from "@/lib/readerNavigation";
+import { consumeReaderReturnKey, guestSearchHref, hasReaderReturnMarker, type ReaderOrigin } from "@/lib/readerNavigation";
 
 const FALLBACK: Record<ReaderOrigin, string> = {
   saved: "/bookmarks",
@@ -32,7 +32,7 @@ export function useReaderBack({ isGuest, origin, returnKey, preview }: {
   // A guest returns to guest search, or to the public Library or the example they came from.
   const fallback = isGuest
     ? (origin === "library" ? "/guest/sources" : origin === "example" ? "/guest/example"
-      : preview ? "/search/guest?preview=1" : "/search/guest")
+      : guestSearchHref(preview))
     : FALLBACK[origin];
 
   // A guest returns by history only to the public Library or the example they came from.

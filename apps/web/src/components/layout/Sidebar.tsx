@@ -10,6 +10,7 @@ import { clearFeedbackContext } from "@/lib/feedbackContext";
 import { useAppContext } from "./AppShell";
 import { useGuestGate } from "./guestGate";
 import { GUEST_LIBRARY_PATH } from "@/lib/guest-library";
+import { guestSearchHref } from "@/lib/readerNavigation";
 import { GUEST_SEARCH_LIMIT } from "@/lib/trial";
 import { NavPendingBar, usePendingNavigation } from "@/components/common/NavPending";
 import { useIntentPrefetch } from "@/lib/useIntentPrefetch";
@@ -56,7 +57,7 @@ export function Sidebar({ isMobileOpen, onCloseMobile }: SidebarProps) {
   const [mobileViewport, setMobileViewport] = useState(false);
   const newSearchNavigation = usePendingNavigation();
   const searchHref = guestGate
-    ? searchParams.get("preview") === "1" ? "/search/guest?preview=1" : "/search/guest"
+    ? guestSearchHref(searchParams.get("preview") === "1")
     : "/search";
   const guestAtLimit = Boolean(guestGate && guestGate.searchCount >= GUEST_SEARCH_LIMIT);
   // New Search is a button (it runs the guest limit gate and resets search state),

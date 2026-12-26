@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Settings as SettingsIcon, Church, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useAppContext } from "@/components/layout/AppShell";
-import { updatePreferences } from "@/lib/api";
+import { updatePreferences, type Preferences } from "@/lib/api";
 import { SettingsPageSkeleton } from "@/components/common/PageSkeletons";
 import { setResultCardStyle, useResultCardStyle, type ResultCardStyle } from "@/lib/result-card-style";
 
@@ -23,6 +23,42 @@ function SettingsError({ onRetry }: { onRetry: () => void }) {
         className="text-brand-accent text-sm hover:underline"
       >
         Retry
+      </button>
+    </div>
+  );
+}
+
+function SettingSwitch({ title, value, label, checked, onToggle, disabled, className = "" }: {
+  title: string;
+  /** The current choice's name, shown under the title. */
+  value: string;
+  label: string;
+  checked: boolean;
+  onToggle: () => void;
+  disabled: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={`${className} flex items-center justify-between gap-4`}>
+      <div>
+        <p className="text-sm font-medium text-brand-primary">{title}</p>
+        <p className="text-xs text-brand-muted mt-0.5">{value}</p>
+      </div>
+      <button
+        onClick={onToggle}
+        disabled={disabled}
+        role="switch"
+        aria-checked={checked}
+        aria-label={label}
+        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent disabled:opacity-50 ${
+          checked ? "bg-brand-accent" : "bg-brand-muted/50"
+        }`}
+      >
+        <span
+          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
+            checked ? "translate-x-6" : "translate-x-1"
+          }`}
+        />
       </button>
     </div>
   );
@@ -61,45 +97,33 @@ export function SettingsPage() {
 
   const theme = preferences.theme ?? "dark";
 
-  async function handleThemeToggle(next: "dark" | "light") {
+  /** Show the choice at once, without a round trip; the account save follows. */
+  async function savePreference(patch: Pick<Partial<Preferences>, "theme" | "result_card_style">, errorMessage: string) {
     if (!token || !preferences) return;
-
-    // Apply immediately — no round-trip delay
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("theocorpus-theme", next); } catch {}
-    document.cookie = `theocorpus-theme=${next}; path=/; max-age=31536000; SameSite=Lax`;
-    setPreferences({ ...preferences, theme: next });
+    setPreferences({ ...preferences, ...patch });
 
     setSaving(true);
     setSaveError(null);
     try {
-      const saved = await updatePreferences(token, { theme: next });
+      const saved = await updatePreferences(token, patch);
       setPreferences(saved);
     } catch {
-      setSaveError("Couldn't save preference. It will reset on next load.");
+      setSaveError(errorMessage);
     } finally {
       setSaving(false);
     }
   }
 
-  async function handleCardStyleToggle(next: ResultCardStyle) {
-    if (!token || !preferences) return;
+  function handleThemeToggle(next: "dark" | "light") {
+    // AppShell applies the theme from the preferences; the cookie is the server render's copy.
+    document.cookie = `theocorpus-theme=${next}; path=/; max-age=31536000; SameSite=Lax`;
+    void savePreference({ theme: next }, "Couldn't save preference. It will reset on next load.");
+  }
 
-    // Apply immediately, as the theme does; the account save follows.
+  function handleCardStyleToggle(next: ResultCardStyle) {
     setResultCardStyle(next);
-    setPreferences({ ...preferences, result_card_style: next });
-
-    setSaving(true);
-    setSaveError(null);
-    try {
-      const saved = await updatePreferences(token, { result_card_style: next });
-      setPreferences(saved);
-    } catch {
-      // This browser already shows the choice; only the account copy failed.
-      setSaveError("Couldn't save it to your account.");
-    } finally {
-      setSaving(false);
-    }
+    // On failure this browser already shows the choice; only the account copy failed.
+    void savePreference({ result_card_style: next }, "Couldn't save it to your account.");
   }
 
   return (
@@ -115,59 +139,23 @@ export function SettingsPage() {
           Appearance
         </h2>
 
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="text-sm font-medium text-brand-primary">Theme</p>
-            <p className="text-xs text-brand-muted mt-0.5">
-              {theme === "dark" ? "Slate Night" : "Ivory"}
-            </p>
-          </div>
-
-          {/* Toggle pill */}
-          <button
-            onClick={() => handleThemeToggle(theme === "dark" ? "light" : "dark")}
-            disabled={saving}
-            role="switch"
-            aria-checked={theme === "light"}
-            aria-label="Toggle light/dark mode"
-            className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent disabled:opacity-50 ${
-              theme === "light" ? "bg-brand-accent" : "bg-brand-muted/50"
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
-                theme === "light" ? "translate-x-6" : "translate-x-1"
-              }`}
-            />
-          </button>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between gap-4">
-          <div>
-            <p className="text-sm font-medium text-brand-primary">Result card style</p>
-            <p className="text-xs text-brand-muted mt-0.5">
-              {cardStyle === "plain" ? "Plain" : "Collection tint"}
-            </p>
-          </div>
-
-          <button
-            onClick={() => handleCardStyleToggle(cardStyle === "plain" ? "tint" : "plain")}
-            disabled={saving}
-            role="switch"
-            aria-checked={cardStyle === "plain"}
-            aria-label="Toggle plain result cards"
-            className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent disabled:opacity-50 ${
-              cardStyle === "plain" ? "bg-brand-accent" : "bg-brand-muted/50"
-            }`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
-                cardStyle === "plain" ? "translate-x-6" : "translate-x-1"
-              }`}
-            />
-          </button>
-        </div>
-
+        <SettingSwitch
+          title="Theme"
+          value={theme === "dark" ? "Slate Night" : "Ivory"}
+          label="Toggle light/dark mode"
+          checked={theme === "light"}
+          onToggle={() => handleThemeToggle(theme === "dark" ? "light" : "dark")}
+          disabled={saving}
+        />
+        <SettingSwitch
+          title="Result card style"
+          value={cardStyle === "plain" ? "Plain" : "Collection tint"}
+          label="Toggle plain result cards"
+          checked={cardStyle === "plain"}
+          onToggle={() => handleCardStyleToggle(cardStyle === "plain" ? "tint" : "plain")}
+          disabled={saving}
+          className="mt-4"
+        />
       </section>
 
       {saveError && (

@@ -16,14 +16,11 @@ from __future__ import annotations
 import logging
 
 from app.models.documents import HeldText
+from app.reader_access import http_url
 
 logger = logging.getLogger(__name__)
 
 KEY = "held_texts"
-
-
-def _http_url(value) -> str | None:
-    return value if isinstance(value, str) and value.startswith(("https://", "http://")) else None
 
 
 def stored(metadata) -> list[dict]:
@@ -50,8 +47,8 @@ def link(entry: dict, metadata: dict) -> str | None:
     """Where a held text is read: the entry's own link, else the document's
     `held_text_url`, else its `url` (the rule `corpus_lifecycle.read_elsewhere_url`
     gives the held passages' tombstones)."""
-    return (_http_url(entry.get("url")) or _http_url(metadata.get("held_text_url"))
-            or _http_url(metadata.get("url")))
+    return (http_url(entry.get("url")) or http_url(metadata.get("held_text_url"))
+            or http_url(metadata.get("url")))
 
 
 def anchors_to_check(metadata) -> list[str]:

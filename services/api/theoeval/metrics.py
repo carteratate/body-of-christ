@@ -17,24 +17,15 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, replace
 
 from theoeval.records import Assertion, Case, Judgment, Passage
-from theoeval.scoring import w
+from theoeval.scoring import _dedupe, w
 
 STRONG = 3
 WEAK = 1
 HIT_KS = (1, 3, 5, 10)
 METRICS_VERSION = "metrics-v1"
-
-
-def _dedupe(cards: Sequence[tuple[str, int]]) -> list[int]:
-    seen: set[str] = set()
-    out = []
-    for pid, g in cards:
-        out.append(0 if pid in seen else g)
-        seen.add(pid)
-    return out
 
 
 @dataclass(frozen=True)
@@ -95,15 +86,8 @@ def reference_matches(expected: str, actual: str | None) -> bool:
     return a == e or (a.startswith(e) and not a[len(e)].isalnum())
 
 
-@dataclass(frozen=True)
-class ExactProfile:
-    """No yield incentive: one right card at the top is the whole job."""
-
-    name: str = "exact-v1"
-    weights: dict[str, float] = field(default_factory=lambda: {"success": 0.5, "rank": 0.3, "citation": 0.2})
-
-
-EXACT = ExactProfile()
+# The exact-v1 profile. No yield incentive: one right card at the top is the whole job.
+EXACT_WEIGHTS = {"success": 0.5, "rank": 0.3, "citation": 0.2}
 
 
 @dataclass(frozen=True)
@@ -142,7 +126,7 @@ def _attributed(p: Passage, who: str) -> bool:
     return any(normalize_reference(x) == want for x in (p.author, p.speaker) if x)
 
 
-def score_exact(case: Case, shown: Sequence[Passage], profile: ExactProfile = EXACT) -> ExactScore:
+def score_exact(case: Case, shown: Sequence[Passage]) -> ExactScore:
     expected = tuple(a.value for a in case.assertions if a.kind == "cites_reference")
     if not expected:
         raise ValueError(f"exact-lookup case {case.case_id} names no cites_reference assertion")
@@ -152,10 +136,8 @@ def score_exact(case: Case, shown: Sequence[Passage], profile: ExactProfile = EX
     if rank is not None:
         who = [a.value for a in case.assertions if a.kind == "attributed_to"]
         citation = all(_attributed(shown[rank - 1], x) for x in who)
-    comps = {"success": 100.0 * (rank is not None), "rank": 0.0 if rank is None else 100.0 * w(rank),
-             "citation": 100.0 * bool(citation)}
-    value = sum(profile.weights[k] * comps[k] for k in comps)
-    return ExactScore(success=rank is not None, rank=rank, citation_correct=citation, expected=expected, value=value)
+    score = ExactScore(success=rank is not None, rank=rank, citation_correct=citation, expected=expected, value=0.0)
+    return replace(score, value=sum(EXACT_WEIGHTS[k] * v for k, v in score.components.items()))
 
 
 # --- Gap cases ------------------------------------------------------------------------
@@ -185,8 +167,6 @@ def gap_report(cards: Sequence[tuple[str, int]], pool: Mapping[str, int],
 
 
 # --- Promotion blocks -----------------------------------------------------------------
-
-BLOCK_KINDS = ("attribution", "voice", "citation", "access", "rights", "scope")
 
 
 @dataclass(frozen=True)

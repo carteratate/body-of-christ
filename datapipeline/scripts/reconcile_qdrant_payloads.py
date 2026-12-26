@@ -92,27 +92,6 @@ _SQL = f"""
 """
 
 
-async def _fetch_payloads(client, collection: str) -> dict[str, dict]:
-    """Every Qdrant payload for one collection, keyed by point id."""
-    from writers.qdrant import collection_filter, scan_collection
-
-    payloads: dict[str, dict] = {}
-    offset = None
-    while True:
-        points, offset = await client.scroll(
-            collection_name=scan_collection(),
-            scroll_filter=collection_filter(collection),
-            limit=1000,
-            offset=offset,
-            with_payload=list(RECONCILED_FIELDS),
-            with_vectors=False,
-        )
-        for point in points:
-            payloads[str(point.id)] = point.payload or {}
-        if offset is None:
-            return payloads
-
-
 async def _apply(client, report: ReconcileReport, batch_size: int) -> int:
     """Write each diff's changed fields, `batch_size` points per HTTP round trip.
 
@@ -162,8 +141,11 @@ async def _apply(client, report: ReconcileReport, batch_size: int) -> int:
 
 async def reconcile_collection(client, conn, collection: str,
                                fields: tuple[str, ...]) -> ReconcileReport:
+    from writers.qdrant import collection_payloads, scan_collection
+
     rows = [dict(r) for r in await conn.fetch(_SQL, collection)]
-    payloads = await _fetch_payloads(client, collection)
+    payloads = await collection_payloads(client, scan_collection(), collection,
+                                         list(RECONCILED_FIELDS))
     return build_report(collection, payloads, rows, fields)
 
 
@@ -192,9 +174,8 @@ async def main(collections: list[str], fields: tuple[str, ...],
                 print(report.summary())
                 if report.orphaned:
                     print(f"    ⚠️  {len(report.orphaned)} orphaned point(s) in Qdrant with no "
-                          f"chunks row — NOT written. They need a targeted delete BY POINT ID; "
-                          f"do NOT use --reset-search-index, which deletes EVERY point in the "
-                          f"collection. First ids: {report.orphaned[:5]}")
+                          f"chunks row — NOT written. They need a targeted delete BY POINT ID. "
+                          f"First ids: {report.orphaned[:5]}")
                 if report.unvectorised:
                     print(f"    ⚠️  {len(report.unvectorised)} row(s) with no Qdrant point — "
                           f"NOT written; these are reachable only by FTS until re-embedded")

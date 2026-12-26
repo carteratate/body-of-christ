@@ -6,7 +6,7 @@ import re
 import pytest
 
 import build_cache
-from ingest import roman_catechism as R
+from ingest import roman_catechism as R, scan_text
 from ocr.furniture import Paragraph
 from ocr.units import (RomanCatechism, catechism_note, roman_catechism_heading,
                        strip_catechism_calls)
@@ -129,9 +129,9 @@ def test_a_sub_heading_kept_in_the_text_is_kept_only_where_listed():
 
 def test_a_long_section_is_cut_at_paragraphs():
     para = "x " * 1000
-    pieces = R._pieces([para.strip(), para.strip(), "short."])
+    pieces = R.pack([para.strip(), para.strip(), "short."])
     assert [first for first, _ in pieces] == [0, 1]
-    assert all(len(t) <= R.MAX_CHARS + 500 for _, t in pieces)
+    assert all(len(t) <= scan_text.MAX_CHARS + 500 for _, t in pieces)
 
 
 # --------------------------------------------------------------------------- frozen text

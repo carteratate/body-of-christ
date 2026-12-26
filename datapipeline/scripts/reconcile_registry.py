@@ -37,6 +37,7 @@ adapter change is done, and commits the registry with that change.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import os
 import sys
@@ -181,7 +182,7 @@ def main(argv: list[str] | None = None) -> int:
     kept += found
     problems += unexplained
     kept.sort(key=lambda e: (e["document_id"], e["anchor"]))
-    updated = registry.WorkRegistry(reg.works, rec.rows, rec.redirects, reg.removals, kept, held_texts=reg.held_texts)
+    updated = dataclasses.replace(reg, passages=rec.rows, redirects=rec.redirects, kept_text=kept)
     problems += registry.validate(updated)
 
     before = {r["passage_id"]: r["status"] for r in reg.passages}

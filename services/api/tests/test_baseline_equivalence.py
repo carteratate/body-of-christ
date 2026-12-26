@@ -27,7 +27,6 @@ def test_cohere_modes_do_get_budget_derived_sizing():
     assert k is not None and top_n == settings.cohere_max_pool
 
 
-@pytest.mark.asyncio
 @pytest.mark.parametrize("quota", [3, 4, 5])
 async def test_retrieve_vector_without_k_uses_the_default_limit(quota):
     """Pipelines always pass k; a direct caller that omits it gets
@@ -46,7 +45,6 @@ async def test_retrieve_vector_without_k_uses_the_default_limit(quota):
     assert limits and set(limits) == {quota * settings.candidate_multiplier}
 
 
-@pytest.mark.asyncio
 async def test_retrieve_vector_with_k_overrides_the_default_limit():
     from app.rag.steps import retrieve_vector
 
