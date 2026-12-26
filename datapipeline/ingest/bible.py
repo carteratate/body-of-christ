@@ -174,76 +174,59 @@ _XREF_RE = re.compile(r"\\x\s.*?\\x\*", re.DOTALL)
 #   \w  word|strong="H1234"\w*   (regular)
 #   \+w word|strong="G1234"\+w*  (nested, used inside \wj ... \wj*)
 _STRONGS_RE = re.compile(r"\\\+?w\s+([^|\\]+?)\s*\|[^*\\]*\\\+?w\*")
-_MARKER_RE = re.compile(r"\\[a-zA-Z0-9*+]+\s*")
+# A character marker takes no room of its own: an opening one ends at its first space, a
+# closing one ("\wj*") has none, so a quotation mark after it stays on its word.
+_MARKER_RE = re.compile(r"\\\+?[a-zA-Z0-9]+(?:\*|\s?)")
+# "\v 15-16": WEB-C leaves both verses out and says so in a note. Read as its first verse.
+_VERSE_RE = re.compile(r"^\\v\s+(\d+)(?:-\d+)?\s*(.*)")
+# A line whose text is a heading, a title or a speaker's name ("\sp Friends"), not verse
+# text. The verse goes on after it, as it does after a stanza break ("\b").
+_NOT_VERSE_TEXT_RE = re.compile(r"^\\(id|ide|h|toc\d*|mt\d*|imt\d*|ms\d*|mr|s\d*|sr|r|d|sp|cl)\b")
+_RULE_RE = re.compile(r"—{3,}")     # a printed rule between sections (2 Maccabees 2:18)
 _WS_RE = re.compile(r"\s+")
+
+
+def _note_gap(note: re.Match) -> str:
+    """What a removed note leaves: nothing, or a space where it was all that stood between
+    two words (Esther 1:1, 8:13)."""
+    before, after = note.string[:note.start()][-1:], note.string[note.end():][:1]
+    return " " if before.isalpha() and after.isalpha() else ""
 
 
 def _clean_usfm_text(raw: str) -> str:
     """Strip all USFM markup from a raw line fragment, returning plain text."""
     # Remove footnotes and cross-references (including their content).
-    text = _FOOTNOTE_RE.sub("", raw)
+    text = _FOOTNOTE_RE.sub(_note_gap, raw)
     text = _XREF_RE.sub("", text)
     # Expand Strong's markup to just the word.
     text = _STRONGS_RE.sub(r"\1", text)
     # Strip all remaining backslash markers.
-    text = _MARKER_RE.sub(" ", text)
+    text = _MARKER_RE.sub("", text)
     return _WS_RE.sub(" ", text).strip()
 
 
 def parse_usfm_file(path: str) -> dict[tuple[int, int], str]:
     """Parse one USFM file and return a dict of {(chapter, verse): cleaned_text}.
 
-    Multi-line verses are joined with a single space.
-    Lines that carry no verse data (\\p, \\q1, chapter markers, etc.) are ignored
-    unless they are continuation lines for the current verse.
+    A verse runs to the next verse or chapter marker: its lines, across paragraph, poetry
+    and stanza breaks, are joined with a single space. Headings, titles, speaker names and
+    printed rules are left out.
     """
     verses: dict[tuple[int, int], str] = {}
-    current_chapter: int = 0
-    current_verse: int | None = None
+    chapter = 0
+    key: tuple[int, int] | None = None
 
     with open(path, encoding="utf-8", errors="replace") as fh:
-        for raw_line in fh:
-            line = raw_line.rstrip("\n\r")
-
-            # Chapter marker: \c N
-            c_match = re.match(r"^\\c\s+(\d+)", line)
-            if c_match:
-                current_chapter = int(c_match.group(1))
-                current_verse = None
-                continue
-
-            # Verse marker: \v N text...
-            v_match = re.match(r"^\\v\s+(\d+)\s*(.*)", line)
-            if v_match and current_chapter > 0:
-                current_verse = int(v_match.group(1))
-                rest = v_match.group(2)
-                text = _clean_usfm_text(rest)
-                key = (current_chapter, current_verse)
-                verses[key] = text
-                continue
-
-            # Continuation line for current verse (non-empty, not a new marker block).
-            # Lines starting with a backslash marker that introduce structure (\\p, \\q*)
-            # may still carry text after the marker tag — we only skip if they produce
-            # no text at all after cleaning.
-            if current_verse is not None and current_chapter > 0:
-                # Skip pure structural markers with no text payload.
-                # A line is continuation if it's not a new \\c / \\v / \\id header.
-                # A numbered heading (\\s1, \\ms1) is structural too: WEB-C's
-                # "THE SONG OF THE THREE HOLY CHILDREN" followed Daniel 3:23 (1.4a).
-                if re.match(r"^\\(id|ide|h|toc|mt|imt|ms\d*|mr|s\d*|sr|r|d|sp|b|li|lim|cls)\b",
-                            line):
-                    # These are always structural — reset verse context.
-                    current_verse = None
-                    continue
-                cleaned = _clean_usfm_text(line)
-                if cleaned:
-                    key = (current_chapter, current_verse)
-                    if key in verses:
-                        verses[key] = verses[key] + " " + cleaned
-                    else:
-                        verses[key] = cleaned
-
+        for line in fh:
+            if m := re.match(r"^\\c\s+(\d+)", line):
+                chapter, key = int(m.group(1)), None
+            elif chapter and (m := _VERSE_RE.match(line)):
+                key = (chapter, int(m.group(1)))
+                verses[key] = _clean_usfm_text(m.group(2))
+            elif key is not None and not _NOT_VERSE_TEXT_RE.match(line):
+                text = _clean_usfm_text(line)
+                if text and not _RULE_RE.fullmatch(text):
+                    verses[key] = f"{verses[key]} {text}".strip()
     return verses
 
 
@@ -310,7 +293,7 @@ def parse_usfm_paragraph_starts(path: str) -> set[tuple[int, int]]:
                 continue
             if not chapter:
                 continue
-            if m := re.match(r"^\\v\s+(\d+)\s*(.*)", line):
+            if m := _VERSE_RE.match(line):
                 if verse is not None and close_verse():
                     pending = True
                 verse = int(m.group(1))

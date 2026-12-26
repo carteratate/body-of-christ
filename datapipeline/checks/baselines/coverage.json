@@ -1,7 +1,7 @@
 {
  "measured_on": {
   "apostolic-exhortations": "feat/papal-sweep-3 9baa72fc",
-  "bible": "feat/1.4a-bible-every-verse 66c7561",
+  "bible": "fix/bible-cut-verses 42646ee4",
   "canon-law": "feat/400-canon-868-ore 024d6ee",
   "catechism": "worktree-bridge-cse_01MzvQVhQofyfUudPetZQnd3 7ae3d38",
   "church-fathers": "worktree-bridge-cse_01MzvQViEs9wBfe6rarDy8XB 7e34df7",
@@ -155,119 +155,119 @@
    "pct": 99.89
   },
   "bible/eng-web-c_usfm/02-GENeng-web-c.usfm": {
-   "body_chars": 180996,
-   "covered_chars": 180996,
+   "body_chars": 179842,
+   "covered_chars": 179842,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/03-EXOeng-web-c.usfm": {
-   "body_chars": 157153,
-   "covered_chars": 157153,
+   "body_chars": 157073,
+   "covered_chars": 157073,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/04-LEVeng-web-c.usfm": {
-   "body_chars": 117492,
-   "covered_chars": 117492,
+   "body_chars": 117489,
+   "covered_chars": 117489,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/05-NUMeng-web-c.usfm": {
-   "body_chars": 163347,
-   "covered_chars": 163347,
+   "body_chars": 163168,
+   "covered_chars": 163168,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/06-DEUeng-web-c.usfm": {
-   "body_chars": 137116,
-   "covered_chars": 137116,
+   "body_chars": 137067,
+   "covered_chars": 137067,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/07-JOSeng-web-c.usfm": {
-   "body_chars": 92892,
-   "covered_chars": 92892,
+   "body_chars": 92834,
+   "covered_chars": 92834,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/08-JDGeng-web-c.usfm": {
-   "body_chars": 91952,
-   "covered_chars": 91870,
-   "pct": 99.91
+   "body_chars": 91675,
+   "covered_chars": 91675,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/09-RUTeng-web-c.usfm": {
-   "body_chars": 12281,
-   "covered_chars": 12281,
+   "body_chars": 12190,
+   "covered_chars": 12190,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/10-1SAeng-web-c.usfm": {
-   "body_chars": 120164,
-   "covered_chars": 120050,
-   "pct": 99.91
+   "body_chars": 119572,
+   "covered_chars": 119572,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/11-2SAeng-web-c.usfm": {
-   "body_chars": 98790,
-   "covered_chars": 98790,
+   "body_chars": 98188,
+   "covered_chars": 98188,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/12-1KIeng-web-c.usfm": {
-   "body_chars": 118603,
-   "covered_chars": 118603,
+   "body_chars": 118232,
+   "covered_chars": 118232,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/13-2KIeng-web-c.usfm": {
-   "body_chars": 113810,
-   "covered_chars": 113810,
+   "body_chars": 112878,
+   "covered_chars": 112878,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/14-1CHeng-web-c.usfm": {
-   "body_chars": 103624,
-   "covered_chars": 103624,
+   "body_chars": 103614,
+   "covered_chars": 103614,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/15-2CHeng-web-c.usfm": {
-   "body_chars": 131883,
-   "covered_chars": 131883,
+   "body_chars": 131779,
+   "covered_chars": 131779,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/16-EZReng-web-c.usfm": {
-   "body_chars": 38209,
-   "covered_chars": 38111,
-   "pct": 99.74
+   "body_chars": 38208,
+   "covered_chars": 38208,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/17-NEHeng-web-c.usfm": {
-   "body_chars": 53343,
-   "covered_chars": 53343,
+   "body_chars": 53196,
+   "covered_chars": 53196,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/19-JOBeng-web-c.usfm": {
-   "body_chars": 84703,
-   "covered_chars": 84671,
-   "pct": 99.96
+   "body_chars": 84646,
+   "covered_chars": 84646,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/20-PSAeng-web-c.usfm": {
-   "body_chars": 196485,
-   "covered_chars": 196401,
-   "pct": 99.96
+   "body_chars": 196136,
+   "covered_chars": 196136,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/21-PROeng-web-c.usfm": {
-   "body_chars": 73638,
-   "covered_chars": 73514,
-   "pct": 99.83
+   "body_chars": 73634,
+   "covered_chars": 73634,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/22-ECCeng-web-c.usfm": {
-   "body_chars": 26855,
-   "covered_chars": 26855,
+   "body_chars": 26831,
+   "covered_chars": 26831,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/23-SNGeng-web-c.usfm": {
-   "body_chars": 12127,
-   "covered_chars": 11837,
-   "pct": 97.61
+   "body_chars": 12126,
+   "covered_chars": 12126,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/24-ISAeng-web-c.usfm": {
-   "body_chars": 177045,
-   "covered_chars": 176587,
-   "pct": 99.74
+   "body_chars": 176933,
+   "covered_chars": 176933,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/25-JEReng-web-c.usfm": {
-   "body_chars": 209291,
-   "covered_chars": 209203,
-   "pct": 99.96
+   "body_chars": 209148,
+   "covered_chars": 209148,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/26-LAMeng-web-c.usfm": {
    "body_chars": 15941,
@@ -275,158 +275,158 @@
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/27-EZKeng-web-c.usfm": {
-   "body_chars": 191226,
-   "covered_chars": 191226,
+   "body_chars": 191112,
+   "covered_chars": 191112,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/29-HOSeng-web-c.usfm": {
    "body_chars": 25225,
-   "covered_chars": 25185,
-   "pct": 99.84
+   "covered_chars": 25225,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/30-JOLeng-web-c.usfm": {
-   "body_chars": 9625,
-   "covered_chars": 9625,
+   "body_chars": 9623,
+   "covered_chars": 9623,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/31-AMOeng-web-c.usfm": {
-   "body_chars": 20478,
-   "covered_chars": 20478,
+   "body_chars": 20443,
+   "covered_chars": 20443,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/32-OBAeng-web-c.usfm": {
-   "body_chars": 3091,
-   "covered_chars": 3091,
+   "body_chars": 3062,
+   "covered_chars": 3062,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/33-JONeng-web-c.usfm": {
-   "body_chars": 6092,
-   "covered_chars": 6092,
+   "body_chars": 6088,
+   "covered_chars": 6088,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/34-MICeng-web-c.usfm": {
-   "body_chars": 14637,
-   "covered_chars": 14637,
+   "body_chars": 14614,
+   "covered_chars": 14614,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/35-NAMeng-web-c.usfm": {
-   "body_chars": 5675,
-   "covered_chars": 5675,
+   "body_chars": 5650,
+   "covered_chars": 5650,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/36-HABeng-web-c.usfm": {
-   "body_chars": 6978,
-   "covered_chars": 6915,
-   "pct": 99.1
+   "body_chars": 6960,
+   "covered_chars": 6960,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/37-ZEPeng-web-c.usfm": {
-   "body_chars": 7853,
-   "covered_chars": 7853,
+   "body_chars": 7852,
+   "covered_chars": 7852,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/38-HAGeng-web-c.usfm": {
-   "body_chars": 5393,
-   "covered_chars": 5393,
+   "body_chars": 5392,
+   "covered_chars": 5392,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/39-ZECeng-web-c.usfm": {
-   "body_chars": 30644,
-   "covered_chars": 30644,
+   "body_chars": 30511,
+   "covered_chars": 30511,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/40-MALeng-web-c.usfm": {
-   "body_chars": 8651,
-   "covered_chars": 8651,
+   "body_chars": 8579,
+   "covered_chars": 8579,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/41-TOBeng-web-c.usfm": {
-   "body_chars": 33433,
-   "covered_chars": 33433,
+   "body_chars": 33186,
+   "covered_chars": 33186,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/42-JDTeng-web-c.usfm": {
-   "body_chars": 57021,
-   "covered_chars": 57021,
+   "body_chars": 56971,
+   "covered_chars": 56971,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/43-ESGeng-web-c.usfm": {
-   "body_chars": 38143,
-   "covered_chars": 38143,
+   "body_chars": 38083,
+   "covered_chars": 38083,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/45-WISeng-web-c.usfm": {
-   "body_chars": 55956,
-   "covered_chars": 55757,
-   "pct": 99.64
+   "body_chars": 55954,
+   "covered_chars": 55954,
+   "pct": 100.0
   },
   "bible/eng-web-c_usfm/46-SIReng-web-c.usfm": {
-   "body_chars": 133420,
-   "covered_chars": 133384,
+   "body_chars": 133415,
+   "covered_chars": 133379,
    "pct": 99.97
   },
   "bible/eng-web-c_usfm/47-BAReng-web-c.usfm": {
-   "body_chars": 25415,
-   "covered_chars": 25415,
+   "body_chars": 25414,
+   "covered_chars": 25414,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/52-1MAeng-web-c.usfm": {
-   "body_chars": 118055,
-   "covered_chars": 118055,
+   "body_chars": 118023,
+   "covered_chars": 118023,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/53-2MAeng-web-c.usfm": {
-   "body_chars": 91127,
-   "covered_chars": 91127,
+   "body_chars": 91095,
+   "covered_chars": 91095,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/66-DAGeng-web-c.usfm": {
-   "body_chars": 78310,
-   "covered_chars": 78310,
+   "body_chars": 78214,
+   "covered_chars": 78214,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/70-MATeng-web-c.usfm": {
-   "body_chars": 117150,
-   "covered_chars": 117150,
+   "body_chars": 116512,
+   "covered_chars": 116512,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/71-MRKeng-web-c.usfm": {
-   "body_chars": 72975,
-   "covered_chars": 72975,
+   "body_chars": 72542,
+   "covered_chars": 72542,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/72-LUKeng-web-c.usfm": {
-   "body_chars": 124358,
-   "covered_chars": 124358,
+   "body_chars": 123866,
+   "covered_chars": 123866,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/73-JHNeng-web-c.usfm": {
-   "body_chars": 92775,
-   "covered_chars": 92775,
+   "body_chars": 92294,
+   "covered_chars": 92294,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/74-ACTeng-web-c.usfm": {
-   "body_chars": 122307,
-   "covered_chars": 122307,
+   "body_chars": 122048,
+   "covered_chars": 122048,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/75-ROMeng-web-c.usfm": {
-   "body_chars": 48329,
-   "covered_chars": 48329,
+   "body_chars": 48328,
+   "covered_chars": 48328,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/76-1COeng-web-c.usfm": {
-   "body_chars": 46561,
-   "covered_chars": 46561,
+   "body_chars": 46560,
+   "covered_chars": 46560,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/77-2COeng-web-c.usfm": {
-   "body_chars": 31001,
-   "covered_chars": 31001,
+   "body_chars": 30999,
+   "covered_chars": 30999,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/78-GALeng-web-c.usfm": {
-   "body_chars": 15897,
-   "covered_chars": 15897,
+   "body_chars": 15896,
+   "covered_chars": 15896,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/79-EPHeng-web-c.usfm": {
@@ -475,13 +475,13 @@
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/88-HEBeng-web-c.usfm": {
-   "body_chars": 36586,
-   "covered_chars": 36586,
+   "body_chars": 36584,
+   "covered_chars": 36584,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/89-JASeng-web-c.usfm": {
-   "body_chars": 11274,
-   "covered_chars": 11274,
+   "body_chars": 11273,
+   "covered_chars": 11273,
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/90-1PEeng-web-c.usfm": {
@@ -515,8 +515,8 @@
    "pct": 100.0
   },
   "bible/eng-web-c_usfm/96-REVeng-web-c.usfm": {
-   "body_chars": 57438,
-   "covered_chars": 57438,
+   "body_chars": 57414,
+   "covered_chars": 57414,
    "pct": 100.0
   },
   "canon-law/cic_lib1-cann1-6_en.html": {
