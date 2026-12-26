@@ -11,6 +11,7 @@ import { trackGuestClaim } from "@/lib/analytics";
 import { whenIdle } from "@/lib/whenIdle";
 import { claimMovedWork } from "@/lib/analytics-rules";
 import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-style";
+import { writeThemeCookie } from "@/lib/theme-cookie";
 import { MobileTopBar } from "./MobileTopBar";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
 import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
@@ -527,10 +528,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, [loadSearchHistory, searchExperienceSlot, transferGuestActivity]);
 
+  // The account's theme, whichever device chose it, and the cookie copy the server render
+  // reads (app/layout.tsx), so this browser's next page load starts in it.
   useEffect(() => {
     const theme = preferences?.theme;
     if (!theme) return;
     document.documentElement.setAttribute("data-theme", theme);
+    writeThemeCookie(theme);
   }, [preferences?.theme]);
 
   // The account's result card style is what the cards read (lib/result-card-style.ts).
