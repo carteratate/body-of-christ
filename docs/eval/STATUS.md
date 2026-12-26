@@ -8,7 +8,8 @@ Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.m
 next is his choice. Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 
 - **010, GPT-6 Luna's reasoning settings** ($1.62, 30 new questions): medium is clearly better than GPT-5.6 Luna (+2.1 of 100) at about half the
-  ranking cost, but takes about 4 seconds longer. Low and none are faster and about level. [`experiment-010.md`](experiment-010.md).
+  ranking cost, but takes about 4 seconds longer. By the rule fixed beforehand it could not replace production, being slower; Carter chose it
+  knowing that. Low and none are faster and about level. [`experiment-010.md`](experiment-010.md).
 
 - **008, the relevance threshold** (no API money): GPT-6 Luna trails GPT-6.1 Terra because it orders passages less well, not because of the
   threshold. Lowering Luna's threshold makes its lists worse; raising it is unproven. Keep 0.30 for every model.
@@ -36,6 +37,7 @@ untouched. Results: [`experiment-006.md`](experiment-006.md).
 | `smoke-5` ⊂ `development-30` ⊂ `development-75` | 5, 30 | the stages of an experiment |
 | `stability-10` ⊂ `development-30` | 10 | Experiment 006's repeated answers: how much the ranking model varies |
 | `screening-10` ⊂ `development-30` | 10 | Experiment 007's first look at each model |
+| `fresh-30` ⊂ `development-75` | 30 | Experiment 010. Shares no question with `development-30` |
 | `smoke-10` | 10 | earlier runs; not part of the split |
 | `full-100` | 100 | both sets together |
 
