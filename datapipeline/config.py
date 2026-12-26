@@ -109,9 +109,8 @@ class Settings:
     # --- Pass 1 takeaway pilot ---
     # When on: MergedFacet.working_text (Pass 1's raw working treatment) is
     # persisted alongside the takeaway (cache.enrichment + Qdrant facets payload)
-    # for pilot-batch review (scripts/pass1_pilot_diff_report.py). When off
-    # (default, for full runs): working_text is dropped at merge time — never
-    # embedded, never persisted downstream.
+    # for pilot-batch review. When off (default, for full runs): working_text is
+    # dropped at merge time — never embedded, never persisted downstream.
     PILOT_MODE: bool = False
 
     # --- Batch telemetry (non-blocking; enrichment/telemetry.py) ---

@@ -27,17 +27,13 @@ QDRANT_WRITE_COLLECTION. A dry run reads that collection if set, otherwise the l
    UNRELATED to its Postgres row: a footnote ("Cf. Phil. 4:4-5; Ps. 145:18.") or an
    off-by-one passage. The VECTOR was embedded from that other text, and
    `set_payload` cannot change a vector — so a content sync makes those passages
-   retrievable by text they no longer display. Only a re-embed fixes that.
+   retrievable by text they no longer display. Only a re-embed fixes that, and a
+   publish does it: its stage embeds again every passage whose `embed_sha256` changed.
    The other 30 drifts (20 trailing-boilerplate strips across councils, encyclicals,
    papal-documents and apostolic-exhortations; 10 summa edits) are the same passage
    and ARE safely fixed by this sync.
 
 `--allow-content-sync` is required to apply either.
-
-⚠️  ORDERING: run `scripts/reembed_drifted_vectors.py` BEFORE this. That tool
-classifies on the very field this sync overwrites, so syncing first destroys the
-evidence for 54 broken points — silently, since the re-embed would still report a
-healthy-looking selection afterwards.
 
 `--fields structural` (the default: `unit_label` + `chapter_key`) is additive TODAY,
 because no point currently carries either field — verified by a full payload census
@@ -178,7 +174,7 @@ async def main(collections: list[str], fields: tuple[str, ...],
                           f"First ids: {report.orphaned[:5]}")
                 if report.unvectorised:
                     print(f"    ⚠️  {len(report.unvectorised)} row(s) with no Qdrant point — "
-                          f"NOT written; these are reachable only by FTS until re-embedded")
+                          f"NOT written; these are reachable only by FTS until a publish embeds them")
                 for name, ids in sorted(report.blank_in_source.items()):
                     print(f"    ⚠️  {len(ids)} row(s) hold a blank {name!r} in Postgres while "
                           f"Qdrant holds text — never written, whatever --fields is set to, "
@@ -224,17 +220,12 @@ CONTENT_HAZARD = (
     "text UNRELATED to the Postgres row (a footnote, 'Cf. Phil. 4:4-5; Ps. 145:18.', "
     "or an off-by-one passage). Their VECTORS were embedded from that other text and "
     "set_payload cannot change a vector, so syncing content makes those passages "
-    "retrievable by text they no longer display. Only a re-embed fixes them.\n"
+    "retrievable by text they no longer display. Only a re-embed fixes them: publish "
+    "the collection instead.\n"
     "The remaining 30 drifts (20 trailing-boilerplate strips across councils, "
     "encyclicals, papal-documents and apostolic-exhortations, plus 10 summa edits) "
     "are the same passage and ARE safely fixed by this sync.\n"
-    "  3. ORDERING — run `scripts/reembed_drifted_vectors.py` FIRST. This sync "
-    "overwrites Qdrant `content`, which is the signal that tool classifies on. "
-    "Simulated live, syncing first makes 54 points permanently undetectable (25 "
-    "content_unrelated, 17 of them Gaudete in Domino; all 29 minor_text) — and the "
-    "re-embed would still report selected=296 rather than nothing-to-do, so the loss "
-    "is silent.\n"
-    "Pass --allow-content-sync only once (1), (2) and (3) are addressed."
+    "Pass --allow-content-sync only once (1) and (2) are addressed."
 )
 
 
@@ -285,7 +276,7 @@ if __name__ == "__main__":
     ap.add_argument("--fields", choices=["structural", "content", "all"],
                     default="structural",
                     help="structural = unit_label + chapter_key — additive today (no point carries either field). Does NOT change search results on the healthy path: fetch_positions already backfills chapter_key for every Qdrant candidate. Its benefit is insurance for the DEGRADED path, where that backfill is skipped and dedup falls back to the coarser per-title grain; "
-                         "content = content only (see the ordering constraint above); "
+                         "content = content only (not safe on its own: see the hazards above); "
                          "all = both")
     ap.add_argument("--apply", action="store_true",
                     help="actually write; omit for a dry run")

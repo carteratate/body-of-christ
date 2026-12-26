@@ -76,8 +76,8 @@ def main(
 
 
 def _catechism_report() -> int:
-    """The US-edition alignment and live identity report (#279, B4). Exit 1 when it
-    finds something Carter must decide before a publish."""
+    """The US-edition alignment report (#279, B4). Exit 1 when it finds something
+    Carter must decide before a publish."""
     from checks import catechism_us
 
     out, result = catechism_us.write()

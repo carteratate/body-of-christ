@@ -1031,10 +1031,6 @@ def commentary_blocks(canon) -> tuple[list, list]:
     return own, blocks[at:]
 
 
-def canons_heading(canon) -> list:
-    return [b for b in direct_blocks(canon) if _block_text(b).startswith(_CANONS_HEADING)]
-
-
 class _FathersEditor(Editor):
     """Rule G (1.8a), and, in the works that need it, only the paragraphs that are the
     work's own text (1.8c): the shorter Ignatian recension, Peter's canons without their

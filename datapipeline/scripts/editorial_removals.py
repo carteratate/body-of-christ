@@ -26,8 +26,8 @@ word (`ingest.editorial.judgments`), unless `NOT_JUDGMENTS` records that the sen
 read and is not one. Each judgment is copied into its work's
 `attribution.editorial_judgments` in works.json with the verdict `VERDICTS` gives it
 (rule G: judgments first). `--dry-run` prints the counts and the judgments found.
-Run so, it writes 1.8a's entries. `clement_registry.py`, `incarnation_registry.py` and
-`npnf_registry.py` call `generate` and `plan` for their own items' files.
+Run so, it writes 1.8a's entries. `clement_registry.py` and `npnf_registry.py`
+call `generate` and `plan` for their own items' files.
 """
 from __future__ import annotations
 

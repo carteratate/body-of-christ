@@ -399,7 +399,6 @@ def test_make_ref_two_consecutive():
 # US edition (issue #279): fixtures tests/fixtures/ccc_min.json + ccc_us_min.json
 # ---------------------------------------------------------------------------
 
-import copy  # noqa: E402
 import json  # noqa: E402
 
 import pytest  # noqa: E402
@@ -506,7 +505,7 @@ def test_report_reconstructs_and_classifies(us_build):
     from checks import catechism_us as report
 
     source = json.load(open(_SRC, encoding="utf-8"))
-    result = report.report(us_build, source, None)
+    result = report.report(us_build, source)
     assert result["reconstruction"]["in_order"]
     assert result["reconstruction"]["missing_us_items"] == []
     assert result["reconstruction"]["repeated"] == []
@@ -516,51 +515,6 @@ def test_report_reconstructs_and_classifies(us_build):
     assert [x["new"] for x in result["headings"]["fuzzy"]] == ["The Decalogue and the natural law"]
     assert len(result["headings"]["unmatched_lines"]) == 2
     assert report.stops(result) == []
-
-
-def _in_brief_fixture(tmp_path):
-    def P(*els):
-        return {"attrs": {}, "elements": list(els)}
-    src = {"toc_link_tree": [{"id": f"toc-{k}", "children": []} for k in range(1, 5)],
-           "toc_nodes": {f"toc-{k}": {"text": "PROLOGUE"} for k in range(1, 5)},
-           "page_nodes": {
-        "toc-1": {"paragraphs": [P({"type": "ref-ccc", "ref_number": 1}, {"type": "text", "text": "First teaching."})]},
-        "toc-2": {"paragraphs": [P({"type": "text", "text": "IN BRIEF"}),
-                                 P({"type": "ref-ccc", "ref_number": 2}, {"type": "text", "text": "A first summary."})]},
-        "toc-3": {"paragraphs": [P({"type": "ref-ccc", "ref_number": 3}, {"type": "text", "text": "Second teaching."})]},
-        "toc-4": {"paragraphs": [P({"type": "text", "text": "IN BRIEF"}),
-                                 P({"type": "ref-ccc", "ref_number": 4}, {"type": "text", "text": "A second summary."})]},
-    }}
-    us = {"items": [
-        {"kind": "paragraph", "n": 1, "text": "First teaching.", "footnotes": []},
-        {"kind": "heading", "style": "subhead", "text": "IN BRIEF", "footnotes": []},
-        {"kind": "paragraph", "n": 2, "text": "A first summary.", "footnotes": []},
-        {"kind": "paragraph", "n": 3, "text": "Second teaching.", "footnotes": []},
-        {"kind": "heading", "style": "subhead", "text": "IN BRIEF", "footnotes": []},
-        {"kind": "paragraph", "n": 4, "text": "A second summary.", "footnotes": []},
-    ]}
-    (tmp_path / "src.json").write_text(json.dumps(src))
-    (tmp_path / "us.json").write_text(json.dumps(us))
-    return str(tmp_path / "src.json"), str(tmp_path / "us.json"), src
-
-
-def test_live_openings_walk_forward_past_a_repeated_heading(tmp_path, monkeypatch):
-    from checks import catechism_us as report
-
-    monkeypatch.setattr(_catechism, "_MIN_CONTENT", 1)
-    src_path, us_path, source = _in_brief_fixture(tmp_path)
-    build = _catechism.build(src_path, us_path)
-    contents = [p.content for p in build.document.passages]
-    assert contents[1].startswith("IN BRIEF") and contents[3].startswith("IN BRIEF")
-    live = [{"anchor": p.anchor, "position": p.position, "content": p.content}
-            for p in build.document.passages]
-    identity = report.openings(build, source, live)
-    assert identity["opens_differently"] == [] and identity["removed"] == []
-    # Moving the second summary under the first heading must be caught, which a
-    # first-match lookup of "IN BRIEF" would not do.
-    moved = copy.deepcopy(live)
-    moved[3]["anchor"], moved[1]["anchor"] = moved[1]["anchor"], moved[3]["anchor"]
-    assert report.openings(build, source, moved)["opens_differently"]
 
 
 _PAGE = """
@@ -628,6 +582,17 @@ def _head(text, kind="heading"):
     # A US heading always carries its style, which sets its mark's level (issue #445).
     style = {"style": "head"} if kind == "heading" else {}
     return {"kind": kind, "text": text, "footnotes": [], **style}
+
+
+def test_a_repeated_heading_stays_with_its_own_paragraph(tmp_path):
+    """Two "IN BRIEF" lines: each opens the summary after it, not the first one twice."""
+    build = _mini(tmp_path,
+                  [(1, "First teaching."), "IN BRIEF", (2, "A first summary."),
+                   (3, "Second teaching."), "IN BRIEF", (4, "A second summary.")],
+                  [_para(1, "First teaching."), _head("IN BRIEF"), _para(2, "A first summary."),
+                   _para(3, "Second teaching."), _head("IN BRIEF"), _para(4, "A second summary.")])
+    assert [(m.after, [h.item["text"] for h in m.headings]) for m in build.alignment.matches
+            if m.headings] == [(1, ["IN BRIEF"]), (3, ["IN BRIEF"])]
 
 
 def test_two_headings_on_one_source_line_split_at_the_dash(tmp_path):

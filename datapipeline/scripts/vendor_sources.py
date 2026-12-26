@@ -10,6 +10,7 @@ then read these local files instead of hitting the network at ingest time
     cd datapipeline && python3 scripts/vendor_sources.py --collection all
 
 Idempotent: skips a file that already exists unless --force is given.
+`scripts/source_lock.py --verify` checks the files on disk against their locked hashes.
 """
 from __future__ import annotations
 
@@ -1147,7 +1148,7 @@ def vendor_canon_law(force: bool) -> None:
             print("  ABORT: could not fetch canon-law index", file=sys.stderr)
             return
         _save(d, "cic_index_en.html", index, force)
-        # Listed so `--verify` can check it too. It is the page every other entry is
+        # Listed so its hash is recorded too. It is the page every other entry is
         # discovered FROM, so silent drift here changes which canons get vendored at all.
         # `parsed: False` marks it as provenance rather than content — `canon_law.py`
         # never reads it.
@@ -1229,39 +1230,6 @@ def _update_source_lock(collection: str) -> None:
     print(f"  source_lock.json: {locked} entries for {collection}")
 
 
-def verify_manifest(coll_dir: str, name: str = "manifest.json") -> list[str]:
-    """Re-hash every file a manifest names; return one message per mismatch.
-
-    Answers the question the manifest alone cannot: is what is on disk still what was
-    fetched? Entries written before hashing was added are reported as unverifiable
-    rather than silently passing.
-    """
-    path = os.path.join(coll_dir, name)
-    if not os.path.exists(path):
-        return [f"{name}: missing"]
-    problems: list[str] = []
-    entries = json.load(open(path, encoding="utf-8"))
-    # A text in several pages names its other pages in `parts` (the first is its own).
-    entries = entries + [p for e in entries for p in e.get("parts", [])
-                         if p.get("file") != e.get("file")]
-    for entry in entries:
-        fname = entry.get("file")
-        if not fname:
-            continue
-        fpath = os.path.join(coll_dir, fname)
-        if not os.path.exists(fpath):
-            problems.append(f"{fname}: in manifest, missing on disk")
-        elif "sha256" not in entry:
-            problems.append(f"{fname}: no recorded hash — cannot verify")
-        elif hashlib.sha256(open(fpath, "rb").read()).hexdigest() != entry["sha256"]:
-            problems.append(f"{fname}: content differs from the manifest hash")
-    on_disk = {f for f in os.listdir(coll_dir) if not f.endswith(".json")}
-    named = {e.get("file") for e in entries}
-    for extra in sorted(on_disk - named):
-        problems.append(f"{extra}: on disk, absent from the manifest")
-    return problems
-
-
 VENDORS = {
     "church-fathers": vendor_church_fathers,
     "medieval": vendor_medieval,
@@ -1279,26 +1247,9 @@ VENDORS = {
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--collection", required=True, choices=list(VENDORS) + ["all"])
-    ap.add_argument("--verify", action="store_true",
-                    help="re-hash the files a manifest names and report drift, without "
-                         "fetching anything")
     ap.add_argument("--force", action="store_true", help="re-download even if file exists")
     a = ap.parse_args()
     targets = list(VENDORS) if a.collection == "all" else [a.collection]
-    if a.verify:
-        failures = 0
-        for c in targets:
-            coll_dir = os.path.join(_SOURCES, c)
-            name = "pages.json" if c == "canon-law" else "manifest.json"
-            print(f"== {c} ==")
-            problems = verify_manifest(coll_dir, name)
-            for problem in problems:
-                print(f"  ✗ {problem}")
-            if problems:
-                failures += 1
-            else:
-                print("  ok")
-        raise SystemExit(1 if failures else 0)
     for c in targets:
         print(f"== {c} ==")
         VENDORS[c](a.force)
