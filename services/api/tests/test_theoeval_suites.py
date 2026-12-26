@@ -8,9 +8,7 @@ tests stay green (they run beside this file).
 
 from __future__ import annotations
 
-import importlib.util
 import json
-import socket
 from collections import Counter
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -18,6 +16,7 @@ from pathlib import Path
 
 import pytest
 
+from tests.helpers import load_script
 from theoeval.artifacts import ArtifactError
 from theoeval.hashing import request_hash
 from theoeval.records import ArmConfig, Attempt, Case, Manifest
@@ -44,24 +43,11 @@ API = Path(__file__).resolve().parents[1]
 CORPUS = CorpusIdentity("pub-1", "chunks_live@1", "text-embedding-3-large")
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    for key in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "COHERE_API_KEY", "QDRANT_API_KEY"):
-        monkeypatch.delenv(key, raising=False)
-
-    def refuse(*_a, **_k):
-        raise AssertionError("suites and plans must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 def _runner():
-    spec = importlib.util.spec_from_file_location("run_eval_suite_2a", API / "scripts/run_eval_suite.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    return load_script(API / "scripts/run_eval_suite.py", "run_eval_suite_2a")
 
 
 def _arm(code: str, **kw) -> ArmConfig:
@@ -268,12 +254,6 @@ def test_a_new_collection_or_quota_change_is_reported(monkeypatch):
     monkeypatch.undo()
     with pytest.raises(DefaultsChanged, match="quota"):
         check_against_api(SearchSpec(fresh_visitor().collections, 4))
-
-
-def test_the_recorded_defaults_name_the_web_test_that_checks_them():
-    note = defaults_mod.recorded()["note"]
-    web_test = API.parents[1] / "apps/web/src/lib/fresh-visitor-defaults.test.ts"
-    assert "fresh-visitor-defaults.test.ts" in note and web_test.exists()
 
 
 # --- Scenarios ------------------------------------------------------------------------

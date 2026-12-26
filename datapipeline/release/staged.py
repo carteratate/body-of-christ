@@ -46,6 +46,7 @@ import publication  # noqa: E402
 from model import ContentsNode, Document, Passage, Work  # noqa: E402
 from release import report as release_report  # noqa: E402
 from writers import search_writer  # noqa: E402
+from writers.apply import USER_TABLES  # noqa: E402
 from writers.reader_writer import STAGED_TABLES  # noqa: E402
 
 # services/api/app/rag/dedup.py: two passages of one document within two positions whose
@@ -55,7 +56,6 @@ DEDUP_WINDOW = 2
 DEDUP_FLAG = 0.05
 # The checks that used to refuse a publish outright (publication._validate_build).
 MAX_SHRINK = 0.10
-USER_TABLES = ("retrievals", "bookmarks", "retrieval_labels", "guest_trial_retrievals")
 FACT_COLUMNS = ("title", "author", "year", "translation", "reader_access", "genre", "issuer",
                 "issuer_label", "date_display", "certainty", "attribution_note", "notes",
                 "source_credit", "clavis_ref", "superseded_by", "superseded_note", "form")
@@ -736,4 +736,4 @@ def _remap_registry(work_registry):
     return R.Registry(redirects=[r for r in work_registry.redirects if not r.get("closed_by")],
                       removals=work_registry.removals, supersedes=supersedes,
                       kept_text={e["passage_id"]: e["reason"] for e in work_registry.kept_text},
-                      enforce_redirects=True, per_piece=True)
+                      enforce_redirects=True)

@@ -113,8 +113,6 @@ async def _read(with_digest: bool) -> CorpusIdentity:
         collection = await resolve_read_target(client)
         info = await client.get_collection(collection)
         points = (await client.count(collection, exact=True)).count
-    except IdentityError:
-        raise
     except Exception as exc:
         # The type and Qdrant's own first line only: a connection error can hold a URL.
         raise Unreadable(f"the live corpus could not be read ({type(exc).__name__}). If the vector collection "

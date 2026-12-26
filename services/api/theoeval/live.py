@@ -67,7 +67,6 @@ import contextvars
 import dataclasses
 import logging
 import operator
-import subprocess
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterable, Mapping
 from dataclasses import dataclass, field
@@ -78,7 +77,8 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from unittest import mock
 
 from theoeval import discards
-from theoeval.artifacts import RunDir, latest_attempts, register_append_only
+from theoeval.artifacts import RunDir, git_sha, latest_attempts, register_append_only
+from theoeval.calibration.sources import TEXTS
 from theoeval.corpus_identity import IdentityError, Resolver, Unreadable, patiently, same_quick
 from theoeval.export import export_run
 from theoeval.hashing import passage_subject_hash, set_hash, sha256
@@ -136,12 +136,6 @@ def _forecast(plan: ExecutionPlan, cached_keys: frozenset[str], max_card_tokens:
     return fc.forecast(plan, cached_keys=cached_keys,
                        max_card_tokens=fc.MAX_CARD_TOKENS if max_card_tokens is None else max_card_tokens,
                        citation_tokens=None if citations is None else citations.worst_tokens)
-
-
-def _with(citations: CitationSetup | None) -> dict[str, Any]:
-    """``citations=`` for an item-budget call only when there is a setup, so a stand-in
-    budget without the parameter still drives a run without citation arms."""
-    return {} if citations is None else {"citations": citations}
 
 
 def _usd(value: float | Decimal | None) -> Decimal:
@@ -425,14 +419,6 @@ def paid_seams(session: PaidSession):
 # --- the manifest and the approval -----------------------------------------------------------
 
 
-def _git_sha() -> str:
-    try:
-        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True,
-                              cwd=Path(__file__).parent).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return "unknown"
-
-
 def manifest_for(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_by: str,
                  run_id: str, now: datetime | None = None,
                  max_card_tokens: int | None = None) -> Manifest:
@@ -444,7 +430,7 @@ def manifest_for(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authori
     scope = {**plan.manifest_scope(), "max_card_tokens": max_card_tokens}
     return Manifest(
         run_id=run_id, created_at=now or datetime.now(UTC), mode="paid", cap_usd=Decimal(str(cap_usd)),
-        authorized_by=authorized_by, git_sha=_git_sha(), suite=plan.suite, dataset_hash=plan.dataset_hash,
+        authorized_by=authorized_by, git_sha=git_sha(), suite=plan.suite, dataset_hash=plan.dataset_hash,
         subset_hash=plan.subset_hash, corpus_publication=plan.corpus.publication,
         vector_index=plan.corpus.vector_index, embedding_version=plan.corpus.embedding_version,
         collection_order=tuple(plan.defaults.collections), scope=scope, arms=plan.arms,
@@ -462,10 +448,6 @@ def _cap(value: Decimal | str | float | None) -> Decimal | None:
     if not cap.is_finite():
         raise PolicyRefused(f"cap {value!r} is not an amount of dollars")
     return cap
-
-
-def _remaining_plan(plan: ExecutionPlan, items: Iterable[PlanItem]) -> ExecutionPlan:
-    return dataclasses.replace(plan, items=tuple(items))
 
 
 def _unnamed(plan: ExecutionPlan) -> str:
@@ -499,7 +481,7 @@ def approval(plan: ExecutionPlan, *, cached_keys: frozenset[str] = frozenset(),
         reasons.append(f"unbounded: no pinned price for {fc.unpriced}")
     elif plan.items:
         start_needs = _ITEM_BUDGET(plan, plan.items[0], cached_keys=cached_keys,
-                                   max_card_tokens=max_card_tokens, **_with(citations)).total
+                                   max_card_tokens=max_card_tokens, citations=citations).total
     covers = None
     if cap is None:
         reasons.append("no cap given")
@@ -603,19 +585,14 @@ async def production_providers() -> AsyncIterator[None]:
 
 def _pipeline(arm, citations: CitationSetup | None = None):
     from app.rag.pipelines.registry import fastlane_arm
-    from theoeval.suites import plan as plan_module
+    from theoeval.suites.plan import registry_pipeline
 
     if arm.pipeline is None:
         return fastlane_arm(arm.code)
-    lookup = getattr(plan_module, "registry_pipeline", None)
-    if lookup is not None:
-        config = lookup(arm.pipeline)
-    else:
-        from app.rag.pipelines.registry import PIPELINES
-        config = PIPELINES.get(arm.pipeline)
+    config = registry_pipeline(arm.pipeline)
     if config is None:
         raise PolicyRefused(f"arm {arm.arm_id}: no pipeline {arm.pipeline!r}")
-    if getattr(config, "citation", None) is not None and citations is None:
+    if config.citation is not None and citations is None:
         # #728: a citation arm needs a proposer and passage rows (run_live's `citations`).
         # No live proposer port exists until Carter approves one, so the CLI passes none.
         raise PolicyRefused(f"arm {arm.arm_id}: a citation arm needs a citation setup "
@@ -635,7 +612,7 @@ def _check_capture_inputs(plan: ExecutionPlan) -> Mapping[str, Mapping[str, Any]
     """Every item's capture inputs, each rebuilding its key, or a refusal."""
     from theoeval.suites.fingerprints import stage_fingerprint
 
-    inputs: Mapping[str, Mapping[str, Any]] = getattr(plan, "capture_inputs", None) or {}
+    inputs = plan.capture_inputs
     missing = sorted({i.capture_key for i in plan.items} - set(inputs))
     if missing:
         raise PolicyRefused(f"this plan carries no capture inputs for {len(missing)} capture key(s), so "
@@ -712,7 +689,7 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
         _release(rd)
         export_run(rd)
     rec = recover(plan, attempts)
-    sheet = approval(_remaining_plan(plan, [r.item for r in rec.to_run]),
+    sheet = approval(dataclasses.replace(plan, items=tuple(r.item for r in rec.to_run)),
                      cached_keys=cache.keys("retrieval"), cap_usd=cap,
                      max_card_tokens=max_card_tokens, spent_usd=policy.spent, citations=citations)
     if not sheet["can_start"]:
@@ -750,9 +727,6 @@ def run_live(plan: ExecutionPlan, *, cap_usd: Decimal | str | float, authorized_
                               f"from the cache") from exc
     export_run(rd)
     return rd
-
-
-TEXTS = "texts.jsonl"
 
 
 class TextLog:
@@ -1031,7 +1005,7 @@ async def _run_items(plan, rd, policy, retries, cache, capture_inputs, max_card_
         try:
             for retry in retries:
                 budget = item_budget(plan, retry.item, cached_keys=cache.keys("retrieval"),
-                                     max_card_tokens=max_card_tokens, **_with(citations))
+                                     max_card_tokens=max_card_tokens, citations=citations)
                 if policy.spent + policy.reserved + budget.total > policy.cap_usd:
                     raise BudgetExhausted(f"cap {policy.cap_usd} cannot cover {retry.item.item_id}'s worst case "
                                           f"{budget.total} (spent {policy.spent})")
@@ -1096,7 +1070,7 @@ async def _run_item(plan, rd, session, retry, budget, arms, questions, known, ca
         source = None
         cited_source = None
         proposal_state: dict[str, Any] = {}
-        if getattr(config, "citation", None) is not None:
+        if config.citation is not None:
             from app.rag.steps.citation_retrieval import use_source
             from theoeval.citation_source import ProposerCitationSource
 

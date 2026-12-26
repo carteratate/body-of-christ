@@ -160,8 +160,3 @@ async def stream(
             if not tokens_started:
                 yield fallback
             return
-
-    yield fallback
-
-
-stream_explanation = stream  # backward-compat alias

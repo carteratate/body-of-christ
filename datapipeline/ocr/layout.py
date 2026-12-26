@@ -118,9 +118,8 @@ class ParallelRight:
         lines = sorted(page.lines, key=lambda ln: (ln.top, ln.x0))
         if not lines:
             return lines
-        lefts = sorted(ln.x0 for ln in lines)
-        rights = sorted(ln.x1 for ln in lines)
-        middle = (lefts[len(lefts) // 10] + rights[-1 - len(rights) // 10]) / 2
+        left, right = _block(lines)
+        middle = (left + right) / 2
         across = self.ACROSS * page.width
         return [ln for ln in lines
                 if ln.x0 >= middle or (ln.x0 < middle and ln.x1 > middle + across)]
@@ -164,9 +163,8 @@ class TwoColumn:
         lines = sorted(page.lines, key=lambda ln: (ln.top, ln.x0))
         if not lines:
             return lines
-        lefts = sorted(ln.x0 for ln in lines)
-        rights = sorted(ln.x1 for ln in lines)
-        middle = (lefts[len(lefts) // 10] + rights[-1 - len(rights) // 10]) / 2
+        left, right = _block(lines)
+        middle = (left + right) / 2
         across = self.ACROSS * page.width
         # The page's head (running head, page number) stands above the first line of
         # running text, a line of several words; it is read first.
@@ -268,9 +266,7 @@ class ThreeColumn:
         lines = sorted(page.lines, key=lambda ln: (ln.top, ln.x0))
         if not lines:
             return lines
-        lefts = sorted(ln.x0 for ln in lines)
-        rights = sorted(ln.x1 for ln in lines)
-        left, right = lefts[len(lefts) // 10], rights[-1 - len(rights) // 10]
+        left, right = _block(lines)
         third = (right - left) / 3
         text_top = min((ln.top for ln in lines if len(ln.text.split()) >= self.TEXT_WORDS),
                        default=0)

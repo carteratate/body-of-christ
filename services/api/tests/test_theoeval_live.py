@@ -11,7 +11,7 @@ from __future__ import annotations
 import contextlib
 import json
 import dataclasses
-import socket
+import itertools
 from decimal import Decimal
 from pathlib import Path
 
@@ -22,10 +22,9 @@ from theoeval.artifacts import RunDir, latest_attempts
 from theoeval.calibration.sources import Source
 from theoeval.forecast import MAX_CARD_TOKENS
 from theoeval.policy import BudgetExhausted, PolicyRefused, SpendPolicy, WorstCaseExceeded
-from theoeval.ports import FakePassage, PortScript, fake_ports
+from theoeval.ports import FakePassage, PortScript, fake_ports, healthy_script
 from theoeval.records import ArmConfig, Attempt, Passage, ProviderSpan, StageEvent, corpus_doubtful
 from theoeval.suites.cache import CacheError, StageCache
-from theoeval.suites.defaults import recorded
 from theoeval.suites.fingerprints import stage_fingerprint
 from theoeval.suites.plan import (
     CorpusIdentity, ExecutionPlan, build_plan,
@@ -36,23 +35,7 @@ CORPUS = CorpusIdentity("test-publication", "test-index", "test-embedding")
 AUTHORIZER = "test-operator"
 
 
-@pytest.fixture(autouse=True)
-def no_fsync(monkeypatch):
-    """Each appended record is fsynced (artifacts.py); thousands of them make these tests
-    slow on some disks, and durability is not what they test."""
-    import os
-
-    monkeypatch.setattr(os, "fsync", lambda fd: None)
-
-
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("the live run's tests must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
+pytestmark = pytest.mark.usefixtures("offline", "no_fsync")
 
 
 # --- the plan -----------------------------------------------------------------------------------
@@ -83,19 +66,7 @@ def make_plan(n_cases: int = 2) -> ExecutionPlan:
 
 
 def script() -> PortScript:
-    """Four passages in every fresh-visitor collection, every provider healthy."""
-    passages, vector, fts, cohere = [], {}, {}, {}
-    for col in recorded()["collections"]:
-        ids = [f"{col}-{n}" for n in range(4)]
-        passages += [FakePassage(i, col, f"doc-{col}", f"Work {col}", f"text {i}", position=10 * n,
-                                 chapter_key=f"{col}.{n}") for n, i in enumerate(ids)]
-        vector[(col, "query")] = ids
-        vector[(col, "hyde")] = ids[::-1]
-        fts[col] = ids[:2]
-        cohere[col] = {i: round(0.9 - 0.1 * n, 2) for n, i in enumerate(ids)}
-    listwise = {p.chunk_id: 0.8 for p in passages}
-    return PortScript.of(passages, vector=vector, fts=fts, cohere=cohere, listwise=listwise,
-                         hyde={c: 1 for c in recorded()["collections"]})
+    return healthy_script("text {}")
 
 
 async def full_access(document_ids):
@@ -258,17 +229,21 @@ def test_a_failed_call_settles_at_its_reservation(home):
 # --- the cap --------------------------------------------------------------------------------------
 
 
-def test_an_item_the_cap_cannot_cover_is_not_started(home, monkeypatch):
-    plan = make_plan()
-    real = live.item_budget
-    calls = {"n": 0}
+def refuse_items(monkeypatch, blocked):
+    """Make the items ``blocked(call number)`` names cost more than any cap. Returns the real budget."""
+    real, calls = live.item_budget, itertools.count(1)
 
     def budget(*a, **kw):
-        calls["n"] += 1
         b = real(*a, **kw)
-        return b if calls["n"] < 3 else dataclasses.replace(b, total=Decimal("1000000"))
+        return dataclasses.replace(b, total=Decimal("1000000")) if blocked(next(calls)) else b
 
     monkeypatch.setattr(live, "item_budget", budget)
+    return real
+
+
+def test_an_item_the_cap_cannot_cover_is_not_started(home, monkeypatch):
+    plan = make_plan()
+    refuse_items(monkeypatch, lambda n: n >= 3)
     with pytest.raises(BudgetExhausted, match="Stopped at the cap after 2 of"):
         run(plan, home)
     rd = RunDir.open("live-test", home)
@@ -298,15 +273,7 @@ def test_a_call_above_its_reservation_stops_the_run_after_recording_it(home, mon
 
 def test_a_stopped_run_resumes_and_carries_its_spend(home, monkeypatch):
     plan = make_plan()
-    real = live.item_budget
-    calls = {"n": 0}
-
-    def budget(*a, **kw):
-        calls["n"] += 1
-        b = real(*a, **kw)
-        return b if calls["n"] != 2 else dataclasses.replace(b, total=Decimal("1000000"))
-
-    monkeypatch.setattr(live, "item_budget", budget)
+    real = refuse_items(monkeypatch, lambda n: n == 2)
     with pytest.raises(BudgetExhausted):
         run(plan, home)
     spent_before = sum(a.spend_usd or 0 for a in _latest(RunDir.open("live-test", home)))
@@ -380,15 +347,7 @@ def test_a_resume_counts_the_earlier_spend_against_the_cap(home, monkeypatch):
     """The policy is rebuilt from the stored attempts (SpendPolicy.from_manifest): an item
     whose worst case fits the cap alone, but not the cap less what was spent, is refused."""
     plan = make_plan()
-    real = live.item_budget
-    calls = {"n": 0}
-
-    def stop_second(*a, **kw):
-        calls["n"] += 1
-        b = real(*a, **kw)
-        return b if calls["n"] != 2 else dataclasses.replace(b, total=Decimal("1000000"))
-
-    monkeypatch.setattr(live, "item_budget", stop_second)
+    real = refuse_items(monkeypatch, lambda n: n == 2)
     with pytest.raises(BudgetExhausted):
         run(plan, home)
     spent = sum((a.spend_usd or Decimal(0)) for a in _latest(RunDir.open("live-test", home)))
@@ -404,7 +363,7 @@ def test_a_resume_counts_the_earlier_spend_against_the_cap(home, monkeypatch):
     assert len(_latest(RunDir.open("live-test", home))) == 1  # nothing new started
 
 
-# --- review round 1 ---------------------------------------------------------------------------
+# --- replays, refusals inside a call and crashes ----------------------------------------------
 
 
 def test_a_replayed_attempt_claims_no_latency_or_cost_comparison(home):
@@ -495,17 +454,9 @@ def test_every_recorded_passage_has_its_text_beside_the_records(home):
 
 def test_a_resumed_run_adds_its_new_texts_and_repeats_none(home, monkeypatch):
     plan = make_plan()
-    real = live.item_budget
-    calls = {"n": 0}
-
-    def stop_second(*a, **kw):
-        calls["n"] += 1
-        b = real(*a, **kw)
-        return b if calls["n"] != 2 else dataclasses.replace(b, total=Decimal("1000000"))
-
     s = script()
     s.passages["summa-3"] = dataclasses.replace(s.passages["summa-3"], text="late\u2028line\x85end")
-    monkeypatch.setattr(live, "item_budget", stop_second)
+    real = refuse_items(monkeypatch, lambda n: n == 2)
     with pytest.raises(BudgetExhausted):
         run(plan, home, ports_script=s)
     rd = RunDir.open("live-test", home)

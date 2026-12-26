@@ -6,11 +6,10 @@ beside that run's own analysis. It sends nothing and changes no grade, score or 
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
-from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text
+from theoeval.artifacts import ArtifactError
 from theoeval.final_selection import analysis, guarantee, lists, score_study, weights
 from theoeval.final_selection.arms import B, C4, C5, asked
 
@@ -35,6 +34,5 @@ async def write(run_id: str, home: Path | None = None) -> dict[str, Any]:
         "fulfilment": lists.fulfilment(questions, ev.arms, frozen),
         "score": score_study.report(rows, data, ev.arms, B, pairs),
     }
-    atomic_write_text(RunDir.open(run_id, home).path / "derived" / analysis.FOLDER / f"{NAME}.json",
-                      json.dumps(out, ensure_ascii=False, sort_keys=True) + "\n")
+    analysis.save(run_id, home, NAME, out)
     return out

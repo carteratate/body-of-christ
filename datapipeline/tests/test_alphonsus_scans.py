@@ -1,15 +1,17 @@
 """St. Alphonsus de Liguori's Centenary Edition volumes from scanned editions (5.6c): the
 adapter, `ingest/alphonsus_scans.py`, and each volume's outline. The volume tests read the
-frozen text and skip without it."""
+frozen text."""
 import json
 import re
+from collections import Counter
+from functools import cache
 from pathlib import Path
 
 import pytest
 
 from headings import problems
 from ingest import alphonsus_scans as A
-from ocr.fixes import TEXTS_DIR, read_text
+from ocr.fixes import read_text
 from ocr.label import is_scanned
 
 WAY = A.WAY_OF_SALVATION
@@ -139,9 +141,13 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
     return out
 
 
+def _groups(doc) -> Counter:
+    """How many chapters the document has in each group (`part-1`, `hymns`)."""
+    return Counter(k.split("/")[1] for k in dict.fromkeys(p.chapter_key for p in doc.passages))
+
+
+@cache
 def _frozen(volume):
-    if not (TEXTS_DIR / f"{volume.work}.json").exists():
-        pytest.skip("frozen text not present")
     return A.build_document(volume)
 
 
@@ -154,13 +160,6 @@ def test_the_way_of_salvation_builds_whole():
     # Part III: eight treatises, 28 chapters in six of them; VII and VIII have none.
     assert sum(k.startswith("way-of-salvation/part-3/") for k in chapters) == 30
     assert doc.year == 1767 and doc.metadata["genre"] == "treatise"
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
-    # The figures set off by a space, each read: those taken off as calls and those kept as
-    # references (pinned, so a change to the rule, or a new volume, shows both lists).
-    pinned = json.loads((CALLS / f"{WAY.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(WAY) == pinned
 
 
 def test_the_great_means_builds_whole():
@@ -168,10 +167,6 @@ def test_the_great_means_builds_whole():
     doc = _frozen(vol)
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
     assert len(chapters) == 101
-    groups = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # Prayer: the Dedication and Introduction, Part I's three chapters (14 sections with
     # their conclusions), Part II's introduction and four chapters (12), the Conclusion and
     # the Devout Practices; Mental Prayer's seven; the Retreat's letter, the eight days'
@@ -179,7 +174,7 @@ def test_the_great_means_builds_whole():
     # Choice of a State of Life: five Counsels and their conclusion, fifteen Considerations,
     # the Answer, the Advice, the Discourse to Pious Maidens, the Vocation to the
     # Priesthood's three sections and the closing hymn.
-    assert groups == {
+    assert _groups(doc) == {
         "dedication": 1, "introduction": 1, "part-1": 14, "part-2": 12, "conclusion": 1,
         "devout-practices": 1, "mental-prayer": 7, "retreat": 36, "choice": 28}
     assert doc.year == 1759 and doc.metadata["genre"] == "treatise"
@@ -192,11 +187,6 @@ def test_the_great_means_builds_whole():
     # The leaf the Toronto scan lacks (pp. 20-21), read from the other copy, is spliced in,
     # and the text after it carries on its last sentence.
     assert "Definition of Prayer" in text and "we merit to receive greater favors. " in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_the_incarnation_builds_whole():
@@ -204,16 +194,12 @@ def test_the_incarnation_builds_whole():
     doc = _frozen(vol)
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
     assert len(chapters) == 161
-    groups = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Novena's twelve discourses, the five sets of meditations (Advent's eighteen,
     # Meditation XV's misprinted "SECOND SUNDAY." corrected to THIRD), the other Novena
     # meditations with their Chaplet, the three feasts, the five hymns, the twelve
     # Stations, the forty Darts of Fire with their hymn, Pious Sentiments, the short pieces
     # after them and the Novena to the Holy Name.
-    assert groups == {
+    assert _groups(doc) == {
         "discourses": 12, "advent": 18, "novena": 9, "christmas-octave": 12,
         "epiphany-octave": 8, "other-advent": 8, "other-novena": 10,
         "feast-circumcision": 1, "feast-epiphany": 1, "feast-holy-name": 1, "hymns": 5,
@@ -224,11 +210,6 @@ def test_the_incarnation_builds_whole():
     assert doc.year == 1758 and doc.metadata["genre"] == "treatise"
     # The editor's appendix on indulgences is left out (rule G).
     assert not any("Indulgences Attached" in p.content for p in doc.passages)
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_the_passion_builds_whole():
@@ -236,16 +217,12 @@ def test_the_passion_builds_whole():
     doc = _frozen(vol)
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
     assert len(chapters) == 90
-    groups = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Invocation, the address to the reader and the Introduction; the Reflections'
     # sixteen chapters, the Simple Exposition's introduction and sixteen chapters, the
     # Considerations' introduction and eleven chapters; the week's seven meditations, the
     # Eight, the Fifteen and the three on Paradise; the five exercises, the Way of the Cross,
     # and the two hymns with the Cantata.
-    assert groups == {
+    assert _groups(doc) == {
         "invocation": 1, "to-the-reader": 1, "introduction": 1, "reflections": 16,
         "exposition": 17, "considerations": 12, "week": 7, "eight": 8, "fifteen": 15,
         "paradise": 3, "exercises": 5, "way-of-the-cross": 1, "hymns": 3}
@@ -254,23 +231,25 @@ def test_the_passion_builds_whole():
     # Italian text are left out (rules G and E).
     assert not any(t in p.content for p in doc.passages
                    for t in ("Redentore", "Blessed Alvarez", "Ed."))
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     # The proofreaders' curly marks are folded, so no call stays behind a closing one.
     assert not any(re.search(r"[“”‘’]|[\"'.,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 @pytest.mark.parametrize("vol", A.VOLUMES, ids=lambda v: v.slug)
-def test_references_are_unique_and_labels_plain(vol):
+def test_each_volume_reads_clean(vol):
     # The source checks refuse these too, but CI, without the source files, skips them.
     doc = _frozen(vol)
     references = [p.reference for p in doc.passages]
     assert sorted({r for r in references if references.count(r) > 1}) == []
     assert not [p.anchor for p in doc.passages
                 if re.search("[æœÆŒ]", p.chapter_label + p.reference)]
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+    # The figures set off by a space, each read: those taken off as calls and those kept as
+    # references (pinned, so a change to the rule, or a new volume, shows both lists).
+    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(vol) == pinned
 
 
 def test_the_holy_eucharist_builds_whole():
@@ -278,14 +257,10 @@ def test_the_holy_eucharist_builds_whole():
     doc = _frozen(vol)
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
     assert len(chapters) == 101
-    groups = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Visits' thirty-one, with their dedication, address, introduction and manner; the
     # Practice of the Love of Jesus Christ's four introductory sections, thirteen chapters
     # and the Abstract of the Virtues; the Novena to the Holy Spirit's introduction and ten.
-    assert groups == {
+    assert _groups(doc) == {
         "sacrifice": 4, "hearing-mass": 1, "confession": 1, "communion": 2,
         "indulgenced-prayers": 1, "loving-aspirations": 1, "hymns": 2, "visits": 35,
         "visits-hymns": 2, "corpus-christi": 8, "sacred-heart": 10,
@@ -303,12 +278,7 @@ def test_the_holy_eucharist_builds_whole():
     # The editor's notices before the Visits and the Practice are left out (rule G).
     assert not any("masterpieces of St. Alphonsus" in p.content or "ED." in p.content
                    for p in doc.passages)
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|[\"'.,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_the_victories_of_the_martyrs_builds_whole():
@@ -316,22 +286,13 @@ def test_the_victories_of_the_martyrs_builds_whole():
     doc = _frozen(vol)
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
     assert len(chapters) == 118
-    groups = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # Part II is the martyrs of Japan: its notice and thirty-two chapters.
-    assert groups == {
+    assert _groups(doc) == {
         "introduction": 3, "preface": 1, "part-1": 75, "part-2": 33, "conclusion": 1, "hymns": 5}
     assert doc.year == 1776 and doc.metadata["genre"] == "other"
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|[\"'.,;!?]\d", p.content) for p in doc.passages)
     # A day after its month is a number the text means ("In 1622, September 2 or 10").
     assert any("September 2 or 10" in p.content for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_the_true_spouse_builds_whole():
@@ -354,13 +315,8 @@ def test_the_true_spouse_builds_whole():
             < text.index("4. Preparation for Communion"))
     # Its references keep their figures.
     assert "cap. 6, sec. 1)" in own and "In 4 sent. 2. Distin. 2. q. 3." in own
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     # No call left after a word's closing mark ('the Rule: "1. Prize' opens a list).
     assert not any(re.search(r"[“”‘’]|\S[\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_dignity_and_duties_builds_whole():
@@ -368,23 +324,15 @@ def test_dignity_and_duties_builds_whole():
     doc = _frozen(vol)
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
     assert len(chapters) == 78
-    groups = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # Material for Sermons (ten chapters) and for Instructions (eleven), by their sections.
+    groups = _groups(doc)
     assert groups["admonitions"] == 1 and set(groups) == {
         "admonitions", "part-1", "part-2", "appendix"}
     assert doc.year == 1760 and doc.metadata["genre"] == "treatise"
     text = "\n\n".join(p.content for p in doc.passages)
     # The four sins of a sacrilegious Mass keep their numbers.
     assert all(f"{n}. Because he" in text for n in (1, 2, 3, 4))
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|\S[\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_the_holy_mass_builds_whole():
@@ -392,14 +340,10 @@ def test_the_holy_mass_builds_whole():
     doc = _frozen(vol)
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
     assert len(chapters) == 31
-    groups = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The account of a miracle, the seventeen chapters of the Ceremonies, the Honorarium of
     # Masses, Preparation and Thanksgiving, and the Mass and the Office hurriedly said.
-    assert groups == {"account": 1, "ceremonies": 17, "honorarium-of-masses": 1,
-                      "preparation": 5, "hurriedly-said": 7}
+    assert _groups(doc) == {"account": 1, "ceremonies": 17, "honorarium-of-masses": 1,
+                            "preparation": 5, "hurriedly-said": 7}
     assert doc.year == 1761 and doc.metadata["genre"] == "treatise"
     text = "\n\n".join(p.content for p in doc.passages)
     # Left out whole: the rubrics each heading opens with and the Latin prayers and litanies
@@ -411,12 +355,7 @@ def test_the_holy_mass_builds_whole():
     kept = {p.chapter_key.split("/")[-1] for p in doc.passages}
     assert not kept & {"acts-before-communion", "acts-after-communion", "loving-aspirations"}
     assert "The priest who wishes to say Mass should previously have recited" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|\S[\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_preaching_builds_whole():
@@ -444,30 +383,20 @@ def test_preaching_builds_whole():
     for kept in ("in the morning at 13 o'clock", "Supper at 3.30.", "at 1 or at 1.30 o'clock",
                  "Chapter VII., § 2.", "it in § 6 which"):
         assert kept in text, kept
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_miscellany_builds_whole():
     vol = A.MISCELLANY
     doc = _frozen(vol)
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    groups = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Rules, four exhortations to religious, three Lives, two sermons, the Nine Discourses
     # with their collection of texts, and the works for bishops, seminaries and princes.
-    assert groups == {"rules": 9, "exhortation-to-novices": 4, "exhortation-to-religious": 1,
-                      "purity-of-intention": 1, "religious-poverty": 1, "life-of-cafaro": 15,
-                      "life-of-sarnelli": 13, "life-of-vitus-curzius": 6,
-                      "sermon-on-the-rosary": 1, "sermon-on-the-passion": 4,
-                      "nine-discourses": 11, "reflections-for-bishops": 18, "seminaries": 5,
-                      "fidelity-of-subjects": 4}
+    assert _groups(doc) == {"rules": 9, "exhortation-to-novices": 4, "exhortation-to-religious": 1,
+                            "purity-of-intention": 1, "religious-poverty": 1, "life-of-cafaro": 15,
+                            "life-of-sarnelli": 13, "life-of-vitus-curzius": 6,
+                            "sermon-on-the-rosary": 1, "sermon-on-the-passion": 4,
+                            "nine-discourses": 11, "reflections-for-bishops": 18, "seminaries": 5,
+                            "fidelity-of-subjects": 4}
     assert doc.year == 1749 and doc.metadata["genre"] == "other"
     text = "\n\n".join(p.content for p in doc.passages)
     # The editor's notes and pointers (rule G); the Counsels and Considerations on a religious
@@ -476,12 +405,7 @@ def test_miscellany_builds_whole():
                  "Father Tannoia", "Here follows an Appendix", "wrote this Life in 1752",
                  "Counsels Concerning a Religious Vocation"):
         assert gone not in text, gone
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_letters_1_builds_whole():
@@ -507,12 +431,7 @@ def test_letters_1_builds_whole():
     # A chapter's and a decision's numbers are not note calls.
     for kept in ("in chapter 10 of the Foundations", "decision 32 of the Rota"):
         assert kept in text, kept
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_letters_2_builds_whole():
@@ -540,12 +459,7 @@ def test_letters_2_builds_whole():
     assert "a tarì a day" in text and not re.search(r"tarì ?\d", text)
     # A letter's signature is not left as a passage of its own.
     assert min(len(p.content) for p in doc.passages) >= 110
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_letters_3_builds_whole():
@@ -574,12 +488,7 @@ def test_letters_3_builds_whole():
     assert "The Same Rule approved by the King, but under another Form, in 1780" in text
     # The label that says the secretary wrote Letter 845.
     assert "(Letter written by order of the saint.)" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_letters_4_builds_whole():
@@ -608,12 +517,7 @@ def test_letters_4_builds_whole():
                  "From the Mission at Nola, February 10, 1759.",
                  "From the Mission at Nola, February 15, 1759."):
         assert kept in text, kept
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_letters_5_builds_whole():
@@ -639,12 +543,7 @@ def test_letters_5_builds_whole():
                  "From the beginning of our administration", "After Mass, all shall recite",
                  "Notification IV", "The Formal Condition of the Diocese"):
         assert kept in text, kept
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_divine_office_builds_whole():
@@ -676,12 +575,7 @@ def test_divine_office_builds_whole():
     for kept in ("Dan. iii. 40", "in verses 1-5", "verses 5, 11, 12", "described in verses 26, 27",
                  "in verse 25.", "hom. 4)", "verse 17, in which", "nullum habuit regem"):
         assert kept in text, kept
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p)
     assert not any(re.search(r"[“”‘’]|[^\s\d][\"'.…,;!?]\d", p.content) for p in doc.passages)
-    pinned = json.loads((CALLS / f"{vol.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(vol) == pinned
 
 
 def test_a_verse_a_canon_and_a_homily_keep_their_figures():

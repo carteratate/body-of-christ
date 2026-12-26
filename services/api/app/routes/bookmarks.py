@@ -1,19 +1,14 @@
-import asyncio
 import logging
 import time
-import uuid
 from collections import defaultdict
 
 from fastapi import APIRouter, Depends, HTTPException, Response
 
 from app import corpus_lifecycle, corpus_schema
 from app.db import get_pool
-from app.footnotes import fetch_footnotes, has_footnotes
-from app.headings import fetch_headings
 from app.deps.auth import get_current_user
 from app.models.auth import AuthUser
-from app.rag.steps import document_facts
-from app.reader_access import access_fields, document_access
+from app.reader_access import document_access
 from app.models.bookmarks import (
     BookmarkChunk,
     BookmarkCreate,
@@ -22,6 +17,8 @@ from app.models.bookmarks import (
     BookmarkResponse,
     BookmarkSource,
 )
+from app.routes.common import parse_uuid, require_pool
+from app.routes.search import passage_extras, source_fields
 
 logger = logging.getLogger(__name__)
 
@@ -63,18 +60,11 @@ async def create_bookmark(
     user: AuthUser = Depends(get_current_user),
 ) -> BookmarkResponse:
     """Bookmark a chunk for the authenticated user."""
-    try:
-        chunk_uuid = uuid.UUID(body.chunk_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid chunk_id: must be a UUID")
+    chunk_uuid = parse_uuid(body.chunk_id, "chunk_id")
 
-    started = time.perf_counter()
     _check_write_rate_limit(str(user.user_id))
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
-    acquired = time.perf_counter()
     try:
         row = await pool.fetchrow(
             """
@@ -93,12 +83,6 @@ async def create_bookmark(
         logger.error("create_bookmark insert failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
 
-    completed = time.perf_counter()
-    logger.info(
-        "create_bookmark timing: setup=%.3fs sql=%.3fs total=%.3fs",
-        acquired - started, completed - acquired, completed - started,
-    )
-
     return BookmarkResponse(
         id=str(row["id"]),
         chunk_id=body.chunk_id,
@@ -113,16 +97,11 @@ async def update_bookmark_note(
     user: AuthUser = Depends(get_current_user),
 ) -> BookmarkResponse:
     """Update the personal note on a bookmark owned by the authenticated user."""
-    try:
-        bookmark_uuid = uuid.UUID(bookmark_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid bookmark_id: must be a UUID")
+    bookmark_uuid = parse_uuid(bookmark_id, "bookmark_id")
 
     _check_write_rate_limit(str(user.user_id))
 
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     try:
         row = await pool.fetchrow(
@@ -156,9 +135,7 @@ async def list_bookmarks(
     user: AuthUser = Depends(get_current_user),
 ) -> BookmarkListResponse:
     """Return all bookmarks for the authenticated user."""
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     try:
         # Retired rows are joined on purpose and resolved (2.4a): a bookmark whose
@@ -169,61 +146,24 @@ async def list_bookmarks(
                 pool, found, schema, _BOOKMARK_PASSAGE_SQL)
 
         rows, (resolutions, targets) = await corpus_schema.run_with_fallback(saved, pool)
-        # What each bookmark shows: its own passage, or the one it moved to. A removed
-        # passage shows no text, so it takes no notes or facts.
-        shown = {}
-        for row in rows:
-            resolution = resolutions.get(str(row["chunk_id"]), corpus_lifecycle.CURRENT)
-            if resolution.status == "removed":
-                continue
-            target = (targets.get(resolution.redirect.chunk_id)
-                      if resolution.status == "moved" else None)
-            shown[str(row["chunk_id"])] = target or row
+        shown = corpus_lifecycle.shown_rows(rows, resolutions, targets)
         access = await document_access(
             pool, {row["document_id"] for row in [*rows, *shown.values()]})
     except Exception as exc:
         logger.error("list_bookmarks query failed (%s)", exc.__class__.__name__)
         raise HTTPException(status_code=503, detail="Service temporarily unavailable") from exc
 
-    # Notes, headings (issue #445) and facts, each best-effort and bounded, read together.
-    notes, marks, (facts, _) = await asyncio.gather(
-        fetch_footnotes(pool, [
-            (str(row["chunk_id"]), row["content"]) for row in shown.values()
-            if has_footnotes(row["collection"], row["document_title"])
-        ]),
-        fetch_headings(pool, [
-            (str(row["chunk_id"]), row["content"]) for row in shown.values()
-        ]),
-        document_facts.fetch_best_effort(pool, [
-            str(row["chunk_id"]) for row in shown.values()
-        ]),
-    )
+    notes, marks, facts = await passage_extras(pool, list(shown.values()))
 
     def chunk(row, display) -> BookmarkChunk:
         source_row = display if display is not None else row
-        passage = facts.get(str(source_row["chunk_id"]))
-        card_access = access_fields(
-            access, source_row["document_id"], source_row["unit_label"],
-            chunk_id=source_row["chunk_id"],
-            content=display["content"] if display is not None else None)
         return BookmarkChunk(
             # A removed passage shows no text (Carter, 9 Nov 2026).
             content=display["content"] if display is not None else "",
             footnotes=notes.get(str(display["chunk_id"]), []) if display is not None else [],
             headings=marks.get(str(display["chunk_id"]), []) if display is not None else [],
-            source=BookmarkSource(**{
-                "collection": source_row["collection"],
-                "document_title": source_row["document_title"],
-                "author": source_row["author"],
-                "reference": source_row["reference"],
-                "document_id": str(source_row["document_id"]),
-                "anchor": source_row["anchor"],
-                "chapter_key": source_row["chapter_key"],
-                "unit_label": source_row["unit_label"],
-                **card_access,
-                # Facts and passage fields (2.4a); their author replaces the row's.
-                **(passage.source_fields(card_access["source_credit"]) if passage else {}),
-            }),
+            source=BookmarkSource(**source_fields(
+                source_row, display["content"] if display is not None else None, access, facts)),
         )
 
     bookmarks = []
@@ -276,15 +216,10 @@ async def delete_bookmark(
     user: AuthUser = Depends(get_current_user),
 ) -> Response:
     """Delete a bookmark owned by the authenticated user."""
-    try:
-        bookmark_uuid = uuid.UUID(bookmark_id)
-    except ValueError:
-        raise HTTPException(status_code=422, detail="Invalid bookmark_id: must be a UUID")
+    bookmark_uuid = parse_uuid(bookmark_id, "bookmark_id")
 
     _check_write_rate_limit(str(user.user_id))
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
 
     try:
         result = await pool.execute(

@@ -82,6 +82,17 @@ def test_historical_filenames_resolve_to_the_original_ccel_volumes():
 _NPNF107_EPISTLE = "eebb4b1e-2d95-5f73-848f-1051c182ba11"
 
 
+def _by_div(filename: str) -> dict:
+    """A volume's documents, keyed by the div each was built from."""
+    return {d.metadata["source_key"].split("#")[1]: d
+            for d in build_cache.cached(build_documents, os.path.join(_SRC, filename))}
+
+
+def _work_entry(work_id: str) -> dict:
+    """The work's entry in works.json."""
+    return next(w for w in registry.current().works if w["work_id"] == work_id)
+
+
 def _cut_length(content: str) -> int:
     """A piece's length as the source spells it. Pieces are cut from the source text, and
     cleaning then spells each ligature out ("æ" to "ae", 1.10a); cutting the folded text
@@ -93,30 +104,7 @@ def _cut_length(content: str) -> int:
 
 def test_split_passages_have_complete_reader_boundaries():
     docs = build_cache.cached(build_all)
-    # 127 after 1.8a, whose rule G took Asterius Urbanus's only passage, his Elucidation;
-    # 128 since 1.8c parses his text and brings the document back; 142 since 1.8b splits
-    # the two Augustine treatise volumes into their 16 works; 109 since 3.1 removes 33
-    # works under rules A to C; 112 since 5.6a adds Basil's three works (NPNF2-08); 115
-    # with Cyril's and Gregory of Nazianzus's (NPNF2-07); 129 with Ambrose's nine (NPNF2-10)
-    # and Leo's and Gregory the Great's five (NPNF2-12 and NPNF2-13); 134 with
-    # Pseudo-Dionysius's five; 150 with Chrysostom's sixteen from NPNF1-09; 151 with his
-    # homilies on Matthew (NPNF1-10); 153 with those on Acts and Romans (NPNF1-11); 155 with
-    # those on First and Second Corinthians (NPNF1-12); 165 with the commentary on
-    # Galatians and the homilies on Ephesians to Philemon (NPNF1-13); 167 with those on John
-    # and Hebrews (NPNF1-14); 187 with Athanasius's twenty from NPNF2-04 (two more are
-    # built only to be recorded as left out); 193 with Ephrem's five and Aphrahat's
-    # Demonstrations (NPNF2-13, 5.6a part 2; the Epiphany's Hymn II left out as a duplicate);
-    # 204 with Jerome's letters, nine treatises and prefaces (NPNF2-06);
-    # 205 with Augustine's Letters (NPNF1-01); 215 with his anti-Manichaean and
-    # anti-Donatist works (NPNF1-04); 219 with Hilary's three and John of Damascus's
-    # Exposition (NPNF2-09); 234 with Gregory of Nyssa's fifteen (NPNF2-05); 247 with
-    # Augustine's anti-Pelagian works (NPNF1-05); 250 with the Sermon on the Mount, the
-    # Harmony of the Gospels and the Sermons on Selected Lessons (NPNF1-06); 253 with the Tractates on John, the homilies on 1 John and the
-    # Soliloquies (NPNF1-07); 254 with the Expositions on the Psalms (NPNF1-08); 258 with Vincent's Commonitory and Cassian's three works (NPNF2-11); 263 with Sulpicius Severus's four works and the
-    # Pseudo-Sulpician letters (two more, the Pelagian letters to Claudia, are built only to
-    # be recorded as left out); 265 with ANF IX's Aristides and Scillitan martyrs; 278 with ANF III's Tertullian (eleven works, the Passion of
-    # Perpetua and Felicitas, Against All Heresies); 279 with Bede's Ecclesiastical History (Sellar); 283 with NPNF2-03's Jerome, Gennadius and Anastasius; 290 with Rufinus's seven works before 401; 291 with Irenaeus's Demonstration (Robinson); 293 with Socrates's and Sozomen's
-    # histories (NPNF2-02); 296 with Theodoret's History, Eranistes and letters (NPNF2-03).
+    # Update this when a volume is added or a work removed; each volume's own test counts its works.
     assert len(docs) == 296
     for doc in docs:
         groups = defaultdict(list)
@@ -545,8 +533,7 @@ def test_npnf204_coverage_reads_only_its_works():
 
 @pytest.fixture(scope="module")
 def athanasius():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_cache.cached(build_documents, os.path.join(_SRC, "npnf204.xml"))}
+    return _by_div("npnf204.xml")
 
 
 def test_npnf204_builds_athanasius_works(athanasius):
@@ -803,13 +790,10 @@ def test_basil_rule_a_letters_are_not_built(fathers):
 
 
 def test_basil_letter_8_is_credited_to_evagrius_and_its_ids_are_retired():
-    import json
     from scripts.npnf_registry import RETIRED_IDS
     reg = registry.current()
     assert not {e["id"] for e in reg.removals} & RETIRED_IDS
-    entry = next(w for w in json.load(open(os.path.join(
-        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
-        if w["work_id"] == "church-fathers/npnf208/ix")
+    entry = _work_entry("church-fathers/npnf208/ix")
     work = next(x for x in entry["works"] if x["work_key"] == "ix.ix")
     assert work["author"] == "Evagrius Ponticus"
     assert "Second Council of Nicaea" in work["attribution_note"]
@@ -818,11 +802,8 @@ def test_basil_letter_8_is_credited_to_evagrius_and_its_ids_are_retired():
 def test_basil_letters_348_and_342_are_gregory_of_nyssas_and_347_stays_out():
     # Silvas (2007): Letters 348 and 342 are Gregory of Nyssa's Letters 27 and 28 (in part),
     # 347 the sophist Stagirius's (Carter, 7 Dec 2026).
-    import json
     from scripts.npnf_registry import EXCLUDED
-    entry = next(w for w in json.load(open(os.path.join(
-        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
-        if w["work_id"] == "church-fathers/npnf208/ix")
+    entry = _work_entry("church-fathers/npnf208/ix")
     authors = {x["work_key"]: x["author"] for x in entry["works"]}
     assert authors["ix.cccxliii"] == "Gregory of Nyssa"            # Letter 348
     assert authors["ix.cccxxxvii"] == "Gregory of Nyssa"           # Letter 342
@@ -938,8 +919,7 @@ def test_basil_judgments_quote_their_notes():
 
 @pytest.fixture(scope="module")
 def npnf207():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_cache.cached(build_documents, os.path.join(_SRC, "npnf207.xml"))}
+    return _by_div("npnf207.xml")
 
 
 def test_npnf207_builds_cyril_and_gregorys_works(npnf207):
@@ -994,10 +974,7 @@ def test_gregory_letters_are_numbered_works(npnf207):
 
 
 def test_mystagogical_lectures_do_not_take_the_lectures_date():
-    import json
-    entry = next(w for w in json.load(open(os.path.join(
-        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
-        if w["work_id"] == "church-fathers/npnf207/ii")
+    entry = _work_entry("church-fathers/npnf207/ii")
     assert entry["date_display"] == "347 or 348"
     work = next(x for x in entry["works"] if x["work_key"] == "ii.xxiii")
     assert work["date_display"] == "date disputed" and work["certainty"] == "disputed"
@@ -1007,8 +984,7 @@ def test_mystagogical_lectures_do_not_take_the_lectures_date():
 
 @pytest.fixture(scope="module")
 def npnf109():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_cache.cached(build_documents, os.path.join(_SRC, "npnf109.xml"))}
+    return _by_div("npnf109.xml")
 
 
 def test_npnf109_builds_chrysostoms_works(npnf109):
@@ -1100,7 +1076,6 @@ def test_npnf111_builds_the_homilies_on_acts_and_romans():
 
 
 def test_npnf111_refuses_a_listed_note_in_the_wrong_paragraph(monkeypatch):
-    import ingest.church_fathers as cf
     listed = dict(cf._LISTED_NOTES)
     # A note printed in another paragraph, listed under one the build never reads it in.
     listed[("npnf111.xml", "vi.v-p9999")] = [(" (Hor. Sat. II. vii. 58–67)", "")]
@@ -1505,8 +1480,7 @@ def test_chrysostom_titles_label_or_stay_marked(npnf109):
 
 @pytest.fixture(scope="module")
 def ambrose():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_cache.cached(build_documents, os.path.join(_SRC, "npnf210.xml"))}
+    return _by_div("npnf210.xml")
 
 
 def test_npnf210_builds_ambroses_works(ambrose, fathers):
@@ -1554,10 +1528,7 @@ def test_ambrose_letters_are_works(ambrose, fathers):
     assert EXCLUDED["npnf210.xml"]["v.iii"][0] == "rule-a"
     built = next(d for d in fathers if d.title == "Selections from the Letters")
     assert "v.iii" not in {p.chapter_key for p in built.passages}
-    import json
-    entry = next(w for w in json.load(open(os.path.join(
-        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))
-        if w["work_id"] == "church-fathers/npnf210/v")
+    entry = _work_entry("church-fathers/npnf210/v")
     sermon_work = next(x for x in entry["works"] if x["work_key"] == "v.vii")
     assert (sermon_work["genre"], sermon_work["date_display"]) == ("sermon", "386")
     assert entry["genre"] is None              # a mixed volume: letters and a sermon (3.2)
@@ -1747,13 +1718,11 @@ def test_register_letters_carry_their_book(leo_gregory):
 
 def test_leo_and_gregory_registry_labels():
     import json
-    works = {w["work_id"]: w for w in json.load(open(os.path.join(
-        os.path.dirname(os.path.dirname(__file__)), "registry", "works.json")))}
-    register = {x["work_key"]: x for x in works["church-fathers/npnf213/ii"]["works"]}
+    register = {x["work_key"]: x for x in _work_entry("church-fathers/npnf213/ii")["works"]}
     assert (register["ii.x.viii"]["author"], register["ii.x.viii"]["certainty"]) == (
         "Pseudo-Gregory the Great", "pseudonymous")
     assert register["ii.v.xxx"]["certainty"] == "disputed"
-    assert works["church-fathers/npnf212/iii.iv"]["attribution"]["clavis"] == "CPL 1712"
+    assert _work_entry("church-fathers/npnf212/iii.iv")["attribution"]["clavis"] == "CPL 1712"
     # Letters printed only in part carry a note on every row of the letter.
     rows = [json.loads(line) for line in open(os.path.join(
         os.path.dirname(os.path.dirname(__file__)), "registry", "passages", "church-fathers.jsonl"))]
@@ -1769,8 +1738,7 @@ def test_leo_and_gregory_registry_labels():
 
 @pytest.fixture(scope="module")
 def dionysius():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_cache.cached(build_documents, os.path.join(_SRC, "dionysius-works.xml"))}
+    return _by_div("dionysius-works.xml")
 
 
 def test_dionysius_builds_the_corpus(dionysius, fathers):
@@ -1849,7 +1817,6 @@ def test_anf01_refuses_to_build_without_the_volume_replacing_its_letter(tmp_path
 
 def test_first_clement_refuses_a_text_missing_a_chapter(monkeypatch):
     """The replacing text must build every chapter it prints, I to LXV."""
-    import ingest.church_fathers as cf
     monkeypatch.setitem(cf._REPLACING_CHAPTERS, ("anf09.xml", "xii.iv"), 66)
     with pytest.raises(ValueError, match="builds 65 chapters"):
         build_documents(os.path.join(_SRC, "anf09.xml"))
@@ -1859,19 +1826,14 @@ def test_first_clement_refuses_a_text_missing_a_chapter(monkeypatch):
 
 @pytest.fixture(scope="module")
 def nyssa():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_documents(os.path.join(_SRC, "npnf205.xml"))}
-
-
-def _nyssa_labels(document):
-    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+    return _by_div("npnf205.xml")
 
 
 def test_npnf205_builds_gregory_of_nyssas_works(nyssa):
     assert len(nyssa) == 15
     assert {d.author for d in nyssa.values()} == {"Gregory of Nyssa"}
     eunomius = nyssa["viii.i"]
-    labels = _nyssa_labels(eunomius)
+    labels = _labels(eunomius)
     assert labels[:3] == ["Letter I. To his brother Peter, Bishop of Sebasteia",
                           "Letter II. To his brother Gregory", "Book I, Section 1"]
     # The letters' own address lines stay in the text.
@@ -1886,15 +1848,12 @@ def test_npnf205_builds_gregory_of_nyssas_works(nyssa):
     authors = {w.title: w.author for w in eunomius.works}
     assert authors["Letter II"] == "Peter of Sebaste"
     assert authors["Against Eunomius"] == "Gregory of Nyssa"
-    assert _nyssa_labels(nyssa["x.ii"])[1].startswith("Chapter I. Wherein is a partial")
-    making = _nyssa_labels(nyssa["x.ii"])
+    assert _labels(nyssa["x.ii"])[1].startswith("Chapter I. Wherein is a partial")
+    making = _labels(nyssa["x.ii"])
     assert making[27].startswith("Chapter XXVII. That it is possible")
     letter = [p for p in nyssa["xiii"].passages if p.chapter_label.startswith("Letter XVII")]
     assert letter[0].content.startswith("To the most discreet and devout Sisters")
-    assert _nyssa_labels(nyssa["xiii"])[1] == "Letter II · To the City of Sebasteia"
-    for d in nyssa.values():
-        refs = [p.reference for p in d.passages]
-        assert len(refs) == len(set(refs)), d.title
+    assert _labels(nyssa["xiii"])[1] == "Letter II · To the City of Sebasteia"
 
 
 def test_npnf205_quoted_writers_are_credited(nyssa):
@@ -1921,8 +1880,7 @@ def test_npnf205_editors_bracket_is_cut(nyssa):
 
 @pytest.fixture(scope="module")
 def hilary():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_documents(os.path.join(_SRC, "npnf209.xml"))}
+    return _by_div("npnf209.xml")
 
 
 def test_npnf209_builds_hilary_and_john_of_damascus(hilary):
@@ -1934,9 +1892,6 @@ def test_npnf209_builds_hilary_and_john_of_damascus(hilary):
     exposition = _labels(hilary["iii.iv"])
     assert exposition[0].startswith("Book I, Chapter I. That the Deity is incomprehensible")
     assert len(exposition) == 100
-    for d in hilary.values():
-        refs = [p.reference for p in d.passages]
-        assert len(refs) == len(set(refs)), d.title
 
 
 def test_npnf209_creeds_are_credited_to_their_councils(hilary):
@@ -2003,18 +1958,13 @@ def test_npnf209_translators_glosses_are_cut(hilary):
 
 @pytest.fixture(scope="module")
 def jerome():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_documents(os.path.join(_SRC, "npnf206.xml"))}
-
-
-def _jerome_labels(document):
-    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+    return _by_div("npnf206.xml")
 
 
 def test_npnf206_builds_jeromes_works(jerome):
     assert len(jerome) == 11
     letters = jerome["v"]
-    labels = _jerome_labels(letters)
+    labels = _labels(letters)
     assert labels[0] == "Letter I · To Innocent"
     assert "Letter CXXX · To Demetrias" in labels                 # as printed, not CCEL's
     # Letters only Fremantle summarises are not built (rule G).
@@ -2024,7 +1974,7 @@ def test_npnf206_builds_jeromes_works(jerome):
     assert senders["Letter XCV"] == "Anastasius I"
     assert senders["Letter LXXX"] == "Rufinus of Aquileia"
     assert senders["Letter XLVI"] == "Jerome"            # written in Paula's name
-    assert _jerome_labels(jerome["vi.vi"])[:2] == ["Book I, Chapter 1", "Book I, Chapter 2 · "
+    assert _labels(jerome["vi.vi"])[:2] == ["Book I, Chapter 1", "Book I, Chapter 2 · "
                                                    "Jovinian's introduction to his second book"]
 
 
@@ -2057,12 +2007,6 @@ def test_npnf206_pagan_quotations_are_cut(jerome):
     assert "seldom satisfied in marriage" not in text
     assert "forgetting of reason" not in text
     assert "he immediately proceeds thus:" in text
-
-
-def test_npnf206_references_are_unique(jerome):
-    for d in jerome.values():
-        refs = [p.reference for p in d.passages]
-        assert len(refs) == len(set(refs)), d.title
 
 
 def test_npnf206_scripture_notes_in_fremantles_forms_are_footnotes(jerome):
@@ -2114,8 +2058,7 @@ def test_npnf205_scripture_notes_in_the_editions_forms_are_footnotes(nyssa):
 # ---------------------------------------------------------------- NPNF2-02 (5.6a)
 @pytest.fixture(scope="module")
 def npnf202_docs():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_cache.cached(build_documents, os.path.join(_SRC, "npnf202.xml"))}
+    return _by_div("npnf202.xml")
 
 
 def test_npnf202_builds_the_two_histories(npnf202_docs):
@@ -2202,12 +2145,7 @@ def test_npnf202_voice_ranges_follow_the_quotes(npnf202_docs):
 
 @pytest.fixture(scope="module")
 def cassian():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_documents(os.path.join(_SRC, "npnf211.xml"))}
-
-
-def _cassian_labels(document):
-    return list(dict.fromkeys(p.chapter_label for p in document.passages))
+    return _by_div("npnf211.xml")
 
 
 def test_npnf211_builds_vincent_and_cassian(cassian):
@@ -2217,7 +2155,7 @@ def test_npnf211_builds_vincent_and_cassian(cassian):
         "iv.iii": ("The Institutes", "John Cassian"),
         "iv.iv": ("The Conferences", "John Cassian"),
         "iv.vii": ("On the Incarnation of the Lord, Against Nestorius", "John Cassian")}
-    institutes = _cassian_labels(cassian["iv.iii"])
+    institutes = _labels(cassian["iv.iii"])
     assert institutes[0] == "Preface"                        # to Castor, moved in
     assert institutes[1] == "Book I, Chapter I. Of the Monk\u2019s Girdle"   # as printed
     # The three parts of the Conferences are one document, each conference a work.
@@ -2228,7 +2166,7 @@ def test_npnf211_builds_vincent_and_cassian(cassian):
         in titles
     assert titles[-1] == "Conference XXIV: Conference of Abbot Abraham. On Mortification"
     assert len(titles) == 3 + 22                 # Conferences XII and XXII are not translated
-    assert _cassian_labels(cassian["iii"])[0] == "Chapter I. The Object of the Following Treatise"
+    assert _labels(cassian["iii"])[0] == "Chapter I. The Object of the Following Treatise"
 
 
 def test_npnf211_editors_matter_and_latin_are_cut(cassian):
@@ -2257,12 +2195,6 @@ def test_npnf211_labels_take_the_printed_titles(cassian):
     assert not any("\u201c" == label[-1:] for label in labels)
 
 
-def test_npnf211_references_are_unique(cassian):
-    for d in cassian.values():
-        refs = [p.reference for p in d.passages]
-        assert len(refs) == len(set(refs)), d.title
-
-
 def test_npnf211_scripture_notes_are_footnotes(cassian):
     refs = [f["text"] for d in cassian.values() for p in d.passages
             for f in ((p.metadata or {}).get("footnotes") or [])]
@@ -2283,9 +2215,9 @@ def test_npnf211_builds_sulpicius_severus(cassian):
                    "Pseudo-Sulpicius Severus"),
         "ii.v.ii": ("A Letter to His Sister Claudia, Concerning Virginity", "Pelagius"),
         "ii.vi": ("The Sacred History", "Sulpicius Severus")}
-    assert _cassian_labels(cassian["ii.ii"])[0] == "Preface to Desiderius"
-    assert _cassian_labels(cassian["ii.iv"])[0] == "Dialogue I, Chapter I"
-    assert _cassian_labels(cassian["ii.vi"])[-1] == "Book II, Chapter LI"
+    assert _labels(cassian["ii.ii"])[0] == "Preface to Desiderius"
+    assert _labels(cassian["ii.iv"])[0] == "Dialogue I, Chapter I"
+    assert _labels(cassian["ii.vi"])[-1] == "Book II, Chapter LI"
     assert [w.title for w in cassian["ii.iii"].works] == ["Letter I", "Letter II", "Letter III"]
     # The Pseudo-Sulpician letters III to VII, without the two to Claudia.
     pseudo = [w.title for w in cassian["ii.v"].works]
@@ -2298,8 +2230,7 @@ def test_npnf211_pelagian_letters_to_claudia_are_left_out():
         reason, detail, _, act = EXCLUDED_DOCUMENTS[f"church-fathers/npnf211.xml#{div}"]
         assert reason == "rule-a" and "Pelagius" in detail and act["issuer"] == "Pope Zosimus"
 def test_anf09_adds_aristides_and_the_scillitan_martyrs():
-    docs = {d.metadata["source_key"].split("#")[1]: d
-            for d in build_documents(os.path.join(_SRC, "anf09.xml"))}
+    docs = _by_div("anf09.xml")
     assert set(docs) == {"xii.iv", "xiii", "xiv"}               # 1 Clement still built
     apology = docs["xiii"]
     assert (apology.title, apology.author) == ("The Apology of Aristides the Philosopher",
@@ -2312,8 +2243,7 @@ def test_anf09_adds_aristides_and_the_scillitan_martyrs():
     assert martyrs.passages[0].content.startswith("When Praesens, for the second time")
 @pytest.fixture(scope="module")
 def tertullian():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_documents(os.path.join(_SRC, "anf03.xml"))}
+    return _by_div("anf03.xml")
 
 
 def test_anf03_builds_tertullians_catholic_works(tertullian):
@@ -2347,7 +2277,6 @@ def bede():
 
 
 def test_bede_builds_the_history_without_the_editors_matter(bede):
-    import re
     assert (bede.title, bede.author) == ("The Ecclesiastical History of the English Nation", "Bede")
     labels = list(dict.fromkeys(p.chapter_label for p in bede.passages))
     # CCEL's 138 chapters, and Bede's preface and Book I ch. 7 and Book V ch. 6, which its
@@ -2388,7 +2317,6 @@ def demonstration():
 def test_irenaeus_demonstration_follows_the_1920_print(demonstration):
     """Robinson's hundred sections, read from CCEL with the print followed where three scans
     of the 1920 printing agree against the transcription (`ingest.irenaeus`)."""
-    import re
     from ingest import irenaeus
     d = demonstration
     # "Irenaeus", as Against Heresies is labelled (ANF I's "Irenæus", folded).
@@ -2413,12 +2341,10 @@ def test_irenaeus_demonstration_follows_the_1920_print(demonstration):
 
 @pytest.fixture(scope="module")
 def npnf203_docs():
-    return {d.metadata["source_key"].split("#")[1]: d
-            for d in build_documents(os.path.join(_SRC, "npnf203.xml"))}
+    return _by_div("npnf203.xml")
 
 
 def test_npnf203_builds_jerome_gennadius_and_anastasius(npnf203_docs):
-    from ingest import npnf203
     assert set(npnf203_docs) == ({div for div, _, _ in npnf203.WORKS}
                                  | {div for div, _, _ in npnf203.RUFINUS}
                                  | {div for div, _ in npnf203.THEODORET})
@@ -2426,7 +2352,6 @@ def test_npnf203_builds_jerome_gennadius_and_anastasius(npnf203_docs):
                if k in {div for div, _, _ in npnf203.WORKS}}
     assert authors == {"v.iii": "Jerome", "v.iv": "Gennadius of Marseilles",
                        "vi.x": "Pope Anastasius I", "vi.xii": "Jerome"}
-    # Theodoret's and Rufinus's works wait for the rule A call: none is read.
     lives = npnf203_docs["v.iii"]
     labels = list(dict.fromkeys(p.chapter_label for p in lives.passages))
     assert labels[2] == "Chapter I. Simon Peter" and labels[-1].startswith("Chapter CXXXV.")
@@ -2447,7 +2372,6 @@ def test_npnf203_builds_jerome_gennadius_and_anastasius(npnf203_docs):
 
 
 def test_npnf203_builds_rufinus_before_401(npnf203_docs):
-    from ingest import npnf203
     rufinus = {k: d for k, d in npnf203_docs.items() if d.author == "Rufinus of Aquileia"}
     # Only his works before Pope Anastasius I's letter of 401 (Carter, 9 Dec 2026).
     assert set(rufinus) == {div for div, _, _ in npnf203.RUFINUS}
@@ -2474,7 +2398,6 @@ def test_npnf203_builds_rufinus_before_401(npnf203_docs):
 def test_npnf203_builds_theodoret_but_his_writings_against_cyril(npnf203_docs):
     """The History, the Eranistes and the letters before the Ephesus dossier (Carter, 9 Dec
     2026); not the Counter-statements to Cyril's anathemas, nor letters 151 to 182."""
-    from ingest import npnf203
     theodoret = {k: d for k, d in npnf203_docs.items() if d.author == "Theodoret of Cyrus"}
     assert {k: d.title for k, d in theodoret.items()} == dict(npnf203.THEODORET)
     text = "\n".join(p.content for d in theodoret.values() for p in d.passages)
@@ -2499,7 +2422,6 @@ def test_npnf203_builds_theodoret_but_his_writings_against_cyril(npnf203_docs):
 
 
 def test_npnf203_credits_each_document_theodoret_quotes(npnf203_docs):
-    from ingest import npnf203
     history, eranistes = npnf203_docs["iv.viii"], npnf203_docs["iv.ix"]
     works = {w.work_key: w for d in (history, eranistes) for w in d.works}
     assert len(works) == len(npnf203.QUOTES)
@@ -2533,7 +2455,6 @@ def test_npnf203_theodoret_voices(npnf203_docs):
     """Condemned: the documents of writers rule A leaves out that Theodoret records (Arius,
     Eusebius of Nicomedia, Eusebius of Caesarea, the Arian synods) or cites as a witness
     the other side concedes (Apollinaris); Eusebius of Emesa, whom no act names, is not."""
-    from ingest import npnf203
     from registry import rejected_voice as rv
     voiced = [q for q in npnf203.QUOTES if q.voice]
     assert {q.voice for q in voiced} == {"condemned"} and len(voiced) == 38

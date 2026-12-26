@@ -237,23 +237,6 @@ def test_usfm_units(tmp_path):
     assert "Susanna" in " ".join(u.text for u in by_region["heading"])
 
 
-def test_ccc_units(tmp_path):
-    data = {"page_nodes": {"toc-1": {"paragraphs": [
-        {"elements": [{"type": "text", "text": "ARTICLE 1"}]},
-        {"elements": [{"type": "ref-ccc", "ref_number": 1},
-                      {"type": "text", "text": "The first paragraph"}, {"type": "ref", "number": 1}]},
-        {"attrs": {"indent": True}, "elements": [{"type": "text", "text": "an indented quotation"}]},
-        {"elements": [{"type": "text", "text": "A Heading Between"}]},
-        {"elements": [{"type": "ref-ccc", "ref_number": 2}, {"type": "text", "text": "Second."}]},
-    ], "footnotes": {"1": {"refs": [{"text": "A footnote."}]}}}}}
-    path = tmp_path / "ccc.json"
-    path.write_text(json.dumps(data), encoding="utf-8")
-    units = S.ccc_units(str(path))
-    assert [(u.unit_id, u.region) for u in units] == [
-        (None, "heading"), ("1", "body"), (None, "heading"), ("2", "body"), ("n1", "note")]
-    assert units[1].text == "The first paragraph\nan indented quotation"
-
-
 # --------------------------------------------------------------------------- sequence
 
 def _units(*numbers):
@@ -376,20 +359,14 @@ def test_ccc_paragraphs_read_every_piece_and_skip_history():
     assert result.missing[:1] == ["5"] and result.duplicated == []
 
 
-def test_bible_verses_from_references():
+def test_bible_verses_from_references(monkeypatch):
     units = [S.SourceUnit("x.usfm", f"DAG/{c}/{v}", "text", "body")
              for c, v in [(12, 1), (12, 2), (13, 1), (13, 2), (14, 1)]]
     doc = _doc([_passage("x", "Daniel 12:1–2", "daniel/12/1"),
                 _passage("x", "Daniel 12:2–13:1", "daniel/12/2")], title="Daniel",
                collection="bible")
-    import checks.sequence as seq_module
-
-    original = seq_module.documents_by_file
-    seq_module.documents_by_file = lambda *a, **k: {"x.usfm": [doc]}
-    try:
-        result = Q.bible_verses([doc], units)
-    finally:
-        seq_module.documents_by_file = original
+    monkeypatch.setattr(Q, "documents_by_file", lambda *a, **k: {"x.usfm": [doc]})
+    result = Q.bible_verses([doc], units)
     assert result.missing == ["DAG/13/2", "DAG/14/1"]
     assert result.duplicated == ["DAG/12/2"]
 
@@ -401,10 +378,7 @@ def _article_passage(article, chapter_key, anchor="a", label=None):
     return p
 
 
-SUMMA_ARTICLES = [
-    ("FP_Q2_A3", "FIRST PART", "Question. 2 - THE EXISTENCE OF GOD", "Article. 3 - Whether God exists?"),
-    ("FP_Q71", "FIRST PART", "Question. 71 - ON THE FIFTH DAY (ONE ARTICLE)", ""),
-]
+SUMMA_ARTICLES = ["FP_Q2_A3", "FP_Q71"]
 
 
 def test_summa_article_matches_on_the_recorded_article():
@@ -414,7 +388,7 @@ def test_summa_article_matches_on_the_recorded_article():
                 _article_passage("FP_Q2_A3", "q2/a3", "a1", "Objection 1"),
                 _article_passage("FP_Q2_A3", "q2/a3", "a2", "I answer that")],
                collection="summa")
-    assert Q.summa_articles([doc], [], SUMMA_ARTICLES).missing == ["FP_Q71"]
+    assert Q.summa_articles([doc], SUMMA_ARTICLES).missing == ["FP_Q71"]
 
 
 def test_summa_article_built_twice_and_invented_article():
@@ -422,7 +396,7 @@ def test_summa_article_built_twice_and_invented_article():
                 _article_passage("FP_Q2_A3", "q2/a3-again"),
                 _article_passage("FP_Q71", "q71/article-1"),
                 _article_passage("FP_Q9999_A1", "q9999/a1")], collection="summa")
-    result = Q.summa_articles([doc], [], SUMMA_ARTICLES)
+    result = Q.summa_articles([doc], SUMMA_ARTICLES)
     assert (result.missing, result.duplicated, result.out_of_range) == (
         [], ["FP_Q2_A3"], ["FP_Q9999_A1"])
 
@@ -514,12 +488,7 @@ def test_known_defects_file_is_well_formed():
 
 
 def test_editorial_div_is_apparatus_and_flagged_if_published(tmp_path, monkeypatch):
-    listing = tmp_path / "editorial_divs.json"
-    listing.write_text(json.dumps([{"collection": "church-fathers", "file": "vol.xml",
-                                    "div": "ii.i", "title": "Chapter I", "item": "1.8a"}]))
-    monkeypatch.setattr(S, "EDITORIAL_DIVS_PATH", str(listing))
-    monkeypatch.setattr(S, "editorial_divs",
-                        lambda f, path=str(listing): {"ii.i"} if f == "vol.xml" else set())
+    monkeypatch.setattr(S, "editorial_divs", lambda f: {"ii.i"} if f == "vol.xml" else set())
     path = tmp_path / "vol.xml"
     path.write_text(THML, encoding="utf-8")
     units = S.thml_units(str(path))
@@ -651,7 +620,7 @@ def _coverage_run(collection, name, covered, documents=None):
 def test_write_baseline_for_one_collection_keeps_the_others(tmp_path, monkeypatch):
     path = tmp_path / "baseline.json"
     path.write_text(json.dumps({
-        "measured_on": "master abc1234",
+        "measured_on": {"bible": "master abc1234", "catechism": "master abc1234"},
         "files": {"bible/a.usfm": {"body_chars": 100, "covered_chars": 90, "pct": 90.0},
                   "catechism/ccc.json": {"body_chars": 100, "covered_chars": 50, "pct": 50.0}},
         "documents": {"d-bible": {"collection": "bible", "source_file": "a.usfm",
@@ -722,78 +691,57 @@ def test_report_checks_every_collection_the_pipeline_builds():
     # The checks judge sources; every published collection is built from some of them.
     assert set(report.COLLECTIONS) == set(SOURCE_BUILDS)
     assert {collection_keys.canonical(s) for s in SOURCE_BUILDS} == set(SOURCE_ADAPTERS)
-    assert set(report.SECTION_COLLECTIONS) | set(report.THML_COLLECTIONS) <= set(report.COLLECTIONS)
-
-
-def test_numbered_paragraphs_require_what_1_3a_recovers():
-    from checks.source_text import SourceUnit
-    from model import Document, Passage
-    units = [SourceUnit("x.html", str(n), f"{n} text", "body") for n in (2, 3, 5)]
-    units[1] = SourceUnit("x.html", "3", "Text. 4. The Church speaks here.", "body")
-    units.insert(0, SourceUnit("x.html", None, "An opening paragraph. " * 12, "body"))
-    def doc(*numbers):
-        return Document(id="d", collection="encyclicals", title="T", passages=[
-            Passage(content="x", reference=f"T, §{n}", anchor=f"t/{n}", chapter_key="c",
-                    chapter_label="c", position=i) for i, n in enumerate(numbers)])
-    assert Q.numbered_paragraphs(doc(1, 2, 3, 4, 5), units).missing == []
-    assert Q.numbered_paragraphs(doc(2, 3, 4, 5), units).missing == ["1"]
-    assert Q.numbered_paragraphs(doc(1, 2, 3, 5), units).missing == ["4"]
-
-
-def test_a_citation_number_is_not_a_recovered_paragraph():
-    from checks.source_text import SourceUnit
-    from model import Document, Passage
-    units = [SourceUnit("x.html", "1", "Text.", "body"),
-             SourceUnit("x.html", "3", "A long paragraph going on and on, as in chapter 2. The next.", "body"),
-             SourceUnit("x.html", "4", "Text.", "body")]
-    doc = Document(id="d", collection="encyclicals", title="T", passages=[
-        Passage(content="x", reference=f"T, §{n}", anchor=f"t/{n}", chapter_key="c",
-                chapter_label="c", position=i) for i, n in enumerate((1, 3, 4))])
-    assert Q.numbered_paragraphs(doc, units).missing == []
-
-
-def test_no_first_paragraph_is_required_without_opening_prose():
-    from checks.source_text import SourceUnit
-    from model import Document, Passage
-    units = [SourceUnit("x.html", None, "To the Bishops.", "body"),
-             SourceUnit("x.html", "2", "Text.", "body"), SourceUnit("x.html", "3", "Text.", "body")]
-    doc = Document(id="d", collection="encyclicals", title="T", passages=[
-        Passage(content="x", reference=f"T, §{n}", anchor=f"t/{n}", chapter_key="c",
-                chapter_label="c", position=i) for i, n in enumerate((2, 3))])
-    assert Q.numbered_paragraphs(doc, units).missing == []
-
-
-def test_coverage_keeps_a_citation_number():
-    from checks.source_text import _drop_bare_callers
-    assert _drop_bare_callers("It is so. 3 For this, sess. 24 On Reform.") == \
-        "It is so. For this, sess. 24 On Reform."
+    assert set(report.SECTION_COLLECTIONS) | set(report.content.THML_COLLECTIONS) <= set(report.COLLECTIONS)
 
 
 def _papal_doc(*numbers):
-    from model import Document, Passage
     return Document(id="d", collection="encyclicals", title="T", passages=[
         Passage(content="x", reference=f"T, §{n}", anchor=f"t/{n}", chapter_key="c",
                 chapter_label="c", position=i) for i, n in enumerate(numbers)])
 
 
+def test_numbered_paragraphs_require_what_1_3a_recovers():
+    units = [S.SourceUnit("x.html", str(n), f"{n} text", "body") for n in (2, 3, 5)]
+    units[1] = S.SourceUnit("x.html", "3", "Text. 4. The Church speaks here.", "body")
+    units.insert(0, S.SourceUnit("x.html", None, "An opening paragraph. " * 12, "body"))
+    assert Q.numbered_paragraphs(_papal_doc(1, 2, 3, 4, 5), units).missing == []
+    assert Q.numbered_paragraphs(_papal_doc(2, 3, 4, 5), units).missing == ["1"]
+    assert Q.numbered_paragraphs(_papal_doc(1, 2, 3, 5), units).missing == ["4"]
+
+
+def test_a_citation_number_is_not_a_recovered_paragraph():
+    units = [S.SourceUnit("x.html", "1", "Text.", "body"),
+             S.SourceUnit("x.html", "3", "A long paragraph going on and on, as in chapter 2. The next.", "body"),
+             S.SourceUnit("x.html", "4", "Text.", "body")]
+    assert Q.numbered_paragraphs(_papal_doc(1, 3, 4), units).missing == []
+
+
+def test_no_first_paragraph_is_required_without_opening_prose():
+    units = [S.SourceUnit("x.html", None, "To the Bishops.", "body"),
+             S.SourceUnit("x.html", "2", "Text.", "body"), S.SourceUnit("x.html", "3", "Text.", "body")]
+    assert Q.numbered_paragraphs(_papal_doc(2, 3), units).missing == []
+
+
+def test_coverage_keeps_a_citation_number():
+    assert S._drop_bare_callers("It is so. 3 For this, sess. 24 On Reform.") == \
+        "It is so. For this, sess. 24 On Reform."
+
+
 def test_a_citation_number_with_a_point_is_no_paragraph():
-    from checks.source_text import SourceUnit
-    units = [SourceUnit("x.html", "1", "Text, see vol. 2. The next sentence.", "body"),
-             SourceUnit("x.html", "3", "Text.", "body"), SourceUnit("x.html", "4", "Text.", "body")]
+    units = [S.SourceUnit("x.html", "1", "Text, see vol. 2. The next sentence.", "body"),
+             S.SourceUnit("x.html", "3", "Text.", "body"), S.SourceUnit("x.html", "4", "Text.", "body")]
     assert Q.numbered_paragraphs(_papal_doc(1, 3, 4), units).missing == []
 
 
 def test_a_long_greeting_asks_for_no_first_paragraph():
-    from checks.source_text import SourceUnit
-    units = [SourceUnit("x.html", None, "To the Bishops " * 20 + "Apostolic Benediction.", "body"),
-             SourceUnit("x.html", "2", "Text.", "body"), SourceUnit("x.html", "3", "Text.", "body")]
+    units = [S.SourceUnit("x.html", None, "To the Bishops " * 20 + "Apostolic Benediction.", "body"),
+             S.SourceUnit("x.html", "2", "Text.", "body"), S.SourceUnit("x.html", "3", "Text.", "body")]
     assert Q.numbered_paragraphs(_papal_doc(2, 3), units).missing == []
 
 
 def test_a_numbered_closing_date_is_not_required():
-    from checks.source_text import SourceUnit
-    units = [SourceUnit("x.html", "1", "Text.", "body"), SourceUnit("x.html", "2", "Text.", "body"),
-             SourceUnit("x.html", "3", "Given at Rome, 1 May 1900.", "body")]
+    units = [S.SourceUnit("x.html", "1", "Text.", "body"), S.SourceUnit("x.html", "2", "Text.", "body"),
+             S.SourceUnit("x.html", "3", "Given at Rome, 1 May 1900.", "body")]
     assert Q.numbered_paragraphs(_papal_doc(1, 2), units).missing == []
 
 

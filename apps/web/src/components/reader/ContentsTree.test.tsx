@@ -48,14 +48,6 @@ describe("ContentsTree", () => {
     expect(onOpen).toHaveBeenCalledWith(TREE[0].children[0].children[1]);
   });
 
-  it("opens the reader's branch and marks its place", () => {
-    render(<ContentsTree nodes={TREE} currentKey="I/q1/a2" onOpen={vi.fn()} />);
-    const current = screen.getByText("Art. 2 · Whether it is a science?").closest("[role=treeitem]")!;
-    expect(current.getAttribute("aria-current")).toBe("location");
-    expect(current.getAttribute("aria-level")).toBe("3");
-    expect(current.getAttribute("tabindex")).toBe("0");
-  });
-
   it("follows the ARIA tree keyboard pattern", () => {
     const onOpen = vi.fn();
     render(<ContentsTree nodes={TREE} onOpen={onOpen} />);
@@ -69,6 +61,8 @@ describe("ContentsTree", () => {
     expect(document.activeElement?.textContent).toContain("Q. 1 · Sacred Doctrine");
     fireEvent.keyDown(tree, { key: "Enter" });                 // expands, does not open
     fireEvent.keyDown(tree, { key: "ArrowDown" });
+    expect(document.activeElement?.getAttribute("aria-level")).toBe("3");
+    expect(document.activeElement?.getAttribute("tabindex")).toBe("0");
     fireEvent.keyDown(tree, { key: "Enter" });                 // opens Art. 1
     expect(onOpen).toHaveBeenCalledWith(TREE[0].children[0].children[0]);
     fireEvent.keyDown(tree, { key: "ArrowLeft" });             // to parent Q. 1

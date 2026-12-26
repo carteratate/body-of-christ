@@ -154,9 +154,8 @@ class _Tail:
     children: list
 
 
-def _cut(p: Element, note_id: str, keep: bool) -> _Tail:
-    """Cut `p` at its note `note_id`: the note stays at its end (`keep`) or goes; what
-    followed it is returned."""
+def _cut(p: Element, note_id: str) -> _Tail:
+    """Cut `p` at its note `note_id`: the note goes; what followed it is returned."""
     kids = list(p)
     at = next((k for k, c in enumerate(kids) if c.get("id") == note_id), None)
     if at is None or kids[at].tag != "note":
@@ -166,8 +165,7 @@ def _cut(p: Element, note_id: str, keep: bool) -> _Tail:
     for c in kids[at + 1:]:
         p.remove(c)
     note.tail = None
-    if not keep:
-        p.remove(note)
+    p.remove(note)
     return tail
 
 
@@ -264,7 +262,7 @@ def prepare(root, parent_map, four: dict | None = None, gaps: dict | None = None
 
     # CCEL's Homily LII: LII, then LIII's text from its first paragraph, then LIV's.
     lii, p74, p154 = ids["iii.LII"], ids["iii.LII-p74"], ids["iii.LII-p154"]
-    tail = _cut(p74, "iii.LII-p74.1", keep=False)      # LIII's note, then its reading's end
+    tail = _cut(p74, "iii.LII-p74.1")      # LIII's note, then its reading's end
     if "faint in the" not in "".join("".join(c.itertext()) for c in tail.children):
         raise ValueError("iii.LII-p74: CCEL's text after the cut is not LIII's reading")
     end = gaps["lii-end"]
@@ -276,7 +274,7 @@ def prepare(root, parent_map, four: dict | None = None, gaps: dict | None = None
     reading, body = _homily(four, "homily-53", "LIII")
     liii = _Div("LIII", refs["LIII"], reading)
     liii.move(kids[first:last + 1], lii)
-    if _cut(p154, "iii.LII-p154.1", keep=False).text.strip():   # spliced: LIII's and LIV's
+    if _cut(p154, "iii.LII-p154.1").text.strip():   # spliced: LIII's and LIV's
         raise ValueError("iii.LII-p154: text after the cut note")
     rest, more = _after(body, "want of faith;")
     _append(p154, rest)
@@ -290,7 +288,7 @@ def prepare(root, parent_map, four: dict | None = None, gaps: dict | None = None
 
     # CCEL's Homily LVII: a page lost inside it, then its end lost and LVIII's opening.
     lv, p74, p85 = ids["iii.LV"], ids["iii.LV-p74"], ids["iii.LV-p85"]
-    tail = _cut(p74, "iii.LV-p75.4", keep=False)       # spliced: "the Element" and "led away"'s
+    tail = _cut(p74, "iii.LV-p75.4")       # spliced: "the Element" and "led away"'s
     middle = gaps["lvii-middle"]
     if len(middle) < 2 or not tail.text.lstrip().startswith("by wine"):
         raise ValueError("iii.LV-p74: the lost page does not fit")
@@ -300,7 +298,7 @@ def prepare(root, parent_map, four: dict | None = None, gaps: dict | None = None
     joined = _join(f"iii.LV-s{len(middle) - 1}", middle[-1], tail)
     _insert_after(lv, made[-1] if made else p74, [joined])
     SCANNED["iii.LV"].add(f"s{len(middle) - 1}")
-    tail = _cut(p85, "iii.LV-p85.1", keep=False)       # spliced: LVII's note and LVIII's
+    tail = _cut(p85, "iii.LV-p85.1")       # spliced: LVII's note and LVIII's
     if not tail.text.lstrip().startswith("revealed to Peter"):
         raise ValueError("iii.LV-p85: CCEL's text after the cut is not LVIII's")
     end = gaps["lvii-end"]
@@ -319,7 +317,7 @@ def prepare(root, parent_map, four: dict | None = None, gaps: dict | None = None
 
     # CCEL's Homily LXXVIII: its end lost and LXXIX's opening.
     lxxv, p56 = ids["iii.LXXV"], ids["iii.LXXV-p56"]
-    tail = _cut(p56, "iii.LXXV-p56.1", keep=False)     # spliced from both homilies' notes
+    tail = _cut(p56, "iii.LXXV-p56.1")     # spliced from both homilies' notes
     if not tail.text.lstrip().startswith("the other sheep"):
         raise ValueError("iii.LXXV-p56: CCEL's text after the cut is not LXXIX's")
     end = gaps["lxxviii-end"]
@@ -353,7 +351,3 @@ def label_scanned(document: Document) -> Document:
         if any(locator in mine for locator, _ in (p.source_units or ())):
             label_passage(p, SCAN)
     return document
-
-
-__all__ = ["FILE", "HOMILIES", "WORK", "GAPS_WORK", "SCANNED", "chapter_key", "label_scanned",
-           "prepare", "units"]

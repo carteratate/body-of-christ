@@ -6,18 +6,18 @@ import dataclasses
 import json
 import random
 from datetime import UTC, datetime
+from unittest import mock
 
 import pytest
 
-from tests.test_theoeval_live import (  # noqa: F401 - the fixtures
-    CORPUS, _arms, _latest, no_fsync, offline, plan_suite, run, script,
-)
+from app.rag.steps import retrieve_vector
+from tests.test_theoeval_live import CORPUS, _arms, _latest, plan_suite, run, script
 from theoeval.artifacts import RunDir
 from theoeval.cli_ops import frozen_pool_for
 from theoeval.discards import DepthProbe, DiscardedPassage
 from theoeval.judge.jobs import JudgeJob
 from theoeval.judge.losses import LossError, loss_report, prepare_loss_sample, render
-from theoeval.ports import FakePassage
+from theoeval.ports import FakePassage, FakePorts
 from theoeval.records import Attempt, Case, Judgment, Passage, StageEvent
 from theoeval.suites.cache import StageCache
 from theoeval.suites.plan import build_plan
@@ -99,10 +99,6 @@ def test_a_replayed_capture_brings_its_discards_and_a_normal_one_is_not_reused(h
 
 
 def test_an_index_miss_is_marked(home):
-    from unittest import mock
-
-    from theoeval.ports import FakePorts
-
     real = FakePorts.search_vector
 
     async def approximate(self, scope, vec, limit, label, params=None, scores=None):
@@ -119,48 +115,33 @@ def by_stage(rd, stage):
     return {d.passage.passage_id for d in rd.iter(DiscardedPassage) if d.stage == stage}
 
 
-def test_a_floor_below_the_searchs_depth_costs_nothing(home):
-    from unittest import mock
-
-    from app.rag.steps import retrieve_vector
-    from theoeval.ports import FakePorts
-
+def run_floored(home, script, keep, where):
+    """A run whose similarity floor leaves ``keep`` rows of each list ``where(collection, label)`` names."""
     real = FakePorts.search_vector
 
     async def floored(self, scope, vec, limit, label, params=None, scores=None):
         rows = await real(self, scope, vec, limit, label, params, scores)
-        return rows[:60] if retrieve_vector._QDRANT_SCORE_THRESHOLD > 0 else rows
+        return rows[:keep] if where(scope.collection, label) and retrieve_vector._QDRANT_SCORE_THRESHOLD > 0 else rows
     with mock.patch.object(FakePorts, "search_vector", floored):
-        rd, _ = run(plan(), home, ports_script=deep_script())
+        rd, _ = run(plan(), home, ports_script=script)
+    return rd
+
+
+def test_a_floor_below_the_searchs_depth_costs_nothing(home):
+    rd = run_floored(home, deep_script(), 60, lambda collection, label: True)
     assert not by_stage(rd, "below_threshold") and "bible-query70" in by_stage(rd, "beyond_depth")
 
 
 def test_each_hyde_list_is_read_by_its_own_floor(home):
-    from unittest import mock
-
-    from app.rag.steps import retrieve_vector
-    from theoeval.ports import FakePorts
-
     s = deep_script()
     s = dataclasses.replace(s, hyde={**s.hyde, "bible": 2},
                             vector={**s.vector, ("bible", "hyde_1"): s.fts["bible"]})
-    real = FakePorts.search_vector
-
-    async def floored(self, scope, vec, limit, label, params=None, scores=None):
-        rows = await real(self, scope, vec, limit, label, params, scores)
-        far = scope.collection == "bible" and label == "hyde" and retrieve_vector._QDRANT_SCORE_THRESHOLD > 0
-        return rows[:20] if far else rows
-    with mock.patch.object(FakePorts, "search_vector", floored):
-        rd, _ = run(plan(), home, ports_script=s)
+    rd = run_floored(home, s, 20, lambda collection, label: (collection, label) == ("bible", "hyde"))
     assert by_stage(rd, "below_threshold") == {f"bible-hyde{n}" for n in range(20, 50)}
 
 
 @pytest.mark.parametrize("failures", [1, 9])
 def test_a_deeper_list_that_fails_is_tried_again_then_nothing_is_claimed(home, failures):
-    from unittest import mock
-
-    from theoeval.ports import FakePorts
-
     real, left = FakePorts.search_vector, [failures]
 
     async def flaky(self, scope, vec, limit, label, params=None, scores=None):
@@ -211,21 +192,9 @@ def test_what_was_never_looked_at_is_not_reported_as_nothing_cut(home):
 
 
 def test_what_the_similarity_floor_held_back_is_its_own_stage(home):
-    from unittest import mock
-
-    from app.rag.steps import retrieve_vector
-    from theoeval.ports import FakePorts
-
-    real = FakePorts.search_vector
-
-    async def floored(self, scope, vec, limit, label, params=None, scores=None):
-        rows = await real(self, scope, vec, limit, label, params, scores)
-        far = scope.collection == "bible" and label == "query" and retrieve_vector._QDRANT_SCORE_THRESHOLD > 0
-        return rows[:30] if far else rows
-    with mock.patch.object(FakePorts, "search_vector", floored):
-        rd, _ = run(plan(), home, ports_script=deep_script())
+    rd = run_floored(home, deep_script(), 30, lambda collection, label: (collection, label) == ("bible", "query"))
     (probe,) = rd.iter(DepthProbe)
-    below = {d.passage.passage_id for d in rd.iter(DiscardedPassage) if d.stage == "below_threshold"}
+    below = by_stage(rd, "below_threshold")
     # Only what ranked within the search's depth: the rest would have been out of reach anyway.
     assert below == {f"bible-query{n}" for n in range(30, probe.k)}
     assert by_stage(rd, "beyond_depth") >= {f"bible-query{probe.k}", f"bible-query{probe.depth - 1}"}

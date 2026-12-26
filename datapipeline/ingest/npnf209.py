@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from xml.etree.ElementTree import Element
 
 from ingest.common import direct_blocks
+from ingest.quoted_documents import chapter_div, holder, runs_by_holder, text as _text
 
 FILE = "npnf209.xml"
 
@@ -44,33 +45,8 @@ class Head:
 HEADS: dict[str, Head] = {}
 
 
-def _texts(e):
-    if e.tag == "note":
-        return
-    if e.text:
-        yield e.text
-    for c in e:
-        yield from _texts(c)
-        if c.tail:
-            yield c.tail
-
-
-def _text(block) -> str:
-    return " ".join("".join(_texts(block)).split())
-
-
 def _is_line(block) -> bool:
     return block.get("class") in _LINE_CLASSES or bool(_LINE.match(_text(block)))
-
-
-def _chapter_div(elem, first_id: str) -> Element:
-    blocks = list(elem)
-    at = [b.get("id") for b in blocks].index(first_id)
-    div = Element(elem.tag, {"id": f"{elem.get('id')}/s-{first_id.rsplit('-', 1)[1]}"})
-    for b in blocks[at:]:
-        elem.remove(b)
-        div.append(b)
-    return div
 
 
 def prepare(root, parent_map) -> None:
@@ -94,7 +70,7 @@ def prepare(root, parent_map) -> None:
         body_before = [b for b in blocks[:blocks.index(cuts[0][0])] if not _is_line(b)]
         chapters = []
         for b, n in reversed(cuts):
-            chapter = _chapter_div(elem, b.get("id"))
+            chapter = chapter_div(elem, b.get("id"), "s")
             parent_map[chapter] = elem
             chapters.insert(0, (chapter, n))
         if body_before:
@@ -131,15 +107,8 @@ def prepare(root, parent_map) -> None:
                for b in direct_blocks(e) if (b.get("id") or "").startswith(f"{q.div}-p")]
         run = ids[ids.index(f"{q.div}-{q.first}"):ids.index(f"{q.div}-{q.last}") + 1]
         # A run that crosses a section's start is cut section by section.
-        groups = []
-        for pid in run:
-            holder = _holder(divs, pid)
-            if groups and groups[-1][0] == holder:
-                groups[-1][1].append(pid)
-            else:
-                groups.append((holder, [pid]))
         first = None
-        for k, (_, part) in enumerate(groups):
+        for k, part in enumerate(runs_by_holder(divs, run)):
             title = q.title if k == 0 else f"{q.title}, continued"
             first = _cut_quote(Quote(q.div, part[0].rsplit("-", 1)[1], part[-1].rsplit("-", 1)[1],
                              q.writer, title, q.rejected, q.year, q.date,
@@ -149,9 +118,7 @@ def prepare(root, parent_map) -> None:
     # A section that is all cut text (De Synodis 34, the Philippopolis creed) joins the
     # section before it, so the cut stands inside a chapter that has text.
     for div_id in [k for k in HEADS if k.startswith(f"{_SYN}/")]:
-        elem = divs.get(div_id)
-        if elem is None:
-            continue
+        elem = divs[div_id]
         text = [b for b in direct_blocks(elem) if _text(b)]
         if text and all(b.get("id") in CUT for b in text):
             parent = parent_map[elem]
@@ -166,10 +133,6 @@ def prepare(root, parent_map) -> None:
             del HEADS[div_id]
 
 
-def _holder(divs, pid):
-    return next(e.get("id") for e in divs.values() if any(b.get("id") == pid for b in list(e)))
-
-
 def _cut_quote(q: "Quote", divs, parent_map, run: str | None = None) -> str:
     """Make a quoted run a chapter div of its own, after the part of its section before it,
     with the rest of the section after it in a continuation div. A caption over the run
@@ -177,7 +140,7 @@ def _cut_quote(q: "Quote", divs, parent_map, run: str | None = None) -> str:
     first piece of a quotation cut across sections, whose work this piece continues;
     the piece's id is returned."""
     first_id, last_id = f"{q.div}-{q.first}", f"{q.div}-{q.last}"
-    cid = _holder(divs, first_id)
+    cid = holder(divs, first_id)
     container = divs[cid]
     head = HEADS.get(cid) or head_of(container)
     HEADS[cid] = head
@@ -186,7 +149,7 @@ def _cut_quote(q: "Quote", divs, parent_map, run: str | None = None) -> str:
     start, end = ids.index(first_id), ids.index(last_id)
     caption = None
     if q.caption:
-        caption = divs[_holder(divs, f"{q.div}-{q.caption}")]
+        caption = divs[holder(divs, f"{q.div}-{q.caption}")]
         caption = next(b for b in caption if b.get("id") == f"{q.div}-{q.caption}")
     opens = not any(_text(b) for b in blocks[:start] if b not in head.lines)
     piece = container if opens else Element(container.tag, {"id": f"{cid}/q-{q.first}"})

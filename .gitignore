@@ -18,7 +18,6 @@ __pycache__/
 .env
 .env.local
 .env.test
-services/api/.env
 
 # OS
 .DS_Store

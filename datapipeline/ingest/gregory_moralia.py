@@ -27,6 +27,7 @@ from ingest.cyril_scans import _pieces  # noqa: E402
 from ingest.cyril_vol47 import read_paragraphs  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
 from model import Document, Passage  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -53,23 +54,6 @@ _FIRST_SECTION = re.compile(r"^1\.")
 _UNNUMBERED = {"book-6"}
 
 
-def _roman(s: str) -> int:
-    values = {"I": 1, "V": 5, "X": 10, "L": 50}
-    total = 0
-    for a, b in zip(s, s[1:] + " "):
-        total += -values[a] if b != " " and values[b] > values[a] else values[a]
-    return total
-
-
-def _numeral(n: int) -> str:
-    out = ""
-    for value, sym in ((50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"),
-                       (1, "I")):
-        while n >= value:
-            out, n = out + sym, n - value
-    return out
-
-
 def source_key() -> str:
     return f"{SOURCE}/{SCAN}/{SLUG}"
 
@@ -90,8 +74,8 @@ def sections(data: dict, work: str = WORK) -> list[tuple[str, str, list[str], li
             continue
         m = _ROMAN.match(text)
         if m:
-            n = _roman(m.group(1))
-            out.append((f"book-{n}", f"Book {_numeral(n)}", [], []))
+            n = from_roman(m.group(1))
+            out.append((f"book-{n}", f"Book {to_roman(n)}", [], []))
             skip_summary = True
             continue
         if not out:
@@ -161,6 +145,3 @@ def build_document() -> Document:
 
 def build_documents() -> list[Document]:
     return [build_document()]
-
-
-__all__ = ["BOOKS", "VOLUMES", "build_document", "build_documents", "sections"]

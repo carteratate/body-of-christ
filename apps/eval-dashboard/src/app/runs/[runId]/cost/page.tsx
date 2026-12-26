@@ -1,21 +1,13 @@
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
-import { toQuery } from "@/components/RunNav";
+import { type RunPageProps, toQuery } from "@/components/RunNav";
+import { usd } from "@/lib/format";
 import { providerName, stageName } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import type { CostView } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-
-type Props = {
-  params: Promise<{ runId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-
-function usd(v: number): string {
-  return `$${v.toFixed(v !== 0 && v < 0.01 ? 5 : 4)}`;
-}
 
 function usage(u: Record<string, number>): string {
   return Object.entries(u)
@@ -65,7 +57,7 @@ function Rows({ rows, label }: { rows: CostView["by_stage"]; label: string }) {
   );
 }
 
-export default async function CostPage({ params, searchParams }: Props) {
+export default async function CostPage({ params, searchParams }: RunPageProps) {
   const { runId } = await params;
   const query = toQuery(await searchParams);
   let v, defs;

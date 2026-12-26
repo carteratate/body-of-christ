@@ -13,17 +13,12 @@ malformed value, or a failed query, gives a passage no notes.
 """
 from __future__ import annotations
 
-import asyncio
 import logging
 
+from app.passage_metadata import fetch_marks
 from app.reader_access import CATECHISM_TITLE
 
 logger = logging.getLogger(__name__)
-
-_FOOTNOTES_SQL = """
-    SELECT id::text AS id, metadata->'footnotes' AS footnotes
-    FROM chunks WHERE id = ANY($1::uuid[])
-"""
 
 # Notes are optional, so a slow lookup must not hold up the response it decorates.
 _TIMEOUT_SECONDS = 2.0
@@ -65,36 +60,22 @@ def _validated(value, content: str) -> list[dict] | None:
     return notes
 
 
+def _checked(value, content: str, chunk_id: str) -> list[dict]:
+    """`_validated`, with a malformed value logged and shown as none."""
+    notes = _validated(value, content)
+    if notes is None:
+        logger.warning("footnotes: malformed footnotes on chunk %s; not shown", chunk_id)
+        return []
+    return notes
+
+
 async def fetch_footnotes(pool, items: list[tuple[str, str]]) -> dict[str, list[dict]]:
     """The notes of each `(chunk_id, content)`, keyed by chunk id.
 
     Callers pass only passages for which `has_footnotes` holds, with the content they
     already hold (offsets are checked against it). `pool` may be a pool or a connection.
     """
-    items = [(str(chunk_id), content or "") for chunk_id, content in items]
-    if not items:
-        return {}
-    if pool is None:
+    if items and pool is None:
         logger.warning("footnotes: no database pool; passages shown without notes")
-        return {chunk_id: [] for chunk_id, _ in items}
-    try:
-        async with asyncio.timeout(_TIMEOUT_SECONDS):
-            rows = await pool.fetch(
-                _FOOTNOTES_SQL, sorted({chunk_id for chunk_id, _ in items}),
-            )
-    except Exception as exc:
-        logger.warning(
-            "footnotes: query failed (%s); passages shown without notes",
-            exc.__class__.__name__,
-        )
-        return {chunk_id: [] for chunk_id, _ in items}
-
-    stored = {str(row["id"]): row["footnotes"] for row in rows}
-    result: dict[str, list[dict]] = {}
-    for chunk_id, content in items:
-        notes = _validated(stored.get(chunk_id), content)
-        if notes is None:
-            logger.warning("footnotes: malformed footnotes on chunk %s; not shown", chunk_id)
-            notes = []
-        result[chunk_id] = notes
-    return result
+    return await fetch_marks(pool, items, "footnotes", _checked, timeout=_TIMEOUT_SECONDS,
+                             logger=logger, noun="notes")

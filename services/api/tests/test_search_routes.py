@@ -3,15 +3,15 @@ import datetime
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from fastapi import FastAPI, HTTPException
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
 from app.models.search import SearchFilters, SearchRequest
 from app.rag.constants import VALID_COLLECTIONS
 from app.rag.steps.types import RankedChunk
 from app.routes.search import _resolve_search_plan, router
+from tests.fake_pool import mock_pool
+from tests.helpers import no_explanation, route_client
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
 SEARCH_ID = "00000000-0000-0000-0000-000000000009"
@@ -20,13 +20,9 @@ SEARCH_ID_3 = "00000000-0000-0000-0000-000000000011"
 
 
 def _client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id=USER_ID)
-    return TestClient(app)
+    return route_client(router, USER_ID)
 
 
-@pytest.mark.asyncio
 async def test_resolve_search_plan_returns_normalized_valid_subset():
     body = SearchRequest(
         query="grace",
@@ -37,7 +33,6 @@ async def test_resolve_search_plan_returns_normalized_valid_subset():
     assert result.collections == ("bible",)
 
 
-@pytest.mark.asyncio
 async def test_resolve_search_plan_keeps_400_when_all_collections_are_invalid():
     body = SearchRequest(
         query="grace",
@@ -49,7 +44,6 @@ async def test_resolve_search_plan_keeps_400_when_all_collections_are_invalid():
     assert exc_info.value.status_code == 400
 
 
-@pytest.mark.asyncio
 async def test_resolve_search_plan_keeps_400_when_collections_are_empty():
     body = SearchRequest(
         query="grace",
@@ -61,7 +55,6 @@ async def test_resolve_search_plan_keeps_400_when_collections_are_empty():
     assert exc_info.value.status_code == 400
 
 
-@pytest.mark.asyncio
 async def test_resolve_search_plan_accepts_all_valid():
     body = SearchRequest(
         query="grace",
@@ -133,11 +126,6 @@ def test_focused_search_normalizes_duplicates_and_reaches_pipeline():
     pool.fetchrow.assert_awaited_once()
 
 
-async def _no_explanation(*args, **kwargs):
-    return
-    yield
-
-
 def test_a_search_sent_with_an_old_translation_saves_web_c():
     result = MagicMock()
     result.chunks = [RankedChunk(
@@ -154,17 +142,13 @@ def test_a_search_sent_with_an_old_translation_saves_web_c():
     conn = MagicMock()
     conn.execute = AsyncMock()
     conn.executemany = AsyncMock()
-    conn.transaction.return_value = AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False))
-    pool = MagicMock()
+    pool = mock_pool(conn)
     pool.fetchrow = AsyncMock(return_value={"rate_count": 1, "quota_count": 1})
-    pool.acquire.return_value = AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False))
 
     with patch("app.routes.search.get_pool", return_value=pool), \
          patch("app.rag.pipeline.get_pool", return_value=pool), \
          patch("app.rag.pipeline.run_pipeline", AsyncMock(return_value=result)), \
-         patch("app.rag.pipeline.stream_explanation", _no_explanation):
+         patch("app.rag.pipeline.stream_explanation", no_explanation):
         response = _client().post("/v1/search", json={
             "query": "grace",
             "filters": {"collections": ["bible"], "translation": "CPDV"},
@@ -307,6 +291,25 @@ def test_restore_of_genuine_empty_search_is_complete():
     assert body["expected_result_count"] == 0
 
 
+# A saved passage as the restore query returns it.
+_ROW = {
+    "rank": 1,
+    "reranker_score": 0.82,
+    "explanation": None,
+    "chunk_id": "00000000-0000-0000-0000-000000000012",
+    "content": "Grace abounds.",
+    "reference": "Romans 5:20",
+    "position": 1,
+    "anchor": None,
+    "chapter_key": None,
+    "unit_label": None,
+    "collection": "bible",
+    "document_title": "Romans",
+    "author": None,
+    "document_id": "00000000-0000-0000-0000-000000000013",
+}
+
+
 def test_restore_returns_saved_focused_delivery_reason():
     pool = AsyncMock()
     pool.fetchrow.return_value = {
@@ -320,22 +323,7 @@ def test_restore_returns_saved_focused_delivery_reason():
         },
         "result_count": 1,
     }
-    pool.fetch.return_value = [{
-        "rank": 1,
-        "reranker_score": 0.82,
-        "explanation": None,
-        "chunk_id": "00000000-0000-0000-0000-000000000012",
-        "content": "Grace abounds.",
-        "reference": "Romans 5:20",
-        "position": 1,
-        "anchor": None,
-        "chapter_key": None,
-        "unit_label": None,
-        "collection": "bible",
-        "document_title": "Romans",
-        "author": None,
-        "document_id": "00000000-0000-0000-0000-000000000013",
-    }]
+    pool.fetch.return_value = [_ROW]
 
     with patch("app.routes.search.get_pool", return_value=pool):
         response = _client().get(f"/v1/searches/{SEARCH_ID}/results")
@@ -413,22 +401,7 @@ def test_restore_of_an_old_cpdv_search_works_and_returns_its_filters_as_saved():
                     "outcome": "success", "collection_outcomes": {"bible": "results"}},
         "result_count": 1,
     }
-    pool.fetch.return_value = [{
-        "rank": 1,
-        "reranker_score": 0.82,
-        "explanation": None,
-        "chunk_id": "00000000-0000-0000-0000-000000000012",
-        "content": "Grace abounds.",
-        "reference": "Romans 5:20",
-        "position": 1,
-        "anchor": None,
-        "chapter_key": None,
-        "unit_label": None,
-        "collection": "bible",
-        "document_title": "Romans",
-        "author": None,
-        "document_id": "00000000-0000-0000-0000-000000000013",
-    }]
+    pool.fetch.return_value = [_ROW]
 
     with patch("app.routes.search.get_pool", return_value=pool):
         response = _client().get(f"/v1/searches/{SEARCH_ID}/results")
@@ -461,22 +434,7 @@ def test_restore_keeps_historical_rows_without_outcomes_compatible():
 @pytest.mark.parametrize(
     ("outcome", "collection_outcome", "result_count", "rows"),
     [
-        ("success", "results", 1, [{
-            "rank": 1,
-            "reranker_score": 0.82,
-            "explanation": None,
-            "chunk_id": "00000000-0000-0000-0000-000000000012",
-            "content": "Grace abounds.",
-            "reference": "Romans 5:20",
-            "position": 1,
-            "anchor": None,
-            "chapter_key": None,
-            "unit_label": None,
-            "collection": "bible",
-            "document_title": "Romans",
-            "author": None,
-            "document_id": "00000000-0000-0000-0000-000000000013",
-        }]),
+        ("success", "results", 1, [_ROW]),
         ("no_candidates", "no_candidates", 0, []),
     ],
 )
@@ -507,7 +465,14 @@ def test_restore_returns_saved_success_and_no_candidate_outcomes(
     assert response.json()["restore_status"] == "complete"
 
 
-def test_restore_preserves_document_author_on_result_cards():
+def test_restore_preserves_author_and_unit_label_on_result_cards():
+    """A restored search must mark an objection the same way the live stream does.
+
+    The live SSE `chunk` event carries `source.unit_label`; if restore dropped it,
+    reopening a saved search would present a passage Aquinas states in order to
+    refute as though it were his teaching — the exact failure this field exists to
+    prevent, reintroduced on a different code path.
+    """
     pool = AsyncMock()
     pool.fetchrow.return_value = {
         "id": SEARCH_ID,
@@ -537,47 +502,9 @@ def test_restore_preserves_document_author_on_result_cards():
         response = _client().get(f"/v1/searches/{SEARCH_ID}/results")
 
     assert response.status_code == 200
-    assert response.json()["results"][0]["source"]["author"] == "Thomas Aquinas"
-
-
-def test_restore_preserves_unit_label_on_result_cards():
-    """A restored search must mark an objection the same way the live stream does.
-
-    The live SSE `chunk` event carries `source.unit_label`; if restore dropped it,
-    reopening a saved search would present a passage Aquinas states in order to
-    refute as though it were his teaching — the exact failure this field exists to
-    prevent, reintroduced on a different code path.
-    """
-    pool = AsyncMock()
-    pool.fetchrow.return_value = {
-        "id": SEARCH_ID,
-        "query": "is it lawful to kill the innocent",
-        "filters": {"collections": ["summa"]},
-        "result_count": 1,
-    }
-    pool.fetch.return_value = [
-        {
-            "rank": 1,
-            "reranker_score": 0.42,
-            "explanation": None,
-            "chunk_id": "00000000-0000-0000-0000-000000000014",
-            "content": "It would seem that in some cases it is lawful...",
-            "reference": "Summa Theologiae, II-II, Question 64, Article 6",
-            "position": 3,
-            "anchor": "summa-2-2-64-6",
-            "chapter_key": "second-part-question-64",
-            "unit_label": "Objection 1",
-            "collection": "summa",
-            "document_title": "Summa Theologiae",
-            "author": "Thomas Aquinas",
-            "document_id": "00000000-0000-0000-0000-000000000013",
-        }
-    ]
-    with patch("app.routes.search.get_pool", return_value=pool):
-        response = _client().get(f"/v1/searches/{SEARCH_ID}/results")
-
-    assert response.status_code == 200
-    assert response.json()["results"][0]["source"]["unit_label"] == "Objection 1"
+    source = response.json()["results"][0]["source"]
+    assert source["author"] == "Thomas Aquinas"
+    assert source["unit_label"] == "Objection 1"
 
 
 def test_restore_timeout_returns_bounded_gateway_timeout():

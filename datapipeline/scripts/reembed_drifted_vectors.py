@@ -54,7 +54,7 @@ import asyncpg
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from backfill_missing_vectors import ArgError, embed_texts, plan  # noqa: E402
+from backfill_missing_vectors import _SQL, ArgError, embed_texts, plan  # noqa: E402
 from backfill_vectors import PassageRow, build_payload  # noqa: E402
 from reembed import (  # noqa: E402
     BLANK_SOURCE, CONTENT_UNRELATED, DEFAULT_CATEGORIES, IN_SYNC, LABEL_DRIFT,
@@ -69,38 +69,6 @@ CATEGORY_SETS: dict[str, frozenset[str]] = {
 
 _REPORT_ORDER = (CONTENT_UNRELATED, LABEL_DRIFT, MINOR_TEXT, MARKER_PREFIX,
                  BLANK_SOURCE)
-
-# The full document in position order — the same requirement `plan()` documents. The
-# neighbour text spliced into an embedding input comes from the passages either side,
-# so a drifted point must be embedded with its whole document present, not alone.
-_SQL = """
-    SELECT c.id::text AS chunk_id, c.document_id::text AS document_id,
-           d.title AS document_title, d.author, d.collection,
-           c.content, c.reference, c.anchor, c.chapter_key, c.chapter_label,
-           c.unit_label, c.position
-    FROM chunks c JOIN documents d ON d.id = c.document_id
-    WHERE d.collection = $1
-    ORDER BY c.document_id, c.position
-"""
-
-
-async def _qdrant_payloads(client, collection: str) -> dict[str, dict]:
-    from writers.qdrant import collection_filter, scan_collection
-
-    payloads: dict[str, dict] = {}
-    offset = None
-    while True:
-        points, offset = await client.scroll(
-            collection_name=scan_collection(),
-            scroll_filter=collection_filter(collection),
-            limit=1000, offset=offset,
-            with_payload=["content", "chapter_label"], with_vectors=False,
-        )
-        for point in points:
-            payloads[str(point.id)] = point.payload or {}
-        if offset is None:
-            return payloads
-
 
 def classify_rows(rows: list[PassageRow], payloads: dict[str, dict]) -> dict[str, str]:
     """chunk_id -> drift category, for every row that has a Qdrant point.
@@ -126,10 +94,13 @@ async def reembed_collection(client, conn, collection: str, categories: frozense
     """Returns (selected_count, written_count)."""
     from qdrant_client.models import PointStruct
 
-    from writers.qdrant import upsert_points, write_collection
+    from writers.qdrant import (
+        collection_payloads, scan_collection, upsert_points, write_collection,
+    )
 
     rows = [PassageRow(**dict(r)) for r in await conn.fetch(_SQL, collection)]
-    payloads = await _qdrant_payloads(client, collection)
+    payloads = await collection_payloads(client, scan_collection(), collection,
+                                         ["content", "chapter_label"])
     categorised = classify_rows(rows, payloads)
 
     counts = {category: 0 for category in _REPORT_ORDER}

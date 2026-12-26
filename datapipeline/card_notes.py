@@ -89,14 +89,23 @@ LATIN_OMITTED = overview(
     "Some passages are omitted: the translators left them in Latin and no public-domain "
     "English translation exists.", "incomplete")
 
+
+def _as_is(show: str, kind: str | None, *texts: str) -> dict[str, Note]:
+    """The notes the card shows word for word as the build writes them."""
+    return {text: Note(kind, text, show) for text in texts}
+
+
+def _fact_as_is(show: str, kind: str | None, *texts: str) -> dict[str, tuple[Note, ...]]:
+    return {text: (note,) for text, note in _as_is(show, kind, *texts).items()}
+
+
 # A passage's note as the adapters and the passage registry write it, to the note the card
 # shows, or None where the role label or a document note already says it. Every note a
 # build carries must be here: the check refuses one
 # that is not, so a new note is given its kind before it ships.
 PASSAGE_NOTES: dict[str, Note | None] = {
     # 5.6b: Campion's Tenth Reason, one sentence of which Rickaby paraphrased.
-    "The translator paraphrases one sentence of this chapter.": caution(
-        "wording", "The translator paraphrases one sentence of this chapter."),
+    **_as_is("card", "wording", "The translator paraphrases one sentence of this chapter."),
     "Abridged in Schroeder (1937).": ABRIDGED,
     "Summarised by Schroeder (1937); not the full text of this canon.": SUMMARY,
     "Extract, in R. J. Deferrari's translation of Denzinger, The Sources of Catholic Dogma "
@@ -142,54 +151,44 @@ PASSAGE_NOTES: dict[str, Note | None] = {
            "authority", f"Not enacted as a canon: a passage from the minutes of the fourth "
                         f"session, which later Greek collections count as canon {n}.")
        for n in (29, 30)},
-    "This canon is a later addition.": caution(
-        "authorship", "This canon is a later addition."),
+    **_as_is("card", "authorship", "This canon is a later addition."),
     # 5.6b: Rolle's Fire of Love, Book I, ch. xii, which Comper shortened.
-    "The modern editor left out a short passage of this chapter.": caution(
-        "incomplete", "The modern editor left out a short passage of this chapter."),
+    **_as_is("card", "incomplete", "The modern editor left out a short passage of this chapter."),
     PARTIAL.text: PARTIAL,
-    "This printing cuts the paragraph short with “&c.”": caution(
-        "incomplete", "This printing cuts the paragraph short with “&c.”"),
-    "Chapters 11 and 12 are a later addition by another hand.": caution(
-        "authorship", "Chapters 11 and 12 are a later addition by another hand."),
-    "The Latin text ends this article with a short reply to all the objections together, "
-    "which the English translation does not print.": caution(
-        "incomplete", "The Latin text ends this article with a short reply to all the "
-                      "objections together, which the English translation does not print."),
+    **_as_is("card", "incomplete", "This printing cuts the paragraph short with “&c.”"),
+    **_as_is("card", "authorship", "Chapters 11 and 12 are a later addition by another hand."),
+    **_as_is("card", "incomplete",
+        "The Latin text ends this article with a short reply to all the objections together, "
+        "which the English translation does not print."),
     # 5.6a: Gregory's Register I, 25, whose passages shared with the Pastoral Rule NPNF2-12
     # prints only there.
-    "Parts of this letter repeat the Book of Pastoral Rule (Part II, chapters 2 to 7) and "
-    "are given only there.": caution(
-        "incomplete", "Parts of this letter repeat the Book of Pastoral Rule (Part II, "
-                      "chapters 2 to 7) and are given only there."),
+    **_as_is("card", "incomplete",
+        "Parts of this letter repeat the Book of Pastoral Rule (Part II, chapters 2 to 7) and "
+        "are given only there."),
     # 5.6a: letters NPNF2-12 and NPNF2-13 print only in part, the rest under another.
-    "Only chapter III of this letter is translated in this edition.": caution("incomplete", "Only chapter III of this letter is translated in this edition."),
-    "This letter opens as Book I, Letter VII does, and its opening is given only there.": caution("incomplete", "This letter opens as Book I, Letter VII does, and its opening is given only there."),
-    "Two passages of this letter repeat Book II, Letter XIX almost word for word and are given only there.": caution("incomplete", "Two passages of this letter repeat Book II, Letter XIX almost word for word and are given only there."),
-    "Most of this letter is the same as Book XIII, Letter IX, and is given only there.": caution("incomplete", "Most of this letter is the same as Book XIII, Letter IX, and is given only there."),
+    **_as_is("card", "incomplete",
+        "Only chapter III of this letter is translated in this edition.",
+        "This letter opens as Book I, Letter VII does, and its opening is given only there.",
+        "Two passages of this letter repeat Book II, Letter XIX almost word for word and are given only there.",
+        "Most of this letter is the same as Book XIII, Letter IX, and is given only there."),
     # 5.6a: Gregory's Register XI, 64 (Barmby's note).
-    "The request for Saint Sixtus's relics and its grant, in this passage, may be a later "
-    "addition: Bede's copy and the Lucca manuscript lack them.": caution(
-        "authorship", "The request for Saint Sixtus's relics and its grant, in this passage, "
-                      "may be a later addition: Bede's copy and the Lucca manuscript lack "
-                      "them."),
+    **_as_is("card", "authorship",
+        "The request for Saint Sixtus's relics and its grant, in this passage, may be a later "
+        "addition: Bede's copy and the Lucca manuscript lack them."),
     # The Compendium's answers on CCC text revised after 2005 (`catechism_compendium.
     # SUPERSEDED`; Carter, 29 Nov 2026).
-    "Written before the 2018 revision of CCC 2267; for current teaching see CCC 2267.":
-        caution("authority", "Written before the 2018 revision of CCC 2267; for current "
-                             "teaching see CCC 2267."),
+    **_as_is("card", "authority",
+        "Written before the 2018 revision of CCC 2267; for current teaching see CCC 2267."),
     # 5.6b: Bernard's Letter LXV (Carter, 4 Dec 2026), as the CCC 2267 note above.
     # 5.6c: the Stations of the Infant Jesus (Alphonsus, Centenary Edition vol. IV).
-    "The Redemptorists' tradition ascribes these Stations to him; the edition's editor was not certain of it.": caution(
-        "authorship", "The Redemptorists' tradition ascribes these Stations to him; the edition's editor was not certain of it."),
-    "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854).": caution(
-        "authority", "Written before the Church defined the Immaculate Conception (Pius IX, "
-                     "Ineffabilis Deus, 1854)."),
+    **_as_is("card", "authorship",
+        "The Redemptorists' tradition ascribes these Stations to him; the edition's editor was not certain of it."),
+    **_as_is("card", "authority",
+        "Written before the Church defined the Immaculate Conception (Pius IX, Ineffabilis Deus, 1854)."),
     # 5.6a: Basil's Letter 125, whose Greek creed is cut under rule E.
-    "The Creed of Nicaea, which this letter quotes in full, is omitted: the translator left "
-    "it in Greek.": caution(
-        "incomplete", "The Creed of Nicaea, which this letter quotes in full, is omitted: the "
-                      "translator left it in Greek."),
+    **_as_is("card", "incomplete",
+        "The Creed of Nicaea, which this letter quotes in full, is omitted: the translator left "
+        "it in Greek."),
 }
 # `summa._missing_note`'s wordings, each exactly as built: a new one stops the build
 # until it is added here.
@@ -204,85 +203,62 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     # Universi Dominici Gregis and Normas Nonnullas (5.4): how the law came to read as it
     # does is document-wide (rule 2). The history documents' own caution is their
     # superseded note, which the card shows with a link to the current text.
-    "The text as amended by Benedict XVI in the motu proprio Normas Nonnullas (22 February "
-    "2013), which changed Nos. 35, 37, 43, 46 § 1, 47 to 50, 51 § 2, 55 § 3, 62, 64, 70 § 2, "
-    "75 and 87. No. 33's limit of 120 Cardinal electors is unchanged: on 30 April 2025 the "
-    "Congregation of Cardinals declared, in a statement published by the Holy See Press "
-    "Office, that Pope Francis had dispensed from it by creating more electors.": (overview(
-        "The text as amended by Benedict XVI in the motu proprio Normas Nonnullas (22 "
-        "February 2013), which changed Nos. 35, 37, 43, 46 § 1, 47 to 50, 51 § 2, 55 § 3, 62, "
-        "64, 70 § 2, 75 and 87. No. 33's limit of 120 Cardinal electors is unchanged: on 30 "
-        "April 2025 the Congregation of Cardinals declared, in a statement published by the "
-        "Holy See Press Office, that Pope Francis had dispensed from it by creating more "
-        "electors."),),
-    "It also amends Benedict XVI's motu proprio De aliquibus mutationibus (11 June 2007), "
-    "which had replaced No. 75; that act is published in Latin only, on vatican.va.": (
-        overview("It also amends Benedict XVI's motu proprio De aliquibus mutationibus (11 "
-                 "June 2007), which had replaced No. 75; that act is published in Latin only, "
-                 "on vatican.va."),),
+    **_fact_as_is("overview", None,
+        "The text as amended by Benedict XVI in the motu proprio Normas Nonnullas (22 February "
+        "2013), which changed Nos. 35, 37, 43, 46 § 1, 47 to 50, 51 § 2, 55 § 3, 62, 64, 70 § 2, "
+        "75 and 87. No. 33's limit of 120 Cardinal electors is unchanged: on 30 April 2025 the "
+        "Congregation of Cardinals declared, in a statement published by the Holy See Press "
+        "Office, that Pope Francis had dispensed from it by creating more electors.",
+        "It also amends Benedict XVI's motu proprio De aliquibus mutationibus (11 June 2007), "
+        "which had replaced No. 75; that act is published in Latin only, on vatican.va."),
     # The Roman Catechism (5.5): read with care on every card; the header names the work.
     "Catechism of the Council of Trent, a historical catechism; for current teaching see "
     "the Catechism of the Catholic Church": (caution(
         "authority", "A historical catechism; for current teaching see the Catechism of the "
                      "Catholic Church."),),
     # The Code of Canon Law: excerpt-only, so its Library row shows it.
-    "Canons 295, 296, 579, 695 and 700 are not shown: their current text has no "
-    "English translation. The official Latin is on vatican.va.": (overview(
+    **_fact_as_is("overview", "incomplete",
         "Canons 295, 296, 579, 695 and 700 are not shown: their current text has no "
-        "English translation. The official Latin is on vatican.va.", "incomplete"),),
+        "English translation. The official Latin is on vatican.va."),
     # 5.6b's Life of St. Teresa (`ingest.theologians.LIFE_NOTE`): a document-wide fact.
-    "Teresa's chapter headings, left out of the original translation, follow Benedict "
-    "Zimmerman's 1904 edition.": (overview(
+    **_fact_as_is("overview", None,
         "Teresa's chapter headings, left out of the original translation, follow Benedict "
-        "Zimmerman's 1904 edition."),),
+        "Zimmerman's 1904 edition."),
     # 5.6b's Story of a Soul (`ingest.theologians.THERESE_NOTE`): a document-wide fact.
-    "Its Counsels and Reminiscences are her sayings as her novices recorded them.": (
-        overview("Its Counsels and Reminiscences are her sayings as her novices recorded "
-                 "them."),),
+    **_fact_as_is("overview", None,
+        "Its Counsels and Reminiscences are her sayings as her novices recorded them."),
     # 5.6b's Practice of the Presence of God (`ingest.theologians.LAWRENCE_NOTE`).
-    "Its Conversations are attributed to Joseph de Beaufort; the close of the Fourth draws on "
-    "other accounts.": (
-        overview("Its Conversations are attributed to Joseph de Beaufort; the close of the "
-                 "Fourth draws on other accounts."),),
-    "First published in 1877; this is the third edition (1890), to which Patmore added "
-    "Amelia and his other poems in the same verse.": (
-        overview("First published in 1877; this is the third edition (1890), to which "
-                 "Patmore added Amelia and his other poems in the same verse."),),
-    "Only the six poems first collected here, after his death; the rest of the selection is "
-    "in his Poems, Sister Songs and New Poems.": (
-        overview("Only the six poems first collected here, after his death; the rest of the "
-                 "selection is in his Poems, Sister Songs and New Poems.", "incomplete"),),
-    "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
-    "edition.": (
-        overview("Written between 1875 and 1889 and first published in 1918, in Robert "
-                 "Bridges's edition."),),
+    **_fact_as_is("overview", None,
+        "Its Conversations are attributed to Joseph de Beaufort; the close of the Fourth draws on "
+        "other accounts.",
+        "First published in 1877; this is the third edition (1890), to which Patmore added "
+        "Amelia and his other poems in the same verse."),
+    **_fact_as_is("overview", "incomplete",
+        "Only the six poems first collected here, after his death; the rest of the selection is "
+        "in his Poems, Sister Songs and New Poems."),
+    **_fact_as_is("overview", None,
+        "Written between 1875 and 1889 and first published in 1918, in Robert Bridges's "
+        "edition."),
     # 5.6c's Divine Office (`ingest.alphonsus_scans.DIVINE_OFFICE_NOTE`).
-    "The psalms are numbered as in the Vulgate, for most of the Psalter one lower than in "
-    "modern Bibles. The edition also prints each psalm's own text, which is left out here.": (
-        overview("The psalms are numbered as in the Vulgate, for most of the Psalter one lower "
-                 "than in modern Bibles. The edition also prints each psalm's own text, which "
-                 "is left out here."),),
+    **_fact_as_is("overview", None,
+        "The psalms are numbered as in the Vulgate, for most of the Psalter one lower than in "
+        "modern Bibles. The edition also prints each psalm's own text, which is left out here."),
     # Balmes prepared the French edition himself (his appendix was written for it), so
     # an English made from it is no caution on the passages.
-    "Written in Spanish (1842–1844) and published in French at the same time; this English "
-    "translation was made from the French.": (
-        overview("Written in Spanish (1842–1844) and published in French at the same time; "
-                 "this English translation was made from the French."),),
+    **_fact_as_is("overview", None,
+        "Written in Spanish (1842–1844) and published in French at the same time; this English "
+        "translation was made from the French."),
     # The dates of 5.6b's Newman texts (`ingest.theologians.APOLOGIA_NOTE`,
     # `DEVELOPMENT_NOTE` and `IDEA_NOTE`).
-    "First published in 1864; this is the revised text of 1865.": (
-        overview("First published in 1864; this is the revised text of 1865."),),
-    "First published in 1845; this is the revised text of 1878.": (
-        overview("First published in 1845; this is the revised text of 1878."),),
-    "Its discourses date from 1852; its lectures and essays on university subjects, from "
-    "1854 to 1858.": (
-        overview("Its discourses date from 1852; its lectures and essays on university "
-                 "subjects, from 1854 to 1858."),),
+    **_fact_as_is("overview", None,
+        "First published in 1864; this is the revised text of 1865.",
+        "First published in 1845; this is the revised text of 1878.",
+        "Its discourses date from 1852; its lectures and essays on university subjects, from "
+        "1854 to 1858."),
     # 5.6b's Pensées (`ingest.theologians.PENSEES_NOTE`).
-    "Fragments left at his death in 1662, in the order and numbering of Léon Brunschvicg's "
-    "edition.": (
-        overview("Fragments left at his death in 1662, in the order and numbering of Léon "
-                 "Brunschvicg's edition."),),
+    **_fact_as_is("overview", None,
+        "Fragments left at his death in 1662, in the order and numbering of Léon Brunschvicg's "
+        "edition."),
     # 5.6b's Letters of Catherine Benincasa (`ingest.theologians.CATHERINE_LETTERS_NOTE`).
     "A selection of her letters, as Vida Scudder chose and translated them; some are given "
     "in part.": (
@@ -303,12 +279,10 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "Pilgrim, from the Scale of Perfection in Augustine Baker's abridgement, set "
                  "before it."),),
     # 5.6b's Life of Blessed Henry Suso (`ingest.theologians.SUSO_LIFE_NOTE`).
-    "Written in the third person about \"the Servitor\" and finished by its subject late in "
-    "life, partly from notes the Dominican nun Elsbeth Stagel took of his conversations; how "
-    "much is hers is disputed.": (
-        overview("Written in the third person about \"the Servitor\" and finished by its "
-                 "subject late in life, partly from notes the Dominican nun Elsbeth Stagel "
-                 "took of his conversations; how much is hers is disputed."),),
+    **_fact_as_is("overview", None,
+        "Written in the third person about \"the Servitor\" and finished by its subject late in "
+        "life, partly from notes the Dominican nun Elsbeth Stagel took of his conversations; how "
+        "much is hers is disputed."),
     # 5.6b's Life and Doctrine of Saint Catherine of Genoa (`ingest.theologians.GENOA_NOTE`).
     "The Life was compiled after her death from the memoirs of her confessor Cattaneo "
     "Marabotto and her disciple Ettore Vernazza; the Treatise on Purgatory gathers her own "
@@ -319,18 +293,14 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "recorded it; the Spiritual Dialogue was written in the 1540s by another "
                  "hand."),),
     # 5.6b's Inner Way (`ingest.theologians.TAULER_NOTE`).
-    "Only the volume's sermons first printed at Leipzig in 1498, with its three "
-    "Instructions; its other sermons, first printed in 1521 and 1543, are of doubtful or "
-    "other authorship and are left out.": (
-        overview("Only the volume's sermons first printed at Leipzig in 1498, with its three "
-                 "Instructions; its other sermons, first printed in 1521 and 1543, are of "
-                 "doubtful or other authorship and are left out."),),
+    **_fact_as_is("overview", None,
+        "Only the volume's sermons first printed at Leipzig in 1498, with its three "
+        "Instructions; its other sermons, first printed in 1521 and 1543, are of doubtful or "
+        "other authorship and are left out."),
     # 5.6b's Fire of Love (`ingest.theologians.ROLLE_NOTE`).
-    "A modernized text of the fifteenth-century English translation; in this copy some of "
-    "its archaic words are replaced by the glosses its notes print.": (
-        overview("A modernized text of the fifteenth-century English translation; in this "
-                 "copy some of its archaic words are replaced by the glosses its notes "
-                 "print.", "wording"),),
+    **_fact_as_is("overview", "wording",
+        "A modernized text of the fifteenth-century English translation; in this copy some of "
+        "its archaic words are replaced by the glosses its notes print."),
     # 5.6b's Cell of Self-Knowledge (`ingest.theologians.CELL_NOTE`).
     "The first treatise is an English version, with a close of its own, of Richard of Saint "
     "Victor's Benjamin Minor; the Epistle of Prayer, the Epistle of Discretion and the "
@@ -349,31 +319,26 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                  "mark; their titles are the original's."),
         overview("The book holds only these extracts, not the whole work.", "incomplete"),),
     # 5.6b's Abandonment (`ingest.theologians.ABANDONMENT_NOTE`).
-    "In Henri Ramière's revised edition, which arranged the treatise into books and "
-    "chapters and gave them their titles.": (
-        overview("In Henri Ramière's revised edition, which arranged the treatise into "
-                 "books and chapters and gave them their titles."),),
+    **_fact_as_is("overview", None,
+        "In Henri Ramière's revised edition, which arranged the treatise into books and "
+        "chapters and gave them their titles."),
     # 5.6b's Autobiography of St. Ignatius (`ingest.theologians.IGNATIUS_NOTE`).
-    "Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens it.": (
-        overview("Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens "
-                 "it."),),
+    **_fact_as_is("overview", None,
+        "Ignatius dictated it to Luis Gonçalves da Câmara, whose preface opens it."),
     # 3.2's labels.
     # The header names the Church of Smyrna.
     "A letter of the Church of Smyrna on Polycarp's death; its writer, Evarestus, is named "
     "in chapter XX.": (overview("Its writer, Evarestus, is named in chapter XX."),),
-    "A legendary account.": (caution("authority", "A legendary account."),),
+    **_fact_as_is("card", "authority", "A legendary account."),
     # 5.6a part 2, NPNF2-09: the creeds Hilary quotes in De Synodis and defends (Carter,
     # 6 Dec 2026).
-    "Quoted and defended by Hilary; not a creed the Church adopted.": (
-        caution("authority", "Quoted and defended by Hilary; not a creed the Church "
-                             "adopted."),),
+    **_fact_as_is("card", "authority",
+        "Quoted and defended by Hilary; not a creed the Church adopted."),
     # NPNF2-02: the creeds of Antioch (341) Socrates quotes (Carter, 13 Dec 2026).
-    "Quoted by Socrates; not a creed the Church adopted.": (
-        caution("authority", "Quoted by Socrates; not a creed the Church adopted."),),
+    **_fact_as_is("card", "authority", "Quoted by Socrates; not a creed the Church adopted."),
     # 5.6a: Salvian's On the Government of God (`ingest.salvian_government.NOTE`): the
     # whole work is cut short, so the overview says so once.
-    "The surviving text breaks off in Book VIII.": (
-        overview("The surviving text breaks off in Book VIII.", "incomplete"),),
+    **_fact_as_is("overview", "incomplete", "The surviving text breaks off in Book VIII."),
     "Not by Justin Martyr.": (),
     "Not by Justin Martyr. Riedweg (1994) proposes Marcellus of Ancyra, with a question "
     "mark.": (caution("authorship", "Riedweg (1994) proposes Marcellus of Ancyra as the "
@@ -396,12 +361,9 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
                    "thousand-year reign (Revelation 20 to 22) with his own."),),
     "An Egyptian church order, about 336 to 340.": (record("An Egyptian church order, "
                                                            "about 336 to 340"),),
-    "Its view on rebaptizing heretics was not adopted by the Church.": (
-        caution("authority", "Its view on rebaptizing heretics was not adopted by the "
-                             "Church."),),
-    "Its ruling on rebaptizing heretics was not adopted by the Church.": (
-        caution("authority", "Its ruling on rebaptizing heretics was not adopted by the "
-                             "Church."),),
+    **_fact_as_is("card", "authority",
+        "Its view on rebaptizing heretics was not adopted by the Church.",
+        "Its ruling on rebaptizing heretics was not adopted by the Church."),
     "Its author is unknown; the editors printed it with Caius's fragments on one scholar's "
     "guess.": (caution("authorship", "The editors printed it with Caius's fragments on one "
                                      "scholar's guess."),),
@@ -442,10 +404,9 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "of Nicaea condemned.": (caution(
         "authorship", "Long read as Basil's; scholars now give it to this writer, whose "
                       "teachings the Second Council of Nicaea condemned."),),
-    "Some manuscripts give these lectures to Cyril's successor, John of Jerusalem; the "
-    "Catechism cites them as Cyril's.": (caution(
-        "authorship", "Some manuscripts give these lectures to Cyril's successor, John of "
-                      "Jerusalem; the Catechism cites them as Cyril's."),),
+    **_fact_as_is("card", "authorship",
+        "Some manuscripts give these lectures to Cyril's successor, John of Jerusalem; the "
+        "Catechism cites them as Cyril's."),
     # 5.6a: Boethius's De fide catholica. The header names Boethius.
     "Its attribution to Boethius is disputed: the best manuscripts give it no title or "
     "author, though they hold it among his theological works.": (caution(
@@ -456,22 +417,18 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
     "Its genuineness is doubted: it may be a forgery based on Gregory's letter to Recared.": (
         caution("authorship", "Its genuineness is doubted: it may be a forgery based on "
                               "Gregory's letter to the king."),),
-    "Its genuineness, or at least its freedom from later additions, is disputed; the "
-    "Benedictine editors defend it.": (caution(
-        "authorship", "Its genuineness, or at least its freedom from later additions, is "
-                      "disputed; the Benedictine editors defend it."),),
+    **_fact_as_is("card", "authorship",
+        "Its genuineness, or at least its freedom from later additions, is disputed; the "
+        "Benedictine editors defend it."),
     "Not by Gregory: an imitation of his style, judged spurious.": (
         caution("authorship", "An imitation of Gregory's style, judged spurious."),),
     # 5.6a: Pseudo-Dionysius (the header names the pseudonym).
-    "Written about 500 under the name of Dionysius the Areopagite, the Athenian Paul "
-    "converted (Acts 17:34).": (caution(
-        "authorship", "Written about 500 under the name of Dionysius the Areopagite, the "
-                      "Athenian Paul converted (Acts 17:34)."),),
-    "A later forgery modelled on Letter VII, outside the corpus the other letters belong "
-    "to.": (caution("authorship", "A later forgery modelled on Letter VII, outside the corpus "
-                                  "the other letters belong to."),),
-    "A later addition to Basil's letter to Ambrose.": (
-        caution("authorship", "A later addition to Basil's letter to Ambrose."),),
+    **_fact_as_is("card", "authorship",
+        "Written about 500 under the name of Dionysius the Areopagite, the Athenian Paul "
+        "converted (Acts 17:34).",
+        "A later forgery modelled on Letter VII, outside the corpus the other letters belong "
+        "to.",
+        "A later addition to Basil's letter to Ambrose."),
     # 5.6a part 2: NPNF2-13 (Ephrem, Aphrahat).
     "Authorship disputed: Beck, their editor, holds only a few of these hymns to be "
     "Ephrem's; Brock calls them probably not his, but early.": (caution(
@@ -490,19 +447,16 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         record("The letter of the friend whose questions the Demonstrations answer"),),
     # 5.6a: Cassian's Conference XIII (Carter, 7 Dec 2026: kept, with this note), as the
     # CCC 2267 note: the Church's later teaching, on the card.
-    "Its view that good will can begin in us before grace helps it was not adopted by the "
-    "Church: the Second Council of Orange (529) taught that even the beginning of faith is "
-    "God's gift.": (caution(
-        "authority", "Its view that good will can begin in us before grace helps it was not "
-                     "adopted by the Church: the Second Council of Orange (529) taught that "
-                     "even the beginning of faith is God's gift."),),
+    **_fact_as_is("card", "authority",
+        "Its view that good will can begin in us before grace helps it was not adopted by the "
+        "Church: the Second Council of Orange (529) taught that even the beginning of faith is "
+        "God's gift."),
     # 5.6a: the letters transmitted under Sulpicius's name (the header names
     # Pseudo-Sulpicius), as Ephrem's dialogue poems.
     "Not by Sulpicius Severus: letters later transmitted under his name.": (caution(
         "authorship", "Letters later transmitted among the works of Sulpicius Severus."),),
     # 5.6a: ANF IX (the header names Anonymous), as the Acts of Justin.
-    "The record of the martyrs' trial at Carthage, 17 July 180.": (overview(
-        "The record of the martyrs' trial at Carthage, 17 July 180."),),
+    **_fact_as_is("overview", None, "The record of the martyrs' trial at Carthage, 17 July 180."),
     # 5.6a: ANF III (the header names Pseudo-Tertullian or Anonymous).
     "Not by Tertullian: a fragment of an apologetic treatise, printed after Ad Nationes; its "
     "style is not his.": (caution(
@@ -533,16 +487,12 @@ FACT_NOTES: dict[str, tuple[Note, ...]] = {
         "authorship", "Unlike the first three Discourses in content, style and aim, it is "
                       "written against Marcellus of Ancyra's followers; its author is "
                       "unknown."),),
-    "Known only in Latin; Hefele doubts it, Schwartz and others hold it genuine.": (caution(
-        "authorship", "Known only in Latin; Hefele doubts it, Schwartz and others hold it "
-                      "genuine."),),
-    "A fourth-century chronicle of Alexandria, partly preserved in a Latin translation.": (
-        overview("A fourth-century chronicle of Alexandria, partly preserved in a Latin "
-                 "translation."),),
-    "The introduction to the Syriac collection of the Festal Letters, giving the date and "
-    "events of each year.": (overview("The introduction to the Syriac collection of the "
-                                      "Festal Letters, giving the date and events of each "
-                                      "year."),),
+    **_fact_as_is("card", "authorship",
+        "Known only in Latin; Hefele doubts it, Schwartz and others hold it genuine."),
+    **_fact_as_is("overview", None,
+        "A fourth-century chronicle of Alexandria, partly preserved in a Latin translation.",
+        "The introduction to the Syriac collection of the Festal Letters, giving the date and "
+        "events of each year."),
     "Not by Basil. The Second Council of Nicaea (787) quoted it as his.": (
         caution("authority", "The Second Council of Nicaea (787) quoted it as Basil's."),),
     # 3.2's fragment collections: how the text survives, on the record line.
@@ -765,33 +715,30 @@ _TRANSLATIONS = {
     # The Bible's badge names it (rule 1), and so does the Catechism's required notice.
     "WEB-C": "",
     "United States edition (1997)": "",
-    # The Devout Life's 1876 translation names no translator (5.6b; R6).
-    "Anonymous translation (Rivingtons, 1876)": "Anonymous translation (Rivingtons, 1876)",
-    # The Glories of Mary's and Brother Lawrence's translations name no translator (R6).
-    "Anonymous translation (Dunigan, 1852)": "Anonymous translation (Dunigan, 1852)",
-    "Anonymous translation (Revell, about 1895)": "Anonymous translation (Revell, about 1895)",
-    "Anonymous translation (Burns Oates & Washbourne, about 1910)":
-        "Anonymous translation (Burns Oates & Washbourne, about 1910)",
-    "Anonymous translation (Christian Press Association, 1907)":
-        "Anonymous translation (Christian Press Association, 1907)",
-    # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
-    "Oxford translation, edited by John Henry Newman (1842)":
-        "Oxford translation, edited by John Henry Newman (1842)",
-    # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
-    "Oxford translation, revised by W. R. W. Stephens (1889)":
-        "Oxford translation, revised by W. R. W. Stephens (1889)",
-    # The commentary on Galatians: its Oxford translator "conceals his name" (NPNF1-13, 5.6a).
-    "Oxford translation, revised by Gross Alexander (1889)":
-        "Oxford translation, revised by Gross Alexander (1889)",
-    # The Expositions on the Psalms: the Oxford translation, which Coxe condensed (NPNF1-08, 5.6a).
-    "Oxford translation, condensed by A. Cleveland Coxe (1888)":
-        "Oxford translation, condensed by A. Cleveland Coxe (1888)",
-    # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
-    "Edited by Evelyn Underhill (1922)": "Edited by Evelyn Underhill (1922)",
-    "Edited by Edmund G. Gardner (1910)": "Edited by Edmund G. Gardner (1910)",
-    "Edited by Serenus Cressy (1659)": "Edited by Serenus Cressy (1659)",
-    "Art and Book Company edition (1901)": "Art and Book Company edition (1901)",
 }
+# The translations the card names as stored.
+_TRANSLATIONS_AS_IS = frozenset({
+    # The Devout Life's 1876 translation names no translator (5.6b; R6).
+    "Anonymous translation (Rivingtons, 1876)",
+    # The Glories of Mary's and Brother Lawrence's translations name no translator (R6).
+    "Anonymous translation (Dunigan, 1852)",
+    "Anonymous translation (Revell, about 1895)",
+    "Anonymous translation (Burns Oates & Washbourne, about 1910)",
+    "Anonymous translation (Christian Press Association, 1907)",
+    # The Catena Aurea's Oxford translation names no single translator (5.6b; R6).
+    "Oxford translation, edited by John Henry Newman (1842)",
+    # The Statues' Oxford translation names no translator in NPNF1-09 (5.6a).
+    "Oxford translation, revised by W. R. W. Stephens (1889)",
+    # The commentary on Galatians: its Oxford translator "conceals his name" (NPNF1-13, 5.6a).
+    "Oxford translation, revised by Gross Alexander (1889)",
+    # The Expositions on the Psalms: the Oxford translation, which Coxe condensed (NPNF1-08, 5.6a).
+    "Oxford translation, condensed by A. Cleveland Coxe (1888)",
+    # The Cloud's and Hilton's texts are edited Middle English, not translations (5.6b).
+    "Edited by Evelyn Underhill (1922)",
+    "Edited by Edmund G. Gardner (1910)",
+    "Edited by Serenus Cressy (1659)",
+    "Art and Book Company edition (1901)",
+})
 _TAILS = re.compile(r"(?:\.\s+(?:Sourced via|Text:).*|;.*|,\s*(?:abridged|extract)\s*)$")
 # "Authorized English version by Arthur Preuss (1911)", "Adapted and edited by Arthur Preuss
 # (1917)": the Pohle-Preuss and Koch-Preuss volumes, adapted as well as translated (5.6c).
@@ -848,6 +795,8 @@ def card_translator(credit: str | None, translation: str | None) -> str | None:
     value = (translation or "").strip()
     if value in _TRANSLATIONS:
         return _TRANSLATIONS[value]
+    if value in _TRANSLATIONS_AS_IS:
+        return value
     if not value:
         return None
     if value.startswith(_SERIES):

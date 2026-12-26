@@ -41,11 +41,12 @@ from dataclasses import dataclass, field
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from headings import Heading, mark, paragraphs, prepend, with_headings  # noqa: E402
 from identity import PIECE_MARK, anchor as make_anchor  # noqa: E402
-from ingest.common import split_display_passage  # noqa: E402
 from ingest.pieces import piece_reference  # noqa: E402
+from ingest.scan_text import MARKS, drop_mark, join, pack  # noqa: E402
 from ingest.thml_doc import _clip as clip_label  # noqa: E402
 from model import Document, Passage  # noqa: E402
 from normalize.caps import smart_title_case  # noqa: E402
+from normalize.roman import from_roman, to_roman  # noqa: E402
 from normalize.text import clean_text  # noqa: E402
 from ocr.fixes import read_text  # noqa: E402
 from ocr.label import label_passage  # noqa: E402
@@ -55,7 +56,6 @@ from registry import ANCHOR_SCHEME, resolve_document_id  # noqa: E402
 # `publication` publishes them as `theologians`.
 SOURCE = "medieval"
 AUTHOR = "Teresa of Avila"
-MAX_CHARS = 3500
 
 
 @dataclass(frozen=True)
@@ -95,26 +95,6 @@ WORKS = (
          date_display="1546 to 1582"),
 )
 
-_ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500}
-
-
-def roman(numeral: str) -> int:
-    total = 0
-    for k, ch in enumerate(numeral):
-        value = _ROMAN[ch]
-        total += -value if k + 1 < len(numeral) and _ROMAN[numeral[k + 1]] > value else value
-    return total
-
-
-def _numeral(n: int) -> str:
-    out = ""
-    for value, letters in ((40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
-        while n >= value:
-            out += letters
-            n -= value
-    return out
-
-
 # A note call: one or two figures set close after a word or its punctuation ("mentioned,1",
 # "heart6", "CHAPTER V.1"). A number the text means stands after a space.
 _CALL = re.compile(r"(?<=[A-Za-z.,;:!?’'\")\]])\d{1,2}(?=[\s.,;:!?’'\")\]]|$)")
@@ -126,7 +106,6 @@ def strip_calls(text: str) -> str:
 
 # Lewis's note calls: the marks themselves (and the OCR's "^", "<", "{", "|" for them), and a
 # dagger read as a lone "t" or "f" after a sentence's or a quotation's end ("later on;f").
-_MARKS = re.compile(r"\s?[*†‡§¶‖^<>{}|¢]+")
 # A mark the OCR read as "/" swallowed the comma before it ("Friar Dominic/ who").
 _SLASH_CALL = re.compile(r"(?<=[A-Za-z])/(?=\s)")
 _MARK_LETTER = re.compile(r"(?<=[.,;:!?’”'\"])\s?[tf](?=\s|$|—)")
@@ -142,23 +121,10 @@ def _quoting(before: str) -> bool:
     return doubles or opened > closed
 
 
-def _mark(m: re.Match) -> str:
-    after = m.string[m.end():m.end() + 1]
-    return " " if m.group()[:1].isspace() and after and not after.isspace() else ""
-
-
 def strip_marks(text: str) -> str:
     text = _SLASH_CALL.sub(",", text)
     text = _COMMA_CALL.sub(lambda m: m.group() if _quoting(m.string[:m.start()]) else "", text)
-    return re.sub(r"[ ]{2,}", " ", _MARK_LETTER.sub("", _MARKS.sub(_mark, text))).strip()
-
-
-def _join(paragraph: str, rest: str) -> str:
-    """A paragraph and its continuation in the next passage; a word the printer broke
-    across them ("con-" / "trol") is joined whole."""
-    if re.search(r"[a-z]-$", paragraph) and rest[:1].islower():
-        return paragraph[:-1] + rest
-    return paragraph + " " + rest
+    return re.sub(r"[ ]{2,}", " ", _MARK_LETTER.sub("", MARKS.sub(drop_mark, text))).strip()
 
 
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
@@ -211,15 +177,15 @@ def foundations_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
             if k == 0 and p.get("continues"):
                 if not out or not out[-1].paragraphs:
                     raise ValueError(f"{work.work}: {p['id']} continues no paragraph")
-                out[-1].paragraphs[-1] = _join(out[-1].paragraphs[-1], para)
+                out[-1].paragraphs[-1] = join(out[-1].paragraphs[-1], para)
             elif para == "PROLOGUE." and not out:
                 out.append(_Chapter("prologue", "Prologue"))
             elif m := _CHAPTER.match(strip_marks(para)):
-                n = roman(m.group(1))
+                n = from_roman(m.group(1))
                 done = sum(1 for c in out if c.key.startswith("chapter-"))
                 if n != done + 1:
                     raise ValueError(f"{work.work}: {para!r} after chapter {done}")
-                out.append(_Chapter(f"chapter-{n}", f"Chapter {_numeral(n)}"))
+                out.append(_Chapter(f"chapter-{n}", f"Chapter {to_roman(n)}"))
                 title_next = True
             elif _INVOCATIONS.match(para) and out:
                 word = strip_marks(para)            # "IHS." keeps its capitals
@@ -247,6 +213,7 @@ def foundations_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
 
 
 # --------------------------------------------------------------------------- the Letters
+
 
 # A letter opens with its number alone ("XX", "CCCXXXIV"), or "A LETTER" for one the
 # editors leave unnumbered.
@@ -290,7 +257,7 @@ _LETTER_MARKS = re.compile(r"\s?[\^*°†‡§¶|¢®]+")
 def strip_letter_marks(text: str) -> str:
     """The Letters' note calls the code takes off (the proofread took off the rest), and
     their dashes set close as printed: the OCR spaced them in one volume and not another."""
-    text = re.sub(r"(?<=\S) ?— ?(?=\S)", "—", _LETTER_MARKS.sub(_mark, text))
+    text = re.sub(r"(?<=\S) ?— ?(?=\S)", "—", _LETTER_MARKS.sub(drop_mark, text))
     return re.sub(r"[ ]{2,}", " ", text).strip()
 
 
@@ -323,7 +290,7 @@ def _volume_paragraphs(volume: str, passages: list[dict]) -> list[tuple[str, lis
         for k, para in enumerate(q.strip() for q in p["text"].split("\n\n") if q.strip()):
             if k == 0 and p.get("continues") and out:
                 text, seen = out[-1]
-                out[-1] = (_join(text, para), seen + [pg for pg in pages if pg not in seen])
+                out[-1] = (join(text, para), seen + [pg for pg in pages if pg not in seen])
             else:
                 out.append((para, list(pages)))
     return out
@@ -363,7 +330,7 @@ def letters_chapters(work: Work, volumes: list[tuple[str, str, list[dict]]]) -> 
                     state = "avisos"
                 elif (m := _LETTER_NUMBER.match(plain)) or plain in _UNNUMBERED:
                     if m:
-                        n = roman(m.group(1))
+                        n = from_roman(m.group(1))
                         if n != last + 1 and _MISPRINTED.get(m.group(1)) == last + 1:
                             n = last + 1
                         if n != last + 1:
@@ -462,11 +429,11 @@ def way_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
                 out.append(_Chapter("introduction", "Introduction"))
                 title_next = True
             elif m := _CHAPTER.match(strip_calls(para)):
-                n = roman(m.group(1))
+                n = from_roman(m.group(1))
                 done = sum(1 for c in out if c.key.startswith("chapter-"))
                 if n != done + 1:
                     raise ValueError(f"{work.work}: {para!r} after chapter {done}")
-                out.append(_Chapter(f"chapter-{n}", f"Chapter {_numeral(n)}"))
+                out.append(_Chapter(f"chapter-{n}", f"Chapter {to_roman(n)}"))
                 title_next = True
             elif title_next:
                 title_next = False
@@ -507,35 +474,11 @@ def way_chapters(work: Work, passages: list[dict]) -> list[_Chapter]:
     return out
 
 
-def _pieces(paragraphs: list[str], heads: frozenset[str]) -> list[tuple[int, str]]:
-    """(first paragraph, text) of each piece: paragraphs packed up to `MAX_CHARS`, a longer
-    paragraph cut on its own; a heading goes on with the paragraph under it."""
-    out: list[tuple[int, str]] = []
-    current: list[str] = []
-    first = 0
-    for i, para in enumerate(paragraphs):
-        if current and len("\n\n".join(current + [para])) > MAX_CHARS:
-            held = []
-            while len(current) > 1 and current[-1] in heads:
-                held.insert(0, current.pop())
-            out.append((first, "\n\n".join(current)))
-            current, first = held, i - len(held)
-        if not current:
-            first = i
-        current.append(para)
-    if current:
-        out.append((first, "\n\n".join(current)))
-    pieces: list[tuple[int, str]] = []
-    for first, text in out:
-        pieces += [(first, t) for t in split_display_passage(text, MAX_CHARS)]
-    return pieces
-
-
 def source_key(work: Work) -> str:
     return f"theologians/{work.scan}/{work.slug}"
 
 
-def build_document(work: Work, text: dict | None = None) -> Document:
+def build_document(work: Work) -> Document:
     did = resolve_document_id(SOURCE, source_key(work), (SOURCE, work.slug))
     passages: list[Passage] = []
     if work.kind == "letters":
@@ -545,14 +488,14 @@ def build_document(work: Work, text: dict | None = None) -> Document:
         scan_ids = {scan: texts[vol]["metadata"]["scan_id"] for vol, _, scan in work.volumes}
         strip = strip_letter_marks
     else:
-        data = text if text is not None else read_text(work.work)
+        data = read_text(work.work)
         reader, strip = ((foundations_chapters, strip_marks) if work.kind == "foundations"
                          else (way_chapters, strip_calls))
         chapters = reader(work, data["passages"])
         scan_ids = {None: data["metadata"]["scan_id"]}
     for chapter in chapters:
         chapter_key = make_anchor(work.slug, *chapter.key.split("/"))
-        pieces = _pieces([strip(q) for q in chapter.paragraphs], frozenset(chapter.heads))
+        pieces = pack([strip(q) for q in chapter.paragraphs], frozenset(chapter.heads))
         label = clip_label(chapter.label)
         held = ([Heading(chapter.title, level=1)]
                 if label != chapter.label and chapter.title not in chapter.heads else [])

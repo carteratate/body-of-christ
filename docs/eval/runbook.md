@@ -61,7 +61,7 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
 | `plan --suite S --scenario X` | The dry-run plan and budget forecast. Pick arms by code (`--arms 111 110`) or registry pipeline (`--pipelines NAME`). `--repetitions`, `--seed`, `--use-cache`, `--items`, `--json` | none |
 | `run --fixture prayer` | An offline fixture run, scored and exported (the same as `sample`) | none |
 | `run --fixture prayer --fastlane` | The eight Fastlane arms and production's control through the real runner on fakes (step 3's acceptance run, #705) | none |
-| `plan … --approval --cap USD` | Also the pre-run approval from the live runner: the manifest a paid run would record and its cap check (exit 2 until eval2b's `theoeval/live.py` merges) | none |
+| `plan … --approval --cap USD` | Also the pre-run approval from the live runner: the manifest a paid run would record and its cap check | none |
 | `run --suite S … --paid --cap USD --authorized-by NAME --run-id ID` | A live run through eval2b's live runner (#695). Refused (exit 3) without all four flags, with `--max-card-tokens` below its default, when the forecast is unbounded, or when the cap, less what is spent, does not cover the next search's worst case (`start_needs_usd`). It prints the approval, then runs. A cap below the whole plan's worst case is allowed: at the cap it stops (exit 4), exports what it bought and says how many searches it finished. Interrupted, the same command with the same `--run-id` resumes; to go past the cap, start a new `--run-id` with a higher cap, and cached captures are not bought again. **Only with Carter's approval of the cap** | paid providers, up to the cap |
 | `compare --runs RUN [RUN2] --baseline ARM --candidate ARM` | Paired per-case score differences and a 95% paired bootstrap interval that resamples whole question families, with its verdict at the 0.5-point tie margin. Cases judged against different pools, or whose pool is not wholly graded, are listed, not compared. `--profile` defaults to `original-v1`, the dashboard's standard profile. It refuses scores of another profile and two runs scored by different scoring versions, and it exits 1 when no question is left to compare | none |
 | `score --run RUN [--pool NAME --pool-version K --rubric R]` | Rescore a run against a frozen judgment pool version, graded by every run that judged it (default: the only pool, version and rubric judge jobs used; name one when there are several), so every arm and run compared is scored against the same pool; then re-export its tables. It records the choice in `derived/frozen_pool.json`, and the dashboard's views then score against the same pool version (each view says which); if that pool can no longer be read, the views score nothing and say why | none |
@@ -69,8 +69,6 @@ All commands are `python -m theoeval <command>`; `--help` on any of them lists i
 | `judge …` | The subscription judge queue, the same as `python -m theoeval.judge …` (see `docs/eval/judging.md`). `command`, `status`, `export` and `pilot --dry-run` start nothing; `preflight` and `pilot` use the subscription, so Carter runs them | subscription only, for `preflight` and `pilot` |
 | `export RUN`, `serve` | Re-export Parquet, the read API alone | none |
 | `dashboard` | The read API and the dashboard | `npm ci` on the first run only |
-
-`python -m theoeval.suites plan` is the same plan without the forecast.
 
 ## Reading a plan and its forecast
 
@@ -118,7 +116,7 @@ cards on a nine-collection search. Run it again for current figures rather than 
 ## Suites and scenarios
 
 - **Cases.** The cases live in `theoeval/suites/cases.jsonl` (the 80 legacy questions,
-  never edited) and `new_cases.jsonl` (the 20 new ones, once merged).
+  never edited) and `new_cases.jsonl` (the 20 new ones).
   - A reworded question is a new case with a new ID, never an edit.
   - Change a case's tags or scenarios freely. Its question text changes only as a new case.
 - **Suites.** smoke-10 ⊂ development-30 ⊂ full-100 and legacy-80 ⊂ full-100.

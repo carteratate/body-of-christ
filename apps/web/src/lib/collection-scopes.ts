@@ -49,7 +49,7 @@ export interface RegistryWork {
 }
 
 /**
- * The collections the API can narrow, and by which lists. Roman Curia joins with 5.3a.
+ * The collections the API can narrow, and by which lists.
  * A work filter (`documents`) can be turned on for another collection (Councils, Church
  * Fathers) by listing it here and in the API's `DOCUMENTS_BY_COLLECTION`.
  */
@@ -227,15 +227,8 @@ export function parseScopeSelections(
   const scopes: Record<string, ScopeSelection> = {};
   for (const [collection, raw] of Object.entries(value as Record<string, unknown>)) {
     if (!scopeOptions(collection) || !collections.includes(collection)) continue;
-    if (typeof raw !== "object" || raw === null) continue;
-    const selection: ScopeSelection = {};
-    for (const facet of SCOPE_FACETS) {
-      const values = (raw as Record<string, unknown>)[facet];
-      if (!Array.isArray(values)) continue;
-      const kept = [...new Set(values.filter((v): v is string => typeof v === "string"))];
-      if (kept.length > 0) selection[facet] = kept;
-    }
-    if (selection.genres || selection.issuers || selection.documents) scopes[collection] = selection;
+    const selection = readSelection(raw);
+    if (selection) scopes[collection] = selection;
   }
   return Object.keys(scopes).length > 0 ? scopes : undefined;
 }
@@ -244,6 +237,17 @@ function stringList(value: unknown): string[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const kept = [...new Set(value.filter((v): v is string => typeof v === "string"))];
   return kept.length > 0 ? kept : undefined;
+}
+
+/** One collection's stored selection: each facet's strings, or undefined when none has any. */
+function readSelection(raw: unknown): ScopeSelection | undefined {
+  if (typeof raw !== "object" || raw === null) return undefined;
+  const selection: ScopeSelection = {};
+  for (const facet of SCOPE_FACETS) {
+    const values = stringList((raw as Record<string, unknown>)[facet]);
+    if (values) selection[facet] = values;
+  }
+  return Object.keys(selection).length > 0 ? selection : undefined;
 }
 
 /**
@@ -277,12 +281,8 @@ export function canonicalSearchFilters(
   // Selections of collections that were already new keys pass through unchanged.
   for (const key of keys) {
     if (key === canonicalCollectionKey(key) && scopeOptions(key)) {
-      const entry: ScopeSelection = {};
-      for (const facet of SCOPE_FACETS) {
-        const values = stringList(selection(key)[facet]);
-        if (values) entry[facet] = values;
-      }
-      if (entry.genres || entry.issuers || entry.documents) out[key] = entry;
+      const entry = readSelection(stored[key]);
+      if (entry) out[key] = entry;
     }
   }
 

@@ -40,23 +40,7 @@ def _arm(name: str) -> ArmConfig:
                      listwise_rerank=c.rerank.llm_provider is not None, pipeline=name)
 
 
-@pytest.fixture(autouse=True)
-def no_fsync(monkeypatch):
-    import os
-
-    monkeypatch.setattr(os, "fsync", lambda fd: None)
-
-
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    import socket
-
-    def refuse(*_a, **_k):
-        raise AssertionError("these tests must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
+pytestmark = pytest.mark.usefixtures("offline", "no_fsync")
 
 
 @pytest.fixture()
@@ -89,12 +73,15 @@ def corpus_script() -> PortScript:
                          cohere=cohere, listwise=listwise, hyde=base.hyde)
 
 
-def setup_for(answers: dict, rows=ROWS, passages=None) -> tuple[CitationSetup, FakeProposer]:
+def _setup_with(port, rows=ROWS) -> CitationSetup:
+    by_id = corpus_script().passages
+    return CitationSetup(Proposer(port, CitationIndex.from_rows(rows)),
+                         rows=lambda ids: {i: by_id[i].vector_row() for i in ids if i in by_id})
+
+
+def setup_for(answers: dict, rows=ROWS) -> tuple[CitationSetup, FakeProposer]:
     port = FakeProposer(answers)
-    by_id = passages or corpus_script().passages
-    setup = CitationSetup(Proposer(port, CitationIndex.from_rows(rows)),
-                          rows=lambda ids: {i: by_id[i].vector_row() for i in ids if i in by_id})
-    return setup, port
+    return _setup_with(port, rows), port
 
 
 def run(plan, home, setup, *, run_id="cite", cap="500", **kw):
@@ -218,20 +205,6 @@ def test_an_unreadable_answer_is_that_draws_answer_and_is_shared(home):
     assert all(s.proposal["error"] == "no JSON object in the answer" for s in summaries(rd))
 
 
-def test_a_damaged_cached_proposal_is_bought_again(home):
-    plan = make_plan(arms=("cite_rrf",), n_cases=1)
-    setup, port = setup_for({q: [SUMMA] for q in questions(plan)})
-    run(plan, home, setup, run_id="first")
-    for f in (home / "cache").rglob("*.json"):
-        entry = json.loads(f.read_text("utf-8"))
-        if entry.get("stage") == "proposal":
-            entry["value"]["proposal"] = {"nonsense": True}
-            f.write_text(json.dumps(entry, sort_keys=True) + "\n", "utf-8")
-    rd, _ = run(plan, home, setup, run_id="second")
-    assert len(port.calls) == 2
-    assert all(a.completion in ("completed", "degraded") for a in rd.iter(Attempt) if a.finished_at)
-
-
 # --- the adapter ------------------------------------------------------------------------------
 
 
@@ -272,7 +245,7 @@ def test_a_proposal_survives_its_cache_round_trip():
     assert proposal_from_json(json.loads(json.dumps(proposal_to_json(p)))) == p
 
 
-# --- review round 1 ---------------------------------------------------------------------------
+# --- spend, replays and the proposal cache ----------------------------------------------------
 
 
 class _Port:
@@ -288,12 +261,6 @@ class _Port:
         if self.raises is not None:
             raise self.raises
         return Completion(json.dumps({"citations": [SUMMA]}), dict(self.usage or {}), 1.0)
-
-
-def _setup_with(port) -> CitationSetup:
-    by_id = corpus_script().passages
-    return CitationSetup(Proposer(port, CitationIndex.from_rows(ROWS)),
-                         rows=lambda ids: {i: by_id[i].vector_row() for i in ids if i in by_id})
 
 
 @pytest.mark.parametrize("usage", [{}, {"input": 900}, {"output": 40}])
@@ -363,7 +330,8 @@ def test_a_damaged_entry_is_moved_aside_so_the_next_run_reuses_the_new_one(home)
         if entry.get("stage") == "proposal":
             entry["value"]["proposal"] = {"nonsense": True}
             f.write_text(json.dumps(entry, sort_keys=True) + "\n", "utf-8")
-    run(plan, home, setup, run_id="second")
+    rd, _ = run(plan, home, setup, run_id="second")
+    assert all(a.completion in ("completed", "degraded") for a in rd.iter(Attempt) if a.finished_at)
     run(plan, home, setup, run_id="third")
     assert len(port.calls) == 2  # bought again once, then reused
     assert list((home / "cache").rglob("*.damaged"))

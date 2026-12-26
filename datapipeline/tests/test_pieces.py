@@ -1,15 +1,7 @@
 """Split pieces cite their own text (corpus-cleanup 1.10c): `pack_units`, `piece_reference`
 and the adapters that use them."""
-import os
 import random
 import re
-import sys
-
-os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("OPENAI_API_KEY", "sk-test")
-os.environ.setdefault("QDRANT_URL", "http://localhost:6333")
-os.environ.setdefault("QDRANT_API_KEY", "test")
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from ingest.common import DISPLAY_PASSAGE_MAX_OVERSHOOT, split_display_passage
 from ingest.pieces import Segment, cut_at_units, pack_text, pack_units, piece_reference

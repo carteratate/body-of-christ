@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import type { HeldText, ReaderChapter, ReaderPassage } from "@/lib/api";
 import { certaintyTag, formatAttribution } from "@/lib/attribution";
+import { CertaintyTag } from "@/components/common/CertaintyTag";
 import { SourceCredit } from "@/components/common/SourceLink";
 import { heldAfter, heldBeforeFirst } from "@/lib/held-texts";
 import { HeldLine } from "./HeldText";
@@ -59,7 +60,7 @@ export function ChapterSection({
       {work && (
         <p className="mb-4 text-xs text-brand-muted">
           {work.text}
-          {work.tag && <span className="ml-1.5 rounded border border-brand-muted/40 px-1 text-[10px]">{work.tag}</span>}
+          {work.tag && <CertaintyTag tag={work.tag} />}
         </p>
       )}
       {first && heldBeforeFirst(heldTexts).map((held) => <HeldLine key={held.key} held={held} />)}

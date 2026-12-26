@@ -3,13 +3,13 @@ import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Explain } from "@/components/Explain";
 import { Grade } from "@/components/Grade";
-import { Indicators } from "@/components/Indicators";
+import { Indicators, RehearsalNotice } from "@/components/Indicators";
 import { ContextCheck, ScoreChecks, Stability } from "@/components/SelectionChecks";
 import { Rulebook } from "@/components/Rulebook";
 import { RunNav } from "@/components/RunNav";
 import { WeightsPanel } from "@/components/WeightsPanel";
 import { MeasureName } from "@/components/MeasureName";
-import { num } from "@/lib/format";
+import { COMPONENT_KEYS, num, plural } from "@/lib/format";
 import { GRADE_HELP, TAB_LABEL, VIEW_INTRO } from "@/lib/plain";
 import { FEW, GRADE_ROWS, VERDICT_TEXT, range, signed, swings, verdict } from "@/lib/selection";
 import type { PairedDifference, SelectionReport, SelectionRule, SelectionView, SelectionWeights } from "@/lib/types";
@@ -27,13 +27,10 @@ const RULE_ACT: Record<string, string> = {
   quota: "passages it stopped",
 };
 const PROMPT_NAME: Record<string, string> = { production: "Today's prompt", "holistic-v2": "The new prompt" };
-const PARTS = ["R", "Y", "P", "C", "H"];
 const AVERAGES = [
-  "Q", ...PARTS, "base", "ndcg3", "exceptional", "strong", "supporting", "weak", "exceptional_retention", "first_exceptional",
+  "Q", ...COMPONENT_KEYS, "base", "ndcg3", "exceptional", "strong", "supporting", "weak", "exceptional_retention", "first_exceptional",
   "avoidable_misses", "regret", "repeats", "cautions",
 ];
-
-const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 
 function Diff({ d }: { d: PairedDifference }) {
   return (
@@ -56,7 +53,7 @@ function Comparisons({ r }: { r: SelectionReport }) {
               <th className="n">Change in overall score</th>
               <th>How sure</th>
               <th className="n">Better / same / worse</th>
-              {PARTS.map((p) => (
+              {COMPONENT_KEYS.map((p) => (
                 <th key={p} className="n">
                   {r.measures[p].label}
                 </th>
@@ -90,7 +87,7 @@ function Comparisons({ r }: { r: SelectionReport }) {
                   <td className="n">
                     {q.wins} / {q.ties} / {q.losses}
                   </td>
-                  {PARTS.map((p) => (
+                  {COMPONENT_KEYS.map((p) => (
                     <Diff key={p} d={c.measures[p]} />
                   ))}
                   <Diff d={c.measures.exceptional} />
@@ -434,7 +431,6 @@ export default async function SelectionPage({
     .sort((a, b) => b.avoidable! - a.avoidable!)
     .slice(0, 5);
   const to = (id: string, q = "") => `/runs/${run}/selection/${encodeURIComponent(id)}${q}`;
-  const madeUp = v.run.corpus_publication === "rehearsal";
   return (
     <>
       <p className="small">
@@ -458,9 +454,7 @@ export default async function SelectionPage({
         <p>{GRADE_HELP}</p>
       </Explain>
       <Indicators ind={v.indicators} />
-      {madeUp && c.graded > 0 && (
-        <p className="empty">Rehearsal: these passages and grades are invented, so the numbers mean nothing.</p>
-      )}
+      {c.graded > 0 && <RehearsalNotice run={v.run} />}
       <RunNav runId={v.run.run_id} active="Selection" query="" selection models={v.models} thresholds={v.indicators.threshold_study} />
 
       <h2>Which rules each setup keeps</h2>

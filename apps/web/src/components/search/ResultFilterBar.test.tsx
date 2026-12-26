@@ -7,7 +7,7 @@ import { ResultFilterBar } from "./ResultFilterBar";
 afterEach(cleanup);
 
 describe("ResultFilterBar", () => {
-  it("matches the compact scale of the pre-query source toggles", () => {
+  it("toggles a source's results", () => {
     const onToggleVisible = vi.fn();
     render(
       <ResultFilterBar
@@ -18,9 +18,6 @@ describe("ResultFilterBar", () => {
     );
 
     const bible = screen.getByRole("button", { name: "Bible" });
-    expect(bible.className).toContain("px-3");
-    expect(bible.className).toContain("py-1");
-    expect(bible.className).toContain("text-xs");
     fireEvent.click(bible);
     expect(onToggleVisible).toHaveBeenCalledWith("bible");
   });

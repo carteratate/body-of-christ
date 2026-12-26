@@ -16,7 +16,6 @@ first, and grades and scores for the second.
 
 from __future__ import annotations
 
-import json
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from itertools import combinations
@@ -25,7 +24,7 @@ from pathlib import Path
 from statistics import mean, variance
 from typing import Any
 
-from theoeval.artifacts import ArtifactError, RunDir, atomic_write_text
+from theoeval.artifacts import ArtifactError
 from theoeval.final_selection import analysis
 from theoeval.final_selection.arms import COMPARISONS
 from theoeval.suites.suite import load_suite
@@ -160,6 +159,5 @@ async def write(run_id: str, home: Path | None = None, only: Sequence[str] | Non
             raise ArtifactError(f"{name} was not built from repeat {draw}")
     planned = sum(c.profile == "open" for c in load_suite("development-75").cases)
     out = compare(by_draw, planned=planned)
-    atomic_write_text(RunDir.open(run_id, home).path / "derived" / analysis.FOLDER / "stability.json",
-                      json.dumps(out, ensure_ascii=False, sort_keys=True) + "\n")
+    analysis.save(run_id, home, "stability", out)
     return out

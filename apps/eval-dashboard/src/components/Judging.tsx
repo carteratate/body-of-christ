@@ -1,6 +1,6 @@
 import { Fig } from "./Fig";
 import type { Definition, Judging as JudgingData, PairStats } from "@/lib/types";
-import { num } from "@/lib/format";
+import { num, percent } from "@/lib/format";
 import { conditionName } from "@/lib/plain";
 
 const GROUP_LABEL = {
@@ -26,10 +26,6 @@ const STATUS: Record<string, string> = {
   abstained: "judge declined",
   unjudgeable: "could not be graded",
 };
-
-function pct(v: number | null | undefined): string {
-  return v === null || v === undefined ? "—" : `${num(v * 100, 0)}%`;
-}
 
 function isPairStats(v: unknown): v is PairStats {
   return typeof v === "object" && v !== null && "n" in v && "severe" in v;
@@ -63,8 +59,8 @@ function PairTable({ title, data, testid }: { title: string; data: unknown; test
               <tr key={k}>
                 <td>{conditionName(k)}</td>
                 <td className="n">{p.n}</td>
-                <td className="n">{pct(p.exact)}</td>
-                <td className="n">{pct(p.within_one)}</td>
+                <td className="n">{percent(p.exact)}</td>
+                <td className="n">{percent(p.within_one)}</td>
                 <td className="n">{p.severe}</td>
                 <td className="n">{p.kappa === null ? "—" : num(p.kappa, 2)}</td>
               </tr>
@@ -385,7 +381,7 @@ function Calibration({ c }: { c: NonNullable<JudgingData["calibration"]> }) {
           <p className="small">
             Head-to-head comparisons shown both ways round: the judge changed its pick in{" "}
             {String(r.side_reversals ?? "—")} of {String(r.side_pairs ?? "—")} pairs (
-            {pct(typeof r.reversal_rate === "number" ? r.reversal_rate : null)}); in {String(r.tie_mismatches ?? "—")}{" "}
+            {percent(typeof r.reversal_rate === "number" ? r.reversal_rate : null)}); in {String(r.tie_mismatches ?? "—")}{" "}
             more it called a tie only one way round
             {counts.length ? ` · choices: ${counts.map(([k, n]) => `${String(n)} ${k}`).join(", ")}` : ""}.
           </p>

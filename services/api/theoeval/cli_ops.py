@@ -26,7 +26,6 @@ from typing import Any
 
 HomeFn = Callable[[argparse.Namespace], Path | None]
 
-NOT_YET = 2  # exit status of a command whose step has not landed
 REFUSED = 3  # a spend rule refused the command (as the judge CLI's 3)
 STOPPED_AT_CAP = 4  # a paid run stopped at its cap; it resumes with the same --run-id
 
@@ -120,36 +119,17 @@ def _live_corpus(typed: Any):
 
 
 def _plan(args: argparse.Namespace):
-    """The plan the shared plan options name, or None (with a message) when the suite needs
-    a file that is not here yet."""
+    """The plan the shared plan options name."""
     from theoeval.suites.plan import CorpusIdentity, build_plan
-    from theoeval.suites.suite import SuiteUnavailable, load_suite
+    from theoeval.suites.suite import load_suite
 
-    try:
-        suite = load_suite(args.suite)
-    except SuiteUnavailable as exc:
-        print(exc, file=sys.stderr)
-        return None
     corpus = CorpusIdentity(args.corpus, args.vector_index, args.embedding_version)
     if getattr(args, "paid", False) or getattr(args, "resolve_corpus", False):
         corpus = _live_corpus(corpus)
     return build_plan(
-        suite, args.scenario, _arms(args.arms, args.pipelines, args.replicas), corpus=corpus,
+        load_suite(args.suite), args.scenario, _arms(args.arms, args.pipelines, args.replicas), corpus=corpus,
         repetitions=args.repetitions, seed=args.seed, exhaustive=args.exhaustive or 0,
     )
-
-
-def _live():
-    """eval2b's live runner (#695, ``theoeval/live.py``), or None while it is not merged."""
-    import importlib
-
-    try:
-        return importlib.import_module("theoeval.live")
-    except ModuleNotFoundError as exc:
-        if exc.name != "theoeval.live":
-            raise
-        print("the live runner (#695, eval2b's theoeval/live.py) is not merged yet", file=sys.stderr)
-        return None
 
 
 def _positive_int(text: str) -> int:
@@ -190,18 +170,15 @@ def cmd_plan(args: argparse.Namespace, home: HomeFn) -> int:
         return REFUSED
     cap = _cap(args.cap)
     plan = _plan(args)
-    if plan is None:
-        return NOT_YET
     cached = StageCache(home(args)).keys("retrieval") if args.use_cache else frozenset()
     out: dict[str, Any] = {
         "plan": plan.dry_run(cached),
         "forecast": forecast(plan, cached_keys=cached, max_card_tokens=args.max_card_tokens).to_json(),
     }
     if args.approval:
-        live = _live()
-        if live is None:
-            return NOT_YET
-        out["approval"] = live.approval(plan, cached_keys=cached, cap_usd=cap)
+        from theoeval.live import approval
+
+        out["approval"] = approval(plan, cached_keys=cached, cap_usd=cap)
     if args.items:
         out["items"] = [i.to_json() for i in plan.items]
     _print(out, args.json)
@@ -275,18 +252,14 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
         print(f"refused: a paid run cannot lower --max-card-tokens below {MAX_CARD_TOKENS}", file=sys.stderr)
         return REFUSED
     from theoeval.suites.partitions import HoldoutRefused, refuse_holdout
-    from theoeval.suites.suite import SuiteUnavailable, load_suite
+    from theoeval.suites.suite import load_suite
 
     try:  # before the live corpus is read
         refuse_holdout(load_suite(args.suite).case_ids, deliberate=args.holdout)
     except HoldoutRefused as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return REFUSED
-    except SuiteUnavailable:
-        pass  # _plan says which file is missing
     plan = _plan(args)
-    if plan is None:
-        return NOT_YET
     from theoeval.suites.plan import registry_pipeline
 
     cited = [a.arm_id for a in plan.arms
@@ -303,10 +276,9 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     if worst is None:
         print(f"refused: the forecast is unbounded (no pinned price for {', '.join(f.unpriced)})", file=sys.stderr)
         return REFUSED
-    live = _live()
-    if live is None:
-        return NOT_YET
-    sheet = live.approval(plan, cached_keys=cached, cap_usd=cap)
+    from theoeval.live import CorpusStop, approval, run_live
+
+    sheet = approval(plan, cached_keys=cached, cap_usd=cap)
     _print({"approval": sheet}, args.json)
     if not sheet["can_start"]:
         # The cap must cover the next search's worst case; below the whole plan's worst case
@@ -316,18 +288,18 @@ def _run_paid(args: argparse.Namespace, home: HomeFn) -> int:
     if worst > cap:
         print(f"note: the cap ${cap} covers {sheet['cap_covers']}", file=sys.stderr)
     try:
-        rd = live.run_live(
+        rd = run_live(
             plan, cap_usd=cap, authorized_by=args.authorized_by.strip(), run_id=args.run_id,
             home=home(args), cache=cache, max_card_tokens=args.max_card_tokens, holdout=args.holdout,
         )
-    except getattr(live, "PolicyRefused", PolicyRefused) as exc:
+    except PolicyRefused as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return REFUSED
-    except (getattr(live, "CorpusStop", BudgetExhausted), PlanMismatch) as exc:
+    except (CorpusStop, PlanMismatch) as exc:
         new_id = "; use a new --run-id" if isinstance(exc, PlanMismatch) else ""
         print(f"{exc}{new_id}", file=sys.stderr)
         return REFUSED
-    except getattr(live, "BudgetExhausted", BudgetExhausted) as exc:
+    except BudgetExhausted as exc:
         # live.run_live's message says how far it got and how to go further.
         print(f"stopped at the cap: {exc}", file=sys.stderr)
         return STOPPED_AT_CAP
@@ -366,10 +338,6 @@ def forward_judge(argv: list[str]) -> int | None:
         return judge_main(rest[1:] or ["--help"])
     except SystemExit as exc:  # argparse's --help and usage errors
         return exc.code if isinstance(exc.code, int) else 1
-
-
-def cmd_judge(args: argparse.Namespace, home: HomeFn) -> int:  # reached only through --help listings
-    return forward_judge(["judge"]) or 0
 
 
 # --- compare -----------------------------------------------------------------------------
@@ -516,7 +484,7 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
     from theoeval.artifacts import ArtifactError, RunDir
     from theoeval.hashing import passage_subject_hash, sha256
     from theoeval.judge.pools import PoolGrades, PoolStore
-    from theoeval.judge.queue import JobBook
+    from theoeval.judge.queue import JobBook, judging_runs
     from theoeval.judge.rubrics import RUBRICS
     from theoeval.records import Judgment
     from theoeval.scoring_run import FrozenPool
@@ -526,8 +494,7 @@ def frozen_pool_for(run_id: str, home: Path | None, *, pool: str | None = None, 
     judged_in: list[tuple[RunDir, JobBook]] = []
     used: set[tuple[str, int | None, str]] = set()
     # A loss sample (judge/losses.py) grades a biased few to measure what each stage lost: it never scores.
-    judging = sorted(p for p in rd.path.parent.iterdir() if p.is_dir() and (p / "judge_jobs.jsonl").exists()
-                     and not (p / "loss_sample.json").exists())
+    judging = [p for p in judging_runs(rd.path.parent) if not (p / "loss_sample.json").exists()]
     for path in judging:
         try:
             other = RunDir.open(path.name, home)
@@ -782,11 +749,9 @@ def register(sub: argparse._SubParsersAction, home: HomeFn) -> None:
     r.add_argument("--json", action="store_true")
     r.set_defaults(fn=bind(cmd_run))
 
-    j = sub.add_parser("judge", add_help=False,
-                       help="the subscription judge queue: python -m theoeval.judge's commands (#691)")
-    j.add_argument("judge_args", nargs=argparse.REMAINDER,
-                   help="command, preflight, pilot, status or export, and their options")
-    j.set_defaults(fn=bind(cmd_judge))
+    # Listed for --help only: __main__ hands every judge command to forward_judge first.
+    sub.add_parser("judge", add_help=False,
+                   help="the subscription judge queue: python -m theoeval.judge's commands (#691)")
 
     c = sub.add_parser("compare", help="paired per-case score differences between two arms or runs")
     c.add_argument("--runs", nargs="+", required=True, metavar="RUN_ID", help="one run (compare two of its arms) or two")

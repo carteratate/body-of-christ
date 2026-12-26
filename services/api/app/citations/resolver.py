@@ -60,12 +60,8 @@ class Work:
     labels: tuple[str, ...] = ()      # per row: the place's words as a title key, parts dropped
 
 
-def _scheme(collection: str, title: str) -> str:
-    if collection == "summa":
-        return "summa"
-    if collection == "bible":
-        return "bible"
-    return "outline"
+def _scheme(collection: str) -> str:
+    return collection if collection in ("summa", "bible") else "outline"
 
 
 def _key(collection: str, title: str) -> str:
@@ -229,7 +225,7 @@ class CitationIndex:
             key = _key(first.collection, first.title)
             if keys[key] > 1:
                 key = f"{key}--{slug(first.author or first.document_id)}"
-            scheme = _scheme(first.collection, first.title)
+            scheme = _scheme(first.collection)
             names = {title_key(first.title)}
             special = SPECIAL.get(key.split("--")[0])
             if special:  # never a key of two letters or fewer: "S. Th." keys to "th"
@@ -576,11 +572,9 @@ def _match(work: Work, cited: tuple[loc.Step, ...], locator: str) -> tuple[_Foun
     # An exact match search never shows does not outrank a live passage that holds the whole
     # place: "CCC 2267" is the current text in §2263-2267, not the superseded 1997 §2267. A
     # live passage that only overlaps the place ("§2814-2815" for "§2807-2814") never does.
-    def live(r: PassageRow) -> bool:
-        return r.searchable and not r.retired and not r.document_retired
-    if exact and not any(live(hits[i]) for i in exact):
+    if exact and not any(hits[i].eligible for i in exact):
         holding = [i for i, (h, path) in enumerate(zip(hits, paths, strict=True))
-                   if live(h) and all(any(st[1] <= c[1] and c[2] <= st[2] for st in path) for c in cited)]
+                   if h.eligible and all(any(st[1] <= c[1] and c[2] <= st[2] for st in path) for c in cited)]
         if holding:
             exact = sorted({*holding, *exact})  # the dead ones stay, to be reported as not shown
     if exact and len(exact) < len(hits):  # "Ver. 1-6" means that passage, not one that touches verse 6
@@ -818,16 +812,13 @@ def parse_reference(question: str, index: CitationIndex) -> Citation | None:
     if (m := _BIBLE_Q.match(q)) and bib.book(m.group(1)):
         return Citation(1, bib.book(m.group(1)) or "", m.group(2), raw=question)
     # "<work title>, <place>" for a work the index holds
-    best = None
-    for w in index.works.values():
-        for name in (w.title,):
-            if fold(q).startswith(fold(name)) and (best is None or len(name) > len(best[1])):
-                best = (w, name)
+    best = max((w for w in index.works.values() if fold(q).startswith(fold(w.title))),
+               key=lambda w: len(w.title), default=None)
     if best:
-        rest = q[len(best[1]):].lstrip(" ,:;—-–")
+        rest = q[len(best.title):].lstrip(" ,:;—-–")
         if rest and loc.outline(rest) and len(re.sub(r"[\s,.;:·§]+", " ", rest).split()) <= 8 and not re.search(
                 r"\b(what|why|how|who|does|is|are|say|said|teach)\b", fold(rest)):
-            return Citation(1, best[0].key, rest, raw=question)
+            return Citation(1, best.key, rest, raw=question)
     return None
 
 

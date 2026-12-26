@@ -201,7 +201,7 @@ def _result(*fields) -> PipelineResult:
                           total_cost=0.0)
 
 
-REPORT = OverlapReport(shared=[], partial={}, unique={}, rank_divergence={}, score_delta={})
+REPORT = OverlapReport(shared=[], unique={})
 
 
 def test_judge_without_a_rejected_passage_is_todays():

@@ -1,6 +1,8 @@
 """Tests for the missing-vector backfill decision logic (pure, no live stores)."""
 from __future__ import annotations
 
+import dataclasses
+
 import pytest
 
 from backfill_vectors import (
@@ -190,6 +192,8 @@ def test_non_positive_batch_size_is_refused():
 import asyncio  # noqa: E402
 
 import backfill_missing_vectors as bf  # noqa: E402
+from config import settings  # noqa: E402
+from tests.enrichment_stubs import recording_openai  # noqa: E402
 
 pytestmark = pytest.mark.usefixtures("write_collection")
 
@@ -285,12 +289,17 @@ def test_embedding_input_keeps_full_document_neighbour_context():
     assert "passage 1 text" in captured["texts"][0], "previous neighbour missing"
 
 
-def test_embedding_asks_for_the_live_collection_dimensionality():
-    """Dropping `dimensions=` yields 3072-dim vectors the collection cannot take."""
-    import inspect
-
-    source = inspect.getsource(bf.embed_texts)
-    assert "dimensions=LIVE_EMBEDDING_DIMS" in source
+def test_embedding_asks_for_the_live_model_and_dimensionality(monkeypatch):
+    """Dropping `dimensions=` yields 3072-dim vectors the collection cannot take, and
+    settings.EMBEDDING_MODEL is a moving target the V5 pipeline already drifted. A model
+    swap would embed the backfill into a DIFFERENT vector space at the correct
+    dimensionality: accepted by Qdrant, undetectable by any shape check."""
+    client, asked = recording_openai()
+    monkeypatch.setattr("openai.AsyncOpenAI", lambda **_: client)
+    monkeypatch.setattr("config.settings", dataclasses.replace(settings, EMBEDDING_MODEL="another-model"))
+    assert asyncio.run(bf.embed_texts(["a", "b"])) == [[0.0], [1.0]]
+    assert asked == [{"input": ["a", "b"], "model": "text-embedding-3-large",
+                      "dimensions": 1536}]
 
 
 def test_upsert_goes_through_the_retrying_helper():
@@ -473,17 +482,6 @@ def test_payload_carries_document_metadata_for_every_written_point():
         assert point.payload["author"] == "Leo XIII"
         assert point.payload["reference"] == "Rerum Novarum §1"
         assert point.payload["document_title"] == "Rerum Novarum"
-
-
-def test_embedding_model_is_pinned_not_read_from_settings():
-    """settings.EMBEDDING_MODEL is a moving target the V5 pipeline already drifted. A
-    model swap would embed the backfill into a DIFFERENT vector space at the correct
-    dimensionality — silently accepted by Qdrant, undetectable by any shape check."""
-    import inspect
-
-    source = inspect.getsource(bf.embed_texts)
-    assert "model=LIVE_EMBEDDING_MODEL" in source
-    assert "settings.EMBEDDING_MODEL" not in source
 
 
 def test_position_guard_ignores_documents_with_nothing_missing():

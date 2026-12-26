@@ -35,22 +35,24 @@ _COLLECTION_SOURCE_URLS = {
 }
 
 
+def http_url(value) -> str | None:
+    """`value` when it is a web address, else None: keeps `javascript:` and other links
+    out of responses."""
+    return value if isinstance(value, str) and value.startswith(("https://", "http://")) else None
+
+
 def part_urls(metadata: dict | None) -> dict[str, str] | None:
     """A document's `metadata.part_urls`: each part's own page by unit label, the web
     addresses only."""
     parts = (metadata or {}).get("part_urls")
     if not isinstance(parts, dict):
         return None
-    return {k: v for k, v in parts.items()
-            if isinstance(v, str) and v.startswith(("https://", "http://"))} or None
+    return {k: v for k, v in parts.items() if http_url(v)} or None
 
 
 def source_url(collection: str, metadata: dict | None) -> str | None:
     """Where to read a document's full text outside TheoCorpus, or None if unknown."""
-    url = (metadata or {}).get("url")
-    if isinstance(url, str) and url.startswith(("https://", "http://")):
-        return url
-    return _COLLECTION_SOURCE_URLS.get(collection)
+    return http_url((metadata or {}).get("url")) or _COLLECTION_SOURCE_URLS.get(collection)
 
 
 # The rights holders' credit lines, shown right after an excerpt-only passage. The

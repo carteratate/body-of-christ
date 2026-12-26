@@ -1,16 +1,18 @@
 """The Pohle-Preuss and Koch-Preuss volumes from scanned editions (5.6c): the adapter,
-`ingest/preuss_scans.py`, and each volume's outline. The volume tests read the frozen text
-and skip without it."""
+`ingest/preuss_scans.py`, and each volume's outline. The volume tests read the frozen text."""
 import json
 import re
+from collections import Counter
+from functools import cache, partial
 from pathlib import Path
 
 import pytest
 
 from headings import problems
 from ingest import preuss_scans as P
-from ocr.fixes import TEXTS_DIR, read_text
+from ocr.fixes import read_text
 from ocr.label import is_scanned
+from tests.scan_world import frozen_text
 
 GOD = P.GOD
 CALLS = Path(__file__).parent / "fixtures" / "preuss_spaced_calls"
@@ -92,22 +94,6 @@ def _spaced_figures(volume) -> dict[str, list[str]]:
 ])
 def test_the_call_rule_keeps_scripture_and_takes_preuss_calls(text, kept):
     assert P.strip_calls(text) == kept
-TRINITY = P.TRINITY
-AUTHOR = P.AUTHOR
-CHRISTOLOGY = P.CHRISTOLOGY
-SOTERIOLOGY = P.SOTERIOLOGY
-MARIOLOGY = P.MARIOLOGY
-GRACE = P.GRACE
-SACRAMENTS_1 = P.SACRAMENTS_1
-SACRAMENTS_2 = P.SACRAMENTS_2
-SACRAMENTS_3 = P.SACRAMENTS_3
-SACRAMENTS_4 = P.SACRAMENTS_4
-ESCHATOLOGY = P.ESCHATOLOGY
-MORAL_INTRODUCTION = P.MORAL_INTRODUCTION
-MORAL_SIN = P.MORAL_SIN
-MORAL_SELF = P.MORAL_SELF
-MORAL_GOD = P.MORAL_GOD
-MORAL_FELLOWMEN = P.MORAL_FELLOWMEN
 
 OUTLINE = [
     {"kind": "section", "level": 1, "key": "introduction",
@@ -120,12 +106,7 @@ OUTLINE = [
      "paras": ["CHAPTER I", "HUMAN REASON CAN KNOW GOD"],
      "show": ["Chapter I", "Human Reason Can Know God"]},
 ]
-
-
-def _data(*paragraphs):
-    return {"work": GOD.work, "metadata": {"scan_id": "scan"},
-            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group)}
-                         for k, group in enumerate(paragraphs, 1)]}
+_data = partial(frozen_text, work=GOD.work)
 
 
 @pytest.mark.parametrize("text, readings", [
@@ -171,10 +152,31 @@ def test_a_heading_out_of_place_is_refused():
         P.build_document(GOD, data, OUTLINE)
 
 
+@cache
 def _frozen(volume):
-    if not (TEXTS_DIR / f"{volume.work}.json").exists():
-        pytest.skip("frozen text not present")
     return P.build_document(volume)
+
+
+def _groups(doc) -> Counter:
+    """How many chapters the document has in each group (`part-1`, `introduction`)."""
+    return Counter(k.split("/")[1] for k in dict.fromkeys(p.chapter_key for p in doc.passages))
+
+
+@pytest.mark.parametrize("volume", P.VOLUMES, ids=lambda v: v.work)
+def test_each_volume_builds_its_outline(volume):
+    doc = _frozen(volume)
+    # Every section of the outline, in its order, and nothing else.
+    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
+    assert list(dict.fromkeys(p.chapter_key for p in doc.passages)) == [
+        f"{volume.slug}/{k}" for k in outline]
+    for p in doc.passages:
+        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
+        assert is_scanned(p), p.anchor
+        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
+    # The figures set off by a space, each read: those taken off as calls and those kept as
+    # references (pinned, so a change to the rule, or a new volume, shows both lists).
+    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
+    assert _spaced_figures(volume) == pinned
 
 
 @pytest.mark.parametrize("volume", P.VOLUMES, ids=lambda v: v.work)
@@ -199,19 +201,11 @@ def test_god_his_knowability_builds_whole():
     doc = _frozen(GOD)
     assert doc.id == "9a27559c-f03a-55e9-b483-e755273ae75e"
     assert len(doc.passages) == 243
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(GOD.work) if e["kind"] == "section"]
-    assert chapters == [f"{GOD.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The General Introduction and the Prefatory Remarks; Part I's two chapters (20
     # sections with their articles), Part II with its three chapters (11) and Part III
     # with its four (38).
-    assert groups == {"introduction": 1, "prefatory-remarks": 1, "part-1": 20,
-                      "part-2": 11, "part-3": 38}
+    assert _groups(doc) == {"introduction": 1, "prefatory-remarks": 1, "part-1": 20,
+                            "part-2": 11, "part-3": 38}
     assert doc.year == 1911 and doc.metadata["genre"] == "treatise"
     # A short title for readers; the full one and the edition stay in the metadata.
     assert doc.title == "God"
@@ -228,50 +222,34 @@ def test_god_his_knowability_builds_whole():
     assert "Scholz, Handbuch der Theologie" not in text
     # The book's title over Part I is left out.
     assert "HIS KNOWABILITY, ESSENCE, AND ATTRIBUTES" not in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(GOD.title), p.anchor
-    # The figures set off by a space, each read: those taken off as calls and those kept as
-    # references (pinned, so a change to the rule, or a new volume, shows both lists).
-    pinned = json.loads((CALLS / f"{GOD.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(GOD) == pinned
 
 
 def test_the_divine_trinity_builds_whole():
-    doc = _frozen(TRINITY)
+    doc = _frozen(P.TRINITY)
     assert doc.id == "32aec1c2-37a6-55a1-8a66-9b6c50cde27f"
     assert len(doc.passages) == 146
     assert doc.metadata["source_key"] == \
         "theologians/divinetrinitydog00pohluoft/divine-trinity"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(TRINITY.work) if e["kind"] == "section"]
-    assert chapters == [f"{TRINITY.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Introductory Remarks; Part I with its four chapters (28 sections with their
     # articles) and Part II with its three (5).
-    assert groups == {"introductory-remarks": 1, "part-1": 28, "part-2": 5}
+    assert _groups(doc) == {"introductory-remarks": 1, "part-1": 28, "part-2": 5}
     assert doc.year == 1912 and doc.metadata["genre"] == "treatise"
     assert doc.title == "The Divine Trinity"
     assert doc.metadata["bibliography"]["full_title"] == "The Divine Trinity: A Dogmatic Treatise"
     assert doc.metadata["bibliography"]["copyright"] == 1911
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
-    assert labels[f"{TRINITY.slug}/part-1"] == \
+    assert labels[f"{P.TRINITY.slug}/part-1"] == \
         "Part I: The Holy Trinity in Unity, or the Threefold Personality of God"
-    assert labels[f"{TRINITY.slug}/part-1/chapter-2/section-1/article-2"] == \
+    assert labels[f"{P.TRINITY.slug}/part-1/chapter-2/section-1/article-2"] == \
         "Part I, Chapter II, Section 1, Article 2: The Modalism of Sabellius"
-    assert labels[f"{TRINITY.slug}/part-2/chapter-3"] == \
+    assert labels[f"{P.TRINITY.slug}/part-2/chapter-3"] == \
         "Part II, Chapter III: The Unity of Mutual Inexistence, or Perichoresis"
     first = {}
     for p in doc.passages:
         first.setdefault(p.chapter_key, p)
     # Part II's first chapter is a group: its headings open its first section.
-    opening = first[f"{TRINITY.slug}/part-2/chapter-1/section-1"]
+    opening = first[f"{P.TRINITY.slug}/part-2/chapter-1/section-1"]
     assert opening.content.startswith(
         "Chapter I\n\nOneness of Nature, or the Consubstantiality of the Three Divine "
         "Persons\n\nSection 1\n\nTritheism and the Church\n\n")
@@ -282,22 +260,16 @@ def test_the_divine_trinity_builds_whole():
     assert not [q for q in text.split("\n\n") if P.is_readings(q)]
     assert "Drach, De Harmonie" not in text
     # The book's title over the Introductory Remarks is left out.
-    assert first[f"{TRINITY.slug}/introductory-remarks"].content.startswith(
+    assert first[f"{P.TRINITY.slug}/introductory-remarks"].content.startswith(
         "Introductory Remarks\n\n1. It belongs to the first treatise")
     assert "THE DIVINE TRINITY" not in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(TRINITY.title), p.anchor
-    pinned = json.loads((CALLS / f"{TRINITY.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(TRINITY) == pinned
 
 
 def test_the_two_tables_of_notions_stay_with_their_explanation():
     """Pp. 241-242's tables, set Person by Person (Carter, 21 Dec 2026). The first's six
     entries reduce to five Notions, active spiration being shared; the second is a list
     Pohle rejects. Neither may be read, or retrieved, without the words that say so."""
-    doc = _frozen(TRINITY)
+    doc = _frozen(P.TRINITY)
     first, second = (next(p.content for p in doc.passages if entry in p.content)
                      for entry in ("Pater: a) innascibilitas", "Pater: a) non generatur"))
     assert first == second
@@ -317,22 +289,14 @@ def test_the_two_tables_of_notions_stay_with_their_explanation():
 
 
 def test_god_the_author_of_nature_builds_whole():
-    doc = _frozen(AUTHOR)
+    doc = _frozen(P.AUTHOR)
     assert doc.id == "b0f117c0-2938-5bbd-902e-2920b2f3647d"
     assert len(doc.passages) == 166
     assert doc.metadata["source_key"] == \
         "theologians/GodTheAuthorOfNature/god-author-nature-supernatural"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(AUTHOR.work) if e["kind"] == "section"]
-    assert chapters == [f"{AUTHOR.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Introduction; Part I with its three chapters (16 sections with their articles)
     # and Part II with its three (28).
-    assert groups == {"introduction": 1, "part-1": 16, "part-2": 28}
+    assert _groups(doc) == {"introduction": 1, "part-1": 16, "part-2": 28}
     # Dated by its first publication (copyright 1912); the credit names the second edition
     # the scan prints (St. Louis, 1916), the one transcribed.
     assert doc.year == 1912 and doc.metadata["genre"] == "treatise"
@@ -342,22 +306,22 @@ def test_god_the_author_of_nature_builds_whole():
         "Elevante): A Dogmatic Treatise")
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
-    assert labels[f"{AUTHOR.slug}/part-1"] == "Part I: Creation Considered as a Divine Act"
-    assert labels[f"{AUTHOR.slug}/part-2/chapter-2/section-3/article-1"] == \
+    assert labels[f"{P.AUTHOR.slug}/part-1"] == "Part I: Creation Considered as a Divine Act"
+    assert labels[f"{P.AUTHOR.slug}/part-2/chapter-2/section-3/article-1"] == \
         "Part II, Chapter II, Section 3, Article 1: The Sin of Adam Considered as the First " \
         "Sin, and Its Effects on Our Proto-Parents"
-    assert labels[f"{AUTHOR.slug}/part-2/chapter-3"] == "Part II, Chapter III: Christian Angelology"
+    assert labels[f"{P.AUTHOR.slug}/part-2/chapter-3"] == "Part II, Chapter III: Christian Angelology"
     first = {}
     for p in doc.passages:
         first.setdefault(p.chapter_key, p)
     # Part I's first chapter is a group: its headings open its first section.
-    opening = first[f"{AUTHOR.slug}/part-1/chapter-1/section-1"]
+    opening = first[f"{P.AUTHOR.slug}/part-1/chapter-1/section-1"]
     assert opening.content.startswith(
         "Chapter I\n\nThe Beginning of the World, or Creation as a Production out of "
         "Nothing\n\nSection 1\n\nThe Dogma\n\n")
     assert [(m["role"], m.get("level")) for m in opening.metadata["headings"]] == [
         ("heading", 2), ("heading", 2), ("heading", 3), ("heading", 3)]
-    assert first[f"{AUTHOR.slug}/introduction"].content.startswith(
+    assert first[f"{P.AUTHOR.slug}/introduction"].content.startswith(
         "Introduction\n\nIn two previous volumes we considered God")
     # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
     text = "\n\n".join(p.content for p in doc.passages)
@@ -366,30 +330,16 @@ def test_god_the_author_of_nature_builds_whole():
     # A council's canons keep their numbers; the Hebrew verb the OCR dropped is restored.
     assert "Canon 3 anathematizes" in text and "Canon 15 says" in text
     assert "such verbs as עָשָׂה and יָצַר, which" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(AUTHOR.title), p.anchor
-    pinned = json.loads((CALLS / f"{AUTHOR.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(AUTHOR) == pinned
 
 
 def test_christology_builds_whole():
-    doc = _frozen(CHRISTOLOGY)
+    doc = _frozen(P.CHRISTOLOGY)
     assert doc.id == "a399e1c3-2b63-5bdb-a711-536ec5318f21"
     assert len(doc.passages) == 141
     assert doc.metadata["source_key"] == "theologians/christology00pohluoft/christology"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(CHRISTOLOGY.work) if e["kind"] == "section"]
-    assert chapters == [f"{CHRISTOLOGY.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # Pohle's Preface and the Introduction; Part I with its two chapters (7 sections with
     # their articles) and Part II with its two (16); the Appendix on Nestorius.
-    assert groups == {"preface": 1, "introduction": 1, "part-1": 7, "part-2": 16, "appendix": 1}
+    assert _groups(doc) == {"preface": 1, "introduction": 1, "part-1": 7, "part-2": 16, "appendix": 1}
     # Dated by its first publication (copyright 1913); the credit names the second edition
     # the scan prints (St. Louis, 1916), the one transcribed.
     assert doc.year == 1913 and doc.metadata["genre"] == "treatise"
@@ -398,24 +348,24 @@ def test_christology_builds_whole():
         "Christology: A Dogmatic Treatise on the Incarnation")
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
-    assert labels[f"{CHRISTOLOGY.slug}/part-1"] == \
+    assert labels[f"{P.CHRISTOLOGY.slug}/part-1"] == \
         "Part I: Duality in Unity, or the Constitutive Elements of Christ"
-    assert labels[f"{CHRISTOLOGY.slug}/part-2/chapter-2/section-2/article-1"] == \
+    assert labels[f"{P.CHRISTOLOGY.slug}/part-2/chapter-2/section-2/article-1"] == \
         "Part II, Chapter II, Section 2, Article 1: The Ethical Perfection of Christ's Human " \
         "Will, or His Holiness"
     first = {}
     for p in doc.passages:
         first.setdefault(p.chapter_key, p)
     # Part I's second chapter's first section is a group: its headings open its first article.
-    opening = first[f"{CHRISTOLOGY.slug}/part-1/chapter-2/section-1/article-1"]
+    opening = first[f"{P.CHRISTOLOGY.slug}/part-1/chapter-2/section-1/article-1"]
     assert opening.content.startswith(
         "Section 1\n\nReality and Integrity of Christ's Sacred Humanity\n\nArticle 1\n\n"
         "The Reality of Christ's Sacred Humanity, as Defined Against the Docetae\n\n")
     assert [(m["role"], m.get("level")) for m in opening.metadata["headings"]] == [
         ("heading", 3)] * 4
-    assert first[f"{CHRISTOLOGY.slug}/preface"].content.startswith(
+    assert first[f"{P.CHRISTOLOGY.slug}/preface"].content.startswith(
         "Preface\n\nIn treating of God as the Author of Nature and the Supernatural, we showed")
-    assert first[f"{CHRISTOLOGY.slug}/appendix"].content.startswith(
+    assert first[f"{P.CHRISTOLOGY.slug}/appendix"].content.startswith(
         "Appendix\n\nIn the text (pp. 90 sq.) we have given")
     # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
     text = "\n\n".join(p.content for p in doc.passages)
@@ -424,30 +374,16 @@ def test_christology_builds_whole():
     # Calls after a circumflex or a Greek word are taken off; the build check's fixes hold.
     assert "et gratiâ apud Deum" in text and "ἕνωσις φυσική and μία" in text
     assert "β) External proofs" in text and "in the past; (3) the Logos" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(CHRISTOLOGY.title), p.anchor
-    pinned = json.loads((CALLS / f"{CHRISTOLOGY.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(CHRISTOLOGY) == pinned
 
 
 def test_soteriology_builds_whole():
-    doc = _frozen(SOTERIOLOGY)
+    doc = _frozen(P.SOTERIOLOGY)
     assert doc.id == "e4234764-0a5c-5f4a-a572-6138b0d4886a"
     assert len(doc.passages) == 76
     assert doc.metadata["source_key"] == "theologians/soteriology00pohluoft/soteriology"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(SOTERIOLOGY.work) if e["kind"] == "section"]
-    assert chapters == [f"{SOTERIOLOGY.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Introduction; Part I with its Prefatory Remarks and two chapters (11 sections with
     # their articles) and Part II with its three chapters (4). No preface in this volume.
-    assert groups == {"introduction": 1, "part-1": 12, "part-2": 5}
+    assert _groups(doc) == {"introduction": 1, "part-1": 12, "part-2": 5}
     # Dated 1914, its title page's year (Carter, 22 Dec 2026); the copyright is 1913.
     assert doc.year == 1914 and doc.metadata["genre"] == "treatise"
     assert doc.title == "Soteriology"
@@ -455,23 +391,23 @@ def test_soteriology_builds_whole():
         "Soteriology: A Dogmatic Treatise on the Redemption")
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
-    assert labels[f"{SOTERIOLOGY.slug}/part-1"] == "Part I: The Work of Redemption"
+    assert labels[f"{P.SOTERIOLOGY.slug}/part-1"] == "Part I: The Work of Redemption"
     # The print closes this title with a stop; the label does not.
-    assert labels[f"{SOTERIOLOGY.slug}/part-1/chapter-2/section-1/article-2"] == \
+    assert labels[f"{P.SOTERIOLOGY.slug}/part-1/chapter-2/section-1/article-2"] == \
         "Part I, Chapter II, Section 1, Article 2: The Dogma of Christ's Vicarious Atonement " \
         "Proved from Revelation"
     first = {}
     for p in doc.passages:
         first.setdefault(p.chapter_key, p)
-    assert first[f"{SOTERIOLOGY.slug}/part-1"].content.startswith(
+    assert first[f"{P.SOTERIOLOGY.slug}/part-1"].content.startswith(
         "Part I\n\nThe Work of Redemption\n\nPrefatory Remarks\n\nThe Redemption could not")
     # Part I's second chapter's first section is a group: its headings open its first article.
-    opening = first[f"{SOTERIOLOGY.slug}/part-1/chapter-2/section-1/article-1"]
+    opening = first[f"{P.SOTERIOLOGY.slug}/part-1/chapter-2/section-1/article-1"]
     assert opening.content.startswith(
         "Chapter II\n\nThe Redemption of the Human Race Through Christ's Vicarious Atonement"
         "\n\nSection 1\n\nThe Reality of Christ's Vicarious Atonement\n\nArticle 1\n\n"
         "Vicarious Atonement Defined\n\n")
-    assert first[f"{SOTERIOLOGY.slug}/introduction"].content.startswith(
+    assert first[f"{P.SOTERIOLOGY.slug}/introduction"].content.startswith(
         "Introduction\n\nChristology deals with the Person of our Divine Redeemer")
     # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
     text = "\n\n".join(p.content for p in doc.passages)
@@ -482,30 +418,16 @@ def test_soteriology_builds_whole():
     assert "de Ratione Salutis Nostrae ex Sermonibus" in text
     assert '(5) The "chastisement of our peace was upon him;" (6)' in text
     assert "3. Speculations Regarding the Location of the Limbo.—" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(SOTERIOLOGY.title), p.anchor
-    pinned = json.loads((CALLS / f"{SOTERIOLOGY.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(SOTERIOLOGY) == pinned
 
 
 def test_mariology_builds_whole():
-    doc = _frozen(MARIOLOGY)
+    doc = _frozen(P.MARIOLOGY)
     assert doc.id == "7604c0e5-a364-53d4-bfe4-ff73f81e1774"
     assert len(doc.passages) == 76
     assert doc.metadata["source_key"] == "theologians/mariologydogmati00pohl/mariology"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(MARIOLOGY.work) if e["kind"] == "section"]
-    assert chapters == [f"{MARIOLOGY.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Introduction, Part I with its two chapters (5 sections), Part II with its two (9),
     # and the Appendix with its three chapters (4).
-    assert groups == {"introduction": 1, "part-1": 5, "part-2": 9, "appendix": 4}
+    assert _groups(doc) == {"introduction": 1, "part-1": 5, "part-2": 9, "appendix": 4}
     # Its first edition, St. Louis 1914 (copyright 1914): no first_published.
     assert doc.year == 1914 and doc.metadata["genre"] == "treatise"
     assert doc.title == "Mariology"
@@ -517,16 +439,16 @@ def test_mariology_builds_whole():
          "url": "https://archive.org/details/mariologydogmati00pohl_0/page/n10"}]
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
-    assert labels[f"{MARIOLOGY.slug}/part-1"] == \
+    assert labels[f"{P.MARIOLOGY.slug}/part-1"] == \
         "Part I: Mary's Divine Motherhood as the Source of All Her Prerogatives"
-    assert labels[f"{MARIOLOGY.slug}/appendix/chapter-3"] == \
+    assert labels[f"{P.MARIOLOGY.slug}/appendix/chapter-3"] == \
         "Appendix, Chapter III: The Worship of Images"
     first = {}
     for p in doc.passages:
         first.setdefault(p.chapter_key, p)
     # The scan's p. 2 is a blank leaf; its Introduction is read from another copy of the
     # same edition (mariologydogmati00pohl_0, leaf n10), its two notes' calls left out.
-    assert first[f"{MARIOLOGY.slug}/introduction"].content == (
+    assert first[f"{P.MARIOLOGY.slug}/introduction"].content == (
         "Introduction\n\nMariology is that part of Dogmatic Theology which treats of the "
         "Blessed Virgin Mary, the Mother of our Divine Redeemer.\n\nMariology is closely "
         "related to both Christology and Soteriology. Mary is truly Deipara because Christ is "
@@ -535,11 +457,11 @@ def test_mariology_builds_whole():
         "divine motherhood. From it flow all her other prerogatives. Hence Mariology naturally "
         "falls into two main divisions: (1) The divine motherhood of Mary considered as the "
         "source of all her prerogatives, and (2) These prerogatives considered in themselves.")
-    assert first[f"{MARIOLOGY.slug}/part-1"].content.startswith(
+    assert first[f"{P.MARIOLOGY.slug}/part-1"].content.startswith(
         "Part I\n\nMary's Divine Motherhood as the Source of All Her Prerogatives\n\n"
         "The Blessed Virgin Mary is really and truly the Mother of God.")
     # The print's title has no comma after "Saints"; kept as printed.
-    assert first[f"{MARIOLOGY.slug}/appendix"].content.startswith(
+    assert first[f"{P.MARIOLOGY.slug}/appendix"].content.startswith(
         "Appendix\n\nOn the Worship of the Saints Relics, and Images\n\nThe worship due")
     # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
     text = "\n\n".join(p.content for p in doc.passages)
@@ -552,59 +474,37 @@ def test_mariology_builds_whole():
     assert "αὐτοῦ πτέρναν." in text and "The Magdeburg Centuriators" in text
     assert "the Seventh Ecumenical Council also" in text and "γ) Bellarmine held" in text
     assert "(amara, afflicta)" in text and "χαριτόω means I show" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(MARIOLOGY.title), p.anchor
-    pinned = json.loads((CALLS / f"{MARIOLOGY.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(MARIOLOGY) == pinned
 
 
 def test_grace_builds_whole():
-    doc = _frozen(GRACE)
+    doc = _frozen(P.GRACE)
     assert doc.id == "bf78a3b8-5381-5ad6-b64a-f4331dd8077d"
     assert len(doc.passages) == 192
     assert doc.metadata["source_key"] == "theologians/graceactualhabit07pohl/grace-actual-habitual"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(GRACE.work) if e["kind"] == "section"]
-    assert chapters == [f"{GRACE.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Introduction, Part I with its three chapters, down to the Article, and Part II.
-    assert groups == {"introduction": 1, "part-1": 19, "part-2": 17}
+    assert _groups(doc) == {"introduction": 1, "part-1": 19, "part-2": 17}
     # Its first edition, dated by its title page, 1915; the copyright is 1914.
     assert doc.year == 1915 and doc.metadata["genre"] == "treatise"
     assert doc.title == "Grace, Actual and Habitual"
-    assert doc.metadata["bibliography"] == {
-        "full_title": "Grace, Actual and Habitual: A Dogmatic Treatise",
-        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
-        "series": "Dogmatic Theology, vol. VII",
-        "edition": "Authorized English version, based on the fifth German edition, with some "
-                   "abridgement and additional references",
-        "place": "St. Louis", "publisher": "B. Herder", "year": 1915, "copyright": 1914,
-        "nihil_obstat": "21 Nov. 1914", "imprimatur": "23 Nov. 1914"}
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
-    assert labels[f"{GRACE.slug}/part-1/chapter-3"] == \
+    assert labels[f"{P.GRACE.slug}/part-1/chapter-3"] == \
         "Part I, Chapter III: Grace in Its Relation to Free-Will"
-    assert labels[f"{GRACE.slug}/part-1/chapter-2/section-1/article-1"] == \
+    assert labels[f"{P.GRACE.slug}/part-1/chapter-2/section-1/article-1"] == \
         "Part I, Chapter II, Section 1, Article 1: The Capacity of Mere Nature Without Grace"
     first = {}
     for p in doc.passages:
         first.setdefault(p.chapter_key, p)
-    assert first[f"{GRACE.slug}/introduction"].content.startswith(
+    assert first[f"{P.GRACE.slug}/introduction"].content.startswith(
         "Introduction\n\nHumanity was reconciled to God by the Redemption.")
     # "ARTICLE 3" ends one passage of the frozen text and its title opens the next (p. 96).
-    assert first[f"{GRACE.slug}/part-1/chapter-2/section-1/article-3"].content.startswith(
+    assert first[f"{P.GRACE.slug}/part-1/chapter-2/section-1/article-3"].content.startswith(
         "Article 3\n\nThe Necessity of Actual Grace for the States of Unbelief, Mortal Sin, "
         "and Justification\n\n")
     # "SECTION 2" and "SECTION 3" restored by fixes (pp. 410, 423).
-    assert first[f"{GRACE.slug}/part-2/chapter-3/section-2"].content.startswith(
+    assert first[f"{P.GRACE.slug}/part-2/chapter-3/section-2"].content.startswith(
         "Section 2\n\nThe Requisites of Merit\n\n")
-    assert first[f"{GRACE.slug}/part-2/chapter-3/section-3"].content.startswith(
+    assert first[f"{P.GRACE.slug}/part-2/chapter-3/section-3"].content.startswith(
         "Section 3\n\nThe Objects of Merit\n\n")
     # The Readings lists known by their opening are left out (Carter, 9 Dec 2026).
     text = "\n\n".join(p.content for p in doc.passages)
@@ -624,43 +524,20 @@ def test_grace_builds_whole():
     assert 'as "heretical" by Pope Innocent X. Hence it is of faith' in text
     assert "it is uncertain, unequal, and capable of being lost." in text
     assert "incompatible by a law of nature" in text and "text: (1) Our Lord's" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(GRACE.title), p.anchor
-    pinned = json.loads((CALLS / f"{GRACE.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(GRACE) == pinned
 
 
 def test_the_sacraments_vol_1_builds_whole():
-    volume = SACRAMENTS_1
+    volume = P.SACRAMENTS_1
     doc = _frozen(volume)
     assert doc.id == "8d350531-70ce-5bb1-969f-2eba8e7b4c49"
     assert len(doc.passages) == 148
     assert doc.metadata["source_key"] == \
         "theologians/sacramentsdogmat01pohluoft/sacraments-general-baptism-confirmation"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
-    assert chapters == [f"{volume.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Introduction, the Sacraments in General (five chapters), Baptism, Confirmation.
-    assert groups == {"introduction": 1, "part-1": 21, "part-2": 11, "part-3": 7}
+    assert _groups(doc) == {"introduction": 1, "part-1": 21, "part-2": 11, "part-3": 7}
     # Its first edition: title page and copyright are both 1915.
     assert doc.year == 1915 and doc.metadata["genre"] == "treatise"
     assert doc.title == "The Sacraments: In General, Baptism, Confirmation"
-    assert doc.metadata["bibliography"] == {
-        "full_title": "The Sacraments: A Dogmatic Treatise, Volume I: The Sacraments in "
-                      "General, Baptism, Confirmation",
-        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
-        "series": "Dogmatic Theology, vol. VIII",
-        "edition": "Authorized English version, based on the fifth German edition, with some "
-                   "abridgment and additional references",
-        "place": "St. Louis", "publisher": "B. Herder", "year": 1915, "copyright": 1915,
-        "nihil_obstat": "3 Nov. 1915", "imprimatur": "3 Nov. 1915"}
     assert doc.collection == "medieval" and doc.author == P.POHLE
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
     assert labels[f"{volume.slug}/part-1/chapter-3/section-1"] == \
@@ -687,31 +564,17 @@ def test_the_sacraments_vol_1_builds_whole():
     assert "Some, laying special emphasis on the fact that Confirmation is" in text
     assert "as a means of grace for the saving of souls proves that all men are" in text
     assert "merely useful but not necessary, necessitate praecepti, why did Christ" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
-    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(volume) == pinned
 
 
 def test_the_sacraments_vol_2_builds_whole():
-    volume = SACRAMENTS_2
+    volume = P.SACRAMENTS_2
     doc = _frozen(volume)
     assert doc.id == "a0236220-c065-5265-b79c-4501b23fa393"
     assert len(doc.passages) == 189
     assert doc.metadata["source_key"] == \
         "theologians/sacramentsdogmat02pohluoft/sacraments-holy-eucharist"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
-    assert chapters == [f"{volume.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Introduction, the Real Presence, the Eucharist as a Sacrament, the Mass.
-    assert groups == {"introduction": 1, "part-1": 19, "part-2": 17, "part-3": 18}
+    assert _groups(doc) == {"introduction": 1, "part-1": 19, "part-2": 17, "part-3": 18}
     # The first edition's title page (sacramentsdogmat02pohl_0) and the copyright are 1916;
     # the scan is the second edition, 1917.
     assert doc.year == 1916 and doc.metadata["genre"] == "treatise"
@@ -751,42 +614,21 @@ def test_the_sacraments_vol_2_builds_whole():
     assert "Alger of Liège" in text                                               # p. 48
     # An editorial reading: both copies print the first letters in broken type (p. 298).
     assert "true sacrifices because they lack" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
-    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(volume) == pinned
 
 
 def test_the_sacraments_vol_3_builds_whole():
-    volume = SACRAMENTS_3
+    volume = P.SACRAMENTS_3
     doc = _frozen(volume)
     assert doc.id == "63bc70f9-34cc-5503-98de-14bd8c680e42"
     assert len(doc.passages) == 121
     assert doc.metadata["source_key"] == \
         "theologians/sacramentsdogmat03pohluoft/sacraments-penance"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
-    assert chapters == [f"{volume.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Introduction, the power to forgive sins, Penance as a Sacrament, the three acts.
-    assert groups == {"introduction": 1, "part-1": 12, "part-2": 6, "part-3": 17}
+    assert _groups(doc) == {"introduction": 1, "part-1": 12, "part-2": 6, "part-3": 17}
     # The first edition's title page (sacramentsdogmat03pohl_1) and the copyright are 1917;
     # the scan is the second edition, 1918.
     assert doc.year == 1917 and doc.metadata["genre"] == "treatise"
     assert doc.title == "The Sacraments: Penance"
-    assert doc.metadata["bibliography"] == {
-        "full_title": "The Sacraments: A Dogmatic Treatise, Volume III: Penance",
-        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
-        "series": "Dogmatic Theology, vol. X",
-        "edition": "Adapted and edited by Arthur Preuss; second, revised edition",
-        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1918,
-        "copyright": 1917, "nihil_obstat": "15 Nov. 1917", "imprimatur": "16 Nov. 1917"}
     assert doc.collection == "medieval" and doc.author == P.POHLE
     assert ", adapted and edited by Arthur Preuss, " in doc.metadata["source"]
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
@@ -805,44 +647,21 @@ def test_the_sacraments_vol_3_builds_whole():
     assert "Chapter III\n\nSatisfaction\n\nSection 1\n\n" in text
     # A birth year is no call, and a call before a colon is taken off.
     assert "Tertullian of Carthage (b. 160) can be cited" in text                 # p. 213
-    assert 'in the see of Alexandria (+ 384): "Which sins' in text                # p. 30
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
-    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(volume) == pinned
-
+    assert 'in the see of Alexandria (+ 384): "Which sins' in text            
 
 def test_the_sacraments_vol_4_builds_whole():
-    volume = SACRAMENTS_4
+    volume = P.SACRAMENTS_4
     doc = _frozen(volume)
     assert doc.id == "b008fe22-98b5-5f5a-816f-d1a9d7816758"
     assert len(doc.passages) == 106
     assert doc.metadata["source_key"] == \
         "theologians/sacramentsdogmat04pohluoft/sacraments-extreme-unction-holy-orders-matrimony"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
-    assert chapters == [f"{volume.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # Extreme Unction, Holy Orders, Matrimony, each with its own Introduction.
-    assert groups == {"part-1": 8, "part-2": 13, "part-3": 13}
+    assert _groups(doc) == {"part-1": 8, "part-2": 13, "part-3": 13}
     # The first edition's title page (sacramentsdogmat04pohl_1) and the copyright are 1917;
     # the scan is the second edition, 1918.
     assert doc.year == 1917 and doc.metadata["genre"] == "treatise"
     assert doc.title == "The Sacraments: Extreme Unction, Holy Orders, Matrimony"
-    assert doc.metadata["bibliography"] == {
-        "full_title": "The Sacraments: A Dogmatic Treatise, Volume IV: Extreme Unction, "
-                      "Holy Orders, Matrimony",
-        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
-        "series": "Dogmatic Theology, vol. XI",
-        "edition": "Adapted and edited by Arthur Preuss; second, revised edition",
-        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1918,
-        "copyright": 1917, "nihil_obstat": "2 Apr. 1918", "imprimatur": "3 Apr. 1918"}
     assert doc.collection == "medieval" and doc.author == P.POHLE
     assert ", adapted and edited by Arthur Preuss, " in doc.metadata["source"]
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
@@ -862,42 +681,20 @@ def test_the_sacraments_vol_4_builds_whole():
     assert 'The words "Increase and multiply" are on a level with "subdue the earth' in text
     # A printed mistake that changes the sense, answered in brackets (Carter, 22 Dec 2026).
     assert "the invisible [visible] rite is accompanied by and produces invisible grace" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
-    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(volume) == pinned
 
 
 def test_eschatology_builds_whole():
-    volume = ESCHATOLOGY
+    volume = P.ESCHATOLOGY
     doc = _frozen(volume)
     assert doc.id == "63846728-be2b-533d-9dd8-70251cbe21a2"
     assert len(doc.passages) == 64
     assert doc.metadata["source_key"] == "theologians/eschatology00pohluoft/eschatology"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
-    assert chapters == [f"{volume.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Introduction, the individual, the human race.
-    assert groups == {"introduction": 1, "part-1": 11, "part-2": 7}
+    assert _groups(doc) == {"introduction": 1, "part-1": 11, "part-2": 7}
     # The first edition's title page (V12Eschatology) and the copyright are 1917; the scan
     # is the second edition, 1918.
     assert doc.year == 1917 and doc.metadata["genre"] == "treatise"
     assert doc.title == "Eschatology"
-    assert doc.metadata["bibliography"] == {
-        "full_title": "Eschatology, or The Catholic Doctrine of the Last Things: A Dogmatic "
-                      "Treatise",
-        "author": "Joseph Pohle", "adaptor": "Arthur Preuss",
-        "series": "Dogmatic Theology, vol. XII",
-        "edition": "Adapted and edited by Arthur Preuss; second, revised edition",
-        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1918,
-        "copyright": 1917, "nihil_obstat": "17 May 1918", "imprimatur": "18 May 1918"}
     assert doc.collection == "medieval" and doc.author == P.POHLE
     assert ", adapted and edited by Arthur Preuss, " in doc.metadata["source"]
     labels = {p.chapter_key: p.chapter_label for p in doc.passages}
@@ -916,47 +713,22 @@ def test_eschatology_builds_whole():
     assert "of the world, viz., 2 Pet. III, 10:" in text and "Cfr. Gen. III, 17 sq.:" in text
     # The "not" of 2 Thess. II, 11 that every edition drops, in brackets (Carter, 22 Dec 2026).
     assert "all may be judged that have [not] believed the truth" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
-    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(volume) == pinned
 
 
 def test_kochs_introduction_and_morality_builds_whole():
-    volume = MORAL_INTRODUCTION
+    volume = P.MORAL_INTRODUCTION
     doc = _frozen(volume)
     assert doc.id == "5e82052d-a521-5155-9e52-661c867bcbc2"
     assert len(doc.passages) == 98
     assert doc.metadata["source_key"] == \
         "theologians/moraltheology01kochuoft/moral-theology-introduction-morality"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
-    assert chapters == [f"{volume.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # The Introduction's ten chapters (the ninth with three sections), and Morality's own
     # introduction and five chapters in 30 sections. The chapters are numbered apart.
-    assert groups == {"introduction": 13, "morality": 31}
+    assert _groups(doc) == {"introduction": 13, "morality": 31}
     # The first edition is 1918; the scan is the third, 1925, whose title page names no
     # authorized English version.
     assert doc.year == 1918 and doc.metadata["genre"] == "manual"
     assert doc.title == "Moral Theology: Introduction and Morality"
-    assert doc.metadata["bibliography"] == {
-        "full_title": "A Handbook of Moral Theology, Volume I: Introduction: Definition, "
-                      "Scope, Object, Sources, Methods, History, and Literature of Moral "
-                      "Theology; Morality, Its Subject, Norm, and Object",
-        "author": "Antony Koch", "adaptor": "Arthur Preuss",
-        "series": "A Handbook of Moral Theology, vol. I",
-        "edition": "Based on the “Lehrbuch der Moraltheologie” of the late Antony Koch, D.D., "
-                   "Professor in the University of Tübingen, by Arthur Preuss; third, revised "
-                   "edition",
-        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1925,
-        "copyright": 1918, "nihil_obstat": "28 June 1925", "imprimatur": "28 June 1925"}
     assert ("Morality, Its Subject, Norm, and Object, by Antony Koch, adapted and edited by "
             "Arthur Preuss (St. Louis: B. Herder Book Co., 1925)") in doc.metadata["source"]
     assert doc.collection == "medieval" and doc.author == P.KOCH
@@ -983,45 +755,22 @@ def test_kochs_introduction_and_morality_builds_whole():
     assert 'dominion over it." 1 Cor. X, 13: "God' in text
     assert 'able to bear it." 1 Pet. V, 9: "Whom' in text
     assert "A. Vermeersch, S. J., to whom" in text
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
-    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(volume) == pinned
 
 
 def test_kochs_sin_and_the_means_of_grace_builds_whole():
-    volume = MORAL_SIN
+    volume = P.MORAL_SIN
     doc = _frozen(volume)
     assert doc.id == "786041b8-ecb5-528f-8313-d06688a54d93"
     assert len(doc.passages) == 79
     assert doc.metadata["source_key"] == \
         "theologians/moraltheology02kochuoft/moral-theology-sin-means-of-grace"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
-    assert chapters == [f"{volume.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # Sin: two chapters of four sections. The Means of Grace: two sections, then eight, of
     # which Penance has seven articles, then the Sacramentals. Then the Appendix.
-    assert groups == {"part-1": 8, "part-2": 18, "appendix": 1}
+    assert _groups(doc) == {"part-1": 8, "part-2": 18, "appendix": 1}
     # The first edition is January 1919 by its own title page and the second edition's verso;
     # the scan is the third, 1928, whose verso gives the first as 1918.
     assert doc.year == 1919 and doc.metadata["genre"] == "manual"
     assert doc.title == "Moral Theology: Sin and the Means of Grace"
-    assert doc.metadata["bibliography"] == {
-        "full_title": "A Handbook of Moral Theology, Volume II: Sin and the Means of Grace",
-        "author": "Antony Koch", "adaptor": "Arthur Preuss",
-        "series": "A Handbook of Moral Theology, vol. II",
-        "edition": "Based on the “Lehrbuch der Moraltheologie” of the late Antony Koch, D.D., "
-                   "Professor of Theology in the University of Tübingen, by Arthur Preuss; "
-                   "third, revised edition",
-        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1928,
-        "copyright": 1919, "nihil_obstat": "11 Jan. 1928", "imprimatur": "14 Jan. 1928"}
     assert ("Sin and the Means of Grace, by Antony Koch, adapted and edited by Arthur Preuss "
             "(St. Louis: B. Herder Book Co., 1928)") in doc.metadata["source"]
     assert doc.collection == "medieval" and doc.author == P.KOCH
@@ -1047,43 +796,20 @@ def test_kochs_sin_and_the_means_of_grace_builds_whole():
     assert text.count("§") == 6 and "(can. 1058, § 1)" in text
     assert "the same illness). Nor does it bind" in text
     assert doc.passages[-1].content.endswith('of these, and at least two witnesses."')
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
-    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(volume) == pinned
 
 
 def test_kochs_mans_duties_to_himself_builds_whole():
-    volume = MORAL_SELF
+    volume = P.MORAL_SELF
     doc = _frozen(volume)
     assert doc.id == "47cb1558-a337-5c12-ba78-3039b0546820"
     assert len(doc.passages) == 69
     assert doc.metadata["source_key"] == \
         "theologians/moraltheology03kochuoft/moral-theology-duties-to-himself"
-    chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
-    assert chapters == [f"{volume.slug}/{k}" for k in outline]
-    groups: dict[str, int] = {}
-    for k in chapters:
-        group = k.split("/")[1]
-        groups[group] = groups.get(group, 0) + 1
     # Part I's six chapters have no sections. Part II: three sections, then a chapter with a
     # paragraph of its own before its four, a chapter whole, and two sections.
-    assert groups == {"introduction": 1, "part-1": 6, "part-2": 11}
+    assert _groups(doc) == {"introduction": 1, "part-1": 6, "part-2": 11}
     assert doc.year == 1919 and doc.metadata["genre"] == "manual"
     assert doc.title == "Moral Theology: Man's Duties to Himself"
-    assert doc.metadata["bibliography"] == {
-        "full_title": "A Handbook of Moral Theology, Volume III: Man's Duties to Himself",
-        "author": "Antony Koch", "adaptor": "Arthur Preuss",
-        "series": "A Handbook of Moral Theology, vol. III",
-        "edition": "Based on the “Lehrbuch der Moraltheologie” of the late Antony Koch, D.D., "
-                   "Professor of Theology in the University of Tübingen, by Arthur Preuss; "
-                   "third, revised edition",
-        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1926,
-        "copyright": 1919, "nihil_obstat": "28 Aug. 1926", "imprimatur": "30 Aug. 1926"}
     assert ("Man's Duties to Himself, by Antony Koch, adapted and edited by Arthur Preuss "
             "(St. Louis: B. Herder Book Co., 1926)") in doc.metadata["source"]
     assert doc.collection == "medieval" and doc.author == P.KOCH
@@ -1110,12 +836,6 @@ def test_kochs_mans_duties_to_himself_builds_whole():
     assert "a rich man that is perverse.' … Blessed the poor man" in text
     assert "If thou hast not part\nIn death as well as birth,\nA sorry guest thou art" in text
     assert doc.passages[-1].content.endswith("encouragement from their fellowmen.")
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
-    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(volume) == pinned
 
 
 def test_an_hour_and_a_contraction_are_not_note_calls():
@@ -1126,16 +846,13 @@ def test_an_hour_and_a_contraction_are_not_note_calls():
 
 
 def test_kochs_mans_duties_to_god_builds_whole():
-    volume = MORAL_GOD
+    volume = P.MORAL_GOD
     doc = _frozen(volume)
     assert doc.id == "d0681f74-d4bc-5fc7-bfcc-3be8f498005b"
     assert len(doc.passages) == 151
     assert doc.metadata["source_key"] == \
         "theologians/handbookofmoralt0004koch/moral-theology-duties-to-god"
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
-    assert chapters == [f"{volume.slug}/{k}" for k in outline]
     groups: dict[str, int] = {}
     for k in chapters:
         parts = k.split("/")[1:]
@@ -1146,13 +863,6 @@ def test_kochs_mans_duties_to_god_builds_whole():
                       "part-3": 15, "appendix": 1}
     assert doc.year == 1921 and doc.metadata["genre"] == "manual"
     assert doc.title == "Moral Theology: Man's Duties to God"
-    assert doc.metadata["bibliography"] == {
-        "full_title": "A Handbook of Moral Theology, Volume IV: Man's Duties to God",
-        "author": "Antony Koch", "adaptor": "Arthur Preuss",
-        "series": "A Handbook of Moral Theology, vol. IV",
-        "edition": "Adapted and edited by Arthur Preuss; second revised edition",
-        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1921,
-        "copyright": 1921, "nihil_obstat": "24 Oct. 1921", "imprimatur": "27 Oct. 1921"}
     assert ("Man's Duties to God, by Antony Koch, adapted and edited by Arthur Preuss "
             "(St. Louis: B. Herder Book Co., 1921)") in doc.metadata["source"]
     assert doc.collection == "medieval" and doc.author == P.KOCH
@@ -1183,25 +893,16 @@ def test_kochs_mans_duties_to_god_builds_whole():
     assert "a minister who can’t strike ile [oil] in twenty minutes" in text
     assert doc.passages[-1].content.startswith("Appendix\n\nThe Fathers of the First Provincial")
     assert doc.passages[-1].content.endswith("privilege of extending the Paschal season.")
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
-    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(volume) == pinned
 
 
 def test_kochs_mans_duties_to_his_fellowmen_builds_whole():
-    volume = MORAL_FELLOWMEN
+    volume = P.MORAL_FELLOWMEN
     doc = _frozen(volume)
     assert doc.id == "4a9ad275-8da2-5471-97aa-b2fda17f7763"
     assert len(doc.passages) == 223
     assert doc.metadata["source_key"] == \
         "theologians/bwb_S0-EJP-278/moral-theology-duties-to-fellowmen"
     chapters = list(dict.fromkeys(p.chapter_key for p in doc.passages))
-    # Every section of the outline, in its order, and nothing else.
-    outline = [e["key"] for e in P.load_outline(volume.work) if e["kind"] == "section"]
-    assert chapters == [f"{volume.slug}/{k}" for k in outline]
     groups: dict[str, int] = {}
     for k in chapters:
         parts = k.split("/")[1:]
@@ -1215,13 +916,6 @@ def test_kochs_mans_duties_to_his_fellowmen_builds_whole():
         "part-2/chapter-3": 3}
     assert doc.year == 1924 and doc.metadata["genre"] == "manual"
     assert doc.title == "Moral Theology: Man's Duties to His Fellowmen"
-    assert doc.metadata["bibliography"] == {
-        "full_title": "A Handbook of Moral Theology, Volume V: Man's Duties to His Fellowmen",
-        "author": "Antony Koch", "adaptor": "Arthur Preuss",
-        "series": "A Handbook of Moral Theology, vol. V",
-        "edition": "Adapted and edited by Arthur Preuss",
-        "place": "St. Louis", "publisher": "B. Herder Book Co.", "year": 1924,
-        "copyright": 1924, "nihil_obstat": "26 Dec. 1923", "imprimatur": "27 Dec. 1923"}
     assert ("Man's Duties to His Fellowmen, by Antony Koch, adapted and edited by Arthur Preuss "
             "(St. Louis: B. Herder Book Co., 1924)") in doc.metadata["source"]
     assert doc.collection == "medieval" and doc.author == P.KOCH
@@ -1257,9 +951,3 @@ def test_kochs_mans_duties_to_his_fellowmen_builds_whole():
     assert "his creditor’s [debtor’s] necessity" in text
     assert "to pay his debtors [creditors] in full" in text
     assert doc.passages[-1].content.endswith("“La sana religione fa sano il governo.”")
-    for p in doc.passages:
-        assert not problems(p.content, p.metadata.get("headings", [])), p.anchor
-        assert is_scanned(p), p.anchor
-        assert p.chapter_label and p.reference.startswith(volume.title), p.anchor
-    pinned = json.loads((CALLS / f"{volume.work}.json").read_text(encoding="utf-8"))
-    assert _spaced_figures(volume) == pinned

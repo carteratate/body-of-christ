@@ -2,19 +2,14 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { ErrorBox } from "@/components/ErrorBox";
 import { Fig } from "@/components/Fig";
-import { toQuery } from "@/components/RunNav";
+import { type RunPageProps, toQuery } from "@/components/RunNav";
 import { COMPLETION, questionText, stageName } from "@/lib/plain";
 import { ViewShell } from "@/components/ViewShell";
 import { ms } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
-type Props = {
-  params: Promise<{ runId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-
-export default async function LatencyPage({ params, searchParams }: Props) {
+export default async function LatencyPage({ params, searchParams }: RunPageProps) {
   const { runId } = await params;
   const sp = await searchParams;
   const query = toQuery(sp);

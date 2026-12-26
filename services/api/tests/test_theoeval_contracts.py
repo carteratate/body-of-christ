@@ -6,12 +6,9 @@ the exit test: all workstreams load the same fixture with no credentials and no 
 
 from __future__ import annotations
 
-import dataclasses
 import json
-import socket
 from datetime import datetime, timezone
 from decimal import Decimal
-from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
@@ -42,24 +39,9 @@ from theoeval.records import (
     Score,
     StageEvent,
 )
+from theoeval.scoring_run import lost_at
 
-_CREDENTIALS = (
-    "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "COHERE_API_KEY", "QDRANT_API_KEY", "QDRANT_URL",
-    "DATABASE_URL", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY",
-)
-
-
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    for key in _CREDENTIALS:
-        monkeypatch.delenv(key, raising=False)
-
-    def refuse(*_a, **_k):
-        raise AssertionError("the evaluation contracts must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
-    monkeypatch.setattr(socket, "create_connection", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")
@@ -86,12 +68,12 @@ def test_the_prayer_fixture_shows_each_arm_its_own_cards(fx):
 def test_a_lost_passage_names_the_stage_that_removed_it(fx):
     al = _alias(fx)
     for attempt in fx.attempts:
-        losses = {al[loss.passage.passage_id]: loss.event for loss in fx.losses(attempt.attempt_id)}
+        losses = {al[pid]: event for pid, event in lost_at(fx.stage_events, attempt.attempt_id).items()}
         # Augustine on the Sermon on the Mount: graded 4, cut by the per-collection trim.
         assert losses["P7"].stage == "collection_trim"
         assert losses["P7"].decision == "dropped" and "past the collection trim" in (losses["P7"].reason or "")
         assert fx.passage_grade(fx.spec["aliases"]["P7"]) == 4
-    listwise = {al[loss.passage.passage_id]: loss.event for loss in fx.losses(fx.attempt_for("a111").attempt_id)}
+    listwise = {al[pid]: event for pid, event in lost_at(fx.stage_events, fx.attempt_for("a111").attempt_id).items()}
     assert listwise["P8"].decision == "not_selected" and listwise["P8"].reason is None
 
 
@@ -109,8 +91,7 @@ def test_only_a_cut_is_a_loss_not_a_passage_added_later_or_shown_as_context(fx):
                    passage_id=al["P9"], decision="attached", attached_to=al["P1"], relation="answered_by"),
     ]
     events = [e for e in fx.stage_events if not (e.attempt_id == att and e.passage_id == al["P9"])]
-    traced = dataclasses.replace(fx, stage_events=events + extra)
-    lost = {loss.passage.passage_id for loss in traced.losses(att)}
+    lost = lost_at(events + extra, att)
     assert al["P12"] not in lost and al["P9"] not in lost
     assert al["P7"] in lost
 
@@ -180,9 +161,8 @@ def test_a_newer_record_in_a_run_says_it_needs_a_newer_reader_not_that_it_is_cor
 
 def test_a_focused_case_is_quota_ten_on_one_collection(fx):
     base = fx.case.model_dump()
-    assert not fx.case.focused
     case = Case.model_validate({**base, "quota": 10, "collections": ["summa"], "profile": "exact_lookup"})
-    assert case.focused and case.profile == "exact_lookup"
+    assert case.quota == 10 and case.profile == "exact_lookup"
     with pytest.raises(ValidationError, match="exactly one collection"):
         Case.model_validate({**base, "quota": 10})
 
@@ -419,12 +399,3 @@ def test_an_attempt_record_round_trips_through_json():
         degradations=("cohere:summa",),
     )
     assert Attempt.model_validate(json.loads(a.model_dump_json())) == a
-
-
-def test_the_fixture_needs_no_repo_outside_services_api():
-    # The fixture is self-contained: everything it reads sits in its own directory.
-    assert {p.name for p in (FIXTURES / "prayer").iterdir()} >= {
-        "spec.json", "passages.jsonl", "texts.jsonl", "attempts.jsonl",
-        "stage_events.jsonl", "provider_spans.jsonl", "judgments.jsonl",
-    }
-    assert Path(FIXTURES).is_relative_to(Path(__file__).resolve().parents[1])

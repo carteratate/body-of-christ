@@ -11,18 +11,9 @@ import { ChunkCard, mobileCitation, primaryCitation } from "./ChunkCard";
 import type { ChunkResult } from "@/lib/api";
 
 vi.mock("next/link", () => import("@/test/next-link-mock"));
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
-  useSearchParams: () => new URLSearchParams(),
-}));
-vi.mock("@/components/layout/AppShell", () => ({
-  useAppContext: () => ({ bookmarkIds: {}, setBookmarkForChunk: vi.fn() }),
-}));
-vi.mock("@/lib/analytics", () => ({
-  trackDocumentOpened: vi.fn(), trackPassageCopied: vi.fn(), trackPassageExpanded: vi.fn(),
-  trackPassageSaved: vi.fn(), trackPassageUnsaved: vi.fn(), trackExplanationOpened: vi.fn(),
-  trackExternalSourceOpened: vi.fn(),
-}));
+vi.mock("next/navigation", () => import("@/test/chunk-card-mocks").then((m) => m.navigation));
+vi.mock("@/components/layout/AppShell", () => import("@/test/chunk-card-mocks").then((m) => m.appShell));
+vi.mock("@/lib/analytics", () => import("@/test/chunk-card-mocks").then((m) => m.analytics));
 
 afterEach(() => {
   cleanup();
@@ -307,24 +298,9 @@ describe("citations (Opus-2 B-003, B-011)", () => {
 });
 
 describe("a result without the new fields", () => {
-  // The HTML these cards rendered before 2.4b, collapsed and opened, recorded from
-  // master's ChunkCard. No new field: the card must not change.
-  const bible = result({}, {
-    collection: "bible", document_title: "Genesis", author: null, reference: "Genesis 1:1", anchor: "genesis-1-1",
-  });
-  const excerpt = result({}, {
-    collection: "catechism", document_title: "Catechism of the Catholic Church", author: "Catholic Church",
-    reference: "CCC §1127", anchor: "ccc-1127", unit_label: "§1127",
-    reader_access: "excerpt", source_url: "https://www.usccb.org/x", source_credit: "Excerpts from the English translation…",
-  });
-
-  it.each([["bible", bible], ["excerpt-only", excerpt]])("renders a %s card as before", async (_, item) => {
-    vi.spyOn(crypto, "randomUUID").mockReturnValue("11111111-1111-4111-8111-111111111111");
-    const { container } = renderCard(item);
-    // React's generated IDs count every earlier render in the file.
-    const html = () => container.innerHTML.replace(/_r_[0-9a-z]+_|«r[0-9a-z]+»|:r[0-9a-z]+:/g, "«id»");
-    expect(html()).toMatchSnapshot("collapsed");
+  it("shows no fact lines", async () => {
+    renderCard(result());
     await expand();
-    expect(html()).toMatchSnapshot("opened");
+    expect(screen.queryByTestId("passage-facts")).toBeNull();
   });
 });

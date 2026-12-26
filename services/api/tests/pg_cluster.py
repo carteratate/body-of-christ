@@ -15,8 +15,12 @@ import tempfile
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from unittest.mock import patch
 
+import asyncpg
 import pytest
+
+from app.db import _init_connection
 
 MIGRATIONS = Path(__file__).parents[3] / "supabase/migrations"
 
@@ -137,3 +141,20 @@ def local_cluster(prefix: str) -> Iterator[Cluster]:
             yield Cluster(socket=socket)
         finally:
             _run(["pg_ctl", "-D", str(data), "-m", "immediate", "-w", "stop"])
+
+
+@contextlib.asynccontextmanager
+async def pool_on(cluster: Cluster, *modules: str, max_size: int = 3):
+    """An asyncpg pool on `cluster`, set up as the API's own, which `get_pool` returns in
+    each of `modules`."""
+    pool = await asyncpg.create_pool(
+        host=str(cluster.socket), user="postgres", database="postgres",
+        min_size=1, max_size=max_size, statement_cache_size=0, init=_init_connection,
+    )
+    try:
+        with contextlib.ExitStack() as stack:
+            for module in modules:
+                stack.enter_context(patch(f"{module}.get_pool", return_value=pool))
+            yield pool
+    finally:
+        await pool.close()

@@ -21,12 +21,10 @@ from pydantic import BaseModel
 
 from app import corpus_schema, curated_examples
 from app.db import get_pool
-from app.footnotes import fetch_footnotes, has_footnotes
-from app.headings import fetch_headings
 from app.models.search import ChunkResult
-from app.rag.steps import document_facts
 from app.reader_access import document_access
-from app.routes.search import _RESTORE_COLUMNS, _restore_context, saved_source
+from app.routes.common import require_pool
+from app.routes.search import _RESTORE_COLUMNS, _restore_context, passage_extras, saved_source
 
 logger = logging.getLogger(__name__)
 
@@ -45,9 +43,8 @@ class ExampleResponse(BaseModel):
     expanded_chunk_id: str | None = None
 
 
-def _passage_sql(schema: corpus_schema.CorpusSchema) -> str:
-    """The listed passages, with whether each is current and searchable (0042)."""
-    return f"""
+# The listed passages, with whether each is current and searchable (0042).
+_PASSAGE_SQL = f"""
     SELECT {_RESTORE_COLUMNS},
            c.retired_at IS NULL AND d.retired_at IS NULL AS current, c.searchable
     FROM chunks c JOIN documents d ON d.id = c.document_id
@@ -80,7 +77,7 @@ async def _load_rows(pool, example: curated_examples.Example):
         # LEGACY) nothing could be dropped: fail, so a 503 is answered and nothing cached.
         if not (schema.lifecycle and schema.searchable):
             raise RuntimeError("curated example: passage visibility cannot be checked")
-        return await pool.fetch(_passage_sql(schema),
+        return await pool.fetch(_PASSAGE_SQL,
                                 [uuid.UUID(p.chunk_id) for p in example.passages])
 
     by_id = {str(r["chunk_id"]): r for r in await corpus_schema.run_with_fallback(load, pool)}
@@ -100,9 +97,7 @@ async def _load_rows(pool, example: curated_examples.Example):
 
 
 async def _build(example: curated_examples.Example) -> ExampleResponse | None:
-    pool = get_pool()
-    if not pool:
-        raise HTTPException(status_code=503, detail="Service temporarily unavailable")
+    pool = require_pool(get_pool())
     async with asyncio.timeout(8):
         shown = await _load_rows(pool, example)
         if len(shown) < MIN_PASSAGES:
@@ -110,12 +105,7 @@ async def _build(example: curated_examples.Example) -> ExampleResponse | None:
         rows = [row for _, row in shown]
         context = await _restore_context(rows)
         access = await document_access(pool, {row["document_id"] for row in rows})
-    notes, marks, (facts, _) = await asyncio.gather(
-        fetch_footnotes(pool, [(str(r["chunk_id"]), r["content"]) for r in rows
-                               if has_footnotes(r["collection"], r["document_title"])]),
-        fetch_headings(pool, [(str(r["chunk_id"]), r["content"]) for r in rows]),
-        document_facts.fetch_best_effort(pool, [str(r["chunk_id"]) for r in rows]),
-    )
+    notes, marks, facts = await passage_extras(pool, rows)
     results = []
     expanded = None
     for passage, row in shown:

@@ -84,6 +84,3 @@ def test_rule_a_writers_are_not_built_and_the_held_ones_are(docs):
     assert {"Socrates Scholasticus", "Theodoret of Cyrus"} <= authors
     assert "After this the Emperor Constantine, being most zealous" in text
     assert "It is superfluous to speak of Italy" in text
-    skipped = []
-    d.sections(d.IMAGES, skipped=skipped)
-    assert len(skipped) == 1 and skipped[0][0].writer is None

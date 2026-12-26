@@ -14,13 +14,12 @@ milliseconds, not measurements.
 
 from __future__ import annotations
 
-import subprocess
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
-from theoeval.artifacts import RunDir
+from theoeval.artifacts import RunDir, git_sha
 from theoeval.export import export_run
 from theoeval.fakes import (
     FakeCohere,
@@ -36,7 +35,7 @@ from theoeval.fakes import (
 from theoeval.fixture import Fixture, load_fixture
 from theoeval.fixture_build import trace
 from theoeval.policy import SpendPolicy
-from theoeval.records import ArmConfig, Attempt, Judgment, Manifest
+from theoeval.records import ArmConfig, Attempt, Case, Judgment, Manifest, Passage, StageEvent
 from theoeval.scoring import PROFILES
 from theoeval.scoring_run import score_run
 
@@ -100,12 +99,18 @@ class FakeProviders:
         return out
 
 
-def _git_sha() -> str:
-    try:
-        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True,
-                              cwd=Path(__file__).parent).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return "unknown"
+def as_running(attempt: Attempt) -> Attempt:
+    """The attempt as first written, before it ended: every result field cleared."""
+    return attempt.model_copy(update={"completion": "running", "finished_at": None, "outcome": None,
+                                      "collection_outcomes": {}, "displayed_set_hash": None})
+
+
+def score_and_export(rd: RunDir, manifest: Manifest, attempts: list[Attempt], events: list[StageEvent],
+                     judgments: list[Judgment], passages: dict[str, Passage], cases: dict[str, Case]) -> None:
+    for profile in PROFILES.values():
+        rd.write_derived(f"scores-{profile.name}",
+                         score_run(manifest, attempts, events, judgments, profile, passages, cases))
+    export_run(rd)
 
 
 def default_run_id(fixture: str, now: datetime) -> str:
@@ -117,7 +122,7 @@ def run_sample(fixture: str = "prayer", home: Path | None = None, run_id: str | 
     now = datetime.now(UTC)
     run_id = run_id or default_run_id(fixture, now)
     manifest = Manifest.model_validate({
-        **fx.manifest.model_dump(), "run_id": run_id, "created_at": now, "git_sha": _git_sha(),
+        **fx.manifest.model_dump(), "run_id": run_id, "created_at": now, "git_sha": git_sha(),
         "metric_version": "scoring-v1",
     })
     if manifest.mode != "offline":
@@ -145,8 +150,7 @@ def run_sample(fixture: str = "prayer", home: Path | None = None, run_id: str | 
     for p in fx.passages.values():
         rd.append(p)
     for a in attempts:
-        rd.append(a.model_copy(update={"completion": "running", "finished_at": None, "outcome": None,
-                                       "collection_outcomes": {}, "displayed_set_hash": None}))
+        rd.append(as_running(a))
     for e in records["stage_events.jsonl"]:
         rd.append(e)
     for s in records["provider_spans.jsonl"]:
@@ -165,9 +169,6 @@ def run_sample(fixture: str = "prayer", home: Path | None = None, run_id: str | 
     for a in attempts:
         rd.append(a)
 
-    for profile in PROFILES.values():
-        rd.write_derived(f"scores-{profile.name}", score_run(manifest, attempts, records["stage_events.jsonl"],
-                                                              judgments, profile, fx.passages,
-                                                              {fx.case.case_id: fx.case}))
-    export_run(rd)
+    score_and_export(rd, manifest, attempts, records["stage_events.jsonl"], judgments, fx.passages,
+                     {fx.case.case_id: fx.case})
     return rd

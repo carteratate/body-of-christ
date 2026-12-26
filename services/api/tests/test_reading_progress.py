@@ -1,22 +1,17 @@
 import datetime
 from unittest.mock import AsyncMock, patch
 
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
 from app.routes.reading_progress import router
+from tests.helpers import route_client
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
 DOC_ID = "00000000-0000-0000-0000-000000000002"
 
 
 def _client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id=USER_ID)
-    return TestClient(app)
+    return route_client(router, USER_ID)
 
 
 def _progress_row():

@@ -27,3 +27,12 @@ export function Indicators({ ind }: { ind: I }) {
     </section>
   );
 }
+
+export function RehearsalNotice({ run, answers = false }: { run: { corpus_publication: string | null }; answers?: boolean }) {
+  if (run.corpus_publication !== "rehearsal") return null;
+  return (
+    <p className="empty">
+      Rehearsal: these passages{answers ? ", answers" : ""} and grades are invented, so the numbers mean nothing.
+    </p>
+  );
+}

@@ -7,6 +7,7 @@ import re
 import pytest
 
 from ingest import boethius_tractates as b
+from ingest.cyril_scans import MAX_CHARS
 
 pytestmark = [
     pytest.mark.sources,
@@ -80,4 +81,4 @@ def test_passages_fit_a_card(docs):
         assert [p.position for p in d.passages] == list(range(len(d.passages)))
         assert len({p.anchor for p in d.passages}) == len(d.passages)
         # The cut keeps sentences whole, so a piece may run a little past the target.
-        assert all(len(p.content) <= 1.2 * b.MAX_CHARS for p in d.passages)
+        assert all(len(p.content) <= 1.2 * MAX_CHARS for p in d.passages)

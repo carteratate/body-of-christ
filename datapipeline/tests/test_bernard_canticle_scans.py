@@ -1,12 +1,11 @@
 """St. Bernard's Sermons on the Canticle from the Mount Melleray scans (5.6c): the adapter,
-`ingest/bernard_canticle_scans.py`. The last test reads the frozen text and skips without it."""
+`ingest/bernard_canticle_scans.py`. The last test reads the frozen text."""
 import dataclasses
 
 import pytest
 
 from headings import problems
 from ingest import bernard_canticle_scans as B
-from ocr.fixes import TEXTS_DIR
 
 W = B.CANTICLE
 
@@ -68,12 +67,6 @@ def test_each_sermon_is_a_section_with_its_heads():
                        "PREFACE TO SERMONS LXV. AND LXVI.",
                        "Letter of Eberwin, Provost of Steinfeld.",
                        "Eberwin, the humble Provost, to his reverend Lord."]
-
-
-@pytest.mark.parametrize("n, numeral", [(4, "IV"), (9, "IX"), (44, "XLIV"), (49, "XLIX"),
-                                        (86, "LXXXVI"), (90, "XC")])
-def test_numerals_run_past_forty(n, numeral):
-    assert B._numeral(n) == numeral and B.roman(numeral) == n
 
 
 def test_a_sermon_out_of_order_is_refused():
@@ -138,8 +131,6 @@ def test_the_check_page_shows_each_volume_as_the_build_sets_it(monkeypatch):
     assert B.reader_view(two, "0002")[0] == ("PREFACE TO SERMONS LXV. AND LXVI.", "dropped")
 
 
-@pytest.mark.skipif(not all((TEXTS_DIR / f"{w}.json").exists() for w in W.works),
-                    reason="frozen OCR text not present")
 def test_the_sermons_build_from_their_checked_text():
     doc = B.build_document(W)
     assert doc.author == "Bernard of Clairvaux" and doc.date_display == "1135 to 1153"

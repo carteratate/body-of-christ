@@ -33,11 +33,10 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 from identity import anchor as make_anchor
 from ingest import canon_overrides
 from model import Document, Passage
-from normalize.caps import smart_title_case
+from normalize.caps import roman_capitals, smart_title_case
 from normalize.text import clean_text
 from registry import ANCHOR_SCHEME, resolve_document_id
 
-_BASE = "http://www.vatican.va"
 _DIR = os.path.dirname(os.path.dirname(__file__))
 _SRC = os.path.join(_DIR, "sources", "canon-law")
 _SPELLING = os.path.join(_DIR, "normalize", "canon_spelling.json")
@@ -53,7 +52,6 @@ _BOOKS = [
     (1311, 1399, "Book VI: Sanctions in the Church"),
     (1400, 1752, "Book VII: Processes"),
 ]
-CANON_LAST = 1752
 # Canons whose live passage held the superseded text, or a superseded text glued to the
 # new one, and now hold the current text: same canon, new legal text (1.5a).
 _TEXT_REPLACED = frozenset({265, 686, 694, 1308, 1310})
@@ -69,20 +67,9 @@ def _book_for(num: int) -> str:
     return "Book ?: Unknown"
 
 
-# Matches a full Roman numeral (used to re-uppercase ones smart_title_case
-# lowercased — its acronym set only covers I–X, so XI+ come back as 'Xi').
-_ROMAN_WORD = re.compile(r"^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$")
-
-
-def _fix_romans(label: str) -> str:
-    return " ".join(
-        w.upper() if len(w) > 1 and _ROMAN_WORD.match(w.upper()) else w
-        for w in label.split())
-
-
 def _clean_label(text: str) -> str:
     """Title-case an ALL-CAPS heading title; Roman numerals beyond X are re-uppercased."""
-    return _fix_romans(smart_title_case(clean_text(text).strip().rstrip(".:").strip()))
+    return roman_capitals(smart_title_case(clean_text(text).strip().rstrip(".:").strip()))
 
 
 # --------------------------------------------------------------------------- headings
@@ -609,19 +596,3 @@ def build_documents() -> list[Document]:
                                "official_latin_urls": canon_overrides.latin_urls()},
                      notes=canon_overrides.document_note(),
                      passages=passages)]
-
-
-def deduplicate_urls(hrefs: list[str], base: str = _BASE) -> list[str]:
-    """Strip fragments, prepend base for relative URLs, deduplicate preserving order."""
-    seen: set[str] = set()
-    result: list[str] = []
-    for href in hrefs:
-        url = href.split("#")[0]
-        if url.startswith("http"):
-            abs_url = url
-        else:
-            abs_url = base + url
-        if abs_url not in seen:
-            seen.add(abs_url)
-            result.append(abs_url)
-    return result

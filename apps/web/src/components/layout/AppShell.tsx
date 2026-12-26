@@ -8,11 +8,13 @@ import { claimGuestSession, getBookmarks, getPreferences, getSearchHistoryPage, 
 import { clearGuestSession, getGuestPreferenceDraft, getGuestSavedChunkIds, peekGuestSessionToken } from "@/lib/trial";
 import { clearFeedbackContext } from "@/lib/feedbackContext";
 import { trackGuestClaim } from "@/lib/analytics";
+import { whenIdle } from "@/lib/whenIdle";
 import { claimMovedWork } from "@/lib/analytics-rules";
 import { parseResultCardStyle, setResultCardStyle } from "@/lib/result-card-style";
 import { MobileTopBar } from "./MobileTopBar";
 import { useMobileNavigationDrawer } from "./useMobileNavigationDrawer";
-import { PageErrorState, PageLoadingState } from "@/components/common/PageStates";
+import { DestinationPageSkeleton } from "@/components/common/PageSkeletons";
+import { PageErrorState } from "@/components/common/PageStates";
 import {
   createSearchExperienceSlot,
   disposeSearchExperienceSlot,
@@ -42,7 +44,6 @@ export interface AppContextValue {
   searchHistoryLoadedAt: number | null;
   refreshSearches: () => void;
   removeSearch: (id: string) => void;
-  restoreSearch: (search: SearchSummaryV2, index: number) => void;
   // Separate pending slot — never conflicts with the DB list
   pendingSearch: { id: string; query: string } | null;
   setPendingSearch: (id: string, query: string) => void;
@@ -81,7 +82,6 @@ export const AppContext = createContext<AppContextValue>({
   searchHistoryLoadedAt: null,
   refreshSearches: () => {},
   removeSearch: () => {},
-  restoreSearch: () => {},
   pendingSearch: null,
   setPendingSearch: () => {},
   clearPendingSearch: () => {},
@@ -149,8 +149,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [sourcesLoading, setSourcesLoading] = useState(false);
   const [sourcesReady, setSourcesReady] = useState(false);
   const [sourcesError, setSourcesError] = useState(false);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [mobileNavTriggerId, setMobileNavTriggerId] = useState("mobile-nav-trigger");
   const [bookmarkIds, setBookmarkIds] = useState<Record<string, string>>({});
   const [guestTransferStatus, setGuestTransferStatus] = useState<"idle" | "transferring" | "failed" | "auth-required" | "auth-renewal-failed" | "ownership-conflict">("idle");
   // A claim that ends short of success, once per attempt (success is counted where it happens).
@@ -167,14 +165,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const authUserIdRef = useRef<string | null>(null);
   const authRecoveryTargetRef = useRef<string | null>(null);
 
-  const closeMobileNav = useCallback(() => setMobileNavOpen(false), []);
-  useMobileNavigationDrawer(mobileNavOpen, closeMobileNav, mobileNavTriggerId);
+  const { open: mobileNavOpen, openMenu: openMobileNavigation, close: closeMobileNav } = useMobileNavigationDrawer();
 
-  const openMobileNavigation = useCallback((triggerId = "mobile-nav-trigger") => {
-    setMobileNavTriggerId(triggerId);
-    setMobileNavOpen(true);
-  }, []);
-
+  /** Sign out here and go to `target`, which `onAuthStateChange` reads too. */
+  function signOutTo(target: string) {
+    authRecoveryTargetRef.current = target;
+    void createClient().auth.signOut({ scope: "local" })
+      .then(({ error }) => {
+        if (error) {
+          authRecoveryTargetRef.current = null;
+          setGuestTransferStatus("auth-renewal-failed");
+          return;
+        }
+        window.location.replace(target);
+      })
+      .catch(() => {
+        authRecoveryTargetRef.current = null;
+        setGuestTransferStatus("auth-renewal-failed");
+      });
+  }
 
   function newSearch() {
     setSearchKey((k) => k + 1);
@@ -233,16 +242,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const removeSearch = useCallback((id: string) => {
     searchHistoryRequestGeneration.current += 1;
     setSearches((prev) => prev.filter((s) => s.id !== id));
-  }, []);
-
-  const restoreSearch = useCallback((search: SearchSummaryV2, index: number) => {
-    searchHistoryRequestGeneration.current += 1;
-    setSearches((prev) => {
-      if (prev.some((item) => item.id === search.id)) return prev;
-      const next = [...prev];
-      next.splice(Math.min(index, next.length), 0, search);
-      return next;
-    });
   }, []);
 
   const setPendingSearch = useCallback((id: string, query: string) => {
@@ -464,11 +463,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               })
               .catch(() => {});
           };
-          if ("requestIdleCallback" in window) {
-            window.requestIdleCallback(warmCaches, { timeout: 1500 });
-          } else {
-            setTimeout(warmCaches, 0);
-          }
+          whenIdle(warmCaches, 1500, 0);
           // Keep transfer-dependent pages behind the destination loading state
           // until guest history and saved passages have either been claimed or
           // the user has been given the visible retry state.
@@ -536,7 +531,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const theme = preferences?.theme;
     if (!theme) return;
     document.documentElement.setAttribute("data-theme", theme);
-    try { localStorage.setItem("theocorpus-theme", theme); } catch {}
   }, [preferences?.theme]);
 
   // The account's result card style is what the cards read (lib/result-card-style.ts).
@@ -547,19 +541,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setResultCardStyle(parseResultCardStyle(cardStyle));
   }, [preferences?.result_card_style]);
 
-  useEffect(() => {
-    const mql = window.matchMedia("(min-width: 768px)");
-    function handleChange(e: MediaQueryListEvent) {
-      if (e.matches) setMobileNavOpen(false);
-    }
-    mql.addEventListener("change", handleChange);
-    return () => mql.removeEventListener("change", handleChange);
-  }, []);
-
   return (
     <AppContext.Provider value={{
       token, userId, ready, preferences, setPreferences, preferencesError,
-      searches, searchHistoryCursor, searchHistoryLoadedAt, refreshSearches, removeSearch, restoreSearch,
+      searches, searchHistoryCursor, searchHistoryLoadedAt, refreshSearches, removeSearch,
       pendingSearch, setPendingSearch, clearPendingSearch,
       activeSearchId, setActiveSearchId, searchExperienceSlot,
       searchKey, newSearch,
@@ -615,22 +600,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {(guestTransferStatus === "auth-required" || guestTransferStatus === "auth-renewal-failed") && (
                 <button
                   type="button"
-                  onClick={() => {
-                    authRecoveryTargetRef.current = "/login?reason=session-expired";
-                    void createClient().auth.signOut({ scope: "local" })
-                      .then(({ error }) => {
-                        if (error) {
-                          authRecoveryTargetRef.current = null;
-                          setGuestTransferStatus("auth-renewal-failed");
-                          return;
-                        }
-                        window.location.replace("/login?reason=session-expired");
-                      })
-                      .catch(() => {
-                        authRecoveryTargetRef.current = null;
-                        setGuestTransferStatus("auth-renewal-failed");
-                      });
-                  }}
+                  onClick={() => signOutTo("/login?reason=session-expired")}
                   className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
                 >
                   Sign in again
@@ -639,22 +609,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {guestTransferStatus === "ownership-conflict" && (
                 <button
                   type="button"
-                  onClick={() => {
-                    authRecoveryTargetRef.current = "/login?reason=trial-other-account";
-                    void createClient().auth.signOut({ scope: "local" })
-                      .then(({ error }) => {
-                        if (error) {
-                          authRecoveryTargetRef.current = null;
-                          setGuestTransferStatus("auth-renewal-failed");
-                          return;
-                        }
-                        window.location.replace("/login?reason=trial-other-account");
-                      })
-                      .catch(() => {
-                        authRecoveryTargetRef.current = null;
-                        setGuestTransferStatus("auth-renewal-failed");
-                      });
-                  }}
+                  onClick={() => signOutTo("/login?reason=trial-other-account")}
                   className="shrink-0 font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
                 >
                   Switch account
@@ -663,7 +618,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           )}
           {!ready ? (
-            <PageLoadingState />
+            <DestinationPageSkeleton />
           ) : authResolutionError ? (
             <PageErrorState reset={() => window.location.reload()} />
           ) : (

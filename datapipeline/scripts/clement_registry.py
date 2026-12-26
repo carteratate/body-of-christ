@@ -25,6 +25,7 @@ it validates. A rerun changes nothing.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import os
 import re
 import sys
@@ -50,17 +51,8 @@ OLD_DIV, NEW_DIV = "ii.ii", "xii.iv"
 # ANF I's chapter numerals that are not the letter's: its LVIII and LIX are 64 and 65.
 RENUMBERED = {"lviii": "lxiv", "lix": "lxv"}
 IDS = ((15801, 15999),)   # from 5.6a's second block, after Chrysostom's NPNF1-13 and 1-14 (rm-15201 to rm-15800; Carter, 4 Dec 2026)
-NOTE_RULE = "common._p_text_without_notes"
 REASON = ("ANF I's text, which breaks off in chapter 57, was replaced by ANF IX's complete "
           "one: chapter {n} of the letter{renumbered}")
-
-
-def pin(reg: registry.WorkRegistry) -> registry.WorkRegistry:
-    """The registry with the work's entry under ANF IX's source key."""
-    works = [{**w, "source_key": NEW_KEY} if w["document_id"] == DOCUMENT_ID else w
-             for w in reg.works]
-    return registry.WorkRegistry(works, reg.passages, reg.redirects, reg.removals,
-                                 reg.kept_text, held_texts=reg.held_texts)
 
 
 def build(reg: registry.WorkRegistry):
@@ -106,20 +98,19 @@ def redirects(reg: registry.WorkRegistry, document):
 
 def plan(reg: registry.WorkRegistry, today: str):
     """The updated registry, this item's removal entries and any problems."""
-    reg = pin(reg)
+    reg = er.pin(reg, DOCUMENT_ID, NEW_KEY)
     documents, log = build(reg)
     [document] = [d for d in documents if d.id == DOCUMENT_ID]
     rows, redirected = redirects(reg, document)
-    base = registry.WorkRegistry(reg.works, rows, redirected, reg.removals, reg.kept_text,
-                                 held_texts=reg.held_texts)
+    base = dataclasses.replace(reg, passages=rows, redirects=redirected)
     rec = registry.reconcile(base, documents, item=ITEM, today=today)
     problems = list(rec.problems)
-    base = registry.WorkRegistry(reg.works, rec.rows, rec.redirects, reg.removals,
-                                 reg.kept_text, held_texts=reg.held_texts)
+    base = dataclasses.replace(reg, passages=rec.rows, redirects=rec.redirects)
     entries, found, more = er.generate(base, documents, log, {}, today, item=ITEM)
     problems += more
     entries = [e for e in entries
-               if not (e["scope"] == "class" and (e.get("span") or {}).get("rule") == NOTE_RULE)]
+               if not (e["scope"] == "class"
+                       and (e.get("span") or {}).get("rule") == registry.NOTE_RULE)]
     staged, unreviewed = er.plan(base, entries, found, item=ITEM, id_block=IDS)
     if staged is None:
         return None, entries, [f"unreviewed judgment: {u}" for u in unreviewed]
@@ -128,9 +119,7 @@ def plan(reg: registry.WorkRegistry, today: str):
         if e["id"] in first_added:
             e["added_on"] = first_added[e["id"]]
     er.sync_note_counts(staged.removals, documents, today, item=ITEM)
-    staged = registry.WorkRegistry(facts(staged, document), staged.passages, staged.redirects,
-                                   staged.removals, staged.kept_text,
-                                   held_texts=staged.held_texts)
+    staged = dataclasses.replace(staged, works=facts(staged, document))
     problems += registry.validate(staged)
     return staged, entries, problems
 
@@ -139,8 +128,7 @@ def facts(reg: registry.WorkRegistry, document) -> list[dict]:
     """The works.json entries with the letter's document facts (translation, card credit)
     derived from its build under ANF IX's source key, as `document_facts_registry` would."""
     [entry] = [w for w in reg.works if w["document_id"] == DOCUMENT_ID]
-    only = registry.WorkRegistry([entry], reg.passages, reg.redirects, reg.removals,
-                                 reg.kept_text, held_texts=reg.held_texts)
+    only = dataclasses.replace(reg, works=[entry])
     [derived] = document_facts_registry.generate(only, [document], rights_inventory.load())
     if derived.get("card_translator") is None:
         raise ValueError(f"{DOCUMENT_ID}: no card translator")

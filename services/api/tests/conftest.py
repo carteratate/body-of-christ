@@ -55,6 +55,32 @@ def _clear_cohere_rate_limiter():
     rerank_cohere._rate_limiter._calls.clear()
 
 
+# The evaluation platform's tests opt in to these two by name:
+# `pytestmark = pytest.mark.usefixtures("offline")`.
+@pytest.fixture
+def offline(monkeypatch):
+    """No credentials and no network: whatever tries to connect fails the test."""
+    import socket
+
+    for key in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "OPENAI_API_KEY", "COHERE_API_KEY",
+                "QDRANT_API_KEY", "QDRANT_URL", "DATABASE_URL", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"):
+        monkeypatch.delenv(key, raising=False)
+
+    def refuse(*_a, **_k):
+        raise AssertionError("this test must not touch the network")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+    monkeypatch.setattr(socket, "create_connection", refuse)
+
+
+@pytest.fixture
+def no_fsync(monkeypatch):
+    """Each appended record is fsynced (theoeval/artifacts.py); thousands of them make a test
+    slow on some disks, and durability is not what these tests check."""
+    monkeypatch.setattr(os, "fsync", lambda fd: None)
+
+
 # Every route that annotates passages with reader access (issue #265) makes one extra
 # query for it. Fakes elsewhere answer every query with the same rows, so the lookup is
 # stubbed to "all full" unless a test opts in with @pytest.mark.real_reader_access.

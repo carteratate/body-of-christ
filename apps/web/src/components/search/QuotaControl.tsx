@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
 
 import { getCollectionMeta } from "@/lib/collections";
 import styles from "./QuotaControl.module.css";
@@ -27,23 +27,14 @@ export function QuotaControl({ value, onChange, focusedCollection }: QuotaContro
   const previousEligibility = useRef(focusedEligible);
   const standardButtonRefs = useRef(new Map<number, HTMLButtonElement>());
   const tenButtonRef = useRef<HTMLButtonElement>(null);
-  const pulseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [showPulse, setShowPulse] = useState(false);
-
-  useEffect(() => () => {
-    if (pulseTimeoutRef.current) clearTimeout(pulseTimeoutRef.current);
-  }, []);
 
   useLayoutEffect(() => {
     if (previousEligibility.current && !focusedEligible && document.activeElement === tenButtonRef.current) {
       const fallback = QUOTA_OPTIONS.includes(value as (typeof QUOTA_OPTIONS)[number]) ? value : 5;
       standardButtonRefs.current.get(fallback)?.focus();
     }
-    if (!focusedEligible && showPulse) {
-      if (pulseTimeoutRef.current) clearTimeout(pulseTimeoutRef.current);
-      pulseTimeoutRef.current = null;
-      queueMicrotask(() => setShowPulse(false));
-    }
+    if (!focusedEligible && showPulse) queueMicrotask(() => setShowPulse(false));
     previousEligibility.current = focusedEligible;
   }, [focusedEligible, showPulse, value]);
 
@@ -79,8 +70,6 @@ export function QuotaControl({ value, onChange, focusedCollection }: QuotaContro
               }}
               type="button"
               onClick={() => {
-                if (pulseTimeoutRef.current) clearTimeout(pulseTimeoutRef.current);
-                pulseTimeoutRef.current = null;
                 setShowPulse(false);
                 onChange(q);
               }}
@@ -107,16 +96,11 @@ export function QuotaControl({ value, onChange, focusedCollection }: QuotaContro
           onClick={() => {
             if (value !== 10) {
               setShowPulse(true);
-              if (pulseTimeoutRef.current) clearTimeout(pulseTimeoutRef.current);
-              pulseTimeoutRef.current = setTimeout(() => setShowPulse(false), 1000);
               onChange(10);
             }
           }}
           onAnimationEnd={(event) => {
-            if (event.target !== event.currentTarget) return;
-            if (pulseTimeoutRef.current) clearTimeout(pulseTimeoutRef.current);
-            pulseTimeoutRef.current = null;
-            setShowPulse(false);
+            if (event.target === event.currentTarget) setShowPulse(false);
           }}
           aria-label="10 passages per source"
           aria-pressed={focusedEligible && value === 10}

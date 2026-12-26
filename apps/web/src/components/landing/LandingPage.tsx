@@ -5,9 +5,7 @@ import { SITE_DESCRIPTION } from "@/lib/site-description";
 
 /** The landing page's two actions (5B): the curated example first, then the visitor's
  *  own search, smaller and unfilled beneath it. */
-export const EXAMPLE_HREF = "/guest/example";
-
-export function LandingPage({ href = "/search/guest", exampleHref = EXAMPLE_HREF }: { href?: string; exampleHref?: string }) {
+export function LandingPage({ href = "/search/guest" }: { href?: string }) {
   return (
     <div className="min-h-full bg-brand-bg flex flex-col items-center px-6 pt-8 pb-6 sm:pt-16">
       <div className="max-w-2xl w-full flex-1 flex flex-col justify-center">
@@ -22,7 +20,7 @@ export function LandingPage({ href = "/search/guest", exampleHref = EXAMPLE_HREF
           {/* Prefetched whole: the example's passages come with the page, so the tap opens it
               at once instead of waiting on the server (the page is dynamic, and a default
               prefetch stops at its loading screen). */}
-          <Link href={exampleHref} prefetch className={`font-brand inline-flex min-h-13 items-center justify-center bg-brand-accent text-brand-bg rounded-lg px-10 text-lg font-semibold ${GOLD_LIFT} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg`}>
+          <Link href="/guest/example" prefetch className={`font-brand inline-flex min-h-13 items-center justify-center bg-brand-accent text-brand-bg rounded-lg px-10 text-lg font-semibold ${GOLD_LIFT} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg`}>
             <span className="brand-caps-trim">Try an Example</span>
           </Link>
           <Link href={href} className="inline-flex min-h-11 items-center justify-center rounded-md bg-transparent px-3 text-base text-brand-muted transition-colors hover:text-brand-accent focus-visible:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">

@@ -15,7 +15,8 @@ from pathlib import Path
 
 from theoeval.artifacts import ArtifactError, RunDir, latest_attempts
 from theoeval.hashing import sha256
-from theoeval.records import Attempt, Manifest, Passage, StageEvent, corpus_doubtful
+from theoeval.records import CUTS, Attempt, Manifest, Passage, StageEvent, corpus_doubtful
+from theoeval.scoring_run import displayed
 
 TEXTS = "texts.jsonl"
 
@@ -68,10 +69,8 @@ class Sighting:
 
     passage: Passage
     displayed: bool
-    best_rank: int | None  # best rank any stage gave it (1 is best)
     display_position: int | None  # best position it was shown at, 1-based
     late_cut: bool  # cut by a stage after fusion
-    attempts: tuple[str, ...] = ()
 
 
 @dataclass
@@ -100,9 +99,6 @@ class Source:
                   
                    events=dict(events), passages=passages, texts=JsonlTextStore(run.path / TEXTS))
 
-    def arm_of(self, attempt_id: str) -> str:
-        return next(a.arm_id for a in self.attempts if a.attempt_id == attempt_id)
-
     def case_attempts(self, case_id: str) -> list[Attempt]:
         """Completed attempts of one case that displayed something, in run order."""
         return [a for a in self.attempts if a.case_id == case_id and a.completion in ("completed", "degraded")
@@ -113,8 +109,7 @@ class Source:
             p.context_sha256 is None or self.texts.get(p.context_sha256) is not None)
 
     def displayed(self, attempt_id: str) -> list[Passage]:
-        shown = [e for e in self.events.get(attempt_id, ()) if e.stage == "display" and e.decision in ("kept", "added")]
-        return [self.passages[e.passage_id] for e in sorted(shown, key=lambda e: e.output_rank or 0)]
+        return [self.passages[p] for p in displayed(self.events.get(attempt_id, ()), attempt_id)]
 
     def sightings(self, case_id: str) -> dict[str, Sighting]:
         """Every passage any attempt of the case saw (attached context excluded)."""
@@ -128,21 +123,15 @@ class Source:
             for e in self.events.get(a.attempt_id, ()):
                 if e.decision == "attached" or (e.passage_id not in self.passages and e.stage in EARLY_STAGES):
                     continue  # context, or a passage the merge cut (a live run records no more of it)
-                row = acc.setdefault(e.passage_id, {"displayed": False, "best": None, "pos": None, "late": False, "att": []})
-                if a.attempt_id not in row["att"]:
-                    row["att"].append(a.attempt_id)
-                rank = e.output_rank or e.input_rank
-                if rank is not None and (row["best"] is None or rank < row["best"]):
-                    row["best"] = rank
+                row = acc.setdefault(e.passage_id, {"displayed": False, "pos": None, "late": False})
                 if e.passage_id in shown:
                     row["displayed"] = True
                     pos = shown[e.passage_id]
                     row["pos"] = pos if row["pos"] is None else min(row["pos"], pos)
-                elif e.decision in ("dropped", "not_selected", "merged") and e.stage in LATE_STAGES:
+                elif e.decision in CUTS and e.stage in LATE_STAGES:
                     row["late"] = True
         out = {
-            pid: Sighting(self.passages[pid], r["displayed"], r["best"], r["pos"], r["late"] and not r["displayed"],
-                          tuple(r["att"]))
+            pid: Sighting(self.passages[pid], r["displayed"], r["pos"], r["late"] and not r["displayed"])
             for pid, r in acc.items() if pid in self.passages
         }
         self._sightings[case_id] = out

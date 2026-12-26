@@ -4,9 +4,8 @@ import { useCallback, useEffect, useRef } from "react";
 import { useAppContext } from "@/components/layout/AppShell";
 import type { SearchSummaryV2 } from "@/lib/api";
 import { prefetchSavedSearchResults } from "@/lib/saved-search-cache";
+import { INTENT_PREFETCH_DELAY_MS } from "@/lib/useIntentPrefetch";
 
-// Long enough that sweeping the pointer or tabbing across rows warms nothing.
-const INTENT_DELAY_MS = 150;
 // A search joins history when its results are ready, but explanations are still
 // being saved for a while after. Prefetching one that young could cache results
 // with explanations missing. created_at is server time; a client clock running
@@ -46,7 +45,7 @@ export function useRestorePrefetch() {
       const controller = new AbortController();
       inFlightRef.current = controller;
       prefetchSavedSearchResults(token, search.id, controller.signal);
-    }, INTENT_DELAY_MS);
+    }, INTENT_PREFETCH_DELAY_MS);
   }, [activeSearchId, cancel, pendingSearch?.id, token]);
 
   // Leaving the page drops the prefetch's claim on its request. The cache waits a

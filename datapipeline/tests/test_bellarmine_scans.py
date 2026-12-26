@@ -1,22 +1,17 @@
 """St. Robert Bellarmine's spiritual works from scanned editions (5.6c): the adapter,
-`ingest/bellarmine_scans.py`. The last test reads the frozen text and skips without it."""
+`ingest/bellarmine_scans.py`. The last test reads the frozen text."""
 import dataclasses
+from functools import partial
 
 import pytest
 
 from headings import problems
 from ingest import bellarmine_scans as B
-from ocr.fixes import TEXTS_DIR
+from tests.scan_world import frozen_text
 
 ADW = B.ART_OF_DYING_WELL
 SMALL = dataclasses.replace(ADW, chapters=(2,))
-
-
-def _data(*paragraphs, continues=()):
-    return {"work": ADW.work, "metadata": {"scan_id": "scan"},
-            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group),
-                          **({"continues": True} if k in continues else {})}
-                         for k, group in enumerate(paragraphs, 1)]}
+_data = partial(frozen_text, work=ADW.work)
 
 
 def _work():
@@ -61,7 +56,7 @@ def test_the_preface_and_the_chapters_make_the_sections():
      'the glory "revealed in us;") but which is a "fountain of living water,"'),
 ])
 def test_quotation_marks_close_up(ocr, clean):
-    assert B._close_up(ocr) == clean
+    assert B.close_up(ocr) == clean
 
 
 @pytest.mark.parametrize("ocr, clean", [
@@ -79,8 +74,6 @@ def test_a_chapter_out_of_order_is_refused():
         B.sections(SMALL, data)
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{ADW.work}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_art_of_dying_well_builds_from_its_checked_text():
     doc = B.build_document(ADW)
     assert doc.author == "Robert Bellarmine"
@@ -124,8 +117,6 @@ def test_a_work_in_books_keys_its_chapters_by_book():
         "THE ETERNAL HAPPINESS OF THE SAINTS,"]
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{EH.work}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_the_eternal_happiness_builds_from_its_checked_text():
     doc = B.build_document(EH)
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)

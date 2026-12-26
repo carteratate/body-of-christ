@@ -1,6 +1,6 @@
 import { num } from "@/lib/format";
 import { PRESETS } from "@/lib/plain";
-import { VERDICT_TEXT, range, signed, verdict } from "@/lib/selection";
+import { VERDICT_TEXT, agreementTotals, range, signed, verdict } from "@/lib/selection";
 import type { MadeOf, WeightView } from "@/lib/types";
 
 // Tables the follow-up and the final study both show.
@@ -121,11 +121,11 @@ export function Profiles({ profiles: v, arms }: { profiles: Record<string, Weigh
       <p className="small muted">The ranges here are the strict ones, wide enough for all {v.original.planned} comparisons at once.</p>
       {keys.map((k) => {
         const moved = v[k].winner_changes;
-        const a = Object.values(v[k].agreement).reduce((t, x) => [t[0] + x.same, t[1] + x.opposite, t[2] + x.score_level], [0, 0, 0]);
+        const a = agreementTotals(v[k]);
         return (
           <p key={k} className="small">
-            <strong>{PRESETS[k].label}:</strong> scores the list the judge preferred side by side higher {a[0]} times, lower {a[1]}, level{" "}
-            {a[2]}.{" "}
+            <strong>{PRESETS[k].label}:</strong> scores the list the judge preferred side by side higher {a.same} times, lower {a.opposite}, level{" "}
+            {a.level}.{" "}
             {k !== "original" &&
               (moved.length
                 ? `The top setup differs from the official one on ${moved.length} of ${v[k].questions} questions, ${moved.filter((m) => m.level).length} of them within half a point: ${moved.map((m) => m.question).join("; ")}.`

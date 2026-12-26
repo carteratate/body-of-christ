@@ -39,7 +39,7 @@ from ingest.pieces import Segment, name_pieces, pack_units, piece_reference
 from ingest.thml_doc import footnotes, notes_per_piece
 from model import Document, Passage
 from normalize.text import clean_text
-from ocr.fixes import read_text
+from ocr.fixes import joined_texts, read_text
 from registry import ANCHOR_SCHEME
 
 SOURCE_FILE = "npnf214.xml"            # under sources/councils/
@@ -255,19 +255,13 @@ def _corrected(pid: str, body: str, marks: list[int]) -> tuple[str, list[int]]:
     return body, marks
 
 
-_PART = re.compile(r"^(.+?)(?:-\d{2})?$")
-
-
 def _ocr_paragraphs(work: str) -> tuple[list[_Paragraph], dict]:
     """A frozen OCR work's paragraphs, its passages for correction and the check joined
     back, and its metadata (`text_source`, `scan_id`) and pages."""
     frozen = read_text(work)
-    joined = ""
-    pages: list[str] = []
-    for unit in frozen["passages"]:
-        sep = "" if not joined else " " if unit.get("continues") else "\n\n"
-        joined += sep + unit["text"]
-        pages += [p for p in unit["pages"] if p]
+    units = joined_texts(frozen).values()
+    joined = "\n\n".join(text for text, _ in units)
+    pages = [p for _, pages in units for p in pages]
     paragraphs = [_Paragraph(f"p{k}", p.strip(), [])
                   for k, p in enumerate(joined.split("\n\n"), 1) if p.strip()]
     meta = frozen["metadata"]

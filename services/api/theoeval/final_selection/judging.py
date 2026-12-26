@@ -28,10 +28,10 @@ from theoeval.judge.captured import (PreparedJudging, _held, _judged_elsewhere, 
                                      prepare_captured_run)
 from theoeval.judge.jobs import JobEvent, JobItem, JudgeJob, _job_id
 from theoeval.judge.pools import PoolStore, candidates_from_run
-from theoeval.judge.queue import JobBook
+from theoeval.judge.queue import JobBook, judging_runs
 from theoeval.judge.rubrics import RUBRICS
 from theoeval.judge.splitting import Budget
-from theoeval.records import Case, Judgment, Passage
+from theoeval.records import Case, Judgment
 
 POOL = f"{EXPERIMENT}-pool"
 MODEL, EFFORT = "claude-opus-5-6", "high"  # what every earlier grade was made with
@@ -49,8 +49,7 @@ class Earlier:
 
 
 def _judging_runs(home: Path | None) -> list[Path]:
-    root = (home or default_home()) / "runs"
-    return sorted(p for p in root.iterdir() if (p / "judge_jobs.jsonl").exists()) if root.exists() else []
+    return judging_runs((home or default_home()) / "runs")
 
 
 def earlier_grades(home: Path | None = None) -> dict[str, Earlier]:
@@ -240,11 +239,3 @@ def passage_notes(home: Path | None = None) -> dict[tuple[str, str], dict]:
                     "context_sufficient": j.context_sufficient, "fit": j.historical_authority_fit,
                     "reused_from": next((f.split(":", 1)[1] for f in j.flags if f.startswith("reused:")), None)}
     return out
-
-
-def _passage_key(p: Passage) -> str:
-    return passage_subject_hash(p.model_copy(update={"context_sha256": None}))
-
-
-def dump(value: object) -> str:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True)

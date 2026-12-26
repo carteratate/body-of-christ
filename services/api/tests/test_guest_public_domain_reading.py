@@ -10,27 +10,22 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from fastapi import HTTPException
-from starlette.requests import Request
 
 from app import corpus_schema, curated_examples, public_domain
 from app.routes.documents import _fetch_document, require_document_access
 from tests.fake_pool import FakePool
+from tests.helpers import guest_request
 
 PD_DOC = "11111111-0000-0000-0000-000000000001"
 EXAMPLE_DOC = "22222222-0000-0000-0000-000000000002"
 OTHER_DOC = "33333333-0000-0000-0000-000000000003"
 
 
-def _request(guest_token: str | None = None) -> Request:
-    headers = [] if guest_token is None else [(b"x-theocorpus-guest-token", guest_token.encode())]
-    return Request({"type": "http", "headers": headers})
-
-
 async def _access(doc_id, *, reader_access="full", guest_token=None, in_session=False):
     pool = FakePool()
     pool.conn.fetchval.side_effect = lambda sql, *args: (
         reader_access if "reader_access" in sql else in_session)
-    request = _request(guest_token)
+    request = guest_request(guest_token)
     with (
         patch.object(curated_examples, "document_ids", return_value=frozenset({EXAMPLE_DOC})),
         patch.object(public_domain, "document_ids", return_value=frozenset({PD_DOC})),

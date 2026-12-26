@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient
 from app.rag.dedup import chapter_grain_collections, source_key
 from theoeval.artifacts import ArtifactError, RunDir
 from theoeval.final_selection import analysis, arms, build, final_study, freeze, judging
-from theoeval.final_selection.rehearsal import frozen_question, judge_with_stand_in, rehearse
+from theoeval.final_selection.rehearsal import frozen_question, judge_and_score, rehearse
 from theoeval.final_selection.select import SelectionError, select
 from theoeval.readapi import make_app
 
@@ -29,14 +29,8 @@ def home(tmp_path_factory):
     asyncio.run(rehearse(home, CASES))
 
     async def one(run, setups, uncut):
-        await build.build_run(run, "smoke-5", [freeze.read(c, home) for c in CASES], home=home, arms=setups, uncut=uncut)
-        judging.reuse(run, home)
-        prepared = judging.plan(run, home)
-        jobs = list(prepared.run.iter(judging.JudgeJob))
-        judge_with_stand_in(prepared.run, home)
-        from theoeval.cli_ops import score_against_pool
-
-        score_against_pool(run, home, pool=judging.POOL, version=judging.pool_version(run, home))
+        rd = await build.build_run(run, "smoke-5", [freeze.read(c, home) for c in CASES], home=home, arms=setups, uncut=uncut)
+        jobs = list(judge_and_score(rd, home).run.iter(judging.JudgeJob))
         return jobs, await analysis.write(run, home)
 
     async def both():

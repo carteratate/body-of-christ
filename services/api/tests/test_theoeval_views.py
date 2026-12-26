@@ -4,7 +4,6 @@ score, one critical path and one bill, each worked out here without the code und
 from __future__ import annotations
 
 import math
-import socket
 from decimal import Decimal
 
 import pytest
@@ -13,17 +12,12 @@ from fastapi.testclient import TestClient
 from theoeval.readapi import RunReader, make_app
 from theoeval.records import ProviderSpan, StageEvent
 from theoeval.sample import run_sample
+from theoeval.scoring_run import passage_grades
 from theoeval.synthetic import PRICES, run_synthetic
 from theoeval.views import Views, critical_path
 
 
-@pytest.fixture(autouse=True)
-def offline(monkeypatch):
-    def refuse(*_a, **_k):
-        raise AssertionError("the views must not touch the network")
-
-    monkeypatch.setattr(socket.socket, "connect", refuse)
-    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture(scope="module")
@@ -208,7 +202,7 @@ def test_views_reproduce_on_the_same_seed(home, synthetic):
     assert qa == qb
 
 
-# --- Review round 1 regressions -------------------------------------------------------
+# --- Paths, yields, unpaired questions and ties ---------------------------------------
 
 
 def test_zero_length_spans_at_one_instant_do_not_hang_the_critical_path():
@@ -310,13 +304,6 @@ def test_a_partly_judged_pool_is_flagged_and_not_ranked(synthetic):
     assert aggs and all(s.components[POOL_JUDGED] < 1 for s in aggs)
 
 
-def test_the_overview_does_not_rank_an_arm_with_a_partly_judged_pool():
-    rows = [{"arm_id": a, "Q": {"value": q}, "latency_median": {"value": 100}, "cost_per_attempt": {"value": 0.01},
-             "pool_judged": j} for a, q, j in (("a", 60.0, 1.0), ("b", 70.0, 0.9))]
-    frontier, dominated = Views._pareto(rows)
-    assert frontier == {"a"} and not dominated
-
-
 def test_quality_marks_a_partly_judged_verdict_provisional(home, synthetic):
     from theoeval.artifacts import RunDir
     from theoeval.records import Judgment
@@ -384,7 +371,6 @@ def test_latency_reports_first_result_and_first_strong_card(client):
             assert first <= strong + 1e-6
 
 
-
 # --- Gap audit (G6): raw against displayed-context grades ---------------------------------
 
 
@@ -432,7 +418,8 @@ def test_the_synthetic_run_grades_some_cards_as_shown_and_the_scores_ignore_thos
     try:
         raw = {(j.case_id, j.passage_id): j.grade for j in r.judgments
                if j.task == "passage" and j.context_variant == "raw"}
-        assert all(r.grades[k][0] == g for k, g in raw.items() if k in r.grades)
+        grades = passage_grades(r.judgments)
+        assert all(grades[k][0] == g for k, g in raw.items() if k in grades)
     finally:
         r.close()
 

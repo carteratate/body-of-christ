@@ -331,7 +331,7 @@ def test_2c_expansion_adds_every_unseated_citation_and_drops_nothing():
     assert next(r for r in out if r.chunk_id == "c1").score_source == "citation"
 
 
-# --- review round 1 -------------------------------------------------------------------------
+# --- scopes, caps, substitution and what is counted -----------------------------------------
 
 
 def _status(st) -> dict[str, str]:

@@ -33,14 +33,15 @@ export interface SearchDraft {
 export type SearchDraftEvent =
   | { readonly type: "collection-toggled"; readonly collection: string }
   | { readonly type: "quota-selected"; readonly quota: SearchQuota }
-  // No control sends this until a second translation exists (see CollectionToggles).
-  | { readonly type: "translation-selected"; readonly translation: string }
   | { readonly type: "genre-toggled"; readonly collection: string; readonly genre: string }
   | { readonly type: "issuer-toggled"; readonly collection: string; readonly issuer: string }
   | { readonly type: "document-toggled"; readonly collection: string; readonly document: string }
   | { readonly type: "scope-only"; readonly collection: string; readonly facet: ScopeFacet; readonly value: string }
   | { readonly type: "scope-all"; readonly collection: string; readonly facet: ScopeFacet }
   | { readonly type: "scopes-cleared" };
+
+/** The events that change one collection, as its pill and filter panel send them. */
+export type ScopeEvent = Extract<SearchDraftEvent, { readonly collection: string }>;
 
 /** Every Bible document is the World English Bible, Catholic Edition, so it is the only
  * translation. "CPDV" (the old stored default) and "douay-rheims" named translations the
@@ -224,24 +225,12 @@ export function transitionSearchDraft(draft: SearchDraft, event: SearchDraftEven
       collections, draft.translation, quota, draft.lastStandardQuota, draft.excluded);
   }
 
-  if (event.type === "quota-selected") {
-    if (event.quota === 10) {
-      if (!draft.focusedEligible || draft.quota === 10) return draft;
-      return buildSearchDraft(
-        draft.collections, draft.translation, 10, draft.lastStandardQuota, draft.excluded);
-    }
-    if (draft.quota === event.quota && draft.lastStandardQuota === event.quota) return draft;
+  if (event.quota === 10) {
+    if (!draft.focusedEligible || draft.quota === 10) return draft;
     return buildSearchDraft(
-      draft.collections, draft.translation, event.quota, event.quota, draft.excluded);
+      draft.collections, draft.translation, 10, draft.lastStandardQuota, draft.excluded);
   }
-
-  const translation = canonicalTranslation(event.translation);
-  if (translation === null || translation === draft.translation) return draft;
+  if (draft.quota === event.quota && draft.lastStandardQuota === event.quota) return draft;
   return buildSearchDraft(
-    draft.collections,
-    translation,
-    draft.quota,
-    draft.lastStandardQuota,
-    draft.excluded,
-  );
+    draft.collections, draft.translation, event.quota, event.quota, draft.excluded);
 }

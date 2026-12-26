@@ -2,14 +2,12 @@
 
 ``cases.jsonl`` holds the 80 questions of ``scripts/run_eval_suite.py`` (``legacy-000``
 to ``legacy-079``, their text, index, category and rationale unchanged).
-``new_cases.jsonl`` holds the 20 new cases for the gaps the plan lists; it comes in its
-own change once Carter has read them, and until then a suite that ``requires`` it
-(full-100) is unavailable (:class:`SuiteUnavailable`). ``diagnostics.jsonl`` holds cases
-kept outside the 100, which no benchmark score averages in.
+``new_cases.jsonl`` holds the 20 new cases for the gaps the plan lists.
+``diagnostics.jsonl`` holds cases kept outside the 100, which no benchmark score averages in.
 
 A suite is a manifest in ``manifests/``: explicit ``case_ids`` or a ``select`` (tags,
-profiles, all). ``subset_of`` names the suites it must sit inside, ``expect_count`` its
-size and ``requires`` the case files it needs; :func:`validate` checks them, so smoke-5 ⊂ smoke-10 ⊂ development-30 ⊂ development-75 ⊂ full-100 and
+profiles, all). ``subset_of`` names the suites it must sit inside and ``expect_count`` its
+size; :func:`validate` checks them, so smoke-5 ⊂ smoke-10 ⊂ development-30 ⊂ development-75 ⊂ full-100 and
 legacy-80 ⊂ full-100 hold or nothing loads. A suite's cases always come in file order,
 whatever order its manifest lists them in.
 """
@@ -28,13 +26,11 @@ from theoeval.hashing import sha256
 from theoeval.records import Case
 
 HERE = Path(__file__).resolve().parent
-# A source is one or more case files, read in order. new_cases.jsonl holds the 20 new
-# cases; it arrives in its own change, after Carter has read them, so it may be absent.
+# A source is one or more case files, read in order.
 SOURCES: dict[str, tuple[Path, ...]] = {
     "cases": (HERE / "cases.jsonl", HERE / "new_cases.jsonl"),
     "diagnostics": (HERE / "diagnostics.jsonl",),
 }
-REQUIRED_FILES = frozenset({"cases.jsonl", "diagnostics.jsonl"})
 MANIFESTS = HERE / "manifests"
 
 # The hash of run_eval_suite.py's QUERIES before the migration, as that script computes
@@ -45,10 +41,6 @@ LEGACY_QUERIES_SHA256 = "6cc52fc07f073c1f169344bcfc7b37b8c04f293ba1772a0dfc88fca
 
 class SuiteError(ValueError):
     """A case file or manifest that breaks the suite rules."""
-
-
-class SuiteUnavailable(SuiteError):
-    """A suite whose manifest ``requires`` a case file that is not in yet."""
 
 
 @dataclass(frozen=True)
@@ -95,10 +87,7 @@ def load_cases(source: str = "cases") -> tuple[Case, ...]:
         raise SuiteError(f"unknown case source {source!r}")
     cases: tuple[Case, ...] = ()
     for path in SOURCES[source]:
-        if path.exists():
-            cases += _read_cases(path)
-        elif path.name in REQUIRED_FILES:
-            raise SuiteError(f"{path.name} is missing")
+        cases += _read_cases(path)
     if len({c.case_id for c in cases}) != len(cases):
         raise SuiteError(f"the {source} files repeat a case id")
     if source == "cases":
@@ -106,6 +95,11 @@ def load_cases(source: str = "cases") -> tuple[Case, ...]:
         if diag & {c.case_id for c in cases}:
             raise SuiteError("a diagnostic case id is also a benchmark case id")
     return cases
+
+
+def cases_by_id() -> dict[str, Case]:
+    """Every benchmark and diagnostic case."""
+    return {c.case_id: c for name in SOURCES for c in load_cases(name)}
 
 
 def dataset_hash(source: str = "cases") -> str:
@@ -144,7 +138,7 @@ def _manifest(name: str) -> dict[str, Any]:
     if not path.exists():
         raise SuiteError(f"no suite {name!r}; known: {suite_names()}")
     raw = json.loads(path.read_text("utf-8"))
-    unknown = set(raw) - {"name", "description", "source", "subset_of", "expect_count", "requires", "case_ids", "select"}
+    unknown = set(raw) - {"name", "description", "source", "subset_of", "expect_count", "case_ids", "select"}
     if unknown:
         raise SuiteError(f"{path.name}: unknown keys {sorted(unknown)}")
     if raw.get("name") != name:
@@ -161,9 +155,6 @@ def suite_names() -> list[str]:
 def _build(name: str) -> Suite:
     raw = _manifest(name)
     source = raw.get("source", "cases")
-    missing = [f for f in raw.get("requires", ()) if not (HERE / f).exists()]
-    if missing:
-        raise SuiteUnavailable(f"suite {name} needs {', '.join(missing)}, which is not in yet")
     cases = load_cases(source)
     if "case_ids" in raw:
         listed = raw["case_ids"]
@@ -191,17 +182,9 @@ def load_suite(name: str) -> Suite:
 @cache
 def validate() -> None:
     """Check every manifest: sizes, ids, and that each sits inside its ``subset_of``."""
-    suites: dict[str, Suite] = {}
-    unavailable: set[str] = set()
-    for n in suite_names():
-        try:
-            suites[n] = _build(n)
-        except SuiteUnavailable:
-            unavailable.add(n)
+    suites = {n: _build(n) for n in suite_names()}
     for s in suites.values():
         for parent in s.subset_of:
-            if parent in unavailable:
-                continue  # checked once its case file is in
             if parent not in suites:
                 raise SuiteError(f"{s.name} is declared inside unknown suite {parent!r}")
             p = suites[parent]

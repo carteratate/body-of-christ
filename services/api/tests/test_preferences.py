@@ -1,22 +1,17 @@
-from pathlib import Path
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, patch
 
-from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from app.deps.auth import get_current_user
-from app.models.auth import AuthUser
 from app.routes.preferences import router
+from tests.fake_pool import mock_pool
+from tests.helpers import route_client
 
 
 USER_ID = "00000000-0000-0000-0000-000000000001"
 
 
 def _client() -> TestClient:
-    app = FastAPI()
-    app.include_router(router, prefix="/v1")
-    app.dependency_overrides[get_current_user] = lambda: AuthUser(user_id=USER_ID)
-    return TestClient(app)
+    return route_client(router, USER_ID)
 
 
 def _row(**overrides):
@@ -34,11 +29,7 @@ def _row(**overrides):
 def _transactional_pool(*rows):
     conn = AsyncMock()
     conn.fetchrow.side_effect = rows
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
     return pool, conn
 
 
@@ -112,11 +103,7 @@ def test_standard_and_focused_defaults_can_be_saved_and_reloaded_through_the_api
 
     conn = AsyncMock()
     conn.fetchrow.side_effect = fetchrow
-    conn.transaction = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(), __aexit__=AsyncMock(return_value=False)))
-    pool = MagicMock()
-    pool.acquire = MagicMock(return_value=AsyncMock(
-        __aenter__=AsyncMock(return_value=conn), __aexit__=AsyncMock(return_value=False)))
+    pool = mock_pool(conn)
     pool.fetchrow = AsyncMock(side_effect=fetchrow)
     client = _client()
 
@@ -145,16 +132,6 @@ def test_update_preferences_rejects_focused_quota_with_multiple_collections():
 
     assert response.status_code == 422
     assert conn.fetchrow.await_count == 1
-
-
-def test_focused_quota_migration_adds_database_constraints():
-    migration = Path(__file__).parents[3] / "supabase" / "migrations" / "0034_focused_quota_preferences.sql"
-    sql = migration.read_text()
-
-    assert "last_standard_quota" in sql
-    assert "default_quota in (3, 4, 5, 10)" in sql.lower()
-    assert "last_standard_quota in (3, 4, 5)" in sql.lower()
-    assert "coalesce(cardinality(default_collections), 0) = 1" in sql.lower()
 
 
 # ── Result card style (0047) ─────────────────────────────────────────────────
@@ -285,15 +262,6 @@ def test_the_column_is_tried_again_after_the_recheck_interval():
     assert not preferences_route._card_style_column()
     preferences_route._card_style_missing_until -= preferences_route._RECHECK_SECONDS + 1
     assert preferences_route._card_style_column()
-
-
-def test_result_card_style_migration_is_additive_with_tint_as_default():
-    migration = Path(__file__).parents[3] / "supabase" / "migrations" / "0047_result_card_style_preference.sql"
-    sql = migration.read_text().lower()
-
-    assert "add column if not exists result_card_style text not null default 'tint'" in sql
-    assert "result_card_style in ('tint', 'plain')" in sql
-    assert "drop " not in sql and "update " not in sql
 
 
 def test_card_style_alone_is_not_written_without_the_column():

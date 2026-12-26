@@ -1,22 +1,15 @@
-"""St. Bernard's treatises from scanned editions (5.6c): the adapter, `ingest/bernard_scans.py`.
-The last test reads the frozen text and skips without it."""
+"""St. Bernard's treatises from scanned editions (5.6c): the adapter, `ingest/bernard_scans.py`. The last test reads the frozen text."""
 import dataclasses
+from functools import partial
 
 import pytest
 
 from headings import problems
-from ingest import bernard_scans as B
-from ocr.fixes import TEXTS_DIR
+from ingest import bernard_scans as B, scan_text
+from tests.scan_world import frozen_text
 
 OC = B.ON_CONSIDERATION
-
-
-def _data(*paragraphs, continues=()):
-    """A frozen text of one passage per paragraph group."""
-    return {"work": OC.work, "metadata": {"scan_id": "scan"},
-            "passages": [{"id": f"{k:04d}", "pages": [str(k)], "text": "\n\n".join(group),
-                          **({"continues": True} if k in continues else {})}
-                         for k, group in enumerate(paragraphs, 1)]}
+_data = partial(frozen_text, work=OC.work)
 
 
 def _two_books():
@@ -103,8 +96,6 @@ def test_the_check_page_shows_the_build(monkeypatch):
     assert ("[St. Bernard shows how unhappy a Pope must be.]", "dropped") in view
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{OC.work}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_on_consideration_builds_from_its_checked_text():
     doc = B.build_document(OC)
     assert doc.author == "Bernard of Clairvaux" and doc.date_display == "1148 to 1153"
@@ -119,7 +110,7 @@ def test_on_consideration_builds_from_its_checked_text():
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡", " ' ")), p.anchor
     assert any("departures [from the senses]" in p.content for p in doc.passages)
     text = "\n\n".join(p.content for p in doc.passages)
-    assert not B._LONE_CALL.search(text)                     # no call left standing
+    assert not scan_text.LONE_CALL.search(text)                     # no call left standing
     assert "'The children have come to the birth,' saith the prophet" in text
 
 
@@ -153,8 +144,6 @@ def test_grace_and_free_will_is_its_preface_and_chapters():
         "THE TREATISE OF ST. BERNARD CONCERNING GRACE AND FREE WILL"]
 
 
-@pytest.mark.skipif(not (TEXTS_DIR / f"{GF.work}.json").exists(),
-                    reason="frozen OCR text not present")
 def test_grace_and_free_will_builds_from_its_checked_text():
     doc = B.build_document(GF)
     assert doc.author == "Bernard of Clairvaux" and doc.title == "Concerning Grace and Free Will"
@@ -163,7 +152,7 @@ def test_grace_and_free_will_builds_from_its_checked_text():
     assert labels[0] == "Preface" and len(labels) == 15
     assert labels[-1].startswith("Chapter XIV: What part is to be assigned to grace")
     text = "\n\n".join(p.content for p in doc.passages)
-    assert not B._LONE_CALL.search(text) and "TREATISE" not in text
+    assert not scan_text.LONE_CALL.search(text) and "TREATISE" not in text
     for p in doc.passages:
         assert not problems(p.content, (p.metadata or {}).get("headings", [])), p.anchor
         assert not any(mark in p.content for mark in ("^", "|", "*", "†", "‡", " ' ")), p.anchor
