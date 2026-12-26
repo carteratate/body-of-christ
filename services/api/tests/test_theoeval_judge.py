@@ -1317,6 +1317,26 @@ def test_the_dashboard_shows_the_account_email_masked(tmp_path):
     assert _masked("login _x.y@d.com (dir)") == "login _***@d.com (dir)"
 
 
+def test_a_limit_wins_over_a_span_that_fails_to_write(prep, tmp_path):
+    """Recorded as an error, a limit would not stop the queue: the limit must win."""
+    limited = CliResult(0, stream("", limits=[{"status": "rejected", "resetsAt": 55}]), "")
+    cli = FakeCli(script={0: limited})
+    q = _queue(prep, _backend(cli, tmp_path), passing_preflight(tmp_path))
+    real = q.run.append
+
+    def failing_spans(record):
+        if isinstance(record, ProviderSpan):
+            raise OSError("disk full")
+        real(record)
+
+    q.run.append = failing_spans  # type: ignore[method-assign]
+    r = q.run_queue()
+    assert r.stopped == "subscription_limit" and r.resets_at == 55 and r.dispatched == 1
+    assert cli.judge_calls == 1  # nothing dispatched after the limit
+    (ev,) = [e for e in prep.run.iter(JobEvent) if e.state != "dispatched"]
+    assert ev.state == "limit" and "span not written: OSError" in (ev.detail or "")
+
+
 def test_a_limit_after_a_pause_is_what_the_session_reports(prep, tmp_path):
     """A pause (or a ceiling) can stop dispatch first; a limit that then arrives from a try
     still in flight is the stop the report names, with its reset time."""
