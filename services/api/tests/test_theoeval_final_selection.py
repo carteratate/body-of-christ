@@ -244,6 +244,29 @@ def test_a_search_of_another_corpus_is_refused_before_it_costs_anything(tmp_path
     live_steps.check_corpus(dict(frozen.corpus), tmp_path)
     with pytest.raises(PolicyRefused, match="nothing was bought"):
         live_steps.check_corpus({**frozen.corpus, "publication": "batch-16"}, tmp_path)
+    # A set of its own starts empty: another corpus, its own cap, and nothing in Experiment 006's folder changes.
+    other = "exp010-searches"
+    live_steps.check_corpus({**frozen.corpus, "publication": "batch-16"}, tmp_path, experiment=other)
+    freeze.write(frozen, tmp_path, experiment=other)
+    assert freeze.frozen_ids(tmp_path, experiment=other) == [frozen.case_id]
+    with pytest.raises(PolicyRefused):
+        live_steps.check_corpus({**frozen.corpus, "publication": "batch-16"}, tmp_path, experiment=other)
+    with pytest.raises(PolicyRefused, match="name the run exp010-searches"):
+        live_steps.search_cap("exp006-next", Decimal("1"), tmp_path, experiment=other)
+
+
+async def test_a_set_never_takes_a_search_of_another_corpus(tmp_path, frozen):
+    from types import SimpleNamespace
+
+    from theoeval.final_selection.freeze_live import freeze_all
+
+    freeze.write(frozen, tmp_path)
+    later = SimpleNamespace(manifest=SimpleNamespace(
+        corpus_publication="batch-16", vector_index=frozen.corpus["vector_index"],
+        embedding_version=frozen.corpus["embedding_version"]))
+    with pytest.raises(PolicyRefused, match="batch-16"):
+        await freeze_all([(later, "frozen")], tmp_path)
+    assert freeze.frozen_ids(tmp_path) == [frozen.case_id]
 
 
 async def test_the_holdout_questions_are_refused(tmp_path):
