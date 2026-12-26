@@ -1013,7 +1013,7 @@ _USFM_APPARATUS = frozenset({"id", "ide", "toc1", "toc2", "toc3", "ip", "ipr", "
 _USFM_BREAKS = frozenset({"p", "m", "mi", "nb", "pc", "pi", "pi1", "pi2", "q", "q1", "q2",
                           "q3", "qr", "qc", "b", "li", "li1", "li2"})
 _USFM_TOKEN = re.compile(
-    r"(?m)\\(c|v)\s+(\d+)[a-z]?\s?|^\\("
+    r"(?m)\\(c|v)\s+(\d+)(?:-\d+)?[a-z]?\s?|^\\("
     + "|".join(sorted(_USFM_HEADINGS | _USFM_TITLES | _USFM_APPARATUS | _USFM_BREAKS,
                       key=len, reverse=True))
     + r")(?![a-z0-9])")

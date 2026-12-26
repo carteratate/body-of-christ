@@ -18815,10 +18815,20 @@
  },
  {
   "document_id": "b50d9641-c9ef-5b83-a3c2-c206cf64f31c",
+  "old_passage_id": "2e2f7400-2190-5ed6-8b39-643de8c8b480",
+  "old_anchor": "jeremiah/8/1/from-8-14",
+  "new_passage_id": "42248e4a-6c60-54d8-99f9-76c5024bdf19",
+  "new_anchor": "jeremiah/8/1",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "bible-cut-verses"
+ },
+ {
+  "document_id": "b50d9641-c9ef-5b83-a3c2-c206cf64f31c",
   "old_passage_id": "493c5f98-f769-5cd3-b1fa-12e847ef2dcd",
   "old_anchor": "jeremiah/8/1/from-8-14-2",
-  "new_passage_id": "2e2f7400-2190-5ed6-8b39-643de8c8b480",
-  "new_anchor": "jeremiah/8/1/from-8-14",
+  "new_passage_id": "42248e4a-6c60-54d8-99f9-76c5024bdf19",
+  "new_anchor": "jeremiah/8/1",
   "kind": "merged",
   "reason": "its opening unit no longer opens a piece",
   "added_by": "1.10c"
@@ -21655,10 +21665,20 @@
  },
  {
   "document_id": "d28f81f6-1dd8-595f-b129-b7b225e09109",
+  "old_passage_id": "f7b9a248-f099-5960-baed-5a2f49975970",
+  "old_anchor": "judges/5/1/from-5-25",
+  "new_passage_id": "fbdd5100-f91a-5777-9a2e-c86e90d5cf25",
+  "new_anchor": "judges/5/1",
+  "kind": "merged",
+  "reason": "its opening unit no longer opens a piece",
+  "added_by": "bible-cut-verses"
+ },
+ {
+  "document_id": "d28f81f6-1dd8-595f-b129-b7b225e09109",
   "old_passage_id": "e07401cb-5b44-5c2e-b63c-185e149192f8",
   "old_anchor": "judges/5/1/from-5-25-2",
-  "new_passage_id": "f7b9a248-f099-5960-baed-5a2f49975970",
-  "new_anchor": "judges/5/1/from-5-25",
+  "new_passage_id": "fbdd5100-f91a-5777-9a2e-c86e90d5cf25",
+  "new_anchor": "judges/5/1",
   "kind": "merged",
   "reason": "its opening unit no longer opens a piece",
   "added_by": "1.10c"

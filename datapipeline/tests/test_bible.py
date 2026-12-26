@@ -59,6 +59,15 @@ def test_clean_footnote_stripped():
     assert "more text" in result
 
 
+def test_a_note_between_two_words_does_not_join_them():
+    raw = r"after these things\f + \fr 1:1 \fl Greek \ft words.\f*in the days"
+    assert _clean_usfm_text(raw) == "after these things in the days"
+    two = r"in his song\f + \ft a\f*, which witnesses\f + \ft b\f* against"
+    assert _clean_usfm_text(two) == "in his song, which witnesses against"
+    comma = r"the solemn trumpets,\f + \ft signals. \f*and cried"
+    assert _clean_usfm_text(comma) == "the solemn trumpets, and cried"
+
+
 def test_clean_cross_reference_stripped():
     """Cross-references \\x ... \\x* are completely removed."""
     raw = r'Verse text\x + \xo 1:1 \xt Isaiah 7:14\x* continuation'
@@ -452,6 +461,65 @@ def test_numbered_heading_is_not_read_as_verse_text(tmp_path):
     assert verses[(3, 23)] == "These three men fell down bound."
 
 
+def _parse(tmp_path, usfm: str) -> dict:
+    path = tmp_path / "book.usfm"
+    path.write_text(textwrap.dedent(usfm).lstrip(), encoding="utf-8")
+    return parse_usfm_file(str(path))
+
+
+def test_a_verse_goes_on_after_a_stanza_break_or_a_speaker(tmp_path):
+    """Isaiah 48:16 stopped at "hear this:" on the site until this was fixed."""
+    verses = _parse(tmp_path, r"""
+        \id ISA
+        \c 48
+        \q1
+        \v 16 “Come near to me and hear this:
+        \b
+        \q1 “From the beginning I have not spoken in secret.”
+        \sp Friends
+        \q1 We will be glad.
+        \b
+        \q1
+        \v 17 The LORD says:
+    """)
+    assert verses == {
+        (48, 16): "“Come near to me and hear this: “From the beginning I have not spoken in "
+                  "secret.” We will be glad.",
+        (48, 17): "The LORD says:"}
+
+
+def test_verses_the_source_leaves_out_together_have_no_text(tmp_path):
+    verses = _parse(tmp_path, r"""
+        \id SIR
+        \c 11
+        \v 14 Good things and bad are from the Lord.
+        \v 15-16 \f + \fr 11:15-16 \ft Verses 15 and 16 are omitted.\f*
+        \q1
+        \v 17 The Lord’s gift remains.
+    """)
+    assert verses == {(11, 14): "Good things and bad are from the Lord.", (11, 15): "",
+                      (11, 17): "The Lord’s gift remains."}
+
+
+def test_a_printed_rule_is_not_verse_text(tmp_path):
+    verses = _parse(tmp_path, r"""
+        \id 2MA
+        \c 2
+        \v 18 and purified the place.
+        \b
+        \pc ———————
+        \b
+        \p
+        \v 19 Now the things concerning Judas
+    """)
+    assert verses[(2, 18)] == "and purified the place."
+
+
+def test_a_closing_marker_leaves_no_space():
+    assert _clean_usfm_text(r'\wj the last \+w penny|strong="G3016"\+w*.\wj*”') == "the last penny.”"
+    assert _clean_usfm_text(r"to the Lord—\qs Selah—\qs*") == "to the Lord—Selah—"
+
+
 _SIRACH = r"""
     \id SIR Ecclesiasticus
     \h Sirach
@@ -837,6 +905,41 @@ def test_vendored_every_verse_once_and_daniel_chapters(vendored_docs):
     # Nova Vulgata chapter breaks (#317): 3:98-100 and 6:1 are WEB-C 4:1-3 and 5:31.
     assert [daniel[c] for c in range(1, 15)] == [21, 49, 100, 34, 30, 29, 28, 27, 27, 21, 45,
                                                 13, 64, 42]
+
+
+# WEB-C prints this line above Sirach 51 as a paragraph with no verse number; no passage
+# holds it.
+_UNPLACED = {"SIR": "A Prayer of Jesus the son of Sirach."}
+
+
+@pytest.mark.skipif(not _vendored, reason="WEB-C USFM not vendored")
+def test_vendored_passages_hold_every_word_of_the_source(vendored_docs):
+    """Word for word and in order, against the coverage check's own reader of the files
+    (`checks.source_text.usfm_units`), which shares no code with the adapter's."""
+    import glob
+    import re
+    from checks.source_text import usfm_book_code, usfm_units
+    from ingest.bible import _USFM_CODE_TO_BOOK
+
+    def words(text: str) -> list[str]:
+        return re.findall(r"\w+", text)
+
+    paths = glob.glob(os.path.join(_ROOT, "sources", "bible", "eng-web-c_usfm", "*.usfm"))
+    assert len(paths) == 73
+    for path in paths:
+        code = usfm_book_code(path)
+        body = " ".join(u.text for u in usfm_units(path) if u.region == "body")
+        if code in _UNPLACED:
+            assert body.count(_UNPLACED[code]) == 1
+            body = body.replace(_UNPLACED[code], "")
+        built = " ".join(p.content for p in vendored_docs[_USFM_CODE_TO_BOOK[code]].passages
+                         if not p.anchor.endswith("/prologue"))
+        # No quotation mark stands apart from its sentence (WEB-C itself prints "’ ”").
+        assert not re.search(r"(?<!’)\s[”’]+(\s|$)", built), code
+        source, held = words(body), words(re.sub(r"\{\{v:\d+\}\}", " ", built))
+        if code == "ROM":       # the doxology moves from 14:24-26 to 16:25-27 (1.4b)
+            source, held = sorted(source), sorted(held)
+        assert held == source, code
 
 
 @pytest.mark.skipif(not _vendored, reason="WEB-C USFM not vendored")
