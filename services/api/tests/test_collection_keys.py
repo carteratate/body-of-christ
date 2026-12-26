@@ -133,6 +133,12 @@ def test_the_renamed_keys_keep_footnotes_and_source_links():
     ) == "https://www.vatican.va/x"
 
 
+@pytest.mark.parametrize("table", [
+    "_PREFIXED_THRESHOLDS", "_CHAPTER_KEYED_COLLECTIONS"])
+def test_no_key_table_still_names_an_old_key(table):
+    assert not set(getattr(dedup, table)) & set(OLD_KEYS)
+
+
 # --- Preferences --------------------------------------------------------------------
 
 def _row(collections, quota=4, standard=4):

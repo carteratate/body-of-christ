@@ -150,6 +150,12 @@ _VDQ = os.path.join(_VDQ_SRC, "vultum-dei-quaerere.pdf")
 needs_vdq = pytest.mark.skipif(not os.path.exists(_VDQ), reason="the PDF is not vendored")
 
 
+def test_unmarked_documents_keep_their_metadata():
+    # Only 5.4's two additions mark headings; the rest of the papal collection waits for
+    # #445 (`papal_common._MARKED_HEADINGS`).
+    assert papal_common._MARKED_HEADINGS == {"amoris-laetitia", "ubicumque-et-semper"}
+
+
 @pytest.fixture(scope="module")
 def vdq():
     with open(os.path.join(_VDQ_SRC, "manifest.json"), encoding="utf-8") as f:

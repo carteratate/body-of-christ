@@ -7,7 +7,7 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from theoeval.bootstrap import mean_interval
+from theoeval.bootstrap import NOT_ESTIMATED, mean_interval
 from theoeval.readapi import RunReader, make_app
 from theoeval.synthetic import run_synthetic
 from theoeval.transitions import transitions
@@ -156,6 +156,10 @@ def test_mean_interval_resamples_families_whole(monkeypatch):
     assert lo == 0.0 and hi == 1.0
     assert mean_interval({"a1": 1.0, "a2": 2.0}, families={"a1": "a", "a2": "a"}) is None
     assert mean_interval({}, families={}) is None
+
+
+def test_figures_without_an_interval_say_so():
+    assert NOT_ESTIMATED["kind"] == "none" and NOT_ESTIMATED["interval"] is None
 
 
 def test_every_component_gets_its_own_interval_and_an_undefined_one_says_why(reader, monkeypatch):

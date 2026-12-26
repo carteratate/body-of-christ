@@ -35,6 +35,12 @@ def test_production_pipeline_pins_no_overrides():
     assert provider.reasoning_effort == "medium"
 
 
+def test_genre_pick_model_is_a_separate_setting_defaulting_to_5_6():
+    assert settings.hyde_genre_luna_model == "gpt-5.6-luna"
+    assert settings.hyde_luna_model == "gpt-5.6-luna"
+    assert settings.rerank_luna_model == "gpt-5.6-luna"
+
+
 # --- rerank config validation and provider overrides -------------------------
 
 def test_rerank_overrides_are_rejected_for_non_luna_providers():
