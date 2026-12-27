@@ -71,8 +71,8 @@ def test_the_life_builds_whole_with_paschasius_credited():
     assert len({p.anchor for p in doc.passages}) == len(doc.passages)
     assert {p.work_key for p in doc.passages if p.chapter_label == "Letter of Paschasius"} \
         == {"letter-of-paschasius"}
-    assert [(w.work_key, w.author) for w in doc.works] == [
-        ("letter-of-paschasius", es.PASCHASIUS)]
+    assert [(w.work_key, w.author, w.notes) for w in doc.works] == [
+        ("letter-of-paschasius", es.PASCHASIUS, es.PASCHASIUS_NOTE)]
     text = "\n\n".join(p.content for p in doc.passages)
     # No running head, page number, note call or note leaks into the text.
     assert not re.search(r"\bEUGIPPIUS\b|THE LIFE OF SEVERINUS|TABLE OF CHAPTERS", text)
@@ -83,7 +83,7 @@ def test_the_life_builds_whole_with_paschasius_credited():
     assert not re.search(r"[\"']|“ | ”", text)
     for para in text.split("\n\n"):
         assert para.count("“") == para.count("”"), para
-    # A passage the clean-up once filed with the notes (p. 46) is in its place.
+    # A passage the clean-up once filed with the notes (p. 45) is in its place.
     assert "Likewise many of other races, to which the fame of so great a miracle" in text
     assert "found to be the author of forged letters" in text
 

@@ -48,6 +48,10 @@ YEAR = 511          # `document_facts.py` holds the date and its source
 CHAPTERS = 46
 PASCHASIUS = "Paschasius the Deacon"
 PASCHASIUS_KEY = "letter-of-paschasius"
+# Gregory the Great, Dialogues IV 40 (42 in the Latin editions): he kept to Laurentius until he died.
+PASCHASIUS_NOTE = ("The writer supported Laurentius against Pope Symmachus in the disputed papal "
+                   "election of 498, and did so until his death; Gregory the Great says that he "
+                   "erred through ignorance, not malice.")
 
 _ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
 _CHAPTER = re.compile(r"^CHAPTER ([IVXL]+)\.?$")
@@ -161,7 +165,7 @@ def build_document(data: dict | None = None) -> Document:
             passages.append(label_passage(passage, data["metadata"]["scan_id"]))
     works = [Work(work_key=PASCHASIUS_KEY, ordinal=1,
                   title="Letter of Paschasius to Eugippius", author=PASCHASIUS,
-                  certainty="genuine")]
+                  certainty="genuine", notes=PASCHASIUS_NOTE)]
     return Document(
         id=did, collection=SOURCE, title=TITLE, author=AUTHOR, year=YEAR,
         translation=TRANSLATION,
