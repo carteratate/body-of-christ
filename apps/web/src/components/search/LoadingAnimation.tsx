@@ -394,8 +394,8 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, r
         </defs>
 
         {/* ── Gold search→BoC line ─────────────────────────────────────────
-            Starts at SVG bottom (= BottomBar top edge), draws upward over 3s,
-            then fades when searchGone fires at 3.2s.                          */}
+            Starts at SVG bottom (= BottomBar top edge), draws upward over
+            1.25s, then fades when searchGone fires at 1.45s.                  */}
         <line
           x1={BOC_X} y1={H} x2={BOC_X} y2={SL_Y2}
           stroke={ACCENT} strokeWidth={1.5} strokeLinecap="round"
