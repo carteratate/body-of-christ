@@ -139,6 +139,13 @@ def watched(seen: Seen, session: PaidSession | None) -> Iterator[None]:
         yield
 
 
+def needs_rerank_5() -> None:
+    from app.rag.steps.rerank_cohere import COHERE_RERANK_MODEL
+
+    if COHERE_RERANK_MODEL != "rerank-v5.0-pro":
+        raise PolicyRefused(f"the site now uses {COHERE_RERANK_MODEL}; this experiment's new lists need the code of 4ec4cb75")
+
+
 async def run_search(question: str, collections: Sequence[str], capture: Any, session: PaidSession | None = None) -> dict[str, Any]:
     """One search as the live site makes it, from its saved candidates on."""
     from app.rag.pipeline import _PRODUCTION_PIPELINE
@@ -147,6 +154,7 @@ async def run_search(question: str, collections: Sequence[str], capture: Any, se
     from app.rag.pipelines.trace import StageTrace
     from app.rag.search_plan import resolve_search_plan
 
+    needs_rerank_5()
     plan, trace, seen = resolve_search_plan(list(collections), None), StageTrace(), Seen()
     if list(plan.collections) != list(collections):
         raise ArtifactError(f"the site would search {plan.collections}, not {collections}")
@@ -187,6 +195,7 @@ async def buy(*, cap_usd: Decimal, authorized_by: str, home: Path | None = None,
     A list the site made with its own fallback is kept: that is what a reader would have got. Returns why it stopped early."""
     if cap_usd > CAP:
         raise PolicyRefused(f"Experiment 013 may spend ${CAP}; ${cap_usd} is more")
+    needs_rerank_5()
     todo = [k for k in in_order() if (only is None or k in only) and saved(k, home) is None]
     refuse_holdout([k.removesuffix(".narrow") for k in todo])
     store = Store(EXPERIMENT, home)

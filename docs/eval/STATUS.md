@@ -4,7 +4,7 @@ Start here. This page says which experiments exist, what each one found, and wha
 Carter. Update it whenever a stage finishes. Setup and commands: [`runbook.md`](runbook.md).
 Judging: [`judging.md`](judging.md). Data contracts: [`eval-platform-contracts.md`](eval-platform-contracts.md).
 
-**Now (27 Dec 2026): Experiment 013 compared the live site's finished lists before and after the Rerank 5 Pro switch: no clear loss, so its rule says keep it. Experiment 012 (a newer reranker) is closed: Carter chose Cohere Rerank 5 Pro for the site, for cost. Experiment 011 is done and Carter chose to switch the site to its two calls: GPT-6 Luna rates, then GPT-6.1 Terra picks and orders (`rag/steps/arrange.py`).** Since 26 Dec the site also picks how many
+**Now (27 Dec 2026): the site is back on Cohere Rerank 4 Pro, by Carter's choice: Rerank 5 Pro leaned slightly worse and saved only about 1 cent a search. Before that, Experiment 013 compared the live site's finished lists before and after the Rerank 5 Pro switch: no clear loss, so its rule says keep it. Experiment 012 (a newer reranker) is closed: Carter chose Cohere Rerank 5 Pro for the site, for cost. Experiment 011 is done and Carter chose to switch the site to its two calls: GPT-6 Luna rates, then GPT-6.1 Terra picks and orders (`rag/steps/arrange.py`).** Since 26 Dec the site also picks how many
 passages to show, up to 20, with no quota buttons ([`site-choice.md`](site-choice.md)). From 25 Dec until this switch production ranked in one call, GPT-6 Luna at medium reasoning;
 Experiments 006 to 010 call "production" the model before it, GPT-5.6 Luna with medium reasoning.
 

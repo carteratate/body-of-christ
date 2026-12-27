@@ -22,7 +22,7 @@ from app.rag.outcomes import CollectionOutcome, PersistedSearchOutcome
 from app.rag.pipelines.registry import PIPELINES, PipelineConfig
 from app.rag.pipelines.runner import PipelineExecutionError, run as run_pipeline
 from app.rag.search_plan import SearchPlan, resolve_search_plan
-from app.rag.steps import document_facts, rerank_cohere, stitch
+from app.rag.steps import document_facts, stitch
 from app.rag.steps import explain
 from app.rag.steps.cost_tracker import PRICING_EFFECTIVE_DATE, CostTracker
 from app.rag.steps.explain import stream as stream_explanation
@@ -53,8 +53,6 @@ def _models_used(config: PipelineConfig, site_chooses: bool = False) -> dict:
         "explain": settings.explain_openai_model,
         "explain_reasoning_effort": explain.REASONING_EFFORT,
     }
-    if rerank.use_cohere:
-        models["rerank_cohere"] = rerank_cohere.COHERE_RERANK_MODEL
     if hyde.hyde:
         models["hyde_passage"] = (
             hyde.hyde_luna_model or settings.hyde_luna_model

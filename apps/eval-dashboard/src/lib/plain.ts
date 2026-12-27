@@ -281,8 +281,7 @@ export const REASON: Record<string, string> = {
   beyond_seats: "past the top few of its collection",
   global_cap: "past the overall limit",
   quota_cap: "past the limit per collection",
-  cohere_max_pool: "not in Cohere's shortlist",
-  cohere_unit_budget: "not in Cohere's shortlist", // runs before Rerank 5
+  cohere_unit_budget: "not in Cohere's shortlist",
   not_in_corpus: "not in the published corpus",
   not_searchable: "hidden from search",
   not_guaranteed: "not needed to fill a collection",
