@@ -340,9 +340,9 @@ The lint baseline is **zero errors**. Leave no new warnings in files you touch.
 
 ## Deployment
 
-- **Backend** → Docker image on **Railway** (`railway.toml` at the repo root,
-  `services/api/Dockerfile`). The same image runs locally and in production. Health
-  endpoints: `GET /health`, `GET /health/db`, `GET /health/search`.
+- **Backend** → Docker image on **Railway**, built from `services/api/Dockerfile`; the
+  service's settings live in the Railway dashboard. The same image runs locally and in
+  production. Health endpoints: `GET /health`, `GET /health/db`, `GET /health/search`.
 - **Frontend** → **Vercel**. The proxy route forwards `/v1/*` to the API host using the
   server-side `API_URL`, injecting `x-internal-secret`.
 - **Database** → Supabase; apply migrations from `supabase/migrations/` in filename

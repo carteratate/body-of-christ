@@ -26,7 +26,7 @@ can make it in a PR. Effort runs from XS (one line) to M (a small feature with t
 | 1 | Turn analytics on: set `NEXT_PUBLIC_POSTHOG_KEY` and `NEXT_PUBLIC_POSTHOG_HOST` for Vercel Production, and add PostHog's US hosts to the CSP **before** that build goes live (item 1) | High: there has never been any analytics | S | Setting + Code |
 | 2 | Let the API shut down gracefully: `exec` in the Dockerfile's `CMD`, and give Railway a draining time (finding A) | Medium: every deploy kills in-flight searches outright | XS + XS | Code + Setting |
 | 3 | Deploy the API only when `services/api/` changes, using watch paths (finding B) | Medium: 50 API restarts in four days, 37 of them for merges that did not touch the API | XS | Setting, or Code once #4 is done |
-| 4 | Point Railway at `services/api/railway.toml` (the config file is very likely not being read), then add `healthcheckPath`, `drainingSeconds` and `watchPatterns` to it (finding C) | Medium: makes #2, #3 and a healthcheck live in the repo | XS + S | Setting, then Code |
+| 4 | **Closed 27 Dec 2026, see finding C.** Point Railway at `services/api/railway.toml` (the config file is very likely not being read), then add `healthcheckPath`, `drainingSeconds` and `watchPatterns` to it (finding C) | Medium: makes #2, #3 and a healthcheck live in the repo | XS + S | Setting, then Code |
 | 5 | Keep `qdrant-client` within one minor version of the server (`>=1.18,<1.20`, which resolves to 1.19.1) in both dependency inputs, and re-lock (item 2) | Low today, but avoids a surprise | XS | Code |
 | 6 | Turn on leaked-password protection in Supabase Auth (security advisor) | Low to medium: blocks passwords known from breaches | XS | Setting |
 | 7 | Change the stored translation label from `CPDV` to `WEB-C`, accepting `CPDV` as an old alias (item 4) | Low: the label is wrong but steers nothing | M, plus a data backfill that needs Carter's OK | Code |
@@ -218,6 +218,12 @@ file (C). Note the side effect from Railway's docs: with watch paths set, an emp
 no longer redeploys, so use "Deploy Latest Commit" to force one.
 
 ### C. `services/api/railway.toml` is very likely ignored (setting)
+
+> **Closed 27 Dec 2026.** The service has no config file path set, so the file was never
+> read, and it was deleted. Railway has deprecated Config-as-code (existing files work until
+> 1 Jan 2027; services that never used it cannot opt in), so ignore this review's advice to
+> put settings in `railway.toml`: a healthcheck, draining time, watch paths and restart
+> policy are set in the Railway dashboard.
 
 The file asks for `builder = "DOCKERFILE"` and `restartPolicyType = "ON_FAILURE"` (3
 retries). The live config shows `builder: RAILPACK` and no restart policy. Builds use the
