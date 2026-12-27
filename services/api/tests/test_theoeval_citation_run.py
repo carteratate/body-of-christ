@@ -40,7 +40,7 @@ def _arm(name: str) -> ArmConfig:
                      listwise_rerank=c.rerank.llm_provider is not None, pipeline=name)
 
 
-pytestmark = pytest.mark.usefixtures("offline", "no_fsync")
+pytestmark = pytest.mark.usefixtures("offline")
 
 
 @pytest.fixture()

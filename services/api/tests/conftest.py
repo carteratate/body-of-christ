@@ -20,6 +20,11 @@ def pytest_configure(config):
     # stubbed calls exceeded the per-minute budget. The limiter itself is covered by
     # a dedicated test that sets the limit explicitly.
     os.environ.setdefault("COHERE_MAX_CALLS_PER_MINUTE", "0")
+    # theoeval fsyncs every record it appends (theoeval/artifacts.py), about 6,000 times per
+    # synthetic run: 90% of that run's time. Durability is not what the tests check. Set for
+    # the whole session because module-scoped fixtures build those runs, and a
+    # function-scoped monkeypatch does not reach them.
+    os.fsync = lambda fd: None
     # Registered here, not at collection: a module-level `pytestmark` uses it on import.
     config.addinivalue_line("markers", "real_corpus_schema: probe the corpus schema for real")
     config.addinivalue_line(
@@ -55,7 +60,7 @@ def _clear_cohere_rate_limiter():
     rerank_cohere._rate_limiter._calls.clear()
 
 
-# The evaluation platform's tests opt in to these two by name:
+# The evaluation platform's tests opt in to this by name:
 # `pytestmark = pytest.mark.usefixtures("offline")`.
 @pytest.fixture
 def offline(monkeypatch):
@@ -72,13 +77,6 @@ def offline(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", refuse)
     monkeypatch.setattr(socket, "getaddrinfo", refuse)
     monkeypatch.setattr(socket, "create_connection", refuse)
-
-
-@pytest.fixture
-def no_fsync(monkeypatch):
-    """Each appended record is fsynced (theoeval/artifacts.py); thousands of them make a test
-    slow on some disks, and durability is not what these tests check."""
-    monkeypatch.setattr(os, "fsync", lambda fd: None)
 
 
 # Every route that annotates passages with reader access (issue #265) makes one extra

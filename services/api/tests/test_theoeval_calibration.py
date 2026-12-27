@@ -40,9 +40,6 @@ MODEL = "claude-opus-5-6"
 AT = datetime(2026, 12, 21, tzinfo=UTC)
 
 
-pytestmark = pytest.mark.usefixtures("no_fsync")
-
-
 @pytest.fixture(autouse=True)
 def offline(offline, monkeypatch, tmp_path):
     """The shared network block, and no process either."""

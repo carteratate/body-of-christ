@@ -196,9 +196,9 @@ or work selection is not a collection.
 - Python dependencies are locked. Edit `services/api/pyproject.toml` or
   `datapipeline/requirements.txt`, then run `scripts/lock_python_deps.sh` (needs uv) and commit
   the regenerated `requirements*.lock`; CI fails when a lock is out of date.
-- CI runs `pip-audit` on both locks, and any finding blocks, so an advisory published today
-  can turn an unrelated PR red: upgrade the package, or, if it cannot apply, add
-  `--ignore-vuln ID` to both `pip-audit` lines with the reason.
+- `scripts/pip_audit.sh` audits both locks: in CI only when a PR changes a lock, where any
+  finding blocks, and daily in `.github/workflows/audit.yml`. For a finding, upgrade the
+  package, or, if it cannot apply, add its ID to the script's `IGNORE` with the reason.
 
 ---
 

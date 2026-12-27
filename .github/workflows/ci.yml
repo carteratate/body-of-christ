@@ -27,8 +27,10 @@ jobs:
     outputs:
       web: ${{ steps.areas.outputs.web }}
       tests: ${{ steps.areas.outputs.tests }}
+      evaltests: ${{ steps.areas.outputs.evaltests }}
       image: ${{ steps.areas.outputs.image }}
       evaldash: ${{ steps.areas.outputs.evaldash }}
+      pydeps: ${{ steps.areas.outputs.pydeps }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -40,7 +42,7 @@ jobs:
           if [ "$EVENT" = pull_request ]; then
             git diff --name-only HEAD^1 HEAD | scripts/ci_changes.sh | tee -a "$GITHUB_OUTPUT"
           else
-            printf 'web=true\ntests=true\nimage=true\nevaldash=true\n' | tee -a "$GITHUB_OUTPUT"
+            printf 'web=true\ntests=true\nevaltests=true\nimage=true\nevaldash=true\npydeps=false\n' | tee -a "$GITHUB_OUTPUT"
           fi
 
   web:
@@ -108,7 +110,7 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  api:
+  api-tests:
     needs: changes
     if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.tests == 'true') }}
     runs-on: ubuntu-latest
@@ -150,22 +152,60 @@ jobs:
       # REQUIRE_LOCAL_POSTGRES makes them fail rather than skip if the tools are missing.
       - name: PostgreSQL tools
         run: scripts/ci_postgres_tools.sh
-      - run: python -m pytest -q -rs -n auto
+      # loadscope keeps a module's tests on one worker, so its fixtures are built once.
+      # The evaluation platform's tests are the api-eval job.
+      - run: python -m pytest -q -rs -n auto --dist loadscope --ignore-glob='tests/test_theoeval_*.py'
         working-directory: services/api
         env:
           REQUIRE_LOCAL_POSTGRES: "1"
-      # Known vulnerabilities in what the API image and the datapipeline install. Any
-      # finding blocks: upgrade it (scripts/lock_python_deps.sh --upgrade-package NAME),
-      # or, if it cannot apply to us, add `--ignore-vuln ID` to both lines with a comment
-      # saying why. After the tests, so a new advisory does not hide their results.
-      # CVE-2026-137940 (Pillow 13.0.0): a crash in ImageMath's integer divide and modulo.
-      # Nothing here uses ImageMath, and 13.0.0 is the newest release. Remove this and
-      # upgrade once 13.1.0 is on PyPI.
+      # Only when this PR changes a Python lock (or if the filter failed): an advisory
+      # published today must not fail unrelated PRs. audit.yml checks master every day.
+      # After the tests, so a finding does not hide their results.
       - name: pip-audit (lock files)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && needs.changes.outputs.pydeps != 'false' }}
+        run: scripts/pip_audit.sh
+
+  # The evaluation platform's tests (theoeval), about half of the API suite's time and
+  # needed only when the API, the platform or a file they read changes.
+  api-eval:
+    needs: changes
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.evaltests == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"  # matches services/api/Dockerfile
+      - run: pip install uv==0.13.9  # see the api-tests job
+      - run: uv pip install --system --require-hashes -r services/api/requirements-dev.lock
+      - run: uv pip install --system --no-deps -e services/api
+      - name: PostgreSQL tools
+        run: scripts/ci_postgres_tools.sh
+      # The shell expands the glob: -k or a marker would still import every other test file.
+      - run: python -m pytest -q -rs -n auto --dist loadscope tests/test_theoeval_*.py
+        working-directory: services/api
+        env:
+          REQUIRE_LOCAL_POSTGRES: "1"
+
+  # The check master's ruleset requires, under the name it has always had: green only when
+  # both API jobs passed or were not needed. always(): if it were skipped after a failure,
+  # GitHub would count it as passed.
+  api:
+    needs: [api-tests, api-eval]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Both API jobs passed or were not needed
+        env:
+          TESTS: ${{ needs.api-tests.result }}
+          EVAL: ${{ needs.api-eval.result }}
         run: |
-          pip-audit -r services/api/requirements.lock --require-hashes --disable-pip --progress-spinner off --ignore-vuln CVE-2026-137940
-          pip-audit -r datapipeline/requirements.lock --require-hashes --disable-pip --progress-spinner off --ignore-vuln CVE-2026-137940
+          echo "api-tests: $TESTS, api-eval: $EVAL"
+          for r in "$TESTS" "$EVAL"; do
+            case "$r" in success|skipped) ;; *) exit 1 ;; esac
+          done
 
   # Builds the image Railway deploys, so a broken Dockerfile or lock fails the PR rather
   # than the deploy. Nothing is pushed. Layers are kept in the GitHub Actions cache, so
@@ -202,7 +242,7 @@ jobs:
         with:
           path: .tiktoken-cache
           key: tiktoken-${{ hashFiles('datapipeline/requirements.lock') }}
-      - run: pip install uv==0.13.9  # see the api job
+      - run: pip install uv==0.13.9  # see the api-tests job
       - run: uv pip install --system --require-hashes -r datapipeline/requirements.lock
       - name: Lock file matches requirements.txt
         run: scripts/lock_python_deps.sh --check datapipeline
