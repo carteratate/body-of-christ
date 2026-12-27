@@ -115,6 +115,19 @@ describe("LoadingAnimation presentation milestones", () => {
     expect(logo?.getAttribute("href")).toBe("/query-logo-classical-serif-light.png");
   });
 
+  it("follows its container when the window is resized", () => {
+    const size = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect");
+    size.mockReturnValue({ width: 390, height: 700 } as DOMRect);
+    const view = render(<LoadingAnimation {...baseProps} retrievalStarted={false} isQueryDone={false} />);
+    const svg = view.container.querySelector("svg")!;
+    expect(svg.getAttribute("viewBox")).toBe("0 0 390 700");
+
+    size.mockReturnValue({ width: 800, height: 300 } as DOMRect);
+    act(() => { window.dispatchEvent(new Event("resize")); });
+    expect(svg.getAttribute("viewBox")).toBe("0 0 800 300");
+    size.mockRestore();
+  });
+
   it("announces filters-ready at exactly 3.2 seconds", () => {
     render(
       <LoadingAnimation

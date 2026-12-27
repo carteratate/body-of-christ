@@ -124,10 +124,14 @@ export function LoadingAnimation({ collections, isQueryDone, retrievalStarted, r
   const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
 
   useLayoutEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const { width, height } = el.getBoundingClientRect();
-    if (width > 0 && height > 0) setDims({ w: width, h: height });
+    function measure() {
+      const { width, height } = containerRef.current!.getBoundingClientRect();
+      if (width > 0 && height > 0) setDims({ w: width, h: height });
+    }
+    measure();
+    // A rotated phone or a resized window; the page's own changes keep the first size.
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
   }, []);
 
   // ── Adaptive layout ─────────────────────────────────────────────────────
