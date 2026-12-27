@@ -742,5 +742,83 @@
   "find": "sinner. 1 judge",
   "replace": "sinner. I judge",
   "why": "the scan and the sense read so; a slip of the transcription"
+ },
+ {
+  "passage": "0221",
+  "find": "mh&nh",
+  "replace": "μήνη",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0221",
+  "find": "mh~nej",
+  "replace": "μῆνες",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0371",
+  "find": "a_ei\\ pa&rqenoj",
+  "replace": "ἀεὶ πάρθενος",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0391",
+  "find": "a)planei=j .",
+  "replace": "ἀπλανεῖς.",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0430",
+  "find": "adolesxh~sai:",
+  "replace": "ἀδολεσχῆσαι:",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0430",
+  "find": "adolesxh~sai,",
+  "replace": "ἀδολεσχῆσαι,",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0529",
+  "find": "kateuqunqh&tw h( proseuxh& mou w(j qumi/ama e0nw-pi/on sou",
+  "replace": "κατευθυνθήτω ἡ προσευχή μου ὡς θυμίαμα ἐνώπιον σου",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0534",
+  "find": "For the Lo&goj",
+  "replace": "For the Λόγος",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0534",
+  "find": "the Lo&goj is the Word",
+  "replace": "the Λόγος is the Word",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0554",
+  "find": "o)ligosto&j",
+  "replace": "ὀλιγοστός",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0598",
+  "find": "sunarmologou&menon, a(rmoni/a| tou~ Lo&gou dedme/non ,)",
+  "replace": "συναρμολογούμενον, ἁρμονίᾳ τοῦ Λόγου δεδεμένον,)",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0599",
+  "find": "a(fh_n th~j xorhgi/aj kat' e0ne/rgeian e0n me/trw|",
+  "replace": "ἁφὴν τῆς χορηγίας κατ’ ἐνέργειαν ἐν μέτρῳ",
+  "why": "Greek typed in a font's code; set as the print has it"
+ },
+ {
+  "passage": "0606",
+  "find": "No&moj",
+  "replace": "Νόμος",
+  "why": "Greek typed in a font's code; set as the print has it"
  }
 ]
