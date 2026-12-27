@@ -170,10 +170,16 @@ describe("HistoryPage loading", () => {
     await act(async () => { await Promise.resolve(); });
     api.getSearchHistoryPage.mockReturnValueOnce(filtered.promise);
 
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "grace" } });
+    const box = screen.getByRole("searchbox");
+    box.focus();
+    fireEvent.change(box, { target: { value: "grace" } });
     await act(async () => { vi.advanceTimersByTime(250); });
 
-    expect(screen.queryByRole("searchbox")).toBeNull();
+    // The same box, still focused, over a loading list rather than the old rows.
+    expect(screen.getByRole("searchbox")).toBe(box);
+    expect(document.activeElement).toBe(box);
+    expect(screen.getByRole("status").textContent).toBe("Loading searches…");
+    expect(screen.queryByRole("link", { name: "query old" })).toBeNull();
     expect(api.getSearchHistoryPage).toHaveBeenLastCalledWith("token", { query: "grace" });
     await act(async () => { filtered.resolve(page(["match"])); });
     expect(row("match")).toBeTruthy();

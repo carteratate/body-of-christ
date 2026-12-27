@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { SearchPage } from "./SearchPage";
 
 const apiMocks = vi.hoisted(() => ({ updatePreferences: vi.fn() }));
-const appMocks = vi.hoisted(() => ({ setPreferences: vi.fn() }));
+const appMocks = vi.hoisted(() => ({ setPreferences: vi.fn(), preferencesLoaded: true }));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
@@ -17,7 +17,7 @@ vi.mock("@/components/layout/AppShell", () => ({
   useAppContext: () => ({
     token: "test-token",
     userId: "test-user",
-    preferences: {
+    preferences: !appMocks.preferencesLoaded ? null : {
       default_collections: ["bible"],
       preferred_translation: "CPDV",
       default_quota: 5,
@@ -44,6 +44,7 @@ vi.mock("@/lib/api", async (importOriginal) => ({
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  appMocks.preferencesLoaded = true;
 });
 
 describe("search default save status", () => {
@@ -55,6 +56,18 @@ describe("search default save status", () => {
 
     expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
     expect(screen.queryByText("Default saved")).toBeNull();
+  });
+
+  it("leaves the account's defaults alone when they never loaded", async () => {
+    appMocks.preferencesLoaded = false;
+    render(<SearchPage />);
+
+    fireEvent.click(screen.getByRole("button", { name: "5 passages per source" }));
+    await act(async () => { await Promise.resolve(); });
+
+    // The choice still applies to this search.
+    expect(screen.getByRole("button", { name: "5 passages per source" }).getAttribute("aria-pressed")).toBe("true");
+    expect(apiMocks.updatePreferences).not.toHaveBeenCalled();
   });
 
   it("waits before showing a saving status, then confirms the default", async () => {

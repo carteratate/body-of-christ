@@ -9,7 +9,7 @@ import { groupSearchesByLocalDate } from "./historyGroups";
 import { useSearchDeletion } from "./useSearchDeletion";
 import { useRestorePrefetch } from "./useRestorePrefetch";
 import { SearchField } from "@/components/common/SearchField";
-import { HistorySkeleton } from "@/components/common/PageSkeletons";
+import { HistoryRowsSkeleton, HistorySkeleton } from "@/components/common/PageSkeletons";
 
 // AppShell loads the first page before any page renders, so on a full load of
 // /history its list is moments old; refreshing it again would repeat the request.
@@ -33,6 +33,9 @@ export function HistoryPage() {
   const [appliedQuery, setAppliedQuery] = useState("");
   const [nextCursor, setNextCursor] = useState<string | null>(() => (seeded ? searchHistoryCursor : null));
   const [loading, setLoading] = useState(!seeded);
+  // Once the page has shown, later loads replace only its results: taking the search
+  // box away mid-word would lose its focus and close a phone's keyboard.
+  const [opened, setOpened] = useState(seeded);
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(false);
@@ -110,6 +113,7 @@ export function HistoryPage() {
       .finally(() => {
         if (!alive || generation !== requestGeneration.current) return;
         setLoading(false);
+        setOpened(true);
         setRefreshing(false);
       });
     return () => { alive = false; };
@@ -219,7 +223,7 @@ export function HistoryPage() {
 
   const groups = useMemo(() => groupSearchesByLocalDate(searches), [searches]);
 
-  if (loading) return <HistorySkeleton />;
+  if (!opened) return <HistorySkeleton />;
 
   return (
     <div className="h-full overflow-y-auto">
@@ -245,6 +249,7 @@ export function HistoryPage() {
           </section>
         )}
 
+        {loading && <HistoryRowsSkeleton />}
         {!loading && error && (
           <div className="py-12 text-center">
             <p className="mb-3 text-sm text-brand-muted">Your history couldn&apos;t be loaded.</p>

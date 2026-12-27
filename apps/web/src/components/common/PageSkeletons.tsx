@@ -17,7 +17,16 @@ export function SavedPassagesSkeleton() {
 }
 
 export function HistorySkeleton() {
-  return <PageFrame><div className="mb-5"><h1 className="text-2xl font-semibold text-brand-primary">Search History</h1><p className="mt-1 text-sm text-brand-muted">Return to previous questions and their sources.</p></div><Pulse className="mb-6 h-12 w-full" /><Pulse className="mb-3 h-3 w-16" /><div className="space-y-2">{[0, 1, 2, 3, 4].map((item) => <Pulse key={item} className="h-12 w-full" />)}</div></PageFrame>;
+  return <PageFrame><div className="mb-5"><h1 className="text-2xl font-semibold text-brand-primary">Search History</h1><p className="mt-1 text-sm text-brand-muted">Return to previous questions and their sources.</p></div><Pulse className="mb-6 h-12 w-full" /><HistoryRows /></PageFrame>;
+}
+
+function HistoryRows() {
+  return <><Pulse className="mb-3 h-3 w-16" /><div className="space-y-2">{[0, 1, 2, 3, 4].map((item) => <Pulse key={item} className="h-12 w-full" />)}</div></>;
+}
+
+/** The rows alone, for a page whose heading and search box stay up while it loads. */
+export function HistoryRowsSkeleton() {
+  return <div className="animate-pulse" aria-busy="true"><span role="status" className="sr-only">Loading searches…</span><HistoryRows /></div>;
 }
 
 export function LibrarySkeleton() {
