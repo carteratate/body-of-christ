@@ -430,5 +430,47 @@
   "find": "unless them hast",
   "replace": "unless thou hast",
   "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0005",
+  "find": "height, nor do they",
+  "replace": "height, \"nor do they",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0040",
+  "find": "equally follow\"). Or",
+  "replace": "equally follow). Or",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0058",
+  "find": "His own. \" And",
+  "replace": "His own. And",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0009",
+  "find": "{that}",
+  "replace": "[that]",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0087",
+  "find": "substances' both",
+  "replace": "substances both",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0003",
+  "find": "fasehood",
+  "replace": "falsehood",
+  "why": "a plain misspelling, put right"
+ },
+ {
+  "passage": "0021",
+  "find": "beomes",
+  "replace": "becomes",
+  "why": "a plain misspelling, put right"
  }
 ]

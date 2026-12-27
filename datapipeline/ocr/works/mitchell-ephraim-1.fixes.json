@@ -346,5 +346,47 @@
   "find": "bound Natures'of",
   "replace": "bound Natures' of",
   "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0105",
+  "find": "was it \"formerly?",
+  "replace": "was it formerly?",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0164",
+  "find": "when they \" came they",
+  "replace": "when they came they",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0031",
+  "find": "how can' Commandments",
+  "replace": "how can 'Commandments",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0025",
+  "find": "unable to give freewill able",
+  "replace": "unable to give Freewill able",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0146",
+  "find": "injures Us, then",
+  "replace": "injures us, then",
+  "why": "the scan reads so; a slip of the transcription"
+ },
+ {
+  "passage": "0047",
+  "find": "Parts of all the Constitutents",
+  "replace": "Parts of all the Constituents",
+  "why": "a plain misspelling, put right"
+ },
+ {
+  "passage": "0047",
+  "find": "one of its Constitutents",
+  "replace": "one of its Constituents",
+  "why": "a plain misspelling, put right"
  }
 ]
