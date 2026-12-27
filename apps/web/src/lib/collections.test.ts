@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import {
-  ALL_COLLECTION_KEYS, canonicalCollectionKey, canonicalDocuments, getCollectionMeta, LEGACY_COLLECTIONS,
+  ALL_COLLECTION_KEYS, canonicalCollectionKey, getCollectionMeta, LEGACY_COLLECTIONS,
   UNRELEASED_COLLECTIONS,
 } from "./collections";
 
@@ -34,17 +34,5 @@ describe("collection keys after 5.1b", () => {
     expect(getCollectionMeta("canon-law")?.label).toBe("Church law");
     expect(getCollectionMeta("medieval")?.label).toBe("Theology & Spirituality");
     expect(getCollectionMeta("saints")).toBeUndefined();
-  });
-
-  it("reads documents in new keys, ordered as the API orders them", () => {
-    const docs = canonicalDocuments([
-      { collection: "summa", year: 1274, title: "Summa" },
-      { collection: "papal-documents", year: 1302, title: "Unam Sanctam" },
-      { collection: "encyclicals", year: null, title: "Undated" },
-      { collection: "encyclicals", year: 1891, title: "Rerum Novarum" },
-    ]);
-    expect(docs.map((d) => [d.collection, d.title])).toEqual([
-      ["papal", "Unam Sanctam"], ["papal", "Rerum Novarum"], ["papal", "Undated"], ["summa", "Summa"],
-    ]);
   });
 });

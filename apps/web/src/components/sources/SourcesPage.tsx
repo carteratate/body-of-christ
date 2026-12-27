@@ -10,7 +10,7 @@ import { LoadError } from "@/components/common/LoadError";
 import { SearchField } from "@/components/common/SearchField";
 import { LibrarySkeleton } from "@/components/common/PageSkeletons";
 import { listReadingProgress, type ReadingProgress, type SourceDocument } from "@/lib/api";
-import { canonicalDocuments, COLLECTIONS, getCollectionMeta } from "@/lib/collections";
+import { COLLECTIONS, getCollectionMeta } from "@/lib/collections";
 import { readerHref } from "@/lib/readerNavigation";
 import { useReaderReturnKey } from "@/lib/useReaderReturnKey";
 import { IntentLink } from "@/components/common";
@@ -407,7 +407,7 @@ export function SourcesPage({ isGuest = false }: { isGuest?: boolean } = {}) {
     return subscribeGuestSearches(() => setGuestDocs(guestSearchDocumentIds()));
   }, [isGuest]);
   // Old stored keys read as new ones, so the papal documents form one section (5.1b.2).
-  const sources = useMemo(() => libraryOrder(canonicalDocuments(storedSources)), [storedSources]);
+  const sources = useMemo(() => libraryOrder(storedSources), [storedSources]);
   const loading = sourcesLoading || !sourcesReady;
   // The page renders only in the browser (its shell waits for the account), so the
   // saved search can be read while the state is created.

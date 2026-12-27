@@ -158,9 +158,9 @@ describe("SourcesPage reader links", () => {
 describe("SourcesPage excerpt-only documents (issue #265)", () => {
   it("lists them, linking to the source instead of the reader", async () => {
     state.sources = [
-      { id: "doc-1", title: "Libertas", author: "Pope Leo XIII", year: 1888, collection: "encyclicals", translation: null, chunk_count: 40, metadata: {},
+      { id: "doc-1", title: "Libertas", author: "Pope Leo XIII", year: 1888, collection: "papal", translation: null, chunk_count: 40, metadata: {},
         reader_access: "excerpt", source_url: "https://www.papalencyclicals.net/leo13/l13liber.htm" },
-      { id: "doc-2", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "encyclicals", translation: null, chunk_count: 50, metadata: {},
+      { id: "doc-2", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "papal", translation: null, chunk_count: 50, metadata: {},
         reader_access: "full" },
     ] as unknown as SourceDocument[];
     state.listReadingProgress.mockResolvedValue([]);
@@ -176,10 +176,10 @@ describe("SourcesPage excerpt-only documents (issue #265)", () => {
 describe("SourcesPage excerpt-only overview notes (4.4)", () => {
   it("shows an excerpt-only document's own notes on its row, and no full document's", async () => {
     state.sources = [
-      { id: "code", title: "Code of Canon Law", author: null, year: 1983, collection: "canon-law", translation: null, chunk_count: 1793, metadata: {},
+      { id: "code", title: "Code of Canon Law", author: null, year: 1983, collection: "church-law", translation: null, chunk_count: 1793, metadata: {},
         reader_access: "excerpt", source_url: "https://www.vatican.va/cic_index_en.html",
         overview_notes: [{ kind: "incomplete", text: "Six canons are not shown: their current text has no English translation." }] },
-      { id: "doc-2", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "encyclicals", translation: null, chunk_count: 50, metadata: {},
+      { id: "doc-2", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "papal", translation: null, chunk_count: 50, metadata: {},
         reader_access: "full", overview_notes: [{ kind: null, text: "A full document's note." }] },
     ] as unknown as SourceDocument[];
     state.listReadingProgress.mockResolvedValue([]);
@@ -217,7 +217,7 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
     doc("gen", "bible", "Genesis", { translation: "DRA" }),
     doc("exo", "bible", "Exodus", { translation: "DRA" }),
     doc("summa", "summa", "Summa Theologiae", { author: "Thomas Aquinas", year: 1274 }),
-    doc("rn", "encyclicals", "Rerum Novarum", { author: "Pope Leo XIII", year: 1891 }),
+    doc("rn", "papal", "Rerum Novarum", { author: "Pope Leo XIII", year: 1891 }),
   ];
 
   beforeEach(() => {
@@ -260,7 +260,6 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
   });
 
   it("shows a generic collection's section with its bubble and counts, and nothing else", async () => {
-    // Rerum Novarum is stored under the old key `encyclicals` (5.1b.2).
     await choose("papal");
 
     expect(screen.getByText("1 document · 10 passages")).toBeTruthy();
@@ -268,13 +267,13 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
     expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
-  it("lists the three old papal collections as one section, by date (5.1b.2)", async () => {
+  it("lists every collection in the drop-down, and a collection's documents in the API's order", async () => {
     state.sources = [
-      doc("ag", "apostolic-exhortations", "Amoris Laetitia", { author: "Pope Francis", year: 2016 }),
-      doc("rn", "encyclicals", "Rerum Novarum", { author: "Pope Leo XIII", year: 1891 }),
-      doc("us", "papal-documents", "Unam Sanctam", { author: "Pope Boniface VIII", year: 1302 }),
-      doc("ls", "encyclicals", "Laudato Si'", { author: "Pope Francis", year: 2015 }),
-      doc("code", "canon-law", "Code of Canon Law", { year: 1983 }),
+      doc("code", "church-law", "Code of Canon Law", { year: 1983 }),
+      doc("us", "papal", "Unam Sanctam", { author: "Pope Boniface VIII", year: 1302 }),
+      doc("rn", "papal", "Rerum Novarum", { author: "Pope Leo XIII", year: 1891 }),
+      doc("ls", "papal", "Laudato Si'", { author: "Pope Francis", year: 2015 }),
+      doc("ag", "papal", "Amoris Laetitia", { author: "Pope Francis", year: 2016 }),
     ];
     render(<SourcesPage />);
     const select = await screen.findByRole("combobox");
@@ -286,7 +285,6 @@ describe("SourcesPage Collection drop-down (issue #392)", () => {
     const section = screen.getByText("4 documents · 40 passages").closest("section")!;
     expect([...section.querySelectorAll("a")].map((a) => a.textContent?.match(/Unam Sanctam|Rerum Novarum|Laudato Si'|Amoris Laetitia/)?.[0]))
       .toEqual(["Unam Sanctam", "Rerum Novarum", "Laudato Si'", "Amoris Laetitia"]);
-    // The Code, stored under `canon-law`, heads its own Church law section.
     expect(screen.getAllByText("Church law").some((el) => el.closest("section"))).toBe(true);
   });
 
@@ -360,9 +358,9 @@ describe("SourcesPage held texts (corpus cleanup 4.3)", () => {
         chunk_count: 13, metadata: { council_number: 16 }, held_count: 17 },
       { id: "trent", title: "Council of Trent", author: null, year: 1545, collection: "councils", translation: null,
         chunk_count: 400, metadata: { council_number: 19 } },
-      { id: "levate", title: "Levate", author: "Pope Pius IX", year: 1867, collection: "encyclicals", translation: "Unofficial",
+      { id: "levate", title: "Levate", author: "Pope Pius IX", year: 1867, collection: "papal", translation: "Unofficial",
         chunk_count: 2, metadata: {}, held_count: 1 },
-      { id: "rn", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "encyclicals", translation: null,
+      { id: "rn", title: "Rerum Novarum", author: "Pope Leo XIII", year: 1891, collection: "papal", translation: null,
         chunk_count: 50, metadata: {}, held_count: 0 },
     ] as unknown as SourceDocument[];
     state.listReadingProgress.mockResolvedValue([]);
