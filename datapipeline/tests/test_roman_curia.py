@@ -587,6 +587,7 @@ def test_an_answer_heading_with_no_answer_labels_nothing_in_the_next_question():
 
 def test_a_short_numbered_answer_is_the_answer_not_a_heading():
     toks = _toks(LONG, "FIRST QUESTION", "Did the Council change the doctrine on the Church?",
-                 "RESPONSE", "1. Negative", LONG)
+                 "RESPONSE", "1. Negative", *[LONG] * 6)      # enough after it to be no endnote
     paras = [t for k, _, t in toks if k == "para"]
-    assert paras[-2] == "Response: Negative" and not paras[-1].startswith("Response:")
+    assert paras[2] == "Response: Negative"
+    assert not any(t.startswith("Response:") for t in paras[3:])
