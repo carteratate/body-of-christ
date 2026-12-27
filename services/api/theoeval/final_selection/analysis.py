@@ -102,6 +102,8 @@ FATES = {
     "source_cap": "Its work already had 2 passages",
     "quota_cap": "Its collection already had 3 passages",
     "display_budget": "The places were full before its turn came",
+    "site_choice": "The site had stronger passages to show",
+    "second_call": "It was not on the shortlist, or the second call left it out",
     "other": "Left out",
 }
 

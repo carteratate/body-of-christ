@@ -222,6 +222,8 @@ class Item:
     draw: int
     ask: Ask
     tries: list[Saved]
+    # What is wrong with an answer, for a request that is not production's ranking: (kind, words) or None.
+    check: Callable[[str], tuple[str, str] | None] | None = None
 
     @property
     def answer(self) -> Saved | None:
@@ -257,12 +259,12 @@ class Bought:
 
 
 async def buy(plan: Plan, *, cap_usd: Decimal, authorized_by: str, send: Send, only: tuple[str, ...] | None = None,
-              say: Callable[[str], None] = lambda _: None, sleep: Callable[[float], Awaitable[None]] = asyncio.sleep) -> Bought:
+              wanted: Callable[[Store], Awaitable[list[Item]]] | None = None, say: Callable[[str], None] = lambda _: None, sleep: Callable[[float], Awaitable[None]] = asyncio.sleep) -> Bought:
     """Ask every model every question it has not answered yet, in the plan's order.
 
     ``send(provider, body)`` makes one request and never retries. ``cap_usd`` covers the whole
     experiment, earlier sessions included, and can never pass the spec's own limit. ``only``
-    keeps to some of the questions. Safe to stop and start again at any point."""
+    keeps to some of the questions, and ``wanted`` asks for other things than the plan's own. Safe to stop and start again at any point."""
     limits = plan.spec.limits
     if cap_usd > limits.max_usd:
         raise PolicyRefused(f"the spec allows ${limits.max_usd} for {plan.spec.experiment}; ${cap_usd} is more")
@@ -270,7 +272,7 @@ async def buy(plan: Plan, *, cap_usd: Decimal, authorized_by: str, send: Send, o
     with store.alone():
         policy = SpendPolicy("paid", cap_usd, authorized_by)
         policy._spent = store.spent()
-        todo = [i for i in await items(plan, store) if (only is None or i.case_id in only) and i.open(limits.tries)]
+        todo = [i for i in await (wanted(store) if wanted else items(plan, store)) if (only is None or i.case_id in only) and i.open(limits.tries)]
         out, gate, halt = Bought(), asyncio.Semaphore(limits.concurrency), asyncio.Event()
         order, in_a_row = store.asked(), Counter()
 
@@ -342,9 +344,9 @@ async def _one_try(plan: Plan, store: Store, policy: SpendPolicy, i: Item, held:
         t: Tokens | None = got.tokens
         cost, known = (t.cost(facts), True) if t else (held, False)
         kind, problem = got.kind, got.problem
-        if problem is None and (found := diagnose(got.text, len(plan.frozen[i.case_id].pool))):
+        if problem is None and (found := i.check(got.text) if i.check else diagnose(got.text, len(plan.frozen[i.case_id].pool))):
             kind, problem = found
-        if problem is None:
+        if problem is None and i.check is None:
             try:
                 await ranking(plan.cards(i.case_id, i.draw), plan.spec.prompt_of(e), got.text)
             except responses.AnswerInvalid as exc:

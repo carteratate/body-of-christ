@@ -30,6 +30,7 @@ class Ask:
     max_output_tokens: int
     params: dict[str, Any]
     cache_key: str  # keeps one model's cached prompts from speeding up another's
+    schema_name: str = "rerank_scores"  # production's name for the answer's shape
 
 
 @dataclass(frozen=True)
@@ -94,7 +95,7 @@ class OpenAI:
         return {
             "model": ask.model, "reasoning_effort": ask.reasoning, "max_completion_tokens": ask.max_output_tokens,
             "messages": [{"role": "system", "content": ask.system}, {"role": "user", "content": ask.user}],
-            "response_format": {"type": "json_schema", "json_schema": {"name": "rerank_scores", "strict": True, "schema": ask.schema}},
+            "response_format": {"type": "json_schema", "json_schema": {"name": ask.schema_name, "strict": True, "schema": ask.schema}},
             "prompt_cache_key": ask.cache_key, **ask.params}
 
     async def send(self, body: dict[str, Any]) -> Reply:
