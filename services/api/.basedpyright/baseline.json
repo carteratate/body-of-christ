@@ -1,23 +1,5 @@
 {
     "files": {
-        "./app/auth/verify.py": [
-            {
-                "code": "reportAttributeAccessIssue",
-                "range": {
-                    "startColumn": 19,
-                    "endColumn": 29,
-                    "lineCount": 1
-                }
-            },
-            {
-                "code": "reportAttributeAccessIssue",
-                "range": {
-                    "startColumn": 23,
-                    "endColumn": 33,
-                    "lineCount": 1
-                }
-            }
-        ],
         "./app/config.py": [
             {
                 "code": "reportCallIssue",
