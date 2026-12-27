@@ -7,6 +7,7 @@ import pytest
 
 from headings import problems
 from ingest import bellarmine_scans as B
+from normalize.text import clean_text
 from tests.scan_world import frozen_text
 
 ADW = B.ART_OF_DYING_WELL
@@ -65,7 +66,7 @@ def test_quotation_marks_close_up(ocr, clean):
     ("a trumpet before thee, &c.......... Let not", "a trumpet before thee, &c. … Let not"),
 ])
 def test_a_row_of_dots_stays_an_omission(ocr, clean):
-    assert B.clean_text(B._text(ocr)) == clean
+    assert clean_text(B._text(ocr)) == clean
 
 
 def test_a_chapter_out_of_order_is_refused():
