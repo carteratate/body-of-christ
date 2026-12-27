@@ -20,9 +20,11 @@ def make_annotation_writer(pool) -> Callable[[str, str], Awaitable[None]]:
         prose = annotation_prose(annotation)
         async with pool.acquire() as conn:
             async with conn.transaction():
-                await conn.execute(
+                done = await conn.execute(
                     "UPDATE chunks SET annotation = $1 WHERE id = $2::uuid",
                     json.dumps(annotation), chunk_id)
+                if done != "UPDATE 1":
+                    raise LookupError(f"the database has no passage {chunk_id}: {done}")
                 await conn.execute(
                     "UPDATE chunks SET annotation_vector = to_tsvector('english', $1) "
                     "WHERE id = $2::uuid", prose, chunk_id)

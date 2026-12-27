@@ -785,3 +785,40 @@ async def test_prompts_follow_the_source_not_the_published_collection(tmp_path):
     system, context = seen[0]
     assert system == enrich_mod.generation_system("encyclicals")
     assert context.startswith("collection: encyclicals\n")
+
+
+class _FakePool:
+    """A database holding the given passage IDs only."""
+
+    def __init__(self, ids):
+        self.ids, self.statements = ids, 0
+
+    def acquire(self):
+        return self
+
+    transaction = acquire
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *exc):
+        return False
+
+    async def execute(self, sql, _value, chunk_id):
+        self.statements += 1
+        return f"UPDATE {int(chunk_id in self.ids)}"
+
+
+async def test_a_passage_missing_from_the_database_fails_and_is_retried_free(tmp_path):
+    from stages.enrich_io import make_annotation_writer
+
+    deps, _ = _deps(tmp_path)
+    doc = _doc()
+    pool = _FakePool(set())
+    deps.annotation_writer = make_annotation_writer(pool)
+    stats = await enrich_collection([doc], "bible", deps)
+    assert len(stats.failed) == 1 and pool.statements == 1
+    assert deps.cache.get_collection_status("bible")["complete"] == 0
+    pool.ids = {_key(doc)[0]}
+    stats = await enrich_collection([doc], "bible", deps)
+    assert stats.failed == [] and stats.usage == Usage(0, 0) and pool.statements == 3
